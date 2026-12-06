@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-06T22:25:00+05:30",
+  "updated_at": "2026-12-06T16:05:11.606Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -546,8 +546,8 @@
     "note": "Batch-01 HTML review board contains ten separate product img tags. Image bytes are remote URLs, not packaged binaries.",
     "new_webp_files": 0
   },
-  "review_webp_files": 43,
-  "review_html_embedded": 43,
+  "review_webp_files": 41,
+  "review_html_embedded": 41,
   "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/batch-02-review.html",
   "batch48": {
     "status": "IN_REVIEW",
@@ -1035,16 +1035,16 @@
   },
   "selected_200_scope": {
     "total": 200,
-    "webp_review_assets_ready": 35,
-    "pending_discovery": 165,
+    "webp_review_assets_ready": 33,
+    "pending_discovery": 167,
     "human_approved": 0,
     "production_embedded": 0,
     "selected_scope_source": "BATCH42D-200SKU-IMAGE-STATUS-AND-EVIDENCE-v5.csv"
   },
   "batch43_gobar": {
     "total_skus": 32,
-    "webp_review_assets_ready": 25,
-    "pending_discovery": 7,
+    "webp_review_assets_ready": 23,
+    "pending_discovery": 9,
     "full_resolution_review_pass": 0,
     "production_approved": 0
   },
@@ -1389,50 +1389,17 @@
     "production_approved": 0
   },
   "batch56": {
-    "status": "IN_REVIEW",
-    "webp_files": 2,
-    "remote_candidates": 2,
+    "status": "CLOSED_REJECTED",
+    "webp_files": 0,
+    "converted_audit_assets": 2,
+    "rejected_candidates": 2,
     "unique_selected_skus": 2,
-    "review_html_embeds": 2,
+    "review_html_embeds": 0,
     "full_resolution_review_pass": 0,
     "human_approved": 0,
     "production_embeds": 0,
-    "bucket": "gramsetu-review-previews",
-    "review_html_url": "https://manish91082-coder.github.io/gramsetu/batch-11-review.html",
-    "assets": [
-      {
-        "product_id": "KBR-06-027",
-        "product_name": "गोमय नोटबुक कवर (Notebook Cover)",
-        "category": "gobar",
-        "object_key": "gramsetu/BATCH56/KBR-06-027/remote-candidate.webp",
-        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH56/KBR-06-027/remote-candidate.webp",
-        "mime_type": "image/webp",
-        "byte_size": 74340,
-        "sha256": "0304d8e1f01865a3b9278e7ef1b3d4205cd22b0eac80f20dce0d6fdaf7a80994",
-        "source_page_url": "https://wherebluebirdsfly.co.uk/cow-dung-notebook/",
-        "source_title": "Cow Dung Notebook · handmade cotton rag paper blended with cow dung",
-        "brand_review_status": "PENDING",
-        "product_match_status": "PENDING_REVIEW",
-        "form_match_note": "Notebook with cover, not separate notebook-cover product; provisional",
-        "preview_only": true
-      },
-      {
-        "product_id": "KBR-06-032",
-        "product_name": "गोमय तीर्थ स्मृति किट (Pilgrimage Souvenir Kit)",
-        "category": "gobar",
-        "object_key": "gramsetu/BATCH56/KBR-06-032/remote-candidate.webp",
-        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH56/KBR-06-032/remote-candidate.webp",
-        "mime_type": "image/webp",
-        "byte_size": 372300,
-        "sha256": "3dd331ecabac4ead25caef4e4a69bed754d903afdb6261e21777d94720da1c2c",
-        "source_page_url": "https://www.shuddhamorganics.com/products/cow-dund-dhoop-dung-cakes-hawan-samagri-and-dung-sambrani-cups",
-        "source_title": "Cow Dung Product Combo Box · four-item puja kit",
-        "brand_review_status": "PENDING",
-        "product_match_status": "PENDING_REVIEW",
-        "form_match_note": "Four-item cow-dung puja box; pilgrimage kit mapping provisional",
-        "preview_only": true
-      }
-    ]
+    "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/batch-11-review.html",
+    "notes": "Two source images rejected and no longer displayed: full notebook is not the separate Notebook Cover SKU; the pilgrimage puja combo shows SHUDDHAM brand and exact SKU mapping was unproven. Both SKUs returned to discovery."
   },
   "batch57": {
     "status": "IN_REVIEW",
@@ -1492,5 +1459,16 @@
         "preview_only": true
       }
     ]
-  }
+  },
+  "review_html_embeds": 41,
+  "batch56_assets_rejected": [
+    "KBR-06-027",
+    "KBR-06-032"
+  ],
+  "reviewable_webp_files": 41,
+  "rejected_webp_audit_files": 2,
+  "pending_discovery_after_rejections": [
+    "KBR-06-027",
+    "KBR-06-032"
+  ]
 }
