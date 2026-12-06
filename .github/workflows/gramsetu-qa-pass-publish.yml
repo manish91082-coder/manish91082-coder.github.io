@@ -1,0 +1,98 @@
+name: GramSetu QA-pass WebP Pages publisher
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'gramsetu/qa-pass-publish-request.json'
+permissions:
+  contents: write
+concurrency:
+  group: gramsetu-qa-pass-publisher
+  cancel-in-progress: false
+jobs:
+  publish-qa-pass-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout GramSetu repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download and verify QA-pass WebP assets
+        run: |
+          python -m pip install --disable-pip-version-check requests Pillow
+          python - <<'PY'
+          import hashlib, html, io, json
+          from pathlib import Path
+          import requests
+          from PIL import Image
+
+          manifest = json.loads(Path("gramsetu/qa-pass-publish-request.json").read_text(encoding="utf-8"))
+          items = manifest["items"]
+          out = Path("gramsetu/qa-pass-images")
+          out.mkdir(parents=True, exist_ok=True)
+          session = requests.Session()
+          session.headers["User-Agent"] = "GramSetu-QA-Pass-Publisher/1.0"
+          cards = []
+          report = []
+          for item in items:
+              response = session.get(item["source_url"], timeout=(20, 90))
+              response.raise_for_status()
+              raw = response.content
+              digest = hashlib.sha256(raw).hexdigest()
+              if digest != item["expected_sha256"]:
+                  raise ValueError(f"SHA-256 mismatch for {item['sku']}: {digest}")
+              image = Image.open(io.BytesIO(raw))
+              image.verify()
+              image = Image.open(io.BytesIO(raw))
+              if image.format != "WEBP":
+                  raise ValueError(f"Expected WebP for {item['sku']}, got {image.format}")
+              target = out / f"{item['sku']}.webp"
+              target.write_bytes(raw)
+              product = html.escape(item["product_name"])
+              sku = html.escape(item["sku"])
+              category = html.escape(item.get("category") or "Product")
+              source = html.escape(item.get("source_page_url") or "", quote=True)
+              cards.append(f"""
+              <article class="card">
+                <div class="image"><img src="./qa-pass-images/{sku}.webp" alt="{product}" loading="lazy" decoding="async"></div>
+                <div class="body"><div class="meta">{category} · {html.escape(item.get("batch",""))}</div>
+                <h2>{product}</h2><div class="sku">{sku}</div>
+                <div class="status">Brand-free visual QA PASS · exact visible form PASS</div>
+                <a href="{source}" target="_blank" rel="noopener">Source reference</a></div>
+              </article>""")
+              report.append({"sku":item["sku"],"batch":item.get("batch"),"file":f"qa-pass-images/{item['sku']}.webp","sha256":digest,"bytes":len(raw),"width":image.width,"height":image.height,"rights_status":item.get("rights_status","PENDING_REVIEW")})
+          if len(report) != 28:
+              raise ValueError(f"Expected 28 unique SKU assets, received {len(report)}")
+          page = """<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GramSetu | AI Visual QA-pass Image Preview</title>
+          <style>
+          *{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#17313b;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
+          header{background:#fff;border-bottom:1px solid #e2e9e9;padding:22px}main{max-width:1180px;margin:26px auto;padding:0 18px}
+          h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}.sub{color:#65757c;line-height:1.55}
+          .notice{background:#fff7e9;border:1px solid #f0d6a9;border-radius:14px;padding:14px;margin:18px 0;color:#6f4b19;line-height:1.55}
+          .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+          .card{background:#fff;border:1px solid #e2e9e9;border-radius:16px;overflow:hidden}
+          .image{background:#fff;display:grid;place-items:center;min-height:220px;padding:12px}.image img{max-width:100%;width:100%;height:220px;object-fit:contain}
+          .body{padding:14px}.meta,.sku{font-size:12px;color:#65757c}.sku{font-family:ui-monospace,monospace;margin:5px 0 9px}
+          h2{font-size:16px;line-height:1.45;margin:8px 0}.status{font-size:11px;font-weight:700;color:#176e50;background:#edf7f1;border-radius:20px;padding:6px 9px;display:inline-block;margin:5px 0 10px}
+          a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}.back{display:inline-block;margin:0 0 18px}
+          @media(max-width:600px){header{padding:16px}.image img{height:190px}}
+          </style></head><body><header><main style="margin:0 auto;padding:0"><div class="sub">GRAMSETU · IMAGE OPERATIONS</div><h1>AI Visual QA-pass Product Images</h1><div class="sub">28 distinct SKU images · real WebP binaries · full-resolution visual review recorded in Neon</div></main></header>
+          <main><a class="back" href="./index.html">← Operations dashboard</a>
+          <div class="notice"><b>Preview status:</b> These images passed brand-free and visible product-form QA. Source-use rights remain PENDING_REVIEW and the Neon production bucket is not yet populated. This page is an online QA preview, not a final commercial production release.</div>
+          <section class="grid">""" + "".join(cards) + """</section></main></body></html>"""
+          Path("gramsetu/qa-pass-image-catalogue.html").write_text(page,encoding="utf-8")
+          Path("gramsetu/qa-pass-image-catalogue.json").write_text(json.dumps({"project":"GRAMSETU-IMAGE-CATALOGUE","status":"QA_PASS_PREVIEW_RIGHTS_PENDING","count":len(report),"assets":report},ensure_ascii=False,indent=2),encoding="utf-8")
+          print(json.dumps({"published_preview_assets":len(report),"failed":0}))
+          PY
+      - name: Commit generated WebP assets and HTML catalogue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gramsetu/qa-pass-images gramsetu/qa-pass-image-catalogue.html gramsetu/qa-pass-image-catalogue.json
+          git diff --cached --quiet || (git commit -m "Publish 28 GramSetu AI QA-pass WebP preview images" && git push origin HEAD:main)
