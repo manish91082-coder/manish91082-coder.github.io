@@ -375,3 +375,14 @@ This section supersedes earlier sections' zero-WebP / empty-review-bucket counts
 - BATCH43 Gobar: **25/32 review-ready; 7 pending discovery**.
 - Full-resolution visual QA remains **0/43**. Visible brand/logo/name/QR/barcode/watermark and exact contents checks are pending. All assets stay review-only, and the production bucket remains empty.
 - Next exact step: finish remaining 7 BATCH43 Gobar SKUs with distinct exact product-form sources, then continue BATCH44–47+ and the 1,110 eligible refresh queue. Keep the gift-set and executive-desk mappings provisional pending full-size evidence.
+
+## 21. BATCH56 rejection correction and queue reset — 6 December 2026
+
+- Batch56 was re-audited against its source pages and pixel evidence. It is **CLOSED / REJECTED**, not IN_REVIEW.
+- KBR-06-027: the source is a complete notebook, not a separately sold notebook-cover product. Exact SKU form mismatch; rejected.
+- KBR-06-032: the source image visibly contains SHUDDHAM brand identity; rejected under BRAND-FREE-v1. The pilgrimage-souvenir mapping was not substantiated.
+- Neon review-bucket prefix gramsetu/BATCH56/ currently returns no objects. Asset ledger rows are preserved as rejection audit metadata with public_url NULL, storage_bucket review-rejected, and html_embedded=false.
+- The Batch11 public HTML has been changed to an audit-only rejection page with no image URLs. No rejected image is displayed or linked.
+- Selected-scope rows for both SKUs are returned to PENDING_DISCOVERY; current Neon count is **33/200 review-ready, 167 pending**. Gobar BATCH43 is **23/32 ready, 9 pending**.
+- Conversion history remains 43 WebP rows, but 2 are rejected audit records. Public/reviewable assets: **41**. Full-resolution visual QA/approval remains 0; production embeds remain 0.
+- Next: finish remaining exact-form Gobar candidates; then continue BATCH44–47+ and the eligible 1,110 SKU refresh queue. Never reuse a rejected candidate.
