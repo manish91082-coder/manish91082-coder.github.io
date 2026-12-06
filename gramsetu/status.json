@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-06T21:50:00+05:30",
+  "updated_at": "2026-12-06T22:10:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -15,11 +15,11 @@
   "visual_brand_screen_pass": 10,
   "full_resolution_review_pass": 0,
   "human_approved": 0,
-  "new_webp_files": 38,
+  "new_webp_files": 40,
   "new_html_embedded": 0,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_BATCH02_TO_BATCH10_REVIEW_GALLERIES",
+  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_BATCH02_TO_BATCH11_REVIEW_GALLERIES",
   "deployment_commit": "92dfda55231111aa189b21f43ca54b4713ab5a25",
   "database_api": {
     "enabled": true,
@@ -443,6 +443,36 @@
       "public_object_key": "gramsetu/BATCH55/KBR-06-026/remote-candidate.webp",
       "full_resolution_review": "PENDING",
       "preview_only": true
+    },
+    {
+      "product_id": "KBR-06-027",
+      "product_name": "गोमय नोटबुक कवर (Notebook Cover)",
+      "category": "gobar",
+      "image_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH56/KBR-06-027/remote-candidate.webp",
+      "source_image_url": "https://wherebluebirdsfly.co.uk/cow-dung-notebook/",
+      "source_page_url": "https://wherebluebirdsfly.co.uk/cow-dung-notebook/",
+      "source_title": "Cow Dung Notebook · handmade cotton rag paper blended with cow dung",
+      "brand_status": "PENDING_FULL_RESOLUTION_REVIEW",
+      "product_form_status": "PROVISIONAL_SOURCE_PAGE_MATCH",
+      "asset_status": "WEBP_READY",
+      "public_object_key": "gramsetu/BATCH56/KBR-06-027/remote-candidate.webp",
+      "full_resolution_review": "PENDING",
+      "preview_only": true
+    },
+    {
+      "product_id": "KBR-06-032",
+      "product_name": "गोमय तीर्थ स्मृति किट (Pilgrimage Souvenir Kit)",
+      "category": "gobar",
+      "image_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH56/KBR-06-032/remote-candidate.webp",
+      "source_image_url": "https://www.shuddhamorganics.com/products/cow-dund-dhoop-dung-cakes-hawan-samagri-and-dung-sambrani-cups",
+      "source_page_url": "https://www.shuddhamorganics.com/products/cow-dund-dhoop-dung-cakes-hawan-samagri-and-dung-sambrani-cups",
+      "source_title": "Cow Dung Product Combo Box · four-item puja kit",
+      "brand_status": "PENDING_FULL_RESOLUTION_REVIEW",
+      "product_form_status": "PROVISIONAL_SOURCE_PAGE_MATCH",
+      "asset_status": "WEBP_READY",
+      "public_object_key": "gramsetu/BATCH56/KBR-06-032/remote-candidate.webp",
+      "full_resolution_review": "PENDING",
+      "preview_only": true
     }
   ],
   "reference_examples": [
@@ -471,8 +501,8 @@
     "note": "Batch-01 HTML review board contains ten separate product img tags. Image bytes are remote URLs, not packaged binaries.",
     "new_webp_files": 0
   },
-  "review_webp_files": 38,
-  "review_html_embedded": 38,
+  "review_webp_files": 40,
+  "review_html_embedded": 40,
   "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/batch-02-review.html",
   "batch48": {
     "status": "IN_REVIEW",
@@ -840,7 +870,8 @@
     "https://manish91082-coder.github.io/gramsetu/batch-07-review.html",
     "https://manish91082-coder.github.io/gramsetu/batch-08-review.html",
     "https://manish91082-coder.github.io/gramsetu/batch-09-review.html",
-    "https://manish91082-coder.github.io/gramsetu/batch-10-review.html"
+    "https://manish91082-coder.github.io/gramsetu/batch-10-review.html",
+    "https://manish91082-coder.github.io/gramsetu/batch-11-review.html"
   ],
   "batch49": {
     "status": "IN_REVIEW",
@@ -958,16 +989,16 @@
   },
   "selected_200_scope": {
     "total": 200,
-    "webp_review_assets_ready": 30,
-    "pending_discovery": 170,
+    "webp_review_assets_ready": 32,
+    "pending_discovery": 168,
     "human_approved": 0,
     "production_embedded": 0,
     "selected_scope_source": "BATCH42D-200SKU-IMAGE-STATUS-AND-EVIDENCE-v5.csv"
   },
   "batch43_gobar": {
     "total_skus": 32,
-    "webp_review_assets_ready": 20,
-    "pending_discovery": 12,
+    "webp_review_assets_ready": 22,
+    "pending_discovery": 10,
     "full_resolution_review_pass": 0,
     "production_approved": 0
   },
@@ -1310,5 +1341,51 @@
     "product_form_source_page_match": true,
     "all_pixel_qa_pending": true,
     "production_approved": 0
+  },
+  "batch56": {
+    "status": "IN_REVIEW",
+    "webp_files": 2,
+    "remote_candidates": 2,
+    "unique_selected_skus": 2,
+    "review_html_embeds": 2,
+    "full_resolution_review_pass": 0,
+    "human_approved": 0,
+    "production_embeds": 0,
+    "bucket": "gramsetu-review-previews",
+    "review_html_url": "https://manish91082-coder.github.io/gramsetu/batch-11-review.html",
+    "assets": [
+      {
+        "product_id": "KBR-06-027",
+        "product_name": "गोमय नोटबुक कवर (Notebook Cover)",
+        "category": "gobar",
+        "object_key": "gramsetu/BATCH56/KBR-06-027/remote-candidate.webp",
+        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH56/KBR-06-027/remote-candidate.webp",
+        "mime_type": "image/webp",
+        "byte_size": 74340,
+        "sha256": "0304d8e1f01865a3b9278e7ef1b3d4205cd22b0eac80f20dce0d6fdaf7a80994",
+        "source_page_url": "https://wherebluebirdsfly.co.uk/cow-dung-notebook/",
+        "source_title": "Cow Dung Notebook · handmade cotton rag paper blended with cow dung",
+        "brand_review_status": "PENDING",
+        "product_match_status": "PENDING_REVIEW",
+        "form_match_note": "Notebook with cover, not separate notebook-cover product; provisional",
+        "preview_only": true
+      },
+      {
+        "product_id": "KBR-06-032",
+        "product_name": "गोमय तीर्थ स्मृति किट (Pilgrimage Souvenir Kit)",
+        "category": "gobar",
+        "object_key": "gramsetu/BATCH56/KBR-06-032/remote-candidate.webp",
+        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH56/KBR-06-032/remote-candidate.webp",
+        "mime_type": "image/webp",
+        "byte_size": 372300,
+        "sha256": "3dd331ecabac4ead25caef4e4a69bed754d903afdb6261e21777d94720da1c2c",
+        "source_page_url": "https://www.shuddhamorganics.com/products/cow-dund-dhoop-dung-cakes-hawan-samagri-and-dung-sambrani-cups",
+        "source_title": "Cow Dung Product Combo Box · four-item puja kit",
+        "brand_review_status": "PENDING",
+        "product_match_status": "PENDING_REVIEW",
+        "form_match_note": "Four-item cow-dung puja box; pilgrimage kit mapping provisional",
+        "preview_only": true
+      }
+    ]
   }
 }
