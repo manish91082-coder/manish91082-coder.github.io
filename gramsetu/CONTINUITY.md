@@ -177,3 +177,17 @@ Important: These are remote image URLs, not locally downloaded originals or Neon
 - Pani Puri/Golgappa is an example only; no matching product SKU appears in recovered v1.50. OPP-0105 remains pending because FRD-050 already uses the plain bottle photograph; do not duplicate the same photo across SKUs.
 - These ten are remote preview URLs only. Full-resolution QA, download into Neon, WebP creation and product-catalogue embedding are all still 0.
 - Local continuity archive SHA-256: `468068d5745bf05f103795e71376d9025fa4184d0055930ec9bc0b07294b217a` (refresh it after any further state change).
+
+
+## 11. Batch 01 HTML image insertion — 6 December 2026
+
+- Online review board: `https://manish91082-coder.github.io/gramsetu/batch-01.html`.
+- Local HTML file: `GRAMSETU-BRAND-FREE-IMAGE-BATCH-01.html`.
+- Ten separate SKU image URLs are now placed in HTML img elements: MP-0137, MP-0138, MP-0161, MP-0162, MP-0164, MP-0165, MP-0167, MP-0177, FRD-001 and FRD-050.
+- A Pani Puri/Golgappa reference card is shown separately, not assigned to a SKU because no matching Pani Puri SKU was found in the recovered v1.50 master.
+- Dashboard link: `https://manish91082-coder.github.io/gramsetu/` → Batch 01.
+- The images are rendered from external image URLs. This is a review HTML with ten image tags, not a self-contained binary image package. No local WebP assets have been created, no production Neon image objects uploaded, and full-resolution pixel QA has not yet been completed.
+- No product image is shared between two SKU IDs. OPP-0105 remains pending for its own distinct phenyl image.
+
+### Exact resume point
+Open Batch 01 HTML and check whether all ten images render. Replace any failed/hotlink-blocked source. Then retrieve original binaries where the source allows, create optimized WebP, store them centrally and embed the approved asset into the main catalogue. Continue the next SKU batch after these ten; do not repeat these IDs.
