@@ -360,3 +360,18 @@ This section supersedes earlier sections' zero-WebP / empty-review-bucket counts
 - BATCH43 Gobar: **22/32 review-ready; 10 pending discovery**.
 - Full-resolution brand/logo/name/QR/barcode/watermark QA remains **0/40**. Exact form and material checks remain pending for BATCH55/56 and the other batches. All stay review-only; production bucket remains empty.
 - Next exact step: continue the remaining 10 BATCH43 Gobar SKUs, then proceed BATCH44–47+ and the remaining eligible 1,110 queue. Keep uncertain product forms and material claims provisional; do not invent a match.
+
+
+## 20. BATCH57 Gobar WebP review assets — 6 December 2026
+
+- Neon Node.js 24 cloud worker `gsbatch49` converted and uploaded **3/3 actual image/webp files** to Neon public review storage.
+- `KBR-06-028` — cow-dung paper business-card holder. Source page explicitly describes a cow-dung business-card holder. WebP 24,888 bytes; SHA-256 `2a494d72cb48c1a839d9d603b7585332497f564544a81d73f09bc31c7bb40c3a`.
+- `KBR-06-029` — Cow Dung Divine Combo Set. Multi-item cow-dung collection in a premium gift box for home/temple/gifting. Provisional mapping to Corporate Gift Set because the source is not explicitly corporate-gifting-labelled. WebP 164,314 bytes; SHA-256 `dbc63ece4cbbe1c1fe6ce23af8c454a9d04ae3491137a9f6d9e2144f30f1bd85`.
+- `KBR-06-030` — Table Top Stationery made from cow-dung paper. Plausible but provisional mapping to Executive Desk Kit because exact included items may differ. WebP 9,904 bytes; SHA-256 `94e9e83e5a3d39d1ef7973528128ba87912ef912642818950596c43be32eadb5`.
+- Neon candidates #36–38 now `WEBP_READY`; three media asset rows exist; selected-scope rows review-ready; BATCH57 ledger 3 uploaded, 3 HTML review embeds, 0 approved, status `IN_REVIEW`.
+- Online gallery: https://manish91082-coder.github.io/gramsetu/batch-12-review.html; dashboard links Batch12.
+- Reconciled counts after BATCH57: **43 actual WebP assets**, 40 distinct product IDs overall, 53 media-ledger rows total including 7 original source binaries. 41 WebPs are in Neon public review storage and 5 in GitHub Pages review-assets.
+- Selected 200: **35/200 review-ready; 165 pending discovery; 0 approvals; 0 production embeds**.
+- BATCH43 Gobar: **25/32 review-ready; 7 pending discovery**.
+- Full-resolution visual QA remains **0/43**. Visible brand/logo/name/QR/barcode/watermark and exact contents checks are pending. All assets stay review-only, and the production bucket remains empty.
+- Next exact step: finish remaining 7 BATCH43 Gobar SKUs with distinct exact product-form sources, then continue BATCH44–47+ and the 1,110 eligible refresh queue. Keep the gift-set and executive-desk mappings provisional pending full-size evidence.
