@@ -1,0 +1,287 @@
+{
+  "project": "GRAMSETU-IMAGE-CATALOGUE",
+  "status": "QA_PASS_PREVIEW_RIGHTS_PENDING",
+  "count": 28,
+  "assets": [
+    {
+      "sku": "CRAFT-0046",
+      "batch": "BATCH48",
+      "file": "qa-pass-images/CRAFT-0046.webp",
+      "sha256": "eb7e835907a8f0d1a902534aeb48809563a24bbc2d26c2ca79fb3ce915e56e29",
+      "bytes": 240320,
+      "width": 1800,
+      "height": 1800,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "FRD-001",
+      "batch": "BATCH48",
+      "file": "qa-pass-images/FRD-001.webp",
+      "sha256": "69a6f98c6794a0b749ba8f0ef481fbc47a0579bb38f5e3d7d919036e7b3f2424",
+      "bytes": 161992,
+      "width": 1800,
+      "height": 1800,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "FRD-050",
+      "batch": "BATCH48",
+      "file": "qa-pass-images/FRD-050.webp",
+      "sha256": "1648463f7a3b0712e7051a79d284c8de5cb83ba33cb96d05d27faceacb05b45c",
+      "bytes": 12782,
+      "width": 1800,
+      "height": 1800,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "KBR-06-001",
+      "batch": "BATCH51",
+      "file": "qa-pass-images/KBR-06-001.webp",
+      "sha256": "0c5e0edf9e0ab980e06e9312dde9945b4b61c052a03ed5b97fe6555721a4361d",
+      "bytes": 252046,
+      "width": 893,
+      "height": 999,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "KBR-06-002",
+      "batch": "BATCH52",
+      "file": "qa-pass-images/KBR-06-002.webp",
+      "sha256": "d4ed7056df47ea08d728dbbe58ccc6d60d1e14937b005396830aa6c54420572d",
+      "bytes": 313880,
+      "width": 1946,
+      "height": 2767,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "KBR-06-005",
+      "batch": "BATCH50",
+      "file": "qa-pass-images/KBR-06-005.webp",
+      "sha256": "e7160cdd2233488be820fab6175a755c173499aab90332ecdb3706e1ddec7d39",
+      "bytes": 115120,
+      "width": 1080,
+      "height": 1080,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "KBR-06-006",
+      "batch": "BATCH54",
+      "file": "qa-pass-images/KBR-06-006.webp",
+      "sha256": "f31a6606f95f0d82a0fe0bf7474988cfdd163699239b343f40407394a6901bfc",
+      "bytes": 77408,
+      "width": 1000,
+      "height": 667,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "KBR-06-007",
+      "batch": "BATCH49",
+      "file": "qa-pass-images/KBR-06-007.webp",
+      "sha256": "4be18da8394c6089378b6f3441f9312fa63f13f21e151a0f375943223a0c265a",
+      "bytes": 9826,
+      "width": 500,
+      "height": 500,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "KBR-06-009",
+      "batch": "BATCH49",
+      "file": "qa-pass-images/KBR-06-009.webp",
+      "sha256": "d846319331dc70470887733d6a8ace9d45249efcafa4981ce3aac4768208934a",
+      "bytes": 6424,
+      "width": 500,
+      "height": 500,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "KBR-06-010",
+      "batch": "BATCH52",
+      "file": "qa-pass-images/KBR-06-010.webp",
+      "sha256": "30549d1a7e0bc87baa365198a16c626c146cc484e596b2d855983eacf0452e3e",
+      "bytes": 50962,
+      "width": 1000,
+      "height": 1000,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "KBR-06-011",
+      "batch": "BATCH51",
+      "file": "qa-pass-images/KBR-06-011.webp",
+      "sha256": "1ca09d08b3738cf6d10e17c572cef257d7f13b8690cbcbd6c90eb63b8ca209f6",
+      "bytes": 95550,
+      "width": 900,
+      "height": 968,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "KBR-06-012",
+      "batch": "BATCH55",
+      "file": "qa-pass-images/KBR-06-012.webp",
+      "sha256": "0861c272008b8e16081e38d5ebd0325b50171823b621f8d7e50547403f4d9ebb",
+      "bytes": 127132,
+      "width": 800,
+      "height": 600,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "KBR-06-013",
+      "batch": "BATCH49",
+      "file": "qa-pass-images/KBR-06-013.webp",
+      "sha256": "b2cb55206d2f714e4639dc88ecb6c7fe99593d3b78bc549dd21ac789ea2df89f",
+      "bytes": 58822,
+      "width": 990,
+      "height": 820,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "KBR-06-014",
+      "batch": "BATCH49",
+      "file": "qa-pass-images/KBR-06-014.webp",
+      "sha256": "73f5e8e1cf49207ab61457149337576178dbe25ed776bb90d2824167b81ae477",
+      "bytes": 181010,
+      "width": 1500,
+      "height": 1500,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "KBR-06-015",
+      "batch": "BATCH49",
+      "file": "qa-pass-images/KBR-06-015.webp",
+      "sha256": "e9fb2351c6b1181fad14499601c6f90be30fe1d5399c44151be2ad26598696ea",
+      "bytes": 129038,
+      "width": 1080,
+      "height": 1080,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "KBR-06-016",
+      "batch": "BATCH50",
+      "file": "qa-pass-images/KBR-06-016.webp",
+      "sha256": "628b797af4d64c57854d77c9514d3a88a490a01fbad7552f7c0bb16d2d7c2c89",
+      "bytes": 56382,
+      "width": 500,
+      "height": 500,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "KBR-06-017",
+      "batch": "BATCH52",
+      "file": "qa-pass-images/KBR-06-017.webp",
+      "sha256": "ee20804cbbbc17b9ff65282d0401019c5f7e40a4319c6e98a5b8e1376b9e12d6",
+      "bytes": 247462,
+      "width": 1536,
+      "height": 1024,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "KBR-06-019",
+      "batch": "BATCH52",
+      "file": "qa-pass-images/KBR-06-019.webp",
+      "sha256": "deac9e54ca60b476ee048886e0ef00e536e177159a15416e7613c2aa19823ff2",
+      "bytes": 470822,
+      "width": 1930,
+      "height": 1472,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "KBR-06-020",
+      "batch": "BATCH52",
+      "file": "qa-pass-images/KBR-06-020.webp",
+      "sha256": "c3fd7db49536105af12e22b7a10bcc8024911096f3b8838dc466c43fcec0441c",
+      "bytes": 570382,
+      "width": 1748,
+      "height": 1472,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "KBR-06-022",
+      "batch": "BATCH54",
+      "file": "qa-pass-images/KBR-06-022.webp",
+      "sha256": "61d4103aa7525513f6573f0a5201836301ac5068b4e185739b26623dd1365168",
+      "bytes": 28416,
+      "width": 480,
+      "height": 480,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "MP-0137",
+      "batch": "BATCH48",
+      "file": "qa-pass-images/MP-0137.webp",
+      "sha256": "5b5e0d3eb9d9be71e4ecbf8a329e8c6c3672bb24694388905e23d84d22343f4b",
+      "bytes": 118622,
+      "width": 1800,
+      "height": 1800,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "MP-0138",
+      "batch": "BATCH48",
+      "file": "qa-pass-images/MP-0138.webp",
+      "sha256": "b4fc5e74bde4f888f929229c7e3f65977a21acb47cb5e159863d1cde803bb4be",
+      "bytes": 146898,
+      "width": 1800,
+      "height": 1800,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "MP-0161",
+      "batch": "BATCH48",
+      "file": "qa-pass-images/MP-0161.webp",
+      "sha256": "d8faffa9d67775efd802843e67b245571f23d016b4d1acd277514eb3588e54f1",
+      "bytes": 80468,
+      "width": 1800,
+      "height": 1800,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "MP-0162",
+      "batch": "BATCH48",
+      "file": "qa-pass-images/MP-0162.webp",
+      "sha256": "dcef2b62a100809b127293bf31b86f535bdd732153e0f0f8cf08eab0fd4f4931",
+      "bytes": 178040,
+      "width": 1800,
+      "height": 1800,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "MP-0164",
+      "batch": "BATCH48",
+      "file": "qa-pass-images/MP-0164.webp",
+      "sha256": "821ee1809d81eabf640963619037656d9a3c220375b4ac3be56771c352f2c440",
+      "bytes": 126210,
+      "width": 1800,
+      "height": 1800,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "MP-0165",
+      "batch": "BATCH48",
+      "file": "qa-pass-images/MP-0165.webp",
+      "sha256": "9e66edd668ccdc76e7b341204cfedb95fa823ffa53f65979be1fd640250dc298",
+      "bytes": 222622,
+      "width": 1800,
+      "height": 1800,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "MP-0167",
+      "batch": "BATCH48",
+      "file": "qa-pass-images/MP-0167.webp",
+      "sha256": "41d508e31002d88cf04025a3e480be6d836fbace1917545c4b1765ca09ece81f",
+      "bytes": 115556,
+      "width": 1800,
+      "height": 1800,
+      "rights_status": "PENDING_REVIEW"
+    },
+    {
+      "sku": "MP-0177",
+      "batch": "BATCH48",
+      "file": "qa-pass-images/MP-0177.webp",
+      "sha256": "7881d2f6b89475402df47c02cdd78e4990bb0ed1ebec623f91b0d2cc537987ab",
+      "bytes": 192960,
+      "width": 1800,
+      "height": 1800,
+      "rights_status": "PENDING_REVIEW"
+    }
+  ]
+}
