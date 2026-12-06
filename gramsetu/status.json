@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-06T19:28:00+05:30",
+  "updated_at": "2026-12-06T20:05:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -15,11 +15,11 @@
   "visual_brand_screen_pass": 10,
   "full_resolution_review_pass": 0,
   "human_approved": 0,
-  "new_webp_files": 22,
+  "new_webp_files": 24,
   "new_html_embedded": 0,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_BATCH01_BATCH48_BATCH49_REVIEW_GALLERIES",
+  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_BATCH01_AND_BATCH48_49_50_REVIEW_GALLERIES",
   "deployment_commit": "92dfda55231111aa189b21f43ca54b4713ab5a25",
   "database_api": {
     "enabled": true,
@@ -221,6 +221,34 @@
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH49/KBR-06-015/remote-candidate.webp",
       "full_resolution_review": "PENDING"
+    },
+    {
+      "product_id": "KBR-06-005",
+      "product_name": "गोमय पेन स्टैंड (Pen Stand)",
+      "category": "gobar",
+      "image_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH50/KBR-06-005/remote-candidate.webp",
+      "source_image_url": "https://cowmade.com/cdn/shop/files/5_ce529da1-edc4-4d62-8d53-1043a90cf685.jpg?v=1712146769&width=1445",
+      "source_page_url": "https://cowmade.com/products/handmade-cow-dung-pen-pencil-holder-stand-multi-purpose-office-desk",
+      "source_title": "Handmade Cow Dung Pen Pencil Holder Stand",
+      "brand_status": "PASS_PREVIEW_ONLY",
+      "product_form_status": "PASS_PREVIEW_ONLY",
+      "asset_status": "WEBP_READY",
+      "public_object_key": "gramsetu/BATCH50/KBR-06-005/remote-candidate.webp",
+      "full_resolution_review": "PENDING"
+    },
+    {
+      "product_id": "KBR-06-016",
+      "product_name": "गोमय सजावटी मूर्ति (Decorative Figurine)",
+      "category": "gobar",
+      "image_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH50/KBR-06-016/remote-candidate.webp",
+      "source_image_url": "https://2.wlimg.com/product_images/bc-500/2026/3/15816613/cow-dung-ganesha-idol-8617705-pv1.jpeg",
+      "source_page_url": "https://www.krishakagrotechlimited.in/cow-dung-ganesha-idol.htm",
+      "source_title": "Cow Dung Ganesha Idol",
+      "brand_status": "PASS_PREVIEW_ONLY",
+      "product_form_status": "PASS_PREVIEW_ONLY",
+      "asset_status": "WEBP_READY",
+      "public_object_key": "gramsetu/BATCH50/KBR-06-016/remote-candidate.webp",
+      "full_resolution_review": "PENDING"
     }
   ],
   "reference_examples": [
@@ -232,8 +260,8 @@
     }
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
-  "note": "BATCH48 and BATCH49 contain 22 actual WebP review assets in Neon public review storage. They are embedded on online review HTML pages, not production product catalogue. Full-resolution visual QA and human approvals remain 0; production catalogue embeds remain 0.",
-  "next_resume_step": "Full-resolution QA of the 22 review WebPs; for BATCH43, continue remaining 27 of 32 Gomay SKUs after these first five. Do not move preview assets to production until exact form and no visible brand/logo/name/watermark are confirmed. Then continue BATCH44-47+ across the selected 200, followed by remaining eligible 1,110 queue.",
+  "note": "BATCH48/BATCH49/BATCH50 contain 24 actual WebP review assets (10 remote + 7 staged derivatives + 5 Gobar + 2 Gobar) in Neon public review storage. All are on public review HTML galleries. Full-resolution visual QA and human approvals are 0; production catalogue embeds are 0.",
+  "next_resume_step": "Full-resolution QA of 24 review-only WebPs; continue remaining 25 Gobar SKUs in BATCH43 after 7/32 now have review assets. Keep only exact product-form, no-visible-brand/name/logo/watermark assets; do not promote previews to production until full-size review. Then process BATCH44–47+ and remaining eligible 1,110 queue.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -249,8 +277,8 @@
     "note": "Batch-01 HTML review board contains ten separate product img tags. Image bytes are remote URLs, not packaged binaries.",
     "new_webp_files": 0
   },
-  "review_webp_files": 22,
-  "review_html_embedded": 22,
+  "review_webp_files": 24,
+  "review_html_embedded": 24,
   "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/batch-02-review.html",
   "batch48": {
     "status": "IN_REVIEW",
@@ -611,7 +639,8 @@
   "catalogue_images_status": "BATCH48_REVIEW_ONLY_PRODUCTION_NOT_COMPLETE",
   "review_gallery_urls": [
     "https://manish91082-coder.github.io/gramsetu/batch-02-review.html",
-    "https://manish91082-coder.github.io/gramsetu/batch-03-review.html"
+    "https://manish91082-coder.github.io/gramsetu/batch-03-review.html",
+    "https://manish91082-coder.github.io/gramsetu/batch-04-review.html"
   ],
   "batch49": {
     "status": "IN_REVIEW",
@@ -729,17 +758,53 @@
   },
   "selected_200_scope": {
     "total": 200,
-    "webp_review_assets_ready": 15,
-    "pending_discovery": 185,
+    "webp_review_assets_ready": 17,
+    "pending_discovery": 183,
     "human_approved": 0,
     "production_embedded": 0,
     "selected_scope_source": "BATCH42D-200SKU-IMAGE-STATUS-AND-EVIDENCE-v5.csv"
   },
   "batch43_gobar": {
     "total_skus": 32,
-    "webp_review_assets_ready": 5,
-    "pending_discovery": 27,
+    "webp_review_assets_ready": 7,
+    "pending_discovery": 25,
     "full_resolution_review_pass": 0,
     "production_approved": 0
+  },
+  "batch50": {
+    "status": "IN_REVIEW",
+    "webp_files": 2,
+    "remote_candidates": 2,
+    "unique_selected_skus": 2,
+    "review_html_embeds": 2,
+    "full_resolution_review_pass": 0,
+    "human_approved": 0,
+    "production_embeds": 0,
+    "bucket": "gramsetu-review-previews",
+    "review_html_url": "https://manish91082-coder.github.io/gramsetu/batch-04-review.html",
+    "assets": [
+      {
+        "product_id": "KBR-06-005",
+        "product_name": "गोमय पेन स्टैंड (Pen Stand)",
+        "object_key": "gramsetu/BATCH50/KBR-06-005/remote-candidate.webp",
+        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH50/KBR-06-005/remote-candidate.webp",
+        "byte_size": "115120",
+        "sha256_hex": "e7160cdd2233488be820fab6175a755c173499aab90332ecdb3706e1ddec7d39",
+        "source_page_url": "https://cowmade.com/products/handmade-cow-dung-pen-pencil-holder-stand-multi-purpose-office-desk",
+        "source_file_url": "https://cowmade.com/cdn/shop/files/5_ce529da1-edc4-4d62-8d53-1043a90cf685.jpg?v=1712146769&width=1445",
+        "source_title": "Handmade Cow Dung Pen Pencil Holder Stand"
+      },
+      {
+        "product_id": "KBR-06-016",
+        "product_name": "गोमय सजावटी मूर्ति (Decorative Figurine)",
+        "object_key": "gramsetu/BATCH50/KBR-06-016/remote-candidate.webp",
+        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH50/KBR-06-016/remote-candidate.webp",
+        "byte_size": "56382",
+        "sha256_hex": "628b797af4d64c57854d77c9514d3a88a490a01fbad7552f7c0bb16d2d7c2c89",
+        "source_page_url": "https://www.krishakagrotechlimited.in/cow-dung-ganesha-idol.htm",
+        "source_file_url": "https://2.wlimg.com/product_images/bc-500/2026/3/15816613/cow-dung-ganesha-idol-8617705-pv1.jpeg",
+        "source_title": "Cow Dung Ganesha Idol"
+      }
+    ]
   }
 }
