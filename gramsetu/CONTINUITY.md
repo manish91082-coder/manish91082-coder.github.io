@@ -386,3 +386,17 @@ This section supersedes earlier sections' zero-WebP / empty-review-bucket counts
 - Selected-scope rows for both SKUs are returned to PENDING_DISCOVERY; current Neon count is **33/200 review-ready, 167 pending**. Gobar BATCH43 is **23/32 ready, 9 pending**.
 - Conversion history remains 43 WebP rows, but 2 are rejected audit records. Public/reviewable assets: **41**. Full-resolution visual QA/approval remains 0; production embeds remain 0.
 - Next: finish remaining exact-form Gobar candidates; then continue BATCH44–47+ and the eligible 1,110 SKU refresh queue. Never reuse a rejected candidate.
+
+## 22. BATCH58 Gobar WebP review assets — 6 December 2026
+
+- GitHub Actions cloud WebP worker completed successfully; BATCH58 converted **4/4** original images to actual image/webp, validated image decoding and WebP RIFF signature, recorded source SHA-256 and WebP SHA-256, and committed all four files to GitHub Pages review-assets.
+- `KBR-06-018` — cow-dung wall clock, candidate for Home Décor Collection. Product page confirms the cow-dung clock; collection mapping is provisional. WebP 56,156 bytes, 1080×1080, SHA-256 `a7cb6c5488e76210f587322e7ea3c6795cc06f52bfabdb0681d008c0d1c17ca7`.
+- `KBR-06-021` — Gaukriti Utility Tray GK-G218, candidate for Eco Packaging Tray. Cow-dung paper material confirmed; packaging use is not explicit, so mapping is provisional. WebP 18,654 bytes, 600×400, SHA-256 `23768211d6d069cd366472628c80a54edab3453c5743fff805f140b242909273`.
+- `KBR-06-023` — Gaukriti Unique Bangle Box GK-G210. Gaukriti 2025 catalogue calls GK-G210 a Jewellery Box and product page identifies the same code. Strong code/form mapping; final pixel/branding review pending. WebP 35,094 bytes, 1000×1000, SHA-256 `d7654e6b120e8888bdeee2e6603a760ff02c22a2d97b232414be357eb1e99445`.
+- `KBR-06-031` — Kalyan Crafts Cow Dung Round Memento K-0167. Page confirms 100% natural cow dung and memento use; tourism-souvenir mapping is provisional. Worker resolved og:image automatically. WebP 143,708 bytes, 904×1081, SHA-256 `6121ace9c3f5721ddc512e31ff83e39af40ffcd9a61469f2d58a3c2c5b4e877d`.
+- Candidates #40–43 are WEBP_READY; media asset ledger and selected scope updated; BATCH58 is IN_REVIEW, 4 uploaded, 4 HTML references, 0 approved.
+- Online gallery: https://manish91082-coder.github.io/gramsetu/batch-13-review.html. Main dashboard links Batch13.
+- Reconciled project totals: **47 WebP conversion records**, 2 BATCH56 files rejected and retained only as audit metadata; **45 active review-only WebPs** across 39 distinct product IDs. No production approvals, no production embeds, production bucket empty.
+- Selected 200: **37/200 review-ready, 163 pending**. BATCH43 Gobar: **27/32 review-ready, 5 pending** (KBR-06-004, KBR-06-024, KBR-06-025, KBR-06-027, KBR-06-032).
+- Batch09 now serves as a reconciliation note only; five formerly unlinked images have canonical placements in Batch06/08 and are not duplicated. Batch11 is a rejection audit page with no active image links.
+- Full-resolution visual QA remains **0/45**. Every active review image remains unapproved until visible logo/name/QR/barcode/watermark and exact product form are checked.
