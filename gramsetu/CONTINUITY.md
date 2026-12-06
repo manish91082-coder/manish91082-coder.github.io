@@ -166,3 +166,14 @@ Important: These are remote image URLs, not locally downloaded originals or Neon
 - Do not add category slices to the 200 total; they overlap.
 - Do not say an image is complete merely because a URL, candidate, hash or private staged binary exists. Completion means the correct product form is shown, visible brand identity is absent, image is published, and the live HTML renders it.
 - Do not tell the user to install another extension or run another local dashboard unless all direct cloud routes fail and the user explicitly needs a fallback.
+
+
+## 10. Live online state update — 6 December 2026
+
+- GitHub Pages candidate gallery is published at `https://manish91082-coder.github.io/gramsetu/`; latest confirmed Pages workflow for the 10-candidate snapshot succeeded.
+- Neon Data API is enabled on the GramSetu branch with Managed Better Auth. The only anonymous-readable table is `gramsetu_public_dashboard_snapshot`; RLS is on, SELECT only is granted to `anonymous`, and no media tables or writes are exposed.
+- Hosted HTML uses `@neon/neon-js` with anonymous read-only mode to read the public snapshot. Browser-side token exchange has not been independently confirmed; `status.json` is the static fallback.
+- Ten distinct remote visual candidates are stored in `gramsetu_image_candidates`: MP-0137, MP-0138, MP-0161, MP-0162, MP-0164, MP-0165, MP-0167, MP-0177, FRD-001, FRD-050.
+- Pani Puri/Golgappa is an example only; no matching product SKU appears in recovered v1.50. OPP-0105 remains pending because FRD-050 already uses the plain bottle photograph; do not duplicate the same photo across SKUs.
+- These ten are remote preview URLs only. Full-resolution QA, download into Neon, WebP creation and product-catalogue embedding are all still 0.
+- Local continuity archive SHA-256: `468068d5745bf05f103795e71376d9025fa4184d0055930ec9bc0b07294b217a` (refresh it after any further state change).
