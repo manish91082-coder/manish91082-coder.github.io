@@ -250,3 +250,20 @@ This section supersedes earlier sections' zero-WebP / empty-review-bucket counts
 - BATCH43 Gobar category slice: **7/32 review-ready; 25/32 pending discovery**.
 - A cow-dung photo-frame candidate was rejected because the image itself contains maker/brand text and a website watermark. The clear-photo rule is applied to the pixels, not just the product page.
 - Next exact step: full-resolution QA of the 24 preview WebPs; then continue 25 remaining BATCH43 Gobar SKUs. Do not reuse a product image across distinct SKUs; do not promote any asset to production without a clean exact-form review.
+
+
+## 15. BATCH51 Pooja Thali + Ganesh Wall Panel WebP — 6 December 2026
+
+- Cloud conversion and Neon review upload: **2/2 successful**. Both are real `image/webp`; objects exist in `gramsetu-review-previews`.
+- `KBR-06-011` Gomay Pooja Thali: original GirGowCare image endpoint returned HTTP 404 and was not used. Alternate source page from Ekatmitagaumayutpad identifies a 10-inch cow-dung Pooja Thal; candidate source image was converted.
+- `KBR-06-001` Gomay Decorative Wall Panel: exact cow-dung Ganesh wall-panel product page and its image asset were used.
+- Both source pages support exact product-form identity, but raw pixels have **not** been independently checked for company/seller logo, visible seller name or watermark. The Neon candidate record therefore remains `visual_brand_status=PENDING`; media-ledger `brand_review_status=PENDING`, `pixel_review_status=PENDING_REVIEW`, `rights_status=PENDING_REVIEW`, `preview_only=true`.
+- Neon candidate IDs 20–21 set to `WEBP_READY`, but the visual-brand status deliberately remains PENDING.
+- Batch ledger: BATCH51, 2 uploaded, 2 review HTML embeds, 0 approved, status `IN_REVIEW`.
+- Public review gallery: https://manish91082-coder.github.io/gramsetu/batch-05-review.html. It explicitly states that pixel/logo/watermark review is still pending.
+- Combined BATCH48–BATCH51 review WebP files: **26**; distinct product SKUs represented overall: **21** (19 selected-200 + 2 outside, FRD-001 and FRD-050).
+- Selected 200 scope: **19/200** review-only WebP-ready SKUs; **181/200** pending discovery. No human approval and no production embeds.
+- BATCH43 Gobar: **9/32** have review-only WebP assets; **23/32** pending discovery.
+- Main dashboard links Batch02–05 and displays 26 review WebP / 19 selected-scope review-ready records separately from production embeds.
+- Latest intended main dashboard commit from this batch: 8833f5e2601df180346ffc1bb3824547ecadc126; status JSON commit: b07385f22d91c2b52ddae468c6d7a1990dcf92a5.
+- Next: full-resolution visual review of all 26; the two BATCH51 candidates must pass logo/name/watermark inspection before any approval. Continue the remaining 23 Gobar SKUs, then BATCH44–47+; after selected 200, complete the full eligible 1,110 queue.
