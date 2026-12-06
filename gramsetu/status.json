@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-06T18:00:31.864Z",
+  "updated_at": "2026-12-06T18:07:42.919Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -1541,5 +1541,11 @@
   "full_resolution_review_checked": 5,
   "brand_pixel_pass_mapping_hold": 3,
   "latest_source_commit": "2f912aff4b566d9e8999c0b9d37d970d62459d23",
-  "github_pages_deployment_for_latest_commit": "NOT_YET_VERIFIED"
+  "github_pages_deployment_for_latest_commit": "NOT_YET_VERIFIED",
+  "active_review_webp_files": 44,
+  "active_review_sku_ids": 38,
+  "full_resolution_active_checked": 4,
+  "full_resolution_active_pending": 40,
+  "full_resolution_qa_pixel_brand_pass": 4,
+  "full_resolution_qa_rejected": 1
 }
