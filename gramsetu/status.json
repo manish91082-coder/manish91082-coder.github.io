@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-06T21:35:00+05:30",
+  "updated_at": "2026-12-06T21:50:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -15,11 +15,11 @@
   "visual_brand_screen_pass": 10,
   "full_resolution_review_pass": 0,
   "human_approved": 0,
-  "new_webp_files": 36,
+  "new_webp_files": 38,
   "new_html_embedded": 0,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_BATCH02_TO_BATCH09_REVIEW_GALLERIES",
+  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_BATCH02_TO_BATCH10_REVIEW_GALLERIES",
   "deployment_commit": "92dfda55231111aa189b21f43ca54b4713ab5a25",
   "database_api": {
     "enabled": true,
@@ -413,6 +413,36 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH54/KBR-06-022.webp",
       "asset_status": "WEBP_READY",
       "full_resolution_review": "PENDING"
+    },
+    {
+      "product_id": "KBR-06-012",
+      "product_name": "गोमय धूप स्टैंड (Incense Holder)",
+      "category": "gobar",
+      "image_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH55/KBR-06-012/remote-candidate.webp",
+      "source_image_url": "https://www.gangadham.co.in/cow-dung-products.htm",
+      "source_page_url": "https://www.gangadham.co.in/cow-dung-products.htm",
+      "source_title": "Cow Dung Dhoop Stand",
+      "brand_status": "PENDING_FULL_RESOLUTION_REVIEW",
+      "product_form_status": "PASS_SOURCE_PAGE_ONLY",
+      "asset_status": "WEBP_READY",
+      "public_object_key": "gramsetu/BATCH55/KBR-06-012/remote-candidate.webp",
+      "full_resolution_review": "PENDING",
+      "preview_only": true
+    },
+    {
+      "product_id": "KBR-06-026",
+      "product_name": "गोमय फाइल फोल्डर (Eco File Folder)",
+      "category": "gobar",
+      "image_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH55/KBR-06-026/remote-candidate.webp",
+      "source_image_url": "https://www.gaukriti.com/products/file-folder-with-pocket-seed",
+      "source_page_url": "https://www.gaukriti.com/products/file-folder-with-pocket-seed",
+      "source_title": "File Folder with Pocket Seed (S117)",
+      "brand_status": "PENDING_FULL_RESOLUTION_REVIEW",
+      "product_form_status": "PASS_SOURCE_PAGE_ONLY",
+      "asset_status": "WEBP_READY",
+      "public_object_key": "gramsetu/BATCH55/KBR-06-026/remote-candidate.webp",
+      "full_resolution_review": "PENDING",
+      "preview_only": true
     }
   ],
   "reference_examples": [
@@ -441,8 +471,8 @@
     "note": "Batch-01 HTML review board contains ten separate product img tags. Image bytes are remote URLs, not packaged binaries.",
     "new_webp_files": 0
   },
-  "review_webp_files": 36,
-  "review_html_embedded": 36,
+  "review_webp_files": 38,
+  "review_html_embedded": 38,
   "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/batch-02-review.html",
   "batch48": {
     "status": "IN_REVIEW",
@@ -809,7 +839,8 @@
     "https://manish91082-coder.github.io/gramsetu/batch-06-review.html",
     "https://manish91082-coder.github.io/gramsetu/batch-07-review.html",
     "https://manish91082-coder.github.io/gramsetu/batch-08-review.html",
-    "https://manish91082-coder.github.io/gramsetu/batch-09-review.html"
+    "https://manish91082-coder.github.io/gramsetu/batch-09-review.html",
+    "https://manish91082-coder.github.io/gramsetu/batch-10-review.html"
   ],
   "batch49": {
     "status": "IN_REVIEW",
@@ -927,16 +958,16 @@
   },
   "selected_200_scope": {
     "total": 200,
-    "webp_review_assets_ready": 28,
-    "pending_discovery": 172,
+    "webp_review_assets_ready": 30,
+    "pending_discovery": 170,
     "human_approved": 0,
     "production_embedded": 0,
     "selected_scope_source": "BATCH42D-200SKU-IMAGE-STATUS-AND-EVIDENCE-v5.csv"
   },
   "batch43_gobar": {
     "total_skus": 32,
-    "webp_review_assets_ready": 18,
-    "pending_discovery": 14,
+    "webp_review_assets_ready": 20,
+    "pending_discovery": 12,
     "full_resolution_review_pass": 0,
     "production_approved": 0
   },
@@ -1223,5 +1254,61 @@
       "BATCH52",
       "BATCH54"
     ]
+  },
+  "batch55": {
+    "status": "IN_REVIEW",
+    "webp_files": 2,
+    "remote_candidates": 2,
+    "unique_selected_skus": 2,
+    "review_html_embeds": 2,
+    "full_resolution_review_pass": 0,
+    "human_approved": 0,
+    "production_embeds": 0,
+    "bucket": "gramsetu-review-previews",
+    "review_html_url": "https://manish91082-coder.github.io/gramsetu/batch-10-review.html",
+    "assets": [
+      {
+        "product_id": "KBR-06-012",
+        "product_name": "गोमय धूप स्टैंड (Incense Holder)",
+        "category": "gobar",
+        "object_key": "gramsetu/BATCH55/KBR-06-012/remote-candidate.webp",
+        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH55/KBR-06-012/remote-candidate.webp",
+        "mime_type": "image/webp",
+        "byte_size": 127132,
+        "sha256": "0861c272008b8e16081e38d5ebd0325b50171823b621f8d7e50547403f4d9ebb",
+        "source_page_url": "https://www.gangadham.co.in/cow-dung-products.htm",
+        "source_title": "Cow Dung Dhoop Stand",
+        "brand_review_status": "PENDING",
+        "product_match_status": "PENDING_REVIEW",
+        "material_review_status": "PENDING",
+        "preview_only": true
+      },
+      {
+        "product_id": "KBR-06-026",
+        "product_name": "गोमय फाइल फोल्डर (Eco File Folder)",
+        "category": "gobar",
+        "object_key": "gramsetu/BATCH55/KBR-06-026/remote-candidate.webp",
+        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH55/KBR-06-026/remote-candidate.webp",
+        "mime_type": "image/webp",
+        "byte_size": 37992,
+        "sha256": "f074535857eda7c63bf5192c3a27e5ed146bbce13d98ca16738e0cb1db5afa98",
+        "source_page_url": "https://www.gaukriti.com/products/file-folder-with-pocket-seed",
+        "source_title": "File Folder with Pocket Seed (S117)",
+        "brand_review_status": "PENDING",
+        "product_match_status": "PENDING_REVIEW",
+        "material_review_status": "PENDING_CLAIM_UNCONFIRMED",
+        "preview_only": true
+      }
+    ]
+  },
+  "batch55_scope": {
+    "selected_skus": [
+      "KBR-06-012",
+      "KBR-06-026"
+    ],
+    "both_in_batch43": true,
+    "product_form_source_page_match": true,
+    "all_pixel_qa_pending": true,
+    "production_approved": 0
   }
 }
