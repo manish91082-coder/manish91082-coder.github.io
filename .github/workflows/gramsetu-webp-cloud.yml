@@ -37,6 +37,8 @@ jobs:
           python - <<'PY'
           import hashlib, io, json, os, re, sys
           from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin
           import requests
           from PIL import Image, ImageOps
 
@@ -56,6 +58,17 @@ jobs:
           output_root.mkdir(parents=True, exist_ok=True)
           session = requests.Session()
           session.headers.update({"User-Agent": "GramSetu-ImagePipeline/1.0"})
+          class MetaImageParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.image_url = None
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() != "meta":
+                      return
+                  data = {str(k).lower(): v for k, v in attrs}
+                  key = (data.get("property") or data.get("name") or "").lower()
+                  if key in ("og:image", "og:image:secure_url", "twitter:image") and data.get("content"):
+                      self.image_url = data["content"]
           results = []
           for item in jobs:
               sku = item.get("sku", "")
@@ -69,7 +82,19 @@ jobs:
               try:
                   if not re.fullmatch(r"[A-Z0-9-]{3,32}", sku):
                       raise ValueError("invalid SKU")
-                  response = session.get(item["source_url"], timeout=(15, 60), allow_redirects=True)
+                  source_url = item.get("source_url")
+                  if not source_url:
+                      page_url = item.get("source_page_url")
+                      if not page_url:
+                          raise ValueError("source_url or source_page_url is required")
+                      page_response = session.get(page_url, timeout=(15, 60), allow_redirects=True)
+                      page_response.raise_for_status()
+                      parser = MetaImageParser()
+                      parser.feed(page_response.text)
+                      if not parser.image_url:
+                          raise ValueError("source page did not expose og:image/twitter:image")
+                      source_url = urljoin(page_response.url, parser.image_url)
+                  response = session.get(source_url, timeout=(15, 60), allow_redirects=True)
                   response.raise_for_status()
                   raw = response.content
                   if len(raw) > 25 * 1024 * 1024:
@@ -99,7 +124,8 @@ jobs:
                       "webp_sha256": hashlib.sha256(binary).hexdigest(),
                       "width": width,
                       "height": height,
-                      "content_type_from_source": response.headers.get("Content-Type", "")
+                      "content_type_from_source": response.headers.get("Content-Type", ""),
+                      "resolved_source_url": source_url
                   })
               except Exception as exc:
                   record.update({"ok": False, "error": f"{type(exc).__name__}: {exc}"})
