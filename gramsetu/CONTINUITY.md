@@ -267,3 +267,21 @@ This section supersedes earlier sections' zero-WebP / empty-review-bucket counts
 - Main dashboard links Batch02–05 and displays 26 review WebP / 19 selected-scope review-ready records separately from production embeds.
 - Latest intended main dashboard commit from this batch: 8833f5e2601df180346ffc1bb3824547ecadc126; status JSON commit: b07385f22d91c2b52ddae468c6d7a1990dcf92a5.
 - Next: full-resolution visual review of all 26; the two BATCH51 candidates must pass logo/name/watermark inspection before any approval. Continue the remaining 23 Gobar SKUs, then BATCH44–47+; after selected 200, complete the full eligible 1,110 queue.
+
+
+## 14. BATCH52 Nameplate WebP review candidate — 6 December 2026
+
+- Cloud conversion: reused the already deployed Neon image worker; deployed a fresh environment/config for one new source job and executed it server-side. The object key and database batch ID are correctly `BATCH52`.
+- New candidate: `KBR-06-002` — गोमय नेम प्लेट (Eco Name Plate), source product `Shubh and Labh Cow-Dung Doorway Plaques`.
+- Search-preview: two cow-dung doorway plaques, शुभ/लाभ decorative lettering, plain white background; no company/seller logo visible. This is a preliminary visual screen only. The product lettering is not treated as company branding.
+- Exact product-form match is preliminary: source page calls them doorway plaques, while the master SKU is an Eco Name Plate. A full-resolution reviewer must confirm suitable nameplate fit and inspect watermark/brand details.
+- Source page: https://www.gaueraorganics.com/products/gauera-shubh-labh
+- WebP binary: **313,880 bytes**, MIME `image/webp`, SHA-256 `d4ed7056df47ea08d728dbbe58ccc6d60d1e14937b005396830aa6c54420572d`.
+- Neon public review object: `gramsetu/BATCH52/KBR-06-002/remote-candidate.webp`; media ledger row, candidate #22 and selected-200 operational row were updated.
+- Batch ledger: BATCH52, 1 binary upload, 1 review HTML embed, 0 approved, status `IN_REVIEW`.
+- Online review gallery: https://manish91082-coder.github.io/gramsetu/batch-06-review.html
+- Main dashboard now links Batch06. Live file publication awaits the current GitHub Pages workflow; do not claim it is live until the run succeeds.
+- Selected-200 state: **20/200 review-only WebP-ready SKU rows; 180 pending discovery; 0 human approvals; 0 production embeds**.
+- BATCH43 Gobar state: **10/32 review-ready; 22 pending discovery**.
+- Across BATCH48–BATCH52, 27 WebP binaries are in the Neon review bucket and 27 are referenced in the review HTML galleries; production approvals and production embeds remain 0.
+- Next: full-resolution review of all 27 review assets, then continue the remaining 22 BATCH43 Gobar SKUs. If a visually brand-free image is not a true match for the exact SKU form, reject it and keep the SKU pending.
