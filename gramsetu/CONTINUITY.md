@@ -301,3 +301,17 @@ This section supersedes earlier sections' zero-WebP / empty-review-bucket counts
 - BATCH43 Gobar state: **15/32 review-ready; 17 pending discovery**.
 - Combined BATCH48–BATCH53: **29 WebP files**, 29 review HTML image references, 0 production approvals, 0 production embeds. All assets remain in the review bucket; production bucket remains empty.
 - Next: full-resolution visual QA of all 29 review WebPs; continue remaining 17 BATCH43 Gobar SKUs with distinct exact product-form photos, not generic substitutions. Then continue BATCH44–47+ and remaining eligible 1,110 queue.
+
+
+## 16. BATCH54 Gobar WebP review assets — 6 December 2026
+
+- Neon cloud image worker: `gsbatch49` reused, configured for the two BATCH54 source jobs. Both conversions succeeded and uploaded to Neon public review bucket `gramsetu-review-previews`.
+- **2/2 image/webp assets** created and registered in `gramsetu_media_assets`; candidate IDs 30 and 31 now `WEBP_READY`; BATCH54 ledger status `IN_REVIEW`, 2 uploaded, 2 review HTML embeds, 0 approved.
+- `KBR-06-006` — cow-dung desk organizer with Swastik and watch holder. Source page: https://amritksheer.com/products/desi-cow-dung-desk-organizer-with-swastik-and-watch. Size 77,408 bytes; SHA-256 `f31a6606f95f0d82a0fe0bf7474988cfdd163699239b343f40407394a6901bfc`.
+- `KBR-06-003` — handcrafted cow-dung tabletop photo frame. Source page: https://giftsrotary.com/product/handcrafted-cow-dung-photo-frame/. Size 105,782 bytes; SHA-256 `9ed455de4299a76ec49bd51a41e19d4ce7a0812d1478825de22209c91d27ada6`. A prior photo-frame candidate contained visible printed branding; this distinct photo source remains PENDING and must be full-resolution checked.
+- Both assets are review-only; source-page exact form is recorded, but pixel/logo/name/watermark checks and production approvals remain 0.
+- Online gallery: https://manish91082-coder.github.io/gramsetu/batch-08-review.html; main dashboard links Batch08.
+- Selected 200 scope: **27/200 review WebP ready; 173 pending discovery; 0 human approvals; 0 production embeds**.
+- BATCH43 Gobar: **17/32 review ready; 15 pending discovery**.
+- Combined BATCH48–BATCH54: **33 WebP files**, 33 review HTML references, 0 production approvals, 0 production embeds. Production bucket remains empty.
+- Next: perform full-resolution visual QA for the 33 review assets. Then source distinct exact-form images for the remaining 15 BATCH43 SKUs; never reuse assets or treat branded/ambiguous candidates as passed.
