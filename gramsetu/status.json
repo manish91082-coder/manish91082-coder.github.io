@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-06T16:05:11.606Z",
+  "updated_at": "2026-12-06T16:12:28.649Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -15,11 +15,11 @@
   "visual_brand_screen_pass": 10,
   "full_resolution_review_pass": 0,
   "human_approved": 0,
-  "new_webp_files": 43,
+  "new_webp_files": 47,
   "new_html_embedded": 0,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_BATCH02_TO_BATCH12_REVIEW_GALLERIES",
+  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_BATCH02_TO_BATCH13_REVIEW_AND_AUDIT_PAGES",
   "deployment_commit": "92dfda55231111aa189b21f43ca54b4713ab5a25",
   "database_api": {
     "enabled": true,
@@ -530,7 +530,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "BATCH48–51 now contain 26 actual WebP review assets, embedded in four public review galleries. Selected 200 has 19 review-ready SKUs and 181 pending discovery. Full-resolution QA/human approval remain 0; production catalogue embeds and production bucket images remain 0.",
-  "next_resume_step": "Full-resolution pixel QA of 26 review-only WebPs; resolve the BATCH51 PENDING brand/logo/watermark checks first, then continue remaining 23 Gobar SKUs in BATCH43. Keep exact product form and no visible branding. Only approved assets may be copied to gramsetu-product-images and the production catalogue. Then proceed BATCH44–47+ and all remaining eligible 1,110 queue.",
+  "next_resume_step": "BATCH43 has 5 exact SKUs still pending: KBR-06-004 Coaster Set, KBR-06-024 Stationery Organizer Box, KBR-06-025 Document Holder, plus rejected KBR-06-027 Notebook Cover and KBR-06-032 Pilgrimage Souvenir Kit. Search distinct brand-free exact-form product photos; then finish selected-200 BATCH44–47+ and remaining 1,110 eligible queue. All 45 active WebPs still need full-resolution pixel QA; no production approvals.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -546,8 +546,8 @@
     "note": "Batch-01 HTML review board contains ten separate product img tags. Image bytes are remote URLs, not packaged binaries.",
     "new_webp_files": 0
   },
-  "review_webp_files": 41,
-  "review_html_embedded": 41,
+  "review_webp_files": 45,
+  "review_html_embedded": 45,
   "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/batch-02-review.html",
   "batch48": {
     "status": "IN_REVIEW",
@@ -914,10 +914,9 @@
     "https://manish91082-coder.github.io/gramsetu/batch-06-review.html",
     "https://manish91082-coder.github.io/gramsetu/batch-07-review.html",
     "https://manish91082-coder.github.io/gramsetu/batch-08-review.html",
-    "https://manish91082-coder.github.io/gramsetu/batch-09-review.html",
     "https://manish91082-coder.github.io/gramsetu/batch-10-review.html",
-    "https://manish91082-coder.github.io/gramsetu/batch-11-review.html",
-    "https://manish91082-coder.github.io/gramsetu/batch-12-review.html"
+    "https://manish91082-coder.github.io/gramsetu/batch-12-review.html",
+    "https://manish91082-coder.github.io/gramsetu/batch-13-review.html"
   ],
   "batch49": {
     "status": "IN_REVIEW",
@@ -1035,16 +1034,16 @@
   },
   "selected_200_scope": {
     "total": 200,
-    "webp_review_assets_ready": 33,
-    "pending_discovery": 167,
+    "webp_review_assets_ready": 37,
+    "pending_discovery": 163,
     "human_approved": 0,
     "production_embedded": 0,
     "selected_scope_source": "BATCH42D-200SKU-IMAGE-STATUS-AND-EVIDENCE-v5.csv"
   },
   "batch43_gobar": {
     "total_skus": 32,
-    "webp_review_assets_ready": 23,
-    "pending_discovery": 9,
+    "webp_review_assets_ready": 27,
+    "pending_discovery": 5,
     "full_resolution_review_pass": 0,
     "production_approved": 0
   },
@@ -1321,16 +1320,13 @@
     ]
   },
   "batch09": {
-    "status": "IN_REVIEW",
-    "webp_files": 5,
+    "status": "RECONCILIATION_ONLY",
+    "webp_files": 0,
     "previously_unlinked_assets": 5,
-    "review_html_embeds": 5,
+    "review_html_embeds": 0,
     "production_approved": 0,
     "review_html_url": "https://manish91082-coder.github.io/gramsetu/batch-09-review.html",
-    "source_batches": [
-      "BATCH52",
-      "BATCH54"
-    ]
+    "notes": "Five existing assets merged into Batch06 (four) and Batch08 (one); this page no longer duplicates image embeds."
   },
   "batch55": {
     "status": "IN_REVIEW",
@@ -1460,15 +1456,71 @@
       }
     ]
   },
-  "review_html_embeds": 41,
+  "review_html_embeds": 45,
   "batch56_assets_rejected": [
     "KBR-06-027",
     "KBR-06-032"
   ],
-  "reviewable_webp_files": 41,
+  "reviewable_webp_files": 45,
   "rejected_webp_audit_files": 2,
   "pending_discovery_after_rejections": [
     "KBR-06-027",
     "KBR-06-032"
-  ]
+  ],
+  "batch11": {
+    "status": "CLOSED_REJECTED",
+    "active_webp_files": 0,
+    "rejected_candidates": 2,
+    "review_html_embeds": 0,
+    "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/batch-11-review.html"
+  },
+  "batch58": {
+    "status": "IN_REVIEW",
+    "webp_files": 4,
+    "unique_selected_skus": 4,
+    "review_html_embeds": 4,
+    "full_resolution_review_pass": 0,
+    "human_approved": 0,
+    "production_embeds": 0,
+    "bucket": "github-pages-review",
+    "review_html_url": "https://manish91082-coder.github.io/gramsetu/batch-13-review.html",
+    "assets": [
+      {
+        "product_id": "KBR-06-018",
+        "product_name": "गोमय होम डेकोर कलेक्शन",
+        "public_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH58/KBR-06-018.webp",
+        "byte_size": 56156,
+        "sha256": "a7cb6c5488e76210f587322e7ea3c6795cc06f52bfabdb0681d008c0d1c17ca7",
+        "source_page_url": "https://cowmade.com/products/handmade-cow-dung-wall-clock",
+        "product_match_status": "PROVISIONAL_REVIEW"
+      },
+      {
+        "product_id": "KBR-06-021",
+        "product_name": "गोमय इको पैकेजिंग ट्रे",
+        "public_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH58/KBR-06-021.webp",
+        "byte_size": 18654,
+        "sha256": "23768211d6d069cd366472628c80a54edab3453c5743fff805f140b242909273",
+        "source_page_url": "https://www.gaukriti.com/products/utility-tray",
+        "product_match_status": "PROVISIONAL_REVIEW"
+      },
+      {
+        "product_id": "KBR-06-023",
+        "product_name": "गोमय ज्वेलरी बॉक्स",
+        "public_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH58/KBR-06-023.webp",
+        "byte_size": 35094,
+        "sha256": "d7654e6b120e8888bdeee2e6603a760ff02c22a2d97b232414be357eb1e99445",
+        "source_page_url": "https://www.gaukriti.com/products/unique-bangle-box",
+        "product_match_status": "PROVISIONAL_REVIEW"
+      },
+      {
+        "product_id": "KBR-06-031",
+        "product_name": "गोमय पर्यटन स्मृति चिन्ह",
+        "public_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH58/KBR-06-031.webp",
+        "byte_size": 143708,
+        "sha256": "6121ace9c3f5721ddc512e31ff83e39af40ffcd9a61469f2d58a3c2c5b4e877d",
+        "source_page_url": "https://kalyancrafts.com/products/cow-dung-round-memento",
+        "product_match_status": "PROVISIONAL_REVIEW"
+      }
+    ]
+  }
 }
