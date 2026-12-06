@@ -25,13 +25,13 @@
     "remove_photographer_watermark": false,
     "licence_search_primary_gate": false
   },
-  "next_resume_step": "Connect the live dashboard to Neon securely, then review seven staged originals for visible brand/logo and exact product form, create WebP, publish approved images and embed into online catalogue.",
+  "next_resume_step": "Verify remote candidate URLs remain reachable; download original files where source permits; do full-resolution visible-brand/product-form check; generate WebP and embed in online catalogue. Do not reuse the same phenyl photo for OPP-0105.",
   "site_status": "LIVE_PROGRESS_DASHBOARD",
   "deployment_commit": "e8b3feecea941c0ef4eed5c6e287905b99538d22",
-  "note": "11 brand-free visual candidate previews are listed. Remote URLs only; no local binaries, WebP or production embeds yet. Pani Puri is a reference example because no matching SKU is in recovered v1.50.",
-  "visual_brand_screen_candidates": 11,
-  "visual_brand_screen_pass": 11,
-  "remote_candidates_not_binary_stored": 11,
+  "note": "Ten distinct SKU-matched visual candidates passed thumbnail-level visible-brand and product-form screen. They remain remote URLs only: no original binaries copied to Neon, no WebP, no production embeds. Pani Puri is a reference example because no matching SKU is in the recovered v1.50 master; OPP-0105 remains pending to avoid reusing one generic phenyl image.",
+  "visual_brand_screen_candidates": 10,
+  "visual_brand_screen_pass": 10,
+  "remote_candidates_not_binary_stored": 10,
   "new_webp_files": 0,
   "html_embedded_new": 0,
   "visual_candidates": [
@@ -40,83 +40,86 @@
       "product_name": "Dried ginger slices",
       "category": "spices",
       "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dried_ginger_slices.jpg?width=900",
-      "source_page_url": "https://commons.wikimedia.org/wiki/File:Dried_ginger_slices.jpg"
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Dried_ginger_slices.jpg",
+      "status": "REMOTE_CANDIDATE_BRAND_SCREEN_PASS"
     },
     {
       "product_id": "MP-0138",
       "product_name": "Ginger candy / crystallised ginger",
       "category": "spices",
       "image_url": "https://thewholefoodguys.co.uk/cdn/shop/files/CristalisedGinger_b81cf645-37cf-40ea-ba7c-4fb59996620c.jpg?v=1735285034",
-      "source_page_url": "https://thewholefoodguys.co.uk/products/crystallised-ginger"
+      "source_page_url": "https://thewholefoodguys.co.uk/products/crystallised-ginger",
+      "status": "REMOTE_CANDIDATE_BRAND_SCREEN_PASS"
     },
     {
       "product_id": "MP-0161",
       "product_name": "Dried turmeric fingers",
       "category": "spices",
       "image_url": "https://cpimg.tistatic.com/12249605/b/4/Raw-Turmeric-Finger..jpg",
-      "source_page_url": "https://www.tradeindia.com/salem/turmeric-fingers-city-228116.html"
+      "source_page_url": "https://www.tradeindia.com/salem/turmeric-fingers-city-228116.html",
+      "status": "REMOTE_CANDIDATE_BRAND_SCREEN_PASS"
     },
     {
       "product_id": "MP-0162",
       "product_name": "Turmeric powder",
       "category": "spices",
       "image_url": "https://cdn.shop-apotheke.com/images/mp/prod/482c7def2bd649c5bcd8845443bcaa50",
-      "source_page_url": "https://www.shop-apotheke.com/ernaehrung/upm4GM3KP/biokontor-kurkumapulver.htm"
+      "source_page_url": "https://www.shop-apotheke.com/ernaehrung/upm4GM3KP/biokontor-kurkumapulver.htm",
+      "status": "REMOTE_CANDIDATE_BRAND_SCREEN_PASS"
     },
     {
       "product_id": "MP-0164",
       "product_name": "Dehydrated onion flakes",
       "category": "produce",
       "image_url": "https://ispaniskakrautuve.lt/2910-large_default/naturalus-dehidratuoti-svogunu-dribsniai-170-g.jpg",
-      "source_page_url": "https://ispaniskakrautuve.lt/prieskoniai/562-naturalus-dehidratuoti-svogunu-dribsniai-170-g.html"
+      "source_page_url": "https://ispaniskakrautuve.lt/prieskoniai/562-naturalus-dehidratuoti-svogunu-dribsniai-170-g.html",
+      "status": "REMOTE_CANDIDATE_BRAND_SCREEN_PASS"
     },
     {
       "product_id": "MP-0165",
       "product_name": "Onion powder",
       "category": "produce",
       "image_url": "https://www.decoty.com/storage/BasicImage/Onion_Powder1.png",
-      "source_page_url": "https://www.decoty.com/catalogItems/view/onion-powder"
+      "source_page_url": "https://www.decoty.com/catalogItems/view/onion-powder",
+      "status": "REMOTE_CANDIDATE_BRAND_SCREEN_PASS"
     },
     {
       "product_id": "MP-0167",
       "product_name": "Guava pulp / puree",
       "category": "produce",
       "image_url": "https://www.brglobaltrade.com/wp-content/uploads/2025/02/Pink-Guava-Pure-Supplier-In-India-600x600.webp",
-      "source_page_url": "https://www.brglobaltrade.com/frozen-fruit-purees-pulp/pink-guava-puree/"
+      "source_page_url": "https://www.brglobaltrade.com/frozen-fruit-purees-pulp/pink-guava-puree/",
+      "status": "REMOTE_CANDIDATE_BRAND_SCREEN_PASS"
     },
     {
       "product_id": "MP-0177",
       "product_name": "Millet flakes / breakfast mix",
       "category": "grains",
       "image_url": "https://bodenaturkost.cstatic.com/media/56/a1/11/1764320863/D1764320472999.jpg?ts=1764320863",
-      "source_page_url": "https://www.bodenaturkost.de/lang/en-GB/Organic-millet-flakes/20506"
+      "source_page_url": "https://www.bodenaturkost.de/lang/en-GB/Organic-millet-flakes/20506",
+      "status": "REMOTE_CANDIDATE_BRAND_SCREEN_PASS"
     },
     {
       "product_id": "FRD-001",
       "product_name": "गेहूँ",
       "category": "grains",
       "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/A_closeup_scene_of_wheat..JPG/960px-A_closeup_scene_of_wheat..JPG",
-      "source_page_url": "https://commons.wikimedia.org/wiki/File:A_closeup_scene_of_wheat..JPG"
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:A_closeup_scene_of_wheat..JPG",
+      "status": "REMOTE_CANDIDATE_BRAND_SCREEN_PASS"
     },
     {
       "product_id": "FRD-050",
       "product_name": "फिनाइल",
       "category": "homecare",
       "image_url": "https://tiimg.tistatic.com/fp/1/007/768/white-phenyl-liquid-for-household-and-office-floor-cleaning-with-1-liter-plastic-bottle-811.jpg",
-      "source_page_url": "https://www.tradeindia.com/products/white-phenyl-liquid-for-household-and-office-floor-cleaning-with-1-liter-plastic-bottle-7768811.html"
-    },
-    {
-      "product_id": "OPP-0105",
-      "product_name": "फिनाइल / floor disinfectant",
-      "category": "homecare",
-      "image_url": "https://tiimg.tistatic.com/fp/1/007/768/white-phenyl-liquid-for-household-and-office-floor-cleaning-with-1-liter-plastic-bottle-811.jpg",
-      "source_page_url": "https://www.tradeindia.com/products/white-phenyl-liquid-for-household-and-office-floor-cleaning-with-1-liter-plastic-bottle-7768811.html"
+      "source_page_url": "https://www.tradeindia.com/products/white-phenyl-liquid-for-household-and-office-floor-cleaning-with-1-liter-plastic-bottle-7768811.html",
+      "status": "REMOTE_CANDIDATE_BRAND_SCREEN_PASS"
     }
   ],
   "reference_examples": [
     {
       "product_id": "EXAMPLE-PANI-PURI",
-      "product_name": "Pani Puri / Golgappa (reference example only)",
+      "product_name": "Pani Puri / Golgappa (reference only; no SKU in v1.50 master)",
       "image_url": "https://www.holidify.com/images/cmsuploads/compressed/Panipuri_Golgappa_Phuchka_20200113164510.jpg",
       "source_page_url": "https://www.holidify.com/pages/uttar-pradesh-food-1703.html"
     }
