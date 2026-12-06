@@ -1,0 +1,33 @@
+{
+  "batch": "BATCH58",
+  "purpose": "Create distinct review-only WebP candidates for four remaining BATCH43 Gobar SKUs. This batch does not approve production use; exact product form and full-resolution visible branding/watermark checks remain pending.",
+  "jobs": [
+    {
+      "sku": "KBR-06-018",
+      "product_name": "गोमय होम डेकोर कलेक्शन (Home Décor Collection)",
+      "source_url": "https://cowmade.com/cdn/shop/files/000001_6.jpg?v=1711470300&width=1445",
+      "source_page_url": "https://cowmade.com/products/handmade-cow-dung-wall-clock",
+      "source_title": "Handmade Cow Dung Wall Clock · isolated product hero"
+    },
+    {
+      "sku": "KBR-06-021",
+      "product_name": "गोमय इको पैकेजिंग ट्रे (Eco Packaging Tray)",
+      "source_url": "https://firebasestorage.googleapis.com/v0/b/gaukriticom.firebasestorage.app/o/products%2Fimport%2Futility-tray%2F2cd223e0d6.webp?alt=media",
+      "source_page_url": "https://www.gaukriti.com/products/utility-tray",
+      "source_title": "Gaukriti Utility Tray · GK-G218 · cow-dung paper"
+    },
+    {
+      "sku": "KBR-06-023",
+      "product_name": "गोमय ज्वेलरी बॉक्स (Jewellery Box)",
+      "source_url": "https://firebasestorage.googleapis.com/v0/b/gaukriticom.firebasestorage.app/o/products%2Fimport%2Funique-bangle-box%2F489684c8b3.webp?alt=media",
+      "source_page_url": "https://www.gaukriti.com/products/unique-bangle-box",
+      "source_title": "Gaukriti Unique Bangle Box · GK-G210"
+    },
+    {
+      "sku": "KBR-06-031",
+      "product_name": "गोमय पर्यटन स्मृति चिन्ह (Tourism Souvenir)",
+      "source_page_url": "https://kalyancrafts.com/products/cow-dung-round-memento",
+      "source_title": "Cow Dung Round Memento · K-0167 · 100% natural cow dung"
+    }
+  ]
+}
