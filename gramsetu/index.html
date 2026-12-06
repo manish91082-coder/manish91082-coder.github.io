@@ -13,6 +13,15 @@ main{max-width:1120px;margin:28px auto;padding:0 18px 44px}.hero{background:line
 footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.rulegrid{grid-template-columns:1fr}header{padding:14px}.hero{padding:22px}.panel{padding:16px}}
+
+.candidate-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.candidate{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.candidate img{display:block;width:100%;height:170px;object-fit:contain;background:#fbfcfc}
+.candidate .meta{padding:12px}.candidate .meta strong{display:block;font-size:14px}.candidate .meta .small{margin-top:5px}
+.candidate .status{display:inline-block;margin-top:8px;padding:4px 8px;border-radius:20px;background:#e8f4ed;color:#1a704e;font-size:10px;font-weight:700}
+@media(max-width:900px){.candidate-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.candidate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.candidate img{height:135px}}
+
 </style></head><body>
 <header><div class="wrap brand"><div class="mark">G</div><div><strong>GramSetu · Product Image Operations</strong><div class="sub">Brand-free product imagery · Online project continuity · 1,203 SKU master</div></div></div></header>
 <main>
@@ -37,11 +46,17 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 <div class="rule"><strong><span class="pill">CROP / RETOUCH</span> Removable branding</strong><div class="small">Brand केवल wrapper/label या किनारे पर हो तो product को बदले बिना crop/retouch करें और edit note दर्ज करें।</div></div>
 <div class="rule"><strong><span class="pill warning">DO NOT</span> Watermark हटाना</strong><div class="small">Photographer/copyright watermark न हटाएँ। ऐसी image reject करके clean alternative खोजें।</div></div>
 </div></section>
+<section class="panel"><h2>पहला Brand-free Product Image Batch</h2>
+<p class="small">नीचे वही product-form candidates हैं जिनके preview में कोई company/seller brand या logo दिखाई नहीं दिया। ये remote source previews हैं; अभी originals Neon में copy, WebP convert या production HTML में embed नहीं हुए हैं।</p>
+<div id="candidate-grid" class="candidate-grid"><p class="small">Neon database से candidates load हो रहे हैं…</p></div>
+<div id="pani-puri-example" class="small" style="margin-top:16px"></div>
+<p class="small" id="candidate-sync-note">Candidate image URLs central Neon database से पढ़े जाते हैं; source host बदलने पर preview टूट सकता है।</p></section>
 <section class="panel"><h2>Current Cloud & HTML Status</h2>
 <div class="row"><span>Neon private originals</span><strong>7</strong></div>
 <div class="row"><span>SHA-1 verified</span><strong><span id="val-sha1">7</span> / 7</strong></div>
 <div class="row"><span>SHA-256 verified</span><strong><span id="val-sha256">7</span> / 7</strong></div>
 <div class="row"><span>Brand review PASS</span><strong id="val-brand">0</strong></div>
+<div class="row"><span>Visual brand-free candidates</span><strong id="val-candidates">11</strong></div>
 <div class="row"><span>New WebP / production embeds</span><strong id="val-embedded">0</strong></div>
 <div class="row"><span>Private pending review</span><strong id="val-private">7</strong></div>
 <div class="row"><span>Production bucket images</span><strong id="val-production">0</strong></div>
@@ -93,6 +108,31 @@ function setLabel(id, text) {
   const node = document.getElementById(id);
   if (node) node.textContent = text;
 }
+function renderCandidates(items, examples=[]) {
+  const grid = document.getElementById("candidate-grid");
+  if (grid) {
+    if (!items.length) {
+      grid.innerHTML = '<p class="small">अभी कोई candidate image दर्ज नहीं है।</p>';
+    } else {
+      grid.innerHTML = items.map(x => `
+        <article class="candidate">
+          <img loading="lazy" decoding="async" src="${String(x.image_url||"")}" alt="${String(x.product_name||x.product_id||"Product image").replace(/[&<>"']/g,"")}" referrerpolicy="no-referrer">
+          <div class="meta">
+            <strong>${String(x.product_name||"").replace(/[&<>"']/g,"")}</strong>
+            <div class="small">${String(x.product_id||"")} · ${String(x.category||"")}</div>
+            <span class="status">Brand-free preview PASS</span>
+            <div class="small"><a href="${String(x.source_page_url||"#")}" target="_blank" rel="noopener noreferrer">Source page</a></div>
+          </div>
+        </article>`).join("");
+    }
+  }
+  const e=document.getElementById("pani-puri-example");
+  if(e && examples.length) {
+    e.innerHTML = "Reference example (master SKU नहीं): " + examples.map(x =>
+      '<a href="'+String(x.source_page_url||"#")+'" target="_blank" rel="noopener noreferrer">Pani Puri / Golgappa image</a>'
+    ).join(" · ");
+  }
+}
 async function refreshStatus() {
   const p = await getNeonSnapshot();
   setText("kpi-master", p.total_skus);
@@ -111,6 +151,8 @@ async function refreshStatus() {
   const last = p.synced_at || p.updated_at || p.updated_at_ist || "";
   setLabel("db-sync-status", "Live status source: " + (p.source || "published snapshot"));
   setLabel("db-sync-time", last ? "Last synced: " + new Date(last).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) : "Status snapshot loaded");
+  renderCandidates(p.visual_candidates || [], p.reference_examples || []);
+  setText("val-candidates", p.visual_brand_screen_candidates || 0);
 }
 refreshStatus().catch(e => {
   console.error(e);
