@@ -233,3 +233,20 @@ This section supersedes earlier sections' zero-WebP / empty-review-bucket counts
 - Combined BATCH48 + BATCH49 WebP review assets: **22**; combined production-approved assets: **0**; production catalogue image embeds: **0**.
 - All BATCH48 and BATCH49 review images are in the public review bucket only. Do not move them into the production bucket before full-size review.
 - Next exact step: perform full-size review of all 22, then continue the remaining 27 BATCH43 Gobar SKUs. Maintain exact product form; keep branded, ambiguous, collage or mismatched references pending.
+
+
+## 14. BATCH50 Gobar pen stand + figurine WebP — 6 December 2026
+
+- Existing Neon cloud processor was re-used by updating its job configuration; no local files, Chrome extension or operator contact were required.
+- **2/2 WebP files** converted and uploaded to `gramsetu-review-previews`.
+- `KBR-06-005` Gomay Pen Stand: actual standalone pen-holder image, clean white background. The separate lifestyle image showing a branded book spine was not selected.
+- `KBR-06-016` Gomay Decorative Figurine: exact cow-dung Ganesha idol image, no visible company/seller logo in preview.
+- Neon candidates: IDs 18–19, both `WEBP_READY`.
+- Neon media ledger: two BATCH50 rows, `image/webp`, `preview_only=true`, `html_embedded=true`, `html_release=BATCH50-REVIEW`; product/brand full-resolution review and rights review remain pending.
+- Batch ledger: BATCH50 = 2 files, 2 review HTML embeds, 0 approved, status `IN_REVIEW`.
+- Public gallery: https://manish91082-coder.github.io/gramsetu/batch-04-review.html
+- Main dashboard now links Batch 04.
+- Combined BATCH48 + BATCH49 + BATCH50 = **24 WebP review assets**, not 24 approved products. Selected-200 distinct product scope: **17/200 have review-only assets; 183/200 remain pending discovery**. Production approvals = 0 and production embeds = 0.
+- BATCH43 Gobar category slice: **7/32 review-ready; 25/32 pending discovery**.
+- A cow-dung photo-frame candidate was rejected because the image itself contains maker/brand text and a website watermark. The clear-photo rule is applied to the pixels, not just the product page.
+- Next exact step: full-resolution QA of the 24 preview WebPs; then continue 25 remaining BATCH43 Gobar SKUs. Do not reuse a product image across distinct SKUs; do not promote any asset to production without a clean exact-form review.
