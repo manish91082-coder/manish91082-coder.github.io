@@ -15,7 +15,7 @@
   "human_approved": 0,
   "new_html_embedded": 0,
   "production_bucket_images": 0,
-  "online_catalogue_url": null,
+  "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
   "image_policy": {
     "version": "BRAND-FREE-v1",
     "correct_product_form_required": true,
@@ -25,5 +25,8 @@
     "remove_photographer_watermark": false,
     "licence_search_primary_gate": false
   },
-  "next_resume_step": "Verify online /gramsetu/ site, connect secure Neon API, brand-review seven staged originals, WebP and HTML embed, then run selected 200 SKU in 50-row batches."
+  "next_resume_step": "Connect the live dashboard to Neon securely, then review seven staged originals for visible brand/logo and exact product form, create WebP, publish approved images and embed into online catalogue.",
+  "site_status": "LIVE_PROGRESS_DASHBOARD",
+  "deployment_commit": "e8b3feecea941c0ef4eed5c6e287905b99538d22",
+  "note": "The hosted page is a project status/control snapshot. It is not yet the full product catalogue or live-Neon-synced UI."
 }
