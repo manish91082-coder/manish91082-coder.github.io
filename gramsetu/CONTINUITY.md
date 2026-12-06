@@ -285,3 +285,19 @@ This section supersedes earlier sections' zero-WebP / empty-review-bucket counts
 - BATCH43 Gobar state: **10/32 review-ready; 22 pending discovery**.
 - Across BATCH48–BATCH52, 27 WebP binaries are in the Neon review bucket and 27 are referenced in the review HTML galleries; production approvals and production embeds remain 0.
 - Next: full-resolution review of all 27 review assets, then continue the remaining 22 BATCH43 Gobar SKUs. If a visually brand-free image is not a true match for the exact SKU form, reject it and keep the SKU pending.
+
+
+## 15. BATCH53 Gobar WebP review assets — 6 December 2026
+
+- Neon cloud worker: existing Node.js 24 `gsbatch49` reused for the source batch; job batch is `BATCH53`, and both object keys are under the BATCH53 prefix.
+- **2/2 actual WebP files** converted, validated as image/webp and uploaded to Neon public review bucket `gramsetu-review-previews`.
+- SKU 1: `KBR-06-008` — गोमय की-होल्डर. Source page: https://amritksheer.com/products/hand-painted-cow-dung-key-holder-featuring-traditional-warli-art. Product page identifies a hand-painted cow-dung wall key holder with Warli art and hooks. Binary 404,668 bytes, SHA-256 `812ec40a75b0da5925433353c64368322d7afc4952c7ab91a1d62a3b3167d2bb`.
+- SKU 2: `KBR-06-010` — गोमय फ्लावर वास. Source page: https://www.thehost.store/products/inala-vase-round-made-from-cow-manure. Product page identifies a round vase crafted from cow manure; composition details and full-resolution visual review remain pending. Binary 31,022 bytes, SHA-256 `58c80a579b256bc1fd76db7693532b9a04b4e4d4264493c480aa021a9f17770d`.
+- Both images are recorded in `gramsetu_media_assets`, candidates 27 and 28 are `WEBP_READY`, selected scope rows are review-ready, and batch ledger BATCH53 is `IN_REVIEW`, 2 binaries uploaded, 2 review HTML embeds, 0 approved.
+- All visual brand/logo/name/watermark and final exact-product-image checks remain PENDING. The gallery labels both cards as review-only.
+- Online gallery: https://manish91082-coder.github.io/gramsetu/batch-07-review.html
+- Main dashboard links Batch07. GitHub Pages deployment must be checked after all files are committed.
+- Selected-200 state after this batch: **25/200 review-only WebP-ready SKU rows; 175 pending discovery; 0 full-size approvals; 0 production embeds**.
+- BATCH43 Gobar state: **15/32 review-ready; 17 pending discovery**.
+- Combined BATCH48–BATCH53: **29 WebP files**, 29 review HTML image references, 0 production approvals, 0 production embeds. All assets remain in the review bucket; production bucket remains empty.
+- Next: full-resolution visual QA of all 29 review WebPs; continue remaining 17 BATCH43 Gobar SKUs with distinct exact product-form photos, not generic substitutions. Then continue BATCH44–47+ and remaining eligible 1,110 queue.
