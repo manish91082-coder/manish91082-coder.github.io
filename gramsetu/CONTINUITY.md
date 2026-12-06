@@ -116,6 +116,24 @@ Preferred flow:
 
 Online hosting path (LIVE): `https://manish91082-coder.github.io/gramsetu/`. Existing root `index.html` and `privacy.html` were not modified. Deployment commit: `e8b3feecea941c0ef4eed5c6e287905b99538d22`.
 
+## 4A. First brand-free visual candidate batch (6 December 2026)
+
+Ten distinct SKU-matched remote image candidates were visually inspected at search-preview resolution and recorded in `gramsetu_image_candidates` with `visual_brand_status=PASS` and `product_form_status=PASS`:
+- MP-0137 dried ginger slices
+- MP-0138 crystallised ginger candy
+- MP-0161 dried turmeric fingers
+- MP-0162 turmeric powder
+- MP-0164 dehydrated onion flakes
+- MP-0165 onion powder
+- MP-0167 guava pulp/puree
+- MP-0177 millet flakes
+- FRD-001 wheat
+- FRD-050 phenyl (plain unlabelled bottle)
+
+Pani Puri/Golgappa has one reference-only image example, but there is no matching Pani Puri SKU in the recovered v1.50 master. The same phenyl photo is deliberately NOT assigned to OPP-0105; that SKU remains pending to avoid reusing one generic photo across two SKUs.
+
+Important: These are remote image URLs, not locally downloaded originals or Neon-stored binaries. Thumbnail-level visual review is not full-resolution QA. New WebP files: 0; production HTML embeds: 0. External image URLs can change or block hotlinking.
+
 ## 7. Exact current blocker
 
 - GitHub Pages repository exists, is public, has Pages enabled, and current user has push/admin permission. Root has `index.html` and `privacy.html`; project files belong under `gramsetu/`.
@@ -128,14 +146,14 @@ Online hosting path (LIVE): `https://manish91082-coder.github.io/gramsetu/`. Exi
 
 ## 8. Immediate next actions — resume exactly here
 
-1. The online progress/control page and continuity document are deployed to GitHub Pages `/gramsetu/`; the Pages workflow succeeded.
+1. The online progress/control page and candidate gallery are deployed to GitHub Pages `/gramsetu/`; the Pages workflow succeeded for the previous candidate snapshot deployment.
 2. Keep the live URL `https://manish91082-coder.github.io/gramsetu/` and root homepage/privacy files intact.
-3. Connect the online control page to a secure Neon API/database path; do not expose database-owner credentials in browser JavaScript.
-4. Re-review the seven existing staged originals using only the user's brand-free and product-form rules; crop/retouch brand labels where appropriate, but do not remove photographer watermarks.
-5. Generate optimized WebP and embed/publish only after brand/product-form review.
-6. Process the selected 200 SKU in 50-SKU batches; then continue remaining eligible queue until 1,110 eligible records are handled.
-7. Update both `gramsetu_project_continuity` and this file after each completed batch. Record searched, candidate, rejected-brand, crop/retouch, approved, WebP, public URL and HTML-embedded counts separately.
-8. Replace the status snapshot on the live page after every completed batch. Keep the online catalogue as the source of truth; offline HTML is a secondary backup.
+3. Verify the hosted page reads the safe Neon public snapshot table through `@neon/neon-js` with anonymous read-only access; the API grants SELECT only on `gramsetu_public_dashboard_snapshot`, not media tables.
+4. Download the ten remote visual candidate originals where source access allows; inspect full-resolution for visible brand/logo and product form.
+5. Crop/retouch removable brand labels only; never remove photographer/copyright watermarks.
+6. Store originals, generate WebP and embed into the online catalogue after visual check. Do not reuse one generic product image across different SKUs.
+7. Process selected 200 SKU in 50-SKU batches; then continue the remaining eligible queue until 1,110 records are handled.
+8. Update Neon continuity, public snapshot, `status.json` and this file after each completed batch.
 
 ## 9. Rules for future chats
 
