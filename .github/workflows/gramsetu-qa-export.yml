@@ -1,0 +1,80 @@
+name: GramSetu cloud QA image export
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'gramsetu/qa-export-request.json'
+permissions:
+  contents: read
+jobs:
+  export-review-images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout GramSetu manifests
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download and validate active review WebP files
+        run: |
+          python -m pip install --disable-pip-version-check requests Pillow
+          python - <<'PY'
+          import hashlib, io, json, re, zipfile
+          from pathlib import Path
+          import requests
+          from PIL import Image
+
+          manifest = json.loads(Path("gramsetu/qa-export-request.json").read_text(encoding="utf-8"))
+          items = manifest["items"]
+          out = Path("qa-export")
+          out.mkdir(exist_ok=True)
+          session = requests.Session()
+          session.headers["User-Agent"] = "GramSetu-Cloud-QA/1.0"
+          results = []
+          with zipfile.ZipFile("gramsetu-active-review-qa.zip", "w", zipfile.ZIP_DEFLATED) as archive:
+              for item in items:
+                  key = item["key"]
+                  if not re.fullmatch(r"[A-Z0-9-]{3,32}/[A-Z0-9-]{3,32}/[A-Za-z0-9._-]+\.webp", key):
+                      raise ValueError(f"Unsafe export key: {key}")
+                  record = {"key": key, "sku": item["sku"], "batch": item["batch"]}
+                  try:
+                      response = session.get(item["url"], timeout=(20, 90))
+                      response.raise_for_status()
+                      raw = response.content
+                      digest = hashlib.sha256(raw).hexdigest()
+                      if item.get("expected_sha256") and digest != item["expected_sha256"]:
+                          raise ValueError(f"SHA-256 mismatch: expected {item['expected_sha256']} got {digest}")
+                      image = Image.open(io.BytesIO(raw))
+                      image.verify()
+                      image = Image.open(io.BytesIO(raw))
+                      if image.format != "WEBP":
+                          raise ValueError(f"Not WebP: {image.format}")
+                      record.update({"ok": True, "sha256": digest, "bytes": len(raw), "width": image.width, "height": image.height})
+                      archive.writestr(key, raw)
+                  except Exception as exc:
+                      record.update({"ok": False, "error": f"{type(exc).__name__}: {exc}"})
+                  results.append(record)
+          report = {
+              "project": "GRAMSETU-IMAGE-CATALOGUE",
+              "created_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+              "requested": len(items),
+              "downloaded_and_validated": sum(1 for x in results if x["ok"]),
+              "failed": sum(1 for x in results if not x["ok"]),
+              "results": results
+          }
+          Path("gramsetu-active-review-qa-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+          print(json.dumps({k: report[k] for k in ("requested", "downloaded_and_validated", "failed")}))
+          if report["downloaded_and_validated"] == 0:
+              raise SystemExit("No review WebP files could be exported")
+          PY
+      - name: Upload QA image archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: gramsetu-active-review-qa
+          path: |
+            gramsetu-active-review-qa.zip
+            gramsetu-active-review-qa-report.json
+          retention-days: 2
