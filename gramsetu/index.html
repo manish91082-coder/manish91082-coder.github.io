@@ -26,7 +26,7 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 </style></head><body>
 <header><div class="wrap brand"><div class="mark">G</div><div><strong>GramSetu · Product Image Operations</strong><div class="sub">Brand-free product imagery · Online project continuity · 1,203 SKU master</div></div></div></header>
 <main>
-<section class="hero"><div class="sub" style="color:#b9d9d0;font-weight:800;letter-spacing:2px">GRAMSETU IMAGE CATALOGUE</div><h1>सही Product की साफ़, Brand-free Image</h1><p>गेहूँ के लिए गेहूँ, पानी-पुरी के लिए पानी-पुरी, फिनाइल के लिए फिनाइल। तस्वीर में किसी कंपनी, seller या local brand का logo/name दिखाई नहीं देना चाहिए। Online catalogue और project progress इसी जगह maintain होंगे।</p><a class="batch-link" href="./batch-01.html">Batch 01 खोलें · 10 product images →</a></section>
+<section class="hero"><div class="sub" style="color:#b9d9d0;font-weight:800;letter-spacing:2px">GRAMSETU IMAGE CATALOGUE</div><h1>सही Product की साफ़, Brand-free Image</h1><p>गेहूँ के लिए गेहूँ, पानी-पुरी के लिए पानी-पुरी, फिनाइल के लिए फिनाइल। तस्वीर में किसी कंपनी, seller या local brand का logo/name दिखाई नहीं देना चाहिए। Online catalogue और project progress इसी जगह maintain होंगे।</p><a class="batch-link" href="./batch-01.html">Batch 01 खोलें · 10 product images →</a><a class="batch-link" href="./batch-02-review.html">Batch 02 WebP Review खोलें · 17 assets →</a></section>
 <div class="grid">
 <div class="card"><div class="num" id="kpi-master">1,203</div><div class="label">Master SKU</div></div>
 <div class="card"><div class="num" id="kpi-queue">1,110</div><div class="label">Image refresh queue</div></div>
@@ -48,7 +48,7 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 <div class="rule"><strong><span class="pill warning">DO NOT</span> Watermark हटाना</strong><div class="small">Photographer/copyright watermark न हटाएँ। ऐसी image reject करके clean alternative खोजें।</div></div>
 </div></section>
 <section class="panel"><h2>पहला Brand-free Product Image Batch</h2>
-<p class="small">नीचे वही product-form candidates हैं जिनके preview में कोई company/seller brand या logo दिखाई नहीं दिया। ये remote source previews हैं; अभी originals Neon में copy, WebP convert या production HTML में embed नहीं हुए हैं।</p>
+<p class="small">10 remote candidates के वास्तविक WebP copies और 7 staged originals के WebP copies अब Neon review bucket में मौजूद हैं। नीचे का gallery Neon से WebP render करता है। ये review assets हैं, production approval नहीं; full-resolution brand और exact product-form QA अभी बाकी है।</p>
 <div id="candidate-grid" class="candidate-grid"><p class="small">Neon database से candidates load हो रहे हैं…</p></div>
 <div id="pani-puri-example" class="small" style="margin-top:16px"></div>
 <p class="small" id="candidate-sync-note">Candidate image URLs central Neon database से पढ़े जाते हैं; source host बदलने पर preview टूट सकता है।</p></section>
@@ -59,11 +59,13 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 <div class="row"><span>Brand review PASS</span><strong id="val-brand">0</strong></div>
 <div class="row"><span>Visual brand-free candidates</span><strong id="val-candidates">11</strong></div>
 <div class="row"><span>New WebP / production embeds</span><strong id="val-embedded">0</strong></div>
+<div class="row"><span>Neon review WebP files</span><strong><span id="val-review-webp">17</span></strong></div>
+<div class="row"><span>Review HTML embeds</span><strong><span id="val-review-embeds">17</span></strong></div>
 <div class="row"><span>Private pending review</span><strong id="val-private">7</strong></div>
 <div class="row"><span>Production bucket images</span><strong id="val-production">0</strong></div>
 <p class="small" id="db-sync-status">Connecting to Neon live status…</p><p class="small" id="db-sync-time"></p>
 <div class="row"><span>Website image bucket (production)</span><strong>0 objects</strong></div>
-<p class="small">Hash verification केवल file integrity बताता है। सातों तस्वीरों का visual brand/product-form review और HTML embedding बाकी है।</p>
+<p class="small">सात staged originals के source SHA-256 match हुए और उनके WebP review copies upload हुए। कुल 17 review WebP assets online HTML में render होते हैं। Full-size brand/product-form QA तथा production approval अभी 0 हैं।</p>
 </section>
 <section class="panel"><h2>Selected 200 SKU · Category Slices</h2>
 <div class="row"><span>Gobar</span><strong>32</strong></div>
@@ -121,7 +123,7 @@ function renderCandidates(items, examples=[]) {
           <div class="meta">
             <strong>${String(x.product_name||"").replace(/[&<>"']/g,"")}</strong>
             <div class="small">${String(x.product_id||"")} · ${String(x.category||"")}</div>
-            <span class="status">Brand-free preview PASS</span>
+            <span class="status">Thumbnail screen PASS · full-size QA pending</span>
             <div class="small"><a href="${String(x.source_page_url||"#")}" target="_blank" rel="noopener noreferrer">Source page</a></div>
           </div>
         </article>`).join("");
@@ -147,6 +149,8 @@ async function refreshStatus() {
   setText("val-sha256", p.binary_sha256_verified);
   setText("val-brand", p.brand_review_pass);
   setText("val-embedded", p.html_embedded_new);
+  setText("val-review-webp", p.review_webp_files ?? p.new_webp_files ?? 0);
+  setText("val-review-embeds", p.review_html_embedded ?? p.review_html_embeds ?? 0);
   setText("val-production", p.production_bucket_images);
   setText("val-private", p.private_pending_review);
   const last = p.synced_at || p.updated_at || p.updated_at_ist || "";
