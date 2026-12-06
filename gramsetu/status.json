@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-06T20:55:00+05:30",
+  "updated_at": "2026-12-06T21:15:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -15,11 +15,11 @@
   "visual_brand_screen_pass": 10,
   "full_resolution_review_pass": 0,
   "human_approved": 0,
-  "new_webp_files": 29,
+  "new_webp_files": 33,
   "new_html_embedded": 0,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_BATCH02_TO_BATCH07_REVIEW_GALLERIES",
+  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_BATCH02_TO_BATCH08_REVIEW_GALLERIES",
   "deployment_commit": "92dfda55231111aa189b21f43ca54b4713ab5a25",
   "database_api": {
     "enabled": true,
@@ -319,6 +319,34 @@
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH53/KBR-06-010/remote-candidate.webp",
       "full_resolution_review": "PENDING"
+    },
+    {
+      "product_id": "KBR-06-006",
+      "product_name": "गोमय डेस्क ऑर्गेनाइज़र (Desk Organizer)",
+      "category": "gobar",
+      "image_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH54/KBR-06-006/remote-candidate.webp",
+      "source_image_url": "https://amritksheer.com/products/desi-cow-dung-desk-organizer-with-swastik-and-watch",
+      "source_page_url": "https://amritksheer.com/products/desi-cow-dung-desk-organizer-with-swastik-and-watch",
+      "source_title": "Desi cow dung Desk Organizer with swastik and watch",
+      "brand_status": "PENDING_FULL_RESOLUTION_REVIEW",
+      "product_form_status": "PENDING_FULL_RESOLUTION_REVIEW",
+      "asset_status": "WEBP_READY",
+      "public_object_key": "gramsetu/BATCH54/KBR-06-006/remote-candidate.webp",
+      "full_resolution_review": "PENDING"
+    },
+    {
+      "product_id": "KBR-06-003",
+      "product_name": "गोमय फोटो फ्रेम (Photo Frame)",
+      "category": "gobar",
+      "image_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH54/KBR-06-003/remote-candidate.webp",
+      "source_image_url": "https://giftsrotary.com/product/handcrafted-cow-dung-photo-frame/",
+      "source_page_url": "https://giftsrotary.com/product/handcrafted-cow-dung-photo-frame/",
+      "source_title": "Handcrafted Cow Dung Photo Frame | Eco-Friendly Decor",
+      "brand_status": "PENDING_FULL_RESOLUTION_REVIEW",
+      "product_form_status": "PENDING_FULL_RESOLUTION_REVIEW",
+      "asset_status": "WEBP_READY",
+      "public_object_key": "gramsetu/BATCH54/KBR-06-003/remote-candidate.webp",
+      "full_resolution_review": "PENDING"
     }
   ],
   "reference_examples": [
@@ -347,8 +375,8 @@
     "note": "Batch-01 HTML review board contains ten separate product img tags. Image bytes are remote URLs, not packaged binaries.",
     "new_webp_files": 0
   },
-  "review_webp_files": 29,
-  "review_html_embedded": 29,
+  "review_webp_files": 33,
+  "review_html_embedded": 33,
   "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/batch-02-review.html",
   "batch48": {
     "status": "IN_REVIEW",
@@ -713,7 +741,8 @@
     "https://manish91082-coder.github.io/gramsetu/batch-04-review.html",
     "https://manish91082-coder.github.io/gramsetu/batch-05-review.html",
     "https://manish91082-coder.github.io/gramsetu/batch-06-review.html",
-    "https://manish91082-coder.github.io/gramsetu/batch-07-review.html"
+    "https://manish91082-coder.github.io/gramsetu/batch-07-review.html",
+    "https://manish91082-coder.github.io/gramsetu/batch-08-review.html"
   ],
   "batch49": {
     "status": "IN_REVIEW",
@@ -831,16 +860,16 @@
   },
   "selected_200_scope": {
     "total": 200,
-    "webp_review_assets_ready": 25,
-    "pending_discovery": 175,
+    "webp_review_assets_ready": 27,
+    "pending_discovery": 173,
     "human_approved": 0,
     "production_embedded": 0,
     "selected_scope_source": "BATCH42D-200SKU-IMAGE-STATUS-AND-EVIDENCE-v5.csv"
   },
   "batch43_gobar": {
     "total_skus": 32,
-    "webp_review_assets_ready": 15,
-    "pending_discovery": 17,
+    "webp_review_assets_ready": 17,
+    "pending_discovery": 15,
     "full_resolution_review_pass": 0,
     "production_approved": 0
   },
@@ -1001,6 +1030,50 @@
         "sha256": "58c80a579b256bc1fd76db7693532b9a04b4e4d4264493c480aa021a9f17770d",
         "source_page_url": "https://www.thehost.store/products/inala-vase-round-made-from-cow-manure",
         "source_title": "Inala Vase Round | Crafted From Cow Manure",
+        "brand_review_status": "PENDING",
+        "product_match_status": "PENDING_REVIEW",
+        "preview_only": true
+      }
+    ]
+  },
+  "batch54": {
+    "status": "IN_REVIEW",
+    "webp_files": 2,
+    "remote_candidates": 2,
+    "unique_selected_skus": 2,
+    "review_html_embeds": 2,
+    "full_resolution_review_pass": 0,
+    "human_approved": 0,
+    "production_embeds": 0,
+    "bucket": "gramsetu-review-previews",
+    "review_html_url": "https://manish91082-coder.github.io/gramsetu/batch-08-review.html",
+    "assets": [
+      {
+        "product_id": "KBR-06-006",
+        "product_name": "गोमय डेस्क ऑर्गेनाइज़र (Desk Organizer)",
+        "category": "gobar",
+        "object_key": "gramsetu/BATCH54/KBR-06-006/remote-candidate.webp",
+        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH54/KBR-06-006/remote-candidate.webp",
+        "mime_type": "image/webp",
+        "byte_size": 77408,
+        "sha256": "f31a6606f95f0d82a0fe0bf7474988cfdd163699239b343f40407394a6901bfc",
+        "source_page_url": "https://amritksheer.com/products/desi-cow-dung-desk-organizer-with-swastik-and-watch",
+        "source_title": "Desi cow dung Desk Organizer with swastik and watch",
+        "brand_review_status": "PENDING",
+        "product_match_status": "PENDING_REVIEW",
+        "preview_only": true
+      },
+      {
+        "product_id": "KBR-06-003",
+        "product_name": "गोमय फोटो फ्रेम (Photo Frame)",
+        "category": "gobar",
+        "object_key": "gramsetu/BATCH54/KBR-06-003/remote-candidate.webp",
+        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH54/KBR-06-003/remote-candidate.webp",
+        "mime_type": "image/webp",
+        "byte_size": 105782,
+        "sha256": "9ed455de4299a76ec49bd51a41e19d4ce7a0812d1478825de22209c91d27ada6",
+        "source_page_url": "https://giftsrotary.com/product/handcrafted-cow-dung-photo-frame/",
+        "source_title": "Handcrafted Cow Dung Photo Frame | Eco-Friendly Decor",
         "brand_review_status": "PENDING",
         "product_match_status": "PENDING_REVIEW",
         "preview_only": true
