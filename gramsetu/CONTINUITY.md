@@ -1,6 +1,6 @@
 # GRAMSETU — Permanent Project Continuity
 
-**Updated:** 6 December 2026, 18:00 IST  
+**Updated:** 6 December 2026, 23:29 IST  
 **Project key:** `GRAMSETU-IMAGE-CATALOGUE`  
 **Current policy:** `BRAND-FREE-v1`  
 **Primary goal:** Complete product images for the 1,203-SKU GramSetu catalogue and keep the updated catalogue online.  
@@ -400,3 +400,18 @@ This section supersedes earlier sections' zero-WebP / empty-review-bucket counts
 - Selected 200: **37/200 review-ready, 163 pending**. BATCH43 Gobar: **27/32 review-ready, 5 pending** (KBR-06-004, KBR-06-024, KBR-06-025, KBR-06-027, KBR-06-032).
 - Batch09 now serves as a reconciliation note only; five formerly unlinked images have canonical placements in Batch06/08 and are not duplicated. Batch11 is a rejection audit page with no active image links.
 - Full-resolution visual QA remains **0/45**. Every active review image remains unapproved until visible logo/name/QR/barcode/watermark and exact product form are checked.
+
+
+## 23. Full-resolution QA checkpoint — BATCH58 correction — 6 December 2026
+
+- Recovered the exact latest user execution objective from the uploaded `gram setu 11.json`: resume from Neon continuity + GitHub `CONTINUITY.md`, continue brand-free processing, prioritise real WebP and online HTML, then selected 200 SKUs and remaining 1,110 queue. The JSON export contains 5 messages (4 user prompts/image references and 1 Python image output), not the full assistant-side conversation history; this permanent continuity file and Neon are therefore the execution records.
+- Latest pre-QA canonical GitHub checkpoint: commit `54727fd036f5861df318c002dfc8180959cc4739`, BATCH58 gallery published; 45 active review-only WebPs, 37/200 selected SKUs with review assets, 163 pending discovery, 0 production approvals and 0 production embeds.
+- Five actual WebP files were loaded from GitHub Pages and inspected at full resolution: KBR-06-018, KBR-06-021, KBR-06-023, KBR-06-031 and KBR-06-022.
+- `KBR-06-022` Gift Packaging Box: pixel/brand and exact box-form QA PASS. It remains review-only pending separate human approval and production publish.
+- `KBR-06-018` Home Décor Collection: no visible company/seller brand or watermark; image is a cow-dung wall clock, but one clock does not prove the complete collection SKU. Mapping remains pending.
+- `KBR-06-021` Eco Packaging Tray: no visible company/seller brand or watermark; image is a cow-dung-paper utility tray, but packaging-specific use is not established. Mapping remains pending.
+- `KBR-06-031` Tourism Souvenir: no visible company/seller brand or watermark; generic “100% ECO FRIENDLY” badge is visible; source confirms a round memento, but tourism use remains provisional.
+- `KBR-06-023` Jewellery Box: visible printed branding/graphic marks appear on the inside lid/insert. Rejected under BRAND-FREE-v1, removed from active BATCH13 gallery, and returned to pending discovery. A distinct clean replacement is required.
+- Updated Neon media ledger, selected-SKU work states, BATCH58 ledger and public dashboard snapshot. Current active review assets: 44 (47 conversion records minus 3 rejected candidates); selected 200: 36 review-ready / 164 pending discovery; full-resolution QA: 5 checked, 1 exact-form+brand-free pass, 3 brand/pixel pass with mapping pending, 1 rejected; human approvals 0; production embeds 0; production bucket 0.
+- Updated BATCH13 review HTML to show only the three remaining active candidates and explain the rejected candidate. Updated `status.json` and dashboard fallback counters to 44 active assets and 36/200 review-ready.
+- Exact next step: full-resolution QA of the remaining 40 active WebPs across BATCH48–BATCH58. Do not start BATCH59, do not promote to production, and do not count a review HTML preview as a completed production image until QA and exact SKU mapping pass.
