@@ -114,26 +114,28 @@ Preferred flow:
 6. Online HTML reads the central product/image data and renders the new files.
 7. Continuity checkpoint is updated after each batch; HTML and status snapshot are deployed online.
 
-Online hosting path: `https://manish91082-coder.github.io/gramsetu/`. Existing root `index.html` and `privacy.html` must never be modified.
+Online hosting path (LIVE): `https://manish91082-coder.github.io/gramsetu/`. Existing root `index.html` and `privacy.html` were not modified. Deployment commit: `e8b3feecea941c0ef4eed5c6e287905b99538d22`.
 
 ## 7. Exact current blocker
 
 - GitHub Pages repository exists, is public, has Pages enabled, and current user has push/admin permission. Root has `index.html` and `privacy.html`; project files belong under `gramsetu/`.
-- The online `/gramsetu/` page has NOT YET been deployed/verified.
+- **Online progress/control page is LIVE:** `https://manish91082-coder.github.io/gramsetu/`.
+- GitHub Pages deployment workflow succeeded for commit `e8b3feecea941c0ef4eed5c6e287905b99538d22`.
+- This page is a progress/control snapshot only; it is not yet the 1,203-SKU product catalogue and is not yet connected to Neon through a browser API.
 - Static local Autopilot v3.1 is not an online database-connected application.
 - Neon database and object storage exist; public review/production image buckets are empty.
 - Existing seven image binaries have not yet passed brand/product-form visual review and have not been embedded.
 
 ## 8. Immediate next actions — resume exactly here
 
-1. Publish this online status/control page and continuity document under GitHub Pages `/gramsetu/` without touching root files.
-2. Verify `https://manish91082-coder.github.io/gramsetu/` actually loads.
+1. The online progress/control page and continuity document are deployed to GitHub Pages `/gramsetu/`; the Pages workflow succeeded.
+2. Keep the live URL `https://manish91082-coder.github.io/gramsetu/` and root homepage/privacy files intact.
 3. Connect the online control page to a secure Neon API/database path; do not expose database-owner credentials in browser JavaScript.
 4. Re-review the seven existing staged originals using only the user's brand-free and product-form rules; crop/retouch brand labels where appropriate, but do not remove photographer watermarks.
 5. Generate optimized WebP and embed/publish only after brand/product-form review.
 6. Process the selected 200 SKU in 50-SKU batches; then continue remaining eligible queue until 1,110 eligible records are handled.
 7. Update both `gramsetu_project_continuity` and this file after each completed batch. Record searched, candidate, rejected-brand, crop/retouch, approved, WebP, public URL and HTML-embedded counts separately.
-8. Produce final online catalogue and a downloadable backup. Keep the online catalogue as the source of truth.
+8. Replace the status snapshot on the live page after every completed batch. Keep the online catalogue as the source of truth; offline HTML is a secondary backup.
 
 ## 9. Rules for future chats
 
