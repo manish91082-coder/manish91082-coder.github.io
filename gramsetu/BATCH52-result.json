@@ -1,0 +1,73 @@
+{
+  "batch": "BATCH52",
+  "created_utc": "2026-12-06T14:19:22.485978+00:00",
+  "attempted": 4,
+  "converted": 4,
+  "failed": 0,
+  "results": [
+    {
+      "sku": "KBR-06-010",
+      "source_url": "https://swadeshibandhu.in/wp-content/uploads/2026/07/197.png",
+      "source_page_url": "https://swadeshibandhu.in/product/cow-dung-vase/",
+      "source_title": "Cow Dung Vase · product image 197.png",
+      "ok": true,
+      "path": "gramsetu/review-assets/BATCH52/KBR-06-010.webp",
+      "mime_type": "image/webp",
+      "source_bytes": 380759,
+      "source_sha256": "1d510fd481fc3a25bdad8f09f31943e3591335d529343c72c14bbfc0605d545c",
+      "webp_bytes": 50962,
+      "webp_sha256": "30549d1a7e0bc87baa365198a16c626c146cc484e596b2d855983eacf0452e3e",
+      "width": 1000,
+      "height": 1000,
+      "content_type_from_source": "image/png"
+    },
+    {
+      "sku": "KBR-06-017",
+      "source_url": "https://kalyancrafts.com/cdn/shop/files/kc-cd-vastu-pooja-combo-1.jpg?v=1793192069&width=3840",
+      "source_page_url": "https://kalyancrafts.com/products/cow-dung-home-vastu-pooja-combo",
+      "source_title": "Cow Dung Home Vastu Pooja Combo · product hero",
+      "ok": true,
+      "path": "gramsetu/review-assets/BATCH52/KBR-06-017.webp",
+      "mime_type": "image/webp",
+      "source_bytes": 300779,
+      "source_sha256": "7a6c8c2a05218ff6dabe443d2093507ec7510a7068a7f9a0eba256d299dda89b",
+      "webp_bytes": 247462,
+      "webp_sha256": "ee20804cbbbc17b9ff65282d0401019c5f7e40a4319c6e98a5b8e1376b9e12d6",
+      "width": 1536,
+      "height": 1024,
+      "content_type_from_source": "image/jpeg"
+    },
+    {
+      "sku": "KBR-06-019",
+      "source_url": "https://kalyancrafts.com/cdn/shop/files/kc-cd-gaumaya-combo-1.jpg?v=1793192070&width=3840",
+      "source_page_url": "https://kalyancrafts.com/products/gaumaya-diwali-gift-combo",
+      "source_title": "GauMaya Diwali Gift Combo · premium gift box set",
+      "ok": true,
+      "path": "gramsetu/review-assets/BATCH52/KBR-06-019.webp",
+      "mime_type": "image/webp",
+      "source_bytes": 496035,
+      "source_sha256": "3b750f0c9d29b64eb6fb3d0444e0d9c1936aff3ff6cf5c1b0bebc5b1a1415111",
+      "webp_bytes": 470822,
+      "webp_sha256": "deac9e54ca60b476ee048886e0ef00e536e177159a15416e7613c2aa19823ff2",
+      "width": 1930,
+      "height": 1472,
+      "content_type_from_source": "image/jpeg"
+    },
+    {
+      "sku": "KBR-06-020",
+      "source_url": "https://kalyancrafts.com/cdn/shop/files/kc-cd-gau-spiritual-1.jpg?v=1793192071&width=3840",
+      "source_page_url": "https://kalyancrafts.com/products/gau-spiritual-gift-collection",
+      "source_title": "Gau Spiritual Gift Collection",
+      "ok": true,
+      "path": "gramsetu/review-assets/BATCH52/KBR-06-020.webp",
+      "mime_type": "image/webp",
+      "source_bytes": 543878,
+      "source_sha256": "b7d44a6ad1fa7571a191ee753af0d52549f78c80bf0c0460de79aa4d7c8e52e3",
+      "webp_bytes": 570382,
+      "webp_sha256": "c3fd7db49536105af12e22b7a10bcc8024911096f3b8838dc466c43fcec0441c",
+      "width": 1748,
+      "height": 1472,
+      "content_type_from_source": "image/jpeg"
+    }
+  ]
+}
