@@ -1,0 +1,34 @@
+{
+  "batch": "BATCH52",
+  "purpose": "Convert four distinct selected-200 Gobar SKU source photographs to actual WebP review assets. Pixel/logo/name/watermark QA remains pending; never publish directly to production.",
+  "jobs": [
+    {
+      "sku": "KBR-06-010",
+      "product_name": "गोमय फूलदान (Cow Dung Vase)",
+      "source_url": "https://swadeshibandhu.in/wp-content/uploads/2026/07/197.png",
+      "source_page_url": "https://swadeshibandhu.in/product/cow-dung-vase/",
+      "source_title": "Cow Dung Vase · product image 197.png"
+    },
+    {
+      "sku": "KBR-06-017",
+      "product_name": "गोमय त्योहार सजावट किट (Festival Decoration Kit)",
+      "source_url": "https://kalyancrafts.com/cdn/shop/files/kc-cd-vastu-pooja-combo-1.jpg?v=1793192069&width=3840",
+      "source_page_url": "https://kalyancrafts.com/products/cow-dung-home-vastu-pooja-combo",
+      "source_title": "Cow Dung Home Vastu Pooja Combo · product hero"
+    },
+    {
+      "sku": "KBR-06-019",
+      "product_name": "गोमय इको गिफ्ट हैम्पर (Eco Gift Hamper)",
+      "source_url": "https://kalyancrafts.com/cdn/shop/files/kc-cd-gaumaya-combo-1.jpg?v=1793192070&width=3840",
+      "source_page_url": "https://kalyancrafts.com/products/gaumaya-diwali-gift-combo",
+      "source_title": "GauMaya Diwali Gift Combo · premium gift box set"
+    },
+    {
+      "sku": "KBR-06-020",
+      "product_name": "गोमय प्रीमियम लाइफस्टाइल किट (Premium Lifestyle Kit)",
+      "source_url": "https://kalyancrafts.com/cdn/shop/files/kc-cd-gau-spiritual-1.jpg?v=1793192071&width=3840",
+      "source_page_url": "https://kalyancrafts.com/products/gau-spiritual-gift-collection",
+      "source_title": "Gau Spiritual Gift Collection"
+    }
+  ]
+}
