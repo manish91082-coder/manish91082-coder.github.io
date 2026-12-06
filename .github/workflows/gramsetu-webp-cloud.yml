@@ -113,9 +113,9 @@ jobs:
               "results": results
           }
           report_path = Path(f"gramsetu/{batch}-result.json")
-          report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env_file:
-              env_file.write(f"BATCH_ID={batch}\\n")
+              env_file.write(f"BATCH_ID={batch}\n")
           print(json.dumps({k: report[k] for k in ("batch", "attempted", "converted", "failed")}))
           for result in results:
               print(json.dumps(result, ensure_ascii=False))
