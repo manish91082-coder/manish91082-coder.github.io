@@ -1,0 +1,29 @@
+{
+  "project_key": "GRAMSETU-IMAGE-CATALOGUE",
+  "updated_at": "2026-12-06T18:00:00+05:30",
+  "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
+  "total_skus": 1203,
+  "photo_pending": 1058,
+  "remote_image_references": 52,
+  "ai_concept_skus": 93,
+  "eligible_image_queue": 1110,
+  "selected_unique_skus": 200,
+  "cloud_staged_originals": 7,
+  "sha1_verified": 7,
+  "sha256_verified": 7,
+  "brand_review_pass": 0,
+  "human_approved": 0,
+  "new_html_embedded": 0,
+  "production_bucket_images": 0,
+  "online_catalogue_url": null,
+  "image_policy": {
+    "version": "BRAND-FREE-v1",
+    "correct_product_form_required": true,
+    "visible_company_brand_logo_name_allowed": false,
+    "plain_unbranded_packaging_allowed": true,
+    "crop_or_retouch_removable_brand_area": true,
+    "remove_photographer_watermark": false,
+    "licence_search_primary_gate": false
+  },
+  "next_resume_step": "Verify online /gramsetu/ site, connect secure Neon API, brand-review seven staged originals, WebP and HTML embed, then run selected 200 SKU in 50-row batches."
+}
