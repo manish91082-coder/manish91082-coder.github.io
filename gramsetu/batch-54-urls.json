@@ -1,0 +1,13 @@
+{
+  "batch": "BATCH54",
+  "purpose": "Convert one distinct no-visible-brand cow-dung surprise/gift box product photo to a review-only WebP. Full-resolution brand and exact SKU configuration review remain pending.",
+  "jobs": [
+    {
+      "sku": "KBR-06-022",
+      "product_name": "गोमय गिफ्ट पैकेजिंग बॉक्स (Gift Packaging Box)",
+      "source_url": "https://garudalife.in/cache/large/product/96990/SDMZ2SQP2UNP.webp",
+      "source_page_url": "https://garudalife.in/suprise-box-made-from-cow-dung-gobar",
+      "source_title": "Cow Dung Surprise Box · closed patterned box product photo"
+    }
+  ]
+}
