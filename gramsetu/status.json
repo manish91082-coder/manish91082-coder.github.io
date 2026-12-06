@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-06T18:18:00Z",
+  "updated_at": "2026-12-06T18:20:00Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -164,7 +164,14 @@
       "product_form_status": "PASS_PREVIEW_ONLY",
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH49/KBR-06-007/remote-candidate.webp",
-      "full_resolution_review": "PENDING"
+      "full_resolution_review": "PENDING",
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PASS",
+      "preview_only": true,
+      "html_embedded": true,
+      "storage_bucket": "gramsetu-review-previews",
+      "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
     },
     {
       "product_id": "KBR-06-009",
@@ -178,7 +185,14 @@
       "product_form_status": "PASS_PREVIEW_ONLY",
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH49/KBR-06-009/remote-candidate.webp",
-      "full_resolution_review": "PENDING"
+      "full_resolution_review": "PENDING",
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PASS",
+      "preview_only": true,
+      "html_embedded": true,
+      "storage_bucket": "gramsetu-review-previews",
+      "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
     },
     {
       "product_id": "KBR-06-013",
@@ -192,7 +206,14 @@
       "product_form_status": "PASS_PREVIEW_ONLY",
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH49/KBR-06-013/remote-candidate.webp",
-      "full_resolution_review": "PENDING"
+      "full_resolution_review": "PENDING",
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PASS",
+      "preview_only": true,
+      "html_embedded": true,
+      "storage_bucket": "gramsetu-review-previews",
+      "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
     },
     {
       "product_id": "KBR-06-014",
@@ -206,7 +227,14 @@
       "product_form_status": "PASS_PREVIEW_ONLY",
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH49/KBR-06-014/remote-candidate.webp",
-      "full_resolution_review": "PENDING"
+      "full_resolution_review": "PENDING",
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PASS",
+      "preview_only": true,
+      "html_embedded": true,
+      "storage_bucket": "gramsetu-review-previews",
+      "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
     },
     {
       "product_id": "KBR-06-015",
@@ -220,7 +248,14 @@
       "product_form_status": "PASS_PREVIEW_ONLY",
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH49/KBR-06-015/remote-candidate.webp",
-      "full_resolution_review": "PENDING"
+      "full_resolution_review": "PENDING",
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PASS",
+      "preview_only": true,
+      "html_embedded": true,
+      "storage_bucket": "gramsetu-review-previews",
+      "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
     },
     {
       "product_id": "KBR-06-005",
@@ -234,7 +269,14 @@
       "product_form_status": "PASS_PREVIEW_ONLY",
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH50/KBR-06-005/remote-candidate.webp",
-      "full_resolution_review": "PENDING"
+      "full_resolution_review": "PENDING",
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PASS",
+      "preview_only": true,
+      "html_embedded": true,
+      "storage_bucket": "gramsetu-review-previews",
+      "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
     },
     {
       "product_id": "KBR-06-016",
@@ -248,7 +290,14 @@
       "product_form_status": "PASS_PREVIEW_ONLY",
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH50/KBR-06-016/remote-candidate.webp",
-      "full_resolution_review": "PENDING"
+      "full_resolution_review": "PENDING",
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PASS",
+      "preview_only": true,
+      "html_embedded": true,
+      "storage_bucket": "gramsetu-review-previews",
+      "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
     },
     {
       "product_id": "KBR-06-001",
@@ -262,7 +311,14 @@
       "product_form_status": "PASS_PRODUCT_PAGE_ONLY",
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH51/KBR-06-001/remote-candidate.webp",
-      "full_resolution_review": "PENDING"
+      "full_resolution_review": "PENDING",
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PASS",
+      "preview_only": true,
+      "html_embedded": true,
+      "storage_bucket": "gramsetu-review-previews",
+      "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
     },
     {
       "product_id": "KBR-06-011",
@@ -276,7 +332,14 @@
       "product_form_status": "PASS_PRODUCT_PAGE_ONLY",
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH51/KBR-06-011/remote-candidate.webp",
-      "full_resolution_review": "PENDING"
+      "full_resolution_review": "PENDING",
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PASS",
+      "preview_only": true,
+      "html_embedded": true,
+      "storage_bucket": "gramsetu-review-previews",
+      "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
     },
     {
       "product_id": "KBR-06-002",
@@ -290,7 +353,14 @@
       "product_form_status": "PASS_PREVIEW_ONLY",
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH52/KBR-06-002/remote-candidate.webp",
-      "full_resolution_review": "PENDING"
+      "full_resolution_review": "PENDING",
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PASS",
+      "preview_only": true,
+      "html_embedded": true,
+      "storage_bucket": "gramsetu-review-previews",
+      "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
     },
     {
       "product_id": "KBR-06-008",
@@ -304,7 +374,16 @@
       "product_form_status": "PENDING_FULL_RESOLUTION_REVIEW",
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH53/KBR-06-008/remote-candidate.webp",
-      "full_resolution_review": "PENDING"
+      "full_resolution_review": "PENDING",
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "REJECT",
+      "preview_only": true,
+      "html_embedded": false,
+      "storage_bucket": "review-rejected",
+      "public_url": null,
+      "rejected": true,
+      "review_notes": "Brand-free pixels, but product form is a decorative circular plaque; no key hooks/holder function visible. Exact SKU mismatch."
     },
     {
       "product_id": "KBR-06-006",
@@ -318,7 +397,14 @@
       "product_form_status": "PENDING_FULL_RESOLUTION_REVIEW",
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH54/KBR-06-006/remote-candidate.webp",
-      "full_resolution_review": "PENDING"
+      "full_resolution_review": "PENDING",
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PASS",
+      "preview_only": true,
+      "html_embedded": true,
+      "storage_bucket": "gramsetu-review-previews",
+      "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
     },
     {
       "product_id": "KBR-06-003",
@@ -332,7 +418,16 @@
       "product_form_status": "PENDING_FULL_RESOLUTION_REVIEW",
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH54/KBR-06-003/remote-candidate.webp",
-      "full_resolution_review": "PENDING"
+      "full_resolution_review": "PENDING",
+      "pixel_review_status": "PASS",
+      "brand_review_status": "REJECT",
+      "product_match_status": "PASS",
+      "preview_only": true,
+      "html_embedded": false,
+      "storage_bucket": "review-rejected",
+      "public_url": null,
+      "rejected": true,
+      "review_notes": "REJECT: visible printed cow/brand badge on photo-frame base; do not crop away product identity; source replacement required."
     },
     {
       "product_id": "KBR-06-010",
@@ -348,7 +443,13 @@
       "preview_only": true,
       "image_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-010.webp",
       "asset_status": "WEBP_READY",
-      "full_resolution_review": "PENDING"
+      "full_resolution_review": "PENDING",
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PASS",
+      "html_embedded": true,
+      "storage_bucket": "github-pages-review",
+      "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
     },
     {
       "product_id": "KBR-06-017",
@@ -364,7 +465,13 @@
       "preview_only": true,
       "image_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-017.webp",
       "asset_status": "WEBP_READY",
-      "full_resolution_review": "PENDING"
+      "full_resolution_review": "PENDING",
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PASS",
+      "html_embedded": true,
+      "storage_bucket": "github-pages-review",
+      "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
     },
     {
       "product_id": "KBR-06-019",
@@ -380,7 +487,13 @@
       "preview_only": true,
       "image_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-019.webp",
       "asset_status": "WEBP_READY",
-      "full_resolution_review": "PENDING"
+      "full_resolution_review": "PENDING",
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PASS",
+      "html_embedded": true,
+      "storage_bucket": "github-pages-review",
+      "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
     },
     {
       "product_id": "KBR-06-020",
@@ -396,7 +509,13 @@
       "preview_only": true,
       "image_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-020.webp",
       "asset_status": "WEBP_READY",
-      "full_resolution_review": "PENDING"
+      "full_resolution_review": "PENDING",
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PASS",
+      "html_embedded": true,
+      "storage_bucket": "github-pages-review",
+      "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
     },
     {
       "product_id": "KBR-06-022",
@@ -412,7 +531,13 @@
       "preview_only": true,
       "image_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH54/KBR-06-022.webp",
       "asset_status": "WEBP_READY",
-      "full_resolution_review": "PENDING"
+      "full_resolution_review": "PENDING",
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PASS",
+      "html_embedded": true,
+      "storage_bucket": "github-pages-review",
+      "review_notes": "Full-resolution visual QA 2026-12-06: patterned closed gift/packaging box, no visible company/seller logo, brand name, QR/barcode or watermark. Source page identifies cow-dung surprise box; exact gift packaging box form is suitable. Review QA pass only; human approval and production promotion remain separate."
     },
     {
       "product_id": "KBR-06-012",
@@ -427,7 +552,13 @@
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH55/KBR-06-012/remote-candidate.webp",
       "full_resolution_review": "PENDING",
-      "preview_only": true
+      "preview_only": true,
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PASS",
+      "html_embedded": true,
+      "storage_bucket": "gramsetu-review-previews",
+      "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
     },
     {
       "product_id": "KBR-06-026",
@@ -442,7 +573,15 @@
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH55/KBR-06-026/remote-candidate.webp",
       "full_resolution_review": "PENDING",
-      "preview_only": true
+      "preview_only": true,
+      "pixel_review_status": "PASS",
+      "brand_review_status": "REJECT",
+      "product_match_status": "PASS",
+      "html_embedded": false,
+      "storage_bucket": "review-rejected",
+      "public_url": null,
+      "rejected": true,
+      "review_notes": "REJECT: prominent printed tree-and-cattle emblem on folder front is logo-like maker identity; no brand-free proof; replace candidate."
     },
     {
       "product_id": "KBR-06-027",
@@ -457,7 +596,15 @@
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH56/KBR-06-027/remote-candidate.webp",
       "full_resolution_review": "PENDING",
-      "preview_only": true
+      "preview_only": true,
+      "pixel_review_status": "PENDING_REVIEW",
+      "brand_review_status": "PENDING",
+      "product_match_status": "REJECT",
+      "html_embedded": false,
+      "storage_bucket": "review-rejected",
+      "public_url": null,
+      "rejected": true,
+      "review_notes": "REJECTED: source is a complete notebook, not a separately sold notebook cover. Product-form mismatch. Public review copy deleted; retained only as private audit metadata."
     },
     {
       "product_id": "KBR-06-032",
@@ -472,7 +619,15 @@
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH56/KBR-06-032/remote-candidate.webp",
       "full_resolution_review": "PENDING",
-      "preview_only": true
+      "preview_only": true,
+      "pixel_review_status": "REJECT",
+      "brand_review_status": "REJECT",
+      "product_match_status": "REJECT",
+      "html_embedded": false,
+      "storage_bucket": "review-rejected",
+      "public_url": null,
+      "rejected": true,
+      "review_notes": "REJECTED: SHUDDHAM brand name/logo is visible on packaging and product labels. Public review copy deleted; retained only as private audit metadata."
     },
     {
       "product_id": "KBR-06-028",
@@ -487,7 +642,13 @@
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH57/KBR-06-028/remote-candidate.webp",
       "full_resolution_review": "PENDING",
-      "preview_only": true
+      "preview_only": true,
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PENDING_REVIEW",
+      "html_embedded": true,
+      "storage_bucket": "gramsetu-review-previews",
+      "review_notes": "No visible company/seller brand or watermark; image is a closed patterned case, but business-card-holder function is not visually established; mapping held."
     },
     {
       "product_id": "KBR-06-029",
@@ -502,7 +663,13 @@
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH57/KBR-06-029/remote-candidate.webp",
       "full_resolution_review": "PENDING",
-      "preview_only": true
+      "preview_only": true,
+      "pixel_review_status": "PASS",
+      "brand_review_status": "PASS",
+      "product_match_status": "PENDING_REVIEW",
+      "html_embedded": true,
+      "storage_bucket": "gramsetu-review-previews",
+      "review_notes": "No visible company/seller brand or watermark; devotional multi-item combo is visible, but corporate-gift-set mapping is not established; mapping held. Adiyogi text is treated as devotional/product text, not seller identity."
     },
     {
       "product_id": "KBR-06-030",
@@ -517,7 +684,15 @@
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH57/KBR-06-030/remote-candidate.webp",
       "full_resolution_review": "PENDING",
-      "preview_only": true
+      "preview_only": true,
+      "pixel_review_status": "PASS",
+      "brand_review_status": "REJECT",
+      "product_match_status": "PASS",
+      "html_embedded": false,
+      "storage_bucket": "review-rejected",
+      "public_url": null,
+      "rejected": true,
+      "review_notes": "REJECT: red maker logo and text visibly printed on desk-kit packaging; replace candidate."
     }
   ],
   "reference_examples": [
@@ -579,9 +754,11 @@
         "rights_status": "PENDING_REVIEW",
         "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Bamboo_Basket.jpg",
         "source_page_url": "https://commons.wikimedia.org/wiki/File:Bamboo_Basket.jpg",
-        "brand_review_status": "PENDING",
-        "pixel_review_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW"
+        "brand_review_status": "PASS",
+        "pixel_review_status": "PASS",
+        "product_match_status": "PASS",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "sha256": "69a6f98c6794a0b749ba8f0ef481fbc47a0579bb38f5e3d7d919036e7b3f2424",
@@ -599,9 +776,11 @@
         "rights_status": "PENDING_REVIEW",
         "source_file_url": "https://images.squarespace-cdn.com/content/v1/619db1f63c018a13038c383d/1644970765882-6177YCRJAOFDJL8RPG6H/grain.jpg",
         "source_page_url": "https://www.chestercommodities.com.au/trade",
-        "brand_review_status": "PENDING",
-        "pixel_review_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW"
+        "brand_review_status": "PASS",
+        "pixel_review_status": "PASS",
+        "product_match_status": "PASS",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "sha256": "1648463f7a3b0712e7051a79d284c8de5cb83ba33cb96d05d27faceacb05b45c",
@@ -619,9 +798,11 @@
         "rights_status": "PENDING_REVIEW",
         "source_file_url": "https://tiimg.tistatic.com/fp/1/007/816/pack-of-1-liter-white-liquid-phenyl-for-remove-odors-kill-bacteria-682.jpg",
         "source_page_url": "https://www.tradeindia.com/products/white-phenyl-liquid-for-household-and-office-floor-cleaning-with-1-liter-plastic-bottle-7768811.html",
-        "brand_review_status": "PENDING",
-        "pixel_review_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW"
+        "brand_review_status": "PASS",
+        "pixel_review_status": "PASS",
+        "product_match_status": "PASS",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "sha256": "5b5e0d3eb9d9be71e4ecbf8a329e8c6c3672bb24694388905e23d84d22343f4b",
@@ -639,9 +820,11 @@
         "rights_status": "PENDING_REVIEW",
         "source_file_url": "https://cdn.prod.website-files.com/67ab0dfbc990f98e7cb23717/67aec18fdfd51eb88168a42a_Dried%20Ginger%20.png",
         "source_page_url": "https://www.natureenrich.com/product/dried-ginger",
-        "brand_review_status": "PENDING",
-        "pixel_review_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW"
+        "brand_review_status": "PASS",
+        "pixel_review_status": "PASS",
+        "product_match_status": "PASS",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "sha256": "e32d1fc2a875e0ad461146ff0161954c24de469bc507f89f9ffd1e31625721ce",
@@ -659,9 +842,11 @@
         "rights_status": "PENDING_REVIEW",
         "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Dried_ginger_slices.jpg",
         "source_page_url": "https://commons.wikimedia.org/wiki/File:Dried_ginger_slices.jpg",
-        "brand_review_status": "PENDING",
-        "pixel_review_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW"
+        "brand_review_status": "PASS",
+        "pixel_review_status": "PASS",
+        "product_match_status": "PASS",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "sha256": "b4fc5e74bde4f888f929229c7e3f65977a21acb47cb5e159863d1cde803bb4be",
@@ -679,9 +864,11 @@
         "rights_status": "PENDING_REVIEW",
         "source_file_url": "https://i.etsystatic.com/33051478/r/il/59ed3a/5709973027/il_794xN.5709973027_4hs2.jpg",
         "source_page_url": "https://www.etsy.com/listing/1640881254/dried-crystallized-ginger-slices-sugar",
-        "brand_review_status": "PENDING",
-        "pixel_review_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW"
+        "brand_review_status": "PASS",
+        "pixel_review_status": "PASS",
+        "product_match_status": "PASS",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "sha256": "ec82a77a9063c8ee25236c5088b6c543afca6832be40236ef49c178ea3551ce0",
@@ -699,9 +886,11 @@
         "rights_status": "PENDING_REVIEW",
         "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Crystallized_ginger_-_Massachusetts.jpg",
         "source_page_url": "https://commons.wikimedia.org/wiki/File:Crystallized_ginger_-_Massachusetts.jpg",
-        "brand_review_status": "PENDING",
-        "pixel_review_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW"
+        "brand_review_status": "PASS",
+        "pixel_review_status": "PASS",
+        "product_match_status": "PASS",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "sha256": "d8faffa9d67775efd802843e67b245571f23d016b4d1acd277514eb3588e54f1",
@@ -719,9 +908,11 @@
         "rights_status": "PENDING_REVIEW",
         "source_file_url": "https://tiimg.tistatic.com/fp/1/007/672/dried-yellow-turmeric-finger-781.jpg",
         "source_page_url": "https://www.tradeindia.com/products/dried-and-a-grade-turmeric-finger-8595449.html",
-        "brand_review_status": "PENDING",
-        "pixel_review_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW"
+        "brand_review_status": "PASS",
+        "pixel_review_status": "PASS",
+        "product_match_status": "PASS",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "sha256": "d809300107b74c4f633fcbcc31204a12ea425c3ec6306e4f0239fa301d41ee99",
@@ -739,9 +930,11 @@
         "rights_status": "PENDING_REVIEW",
         "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Dried_Vasmat_Turmeric_fingers_held_in_hand.jpg",
         "source_page_url": "https://commons.wikimedia.org/wiki/File:Dried_Vasmat_Turmeric_fingers_held_in_hand.jpg",
-        "brand_review_status": "PENDING",
-        "pixel_review_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW"
+        "brand_review_status": "PASS",
+        "pixel_review_status": "PASS",
+        "product_match_status": "PASS",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "sha256": "dcef2b62a100809b127293bf31b86f535bdd732153e0f0f8cf08eab0fd4f4931",
@@ -759,9 +952,11 @@
         "rights_status": "PENDING_REVIEW",
         "source_file_url": "https://media.zid.store/a0059ad0-6a76-4522-b209-a4abe618dd50/81004848-d1a3-402e-bb75-224c0f78e579.png",
         "source_page_url": "https://kayfalasala.com/products/%D9%83%D8%B1%D9%83%D9%85-%D9%85%D8%B7%D8%AD%D9%88%D9%86",
-        "brand_review_status": "PENDING",
-        "pixel_review_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW"
+        "brand_review_status": "PASS",
+        "pixel_review_status": "PASS",
+        "product_match_status": "PASS",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "sha256": "846c863cd2d705ec13883cff5deac2d0b1df88bc3aa484dc7b36391659759bd3",
@@ -779,9 +974,11 @@
         "rights_status": "PENDING_REVIEW",
         "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Turmeric-powder.jpg",
         "source_page_url": "https://commons.wikimedia.org/wiki/File:Turmeric-powder.jpg",
-        "brand_review_status": "PENDING",
-        "pixel_review_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW"
+        "brand_review_status": "PASS",
+        "pixel_review_status": "PASS",
+        "product_match_status": "PASS",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "sha256": "821ee1809d81eabf640963619037656d9a3c220375b4ac3be56771c352f2c440",
@@ -799,9 +996,11 @@
         "rights_status": "PENDING_REVIEW",
         "source_file_url": "https://static.kuma.tridge.com/2026-03-13/images/product_thumbnails/dehydrated-yellow-onion-flakes.jpg",
         "source_page_url": "https://www.tridge.com/market-overview/dehydrated-yellow-onion-flakes/IN",
-        "brand_review_status": "PENDING",
-        "pixel_review_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW"
+        "brand_review_status": "PASS",
+        "pixel_review_status": "PASS",
+        "product_match_status": "PASS",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "sha256": "9e66edd668ccdc76e7b341204cfedb95fa823ffa53f65979be1fd640250dc298",
@@ -819,9 +1018,11 @@
         "rights_status": "PENDING_REVIEW",
         "source_file_url": "https://www.decoty.com/storage/BasicImage/Onion_Powder1.png",
         "source_page_url": "https://www.decoty.com/catalogItems/view/onion-powder",
-        "brand_review_status": "PENDING",
-        "pixel_review_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW"
+        "brand_review_status": "PASS",
+        "pixel_review_status": "PASS",
+        "product_match_status": "PASS",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "sha256": "41d508e31002d88cf04025a3e480be6d836fbace1917545c4b1765ca09ece81f",
@@ -839,9 +1040,11 @@
         "rights_status": "PENDING_REVIEW",
         "source_file_url": "https://www.brglobaltrade.com/wp-content/uploads/2025/02/Pink-Guava-Pure-Supplier-In-India-600x600.webp",
         "source_page_url": "https://www.brglobaltrade.com/frozen-fruit-purees-pulp/pink-guava-puree/",
-        "brand_review_status": "PENDING",
-        "pixel_review_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW"
+        "brand_review_status": "PASS",
+        "pixel_review_status": "PASS",
+        "product_match_status": "PASS",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "sha256": "7881d2f6b89475402df47c02cdd78e4990bb0ed1ebec623f91b0d2cc537987ab",
@@ -859,9 +1062,11 @@
         "rights_status": "PENDING_REVIEW",
         "source_file_url": "https://bodenaturkost.cstatic.com/media/56/a1/11/1764320863/D1764320472999.jpg?ts=1764320863",
         "source_page_url": "https://www.bodenaturkost.de/lang/en-GB/Organic-millet-flakes/20506",
-        "brand_review_status": "PENDING",
-        "pixel_review_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW"
+        "brand_review_status": "PASS",
+        "pixel_review_status": "PASS",
+        "product_match_status": "PASS",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "sha256": "b261d559f642130e01612c1281874087da56226fdfb6e9418921b34148f50dcd",
@@ -879,9 +1084,11 @@
         "rights_status": "PENDING_REVIEW",
         "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Millet_flakes.jpg",
         "source_page_url": "https://commons.wikimedia.org/wiki/File:Millet_flakes.jpg",
-        "brand_review_status": "PENDING",
-        "pixel_review_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW"
+        "brand_review_status": "PASS",
+        "pixel_review_status": "PASS",
+        "product_match_status": "PASS",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "sha256": "e90d34cb9806338bee0c74eb2519dd8720717522617191e2d6f6d613e40b0a65",
@@ -899,9 +1106,11 @@
         "rights_status": "PENDING_REVIEW",
         "source_file_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Ginger_powder_%281%29.jpg",
         "source_page_url": "https://commons.wikimedia.org/wiki/File:Ginger_powder_(1).jpg",
-        "brand_review_status": "PENDING",
-        "pixel_review_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW"
+        "brand_review_status": "PASS",
+        "pixel_review_status": "PASS",
+        "product_match_status": "PENDING_REVIEW",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "No visible company/seller logo or watermark; powder image is readable but exact ginger-powder form is not sufficiently distinctive; mapping held."
       }
     ],
     "mapping_hold": 1
@@ -920,12 +1129,12 @@
     "https://manish91082-coder.github.io/gramsetu/batch-13-review.html"
   ],
   "batch49": {
-    "status": "IN_REVIEW",
+    "status": "QA_COMPLETE",
     "webp_files": 5,
     "remote_candidates": 5,
     "unique_selected_skus": 5,
     "review_html_embeds": 5,
-    "full_resolution_review_pass": 0,
+    "full_resolution_review_pass": 5,
     "human_approved": 0,
     "production_embeds": 0,
     "bucket": "gramsetu-review-previews",
@@ -944,12 +1153,14 @@
         "source_file_url": "https://gosetu.co.in/storage/photos/shares/cow-dung-mobile-stand/cow-dung-mobile-stand.jpg",
         "source_title": "Cow Dung Mobile Stand",
         "rights_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW",
-        "pixel_review_status": "PENDING_REVIEW",
-        "brand_review_status": "PENDING",
+        "product_match_status": "PASS",
+        "pixel_review_status": "PASS",
+        "brand_review_status": "PASS",
         "preview_only": true,
         "html_embedded": true,
-        "html_release": "BATCH49-REVIEW"
+        "html_release": "BATCH49-REVIEW",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "product_id": "KBR-06-009",
@@ -964,12 +1175,14 @@
         "source_file_url": "https://gosetu.co.in/storage/photos/shares/cow-dung-t-light/cow-dung-_t-light.jpg",
         "source_title": "Cow Dung T-Light Stand",
         "rights_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW",
-        "pixel_review_status": "PENDING_REVIEW",
-        "brand_review_status": "PENDING",
+        "product_match_status": "PASS",
+        "pixel_review_status": "PASS",
+        "brand_review_status": "PASS",
         "preview_only": true,
         "html_embedded": true,
-        "html_release": "BATCH49-REVIEW"
+        "html_release": "BATCH49-REVIEW",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "product_id": "KBR-06-013",
@@ -984,12 +1197,14 @@
         "source_file_url": "https://pushmycart.com/cdn/shop/files/unnamed_1200x1200.webp?v=1758278344",
         "source_title": "Pure Cow Dung Diyas Pack",
         "rights_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW",
-        "pixel_review_status": "PENDING_REVIEW",
-        "brand_review_status": "PENDING",
+        "product_match_status": "PASS",
+        "pixel_review_status": "PASS",
+        "brand_review_status": "PASS",
         "preview_only": true,
         "html_embedded": true,
-        "html_release": "BATCH49-REVIEW"
+        "html_release": "BATCH49-REVIEW",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "product_id": "KBR-06-014",
@@ -1004,12 +1219,14 @@
         "source_file_url": "https://garuda.one/storage/product/97007/SDMVV587IENCa.webp",
         "source_title": "Gift Box Made from Cow Dung/Gobar",
         "rights_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW",
-        "pixel_review_status": "PENDING_REVIEW",
-        "brand_review_status": "PENDING",
+        "product_match_status": "PASS",
+        "pixel_review_status": "PASS",
+        "brand_review_status": "PASS",
         "preview_only": true,
         "html_embedded": true,
-        "html_release": "BATCH49-REVIEW"
+        "html_release": "BATCH49-REVIEW",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "product_id": "KBR-06-015",
@@ -1024,12 +1241,14 @@
         "source_file_url": "https://cowmade.com/cdn/shop/files/1_d0dc95a8-cab0-4e69-b3db-17357dc1aa08.jpg?v=1711535145",
         "source_title": "Sun Wall Hanging Decor",
         "rights_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW",
-        "pixel_review_status": "PENDING_REVIEW",
-        "brand_review_status": "PENDING",
+        "product_match_status": "PASS",
+        "pixel_review_status": "PASS",
+        "brand_review_status": "PASS",
         "preview_only": true,
         "html_embedded": true,
-        "html_release": "BATCH49-REVIEW"
+        "html_release": "BATCH49-REVIEW",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       }
     ]
   },
@@ -1061,15 +1280,16 @@
       "KBR-06-027",
       "KBR-06-030",
       "KBR-06-032"
-    ]
+    ],
+    "mapping_hold": 5
   },
   "batch50": {
-    "status": "IN_REVIEW",
+    "status": "QA_COMPLETE",
     "webp_files": 2,
     "remote_candidates": 2,
     "unique_selected_skus": 2,
     "review_html_embeds": 2,
-    "full_resolution_review_pass": 0,
+    "full_resolution_review_pass": 2,
     "human_approved": 0,
     "production_embeds": 0,
     "bucket": "gramsetu-review-previews",
@@ -1084,7 +1304,14 @@
         "sha256_hex": "e7160cdd2233488be820fab6175a755c173499aab90332ecdb3706e1ddec7d39",
         "source_page_url": "https://cowmade.com/products/handmade-cow-dung-pen-pencil-holder-stand-multi-purpose-office-desk",
         "source_file_url": "https://cowmade.com/cdn/shop/files/5_ce529da1-edc4-4d62-8d53-1043a90cf685.jpg?v=1712146769&width=1445",
-        "source_title": "Handmade Cow Dung Pen Pencil Holder Stand"
+        "source_title": "Handmade Cow Dung Pen Pencil Holder Stand",
+        "pixel_review_status": "PASS",
+        "brand_review_status": "PASS",
+        "product_match_status": "PASS",
+        "preview_only": true,
+        "html_embedded": true,
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "product_id": "KBR-06-016",
@@ -1095,17 +1322,24 @@
         "sha256_hex": "628b797af4d64c57854d77c9514d3a88a490a01fbad7552f7c0bb16d2d7c2c89",
         "source_page_url": "https://www.krishakagrotechlimited.in/cow-dung-ganesha-idol.htm",
         "source_file_url": "https://2.wlimg.com/product_images/bc-500/2026/3/15816613/cow-dung-ganesha-idol-8617705-pv1.jpeg",
-        "source_title": "Cow Dung Ganesha Idol"
+        "source_title": "Cow Dung Ganesha Idol",
+        "pixel_review_status": "PASS",
+        "brand_review_status": "PASS",
+        "product_match_status": "PASS",
+        "preview_only": true,
+        "html_embedded": true,
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       }
     ]
   },
   "batch51": {
-    "status": "IN_REVIEW",
+    "status": "QA_COMPLETE",
     "webp_files": 2,
     "remote_candidates": 2,
     "unique_selected_skus": 2,
     "review_html_embeds": 2,
-    "full_resolution_review_pass": 0,
+    "full_resolution_review_pass": 2,
     "human_approved": 0,
     "production_embeds": 0,
     "bucket": "gramsetu-review-previews",
@@ -1124,12 +1358,14 @@
         "source_file_url": "https://kalyancrafts.com/cdn/shop/files/kc-cd-ganesh-wall-panel-cat.jpg?v=1793192070&width=3840",
         "source_title": "Cow Dung Ganesh Wall Panel",
         "rights_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW",
-        "pixel_review_status": "PENDING_REVIEW",
-        "brand_review_status": "PENDING",
+        "product_match_status": "PASS",
+        "pixel_review_status": "PASS",
+        "brand_review_status": "PASS",
         "preview_only": true,
         "html_embedded": true,
-        "html_release": "BATCH51-REVIEW"
+        "html_release": "BATCH51-REVIEW",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "product_id": "KBR-06-011",
@@ -1144,22 +1380,24 @@
         "source_file_url": "https://ekatmitagaumayutpad.com/media/vendor/inventory/product/images/Screenshot_20260131_133335_WhatsAppBusiness.jpg",
         "source_title": "Gaumay Pooja Thal (10 inch full size)",
         "rights_status": "PENDING_REVIEW",
-        "product_match_status": "PENDING_REVIEW",
-        "pixel_review_status": "PENDING_REVIEW",
-        "brand_review_status": "PENDING",
+        "product_match_status": "PASS",
+        "pixel_review_status": "PASS",
+        "brand_review_status": "PASS",
         "preview_only": true,
         "html_embedded": true,
-        "html_release": "BATCH51-REVIEW"
+        "html_release": "BATCH51-REVIEW",
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       }
     ]
   },
   "batch52": {
-    "status": "IN_REVIEW",
+    "status": "QA_COMPLETE",
     "webp_files": 5,
     "remote_candidates": 5,
     "unique_selected_skus": 5,
     "review_html_embeds": 5,
-    "full_resolution_review_pass": 0,
+    "full_resolution_review_pass": 5,
     "human_approved": 0,
     "production_embeds": 0,
     "storage_locations": [
@@ -1179,7 +1417,13 @@
         "sha256": "d4ed7056df47ea08d728dbbe58ccc6d60d1e14937b005396830aa6c54420572d",
         "source_page_url": "https://www.gaueraorganics.com/products/gauera-shubh-labh",
         "source_title": "Shubh and Labh Cow-Dung Doorway Plaques",
-        "preview_only": true
+        "preview_only": true,
+        "pixel_review_status": "PASS",
+        "brand_review_status": "PASS",
+        "product_match_status": "PASS",
+        "html_embedded": true,
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "product_id": "KBR-06-010",
@@ -1192,7 +1436,13 @@
         "sha256": "30549d1a7e0bc87baa365198a16c626c146cc484e596b2d855983eacf0452e3e",
         "source_page_url": "https://swadeshibandhu.in/product/cow-dung-vase/",
         "source_title": "Cow Dung Vase · product image 197.png",
-        "preview_only": true
+        "preview_only": true,
+        "pixel_review_status": "PASS",
+        "brand_review_status": "PASS",
+        "product_match_status": "PASS",
+        "html_embedded": true,
+        "storage_bucket": "github-pages-review",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "product_id": "KBR-06-017",
@@ -1205,7 +1455,13 @@
         "sha256": "ee20804cbbbc17b9ff65282d0401019c5f7e40a4319c6e98a5b8e1376b9e12d6",
         "source_page_url": "https://kalyancrafts.com/products/cow-dung-home-vastu-pooja-combo",
         "source_title": "Cow Dung Home Vastu Pooja Combo · product hero",
-        "preview_only": true
+        "preview_only": true,
+        "pixel_review_status": "PASS",
+        "brand_review_status": "PASS",
+        "product_match_status": "PASS",
+        "html_embedded": true,
+        "storage_bucket": "github-pages-review",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "product_id": "KBR-06-019",
@@ -1218,7 +1474,13 @@
         "sha256": "deac9e54ca60b476ee048886e0ef00e536e177159a15416e7613c2aa19823ff2",
         "source_page_url": "https://kalyancrafts.com/products/gaumaya-diwali-gift-combo",
         "source_title": "GauMaya Diwali Gift Combo · premium gift box set",
-        "preview_only": true
+        "preview_only": true,
+        "pixel_review_status": "PASS",
+        "brand_review_status": "PASS",
+        "product_match_status": "PASS",
+        "html_embedded": true,
+        "storage_bucket": "github-pages-review",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "product_id": "KBR-06-020",
@@ -1231,17 +1493,23 @@
         "sha256": "c3fd7db49536105af12e22b7a10bcc8024911096f3b8838dc466c43fcec0441c",
         "source_page_url": "https://kalyancrafts.com/products/gau-spiritual-gift-collection",
         "source_title": "Gau Spiritual Gift Collection",
-        "preview_only": true
+        "preview_only": true,
+        "pixel_review_status": "PASS",
+        "brand_review_status": "PASS",
+        "product_match_status": "PASS",
+        "html_embedded": true,
+        "storage_bucket": "github-pages-review",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       }
     ]
   },
   "batch53": {
-    "status": "IN_REVIEW",
-    "webp_files": 2,
+    "status": "QA_COMPLETE_WITH_REJECTION",
+    "webp_files": 1,
     "remote_candidates": 2,
-    "unique_selected_skus": 2,
-    "review_html_embeds": 2,
-    "full_resolution_review_pass": 0,
+    "unique_selected_skus": 1,
+    "review_html_embeds": 1,
+    "full_resolution_review_pass": 1,
     "human_approved": 0,
     "production_embeds": 0,
     "bucket": "gramsetu-review-previews",
@@ -1252,15 +1520,20 @@
         "product_name": "गोमय की-होल्डर (Key Holder)",
         "category": "gobar",
         "object_key": "gramsetu/BATCH53/KBR-06-008/remote-candidate.webp",
-        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH53/KBR-06-008/remote-candidate.webp",
+        "public_url": null,
         "mime_type": "image/webp",
         "byte_size": 404668,
         "sha256": "812ec40a75b0da5925433353c64368322d7afc4952c7ab91a1d62a3b3167d2bb",
         "source_page_url": "https://amritksheer.com/products/hand-painted-cow-dung-key-holder-featuring-traditional-warli-art",
         "source_title": "Hand-painted cow dung key holder featuring traditional Warli art",
-        "brand_review_status": "PENDING",
-        "product_match_status": "PENDING_REVIEW",
-        "preview_only": true
+        "brand_review_status": "PASS",
+        "product_match_status": "REJECT",
+        "preview_only": true,
+        "pixel_review_status": "PASS",
+        "html_embedded": false,
+        "storage_bucket": "review-rejected",
+        "rejected": true,
+        "review_notes": "Brand-free pixels, but product form is a decorative circular plaque; no key hooks/holder function visible. Exact SKU mismatch."
       },
       {
         "product_id": "KBR-06-010",
@@ -1273,19 +1546,24 @@
         "sha256": "58c80a579b256bc1fd76db7693532b9a04b4e4d4264493c480aa021a9f17770d",
         "source_page_url": "https://www.thehost.store/products/inala-vase-round-made-from-cow-manure",
         "source_title": "Inala Vase Round | Crafted From Cow Manure",
-        "brand_review_status": "PENDING",
-        "product_match_status": "PENDING_REVIEW",
-        "preview_only": true
+        "brand_review_status": "PASS",
+        "product_match_status": "PASS",
+        "preview_only": true,
+        "pixel_review_status": "PASS",
+        "html_embedded": true,
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       }
-    ]
+    ],
+    "rejected_assets": 1
   },
   "batch54": {
-    "status": "IN_REVIEW",
-    "webp_files": 3,
+    "status": "QA_COMPLETE_WITH_REJECTION",
+    "webp_files": 2,
     "remote_candidates": 3,
-    "unique_selected_skus": 3,
-    "review_html_embeds": 3,
-    "full_resolution_review_pass": 0,
+    "unique_selected_skus": 2,
+    "review_html_embeds": 2,
+    "full_resolution_review_pass": 2,
     "human_approved": 0,
     "production_embeds": 0,
     "storage_locations": [
@@ -1299,13 +1577,20 @@
         "product_name": "गोमय फोटो फ्रेम (Photo Frame)",
         "category": "gobar",
         "object_key": "gramsetu/BATCH54/KBR-06-003/remote-candidate.webp",
-        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH54/KBR-06-003/remote-candidate.webp",
+        "public_url": null,
         "mime_type": "image/webp",
         "byte_size": 105782,
         "sha256": "9ed455de4299a76ec49bd51a41e19d4ce7a0812d1478825de22209c91d27ada6",
         "source_page_url": "https://giftsrotary.com/product/handcrafted-cow-dung-photo-frame/",
         "source_title": "Handcrafted Cow Dung Photo Frame | Eco-Friendly Decor",
-        "preview_only": true
+        "preview_only": true,
+        "pixel_review_status": "PASS",
+        "brand_review_status": "REJECT",
+        "product_match_status": "PASS",
+        "html_embedded": false,
+        "storage_bucket": "review-rejected",
+        "rejected": true,
+        "review_notes": "REJECT: visible printed cow/brand badge on photo-frame base; do not crop away product identity; source replacement required."
       },
       {
         "product_id": "KBR-06-006",
@@ -1318,7 +1603,13 @@
         "sha256": "f31a6606f95f0d82a0fe0bf7474988cfdd163699239b343f40407394a6901bfc",
         "source_page_url": "https://amritksheer.com/products/desi-cow-dung-desk-organizer-with-swastik-and-watch",
         "source_title": "Desi cow dung Desk Organizer with swastik and watch",
-        "preview_only": true
+        "preview_only": true,
+        "pixel_review_status": "PASS",
+        "brand_review_status": "PASS",
+        "product_match_status": "PASS",
+        "html_embedded": true,
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "product_id": "KBR-06-022",
@@ -1331,9 +1622,16 @@
         "sha256": "61d4103aa7525513f6573f0a5201836301ac5068b4e185739b26623dd1365168",
         "source_page_url": "https://garudalife.in/suprise-box-made-from-cow-dung-gobar",
         "source_title": "Cow Dung Surprise Box · closed patterned box product photo",
-        "preview_only": true
+        "preview_only": true,
+        "pixel_review_status": "PASS",
+        "brand_review_status": "PASS",
+        "product_match_status": "PASS",
+        "html_embedded": true,
+        "storage_bucket": "github-pages-review",
+        "review_notes": "Full-resolution visual QA 2026-12-06: patterned closed gift/packaging box, no visible company/seller logo, brand name, QR/barcode or watermark. Source page identifies cow-dung surprise box; exact gift packaging box form is suitable. Review QA pass only; human approval and production promotion remain separate."
       }
-    ]
+    ],
+    "rejected_assets": 1
   },
   "batch09": {
     "status": "RECONCILIATION_ONLY",
@@ -1345,12 +1643,12 @@
     "notes": "Five existing assets merged into Batch06 (four) and Batch08 (one); this page no longer duplicates image embeds."
   },
   "batch55": {
-    "status": "IN_REVIEW",
-    "webp_files": 2,
+    "status": "QA_COMPLETE_WITH_REJECTION",
+    "webp_files": 1,
     "remote_candidates": 2,
-    "unique_selected_skus": 2,
-    "review_html_embeds": 2,
-    "full_resolution_review_pass": 0,
+    "unique_selected_skus": 1,
+    "review_html_embeds": 1,
+    "full_resolution_review_pass": 1,
     "human_approved": 0,
     "production_embeds": 0,
     "bucket": "gramsetu-review-previews",
@@ -1367,28 +1665,38 @@
         "sha256": "0861c272008b8e16081e38d5ebd0325b50171823b621f8d7e50547403f4d9ebb",
         "source_page_url": "https://www.gangadham.co.in/cow-dung-products.htm",
         "source_title": "Cow Dung Dhoop Stand",
-        "brand_review_status": "PENDING",
-        "product_match_status": "PENDING_REVIEW",
+        "brand_review_status": "PASS",
+        "product_match_status": "PASS",
         "material_review_status": "PENDING",
-        "preview_only": true
+        "preview_only": true,
+        "pixel_review_status": "PASS",
+        "html_embedded": true,
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "Full-resolution WebP visually inspected: no visible company/manufacturer/retailer/seller logo, brand name, QR/barcode identity or commercial watermark; image form is consistent with SKU."
       },
       {
         "product_id": "KBR-06-026",
         "product_name": "गोमय फाइल फोल्डर (Eco File Folder)",
         "category": "gobar",
         "object_key": "gramsetu/BATCH55/KBR-06-026/remote-candidate.webp",
-        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH55/KBR-06-026/remote-candidate.webp",
+        "public_url": null,
         "mime_type": "image/webp",
         "byte_size": 37992,
         "sha256": "f074535857eda7c63bf5192c3a27e5ed146bbce13d98ca16738e0cb1db5afa98",
         "source_page_url": "https://www.gaukriti.com/products/file-folder-with-pocket-seed",
         "source_title": "File Folder with Pocket Seed (S117)",
-        "brand_review_status": "PENDING",
-        "product_match_status": "PENDING_REVIEW",
+        "brand_review_status": "REJECT",
+        "product_match_status": "PASS",
         "material_review_status": "PENDING_CLAIM_UNCONFIRMED",
-        "preview_only": true
+        "preview_only": true,
+        "pixel_review_status": "PASS",
+        "html_embedded": false,
+        "storage_bucket": "review-rejected",
+        "rejected": true,
+        "review_notes": "REJECT: prominent printed tree-and-cattle emblem on folder front is logo-like maker identity; no brand-free proof; replace candidate."
       }
-    ]
+    ],
+    "rejected_assets": 1
   },
   "batch55_scope": {
     "selected_skus": [
@@ -1414,11 +1722,11 @@
     "notes": "Two source images rejected and no longer displayed: full notebook is not the separate Notebook Cover SKU; the pilgrimage puja combo shows SHUDDHAM brand and exact SKU mapping was unproven. Both SKUs returned to discovery."
   },
   "batch57": {
-    "status": "IN_REVIEW",
-    "webp_files": 3,
+    "status": "QA_COMPLETE_MAPPING_HOLD",
+    "webp_files": 2,
     "remote_candidates": 3,
-    "unique_selected_skus": 3,
-    "review_html_embeds": 3,
+    "unique_selected_skus": 2,
+    "review_html_embeds": 2,
     "full_resolution_review_pass": 0,
     "human_approved": 0,
     "production_embeds": 0,
@@ -1436,9 +1744,13 @@
         "sha256": "2a494d72cb48c1a839d9d603b7585332497f564544a81d73f09bc31c7bb40c3a",
         "source_page_url": "https://garudalife.in/business-card-holder-made-from-cow-dung-gobar",
         "source_title": "Business Card Holder Made from Cow Dung/gobar",
-        "brand_review_status": "PENDING",
+        "brand_review_status": "PASS",
         "product_match_status": "PENDING_REVIEW",
-        "preview_only": true
+        "preview_only": true,
+        "pixel_review_status": "PASS",
+        "html_embedded": true,
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "No visible company/seller brand or watermark; image is a closed patterned case, but business-card-holder function is not visually established; mapping held."
       },
       {
         "product_id": "KBR-06-029",
@@ -1451,26 +1763,37 @@
         "sha256": "dbc63ece4cbbe1c1fe6ce23af8c454a9d04ae3491137a9f6d9e2144f30f1bd85",
         "source_page_url": "https://kalyancrafts.com/products/cow-dung-divine-combo-set",
         "source_title": "Cow Dung Divine Combo Set · gift box collection",
-        "brand_review_status": "PENDING",
-        "product_match_status": "PROVISIONAL_GIFT_SET_MATCH",
-        "preview_only": true
+        "brand_review_status": "PASS",
+        "product_match_status": "PENDING_REVIEW",
+        "preview_only": true,
+        "pixel_review_status": "PASS",
+        "html_embedded": true,
+        "storage_bucket": "gramsetu-review-previews",
+        "review_notes": "No visible company/seller brand or watermark; devotional multi-item combo is visible, but corporate-gift-set mapping is not established; mapping held. Adiyogi text is treated as devotional/product text, not seller identity."
       },
       {
         "product_id": "KBR-06-030",
         "product_name": "गोमय एग्जीक्यूटिव डेस्क किट (Executive Desk Kit)",
         "category": "gobar",
         "object_key": "gramsetu/BATCH57/KBR-06-030/remote-candidate.webp",
-        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH57/KBR-06-030/remote-candidate.webp",
+        "public_url": null,
         "mime_type": "image/webp",
         "byte_size": 9904,
         "sha256": "94e9e83e5a3d39d1ef7973528128ba87912ef912642818950596c43be32eadb5",
         "source_page_url": "https://garudalife.in/table-top-stationary-made-from-cow-dung-gobar",
         "source_title": "Table Top Stationary Made from Cow Dung/gobar",
-        "brand_review_status": "PENDING",
-        "product_match_status": "PROVISIONAL_DESK_KIT_MATCH",
-        "preview_only": true
+        "brand_review_status": "REJECT",
+        "product_match_status": "PASS",
+        "preview_only": true,
+        "pixel_review_status": "PASS",
+        "html_embedded": false,
+        "storage_bucket": "review-rejected",
+        "rejected": true,
+        "review_notes": "REJECT: red maker logo and text visibly printed on desk-kit packaging; replace candidate."
       }
-    ]
+    ],
+    "mapping_hold": 2,
+    "rejected_assets": 1
   },
   "review_html_embeds": 40,
   "batch56_assets_rejected": [
@@ -1499,9 +1822,9 @@
     "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/batch-11-review.html"
   },
   "batch58": {
-    "status": "IN_REVIEW",
-    "webp_files": 4,
-    "unique_selected_skus": 4,
+    "status": "QA_COMPLETE_MAPPING_HOLD",
+    "webp_files": 3,
+    "unique_selected_skus": 3,
     "review_html_embeds": 3,
     "full_resolution_review_pass": 0,
     "human_approved": 0,
@@ -1547,11 +1870,12 @@
         "reason": "Visible printed branding/graphic marks on inside lid/insert; rejected under BRAND-FREE-v1.",
         "replacement_required": true
       }
-    ]
+    ],
+    "mapping_hold": 3
   },
   "full_resolution_review_checked": 45,
   "brand_pixel_pass_mapping_hold": 6,
-  "latest_source_commit": "e58c7f8c3e7eb9813c356123a41bd378b2f11457",
+  "latest_source_commit": "b047c44e4ec37f45fa769c4959948743ce389d5c",
   "github_pages_deployment_for_latest_commit": "NOT_YET_VERIFIED",
   "active_review_webp_files": 40,
   "active_review_sku_ids": 34,
@@ -1560,5 +1884,6 @@
   "full_resolution_qa_pixel_brand_pass": 40,
   "full_resolution_qa_rejected": 7,
   "latest_continuity_commit": "7676e658e0e4e7bd83debe6d550c7181efb51ccc",
-  "latest_status_commit": "PENDING_STATUS_COMMIT"
-}\n
+  "latest_status_commit": "8b2065505d04e733532a601f5eff28ba574eb933",
+  "latest_qa_report_commit": "e58c7f8c3e7eb9813c356123a41bd378b2f11457"
+}
