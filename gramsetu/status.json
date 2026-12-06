@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-06T18:32:00Z",
+  "updated_at": "2026-12-06T18:36:00Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -16,7 +16,7 @@
   "full_resolution_review_pass": 34,
   "human_approved": 0,
   "new_webp_files": 47,
-  "new_html_embedded": 0,
+  "new_html_embedded": 28,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
   "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_BATCH02_TO_BATCH13_REVIEW_AND_AUDIT_PAGES",
@@ -1259,8 +1259,9 @@
     "human_approved": 0,
     "production_embedded": 0,
     "selected_scope_source": "BATCH42D-200SKU-IMAGE-STATUS-AND-EVIDENCE-v5.csv",
-    "full_visual_pass_pending_approval": 26,
-    "mapping_hold": 6
+    "full_visual_pass_pending_approval": 0,
+    "mapping_hold": 6,
+    "preview_published_rights_pending": 26
   },
   "batch43_gobar": {
     "total_skus": 32,
@@ -1876,15 +1877,15 @@
   "full_resolution_review_checked": 45,
   "brand_pixel_pass_mapping_hold": 6,
   "latest_source_commit": "c8e834be4256ad79330b777ba360a5dd9e89dd78",
-  "github_pages_deployment_for_latest_commit": "PENDING",
+  "github_pages_deployment_for_latest_commit": "SUCCESS",
   "active_review_webp_files": 40,
   "active_review_sku_ids": 34,
   "full_resolution_active_checked": 40,
   "full_resolution_active_pending": 0,
   "full_resolution_qa_pixel_brand_pass": 40,
   "full_resolution_qa_rejected": 7,
-  "latest_continuity_commit": "6215bdc7cbecb5c21a3a15fabeac0a2b3c63c6e4",
-  "latest_status_commit": "c9f4146403f49c51f0a08773496c53d7f2270b73",
+  "latest_continuity_commit": "5b3815a3e0574a57b59321cc06c20dff36692439",
+  "latest_status_commit": "7e8f5549b85a1951331aad9f7ab1095ac343bff4",
   "latest_qa_report_commit": "e58c7f8c3e7eb9813c356123a41bd378b2f11457",
   "latest_qa_pass_preview_manifest_commit": "e624aa0c0987c31f7a5a833ff4c2e83a2da1712d",
   "latest_qa_pass_preview_workflow_commit": "cab8fc3465003af51c7b60d1eedfcaade0ca7151",
@@ -1894,8 +1895,8 @@
   "qa_pass_preview_webp_files": 28,
   "qa_pass_preview_html_img_tags": 28,
   "qa_pass_preview_pages_workflow_id": 47685368888,
-  "qa_pass_preview_pages_workflow_status": "pending",
-  "qa_pass_preview_live_verified": false,
+  "qa_pass_preview_pages_workflow_status": "success",
+  "qa_pass_preview_live_verified": true,
   "batch59": {
     "status": "RESEARCH",
     "expected_skus": 28,
@@ -1935,5 +1936,9 @@
       "KBR-05-025",
       "KBR-05-026"
     ]
-  }
+  },
+  "qa_pass_preview_pages_deployment_commit": "7e8f5549b85a1951331aad9f7ab1095ac343bff4",
+  "qa_pass_preview_deployment_success": true,
+  "qa_pass_preview_http_verified": false,
+  "qa_pass_preview_urls_reconciled_in_neon": true
 }
