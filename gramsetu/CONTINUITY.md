@@ -191,3 +191,25 @@ Important: These are remote image URLs, not locally downloaded originals or Neon
 
 ### Exact resume point
 Open Batch 01 HTML and check whether all ten images render. Replace any failed/hotlink-blocked source. Then retrieve original binaries where the source allows, create optimized WebP, store them centrally and embed the approved asset into the main catalogue. Continue the next SKU batch after these ten; do not repeat these IDs.
+
+
+## 12. BATCH48 real WebP assets and online review HTML — 6 December 2026
+
+This section supersedes earlier sections' zero-WebP / empty-review-bucket counts.
+
+- Server-side Neon Function: `gswebp48`, Node.js 24. Deployed successfully on branch `br-dry-firefly-bipkh5qy`; it reads cloud storage directly, verifies source SHA-256 for staged originals, converts to WebP, validates the RIFF/WEBP signature and image/webp response type, then uploads to Neon object storage.
+- Conversion result: **17/17 WebP files stored successfully** — 10 remote candidate images and 7 staged-original derivatives.
+- Exact original SHA-256 verification: **7/7**. The expected hashes already in the Neon media asset ledger matched the bytes read from private staged objects before conversion.
+- Unique product SKUs represented: **12**. These are review alternatives, not 12 completed or approved product mappings. MP-0137, MP-0138, MP-0161, MP-0162 and MP-0177 have both a remote candidate and a staged-original variant.
+- Neon review bucket: `gramsetu-review-previews` (public read). All 17 WebPs are in this bucket, not the production bucket.
+- Neon ledger: all 17 derivative rows recorded in `gramsetu_media_assets` with `batch_id=BATCH48`, `mime_type=image/webp`, `preview_only=true`, `html_embedded=true`, `html_release=BATCH48-REVIEW`. The 10 source candidate records have `asset_status=WEBP_READY`.
+- Batch ledger: `BATCH48` has 17 binaries uploaded, 17 review HTML embeds, 0 approved assets, status `IN_REVIEW`.
+- Online review gallery commit: `6530010a54e074c15c96f0b5c2e88ce06691fa0d`.
+- Review URL: https://manish91082-coder.github.io/gramsetu/batch-02-review.html
+- Main online dashboard: `https://manish91082-coder.github.io/gramsetu/`; it now links to the BATCH48 review gallery and separates review-WebP counts from production-embed counts.
+- Production bucket `gramsetu-product-images`: **0 objects**. Production catalogue embeds: **0**. Full-resolution brand/product-form approvals: **0**. These must not be counted as completed images yet.
+- The 10 remote images only had thumbnail-level brand/product-form preview screening before conversion; full-size review remains necessary. The staged originals' hash checks establish byte integrity only, not visual brand or product-form pass.
+- Existing brand-free rules remain unchanged: no visible brand/company/seller/logo/name; plain unbranded containers are allowed; crop/retouch only a removable label/edge without altering the product; do not remove photographer/copyright watermarks; never reuse one generic image across different SKUs.
+- `OPP-0105` remains pending for its own distinct phenyl image; do not reuse `FRD-050`. Pani Puri remains a reference example because the recovered master has no matching SKU.
+- Baseline remains v1.50 Batch42C, 1,203 SKUs. Selected 200 scope and 1,110 eligible refresh queue have not changed. The 12 represented SKUs are not complete, and category slices remain overlapping subsets of the same selected 200.
+- Next exact action: inspect the 17 review WebPs at full resolution; mark only visually verified exact-product/no-brand files approved, copy only those to production storage and update the live catalogue. Then continue selected 200 by non-duplicate 50-SKU batches, followed by remaining 1,110 records.
