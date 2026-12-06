@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-06T18:07:42.919Z",
+  "updated_at": "2026-12-06T18:18:00Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -13,7 +13,7 @@
   "sha256_verified": 7,
   "remote_visual_candidates": 10,
   "visual_brand_screen_pass": 10,
-  "full_resolution_review_pass": 1,
+  "full_resolution_review_pass": 34,
   "human_approved": 0,
   "new_webp_files": 47,
   "new_html_embedded": 0,
@@ -530,7 +530,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "BATCH48–51 now contain 26 actual WebP review assets, embedded in four public review galleries. Selected 200 has 19 review-ready SKUs and 181 pending discovery. Full-resolution QA/human approval remain 0; production catalogue embeds and production bucket images remain 0.",
-  "next_resume_step": "Complete full-resolution QA of the remaining 40 active review WebPs across BATCH48–BATCH58. Preserve pending exact-SKU mappings for KBR-06-018, KBR-06-021 and KBR-06-031; find a clean distinct replacement for rejected KBR-06-023. Do not begin BATCH59 or production promotion until this QA pass is complete.",
+  "next_resume_step": "Publish the 28 distinct exact-form QA-pass product images (26 selected-200 SKUs plus 2 outside-scope master SKUs) to Neon gramsetu-product-images through a secure cloud-to-cloud route, then embed them in the online catalogue. Keep 6 mapping holds and 168 selected-200 SKUs pending discovery. Do not begin BATCH59 until production publishing and the first live embeds are verified.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -546,18 +546,18 @@
     "note": "Batch-01 HTML review board contains ten separate product img tags. Image bytes are remote URLs, not packaged binaries.",
     "new_webp_files": 0
   },
-  "review_webp_files": 44,
-  "review_html_embedded": 44,
+  "review_webp_files": 40,
+  "review_html_embedded": 40,
   "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/batch-02-review.html",
   "batch48": {
-    "status": "IN_REVIEW",
+    "status": "QA_COMPLETE",
     "webp_files": 17,
     "remote_candidates": 10,
     "staged_originals": 7,
     "unique_skus": 12,
     "staged_original_sha256_matches": 7,
     "review_html_embeds": 17,
-    "full_resolution_review_pass": 0,
+    "full_resolution_review_pass": 16,
     "human_approved": 0,
     "production_embeds": 0,
     "bucket": "gramsetu-review-previews",
@@ -903,7 +903,8 @@
         "pixel_review_status": "PENDING_REVIEW",
         "product_match_status": "PENDING_REVIEW"
       }
-    ]
+    ],
+    "mapping_hold": 1
   },
   "catalogue_images_status": "BATCH48_REVIEW_ONLY_PRODUCTION_NOT_COMPLETE",
   "review_gallery_urls": [
@@ -1034,25 +1035,31 @@
   },
   "selected_200_scope": {
     "total": 200,
-    "webp_review_assets_ready": 36,
-    "pending_discovery": 164,
+    "webp_review_assets_ready": 32,
+    "pending_discovery": 168,
     "human_approved": 0,
     "production_embedded": 0,
-    "selected_scope_source": "BATCH42D-200SKU-IMAGE-STATUS-AND-EVIDENCE-v5.csv"
+    "selected_scope_source": "BATCH42D-200SKU-IMAGE-STATUS-AND-EVIDENCE-v5.csv",
+    "full_visual_pass_pending_approval": 26,
+    "mapping_hold": 6
   },
   "batch43_gobar": {
     "total_skus": 32,
-    "webp_review_assets_ready": 26,
-    "pending_discovery": 6,
-    "full_resolution_review_pass": 0,
+    "webp_review_assets_ready": 22,
+    "pending_discovery": 10,
+    "full_resolution_review_pass": 17,
     "production_approved": 0,
-    "review_ready": 26,
+    "review_ready": 22,
     "pending_skus": [
       "KBR-06-004",
       "KBR-06-024",
       "KBR-06-025",
+      "KBR-06-003",
+      "KBR-06-008",
       "KBR-06-023",
+      "KBR-06-026",
       "KBR-06-027",
+      "KBR-06-030",
       "KBR-06-032"
     ]
   },
@@ -1465,19 +1472,23 @@
       }
     ]
   },
-  "review_html_embeds": 44,
+  "review_html_embeds": 40,
   "batch56_assets_rejected": [
     "KBR-06-027",
     "KBR-06-032"
   ],
-  "reviewable_webp_files": 44,
-  "rejected_webp_audit_files": 3,
+  "reviewable_webp_files": 40,
+  "rejected_webp_audit_files": 7,
   "pending_discovery_after_rejections": [
     "KBR-06-004",
     "KBR-06-024",
     "KBR-06-025",
+    "KBR-06-003",
+    "KBR-06-008",
     "KBR-06-023",
+    "KBR-06-026",
     "KBR-06-027",
+    "KBR-06-030",
     "KBR-06-032"
   ],
   "batch11": {
@@ -1538,14 +1549,16 @@
       }
     ]
   },
-  "full_resolution_review_checked": 5,
-  "brand_pixel_pass_mapping_hold": 3,
-  "latest_source_commit": "2f912aff4b566d9e8999c0b9d37d970d62459d23",
+  "full_resolution_review_checked": 45,
+  "brand_pixel_pass_mapping_hold": 6,
+  "latest_source_commit": "e58c7f8c3e7eb9813c356123a41bd378b2f11457",
   "github_pages_deployment_for_latest_commit": "NOT_YET_VERIFIED",
-  "active_review_webp_files": 44,
-  "active_review_sku_ids": 38,
-  "full_resolution_active_checked": 4,
-  "full_resolution_active_pending": 40,
-  "full_resolution_qa_pixel_brand_pass": 4,
-  "full_resolution_qa_rejected": 1
-}
+  "active_review_webp_files": 40,
+  "active_review_sku_ids": 34,
+  "full_resolution_active_checked": 40,
+  "full_resolution_active_pending": 0,
+  "full_resolution_qa_pixel_brand_pass": 40,
+  "full_resolution_qa_rejected": 7,
+  "latest_continuity_commit": "7676e658e0e4e7bd83debe6d550c7181efb51ccc",
+  "latest_status_commit": "PENDING_STATUS_COMMIT"
+}\n
