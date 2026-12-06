@@ -471,3 +471,12 @@ This section supersedes earlier sections' zero-WebP / empty-review-bucket counts
 - The candidate search confirms there are real Panchagavya product lines across organic inputs and personal care, but current images are branded. Do not remove/obscure their visible logos or reuse generic blank bottles. Continue sourcing clean, brand-free product photos or verified manufacturer-provided unbranded product images.
 - Selected-200 overall status and the 28-image QA preview remain unchanged: 26 QA-preview published/right-pending, 6 mapping holds, 168 pending discovery; 0 human approvals, 0 production embeds, and production bucket remains empty.
 - Next exact step: continue BATCH59 discovery through remaining KBR-05-022, KBR-05-025, KBR-05-027 and onward, then close the 38-SKU research wave with a row-level disposition for every SKU. Only after exact-form and brand-free visual QA may an image be converted to WebP and added to an HTML review page. Keep production rights/approval gates separate.
+
+
+## 28. BATCH59 discovery wave 6 — 7 December 2026
+
+- Continued the next Panchagavya SKU group after the previous wave. Researched KBR-05-022 (Panchagavya Liquid Soap), KBR-05-025 (Face Cleanser), KBR-05-027 (Hair Tonic), KBR-05-029 (Body Lotion) and KBR-05-030 (Skin Cream).
+- Added and rejected three exact-form but visibly branded image candidates in Neon: KBR-05-022 Hetha Panchagavya Dish Wash Liquid Soap (candidate 66), KBR-05-029 Goseva Panchagavya Moisturising Lotion (candidate 67), and KBR-05-030 A2 Panchagavya Moisturizing Cream (candidate 68). All rejected under BRAND-FREE-v1. KBR-05-025 and KBR-05-027 remain pending because no distinct exact-form brand-free image was verified; do not reuse the Face Wash or Hair Oil photo across separate SKUs.
+- Current BATCH59 ledger: 38 expected SKUs; 24 candidate rows; 9 holds; 15 rejects; 0 exact-form brand-free passes; 0 WebP uploads; 0 approved assets; 0 HTML embeds. Batch remains `RESEARCH`.
+- Selected-200 status remains 26 QA-preview published/right-pending, 6 mapping holds, 168 pending discovery; no production approval/embed was made.
+- Next step: continue KBR-05-031 onward and complete the remaining SKUs in this 38-SKU wave with exact, brand-free image discovery. Do not convert branded or ambiguous images, and do not duplicate one image across distinct SKUs.
