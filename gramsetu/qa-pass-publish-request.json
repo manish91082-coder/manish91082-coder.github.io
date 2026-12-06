@@ -1,0 +1,288 @@
+{
+  "project": "GRAMSETU-IMAGE-CATALOGUE",
+  "policy": "BRAND-FREE-v1",
+  "status": "AI_VISUAL_QA_PASS_PREVIEW_RIGHTS_PENDING",
+  "note": "One preferred WebP variant per distinct SKU. All source bytes are SHA-256 checked in the cloud runner. No production-rights clearance is asserted.",
+  "items": [
+    {
+      "sku": "CRAFT-0046",
+      "product_name": "डिंडोरी bamboo basket / utility holder",
+      "category": "textiles",
+      "batch": "BATCH48",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH48/CRAFT-0046/staged-original.webp",
+      "expected_sha256": "eb7e835907a8f0d1a902534aeb48809563a24bbc2d26c2ca79fb3ce915e56e29",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Bamboo_Basket.jpg"
+    },
+    {
+      "sku": "FRD-001",
+      "product_name": "गेहूँ",
+      "category": "grains",
+      "batch": "BATCH48",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH48/FRD-001/remote-candidate.webp",
+      "expected_sha256": "69a6f98c6794a0b749ba8f0ef481fbc47a0579bb38f5e3d7d919036e7b3f2424",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://www.chestercommodities.com.au/trade"
+    },
+    {
+      "sku": "FRD-050",
+      "product_name": "फिनाइल",
+      "category": "homecare",
+      "batch": "BATCH48",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH48/FRD-050/remote-candidate.webp",
+      "expected_sha256": "1648463f7a3b0712e7051a79d284c8de5cb83ba33cb96d05d27faceacb05b45c",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://www.tradeindia.com/products/white-phenyl-liquid-for-household-and-office-floor-cleaning-with-1-liter-plastic-bottle-7768811.html"
+    },
+    {
+      "sku": "KBR-06-001",
+      "product_name": "गोमय सजावटी दीवार पैनल (Decorative Wall Panel)",
+      "category": "gobar",
+      "batch": "BATCH51",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH51/KBR-06-001/remote-candidate.webp",
+      "expected_sha256": "0c5e0edf9e0ab980e06e9312dde9945b4b61c052a03ed5b97fe6555721a4361d",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://kalyancrafts.com/products/cow-dung-ganesh-wall-panel"
+    },
+    {
+      "sku": "KBR-06-002",
+      "product_name": "गोमय नेम प्लेट (Eco Name Plate)",
+      "category": "gobar",
+      "batch": "BATCH52",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH52/KBR-06-002/remote-candidate.webp",
+      "expected_sha256": "d4ed7056df47ea08d728dbbe58ccc6d60d1e14937b005396830aa6c54420572d",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://www.gaueraorganics.com/products/gauera-shubh-labh"
+    },
+    {
+      "sku": "KBR-06-005",
+      "product_name": "गोमय पेन स्टैंड (Pen Stand)",
+      "category": "gobar",
+      "batch": "BATCH50",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH50/KBR-06-005/remote-candidate.webp",
+      "expected_sha256": "e7160cdd2233488be820fab6175a755c173499aab90332ecdb3706e1ddec7d39",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://cowmade.com/products/handmade-cow-dung-pen-pencil-holder-stand-multi-purpose-office-desk"
+    },
+    {
+      "sku": "KBR-06-006",
+      "product_name": "गोमय डेस्क ऑर्गेनाइज़र (Desk Organizer)",
+      "category": "gobar",
+      "batch": "BATCH54",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH54/KBR-06-006/remote-candidate.webp",
+      "expected_sha256": "f31a6606f95f0d82a0fe0bf7474988cfdd163699239b343f40407394a6901bfc",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://amritksheer.com/products/desi-cow-dung-desk-organizer-with-swastik-and-watch"
+    },
+    {
+      "sku": "KBR-06-007",
+      "product_name": "गोमय मोबाइल स्टैंड (Mobile Stand)",
+      "category": "gobar",
+      "batch": "BATCH49",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH49/KBR-06-007/remote-candidate.webp",
+      "expected_sha256": "4be18da8394c6089378b6f3441f9312fa63f13f21e151a0f375943223a0c265a",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://gosetu.co.in/product/cow-dung-mobile-stand"
+    },
+    {
+      "sku": "KBR-06-009",
+      "product_name": "गोमय मोमबत्ती स्टैंड (Candle Holder)",
+      "category": "gobar",
+      "batch": "BATCH49",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH49/KBR-06-009/remote-candidate.webp",
+      "expected_sha256": "d846319331dc70470887733d6a8ace9d45249efcafa4981ce3aac4768208934a",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://gosetu.co.in/product/cow-dung-t-light"
+    },
+    {
+      "sku": "KBR-06-010",
+      "product_name": "गोमय फूलदान (Cow Dung Vase)",
+      "category": "gobar",
+      "batch": "BATCH52",
+      "source_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-010.webp",
+      "expected_sha256": "30549d1a7e0bc87baa365198a16c626c146cc484e596b2d855983eacf0452e3e",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://swadeshibandhu.in/product/cow-dung-vase/"
+    },
+    {
+      "sku": "KBR-06-011",
+      "product_name": "गोमय पूजा थाली (Pooja Thali)",
+      "category": "gobar",
+      "batch": "BATCH51",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH51/KBR-06-011/remote-candidate.webp",
+      "expected_sha256": "1ca09d08b3738cf6d10e17c572cef257d7f13b8690cbcbd6c90eb63b8ca209f6",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://ekatmitagaumayutpad.com/product-detail/132"
+    },
+    {
+      "sku": "KBR-06-012",
+      "product_name": "गोमय धूप स्टैंड (Incense Holder)",
+      "category": "gobar",
+      "batch": "BATCH55",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH55/KBR-06-012/remote-candidate.webp",
+      "expected_sha256": "0861c272008b8e16081e38d5ebd0325b50171823b621f8d7e50547403f4d9ebb",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://www.gangadham.co.in/cow-dung-products.htm"
+    },
+    {
+      "sku": "KBR-06-013",
+      "product_name": "गोमय दीप सजावट सेट (Decorative Diya Set)",
+      "category": "gobar",
+      "batch": "BATCH49",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH49/KBR-06-013/remote-candidate.webp",
+      "expected_sha256": "b2cb55206d2f714e4639dc88ecb6c7fe99593d3b78bc549dd21ac789ea2df89f",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://pushmycart.com/products/pure-cow-dung-diyas"
+    },
+    {
+      "sku": "KBR-06-014",
+      "product_name": "गोमय उपहार बॉक्स (Gift Box)",
+      "category": "gobar",
+      "batch": "BATCH49",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH49/KBR-06-014/remote-candidate.webp",
+      "expected_sha256": "73f5e8e1cf49207ab61457149337576178dbe25ed776bb90d2824167b81ae477",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://garudalife.in/gift-box-made-from-cow-dung-gobar"
+    },
+    {
+      "sku": "KBR-06-015",
+      "product_name": "गोमय वॉल हैंगिंग (Wall Hanging)",
+      "category": "gobar",
+      "batch": "BATCH49",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH49/KBR-06-015/remote-candidate.webp",
+      "expected_sha256": "e9fb2351c6b1181fad14499601c6f90be30fe1d5399c44151be2ad26598696ea",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://cowmade.com/products/handmade-cow-dung-sun-rayed-wall-hanging"
+    },
+    {
+      "sku": "KBR-06-016",
+      "product_name": "गोमय सजावटी मूर्ति (Decorative Figurine)",
+      "category": "gobar",
+      "batch": "BATCH50",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH50/KBR-06-016/remote-candidate.webp",
+      "expected_sha256": "628b797af4d64c57854d77c9514d3a88a490a01fbad7552f7c0bb16d2d7c2c89",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://www.krishakagrotechlimited.in/cow-dung-ganesha-idol.htm"
+    },
+    {
+      "sku": "KBR-06-017",
+      "product_name": "गोमय त्योहार सजावट किट (Festival Decoration Kit)",
+      "category": "gobar",
+      "batch": "BATCH52",
+      "source_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-017.webp",
+      "expected_sha256": "ee20804cbbbc17b9ff65282d0401019c5f7e40a4319c6e98a5b8e1376b9e12d6",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://kalyancrafts.com/products/cow-dung-home-vastu-pooja-combo"
+    },
+    {
+      "sku": "KBR-06-019",
+      "product_name": "गोमय इको गिफ्ट हैम्पर (Eco Gift Hamper)",
+      "category": "gobar",
+      "batch": "BATCH52",
+      "source_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-019.webp",
+      "expected_sha256": "deac9e54ca60b476ee048886e0ef00e536e177159a15416e7613c2aa19823ff2",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://kalyancrafts.com/products/gaumaya-diwali-gift-combo"
+    },
+    {
+      "sku": "KBR-06-020",
+      "product_name": "गोमय प्रीमियम लाइफस्टाइल किट (Premium Lifestyle Kit)",
+      "category": "gobar",
+      "batch": "BATCH52",
+      "source_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-020.webp",
+      "expected_sha256": "c3fd7db49536105af12e22b7a10bcc8024911096f3b8838dc466c43fcec0441c",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://kalyancrafts.com/products/gau-spiritual-gift-collection"
+    },
+    {
+      "sku": "KBR-06-022",
+      "product_name": "गोमय गिफ्ट पैकेजिंग बॉक्स (Gift Packaging Box)",
+      "category": "gobar",
+      "batch": "BATCH54",
+      "source_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH54/KBR-06-022.webp",
+      "expected_sha256": "61d4103aa7525513f6573f0a5201836301ac5068b4e185739b26623dd1365168",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://garudalife.in/suprise-box-made-from-cow-dung-gobar"
+    },
+    {
+      "sku": "MP-0137",
+      "product_name": "Dried ginger slices",
+      "category": "spices",
+      "batch": "BATCH48",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH48/MP-0137/remote-candidate.webp",
+      "expected_sha256": "5b5e0d3eb9d9be71e4ecbf8a329e8c6c3672bb24694388905e23d84d22343f4b",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://www.natureenrich.com/product/dried-ginger"
+    },
+    {
+      "sku": "MP-0138",
+      "product_name": "Ginger candy / crystallised ginger",
+      "category": "spices",
+      "batch": "BATCH48",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH48/MP-0138/remote-candidate.webp",
+      "expected_sha256": "b4fc5e74bde4f888f929229c7e3f65977a21acb47cb5e159863d1cde803bb4be",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://www.etsy.com/listing/1640881254/dried-crystallized-ginger-slices-sugar"
+    },
+    {
+      "sku": "MP-0161",
+      "product_name": "Dried turmeric fingers",
+      "category": "spices",
+      "batch": "BATCH48",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH48/MP-0161/remote-candidate.webp",
+      "expected_sha256": "d8faffa9d67775efd802843e67b245571f23d016b4d1acd277514eb3588e54f1",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://www.tradeindia.com/products/dried-and-a-grade-turmeric-finger-8595449.html"
+    },
+    {
+      "sku": "MP-0162",
+      "product_name": "Turmeric powder",
+      "category": "spices",
+      "batch": "BATCH48",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH48/MP-0162/remote-candidate.webp",
+      "expected_sha256": "dcef2b62a100809b127293bf31b86f535bdd732153e0f0f8cf08eab0fd4f4931",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://kayfalasala.com/products/%D9%83%D8%B1%D9%83%D9%85-%D9%85%D8%B7%D8%AD%D9%88%D9%86"
+    },
+    {
+      "sku": "MP-0164",
+      "product_name": "Dehydrated onion flakes",
+      "category": "produce",
+      "batch": "BATCH48",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH48/MP-0164/remote-candidate.webp",
+      "expected_sha256": "821ee1809d81eabf640963619037656d9a3c220375b4ac3be56771c352f2c440",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://www.tridge.com/market-overview/dehydrated-yellow-onion-flakes/IN"
+    },
+    {
+      "sku": "MP-0165",
+      "product_name": "Onion powder",
+      "category": "produce",
+      "batch": "BATCH48",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH48/MP-0165/remote-candidate.webp",
+      "expected_sha256": "9e66edd668ccdc76e7b341204cfedb95fa823ffa53f65979be1fd640250dc298",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://www.decoty.com/catalogItems/view/onion-powder"
+    },
+    {
+      "sku": "MP-0167",
+      "product_name": "Guava pulp / puree",
+      "category": "produce",
+      "batch": "BATCH48",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH48/MP-0167/remote-candidate.webp",
+      "expected_sha256": "41d508e31002d88cf04025a3e480be6d836fbace1917545c4b1765ca09ece81f",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://www.brglobaltrade.com/frozen-fruit-purees-pulp/pink-guava-puree/"
+    },
+    {
+      "sku": "MP-0177",
+      "product_name": "Millet flakes / breakfast mix",
+      "category": "grains",
+      "batch": "BATCH48",
+      "source_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH48/MP-0177/remote-candidate.webp",
+      "expected_sha256": "7881d2f6b89475402df47c02cdd78e4990bb0ed1ebec623f91b0d2cc537987ab",
+      "rights_status": "PENDING_REVIEW",
+      "source_page_url": "https://www.bodenaturkost.de/lang/en-GB/Organic-millet-flakes/20506"
+    }
+  ]
+}
