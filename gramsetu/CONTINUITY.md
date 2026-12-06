@@ -213,3 +213,23 @@ This section supersedes earlier sections' zero-WebP / empty-review-bucket counts
 - `OPP-0105` remains pending for its own distinct phenyl image; do not reuse `FRD-050`. Pani Puri remains a reference example because the recovered master has no matching SKU.
 - Baseline remains v1.50 Batch42C, 1,203 SKUs. Selected 200 scope and 1,110 eligible refresh queue have not changed. The 12 represented SKUs are not complete, and category slices remain overlapping subsets of the same selected 200.
 - Next exact action: inspect the 17 review WebPs at full resolution; mark only visually verified exact-product/no-brand files approved, copy only those to production storage and update the live catalogue. Then continue selected 200 by non-duplicate 50-SKU batches, followed by remaining 1,110 records.
+
+
+## 13. BATCH49 Gobar WebP images and selected-scope sync — 6 December 2026
+
+- Cloud worker: Neon Function `gsbatch49`, Node.js 24, successful deployment and execution.
+- **5/5 actual WebP objects** converted, signature/MIME checked and uploaded to `gramsetu-review-previews`; combined object size 385,120 bytes (about 376.1 KiB).
+- Candidate SKUs: `KBR-06-007` mobile stand, `KBR-06-009` T-light holder, `KBR-06-013` diya pack, `KBR-06-014` gift box, `KBR-06-015` wall hanging.
+- All five were thumbnail-level product-form/no-visible-seller-brand candidates. Full-resolution brand/logo/name/watermark QA remains pending. `KBR-06-013` is a plain diya pack; reviewer must confirm it matches the decorative-set configuration before approval.
+- Neon candidate records: IDs 13–17, `asset_status=WEBP_READY`.
+- Media ledger: 5 BATCH49 rows in `gramsetu_media_assets`, `image/webp`, `preview_only=true`, `html_embedded=true`, `html_release=BATCH49-REVIEW`; all rights/product-form/pixel-review states pending review and 0 approved.
+- Batch ledger: `BATCH49`, 5 binaries uploaded, 5 review HTML embeds, 0 approved, status `IN_REVIEW`.
+- Online gallery: https://manish91082-coder.github.io/gramsetu/batch-03-review.html
+- Main dashboard now links Batch03; it separates preview/review embeds from production embeds.
+- Exact selected 200 scope recovered from `BATCH42D-200SKU-IMAGE-STATUS-AND-EVIDENCE-v5.csv` and synced to Neon table `gramsetu_selected_scope_skus` (200 unique primary keys, no duplicates).
+- BATCH48 contained 12 distinct product IDs overall, of which 10 are inside selected 200 and 2 (`FRD-001`, `FRD-050`) are outside. BATCH49 adds 5 more distinct SKUs, all inside the selected 200.
+- Selected-200 current state: **15/200 SKUs have review-only WebP assets; 185/200 remain pending discovery; production approvals = 0; production embeds = 0**.
+- BATCH43 Gobar slice: 5/32 have review-only WebP assets; 27/32 remain pending discovery. Batch slices remain subsets of the same unique 200, not additive.
+- Combined BATCH48 + BATCH49 WebP review assets: **22**; combined production-approved assets: **0**; production catalogue image embeds: **0**.
+- All BATCH48 and BATCH49 review images are in the public review bucket only. Do not move them into the production bucket before full-size review.
+- Next exact step: perform full-size review of all 22, then continue the remaining 27 BATCH43 Gobar SKUs. Maintain exact product form; keep branded, ambiguous, collage or mismatched references pending.
