@@ -1,0 +1,100 @@
+name: GramSetu cloud WebP batch
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - gramsetu/batch-52-urls.json
+permissions:
+  contents: write
+jobs:
+  convert-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout catalogue
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image conversion tools
+        run: python -m pip install --disable-pip-version-check Pillow requests
+      - name: Fetch originals and create actual WebP files
+        run: |
+          python - <<'PY'
+          import hashlib, io, json, os, re, sys
+          from pathlib import Path
+          import requests
+          from PIL import Image, ImageOps
+
+          manifest = json.loads(Path("gramsetu/batch-52-urls.json").read_text(encoding="utf-8"))
+          results = []
+          output_root = Path("gramsetu/review-assets/BATCH52")
+          output_root.mkdir(parents=True, exist_ok=True)
+          session = requests.Session()
+          session.headers.update({"User-Agent": "GramSetu-ImagePipeline/1.0"})
+          for item in manifest.get("jobs", []):
+              sku = item.get("sku", "")
+              record = {"sku": sku, "source_url": item.get("source_url"), "source_page_url": item.get("source_page_url"), "source_title": item.get("source_title")}
+              try:
+                  if not re.fullmatch(r"[A-Z0-9-]{3,32}", sku):
+                      raise ValueError("invalid SKU")
+                  response = session.get(item["source_url"], timeout=(15, 60), allow_redirects=True)
+                  response.raise_for_status()
+                  raw = response.content
+                  if len(raw) > 25 * 1024 * 1024:
+                      raise ValueError("source exceeds 25 MiB safety limit")
+                  source_sha = hashlib.sha256(raw).hexdigest()
+                  image = Image.open(io.BytesIO(raw))
+                  image.verify()
+                  image = Image.open(io.BytesIO(raw))
+                  image = ImageOps.exif_transpose(image)
+                  width, height = image.size
+                  if width < 120 or height < 120:
+                      raise ValueError(f"source resolution too small: {width}x{height}")
+                  has_alpha = image.mode in ("RGBA", "LA") or "transparency" in image.info
+                  image = image.convert("RGBA" if has_alpha else "RGB")
+                  path = output_root / f"{sku}.webp"
+                  image.save(path, format="WEBP", quality=88, method=6)
+                  binary = path.read_bytes()
+                  if not (binary[:4] == b"RIFF" and binary[8:12] == b"WEBP"):
+                      raise ValueError("WebP signature validation failed")
+                  record.update({
+                      "ok": True, "path": str(path), "mime_type": "image/webp",
+                      "source_bytes": len(raw), "source_sha256": source_sha,
+                      "webp_bytes": len(binary), "webp_sha256": hashlib.sha256(binary).hexdigest(),
+                      "width": width, "height": height,
+                      "content_type_from_source": response.headers.get("Content-Type", "")
+                  })
+              except Exception as exc:
+                  record.update({"ok": False, "error": f"{type(exc).__name__}: {exc}"})
+              results.append(record)
+          report = {
+              "batch": "BATCH52",
+              "created_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+              "attempted": len(results),
+              "converted": sum(1 for r in results if r.get("ok")),
+              "failed": sum(1 for r in results if not r.get("ok")),
+              "results": results
+          }
+          Path("gramsetu/BATCH52-result.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps({k: report[k] for k in ("batch", "attempted", "converted", "failed")}))
+          for result in results:
+              print(json.dumps(result, ensure_ascii=False))
+          if report["converted"] == 0:
+              sys.exit("No WebP files were produced.")
+          PY
+      - name: Commit WebP assets and conversion report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gramsetu/review-assets/BATCH52 gramsetu/BATCH52-result.json
+          if git diff --cached --quiet; then
+            echo "No new WebP outputs to commit."
+            exit 1
+          fi
+          git commit -m "GramSetu BATCH52: publish verified WebP review assets"
+          git push
