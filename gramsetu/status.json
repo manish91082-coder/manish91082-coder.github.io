@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-06T18:00:00+05:30",
+  "updated_at": "2026-12-06T18:55:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -25,10 +25,10 @@
     "remove_photographer_watermark": false,
     "licence_search_primary_gate": false
   },
-  "next_resume_step": "Verify remote candidate URLs remain reachable; download original files where source permits; do full-resolution visible-brand/product-form check; generate WebP and embed in online catalogue. Do not reuse the same phenyl photo for OPP-0105.",
-  "site_status": "LIVE_PROGRESS_DASHBOARD",
-  "deployment_commit": "e8b3feecea941c0ef4eed5c6e287905b99538d22",
-  "note": "Ten distinct SKU-matched visual candidates passed thumbnail-level visible-brand and product-form screen. They remain remote URLs only: no original binaries copied to Neon, no WebP, no production embeds. Pani Puri is a reference example because no matching SKU is in the recovered v1.50 master; OPP-0105 remains pending to avoid reusing one generic phenyl image.",
+  "next_resume_step": "Verify the hosted page's Neon anonymous read; download and full-resolution-check ten candidate images; store originals, WebP and HTML embed; then continue Batch42D selected 200 in 50-SKU groups. Continue full 1,110 queue afterward.",
+  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_REMOTE_CANDIDATE_GALLERY",
+  "deployment_commit": "92dfda55231111aa189b21f43ca54b4713ab5a25",
+  "note": "Ten distinct SKU-matched image URLs are in the live gallery as remote candidates after thumbnail-level visual brand/product-form checks. They are not downloaded, stored as binaries, WebP-converted or product-catalog embedded yet. Pani Puri is a reference example only, no SKU in v1.50; OPP-0105 stays pending to avoid duplicate phenyl image.",
   "visual_brand_screen_candidates": 10,
   "visual_brand_screen_pass": 10,
   "remote_candidates_not_binary_stored": 10,
@@ -123,5 +123,16 @@
       "image_url": "https://www.holidify.com/images/cmsuploads/compressed/Panipuri_Golgappa_Phuchka_20200113164510.jpg",
       "source_page_url": "https://www.holidify.com/pages/uttar-pradesh-food-1703.html"
     }
-  ]
+  ],
+  "database_api": {
+    "enabled": true,
+    "auth_provider": "neon_auth",
+    "api_url": "https://ep-old-tooth-bivms6ni.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1",
+    "origin": "https://manish91082-coder.github.io",
+    "exposed_table": "gramsetu_public_dashboard_snapshot",
+    "anonymous_role_select_only": true,
+    "media_tables_public": false,
+    "writes_public": false,
+    "browser_sdk_test": "not independently confirmed; static status.json fallback enabled"
+  }
 }
