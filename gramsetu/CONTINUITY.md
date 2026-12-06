@@ -86,11 +86,14 @@ Current counts:
 - Private staged originals: 7
 - SHA-1 verified: 7
 - SHA-256 verified: 7
-- Brand review PASS: 0
-- Human-approved: 0
+- Remote visual image candidates: 10 distinct SKU mappings
+- Visual brand-free thumbnail screen PASS: 10
+- Human-approved original binaries: 0
 - Public review copies: 0
 - Production bucket images: 0
 - New production HTML embeds: 0
+- Additional Pani Puri reference example: 1, but no Pani Puri SKU in recovered v1.50 master
+- OPP-0105 phenyl remains pending to avoid reusing FRD-050's same image.
 
 All seven remain `PENDING_REVIEW`; hash verification is not the same as brand/product-form approval.
 
@@ -114,7 +117,7 @@ Preferred flow:
 6. Online HTML reads the central product/image data and renders the new files.
 7. Continuity checkpoint is updated after each batch; HTML and status snapshot are deployed online.
 
-Online hosting path (LIVE): `https://manish91082-coder.github.io/gramsetu/`. Existing root `index.html` and `privacy.html` were not modified. Deployment commit: `e8b3feecea941c0ef4eed5c6e287905b99538d22`.
+Online hosting path (LIVE): `https://manish91082-coder.github.io/gramsetu/`. Existing root `index.html` and `privacy.html` were not modified. The current progress page includes a remote image-candidate gallery and a Neon read-only status client with static `status.json` fallback. Current confirmed Pages deployment: commit `92dfda55231111aa189b21f43ca54b4713ab5a25` (workflow success).
 
 ## 4A. First brand-free visual candidate batch (6 December 2026)
 
