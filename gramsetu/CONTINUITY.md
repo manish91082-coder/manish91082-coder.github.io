@@ -1,8 +1,6 @@
 # GRAMSETU — Permanent Project Continuity
 
-**Updated:** 6 December 2026, 23:29 IST  
-**Project key:** `GRAMSETU-IMAGE-CATALOGUE`  
-**Current policy:** `BRAND-FREE-v1`  
+****Updated:** 6 December 2026, 23:48 IST  nt policy:** `BRAND-FREE-v1`  
 **Primary goal:** Complete product images for the 1,203-SKU GramSetu catalogue and keep the updated catalogue online.  
 **Language:** Hindi-first
 
@@ -426,3 +424,23 @@ This section supersedes earlier sections' zero-WebP / empty-review-bucket counts
 - Five files have been visually inspected in total. Four remain active and inspected (KBR-06-022 exact form + brand-free PASS; KBR-06-018, KBR-06-021, KBR-06-031 pixel/brand PASS but mapping held). One (KBR-06-023) was rejected and its public file deleted. Therefore **40 of the 44 active files still require full-resolution QA**, not 39.
 - Corrected the dashboard's QA denominator: 4/44 active files inspected, 40 pending; plus one rejected file removed. Corrected fallback figures to 44 review assets and 36/200 selected-scope review-ready.
 - Neon object storage is enabled, but current available connector actions list objects and create signed URLs only; they do not return raw image bytes for visual inspection. The active deployed `gswebp48` worker is completed, but no direct invoke action is exposed in the connected Neon tool set. Do not fabricate visual QA outcomes. Resume by routing the 40 active WebP binaries through an accessible visual inspection path, then record each file's pixel/brand and exact SKU-form verdict.
+
+
+## 25. Cloud export and full-resolution QA completion — 6 December 2026
+
+- Resumed from the exact Section 24 checkpoint: 40 active review WebP binaries pending full-resolution QA; no BATCH59 until binary inspection was possible.
+- Added cloud-only GitHub Actions workflow `.github/workflows/gramsetu-qa-export.yml` (commit `287e24c45cbe72fa17166d254abb6c6aba86b86c`). It downloads the manifest-listed public review binaries, validates SHA-256 against the Neon ledger, verifies WebP decoding and packages the binaries as a short-lived Actions artifact.
+- Added `gramsetu/qa-export-request.json` (commit `eafc9abe7cbf141483d876677730a663469f3a39`) with the 40 active review assets. No operator contact, Chrome extension or local-only workflow was used.
+- Cloud workflow run `47684257786` completed successfully. Artifact `16002337693`: 40 requested, 40 downloaded, 40 SHA-256 matches, 40 valid WebP decodes, 0 failures.
+- Full-resolution visual inspection of all 40 newly pending files:
+  - 33 asset records passed brand-free pixel review and exact visible product-form matching.
+  - 3 asset records passed brand-free pixel review but remain mapping holds: `MP-0179` (ginger-powder form not sufficiently distinctive), `KBR-06-028` (business-card-holder function not established by the visible closed case), and `KBR-06-029` (devotional combo does not establish Corporate Gift Set mapping).
+  - 4 candidates rejected: `KBR-06-003` visible cow/brand badge on photo-frame base; `KBR-06-008` image is a decorative plaque without visible key-holder function; `KBR-06-026` prominent tree/cattle emblem on folder front is logo-like maker identity; `KBR-06-030` red maker logo and text on desk-kit packaging.
+- The four newly rejected Neon review objects were deleted from public review storage. Their database rows remain as rejection audit records with null public URLs, `storage_bucket=review-rejected`, and `html_embedded=false`. Rejection evidence is retained in Neon and in `gramsetu/FULL-RESOLUTION-QA-2026-12-06.json` (commit `e58c7f8c3e7eb9813c356123a41bd378b2f11457`).
+- Neon selected-scope tracker reconciled from row-level asset outcomes:
+  - Selected 200: 26 full visual passes pending production publishing, 6 mapping holds, 168 pending discovery; human approvals 0; production embeds 0.
+  - BATCH43 Gobar: 22 with active review assets, 10 pending discovery; 17 exact-form visual pass SKUs, 5 mapping holds; production approvals 0.
+  - Active review storage: 40 WebP files across 34 SKU IDs (32 in Neon `gramsetu-review-previews`, 8 in GitHub Pages review-assets). All 40 active files have full-resolution pixel/brand checks recorded; 34 active asset records pass exact form and brand-free checks, 6 remain mapping holds.
+  - Rejected audit records: 7 total (the earlier 3 plus these 4); no rejected object remains publicly addressable in Neon review storage.
+- Production bucket `gramsetu-product-images` remains empty; production catalogue embeds 0. Visual QA is not copyright clearance; retain source/provenance and rights status separately.
+- Exact next step: implement a secure cloud-to-cloud publish path for the 28 distinct SKU IDs with full visual QA pass (26 selected-200 SKUs plus 2 outside the selected scope), copy only the chosen WebP variant per SKU to `gramsetu-product-images`, and create verified online catalogue embeds. Do not expose presigned PUT URLs or credentials in the public GitHub repository. Keep 6 mapping holds and 168 selected-200 SKUs pending discovery. Resume the 200-SKU work before the remaining eligible 1,110 queue.
