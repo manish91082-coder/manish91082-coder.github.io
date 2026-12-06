@@ -18,16 +18,16 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 <main>
 <section class="hero"><div class="sub" style="color:#b9d9d0;font-weight:800;letter-spacing:2px">GRAMSETU IMAGE CATALOGUE</div><h1>सही Product की साफ़, Brand-free Image</h1><p>गेहूँ के लिए गेहूँ, पानी-पुरी के लिए पानी-पुरी, फिनाइल के लिए फिनाइल। तस्वीर में किसी कंपनी, seller या local brand का logo/name दिखाई नहीं देना चाहिए। Online catalogue और project progress इसी जगह maintain होंगे।</p></section>
 <div class="grid">
-<div class="card"><div class="num">1,203</div><div class="label">Master SKU</div></div>
-<div class="card"><div class="num">1,110</div><div class="label">Image refresh queue</div></div>
-<div class="card"><div class="num">200</div><div class="label">Selected unique SKU scope</div></div>
-<div class="card"><div class="num">7</div><div class="label">Cloud originals hash-verified</div></div>
+<div class="card"><div class="num" id="kpi-master">1,203</div><div class="label">Master SKU</div></div>
+<div class="card"><div class="num" id="kpi-queue">1,110</div><div class="label">Image refresh queue</div></div>
+<div class="card"><div class="num" id="kpi-selected">200</div><div class="label">Selected unique SKU scope</div></div>
+<div class="card"><div class="num" id="kpi-staged">7</div><div class="label">Cloud originals hash-verified</div></div>
 </div>
 <section class="panel"><h2>Master Catalogue Progress</h2>
 <div class="bar"><span style="width:87.94%"></span><span style="width:4.32%"></span><span style="width:7.74%"></span></div>
-<div class="row"><span>Photo Pending</span><strong>1,058 · 87.9%</strong></div>
-<div class="row"><span>Existing remote image references</span><strong>52 · 4.3%</strong></div>
-<div class="row"><span>AI concept SKU records (separate)</span><strong>93 · 7.7%</strong></div>
+<div class="row"><span>Photo Pending</span><strong><span id="val-pending">1,058</span> · 87.9%</strong></div>
+<div class="row"><span>Existing remote image references</span><strong><span id="val-remote">52</span> · 4.3%</strong></div>
+<div class="row"><span>AI concept SKU records (separate)</span><strong><span id="val-ai">93</span> · 7.7%</strong></div>
 <p class="small">Eligible actual-image refresh queue: 1,110. AI concept images को वास्तविक seller/product photography नहीं माना जाता। Baseline v1.50 Batch42C है; v1.69 archive अभी recover नहीं हुआ।</p>
 </section>
 <section class="panel"><h2>Brand-free Image Rule</h2>
@@ -39,10 +39,13 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 </div></section>
 <section class="panel"><h2>Current Cloud & HTML Status</h2>
 <div class="row"><span>Neon private originals</span><strong>7</strong></div>
-<div class="row"><span>SHA-1 verified</span><strong>7 / 7</strong></div>
-<div class="row"><span>SHA-256 verified</span><strong>7 / 7</strong></div>
-<div class="row"><span>Brand review PASS</span><strong>0</strong></div>
-<div class="row"><span>New WebP / production embeds</span><strong>0</strong></div>
+<div class="row"><span>SHA-1 verified</span><strong><span id="val-sha1">7</span> / 7</strong></div>
+<div class="row"><span>SHA-256 verified</span><strong><span id="val-sha256">7</span> / 7</strong></div>
+<div class="row"><span>Brand review PASS</span><strong id="val-brand">0</strong></div>
+<div class="row"><span>New WebP / production embeds</span><strong id="val-embedded">0</strong></div>
+<div class="row"><span>Private pending review</span><strong id="val-private">7</strong></div>
+<div class="row"><span>Production bucket images</span><strong id="val-production">0</strong></div>
+<p class="small" id="db-sync-status">Connecting to Neon live status…</p><p class="small" id="db-sync-time"></p>
 <div class="row"><span>Website image bucket (production)</span><strong>0 objects</strong></div>
 <p class="small">Hash verification केवल file integrity बताता है। सातों तस्वीरों का visual brand/product-form review और HTML embedding बाकी है।</p>
 </section>
@@ -60,4 +63,59 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 <div class="row"><span>Online continuity file</span><a href="CONTINUITY.md">Open project continuity</a></div>
 <div class="row"><span>Progress data snapshot</span><a href="status.json">Open status JSON</a></div>
 <p class="small">Status snapshot 6 December 2026, 18:00 IST का है। हर अगले completed batch के बाद online HTML, status JSON और Neon continuity row update होंगे।</p></section>
+
+<script type="module">
+const statusUrl = "./status.json";
+const dataApi = "https://ep-old-tooth-bivms6ni.c-5.ap-southeast-1.aws.neon.tech/neondb";
+async function getNeonSnapshot() {
+  try {
+    const { createClient } = await import("https://esm.sh/@neon/neon-js");
+    const client = createClient(dataApi, { auth: { allowAnonymous: true } });
+    const { data, error } = await client
+      .from("gramsetu_public_dashboard_snapshot")
+      .select("updated_at,payload")
+      .eq("snapshot_key", "current")
+      .limit(1);
+    if (error) throw error;
+    if (data && data[0]) return { ...data[0].payload, synced_at: data[0].updated_at, source: "Neon live database" };
+  } catch (e) {
+    console.warn("Neon live read unavailable; showing latest published status snapshot.", e);
+  }
+  const response = await fetch(statusUrl, { cache: "no-store" });
+  if (!response.ok) throw new Error("status.json HTTP " + response.status);
+  return { ...(await response.json()), source: "Published status snapshot" };
+}
+function setText(id, value) {
+  const node = document.getElementById(id);
+  if (node) node.textContent = Number(value ?? 0).toLocaleString("en-IN");
+}
+function setLabel(id, text) {
+  const node = document.getElementById(id);
+  if (node) node.textContent = text;
+}
+async function refreshStatus() {
+  const p = await getNeonSnapshot();
+  setText("kpi-master", p.total_skus);
+  setText("kpi-queue", p.eligible_refresh_queue);
+  setText("kpi-selected", p.selected_unique_skus);
+  setText("kpi-staged", p.cloud_staged_originals);
+  setText("val-pending", p.photo_pending);
+  setText("val-remote", p.remote_image_references);
+  setText("val-ai", p.ai_concept_skus);
+  setText("val-sha1", p.binary_sha1_verified);
+  setText("val-sha256", p.binary_sha256_verified);
+  setText("val-brand", p.brand_review_pass);
+  setText("val-embedded", p.html_embedded_new);
+  setText("val-production", p.production_bucket_images);
+  setText("val-private", p.private_pending_review);
+  const last = p.synced_at || p.updated_at || p.updated_at_ist || "";
+  setLabel("db-sync-status", "Live status source: " + (p.source || "published snapshot"));
+  setLabel("db-sync-time", last ? "Last synced: " + new Date(last).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) : "Status snapshot loaded");
+}
+refreshStatus().catch(e => {
+  console.error(e);
+  setLabel("db-sync-status", "Status unavailable; showing published snapshot values");
+});
+</script>
+
 </main><footer>GramSetu Image Catalogue · Online continuity snapshot · Do not treat a staged image as embedded until the live page renders it.</footer></body></html>
