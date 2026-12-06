@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GramSetu | Product Image Operations</title>
+<style>
+:root{--ink:#17313b;--muted:#65757c;--line:#e2e9e9;--green:#187852;--amber:#d48a2f;--blue:#3b73a4;--bg:#f4f7f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:20px 24px;position:sticky;top:0;z-index:2}
+.wrap{max-width:1120px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:12px;background:#176e50;color:white;display:grid;place-items:center;font-weight:800;font-size:20px}.sub{font-size:12px;color:var(--muted)}
+main{max-width:1120px;margin:28px auto;padding:0 18px 44px}.hero{background:linear-gradient(110deg,#153747,#17684d);color:#fff;border-radius:22px;padding:28px 30px;margin-bottom:20px}.hero h1{margin:0 0 8px;font-size:clamp(25px,4vw,38px)}.hero p{margin:0;color:#dcebe8;max-width:800px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.num{font-size:32px;font-weight:800;letter-spacing:-1px}.label{font-size:12px;color:var(--muted);margin-top:4px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}.panel h2{font-size:18px;margin:0 0 14px}.bar{height:12px;background:#e8eeee;border-radius:20px;overflow:hidden;display:flex}.bar span:nth-child(1){background:var(--amber)}.bar span:nth-child(2){background:var(--blue)}.bar span:nth-child(3){background:var(--green)}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #edf1f1}.row:last-child{border:0}.pill{font-size:11px;border-radius:100px;padding:5px 9px;background:#eef4f1;color:#21654b;font-weight:700}.warning{background:#fff4e5;color:#8a5516}.muted{color:var(--muted)}.small{font-size:12px;line-height:1.55;color:var(--muted)}
+.rulegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.rule{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fbfcfc}.rule strong{display:block;margin-bottom:5px}.tag{font-size:11px;padding:4px 8px;border-radius:20px;background:#eef2f2;color:#465960;display:inline-block;margin:2px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.rulegrid{grid-template-columns:1fr}header{padding:14px}.hero{padding:22px}.panel{padding:16px}}
+</style></head><body>
+<header><div class="wrap brand"><div class="mark">G</div><div><strong>GramSetu · Product Image Operations</strong><div class="sub">Brand-free product imagery · Online project continuity · 1,203 SKU master</div></div></div></header>
+<main>
+<section class="hero"><div class="sub" style="color:#b9d9d0;font-weight:800;letter-spacing:2px">GRAMSETU IMAGE CATALOGUE</div><h1>सही Product की साफ़, Brand-free Image</h1><p>गेहूँ के लिए गेहूँ, पानी-पुरी के लिए पानी-पुरी, फिनाइल के लिए फिनाइल। तस्वीर में किसी कंपनी, seller या local brand का logo/name दिखाई नहीं देना चाहिए। Online catalogue और project progress इसी जगह maintain होंगे।</p></section>
+<div class="grid">
+<div class="card"><div class="num">1,203</div><div class="label">Master SKU</div></div>
+<div class="card"><div class="num">1,110</div><div class="label">Image refresh queue</div></div>
+<div class="card"><div class="num">200</div><div class="label">Selected unique SKU scope</div></div>
+<div class="card"><div class="num">7</div><div class="label">Cloud originals hash-verified</div></div>
+</div>
+<section class="panel"><h2>Master Catalogue Progress</h2>
+<div class="bar"><span style="width:87.94%"></span><span style="width:4.32%"></span><span style="width:7.74%"></span></div>
+<div class="row"><span>Photo Pending</span><strong>1,058 · 87.9%</strong></div>
+<div class="row"><span>Existing remote image references</span><strong>52 · 4.3%</strong></div>
+<div class="row"><span>AI concept SKU records (separate)</span><strong>93 · 7.7%</strong></div>
+<p class="small">Eligible actual-image refresh queue: 1,110. AI concept images को वास्तविक seller/product photography नहीं माना जाता। Baseline v1.50 Batch42C है; v1.69 archive अभी recover नहीं हुआ।</p>
+</section>
+<section class="panel"><h2>Brand-free Image Rule</h2>
+<div class="rulegrid">
+<div class="rule"><strong><span class="pill">ACCEPT</span> साफ़ product image</strong><div class="small">Plain गेहूँ, पानी-पुरी, मसाले, फिनाइल liquid, plain bottle, unbranded paper/pouch/jar/carton स्वीकार्य हैं।</div></div>
+<div class="rule"><strong><span class="pill warning">REJECT</span> Visible brand identity</strong><div class="small">Company logo, manufacturer/seller name, shop label, branded pack, QR/barcode identity या commercial watermark दिखे तो दूसरी image खोजें।</div></div>
+<div class="rule"><strong><span class="pill">CROP / RETOUCH</span> Removable branding</strong><div class="small">Brand केवल wrapper/label या किनारे पर हो तो product को बदले बिना crop/retouch करें और edit note दर्ज करें।</div></div>
+<div class="rule"><strong><span class="pill warning">DO NOT</span> Watermark हटाना</strong><div class="small">Photographer/copyright watermark न हटाएँ। ऐसी image reject करके clean alternative खोजें।</div></div>
+</div></section>
+<section class="panel"><h2>Current Cloud & HTML Status</h2>
+<div class="row"><span>Neon private originals</span><strong>7</strong></div>
+<div class="row"><span>SHA-1 verified</span><strong>7 / 7</strong></div>
+<div class="row"><span>SHA-256 verified</span><strong>7 / 7</strong></div>
+<div class="row"><span>Brand review PASS</span><strong>0</strong></div>
+<div class="row"><span>New WebP / production embeds</span><strong>0</strong></div>
+<div class="row"><span>Website image bucket (production)</span><strong>0 objects</strong></div>
+<p class="small">Hash verification केवल file integrity बताता है। सातों तस्वीरों का visual brand/product-form review और HTML embedding बाकी है।</p>
+</section>
+<section class="panel"><h2>Selected 200 SKU · Category Slices</h2>
+<div class="row"><span>Gobar</span><strong>32</strong></div>
+<div class="row"><span>Gomutra + Panchagavya</span><strong>64</strong></div>
+<div class="row"><span>Biogas</span><strong>33</strong></div>
+<div class="row"><span>Crafts + Textiles</span><strong>52</strong></div>
+<div class="row"><span>Food + Spices</span><strong>19</strong></div>
+<p class="small">ये पाँच slices उसी 200 unique SKU scope के subsets हैं, इन्हें जोड़कर 400 नहीं गिनना है।</p></section>
+<section class="panel"><h2>Project Continuity</h2>
+<div class="row"><span>Policy version</span><strong>BRAND-FREE-v1</strong></div>
+<div class="row"><span>Canonical baseline</span><strong>v1.50 Batch42C</strong></div>
+<div class="row"><span>Central persistence</span><strong>Neon PostgreSQL + Object Storage</strong></div>
+<div class="row"><span>Online continuity file</span><a href="CONTINUITY.md">Open project continuity</a></div>
+<div class="row"><span>Progress data snapshot</span><a href="status.json">Open status JSON</a></div>
+<p class="small">Status snapshot 6 December 2026, 18:00 IST का है। हर अगले completed batch के बाद online HTML, status JSON और Neon continuity row update होंगे।</p></section>
+</main><footer>GramSetu Image Catalogue · Online continuity snapshot · Do not treat a staged image as embedded until the live page renders it.</footer></body></html>
