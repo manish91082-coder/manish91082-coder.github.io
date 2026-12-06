@@ -346,3 +346,17 @@ This section supersedes earlier sections' zero-WebP / empty-review-bucket counts
 - Storage split: 33 WebPs in Neon public review storage, 5 in GitHub Pages review-assets; production bucket remains empty.
 - Full-resolution brand/logo/name/QR/barcode/watermark inspection remains **0/38**. All 38 remain review-only. Do not infer pixel approval from source-page matches or hash verification.
 - Next: continue the remaining 12 BATCH43 Gobar SKUs with exact product-form sources, then proceed BATCH44–47+ and the full eligible 1,110 queue.
+
+
+## 19. BATCH56 Gobar WebP review assets — 6 December 2026
+
+- Neon Node.js 24 cloud worker `gsbatch49` converted and uploaded **2/2 actual image/webp files** to `gramsetu-review-previews`.
+- `KBR-06-027` — गोमय नोटबुक कवर. Source: https://wherebluebirdsfly.co.uk/cow-dung-notebook/. Page explicitly describes a handmade notebook from recycled cotton-rag paper blended with cow dung. This is a notebook-with-cover, not proof of a separately sold cover; mapping to the selected Notebook Cover SKU remains provisional. 74,340 bytes; SHA-256 `0304d8e1f01865a3b9278e7ef1b3d4205cd22b0eac80f20dce0d6fdaf7a80994`.
+- `KBR-06-032` — गोमय तीर्थ स्मृति किट. Source: https://www.shuddhamorganics.com/products/cow-dund-dhoop-dung-cakes-hawan-samagri-and-dung-sambrani-cups. Page describes a four-item puja box made from desi cow dung; plausible pilgrimage/puja-kit form but exact SKU mapping remains provisional. 372,300 bytes; SHA-256 `3dd331ecabac4ead25caef4e4a69bed754d903afdb6261e21777d94720da1c2c`.
+- Neon candidates #34–35 now `WEBP_READY`; asset rows and selected-scope rows updated. BATCH56 ledger: 2 binaries uploaded, 2 review HTML references, 0 approved; status `IN_REVIEW`.
+- Online review gallery: https://manish91082-coder.github.io/gramsetu/batch-11-review.html; main dashboard now links Batch11.
+- Reconciled project counts: **40 actual WebP files** (32 distinct product IDs), 47 media-ledger rows total including 7 original source binaries. 33 WebPs are in Neon public review storage; 5 additional WebPs are in GitHub Pages review-assets.
+- Selected 200: **32/200 review-ready; 168 pending discovery; 0 approvals; 0 production embeds**.
+- BATCH43 Gobar: **22/32 review-ready; 10 pending discovery**.
+- Full-resolution brand/logo/name/QR/barcode/watermark QA remains **0/40**. Exact form and material checks remain pending for BATCH55/56 and the other batches. All stay review-only; production bucket remains empty.
+- Next exact step: continue the remaining 10 BATCH43 Gobar SKUs, then proceed BATCH44–47+ and the remaining eligible 1,110 queue. Keep uncertain product forms and material claims provisional; do not invent a match.
