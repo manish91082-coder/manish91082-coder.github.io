@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-06T22:10:00+05:30",
+  "updated_at": "2026-12-06T22:25:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -15,11 +15,11 @@
   "visual_brand_screen_pass": 10,
   "full_resolution_review_pass": 0,
   "human_approved": 0,
-  "new_webp_files": 40,
+  "new_webp_files": 43,
   "new_html_embedded": 0,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_BATCH02_TO_BATCH11_REVIEW_GALLERIES",
+  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_BATCH02_TO_BATCH12_REVIEW_GALLERIES",
   "deployment_commit": "92dfda55231111aa189b21f43ca54b4713ab5a25",
   "database_api": {
     "enabled": true,
@@ -473,6 +473,51 @@
       "public_object_key": "gramsetu/BATCH56/KBR-06-032/remote-candidate.webp",
       "full_resolution_review": "PENDING",
       "preview_only": true
+    },
+    {
+      "product_id": "KBR-06-028",
+      "product_name": "गोमय विज़िटिंग कार्ड केस (Business Card Case)",
+      "category": "gobar",
+      "image_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH57/KBR-06-028/remote-candidate.webp",
+      "source_image_url": "https://garudalife.in/business-card-holder-made-from-cow-dung-gobar",
+      "source_page_url": "https://garudalife.in/business-card-holder-made-from-cow-dung-gobar",
+      "source_title": "Business Card Holder Made from Cow Dung/gobar",
+      "brand_status": "PENDING_FULL_RESOLUTION_REVIEW",
+      "product_form_status": "PENDING_REVIEW",
+      "asset_status": "WEBP_READY",
+      "public_object_key": "gramsetu/BATCH57/KBR-06-028/remote-candidate.webp",
+      "full_resolution_review": "PENDING",
+      "preview_only": true
+    },
+    {
+      "product_id": "KBR-06-029",
+      "product_name": "गोमय कॉर्पोरेट गिफ्ट सेट (Corporate Gift Set)",
+      "category": "gobar",
+      "image_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH57/KBR-06-029/remote-candidate.webp",
+      "source_image_url": "https://kalyancrafts.com/products/cow-dung-divine-combo-set",
+      "source_page_url": "https://kalyancrafts.com/products/cow-dung-divine-combo-set",
+      "source_title": "Cow Dung Divine Combo Set · gift box collection",
+      "brand_status": "PENDING_FULL_RESOLUTION_REVIEW",
+      "product_form_status": "PROVISIONAL_GIFT_SET_MATCH",
+      "asset_status": "WEBP_READY",
+      "public_object_key": "gramsetu/BATCH57/KBR-06-029/remote-candidate.webp",
+      "full_resolution_review": "PENDING",
+      "preview_only": true
+    },
+    {
+      "product_id": "KBR-06-030",
+      "product_name": "गोमय एग्जीक्यूटिव डेस्क किट (Executive Desk Kit)",
+      "category": "gobar",
+      "image_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH57/KBR-06-030/remote-candidate.webp",
+      "source_image_url": "https://garudalife.in/table-top-stationary-made-from-cow-dung-gobar",
+      "source_page_url": "https://garudalife.in/table-top-stationary-made-from-cow-dung-gobar",
+      "source_title": "Table Top Stationary Made from Cow Dung/gobar",
+      "brand_status": "PENDING_FULL_RESOLUTION_REVIEW",
+      "product_form_status": "PROVISIONAL_DESK_KIT_MATCH",
+      "asset_status": "WEBP_READY",
+      "public_object_key": "gramsetu/BATCH57/KBR-06-030/remote-candidate.webp",
+      "full_resolution_review": "PENDING",
+      "preview_only": true
     }
   ],
   "reference_examples": [
@@ -501,8 +546,8 @@
     "note": "Batch-01 HTML review board contains ten separate product img tags. Image bytes are remote URLs, not packaged binaries.",
     "new_webp_files": 0
   },
-  "review_webp_files": 40,
-  "review_html_embedded": 40,
+  "review_webp_files": 43,
+  "review_html_embedded": 43,
   "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/batch-02-review.html",
   "batch48": {
     "status": "IN_REVIEW",
@@ -871,7 +916,8 @@
     "https://manish91082-coder.github.io/gramsetu/batch-08-review.html",
     "https://manish91082-coder.github.io/gramsetu/batch-09-review.html",
     "https://manish91082-coder.github.io/gramsetu/batch-10-review.html",
-    "https://manish91082-coder.github.io/gramsetu/batch-11-review.html"
+    "https://manish91082-coder.github.io/gramsetu/batch-11-review.html",
+    "https://manish91082-coder.github.io/gramsetu/batch-12-review.html"
   ],
   "batch49": {
     "status": "IN_REVIEW",
@@ -989,16 +1035,16 @@
   },
   "selected_200_scope": {
     "total": 200,
-    "webp_review_assets_ready": 32,
-    "pending_discovery": 168,
+    "webp_review_assets_ready": 35,
+    "pending_discovery": 165,
     "human_approved": 0,
     "production_embedded": 0,
     "selected_scope_source": "BATCH42D-200SKU-IMAGE-STATUS-AND-EVIDENCE-v5.csv"
   },
   "batch43_gobar": {
     "total_skus": 32,
-    "webp_review_assets_ready": 22,
-    "pending_discovery": 10,
+    "webp_review_assets_ready": 25,
+    "pending_discovery": 7,
     "full_resolution_review_pass": 0,
     "production_approved": 0
   },
@@ -1384,6 +1430,65 @@
         "brand_review_status": "PENDING",
         "product_match_status": "PENDING_REVIEW",
         "form_match_note": "Four-item cow-dung puja box; pilgrimage kit mapping provisional",
+        "preview_only": true
+      }
+    ]
+  },
+  "batch57": {
+    "status": "IN_REVIEW",
+    "webp_files": 3,
+    "remote_candidates": 3,
+    "unique_selected_skus": 3,
+    "review_html_embeds": 3,
+    "full_resolution_review_pass": 0,
+    "human_approved": 0,
+    "production_embeds": 0,
+    "bucket": "gramsetu-review-previews",
+    "review_html_url": "https://manish91082-coder.github.io/gramsetu/batch-12-review.html",
+    "assets": [
+      {
+        "product_id": "KBR-06-028",
+        "product_name": "गोमय विज़िटिंग कार्ड केस (Business Card Case)",
+        "category": "gobar",
+        "object_key": "gramsetu/BATCH57/KBR-06-028/remote-candidate.webp",
+        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH57/KBR-06-028/remote-candidate.webp",
+        "mime_type": "image/webp",
+        "byte_size": 24888,
+        "sha256": "2a494d72cb48c1a839d9d603b7585332497f564544a81d73f09bc31c7bb40c3a",
+        "source_page_url": "https://garudalife.in/business-card-holder-made-from-cow-dung-gobar",
+        "source_title": "Business Card Holder Made from Cow Dung/gobar",
+        "brand_review_status": "PENDING",
+        "product_match_status": "PENDING_REVIEW",
+        "preview_only": true
+      },
+      {
+        "product_id": "KBR-06-029",
+        "product_name": "गोमय कॉर्पोरेट गिफ्ट सेट (Corporate Gift Set)",
+        "category": "gobar",
+        "object_key": "gramsetu/BATCH57/KBR-06-029/remote-candidate.webp",
+        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH57/KBR-06-029/remote-candidate.webp",
+        "mime_type": "image/webp",
+        "byte_size": 164314,
+        "sha256": "dbc63ece4cbbe1c1fe6ce23af8c454a9d04ae3491137a9f6d9e2144f30f1bd85",
+        "source_page_url": "https://kalyancrafts.com/products/cow-dung-divine-combo-set",
+        "source_title": "Cow Dung Divine Combo Set · gift box collection",
+        "brand_review_status": "PENDING",
+        "product_match_status": "PROVISIONAL_GIFT_SET_MATCH",
+        "preview_only": true
+      },
+      {
+        "product_id": "KBR-06-030",
+        "product_name": "गोमय एग्जीक्यूटिव डेस्क किट (Executive Desk Kit)",
+        "category": "gobar",
+        "object_key": "gramsetu/BATCH57/KBR-06-030/remote-candidate.webp",
+        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH57/KBR-06-030/remote-candidate.webp",
+        "mime_type": "image/webp",
+        "byte_size": 9904,
+        "sha256": "94e9e83e5a3d39d1ef7973528128ba87912ef912642818950596c43be32eadb5",
+        "source_page_url": "https://garudalife.in/table-top-stationary-made-from-cow-dung-gobar",
+        "source_title": "Table Top Stationary Made from Cow Dung/gobar",
+        "brand_review_status": "PENDING",
+        "product_match_status": "PROVISIONAL_DESK_KIT_MATCH",
         "preview_only": true
       }
     ]
