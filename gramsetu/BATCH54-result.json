@@ -1,0 +1,26 @@
+{
+  "batch": "BATCH54",
+  "created_utc": "2026-12-06T14:27:55.828866+00:00",
+  "attempted": 1,
+  "converted": 1,
+  "failed": 0,
+  "results": [
+    {
+      "sku": "KBR-06-022",
+      "product_name": "गोमय गिफ्ट पैकेजिंग बॉक्स (Gift Packaging Box)",
+      "source_url": "https://garudalife.in/cache/large/product/96990/SDMZ2SQP2UNP.webp",
+      "source_page_url": "https://garudalife.in/suprise-box-made-from-cow-dung-gobar",
+      "source_title": "Cow Dung Surprise Box · closed patterned box product photo",
+      "ok": true,
+      "path": "gramsetu/review-assets/BATCH54/KBR-06-022.webp",
+      "mime_type": "image/webp",
+      "source_bytes": 42979,
+      "source_sha256": "60d7345cdbe614e2a0049066bad6a3c87512abd068193305302b4183f9b28a20",
+      "webp_bytes": 28416,
+      "webp_sha256": "61d4103aa7525513f6573f0a5201836301ac5068b4e185739b26623dd1365168",
+      "width": 480,
+      "height": 480,
+      "content_type_from_source": "image/jpeg"
+    }
+  ]
+}
