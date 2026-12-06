@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-06T21:15:00+05:30",
+  "updated_at": "2026-12-06T21:35:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -15,11 +15,11 @@
   "visual_brand_screen_pass": 10,
   "full_resolution_review_pass": 0,
   "human_approved": 0,
-  "new_webp_files": 33,
+  "new_webp_files": 36,
   "new_html_embedded": 0,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_BATCH02_TO_BATCH08_REVIEW_GALLERIES",
+  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_BATCH02_TO_BATCH09_REVIEW_GALLERIES",
   "deployment_commit": "92dfda55231111aa189b21f43ca54b4713ab5a25",
   "database_api": {
     "enabled": true,
@@ -307,20 +307,6 @@
       "full_resolution_review": "PENDING"
     },
     {
-      "product_id": "KBR-06-010",
-      "product_name": "गोमय फ्लावर वास (Flower Vase)",
-      "category": "gobar",
-      "image_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH53/KBR-06-010/remote-candidate.webp",
-      "source_image_url": "https://www.thehost.store/products/inala-vase-round-made-from-cow-manure",
-      "source_page_url": "https://www.thehost.store/products/inala-vase-round-made-from-cow-manure",
-      "source_title": "Inala Vase Round | Crafted From Cow Manure",
-      "brand_status": "PENDING_FULL_RESOLUTION_REVIEW",
-      "product_form_status": "PENDING_FULL_RESOLUTION_REVIEW",
-      "asset_status": "WEBP_READY",
-      "public_object_key": "gramsetu/BATCH53/KBR-06-010/remote-candidate.webp",
-      "full_resolution_review": "PENDING"
-    },
-    {
       "product_id": "KBR-06-006",
       "product_name": "गोमय डेस्क ऑर्गेनाइज़र (Desk Organizer)",
       "category": "gobar",
@@ -346,6 +332,86 @@
       "product_form_status": "PENDING_FULL_RESOLUTION_REVIEW",
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH54/KBR-06-003/remote-candidate.webp",
+      "full_resolution_review": "PENDING"
+    },
+    {
+      "product_id": "KBR-06-010",
+      "product_name": "गोमय फूलदान (Cow Dung Vase)",
+      "category": "gobar",
+      "object_key": "gramsetu/review-assets/BATCH52/KBR-06-010.webp",
+      "public_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-010.webp",
+      "mime_type": "image/webp",
+      "byte_size": 50962,
+      "sha256": "30549d1a7e0bc87baa365198a16c626c146cc484e596b2d855983eacf0452e3e",
+      "source_page_url": "https://swadeshibandhu.in/product/cow-dung-vase/",
+      "source_title": "Cow Dung Vase · product image 197.png",
+      "preview_only": true,
+      "image_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-010.webp",
+      "asset_status": "WEBP_READY",
+      "full_resolution_review": "PENDING"
+    },
+    {
+      "product_id": "KBR-06-017",
+      "product_name": "गोमय त्योहार सजावट किट (Festival Decoration Kit)",
+      "category": "gobar",
+      "object_key": "gramsetu/review-assets/BATCH52/KBR-06-017.webp",
+      "public_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-017.webp",
+      "mime_type": "image/webp",
+      "byte_size": 247462,
+      "sha256": "ee20804cbbbc17b9ff65282d0401019c5f7e40a4319c6e98a5b8e1376b9e12d6",
+      "source_page_url": "https://kalyancrafts.com/products/cow-dung-home-vastu-pooja-combo",
+      "source_title": "Cow Dung Home Vastu Pooja Combo · product hero",
+      "preview_only": true,
+      "image_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-017.webp",
+      "asset_status": "WEBP_READY",
+      "full_resolution_review": "PENDING"
+    },
+    {
+      "product_id": "KBR-06-019",
+      "product_name": "गोमय इको गिफ्ट हैम्पर (Eco Gift Hamper)",
+      "category": "gobar",
+      "object_key": "gramsetu/review-assets/BATCH52/KBR-06-019.webp",
+      "public_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-019.webp",
+      "mime_type": "image/webp",
+      "byte_size": 470822,
+      "sha256": "deac9e54ca60b476ee048886e0ef00e536e177159a15416e7613c2aa19823ff2",
+      "source_page_url": "https://kalyancrafts.com/products/gaumaya-diwali-gift-combo",
+      "source_title": "GauMaya Diwali Gift Combo · premium gift box set",
+      "preview_only": true,
+      "image_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-019.webp",
+      "asset_status": "WEBP_READY",
+      "full_resolution_review": "PENDING"
+    },
+    {
+      "product_id": "KBR-06-020",
+      "product_name": "गोमय प्रीमियम लाइफस्टाइल किट (Premium Lifestyle Kit)",
+      "category": "gobar",
+      "object_key": "gramsetu/review-assets/BATCH52/KBR-06-020.webp",
+      "public_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-020.webp",
+      "mime_type": "image/webp",
+      "byte_size": 570382,
+      "sha256": "c3fd7db49536105af12e22b7a10bcc8024911096f3b8838dc466c43fcec0441c",
+      "source_page_url": "https://kalyancrafts.com/products/gau-spiritual-gift-collection",
+      "source_title": "Gau Spiritual Gift Collection",
+      "preview_only": true,
+      "image_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-020.webp",
+      "asset_status": "WEBP_READY",
+      "full_resolution_review": "PENDING"
+    },
+    {
+      "product_id": "KBR-06-022",
+      "product_name": "गोमय गिफ्ट पैकेजिंग बॉक्स (Gift Packaging Box)",
+      "category": "gobar",
+      "object_key": "gramsetu/review-assets/BATCH54/KBR-06-022.webp",
+      "public_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH54/KBR-06-022.webp",
+      "mime_type": "image/webp",
+      "byte_size": 28416,
+      "sha256": "61d4103aa7525513f6573f0a5201836301ac5068b4e185739b26623dd1365168",
+      "source_page_url": "https://garudalife.in/suprise-box-made-from-cow-dung-gobar",
+      "source_title": "Cow Dung Surprise Box · closed patterned box product photo",
+      "preview_only": true,
+      "image_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH54/KBR-06-022.webp",
+      "asset_status": "WEBP_READY",
       "full_resolution_review": "PENDING"
     }
   ],
@@ -375,8 +441,8 @@
     "note": "Batch-01 HTML review board contains ten separate product img tags. Image bytes are remote URLs, not packaged binaries.",
     "new_webp_files": 0
   },
-  "review_webp_files": 33,
-  "review_html_embedded": 33,
+  "review_webp_files": 36,
+  "review_html_embedded": 36,
   "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/batch-02-review.html",
   "batch48": {
     "status": "IN_REVIEW",
@@ -742,7 +808,8 @@
     "https://manish91082-coder.github.io/gramsetu/batch-05-review.html",
     "https://manish91082-coder.github.io/gramsetu/batch-06-review.html",
     "https://manish91082-coder.github.io/gramsetu/batch-07-review.html",
-    "https://manish91082-coder.github.io/gramsetu/batch-08-review.html"
+    "https://manish91082-coder.github.io/gramsetu/batch-08-review.html",
+    "https://manish91082-coder.github.io/gramsetu/batch-09-review.html"
   ],
   "batch49": {
     "status": "IN_REVIEW",
@@ -860,16 +927,16 @@
   },
   "selected_200_scope": {
     "total": 200,
-    "webp_review_assets_ready": 27,
-    "pending_discovery": 173,
+    "webp_review_assets_ready": 28,
+    "pending_discovery": 172,
     "human_approved": 0,
     "production_embedded": 0,
     "selected_scope_source": "BATCH42D-200SKU-IMAGE-STATUS-AND-EVIDENCE-v5.csv"
   },
   "batch43_gobar": {
     "total_skus": 32,
-    "webp_review_assets_ready": 17,
-    "pending_discovery": 15,
+    "webp_review_assets_ready": 18,
+    "pending_discovery": 14,
     "full_resolution_review_pass": 0,
     "production_approved": 0
   },
@@ -965,15 +1032,18 @@
   },
   "batch52": {
     "status": "IN_REVIEW",
-    "webp_files": 1,
-    "remote_candidates": 1,
-    "unique_selected_skus": 1,
-    "review_html_embeds": 1,
+    "webp_files": 5,
+    "remote_candidates": 5,
+    "unique_selected_skus": 5,
+    "review_html_embeds": 5,
     "full_resolution_review_pass": 0,
     "human_approved": 0,
     "production_embeds": 0,
-    "bucket": "gramsetu-review-previews",
-    "review_html_url": "https://manish91082-coder.github.io/gramsetu/batch-06-review.html",
+    "storage_locations": [
+      "gramsetu-review-previews",
+      "gramsetu/review-assets/BATCH52"
+    ],
+    "review_html_url": "https://manish91082-coder.github.io/gramsetu/batch-09-review.html",
     "assets": [
       {
         "product_id": "KBR-06-002",
@@ -986,8 +1056,58 @@
         "sha256": "d4ed7056df47ea08d728dbbe58ccc6d60d1e14937b005396830aa6c54420572d",
         "source_page_url": "https://www.gaueraorganics.com/products/gauera-shubh-labh",
         "source_title": "Shubh and Labh Cow-Dung Doorway Plaques",
-        "brand_review_status": "PENDING",
-        "product_match_status": "PENDING_REVIEW",
+        "preview_only": true
+      },
+      {
+        "product_id": "KBR-06-010",
+        "product_name": "गोमय फूलदान (Cow Dung Vase)",
+        "category": "gobar",
+        "object_key": "gramsetu/review-assets/BATCH52/KBR-06-010.webp",
+        "public_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-010.webp",
+        "mime_type": "image/webp",
+        "byte_size": 50962,
+        "sha256": "30549d1a7e0bc87baa365198a16c626c146cc484e596b2d855983eacf0452e3e",
+        "source_page_url": "https://swadeshibandhu.in/product/cow-dung-vase/",
+        "source_title": "Cow Dung Vase · product image 197.png",
+        "preview_only": true
+      },
+      {
+        "product_id": "KBR-06-017",
+        "product_name": "गोमय त्योहार सजावट किट (Festival Decoration Kit)",
+        "category": "gobar",
+        "object_key": "gramsetu/review-assets/BATCH52/KBR-06-017.webp",
+        "public_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-017.webp",
+        "mime_type": "image/webp",
+        "byte_size": 247462,
+        "sha256": "ee20804cbbbc17b9ff65282d0401019c5f7e40a4319c6e98a5b8e1376b9e12d6",
+        "source_page_url": "https://kalyancrafts.com/products/cow-dung-home-vastu-pooja-combo",
+        "source_title": "Cow Dung Home Vastu Pooja Combo · product hero",
+        "preview_only": true
+      },
+      {
+        "product_id": "KBR-06-019",
+        "product_name": "गोमय इको गिफ्ट हैम्पर (Eco Gift Hamper)",
+        "category": "gobar",
+        "object_key": "gramsetu/review-assets/BATCH52/KBR-06-019.webp",
+        "public_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-019.webp",
+        "mime_type": "image/webp",
+        "byte_size": 470822,
+        "sha256": "deac9e54ca60b476ee048886e0ef00e536e177159a15416e7613c2aa19823ff2",
+        "source_page_url": "https://kalyancrafts.com/products/gaumaya-diwali-gift-combo",
+        "source_title": "GauMaya Diwali Gift Combo · premium gift box set",
+        "preview_only": true
+      },
+      {
+        "product_id": "KBR-06-020",
+        "product_name": "गोमय प्रीमियम लाइफस्टाइल किट (Premium Lifestyle Kit)",
+        "category": "gobar",
+        "object_key": "gramsetu/review-assets/BATCH52/KBR-06-020.webp",
+        "public_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH52/KBR-06-020.webp",
+        "mime_type": "image/webp",
+        "byte_size": 570382,
+        "sha256": "c3fd7db49536105af12e22b7a10bcc8024911096f3b8838dc466c43fcec0441c",
+        "source_page_url": "https://kalyancrafts.com/products/gau-spiritual-gift-collection",
+        "source_title": "Gau Spiritual Gift Collection",
         "preview_only": true
       }
     ]
@@ -1038,31 +1158,19 @@
   },
   "batch54": {
     "status": "IN_REVIEW",
-    "webp_files": 2,
-    "remote_candidates": 2,
-    "unique_selected_skus": 2,
-    "review_html_embeds": 2,
+    "webp_files": 3,
+    "remote_candidates": 3,
+    "unique_selected_skus": 3,
+    "review_html_embeds": 3,
     "full_resolution_review_pass": 0,
     "human_approved": 0,
     "production_embeds": 0,
-    "bucket": "gramsetu-review-previews",
+    "storage_locations": [
+      "gramsetu-review-previews",
+      "gramsetu/review-assets/BATCH54"
+    ],
     "review_html_url": "https://manish91082-coder.github.io/gramsetu/batch-08-review.html",
     "assets": [
-      {
-        "product_id": "KBR-06-006",
-        "product_name": "गोमय डेस्क ऑर्गेनाइज़र (Desk Organizer)",
-        "category": "gobar",
-        "object_key": "gramsetu/BATCH54/KBR-06-006/remote-candidate.webp",
-        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH54/KBR-06-006/remote-candidate.webp",
-        "mime_type": "image/webp",
-        "byte_size": 77408,
-        "sha256": "f31a6606f95f0d82a0fe0bf7474988cfdd163699239b343f40407394a6901bfc",
-        "source_page_url": "https://amritksheer.com/products/desi-cow-dung-desk-organizer-with-swastik-and-watch",
-        "source_title": "Desi cow dung Desk Organizer with swastik and watch",
-        "brand_review_status": "PENDING",
-        "product_match_status": "PENDING_REVIEW",
-        "preview_only": true
-      },
       {
         "product_id": "KBR-06-003",
         "product_name": "गोमय फोटो फ्रेम (Photo Frame)",
@@ -1074,10 +1182,46 @@
         "sha256": "9ed455de4299a76ec49bd51a41e19d4ce7a0812d1478825de22209c91d27ada6",
         "source_page_url": "https://giftsrotary.com/product/handcrafted-cow-dung-photo-frame/",
         "source_title": "Handcrafted Cow Dung Photo Frame | Eco-Friendly Decor",
-        "brand_review_status": "PENDING",
-        "product_match_status": "PENDING_REVIEW",
+        "preview_only": true
+      },
+      {
+        "product_id": "KBR-06-006",
+        "product_name": "गोमय डेस्क ऑर्गेनाइज़र (Desk Organizer)",
+        "category": "gobar",
+        "object_key": "gramsetu/BATCH54/KBR-06-006/remote-candidate.webp",
+        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH54/KBR-06-006/remote-candidate.webp",
+        "mime_type": "image/webp",
+        "byte_size": 77408,
+        "sha256": "f31a6606f95f0d82a0fe0bf7474988cfdd163699239b343f40407394a6901bfc",
+        "source_page_url": "https://amritksheer.com/products/desi-cow-dung-desk-organizer-with-swastik-and-watch",
+        "source_title": "Desi cow dung Desk Organizer with swastik and watch",
+        "preview_only": true
+      },
+      {
+        "product_id": "KBR-06-022",
+        "product_name": "गोमय गिफ्ट पैकेजिंग बॉक्स (Gift Packaging Box)",
+        "category": "gobar",
+        "object_key": "gramsetu/review-assets/BATCH54/KBR-06-022.webp",
+        "public_url": "https://manish91082-coder.github.io/gramsetu/review-assets/BATCH54/KBR-06-022.webp",
+        "mime_type": "image/webp",
+        "byte_size": 28416,
+        "sha256": "61d4103aa7525513f6573f0a5201836301ac5068b4e185739b26623dd1365168",
+        "source_page_url": "https://garudalife.in/suprise-box-made-from-cow-dung-gobar",
+        "source_title": "Cow Dung Surprise Box · closed patterned box product photo",
         "preview_only": true
       }
+    ]
+  },
+  "batch09": {
+    "status": "IN_REVIEW",
+    "webp_files": 5,
+    "previously_unlinked_assets": 5,
+    "review_html_embeds": 5,
+    "production_approved": 0,
+    "review_html_url": "https://manish91082-coder.github.io/gramsetu/batch-09-review.html",
+    "source_batches": [
+      "BATCH52",
+      "BATCH54"
     ]
   }
 }
