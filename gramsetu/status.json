@@ -11,11 +11,27 @@
   "cloud_staged_originals": 7,
   "sha1_verified": 7,
   "sha256_verified": 7,
-  "brand_review_pass": 0,
+  "remote_visual_candidates": 10,
+  "visual_brand_screen_pass": 10,
+  "full_resolution_review_pass": 0,
   "human_approved": 0,
+  "new_webp_files": 0,
   "new_html_embedded": 0,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
+  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_REMOTE_CANDIDATE_GALLERY",
+  "deployment_commit": "92dfda55231111aa189b21f43ca54b4713ab5a25",
+  "database_api": {
+    "enabled": true,
+    "auth_provider": "neon_auth",
+    "api_url": "https://ep-old-tooth-bivms6ni.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1",
+    "origin": "https://manish91082-coder.github.io",
+    "exposed_table": "gramsetu_public_dashboard_snapshot",
+    "anonymous_role_select_only": true,
+    "media_tables_public": false,
+    "public_write": false,
+    "browser_test": "not independently confirmed; status.json fallback enabled"
+  },
   "image_policy": {
     "version": "BRAND-FREE-v1",
     "correct_product_form_required": true,
@@ -25,15 +41,6 @@
     "remove_photographer_watermark": false,
     "licence_search_primary_gate": false
   },
-  "next_resume_step": "Verify the hosted page's Neon anonymous read; download and full-resolution-check ten candidate images; store originals, WebP and HTML embed; then continue Batch42D selected 200 in 50-SKU groups. Continue full 1,110 queue afterward.",
-  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_REMOTE_CANDIDATE_GALLERY",
-  "deployment_commit": "92dfda55231111aa189b21f43ca54b4713ab5a25",
-  "note": "Ten distinct SKU-matched image URLs are in the live gallery as remote candidates after thumbnail-level visual brand/product-form checks. They are not downloaded, stored as binaries, WebP-converted or product-catalog embedded yet. Pani Puri is a reference example only, no SKU in v1.50; OPP-0105 stays pending to avoid duplicate phenyl image.",
-  "visual_brand_screen_candidates": 10,
-  "visual_brand_screen_pass": 10,
-  "remote_candidates_not_binary_stored": 10,
-  "new_webp_files": 0,
-  "html_embedded_new": 0,
   "visual_candidates": [
     {
       "product_id": "MP-0137",
@@ -119,20 +126,12 @@
   "reference_examples": [
     {
       "product_id": "EXAMPLE-PANI-PURI",
-      "product_name": "Pani Puri / Golgappa (reference only; no SKU in v1.50 master)",
+      "product_name": "Pani Puri / Golgappa (reference only; no SKU in recovered v1.50 master)",
       "image_url": "https://www.holidify.com/images/cmsuploads/compressed/Panipuri_Golgappa_Phuchka_20200113164510.jpg",
       "source_page_url": "https://www.holidify.com/pages/uttar-pradesh-food-1703.html"
     }
   ],
-  "database_api": {
-    "enabled": true,
-    "auth_provider": "neon_auth",
-    "api_url": "https://ep-old-tooth-bivms6ni.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1",
-    "origin": "https://manish91082-coder.github.io",
-    "exposed_table": "gramsetu_public_dashboard_snapshot",
-    "anonymous_role_select_only": true,
-    "media_tables_public": false,
-    "writes_public": false,
-    "browser_sdk_test": "not independently confirmed; static status.json fallback enabled"
-  }
+  "pending_unique_image": "OPP-0105 phenyl; do not reuse FRD-050 same image",
+  "note": "Ten distinct SKU-matched remote visual candidates passed thumbnail-level visible-brand and product-form screen. They remain remote URLs only: no originals copied to Neon, no WebP, no production embeds. Pani Puri is an example only; OPP-0105 remains pending to avoid duplicate phenyl image.",
+  "next_resume_step": "Verify live candidate gallery and anonymous Neon read; full-resolution-check the ten images and seven staged originals; download originals into Neon where permitted; create WebP; embed first actual assets; continue selected 200 in 50-SKU batches then full 1,110."
 }
