@@ -332,3 +332,17 @@ This section supersedes earlier sections' zero-WebP / empty-review-bucket counts
 - Full-resolution pixel QA remains 0/36. All assets are still `PENDING_REVIEW` for logo/name/QR/barcode/watermark, precise product form and review outcome. The photo-frame candidate KBR-06-003 deserves careful inspection due to a different rejected prior photo-frame candidate containing printed branding.
 - No images have been promoted into production. The dashboard, status JSON, Neon continuity and public dashboard snapshot are reconciled to 36 WebPs / 28 selected SKUs ready.
 - Next exact step: continue the remaining 14 BATCH43 Gobar SKU product-form searches; after BATCH43, process BATCH44–47+ and the remaining eligible 1,110 queue.
+
+
+## 18. BATCH55 Gobar WebP review assets — 6 December 2026
+
+- Neon Node.js 24 cloud worker `gsbatch49` converted and uploaded **2/2 actual image/webp files** to `gramsetu-review-previews`.
+- Candidate `KBR-06-012` — गोमय धूप स्टैंड. Source direct image: https://2.wlimg.com/product_images/bc-full/2022/8/10122113/dhoop-stand-1660369205-6489064.jpeg; manufacturer page: https://www.gangadham.co.in/cow-dung-products.htm. WebP 127,132 bytes; SHA-256 `0861c272008b8e16081e38d5ebd0325b50171823b621f8d7e50547403f4d9ebb`. The image source identifies a dhoop stand; full-resolution material and visible logo/name/watermark review pending.
+- Candidate `KBR-06-026` — गोमय फाइल फोल्डर. Direct source: https://firebasestorage.googleapis.com/v0/b/gaukriticom.firebasestorage.app/o/products%2Fimport%2Ffile-folder-with-pocket-seed%2Fca36b5fb2e.webp?alt=media; product page: https://www.gaukriti.com/products/file-folder-with-pocket-seed. WebP 37,992 bytes; SHA-256 `f074535857eda7c63bf5192c3a27e5ed146bbce13d98ca16738e0cb1db5afa98`. Folder form is exact, but the exact cow-dung material claim remains unconfirmed; metadata records that caveat. Full-resolution logo/name/watermark review pending.
+- Neon candidate IDs 32 and 33 are now `WEBP_READY`; media rows exist in `gramsetu_media_assets`; both selected-200 scope rows now have review-only WebP assets; BATCH55 media ledger status `IN_REVIEW`, 2 uploaded, 2 HTML review embeds, 0 approvals.
+- Online gallery: https://manish91082-coder.github.io/gramsetu/batch-10-review.html; main dashboard now links Batch10.
+- Reconciled counts after BATCH55: **38 actual WebP assets**, 32 distinct product IDs overall, 30/200 selected SKU rows with review-only WebPs, 170/200 pending discovery, 0 approvals, 0 production embeds. Media ledger is 45 rows total: 38 WebPs + 7 staged original binaries.
+- BATCH43 Gobar: **20/32 review-ready, 12/32 pending discovery**.
+- Storage split: 33 WebPs in Neon public review storage, 5 in GitHub Pages review-assets; production bucket remains empty.
+- Full-resolution brand/logo/name/QR/barcode/watermark inspection remains **0/38**. All 38 remain review-only. Do not infer pixel approval from source-page matches or hash verification.
+- Next: continue the remaining 12 BATCH43 Gobar SKUs with exact product-form sources, then proceed BATCH44–47+ and the full eligible 1,110 queue.
