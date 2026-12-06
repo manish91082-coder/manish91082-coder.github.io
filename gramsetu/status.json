@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-06T20:05:00+05:30",
+  "updated_at": "2026-12-06T20:18:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -15,11 +15,11 @@
   "visual_brand_screen_pass": 10,
   "full_resolution_review_pass": 0,
   "human_approved": 0,
-  "new_webp_files": 24,
+  "new_webp_files": 26,
   "new_html_embedded": 0,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_BATCH01_AND_BATCH48_49_50_REVIEW_GALLERIES",
+  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_BATCH02_TO_BATCH05_REVIEW_GALLERIES",
   "deployment_commit": "92dfda55231111aa189b21f43ca54b4713ab5a25",
   "database_api": {
     "enabled": true,
@@ -249,6 +249,34 @@
       "asset_status": "WEBP_READY",
       "public_object_key": "gramsetu/BATCH50/KBR-06-016/remote-candidate.webp",
       "full_resolution_review": "PENDING"
+    },
+    {
+      "product_id": "KBR-06-001",
+      "product_name": "गोमय सजावटी दीवार पैनल (Decorative Wall Panel)",
+      "category": "gobar",
+      "image_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH51/KBR-06-001/remote-candidate.webp",
+      "source_image_url": "https://kalyancrafts.com/cdn/shop/files/kc-cd-ganesh-wall-panel-cat.jpg?v=1793192070&width=3840",
+      "source_page_url": "https://kalyancrafts.com/products/cow-dung-ganesh-wall-panel",
+      "source_title": "Cow Dung Ganesh Wall Panel",
+      "brand_status": "PENDING_PIXEL_REVIEW",
+      "product_form_status": "PASS_PRODUCT_PAGE_ONLY",
+      "asset_status": "WEBP_READY",
+      "public_object_key": "gramsetu/BATCH51/KBR-06-001/remote-candidate.webp",
+      "full_resolution_review": "PENDING"
+    },
+    {
+      "product_id": "KBR-06-011",
+      "product_name": "गोमय पूजा थाली (Pooja Thali)",
+      "category": "gobar",
+      "image_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH51/KBR-06-011/remote-candidate.webp",
+      "source_image_url": "https://ekatmitagaumayutpad.com/media/vendor/inventory/product/images/Screenshot_20260131_133335_WhatsAppBusiness.jpg",
+      "source_page_url": "https://ekatmitagaumayutpad.com/product-detail/132",
+      "source_title": "Gaumay Pooja Thal (10 inch full size)",
+      "brand_status": "PENDING_PIXEL_REVIEW",
+      "product_form_status": "PASS_PRODUCT_PAGE_ONLY",
+      "asset_status": "WEBP_READY",
+      "public_object_key": "gramsetu/BATCH51/KBR-06-011/remote-candidate.webp",
+      "full_resolution_review": "PENDING"
     }
   ],
   "reference_examples": [
@@ -260,8 +288,8 @@
     }
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
-  "note": "BATCH48/BATCH49/BATCH50 contain 24 actual WebP review assets (10 remote + 7 staged derivatives + 5 Gobar + 2 Gobar) in Neon public review storage. All are on public review HTML galleries. Full-resolution visual QA and human approvals are 0; production catalogue embeds are 0.",
-  "next_resume_step": "Full-resolution QA of 24 review-only WebPs; continue remaining 25 Gobar SKUs in BATCH43 after 7/32 now have review assets. Keep only exact product-form, no-visible-brand/name/logo/watermark assets; do not promote previews to production until full-size review. Then process BATCH44–47+ and remaining eligible 1,110 queue.",
+  "note": "BATCH48–51 now contain 26 actual WebP review assets, embedded in four public review galleries. Selected 200 has 19 review-ready SKUs and 181 pending discovery. Full-resolution QA/human approval remain 0; production catalogue embeds and production bucket images remain 0.",
+  "next_resume_step": "Full-resolution pixel QA of 26 review-only WebPs; resolve the BATCH51 PENDING brand/logo/watermark checks first, then continue remaining 23 Gobar SKUs in BATCH43. Keep exact product form and no visible branding. Only approved assets may be copied to gramsetu-product-images and the production catalogue. Then proceed BATCH44–47+ and all remaining eligible 1,110 queue.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -277,8 +305,8 @@
     "note": "Batch-01 HTML review board contains ten separate product img tags. Image bytes are remote URLs, not packaged binaries.",
     "new_webp_files": 0
   },
-  "review_webp_files": 24,
-  "review_html_embedded": 24,
+  "review_webp_files": 26,
+  "review_html_embedded": 26,
   "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/batch-02-review.html",
   "batch48": {
     "status": "IN_REVIEW",
@@ -640,7 +668,8 @@
   "review_gallery_urls": [
     "https://manish91082-coder.github.io/gramsetu/batch-02-review.html",
     "https://manish91082-coder.github.io/gramsetu/batch-03-review.html",
-    "https://manish91082-coder.github.io/gramsetu/batch-04-review.html"
+    "https://manish91082-coder.github.io/gramsetu/batch-04-review.html",
+    "https://manish91082-coder.github.io/gramsetu/batch-05-review.html"
   ],
   "batch49": {
     "status": "IN_REVIEW",
@@ -758,16 +787,16 @@
   },
   "selected_200_scope": {
     "total": 200,
-    "webp_review_assets_ready": 17,
-    "pending_discovery": 183,
+    "webp_review_assets_ready": 19,
+    "pending_discovery": 181,
     "human_approved": 0,
     "production_embedded": 0,
     "selected_scope_source": "BATCH42D-200SKU-IMAGE-STATUS-AND-EVIDENCE-v5.csv"
   },
   "batch43_gobar": {
     "total_skus": 32,
-    "webp_review_assets_ready": 7,
-    "pending_discovery": 25,
+    "webp_review_assets_ready": 9,
+    "pending_discovery": 23,
     "full_resolution_review_pass": 0,
     "production_approved": 0
   },
@@ -804,6 +833,60 @@
         "source_page_url": "https://www.krishakagrotechlimited.in/cow-dung-ganesha-idol.htm",
         "source_file_url": "https://2.wlimg.com/product_images/bc-500/2026/3/15816613/cow-dung-ganesha-idol-8617705-pv1.jpeg",
         "source_title": "Cow Dung Ganesha Idol"
+      }
+    ]
+  },
+  "batch51": {
+    "status": "IN_REVIEW",
+    "webp_files": 2,
+    "remote_candidates": 2,
+    "unique_selected_skus": 2,
+    "review_html_embeds": 2,
+    "full_resolution_review_pass": 0,
+    "human_approved": 0,
+    "production_embeds": 0,
+    "bucket": "gramsetu-review-previews",
+    "review_html_url": "https://manish91082-coder.github.io/gramsetu/batch-05-review.html",
+    "assets": [
+      {
+        "product_id": "KBR-06-001",
+        "product_name": "गोमय सजावटी दीवार पैनल (Decorative Wall Panel)",
+        "category": "gobar",
+        "original_filename": "remote-candidate.webp",
+        "object_key": "gramsetu/BATCH51/KBR-06-001/remote-candidate.webp",
+        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH51/KBR-06-001/remote-candidate.webp",
+        "byte_size": "252046",
+        "sha256_hex": "0c5e0edf9e0ab980e06e9312dde9945b4b61c052a03ed5b97fe6555721a4361d",
+        "source_page_url": "https://kalyancrafts.com/products/cow-dung-ganesh-wall-panel",
+        "source_file_url": "https://kalyancrafts.com/cdn/shop/files/kc-cd-ganesh-wall-panel-cat.jpg?v=1793192070&width=3840",
+        "source_title": "Cow Dung Ganesh Wall Panel",
+        "rights_status": "PENDING_REVIEW",
+        "product_match_status": "PENDING_REVIEW",
+        "pixel_review_status": "PENDING_REVIEW",
+        "brand_review_status": "PENDING",
+        "preview_only": true,
+        "html_embedded": true,
+        "html_release": "BATCH51-REVIEW"
+      },
+      {
+        "product_id": "KBR-06-011",
+        "product_name": "गोमय पूजा थाली (Pooja Thali)",
+        "category": "gobar",
+        "original_filename": "remote-candidate.webp",
+        "object_key": "gramsetu/BATCH51/KBR-06-011/remote-candidate.webp",
+        "public_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH51/KBR-06-011/remote-candidate.webp",
+        "byte_size": "95550",
+        "sha256_hex": "1ca09d08b3738cf6d10e17c572cef257d7f13b8690cbcbd6c90eb63b8ca209f6",
+        "source_page_url": "https://ekatmitagaumayutpad.com/product-detail/132",
+        "source_file_url": "https://ekatmitagaumayutpad.com/media/vendor/inventory/product/images/Screenshot_20260131_133335_WhatsAppBusiness.jpg",
+        "source_title": "Gaumay Pooja Thal (10 inch full size)",
+        "rights_status": "PENDING_REVIEW",
+        "product_match_status": "PENDING_REVIEW",
+        "pixel_review_status": "PENDING_REVIEW",
+        "brand_review_status": "PENDING",
+        "preview_only": true,
+        "html_embedded": true,
+        "html_release": "BATCH51-REVIEW"
       }
     ]
   }
