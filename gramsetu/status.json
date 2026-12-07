@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T09:12:00Z",
+  "updated_at": "2026-12-07T15:00:00Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "FAST IMAGE WAVE 001 launched for 100 live pending SKUs. Direct image search + OCR text rejection + dedup + auto-skip + GitHub Pages publication. Actions run 47787455318 in progress; no new image counts credited yet.",
+  "site_status": "Parallel Image Factory 001 added: 13 category shards, up to 10 concurrent GitHub-hosted workers, independent artifacts and one aggregation/publish job. Existing FAST-IMAGE-WAVE-001 overlap guard enabled. No parallel image counts credited until live gallery and SKU ledger verification.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2329,5 +2329,27 @@
     "duplicate_sha256_reject": true,
     "auto_skip_and_retry": true,
     "direct_github_pages_publish": true
+  },
+  "parallel_image_factory": {
+    "version": "PARALLEL-IMAGE-FACTORY-001",
+    "manifest_count": 13,
+    "source_scope": "The 100 SKU manifest from FAST-IMAGE-WAVE-001, split by category into 13 independent shards",
+    "categories": {
+      "gomutra": 4,
+      "panchagavya": 3,
+      "gobar": 1,
+      "spices": 1,
+      "crafts": 2,
+      "textiles": 1,
+      "biogas": 1
+    },
+    "max_parallel_jobs": 10,
+    "per_worker_search_threads": 2,
+    "per_worker_download_threads": 4,
+    "aggregation": "Workers upload independent artifacts; one aggregator merges, SHA-256 deduplicates and publishes a unified gallery. No concurrent git push races.",
+    "overlap_guard": "Wait for FAST-IMAGE-WAVE-001 run 47787455318 to complete; if its status timestamp is stale by >2 hours, treat it as orphaned and continue.",
+    "production_credit": "0 until gallery HTTP and exact SKU catalogue/Neon ledger checks pass",
+    "workflow_path": ".github/workflows/gramsetu-parallel-image-factory.yml",
+    "gallery_path": "gramsetu/parallel-image-factory-001/index.html"
   }
 }
