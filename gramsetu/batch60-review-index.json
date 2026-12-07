@@ -392,6 +392,19 @@
       "source_page_url": "https://www.swadeshonline.com/product/traditional-persian-red-oriental-gwalior-wool-hand-knotted-carpet-8327568",
       "rights_status": "PENDING_REVIEW",
       "preview_only": true
+    },
+    {
+      "sku": "CRAFT-0035",
+      "product_name": "पीतल / bell-metal पूजा दीपक",
+      "image_path": "batch60-review-images/CRAFT-0035.webp",
+      "source_sha256": "07b4fb65a914f5b729f743af010bd14a0a5b0f71f78be4a648ca6a449966952b",
+      "webp_sha256": "44e1a524baabfa3e407018c97cde4521c18313cda06d63cf5277fd41e7fb6a8e",
+      "bytes": 53542,
+      "width": 1000,
+      "height": 1000,
+      "source_page_url": "https://giheritage.com/products/brass-peacock-oil-diya-lamp-bell-metal",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
     }
   ]
 }
