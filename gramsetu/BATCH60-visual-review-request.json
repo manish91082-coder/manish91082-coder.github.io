@@ -1,62 +1,132 @@
 {
   "batch": "BATCH60-TARGETED-04",
-  "purpose": "Eight targeted source-page images for selected-200: Dindori wrought-iron product, MP terracotta planter, four Waraseoni handloom product views (one SKU), Bhopal bamboo tea tray and bird feeder. Full-resolution QA: exact product form and no visible company/seller logos or watermarks.",
+  "purpose": "Eighteen targeted product-page images for selected-200: Gwalior handmade carpet, eight Sidhi ODOP dari photos, Datia/Tikamgarh bell-metal bell, and eight Khandwa bamboo craft product photos. Inspect all full-resolution pixels, reject logos/watermarks and wrong forms; count each SKU once.",
   "items": [
     {
-      "sku": "CRAFT-0036",
-      "product_name": "Dindori wrought-iron wall art",
+      "sku": "CRAFT-0062",
+      "product_name": "Gwalior handmade rug / runner",
       "category": "crafts",
-      "image_url": "https://www.mptourism.com/web/image/Wrought-Iron-Craft.webp",
-      "source_page_url": "https://www.mptourism.com/wrought-iron-craft-barga-dindori-madhya-pradesh.html"
+      "image_url": "https://www.mystore.in/s/62ea2c599d1398fa16dbae0a/g/67f5ee8bfc50b0e015ed4ff7/carpet-gwalior-420x420.jpg",
+      "source_page_url": "https://www.mystore.in/en/product/gwalior-handmade-carpet"
     },
     {
-      "sku": "CRAFT-0044",
-      "product_name": "मिट्टी के planter, vase और home décor",
+      "sku": "CRAFT-0064-V1",
+      "product_name": "Sidhi cotton durrie / rug",
       "category": "crafts",
-      "image_url": "https://www.terracottabysachii.com/cdn/shop/products/MPElephantHolderscumplantersL.webp?v=1671621379&width=1946",
-      "source_page_url": "https://www.terracottabysachii.com/products/mp-terracotta-craft-animal-figure-planter-elephant"
+      "image_url": "https://cdn.s3waas.gov.in/s36c4b761a28b734fe93831e3fb400ce87/uploads/2019/07/2019071178.jpg",
+      "source_page_url": "https://sidhi.nic.in/en/one-district-one-product-dari-sidhi/"
     },
     {
-      "sku": "CRAFT-0021-V1",
-      "product_name": "Waraseoni handloom saree",
+      "sku": "CRAFT-0064-V2",
+      "product_name": "Sidhi cotton durrie / rug",
       "category": "crafts",
-      "image_url": "https://nift.ac.in/chhaap2026/assets/parag_1.webp",
-      "source_page_url": "https://nift.ac.in/chhaap2026/ParagJain.html"
+      "image_url": "https://cdn.s3waas.gov.in/s36c4b761a28b734fe93831e3fb400ce87/uploads/2021/01/2021011327.jpeg",
+      "source_page_url": "https://sidhi.nic.in/en/one-district-one-product-dari-sidhi/"
     },
     {
-      "sku": "CRAFT-0021-V2",
-      "product_name": "Waraseoni handloom saree",
+      "sku": "CRAFT-0064-V3",
+      "product_name": "Sidhi cotton durrie / rug",
       "category": "crafts",
-      "image_url": "https://nift.ac.in/chhaap2026/assets/parag_2.webp",
-      "source_page_url": "https://nift.ac.in/chhaap2026/ParagJain.html"
+      "image_url": "https://cdn.s3waas.gov.in/s36c4b761a28b734fe93831e3fb400ce87/uploads/2021/01/2021011338.jpeg",
+      "source_page_url": "https://sidhi.nic.in/en/one-district-one-product-dari-sidhi/"
     },
     {
-      "sku": "CRAFT-0021-V3",
-      "product_name": "Waraseoni handloom saree",
+      "sku": "CRAFT-0064-V4",
+      "product_name": "Sidhi cotton durrie / rug",
       "category": "crafts",
-      "image_url": "https://nift.ac.in/chhaap2026/assets/parag_3.webp",
-      "source_page_url": "https://nift.ac.in/chhaap2026/ParagJain.html"
+      "image_url": "https://cdn.s3waas.gov.in/s36c4b761a28b734fe93831e3fb400ce87/uploads/2021/01/2021011337.jpeg",
+      "source_page_url": "https://sidhi.nic.in/en/one-district-one-product-dari-sidhi/"
     },
     {
-      "sku": "CRAFT-0021-V4",
-      "product_name": "Waraseoni handloom saree",
+      "sku": "CRAFT-0064-V5",
+      "product_name": "Sidhi cotton durrie / rug",
       "category": "crafts",
-      "image_url": "https://nift.ac.in/chhaap2026/assets/parag_4.webp",
-      "source_page_url": "https://nift.ac.in/chhaap2026/ParagJain.html"
+      "image_url": "https://cdn.s3waas.gov.in/s36c4b761a28b734fe93831e3fb400ce87/uploads/2021/01/2021011318.jpeg",
+      "source_page_url": "https://sidhi.nic.in/en/one-district-one-product-dari-sidhi/"
     },
     {
-      "sku": "CRAFT-0048",
+      "sku": "CRAFT-0064-V6",
+      "product_name": "Sidhi cotton durrie / rug",
+      "category": "crafts",
+      "image_url": "https://cdn.s3waas.gov.in/s36c4b761a28b734fe93831e3fb400ce87/uploads/bfi_thumb/2022052834-rr0cekrjt8zq98svw2blda4kgt4y390pmssf6lksf4.jpeg",
+      "source_page_url": "https://sidhi.nic.in/en/one-district-one-product-dari-sidhi/"
+    },
+    {
+      "sku": "CRAFT-0064-V7",
+      "product_name": "Sidhi cotton durrie / rug",
+      "category": "crafts",
+      "image_url": "https://cdn.s3waas.gov.in/s36c4b761a28b734fe93831e3fb400ce87/uploads/bfi_thumb/2022052861-rr0cekrjt8zq98svw2blda4kgt4y390pmssf6lksf4.jpeg",
+      "source_page_url": "https://sidhi.nic.in/en/one-district-one-product-dari-sidhi/"
+    },
+    {
+      "sku": "CRAFT-0064-V8",
+      "product_name": "Sidhi cotton durrie / rug",
+      "category": "crafts",
+      "image_url": "https://cdn.s3waas.gov.in/s36c4b761a28b734fe93831e3fb400ce87/uploads/bfi_thumb/2022052891-rr0cekrjt8zq98svw2blda4kgt4y390pmssf6lksf4.jpeg",
+      "source_page_url": "https://sidhi.nic.in/en/one-district-one-product-dari-sidhi/"
+    },
+    {
+      "sku": "CRAFT-0038",
+      "product_name": "हस्तनिर्मित धातु घंटी / bell décor",
+      "category": "crafts",
+      "image_url": "https://www.asiainch.org/wp-content/uploads/2019/09/bell-e1568806501201.jpg",
+      "source_page_url": "https://www.asiainch.org/collection/bell-metal-ware-of-datia-and-tikamgarh/"
+    },
+    {
+      "sku": "CRAFT-0048-V1",
       "product_name": "बाँस की serving tray / tableware",
       "category": "crafts",
-      "image_url": "https://giheritage.com/cdn/shop/files/bamboo-beautiful-tea-tray-h_1920x.jpg?v=1763206208",
-      "source_page_url": "https://giheritage.com/products/bamboo-beautiful-tea-tray"
+      "image_url": "https://img.flexifunnels.com/images/5896/n5_cwndi_1125.jpg",
+      "source_page_url": "https://www.mkskhandwa.com/mksproducts"
     },
     {
-      "sku": "CRAFT-0049",
-      "product_name": "बाँस का bird feeder / garden product",
+      "sku": "CRAFT-0048-V2",
+      "product_name": "बाँस की serving tray / tableware",
       "category": "crafts",
-      "image_url": "https://giheritage.com/cdn/shop/files/bamboo-bird-feeder-h_1920x.jpg?v=1763202404",
-      "source_page_url": "https://giheritage.com/products/bamboo-bird-feeder"
+      "image_url": "https://img.flexifunnels.com/images/5896/n6_c1odq_1125.jpg",
+      "source_page_url": "https://www.mkskhandwa.com/mksproducts"
+    },
+    {
+      "sku": "CRAFT-0048-V3",
+      "product_name": "बाँस की serving tray / tableware",
+      "category": "crafts",
+      "image_url": "https://img.flexifunnels.com/images/5896/n7_q5ntc_1125.jpg",
+      "source_page_url": "https://www.mkskhandwa.com/mksproducts"
+    },
+    {
+      "sku": "CRAFT-0048-V4",
+      "product_name": "बाँस की serving tray / tableware",
+      "category": "crafts",
+      "image_url": "https://img.flexifunnels.com/images/5896/n4_myodq_1125.jpg",
+      "source_page_url": "https://www.mkskhandwa.com/mksproducts"
+    },
+    {
+      "sku": "CRAFT-0048-V5",
+      "product_name": "बाँस की serving tray / tableware",
+      "category": "crafts",
+      "image_url": "https://img.flexifunnels.com/images/5896/n8_kxnzq_1125.jpg",
+      "source_page_url": "https://www.mkskhandwa.com/mksproducts"
+    },
+    {
+      "sku": "CRAFT-0048-V6",
+      "product_name": "बाँस की serving tray / tableware",
+      "category": "crafts",
+      "image_url": "https://img.flexifunnels.com/images/5896/n9_e4nzy_1125.jpg",
+      "source_page_url": "https://www.mkskhandwa.com/mksproducts"
+    },
+    {
+      "sku": "CRAFT-0048-V7",
+      "product_name": "बाँस की serving tray / tableware",
+      "category": "crafts",
+      "image_url": "https://img.flexifunnels.com/images/5896/n10_u0ody_1125.jpg",
+      "source_page_url": "https://www.mkskhandwa.com/mksproducts"
+    },
+    {
+      "sku": "CRAFT-0048-V8",
+      "product_name": "बाँस की serving tray / tableware",
+      "category": "crafts",
+      "image_url": "https://img.flexifunnels.com/images/5896/IMG20241214WA0022_a5mdg_226.jpg",
+      "source_page_url": "https://www.mkskhandwa.com/mksproducts"
     }
   ]
 }
