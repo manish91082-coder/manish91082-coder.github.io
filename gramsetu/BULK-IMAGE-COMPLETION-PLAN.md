@@ -72,3 +72,18 @@ GitHub repository file writes and GitHub Actions runs are available. The recent 
 
 ### Next action
 Audit the 347-image artifact (run 47753718737 / artifact 16030853073), produce a verified shortlist, then publish valid candidates in 20–25 image chunks using the hash-pinned review publisher. In parallel, correct discovery semantic filtering before running the next 200-SKU wave.
+
+
+## 7.13 Generic preview publishing path implemented — 7 December 2026
+
+The BATCH60 discovery artifact (workflow run 47753718737, artifact 16030853073) was downloaded and unpacked. It contains 347 raw downloaded candidate images for 152 requested SKUs, 146 SKUs with candidates, 6 without. Contact-sheet montage audit confirms the discovery output is noisy and contains unrelated categories; candidate downloads are not safe to auto-publish. The old publisher's source/WebP hash pinning and fixed two-image transfer path were the bottleneck.
+
+A generic 1–25 image preview publisher has now been added:
+- `scripts/gramsetu_bulk_preview_publish.py`
+- `.github/workflows/gramsetu-bulk-preview-publish.yml`
+- `gramsetu/BULK-PREVIEW-PUBLISH-MANIFEST.json`
+- outputs `gramsetu/bulk-review-images/`, `bulk-review-index.json`, `bulk-review-gallery.html`
+
+It downloads each manifest image, validates HTTPS, image decode and >=300px dimensions, computes SHA-256 for original and WebP, blocks duplicate SKU/source/binary within the chunk, converts to WebP, and appends the preview gallery/index. It requires explicit per-item PASS fields for visual QA, exact product match, brand-free pixels and distinctness. It does not require human approval; rights remain PENDING_REVIEW and preview_only=true. An empty manifest scaffold is treated as a no-op. The first empty-manifest workflow attempt failed because the initial script required at least one item; the workflow was corrected to skip empty scaffolds. Verify the corrected Actions run before loading a real chunk.
+
+Live selected-200 Neon state rechecked: 73 AI_QA_PASS_PREVIEW_PUBLISHED_RIGHTS_PENDING, 121 PENDING_DISCOVERY, 6 PIXEL_QA_PASS_MAPPING_HOLD. No new image binaries were published in this setup step. Next: prepare a strictly curated 20–25 item manifest from exact visual matches, execute the publisher, then repeat chunks while expanding the next 200-SKU wave. Do not promote raw DDG false positives.
