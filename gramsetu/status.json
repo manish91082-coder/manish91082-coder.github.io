@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T00:43:00+05:30",
+  "updated_at": "2026-12-08T00:46:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -2902,9 +2902,10 @@
       "prepare_verified_requested_skus": 1110,
       "prepare_verified_shards": 20,
       "prepare_max_shard_size": 56,
-      "discover_jobs_running": 16,
-      "discover_jobs_completed": 5,
-      "aggregate_status": "WAITING"
+      "discover_jobs_running": 14,
+      "discover_jobs_completed": 7,
+      "aggregate_status": "WAITING",
+      "failed_jobs": 0
     }
   },
   "capacity_audit": {
