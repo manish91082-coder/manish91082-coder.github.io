@@ -1225,7 +1225,10 @@
       "candidates_checked": 1,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-03-058.webp",
       "public_image_url": "./images/KBR-03-058.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-03-061",
@@ -1242,7 +1245,10 @@
       "candidates_checked": 6,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-03-061.webp",
       "public_image_url": "./images/KBR-03-061.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-03-066",
@@ -1259,7 +1265,10 @@
       "candidates_checked": 1,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-03-066.webp",
       "public_image_url": "./images/KBR-03-066.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-03-083",
@@ -1276,7 +1285,10 @@
       "candidates_checked": 5,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-03-083.webp",
       "public_image_url": "./images/KBR-03-083.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-03-086",
@@ -1293,7 +1305,10 @@
       "candidates_checked": 3,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-03-086.webp",
       "public_image_url": "./images/KBR-03-086.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-05-020",
@@ -1310,7 +1325,10 @@
       "candidates_checked": 1,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-05-020.webp",
       "public_image_url": "./images/KBR-05-020.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-05-024",
@@ -1327,7 +1345,10 @@
       "candidates_checked": 3,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-05-024.webp",
       "public_image_url": "./images/KBR-05-024.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-05-026",
@@ -1344,7 +1365,10 @@
       "candidates_checked": 1,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-05-026.webp",
       "public_image_url": "./images/KBR-05-026.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-05-027",
@@ -1361,7 +1385,10 @@
       "candidates_checked": 3,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-05-027.webp",
       "public_image_url": "./images/KBR-05-027.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-05-028",
@@ -1378,7 +1405,10 @@
       "candidates_checked": 3,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-05-028.webp",
       "public_image_url": "./images/KBR-05-028.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-05-030",
@@ -1395,7 +1425,10 @@
       "candidates_checked": 4,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-05-030.webp",
       "public_image_url": "./images/KBR-05-030.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-05-032",
@@ -1412,7 +1445,10 @@
       "candidates_checked": 1,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-05-032.webp",
       "public_image_url": "./images/KBR-05-032.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-05-034",
@@ -1429,7 +1465,10 @@
       "candidates_checked": 3,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-05-034.webp",
       "public_image_url": "./images/KBR-05-034.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-05-045",
@@ -1446,7 +1485,10 @@
       "candidates_checked": 1,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-05-045.webp",
       "public_image_url": "./images/KBR-05-045.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-05-047",
@@ -1463,7 +1505,10 @@
       "candidates_checked": 2,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-05-047.webp",
       "public_image_url": "./images/KBR-05-047.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-06-004",
@@ -1480,7 +1525,10 @@
       "candidates_checked": 3,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-06-004.webp",
       "public_image_url": "./images/KBR-06-004.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-06-023",
@@ -1497,7 +1545,10 @@
       "candidates_checked": 3,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-06-023.webp",
       "public_image_url": "./images/KBR-06-023.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-06-025",
@@ -1514,7 +1565,10 @@
       "candidates_checked": 1,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-06-025.webp",
       "public_image_url": "./images/KBR-06-025.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-06-026",
@@ -1531,7 +1585,10 @@
       "candidates_checked": 1,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-06-026.webp",
       "public_image_url": "./images/KBR-06-026.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-06-030",
@@ -1548,7 +1605,10 @@
       "candidates_checked": 1,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-06-030.webp",
       "public_image_url": "./images/KBR-06-030.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "MP-0163",
@@ -1565,7 +1625,10 @@
       "candidates_checked": 1,
       "image_path": "gramsetu/parallel-image-factory-001/images/MP-0163.webp",
       "public_image_url": "./images/MP-0163.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "CRAFT-0023",
@@ -1582,7 +1645,10 @@
       "candidates_checked": 2,
       "image_path": "gramsetu/parallel-image-factory-001/images/CRAFT-0023.webp",
       "public_image_url": "./images/CRAFT-0023.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "CRAFT-0063",
@@ -1599,7 +1665,10 @@
       "candidates_checked": 1,
       "image_path": "gramsetu/parallel-image-factory-001/images/CRAFT-0063.webp",
       "public_image_url": "./images/CRAFT-0063.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-04-028",
@@ -1616,7 +1685,10 @@
       "candidates_checked": 5,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-04-028.webp",
       "public_image_url": "./images/KBR-04-028.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     },
     {
       "product_id": "KBR-04-032",
@@ -1633,7 +1705,10 @@
       "candidates_checked": 2,
       "image_path": "gramsetu/parallel-image-factory-001/images/KBR-04-032.webp",
       "public_image_url": "./images/KBR-04-032.webp",
-      "published": true
+      "published": true,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false
     }
   ],
   "pending": [
@@ -2160,5 +2235,14 @@
       "candidates_checked": 0
     }
   ],
-  "note": "Worker outputs are not catalogue-complete until live HTTP and SKU ledger verification."
+  "note": "Worker outputs are not catalogue-complete until live HTTP and SKU ledger verification.",
+  "review_policy": {
+    "state": "REVIEW_ONLY_UNVERIFIED",
+    "candidate_count": 25,
+    "human_approved": 0,
+    "production_embedded": 0,
+    "neon_updates": 0,
+    "reason": "Automated OCR-clear is not proof of correct SKU form/material or brand-free product-only pixels. Human visual inspection required before catalogue credit.",
+    "automatic_status_must_not_be_interpreted_as_approval": true
+  }
 }
