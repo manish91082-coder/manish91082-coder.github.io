@@ -1,0 +1,57 @@
+{
+  "batch": "PARALLEL-IMAGE-FACTORY-RETRY-20261207-10",
+  "category": "mixed-retry",
+  "items": [
+    {
+      "product_id": "KBR-03-070",
+      "product_name": "पर्यावरण पुनर्स्थापन घोल (Environmental Restoration Solution)",
+      "category_group": "gomutra",
+      "priority": "P1"
+    },
+    {
+      "product_id": "KBR-03-084",
+      "product_name": "हर्बल इम्यूनो बूस्टर बेस (Herbal Immuno Booster Base)",
+      "category_group": "gomutra",
+      "priority": "P1"
+    },
+    {
+      "product_id": "KBR-05-036",
+      "product_name": "पंचगव्य सैनिटाइज़र (Natural Sanitizer)",
+      "category_group": "panchagavya",
+      "priority": "P1"
+    },
+    {
+      "product_id": "KBR-06-024",
+      "product_name": "गोमय स्टेशनरी बॉक्स (Stationery Organizer Box)",
+      "category_group": "gobar",
+      "priority": "P1"
+    },
+    {
+      "product_id": "CRAFT-0049",
+      "product_name": "बाँस का bird feeder / garden product",
+      "category_group": "crafts",
+      "priority": "P1"
+    },
+    {
+      "product_id": "KBR-04-033",
+      "product_name": "फसल वृद्धि टॉनिक (Crop Growth Tonic)",
+      "category_group": "biogas",
+      "priority": "P1"
+    }
+  ],
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "auto_skip_and_retry": true,
+    "human_approval_queue": false,
+    "direct_github_pages_publish": true,
+    "review_only": true,
+    "human_approval_required": true
+  },
+  "orchestrator_version": "PARALLEL-IMAGE-FACTORY-RETRY-001",
+  "shards": 13,
+  "source_run_id": 47813658643
+}
