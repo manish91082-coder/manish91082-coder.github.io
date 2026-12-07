@@ -249,6 +249,19 @@
       "source_page_url": "https://utkalikaodisha.com/product/dhokra-crafted-bull/",
       "rights_status": "PENDING_REVIEW",
       "preview_only": true
+    },
+    {
+      "sku": "KBR-05-035",
+      "product_name": "पंचगव्य हर्बल साबुन (Herbal Soap)",
+      "image_path": "batch60-review-images/KBR-05-035.webp",
+      "source_sha256": "0baea98a6e51b4aebea40f53f809fa53d6d9b16e2241d7912bd19eb473d4fbe7",
+      "webp_sha256": "8064b59f610a412588f1748f067e9f9163d07771870b055955f3a679eae23707",
+      "bytes": 254272,
+      "width": 1254,
+      "height": 1254,
+      "source_page_url": "https://gauamritnaturals.com/products/gau-amrit-panchgavya-soap",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
     }
   ]
 }
