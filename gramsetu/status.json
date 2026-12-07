@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T18:40:49.681Z",
+  "updated_at": "2026-12-07T18:43:42.774Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 111,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V7 run 47890260862 completed 20/20 shards and generated 82 raw candidate images across 1,110 requested SKUs; 1,028 pending/no-clean-match. Aggregate gallery generation succeeded, but final Neon sync failed due a 7-placeholder/6-parameter mismatch. Candidate records from the full run are not yet confirmed reconciled in Neon. Fix committed in b1f1b014974a8aeb1e0ced534356cddcc6fe5ef6; corrected rerun queued next. All candidates remain review-only; production approvals 0.",
+  "site_status": "Permanent rule added: every assistant response that adds new SKU image candidates must update Neon + status.json + live HTML gallery in the same execution cycle. Main dashboard now polls every 15 seconds. Current V7 full wave 47890260862 produced 82 candidates and 1,028 pending, but aggregate Neon sync failed; corrected script committed. Newly added image cards this response: 0. Existing 22 manually recovered Neon candidates remain review-only. No production approvals.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -3427,5 +3427,14 @@
     "neon_sync": "FAILED_PARAMETER_COUNT_FIXED_IN_COMMIT_b1f1b014",
     "production_eligible": 0,
     "next_action": "rerun full V7 wave using corrected Neon sync script"
+  },
+  "response_by_response_html_rule": {
+    "enabled": true,
+    "rule": "Every response that adds/discovers actual SKU image candidates must persist them to Neon + status.json and render corresponding image cards in the live HTML in the same execution cycle; otherwise report 0 new images.",
+    "dashboard": "https://manish91082-coder.github.io/gramsetu/",
+    "refresh_interval_seconds": 15,
+    "html_commit": "ae58afe83dea3e1fedeaae63effcf11694c2499f",
+    "continuity_commit": "feefa1da464e7ecdefbbbea077e9e5424f7f7f92",
+    "qa": "Candidate-only until exact form, brand/watermark, duplicate, integrity and rights/provenance gates pass."
   }
 }
