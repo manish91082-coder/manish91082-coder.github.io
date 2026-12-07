@@ -1522,3 +1522,12 @@ This is a permanent controlling execution rule for every future GramSetu respons
 - QA state for all new candidates remains visual-brand `PENDING`, product-form `PENDING`, rights `UNKNOWN`; no human approvals and 0 production-eligible assets. No promotion permitted.
 - `status.json` was reconciled in commit `0a0ffd1279f88928ceadcba6073ba59668570bab` with 20/20 shard completion, 97 unique candidates, 1,013 pending/no-candidate SKUs (1,110 requested minus 97 candidate yield), 194 Neon rows/97 unique SKUs, 97 final WebPs, aggregate conflict, and 0 live HTML cards.
 - Immediate next engineering action: change aggregate publication to avoid whole-file stale `status.json` replacement (fetch latest main after artifact generation and merge only the V7 run object, or use a dedicated run manifest/gallery index committed independently). Then publish the 97 exact WebP files, merge candidate cards into the main HTML data source, update Neon public snapshot, deploy Pages, and verify the live rendered count. Preserve idempotency and never overwrite concurrent status updates.
+
+
+## 18. V7 aggregate publication conflict prevention patch — 8 December 2026
+
+- Inspected the exact failing workflow and aggregator. Root cause: the aggregator edited `gramsetu/status.json` from the runner's checkout snapshot, then attempted `git pull --rebase` after other commits had changed the same file.
+- Patched `.github/workflows/gramsetu-image-factory-v7.yml` in commit `7d3832f1bf01dfd67430ba013e902c1ccd236550`: aggregate artifacts; discard only stale local status edit; rebase latest main; rerun deterministic aggregation against latest status; sync merged status to Neon; commit gallery and status.
+- This preventive fix is **not yet runtime-verified**. Existing run 47893554762 cannot be retroactively repaired by editing the workflow. Its generated gallery files are still not on main, and its 97 WebP cards are not confirmed live.
+- Canonical status records 97 distinct candidate SKUs, 97 final WebPs, 1,013 pending/no-candidate SKUs out of 1,110, 194 Neon rows including shard-level remote references, 0 live HTML cards from that run, and 0 production approvals.
+- Next: validate the patched workflow on a controlled small V7 run, verify aggregate and Pages deployment, then confirm the main dashboard displays the exact published candidate count. Do not launch another full 1,110-SKU wave merely to test the publication fix.
