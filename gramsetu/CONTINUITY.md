@@ -1087,3 +1087,16 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Run 47803319361 remains IN_PROGRESS. All three shard jobs (01, 02, 03) have completed setup/dependency installation and are in the image search/OCR step.
 - No artifacts uploaded yet; no image counts credited. No duplicate run or additional search initiated.
 - Next action: wait for this single run to produce shard artifacts, then do one consolidated output/gallery check and proceed to exact-SKU updates only for accepted images.
+
+
+## 2026-12-07 · Wave 002 partial artifact review
+
+- Corrected Wave 002 run 47803319361 now has two completed shard artifacts (shards 02 and 03); shard 01 remains in progress at the image search/OCR step. The run is not yet complete.
+- Downloaded and inspected both artifacts. Combined output: 3 candidate images published by the automated worker; 12 of the 14 SKUs in completed shards returned NO_CLEAN_MATCH.
+- Manual visual review rejected all 3 candidates under the user's product-image rule:
+  - KBR-04-043 (Premium Microbial Culture): multiple bottles/containers, not the exact product-only form.
+  - KBR-04-047 (Hydroponic Bio Nutrient): bottle/packaging image, not a product-only material image.
+  - KBR-04-049 (Organic Compost Tea Extract): visible MT logo and tea imagery; also not a match for compost tea extract.
+- Therefore accepted/verified images = 0. No image was added to the public gallery and no Neon SKU row was modified. Automated OCR pass is not treated as proof of clean branding or exact product match.
+- GitHub status snapshot updated to record 2 artifacts reviewed, 3 visual rejections, 12 no-clean-match results, 1 active shard, and 0 verified images. Status commit: 8fe0b6f7eda40a9d71cdcd2a5918337f3a2518f1.
+- Next: let shard 01 finish, inspect its artifact once, then close Wave 002 with exact totals. Do not repeat searches for the same 21 SKUs without changing the search strategy; the current query strategy is yielding poor matches for these biogas/liquid-input SKUs.
