@@ -1,0 +1,68 @@
+name: GramSetu Fast Image Wave 002 · 21 disjoint SKUs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gramsetu/parallel-image-factory-002/manifests/**'
+      - 'scripts/gramsetu_fast_image_wave.py'
+      - 'scripts/gramsetu_parallel_image_aggregate_wave002.py'
+      - '.github/workflows/gramsetu-fast-image-wave-002.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: gramsetu-fast-image-wave-002
+  cancel-in-progress: false
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [01,02,03]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image search and OCR
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr
+          python -m pip install --disable-pip-version-check ddgs requests Pillow pytesseract
+      - name: Search and screen disjoint SKU shard
+        env:
+          GRAMSETU_MANIFEST: gramsetu/parallel-image-factory-002/manifests/shard-${{ matrix.shard }}.json
+          GRAMSETU_OUTPUT_DIR: parallel-image-factory-002/shards/gramsetu-image-shard-${{ matrix.shard }}
+          GRAMSETU_SEARCH_WORKERS: '2'
+          GRAMSETU_DOWNLOAD_WORKERS: '3'
+        run: python scripts/gramsetu_fast_image_wave.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gramsetu-image-shard-${{ matrix.shard }}
+          path: gramsetu/parallel-image-factory-002/shards/gramsetu-image-shard-${{ matrix.shard }}/
+          if-no-files-found: ignore
+          retention-days: 7
+  aggregate-publish:
+    needs: discover
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gramsetu-image-shard-*
+          path: gramsetu/parallel-image-factory-002/shards
+          merge-multiple: false
+      - name: Aggregate outputs and build Wave 002 gallery
+        run: python scripts/gramsetu_parallel_image_aggregate_wave002.py
+      - name: Commit gallery and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add gramsetu/parallel-image-factory-002
+          git commit -m "feat(gramsetu): publish fast image wave 002 gallery" || echo "No outputs to commit"
+          git pull --rebase origin main
+          git push
