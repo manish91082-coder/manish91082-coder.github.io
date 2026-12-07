@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T00:20:00+05:30",
+  "updated_at": "2026-12-08T00:25:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -2865,7 +2865,7 @@
       "worker_version": "V6-expanded-denylist",
       "status": "COMPLETED_SUCCESS",
       "production_eligible": 0,
-      "note": "Trigger file updated on watched path. Immediate workflow-run lookup returned no run; verify GitHub event/run visibility before claiming execution.",
+      "note": "Superseded initial run-visibility note: GitHub later confirmed run 47845615586 and verified 22/22 successful jobs.",
       "workflow_run_id": 47845615586,
       "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47845615586",
       "prepare_status": "SUCCESS",
@@ -2879,7 +2879,13 @@
       "pending_or_skipped": 107,
       "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47845615586/gallery/",
       "results_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47845615586/gallery/results.json",
-      "result_note": "11 automated candidate-only files, 107 pending/no-clean-match. All 22 jobs succeeded. No production approval."
+      "result_note": "11 automated candidate-only files, 107 pending/no-clean-match. All 22 jobs succeeded. No production approval.",
+      "neon_sync": {
+        "candidate_rows_upserted": 11,
+        "batch_id": "GRAMSETU-V6-RETRY-118",
+        "project_continuity_updated": true,
+        "production_bucket_untouched": true
+      }
     }
   },
   "capacity_audit": {
@@ -2915,7 +2921,7 @@
     {
       "step": 1,
       "task": "Recover the 1,110 eligible records from the verified v1.50 Batch42C Library source and transfer them into canonical GitHub storage",
-      "status": "BLOCKED_ON_MANIFEST_TRANSFER"
+      "status": "BLOCKED_ON_LOCAL_TO_GITHUB_TRANSFER"
     },
     {
       "step": 2,
@@ -2947,5 +2953,13 @@
       "task": "Embed only fully qualified images into catalogue HTML, verify live pages and update counts/continuity",
       "status": "PENDING"
     }
-  ]
+  ],
+  "database_sync_checkpoint": {
+    "project_id": "wild-glitter-21378769",
+    "branch_id": "br-dry-firefly-bipkh5qy",
+    "v6_candidate_rows_upserted": 11,
+    "batch_ledger": "GRAMSETU-V6-RETRY-118",
+    "project_continuity_row_updated": true,
+    "production_bucket_objects_added": 0
+  }
 }
