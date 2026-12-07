@@ -1,0 +1,85 @@
+{
+  "batch": "BATCH60",
+  "preview_only": true,
+  "rights_status": "PENDING_REVIEW",
+  "items": [
+    {
+      "sku": "CRAFT-0001",
+      "product_name": "मौलिक गोंड चित्रकला - कैनवास पेंटिंग",
+      "image_path": "batch60-review-images/CRAFT-0001.webp",
+      "source_sha256": "3d8d1fe3c81a077f91ce164d1bb6e2245c682409d05d8d56b151a2a2d9e70bd4",
+      "webp_sha256": "0d263196b0411052e1d334a2faa9cab16c8499a78bedef3a3590d1a1e5adce25",
+      "bytes": 95702,
+      "width": 521,
+      "height": 785,
+      "source_page_url": "https://tribesindia.com/product/gond-canvas-painting-14x10-11",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
+    },
+    {
+      "sku": "CRAFT-0003",
+      "product_name": "गोंड कला painted serving tray",
+      "image_path": "batch60-review-images/CRAFT-0003.webp",
+      "source_sha256": "50d540af22b17507245aca877687ac2da05d8e3272b25d99d640f3aa2cd269f3",
+      "webp_sha256": "32978214470293198189880029e1752c264e7eacc5a46875c2a21cd3481ce18d",
+      "bytes": 408154,
+      "width": 1200,
+      "height": 1600,
+      "source_page_url": "https://ahavahcrafts.com/products/gond-wooden-handpainted-tray",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
+    },
+    {
+      "sku": "CRAFT-0004",
+      "product_name": "पिथोरा / भील लोक चित्रकला - original artwork",
+      "image_path": "batch60-review-images/CRAFT-0004.webp",
+      "source_sha256": "7812d20b2c7454ecbce18dc19238684e47ceea460631518b602c7a0c9a94ad49",
+      "webp_sha256": "77f9eee4df7b96ee1352bfe062d994e319b363a513e2fa196a6f1bc98b7634e3",
+      "bytes": 187032,
+      "width": 1000,
+      "height": 1000,
+      "source_page_url": "https://itokri.com/products/489914-19-handpainted-bhil-pithora-painting-by-geeta-bariya-15-x-22-in",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
+    },
+    {
+      "sku": "CRAFT-0039",
+      "product_name": "छतरपुर terracotta figurine",
+      "image_path": "batch60-review-images/CRAFT-0039.webp",
+      "source_sha256": "b04d47aeae15386f88075d1a6336ac6fedfa21906c1d42586e397076c00cbdd1",
+      "webp_sha256": "98b26c7724d9a13a013a438dfbf959e5e477f099a9d2e85617f49df2cc2d3520",
+      "bytes": 36716,
+      "width": 900,
+      "height": 900,
+      "source_page_url": "https://shop.gaatha.com/handmade-clay-terracotta-monkey",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
+    },
+    {
+      "sku": "CRAFT-0045",
+      "product_name": "handmade pottery water pot / surahi",
+      "image_path": "batch60-review-images/CRAFT-0045.webp",
+      "source_sha256": "292f28eb0476ad44ea6e90991c81b9dd1ded6b0beb2c5cfc84891c5981112651",
+      "webp_sha256": "f85ce2bfb8d63d242f2864681d6e5de4676f9ef275c678718f1fab91bdc67c9d",
+      "bytes": 8204,
+      "width": 740,
+      "height": 740,
+      "source_page_url": "https://www.arknaturals.ae/ar/products/terrapura-traditional-terracotta-surahi-4l-handmade-clay-water-pot-ark-naturals",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
+    },
+    {
+      "sku": "CRAFT-0047",
+      "product_name": "बाँस का handmade lamp / lampshade",
+      "image_path": "batch60-review-images/CRAFT-0047.webp",
+      "source_sha256": "0a976794fadee8341eb1e108b0ecd2185ccf53b5d780a457f9acd5f8f4a0928a",
+      "webp_sha256": "8447e2e6f408589a884e761c1be2ab696ef0750e4fd3914fb447969ae841ddc2",
+      "bytes": 59352,
+      "width": 620,
+      "height": 620,
+      "source_page_url": "https://www.madeiramadeira.com.br/pendente-de-bambu-artesanal-fibra-natural-45-cm-palha-nat23-314092434.html",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
+    }
+  ]
+}
