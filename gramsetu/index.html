@@ -51,7 +51,7 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 </div></section>
 <section class="panel"><h2>Neon WebP Review · Product Candidates</h2>
 <p class="small">V7 recovery · Run 47893554762: 97 SKU-specific WebP candidates recovered and synced to Neon. Thumbnail QA screened all 97: 40 obvious brand/packaging or wrong-form mismatches rejected and hidden; 21 held for semantic/provenance review; 36 remain full-size QA pending. 0 production approvals. Controlled publication test · Run 47896660909: 8 candidates, 12 pending, all review-only. Rejected SKUs are excluded from the main candidate grid.</p>
-<p class="small"><a href="./parallel-image-factory-v3/runs/47893554762/gallery/">Open recovered V7 gallery · 97 candidate WebP images</a> · <a href="./parallel-image-factory-v3/runs/47896660909/gallery/">Open controlled test gallery · 8 candidates</a></p>
+<p class="small"><a href="./parallel-image-factory-v3/runs/47893554762/gallery/">Open recovered V7 gallery · 97 candidate WebP images</a> · <a href="./parallel-image-factory-v3/runs/47896660909/gallery/">Open controlled test gallery · 8 candidates</a> · <a href="./parallel-image-factory-v3/runs/47893554762/gallery/QA-AUDIT.json">Open thumbnail QA audit</a></p>
 <div id="candidate-grid" class="candidate-grid"><p class="small">Neon database से candidates load हो रहे हैं…</p></div>
 <div id="pani-puri-example" class="small" style="margin-top:16px"></div>
 <p class="small" id="candidate-sync-note">Candidate image URLs central Neon database से पढ़े जाते हैं; source host बदलने पर preview टूट सकता है।</p></section>
@@ -139,10 +139,10 @@ function setLabel(id, text) {
   const node = document.getElementById(id);
   if (node) node.textContent = text;
 }
-function renderCandidates(items, examples=[]) {
-  const rejectedIds = new Set(window.gramsetuQaRejectedIds || []);
+function renderCandidates(items, examples=[], rejectedIds=[]) {
+  const rejectedSet = new Set(rejectedIds.map(String));
   const visibleItems = items.filter(x =>
-    !rejectedIds.has(String(x.product_id || "")) &&
+    !rejectedSet.has(String(x.product_id || "")) &&
     String(x.asset_status || "").toUpperCase() !== "REJECTED" &&
     String(x.brand_status || x.visual_brand_status || "").toUpperCase() !== "REJECT" &&
     String(x.product_form_status || "").toUpperCase() !== "REJECT"
@@ -193,7 +193,7 @@ async function refreshStatus() {
   const last = p.synced_at || p.updated_at || p.updated_at_ist || "";
   setLabel("db-sync-status", "Live status source: " + (p.source || "published snapshot"));
   setLabel("db-sync-time", last ? "Last synced: " + new Date(last).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) : "Status snapshot loaded");
-  renderCandidates(p.visual_candidates || [], p.reference_examples || []);
+  renderCandidates(p.visual_candidates || [], p.reference_examples || [], p.qa_rejected_product_ids || []);
   setText("val-candidates", p.visual_brand_screen_candidates || 0);
 }
 refreshStatus().catch(e => {
