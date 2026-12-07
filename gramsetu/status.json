@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T21:01:00+05:30",
+  "updated_at": "2026-12-07T22:43:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -875,7 +875,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "V7 100-SKU stratified benchmark run 47854536312 is now queued/running with prepare SUCCESS and 19 discovery shards started, 1 queued. Monitor worker syntax/runtime, aggregate result and visual relevance. If quality improves over V6, trigger pending-1062 manifest using EXECUTE-V7.json; otherwise refine worker.",
+  "next_resume_step": "Monitor strict V7.1 benchmark run 47875924970. Audit the final 100-SKU result and verify exact product identity, source domain and visible branding. Only if false-positive rate materially drops should the 1,062 pending queue be run in larger parallel waves.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -3077,10 +3077,31 @@
     "discovery_jobs_completed": 0,
     "aggregate_status": "WAITING",
     "worker": "scripts/gramsetu_fast_image_wave_v7.py",
-    "status": "IN_PROGRESS",
+    "status": "COMPLETED_BENCHMARK_AUDIT_REQUIRED",
+    "candidate_images": 21,
+    "pending": 79,
+    "production_eligible": 0,
+    "next_action": "Monitor benchmark shards; inspect final gallery and exact candidate yield before scaling remaining pending queue.",
+    "raw_yield_percent": 21,
+    "quality_note": "21 raw candidates include false positives and stock/retail sources; not accepted as verified assets. Re-run strict V7.1 benchmark before full scale."
+  },
+  "v7_benchmark_v2": {
+    "run_id": 47875924970,
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47875924970",
+    "request_id": "gramsetu-v7-benchmark-100-v2-strict",
+    "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-V7-BENCHMARK-100.json",
+    "requested_skus": 100,
+    "expected_shards": 20,
+    "worker_commit": "c85c5ac2a0d3247170bb844657f28fdd9644dd95",
+    "trigger_commit": "1ad86b77460b3655ee199fcca142bdca63c68c42",
+    "status": "QUEUED",
     "candidate_images": null,
     "pending": null,
     "production_eligible": 0,
-    "next_action": "Monitor benchmark shards; inspect final gallery and exact candidate yield before scaling remaining pending queue."
+    "changes": [
+      "Expanded stock/marketplace/retailer source denylist",
+      "Corrected whitespace normalization",
+      "Added SKU-specific identity gates for Bagh print, Maheshwari, Chironji, garlic powder, paneer, mustard seeds and onion flakes"
+    ]
   }
 }
