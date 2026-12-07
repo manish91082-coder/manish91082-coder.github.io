@@ -178,6 +178,30 @@
       "source_page_url": "https://somefinehandicrafts.com/shop/art-works/gond-tribal-art/gond-tribal-art-wall-panel-vertical/",
       "expected_source_sha256": "1c5e9e33fa60c68a02697e6b45d15b70d67b12a599c70006fa93325db0a7fcf0",
       "expected_webp_sha256": "91282756e310d8a0879f811d6716ea54b9a473c6acec2e2e551933804d3ea581"
+    },
+    {
+      "sku": "KBR-04-025",
+      "product_name": "समृद्ध जैविक खाद (Enriched Organic Manure)",
+      "image_url": "https://5.imimg.com/data5/SELLER/Default/2026/7/622028475/BW/MF/NC/48650896/phosphate-rich-organic-manure-prom-500x500.jpg",
+      "source_page_url": "https://www.indiamart.com/anagha-organic-fertlizer-and-manure/",
+      "expected_source_sha256": "5ee050ee9a15e35824c8bf8ac5e08d10f449b0ab5c9e74f5a338e72a893fb352",
+      "expected_webp_sha256": "9ee3af331632f66713a2bb6741db777885a4e30fdff0df72a8bbfb22804be938"
+    },
+    {
+      "sku": "KBR-04-026",
+      "product_name": "ऑर्गेनिक फर्टिलाइज़र ग्रैन्यूल्स (Organic Fertilizer Granules)",
+      "image_url": "https://2.wlimg.com/product_images/bc-500/2025/3/14432388/organic-vermicompost-manure-1742553385-7900287.jpg",
+      "source_page_url": "https://www.solankijaivikfarming.in/",
+      "expected_source_sha256": "0fd49c39161613a0634cfb339a2cd597a62561b2e23cace67e7b10f0737d35f8",
+      "expected_webp_sha256": "e61b47e2c5913f3e2e119e07c5fa5a6677a4d1c8d2269a69f666c472022f965e"
+    },
+    {
+      "sku": "KBR-04-027",
+      "product_name": "ऑर्गेनिक फर्टिलाइज़र पाउडर (Organic Fertilizer Powder)",
+      "image_url": "https://5.imimg.com/data5/SELLER/Default/2026/6/616953811/QF/ZQ/YH/48650896/1-kg-cow-dung-powder-500x500.webp",
+      "source_page_url": "https://www.indiamart.com/anagha-organic-fertlizer-and-manure/",
+      "expected_source_sha256": "bcb73557cb224e9fe2aaf436d1e1fb4e99d628df5e03b8764fe0b0de796d3db6",
+      "expected_webp_sha256": "74833ae4aafdefd305cf1b0ef843ee39b30bb870cf87d31ce4b25023449d3576"
     }
   ]
 }
