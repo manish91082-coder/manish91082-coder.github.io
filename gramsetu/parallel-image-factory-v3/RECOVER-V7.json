@@ -8,5 +8,7 @@
   "source_neon_unique_skus": 97,
   "candidate_only": true,
   "production_eligible": 0,
-  "purpose": "Recover the original 20 shard artifacts from the failed aggregate publication run, rebuild the exact 97 WebP review gallery, merge only this run into latest status.json, sync Neon, and publish the gallery. No rediscovery."
+  "purpose": "Recover the original 20 shard artifacts from the failed aggregate publication run, rebuild the exact 97 WebP review gallery, merge only this run into latest status.json, sync Neon, and publish the gallery. No rediscovery.",
+  "trigger_nonce": "recovery-retry-20261208-0033",
+  "requested_at": "2026-12-08T00:33:00+05:30"
 }
