@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T07:34:20Z",
+  "updated_at": "2026-12-07T00:00:00Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "BATCH66 PANCHAGAVYA DHOOP REVIEW IMAGE COMMITTED; GITHUB PAGES BUILD SUCCESS FOR COMMIT f2934f41c2c53d0d96ebe04b7888c8044733cbb0; GALLERY SOURCE 47 IMAGE TAGS; PUBLIC HTTP RENDERING NOT INDEPENDENTLY VERIFIED; SELECTED_SCOPE_73_PREVIEW_6_HOLD_121_PENDING",
+  "site_status": "BULK-IMAGE-COMPLETION-v1 PLAN COMMITTED; LIVE SELECTED-200 73 PREVIEW / 6 HOLD / 121 PENDING; 0 HUMAN APPROVALS; 0 PRODUCTION EMBEDS; NEXT: 100-SKU LIVE MANIFEST",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2234,5 +2234,29 @@
     "status": "SUCCESS",
     "commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
     "public_http_rendering": "NOT_INDEPENDENTLY_VERIFIED"
+  },
+  "bulk_image_completion_plan": {
+    "version": "BULK-IMAGE-COMPLETION-v1",
+    "plan_file": "gramsetu/BULK-IMAGE-COMPLETION-PLAN.md",
+    "discovery_wave_skus": 100,
+    "binary_chunk_images": 25,
+    "eligible_queue_target": 1110,
+    "selected_scope": {
+      "total": 200,
+      "preview_published": 73,
+      "mapping_hold": 6,
+      "pending_discovery": 121,
+      "human_approved": 0,
+      "production_embedded": 0
+    },
+    "next_action": "Build the next 100-SKU manifest from live Neon PENDING_DISCOVERY rows, then publish successful binaries in 20-25 image chunks.",
+    "quality_gates": [
+      "exact_product_form_and_material",
+      "no_visible_company_or_seller_brand_logo_name_or_watermark",
+      "unique_image_per_sku",
+      "binary_sha256_and_webp_validation",
+      "rights_review",
+      "human_approval_before_production"
+    ]
   }
 }
