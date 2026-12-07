@@ -1234,3 +1234,14 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - The full 1,110-SKU source has been recovered and parsed in Library, but the manifest has NOT yet been transferred into GitHub. Therefore the full-queue run has NOT launched. The 118-SKU V6 retry is complete.
 - V6 result: 11/118 candidate-only (9.32%); 107/118 pending (90.68%); 0 production eligible. Do not use search throughput as a proxy for usable image throughput.
 - Every subsequent chat should resume from `gramsetu/status.json` and this `gramsetu/CONTINUITY.md` section, not reconstruct the project from conversational memory. The canonical repo is `manish91082-coder/manish91082-coder.github.io`.
+
+
+## 75. V6 candidate ledger synchronized to Neon (8 December 2026)
+
+- Re-polled GitHub run `47845615586`: 22/22 jobs completed successfully, including all 20 discovery shards and aggregate. The earlier temporary note saying the run was not yet visible is superseded.
+- Gallery `results.json` was parsed directly from the committed GitHub file. It contains 20 shard reports, 11 unique published candidate records, 107 pending/no-clean-match and zero production-eligible images.
+- Upserted 11 V6 candidate rows into Neon `public.gramsetu_image_candidates`, batch id `GRAMSETU-V6-RETRY-118`. All inserted/updated rows remain `REMOTE_CANDIDATE`, visual brand status PENDING, product form status PENDING, rights UNKNOWN. No asset was approved or promoted.
+- Upserted Neon `public.gramsetu_media_batches` with expected_skus=118, candidates_found=11, binaries_uploaded=0, approved_assets=0, embedded_assets=0, status=RESEARCH.
+- Updated Neon `public.gramsetu_project_continuity` with the V6 run result and next resume step. The production bucket remains untouched; no new production assets were written.
+- GitHub status.json commit: `dffe95c5e7ef8e7d7a2111e6f3042e4c10d5e320`.
+- The sole critical scale-up blocker remains transfer of the recovered 1,110-SKU source from the local Library file into canonical GitHub storage. The source is recovered; the GitHub master manifest is still absent. Do not mark the full queue as launched.
