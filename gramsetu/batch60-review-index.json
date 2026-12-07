@@ -366,6 +366,32 @@
       "source_page_url": "https://www.indiahandmade.com/jute-bag-cv186-mad935905.html",
       "rights_status": "PENDING_REVIEW",
       "preview_only": true
+    },
+    {
+      "sku": "CRAFT-0054",
+      "product_name": "ग्वालियर stone-carved wall panel",
+      "image_path": "batch60-review-images/CRAFT-0054.webp",
+      "source_sha256": "3e32e3e6edb5103171d6bdb50dbb9464f476c9dc1c2021c073f3be8a1e8e6efc",
+      "webp_sha256": "a2fda77d0b107fcc6f0c19a60edcabb797f8bbb7276d29ad19d59180ef43cb4e",
+      "bytes": 69138,
+      "width": 505,
+      "height": 584,
+      "source_page_url": "https://www.ramsstoneindia.com/product-details.aspx?PId=297",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
+    },
+    {
+      "sku": "CRAFT-0061",
+      "product_name": "ग्वालियर hand-knotted carpet",
+      "image_path": "batch60-review-images/CRAFT-0061.webp",
+      "source_sha256": "72dfb3c2bde5f5a467e76480580046749b3305035a919b7049e997d44b487650",
+      "webp_sha256": "87f045e17fadd5afdc018e370f329b96f64fba0c5d184abd72c05b1709296aec",
+      "bytes": 609216,
+      "width": 1350,
+      "height": 1800,
+      "source_page_url": "https://www.swadeshonline.com/product/traditional-persian-red-oriental-gwalior-wool-hand-knotted-carpet-8327568",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
     }
   ]
 }
