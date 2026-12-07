@@ -1,0 +1,1223 @@
+{
+  "batch": "BATCH60",
+  "purpose": "Bulk discovery for every remaining selected-200 SKU plus six mapping holds. Search 3 actual product-image candidates per SKU (target up to 456 images). All results are unreviewed until full-resolution pixel/brand and exact SKU-form QA. No images are published by this workflow.",
+  "max_candidates_per_sku": 3,
+  "items": [
+    {
+      "product_id": "KBR-06-003",
+      "product_name": "गोमय फोटो फ्रेम (Photo Frame)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "cow dung village made Photo Frame actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-06-004",
+      "product_name": "गोमय कोस्टर सेट (Coaster Set)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "cow dung village made Coaster Set actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-06-008",
+      "product_name": "गोमय की-होल्डर (Key Holder)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "cow dung village made Key Holder actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-06-018",
+      "product_name": "गोमय होम डेकोर कलेक्शन (Home Décor Collection)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "work_status": "PIXEL_QA_PASS_MAPPING_HOLD",
+      "search_query": "cow dung village made Home Décor Collection actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-06-021",
+      "product_name": "गोमय इको पैकेजिंग ट्रे (Eco Packaging Tray)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "work_status": "PIXEL_QA_PASS_MAPPING_HOLD",
+      "search_query": "cow dung village made Eco Packaging Tray actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-06-023",
+      "product_name": "गोमय ज्वेलरी बॉक्स (Jewellery Box)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "cow dung village made Jewellery Box actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-06-024",
+      "product_name": "गोमय स्टेशनरी बॉक्स (Stationery Organizer Box)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "cow dung village made Stationery Organizer Box actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-06-025",
+      "product_name": "गोमय डॉक्यूमेंट होल्डर (Document Holder)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "cow dung village made Document Holder actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-06-026",
+      "product_name": "गोमय फाइल फोल्डर (Eco File Folder)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "cow dung village made Eco File Folder actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-06-027",
+      "product_name": "गोमय नोटबुक कवर (Notebook Cover)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "cow dung village made Notebook Cover actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-06-028",
+      "product_name": "गोमय विज़िटिंग कार्ड केस (Business Card Case)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "work_status": "PIXEL_QA_PASS_MAPPING_HOLD",
+      "search_query": "cow dung village made Business Card Case actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-06-029",
+      "product_name": "गोमय कॉर्पोरेट गिफ्ट सेट (Corporate Gift Set)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "work_status": "PIXEL_QA_PASS_MAPPING_HOLD",
+      "search_query": "cow dung village made Corporate Gift Set actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-06-030",
+      "product_name": "गोमय एग्जीक्यूटिव डेस्क किट (Executive Desk Kit)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "cow dung village made Executive Desk Kit actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-06-031",
+      "product_name": "गोमय पर्यटन स्मृति चिन्ह (Tourism Souvenir)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "work_status": "PIXEL_QA_PASS_MAPPING_HOLD",
+      "search_query": "cow dung village made Tourism Souvenir actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-06-032",
+      "product_name": "गोमय तीर्थ स्मृति किट (Pilgrimage Souvenir Kit)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "cow dung village made Pilgrimage Souvenir Kit actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-058",
+      "product_name": "हर्बल रूम स्प्रे (Herbal Room Spray)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Herbal Room Spray actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-059",
+      "product_name": "प्राकृतिक डियो स्प्रे (Natural Deo Spray)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Natural Deo Spray actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-060",
+      "product_name": "प्रीमियम हर्बल केयर किट (Premium Herbal Care Kit)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Premium Herbal Care Kit actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-061",
+      "product_name": "औद्योगिक बायो-एंजाइम (Industrial Bio-Enzyme)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Industrial Bio-Enzyme actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-062",
+      "product_name": "बायो-सर्फैक्टेंट बेस (Bio-Surfactant Base)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Bio-Surfactant Base actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-063",
+      "product_name": "सूक्ष्मजीव संवर्धन माध्यम (Microbial Growth Medium)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Microbial Growth Medium actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-064",
+      "product_name": "बायोटेक फर्मेंटेशन बेस (Biotech Fermentation Base)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Biotech Fermentation Base actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-065",
+      "product_name": "बायो-कल्चर एक्टिवेटर (Bio-Culture Activator)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Bio-Culture Activator actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-066",
+      "product_name": "औद्योगिक डिसइन्फेक्टेंट बेस (Industrial Disinfectant Base)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Industrial Disinfectant Base actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-067",
+      "product_name": "अपशिष्ट उपचार एक्टिवेटर (Waste Treatment Activator)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Waste Treatment Activator actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-068",
+      "product_name": "एफ्लुएंट ट्रीटमेंट बायो-बूस्टर (Effluent Treatment Bio-Booster)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Effluent Treatment Bio-Booster actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-069",
+      "product_name": "बायो रिमेडिएशन कॉन्सन्ट्रेट (Bioremediation Concentrate)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Bioremediation Concentrate actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-070",
+      "product_name": "पर्यावरण पुनर्स्थापन घोल (Environmental Restoration Solution)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Environmental Restoration Solution actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-071",
+      "product_name": "जैविक जल शोधक बेस (Bio Water Treatment Base)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Bio Water Treatment Base actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-072",
+      "product_name": "तालाब उपचार घोल (Pond Treatment Solution)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Pond Treatment Solution actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-073",
+      "product_name": "एक्वाकल्चर बायो एक्टिवेटर (Aquaculture Bio Activator)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Aquaculture Bio Activator actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-074",
+      "product_name": "बायो कैटेलिस्ट बेस (Bio Catalyst Base)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Bio Catalyst Base actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-075",
+      "product_name": "अनुसंधान ग्रेड गोमूत्र अर्क (Research Grade Distillate)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Research Grade Distillate actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-076",
+      "product_name": "प्रयोगशाला अभिकर्मक बेस (Laboratory Reagent Base)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Laboratory Reagent Base actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-077",
+      "product_name": "निर्यात गुणवत्ता गोमूत्र अर्क (Export Grade Gomutra Ark)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Export Grade Gomutra Ark actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-078",
+      "product_name": "प्रीमियम बायोटेक किट (Premium Biotech Kit)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Premium Biotech Kit actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-079",
+      "product_name": "ग्रीन टेक्नोलॉजी बायो पैक (Green Technology Bio Pack)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Green Technology Bio Pack actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-080",
+      "product_name": "इको-इंडस्ट्रियल कॉम्बो (Eco Industrial Combo)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Eco Industrial Combo actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-081",
+      "product_name": "प्रीमियम गोमूत्र कॉन्सन्ट्रेट (Premium Gomutra Concentrate)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Premium Gomutra Concentrate actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-082",
+      "product_name": "नैनो बायो एक्टिवेटर (Nano Bio Activator)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Nano Bio Activator actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-083",
+      "product_name": "हाई पोटेंसी गोमूत्र अर्क (High Potency Gomutra Ark)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine High Potency Gomutra Ark actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-084",
+      "product_name": "हर्बल इम्यूनो बूस्टर बेस (Herbal Immuno Booster Base)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Herbal Immuno Booster Base actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-085",
+      "product_name": "बायो डिफेंस कॉन्सन्ट्रेट (Bio Defense Concentrate)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Bio Defense Concentrate actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-086",
+      "product_name": "प्रीमियम आयुर्वेदिक अर्क (Premium Ayurvedic Distillate)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Premium Ayurvedic Distillate actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-087",
+      "product_name": "हर्बल न्यूट्रास्यूटिकल बेस (Herbal Nutraceutical Base)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Herbal Nutraceutical Base actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-088",
+      "product_name": "प्राकृतिक इम्यून सपोर्ट बेस (Natural Immune Support Base)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Natural Immune Support Base actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-03-089",
+      "product_name": "बायो रिसर्च स्टैंडर्ड (Bio Research Standard)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow urine Bio Research Standard actual product photo India no company logo"
+    },
+    {
+      "product_id": "MP-0178",
+      "product_name": "millet dosa / idli / khichdi mix",
+      "category_group": "grains",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh grain millet dosa / idli / khichdi mix actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-019",
+      "product_name": "पंचगव्य ऑर्गेनिक इनपुट (Organic Farming Input)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Organic Farming Input actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-020",
+      "product_name": "पंचगव्य प्रीमियम फार्म पैक (Premium Farm Pack)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Premium Farm Pack actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-021",
+      "product_name": "पंचगव्य हर्बल हैंडवॉश (Panchgavya Herbal Hand Wash)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Panchgavya Herbal Hand Wash actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-022",
+      "product_name": "पंचगव्य लिक्विड सोप (Panchgavya Liquid Soap)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Panchgavya Liquid Soap actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-023",
+      "product_name": "पंचगव्य स्नान जेल (Bath Gel)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Bath Gel actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-024",
+      "product_name": "पंचगव्य फेस वॉश (Face Wash)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Face Wash actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-025",
+      "product_name": "पंचगव्य फेस क्लेंज़र (Face Cleanser)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Face Cleanser actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-026",
+      "product_name": "पंचगव्य हर्बल शैम्पू (Herbal Shampoo)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Herbal Shampoo actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-027",
+      "product_name": "पंचगव्य हेयर टॉनिक (Hair Tonic)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Hair Tonic actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-028",
+      "product_name": "पंचगव्य हेयर ऑयल (Hair Oil)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Hair Oil actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-029",
+      "product_name": "पंचगव्य बॉडी लोशन (Body Lotion)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Body Lotion actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-030",
+      "product_name": "पंचगव्य स्किन क्रीम (Skin Cream)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Skin Cream actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-031",
+      "product_name": "पंचगव्य मॉइस्चराइज़र (Moisturizer)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Moisturizer actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-032",
+      "product_name": "पंचगव्य फेस पैक (Face Pack)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Face Pack actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-033",
+      "product_name": "पंचगव्य उबटन (Herbal Ubtan)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Herbal Ubtan actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-034",
+      "product_name": "पंचगव्य लिप बाम (Lip Balm)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Lip Balm actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-036",
+      "product_name": "पंचगव्य सैनिटाइज़र (Natural Sanitizer)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Natural Sanitizer actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-037",
+      "product_name": "पंचगव्य फ्लोर क्लीनर (Natural Floor Cleaner)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Natural Floor Cleaner actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-038",
+      "product_name": "पंचगव्य मल्टीपर्पज़ क्लीनर (Multipurpose Cleaner)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Multipurpose Cleaner actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-039",
+      "product_name": "पंचगव्य एयर फ्रेशनर (Natural Air Freshener)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Natural Air Freshener actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-040",
+      "product_name": "पंचगव्य प्रीमियम वेलनेस किट (Premium Wellness Kit)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Premium Wellness Kit actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-041",
+      "product_name": "पंचगव्य पशु त्वचा स्प्रे (Veterinary Skin Spray)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Veterinary Skin Spray actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-042",
+      "product_name": "पंचगव्य खुर देखभाल घोल (Hoof Care Solution)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Hoof Care Solution actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-043",
+      "product_name": "पंचगव्य पशु स्वच्छता घोल (Animal Hygiene Solution)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Animal Hygiene Solution actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-044",
+      "product_name": "पंचगव्य डेयरी शेड क्लीनर (Dairy Shed Cleaner)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Dairy Shed Cleaner actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-045",
+      "product_name": "पंचगव्य जैविक कीट प्रतिरोधक (Natural Insect Repellent)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Natural Insect Repellent actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-046",
+      "product_name": "पंचगव्य धूप द्रव्य (Panchgavya Dhoop Base)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Panchgavya Dhoop Base actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-047",
+      "product_name": "पंचगव्य हवन सामग्री (Panchgavya Havan Mix)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Panchgavya Havan Mix actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-048",
+      "product_name": "पंचगव्य पूजा किट (Panchgavya Pooja Kit)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Panchgavya Pooja Kit actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-049",
+      "product_name": "पंचगव्य अभिषेक द्रव्य (Abhishek Solution)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Abhishek Solution actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-05-050",
+      "product_name": "पंचगव्य मंदिर उपयोग पैक (Temple Utility Pack)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Panchagavya cow based Temple Utility Pack actual product photo India no company logo"
+    },
+    {
+      "product_id": "MP-0166",
+      "product_name": "onion paste (shelf-life validation)",
+      "category_group": "produce",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh farm produce shelf-life validation actual product photo India no company logo"
+    },
+    {
+      "product_id": "MP-0168",
+      "product_name": "guava leather / fruit bar",
+      "category_group": "produce",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh farm produce guava leather / fruit bar actual product photo India no company logo"
+    },
+    {
+      "product_id": "MP-0169",
+      "product_name": "guava jam / preserve",
+      "category_group": "produce",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh farm produce guava jam / preserve actual product photo India no company logo"
+    },
+    {
+      "product_id": "MP-0183",
+      "product_name": "mahua flower powder / mix (formulation review)",
+      "category_group": "produce",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh farm produce formulation review actual product photo India no company logo"
+    },
+    {
+      "product_id": "MP-0136",
+      "product_name": "coriander spice blends",
+      "category_group": "spices",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Indian spice coriander spice blends actual product photo India no company logo"
+    },
+    {
+      "product_id": "MP-0139",
+      "product_name": "ginger pickle / paste",
+      "category_group": "spices",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Indian spice ginger pickle / paste actual product photo India no company logo"
+    },
+    {
+      "product_id": "MP-0163",
+      "product_name": "turmeric spice blends",
+      "category_group": "spices",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Indian spice turmeric spice blends actual product photo India no company logo"
+    },
+    {
+      "product_id": "MP-0179",
+      "product_name": "dry ginger slices / powder",
+      "category_group": "spices",
+      "priority": "P1",
+      "work_status": "PIXEL_QA_PASS_MAPPING_HOLD",
+      "search_query": "Indian spice dry ginger slices / powder actual product photo India no company logo"
+    },
+    {
+      "product_id": "MP-0180",
+      "product_name": "ginger candy",
+      "category_group": "spices",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Indian spice ginger candy actual product photo India no company logo"
+    },
+    {
+      "product_id": "MP-0181",
+      "product_name": "ginger pickle / paste",
+      "category_group": "spices",
+      "priority": "P1",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Indian spice ginger pickle / paste actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-022",
+      "product_name": "गाढ़ा जैविक खाद (Concentrated Organic Fertilizer)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Concentrated Organic Fertilizer actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-023",
+      "product_name": "सूखी बायो-स्लरी खाद (Dry Bio-Slurry Manure)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Dry Bio-Slurry Manure actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-024",
+      "product_name": "ऑर्गेनिक कम्पोस्ट (Organic Compost)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Organic Compost actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-025",
+      "product_name": "समृद्ध जैविक खाद (Enriched Organic Manure)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Enriched Organic Manure actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-026",
+      "product_name": "ग्रैन्यूल जैविक खाद (Organic Fertilizer Granules)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Organic Fertilizer Granules actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-027",
+      "product_name": "पाउडर जैविक खाद (Organic Fertilizer Powder)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Organic Fertilizer Powder actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-028",
+      "product_name": "मिट्टी सुधारक (Soil Conditioner)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Soil Conditioner actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-029",
+      "product_name": "कार्बन समृद्ध खाद (Carbon Rich Compost)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Carbon Rich Compost actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-030",
+      "product_name": "माइक्रोबियल खाद (Microbial Compost)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Microbial Compost actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-031",
+      "product_name": "जैव उर्वरक (Bio Fertilizer)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Bio Fertilizer actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-032",
+      "product_name": "तरल माइक्रो न्यूट्रिएंट (Liquid Micronutrient)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Liquid Micronutrient actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-033",
+      "product_name": "फसल वृद्धि टॉनिक (Crop Growth Tonic)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Crop Growth Tonic actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-034",
+      "product_name": "जैविक पर्ण स्प्रे (Organic Foliar Spray)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Organic Foliar Spray actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-035",
+      "product_name": "जड़ विकास घोल (Root Growth Solution)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Root Growth Solution actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-037",
+      "product_name": "ड्रिप न्यूट्रिएंट (Drip Fertigation Input)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Drip Fertigation Input actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-038",
+      "product_name": "वर्मी कम्पोस्ट बेस (Vermicompost Base)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Vermicompost Base actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-039",
+      "product_name": "मशरूम कम्पोस्ट बेस (Mushroom Compost Base)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Mushroom Compost Base actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-040",
+      "product_name": "प्रीमियम ऑर्गेनिक फार्म पैक (Premium Organic Farm Pack)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Premium Organic Farm Pack actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-041",
+      "product_name": "प्रीमियम तरल जैव उर्वरक (Premium Liquid Bio Fertilizer)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Premium Liquid Bio Fertilizer actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-042",
+      "product_name": "नैनो जैव उर्वरक (Nano Bio Fertilizer)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Nano Bio Fertilizer actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-043",
+      "product_name": "प्रीमियम माइक्रोबियल कल्चर (Premium Microbial Culture)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Premium Microbial Culture actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-044",
+      "product_name": "जैविक फल पोषण घोल (Organic Fruit Nutrition Solution)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Organic Fruit Nutrition Solution actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-045",
+      "product_name": "जैविक सब्जी पोषण घोल (Organic Vegetable Nutrition Solution)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Organic Vegetable Nutrition Solution actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-046",
+      "product_name": "फूलों के लिए जैविक पोषक (Flower Crop Nutrient)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Flower Crop Nutrient actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-047",
+      "product_name": "हाइड्रोपोनिक बायो न्यूट्रिएंट (Hydroponic Bio Nutrient)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Hydroponic Bio Nutrient actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-048",
+      "product_name": "ड्रिप प्रीमियम न्यूट्रिएंट (Premium Drip Nutrient)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Premium Drip Nutrient actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-049",
+      "product_name": "ऑर्गेनिक टी एक्सट्रैक्ट (Organic Compost Tea Extract)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Organic Compost Tea Extract actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-050",
+      "product_name": "बायो स्टिमुलेंट (Bio Stimulant)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Bio Stimulant actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-051",
+      "product_name": "सीवीड मिश्रित जैव घोल (Seaweed Bio Blend)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Seaweed Bio Blend actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-052",
+      "product_name": "ह्यूमिक समृद्ध घोल (Humic Enriched Solution)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Humic Enriched Solution actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-053",
+      "product_name": "फुल्विक समृद्ध घोल (Fulvic Enriched Solution)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Fulvic Enriched Solution actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-054",
+      "product_name": "कार्बन फार्मिंग इनपुट (Carbon Farming Input)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Carbon Farming Input actual product photo India no company logo"
+    },
+    {
+      "product_id": "KBR-04-055",
+      "product_name": "ऑर्गेनिक सर्टिफिकेशन पैक (Organic Certification Pack)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "organic manure bio-slurry agriculture Organic Certification Pack actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0006",
+      "product_name": "कस्टम नाम / घर / संस्था commissioned folk painting",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan कस्टम नाम / घर / संस्था commissioned folk painting actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0024",
+      "product_name": "हाथकरघा lugda / पारंपरिक drape",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan हाथकरघा lugda / पारंपरिक drape actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0027",
+      "product_name": "हाथ से रंगी लकड़ी की गुड़िया",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan हाथ से रंगी लकड़ी की गुड़िया actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0028",
+      "product_name": "लकड़ी की miniature tribal house",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan लकड़ी की miniature tribal house actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0030",
+      "product_name": "लकड़ी की wall art / carved panel",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan लकड़ी की wall art / carved panel actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0032",
+      "product_name": "लकड़ी का puzzle / educational toy",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan लकड़ी का puzzle / educational toy actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0035",
+      "product_name": "पीतल / bell-metal पूजा दीपक",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan पीतल / bell-metal पूजा दीपक actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0036",
+      "product_name": "डिंडोरी wrought-iron wall art",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan डिंडोरी wrought-iron wall art actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0037",
+      "product_name": "wrought-iron garden / balcony décor",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan wrought-iron garden / balcony décor actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0038",
+      "product_name": "हस्तनिर्मित धातु घंटी / bell décor",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan हस्तनिर्मित धातु घंटी / bell décor actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0040",
+      "product_name": "सागर terracotta planter / pot",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan सागर terracotta planter / pot actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0041",
+      "product_name": "छिंदवाड़ा terracotta décor",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan छिंदवाड़ा terracotta décor actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0043",
+      "product_name": "terracotta animal / folk toys",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan terracotta animal / folk toys actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0044",
+      "product_name": "मिट्टी के planter, vase और home décor",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan मिट्टी के planter, vase और home décor actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0048",
+      "product_name": "बाँस की serving tray / tableware",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan बाँस की serving tray / tableware actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0049",
+      "product_name": "बाँस का bird feeder / garden product",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan बाँस का bird feeder / garden product actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0050",
+      "product_name": "बाँस का miniature Sanchi Stupa",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan बाँस का miniature Sanchi Stupa actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0051",
+      "product_name": "जूट के bags / file folders",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan जूट के bags / file folders actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0053",
+      "product_name": "हाथ से बुनी cane / natural fibre lamp décor",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan हाथ से बुनी cane / natural fibre lamp décor actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0054",
+      "product_name": "ग्वालियर stone-carved wall panel",
+      "category_group": "crafts",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handmade artisan ग्वालियर stone-carved wall panel actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0012",
+      "product_name": "नंदना print stole / dupatta",
+      "category_group": "textiles",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handloom artisan नंदना print stole / dupatta actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0015",
+      "product_name": "हैंड ब्लॉक प्रिंट home décor fabric",
+      "category_group": "textiles",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handloom artisan हैंड ब्लॉक प्रिंट home décor fabric actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0021",
+      "product_name": "वारासिवनी handloom saree",
+      "category_group": "textiles",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handloom artisan वारासिवनी handloom saree actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0023",
+      "product_name": "स्थानीय handloom gamcha / अंगोछा",
+      "category_group": "textiles",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handloom artisan स्थानीय handloom gamcha / अंगोछा actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0052",
+      "product_name": "जूट / प्राकृतिक रेशा baskets और storage",
+      "category_group": "textiles",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handloom artisan जूट / प्राकृतिक रेशा baskets और storage actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0061",
+      "product_name": "ग्वालियर hand-knotted carpet",
+      "category_group": "textiles",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handloom artisan ग्वालियर hand-knotted carpet actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0062",
+      "product_name": "ग्वालियर handmade rug / runner",
+      "category_group": "textiles",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handloom artisan ग्वालियर handmade rug / runner actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0063",
+      "product_name": "अलीराजपुर Punja durrie",
+      "category_group": "textiles",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handloom artisan अलीराजपुर Punja durrie actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0064",
+      "product_name": "सीधी cotton durrie / rug",
+      "category_group": "textiles",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handloom artisan सीधी cotton durrie / rug actual product photo India no company logo"
+    },
+    {
+      "product_id": "CRAFT-0065",
+      "product_name": "शहडोल Dari / Kaleen",
+      "category_group": "textiles",
+      "priority": "P2",
+      "work_status": "PENDING_DISCOVERY",
+      "search_query": "Madhya Pradesh handloom artisan शहडोल Dari / Kaleen actual product photo India no company logo"
+    }
+  ]
+}
