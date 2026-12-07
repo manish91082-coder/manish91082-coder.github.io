@@ -1,0 +1,28 @@
+{
+  "batch": "PARALLEL-IMAGE-FACTORY-001-11",
+  "category": "crafts",
+  "items": [
+    {
+      "product_id": "CRAFT-0050",
+      "product_name": "बाँस का miniature Sanchi Stupa",
+      "category_group": "crafts",
+      "priority": "P2"
+    },
+    {
+      "product_id": "CRAFT-0053",
+      "product_name": "हाथ से बुनी cane / natural fibre lamp décor",
+      "category_group": "crafts",
+      "priority": "P2"
+    }
+  ],
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "auto_skip_and_retry": true,
+    "human_approval_queue": false,
+    "direct_github_pages_publish": true
+  }
+}
