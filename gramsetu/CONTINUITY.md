@@ -3466,3 +3466,31 @@
 - Prepare job passed and generated the 20-way shard matrix. Latest live checkpoint: 17/20 jobs completed successfully, 4 running, 0 queued, 0 failed; aggregate has not started.
 - The canonical status/continuity files were updated while this test was running. This deliberately creates a concurrent `status.json` change so the patch's rebase-and-reaggregate logic is tested against a real moving main branch.
 - Do not declare the patch validated until all 20 discovery jobs, aggregate, Neon sync, gallery commit, and Pages deployment have completed successfully.
+
+## 20. V7 aggregate fix runtime PASS and recovery of original 97-image gallery — 8 December 2026
+
+### Controlled publication fix verification
+- Controlled 20-SKU test run [47896660909](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47896660909) completed successfully: prepare + 20/20 discovery shards, aggregate reconciliation, rebase against latest main, Neon sync and gallery Git push all passed.
+- Aggregate output: 8 SKU-specific WebP candidates, 12 pending/no-clean-match, 0 production eligible. Neon upsert: 8 candidate rows.
+- The rebase step succeeded after a real concurrent status.json update. This is the runtime proof for workflow fix commit 7d3832f1bf01dfd67430ba013e902c1ccd236550.
+- Test gallery commit: 3059ddcca6a8dca0ab17daf052eeb5ab6264ccd9. Gallery: gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/.
+- Controlled run is a publication test, not a new production approval. All 8 remain review-only.
+
+### Original 97 candidate gallery recovered
+- Added recovery workflow .github/workflows/gramsetu-v7-gallery-recovery.yml and pinned recovery request gramsetu/parallel-image-factory-v3/RECOVER-V7.json.
+- Recovery run [47897458438](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47897458438) downloaded the original 20 shard artifacts from failed aggregate run 47893554762; no rediscovery was repeated.
+- All 20 shard artifacts downloaded and reconciled against MANIFEST-1110.json: 1,110 requested, 97 exact SKU WebP candidate files, 1,013 pending/no-clean-match.
+- Neon sync passed and reconciled 97 WEBP_READY rows across 97 unique SKU IDs for batch GRAMSETU-V7-RUN-47893554762.
+- Recovery Git commit: 2ccdab75c6338623f74d9ccbeb5b3be392b8ea87. The full 97-image gallery and results.json now exist on canonical main.
+- First recovery attempt failed at final push because a second recovery request commit landed after its rebase. The serialized retry completed successfully. Recovery workflow was hardened with a second rebase/re-aggregate/re-sync immediately before final commit for future runs.
+
+### Dashboard integration
+- Main dashboard gramsetu/index.html updated in commit 61abd6cc8911da0aa81fa4c18d3a5520aa7fedce: replaced stale image-count narrative and added links to the 97-image recovered gallery and 8-image controlled test gallery.
+- Dashboard JS reads status.json + Neon and calls renderCandidates(p.visual_candidates); recovered candidate records are therefore present in the main dashboard data source. Current status snapshot contains 162 candidate records across 152 distinct product IDs (10 duplicate SKU mappings).
+- GitHub Pages live deployment/rendering has not been independently verified in this execution. Do not claim the live browser visibly rendered these cards until that check passes.
+
+### QA and next action
+- Every recovered candidate remains brand PENDING, product form PENDING, rights UNKNOWN, production eligible 0.
+- Initial source-title audit flags semantic/provenance mismatches that must be rejected or manually resolved before approval; examples include Betul teak mapped to a Guatemalan bowl, Jhābua lacquerware mapped to Japanese urushi, and cheese slices mapped to a cheese wheel.
+- Next stage: full-resolution image-by-image QA of the 97 recovered assets, exact product-form validation, visible brand/logo/text/watermark screening, duplicate and rights/provenance review. Quarantine mismatches; do not use the current V7 retrieval profile for another full 1,110-SKU wave.
+- Remaining discovery queue stays 1,013. After QA and retrieval-quality improvement, generate a targeted pending-only manifest. Do not repeat completed discovery.
