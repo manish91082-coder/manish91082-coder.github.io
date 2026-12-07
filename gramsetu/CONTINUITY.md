@@ -954,3 +954,10 @@ Initial workflow invocation on empty scaffold failed because the script rejected
 ## 59. Full-resolution candidate preflight queued — 7 December 2026
 
 Added reusable preflight workflow `gramsetu-candidate-preflight.yml` and script `gramsetu_candidate_preflight.py`. It downloads candidate source images, verifies payload, decode, dimensions, hashes and duplicates, and creates a contact sheet/report artifact without publishing or falsely passing pixel QA. Queued first 3-item test on exact compost candidate IDs: 114 KBR-04-023 Dry Bio-Slurry Manure, 115 KBR-04-024 Organic Compost, 116 KBR-04-039 Mushroom Compost Base. Run ID 47779951697. Generic bulk preview publisher's empty-manifest test succeeded (run 47779720964). Next: inspect preflight artifact, curate only true product-only/brand-free images, publish 1–25 at a time, and expand Wave 002.
+
+
+## 60. First preflight audited; strict discovery filter committed — 7 December 2026
+
+Preflight run 47779951697 succeeded, artifact 16042306662. Two of three images downloaded; KBR-04-024 returned 404. Visual inspection: KBR-04-023 image carries prominent overlay text “BIO-SLURRY (DRIED)”, not suitable for the required product-only image. KBR-04-039 is a generic dark compost image and source page does not establish mushroom compost, so exact-form mismatch. Zero candidates from this first preflight are publish-ready. No image was published, and this is the correct QA outcome.
+
+Committed stricter product relevance gates in `scripts/gramsetu_text_image_discovery.py`: block common unrelated result categories, require stronger product-name overlap in search title/page text, and reject unrelated pages before extracting binaries. This prevents BATCH60 false positives from being repeated at scale. Next: strict rediscovery for unfilled selected SKUs, preflight in 20–25 item chunks, then use the generic preview publisher for only exact, brand-free, distinct candidates. Rights remain pending; production stays gated.
