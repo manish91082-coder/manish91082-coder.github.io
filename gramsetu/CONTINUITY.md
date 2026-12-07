@@ -1138,3 +1138,12 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
   - Parallel Factory 001: `85d64c85adc426087772f9105178bb0e7418b948`
 - Removed shared worker-script and workflow-self paths from push filters. Manifest changes remain the intentional trigger; the factory retains its aggregator-script trigger. This prevents ordinary worker fixes and workflow maintenance from launching unrelated SKU waves.
 - This hardening does not cancel runs already launched. Current duplicate runs remain isolated and any output must be reviewed once, not double-counted. No Neon updates or new image credits are made by this change.
+
+
+## 2026-12-07 · Wave 001 restarted; duplicate run diagnostics
+
+- Original stale Wave 001 run `47787455318` is now `CANCELLED`; the timeout-fixed replacement run `47807128600` has started the 100-SKU worker and is `IN_PROGRESS`. No artifacts or verified images are available from the replacement yet. Active-job logs currently return BlobNotFound, so do not infer completion.
+- Accidental Wave 002 duplicate run `47807128700`: shards 02 and 03 completed and uploaded artifacts `16053209031` and `16055040612`; shard 01 is still active. This is the same disjoint 21-SKU scope already processed by Wave 002, so inspect outputs only once and do not credit duplicate SKUs or update Neon until exact visual QA passes.
+- Accidental Parallel Factory run `47807128610`: gate proceeded after the old Wave 001 run became stale/cancelled. Nine shards failed immediately because matrix values are unpadded (e.g. `shard-2.json`) while manifest files use padded IDs; log confirms `FileNotFoundError`. Shards 10/11/12 completed with zero published candidates; shard 13 remains active at this checkpoint. No reason to credit any images from this run.
+- The timeout-fixed 100-SKU replacement remains the primary execution. Workflow trigger hardening is committed and prevents future shared-worker edits from launching these unrelated workflows.
+- Current new verified-image count remains 0; no Neon SKU rows have been changed.
