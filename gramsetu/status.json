@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T17:20:00+05:30",
+  "updated_at": "2026-12-07T17:24:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Guard bug fixed and factory retriggered as run 47813658643. It is currently in the stale-run cancellation guard for old Wave001 run 47807128600; 13 matrix jobs have not yet started. No artifacts/new verified images/Neon SKU changes.",
+  "site_status": "13/13 parallel shards completed successfully; aggregator succeeded. 100 requested, 25 OCR-clear candidate images in review gallery, 75 no-clean-match/skipped. Metadata audit found semantic mismatches among candidates; gallery now marked REVIEW ONLY. Zero human approvals, zero production images, zero Neon SKU writes. Worker patched to require stronger multi-token title match and label outputs candidate-only.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2606,6 +2606,20 @@
     "latest_guard_job_id": 146610203190,
     "old_wave001_run_id": 47807128600,
     "old_wave001_last_observed": "IN_PROGRESS, no artifacts, updated_at 11:11:56Z",
-    "matrix_jobs_started": 0
+    "matrix_jobs_started": 0,
+    "last_factory_run_id": 47813658643,
+    "last_factory_run_status": "SUCCESS",
+    "matrix_jobs_completed": 13,
+    "matrix_jobs_failed": 0,
+    "aggregate_job": "SUCCESS",
+    "requested_skus": 100,
+    "candidate_images_in_review_gallery": 25,
+    "no_clean_match_or_skipped": 75,
+    "human_approved_from_run": 0,
+    "production_images_from_run": 0,
+    "neon_updates_from_run": 0,
+    "worker_quality_patch": "006ceafd38a6f981c15fd3c8fe400347d472a83e",
+    "quality_finding": "25 automatically accepted files are only OCR-clear candidates, not SKU-verified images. Metadata audit exposed obvious semantic mismatches (e.g. Face Wash mapped to portrait, Hair Oil mapped to hair-style image, Executive Desk Kit mapped to MDF desk). All 25 remain review-only and receive zero production credit.",
+    "next_action": "Run visual audit of 25 candidate files; improve candidate retrieval and strict title token match before retrying pending 75 SKUs."
   }
 }
