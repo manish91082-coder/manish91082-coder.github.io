@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T09:27:42Z",
+  "updated_at": "2026-12-07T09:29:33Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Parallel Image Factory run 47790163107 is active in its overlap guard. Original FAST-IMAGE-WAVE-001 run 47787455318 remains in progress; category workers have not started yet. The live Neon queue remains 121 PENDING_DISCOVERY, first 100 assigned to Wave 001 and 21 reserved for the next disjoint wave. No image counts credited.",
+  "site_status": "Execution recheck: original Wave 001 remains in progress at image search/OCR step with no artifacts; parallel factory run 47790163107 remains in overlap guard. Neon selected scope unchanged: 121 pending discovery, 73 preview/right pending, 6 mapping holds. No new image claims. Worker pipeline verified to run SKU search in bounded thread pool and image downloads in bounded thread pool.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2353,10 +2353,12 @@
     "gallery_path": "gramsetu/parallel-image-factory-001/index.html",
     "run_id": 47790163107,
     "run_status": "IN_PROGRESS",
-    "gate_status": "wait-for-current-wave job active; original Wave 001 still in progress; stale threshold 2h not yet reached",
+    "gate_status": "wait-for-current-wave still active; original Wave 001 has not changed state",
     "images_credited": 0,
     "updated_at": "2026-12-07T09:18:43Z",
     "last_verified_old_wave_update": "2026-12-07T09:11:36Z",
-    "remaining_scope_after_wave001": 21
+    "remaining_scope_after_wave001": 21,
+    "original_wave_last_update": "2026-12-07T09:11:36Z",
+    "worker_fanout_started": false
   }
 }
