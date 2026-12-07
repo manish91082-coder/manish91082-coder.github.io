@@ -1407,3 +1407,32 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - 1,203 total catalogue SKUs; selected work scope remains 200; eligible refresh queue remains 1,110.
 - Factory V2 latest run: 100 requested, 33 candidate WebPs, 67 no-clean-match/pending, 0 human-approved, 0 production-embedded.
 - Existing preview-only and rights-review counts remain separate; no promotion to production is authorized by candidate discovery alone.
+
+
+## 20. Activepieces automation feasibility audit — 7 December 2026
+
+### User request
+User asked assistant to automatically establish GitHub + Neon connections and build the proposed Activepieces automations without requiring user to perform setup manually.
+
+### Verified environment facts
+- Activepieces workspace/project exists: `GramSetu Automation`; project URL is under `cloud.activepieces.com/projects/.../automations`.
+- Activepieces project currently has zero automations and zero connected apps (confirmed by its own chat output supplied by user).
+- Available in Activepieces: GitHub integration, Postgres integration, schedules, webhooks, email and AI steps. No dedicated Neon integration; Neon can be reached as PostgreSQL.
+- Current ChatGPT tool environment has no Activepieces connector/API action and connected Browser integration is read-only (list tabs/get tab context), not GUI control. Therefore cannot create Activepieces connections, authorize OAuth, or enter connection credentials from this session.
+- GitHub connector is already authorized for canonical repository and supports repository file writes; Neon connector is already authorized for project `wild-glitter-21378769` and branch `br-dry-firefly-bipkh5qy`.
+- GitHub Actions secrets endpoints are not exposed through the connected GitHub tool; do not try to smuggle database credentials into repository files or logs.
+
+### Read-only audit completed
+- Canonical workflow `.github/workflows/gramsetu-image-factory-v2.yml` exists and is enabled. It accepts `manifest_path`, not an arbitrary list of SKUs from Activepieces. Its worker jobs use GitHub Actions artifacts to pass shard manifests/results.
+- Existing V2 workflow has an aggregation commit collision issue from the previous run; fix should use run-scoped output directories before retrying.
+- Neon public schema contains seven GramSetu tables: `gramsetu_image_candidates`, `gramsetu_image_policy`, `gramsetu_media_assets`, `gramsetu_media_batches`, `gramsetu_project_continuity`, `gramsetu_public_dashboard_snapshot`, `gramsetu_selected_scope_skus`.
+- Live Neon counts: selected-scope rows=200, selected unique SKUs=200, media batches=26, media assets=100, image candidates=542.
+- Do not claim that Neon currently contains the complete 1,203-SKU master SKU list; only the 200-SKU selected scope was verified in the selected-scope table. Identify canonical master catalogue source before designing a dispatcher.
+- No database writes, new tables, role creation, GitHub secrets, Activepieces connections, flows, agents or production publishes were made in this audit.
+
+### Safe automation decision
+- Activepieces remains the preferred no-code orchestrator, but one-time account-side OAuth/credential authorization is an unavoidable user-controlled security boundary because there is no Activepieces API connector or browser control in this ChatGPT session.
+- Do not request or expose GitHub PAT, Neon connection string, database password, or API key in chat.
+- After the user completes the two connection authorizations in Activepieces, assistant can specify/configure workflows only if a supported control path becomes available; otherwise provide precise UI steps or an importable flow package.
+- Until that authorization exists, continue useful work in the existing GitHub Actions + Neon environment. Do not create a duplicate dispatcher that reprocesses the same manifest on a timer, and do not create an unbounded 15-minute schedule without a deduplicated authoritative queue.
+- Activepieces proposed four flows (dispatcher, result receiver, retry monitor, publisher) are architectural only, not yet created. Publication must remain gated on verified SKU match, image QA and human approval as required by BRAND-FREE-v1.
