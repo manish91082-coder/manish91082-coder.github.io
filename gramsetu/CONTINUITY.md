@@ -1344,3 +1344,16 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Next: inspect corrected run jobs/logs; fix any worker/runtime issues; only after successful pilot measure actual per-SKU throughput. Then locate/reconstruct and validate the full pending SKU queue before generating a larger manifest. Do not scale to 1,000 by duplicating SKUs or mixing taxonomy-review cases.
 
 - Follow-up workflow validation found two remaining `format('{0:02d}', matrix.shard)` expressions in output/artifact paths; the first fix had not removed all occurrences. Run `47823534920` therefore failed template validation on those expressions before completing retrieval. Removed all remaining occurrences in commit `7e6c24cb9573dbe32ac9f7e92532fc25d4d1441f`; corrected run `47823702417` queued. No candidates credited yet.
+
+
+## 2026-12-07 · Cross-thread continuity recovery and Factory V2 run reconciliation
+
+- Canonical repository independently re-identified from the prior GramSetu thread and live GitHub contents: `manish91082-coder/manish91082-coder.github.io`.
+- Permanent continuity file: `gramsetu/CONTINUITY.md`; machine status: `gramsetu/status.json`.
+- Online catalogue: `https://manish91082-coder.github.io/gramsetu/`.
+- Factory V2 manifest: `gramsetu/parallel-image-factory-v2/MANIFEST.json` (100 unique SKU rows); workflow: `.github/workflows/gramsetu-image-factory-v2.yml`.
+- Latest previously queued run `47823702417` is now confirmed **COMPLETED / FAILURE**, not queued. Prepare succeeded; all 20 discover matrix jobs failed at the `Run shard` step; aggregate job succeeded only by writing an empty result/gallery. The committed `results.json` reports requested=0, shards_completed=0, candidates=0, pending=0. Therefore this run processed **zero SKUs and produced zero candidate images**. Do not credit any images.
+- Run URL: `https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47823702417`.
+- The 20-way fan-out itself did start. The remaining defect is inside the shard worker execution, not the matrix preparation or aggregate step. Next engineering action: retrieve/inspect one failed shard log (or reproduce the shard command locally in Actions), identify the exact exception, patch the worker, and run a single-shard smoke test before relaunching all 20. Do not rerun the 100-SKU matrix blindly.
+- Latest Pages deployment after the run: `47823772753`, completed successfully. This confirms deployment of the repository snapshot, not successful image discovery.
+- Current Factory V2 truth: 100 SKUs in manifest; 20 shards configured; 0 candidate images verified; 0 production images; 0 HTML image embeds from V2; 0 Neon production writes.
