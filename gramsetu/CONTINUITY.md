@@ -1380,3 +1380,23 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - Updated EXECUTE-V7.json to run request `gramsetu-v7.2-benchmark-50`. GitHub Actions run 47880466276 is confirmed live: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47880466276. Trigger commit 3721063d2bdaacdd07f812354c60bf6f59c49078. Initial status IN_PROGRESS.
 - This remains candidate-only. The 1,062-SKU full retry is still held. No production images, production bucket writes, human approvals or main-catalogue embeds are authorized by this workflow.
 - Next: monitor all 22 jobs, validate 50-SKU reconciliation, inspect every candidate source title/domain and exact product form, then decide whether further category-specific tuning is needed.
+
+
+## 88. Root-cause repair: V7.2 candidates wired into Neon and main HTML dashboard — 7 December 2026, 23:30 IST
+
+### Root cause confirmed from live code and database
+- V7 workflow `.github/workflows/gramsetu-image-factory-v7.yml` performed discovery, shard artifacts and GitHub gallery aggregation/commit only. It contained NO Neon database sync step.
+- Main dashboard `gramsetu/index.html` rendered only `gramsetu_public_dashboard_snapshot.payload.visual_candidates`; it never loaded V7 run `results.json` or the V7 gallery. Therefore successful 20-way runs could commit images without changing the dashboard.
+- Neon public dashboard snapshot was stale: updated_at 2026-12-07 08:45:59Z, and the static status snapshot still showed the earlier 1,058 photo-pending baseline. The status numbers were not reconciled after V7 runs.
+- V7.2 run 47880466276 completed 20/20 shards and aggregate SUCCESS: 50 requested, 12 raw candidate WebPs, 38 no-clean-match, 0 production eligible. Several titles are visibly semantically wrong (e.g. milk shake -> educational blog, cultured curd -> editorial guide, cow ghee -> Lahore retail page), so all 12 are UNVERIFIED_CANDIDATE_ONLY.
+
+### Repair applied now
+- Inserted all 12 V7.2 candidate records into `gramsetu_image_candidates` under batch `GRAMSETU-V7.2-BENCHMARK-50`; brand/form remain PENDING, rights UNKNOWN, asset WEBP_READY. These are review records, not approvals.
+- Updated Neon dashboard snapshot `visual_candidates` with all 12 new review records and reconciled dashboard counters: review WebP 45→57; review HTML embeds 77→89; total HTML image tags 93→105. Production bucket images and production embeds remain 0.
+- Updated `gramsetu/status.json` with the same 12 candidates and V7.2 run metrics. This is the fallback data source if Neon live reads fail.
+- Main HTML already renders `visual_candidates` from Neon snapshot, so the 12 records now flow into the existing candidate grid without requiring a static HTML rebuild. A new Pages deployment is triggered by the status commit; verify live deployment before claiming the browser view has refreshed.
+- Important accounting: the official pending SKU queue remains 1,062 because all 12 are candidate-only and have not passed visual pixel/form QA. The 50-SKU benchmark partition is 12 awaiting QA + 38 no-clean-match. Do not subtract them from pending until approved for SKU use.
+
+### Permanent integration blocker / next fix
+- Future V7 aggregate runs still will not automatically write Neon. The workflow needs a write-capable Neon connection (recommended GitHub Actions secret `NEON_DATABASE_URL`) and an idempotent sync step, then update the public snapshot/status from the same aggregate JSON. The current session can write Neon directly, but cannot read or create GitHub repository secrets through the available GitHub connection. One-time secret provisioning is required for zero-touch future sync.
+- Next: add idempotent `sync V7 results → Neon candidates + media batch ledger + public dashboard snapshot + status.json`, validate deployment, then run the remaining queue only after candidate QA rules are reliable. No new 20-way discovery-only runs without a working integration path.
