@@ -1,0 +1,70 @@
+name: GramSetu Image Factory V2 - 20 parallel workers
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gramsetu/parallel-image-factory-v2/MANIFEST.json'
+      - 'scripts/gramsetu_make_shards_v2.py'
+      - '.github/workflows/gramsetu-image-factory-v2.yml'
+  workflow_dispatch:
+    inputs:
+      manifest_path:
+        description: Manifest JSON path
+        required: true
+        default: gramsetu/parallel-image-factory-v2/MANIFEST.json
+permissions:
+  contents: write
+concurrency:
+  group: gramsetu-image-factory-v2
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.matrix.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build 20 disjoint manifests
+        env:
+          GRAMSETU_SOURCE_MANIFEST: ${{ inputs.manifest_path || 'gramsetu/parallel-image-factory-v2/MANIFEST.json' }}
+          GRAMSETU_SHARDS: '20'
+        run: python scripts/gramsetu_make_shards_v2.py
+      - id: matrix
+        run: echo 'shards=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]' >> "$GITHUB_OUTPUT"
+  discover:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJson(needs.prepare.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install worker dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr
+          python -m pip install --disable-pip-version-check ddgs requests Pillow pytesseract
+      - name: Run shard
+        env:
+          GRAMSETU_MANIFEST: gramsetu/parallel-image-factory-v2/shards/shard-${{ format('{0:02d}', matrix.shard) }}.json
+          GRAMSETU_OUTPUT_DIR: parallel-image-factory-v2/shard-results/shard-${{ format('{0:02d}', matrix.shard) }}
+          GRAMSETU_SEARCH_WORKERS: '3'
+          GRAMSETU_DOWNLOAD_WORKERS: '6'
+        run: python scripts/gramsetu_fast_image_wave.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gramsetu-v2-shard-${{ matrix.shard }}
+          path: gramsetu/parallel-image-factory-v2/shard-results/shard-${{ format('{0:02d}', matrix.shard) }}/
+          if-no-files-found: ignore
+          retention-days: 7
