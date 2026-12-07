@@ -80,11 +80,11 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
                 COALESCE((
                     SELECT jsonb_agg(v)
                     FROM (
-                        SELECT DISTINCT ON (COALESCE(x->>'product_id','') || '|' || COALESCE(x->>'image_url','')) x
+                        SELECT DISTINCT ON (COALESCE(e.v->>'product_id','') || '|' || COALESCE(e.v->>'image_url','')) e.v AS v
                         FROM jsonb_array_elements(
                             COALESCE(s.payload->'visual_candidates','[]'::jsonb) || %s::jsonb
-                        ) AS x
-                        ORDER BY COALESCE(x->>'product_id','') || '|' || COALESCE(x->>'image_url','')
+                        ) AS e(v)
+                        ORDER BY COALESCE(e.v->>'product_id','') || '|' || COALESCE(e.v->>'image_url','')
                     ) q
                 ), '[]'::jsonb),
                 true
