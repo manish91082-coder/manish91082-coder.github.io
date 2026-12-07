@@ -1,20 +1,55 @@
 {
   "batch": "BATCH60-TARGETED-04",
-  "purpose": "Check two alternate full-resolution gallery images for the exact Bhopal bamboo miniature Sanchi Stupa SKU. Select only if pixel review finds no visible company/seller logo or watermark.",
+  "purpose": "Seven targeted source-page images for exact MP product matching: MP terracotta animal figurines and Dindori district official iron/bamboo craft photos. Inspect full-resolution pixels, no logo/watermark, and exact form before approving.",
   "items": [
     {
-      "sku": "CRAFT-0050-ALT1",
-      "product_name": "Bamboo miniature Sanchi Stupa alternate photo 1",
+      "sku": "CRAFT-0043-V1",
+      "product_name": "terracotta animal / folk toys",
       "category": "crafts",
-      "image_url": "https://shop.gaatha.com/image/cache/wp/gj/Lalit-Soni---Dosk-Online-Solution-(MPT)/24_04_2024/01s-bamboo-miniature-(7)-1100x1100h.webp",
-      "source_page_url": "https://shop.gaatha.com/bamboo-miniature-sanchi-stupa"
+      "image_url": "https://www.terracottabysachii.com/cdn/shop/products/MPVotiveAnimalFigurineMonkeyRed.jpg?v=1671236030&width=1946",
+      "source_page_url": "https://www.terracottabysachii.com/products/mp-terracotta-craft-votive-animal-figurines"
     },
     {
-      "sku": "CRAFT-0050-ALT2",
-      "product_name": "Bamboo miniature Sanchi Stupa alternate photo 2",
+      "sku": "CRAFT-0043-V2",
+      "product_name": "terracotta animal / folk toys",
       "category": "crafts",
-      "image_url": "https://shop.gaatha.com/image/cache/wp/gj/Lalit-Soni---Dosk-Online-Solution-(MPT)/24_04_2024/01s-bamboo-miniature-(8)-1100x1100h.webp",
-      "source_page_url": "https://shop.gaatha.com/bamboo-miniature-sanchi-stupa"
+      "image_url": "https://www.terracottabysachii.com/cdn/shop/products/MPVotiveAnimals.jpg?v=1671236030&width=1946",
+      "source_page_url": "https://www.terracottabysachii.com/products/mp-terracotta-craft-votive-animal-figurines"
+    },
+    {
+      "sku": "CRAFT-0036-V1",
+      "product_name": "Dindori wrought-iron wall art",
+      "category": "crafts",
+      "image_url": "https://cdn.s3waas.gov.in/s315de21c670ae7c3f6f3f1f37029303c9/uploads/2018/05/2018052967.jpg",
+      "source_page_url": "https://dindori.nic.in/en/culture-heritage/"
+    },
+    {
+      "sku": "CRAFT-0036-V2",
+      "product_name": "Dindori wrought-iron wall art",
+      "category": "crafts",
+      "image_url": "https://cdn.s3waas.gov.in/s315de21c670ae7c3f6f3f1f37029303c9/uploads/2018/06/2018060145-e1527847638355-768x1024.jpg",
+      "source_page_url": "https://dindori.nic.in/en/culture-heritage/"
+    },
+    {
+      "sku": "CRAFT-0036-V3",
+      "product_name": "Dindori wrought-iron wall art",
+      "category": "crafts",
+      "image_url": "https://cdn.s3waas.gov.in/s315de21c670ae7c3f6f3f1f37029303c9/uploads/2018/06/2018060167-768x768.jpg",
+      "source_page_url": "https://dindori.nic.in/en/culture-heritage/"
+    },
+    {
+      "sku": "CRAFT-0037-V1",
+      "product_name": "wrought-iron garden / balcony décor",
+      "category": "crafts",
+      "image_url": "https://cdn.s3waas.gov.in/s315de21c670ae7c3f6f3f1f37029303c9/uploads/2018/05/2018052250-1.png",
+      "source_page_url": "https://dindori.nic.in/en/culture-heritage/"
+    },
+    {
+      "sku": "CRAFT-0037-V2",
+      "product_name": "wrought-iron garden / balcony décor",
+      "category": "crafts",
+      "image_url": "https://cdn.s3waas.gov.in/s315de21c670ae7c3f6f3f1f37029303c9/uploads/2018/05/2018052279.jpg",
+      "source_page_url": "https://dindori.nic.in/en/culture-heritage/"
     }
   ]
 }
