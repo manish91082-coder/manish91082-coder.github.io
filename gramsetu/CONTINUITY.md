@@ -1101,3 +1101,16 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - No Neon trigger was created or enabled.
 - No TinyFish run, wallet top-up or auto-reload was initiated.
 - No image batch was run and no production asset was published.
+
+## 64. Parallel Image Factory V3 isolated pilot launched — 7 December 2026
+
+- User explicitly requested removal of per-image human approval and unattended parallel processing. V3 therefore auto-publishes **candidate gallery previews** without waiting for a human click; no per-image approval queue is used for this preview step.
+- Canonical repository remains `manish91082-coder/manish91082-coder.github.io`; project files remain isolated under `gramsetu/`.
+- V2 root cause verified from GitHub Actions run `47826808000`: all 20 discover jobs completed successfully, but aggregate commit failed during `git pull --rebase` because the workflow committed downloaded shard folders into paths already present in the repository (add/add conflicts, including WebP binaries, contact sheets and results JSON). The V2 aggregator also expected `shard-*` folders while downloaded artifacts were named `gramsetu-v2-shard-*`.
+- Added new workflow `.github/workflows/gramsetu-image-factory-v3.yml` with 20-way matrix, padded string shard IDs, unique run-scoped artifact names, isolated output paths, and a candidate-only aggregation job. It does not commit raw shard artifacts; it commits only the final run-scoped gallery/report.
+- Added `scripts/gramsetu_parallel_wave_aggregate_v3.py`: reads per-run artifacts, checks missing binaries, unique SKU IDs and duplicate SHA-256, copies accepted WebPs to a unique run gallery, and writes results JSON. Candidate status is explicitly `UNVERIFIED_CANDIDATE_ONLY`; production eligibility remains false.
+- V3 execution trigger `gramsetu/parallel-image-factory-v3/EXECUTE.json` points to the existing 100-unique-SKU manifest `gramsetu/parallel-image-factory-v2/MANIFEST.json`. This is a controlled 100-SKU pilot, not a claim that the complete 1,110 queue has been processed.
+- Trigger commit: `4c05fbdd2798fc04300300e1903dda5f582323ed`. Workflow run: `47838560248` (URL: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47838560248). At checkpoint time the run was `in_progress`; final shard counts and aggregate commit are not yet verified.
+- Approval policy distinction: no human approval for candidate gallery generation; no automatic production catalogue publish. OCR/technical checks are not sufficient proof of exact semantic product match, visible-brand absence at all resolutions, or rights clearance. Never remove photographer/copyright watermarks. Production remains gated by those non-human machine-verifiable checks and rights evidence.
+- V3 workflow and aggregator commits: `d0c4ab0d103f2645f32ceae0216b874f5b9db603` and `8952394bebd666dd3ffde74e3da9c45dbfc71b7a` respectively.
+- Next: verify V3 run jobs and aggregate output; if successful, inspect result.json, deduplicate SKU coverage against Neon and existing HTML assets, then scale manifest generation across the remaining authoritative queue. Do not use the old 1,000-SKU estimate until the exact 1,110 unique SKU IDs are recovered and de-duplicated.
