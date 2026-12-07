@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T11:15:52.207Z",
+  "updated_at": "2026-12-07T11:20:00Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Stale Wave 001 run 47787455318 has transitioned to CANCELLED; timeout-fixed replacement 47807128600 is now actively running the 100-SKU worker. Duplicate Wave 002 run 47807128700 has 2 shard artifacts and 1 active shard. Parallel Factory duplicate 47807128610 exposed manifest filename padding mismatch; 9 shards failed fast with FileNotFoundError, 3 empty shards succeeded and 1 remains active. No new images verified or Neon rows modified yet.",
+  "site_status": "Timeout-fixed Wave 001 run 47807128600 remains in the 100-SKU image-search/OCR step with no artifacts. Accidental duplicate Wave 002 run 47807128700 has completed all 3 shards and aggregation; outputs are duplicate-only and excluded from credit. Parallel Factory duplicate 47807128610 remains in progress with shard 13 active; shards 1-9 failed due unpadded manifest IDs and shards 10-12 produced empty outputs. No new images verified and no Neon SKU rows modified.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2379,7 +2379,9 @@
     "replacement_run_id": 47807128600,
     "replacement_status": "IN_PROGRESS",
     "replacement_last_updated_at": "2026-12-07T11:11:56Z",
-    "notes": "Original stale run is now cancelled; timeout-fixed replacement has started the worker. Job logs are not yet downloadable while active."
+    "notes": "Original stale run is now cancelled; timeout-fixed replacement has started the worker. Job logs are not yet downloadable while active.",
+    "replacement_active_step": "Search, OCR-screen, deduplicate and publish clean images",
+    "replacement_artifacts": 0
   },
   "wave_002": {
     "run_id": 47803319361,
@@ -2415,20 +2417,24 @@
     "completed_at": "2026-12-07T10:53:41Z"
   },
   "accidental_runs": {
-    "checked_at": "2026-12-07T11:11:10.906Z",
+    "checked_at": "2026-12-07T11:20:00Z",
     "wave002_duplicate_run_id": 47807128700,
-    "wave002_duplicate_status": "IN_PROGRESS",
+    "wave002_duplicate_status": "COMPLETED_SUCCESS_DUPLICATE_ONLY",
     "wave002_active_shards": [
       "discover (01)",
       "discover (02)",
       "discover (03)"
     ],
-    "wave002_duplicate_artifacts": 0,
+    "wave002_duplicate_artifacts": [
+      16052529922,
+      16053209031,
+      16055040612
+    ],
     "parallel_factory_duplicate_run_id": 47807128610,
     "parallel_factory_duplicate_status": "IN_PROGRESS",
     "parallel_factory_job": "wait-for-current-wave",
     "blocked_on_run_id": 47787455318,
-    "note": "Both were triggered by worker script path filters on timeout patch commit; no cancel action is available through connected GitHub tools. Treat any later outputs as duplicate review-only and do not credit twice.",
+    "note": "Duplicate Wave 002 run completed; do not double-count or update Neon. Parallel factory run remains active only on shard 13; no image credit.",
     "wave002_duplicate": {
       "run_id": 47807128700,
       "status": "IN_PROGRESS",
@@ -2473,7 +2479,36 @@
         16053694671,
         16055035216
       ]
-    }
+    },
+    "wave002_duplicate_completed_shards": [
+      "01",
+      "02",
+      "03"
+    ],
+    "parallel_factory_completed_empty_shards": [
+      "10",
+      "11",
+      "12"
+    ],
+    "parallel_factory_failed_shards": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "parallel_factory_active_shards": [
+      "13"
+    ],
+    "parallel_factory_artifacts": [
+      16053428084,
+      16053694671,
+      16055035216
+    ]
   },
   "workflow_trigger_hardening": {
     "status": "COMMITTED",
@@ -2484,5 +2519,46 @@
     ],
     "change": "Removed worker-script and workflow-self paths from all three image workflow push filters. Worker fixes and workflow maintenance no longer automatically retrigger unrelated image runs; manifests remain the intentional trigger.",
     "effect": "Future worker/workflow edits no longer fan out image runs."
+  },
+  "wave_002_duplicate": {
+    "run_id": 47807128700,
+    "status": "COMPLETED_SUCCESS_DUPLICATE_ONLY",
+    "artifacts": [
+      16052529922,
+      16053209031,
+      16055040612
+    ],
+    "duplicate_of_run_id": 47803319361,
+    "verified_images_credited": 0,
+    "neon_rows_updated": 0
+  },
+  "parallel_factory_duplicate": {
+    "run_id": 47807128610,
+    "status": "IN_PROGRESS",
+    "failed_shards": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "completed_empty_shards": [
+      "10",
+      "11",
+      "12"
+    ],
+    "active_shards": [
+      "13"
+    ],
+    "artifacts": [
+      16053428084,
+      16053694671,
+      16055035216
+    ],
+    "failure_cause": "Matrix IDs are unpadded but manifest filenames are padded; FileNotFoundError."
   }
 }
