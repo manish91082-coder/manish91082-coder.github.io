@@ -1,11 +1,11 @@
 {
-  "request_id": "gramsetu-v7-strict-retry-100",
+  "request_id": "gramsetu-v7-benchmark-100-v2-strict",
   "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V7-STRICT-RETRY-100.json",
   "requested_skus": 100,
   "worker": "scripts/gramsetu_fast_image_wave_v7.py",
   "aggregator": "scripts/gramsetu_parallel_wave_aggregate_v7.py",
   "source_run_id": 47847846931,
   "source_scope": "100 stratified pending SKUs across product categories",
-  "purpose": "Re-run same 100-SKU stratified benchmark after strict source denylist, product-form and synonym gates; first-wave outputs remain candidate-only and are not counted as approved.",
+  "purpose": "Re-run the same stratified 100-SKU benchmark with strict source denylist, corrected normalization and critical SKU identity gates after audit of V7 false positives. Candidate-only, no production.",
   "worker_commit": "af3449ff5ee0d66cdd2e03433c753359edfa8c6c"
 }
