@@ -88,6 +88,9 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 const statusUrl = "./status.json";
 const dataApi = "https://ep-old-tooth-bivms6ni.c-5.ap-southeast-1.aws.neon.tech/neondb";
 async function getNeonSnapshot() {
+  const response = await fetch(statusUrl, { cache: "no-store" });
+  if (!response.ok) throw new Error("status.json HTTP " + response.status);
+  const fallback = await response.json();
   try {
     const { createClient } = await import("https://esm.sh/@neon/neon-js");
     const client = createClient(dataApi, { auth: { allowAnonymous: true } });
@@ -97,13 +100,23 @@ async function getNeonSnapshot() {
       .eq("snapshot_key", "current")
       .limit(1);
     if (error) throw error;
-    if (data && data[0]) return { ...data[0].payload, synced_at: data[0].updated_at, source: "Neon live database" };
+    if (data && data[0]) {
+      const live = data[0].payload || {};
+      const merged = [...(live.visual_candidates || []), ...(fallback.visual_candidates || [])];
+      const unique = new Map(merged.map(x => [String(x.product_id || "") + "|" + String(x.image_url || ""), x]));
+      return {
+        ...live, ...fallback, visual_candidates: [...unique.values()],
+        review_webp_files: Math.max(Number(live.review_webp_files || 0), Number(fallback.review_webp_files || 0)),
+        review_html_embedded: Math.max(Number(live.review_html_embedded || 0), Number(fallback.review_html_embedded || 0)),
+        total_html_image_tags: Math.max(Number(live.total_html_image_tags || 0), Number(fallback.total_html_image_tags || 0)),
+        synced_at: data[0].updated_at,
+        source: "Neon + latest GitHub status reconciliation"
+      };
+    }
   } catch (e) {
-    console.warn("Neon live read unavailable; showing latest published status snapshot.", e);
+    console.warn("Neon live read unavailable; using GitHub status snapshot.", e);
   }
-  const response = await fetch(statusUrl, { cache: "no-store" });
-  if (!response.ok) throw new Error("status.json HTTP " + response.status);
-  return { ...(await response.json()), source: "Published status snapshot" };
+  return { ...fallback, source: "Published status snapshot" };
 }
 function setText(id, value) {
   const node = document.getElementById(id);
