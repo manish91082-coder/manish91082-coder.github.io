@@ -1,6 +1,6 @@
 {
   "batch": "GRAMSETU-PARALLEL-IMAGE-FACTORY-V3",
-  "requested_at": "2026-12-07T21:00:00+05:30",
+  "requested_at": "2026-12-07T21:20:00+05:30",
   "manifest_path": "gramsetu/parallel-image-factory-v2/MANIFEST.json",
   "source_scope": "Existing 100 unique SKU manifest; no new SKU assignments in this run",
   "workers": 20,
@@ -17,5 +17,7 @@
     "candidate_gallery_only": true,
     "production_catalogue_publish": false
   },
-  "note": "A successful run must report actual candidate/pending counts and artifact aggregation; do not count OCR-only candidates as final SKU-complete images."
+  "note": "A successful run must report actual candidate/pending counts and artifact aggregation; do not count OCR-only candidates as final SKU-complete images.",
+  "execution_request_id": "v3-matrix-output-fix-rerun-002",
+  "reason": "Rerun after first V3 validation exposed missing step id on matrix output. No candidate outputs from first run credited."
 }
