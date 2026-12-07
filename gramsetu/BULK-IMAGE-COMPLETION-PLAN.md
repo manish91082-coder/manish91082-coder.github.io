@@ -44,3 +44,31 @@ Report separate counts for source-triaged, exact candidates, rejected, held, bin
 
 ## Immediate sequence
 Continue Wave 001 from its 75 untriaged unique IDs. Research in 10–20 SKU tranches while keeping the 100-SKU manifest immutable. When a valid candidate is found, inspect pixels and publish it through the existing batch workflow in 20–25 image chunks. Then create the next 200–225 SKU wave from the live eligible queue, deduplicating against all prior IDs and media hashes.
+
+
+## 7.12 Execution blocker audit — 7 December 2026
+
+### Permissions: NOT the blocker
+GitHub repository file writes and GitHub Actions runs are available. The recent Pages deployment completed successfully. No human approval is required to run discovery or publish review-only previews. Rights/human approval remain only for commercial production promotion.
+
+### Actual blockers found
+1. Existing BATCH60 bulk discovery workflow successfully processed 152 SKU requests and downloaded 347 candidate image binaries (146 SKUs had at least one candidate; 6 had zero). Workflow run 47753718737 succeeded; artifact 16030853073 is 59,821,201 bytes and expires 10 December 2026. These are raw, unreviewed candidates, not approved or published SKU images.
+2. The DDG image-search script has severe semantic false positives. Audited rows show KBR-06-003 Photo Frame receiving a MarriedWiki family photo; KBR-06-004 Coaster Set receiving fetus-in-fetu medical images; KBR-06-008 Key Holder receiving Berlin Checkpoint Charlie maps. Thus DOWNLOADED_UNREVIEWED means only HTTP download and image decoding succeeded. It does not mean product match, brand-free pixels, or rights are verified. Publishing the 347 candidates directly would corrupt the catalogue.
+3. Existing review-publish workflow is hash-pinned: it requires expected source SHA-256 and expected WebP SHA-256 per SKU. It can publish only a manually curated exact manifest, not raw DDG results. BATCH60 binary-transfer workflow is narrower: it downloads a fixed artifact run and has two hard-coded asset specs. It is not a generic 20–25 image batch uploader.
+4. The 100-SKU Wave 001 manifest is a research register, not a binary image manifest. Its 104 source-triage decisions close discovery accounting only; no binaries were published from those decisions.
+
+### Immediate engineering correction
+- Do not treat search results as image approvals or publish raw DDG downloads.
+- Reuse the existing 347-image discovery artifact as the first visual-QA input. Extract candidate contact sheets and filter with product identity, material/form, visible brand/logo, duplicates and source-page context. Reject false matches. Keep candidate source evidence and hashes.
+- Build a generic review-publish request from only visually confirmed candidate assets, with computed source/WebP SHA-256. Reuse the existing QA-pass publisher in 20–25 SKU chunks. Do not use the fixed two-image BATCH60 transfer workflow for generic batches.
+- Upgrade discovery scoring before expanding from 152 to 1,110; current DDG query results are not safe to scale.
+- Continue discovery and preview publishing without human approval. Rights status remains PENDING_REVIEW and production remains gated.
+
+### Honest current numbers
+- Raw discovery: 152 SKU requests, 347 downloaded candidate binaries, 146 SKU with at least one candidate, 6 with zero.
+- Wave 001 triage: 100/100 unique IDs, 104 decision rows.
+- Newly published images in latest Wave 001 closeout: 0.
+- Selected-200 last verified DB state: 73 preview/right-pending, 6 mapping holds, 121 pending discovery; no human approvals; no production embeds.
+
+### Next action
+Audit the 347-image artifact (run 47753718737 / artifact 16030853073), produce a verified shortlist, then publish valid candidates in 20–25 image chunks using the hash-pinned review publisher. In parallel, correct discovery semantic filtering before running the next 200-SKU wave.
