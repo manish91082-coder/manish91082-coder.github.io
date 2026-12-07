@@ -1,0 +1,70 @@
+{
+  "batch": "FAST-IMAGE-WAVE-002",
+  "requested_skus": 7,
+  "images_published": 1,
+  "skus_without_clean_match": 6,
+  "policy": "Use exact clean product-form photographs only. Reject visible brand logos, brand names, labels, packaging text, watermarks, collages, icons and unrelated objects. OCR is a screening aid, not proof of no branding. Never promote preview assets to production without SKU-level visual review.",
+  "published": [
+    {
+      "product_id": "KBR-04-049",
+      "product_name": "ऑर्गेनिक टी एक्सट्रैक्ट (Organic Compost Tea Extract)",
+      "category_group": "biogas",
+      "source_page_url": "http://www.instant-tea-powder.com/product.html",
+      "source_image_url": "http://www.instant-tea-powder.com/wp-content/uploads/2024/02/White-Tea-Extract1.webp",
+      "source_title": "Products – China Water Soluble Powder, Extract Powder, Tea Extract ...",
+      "source_sha256": "7113ab486fa844faa3fa9c297c3a35eba71dd44b1746cc1a14c1e57147f5b37d",
+      "webp_sha256": "156e6a8b70a3cc15da2f435c5f58c426b2c23bf1e27b1da59b4302786c2fbb02",
+      "width": 800,
+      "height": 800,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "image_path": "gramsetu/parallel-image-factory-002/shards/gramsetu-image-shard-03/images/KBR-04-049.webp",
+      "public_image_url": "./parallel-image-factory-002/shards/gramsetu-image-shard-03/images/KBR-04-049.webp",
+      "published": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-04-050",
+      "product_name": "बायो स्टिमुलेंट (Bio Stimulant)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "KBR-04-051",
+      "product_name": "सीवीड मिश्रित जैव घोल (Seaweed Bio Blend)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "KBR-04-052",
+      "product_name": "ह्यूमिक समृद्ध घोल (Humic Enriched Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-04-053",
+      "product_name": "फुल्विक समृद्ध घोल (Fulvic Enriched Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-04-054",
+      "product_name": "कार्बन फार्मिंग इनपुट (Carbon Farming Input)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 12
+    },
+    {
+      "product_id": "KBR-04-055",
+      "product_name": "ऑर्गेनिक सर्टिफिकेशन पैक (Organic Certification Pack)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    }
+  ]
+}

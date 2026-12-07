@@ -1,0 +1,80 @@
+{
+  "batch": "FAST-IMAGE-WAVE-002",
+  "requested_skus": 7,
+  "images_published": 2,
+  "skus_without_clean_match": 5,
+  "policy": "Use exact clean product-form photographs only. Reject visible brand logos, brand names, labels, packaging text, watermarks, collages, icons and unrelated objects. OCR is a screening aid, not proof of no branding. Never promote preview assets to production without SKU-level visual review.",
+  "published": [
+    {
+      "product_id": "KBR-04-043",
+      "product_name": "प्रीमियम माइक्रोबियल कल्चर (Premium Microbial Culture)",
+      "category_group": "biogas",
+      "source_page_url": "https://www.freepik.com/premium-ai-image/brewing-wonders-microbial-fermentation-unleashed-isolated-white-background_113908762.htm",
+      "source_image_url": "https://img.freepik.com/premium-photo/brewing-wonders-microbial-fermentation-unleashed-isolated-white-background_94628-31339.jpg?w=2000",
+      "source_title": "Premium AI Image | Brewing Wonders Microbial Fermentation Unleashed Isolated on White Background",
+      "source_sha256": "456565a00282639e5e8172f70863f7e24a1cb9e5528046b185c6a273dc18e9b1",
+      "webp_sha256": "2d7911fa3486bcb2e8a8462d009f676821263190ad9a8bc1e9fde16c3c1ebb4f",
+      "width": 1600,
+      "height": 1005,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "image_path": "gramsetu/parallel-image-factory-002/shards/gramsetu-image-shard-02/images/KBR-04-043.webp",
+      "public_image_url": "./parallel-image-factory-002/shards/gramsetu-image-shard-02/images/KBR-04-043.webp",
+      "published": true
+    },
+    {
+      "product_id": "KBR-04-047",
+      "product_name": "हाइड्रोपोनिक बायो न्यूट्रिएंट (Hydroponic Bio Nutrient)",
+      "category_group": "biogas",
+      "source_page_url": "https://www.dreamstime.com/illustration/hydroponic-nutrient-solution.html",
+      "source_image_url": "https://thumbs.dreamstime.com/b/bottle-hydroponic-nutrient-solution-isolated-white-background-soilless-plant-growth-systems-hydroponic-nutrient-bottle-377261582.jpg",
+      "source_title": "Hydroponic Nutrient Solution Stock Illustrations – 660 Hydroponic Nutrient Solution Stock ...",
+      "source_sha256": "d6176d5640c308ec35ac7332b7b7aec6135ff6b457101416f557d679cb2fa897",
+      "webp_sha256": "e5acd9132d684833657a121aa30d1fa18600269d8717944aa457bb20a867e607",
+      "width": 800,
+      "height": 800,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "image_path": "gramsetu/parallel-image-factory-002/shards/gramsetu-image-shard-02/images/KBR-04-047.webp",
+      "public_image_url": "./parallel-image-factory-002/shards/gramsetu-image-shard-02/images/KBR-04-047.webp",
+      "published": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-04-042",
+      "product_name": "नैनो जैव उर्वरक (Nano Bio Fertilizer)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 10
+    },
+    {
+      "product_id": "KBR-04-044",
+      "product_name": "जैविक फल पोषण घोल (Organic Fruit Nutrition Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-045",
+      "product_name": "जैविक सब्जी पोषण घोल (Organic Vegetable Nutrition Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-04-046",
+      "product_name": "फूलों के लिए जैविक पोषक (Flower Crop Nutrient)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-04-048",
+      "product_name": "ड्रिप प्रीमियम न्यूट्रिएंट (Premium Drip Nutrient)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 12
+    }
+  ]
+}

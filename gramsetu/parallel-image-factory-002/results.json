@@ -1,8 +1,217 @@
 {
   "batch": "FAST-IMAGE-WAVE-002",
-  "requested_skus": 0,
-  "images_published": 0,
-  "skus_without_clean_match": 0,
-  "published": [],
-  "pending": []
+  "requested_skus": 21,
+  "images_published": 6,
+  "skus_without_clean_match": 15,
+  "published": [
+    {
+      "product_id": "KBR-04-034",
+      "product_name": "जैविक पर्ण स्प्रे (Organic Foliar Spray)",
+      "category_group": "biogas",
+      "source_page_url": "https://ledgrowlightguide.com/best-foliar-sprayers-for-organic-gardens",
+      "source_image_url": "https://ledgrowlightguide.com/wp-content/uploads/2026/05/organic_sprayer_selection_criteria_1nysg.jpg",
+      "source_title": "7 Best Foliar Sprayers for Organic Gardens That Deliver",
+      "source_sha256": "8a45d873ad7ab2e2e3d8f294430381663e1dea033e8e8f0036ec8e02c459286b",
+      "webp_sha256": "aacb72759ec30ed2ad44e19f47bf75f81cd20a36617ee26a247328f8d60ca3a6",
+      "width": 1022,
+      "height": 575,
+      "ocr_text": [],
+      "candidates_checked": 10,
+      "image_path": "gramsetu/parallel-image-factory-002/images/KBR-04-034.webp",
+      "public_image_url": "./images/KBR-04-034.webp",
+      "published": true
+    },
+    {
+      "product_id": "KBR-04-038",
+      "product_name": "वर्मी कम्पोस्ट बेस (Vermicompost Base)",
+      "category_group": "biogas",
+      "source_page_url": "https://www.indiamart.com/proddetail/organic-vermicompost-2848951358330.html",
+      "source_image_url": "https://5.imimg.com/data5/ANDROID/Default/2022/11/EG/HB/DB/156383615/product-jpeg-500x500.jpg",
+      "source_title": "Granules Organic vermicompost, 25 Kg Bag at ₹ 16/kg in Nanguneri | ID: 2848951358330",
+      "source_sha256": "bfaef04fce0ad433ef4695dc87242a94dbfdf656da0f6c896242e9ea5457faab",
+      "webp_sha256": "ca350e81450ca19f91b1b265878e79271e827ec23b3396a222601c1909a4eb8d",
+      "width": 500,
+      "height": 500,
+      "ocr_text": [],
+      "candidates_checked": 8,
+      "image_path": "gramsetu/parallel-image-factory-002/images/KBR-04-038.webp",
+      "public_image_url": "./images/KBR-04-038.webp",
+      "published": true
+    },
+    {
+      "product_id": "KBR-04-041",
+      "product_name": "प्रीमियम तरल जैव उर्वरक (Premium Liquid Bio Fertilizer)",
+      "category_group": "biogas",
+      "source_page_url": "https://www.indiamart.com/proddetail/gk-organics-bio-organic-liquid-fertilizer-2859169818297.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2026/4/603632492/MT/OY/QD/201409078/gk-organics-bio-organic-liquid-fertilizer-1000x1000.png",
+      "source_title": "GK Organics Bio Organic Liquid Fertilizer, 5 Ltr at ₹ 100/litre in Lodhika",
+      "source_sha256": "e15c99fc4aa3aeee723b7fd2f97700535e6ab037eb655bcaf67991ecd459b8d4",
+      "webp_sha256": "b15f0243f6771a00aadc13a2ccf6ada803e43985a181ff74e8221fb77e091005",
+      "width": 1000,
+      "height": 900,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "image_path": "gramsetu/parallel-image-factory-002/images/KBR-04-041.webp",
+      "public_image_url": "./images/KBR-04-041.webp",
+      "published": true
+    },
+    {
+      "product_id": "KBR-04-043",
+      "product_name": "प्रीमियम माइक्रोबियल कल्चर (Premium Microbial Culture)",
+      "category_group": "biogas",
+      "source_page_url": "https://www.freepik.com/premium-ai-image/brewing-wonders-microbial-fermentation-unleashed-isolated-white-background_113908762.htm",
+      "source_image_url": "https://img.freepik.com/premium-photo/brewing-wonders-microbial-fermentation-unleashed-isolated-white-background_94628-31339.jpg?w=2000",
+      "source_title": "Premium AI Image | Brewing Wonders Microbial Fermentation Unleashed Isolated on White Background",
+      "source_sha256": "456565a00282639e5e8172f70863f7e24a1cb9e5528046b185c6a273dc18e9b1",
+      "webp_sha256": "2d7911fa3486bcb2e8a8462d009f676821263190ad9a8bc1e9fde16c3c1ebb4f",
+      "width": 1600,
+      "height": 1005,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "image_path": "gramsetu/parallel-image-factory-002/images/KBR-04-043.webp",
+      "public_image_url": "./images/KBR-04-043.webp",
+      "published": true
+    },
+    {
+      "product_id": "KBR-04-047",
+      "product_name": "हाइड्रोपोनिक बायो न्यूट्रिएंट (Hydroponic Bio Nutrient)",
+      "category_group": "biogas",
+      "source_page_url": "https://www.dreamstime.com/illustration/hydroponic-nutrient-solution.html",
+      "source_image_url": "https://thumbs.dreamstime.com/b/bottle-hydroponic-nutrient-solution-isolated-white-background-soilless-plant-growth-systems-hydroponic-nutrient-bottle-377261582.jpg",
+      "source_title": "Hydroponic Nutrient Solution Stock Illustrations – 660 Hydroponic Nutrient Solution Stock ...",
+      "source_sha256": "d6176d5640c308ec35ac7332b7b7aec6135ff6b457101416f557d679cb2fa897",
+      "webp_sha256": "e5acd9132d684833657a121aa30d1fa18600269d8717944aa457bb20a867e607",
+      "width": 800,
+      "height": 800,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "image_path": "gramsetu/parallel-image-factory-002/images/KBR-04-047.webp",
+      "public_image_url": "./images/KBR-04-047.webp",
+      "published": true
+    },
+    {
+      "product_id": "KBR-04-049",
+      "product_name": "ऑर्गेनिक टी एक्सट्रैक्ट (Organic Compost Tea Extract)",
+      "category_group": "biogas",
+      "source_page_url": "http://www.instant-tea-powder.com/product.html",
+      "source_image_url": "http://www.instant-tea-powder.com/wp-content/uploads/2024/02/White-Tea-Extract1.webp",
+      "source_title": "Products – China Water Soluble Powder, Extract Powder, Tea Extract ...",
+      "source_sha256": "7113ab486fa844faa3fa9c297c3a35eba71dd44b1746cc1a14c1e57147f5b37d",
+      "webp_sha256": "156e6a8b70a3cc15da2f435c5f58c426b2c23bf1e27b1da59b4302786c2fbb02",
+      "width": 800,
+      "height": 800,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "image_path": "gramsetu/parallel-image-factory-002/images/KBR-04-049.webp",
+      "public_image_url": "./images/KBR-04-049.webp",
+      "published": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-04-035",
+      "product_name": "जड़ विकास घोल (Root Growth Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-037",
+      "product_name": "ड्रिप न्यूट्रिएंट (Drip Fertigation Input)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 12
+    },
+    {
+      "product_id": "KBR-04-039",
+      "product_name": "मशरूम कम्पोस्ट बेस (Mushroom Compost Base)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-04-040",
+      "product_name": "प्रीमियम ऑर्गेनिक फार्म पैक (Premium Organic Farm Pack)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-042",
+      "product_name": "नैनो जैव उर्वरक (Nano Bio Fertilizer)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 10
+    },
+    {
+      "product_id": "KBR-04-044",
+      "product_name": "जैविक फल पोषण घोल (Organic Fruit Nutrition Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-045",
+      "product_name": "जैविक सब्जी पोषण घोल (Organic Vegetable Nutrition Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-04-046",
+      "product_name": "फूलों के लिए जैविक पोषक (Flower Crop Nutrient)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-04-048",
+      "product_name": "ड्रिप प्रीमियम न्यूट्रिएंट (Premium Drip Nutrient)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 12
+    },
+    {
+      "product_id": "KBR-04-050",
+      "product_name": "बायो स्टिमुलेंट (Bio Stimulant)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "KBR-04-051",
+      "product_name": "सीवीड मिश्रित जैव घोल (Seaweed Bio Blend)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "KBR-04-052",
+      "product_name": "ह्यूमिक समृद्ध घोल (Humic Enriched Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-04-053",
+      "product_name": "फुल्विक समृद्ध घोल (Fulvic Enriched Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-04-054",
+      "product_name": "कार्बन फार्मिंग इनपुट (Carbon Farming Input)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 12
+    },
+    {
+      "product_id": "KBR-04-055",
+      "product_name": "ऑर्गेनिक सर्टिफिकेशन पैक (Organic Certification Pack)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    }
+  ]
 }

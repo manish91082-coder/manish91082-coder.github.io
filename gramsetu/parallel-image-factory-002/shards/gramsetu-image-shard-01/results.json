@@ -1,0 +1,90 @@
+{
+  "batch": "FAST-IMAGE-WAVE-002",
+  "requested_skus": 7,
+  "images_published": 3,
+  "skus_without_clean_match": 4,
+  "policy": "Use exact clean product-form photographs only. Reject visible brand logos, brand names, labels, packaging text, watermarks, collages, icons and unrelated objects. OCR is a screening aid, not proof of no branding. Never promote preview assets to production without SKU-level visual review.",
+  "published": [
+    {
+      "product_id": "KBR-04-034",
+      "product_name": "जैविक पर्ण स्प्रे (Organic Foliar Spray)",
+      "category_group": "biogas",
+      "source_page_url": "https://ledgrowlightguide.com/best-foliar-sprayers-for-organic-gardens",
+      "source_image_url": "https://ledgrowlightguide.com/wp-content/uploads/2026/05/organic_sprayer_selection_criteria_1nysg.jpg",
+      "source_title": "7 Best Foliar Sprayers for Organic Gardens That Deliver",
+      "source_sha256": "8a45d873ad7ab2e2e3d8f294430381663e1dea033e8e8f0036ec8e02c459286b",
+      "webp_sha256": "aacb72759ec30ed2ad44e19f47bf75f81cd20a36617ee26a247328f8d60ca3a6",
+      "width": 1022,
+      "height": 575,
+      "ocr_text": [],
+      "candidates_checked": 10,
+      "image_path": "gramsetu/parallel-image-factory-002/shards/gramsetu-image-shard-01/images/KBR-04-034.webp",
+      "public_image_url": "./parallel-image-factory-002/shards/gramsetu-image-shard-01/images/KBR-04-034.webp",
+      "published": true
+    },
+    {
+      "product_id": "KBR-04-038",
+      "product_name": "वर्मी कम्पोस्ट बेस (Vermicompost Base)",
+      "category_group": "biogas",
+      "source_page_url": "https://www.indiamart.com/proddetail/organic-vermicompost-2848951358330.html",
+      "source_image_url": "https://5.imimg.com/data5/ANDROID/Default/2022/11/EG/HB/DB/156383615/product-jpeg-500x500.jpg",
+      "source_title": "Granules Organic vermicompost, 25 Kg Bag at ₹ 16/kg in Nanguneri | ID: 2848951358330",
+      "source_sha256": "bfaef04fce0ad433ef4695dc87242a94dbfdf656da0f6c896242e9ea5457faab",
+      "webp_sha256": "ca350e81450ca19f91b1b265878e79271e827ec23b3396a222601c1909a4eb8d",
+      "width": 500,
+      "height": 500,
+      "ocr_text": [],
+      "candidates_checked": 8,
+      "image_path": "gramsetu/parallel-image-factory-002/shards/gramsetu-image-shard-01/images/KBR-04-038.webp",
+      "public_image_url": "./parallel-image-factory-002/shards/gramsetu-image-shard-01/images/KBR-04-038.webp",
+      "published": true
+    },
+    {
+      "product_id": "KBR-04-041",
+      "product_name": "प्रीमियम तरल जैव उर्वरक (Premium Liquid Bio Fertilizer)",
+      "category_group": "biogas",
+      "source_page_url": "https://www.indiamart.com/proddetail/gk-organics-bio-organic-liquid-fertilizer-2859169818297.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2026/4/603632492/MT/OY/QD/201409078/gk-organics-bio-organic-liquid-fertilizer-1000x1000.png",
+      "source_title": "GK Organics Bio Organic Liquid Fertilizer, 5 Ltr at ₹ 100/litre in Lodhika",
+      "source_sha256": "e15c99fc4aa3aeee723b7fd2f97700535e6ab037eb655bcaf67991ecd459b8d4",
+      "webp_sha256": "b15f0243f6771a00aadc13a2ccf6ada803e43985a181ff74e8221fb77e091005",
+      "width": 1000,
+      "height": 900,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "image_path": "gramsetu/parallel-image-factory-002/shards/gramsetu-image-shard-01/images/KBR-04-041.webp",
+      "public_image_url": "./parallel-image-factory-002/shards/gramsetu-image-shard-01/images/KBR-04-041.webp",
+      "published": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-04-035",
+      "product_name": "जड़ विकास घोल (Root Growth Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-037",
+      "product_name": "ड्रिप न्यूट्रिएंट (Drip Fertigation Input)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 12
+    },
+    {
+      "product_id": "KBR-04-039",
+      "product_name": "मशरूम कम्पोस्ट बेस (Mushroom Compost Base)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-04-040",
+      "product_name": "प्रीमियम ऑर्गेनिक फार्म पैक (Premium Organic Farm Pack)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    }
+  ]
+}
