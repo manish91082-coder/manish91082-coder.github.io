@@ -1,13 +1,20 @@
 {
   "batch": "BATCH60-TARGETED-04",
-  "purpose": "Full-resolution QA for exact MP-origin handloom gamcha product image. Verify actual gamcha form and no visible company/seller logo or watermark.",
+  "purpose": "Two targeted, source-page-verified Madhya Pradesh craft candidates for selected-200. Full-resolution download, visual brand-logo/watermark inspection, exact-form verification and WebP conversion. Do not publish until pixel QA passes.",
   "items": [
     {
-      "sku": "CRAFT-0023__target1",
-      "product_name": "CRAFT-0023 | Sagar MP handloom gamcha | IndiaHandmade / Shramdaan",
-      "category": "textiles",
-      "image_url": "https://img.indiahandmade.com/catalog/product/cache/a6d28210d326ae257c535fcd32c319af/h/f/hfgcgp310053a.png",
-      "source_page_url": "https://www.indiahandmade.com/gamchha-red-and-white-space-dyed-gamchha-with-white-stripes-hfgcgp310053.html"
+      "sku": "CRAFT-0035",
+      "product_name": "पीतल / bell-metal पूजा दीपक",
+      "category": "crafts",
+      "image_url": "https://giheritage.com/cdn/shop/files/brass-peacock-oil-diya-lamp-bell-metal-h_1920x.png?v=1763200105",
+      "source_page_url": "https://giheritage.com/products/brass-peacock-oil-diya-lamp-bell-metal"
+    },
+    {
+      "sku": "CRAFT-0050",
+      "product_name": "बाँस का miniature Sanchi Stupa",
+      "category": "crafts",
+      "image_url": "https://shop.gaatha.com/image/cache/wp/gj/Lalit-Soni---Dosk-Online-Solution-(MPT)/24_04_2024/Handmade-From-Bamboo-Miniature-Sanchi-Stupa-1100x1100w.webp",
+      "source_page_url": "https://shop.gaatha.com/bamboo-miniature-sanchi-stupa"
     }
   ]
 }
