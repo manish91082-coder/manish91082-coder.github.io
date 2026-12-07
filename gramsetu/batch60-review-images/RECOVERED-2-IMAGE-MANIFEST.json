@@ -1,0 +1,32 @@
+{
+  "batch": "BATCH60",
+  "artifact_run_id": 47761379007,
+  "artifact_id": 16033992884,
+  "images": [
+    {
+      "sku": "CRAFT-0064",
+      "file": "CRAFT-0064.webp",
+      "sha256": "0b7c77f5fb89e6e32381b0ced1c6939f5fa0c75df3f56488daa1ce6578b2d7ff",
+      "bytes": 285814,
+      "width": 960,
+      "height": 1280,
+      "visual_brand": "PASS",
+      "product_form": "PASS",
+      "rights": "PENDING_REVIEW",
+      "preview_only": true
+    },
+    {
+      "sku": "CRAFT-0048",
+      "file": "CRAFT-0048.webp",
+      "sha256": "3daea6de49f52adb776ea0cef3efe7c21d834a89f5c96481a3576ff3ad333933",
+      "bytes": 131354,
+      "width": 1125,
+      "height": 884,
+      "visual_brand": "PASS",
+      "product_form": "PASS",
+      "rights": "PENDING_REVIEW",
+      "preview_only": true
+    }
+  ],
+  "production_approved": false
+}
