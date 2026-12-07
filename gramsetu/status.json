@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T10:45:00Z",
+  "updated_at": "2026-12-07T10:45:33Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Wave 001 still active without heartbeat/artifacts. Fixed forward progress by creating an independent Wave 002 for the exact 21 pending SKUs not present in the 100-SKU Wave 001 manifest. Three shards of 7, independent workflow/concurrency group, dedicated aggregator. Wave 002 queued; no image assets credited. Neon unchanged.",
+  "site_status": "Wave 002 first attempt failed before image search due YAML numeric coercion of zero-padded shard names. Workflow corrected to quote shard IDs; new run 47803319361 queued. No images credited. Wave 001 remains stalled.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2353,7 +2353,7 @@
     "gallery_path": "gramsetu/parallel-image-factory-001/index.html",
     "run_id": 47790163107,
     "run_status": "COMPLETED_SUCCESS_BUT_NO_WORKERS",
-    "gate_status": "Gate job ended after 30 one-minute checks with proceed=false; discover and aggregate jobs skipped. Not an image-processing success.",
+    "gate_status": "Run 47790163107 completed with gate proceed=false after 30 checks; matrix skipped. No image work.",
     "images_credited": 0,
     "updated_at": "2026-12-07T09:18:43Z",
     "last_verified_old_wave_update": "2026-12-07T09:11:36Z",
@@ -2370,13 +2370,18 @@
     "issue": "Search/OCR step appears stalled; no exposed cancel action through connected GitHub tool."
   },
   "wave_002": {
-    "run_id": 47803211288,
+    "run_id": 47803319361,
     "status": "QUEUED",
     "sku_count": 21,
     "shards": 3,
     "shard_size": 7,
     "disjoint_from_wave_001": true,
-    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47803211288",
-    "verified_images": 0
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47803319361",
+    "verified_images": 0,
+    "last_attempt": {
+      "run_id": 47803211288,
+      "conclusion": "FAILURE",
+      "cause": "YAML parsed unquoted 01/02/03 as numeric 1/2/3, causing shard manifest FileNotFoundError; fixed by quoting matrix values."
+    }
   }
 }
