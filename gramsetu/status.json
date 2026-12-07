@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T22:46:00+05:30",
+  "updated_at": "2026-12-07T23:05:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -3094,9 +3094,9 @@
     "expected_shards": 20,
     "worker_commit": "c85c5ac2a0d3247170bb844657f28fdd9644dd95",
     "trigger_commit": "1ad86b77460b3655ee199fcca142bdca63c68c42",
-    "status": "RUNNING",
-    "candidate_images": null,
-    "pending": null,
+    "status": "COMPLETED_AUDIT_REQUIRED",
+    "candidate_images": 23,
+    "pending": 77,
     "production_eligible": 0,
     "changes": [
       "Expanded stock/marketplace/retailer source denylist",
@@ -3104,9 +3104,27 @@
       "Added SKU-specific identity gates for Bagh print, Maheshwari, Chironji, garlic powder, paneer, mustard seeds and onion flakes"
     ],
     "prepare_status": "SUCCESS",
-    "discovery_jobs_running": 20,
-    "discovery_jobs_completed": 0,
+    "discovery_jobs_running": 0,
+    "discovery_jobs_completed": 20,
     "discovery_jobs_failed": 0,
-    "aggregate_status": "WAITING"
+    "aggregate_status": "SUCCESS",
+    "completed_jobs": 22,
+    "candidate_quality": "NOT_ACCEPTED_RAW_CANDIDATES",
+    "decision": "DO_NOT_SCALE_1062_PENDING_QUEUE",
+    "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
+  },
+  "latest_execution_checkpoint": {
+    "at": "2026-12-07T23:05:00+05:30",
+    "run_id": 47875924970,
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47875924970",
+    "requested_skus": 100,
+    "shards_completed": 20,
+    "jobs_completed": 22,
+    "jobs_failed": 0,
+    "candidate_only": 23,
+    "pending": 77,
+    "production_eligible": 0,
+    "decision": "HOLD_FULL_SCALE_UNTIL_QUALITY_GATES_IMPROVED",
+    "next": "Build V7.2 source/form scoring and per-category query policies; run a fresh 50-SKU benchmark before retrying the 1,062 pending queue."
   }
 }
