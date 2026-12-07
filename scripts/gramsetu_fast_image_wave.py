@@ -25,7 +25,7 @@ def ocr_text(im):
     if probe.width<900:
         scale=min(3,900/max(1,probe.width))
         probe=probe.resize((int(probe.width*scale),int(probe.height*scale)))
-    text=pytesseract.image_to_string(probe,config="--oem 3 --psm 11")
+    text=pytesseract.image_to_string(probe,config="--oem 3 --psm 11",timeout=8)
     words=re.findall(r"[A-Za-z]{3,}|[0-9]{3,}",text)
     return [w for w in words if w.lower() not in {"the","and","for","with","from","this","that"}]
 def search_item(item):
@@ -37,8 +37,8 @@ def search_item(item):
     results=[]; seen=set()
     for q in queries:
         try:
-            with DDGS(timeout=12) as ddgs:
-                found=list(ddgs.images(q,max_results=12))
+            with DDGS(timeout=8) as ddgs:
+                found=list(ddgs.images(q,max_results=8))
         except Exception as e:
             # Bound provider latency so one stalled image-search request cannot freeze the full 100-SKU wave.
             continue
@@ -54,7 +54,7 @@ def search_item(item):
             min_overlap=1 if len(expected)<=2 else 2
             if overlap<min_overlap: continue
             results.append({"image_url":image_url,"source_page_url":page_url or image_url,"title":title,"query":q,"overlap":overlap})
-    return item,results[:18]
+    return item,results[:6]
 def process(payload):
     item, candidates=payload
     sku=item["product_id"]; tried=0
@@ -83,10 +83,10 @@ def process(payload):
             continue
     return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"result":"NO_CLEAN_MATCH","candidates_checked":tried}
 items=manifest["items"]
-with concurrent.futures.ThreadPoolExecutor(max_workers=int(os.environ.get("GRAMSETU_SEARCH_WORKERS","2"))) as ex:
+with concurrent.futures.ThreadPoolExecutor(max_workers=int(os.environ.get("GRAMSETU_SEARCH_WORKERS","8"))) as ex:
     search_payload=list(ex.map(search_item,items))
 accepted=[]; failures=[]; seen=set()
-with concurrent.futures.ThreadPoolExecutor(max_workers=int(os.environ.get("GRAMSETU_DOWNLOAD_WORKERS","4"))) as ex:
+with concurrent.futures.ThreadPoolExecutor(max_workers=int(os.environ.get("GRAMSETU_DOWNLOAD_WORKERS","12"))) as ex:
     for result in ex.map(process,search_payload):
         if "image_bytes" not in result:
             failures.append(result); continue
