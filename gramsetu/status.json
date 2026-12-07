@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T21:05:00+05:30",
+  "updated_at": "2026-12-07T21:15:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Isolated retry run 47817502625 SUCCESS: 13/13 shards, 75 requested, 17 candidates, 58 pending. All 17 original WebP files downloaded and visually inspected: 16 rejected, 1 provisional assistant visual-screen pass (CRAFT-0053, human approval pending). Results JSON now records 16 rejection reasons. Pending 58 triaged: 36 targeted image retry ready, 11 category+product definition review (especially suspicious gomutra taxonomy), 11 product definition review. 0 human-approved, 0 production-approved, 0 Neon writes. Triage file gramsetu/parallel-image-factory-retry-001/pending-triage.json. Factory V2 implementation: 20-way matrix, disjoint 100-SKU manifest derived from existing BULK-WAVE-001 CSV (not 1,000; authoritative 1,000-SKU source manifest not located in repo), 3 search workers + 6 download workers per shard, candidate-only output. Initial run failed before image retrieval due invalid Actions format specifier and missing pip cache manifest; workflow fixed in commit 4ffdfde3dbfe0090a59bebad6efe6188d45483c5. New corrected run 47823534920 queued; older duplicate run 47823452867 may still execute first. No image completion credited yet. Factory V2 debugging update: second YAML format() occurrence remained after first correction; run 47823534920 still used old workflow revision and failed shard template validation. Removed all remaining format('{0:02d}', matrix.shard) expressions in workflow commit 7e6c24cb9573dbe32ac9f7e92532fc25d4d1441f. New run 47823702417 queued. No candidate images credited. Current manifest remains 100 SKU only; full 1,000 eligible SKU source list still not established.",
+  "site_status": "Parallel Image Factory V3 launched: run 47838560248 in progress. New 20-way workflow uses run-scoped artifacts and output paths; no per-image human approval for candidate gallery. V2 root cause confirmed: aggregate git rebase add/add conflicts from committing shard artifacts. V3 candidate output not yet verified; no new image/SKU completion credited. Production eligibility remains 0 until exact-form, brand-free, rights and live-render checks pass.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2753,5 +2753,17 @@
     "production_publishes": 0,
     "safe_next_step": "User-side OAuth authorization for GitHub and PostgreSQL in Activepieces is required; do not request secrets in ChatGPT. Then design deduplicated orchestration based on canonical master SKU source.",
     "audit_at": "2026-12-07T21:05:00+05:30"
+  },
+  "parallel_image_factory_v3": {
+    "workflow_run_id": 47838560248,
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47838560248",
+    "manifest": "gramsetu/parallel-image-factory-v2/MANIFEST.json",
+    "requested_skus": 100,
+    "parallel_shards": 20,
+    "status": "IN_PROGRESS",
+    "candidate_images_verified": 0,
+    "production_eligible": 0,
+    "approval_mode": "AUTO_CANDIDATE_PREVIEW_NO_HUMAN_CLICK",
+    "production_publish": "BLOCKED_PENDING_MACHINE_QA_AND_RIGHTS"
   }
 }
