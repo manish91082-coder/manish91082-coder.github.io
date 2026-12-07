@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T09:29:33Z",
+  "updated_at": "2026-12-07T10:45:00Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Execution recheck: original Wave 001 remains in progress at image search/OCR step with no artifacts; parallel factory run 47790163107 remains in overlap guard. Neon selected scope unchanged: 121 pending discovery, 73 preview/right pending, 6 mapping holds. No new image claims. Worker pipeline verified to run SKU search in bounded thread pool and image downloads in bounded thread pool.",
+  "site_status": "Wave 001 still active without heartbeat/artifacts. Fixed forward progress by creating an independent Wave 002 for the exact 21 pending SKUs not present in the 100-SKU Wave 001 manifest. Three shards of 7, independent workflow/concurrency group, dedicated aggregator. Wave 002 queued; no image assets credited. Neon unchanged.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2352,13 +2352,31 @@
     "workflow_path": ".github/workflows/gramsetu-parallel-image-factory.yml",
     "gallery_path": "gramsetu/parallel-image-factory-001/index.html",
     "run_id": 47790163107,
-    "run_status": "IN_PROGRESS",
-    "gate_status": "wait-for-current-wave still active; original Wave 001 has not changed state",
+    "run_status": "COMPLETED_SUCCESS_BUT_NO_WORKERS",
+    "gate_status": "Gate job ended after 30 one-minute checks with proceed=false; discover and aggregate jobs skipped. Not an image-processing success.",
     "images_credited": 0,
     "updated_at": "2026-12-07T09:18:43Z",
     "last_verified_old_wave_update": "2026-12-07T09:11:36Z",
     "remaining_scope_after_wave001": 21,
     "original_wave_last_update": "2026-12-07T09:11:36Z",
     "worker_fanout_started": false
+  },
+  "wave_001": {
+    "run_id": 47787455318,
+    "status": "IN_PROGRESS",
+    "last_updated_at": "2026-12-07T09:11:36Z",
+    "artifacts": 0,
+    "verified_images": 0,
+    "issue": "Search/OCR step appears stalled; no exposed cancel action through connected GitHub tool."
+  },
+  "wave_002": {
+    "run_id": 47803211288,
+    "status": "QUEUED",
+    "sku_count": 21,
+    "shards": 3,
+    "shard_size": 7,
+    "disjoint_from_wave_001": true,
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47803211288",
+    "verified_images": 0
   }
 }
