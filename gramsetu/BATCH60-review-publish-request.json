@@ -4,52 +4,84 @@
   "rights_status": "PENDING_REVIEW",
   "items": [
     {
-      "sku": "CRAFT-0001",
-      "product_name": "मौलिक गोंड चित्रकला - कैनवास पेंटिंग",
-      "image_url": "https://tribesindia.com/public/uploads/all/OvRqgcSe7YSm2sO289c8dKVIUxGGrndQvsBFFuiv.webp",
-      "source_page_url": "https://tribesindia.com/product/gond-canvas-painting-14x10-11",
-      "expected_source_sha256": "3d8d1fe3c81a077f91ce164d1bb6e2245c682409d05d8d56b151a2a2d9e70bd4",
-      "expected_webp_sha256": "0d263196b0411052e1d334a2faa9cab16c8499a78bedef3a3590d1a1e5adce25"
+      "sku": "CRAFT-0010",
+      "product_name": "बघ प्रिंट cushion cover set",
+      "image_url": "https://itokri.com/cdn/shop/files/orange-bagh-printed-cotton-cushion-cover-16-x-16-in-02-covers-529.jpg?v=1765553268",
+      "source_page_url": "https://itokri.com/products/2024-278-1-2-bagh-block-printed-cotton-cushion-cover-16-x-16-in-02",
+      "expected_source_sha256": "4bc215c5d7b098d57b890ba8d3686ecde6db12b2f06b0785022900175468c69b",
+      "expected_webp_sha256": "0bd5f15b30473dc7f96463923897bd1f59b2abcf261c3e8bd433881d8dcb7c2b"
     },
     {
-      "sku": "CRAFT-0003",
-      "product_name": "गोंड कला painted serving tray",
-      "image_url": "https://ahavahcrafts.com/cdn/shop/files/WhatsAppImage2023-07-30at1.01.19PM.jpg?v=1690728335&width=1445",
-      "source_page_url": "https://ahavahcrafts.com/products/gond-wooden-handpainted-tray",
-      "expected_source_sha256": "50d540af22b17507245aca877687ac2da05d8e3272b25d99d640f3aa2cd269f3",
-      "expected_webp_sha256": "32978214470293198189880029e1752c264e7eacc5a46875c2a21cd3481ce18d"
+      "sku": "CRAFT-0011",
+      "product_name": "नंदना block-print fabric",
+      "image_url": "https://itokri.com/cdn/shop/files/brown-natural-dyed-block-print-cotton-nandana-fabric-11-fabrics-459.jpg?crop=center&height=2000&v=1773074751&width=2000",
+      "source_page_url": "https://itokri.com/products/natural-dyed-block-print-cotton-nandana-fabric-11-2025-993-1-11",
+      "expected_source_sha256": "8fbdafe4866af4ffc1979048d38bc16dd20c46f586217ba8cd63d8d8515f492d",
+      "expected_webp_sha256": "908e11866267cd3642987995859d3a44c61dc11f68b6766e2d00a58ab50963fe"
     },
     {
-      "sku": "CRAFT-0004",
-      "product_name": "पिथोरा / भील लोक चित्रकला - original artwork",
-      "image_url": "https://itokri.com/cdn/shop/files/handpainted-bhil-pithora-painting-geeta-bariya-15-x-22-in-folk-art-957.jpg?v=1765772383&width=1445",
-      "source_page_url": "https://itokri.com/products/489914-19-handpainted-bhil-pithora-painting-by-geeta-bariya-15-x-22-in",
-      "expected_source_sha256": "7812d20b2c7454ecbce18dc19238684e47ceea460631518b602c7a0c9a94ad49",
-      "expected_webp_sha256": "77f9eee4df7b96ee1352bfe062d994e319b363a513e2fa196a6f1bc98b7634e3"
+      "sku": "CRAFT-0014",
+      "product_name": "बाटिक printed scarf / stole",
+      "image_url": "https://itokri.com/cdn/shop/files/green-hand-batik-printed-cotton-stole-04-stoles-947.jpg?v=1765740057",
+      "source_page_url": "https://itokri.com/products/2024-303-2-4-hand-batik-printed-cotton-stole-04",
+      "expected_source_sha256": "eaad4e7e805c1766dbddd280c3734eb797cd34e4234b6f67a651afd7735b0667",
+      "expected_webp_sha256": "704d59383bcc7bb15d9c592729b1b854ec1746e0c13716d8a551e60ac71abacf"
     },
     {
-      "sku": "CRAFT-0039",
-      "product_name": "छतरपुर terracotta figurine",
-      "image_url": "https://shop.gaatha.com/image/catalog/Gaatha/DSC_4313.jpg",
-      "source_page_url": "https://shop.gaatha.com/handmade-clay-terracotta-monkey",
-      "expected_source_sha256": "b04d47aeae15386f88075d1a6336ac6fedfa21906c1d42586e397076c00cbdd1",
-      "expected_webp_sha256": "98b26c7724d9a13a013a438dfbf959e5e477f099a9d2e85617f49df2cc2d3520"
+      "sku": "CRAFT-0017",
+      "product_name": "चंदेरी dupatta / stole",
+      "image_url": "https://itokri.com/cdn/shop/files/0Q8A3543_ab7c169f-5f8a-42ca-987e-ccb32e6e5061.jpg?crop=center&height=2000&v=1777636616&width=2000",
+      "source_page_url": "https://itokri.com/products/bagh-hand-block-print-natural-dyed-chanderi-silk-handloom-dupatta-04-2026-049-3-4",
+      "expected_source_sha256": "fcbbd4fcd7df52d0470a1d9742eb9169820ad17a599ba0d90f3caa01aec7dfd5",
+      "expected_webp_sha256": "7d6ac6c45e6a2390ad10b5ab8221ae42f15151848e007f6a862b4ce6b6269d39"
     },
     {
-      "sku": "CRAFT-0045",
-      "product_name": "handmade pottery water pot / surahi",
-      "image_url": "https://www.arknaturals.ae/cdn/shop/files/001_611af82c-caa4-47bd-9270-11075449a1eb.webp?v=1779267562&width=1946",
-      "source_page_url": "https://www.arknaturals.ae/ar/products/terrapura-traditional-terracotta-surahi-4l-handmade-clay-water-pot-ark-naturals",
-      "expected_source_sha256": "292f28eb0476ad44ea6e90991c81b9dd1ded6b0beb2c5cfc84891c5981112651",
-      "expected_webp_sha256": "f85ce2bfb8d63d242f2864681d6e5de4676f9ef275c678718f1fab91bdc67c9d"
+      "sku": "CRAFT-0019",
+      "product_name": "महेश्वरी handloom saree",
+      "image_url": "https://itokri.com/cdn/shop/files/black-handloom-maheshwari-saree-resham-zari-border-18-sarees-457.jpg?v=1766328661",
+      "source_page_url": "https://itokri.com/products/handloom-maheshwari-saree-with-resham-zari-border-18-2025-1245-1-18",
+      "expected_source_sha256": "a4612894822aef965a75dd9a026a11e158dbe2c69c9a1783ae9245272fa1ff31",
+      "expected_webp_sha256": "233a3283d2b3c71e5dfdcaa3543d8cc186cab845f23e79b79bcd87d8da44c2fc"
     },
     {
-      "sku": "CRAFT-0047",
-      "product_name": "बाँस का handmade lamp / lampshade",
-      "image_url": "https://product-hub-prd.madeiramadeira.com.br/314092434/images/a0529484-1c3b-460b-aa2e-e24eb123237c09df9506b3e6b18ad7257a9c04.jpg?bg-color=FFF&canvas=1%3A1&width=620",
-      "source_page_url": "https://www.madeiramadeira.com.br/pendente-de-bambu-artesanal-fibra-natural-45-cm-palha-nat23-314092434.html",
-      "expected_source_sha256": "0a976794fadee8341eb1e108b0ecd2185ccf53b5d780a457f9acd5f8f4a0928a",
-      "expected_webp_sha256": "8447e2e6f408589a884e761c1be2ab696ef0750e4fd3914fb447969ae841ddc2"
+      "sku": "CRAFT-0029",
+      "product_name": "हाथ से तराशी लकड़ी की मूर्ति",
+      "image_url": "https://api.indianhandicraftshop.com/uploads/1779514312471-564529348.jpeg",
+      "source_page_url": "https://indianhandicraftshop.com/",
+      "expected_source_sha256": "09be5ff2c5ca39e82e8934ceb77bc692599a682f1d8eb76e48c545bfef148f56",
+      "expected_webp_sha256": "7d7ac8f108e1a48ae030a38427a8916283322b869bc15856c48fc3a0f053593d"
+    },
+    {
+      "sku": "CRAFT-0031",
+      "product_name": "इंदौर handmade leather toy",
+      "image_url": "https://www.mptourism.com/web/image/catalog/New%20blogs/indore.leather-toys.jpg",
+      "source_page_url": "https://www.mptourism.com/leather-toys-of-indore-madhya-pradesh.html",
+      "expected_source_sha256": "097e67a7eab3d1239626e0a0e9d2e7f691cbc32d0ac667870972f6180e11a4c5",
+      "expected_webp_sha256": "ed0d6329b1a87428de9b645a0eaf0ec41aa955223003929c02195ff406db4e80"
+    },
+    {
+      "sku": "CRAFT-0032",
+      "product_name": "लकड़ी का puzzle / educational toy",
+      "image_url": "https://skillotoys.com/cdn/shop/files/BuyWoodenIndiaElephantPuzzleBoard-SkilloToys_1.jpg?v=1686676889&width=1946",
+      "source_page_url": "https://skillotoys.com/products/wooden-india-elephant-puzzle-board",
+      "expected_source_sha256": "936c1e507cc11e5502b265c247b2b22ef2a32e6de3125ed5617d041bf7178594",
+      "expected_webp_sha256": "70b6feffe557bf077db76a4a27b23784b6084c86aa06a6daa64de02e303c6a7c"
+    },
+    {
+      "sku": "CRAFT-0033",
+      "product_name": "धोकरा / bell-metal animal figurine",
+      "image_url": "https://i.etsystatic.com/24790918/c/785/785/0/123/il/e8da36/2720736886/il_600x600.2720736886_ruu2.jpg",
+      "source_page_url": "https://www.etsy.com/market/dhokra",
+      "expected_source_sha256": "ceeb0ee0c14465f95f1958c45013c4dd0826595263ffc4f3533c869f217fb021",
+      "expected_webp_sha256": "07f8b96a770c967a388e66c4abfb09b657aea98ac59452ff61102a8652753a2c"
+    },
+    {
+      "sku": "CRAFT-0034",
+      "product_name": "धोकरा tribal musician / dancer sculpture",
+      "image_url": "https://www.sowpeace.in/cdn/shop/products/you-me-gold-and-wesowpeacedokdklbrtt-128514.jpg?v=1697935278",
+      "source_page_url": "https://www.sowpeace.in/collections/dokra",
+      "expected_source_sha256": "3a4bd9a23695d44ba84a52034d200d8c34b447d00ee846de9da169c04c473196",
+      "expected_webp_sha256": "8187ca2d8c823ef45c047ee9e347d8cc3883ba011421de174df50df3a3342d6a"
     }
   ]
 }
