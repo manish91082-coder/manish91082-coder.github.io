@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T20:40:00+05:30",
+  "updated_at": "2026-12-07T20:44:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -875,7 +875,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Full V6 run 47847846931 is complete. Audit 48 candidate previews at pixel level. Reject brand logos and semantic/material mismatches; hold reused binary SHA mappings. Resolve remaining 1,062 no-clean-match SKUs using SKU-specific product-form discovery, then publish only approved review assets and later production assets after separate rights/approval gates.",
+  "next_resume_step": "Continue pixel-level QA of remaining full-wave candidates from results.json; reconcile the complete 48 candidate dataset into Neon without importing duplicate artifacts. Keep brand-visible, watermark, material-mismatch and duplicate-binary mappings rejected/held. Then upload only truly qualifying binaries to Neon review storage and publish review gallery; production assets and main catalogue embeds remain zero.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -2967,42 +2967,42 @@
   "next_execution_plan": [
     {
       "step": 1,
-      "task": "Recover and ingest the verified 1,110 eligible SKU manifest",
+      "task": "Recover and validate full 1,110 SKU master manifest",
       "status": "COMPLETED"
     },
     {
       "step": 2,
-      "task": "Run all 20 V6 discovery shards with exact SKU reconciliation",
+      "task": "Execute all 20 V6 discovery shards and aggregate exact 1,110 SKU result",
       "status": "COMPLETED"
     },
     {
       "step": 3,
-      "task": "Publish run-scoped candidate gallery and aggregate report",
+      "task": "Publish candidate gallery and machine-readable aggregate report",
       "status": "COMPLETED"
     },
     {
       "step": 4,
-      "task": "Sync 48 candidate mappings and QA states to Neon idempotently",
-      "status": "COMPLETED"
+      "task": "Sync candidate records and QA exceptions idempotently into Neon",
+      "status": "IN_PROGRESS_RECONCILING_OVERIMPORT"
     },
     {
       "step": 5,
-      "task": "Finish full-resolution semantic, material, brand-free and duplicate-image QA",
+      "task": "Complete full-resolution brand-free and semantic QA on all 48 aggregate candidates",
       "status": "IN_PROGRESS"
     },
     {
       "step": 6,
-      "task": "Download only QA-passing binaries to Neon review storage and publish review gallery; keep production isolated",
+      "task": "Store selected approved-for-review WebPs in Neon review bucket and publish review-only gallery",
       "status": "PENDING"
     },
     {
       "step": 7,
-      "task": "Continue targeted search for the remaining 1,062 pending SKUs with stricter SKU-specific queries",
+      "task": "Search remaining 1,062 no-clean-match SKUs with targeted exact-form/source queries",
       "status": "PENDING"
     },
     {
       "step": 8,
-      "task": "Promote only fully qualified and approved assets into production catalogue HTML",
+      "task": "Promote independently approved assets to production and verify online catalogue",
       "status": "PENDING"
     }
   ],
@@ -3021,12 +3021,14 @@
     "candidate_images": 48,
     "pending_or_skipped": 1062,
     "production_eligible": 0,
-    "neon_candidate_rows_synced": 49,
-    "qa_rejected": 3,
+    "neon_candidate_rows_synced": 8,
+    "qa_rejected": 8,
     "duplicate_binary_sha_groups": 2,
-    "duplicate_binary_sku_mappings": 4,
+    "duplicate_binary_sku_mappings": 7,
     "production_bucket_objects": 0,
     "main_catalogue_embeds": 0,
-    "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47847846931/gallery/"
+    "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47847846931/gallery/",
+    "neon_exception_rows": 8,
+    "neon_note": "Candidate ledger reconciled to 8 exception rows retained: 4 rejects and 4 duplicate-image mapping holds; 40 candidate rows removed while correcting initial over-import. Canonical aggregate remains 48 candidates; 0 production eligible."
   }
 }
