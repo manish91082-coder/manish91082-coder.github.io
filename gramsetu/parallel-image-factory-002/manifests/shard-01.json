@@ -1,0 +1,48 @@
+{
+  "batch": "FAST-IMAGE-WAVE-002",
+  "policy": "Use exact clean product-form photographs only. Reject visible brand logos, brand names, labels, packaging text, watermarks, collages, icons and unrelated objects. OCR is a screening aid, not proof of no branding. Never promote preview assets to production without SKU-level visual review.",
+  "items": [
+    {
+      "product_id": "KBR-04-034",
+      "product_name": "जैविक पर्ण स्प्रे (Organic Foliar Spray)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-035",
+      "product_name": "जड़ विकास घोल (Root Growth Solution)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-037",
+      "product_name": "ड्रिप न्यूट्रिएंट (Drip Fertigation Input)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-038",
+      "product_name": "वर्मी कम्पोस्ट बेस (Vermicompost Base)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-039",
+      "product_name": "मशरूम कम्पोस्ट बेस (Mushroom Compost Base)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-040",
+      "product_name": "प्रीमियम ऑर्गेनिक फार्म पैक (Premium Organic Farm Pack)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-041",
+      "product_name": "प्रीमियम तरल जैव उर्वरक (Premium Liquid Bio Fertilizer)",
+      "category_group": "biogas",
+      "priority": "P2"
+    }
+  ]
+}
