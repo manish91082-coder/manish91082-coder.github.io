@@ -1,0 +1,35 @@
+name: GramSetu BATCH60 targeted text-to-product-image discovery
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gramsetu/BATCH60-text-discovery-request.json'
+      - 'scripts/gramsetu_text_image_discovery.py'
+permissions:
+  contents: write
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Search relevant product pages and extract actual product images
+        run: |
+          python -m pip install --disable-pip-version-check ddgs requests Pillow beautifulsoup4
+          python scripts/gramsetu_text_image_discovery.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gramsetu-batch60-text-discovery
+          path: BATCH60-text-discovery.zip
+          retention-days: 3
+      - name: Commit discovery result manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gramsetu/BATCH60-text-discovery-results.json
+          git commit -m "data(gramsetu): record targeted product-page image discovery" || echo "No result changes"
+          git pull --rebase origin main
+          git push
