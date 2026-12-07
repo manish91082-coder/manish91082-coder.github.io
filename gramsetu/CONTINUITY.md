@@ -674,3 +674,36 @@ This section supersedes any instruction to restart discovery from a blank slate.
 3. Then resume the 133 selected-scope pending SKUs, using the existing tracker and candidate ledger as exclusions. Prioritize genuinely unworked exact-form MP products; do not rediscover already published SKUs. For CRAFT-0062 seek a higher-resolution Gwalior carpet source; for CRAFT-0038 find a real Datia/Tikamgarh bell image. For KBR-03-075/KBR-03-083, resolve the shared-source conflict before any mapping.
 4. Every batch must reconcile by product_id + source URL + binary SHA-256 + object key + HTML release. Candidate counts, asset counts, unique SKU counts and gallery tag counts must never be conflated.
 5. Preserve rights pending, human approvals 0 and production images 0 until their separate gates are genuinely passed.
+
+
+## 43. BATCH60 execution continuation — 7 December 2026
+
+Recovered completed GitHub Actions run 47761379007, artifact 16033992884 (artifact SHA-256 c5753fa65a10cfdbce7af141f255eb4afc420e23597ee9c69f9dde44415561a5). The nested review ZIP contained 18/18 downloaded images and their WebP conversions.
+
+### Selected primary WebPs verified
+- CRAFT-0064, Sidhi cotton durrie: candidate 512; 960x1280; 285,814 bytes; WebP SHA-256 `0b7c77f5fb89e6e32381b0ced1c6939f5fa0c75df3f56488daa1ce6578b2d7ff`; source page `https://sidhi.nic.in/en/one-district-one-product-dari-sidhi/`; source image `https://cdn.s3waas.gov.in/s36c4b761a28b734fe93831e3fb400ce87/uploads/2021/01/2021011337.jpeg`.
+- CRAFT-0048, bamboo serving tray with tableware: candidate 522; 1125x884; 131,354 bytes; WebP SHA-256 `3daea6de49f52adb776ea0cef3efe7c21d834a89f5c96481a3576ff3ad333933`; source page `https://www.mkskhandwa.com/mksproducts`; source image `https://img.flexifunnels.com/images/5896/n8_kxnzq_1125.jpg`.
+- Both visual_brand_status PASS and product_form_status PASS. Rights remain UNKNOWN/PENDING. Both are preview-only, not commercial-production approved.
+- Neon candidate rows 512 and 522 now include the verified binary SHA-256, dimensions, byte sizes and artifact reference. No media-asset rows were inserted and no published/embed status was set.
+
+### Rejections / holds confirmed from the same artifact
+- CRAFT-0064 candidate 509: reject; image is Madhya Pradesh government emblem, not durrie.
+- CRAFT-0038 candidate 517: reject; image depicts an elephant-mounted figurine, not a bell.
+- CRAFT-0048 candidates 518–521, 523–525: reject; images show lamps, clock, lifestyle lamp scene or vase, not bamboo serving tray.
+- CRAFT-0062 candidate 508: hold; correct carpet form but only 360x420 and a visible 4x6 size tag; seek a higher-resolution, clean image.
+- CRAFT-0064 candidates 510, 511, 513 remain valid alternate durrie WebPs, not additional SKU mappings.
+
+### Transfer/publishing blocker
+Neon presigned PUT URLs were generated for:
+- `gramsetu-review-previews/gramsetu/batch60-review-images/CRAFT-0064.webp`
+- `gramsetu-review-previews/gramsetu/batch60-review-images/CRAFT-0048.webp`
+
+The actual PUT attempt failed because the execution environment could not resolve the Neon storage hostname (DNS failure). Therefore:
+- The two WebPs are recovered and locally SHA-256 verified.
+- They are NOT uploaded to Neon object storage.
+- They are NOT embedded in the existing GitHub Pages BATCH60 gallery.
+- They are NOT counted as published images.
+- A standalone local review HTML with both images embedded as data URIs and a QA JSON/package has been generated in the current execution workspace. It is a review deliverable only, not a production website update.
+
+### Next exact action
+Resume with transfer via an execution environment that can reach Neon storage, or use an already-authorized GitHub Actions binary-upload path. Do not retry the same failed local DNS PUT. Once binary transfer succeeds, verify remote object existence and SHA-256, then insert exactly two media-asset rows and update the existing BATCH60 gallery. Continue only after this step with the 133 pending selected-200 tracker, excluding published and held IDs as previously defined.
