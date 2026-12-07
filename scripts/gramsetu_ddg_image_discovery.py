@@ -197,3 +197,5 @@ print(json.dumps({k: summary[k] for k in (
 )}, ensure_ascii=False))
 if summary["candidate_images_downloaded"] == 0:
     raise SystemExit("No candidate images were downloaded")
+
+# 2026-12-07: discovery output is committed by workflow with pull --rebase retry-safe synchronization.
