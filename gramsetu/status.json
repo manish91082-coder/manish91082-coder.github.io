@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T10:45:48Z",
+  "updated_at": "2026-12-07T10:48:41Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Corrected Wave 002 run 47803319361 is now active. Shards 01 and 02 are in image search/OCR; shard 03 is installing dependencies. No output artifacts or verified images yet. Neon remains unchanged.",
+  "site_status": "Goal-focused checkpoint: all three disjoint Wave 002 workers are actively executing image search/OCR. No artifacts yet; no new verified images credited. Avoiding extra searches, duplicate runs, and unnecessary checks until workers finish.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2388,6 +2388,6 @@
       "discover (02)",
       "discover (03)"
     ],
-    "stage": "Two shards actively running image search/OCR; third shard installing dependencies"
+    "stage": "All three workers are in image search/OCR; artifacts not yet uploaded"
   }
 }
