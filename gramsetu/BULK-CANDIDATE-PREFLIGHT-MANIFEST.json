@@ -1,0 +1,35 @@
+{
+  "batch": "CANDIDATE-PREFLIGHT-001",
+  "items": [
+    {
+      "candidate_id": 114,
+      "product_id": "KBR-04-023",
+      "product_name": "सूखी बायो-स्लरी खाद (Dry Bio-Slurry Manure)",
+      "image_url": "https://cdn-img.freshdi.com/640x640/files/716c5c10223ea894bd0fdc5e6a5bda81.png",
+      "source_page_url": "https://freshdi.com/product/Cow-Dung-manure-QKpCVp",
+      "visual_brand_status": "PASS_PREVIEW_ONLY",
+      "product_form_status": "PASS_PREVIEW_ONLY",
+      "full_resolution_pixel_qa": "PENDING"
+    },
+    {
+      "candidate_id": 115,
+      "product_id": "KBR-04-024",
+      "product_name": "ऑर्गेनिक कम्पोस्ट (Organic Compost)",
+      "image_url": "https://amgardens.com/cdn/shop/files/EvergreenCompost_Manure1.jpg?v=1716571221&width=1200",
+      "source_page_url": "https://amgardens.com/products/black-kow-manure-copy",
+      "visual_brand_status": "PASS_PREVIEW_ONLY",
+      "product_form_status": "PASS_PREVIEW_ONLY",
+      "full_resolution_pixel_qa": "PENDING"
+    },
+    {
+      "candidate_id": 116,
+      "product_id": "KBR-04-039",
+      "product_name": "मशरूम कम्पोस्ट बेस (Mushroom Compost Base)",
+      "image_url": "https://mobileimages.lowes.com/productimages/6bc29458-f2de-4f2a-9313-9735aa500d82/75112221.png?size=pdhism",
+      "source_page_url": "https://www.lowes.com/pd/Organic-Valley-40-lb-Compost-Provides-Organic-Nutrients/999989434",
+      "visual_brand_status": "PASS_PREVIEW_ONLY",
+      "product_form_status": "PASS_PREVIEW_ONLY",
+      "full_resolution_pixel_qa": "PENDING"
+    }
+  ]
+}
