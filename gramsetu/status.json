@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T23:25:00+05:30",
+  "updated_at": "2026-12-08T00:12:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -2856,7 +2856,17 @@
       "full_1110_sku_manifest_available": false,
       "neon_selected_scope_rows": 200
     },
-    "worker_v6_denylist_commit": "04b4c60bbd0d1bb3380a64be30f3980683229342"
+    "worker_v6_denylist_commit": "04b4c60bbd0d1bb3380a64be30f3980683229342",
+    "v6_retry": {
+      "request_id": "gramsetu-v6-retry-118",
+      "trigger_commit": "3a2459a2efaf3f01132a54eb24765d0359e405b2",
+      "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-004.json",
+      "requested_skus": 118,
+      "worker_version": "V6-expanded-denylist",
+      "status": "TRIGGER_COMMIT_PUSHED_RUN_NOT_YET_VISIBLE",
+      "production_eligible": 0,
+      "note": "Trigger file updated on watched path. Immediate workflow-run lookup returned no run; verify GitHub event/run visibility before claiming execution."
+    }
   },
   "capacity_audit": {
     "repo_visibility": "public",
@@ -2884,6 +2894,7 @@
       "remote_cc_references": 52,
       "ai_concepts_excluded": 93
     },
-    "master_manifest_ingested_to_github": false
+    "master_manifest_ingested_to_github": false,
+    "next_blocker": "Full 1,110 SKU manifest recovered from Library but not yet ingested into GitHub; only selected 118-SKU V6 retry can currently be triggered from repository data."
   }
 }
