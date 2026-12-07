@@ -340,6 +340,32 @@
       "source_page_url": "https://amritksheer.com/products/hand-painted-cow-dung-key-holder-featuring-traditional-warli-art",
       "rights_status": "PENDING_REVIEW",
       "preview_only": true
+    },
+    {
+      "sku": "CRAFT-0030",
+      "product_name": "लकड़ी की wall art / carved panel (Carved Wooden Wall Panel)",
+      "image_path": "batch60-review-images/CRAFT-0030.webp",
+      "source_sha256": "28fb9ceba5f379e7ce90ab4c83f25cccde64e8546ac1672c1b965cb30dd32329",
+      "webp_sha256": "137805ef05a67353b4d47b458edd07ab4261e57c1d0f11516aac815367c60e8c",
+      "bytes": 231636,
+      "width": 1280,
+      "height": 1280,
+      "source_page_url": "https://www.dobriarts.com/products/triveni-triple-medallion-carved-wall-panel",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
+    },
+    {
+      "sku": "CRAFT-0051",
+      "product_name": "जूट के bags / file folders (Jute Bag)",
+      "image_path": "batch60-review-images/CRAFT-0051.webp",
+      "source_sha256": "2713cfca17c25efed4bb06c35217150ad939e41e0e32ada4623553ecd8690ef7",
+      "webp_sha256": "0e940121429eef2aa56dc4fe613276b3a5eb152dfd5b42beb5912953a601e446",
+      "bytes": 19060,
+      "width": 550,
+      "height": 560,
+      "source_page_url": "https://www.indiahandmade.com/jute-bag-cv186-mad935905.html",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
     }
   ]
 }
