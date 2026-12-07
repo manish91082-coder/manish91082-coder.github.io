@@ -1271,3 +1271,11 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Fixed retry aggregator glob to consume `gramsetu-retry-image-shard-*/results.json` from dedicated retry output root (commit `c61951183551d19ae735afbc0cc71fe1299055b8`). Workflow already uses isolated retry paths (commit `1ac7b431e3b23ff2b19fdc7ad5cab38bb81d9723`).
 - New run `47817502625` automatically queued by aggregator fix commit. It checks out the latest workflow isolation commit and corrected aggregator; expected scope exactly 75 retry SKUs. Verify actual job env, 13 uniquely named `gramsetu-retry-image-shard-XX` artifacts, aggregate report requested=75, and no Git conflicts before crediting its result.
 - Next: verify isolated run, then attempt pixel-level review of remaining 10 candidates. If original image bytes cannot be retrieved through the GitHub artifact interface, record limitation and do not claim pixel approval.
+
+
+## 2026-12-07 · Isolated retry run 47817502625 verified in execution (21:42 IST)
+
+- Current run `47817502625` is in progress after all previous run 47817007699 jobs completed.
+- Verified shard 08 job log: manifest `gramsetu/parallel-image-factory-001/manifests/retry-08.json`; output directory `parallel-image-factory-retry-001/shards/gramsetu-retry-image-shard-08`; artifact name `gramsetu-retry-image-shard-08`. Worker reported 6 requested, 2 candidate files, 4 pending. Artifact ID `16058786398`.
+- At checkpoint, one discover shard has completed and uploaded an isolated artifact; remaining 12 discover shards are still in progress. The isolated path architecture is therefore active and verified, but aggregate has not yet run.
+- Do not credit candidates until the full 13-shard aggregate reports exactly 75 requested and no missing/duplicate IDs. All candidates remain review-only.
