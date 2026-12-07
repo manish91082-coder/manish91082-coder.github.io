@@ -1147,3 +1147,12 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Accidental Parallel Factory run `47807128610`: gate proceeded after the old Wave 001 run became stale/cancelled. Nine shards failed immediately because matrix values are unpadded (e.g. `shard-2.json`) while manifest files use padded IDs; log confirms `FileNotFoundError`. Shards 10/11/12 completed with zero published candidates; shard 13 remains active at this checkpoint. No reason to credit any images from this run.
 - The timeout-fixed 100-SKU replacement remains the primary execution. Workflow trigger hardening is committed and prevents future shared-worker edits from launching these unrelated workflows.
 - Current new verified-image count remains 0; no Neon SKU rows have been changed.
+
+
+## 2026-12-07 · Consolidated run recheck (11:20 UTC)
+
+- Timeout-fixed primary Wave 001 run 47807128600 is still IN_PROGRESS. Its single publish job remains at “Search, OCR-screen, deduplicate and publish clean images”; no artifacts are available yet. No image credit.
+- Accidental duplicate Wave 002 run 47807128700 has now COMPLETED SUCCESS: all 3 discover shards and aggregate-publish succeeded, with artifacts 16052529922 (shard 01), 16053209031 (shard 02), and 16055040612 (shard 03). This is the same 21-SKU scope already fully processed and visually rejected/no-match in original run 47803319361. Treat duplicate outputs as duplicate-only; do not double-count, publish, or update Neon.
+- Accidental Parallel Factory run 47807128610 remains IN_PROGRESS. Shards 1–9 failed immediately because matrix IDs are unpadded while manifest files use padded names. Shards 10–12 completed but produced empty outputs (artifacts 16053428084, 16053694671, 16055035216); shard 13 remains active. No accepted images or Neon changes.
+- Workflow trigger hardening is already committed; these are pre-existing runs and are not new fan-out. Do not launch another overlapping wave. Keep Wave 001 as the sole primary execution and inspect its artifacts once it completes.
+- Verified-image credit for this execution checkpoint remains 0; production bucket remains 0; Neon SKU rows unchanged.
