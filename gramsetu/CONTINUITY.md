@@ -889,3 +889,14 @@ Continue the existing selected-200 pending queue at 131 SKUs, not from the first
 - KBR-05-032: research paper supports a Panchagavya face-pack powder formulation, but no approved product-only photo; formulation evidence is not a substitute for product pixels.
 - KBR-05-030: Cowpathy moisturizing cream composition matches the product concept, but image is branded/packaged; reject.
 - No binaries were published. Wave 001 stays open; no quality gate was relaxed.
+
+
+## 53. FAST EXECUTION v2 — 7 December 2026
+
+User direction: complete the entire 1,110 eligible image queue rapidly, in five large execution waves; do not wait for human approval to continue discovery or preview publishing. Human approval and rights clearance remain separate production gates. Updated operating plan: five waves targeting approximately 200–225 SKUs each; discovery 100–200 IDs per tranche; existing binary workflow in 20–25 image chunks. Do not fabricate matches or count candidate URLs as completed images.
+
+Live Neon refresh at this checkpoint: candidate asset_status counts HTML_EMBEDDED=47, PENDING=29, REJECTED=260, REMOTE_CANDIDATE=167, WEBP_READY=39; media_assets asset_role=product_type_reference=100. Selected-200 remains AI_QA_PASS_PREVIEW_PUBLISHED_RIGHTS_PENDING=73, PIXEL_QA_PASS_MAPPING_HOLD=6, PENDING_DISCOVERY=121. These counters are separate populations and must not be added as unique SKUs. Human approved=0; production embedded=0.
+
+Wave 001 current source triage before this update: 29 rows, 25 unique product IDs; 75 unique IDs had no triage row. Added three more research decisions: KBR-06-026 file folder held for pixel/brand inspection; KBR-03-060 premium kit has no exact multi-item kit source; KBR-03-063 microbial growth medium held because the surfaced effluent microbial culture source does not prove gomutra-specific composition. No new binary or SKU completion claimed in this research pass.
+
+Next: continue the remaining Wave 001 IDs in 10–20 SKU research tranches, publish clean candidates immediately through existing 20–25-image binary chunks, then roll into Waves B–E until all 1,110 eligible IDs are reconciled.
