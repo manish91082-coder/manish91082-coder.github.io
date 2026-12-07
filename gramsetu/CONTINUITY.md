@@ -1257,3 +1257,13 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - Triggered the full run by updating watched `EXECUTE.json`. Request ID: `gramsetu-full-1110-v1-50-b42c`; trigger commit: `40b0e4d9ec4754a4f4058fb5cfed5908e6d9f75f`; manifest scope 1,110; expected 20 shards of 55–56 SKUs each. Immediate run lookup had not yet returned a workflow run at the time of this checkpoint; continue polling before claiming it started.
 - GitHub `status.json` now records manifest ingestion and the full-wave trigger. The next state transition is to record the actual Actions run ID, prepare result, 20 shard jobs, and aggregate result.
 - Neon V6 ledger sync is also complete from previous checkpoint: 11 V6 candidate rows and one batch record; all remain review-only. Production bucket remains untouched; production eligible remains zero.
+
+
+## 77. Full 1,110-SKU V6 wave started and shard preparation verified (8 December 2026)
+
+- GitHub Actions run `47847846931` is confirmed IN_PROGRESS: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47847846931 .
+- Prepare job completed SUCCESS. Its logs explicitly report: `requested: 1110`, `shards: 20`, `per_shard_max: 56`. Manifest artifact `gramsetu-v3-47847846931-manifests` uploaded successfully (artifact ID `16073136096`).
+- At checkpoint, all 20 discovery jobs were running; aggregate was waiting. This confirms the entire 1,110-SKU queue has been handed to the 20-way GitHub Actions matrix.
+- Updated GitHub `status.json` with run ID, manifest, prepare verification and live matrix state. Commit: `c26e75403603911547ebf909ae529eec134222e0`.
+- Neon `gramsetu_media_batches` now has `GRAMSETU-FULL-1110-V1-50-B42C` (expected_skus=1110, status=RESEARCH). Neon `gramsetu_project_continuity` updated with the run and monitoring step. No production media assets were added.
+- Next: poll run 47847846931; confirm shard completions and aggregator. Then parse its results.json, upsert only candidate records to Neon with pending QA statuses, and keep all production counters at zero unless verified.
