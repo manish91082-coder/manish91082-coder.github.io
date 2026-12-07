@@ -1362,3 +1362,12 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - No candidate was imported into the production catalogue; no production bucket writes, no human approvals and no main-catalogue embeds were performed. Existing catalogue and approved state remain untouched.
 - GitHub status.json updated to COMPLETED_AUDIT_REQUIRED with exact run totals and hold decision. Neon continuity checkpoint updated in the same execution window.
 - Next: implement V7.2 category-specific source ranking and stricter exact-form rules; reject editorial thumbnails, branded product packs, marketplace renders and unrelated objects; run a fresh stratified 50-SKU benchmark. Scale only if independent source/form audit demonstrates materially better precision. Preserve all unmatched SKUs as pending rather than force-fill images.
+
+
+## 87. V7.2 precision worker committed and 50-SKU benchmark running — 7 December 2026, 23:12 IST
+
+- Based on the completed V7.1 source/title audit, created a balanced 50-SKU benchmark manifest across the pending product categories: `gramsetu/parallel-image-factory-v3/MANIFEST-V7.2-BENCHMARK-50.json`.
+- Tightened worker `scripts/gramsetu_fast_image_wave_v7.py` in commit 6f402ab07fb1425b2149b76065c3374c2a363bbe. Added rejection terms for editorial/recipe/guide/thumbnail results, blocked known false-positive domains observed in V7.1 (including TurboSquid, YouTube, Tasting Table, NicePNG and unrelated editorial sources), and added SKU-critical identity requirements for Ricotta, cow ghee, bell-metal art, curd, full-cream milk, coffee milk, jaggery syrup, onion powder, millet flakes, banana fibre and wooden idol.
+- Updated EXECUTE-V7.json to run request `gramsetu-v7.2-benchmark-50`. GitHub Actions run 47880466276 is confirmed live: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47880466276. Trigger commit 3721063d2bdaacdd07f812354c60bf6f59c49078. Initial status IN_PROGRESS.
+- This remains candidate-only. The 1,062-SKU full retry is still held. No production images, production bucket writes, human approvals or main-catalogue embeds are authorized by this workflow.
+- Next: monitor all 22 jobs, validate 50-SKU reconciliation, inspect every candidate source title/domain and exact product form, then decide whether further category-specific tuning is needed.
