@@ -2304,7 +2304,7 @@
     "timeout_fixed_retry_state": "PENDING",
     "latest_artifacts": 0,
     "verified_images": 0,
-    "discover_jobs_completed": 13,
+    "discover_jobs_completed": 12,
     "discover_jobs_running": 8,
     "aggregate_status": "WAITING",
     "production_eligible": 0
@@ -2907,12 +2907,12 @@
       "prepare_verified_shards": 20,
       "prepare_max_shard_size": 56,
       "discover_jobs_running": 8,
-      "discover_jobs_completed": 13,
+      "discover_jobs_completed": 12,
       "aggregate_status": "WAITING",
       "failed_jobs": 0,
       "last_observed_at": "2026-12-07T20:28:00+05:30",
       "discover_jobs_queued": 0,
-      "last_observation_source": "GitHub Actions fetch_workflow_run_jobs: 21 total jobs; prepare success; 12 discovery jobs completed? correction: 13 total jobs completed including prepare, 8 discovery jobs in progress"
+      "last_observation_source": "GitHub Actions job list: 21 total jobs; prepare completed successfully; 12 of 20 discovery shards completed successfully; 8 discovery shards in progress; 0 queued; 0 failed."
     }
   },
   "capacity_audit": {
