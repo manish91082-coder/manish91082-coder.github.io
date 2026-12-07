@@ -26,7 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Generate disjoint 20-way SKU manifests
+      - id: matrix
+        name: Generate disjoint 20-way SKU manifests
         env:
           GRAMSETU_SOURCE_MANIFEST: ${{ inputs.manifest_path || 'gramsetu/parallel-image-factory-v2/MANIFEST.json' }}
           GRAMSETU_SHARDS: '20'
