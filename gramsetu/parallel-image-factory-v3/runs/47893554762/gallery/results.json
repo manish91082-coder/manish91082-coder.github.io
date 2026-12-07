@@ -9704,13 +9704,15 @@
       "height": 1000,
       "ocr_text": [],
       "candidates_checked": 5,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0007.webp",
       "public_image_url": "./images/MP-0007.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Source is a Guatemalan teak bowl, not evidence for Betul-origin artisan product."
     },
     {
       "product_id": "MP-0142",
@@ -9725,13 +9727,17 @@
       "height": 1000,
       "ocr_text": [],
       "candidates_checked": 2,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0142.webp",
       "public_image_url": "./images/MP-0142.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "asset_status": "REJECTED",
+      "brand_status": "REJECT"
     },
     {
       "product_id": "LOCAL-0027",
@@ -9752,7 +9758,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/LOCAL-0027.webp",
       "public_image_url": "./images/LOCAL-0027.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "KBR-01-046",
@@ -9767,13 +9775,15 @@
       "height": 1445,
       "ocr_text": [],
       "candidates_checked": 2,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-046.webp",
       "public_image_url": "./images/KBR-01-046.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Ricotta image appears product-form relevant; source is a named cheese retailer and rights remain unknown."
     },
     {
       "product_id": "KBR-02-085",
@@ -9788,13 +9798,17 @@
       "height": 600,
       "ocr_text": [],
       "candidates_checked": 2,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-02-085.webp",
       "public_image_url": "./images/KBR-02-085.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "FRD-034",
@@ -9815,7 +9829,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/FRD-034.webp",
       "public_image_url": "./images/FRD-034.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "CRAFT-0029",
@@ -9836,7 +9852,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0029.webp",
       "public_image_url": "./images/CRAFT-0029.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "CRAFT-0052",
@@ -9857,7 +9875,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0052.webp",
       "public_image_url": "./images/CRAFT-0052.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "KBR-01-096",
@@ -9872,13 +9892,18 @@
       "height": 1080,
       "ocr_text": [],
       "candidates_checked": 3,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-096.webp",
       "public_image_url": "./images/KBR-01-096.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "asset_status": "REJECTED",
+      "brand_status": "REJECT",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "MP-0102",
@@ -9893,13 +9918,15 @@
       "height": 478,
       "ocr_text": [],
       "candidates_checked": 4,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0102.webp",
       "public_image_url": "./images/MP-0102.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Bamboo lamp source is relevant, but thumbnail is ambiguous and full-size form needs confirmation."
     },
     {
       "product_id": "MP-0264",
@@ -9920,7 +9947,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0264.webp",
       "public_image_url": "./images/MP-0264.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "KBR-01-069",
@@ -9935,13 +9964,17 @@
       "height": 798,
       "ocr_text": [],
       "candidates_checked": 1,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-069.webp",
       "public_image_url": "./images/KBR-01-069.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "KBR-01-004",
@@ -9956,13 +9989,17 @@
       "height": 500,
       "ocr_text": [],
       "candidates_checked": 6,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-004.webp",
       "public_image_url": "./images/KBR-01-004.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "asset_status": "REJECTED",
+      "brand_status": "REJECT"
     },
     {
       "product_id": "KBR-01-091",
@@ -9977,13 +10014,17 @@
       "height": 800,
       "ocr_text": [],
       "candidates_checked": 3,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-091.webp",
       "public_image_url": "./images/KBR-01-091.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "asset_status": "REJECTED",
+      "brand_status": "REJECT"
     },
     {
       "product_id": "KBR-05-028",
@@ -9998,13 +10039,17 @@
       "height": 1024,
       "ocr_text": [],
       "candidates_checked": 1,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-05-028.webp",
       "public_image_url": "./images/KBR-05-028.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "asset_status": "REJECTED",
+      "brand_status": "REJECT"
     },
     {
       "product_id": "OPP-0076",
@@ -10025,7 +10070,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/OPP-0076.webp",
       "public_image_url": "./images/OPP-0076.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "CRAFT-0074",
@@ -10040,13 +10087,15 @@
       "height": 1000,
       "ocr_text": [],
       "candidates_checked": 6,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0074.webp",
       "public_image_url": "./images/CRAFT-0074.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Wallet form appears relevant, but source is a named leather brand and rights remain unknown."
     },
     {
       "product_id": "MP-0053",
@@ -10061,13 +10110,17 @@
       "height": 1040,
       "ocr_text": [],
       "candidates_checked": 3,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0053.webp",
       "public_image_url": "./images/MP-0053.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "asset_status": "REJECTED",
+      "brand_status": "REJECT"
     },
     {
       "product_id": "MP-0104",
@@ -10088,7 +10141,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0104.webp",
       "public_image_url": "./images/MP-0104.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "MP-0125",
@@ -10109,7 +10164,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0125.webp",
       "public_image_url": "./images/MP-0125.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "KBR-01-005",
@@ -10124,13 +10181,17 @@
       "height": 800,
       "ocr_text": [],
       "candidates_checked": 4,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-005.webp",
       "public_image_url": "./images/KBR-01-005.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "asset_status": "REJECTED",
+      "brand_status": "REJECT"
     },
     {
       "product_id": "FRD-012",
@@ -10145,13 +10206,17 @@
       "height": 808,
       "ocr_text": [],
       "candidates_checked": 7,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/FRD-012.webp",
       "public_image_url": "./images/FRD-012.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "OPP-0077",
@@ -10166,13 +10231,15 @@
       "height": 900,
       "ocr_text": [],
       "candidates_checked": 6,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/OPP-0077.webp",
       "public_image_url": "./images/OPP-0077.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Assorted dried leaves are shown; exact bitter-gourd/fenugreek/moringa leaf composition is unverified."
     },
     {
       "product_id": "CRAFT-0033",
@@ -10187,13 +10254,17 @@
       "height": 574,
       "ocr_text": [],
       "candidates_checked": 2,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0033.webp",
       "public_image_url": "./images/CRAFT-0033.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "CRAFT-0075",
@@ -10214,7 +10285,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0075.webp",
       "public_image_url": "./images/CRAFT-0075.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "CRAFT-0030",
@@ -10235,7 +10308,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0030.webp",
       "public_image_url": "./images/CRAFT-0030.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "KBR-01-050",
@@ -10250,13 +10325,17 @@
       "height": 1600,
       "ocr_text": [],
       "candidates_checked": 1,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-050.webp",
       "public_image_url": "./images/KBR-01-050.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "KBR-02-029",
@@ -10271,13 +10350,17 @@
       "height": 448,
       "ocr_text": [],
       "candidates_checked": 5,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-02-029.webp",
       "public_image_url": "./images/KBR-02-029.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "FRD-013",
@@ -10292,13 +10375,17 @@
       "height": 808,
       "ocr_text": [],
       "candidates_checked": 4,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/FRD-013.webp",
       "public_image_url": "./images/FRD-013.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "OPP-0016",
@@ -10319,7 +10406,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/OPP-0016.webp",
       "public_image_url": "./images/OPP-0016.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "OPP-0128",
@@ -10334,13 +10423,17 @@
       "height": 630,
       "ocr_text": [],
       "candidates_checked": 5,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/OPP-0128.webp",
       "public_image_url": "./images/OPP-0128.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "CRAFT-0010",
@@ -10361,7 +10454,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0010.webp",
       "public_image_url": "./images/CRAFT-0010.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "KBR-01-074",
@@ -10376,13 +10471,17 @@
       "height": 900,
       "ocr_text": [],
       "candidates_checked": 8,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-074.webp",
       "public_image_url": "./images/KBR-01-074.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "OPP-0021",
@@ -10397,13 +10496,17 @@
       "height": 1480,
       "ocr_text": [],
       "candidates_checked": 8,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/OPP-0021.webp",
       "public_image_url": "./images/OPP-0021.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "CRAFT-0078",
@@ -10418,13 +10521,17 @@
       "height": 1070,
       "ocr_text": [],
       "candidates_checked": 2,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0078.webp",
       "public_image_url": "./images/CRAFT-0078.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "MP-0250",
@@ -10439,13 +10546,17 @@
       "height": 861,
       "ocr_text": [],
       "candidates_checked": 4,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0250.webp",
       "public_image_url": "./images/MP-0250.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "CRAFT-0038",
@@ -10460,13 +10571,15 @@
       "height": 834,
       "ocr_text": [],
       "candidates_checked": 4,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0038.webp",
       "public_image_url": "./images/CRAFT-0038.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Source page is a general bell-day article, not a product listing; product evidence is weak."
     },
     {
       "product_id": "MP-0088",
@@ -10487,7 +10600,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0088.webp",
       "public_image_url": "./images/MP-0088.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "KBR-01-011",
@@ -10508,7 +10623,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-011.webp",
       "public_image_url": "./images/KBR-01-011.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "KBR-01-034",
@@ -10523,13 +10640,15 @@
       "height": 730,
       "ocr_text": [],
       "candidates_checked": 3,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-034.webp",
       "public_image_url": "./images/KBR-01-034.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Image shows generic plant-based yogurt; exact flavour/SKU form is not proven."
     },
     {
       "product_id": "KBR-01-098",
@@ -10544,13 +10663,17 @@
       "height": 1000,
       "ocr_text": [],
       "candidates_checked": 1,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-098.webp",
       "public_image_url": "./images/KBR-01-098.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "asset_status": "REJECTED",
+      "brand_status": "REJECT"
     },
     {
       "product_id": "FRD-042",
@@ -10571,7 +10694,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/FRD-042.webp",
       "public_image_url": "./images/FRD-042.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "OPP-0105",
@@ -10586,13 +10711,17 @@
       "height": 800,
       "ocr_text": [],
       "candidates_checked": 7,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/OPP-0105.webp",
       "public_image_url": "./images/OPP-0105.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "asset_status": "REJECTED",
+      "brand_status": "REJECT"
     },
     {
       "product_id": "CRAFT-0039",
@@ -10613,7 +10742,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0039.webp",
       "public_image_url": "./images/CRAFT-0039.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "OPP-0133",
@@ -10628,13 +10759,15 @@
       "height": 1200,
       "ocr_text": [],
       "candidates_checked": 2,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/OPP-0133.webp",
       "public_image_url": "./images/OPP-0133.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Jute bag form appears relevant, but source is a corporate-products listing; provenance/rights need review."
     },
     {
       "product_id": "CRAFT-0040",
@@ -10655,7 +10788,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0040.webp",
       "public_image_url": "./images/CRAFT-0040.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "MP-0091",
@@ -10676,7 +10811,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0091.webp",
       "public_image_url": "./images/MP-0091.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "MP-0154",
@@ -10697,7 +10834,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0154.webp",
       "public_image_url": "./images/MP-0154.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "KBR-02-075",
@@ -10712,13 +10851,17 @@
       "height": 480,
       "ocr_text": [],
       "candidates_checked": 5,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-02-075.webp",
       "public_image_url": "./images/KBR-02-075.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "asset_status": "REJECTED",
+      "brand_status": "REJECT"
     },
     {
       "product_id": "KBR-04-015",
@@ -10733,13 +10876,17 @@
       "height": 1023,
       "ocr_text": [],
       "candidates_checked": 7,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-04-015.webp",
       "public_image_url": "./images/KBR-04-015.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "KBR-04-056",
@@ -10754,13 +10901,17 @@
       "height": 1050,
       "ocr_text": [],
       "candidates_checked": 5,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-04-056.webp",
       "public_image_url": "./images/KBR-04-056.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "asset_status": "REJECTED",
+      "brand_status": "REJECT"
     },
     {
       "product_id": "OPP-0028",
@@ -10775,13 +10926,17 @@
       "height": 600,
       "ocr_text": [],
       "candidates_checked": 4,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/OPP-0028.webp",
       "public_image_url": "./images/OPP-0028.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "OPP-0134",
@@ -10796,13 +10951,17 @@
       "height": 440,
       "ocr_text": [],
       "candidates_checked": 3,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/OPP-0134.webp",
       "public_image_url": "./images/OPP-0134.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "CRAFT-0017",
@@ -10817,13 +10976,17 @@
       "height": 960,
       "ocr_text": [],
       "candidates_checked": 2,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0017.webp",
       "public_image_url": "./images/CRAFT-0017.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "CRAFT-0041",
@@ -10838,13 +11001,15 @@
       "height": 1024,
       "ocr_text": [],
       "candidates_checked": 3,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0041.webp",
       "public_image_url": "./images/CRAFT-0041.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Source is South Indian wedding decor; Chhindwara-specific terracotta item is not established."
     },
     {
       "product_id": "CRAFT-0082",
@@ -10859,13 +11024,15 @@
       "height": 640,
       "ocr_text": [],
       "candidates_checked": 1,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0082.webp",
       "public_image_url": "./images/CRAFT-0082.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Source is a South American terracotta folk idol, not evidence for Mandla origin."
     },
     {
       "product_id": "MP-0254",
@@ -10880,13 +11047,17 @@
       "height": 768,
       "ocr_text": [],
       "candidates_checked": 8,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0254.webp",
       "public_image_url": "./images/MP-0254.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "KBR-01-057",
@@ -10907,7 +11078,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-057.webp",
       "public_image_url": "./images/KBR-01-057.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "CRAFT-0043",
@@ -10928,7 +11101,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0043.webp",
       "public_image_url": "./images/CRAFT-0043.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "CRAFT-0063",
@@ -10949,7 +11124,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0063.webp",
       "public_image_url": "./images/CRAFT-0063.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "CRAFT-0083",
@@ -10970,7 +11147,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0083.webp",
       "public_image_url": "./images/CRAFT-0083.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "FRD-066",
@@ -10985,13 +11164,17 @@
       "height": 1024,
       "ocr_text": [],
       "candidates_checked": 4,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/FRD-066.webp",
       "public_image_url": "./images/FRD-066.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "MP-0157",
@@ -11012,7 +11195,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0157.webp",
       "public_image_url": "./images/MP-0157.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "KBR-01-059",
@@ -11033,7 +11218,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-059.webp",
       "public_image_url": "./images/KBR-01-059.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "KBR-02-017",
@@ -11054,7 +11241,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-02-017.webp",
       "public_image_url": "./images/KBR-02-017.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "OPP-0064",
@@ -11069,13 +11258,17 @@
       "height": 1600,
       "ocr_text": [],
       "candidates_checked": 4,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/OPP-0064.webp",
       "public_image_url": "./images/OPP-0064.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "CRAFT-0045",
@@ -11096,7 +11289,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0045.webp",
       "public_image_url": "./images/CRAFT-0045.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "CRAFT-0065",
@@ -11111,13 +11306,15 @@
       "height": 646,
       "ocr_text": [],
       "candidates_checked": 1,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0065.webp",
       "public_image_url": "./images/CRAFT-0065.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Generic retail carpet source; Shahdol durrie provenance and exact weave are unverified."
     },
     {
       "product_id": "LOCAL-0045",
@@ -11132,13 +11329,17 @@
       "height": 768,
       "ocr_text": [],
       "candidates_checked": 3,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/LOCAL-0045.webp",
       "public_image_url": "./images/LOCAL-0045.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "KBR-01-040",
@@ -11159,7 +11360,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-040.webp",
       "public_image_url": "./images/KBR-01-040.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "OPP-0001",
@@ -11174,13 +11377,17 @@
       "height": 1600,
       "ocr_text": [],
       "candidates_checked": 7,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/OPP-0001.webp",
       "public_image_url": "./images/OPP-0001.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "MP-0069",
@@ -11201,7 +11408,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0069.webp",
       "public_image_url": "./images/MP-0069.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "KBR-01-061",
@@ -11222,7 +11431,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-061.webp",
       "public_image_url": "./images/KBR-01-061.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "OPP-0116",
@@ -11243,7 +11454,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/OPP-0116.webp",
       "public_image_url": "./images/OPP-0116.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "CRAFT-0022",
@@ -11258,13 +11471,15 @@
       "height": 771,
       "ocr_text": [],
       "candidates_checked": 5,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0022.webp",
       "public_image_url": "./images/CRAFT-0022.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Source is a cotton-silk market-trends page; Warasivni product and exact fabric provenance are unverified."
     },
     {
       "product_id": "MP-0097",
@@ -11279,13 +11494,15 @@
       "height": 1000,
       "ocr_text": [],
       "candidates_checked": 5,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0097.webp",
       "public_image_url": "./images/MP-0097.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Coriander powder is shown; exact spice-blend SKU form is not established."
     },
     {
       "product_id": "KBR-01-085",
@@ -11306,7 +11523,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-085.webp",
       "public_image_url": "./images/KBR-01-085.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "KBR-06-044",
@@ -11321,13 +11540,15 @@
       "height": 800,
       "ocr_text": [],
       "candidates_checked": 1,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-06-044.webp",
       "public_image_url": "./images/KBR-06-044.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Tabletop stationery source and image do not yet establish the exact Gomay organizer form."
     },
     {
       "product_id": "FRD-030",
@@ -11348,7 +11569,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/FRD-030.webp",
       "public_image_url": "./images/FRD-030.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "OPP-0092",
@@ -11369,7 +11592,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/OPP-0092.webp",
       "public_image_url": "./images/OPP-0092.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "CRAFT-0001",
@@ -11384,13 +11609,17 @@
       "height": 1524,
       "ocr_text": [],
       "candidates_checked": 6,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0001.webp",
       "public_image_url": "./images/CRAFT-0001.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "CRAFT-0088",
@@ -11405,13 +11634,15 @@
       "height": 1600,
       "ocr_text": [],
       "candidates_checked": 5,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0088.webp",
       "public_image_url": "./images/CRAFT-0088.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Source is Japanese urushi lacquerware, not Jhabua lacquerware."
     },
     {
       "product_id": "KBR-01-043",
@@ -11432,7 +11663,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-043.webp",
       "public_image_url": "./images/KBR-01-043.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "KBR-01-086",
@@ -11453,7 +11686,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-086.webp",
       "public_image_url": "./images/KBR-01-086.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "CRAFT-0024",
@@ -11468,13 +11703,17 @@
       "height": 1080,
       "ocr_text": [],
       "candidates_checked": 7,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0024.webp",
       "public_image_url": "./images/CRAFT-0024.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "CRAFT-0049",
@@ -11495,7 +11734,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0049.webp",
       "public_image_url": "./images/CRAFT-0049.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "CRAFT-0089",
@@ -11510,13 +11751,15 @@
       "height": 1080,
       "ocr_text": [],
       "candidates_checked": 3,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0089.webp",
       "public_image_url": "./images/CRAFT-0089.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Source is Japanese lacquerware, not Alirajpur lacquerware."
     },
     {
       "product_id": "LOCAL-0049",
@@ -11531,13 +11774,17 @@
       "height": 738,
       "ocr_text": [],
       "candidates_checked": 6,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/LOCAL-0049.webp",
       "public_image_url": "./images/LOCAL-0049.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "asset_status": "REJECTED",
+      "brand_status": "REJECT"
     },
     {
       "product_id": "KBR-01-044",
@@ -11552,13 +11799,17 @@
       "height": 1200,
       "ocr_text": [],
       "candidates_checked": 4,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-044.webp",
       "public_image_url": "./images/KBR-01-044.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "OPP-0094",
@@ -11573,13 +11824,17 @@
       "height": 480,
       "ocr_text": [],
       "candidates_checked": 7,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/OPP-0094.webp",
       "public_image_url": "./images/OPP-0094.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "MP-0100",
@@ -11600,7 +11855,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0100.webp",
       "public_image_url": "./images/MP-0100.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "KBR-01-045",
@@ -11615,13 +11872,15 @@
       "height": 1600,
       "ocr_text": [],
       "candidates_checked": 1,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-045.webp",
       "public_image_url": "./images/KBR-01-045.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Image shows cream cheese in a bowl, but source is a named brand product; rights/provenance remain unknown."
     },
     {
       "product_id": "KBR-01-067",
@@ -11636,13 +11895,17 @@
       "height": 433,
       "ocr_text": [],
       "candidates_checked": 5,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-067.webp",
       "public_image_url": "./images/KBR-01-067.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "asset_status": "REJECTED",
+      "brand_status": "REJECT"
     },
     {
       "product_id": "CRAFT-0004",
@@ -11657,13 +11920,17 @@
       "height": 488,
       "ocr_text": [],
       "candidates_checked": 8,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0004.webp",
       "public_image_url": "./images/CRAFT-0004.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     },
     {
       "product_id": "CRAFT-0028",
@@ -11684,7 +11951,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0028.webp",
       "public_image_url": "./images/CRAFT-0028.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "CRAFT-0051",
@@ -11705,7 +11974,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0051.webp",
       "public_image_url": "./images/CRAFT-0051.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "CRAFT-0091",
@@ -11720,13 +11991,17 @@
       "height": 1380,
       "ocr_text": [],
       "candidates_checked": 1,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0091.webp",
       "public_image_url": "./images/CRAFT-0091.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT"
     }
   ],
   "pending": [
@@ -18797,5 +19072,15 @@
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 7
     }
-  ]
+  ],
+  "qa_summary": {
+    "thumbnail_reviewed": 97,
+    "rejected": 40,
+    "brand_or_packaging_reject": 13,
+    "wrong_product_form_reject": 28,
+    "held": 21,
+    "remaining_full_size_qa_pending": 36,
+    "production_eligible": 0,
+    "audit_file": "./QA-AUDIT.json"
+  }
 }
