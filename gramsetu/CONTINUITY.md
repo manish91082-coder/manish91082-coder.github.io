@@ -1166,3 +1166,10 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - Updated V3 workflow default manifest to MANIFEST-003 (commit \`5188271eb3fbcb79fbf08df6e8a1de7eff4f219d\`) and triggered Wave 003 via EXECUTE.json (commit \`0e40055737574c1e2091947de7c2702fd54db98c\`).
 - Wave 003 run \`47841987465\` was confirmed QUEUED from GitHub Actions. Run URL: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47841987465.
 - Production gate remains closed: no candidate is promoted from this workflow; no production bucket writes or master catalogue embeds were made. Watermarks are never removed.
+
+
+## 70. Wave 003 V4 live execution checkpoint — 7 December 2026
+
+- Latest poll of run \`47841987465\`: prepare SUCCESS; all 20 discover shard jobs created; 19 discover jobs in progress, 1 job still queued; no failed jobs. GitHub run-level status endpoint still reported \`queued\` while job-level state showed active workers, so job-level state is the more useful live checkpoint.
+- Manifest contains 117 unique retry SKUs. V4 source and material gates are active for this run. Await aggregate job and results report before crediting any candidates.
+- GitHub continuity/status updated; no production catalogue or production bucket changes.
