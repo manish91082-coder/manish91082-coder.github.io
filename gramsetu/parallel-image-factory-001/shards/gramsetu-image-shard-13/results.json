@@ -1,10 +1,10 @@
 {
-  "batch": "PARALLEL-IMAGE-FACTORY-001-13",
-  "requested_skus": 9,
-  "candidate_images": 0,
+  "batch": "PARALLEL-IMAGE-FACTORY-RETRY-20261207-13",
+  "requested_skus": 5,
+  "candidate_images": 2,
   "human_approved": 0,
   "production_eligible": 0,
-  "skus_without_clean_match": 9,
+  "skus_without_clean_match": 3,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -13,72 +13,73 @@
     "duplicate_sha256_reject": true,
     "auto_skip_and_retry": true,
     "human_approval_queue": false,
-    "direct_github_pages_publish": true
+    "direct_github_pages_publish": true,
+    "review_only": true,
+    "human_approval_required": true
   },
-  "published": [],
+  "published": [
+    {
+      "product_id": "KBR-05-039",
+      "product_name": "पंचगव्य एयर फ्रेशनर (Natural Air Freshener)",
+      "category_group": "panchagavya",
+      "source_page_url": "https://www.freepik.com/premium-photo/air-freshener-sticks-isolated-white-background_4730313.htm",
+      "source_image_url": "https://img.freepik.com/premium-photo/air-freshener-sticks-isolated-white-background_93675-3991.jpg?w=2000",
+      "source_title": "Premium Photo | Air freshener sticks isolated on white background",
+      "source_sha256": "d5edc419689b5b8da8a3a782fac7acc2db2e3c598dec56545d6e643b436a9631",
+      "webp_sha256": "97d4820b36a3d10d82f04251c1123ba38e160f8c8a1f998cfc71c624376f2a03",
+      "width": 1600,
+      "height": 1066,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-13/images/KBR-05-039.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-13/images/KBR-05-039.webp",
+      "published": true
+    },
+    {
+      "product_id": "MP-0136",
+      "product_name": "coriander spice blends",
+      "category_group": "spices",
+      "source_page_url": "https://www.dreamstime.com/coriander-grains-coriander-powder-isolated-white-background-coriander-seeds-coriander-spice-coriander-grains-coriander-image248201780",
+      "source_image_url": "https://thumbs.dreamstime.com/b/coriander-grains-coriander-powder-isolated-white-background-coriander-seeds-coriander-spice-coriander-grains-coriander-248201780.jpg",
+      "source_title": "Coriander Grains and Coriander Powder Isolated on White Background. Coriander Seeds. Coriander ...",
+      "source_sha256": "a422c30c65a5e7f2ed478aaa53cc1927fcf9a4430b9a8ce782258b7af20e06a4",
+      "webp_sha256": "c4066497134562fab787f4294c1831fd8ce45f29f8d799151e727b4732c379af",
+      "width": 800,
+      "height": 534,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-13/images/MP-0136.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-13/images/MP-0136.webp",
+      "published": true
+    }
+  ],
   "pending": [
     {
-      "product_id": "KBR-04-022",
-      "product_name": "गाढ़ा जैविक खाद (Concentrated Organic Fertilizer)",
-      "category_group": "biogas",
+      "product_id": "KBR-03-073",
+      "product_name": "एक्वाकल्चर बायो एक्टिवेटर (Aquaculture Bio Activator)",
+      "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
+      "candidates_checked": 6
     },
     {
-      "product_id": "KBR-04-023",
-      "product_name": "सूखी बायो-स्लरी खाद (Dry Bio-Slurry Manure)",
-      "category_group": "biogas",
+      "product_id": "KBR-03-088",
+      "product_name": "प्राकृतिक इम्यून सपोर्ट बेस (Natural Immune Support Base)",
+      "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
+      "candidates_checked": 6
     },
     {
-      "product_id": "KBR-04-024",
-      "product_name": "ऑर्गेनिक कम्पोस्ट (Organic Compost)",
-      "category_group": "biogas",
+      "product_id": "CRAFT-0012",
+      "product_name": "नंदना print stole / dupatta",
+      "category_group": "textiles",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-04-028",
-      "product_name": "मिट्टी सुधारक (Soil Conditioner)",
-      "category_group": "biogas",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-04-029",
-      "product_name": "कार्बन समृद्ध खाद (Carbon Rich Compost)",
-      "category_group": "biogas",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-04-030",
-      "product_name": "माइक्रोबियल खाद (Microbial Compost)",
-      "category_group": "biogas",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-04-031",
-      "product_name": "जैव उर्वरक (Bio Fertilizer)",
-      "category_group": "biogas",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-04-032",
-      "product_name": "तरल माइक्रो न्यूट्रिएंट (Liquid Micronutrient)",
-      "category_group": "biogas",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-04-033",
-      "product_name": "फसल वृद्धि टॉनिक (Crop Growth Tonic)",
-      "category_group": "biogas",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
+      "candidates_checked": 6
     }
   ]
 }

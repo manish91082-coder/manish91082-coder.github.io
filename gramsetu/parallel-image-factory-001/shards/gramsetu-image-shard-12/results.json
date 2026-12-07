@@ -1,10 +1,10 @@
 {
-  "batch": "PARALLEL-IMAGE-FACTORY-001-12",
-  "requested_skus": 6,
+  "batch": "PARALLEL-IMAGE-FACTORY-RETRY-20261207-12",
+  "requested_skus": 5,
   "candidate_images": 1,
   "human_approved": 0,
   "production_eligible": 0,
-  "skus_without_clean_match": 5,
+  "skus_without_clean_match": 4,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -13,65 +13,60 @@
     "duplicate_sha256_reject": true,
     "auto_skip_and_retry": true,
     "human_approval_queue": false,
-    "direct_github_pages_publish": true
+    "direct_github_pages_publish": true,
+    "review_only": true,
+    "human_approval_required": true
   },
   "published": [
     {
-      "product_id": "CRAFT-0023",
-      "product_name": "स्थानीय handloom gamcha / अंगोछा",
-      "category_group": "textiles",
-      "source_page_url": "https://www.indiamart.com/proddetail/handloom-cotton-gamcha-2850496988148.html",
-      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2023/3/292341925/RY/AB/VA/153076069/printed-cotton-gamcha-500x500.jpg",
-      "source_title": "Handloom Cotton Gamcha at ₹ 65/piece | Cotton Gamcha in Ludhiana | ID ...",
-      "source_sha256": "e301aa51c408433d651a58c68c81133e389f508a1be4a7d2a99b0fc879abe0ac",
-      "webp_sha256": "86441dcd072d60ee19e40e271d22751a6a9470c96a7f0940f36a66cd961023d0",
-      "width": 500,
-      "height": 500,
+      "product_id": "CRAFT-0053",
+      "product_name": "हाथ से बुनी cane / natural fibre lamp décor",
+      "category_group": "crafts",
+      "source_page_url": "https://www.indiahandmade.com/cane-weave-round-lamp.html",
+      "source_image_url": "https://img.indiahandmade.com/catalog/product/cache/e99398c8fc3d6ee61006f689aaabc9ba/7/1/718ck2ocffl._sx425_.jpg",
+      "source_title": "Cane Round Lamp",
+      "source_sha256": "4bfe550169aa695c5460ea7f90a845f8ea979fcffbf66ee69bf7870e42b5ab5b",
+      "webp_sha256": "2140255c148a04638d881c4513817e276fda94957b54ffc61c9f1d9cbc9c68bc",
+      "width": 425,
+      "height": 425,
       "ocr_text": [],
-      "candidates_checked": 3,
+      "candidates_checked": 1,
       "review_status": "UNVERIFIED_CANDIDATE_ONLY",
       "human_approved": false,
       "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-12/images/CRAFT-0023.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-12/images/CRAFT-0023.webp",
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-12/images/CRAFT-0053.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-12/images/CRAFT-0053.webp",
       "published": true
     }
   ],
   "pending": [
     {
-      "product_id": "CRAFT-0012",
-      "product_name": "नंदना print stole / dupatta",
-      "category_group": "textiles",
+      "product_id": "KBR-03-072",
+      "product_name": "तालाब उपचार घोल (Pond Treatment Solution)",
+      "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 6
     },
     {
-      "product_id": "CRAFT-0015",
-      "product_name": "हैंड ब्लॉक प्रिंट home décor fabric",
-      "category_group": "textiles",
+      "product_id": "KBR-03-087",
+      "product_name": "हर्बल न्यूट्रास्यूटिकल बेस (Herbal Nutraceutical Base)",
+      "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
+      "candidates_checked": 3
     },
     {
-      "product_id": "CRAFT-0052",
-      "product_name": "जूट / प्राकृतिक रेशा baskets और storage",
-      "category_group": "textiles",
+      "product_id": "KBR-05-038",
+      "product_name": "पंचगव्य मल्टीपर्पज़ क्लीनर (Multipurpose Cleaner)",
+      "category_group": "panchagavya",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 1
+      "candidates_checked": 2
     },
     {
-      "product_id": "CRAFT-0063",
-      "product_name": "अलीराजपुर Punja durrie",
-      "category_group": "textiles",
+      "product_id": "KBR-06-032",
+      "product_name": "गोमय तीर्थ स्मृति किट (Pilgrimage Souvenir Kit)",
+      "category_group": "gobar",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "CRAFT-0065",
-      "product_name": "शहडोल Dari / Kaleen",
-      "category_group": "textiles",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
+      "candidates_checked": 4
     }
   ]
 }

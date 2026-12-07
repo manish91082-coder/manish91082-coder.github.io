@@ -1,10 +1,10 @@
 {
-  "batch": "PARALLEL-IMAGE-FACTORY-001-01",
-  "requested_skus": 10,
-  "candidate_images": 2,
+  "batch": "PARALLEL-IMAGE-FACTORY-RETRY-20261207-01",
+  "requested_skus": 6,
+  "candidate_images": 0,
   "human_approved": 0,
   "production_eligible": 0,
-  "skus_without_clean_match": 8,
+  "skus_without_clean_match": 6,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -13,104 +13,51 @@
     "duplicate_sha256_reject": true,
     "auto_skip_and_retry": true,
     "human_approval_queue": false,
-    "direct_github_pages_publish": true
+    "direct_github_pages_publish": true,
+    "review_only": true,
+    "human_approval_required": true
   },
-  "published": [
-    {
-      "product_id": "KBR-03-058",
-      "product_name": "हर्बल रूम स्प्रे (Herbal Room Spray)",
-      "category_group": "gomutra",
-      "source_page_url": "https://www.freepik.com/premium-ai-image/wonderful-fragrant-herb-infused-room-spray-isolated-white-background_250398437.htm",
-      "source_image_url": "https://img.freepik.com/premium-photo/wonderful-fragrant-herb-infused-room-spray-isolated-white-background_787273-49500.jpg",
-      "source_title": "Wonderful Fragrant Herb infused Room Spray isolated on white background | Premium AI-generated image",
-      "source_sha256": "863ccb5611d104c2c6cddb4f7cd7ceaf792a185c5c60f2ba2dd911ce9fec3ed5",
-      "webp_sha256": "9fff6f8863b5c371caa00be8b04f2a8f77572e202931c5e0918fd644c0419e7c",
-      "width": 626,
-      "height": 626,
-      "ocr_text": [],
-      "candidates_checked": 2,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-01/images/KBR-03-058.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-01/images/KBR-03-058.webp",
-      "published": true
-    },
-    {
-      "product_id": "KBR-03-063",
-      "product_name": "सूक्ष्मजीव संवर्धन माध्यम (Microbial Growth Medium)",
-      "category_group": "gomutra",
-      "source_page_url": "https://www.scienceprofonline.org/~local/~Preview/science-image-libr/sci-image-libr-bacterial-growth-media.html",
-      "source_image_url": "https://www.scienceprofonline.org/~local/~Preview/images/science-image-library/microbiology/growth-media/liquid-medium-bacterial-growth-SIL.jpg",
-      "source_title": "Bacterial Growth Media Images: Photographs from Science Prof Online",
-      "source_sha256": "9839cd2bd1100b90b41076375198d85af36acfd40a3681d2774b197f9d09c888",
-      "webp_sha256": "3fa30a36d652c43639e3387193dac90e10ea5090f54f55e7b1141aaf764b7571",
-      "width": 768,
-      "height": 730,
-      "ocr_text": [],
-      "candidates_checked": 1,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-01/images/KBR-03-063.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-01/images/KBR-03-063.webp",
-      "published": true
-    }
-  ],
+  "published": [],
   "pending": [
     {
       "product_id": "KBR-03-059",
       "product_name": "प्राकृतिक डियो स्प्रे (Natural Deo Spray)",
       "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    },
+    {
+      "product_id": "KBR-03-074",
+      "product_name": "बायो कैटेलिस्ट बेस (Bio Catalyst Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
       "candidates_checked": 1
     },
     {
-      "product_id": "KBR-03-060",
-      "product_name": "प्रीमियम हर्बल केयर किट (Premium Herbal Care Kit)",
+      "product_id": "KBR-03-089",
+      "product_name": "बायो रिसर्च स्टैंडर्ड (Bio Research Standard)",
       "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
+      "candidates_checked": 1
     },
     {
-      "product_id": "KBR-03-061",
-      "product_name": "औद्योगिक बायो-एंजाइम (Industrial Bio-Enzyme)",
-      "category_group": "gomutra",
+      "product_id": "KBR-05-040",
+      "product_name": "पंचगव्य प्रीमियम वेलनेस किट (Premium Wellness Kit)",
+      "category_group": "panchagavya",
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 6
     },
     {
-      "product_id": "KBR-03-062",
-      "product_name": "बायो-सर्फैक्टेंट बेस (Bio-Surfactant Base)",
-      "category_group": "gomutra",
+      "product_id": "CRAFT-0006",
+      "product_name": "कस्टम नाम / घर / संस्था commissioned folk painting",
+      "category_group": "crafts",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 1
+      "candidates_checked": 4
     },
     {
-      "product_id": "KBR-03-064",
-      "product_name": "बायोटेक फर्मेंटेशन बेस (Biotech Fermentation Base)",
-      "category_group": "gomutra",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-03-065",
-      "product_name": "बायो-कल्चर एक्टिवेटर (Bio-Culture Activator)",
-      "category_group": "gomutra",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-03-066",
-      "product_name": "औद्योगिक डिसइन्फेक्टेंट बेस (Industrial Disinfectant Base)",
-      "category_group": "gomutra",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-03-067",
-      "product_name": "अपशिष्ट उपचार एक्टिवेटर (Waste Treatment Activator)",
-      "category_group": "gomutra",
+      "product_id": "CRAFT-0015",
+      "product_name": "हैंड ब्लॉक प्रिंट home décor fabric",
+      "category_group": "textiles",
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 0
     }

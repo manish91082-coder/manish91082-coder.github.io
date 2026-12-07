@@ -1,10 +1,10 @@
 {
-  "batch": "PARALLEL-IMAGE-FACTORY-001-11",
-  "requested_skus": 2,
+  "batch": "PARALLEL-IMAGE-FACTORY-RETRY-20261207-11",
+  "requested_skus": 5,
   "candidate_images": 1,
   "human_approved": 0,
   "production_eligible": 0,
-  "skus_without_clean_match": 1,
+  "skus_without_clean_match": 4,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -13,31 +13,54 @@
     "duplicate_sha256_reject": true,
     "auto_skip_and_retry": true,
     "human_approval_queue": false,
-    "direct_github_pages_publish": true
+    "direct_github_pages_publish": true,
+    "review_only": true,
+    "human_approval_required": true
   },
   "published": [
     {
-      "product_id": "CRAFT-0053",
-      "product_name": "हाथ से बुनी cane / natural fibre lamp décor",
-      "category_group": "crafts",
-      "source_page_url": "https://www.indiamart.com/proddetail/hanging-cane-lamp-for-decoration-2853200868833.html",
-      "source_image_url": "https://5.imimg.com/data5/SELLER/PDFImage/2024/1/375152076/LA/ZY/QG/38856469/hanging-cane-lamp-for-decoration-1000x1000.png",
-      "source_title": "Hanging Cane Lamp, For Decoration, 1-Light at ₹ 1210/piece in Robertsganj | ID: 2853200868833",
-      "source_sha256": "9a9b60bb3e6e7f487bdd9a29e2213f713c219f8f37e6cd2e40787e058ac6847a",
-      "webp_sha256": "8739836dc2d31faff0d8d3ee14916673f43717848059139d56b4d83124c01adc",
-      "width": 1000,
-      "height": 854,
+      "product_id": "KBR-06-027",
+      "product_name": "गोमय नोटबुक कवर (Notebook Cover)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.vecteezy.com/photo/15586585-white-cover-notebook-isolated-on-white-background",
+      "source_image_url": "https://static.vecteezy.com/system/resources/previews/015/586/585/large_2x/white-cover-notebook-isolated-on-white-background-photo.jpg",
+      "source_title": "White cover notebook isolated on white background 15586585 Stock Photo ...",
+      "source_sha256": "21059df5490740fcc91deb501410192b2db48652dee7f901bb520a19e63451f0",
+      "webp_sha256": "ac964f81c632c0a49231d190353a8d71bd218d63d901783323ddda6dfeee8720",
+      "width": 1600,
+      "height": 858,
       "ocr_text": [],
-      "candidates_checked": 4,
+      "candidates_checked": 1,
       "review_status": "UNVERIFIED_CANDIDATE_ONLY",
       "human_approved": false,
       "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-11/images/CRAFT-0053.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-11/images/CRAFT-0053.webp",
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-11/images/KBR-06-027.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-11/images/KBR-06-027.webp",
       "published": true
     }
   ],
   "pending": [
+    {
+      "product_id": "KBR-03-071",
+      "product_name": "जैविक जल शोधक बेस (Bio Water Treatment Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-03-085",
+      "product_name": "बायो डिफेंस कॉन्सन्ट्रेट (Bio Defense Concentrate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-05-037",
+      "product_name": "पंचगव्य फ्लोर क्लीनर (Natural Floor Cleaner)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
     {
       "product_id": "CRAFT-0050",
       "product_name": "बाँस का miniature Sanchi Stupa",

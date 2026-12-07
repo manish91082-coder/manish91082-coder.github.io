@@ -1,10 +1,10 @@
 {
-  "batch": "PARALLEL-IMAGE-FACTORY-001-04",
-  "requested_skus": 2,
+  "batch": "PARALLEL-IMAGE-FACTORY-RETRY-20261207-04",
+  "requested_skus": 6,
   "candidate_images": 0,
   "human_approved": 0,
   "production_eligible": 0,
-  "skus_without_clean_match": 2,
+  "skus_without_clean_match": 6,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -13,21 +13,51 @@
     "duplicate_sha256_reject": true,
     "auto_skip_and_retry": true,
     "human_approval_queue": false,
-    "direct_github_pages_publish": true
+    "direct_github_pages_publish": true,
+    "review_only": true,
+    "human_approval_required": true
   },
   "published": [],
   "pending": [
     {
-      "product_id": "KBR-03-088",
-      "product_name": "प्राकृतिक इम्यून सपोर्ट बेस (Natural Immune Support Base)",
+      "product_id": "KBR-03-063",
+      "product_name": "सूक्ष्मजीव संवर्धन माध्यम (Microbial Growth Medium)",
       "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
+      "candidates_checked": 0
     },
     {
-      "product_id": "KBR-03-089",
-      "product_name": "बायो रिसर्च स्टैंडर्ड (Bio Research Standard)",
+      "product_id": "KBR-03-077",
+      "product_name": "निर्यात गुणवत्ता गोमूत्र अर्क (Export Grade Gomutra Ark)",
       "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-022",
+      "product_name": "पंचगव्य लिक्विड सोप (Panchgavya Liquid Soap)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-043",
+      "product_name": "पंचगव्य पशु स्वच्छता घोल (Animal Hygiene Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0028",
+      "product_name": "लकड़ी की miniature tribal house",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-022",
+      "product_name": "गाढ़ा जैविक खाद (Concentrated Organic Fertilizer)",
+      "category_group": "biogas",
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 0
     }

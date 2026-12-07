@@ -1,10 +1,10 @@
 {
-  "batch": "PARALLEL-IMAGE-FACTORY-001-05",
-  "requested_skus": 10,
-  "candidate_images": 0,
+  "batch": "PARALLEL-IMAGE-FACTORY-RETRY-20261207-05",
+  "requested_skus": 6,
+  "candidate_images": 3,
   "human_approved": 0,
   "production_eligible": 0,
-  "skus_without_clean_match": 10,
+  "skus_without_clean_match": 3,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -13,37 +13,79 @@
     "duplicate_sha256_reject": true,
     "auto_skip_and_retry": true,
     "human_approval_queue": false,
-    "direct_github_pages_publish": true
+    "direct_github_pages_publish": true,
+    "review_only": true,
+    "human_approval_required": true
   },
-  "published": [],
+  "published": [
+    {
+      "product_id": "KBR-03-078",
+      "product_name": "प्रीमियम बायोटेक किट (Premium Biotech Kit)",
+      "category_group": "gomutra",
+      "source_page_url": "https://www.zetbiotech.com/p/products/molecular-diagnostic-products.html",
+      "source_image_url": "https://www.zetbiotech.com/uploads/category/01.jpg",
+      "source_title": "Molecular Diagnostic Products — Zet Biotech | Rapid Test Kits",
+      "source_sha256": "191d4519ad8e92050bdb94701b7e06922c8874c43186ecdd52f1968289572980",
+      "webp_sha256": "cc68abffb19e5ce2fd1ae8dc892fc5e6183590d0fa7d830a731c138085222a5e",
+      "width": 1500,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-05/images/KBR-03-078.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-05/images/KBR-03-078.webp",
+      "published": true
+    },
+    {
+      "product_id": "CRAFT-0032",
+      "product_name": "लकड़ी का puzzle / educational toy",
+      "category_group": "crafts",
+      "source_page_url": "https://www.dreamstime.com/montessori-puzzle-toy-colorful-blocks-different-shapes-children-education-primary-preschool-age-isolated-white-image298840763",
+      "source_image_url": "https://thumbs.dreamstime.com/b/educational-logic-colorful-toy-box-wooden-balls-isolated-white-background-350387812.jpg",
+      "source_title": "Montessori Puzzle Toy with Colorful Blocks of Different Shapes for ...",
+      "source_sha256": "60fd976e0d639321d5bd49f135dd373b4b1b7d5b573b18d3abf0054b7fcf4c36",
+      "webp_sha256": "7a5cbaee41ace850648db8cca3042a270fc406269cdf6ad52a4be7fed2f6d1ec",
+      "width": 800,
+      "height": 533,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-05/images/CRAFT-0032.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-05/images/CRAFT-0032.webp",
+      "published": true
+    },
+    {
+      "product_id": "KBR-04-023",
+      "product_name": "सूखी बायो-स्लरी खाद (Dry Bio-Slurry Manure)",
+      "category_group": "biogas",
+      "source_page_url": "https://www.indiamart.com/proddetail/bio-organic-manure-14116513562.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2024/4/412649134/BX/RP/JP/6036238/bio-organic-manure-500x500.jpg",
+      "source_title": "Powder Bio Organic Manure, Bag at ₹ 10/kg in Bengaluru | ID: 14116513562",
+      "source_sha256": "5b7995a3dfd5b87eba254501ff89e6af006d7708b5a81a1f1360e5f3b5196de1",
+      "webp_sha256": "144584d0ede183e23719cf86d74d4c9b62ed2f4dc99eb613e3cf3dd94ac1fc87",
+      "width": 500,
+      "height": 500,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-05/images/KBR-04-023.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-05/images/KBR-04-023.webp",
+      "published": true
+    }
+  ],
   "pending": [
     {
-      "product_id": "KBR-05-019",
-      "product_name": "पंचगव्य ऑर्गेनिक इनपुट (Organic Farming Input)",
-      "category_group": "panchagavya",
+      "product_id": "KBR-03-064",
+      "product_name": "बायोटेक फर्मेंटेशन बेस (Biotech Fermentation Base)",
+      "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-05-020",
-      "product_name": "पंचगव्य प्रीमियम फार्म पैक (Premium Farm Pack)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-05-021",
-      "product_name": "पंचगव्य हर्बल हैंडवॉश (Panchgavya Herbal Hand Wash)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-05-022",
-      "product_name": "पंचगव्य लिक्विड सोप (Panchgavya Liquid Soap)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
+      "candidates_checked": 3
     },
     {
       "product_id": "KBR-05-023",
@@ -53,39 +95,11 @@
       "candidates_checked": 0
     },
     {
-      "product_id": "KBR-05-024",
-      "product_name": "पंचगव्य फेस वॉश (Face Wash)",
+      "product_id": "KBR-05-044",
+      "product_name": "पंचगव्य डेयरी शेड क्लीनर (Dairy Shed Cleaner)",
       "category_group": "panchagavya",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-05-025",
-      "product_name": "पंचगव्य फेस क्लेंज़र (Face Cleanser)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-05-026",
-      "product_name": "पंचगव्य हर्बल शैम्पू (Herbal Shampoo)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-05-027",
-      "product_name": "पंचगव्य हेयर टॉनिक (Hair Tonic)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-05-028",
-      "product_name": "पंचगव्य हेयर ऑयल (Hair Oil)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
+      "candidates_checked": 3
     }
   ]
 }

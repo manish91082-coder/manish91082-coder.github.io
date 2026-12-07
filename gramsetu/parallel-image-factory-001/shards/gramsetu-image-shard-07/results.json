@@ -1,10 +1,10 @@
 {
-  "batch": "PARALLEL-IMAGE-FACTORY-001-07",
-  "requested_skus": 10,
-  "candidate_images": 2,
+  "batch": "PARALLEL-IMAGE-FACTORY-RETRY-20261207-07",
+  "requested_skus": 6,
+  "candidate_images": 1,
   "human_approved": 0,
   "production_eligible": 0,
-  "skus_without_clean_match": 8,
+  "skus_without_clean_match": 5,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -13,106 +13,67 @@
     "duplicate_sha256_reject": true,
     "auto_skip_and_retry": true,
     "human_approval_queue": false,
-    "direct_github_pages_publish": true
+    "direct_github_pages_publish": true,
+    "review_only": true,
+    "human_approval_required": true
   },
   "published": [
     {
-      "product_id": "KBR-05-045",
-      "product_name": "पंचगव्य जैविक कीट प्रतिरोधक (Natural Insect Repellent)",
+      "product_id": "KBR-05-029",
+      "product_name": "पंचगव्य बॉडी लोशन (Body Lotion)",
       "category_group": "panchagavya",
-      "source_page_url": "https://www.freepik.com/premium-psd/insect-repellent-isolated-png-white-background_372297767.htm",
-      "source_image_url": "https://img.freepik.com/premium-psd/insect-repellent-isolated-png-white-background_1278073-565.jpg?w=2000",
-      "source_title": "Insect Repellent Isolated Png On White Background | Premium AI-generated PSD",
-      "source_sha256": "bef6587151ea681f2e7a641cec3a08a9184da0e87500a8202ce8cefdcc86fd28",
-      "webp_sha256": "26e661b5fa8b5437865dafba3abc7491eee1de659b9c8cad8f86d7f6c6a5d014",
+      "source_page_url": "https://www.freepik.com/premium-ai-image/white-body-lotion-sample-isolated-white-background-from-close-top-view_79009489.htm",
+      "source_image_url": "https://img.freepik.com/premium-photo/white-body-lotion-sample-isolated-white-background-from-close-top-view_908985-100377.jpg?w=2000",
+      "source_title": "Premium AI Image | White body lotion sample isolated on white background from a close top view",
+      "source_sha256": "65d336cbc1e1c1ce0a0fd45fb47b9ce825cd6f43e0af619667c4f1189f5b18f8",
+      "webp_sha256": "b1372fe10388bba25003a9313fdf3ef60a2d7d191fa455cac79a0a376002141e",
       "width": 1600,
-      "height": 1600,
+      "height": 1066,
       "ocr_text": [],
       "candidates_checked": 1,
       "review_status": "UNVERIFIED_CANDIDATE_ONLY",
       "human_approved": false,
       "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-07/images/KBR-05-045.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-07/images/KBR-05-045.webp",
-      "published": true
-    },
-    {
-      "product_id": "KBR-05-048",
-      "product_name": "पंचगव्य पूजा किट (Panchgavya Pooja Kit)",
-      "category_group": "panchagavya",
-      "source_page_url": "https://vedicarpan.com/product/maa-lakshmi-pooja-kit/",
-      "source_image_url": "https://vedicarpan.com/wp-content/uploads/2021/10/5-scaled.jpg",
-      "source_title": "Panchgavya Maa Laxmi Pooja Kit - VedicArpan.com",
-      "source_sha256": "c2bd8baa4a95faa921afe2d88736504851598d38ba4d77daaa02e7ba6d7ebaa9",
-      "webp_sha256": "d5efc333ba09a6d7cd1adda4ce83d842b274501d2d277c24d5da77d7a9b71083",
-      "width": 1600,
-      "height": 1152,
-      "ocr_text": [],
-      "candidates_checked": 5,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-07/images/KBR-05-048.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-07/images/KBR-05-048.webp",
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-07/images/KBR-05-029.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-07/images/KBR-05-029.webp",
       "published": true
     }
   ],
   "pending": [
     {
-      "product_id": "KBR-05-040",
-      "product_name": "पंचगव्य प्रीमियम वेलनेस किट (Premium Wellness Kit)",
-      "category_group": "panchagavya",
+      "product_id": "KBR-03-067",
+      "product_name": "अपशिष्ट उपचार एक्टिवेटर (Waste Treatment Activator)",
+      "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
+      "candidates_checked": 0
     },
     {
-      "product_id": "KBR-05-041",
-      "product_name": "पंचगव्य पशु त्वचा स्प्रे (Veterinary Skin Spray)",
-      "category_group": "panchagavya",
+      "product_id": "KBR-03-080",
+      "product_name": "इको-इंडस्ट्रियल कॉम्बो (Eco Industrial Combo)",
+      "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
-    },
-    {
-      "product_id": "KBR-05-042",
-      "product_name": "पंचगव्य खुर देखभाल घोल (Hoof Care Solution)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
-    },
-    {
-      "product_id": "KBR-05-043",
-      "product_name": "पंचगव्य पशु स्वच्छता घोल (Animal Hygiene Solution)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 5
-    },
-    {
-      "product_id": "KBR-05-044",
-      "product_name": "पंचगव्य डेयरी शेड क्लीनर (Dairy Shed Cleaner)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
-    },
-    {
-      "product_id": "KBR-05-047",
-      "product_name": "पंचगव्य हवन सामग्री (Panchgavya Havan Mix)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
+      "candidates_checked": 0
     },
     {
       "product_id": "KBR-05-049",
       "product_name": "पंचगव्य अभिषेक द्रव्य (Abhishek Solution)",
       "category_group": "panchagavya",
       "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0038",
+      "product_name": "हस्तनिर्मित धातु घंटी / bell décor",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
       "candidates_checked": 1
     },
     {
-      "product_id": "KBR-05-050",
-      "product_name": "पंचगव्य मंदिर उपयोग पैक (Temple Utility Pack)",
-      "category_group": "panchagavya",
+      "product_id": "KBR-04-029",
+      "product_name": "कार्बन समृद्ध खाद (Carbon Rich Compost)",
+      "category_group": "biogas",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
+      "candidates_checked": 6
     }
   ]
 }

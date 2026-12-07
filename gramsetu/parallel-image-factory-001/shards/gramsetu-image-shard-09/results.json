@@ -1,10 +1,10 @@
 {
-  "batch": "PARALLEL-IMAGE-FACTORY-001-09",
-  "requested_skus": 2,
+  "batch": "PARALLEL-IMAGE-FACTORY-RETRY-20261207-09",
+  "requested_skus": 6,
   "candidate_images": 2,
   "human_approved": 0,
   "production_eligible": 0,
-  "skus_without_clean_match": 0,
+  "skus_without_clean_match": 4,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -13,49 +13,80 @@
     "duplicate_sha256_reject": true,
     "auto_skip_and_retry": true,
     "human_approval_queue": false,
-    "direct_github_pages_publish": true
+    "direct_github_pages_publish": true,
+    "review_only": true,
+    "human_approval_required": true
   },
   "published": [
     {
-      "product_id": "MP-0136",
-      "product_name": "coriander spice blends",
-      "category_group": "spices",
-      "source_page_url": "https://thespicelibrary.com.au/products/spices-herbs/coriander-seeds-ground/",
-      "source_image_url": "https://thespicelibrary.com.au/wp-content/uploads/2013/09/coriander-powder.jpg",
-      "source_title": "Coriander Seeds Ground - Coriander Powder The Spice Library",
-      "source_sha256": "a36c20055e8d1e5130acb242e5b4de3c8b68f9a3297af5da5654489ce31f6dbc",
-      "webp_sha256": "89eb572deb2bb1913cf3faea841fdf49b15f9f701dd1ebbfbf9e9ce8dbc9d280",
-      "width": 1000,
-      "height": 1000,
+      "product_id": "KBR-06-003",
+      "product_name": "गोमय फोटो फ्रेम (Photo Frame)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.istockphoto.com/photo/picture-frame-isolated-on-white-gm918221618-252590089",
+      "source_image_url": "https://media.istockphoto.com/id/918221618/photo/picture-frame-isolated-on-white.jpg?s=1024x1024&w=is&k=20&c=_02CAxk_PbwKkryBBWIOnmxQg-p4sNvyTbEApoJ1J5g=",
+      "source_title": "Picture Frame Isolated On White Stock Photo - Download Image Now - Antique, Art, Blank - iStock",
+      "source_sha256": "078d0b05e88acd3a75646dc729a921988d1f308ef7e5345669f00288776f86b2",
+      "webp_sha256": "3bceed25ab22f3a92a55e9e9ab8d3276c2f3de15baa9275fc7f73bc729382ce1",
+      "width": 1016,
+      "height": 1024,
       "ocr_text": [],
-      "candidates_checked": 4,
+      "candidates_checked": 5,
       "review_status": "UNVERIFIED_CANDIDATE_ONLY",
       "human_approved": false,
       "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-09/images/MP-0136.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-09/images/MP-0136.webp",
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-09/images/KBR-06-003.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-09/images/KBR-06-003.webp",
       "published": true
     },
     {
-      "product_id": "MP-0163",
-      "product_name": "turmeric spice blends",
-      "category_group": "spices",
-      "source_page_url": "https://www.freepik.com/premium-ai-image/turmeric-spice-roots-powder-isolated-white-halved-turmeric-rhizome-curcuma-longa-spice_58799562.htm",
-      "source_image_url": "https://img.freepik.com/premium-photo/turmeric-spice-roots-powder-isolated-white-halved-turmeric-rhizome-curcuma-longa-spice_161301-10372.jpg",
-      "source_title": "Premium Photo | Turmeric spice roots and powder isolated on white ...",
-      "source_sha256": "8a2c9731110ab763473c48ee5a398153b69daf598907c0f1fb9112fba87a5916",
-      "webp_sha256": "7820c4bf3c0b0c6d165dadd0fc7e7a6e05703f0d873144bde24902d4b7adb06a",
-      "width": 626,
-      "height": 418,
+      "product_id": "KBR-04-031",
+      "product_name": "जैव उर्वरक (Bio Fertilizer)",
+      "category_group": "biogas",
+      "source_page_url": "https://www.indiamart.com/proddetail/organic-bio-fertilizer-13509861930.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2023/9/340200957/AY/LJ/SU/7675900/organic-bio-fertilizer-1000x1000.png",
+      "source_title": "Granules Organic Bio Fertilizer, For Agriculture, Target Crops: Vegetables at ₹ 67/kg in Renigunta",
+      "source_sha256": "8ef0536a6f9a5147e711b895cf0b1a1a2bdfa8bfc39e1401b330a386e6e43eb0",
+      "webp_sha256": "63d0869d4ea996fcbce6b6aaaec85ab612dfb06256696756b659ec804b6e9280",
+      "width": 1000,
+      "height": 1000,
       "ocr_text": [],
-      "candidates_checked": 2,
+      "candidates_checked": 3,
       "review_status": "UNVERIFIED_CANDIDATE_ONLY",
       "human_approved": false,
       "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-09/images/MP-0163.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-09/images/MP-0163.webp",
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-09/images/KBR-04-031.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-09/images/KBR-04-031.webp",
       "published": true
     }
   ],
-  "pending": []
+  "pending": [
+    {
+      "product_id": "KBR-03-069",
+      "product_name": "बायो रिमेडिएशन कॉन्सन्ट्रेट (Bioremediation Concentrate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-03-082",
+      "product_name": "नैनो बायो एक्टिवेटर (Nano Bio Activator)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-033",
+      "product_name": "पंचगव्य उबटन (Herbal Ubtan)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "CRAFT-0041",
+      "product_name": "छिंदवाड़ा terracotta décor",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    }
+  ]
 }

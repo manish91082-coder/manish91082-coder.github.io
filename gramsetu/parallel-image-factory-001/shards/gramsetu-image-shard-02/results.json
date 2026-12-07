@@ -1,10 +1,10 @@
 {
-  "batch": "PARALLEL-IMAGE-FACTORY-001-02",
-  "requested_skus": 10,
-  "candidate_images": 3,
+  "batch": "PARALLEL-IMAGE-FACTORY-RETRY-20261207-02",
+  "requested_skus": 6,
+  "candidate_images": 1,
   "human_approved": 0,
   "production_eligible": 0,
-  "skus_without_clean_match": 7,
+  "skus_without_clean_match": 5,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -13,119 +13,67 @@
     "duplicate_sha256_reject": true,
     "auto_skip_and_retry": true,
     "human_approval_queue": false,
-    "direct_github_pages_publish": true
+    "direct_github_pages_publish": true,
+    "review_only": true,
+    "human_approval_required": true
   },
   "published": [
     {
-      "product_id": "KBR-03-071",
-      "product_name": "जैविक जल शोधक बेस (Bio Water Treatment Base)",
-      "category_group": "gomutra",
-      "source_page_url": "https://wxgongyuan.en.made-in-china.com/product/QFMfTPrKqYVx/China-Oil-Water-Separator-Cavitation-Air-Flotation-Caf-Bio-Wastewater-Pretreatment-Equipment.html",
-      "source_image_url": "https://image.made-in-china.com/2f0j00sMioykUnyhbq/Oil-Water-Separator-Cavitation-Air-Flotation-Caf-Bio-Wastewater-Pretreatment-Equipment.jpg",
-      "source_title": "Oil-Water Separator Cavitation Air Flotation Caf Bio Wastewater Pretreatment Equipment - 2026 ...",
-      "source_sha256": "ab6e4e24d5f9ae7d27f264745faad0c9efd40f119a73f706cc7a1afc37bdbcda",
-      "webp_sha256": "7d49bc7c4d3b0d2acecb41d73c859627fa65f426abf16d804691541bf6eecaa5",
-      "width": 800,
-      "height": 800,
-      "ocr_text": [],
-      "candidates_checked": 4,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-02/images/KBR-03-071.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-02/images/KBR-03-071.webp",
-      "published": true
-    },
-    {
-      "product_id": "KBR-03-075",
-      "product_name": "अनुसंधान ग्रेड गोमूत्र अर्क (Research Grade Distillate)",
-      "category_group": "gomutra",
-      "source_page_url": "https://www.indiamart.com/proddetail/coconut-fatty-acid-distillate-4687022830.html",
-      "source_image_url": "https://3.imimg.com/data3/WY/NO/MY-641821/coconut-fatty-acid-distillate-500x500.jpg",
-      "source_title": "Liquid Coconut Fatty Acid Distillate, For Industrial, Grade Standard: Bio-Tech Grade at ₹ 140/kg ...",
-      "source_sha256": "e866ec647e2919cc64ec3a1531dd10043952301e049c9daeafb2c14bc1a78eb9",
-      "webp_sha256": "1920cb2222242429735b163c7f6afbdf1d62ef99cbe39a01bf90fa349198cd2b",
-      "width": 500,
-      "height": 500,
-      "ocr_text": [],
-      "candidates_checked": 2,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-02/images/KBR-03-075.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-02/images/KBR-03-075.webp",
-      "published": true
-    },
-    {
-      "product_id": "KBR-03-076",
-      "product_name": "प्रयोगशाला अभिकर्मक बेस (Laboratory Reagent Base)",
-      "category_group": "gomutra",
-      "source_page_url": "https://suntrine.en.made-in-china.com/product/GZetqxMcbNrU/China-15ml-PP-Transparent-Laboratory-Reagent-Bottle-Wide-Mouth-Reagent-Bottle-Reagent-Bottles-wide-mouth-Polypropylene.html",
-      "source_image_url": "https://image.made-in-china.com/2f0j00IdbWMeiqkNzP/15ml-PP-Transparent-Laboratory-Reagent-Bottle-Wide-Mouth-Reagent-Bottle-Reagent-Bottles-wide-mouth-Polypropylene.jpg",
-      "source_title": "15ml PP Transparent Laboratory Reagent Bottle Wide Mouth Reagent Bottle Reagent Bottles (wide ...",
-      "source_sha256": "d12b368d9c7e458f92ca072e0cb060209f1cdf1b871ba43cf9a9b370a2ae453e",
-      "webp_sha256": "65191e3a9941cd73f31f9adf4a545c47b7fece8e28735123c5d75545e1d0a3b0",
-      "width": 1000,
+      "product_id": "KBR-05-041",
+      "product_name": "पंचगव्य पशु त्वचा स्प्रे (Veterinary Skin Spray)",
+      "category_group": "panchagavya",
+      "source_page_url": "https://www.indiamart.com/proddetail/total-care-veterinary-skin-spray-2856809234955.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2025/7/528804809/LU/GE/QD/207383101/total-care-spray-1000x1000.jpeg",
+      "source_title": "Total Care Veterinary Skin Spray at ₹ 60/piece | Pharmaceutical Spray in Jodhpur | ID: 2856809234955",
+      "source_sha256": "e1b6ce691dd65f3577756b6f2f8251f84dc0619ea9665c58d9fe4b24caa031f0",
+      "webp_sha256": "1fc3ed433ee4b36db6e435c87276370efbb4323060a2e84f1fca07730d40a973",
+      "width": 750,
       "height": 1000,
       "ocr_text": [],
-      "candidates_checked": 2,
+      "candidates_checked": 3,
       "review_status": "UNVERIFIED_CANDIDATE_ONLY",
       "human_approved": false,
       "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-02/images/KBR-03-076.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-02/images/KBR-03-076.webp",
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-02/images/KBR-05-041.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-02/images/KBR-05-041.webp",
       "published": true
     }
   ],
   "pending": [
     {
-      "product_id": "KBR-03-068",
-      "product_name": "एफ्लुएंट ट्रीटमेंट बायो-बूस्टर (Effluent Treatment Bio-Booster)",
+      "product_id": "KBR-03-060",
+      "product_name": "प्रीमियम हर्बल केयर किट (Premium Herbal Care Kit)",
       "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
+      "candidates_checked": 0
     },
     {
-      "product_id": "KBR-03-069",
-      "product_name": "बायो रिमेडिएशन कॉन्सन्ट्रेट (Bioremediation Concentrate)",
+      "product_id": "KBR-03-075",
+      "product_name": "अनुसंधान ग्रेड गोमूत्र अर्क (Research Grade Distillate)",
       "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 1
     },
     {
-      "product_id": "KBR-03-070",
-      "product_name": "पर्यावरण पुनर्स्थापन घोल (Environmental Restoration Solution)",
-      "category_group": "gomutra",
+      "product_id": "KBR-05-019",
+      "product_name": "पंचगव्य ऑर्गेनिक इनपुट (Organic Farming Input)",
+      "category_group": "panchagavya",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 2
+      "candidates_checked": 0
     },
     {
-      "product_id": "KBR-03-072",
-      "product_name": "तालाब उपचार घोल (Pond Treatment Solution)",
-      "category_group": "gomutra",
+      "product_id": "CRAFT-0024",
+      "product_name": "हाथकरघा lugda / पारंपरिक drape",
+      "category_group": "crafts",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
+      "candidates_checked": 0
     },
     {
-      "product_id": "KBR-03-073",
-      "product_name": "एक्वाकल्चर बायो एक्टिवेटर (Aquaculture Bio Activator)",
-      "category_group": "gomutra",
+      "product_id": "CRAFT-0052",
+      "product_name": "जूट / प्राकृतिक रेशा baskets और storage",
+      "category_group": "textiles",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 4
-    },
-    {
-      "product_id": "KBR-03-074",
-      "product_name": "बायो कैटेलिस्ट बेस (Bio Catalyst Base)",
-      "category_group": "gomutra",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 4
-    },
-    {
-      "product_id": "KBR-03-077",
-      "product_name": "निर्यात गुणवत्ता गोमूत्र अर्क (Export Grade Gomutra Ark)",
-      "category_group": "gomutra",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
+      "candidates_checked": 1
     }
   ]
 }

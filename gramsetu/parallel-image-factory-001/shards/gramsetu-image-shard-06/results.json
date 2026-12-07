@@ -1,10 +1,10 @@
 {
-  "batch": "PARALLEL-IMAGE-FACTORY-001-06",
-  "requested_skus": 10,
-  "candidate_images": 0,
+  "batch": "PARALLEL-IMAGE-FACTORY-RETRY-20261207-06",
+  "requested_skus": 6,
+  "candidate_images": 1,
   "human_approved": 0,
   "production_eligible": 0,
-  "skus_without_clean_match": 10,
+  "skus_without_clean_match": 5,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -13,79 +13,67 @@
     "duplicate_sha256_reject": true,
     "auto_skip_and_retry": true,
     "human_approval_queue": false,
-    "direct_github_pages_publish": true
+    "direct_github_pages_publish": true,
+    "review_only": true,
+    "human_approval_required": true
   },
-  "published": [],
+  "published": [
+    {
+      "product_id": "CRAFT-0037",
+      "product_name": "wrought-iron garden / balcony décor",
+      "category_group": "crafts",
+      "source_page_url": "https://www.yakupyilmazboru.com/en/wrought-iron-products/wrought-iron-balconies",
+      "source_image_url": "https://www.yakupyilmazboru.com/en/uploads/products/wrought-iron-balconies-686a2aa94f9bb.jpg",
+      "source_title": "Wrought Iron Balconies - Yakup Yılmaz Boru",
+      "source_sha256": "93fad7921ca98cf8c0221e77bf5f0c28bc623fb6ffe4071fd9adcca063e39de1",
+      "webp_sha256": "e2a58f2bfb3648b29b2c5095c0141a2b9846fc04c381cb3fc51a1d96f68a2c21",
+      "width": 1000,
+      "height": 667,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-06/images/CRAFT-0037.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-06/images/CRAFT-0037.webp",
+      "published": true
+    }
+  ],
   "pending": [
     {
-      "product_id": "KBR-05-029",
-      "product_name": "पंचगव्य बॉडी लोशन (Body Lotion)",
+      "product_id": "KBR-03-065",
+      "product_name": "बायो-कल्चर एक्टिवेटर (Bio-Culture Activator)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-079",
+      "product_name": "ग्रीन टेक्नोलॉजी बायो पैक (Green Technology Bio Pack)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-025",
+      "product_name": "पंचगव्य फेस क्लेंज़र (Face Cleanser)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-05-048",
+      "product_name": "पंचगव्य पूजा किट (Panchgavya Pooja Kit)",
       "category_group": "panchagavya",
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 0
     },
     {
-      "product_id": "KBR-05-030",
-      "product_name": "पंचगव्य स्किन क्रीम (Skin Cream)",
-      "category_group": "panchagavya",
+      "product_id": "KBR-04-024",
+      "product_name": "ऑर्गेनिक कम्पोस्ट (Organic Compost)",
+      "category_group": "biogas",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-05-031",
-      "product_name": "पंचगव्य मॉइस्चराइज़र (Moisturizer)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
-    },
-    {
-      "product_id": "KBR-05-032",
-      "product_name": "पंचगव्य फेस पैक (Face Pack)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-05-033",
-      "product_name": "पंचगव्य उबटन (Herbal Ubtan)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-05-034",
-      "product_name": "पंचगव्य लिप बाम (Lip Balm)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 5
-    },
-    {
-      "product_id": "KBR-05-036",
-      "product_name": "पंचगव्य सैनिटाइज़र (Natural Sanitizer)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-05-037",
-      "product_name": "पंचगव्य फ्लोर क्लीनर (Natural Floor Cleaner)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
-    },
-    {
-      "product_id": "KBR-05-038",
-      "product_name": "पंचगव्य मल्टीपर्पज़ क्लीनर (Multipurpose Cleaner)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "KBR-05-039",
-      "product_name": "पंचगव्य एयर फ्रेशनर (Natural Air Freshener)",
-      "category_group": "panchagavya",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
+      "candidates_checked": 3
     }
   ]
 }

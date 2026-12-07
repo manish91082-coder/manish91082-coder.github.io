@@ -1,10 +1,10 @@
 {
-  "batch": "PARALLEL-IMAGE-FACTORY-001-03",
-  "requested_skus": 10,
+  "batch": "PARALLEL-IMAGE-FACTORY-RETRY-20261207-03",
+  "requested_skus": 6,
   "candidate_images": 1,
   "human_approved": 0,
   "production_eligible": 0,
-  "skus_without_clean_match": 9,
+  "skus_without_clean_match": 5,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -13,93 +13,67 @@
     "duplicate_sha256_reject": true,
     "auto_skip_and_retry": true,
     "human_approval_queue": false,
-    "direct_github_pages_publish": true
+    "direct_github_pages_publish": true,
+    "review_only": true,
+    "human_approval_required": true
   },
   "published": [
     {
-      "product_id": "KBR-03-083",
-      "product_name": "हाई पोटेंसी गोमूत्र अर्क (High Potency Gomutra Ark)",
+      "product_id": "KBR-03-076",
+      "product_name": "प्रयोगशाला अभिकर्मक बेस (Laboratory Reagent Base)",
       "category_group": "gomutra",
-      "source_page_url": "https://govigyanshop.com/product/gomutra-ark-500ml/",
-      "source_image_url": "https://govigyanshop.com/wp-content/uploads/2025/03/Gomutra-Ark-500ml-02-600x600.jpg",
-      "source_title": "Goumotra Ark 500 ml | Pure Cow Gomutra Ark Online - Govigyan",
-      "source_sha256": "aa4b20cdd80eba08b87becd73018f9d8773a08f7ac5217094d25f7d6f5d09bc1",
-      "webp_sha256": "a03d0777a9934850028d3144d542103f9681f24cda3057807b00700848bba760",
-      "width": 600,
-      "height": 600,
+      "source_page_url": "https://suntrine.en.made-in-china.com/product/GZetqxMcbNrU/China-15ml-PP-Transparent-Laboratory-Reagent-Bottle-Wide-Mouth-Reagent-Bottle-Reagent-Bottles-wide-mouth-Polypropylene.html",
+      "source_image_url": "https://image.made-in-china.com/2f0j00IdbWMeiqkNzP/15ml-PP-Transparent-Laboratory-Reagent-Bottle-Wide-Mouth-Reagent-Bottle-Reagent-Bottles-wide-mouth-Polypropylene.jpg",
+      "source_title": "15ml PP Transparent Laboratory Reagent Bottle Wide Mouth Reagent Bottle Reagent Bottles (wide ...",
+      "source_sha256": "d12b368d9c7e458f92ca072e0cb060209f1cdf1b871ba43cf9a9b370a2ae453e",
+      "webp_sha256": "65191e3a9941cd73f31f9adf4a545c47b7fece8e28735123c5d75545e1d0a3b0",
+      "width": 1000,
+      "height": 1000,
       "ocr_text": [],
-      "candidates_checked": 3,
+      "candidates_checked": 2,
       "review_status": "UNVERIFIED_CANDIDATE_ONLY",
       "human_approved": false,
       "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-03/images/KBR-03-083.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-03/images/KBR-03-083.webp",
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-03/images/KBR-03-076.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-03/images/KBR-03-076.webp",
       "published": true
     }
   ],
   "pending": [
     {
-      "product_id": "KBR-03-078",
-      "product_name": "प्रीमियम बायोटेक किट (Premium Biotech Kit)",
-      "category_group": "gomutra",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 2
-    },
-    {
-      "product_id": "KBR-03-079",
-      "product_name": "ग्रीन टेक्नोलॉजी बायो पैक (Green Technology Bio Pack)",
-      "category_group": "gomutra",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 1
-    },
-    {
-      "product_id": "KBR-03-080",
-      "product_name": "इको-इंडस्ट्रियल कॉम्बो (Eco Industrial Combo)",
-      "category_group": "gomutra",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 2
-    },
-    {
-      "product_id": "KBR-03-081",
-      "product_name": "प्रीमियम गोमूत्र कॉन्सन्ट्रेट (Premium Gomutra Concentrate)",
+      "product_id": "KBR-03-062",
+      "product_name": "बायो-सर्फैक्टेंट बेस (Bio-Surfactant Base)",
       "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 0
     },
     {
-      "product_id": "KBR-03-082",
-      "product_name": "नैनो बायो एक्टिवेटर (Nano Bio Activator)",
-      "category_group": "gomutra",
+      "product_id": "KBR-05-021",
+      "product_name": "पंचगव्य हर्बल हैंडवॉश (Panchgavya Herbal Hand Wash)",
+      "category_group": "panchagavya",
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 6
     },
     {
-      "product_id": "KBR-03-084",
-      "product_name": "हर्बल इम्यूनो बूस्टर बेस (Herbal Immuno Booster Base)",
-      "category_group": "gomutra",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 2
-    },
-    {
-      "product_id": "KBR-03-085",
-      "product_name": "बायो डिफेंस कॉन्सन्ट्रेट (Bio Defense Concentrate)",
-      "category_group": "gomutra",
+      "product_id": "KBR-05-042",
+      "product_name": "पंचगव्य खुर देखभाल घोल (Hoof Care Solution)",
+      "category_group": "panchagavya",
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 6
     },
     {
-      "product_id": "KBR-03-086",
-      "product_name": "प्रीमियम आयुर्वेदिक अर्क (Premium Ayurvedic Distillate)",
-      "category_group": "gomutra",
+      "product_id": "CRAFT-0027",
+      "product_name": "हाथ से रंगी लकड़ी की गुड़िया",
+      "category_group": "crafts",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 1
+      "candidates_checked": 0
     },
     {
-      "product_id": "KBR-03-087",
-      "product_name": "हर्बल न्यूट्रास्यूटिकल बेस (Herbal Nutraceutical Base)",
-      "category_group": "gomutra",
+      "product_id": "CRAFT-0065",
+      "product_name": "शहडोल Dari / Kaleen",
+      "category_group": "textiles",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 2
+      "candidates_checked": 0
     }
   ]
 }
