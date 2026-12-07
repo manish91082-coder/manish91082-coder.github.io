@@ -1,0 +1,84 @@
+name: GramSetu BATCH65 Alternate MP Food Images
+on:
+  push:
+    paths:
+      - 'gramsetu/.run-batch65-alternates'
+permissions:
+  contents: write
+jobs:
+  publish-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download alternate exact-form candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/gramsetu-batch65/originals /tmp/gramsetu-batch65/webp
+          curl -fL --retry 2 --connect-timeout 15 --max-time 45 'https://res.cloudinary.com/perkchops/image/upload/c_scale%2Cw_656/v1600259692/ingredients/20208161534/ndfir2rjbilc4sum7xpl.png' -o /tmp/gramsetu-batch65/originals/MP-0181.png || true
+          curl -fL --retry 2 --connect-timeout 15 --max-time 45 'https://www.delishwithlove.com/cdn/shop/collections/Dosa_mix_-_collection_1.jpg?v=1731419814' -o /tmp/gramsetu-batch65/originals/MP-0178.jpg || true
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+          import hashlib,json
+          root=Path('/tmp/gramsetu-batch65')
+          specs={
+            'MP-0181':('ginger paste','https://perkchops.com/ingredients/ginger-paste','https://res.cloudinary.com/perkchops/image/upload/c_scale%2Cw_656/v1600259692/ingredients/20208161534/ndfir2rjbilc4sum7xpl.png',545),
+            'MP-0178':('multi-millet dosa mix','https://www.delishwithlove.com/collections/millet-dosa','https://www.delishwithlove.com/cdn/shop/collections/Dosa_mix_-_collection_1.jpg?v=1731419814',546)
+          }
+          results=[]
+          for sku,(name,page,url,cid) in specs.items():
+              srcs=list((root/'originals').glob(sku+'.*'))
+              if not srcs: continue
+              src=srcs[0]
+              try:
+                  with Image.open(src) as im:
+                      im=ImageOps.exif_transpose(im).convert('RGB')
+                      w,h=im.size
+                      if min(w,h)<300: continue
+                      out=root/'webp'/f'{sku}.webp'
+                      im.save(out,'WEBP',quality=90,method=6)
+                  data=out.read_bytes()
+                  results.append({'sku':sku,'candidate_id':cid,'product_name':name,'source_page_url':page,'source_image_url':url,'source_bytes':src.stat().st_size,'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'webp_bytes':len(data),'webp_sha256':hashlib.sha256(data).hexdigest(),'width':w,'height':h,'rights_status':'PENDING_REVIEW','visual_brand_status':'PASS_PREVIEW_ONLY','product_form_status':'PASS','pixel_review_status':'PENDING_REVIEW','preview_only':True,'human_approved':False,'production_approved':False})
+              except Exception as e: print('REJECTED',sku,str(e))
+          (root/'manifest.json').write_text(json.dumps({'batch':'BATCH65','images':results},ensure_ascii=False,indent=2),encoding='utf-8')
+          print(json.dumps(results,ensure_ascii=False,indent=2))
+          assert results,'No alternate image downloaded'
+          PY
+      - name: Publish review-only assets and gallery cards
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p gramsetu/batch65-review-images
+          cp /tmp/gramsetu-batch65/webp/*.webp gramsetu/batch65-review-images/
+          cp /tmp/gramsetu-batch65/manifest.json gramsetu/batch65-review-images/BATCH65-MANIFEST.json
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          m=json.loads(Path('gramsetu/batch65-review-images/BATCH65-MANIFEST.json').read_text(encoding='utf-8'))
+          p=Path('gramsetu/batch60-review-gallery.html'); html=p.read_text(encoding='utf-8')
+          for x in m['images']:
+              sku=x['sku']; marker=f'id="batch65-{sku}"'
+              if marker in html: continue
+              card=f'''<article class="card" id="batch65-{sku}"><img loading="lazy" src="batch65-review-images/{sku}.webp" alt="{x['product_name']}"><div><h2>{sku}</h2><p>{x['product_name']}</p><p class="meta">BATCH65 · {x['width']} × {x['height']}px · WebP · visible brand screen PASS on source preview · full-resolution pixel review PENDING · rights PENDING_REVIEW · review only</p><p><a href="{x['source_page_url']}" target="_blank" rel="noopener">Source product page</a></p></div></article>'''
+              html=html.replace('</main>',card+'</main>')
+          p.write_text(html,encoding='utf-8')
+          PY
+      - name: Commit review-only assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gramsetu/batch65-review-images gramsetu/batch60-review-gallery.html
+          git commit -m "GramSetu: publish BATCH65 alternate MP food images"
+          git push
+      - name: Upload QA report
+        uses: actions/upload-artifact@v4
+        with:
+          name: gramsetu-batch65-alternate-food-qa
+          path: /tmp/gramsetu-batch65/
+          if-no-files-found: error
