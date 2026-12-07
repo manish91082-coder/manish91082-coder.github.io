@@ -162,6 +162,22 @@
       "source_page_url": "https://gauamritnaturals.com/products/gau-amrit-panchgavya-soap",
       "expected_source_sha256": "0baea98a6e51b4aebea40f53f809fa53d6d9b16e2241d7912bd19eb473d4fbe7",
       "expected_webp_sha256": "8064b59f610a412588f1748f067e9f9163d07771870b055955f3a679eae23707"
+    },
+    {
+      "sku": "CRAFT-0002",
+      "product_name": "गोंड चित्रकला - लकड़ी का wall panel",
+      "image_url": "https://somefinehandicrafts.com/wp-content/uploads/2020/10/13-x-10.25-1.jpeg",
+      "source_page_url": "https://somefinehandicrafts.com/shop/art-works/gond-tribal-art/gond-tribal-art-wall-panel/",
+      "expected_source_sha256": "6cc6b783c92b79ae2811b5e38f19e854d6d5d47c4674645c4f8119a4cf322880",
+      "expected_webp_sha256": "aef41f6245d3b1407b7f922bd9ffa9976a81926b7ef1d8f6413d41f631ed31a7"
+    },
+    {
+      "sku": "CRAFT-0005",
+      "product_name": "जनजातीय भित्ति कला - handmade wall panel",
+      "image_url": "https://somefinehandicrafts.com/wp-content/uploads/2021/06/gond-art-wall-panel-1.jpg",
+      "source_page_url": "https://somefinehandicrafts.com/shop/art-works/gond-tribal-art/gond-tribal-art-wall-panel-vertical/",
+      "expected_source_sha256": "1c5e9e33fa60c68a02697e6b45d15b70d67b12a599c70006fa93325db0a7fcf0",
+      "expected_webp_sha256": "91282756e310d8a0879f811d6716ea54b9a473c6acec2e2e551933804d3ea581"
     }
   ]
 }
