@@ -1033,3 +1033,13 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - No new images are counted as catalogue-complete or production assets until shard artifacts are aggregated, image binaries are checked, public gallery HTTP is verified, and exact SKU records are reconciled to Neon/catalogue HTML. OCR is a text filter, not proof of brand-free imagery.
 
 - Dispatch result: parallel workflow run 47788643171 was created from commit b08c846f89d01c2bade638493e79079853ca28dc; GitHub currently reports it PENDING with no jobs started yet. The existing run 47787455318 remains IN_PROGRESS (last updated 2026-12-07T09:11:36Z), so the overlap guard is intentionally holding the new fan-out. No image counts have been credited.
+
+
+## 2026-12-07 · PARALLEL FACTORY EXECUTION CHECKPOINT / overlap guard
+
+- Rechecked GitHub Actions: original FAST-IMAGE-WAVE-001 run 47787455318 remains IN_PROGRESS; its only active step is Search, OCR-screen, deduplicate and publish. Last run update observed: 2026-12-07T09:11:36Z. No artifacts or worker outputs are available yet; no images credited.
+- Initial parallel workflow run 47788643171 was pending behind its first concurrency group. A new isolated concurrency group was committed at 272966851c71f9b014364b211f32edd367d6e5ae to prevent the old queued run from locking the new factory.
+- Current parallel run 47790163107 is IN_PROGRESS; job wait-for-current-wave is active. It checks the original run before allowing category fan-out, preventing duplicate processing of the same 100 SKU. The 2-hour stale threshold has not yet been reached at the last check, so category workers have not started.
+- Live Neon recheck: gramsetu_selected_scope_skus still has 121 PENDING_DISCOVERY rows. The first 100 are assigned to Parallel Image Factory 001; 21 remaining pending SKUs are reserved for the next disjoint wave after Wave 001 is reconciled. No status mutation was made to the SKU rows.
+- Operational next action: let the current 100-SKU wave finish or become stale under the guard; then verify 13 shard jobs, aggregate artifacts, public gallery and per-SKU live records. Launch the reserved 21 as the next wave without overlap.
+- This response's changes are committed to GitHub continuity and status. No image totals were increased.
