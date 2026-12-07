@@ -1238,3 +1238,14 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - This is a retrieval precision gate, not visual QA. It cannot prove brand-free pixels or exact SKU identity. The patched worker has not yet been executed in a new wave.
 - Important reconciliation: this current `status.json` snapshot is newer than some older continuity sections. Treat the new run state above as the latest factory checkpoint; do not treat older baseline counters in earlier sections as current run outputs.
 - Next action: construct a disjoint retry manifest from the 75 no-clean-match rows only, run the patched worker through the 13-shard hosted Actions matrix, inspect candidate images, and keep all unreviewed files out of the production catalogue/Neon SKU ledger.
+
+
+## 2026-12-07 · Semantic-gated retry wave prepared and queued (21:10 IST)
+
+- Created 13 disjoint retry manifests `retry-01.json` through `retry-13.json`, containing exactly the 75 `NO_CLEAN_MATCH` SKU rows from source run `47813658643` (12 shards × 6 and 1 shard × 5).
+- Workflow trigger was narrowed to the explicit control manifest `manifests/RETRY-20261207.json`, so shard manifests can be committed first without prematurely starting the matrix.
+- Workflow runner path was changed to read `manifests/retry-{{ matrix.shard }}.json`; worker script uses the semantic product-form hardening patch `9ecddcced7f337b286bccf979c9eed221e9c59ff`.
+- First trigger run `47815442001` started before the final runner-path correction and is currently processing the previous `shard-XX.json` manifests, not the isolated retry scope. It has 13 discover jobs running/completed and must be treated as an accidental duplicate of the earlier 100-SKU scope. Its outputs are candidate-only and must not be credited.
+- Corrected retry trigger run `47815499822` is queued behind the factory concurrency group. It has not started jobs yet. Expected source scope is exactly 75 pending IDs from the prior aggregate report.
+- No Neon SKU writes, no production image approvals. Do not count outputs from run `47815442001`; inspect and credit only the corrected retry run after its manifest/job state is confirmed.
+- Next: allow the current duplicate run to settle, then verify queued run `47815499822` actually reads retry manifests, 13 shards complete, aggregate reports exactly 75 requested, and every candidate remains review-only.
