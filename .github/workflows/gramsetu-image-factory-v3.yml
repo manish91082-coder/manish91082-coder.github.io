@@ -95,6 +95,7 @@ jobs:
         env:
           GRAMSETU_RUN_ID: ${{ github.run_id }}
           GRAMSETU_ARTIFACT_ROOT: /tmp/gramsetu-v3-artifacts
+          GRAMSETU_SOURCE_MANIFEST: ${{ inputs.manifest_path || 'gramsetu/parallel-image-factory-v3/MANIFEST-004.json' }}
         run: python scripts/gramsetu_parallel_wave_aggregate_v3.py
       - name: Commit only isolated gallery and run report
         run: |
