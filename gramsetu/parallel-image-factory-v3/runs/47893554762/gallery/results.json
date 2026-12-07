@@ -19078,8 +19078,9 @@
     "rejected": 40,
     "brand_or_packaging_reject": 13,
     "wrong_product_form_reject": 28,
-    "held": 21,
-    "remaining_full_size_qa_pending": 36,
+    "overlap": 1,
+    "held": 17,
+    "remaining_full_size_qa_pending": 40,
     "production_eligible": 0,
     "audit_file": "./QA-AUDIT.json"
   }

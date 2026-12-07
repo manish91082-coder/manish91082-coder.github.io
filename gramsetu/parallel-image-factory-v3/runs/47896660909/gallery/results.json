@@ -736,13 +736,15 @@
       "height": 1000,
       "ocr_text": [],
       "candidates_checked": 4,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0007.webp",
       "public_image_url": "./images/MP-0007.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Source is a Guatemalan teak bowl, not evidence for Betul-origin artisan product."
     },
     {
       "product_id": "MP-0049",
@@ -757,13 +759,15 @@
       "height": 730,
       "ocr_text": [],
       "candidates_checked": 1,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0049.webp",
       "public_image_url": "./images/MP-0049.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Source is ginger extract content; exact raw ginger product form is not established."
     },
     {
       "product_id": "MP-0122",
@@ -778,13 +782,15 @@
       "height": 720,
       "ocr_text": [],
       "candidates_checked": 2,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0122.webp",
       "public_image_url": "./images/MP-0122.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Kodo flour result comes from a marketplace listing; packaging/brand-free image status needs full-size check."
     },
     {
       "product_id": "MP-0142",
@@ -824,13 +830,15 @@
       "height": 720,
       "ocr_text": [],
       "candidates_checked": 6,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0263.webp",
       "public_image_url": "./images/MP-0263.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Yogurt image is a cultured dairy reference, but exact curd SKU mapping needs confirmation."
     },
     {
       "product_id": "KBR-01-002",
@@ -851,7 +859,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/KBR-01-002.webp",
       "public_image_url": "./images/KBR-01-002.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     },
     {
       "product_id": "KBR-01-063",
@@ -866,13 +876,15 @@
       "height": 916,
       "ocr_text": [],
       "candidates_checked": 2,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_HOLD",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/KBR-01-063.webp",
       "public_image_url": "./images/KBR-01-063.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_HOLD",
+      "qa_reason": "Flavoured milk image is a generic milk splash reference; exact product form/flavour needs confirmation."
     },
     {
       "product_id": "FRD-034",
@@ -893,7 +905,9 @@
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/FRD-034.webp",
       "public_image_url": "./images/FRD-034.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "FULL_SIZE_QA_PENDING",
+      "qa_reason": "No obvious thumbnail-level rejection; full-size brand, form, integrity and rights review remains mandatory."
     }
   ],
   "pending": [
@@ -985,8 +999,8 @@
   "qa_summary": {
     "thumbnail_reviewed": 8,
     "rejected": 1,
-    "held": 0,
-    "remaining_full_size_qa_pending": 7,
+    "held": 5,
+    "remaining_full_size_qa_pending": 2,
     "production_eligible": 0,
     "audit_file": "../../47893554762/gallery/QA-AUDIT.json"
   }

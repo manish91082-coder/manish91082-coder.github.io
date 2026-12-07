@@ -3499,10 +3499,10 @@
 
 - Downloaded and visually inspected the original 20 shard contact sheets and all 97 recovered SKU-specific WebP candidates. This was a thumbnail-level triage, not full-size legal/rights approval.
 - 40 of 97 candidates were rejected and quarantined: 13 visible branded/labelled packaging or pack images, plus 28 wrong/unproven product-form mismatches (one SKU overlaps both groups).
-- 21 additional candidates are held for source/provenance/semantic confirmation. Examples: Betul teak mapped to a Guatemalan bowl; Jhabua and Alirajpur lacquerware mapped to Japanese urushi; Mandla terracotta mapped to a South American idol; other generic sources without exact district/product evidence.
-- 36 remaining candidates are still full-size QA pending. None of the 57 retained/held candidates is approved for production; rights remain unknown.
+- 17 of the original 97 candidates are held for source/provenance/semantic confirmation. Examples: Betul teak mapped to a Guatemalan bowl; Jhabua and Alirajpur lacquerware mapped to Japanese urushi; Mandla terracotta mapped to a South American idol; other generic sources without exact district/product evidence.
+- 40 remaining candidates from the original 97 are still full-size QA pending. None of the 57 retained/held candidates is approved for production; rights remain unknown.
 - Neon updates were applied non-destructively: original batch 47893554762 now has 40 rows asset_status=REJECTED (27 product-form rejects, 12 brand rejects, 1 both) and 57 rows WEBP_READY/PENDING. Controlled test batch 47896660909 has 1 rejected candidate and 7 WEBP_READY/PENDING.
-- QA report committed at gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/QA-AUDIT.json. Gallery index hides the 40 rejected cards, labels 21 held cards, and leaves 36 as full-size QA pending.
+- QA report committed at gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/QA-AUDIT.json. Gallery index hides the 40 rejected cards, labels 17 held cards, and leaves 40 as full-size QA pending.
 - Main dashboard HTML updated in commit 6f3fc414284615b63f78d7ce04fc2e47af8427e9 to filter the rejected product IDs and label hold status. GitHub Pages live browser rendering remains unverified; the canonical Git source and Neon records are verified.
 - Next: full-resolution QA on the remaining 57 assets, starting with 21 holds and 36 pending; only exact-form, brand-free, unpackaged, integrity-checked, rights-cleared images may be promoted. Keep the remaining 1,013 SKU discovery queue intact and do not rerun completed discovery.
 
@@ -3514,9 +3514,17 @@
 - GitHub Pages build/deployment run [47899401061](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47899401061), run #693, completed SUCCESS: build job success, deploy job success, final run conclusion success.
 - Earlier Pages build #692 was cancelled when a higher-priority request was queued; #693 deployed the latest main branch successfully.
 - Public live dashboard verified at https://manish91082-coder.github.io/gramsetu/; its updated V7 QA summary is visible.
-- Public recovered gallery verified at https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/: 57 visible candidate cards; 40 rejected cards are hidden. 21 hold labels and 36 full-size-QA-pending items remain review-only.
+- Public recovered gallery verified at https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/: 57 visible candidate cards; 40 rejected cards are hidden. 17 hold labels and 40 full-size-QA-pending items remain review-only.
 - Public QA audit JSON verified at https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/QA-AUDIT.json.
 - Public controlled gallery verified at https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/: 7 visible candidates; labelled MP-0142 is rejected/hidden.
 - Neon totals across all batches: 115 WEBP_READY rows / 103 unique SKUs; 47 HTML_EMBEDDED rows / 47 unique SKUs; 338 REMOTE_CANDIDATE rows / 221 unique SKUs; 311 REJECTED rows / 161 unique SKUs; 32 PENDING rows / 23 unique SKUs. These are cross-batch records, not a single V7 batch count.
 - Dashboard static fallback metrics corrected to 162 review WebP records (WEBP_READY + HTML_EMBEDDED), 47 review HTML embeds, and 128 cumulative thumbnail-screened candidate records. Dynamic refresh continues to read Neon + status.json.
 - Production approval remains 0. The next stage is full-resolution QA of the 57 visible V7 candidates, not another full 1,110-SKU discovery wave.
+
+## 23. QA count reconciliation correction — 8 December 2026
+
+- Reconciled the original 97-SKU recovery manifest against the separate controlled 8-SKU test manifest. Four of the 21 hold IDs belong only to the controlled test, not the original 97; one hold SKU (MP-0007) overlaps both runs.
+- Correct original 97-run disposition: 97 total = 40 rejected + 17 held + 40 full-size QA pending. The recovered gallery therefore has 57 visible cards: 17 hold + 40 full-size QA pending.
+- Controlled 8-SKU test disposition: 8 total = 1 rejected + 5 held + 2 full-size QA pending; 7 visible cards.
+- Combined across both runs: 102 unique SKU IDs after 3 SKU overlaps = 40 rejected + 21 held + 41 full-size QA pending. Production approved remains 0.
+- Updated both gallery results/index files, the main dashboard summary, status.json and this continuity file to use the corrected per-run and combined counts. Neon snapshot remains synchronized with the global 21-ID hold list and 40-ID reject list.

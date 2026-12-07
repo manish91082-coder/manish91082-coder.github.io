@@ -5028,8 +5028,8 @@
     "visual_qa": {
       "reviewed": 97,
       "rejected": 40,
-      "held": 21,
-      "full_size_qa_pending": 36,
+      "held": 17,
+      "full_size_qa_pending": 40,
       "neon_rejected_rows": 40,
       "neon_review_only_rows": 57,
       "production_eligible": 0
@@ -5057,6 +5057,13 @@
       "rejected_unique_skus": 161,
       "pending_rows": 32,
       "pending_unique_skus": 23
+    },
+    "combined_latest_two_runs": {
+      "unique_skus": 102,
+      "rejected": 40,
+      "held": 21,
+      "full_size_qa_pending": 41,
+      "production_eligible": 0
     }
   },
   "visual_brand_screen_candidates": 128,
@@ -5174,8 +5181,8 @@
     "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/",
     "recovery_commit": "2ccdab75c6338623f74d9ccbeb5b3be392b8ea87",
     "visual_qa_rejected": 40,
-    "visual_qa_hold": 21,
-    "full_size_qa_pending": 36,
+    "visual_qa_hold": 17,
+    "full_size_qa_pending": 40,
     "live_gallery_verified": true,
     "visible_review_cards": 57,
     "qa_audit_live": true
@@ -5243,14 +5250,16 @@
     "visible_review_candidates": 7,
     "gallery_results_commit": "5b802e6c010ec6540cb34d50514cf51382724199",
     "gallery_html_commit": "7b976e0c952d651269cf6e6a704e927031db8b0d",
-    "live_gallery_verified": true
+    "live_gallery_verified": true,
+    "visual_qa_hold": 5,
+    "full_size_qa_pending": 2
   },
   "post_recovery_plan": {
     "next_stage": "V7-57-CANDIDATE-FULL-RESOLUTION-QA",
     "source_gallery": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/",
     "source_candidate_count": 57,
     "thumbnail_rejected": 40,
-    "semantic_provenance_hold": 21,
+    "semantic_provenance_hold": 17,
     "gates": [
       "full-resolution exact SKU form",
       "brand/logo/label/packaging and watermark",
@@ -5260,7 +5269,8 @@
     "automatic_promotion": false,
     "production_eligible": 0,
     "next_discovery_queue": 1013,
-    "full_1110_rerun_forbidden": true
+    "full_1110_rerun_forbidden": true,
+    "full_size_qa_pending": 40
   },
   "qa_rejected_product_ids": [
     "MP-0142",
@@ -5405,5 +5415,32 @@
     "live_controlled_gallery_verified": true,
     "verified_at": "2026-12-07T19:12:14Z",
     "notes": "Added root .nojekyll to bypass unnecessary Jekyll processing. Pages build #692 was cancelled while a higher-priority request waited; build #693 then completed successfully."
+  },
+  "qa_count_reconciliation": {
+    "at": "2026-12-08",
+    "original_97_run": {
+      "unique_skus": 97,
+      "rejected": 40,
+      "held": 17,
+      "full_size_qa_pending": 40,
+      "visible_cards": 57
+    },
+    "controlled_8_run": {
+      "unique_skus": 8,
+      "rejected": 1,
+      "held": 5,
+      "full_size_qa_pending": 2,
+      "visible_cards": 7
+    },
+    "overlap_skus": [
+      "MP-0007",
+      "MP-0142",
+      "FRD-034"
+    ],
+    "combined_unique_skus": 102,
+    "rejected_unique_skus": 40,
+    "held_unique_skus": 21,
+    "full_size_qa_pending_unique_skus": 41,
+    "note": "Earlier 21-held/36-pending split incorrectly assigned four controlled-test-only holds to the original 97-SKU run. Corrected per-run counts are 17/40; combined two-run counts are 21/41."
   }
 }

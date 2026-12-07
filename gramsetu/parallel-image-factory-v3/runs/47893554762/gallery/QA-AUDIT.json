@@ -8,8 +8,8 @@
   "visible_brand_or_packaging_reject_count": 13,
   "wrong_or_unproven_product_form_reject_count": 28,
   "overlap_count": 1,
-  "held_for_semantic_or_provenance_review": 21,
-  "remaining_full_size_review_pending": 36,
+  "held_for_semantic_or_provenance_review": 17,
+  "remaining_full_size_review_pending": 40,
   "rejected": {
     "brand_or_packaging": [
       {
@@ -186,24 +186,8 @@
       "reason": "Source is a Guatemalan teak bowl, not evidence for Betul-origin artisan product."
     },
     {
-      "id": "MP-0049",
-      "reason": "Source is ginger extract content; exact raw ginger product form is not established."
-    },
-    {
       "id": "MP-0102",
       "reason": "Bamboo lamp source is relevant, but thumbnail is ambiguous and full-size form needs confirmation."
-    },
-    {
-      "id": "MP-0122",
-      "reason": "Kodo flour result comes from a marketplace listing; packaging/brand-free image status needs full-size check."
-    },
-    {
-      "id": "MP-0263",
-      "reason": "Yogurt image is a cultured dairy reference, but exact curd SKU mapping needs confirmation."
-    },
-    {
-      "id": "KBR-01-063",
-      "reason": "Flavoured milk image is a generic milk splash reference; exact product form/flavour needs confirmation."
     },
     {
       "id": "KBR-01-034",
@@ -266,6 +250,6 @@
       "reason": "Jute bag form appears relevant, but source is a corporate-products listing; provenance/rights need review."
     }
   ],
-  "disposition": "Rejected candidates are marked REJECTED in Neon/status and hidden from the main candidate grid and visible recovery gallery. Held candidates remain review-only. Remaining candidates are not approved; full-size QA and rights review are still required.",
+  "disposition": "40 rejected candidates are hidden; 17 are held for semantic/provenance review; 40 remain full-size QA pending. No candidate is production-approved.",
   "production_eligible": 0
 }
