@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T08:50:00Z",
+  "updated_at": "2026-12-07T08:45:00Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "BATCH61 strict semantic discovery is running in GitHub Actions (run 47782083035); discovery step in progress. 10 controlled SKUs. No candidates are yet accepted or published. Previous selected-200 ledger remains 73 preview / 121 pending / 6 mapping hold.",
+  "site_status": "BATCH61 run 47782083035 SUCCESS, artifact audited. 10 requested SKUs produced 30 raw candidates across 10 SKUs; 0 accepted/published, 0 new HTML embeds, 0 human approvals, 0 production embeds. Neon ledger BATCH61=RESEARCH. Artifact/file naming still uses BATCH60 and is marked for correction. Latest Neon dashboard selected-200 snapshot 64 preview/right-pending, 6 mapping holds, 130 pending (timestamp 07:33Z); refresh live selected-scope table before next manifest.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2286,15 +2286,46 @@
   },
   "latest_execution": {
     "batch": "BATCH61-STRICT-SEMANTIC-VALIDATION",
-    "commit": "0da0a1b7cb64d4ac5d0dabe0111e137355dc8ccc",
-    "requested_skus": 10,
-    "workflow_status": "IN_PROGRESS",
-    "discovery_candidates_published": 0,
-    "pixel_qa_pass": 0,
-    "preview_published": 0,
-    "note": "Strict semantic filter smoke-validation batch. Candidate discovery output must be inspected before any publication.",
+    "trigger_commit": "0da0a1b7cb64d4ac5d0dabe0111e137355dc8ccc",
     "workflow_run_id": 47782083035,
-    "job": "discover",
-    "step": "Search relevant product pages and extract actual product images"
+    "workflow_status": "SUCCESS_ARTIFACT_AUDITED_NOT_PUBLISHED",
+    "requested_skus": 10,
+    "skus_with_candidates": 10,
+    "candidate_images_downloaded": 30,
+    "unique_candidate_source_sha256": 29,
+    "candidate_records_imported_to_neon": 0,
+    "webp_uploaded_to_review": 0,
+    "review_gallery_embeds": 0,
+    "full_resolution_pixel_qa_pass": 0,
+    "preview_published": 0,
+    "human_approved": 0,
+    "production_embedded": 0,
+    "artifact_id": 16043675331,
+    "artifact_digest": "sha256:c7eacd0f3149b99ac69882b9a41a8e9a6f951db033dca1640b3e74255584948e",
+    "artifact_expires_at": "2026-12-10T08:38:54Z",
+    "artifact_naming": "LEGACY_MISMATCH: gramsetu-batch60-text-discovery / BATCH60-text-discovery.zip",
+    "note": "30 downloaded candidates were audited. None were accepted for new preview publication; reject branded Panchagavya packs and Terracotta collage/text, hold low-resolution textile/craft candidates, and do not repeat three SKU images with existing historical assets. Neon BATCH61 research row recorded; no completion count inflated.",
+    "next_action": "Build corrected versioned discovery run and 100-SKU manifest from live Neon PENDING_DISCOVERY rows with historical candidate/media deduplication; do not repeat completed image work."
+  },
+  "batch61_audit": {
+    "run_id": 47782083035,
+    "artifact_id": 16043675331,
+    "requested_skus": 10,
+    "candidate_images": 30,
+    "sku_rows_with_candidates": 10,
+    "new_neon_candidate_rows": 0,
+    "new_preview_images": 0,
+    "new_html_embeds": 0,
+    "full_pixel_qa_pass": 0,
+    "approved": 0,
+    "production": 0,
+    "candidate_decision": "No new candidate passed safe publication gate; artifact retained for audit until 10 Dec 2026.",
+    "issues": [
+      "Workflow and output naming mismatch (BATCH60 labels, BATCH61 payload)",
+      "Collection composites and visible text",
+      "Branded Panchagavya packs",
+      "250px low-resolution images",
+      "Historical source/image conflicts"
+    ]
   }
 }
