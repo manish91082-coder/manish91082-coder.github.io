@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T10:48:41Z",
+  "updated_at": "2026-12-07T10:53:02.732Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Goal-focused checkpoint: all three disjoint Wave 002 workers are actively executing image search/OCR. No artifacts yet; no new verified images credited. Avoiding extra searches, duplicate runs, and unnecessary checks until workers finish.",
+  "site_status": "Wave 002: two of three shard artifacts inspected. Three candidate images downloaded; all three rejected at visual review for SKU mismatch, visible brand/logo, or bottle/packaging/product-form mismatch. Twelve SKUs across completed shards have no clean match. Shard 01 remains in progress. No new images credited, no Neon rows changed.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2371,7 +2371,7 @@
   },
   "wave_002": {
     "run_id": 47803319361,
-    "status": "IN_PROGRESS",
+    "status": "PARTIAL_OUTPUT_IN_PROGRESS",
     "sku_count": 21,
     "shards": 3,
     "shard_size": 7,
@@ -2384,10 +2384,18 @@
       "cause": "YAML parsed unquoted 01/02/03 as numeric 1/2/3, causing shard manifest FileNotFoundError; fixed by quoting matrix values."
     },
     "active_jobs": [
-      "discover (01)",
-      "discover (02)",
-      "discover (03)"
+      "discover (01)"
     ],
-    "stage": "All three workers are in image search/OCR; artifacts not yet uploaded"
+    "stage": "Shards 02 and 03 completed; artifacts reviewed. 3 candidate images found and all 3 rejected at visual review; 12 SKUs no clean match. Shard 01 still running.",
+    "artifacts_reviewed": 2,
+    "candidates_downloaded": 3,
+    "visual_review_rejected": 3,
+    "no_clean_match": 12,
+    "neon_rows_updated": 0,
+    "rejection_reasons": [
+      "KBR-04-043: bottles/containers rather than exact product-form photograph",
+      "KBR-04-047: bottle/product packaging image, not product-only form",
+      "KBR-04-049: visible MT brand logo and tea imagery; unrelated to compost tea extract"
+    ]
   }
 }
