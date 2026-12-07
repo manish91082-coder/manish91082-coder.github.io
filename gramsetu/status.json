@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T21:25:00+05:30",
+  "updated_at": "2026-12-07T21:40:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V3 run 47838716467: prepare SUCCESS; all 20/20 distinct shard jobs created and running after matrix output fix. First V3 run 47838560248 did not emit discover jobs and is not credited. Candidate counts remain unverified until artifact aggregation completes; no SKU completion or production publish credited.",
+  "site_status": "V3 run 47839376758: prepare success; 20 shards created and running. Previous completed run 47838716467 had 20/20 worker success and 30 candidate images/70 pending from 100 SKU, but aggregate push failed non-fast-forward so gallery was not committed. Rebase-before-push fix committed; new retry is in progress. No new images credited as deployed.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2755,19 +2755,25 @@
     "audit_at": "2026-12-07T21:05:00+05:30"
   },
   "parallel_image_factory_v3": {
-    "workflow_run_id": 47838716467,
-    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47838716467",
+    "workflow_run_id": 47839376758,
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47839376758",
     "manifest": "gramsetu/parallel-image-factory-v2/MANIFEST.json",
     "requested_skus": 100,
     "parallel_shards": 20,
     "prepare_status": "SUCCESS",
     "discover_jobs_created": 20,
     "discover_status": "IN_PROGRESS",
+    "previous_run": {
+      "id": 47838716467,
+      "workers_success": 20,
+      "candidate_images": 30,
+      "pending_or_skipped": 70,
+      "aggregate_push": "FAILED_NON_FAST_FORWARD",
+      "gallery_committed": false
+    },
     "candidate_images_verified": 0,
     "production_eligible": 0,
     "approval_mode": "AUTO_CANDIDATE_PREVIEW_NO_HUMAN_CLICK",
-    "production_publish": "BLOCKED_PENDING_MACHINE_QA_AND_RIGHTS",
-    "first_attempt_run_id": 47838560248,
-    "first_attempt_status": "FAILED_MATRIX_OUTPUT_WIRING_NO_DISCOVER_JOBS"
+    "production_publish": "BLOCKED_PENDING_SEMANTIC_QA_AND_RIGHTS"
   }
 }
