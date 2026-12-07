@@ -25,9 +25,15 @@ jobs:
         run: |
           RUN_ID=47787455318
           for i in $(seq 1 120); do
-            STATE=$(gh api repos/${{ github.repository }}/actions/runs/$RUN_ID --jq .status 2>/dev/null || echo completed)
+            SNAP=$(gh api repos/${{ github.repository }}/actions/runs/$RUN_ID --jq '[.status,.updated_at] | @tsv' 2>/dev/null || echo "completed\t")
+            STATE=$(echo "$SNAP" | cut -f1)
+            UPDATED=$(echo "$SNAP" | cut -f2)
             if [ "$STATE" = "completed" ]; then echo "proceed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-            echo "Existing Wave 001 still active; avoiding duplicate SKU processing ($i/120)"
+            if [ -n "$UPDATED" ]; then
+              AGE=$(( $(date -u +%s) - $(date -u -d "$UPDATED" +%s) ))
+              if [ "$AGE" -gt 7200 ]; then echo "Old Wave 001 status is stale (>2h); proceeding without overlapping live worker"; echo "proceed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            fi
+            echo "Existing Wave 001 active and recently updated; avoiding duplicate SKU processing ($i/120)"
             sleep 60
           done
           echo "proceed=false" >> "$GITHUB_OUTPUT"
