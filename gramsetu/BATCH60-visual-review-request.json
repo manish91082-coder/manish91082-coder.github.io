@@ -1,34 +1,27 @@
 {
   "batch": "BATCH60",
-  "purpose": "Four Madhya Pradesh Gond wall-panel product image variants from Some Fine Handicrafts. Download and inspect full-resolution product pixels for exact form and absence of company logos.",
+  "purpose": "Three organic fertilizer product candidates from separate source pages: dry bio-slurry, compost/manure blend, and mushroom compost. Verify exact material/form and no company logo at full resolution.",
   "items": [
     {
-      "sku": "CRAFT-0002-v1",
-      "product_name": "Gond Tribal Art Wall Panel image 1",
-      "category": "crafts",
-      "image_url": "https://somefinehandicrafts.com/wp-content/uploads/2020/10/13-x-10.25-1.jpeg",
-      "source_page_url": "https://somefinehandicrafts.com/shop/art-works/gond-tribal-art/gond-tribal-art-wall-panel/"
+      "sku": "KBR-04-023",
+      "product_name": "सूखी बायो-स्लरी खाद (Dry Bio-Slurry Manure)",
+      "category": "biogas",
+      "image_url": "https://cdn-img.freshdi.com/640x640/files/716c5c10223ea894bd0fdc5e6a5bda81.png",
+      "source_page_url": "https://freshdi.com/product/Cow-Dung-manure-QKpCVp"
     },
     {
-      "sku": "CRAFT-0002-v2",
-      "product_name": "Gond Tribal Art Wall Panel image 2",
-      "category": "crafts",
-      "image_url": "https://somefinehandicrafts.com/wp-content/uploads/2020/10/gond-art-panel2.jpg",
-      "source_page_url": "https://somefinehandicrafts.com/shop/art-works/gond-tribal-art/gond-tribal-art-wall-panel/"
+      "sku": "KBR-04-024",
+      "product_name": "ऑर्गेनिक कम्पोस्ट (Organic Compost)",
+      "category": "biogas",
+      "image_url": "https://amgardens.com/cdn/shop/files/EvergreenCompost_Manure1.jpg?v=1716571221&width=1200",
+      "source_page_url": "https://amgardens.com/products/black-kow-manure-copy"
     },
     {
-      "sku": "CRAFT-0005-v1",
-      "product_name": "Gond Tribal Art Vertical Wall Panel image 1",
-      "category": "crafts",
-      "image_url": "https://somefinehandicrafts.com/wp-content/uploads/2021/06/gond-art-wall-panel-1.jpg",
-      "source_page_url": "https://somefinehandicrafts.com/shop/art-works/gond-tribal-art/gond-tribal-art-wall-panel-vertical/"
-    },
-    {
-      "sku": "CRAFT-0005-v2",
-      "product_name": "Gond Tribal Art Vertical Wall Panel image 2",
-      "category": "crafts",
-      "image_url": "https://somefinehandicrafts.com/wp-content/uploads/2021/06/gond-art-wall-panel-3.jpg",
-      "source_page_url": "https://somefinehandicrafts.com/shop/art-works/gond-tribal-art/gond-tribal-art-wall-panel-vertical/"
+      "sku": "KBR-04-039",
+      "product_name": "मशरूम कम्पोस्ट बेस (Mushroom Compost Base)",
+      "category": "biogas",
+      "image_url": "https://mobileimages.lowes.com/productimages/6bc29458-f2de-4f2a-9313-9735aa500d82/75112221.png?size=pdhism",
+      "source_page_url": "https://www.lowes.com/pd/Organic-Valley-40-lb-Compost-Provides-Organic-Nutrients/999989434"
     }
   ]
 }
