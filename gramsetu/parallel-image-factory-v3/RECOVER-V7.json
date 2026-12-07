@@ -1,0 +1,12 @@
+{
+  "request_id": "gramsetu-recover-v7-gallery-47893554762",
+  "source_run_id": 47893554762,
+  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-1110.json",
+  "expected_shards": 20,
+  "expected_candidate_images": 97,
+  "expected_pending_no_clean_match": 1013,
+  "source_neon_unique_skus": 97,
+  "candidate_only": true,
+  "production_eligible": 0,
+  "purpose": "Recover the original 20 shard artifacts from the failed aggregate publication run, rebuild the exact 97 WebP review gallery, merge only this run into latest status.json, sync Neon, and publish the gallery. No rediscovery."
+}
