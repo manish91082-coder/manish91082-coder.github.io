@@ -1,0 +1,981 @@
+{
+  "batch": "GRAMSETU-TARGETED-IMAGE-FACTORY-V7",
+  "run_id": "47896660909",
+  "shards_completed": 20,
+  "requested_skus": 20,
+  "candidate_images": 8,
+  "pending_or_skipped": 12,
+  "human_approval_required": false,
+  "production_eligible": 0,
+  "candidate_only": true,
+  "reports": [
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-00",
+      "requested_skus": 1,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 0,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "MP-0007",
+          "product_name": "Betul Teak - artisan collection",
+          "category_group": "crafts",
+          "source_page_url": "https://handmade.com/guatemalan-teak-wood-artisan-handmade-10-inch-bowl--forest-mosaic",
+          "source_image_url": "https://handmade.com/media-library/image.jpg?width=1000&id=54587270",
+          "source_title": "Guatemalan Teak Wood Artisan Handmade 10-inch Bowl 'Forest Mosaic' | Handmade: A Global Artisan ...",
+          "source_sha256": "5bd99b68cf3c7154e545aebb1edda04546fa6cc239bcf0cf644b18392d43640d",
+          "webp_sha256": "54eab1f83c4b91203f20ad5a69133b82126327f777bd54865dce8dd4d8d70665",
+          "width": 1000,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0007.webp",
+          "public_image_url": "./images/MP-0007.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": []
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-01",
+      "requested_skus": 1,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 0,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "MP-0049",
+          "product_name": "Tikamgarh Ginger",
+          "category_group": "spices",
+          "source_page_url": "https://www.greenskybio.com/blog5/ginger-extract-the-herbal-product-trend-you-should-know.html",
+          "source_image_url": "https://www.greenskybio.com/uploads/allimg/20231226/ginger-extract-2-.webp",
+          "source_title": "Ginger Extract: The Herbal Product Trend You Should Know.",
+          "source_sha256": "ac2f2be57d29f3ce71c785f54ffddfe372448de112408a3c3defde1a5d0b9f92",
+          "webp_sha256": "c5faf049c4166e3ea8dda5f758058b76fec37347bd4c04f20d369609804bd5d8",
+          "width": 730,
+          "height": 730,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0049.webp",
+          "public_image_url": "./images/MP-0049.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": []
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-02",
+      "requested_skus": 1,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 0,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "MP-0122",
+          "product_name": "kodo-kutki flour",
+          "category_group": "grains",
+          "source_page_url": "https://www.daraz.pk/products/kodo-millet-flour-454g-i429880879.html",
+          "source_image_url": "https://img.drz.lazcdn.com/static/pk/p/6a2c1d754d93e398d691cf1342f46a5f.jpg_720x720q80.jpg_.webp",
+          "source_title": "Kodo Millet Flour-454g | Daraz.pk",
+          "source_sha256": "8625479c5277b1c367a97d28746361c83368b1c9b60038950c4c6e272909361a",
+          "webp_sha256": "bf3e3224ce4522c86919b9246788f1e3957ef1c54217a514d49a3e0166e53a75",
+          "width": 720,
+          "height": 720,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0122.webp",
+          "public_image_url": "./images/MP-0122.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": []
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-03",
+      "requested_skus": 1,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 0,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "MP-0142",
+          "product_name": "aonla pickle / chutney",
+          "category_group": "produce",
+          "source_page_url": "https://umedmart.com/products/madhura-aonla-pickle-natural-ingredients-no-artificial-colour-pack-of-250-gm",
+          "source_image_url": "https://umedmart.com/cdn/shop/files/04MADHURAAwlaPickle250gm09.jpg?v=1744364071&width=1000",
+          "source_title": "MADHURA Aonla Pickle, Natural Ingredients, No Artificial Colour, Pack",
+          "source_sha256": "73c20b539c49a7f34e6eb04203a31fe447bdc59768b1664163eb5ac70b1a1d1a",
+          "webp_sha256": "516c45f39c24ebec86dc31a2c50da67fea52b1a69432a040604f1ea24a43bc19",
+          "width": 1000,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0142.webp",
+          "public_image_url": "./images/MP-0142.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": []
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-04",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0241",
+          "product_name": "महुआ फूल खाद्य grade product",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-05",
+      "requested_skus": 1,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 0,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "MP-0263",
+          "product_name": "दही / cultured curd",
+          "category_group": "rural-enterprise",
+          "source_page_url": "https://marysnest.com/questions-and-answers-about-making-l-reuteri-super-yogurt/",
+          "source_image_url": "https://marysnest.com/wp-content/uploads/2023/03/Super-Cultured-Dairy-Differences-side-1200x720.jpg",
+          "source_title": "Questions and Answers About Making L. Reuteri Super Yogurt - Mary's Nest",
+          "source_sha256": "6a8f72db9184157c32dcc8433db747f8bd15f1fcf4425548da173ab7524239dd",
+          "webp_sha256": "376fb445daa54f89ac0b5aabb59349efd0dfa3ee2e102c937e1022919cfade59",
+          "width": 1200,
+          "height": 720,
+          "ocr_text": [],
+          "candidates_checked": 6,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0263.webp",
+          "public_image_url": "./images/MP-0263.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": []
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-06",
+      "requested_skus": 1,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 0,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-01-002",
+          "product_name": "फुल क्रीम दूध (Full Cream Milk)",
+          "category_group": "dairy",
+          "source_page_url": "https://zeenews.india.com/hindi/food/benefits-of-full-cream-whole-milk/1047313",
+          "source_image_url": "https://hindi.cdn.zeenews.com/hindi/sites/default/files/2021/12/14/990496-milk-benefits.jpg?im=FitAndFill=(1200,900)",
+          "source_title": "benefits of full cream whole milk | फुल क्रीम दूध सेहत के लिए अच्छा या ...",
+          "source_sha256": "c92613047e017c1e8e7b8a6479786ed03b2df6f6a676b11e38940a8752528b1b",
+          "webp_sha256": "2795da6da87fef069ef37dd83acebbcbc4606e9062708b7ec41112a38ae567c3",
+          "width": 1200,
+          "height": 900,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/KBR-01-002.webp",
+          "public_image_url": "./images/KBR-01-002.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": []
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-07",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-02-025",
+          "product_name": "पूजा किट (Pooja Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 4
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-08",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-005",
+          "product_name": "जैविक कीटनाशक (Bio Pesticide)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-09",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-04-005",
+          "product_name": "संपीड़ित बायोगैस (Compressed Biogas)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-10",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-05-006",
+          "product_name": "पंचगव्य बीज उपचार घोल (Seed Treatment Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-11",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "FRD-054",
+          "product_name": "डिशवॉश लिक्विड",
+          "category_group": "homecare",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-12",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "CRAFT-0052",
+          "product_name": "जूट / प्राकृतिक रेशा baskets और storage",
+          "category_group": "textiles",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-13",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0008",
+          "product_name": "Bhind Mustard",
+          "category_group": "pantry",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-14",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "FRD-010",
+          "product_name": "मल्टीग्रेन आटा",
+          "category_group": "flours",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-15",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0013",
+          "product_name": "Damoh Gram",
+          "category_group": "pulses",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-16",
+      "requested_skus": 1,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 0,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-01-063",
+          "product_name": "फ्लेवर मिल्क (Flavoured Milk)",
+          "category_group": "",
+          "source_page_url": "https://actnss.org/resources/is-flavoured-milk-good-for-kids/",
+          "source_image_url": "https://actnss.org/wordpress/wp-content/uploads/2022/08/milk-splashing-strawberry-chocolate.jpg",
+          "source_title": "Is flavoured milk good for kids? | ACT Nutrition Support Service",
+          "source_sha256": "36be892507e0f392c17e1b1eee386f741ec6558d20cdd1c97ce085f0281469c9",
+          "webp_sha256": "4a72070f77e721508587cc3a8745689a06dc8edd570c175aeed44c2da343d927",
+          "width": 1145,
+          "height": 916,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/KBR-01-063.webp",
+          "public_image_url": "./images/KBR-01-063.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": []
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-17",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0030",
+          "product_name": "नर्मदापुरम स्थानीय प्रकृति एवं ग्रामीण अनुभव",
+          "category_group": "services",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-18",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0076",
+          "product_name": "banana fibre craft",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-AGGREGATE-PUBLICATION-CONTROLLED-20-SHARD-19",
+      "requested_skus": 1,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 0,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "FRD-034",
+          "product_name": "राई / सरसों",
+          "category_group": "spices",
+          "source_page_url": "https://foodishsnacks.com/product/whole-mustard-seeds-rai-sarson-100g/",
+          "source_image_url": "https://foodishsnacks.com/wp-content/uploads/2024/02/WHOLE-MUSTARD-SEEDS-W2-1024x1024.jpg",
+          "source_title": "WHOLE MUSTARD SEEDS/RAI/SARSON 100G - Foodish Snacks",
+          "source_sha256": "70360ac14655446314b7cc6f40885b8251582cf7b21f58d8b15d8681f50a02df",
+          "webp_sha256": "28a4d08bba41412c9b2be8754f818bf1a841a5960b84007863c019102b9ea6c9",
+          "width": 1024,
+          "height": 1024,
+          "ocr_text": [],
+          "candidates_checked": 5,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/FRD-034.webp",
+          "public_image_url": "./images/FRD-034.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": []
+    }
+  ],
+  "published": [
+    {
+      "product_id": "MP-0007",
+      "product_name": "Betul Teak - artisan collection",
+      "category_group": "crafts",
+      "source_page_url": "https://handmade.com/guatemalan-teak-wood-artisan-handmade-10-inch-bowl--forest-mosaic",
+      "source_image_url": "https://handmade.com/media-library/image.jpg?width=1000&id=54587270",
+      "source_title": "Guatemalan Teak Wood Artisan Handmade 10-inch Bowl 'Forest Mosaic' | Handmade: A Global Artisan ...",
+      "source_sha256": "5bd99b68cf3c7154e545aebb1edda04546fa6cc239bcf0cf644b18392d43640d",
+      "webp_sha256": "54eab1f83c4b91203f20ad5a69133b82126327f777bd54865dce8dd4d8d70665",
+      "width": 1000,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0007.webp",
+      "public_image_url": "./images/MP-0007.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "MP-0049",
+      "product_name": "Tikamgarh Ginger",
+      "category_group": "spices",
+      "source_page_url": "https://www.greenskybio.com/blog5/ginger-extract-the-herbal-product-trend-you-should-know.html",
+      "source_image_url": "https://www.greenskybio.com/uploads/allimg/20231226/ginger-extract-2-.webp",
+      "source_title": "Ginger Extract: The Herbal Product Trend You Should Know.",
+      "source_sha256": "ac2f2be57d29f3ce71c785f54ffddfe372448de112408a3c3defde1a5d0b9f92",
+      "webp_sha256": "c5faf049c4166e3ea8dda5f758058b76fec37347bd4c04f20d369609804bd5d8",
+      "width": 730,
+      "height": 730,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0049.webp",
+      "public_image_url": "./images/MP-0049.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "MP-0122",
+      "product_name": "kodo-kutki flour",
+      "category_group": "grains",
+      "source_page_url": "https://www.daraz.pk/products/kodo-millet-flour-454g-i429880879.html",
+      "source_image_url": "https://img.drz.lazcdn.com/static/pk/p/6a2c1d754d93e398d691cf1342f46a5f.jpg_720x720q80.jpg_.webp",
+      "source_title": "Kodo Millet Flour-454g | Daraz.pk",
+      "source_sha256": "8625479c5277b1c367a97d28746361c83368b1c9b60038950c4c6e272909361a",
+      "webp_sha256": "bf3e3224ce4522c86919b9246788f1e3957ef1c54217a514d49a3e0166e53a75",
+      "width": 720,
+      "height": 720,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0122.webp",
+      "public_image_url": "./images/MP-0122.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "MP-0142",
+      "product_name": "aonla pickle / chutney",
+      "category_group": "produce",
+      "source_page_url": "https://umedmart.com/products/madhura-aonla-pickle-natural-ingredients-no-artificial-colour-pack-of-250-gm",
+      "source_image_url": "https://umedmart.com/cdn/shop/files/04MADHURAAwlaPickle250gm09.jpg?v=1744364071&width=1000",
+      "source_title": "MADHURA Aonla Pickle, Natural Ingredients, No Artificial Colour, Pack",
+      "source_sha256": "73c20b539c49a7f34e6eb04203a31fe447bdc59768b1664163eb5ac70b1a1d1a",
+      "webp_sha256": "516c45f39c24ebec86dc31a2c50da67fea52b1a69432a040604f1ea24a43bc19",
+      "width": 1000,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0142.webp",
+      "public_image_url": "./images/MP-0142.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "MP-0263",
+      "product_name": "दही / cultured curd",
+      "category_group": "rural-enterprise",
+      "source_page_url": "https://marysnest.com/questions-and-answers-about-making-l-reuteri-super-yogurt/",
+      "source_image_url": "https://marysnest.com/wp-content/uploads/2023/03/Super-Cultured-Dairy-Differences-side-1200x720.jpg",
+      "source_title": "Questions and Answers About Making L. Reuteri Super Yogurt - Mary's Nest",
+      "source_sha256": "6a8f72db9184157c32dcc8433db747f8bd15f1fcf4425548da173ab7524239dd",
+      "webp_sha256": "376fb445daa54f89ac0b5aabb59349efd0dfa3ee2e102c937e1022919cfade59",
+      "width": 1200,
+      "height": 720,
+      "ocr_text": [],
+      "candidates_checked": 6,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0263.webp",
+      "public_image_url": "./images/MP-0263.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-01-002",
+      "product_name": "फुल क्रीम दूध (Full Cream Milk)",
+      "category_group": "dairy",
+      "source_page_url": "https://zeenews.india.com/hindi/food/benefits-of-full-cream-whole-milk/1047313",
+      "source_image_url": "https://hindi.cdn.zeenews.com/hindi/sites/default/files/2021/12/14/990496-milk-benefits.jpg?im=FitAndFill=(1200,900)",
+      "source_title": "benefits of full cream whole milk | फुल क्रीम दूध सेहत के लिए अच्छा या ...",
+      "source_sha256": "c92613047e017c1e8e7b8a6479786ed03b2df6f6a676b11e38940a8752528b1b",
+      "webp_sha256": "2795da6da87fef069ef37dd83acebbcbc4606e9062708b7ec41112a38ae567c3",
+      "width": 1200,
+      "height": 900,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/KBR-01-002.webp",
+      "public_image_url": "./images/KBR-01-002.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-01-063",
+      "product_name": "फ्लेवर मिल्क (Flavoured Milk)",
+      "category_group": "",
+      "source_page_url": "https://actnss.org/resources/is-flavoured-milk-good-for-kids/",
+      "source_image_url": "https://actnss.org/wordpress/wp-content/uploads/2022/08/milk-splashing-strawberry-chocolate.jpg",
+      "source_title": "Is flavoured milk good for kids? | ACT Nutrition Support Service",
+      "source_sha256": "36be892507e0f392c17e1b1eee386f741ec6558d20cdd1c97ce085f0281469c9",
+      "webp_sha256": "4a72070f77e721508587cc3a8745689a06dc8edd570c175aeed44c2da343d927",
+      "width": 1145,
+      "height": 916,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/KBR-01-063.webp",
+      "public_image_url": "./images/KBR-01-063.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "FRD-034",
+      "product_name": "राई / सरसों",
+      "category_group": "spices",
+      "source_page_url": "https://foodishsnacks.com/product/whole-mustard-seeds-rai-sarson-100g/",
+      "source_image_url": "https://foodishsnacks.com/wp-content/uploads/2024/02/WHOLE-MUSTARD-SEEDS-W2-1024x1024.jpg",
+      "source_title": "WHOLE MUSTARD SEEDS/RAI/SARSON 100G - Foodish Snacks",
+      "source_sha256": "70360ac14655446314b7cc6f40885b8251582cf7b21f58d8b15d8681f50a02df",
+      "webp_sha256": "28a4d08bba41412c9b2be8754f818bf1a841a5960b84007863c019102b9ea6c9",
+      "width": 1024,
+      "height": 1024,
+      "ocr_text": [],
+      "candidates_checked": 5,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/FRD-034.webp",
+      "public_image_url": "./images/FRD-034.webp",
+      "published": true,
+      "human_approval_required": false
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "MP-0241",
+      "product_name": "महुआ फूल खाद्य grade product",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-025",
+      "product_name": "पूजा किट (Pooja Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "KBR-03-005",
+      "product_name": "जैविक कीटनाशक (Bio Pesticide)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-005",
+      "product_name": "संपीड़ित बायोगैस (Compressed Biogas)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-006",
+      "product_name": "पंचगव्य बीज उपचार घोल (Seed Treatment Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "FRD-054",
+      "product_name": "डिशवॉश लिक्विड",
+      "category_group": "homecare",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0052",
+      "product_name": "जूट / प्राकृतिक रेशा baskets और storage",
+      "category_group": "textiles",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "MP-0008",
+      "product_name": "Bhind Mustard",
+      "category_group": "pantry",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "FRD-010",
+      "product_name": "मल्टीग्रेन आटा",
+      "category_group": "flours",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "MP-0013",
+      "product_name": "Damoh Gram",
+      "category_group": "pulses",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "MP-0030",
+      "product_name": "नर्मदापुरम स्थानीय प्रकृति एवं ग्रामीण अनुभव",
+      "category_group": "services",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "MP-0076",
+      "product_name": "banana fibre craft",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    }
+  ]
+}
