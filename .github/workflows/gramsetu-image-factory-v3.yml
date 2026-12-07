@@ -9,7 +9,7 @@ on:
       manifest_path:
         description: Source manifest path
         required: true
-        default: gramsetu/parallel-image-factory-v3/MANIFEST-003.json
+        default: gramsetu/parallel-image-factory-v3/MANIFEST-004.json
 permissions:
   contents: write
   actions: read
@@ -29,7 +29,7 @@ jobs:
       - id: matrix
         name: Generate disjoint 20-way SKU manifests
         env:
-          GRAMSETU_SOURCE_MANIFEST: ${{ inputs.manifest_path || 'gramsetu/parallel-image-factory-v3/MANIFEST-003.json' }}
+          GRAMSETU_SOURCE_MANIFEST: ${{ inputs.manifest_path || 'gramsetu/parallel-image-factory-v3/MANIFEST-004.json' }}
           GRAMSETU_SHARDS: '20'
         run: |
           python scripts/gramsetu_make_shards_v2.py
@@ -56,11 +56,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-gramsetu.txt
       - name: Install worker dependencies
         run: |
-          sudo apt-get update -qq
           sudo apt-get install -y -qq tesseract-ocr
-          python -m pip install --disable-pip-version-check ddgs requests Pillow pytesseract
+          python -m pip install --disable-pip-version-check --cache-dir ~/.cache/pip -r requirements-gramsetu.txt
       - uses: actions/download-artifact@v4
         with:
           name: gramsetu-v3-${{ github.run_id }}-manifests
