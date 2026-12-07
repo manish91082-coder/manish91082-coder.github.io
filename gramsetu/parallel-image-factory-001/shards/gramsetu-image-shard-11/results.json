@@ -1,8 +1,10 @@
 {
   "batch": "PARALLEL-IMAGE-FACTORY-001-11",
   "requested_skus": 2,
-  "images_published": 0,
-  "skus_without_clean_match": 2,
+  "candidate_images": 1,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "skus_without_clean_match": 1,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -13,21 +15,35 @@
     "human_approval_queue": false,
     "direct_github_pages_publish": true
   },
-  "published": [],
+  "published": [
+    {
+      "product_id": "CRAFT-0053",
+      "product_name": "हाथ से बुनी cane / natural fibre lamp décor",
+      "category_group": "crafts",
+      "source_page_url": "https://www.indiamart.com/proddetail/hanging-cane-lamp-for-decoration-2853200868833.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/PDFImage/2024/1/375152076/LA/ZY/QG/38856469/hanging-cane-lamp-for-decoration-1000x1000.png",
+      "source_title": "Hanging Cane Lamp, For Decoration, 1-Light at ₹ 1210/piece in Robertsganj | ID: 2853200868833",
+      "source_sha256": "9a9b60bb3e6e7f487bdd9a29e2213f713c219f8f37e6cd2e40787e058ac6847a",
+      "webp_sha256": "8739836dc2d31faff0d8d3ee14916673f43717848059139d56b4d83124c01adc",
+      "width": 1000,
+      "height": 854,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-11/images/CRAFT-0053.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-11/images/CRAFT-0053.webp",
+      "published": true
+    }
+  ],
   "pending": [
     {
       "product_id": "CRAFT-0050",
       "product_name": "बाँस का miniature Sanchi Stupa",
       "category_group": "crafts",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 5
-    },
-    {
-      "product_id": "CRAFT-0053",
-      "product_name": "हाथ से बुनी cane / natural fibre lamp décor",
-      "category_group": "crafts",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
+      "candidates_checked": 6
     }
   ]
 }

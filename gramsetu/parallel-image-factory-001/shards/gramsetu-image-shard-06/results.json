@@ -1,8 +1,10 @@
 {
   "batch": "PARALLEL-IMAGE-FACTORY-001-06",
   "requested_skus": 10,
-  "images_published": 3,
-  "skus_without_clean_match": 7,
+  "candidate_images": 0,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "skus_without_clean_match": 10,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -13,63 +15,18 @@
     "human_approval_queue": false,
     "direct_github_pages_publish": true
   },
-  "published": [
-    {
-      "product_id": "KBR-05-030",
-      "product_name": "पंचगव्य स्किन क्रीम (Skin Cream)",
-      "category_group": "panchagavya",
-      "source_page_url": "https://fineartamerica.com/featured/1-skin-layers-asklepios-medical-atlas.html",
-      "source_image_url": "https://images.fineartamerica.com/images-medium-large-5/1-skin-layers-asklepios-medical-atlas.jpg",
-      "source_title": "Skin Layers #1 Photograph by Asklepios Medical Atlas / Science Photo ...",
-      "source_sha256": "f2ad850a44d6b49ab4aec032f3d220dd89afd6453fedd66e3c8b3fc90e405ca5",
-      "webp_sha256": "06d9699b9f5c4c492ee5fdbef1a48954a60ab825ad4bbd57498446a89fcd7f12",
-      "width": 900,
-      "height": 900,
-      "ocr_text": [],
-      "candidates_checked": 4,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-06/images/KBR-05-030.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-06/images/KBR-05-030.webp",
-      "published": true
-    },
-    {
-      "product_id": "KBR-05-032",
-      "product_name": "पंचगव्य फेस पैक (Face Pack)",
-      "category_group": "panchagavya",
-      "source_page_url": "https://stablediffusionweb.com/image/11752617-highly-detailed-realistic-woman-s-face-portrait",
-      "source_image_url": "https://imgcdn.stablediffusionweb.com/2024/7/16/12b8d262-48a6-45c2-afa3-d1191cfdae73.jpg",
-      "source_title": "Highly Detailed Realistic Woman's Face Portrait | Stable Diffusion Online",
-      "source_sha256": "986a1f5c68266139e4f48cb61ec9c0ac1a9352b2025506059ab044c262d42a21",
-      "webp_sha256": "2afd5b93fdc04f71d6ad592d87059ff24779d938ed0ed415be41abb930317735",
-      "width": 1024,
-      "height": 1024,
-      "ocr_text": [],
-      "candidates_checked": 1,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-06/images/KBR-05-032.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-06/images/KBR-05-032.webp",
-      "published": true
-    },
-    {
-      "product_id": "KBR-05-034",
-      "product_name": "पंचगव्य लिप बाम (Lip Balm)",
-      "category_group": "panchagavya",
-      "source_page_url": "https://www.pinkavenueskincare.ca/collections/rvb-lab-the-makeup-lip-mania",
-      "source_image_url": "https://www.pinkavenueskincare.ca/cdn/shop/files/Lip_mania_routine_2080.png?v=1711409572&width=4160",
-      "source_title": "RVB The Makep Lip Mania, Toronto, Canada – Pink Avenue Skin Care",
-      "source_sha256": "5852b52f78923c1eb898ab98a1e7e09176dcb666575028ce6172651b4541ed41",
-      "webp_sha256": "0127ebcbe7da4a795d863ed052261a3356afee1346aaa57dfb1095e68cdce51a",
-      "width": 1600,
-      "height": 1600,
-      "ocr_text": [],
-      "candidates_checked": 3,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-06/images/KBR-05-034.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-06/images/KBR-05-034.webp",
-      "published": true
-    }
-  ],
+  "published": [],
   "pending": [
     {
       "product_id": "KBR-05-029",
       "product_name": "पंचगव्य बॉडी लोशन (Body Lotion)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-030",
+      "product_name": "पंचगव्य स्किन क्रीम (Skin Cream)",
       "category_group": "panchagavya",
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 0
@@ -82,11 +39,25 @@
       "candidates_checked": 6
     },
     {
+      "product_id": "KBR-05-032",
+      "product_name": "पंचगव्य फेस पैक (Face Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
       "product_id": "KBR-05-033",
       "product_name": "पंचगव्य उबटन (Herbal Ubtan)",
       "category_group": "panchagavya",
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-034",
+      "product_name": "पंचगव्य लिप बाम (Lip Balm)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
     },
     {
       "product_id": "KBR-05-036",
@@ -100,7 +71,7 @@
       "product_name": "पंचगव्य फ्लोर क्लीनर (Natural Floor Cleaner)",
       "category_group": "panchagavya",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
+      "candidates_checked": 6
     },
     {
       "product_id": "KBR-05-038",
@@ -114,7 +85,7 @@
       "product_name": "पंचगव्य एयर फ्रेशनर (Natural Air Freshener)",
       "category_group": "panchagavya",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
+      "candidates_checked": 6
     }
   ]
 }

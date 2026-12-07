@@ -1,7 +1,9 @@
 {
   "batch": "PARALLEL-IMAGE-FACTORY-001-04",
   "requested_skus": 2,
-  "images_published": 0,
+  "candidate_images": 0,
+  "human_approved": 0,
+  "production_eligible": 0,
   "skus_without_clean_match": 2,
   "policy": {
     "exact_product_form": true,
@@ -20,7 +22,7 @@
       "product_name": "प्राकृतिक इम्यून सपोर्ट बेस (Natural Immune Support Base)",
       "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
+      "candidates_checked": 6
     },
     {
       "product_id": "KBR-03-089",

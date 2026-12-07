@@ -1,8 +1,10 @@
 {
   "batch": "PARALLEL-IMAGE-FACTORY-001-01",
   "requested_skus": 10,
-  "images_published": 3,
-  "skus_without_clean_match": 7,
+  "candidate_images": 2,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "skus_without_clean_match": 8,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -20,49 +22,38 @@
       "category_group": "gomutra",
       "source_page_url": "https://www.freepik.com/premium-ai-image/wonderful-fragrant-herb-infused-room-spray-isolated-white-background_250398437.htm",
       "source_image_url": "https://img.freepik.com/premium-photo/wonderful-fragrant-herb-infused-room-spray-isolated-white-background_787273-49500.jpg",
-      "source_title": "Wonderful Fragrant Herb infused Room Spray isolated on white background ...",
+      "source_title": "Wonderful Fragrant Herb infused Room Spray isolated on white background | Premium AI-generated image",
       "source_sha256": "863ccb5611d104c2c6cddb4f7cd7ceaf792a185c5c60f2ba2dd911ce9fec3ed5",
       "webp_sha256": "9fff6f8863b5c371caa00be8b04f2a8f77572e202931c5e0918fd644c0419e7c",
       "width": 626,
       "height": 626,
       "ocr_text": [],
-      "candidates_checked": 1,
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-01/images/KBR-03-058.webp",
       "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-01/images/KBR-03-058.webp",
       "published": true
     },
     {
-      "product_id": "KBR-03-061",
-      "product_name": "औद्योगिक बायो-एंजाइम (Industrial Bio-Enzyme)",
+      "product_id": "KBR-03-063",
+      "product_name": "सूक्ष्मजीव संवर्धन माध्यम (Microbial Growth Medium)",
       "category_group": "gomutra",
-      "source_page_url": "https://www.indiamart.com/proddetail/bio-enzyme-product-2852858188888.html",
-      "source_image_url": "https://5.imimg.com/data5/ANDROID/Default/2023/11/360494074/NP/ZM/LZ/2078437/product-jpeg-1000x1000.jpeg",
-      "source_title": "Bio Enzyme Product at best price in Chennai by J J Marketing Services ...",
-      "source_sha256": "7a4e6e6b150ef2dc31e7b3ef8aa0d9366e47e50e7fb0479a6ad93380274ce105",
-      "webp_sha256": "1dd18e6d58f0e0852b67959cf516e7cb7e5c5d4bd8b97eac9c37070ade0fc1d2",
-      "width": 750,
-      "height": 1000,
-      "ocr_text": [],
-      "candidates_checked": 6,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-01/images/KBR-03-061.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-01/images/KBR-03-061.webp",
-      "published": true
-    },
-    {
-      "product_id": "KBR-03-066",
-      "product_name": "औद्योगिक डिसइन्फेक्टेंट बेस (Industrial Disinfectant Base)",
-      "category_group": "gomutra",
-      "source_page_url": "https://www.sciencephoto.com/media/1431348/view/industrial-disinfectant",
-      "source_image_url": "https://media.sciencephoto.com/image/f0451041/800wm/F0451041-Industrial_disinfectant.jpg",
-      "source_title": "Industrial disinfectant - Stock Image - F045/1041 - Science Photo Library",
-      "source_sha256": "9d9af370f8f8f57eeafb801f868b27e5a931bad38b5273450670932c460d15ea",
-      "webp_sha256": "e8234bf8b1bf91bd098140130625f523b8137b0762d031375bc482972fe01bba",
-      "width": 800,
-      "height": 525,
+      "source_page_url": "https://www.scienceprofonline.org/~local/~Preview/science-image-libr/sci-image-libr-bacterial-growth-media.html",
+      "source_image_url": "https://www.scienceprofonline.org/~local/~Preview/images/science-image-library/microbiology/growth-media/liquid-medium-bacterial-growth-SIL.jpg",
+      "source_title": "Bacterial Growth Media Images: Photographs from Science Prof Online",
+      "source_sha256": "9839cd2bd1100b90b41076375198d85af36acfd40a3681d2774b197f9d09c888",
+      "webp_sha256": "3fa30a36d652c43639e3387193dac90e10ea5090f54f55e7b1141aaf764b7571",
+      "width": 768,
+      "height": 730,
       "ocr_text": [],
       "candidates_checked": 1,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-01/images/KBR-03-066.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-01/images/KBR-03-066.webp",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-01/images/KBR-03-063.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-01/images/KBR-03-063.webp",
       "published": true
     }
   ],
@@ -72,28 +63,28 @@
       "product_name": "प्राकृतिक डियो स्प्रे (Natural Deo Spray)",
       "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 3
+      "candidates_checked": 1
     },
     {
       "product_id": "KBR-03-060",
       "product_name": "प्रीमियम हर्बल केयर किट (Premium Herbal Care Kit)",
       "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 5
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-061",
+      "product_name": "औद्योगिक बायो-एंजाइम (Industrial Bio-Enzyme)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
     },
     {
       "product_id": "KBR-03-062",
       "product_name": "बायो-सर्फैक्टेंट बेस (Bio-Surfactant Base)",
       "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 2
-    },
-    {
-      "product_id": "KBR-03-063",
-      "product_name": "सूक्ष्मजीव संवर्धन माध्यम (Microbial Growth Medium)",
-      "category_group": "gomutra",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
+      "candidates_checked": 1
     },
     {
       "product_id": "KBR-03-064",
@@ -107,7 +98,14 @@
       "product_name": "बायो-कल्चर एक्टिवेटर (Bio-Culture Activator)",
       "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 5
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-066",
+      "product_name": "औद्योगिक डिसइन्फेक्टेंट बेस (Industrial Disinfectant Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
     },
     {
       "product_id": "KBR-03-067",

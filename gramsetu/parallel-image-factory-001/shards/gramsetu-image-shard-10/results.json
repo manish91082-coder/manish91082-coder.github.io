@@ -1,8 +1,10 @@
 {
   "batch": "PARALLEL-IMAGE-FACTORY-001-10",
   "requested_skus": 10,
-  "images_published": 0,
-  "skus_without_clean_match": 10,
+  "candidate_images": 2,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "skus_without_clean_match": 8,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -13,7 +15,48 @@
     "human_approval_queue": false,
     "direct_github_pages_publish": true
   },
-  "published": [],
+  "published": [
+    {
+      "product_id": "CRAFT-0032",
+      "product_name": "लकड़ी का puzzle / educational toy",
+      "category_group": "crafts",
+      "source_page_url": "https://www.dreamstime.com/montessori-puzzle-toy-colorful-blocks-different-shapes-children-education-primary-preschool-age-isolated-white-image298840763",
+      "source_image_url": "https://thumbs.dreamstime.com/b/educational-logic-colorful-toy-box-wooden-balls-isolated-white-background-350387812.jpg",
+      "source_title": "Montessori Puzzle Toy with Colorful Blocks of Different Shapes for ...",
+      "source_sha256": "60fd976e0d639321d5bd49f135dd373b4b1b7d5b573b18d3abf0054b7fcf4c36",
+      "webp_sha256": "7a5cbaee41ace850648db8cca3042a270fc406269cdf6ad52a4be7fed2f6d1ec",
+      "width": 800,
+      "height": 533,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-10/images/CRAFT-0032.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-10/images/CRAFT-0032.webp",
+      "published": true
+    },
+    {
+      "product_id": "CRAFT-0040",
+      "product_name": "सागर terracotta planter / pot",
+      "category_group": "crafts",
+      "source_page_url": "https://www.istockphoto.com/photos/planter",
+      "source_image_url": "https://media.istockphoto.com/id/1298515744/photo/empty-flower-pot.jpg?s=612x612&w=0&k=20&c=brQZoiKIMRt-85dTM0Jl6wjWJVhIeacYBej4XbEzTxI=",
+      "source_title": "1,265,500+ Planter Stock Photos, Pictures & Royalty-Free Images - iStock",
+      "source_sha256": "652f8f9ad4ba90554df4ac84eded8f240694da7684918534cc47d8cefc1d69cc",
+      "webp_sha256": "6718b272b8b956502183124a97295072f504d0d2e5ef30ebdbec97ec44a489cf",
+      "width": 612,
+      "height": 612,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-10/images/CRAFT-0040.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-10/images/CRAFT-0040.webp",
+      "published": true
+    }
+  ],
   "pending": [
     {
       "product_id": "CRAFT-0006",
@@ -41,14 +84,7 @@
       "product_name": "लकड़ी की miniature tribal house",
       "category_group": "crafts",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
-      "product_id": "CRAFT-0032",
-      "product_name": "लकड़ी का puzzle / educational toy",
-      "category_group": "crafts",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
+      "candidates_checked": 6
     },
     {
       "product_id": "CRAFT-0037",
@@ -65,25 +101,18 @@
       "candidates_checked": 0
     },
     {
-      "product_id": "CRAFT-0040",
-      "product_name": "सागर terracotta planter / pot",
-      "category_group": "crafts",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
-    },
-    {
       "product_id": "CRAFT-0041",
       "product_name": "छिंदवाड़ा terracotta décor",
       "category_group": "crafts",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
+      "candidates_checked": 1
     },
     {
       "product_id": "CRAFT-0049",
       "product_name": "बाँस का bird feeder / garden product",
       "category_group": "crafts",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
+      "candidates_checked": 3
     }
   ]
 }

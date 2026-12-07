@@ -1,8 +1,10 @@
 {
   "batch": "PARALLEL-IMAGE-FACTORY-001-09",
   "requested_skus": 2,
-  "images_published": 1,
-  "skus_without_clean_match": 1,
+  "candidate_images": 2,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "skus_without_clean_match": 0,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -15,30 +17,45 @@
   },
   "published": [
     {
+      "product_id": "MP-0136",
+      "product_name": "coriander spice blends",
+      "category_group": "spices",
+      "source_page_url": "https://thespicelibrary.com.au/products/spices-herbs/coriander-seeds-ground/",
+      "source_image_url": "https://thespicelibrary.com.au/wp-content/uploads/2013/09/coriander-powder.jpg",
+      "source_title": "Coriander Seeds Ground - Coriander Powder The Spice Library",
+      "source_sha256": "a36c20055e8d1e5130acb242e5b4de3c8b68f9a3297af5da5654489ce31f6dbc",
+      "webp_sha256": "89eb572deb2bb1913cf3faea841fdf49b15f9f701dd1ebbfbf9e9ce8dbc9d280",
+      "width": 1000,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-09/images/MP-0136.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-09/images/MP-0136.webp",
+      "published": true
+    },
+    {
       "product_id": "MP-0163",
       "product_name": "turmeric spice blends",
       "category_group": "spices",
-      "source_page_url": "https://www.freepik.com/premium-photo/indian-turmeric-powder-turmeric-spice-ground-turmeric-isolated-white-background_63035618.htm",
-      "source_image_url": "https://img.freepik.com/premium-photo/indian-turmeric-powder-turmeric-spice-ground-turmeric-isolated-white-background_1004691-3546.jpg?w=2000",
-      "source_title": "Premium Photo | Indian turmeric powder Turmeric spice Ground turmeric ...",
-      "source_sha256": "15f23ae11cac2f48c15a594d63c2cd4a44488c7ad9384e46a24f48700b88d75a",
-      "webp_sha256": "1eed7f554d819a6c4e3e0df97c745c812006420a4dcb802f485396f85e8d2006",
-      "width": 1600,
-      "height": 1066,
+      "source_page_url": "https://www.freepik.com/premium-ai-image/turmeric-spice-roots-powder-isolated-white-halved-turmeric-rhizome-curcuma-longa-spice_58799562.htm",
+      "source_image_url": "https://img.freepik.com/premium-photo/turmeric-spice-roots-powder-isolated-white-halved-turmeric-rhizome-curcuma-longa-spice_161301-10372.jpg",
+      "source_title": "Premium Photo | Turmeric spice roots and powder isolated on white ...",
+      "source_sha256": "8a2c9731110ab763473c48ee5a398153b69daf598907c0f1fb9112fba87a5916",
+      "webp_sha256": "7820c4bf3c0b0c6d165dadd0fc7e7a6e05703f0d873144bde24902d4b7adb06a",
+      "width": 626,
+      "height": 418,
       "ocr_text": [],
-      "candidates_checked": 1,
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-09/images/MP-0163.webp",
       "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-09/images/MP-0163.webp",
       "published": true
     }
   ],
-  "pending": [
-    {
-      "product_id": "MP-0136",
-      "product_name": "coriander spice blends",
-      "category_group": "spices",
-      "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
-    }
-  ]
+  "pending": []
 }

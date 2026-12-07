@@ -1,8 +1,10 @@
 {
   "batch": "PARALLEL-IMAGE-FACTORY-001-13",
   "requested_skus": 9,
-  "images_published": 2,
-  "skus_without_clean_match": 7,
+  "candidate_images": 0,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "skus_without_clean_match": 9,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -13,42 +15,7 @@
     "human_approval_queue": false,
     "direct_github_pages_publish": true
   },
-  "published": [
-    {
-      "product_id": "KBR-04-028",
-      "product_name": "मिट्टी सुधारक (Soil Conditioner)",
-      "category_group": "biogas",
-      "source_page_url": "https://storage.googleapis.com/dodfosjkateige/what-is-mix-soil.html",
-      "source_image_url": "https://gardening.usask.ca/images/how-to/soilhandistock-1325198451.jpg",
-      "source_title": "What Is Mix Soil at Claude Harrod blog",
-      "source_sha256": "f950683603c066da8bd06272d446763b88113a6397ed206c4168021402499b3c",
-      "webp_sha256": "a160e15711304715a74fba4ae1e5668ed0b53947970288f21b6cda494f8bb9fd",
-      "width": 1254,
-      "height": 836,
-      "ocr_text": [],
-      "candidates_checked": 5,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-13/images/KBR-04-028.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-13/images/KBR-04-028.webp",
-      "published": true
-    },
-    {
-      "product_id": "KBR-04-032",
-      "product_name": "तरल माइक्रो न्यूट्रिएंट (Liquid Micronutrient)",
-      "category_group": "biogas",
-      "source_page_url": "https://www.pngkit.com/view/u2q8q8q8a9e6u2u2_liquid-particles-clipart-liquid-particle-matter-liquid-particles/",
-      "source_image_url": "https://www.pngkit.com/png/detail/21-213167_liquid-particles-clipart-liquid-particle-matter-liquid-particles.png",
-      "source_title": "Liquid Particles Clipart Liquid Particle Matter - Liquid Particles ...",
-      "source_sha256": "2205a34216fbb1693e1a8fa895c2438f01fc5229e3973a32b68dd8568499e681",
-      "webp_sha256": "ba338ca104dc407c6aae48cbc85d876eabdf9590045bc10ec1bb1e9698028634",
-      "width": 820,
-      "height": 600,
-      "ocr_text": [],
-      "candidates_checked": 2,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-13/images/KBR-04-032.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-13/images/KBR-04-032.webp",
-      "published": true
-    }
-  ],
+  "published": [],
   "pending": [
     {
       "product_id": "KBR-04-022",
@@ -72,6 +39,13 @@
       "candidates_checked": 0
     },
     {
+      "product_id": "KBR-04-028",
+      "product_name": "मिट्टी सुधारक (Soil Conditioner)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
       "product_id": "KBR-04-029",
       "product_name": "कार्बन समृद्ध खाद (Carbon Rich Compost)",
       "category_group": "biogas",
@@ -90,7 +64,14 @@
       "product_name": "जैव उर्वरक (Bio Fertilizer)",
       "category_group": "biogas",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-032",
+      "product_name": "तरल माइक्रो न्यूट्रिएंट (Liquid Micronutrient)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
     },
     {
       "product_id": "KBR-04-033",

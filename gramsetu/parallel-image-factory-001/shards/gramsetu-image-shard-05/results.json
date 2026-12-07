@@ -1,8 +1,10 @@
 {
   "batch": "PARALLEL-IMAGE-FACTORY-001-05",
   "requested_skus": 10,
-  "images_published": 5,
-  "skus_without_clean_match": 5,
+  "candidate_images": 0,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "skus_without_clean_match": 10,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -13,93 +15,7 @@
     "human_approval_queue": false,
     "direct_github_pages_publish": true
   },
-  "published": [
-    {
-      "product_id": "KBR-05-020",
-      "product_name": "पंचगव्य प्रीमियम फार्म पैक (Premium Farm Pack)",
-      "category_group": "panchagavya",
-      "source_page_url": "https://www.vecteezy.com/png/46861703-a-blank-white-glossy-sachet-pack-mockup",
-      "source_image_url": "https://static.vecteezy.com/system/resources/previews/046/861/703/non_2x/a-blank-white-glossy-sachet-pack-mockup-free-png.png",
-      "source_title": "A Blank White Glossy Sachet Pack Mockup 46861703 PNG",
-      "source_sha256": "a5be99b1f0ea4abff64a123b005940bbb4129c278f17fed880053e72fc42e958",
-      "webp_sha256": "ca5304aa0615b11edc8cb9248ae738eb073a1b4cb8214456fb19dec2add7297a",
-      "width": 1372,
-      "height": 980,
-      "ocr_text": [],
-      "candidates_checked": 1,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-05/images/KBR-05-020.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-05/images/KBR-05-020.webp",
-      "published": true
-    },
-    {
-      "product_id": "KBR-05-024",
-      "product_name": "पंचगव्य फेस वॉश (Face Wash)",
-      "category_group": "panchagavya",
-      "source_page_url": "https://www.ipic.ai/images/mZ9MBZ/view",
-      "source_image_url": "https://data.ipic.ai/images/WmExrLYR7idvehJ_1716415663.png",
-      "source_title": "Natural Beauty: A Close-Up Portrait of a Young Woman's Radiant Face",
-      "source_sha256": "2fc9ee8988ea461cf1d3137138602db05bd1a0e307c0fcdf2a05a8a4c8a60a07",
-      "webp_sha256": "47ee09f5fc38fe0a3c7ec7edf2011abfdfd26cdb25c8f686bf77b0bb7021614b",
-      "width": 1024,
-      "height": 1024,
-      "ocr_text": [],
-      "candidates_checked": 3,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-05/images/KBR-05-024.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-05/images/KBR-05-024.webp",
-      "published": true
-    },
-    {
-      "product_id": "KBR-05-026",
-      "product_name": "पंचगव्य हर्बल शैम्पू (Herbal Shampoo)",
-      "category_group": "panchagavya",
-      "source_page_url": "https://www.freepik.com/premium-photo/blank-bottle-shampoo-beauty-product_51111175.htm",
-      "source_image_url": "https://img.freepik.com/premium-photo/blank-bottle-shampoo-beauty-product_960079-308.jpg",
-      "source_title": "Premium Photo | A blank bottle of shampoo or beauty product",
-      "source_sha256": "1f92dc7e63f44ae3fd2a0b67364bdf516e57bbd4d4200dc8e9357e8e1cbd4f95",
-      "webp_sha256": "ffbc579380907e2d83864c80935c0e59f7d27eca59fdf496cd20e6c2c25921b2",
-      "width": 452,
-      "height": 626,
-      "ocr_text": [],
-      "candidates_checked": 1,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-05/images/KBR-05-026.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-05/images/KBR-05-026.webp",
-      "published": true
-    },
-    {
-      "product_id": "KBR-05-027",
-      "product_name": "पंचगव्य हेयर टॉनिक (Hair Tonic)",
-      "category_group": "panchagavya",
-      "source_page_url": "https://primanyc.net/hair-color-2026/",
-      "source_image_url": "https://m.media-amazon.com/images/I/71CjHxjvrRL.jpg",
-      "source_title": "Hair Color 2026 Balayage Black hair - PrimaNYC.com",
-      "source_sha256": "30ac793ebfce79d4cb23d866100c4ce8154cff5c1f4cb8bb721b6ad792ebdad7",
-      "webp_sha256": "8306cf13d7d21c7dbf4fcef4fe6ddb7428b2f0d1f3a93851ea9ee0bfed4a5fd8",
-      "width": 1600,
-      "height": 1600,
-      "ocr_text": [],
-      "candidates_checked": 3,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-05/images/KBR-05-027.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-05/images/KBR-05-027.webp",
-      "published": true
-    },
-    {
-      "product_id": "KBR-05-028",
-      "product_name": "पंचगव्य हेयर ऑयल (Hair Oil)",
-      "category_group": "panchagavya",
-      "source_page_url": "https://www.pinterest.com/pin/796152040408051305/",
-      "source_image_url": "https://i.pinimg.com/originals/01/bb/d0/01bbd0604ca1c61efb0a86544214bebb.jpg",
-      "source_title": "34 Long Layered Hair Ideas with Side Bangs for 2025: Trends, Tips, and ...",
-      "source_sha256": "da11fdb8a33fab67b0b9a0f182c0be2a13b1b59b151026a32a49872e2dafcfb6",
-      "webp_sha256": "8c4ecb368be37ea2aa0866ce28d92b8e23cbc3ff3fa1a6b3c674fe43109a76a0",
-      "width": 928,
-      "height": 1232,
-      "ocr_text": [],
-      "candidates_checked": 3,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-05/images/KBR-05-028.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-05/images/KBR-05-028.webp",
-      "published": true
-    }
-  ],
+  "published": [],
   "pending": [
     {
       "product_id": "KBR-05-019",
@@ -109,29 +25,67 @@
       "candidates_checked": 0
     },
     {
+      "product_id": "KBR-05-020",
+      "product_name": "पंचगव्य प्रीमियम फार्म पैक (Premium Farm Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
       "product_id": "KBR-05-021",
       "product_name": "पंचगव्य हर्बल हैंडवॉश (Panchgavya Herbal Hand Wash)",
       "category_group": "panchagavya",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
+      "candidates_checked": 0
     },
     {
       "product_id": "KBR-05-022",
       "product_name": "पंचगव्य लिक्विड सोप (Panchgavya Liquid Soap)",
       "category_group": "panchagavya",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
+      "candidates_checked": 0
     },
     {
       "product_id": "KBR-05-023",
       "product_name": "पंचगव्य स्नान जेल (Bath Gel)",
       "category_group": "panchagavya",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-024",
+      "product_name": "पंचगव्य फेस वॉश (Face Wash)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
     },
     {
       "product_id": "KBR-05-025",
-      "result": "DUPLICATE_BINARY"
+      "product_name": "पंचगव्य फेस क्लेंज़र (Face Cleanser)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-026",
+      "product_name": "पंचगव्य हर्बल शैम्पू (Herbal Shampoo)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-027",
+      "product_name": "पंचगव्य हेयर टॉनिक (Hair Tonic)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-028",
+      "product_name": "पंचगव्य हेयर ऑयल (Hair Oil)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
     }
   ]
 }

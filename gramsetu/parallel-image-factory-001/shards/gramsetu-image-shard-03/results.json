@@ -1,8 +1,10 @@
 {
   "batch": "PARALLEL-IMAGE-FACTORY-001-03",
   "requested_skus": 10,
-  "images_published": 2,
-  "skus_without_clean_match": 8,
+  "candidate_images": 1,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "skus_without_clean_match": 9,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -18,34 +20,20 @@
       "product_id": "KBR-03-083",
       "product_name": "हाई पोटेंसी गोमूत्र अर्क (High Potency Gomutra Ark)",
       "category_group": "gomutra",
-      "source_page_url": "https://govigyanshop.com/product/kamdhenu-gomutra-ark-200ml/",
-      "source_image_url": "https://govigyanshop.com/wp-content/uploads/2024/10/Gomutra-Ark-500ml-01.jpg",
-      "source_title": "Goumotra Ark 200 ml | Pure Cow Gomutra Ark Online - Govigyan",
-      "source_sha256": "da9511979e9df50c0ae565aa1c42aaef13b6bf035203abd3348860f5e3801466",
-      "webp_sha256": "365af6ca6697067ea99dba4fb1ff50021b930690e2bab04fd23393b3951aa50a",
-      "width": 872,
-      "height": 722,
-      "ocr_text": [],
-      "candidates_checked": 5,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-03/images/KBR-03-083.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-03/images/KBR-03-083.webp",
-      "published": true
-    },
-    {
-      "product_id": "KBR-03-086",
-      "product_name": "प्रीमियम आयुर्वेदिक अर्क (Premium Ayurvedic Distillate)",
-      "category_group": "gomutra",
-      "source_page_url": "https://www.freepik.com/premium-ai-image/ayurvedic-skincare-products-white-background_358500562.htm",
-      "source_image_url": "https://img.freepik.com/premium-photo/ayurvedic-skincare-products-white-background_1101231-38291.jpg",
-      "source_title": "Ayurvedic skincare products on white background | Premium AI-generated ...",
-      "source_sha256": "0f4656b1a6a259c9168e6820bced548052ea0e631ad5174bc658a11ea325d452",
-      "webp_sha256": "8e8935985c742c61812b1fdb4addfd6dc4341d5c2fbb4c2597ce1c3565786619",
-      "width": 626,
-      "height": 626,
+      "source_page_url": "https://govigyanshop.com/product/gomutra-ark-500ml/",
+      "source_image_url": "https://govigyanshop.com/wp-content/uploads/2025/03/Gomutra-Ark-500ml-02-600x600.jpg",
+      "source_title": "Goumotra Ark 500 ml | Pure Cow Gomutra Ark Online - Govigyan",
+      "source_sha256": "aa4b20cdd80eba08b87becd73018f9d8773a08f7ac5217094d25f7d6f5d09bc1",
+      "webp_sha256": "a03d0777a9934850028d3144d542103f9681f24cda3057807b00700848bba760",
+      "width": 600,
+      "height": 600,
       "ocr_text": [],
       "candidates_checked": 3,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-03/images/KBR-03-086.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-03/images/KBR-03-086.webp",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-03/images/KBR-03-083.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-03/images/KBR-03-083.webp",
       "published": true
     }
   ],
@@ -69,14 +57,14 @@
       "product_name": "इको-इंडस्ट्रियल कॉम्बो (Eco Industrial Combo)",
       "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
+      "candidates_checked": 2
     },
     {
       "product_id": "KBR-03-081",
       "product_name": "प्रीमियम गोमूत्र कॉन्सन्ट्रेट (Premium Gomutra Concentrate)",
       "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 6
+      "candidates_checked": 0
     },
     {
       "product_id": "KBR-03-082",
@@ -90,7 +78,7 @@
       "product_name": "हर्बल इम्यूनो बूस्टर बेस (Herbal Immuno Booster Base)",
       "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 1
+      "candidates_checked": 2
     },
     {
       "product_id": "KBR-03-085",
@@ -100,11 +88,18 @@
       "candidates_checked": 6
     },
     {
+      "product_id": "KBR-03-086",
+      "product_name": "प्रीमियम आयुर्वेदिक अर्क (Premium Ayurvedic Distillate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
       "product_id": "KBR-03-087",
       "product_name": "हर्बल न्यूट्रास्यूटिकल बेस (Herbal Nutraceutical Base)",
       "category_group": "gomutra",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 0
+      "candidates_checked": 2
     }
   ]
 }
