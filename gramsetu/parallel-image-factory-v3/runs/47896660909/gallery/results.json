@@ -799,13 +799,17 @@
       "height": 1000,
       "ocr_text": [],
       "candidates_checked": 2,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "VISUAL_QA_REJECTED",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0142.webp",
       "public_image_url": "./images/MP-0142.webp",
       "published": true,
-      "human_approval_required": false
+      "human_approval_required": false,
+      "qa_status": "VISUAL_QA_REJECTED",
+      "brand_status": "REJECT",
+      "asset_status": "REJECTED",
+      "qa_reason": "Visible labelled pickle jar packaging; violates brand-free unpackaged image rule."
     },
     {
       "product_id": "MP-0263",
@@ -977,5 +981,13 @@
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 8
     }
-  ]
+  ],
+  "qa_summary": {
+    "thumbnail_reviewed": 8,
+    "rejected": 1,
+    "held": 0,
+    "remaining_full_size_qa_pending": 7,
+    "production_eligible": 0,
+    "audit_file": "../../47893554762/gallery/QA-AUDIT.json"
+  }
 }
