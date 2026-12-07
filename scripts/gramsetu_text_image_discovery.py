@@ -1,6 +1,6 @@
 import hashlib, io, json, re, time, zipfile
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 from PIL import Image, ImageDraw, ImageOps
@@ -13,16 +13,21 @@ IMG.mkdir(parents=True,exist_ok=True)
 session=requests.Session()
 session.headers.update({"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36","Accept":"text/html,application/xhtml+xml,image/avif,image/webp,image/*,*/*;q=0.8"})
 stop=set("the and for from with of in at to by made actual product photo image india no company logo a an on set kit based natural organic premium online buy best price".split())
+def norm(t):
+    t=t.lower()
+    if len(t)>5 and t.endswith("ies"): return t[:-3]+"y"
+    if len(t)>5 and t.endswith("es"): return t[:-2]
+    if len(t)>4 and t.endswith("s"): return t[:-1]
+    return t
 def tokens(s):
-    return set(x for x in re.findall(r"[a-z]{3,}",(s or "").lower()) if x not in stop)
+    return set(norm(x) for x in re.findall(r"[a-z]{3,}",(s or "").lower()) if x not in stop)
 def english_name(s):
     m=re.search(r"\(([^)]+)\)",s or "")
     return m.group(1).strip() if m else (s or "")
-def query_for(item):
-    name=english_name(item["product_name"])
-    cat=item.get("category_group","")
-    prefix={"gobar":"cow dung village made","gomutra":"gomutra cow urine based","panchagavya":"panchagavya cow based","biogas":"bio slurry organic manure","crafts":"Madhya Pradesh handmade artisan","textiles":"Madhya Pradesh handloom","spices":"Indian spice food","produce":"Madhya Pradesh processed food","grains":"Indian millet grain food"}.get(cat,"India village product")
-    return f'"{name}" {prefix} product'
+def query_variants(item):
+    name=english_name(item["product_name"]); cat=item.get("category_group","")
+    prefix={"gobar":"cow dung","gomutra":"gomutra cow urine","panchagavya":"panchagavya","biogas":"bio slurry manure","crafts":"handmade artisan Madhya Pradesh","textiles":"handloom Madhya Pradesh","spices":"Indian spice","produce":"Madhya Pradesh processed food","grains":"millet grain India"}.get(cat,"India village product")
+    return [f"{name} India product",f"{prefix} {name} India",f"{name} manufacturer India"]
 def flatten_jsonld(obj):
     if isinstance(obj,dict):
         yield obj
@@ -33,7 +38,7 @@ def get_images(page_url, expected_tokens):
     r=session.get(page_url,timeout=(15,35)); r.raise_for_status()
     soup=BeautifulSoup(r.text,"html.parser")
     title=soup.title.get_text(" ",strip=True) if soup.title else ""
-    text=soup.get_text(" ",strip=True)[:12000]
+    text=soup.get_text(" ",strip=True)[:16000]
     page_tokens=tokens(title+" "+text)
     relevance=len(expected_tokens & page_tokens)
     images=[]
@@ -69,23 +74,31 @@ rows=[]; tiles=[]
 with DDGS() as ddgs:
   for idx,item in enumerate(manifest["items"],1):
     name=english_name(item["product_name"]); expected=tokens(name)
-    query=query_for(item); row={"product_id":item["product_id"],"product_name":item["product_name"],"query":query,"pages":[],"candidates":[]}
-    try: results=list(ddgs.text(query,max_results=10))
-    except Exception as e: results=[]; row["search_error"]=str(e)
+    queries=query_variants(item); row={"product_id":item["product_id"],"product_name":item["product_name"],"queries":queries,"pages":[],"search_results":[],"candidates":[]}
+    allres=[]; seen=set()
+    for query in queries:
+      try:
+        for res in ddgs.text(query,max_results=8):
+          url=res.get("href") or res.get("url")
+          if not url or url in seen: continue
+          seen.add(url); allres.append((query,res))
+      except Exception as e:
+        row.setdefault("search_errors",[]).append(str(e)[:180])
+      time.sleep(0.2)
     ranked=[]
-    for res in results:
+    for query,res in allres:
       title=res.get("title",""); body=res.get("body",""); url=res.get("href") or res.get("url")
-      if not url or not url.startswith("http"): continue
       overlap=len(expected & tokens(title+" "+body+" "+url))
+      row["search_results"].append({"query":query,"title":title,"url":url,"snippet":body[:280],"overlap":overlap})
       if overlap<1: continue
       if re.search(r"getty|alamy|istock|shutterstock|pinterest|stock photo|powerpoint|pptx|infographic|celebrity|actor|film|movie|sunglasses|sports medicine",title+" "+url,re.I): continue
       ranked.append((overlap,res))
     ranked.sort(key=lambda x:x[0],reverse=True)
-    for overlap,res in ranked[:4]:
+    for overlap,res in ranked[:6]:
       page=res.get("href") or res.get("url")
       try:
         ptitle,ptext,prel,imgs=get_images(page,expected)
-        row["pages"].append({"url":page,"title":ptitle or res.get("title"),"search_title":res.get("title"),"overlap":overlap,"page_relevance":prel,"images_found":len(imgs)})
+        row["pages"].append({"url":page,"title":ptitle or res.get("title"),"search_title":res.get("title"),"search_overlap":overlap,"page_relevance":prel,"images_found":len(imgs)})
         if prel<1: continue
         for imurl in imgs:
           if len(row["candidates"])>=int(manifest.get("max_candidates_per_sku",3)): break
@@ -111,8 +124,8 @@ with DDGS() as ddgs:
         row["pages"].append({"url":page,"search_title":res.get("title"),"error":str(e)[:200]})
       if len(row["candidates"])>=int(manifest.get("max_candidates_per_sku",3)): break
     rows.append(row)
-    print(f'{idx}/{len(manifest["items"])} {item["product_id"]}: {len(row["candidates"])} candidates from {len(row["pages"])} relevant pages')
-    time.sleep(0.4)
+    print(f'{idx}/{len(manifest["items"])} {item["product_id"]}: {len(row["candidates"])} images; {len(row["pages"])} pages; {len(row["search_results"])} search results')
+    time.sleep(0.3)
 summary={"batch":manifest.get("batch"),"skus_requested":len(rows),"candidate_images_downloaded":sum(len(x["candidates"]) for x in rows),"skus_with_candidates":sum(bool(x["candidates"]) for x in rows),"rows":rows}
 (OUT/"report.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding="utf-8")
 Path("gramsetu/BATCH60-text-discovery-results.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding="utf-8")
