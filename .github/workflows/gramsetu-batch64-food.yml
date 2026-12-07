@@ -1,0 +1,109 @@
+name: GramSetu BATCH64 MP Food Image Review Batch
+on:
+  push:
+    paths:
+      - 'gramsetu/.run-batch64-food'
+permissions:
+  contents: write
+jobs:
+  publish-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download candidate images independently
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/gramsetu-batch64/originals /tmp/gramsetu-batch64/webp
+          while IFS='|' read -r sku url; do
+            [ -n "$sku" ] || continue
+            if curl -fL --retry 2 --connect-timeout 20 --max-time 90 "$url" -o "/tmp/gramsetu-batch64/originals/$sku"; then
+              echo "DOWNLOADED $sku"
+            else
+              echo "FAILED $sku $url" | tee -a /tmp/gramsetu-batch64/download-failures.txt
+            fi
+          done <<'EOF'
+          MP-0180.jpg|https://thewholefoodguys.co.uk/cdn/shop/files/CristalisedGinger_b81cf645-37cf-40ea-ba7c-4fb59996620c.jpg?v=1735285034
+          MP-0139.jpg|https://aahari.com/cdn/shop/products/GingerPickle2.jpg?v=1672124729&width=480
+          MP-0181.jpg|https://i.chaldn.com/_mpimage/ginger-paste-10-gm-200-gm?q=best&src=https%3A%2F%2Feggyolk.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D173026&v=1
+          MP-0166.jpg|https://eato.health/food-images/feast/act/onion-puree-50135551-1.webp
+          MP-0168.jpg|https://d2j6dbq0eux0bg.cloudfront.net/images/22340037/4942582573.jpg
+          MP-0169.jpg|https://www.sabornamesa.com.br/media/k2/items/cache/8f7f4be477c6dd1efb1cd19d7b6814e9_XL.jpg
+          MP-0183.jpg|https://img2.tradewheel.com/uploads/images/products/7/3/0175382001762326536-mahua-flower.jpg
+          MP-0178.jpg|https://kuuraii.com/cdn/shop/files/DSC03900.jpg?v=1728461341&width=1946
+          EOF
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+          import hashlib,json
+          root=Path('/tmp/gramsetu-batch64')
+          specs={
+            'MP-0180':('crystallised ginger','https://thewholefoodguys.co.uk/products/crystallised-ginger'),
+            'MP-0139':('ginger pickle','https://aahari.com/products/ginger-pickle'),
+            'MP-0181':('ginger paste','https://chaldal.com/ginger-paste-10-gm-200-gm'),
+            'MP-0166':('onion paste / puree','https://eato.health/food/onion-puree-50135551-1'),
+            'MP-0168':('guava leather / fruit bar','https://www.realfood4sure.co.za/Guava-Rolls-200g-Levubu-p242734552'),
+            'MP-0169':('guava jam / preserve','https://www.sabornamesa.com.br/receitas-de-sobremesas/geleia-de-goiaba'),
+            'MP-0183':('mahua flower powder / mix','https://www.tradewheel.com/p/mahua-flower-mahua-powder-dried-mahua-2881841/'),
+            'MP-0178':('millet dosa / idli / khichdi mix','https://kuuraii.com/products/multi-millet-dosa-mix')
+          }
+          results=[]
+          for sku,(name,page) in specs.items():
+              src=root/'originals'/f'{sku}.jpg'
+              if not src.exists() or src.stat().st_size<1000:
+                  continue
+              try:
+                  with Image.open(src) as im:
+                      im=ImageOps.exif_transpose(im).convert('RGB')
+                      w,h=im.size
+                      if min(w,h)<300:
+                          continue
+                      out=root/'webp'/f'{sku}.webp'
+                      im.save(out,'WEBP',quality=90,method=6)
+                  data=out.read_bytes()
+                  results.append({'sku':sku,'product_name':name,'source_page_url':page,'source_bytes':src.stat().st_size,'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'webp_bytes':len(data),'webp_sha256':hashlib.sha256(data).hexdigest(),'width':w,'height':h,'rights_status':'PENDING_REVIEW','visual_brand_status':'PASS_PREVIEW_ONLY','product_form_status':'PASS','pixel_review_status':'PENDING_REVIEW','preview_only':True,'human_approved':False,'production_approved':False})
+              except Exception as e:
+                  print('IMAGE_REJECTED',sku,str(e))
+          (root/'manifest.json').write_text(json.dumps({'batch':'BATCH64','images':results,'download_failures':(root/'download-failures.txt').read_text() if (root/'download-failures.txt').exists() else ''},ensure_ascii=False,indent=2),encoding='utf-8')
+          print(json.dumps(results,ensure_ascii=False,indent=2))
+          assert results, 'No valid product images downloaded'
+          PY
+      - name: Publish review-only images and update existing gallery
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p gramsetu/batch64-review-images
+          cp /tmp/gramsetu-batch64/webp/*.webp gramsetu/batch64-review-images/
+          cp /tmp/gramsetu-batch64/manifest.json gramsetu/batch64-review-images/BATCH64-MANIFEST.json
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          root=Path('gramsetu/batch64-review-images')
+          manifest=json.loads((root/'BATCH64-MANIFEST.json').read_text(encoding='utf-8'))
+          p=Path('gramsetu/batch60-review-gallery.html')
+          html=p.read_text(encoding='utf-8')
+          for x in manifest['images']:
+              sku=x['sku']; marker=f'id="batch64-{sku}"'
+              if marker in html: continue
+              card=f'''<article class="card" id="batch64-{sku}"><img loading="lazy" src="batch64-review-images/{sku}.webp" alt="{x['product_name']}"><div><h2>{sku}</h2><p>{x['product_name']}</p><p class="meta">BATCH64 · {x['width']} × {x['height']}px · WebP · visible brand screen PASS on source preview · full-resolution pixel review PENDING · rights PENDING_REVIEW · review only</p><p><a href="{x['source_page_url']}" target="_blank" rel="noopener">Source product page</a></p></div></article>'''
+              html=html.replace('</main>',card+'</main>')
+          p.write_text(html,encoding='utf-8')
+          PY
+      - name: Commit review-only batch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gramsetu/batch64-review-images gramsetu/batch60-review-gallery.html
+          git commit -m "GramSetu: publish BATCH64 MP food review images"
+          git push
+      - name: Upload QA report
+        uses: actions/upload-artifact@v4
+        with:
+          name: gramsetu-batch64-mp-food-qa
+          path: /tmp/gramsetu-batch64/
+          if-no-files-found: error
