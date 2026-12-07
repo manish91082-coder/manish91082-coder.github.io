@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T20:38:00+05:30",
+  "updated_at": "2026-12-07T20:40:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -3021,7 +3021,7 @@
     "candidate_images": 48,
     "pending_or_skipped": 1062,
     "production_eligible": 0,
-    "neon_candidate_rows_synced": 48,
+    "neon_candidate_rows_synced": 49,
     "qa_rejected": 3,
     "duplicate_binary_sha_groups": 2,
     "duplicate_binary_sku_mappings": 4,
