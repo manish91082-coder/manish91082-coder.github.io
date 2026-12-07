@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T20:29:00+05:30",
+  "updated_at": "2026-12-07T20:30:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -2296,7 +2296,7 @@
     "manifest_commit": "3931ad8f64fe15c809e299cd5232bc9b24ec561a",
     "worker_commit": "7612a5099e5ae5e88c1ef554514f9be28fa93930",
     "workflow_commit": "345769d44759e5b62d9ff0ca2606cec629ef22b7",
-    "next_action": "Wait for discovery shards 03 and 05, then inspect aggregate results.json and exact 1,110-ID reconciliation.",
+    "next_action": "Monitor remaining discovery shard 03; when it completes, inspect aggregate reconciliation and results.json.",
     "worker_timeout_fix_commit": "9b361e57a4b42522bae2276a4616848748f445fb",
     "original_run_id": 47787455318,
     "original_run_state": "STALE_IN_PROGRESS",
@@ -2304,8 +2304,8 @@
     "timeout_fixed_retry_state": "PENDING",
     "latest_artifacts": 0,
     "verified_images": 0,
-    "discover_jobs_completed": 18,
-    "discover_jobs_running": 2,
+    "discover_jobs_completed": 19,
+    "discover_jobs_running": 1,
     "aggregate_status": "WAITING",
     "production_eligible": 0
   },
@@ -2906,13 +2906,13 @@
       "prepare_verified_requested_skus": 1110,
       "prepare_verified_shards": 20,
       "prepare_max_shard_size": 56,
-      "discover_jobs_running": 2,
-      "discover_jobs_completed": 18,
+      "discover_jobs_running": 1,
+      "discover_jobs_completed": 19,
       "aggregate_status": "WAITING",
       "failed_jobs": 0,
-      "last_observed_at": "2026-12-07T20:29:00+05:30",
+      "last_observed_at": "2026-12-07T20:30:00+05:30",
       "discover_jobs_queued": 0,
-      "last_observation_source": "Live GitHub job list: prepare SUCCESS; 18/20 discovery shards completed successfully; 2 discovery shards in progress; 0 queued; 0 failed."
+      "last_observation_source": "Live GitHub job list: prepare SUCCESS; 19/20 discovery shards completed successfully; discovery shard 03 remains IN_PROGRESS; 0 queued; 0 failed."
     }
   },
   "capacity_audit": {
