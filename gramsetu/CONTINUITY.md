@@ -1021,3 +1021,13 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Neon gramsetu_media_batches row FAST-IMAGE-WAVE-001 inserted with expected_skus=100, candidates_found=0, uploaded=0, approved=0, embedded=0, status=RESEARCH.
 - This wave is the user's requested fast execution mode: clean exact product image, no visible brand/logo/text, 100 SKU chunks, no human approval wait. Any unclear, branded, text-bearing, mismatched or duplicate candidate is skipped; SKU remains pending and the worker moves on.
 - Important limitation: OCR can detect visible text but cannot prove absence of every tiny logo or guarantee exact product semantics. The image-title match + OCR + full-resolution pixel checks reduce false positives, but final counts will be credited only after inspecting the generated contact sheet and confirming live HTML. No invented success counts.
+
+
+## 2026-12-07 · PARALLEL IMAGE FACTORY 001 architecture added
+
+- User requested multiple category-wise image waves/workers operating simultaneously rather than a single 100-SKU sequential worker. Implemented 13 category shards from the exact 100 SKU FAST-IMAGE-WAVE-001 manifest: gomutra 4, panchagavya 3, gobar 1, spices 1, crafts 2, textiles 1, biogas 1.
+- Added 13 independent shard manifests under gramsetu/parallel-image-factory-001/manifests/ and parameterized scripts/gramsetu_fast_image_wave.py to accept a manifest/output path and bounded worker concurrency (2 search threads + 4 download threads per shard).
+- Added scripts/gramsetu_parallel_image_aggregate.py. Workers upload independent GitHub Actions artifacts; a single aggregator performs global SHA-256 deduplication, combines images and generates one unified gallery/results report. This avoids concurrent Git pushes and file-write races.
+- Added .github/workflows/gramsetu-parallel-image-factory.yml with matrix max-parallel=10 across 13 shards. The workflow waits for existing FAST-IMAGE-WAVE-001 run 47787455318 to complete, or treats its run status as stale only when updated_at is older than 2 hours, preventing duplicate work on the same 100 SKUs.
+- GitHub Actions hosted runners are the compute layer; GitHub repository stores manifests, scripts, continuity and output gallery. This is zero additional hosting cost subject to GitHub account concurrency/usage policy and external image-search provider rate limits. It is not an unlimited compute guarantee.
+- No new images are counted as catalogue-complete or production assets until shard artifacts are aggregated, image binaries are checked, public gallery HTTP is verified, and exact SKU records are reconciled to Neon/catalogue HTML. OCR is a text filter, not proof of brand-free imagery.
