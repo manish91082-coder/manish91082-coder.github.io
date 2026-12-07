@@ -875,3 +875,17 @@ Continue the existing selected-200 pending queue at 131 SKUs, not from the first
 - KBR-05-032: generic/Cowpathy ubtan images do not prove Panchagavya face-pack composition; rejected/held.
 - No new binaries were published in this pass. Audit decisions are evidence-based and must not be counted as image completion.
 - Wave 001 remains open. Continue exact-SKU discovery; binary pipeline remains gated on a verified product-only, brand-free image and unique URL/hash.
+
+
+## 56. BULK-WAVE-001 third source triage pass — 7 December 2026
+
+- Added 8 more SKU decisions to `gramsetu/BULK-WAVE-001-SOURCE-TRIAGE.csv`; Wave 001 now has 29 SKU-level triage decisions recorded.
+- KBR-03-058: Gomutra/tulsi/camphor/lemongrass room spray exists, but the source is a retail spray bottle and not a cleared product-only/no-brand image; reject for current pixel rule.
+- KBR-03-059: no exact gomutra-based deodorant spray source was found; room spray is not substituted for deodorant.
+- KBR-03-061: no verified gomutra linkage for industrial bio-enzyme; generic enzyme images are not accepted.
+- KBR-05-021: official TTD range documents Mahi herbal soap, not handwash; branded handwash images rejected.
+- KBR-05-022: Patanjali Kanti Panchgavya is a branded body-cleanser bar, not liquid soap; reject for form/brand mismatch.
+- KBR-05-026: TTD describes Kashyapi herbal shampoo made with cow-urine distillate, but marketed Namami Govinda branding prevents use of the branded product image.
+- KBR-05-032: research paper supports a Panchagavya face-pack powder formulation, but no approved product-only photo; formulation evidence is not a substitute for product pixels.
+- KBR-05-030: Cowpathy moisturizing cream composition matches the product concept, but image is branded/packaged; reject.
+- No binaries were published. Wave 001 stays open; no quality gate was relaxed.
