@@ -1,0 +1,23 @@
+{
+  "batch": "BATCH62",
+  "purpose": "Fresh-source discovery for only three live pending SKUs with zero prior candidate rows and zero media assets. No previous SKU image work is repeated. Product detail schema required; collection/category pages excluded; minimum 300px; source binary dedup; outputs are unreviewed only.",
+  "max_candidates_per_sku": 3,
+  "items": [
+    {
+      "product_id": "KBR-05-020",
+      "product_name": "पंचगव्य प्रीमियम फार्म पैक (Premium Farm Pack)",
+      "category_group": "panchagavya"
+    },
+    {
+      "product_id": "KBR-04-041",
+      "product_name": "प्रीमियम तरल जैव उर्वरक (Premium Liquid Bio Fertilizer)",
+      "category_group": "biogas"
+    },
+    {
+      "product_id": "CRAFT-0040",
+      "product_name": "सागर terracotta planter / pot",
+      "category_group": "crafts"
+    }
+  ],
+  "run_token": "20261207-batch62-product-schema-gated"
+}
