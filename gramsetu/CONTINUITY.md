@@ -1146,3 +1146,11 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - Updated V3 workflow default manifest path to MANIFEST-002 and refreshed EXECUTE.json. Workflow update commit `6a9d6721b6b56aead9c82103449778e10c5e9738`; execution request commit `cea20b968dcfbbbcb0e1676405cdc6ebe0b0273d`.
 - Wave 002 run `47841140505` is QUEUED at checkpoint: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47841140505. It will use the proven 20-way isolated matrix, run-scoped artifact paths, and serialized aggregate push.
 - Production remains blocked: 0 new production-eligible images, 0 new live catalogue embeds, and 0 production bucket writes from this V3 factory. No photographer/copyright watermarks are removed. No per-image human click is required for candidate preview publication.
+
+
+## 68. Wave 002 live checkpoint and source-quality audit — 7 December 2026
+
+- Wave 002 run `47841140505` is still IN_PROGRESS. Latest poll: prepare SUCCESS; 16/20 discover shards SUCCESS; 17/21 total jobs completed; no failed jobs; aggregate waiting. Do not count candidate output until aggregate completes and gallery commit is verified.
+- Audited actual source records in V3 pilot `47839376758`. Examples of false-positive candidate classes include stock-image libraries (Dreamstime, Freepik, Vecteezy, Pikbest), commercial marketplaces/vendor pages (TradeIndia, IndiaMART, Amazon, RS Online), and generic product photos that cannot establish the SKU's material/variant. These examples demonstrate lexical + OCR screening is insufficient for exact SKU identity and brand-free guarantee.
+- QA policy refinement for next waves: add source-domain denylist for stock/marketplace/vendor catalog sources when source identity is not the actual unbranded product; require exact product form and material evidence in title/metadata; record source domain and page URL; preserve rights status separately. Do not treat generic visual category match as exact SKU match. Never strip photographer/copyright watermark.
+- Current Wave 002 is allowed to finish with the existing worker version to preserve run consistency. Tightened worker applies to later waves only after commit and test. All V3 candidate gallery outputs remain preview-only; production eligible remains 0.
