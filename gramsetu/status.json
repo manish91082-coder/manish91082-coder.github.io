@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T00:14:00+05:30",
+  "updated_at": "2026-12-08T00:20:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -2863,14 +2863,23 @@
       "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-004.json",
       "requested_skus": 118,
       "worker_version": "V6-expanded-denylist",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED_SUCCESS",
       "production_eligible": 0,
       "note": "Trigger file updated on watched path. Immediate workflow-run lookup returned no run; verify GitHub event/run visibility before claiming execution.",
       "workflow_run_id": 47845615586,
       "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47845615586",
       "prepare_status": "SUCCESS",
       "discover_jobs_created": 20,
-      "discover_jobs_running": 20
+      "discover_jobs_running": 20,
+      "discover_jobs_success": 20,
+      "aggregate_status": "SUCCESS",
+      "total_jobs": 22,
+      "completed_jobs": 22,
+      "candidate_images": 11,
+      "pending_or_skipped": 107,
+      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47845615586/gallery/",
+      "results_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47845615586/gallery/results.json",
+      "result_note": "11 automated candidate-only files, 107 pending/no-clean-match. All 22 jobs succeeded. No production approval."
     }
   },
   "capacity_audit": {
@@ -2900,6 +2909,43 @@
       "ai_concepts_excluded": 93
     },
     "master_manifest_ingested_to_github": false,
-    "next_blocker": "Full 1,110 SKU manifest recovered from Library but not yet ingested into GitHub; only selected 118-SKU V6 retry can currently be triggered from repository data."
-  }
+    "next_blocker": "Full 1,110-SKU manifest is recovered from Library but not ingested into GitHub. Current V6 run used the 118-SKU MANIFEST-004 retry."
+  },
+  "next_execution_plan": [
+    {
+      "step": 1,
+      "task": "Recover the 1,110 eligible records from the verified v1.50 Batch42C Library source and transfer them into canonical GitHub storage",
+      "status": "BLOCKED_ON_MANIFEST_TRANSFER"
+    },
+    {
+      "step": 2,
+      "task": "Validate unique IDs, category fields, baseline statuses, exclusions and SHA256/source integrity; generate one canonical 1,110-SKU JSON manifest",
+      "status": "PENDING"
+    },
+    {
+      "step": 3,
+      "task": "Generate 20 balanced shards (55-56 SKUs each), run V6 factory once, enforce exact SKU reconciliation",
+      "status": "PENDING"
+    },
+    {
+      "step": 4,
+      "task": "Publish run-scoped candidate gallery and machine-readable results; never promote candidates automatically to production",
+      "status": "PENDING"
+    },
+    {
+      "step": 5,
+      "task": "Run SKU-level semantic/product-form/brand-free/source-provenance checks; exclude stock, marketplace, supplier and mismatched images",
+      "status": "PENDING"
+    },
+    {
+      "step": 6,
+      "task": "Write verified candidate and QA statuses idempotently into Neon, after schema and key audit; keep production bucket isolated",
+      "status": "PENDING"
+    },
+    {
+      "step": 7,
+      "task": "Embed only fully qualified images into catalogue HTML, verify live pages and update counts/continuity",
+      "status": "PENDING"
+    }
+  ]
 }
