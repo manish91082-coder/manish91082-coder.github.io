@@ -69,6 +69,24 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check "psycopg[binary]"
           python scripts/gramsetu_sync_v7_neon.py
+      - name: Rebase and reconcile immediately before publication
+        run: |
+          git checkout -- gramsetu/status.json
+          git fetch origin main
+          git rebase origin/main
+      - name: Re-merge recovery against final latest status
+        env:
+          GRAMSETU_RUN_ID: ${{ steps.config.outputs.source_run_id }}
+          GRAMSETU_ARTIFACT_ROOT: /tmp/gramsetu-v7-artifacts
+          GRAMSETU_SOURCE_MANIFEST: ${{ steps.config.outputs.manifest_path }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/gramsetu_parallel_wave_aggregate_v7.py
+      - name: Re-sync final recovery snapshot to Neon
+        env:
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+          GRAMSETU_RUN_ID: ${{ steps.config.outputs.source_run_id }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/gramsetu_sync_v7_neon.py
       - name: Commit recovered WebP gallery and status
         run: |
           git config user.name "github-actions[bot]"
