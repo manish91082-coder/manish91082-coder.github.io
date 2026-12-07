@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T00:48:00+05:30",
+  "updated_at": "2026-12-07T20:28:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -875,7 +875,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Complete 18-image targeted QA workflow 47761379007. Publish only exact-form brand-free passes. Continue remaining 133 selected-200 SKUs with product-page sources; prioritize MP crafts/textiles, then exact gomutra/panchagavya/biogas sources. Avoid broad DDG image batches. Keep rights pending and production approvals zero.",
+  "next_resume_step": "Continue polling GitHub Actions run 47847846931 until all 20 discovery shards and aggregate finish. Then fetch and reconcile run-scoped results.json and shard artifacts against all 1,110 manifest IDs; publish candidate-only gallery, audit candidate quality, sync pending QA records to Neon, and keep production bucket/catalogue embeds unchanged until every approval gate passes.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -2285,10 +2285,10 @@
     }
   },
   "latest_execution": {
-    "batch": "FAST-IMAGE-WAVE-001",
-    "workflow_run_id": 47787455318,
+    "batch": "GRAMSETU-FULL-1110-V1-50-B42C",
+    "workflow_run_id": 47847846931,
     "state": "IN_PROGRESS",
-    "requested_skus": 100,
+    "requested_skus": 1110,
     "candidates_downloaded": 0,
     "clean_images_published": 0,
     "html_embedded": 0,
@@ -2296,14 +2296,18 @@
     "manifest_commit": "3931ad8f64fe15c809e299cd5232bc9b24ec561a",
     "worker_commit": "7612a5099e5ae5e88c1ef554514f9be28fa93930",
     "workflow_commit": "345769d44759e5b62d9ff0ca2606cec629ef22b7",
-    "next_action": "Resolve stale Wave 001 concurrency blockage; then process 100-SKU retry and review its output once.",
+    "next_action": "Poll remaining 8 discovery shards; inspect aggregate results before any candidate credit.",
     "worker_timeout_fix_commit": "9b361e57a4b42522bae2276a4616848748f445fb",
     "original_run_id": 47787455318,
     "original_run_state": "STALE_IN_PROGRESS",
     "timeout_fixed_retry_run_id": 47807128600,
     "timeout_fixed_retry_state": "PENDING",
     "latest_artifacts": 0,
-    "verified_images": 0
+    "verified_images": 0,
+    "discover_jobs_completed": 13,
+    "discover_jobs_running": 8,
+    "aggregate_status": "WAITING",
+    "production_eligible": 0
   },
   "batch61_audit": {
     "run_id": 47782083035,
@@ -2902,10 +2906,13 @@
       "prepare_verified_requested_skus": 1110,
       "prepare_verified_shards": 20,
       "prepare_max_shard_size": 56,
-      "discover_jobs_running": 13,
-      "discover_jobs_completed": 8,
+      "discover_jobs_running": 8,
+      "discover_jobs_completed": 13,
       "aggregate_status": "WAITING",
-      "failed_jobs": 0
+      "failed_jobs": 0,
+      "last_observed_at": "2026-12-07T20:28:00+05:30",
+      "discover_jobs_queued": 0,
+      "last_observation_source": "GitHub Actions fetch_workflow_run_jobs: 21 total jobs; prepare success; 12 discovery jobs completed? correction: 13 total jobs completed including prepare, 8 discovery jobs in progress"
     }
   },
   "capacity_audit": {
