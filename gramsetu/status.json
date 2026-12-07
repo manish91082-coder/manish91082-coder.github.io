@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T18:43:42.774Z",
+  "updated_at": "2026-12-08T22:00:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 111,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Permanent rule added: every assistant response that adds new SKU image candidates must update Neon + status.json + live HTML gallery in the same execution cycle. Main dashboard now polls every 15 seconds. Current V7 full wave 47890260862 produced 82 candidates and 1,028 pending, but aggregate Neon sync failed; corrected script committed. Newly added image cards this response: 0. Existing 22 manually recovered Neon candidates remain review-only. No production approvals.",
+  "site_status": "V7 run 47893554762: all 20/20 shards successful; 97 unique SKU candidate WebPs generated and synced to Neon (194 rows including 97 shard-level remote references). Aggregate job failed at Git rebase due status.json content conflict. Main HTML currently contains 0 cards from this run. All 97 remain review-only: brand/form PENDING, rights UNKNOWN, 0 production approvals. Newly added live HTML image cards this response: 0.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -3305,17 +3305,19 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-07T23:30:00+05:30",
-    "run_id": 47880466276,
-    "requested_skus": 50,
+    "at": "2026-12-08T22:00:00+05:30",
+    "run_id": 47893554762,
+    "requested_skus": 1110,
     "shards_completed": 20,
-    "candidates": 12,
-    "pending_no_clean_match": 38,
-    "neon_candidate_rows_added": 12,
-    "html_review_images_added": 12,
+    "candidate_images": 97,
+    "pending_no_clean_match": 1013,
+    "neon_candidate_rows": 194,
+    "neon_unique_skus": 97,
+    "final_webp_files": 97,
+    "main_html_image_cards_added": 0,
     "production_eligible": 0,
-    "decision": "12 REVIEW-ONLY IMAGE RECORDS SYNCED TO NEON AND MAIN HTML SNAPSHOT; NOT PRODUCTION APPROVED",
-    "next": "Automate aggregate-to-Neon/status/HTML sync. Need GitHub Actions secret NEON_DATABASE_URL for future zero-touch Neon sync. Audit pixel/form of 12 before approval."
+    "decision": "20/20 shards succeeded; 97 SKU-specific WebP candidate assets generated and Neon-synced. Aggregate gallery commit blocked by status.json rebase conflict. All candidates review-only; 0 production approvals.",
+    "next": "Fix aggregate Git publication conflict, publish exact 97 gallery assets to canonical Pages path, reconcile main HTML cards/status/snapshot and verify deployment."
   },
   "visual_brand_screen_candidates": 23,
   "v7_2_benchmark": {
@@ -3418,15 +3420,24 @@
     }
   },
   "latest_v7_run": {
-    "run_id": "47890260862",
+    "run_id": 47893554762,
     "requested_skus": 1110,
     "shards_completed": 20,
-    "candidate_images": 82,
-    "pending_or_skipped": 1028,
+    "candidate_images": 97,
+    "pending_or_skipped": 1013,
     "aggregate_gallery_generated": true,
-    "neon_sync": "FAILED_PARAMETER_COUNT_FIXED_IN_COMMIT_b1f1b014",
+    "aggregate_job": "FAILED_GIT_REBASE_STATUS_JSON_CONFLICT",
+    "neon_candidate_rows": 194,
+    "neon_unique_skus": 97,
+    "final_webp_records": 97,
+    "shard_remote_candidate_records": 97,
+    "visual_brand_status": "PENDING",
+    "product_form_status": "PENDING",
+    "rights_status": "UNKNOWN",
     "production_eligible": 0,
-    "next_action": "rerun full V7 wave using corrected Neon sync script"
+    "main_html_cards_added": 0,
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47893554762",
+    "next_action": "Resolve aggregate commit strategy to avoid status.json rebase conflict; publish run gallery and synchronize canonical status + public snapshot + main HTML, then verify Pages."
   },
   "response_by_response_html_rule": {
     "enabled": true,
