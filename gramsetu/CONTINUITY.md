@@ -1342,3 +1342,5 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Runs 47823452867 (older workflow revision) and 47823534920 (corrected revision) were queued at checkpoint. No candidate counts or elapsed completion time can yet be claimed.
 - Current state: Factory V2 code implemented; corrected workflow execution pending. 0 human approvals, 0 production approvals, 0 Neon production writes.
 - Next: inspect corrected run jobs/logs; fix any worker/runtime issues; only after successful pilot measure actual per-SKU throughput. Then locate/reconstruct and validate the full pending SKU queue before generating a larger manifest. Do not scale to 1,000 by duplicating SKUs or mixing taxonomy-review cases.
+
+- Follow-up workflow validation found two remaining `format('{0:02d}', matrix.shard)` expressions in output/artifact paths; the first fix had not removed all occurrences. Run `47823534920` therefore failed template validation on those expressions before completing retrieval. Removed all remaining occurrences in commit `7e6c24cb9573dbe32ac9f7e92532fc25d4d1441f`; corrected run `47823702417` queued. No candidates credited yet.
