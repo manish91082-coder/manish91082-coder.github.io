@@ -1,48 +1,55 @@
 {
   "batch": "BATCH60",
-  "purpose": "Fetch actual candidate product images to a short-lived cloud QA artifact; do not publish to catalogue until full-resolution visual review.",
+  "purpose": "Second BATCH60 textile-source full-resolution QA export. Download actual product images, convert to WebP in a short-lived artifact, inspect all pixels before publishing.",
   "items": [
     {
-      "sku": "CRAFT-0001",
-      "product_name": "मौलिक गोंड चित्रकला - कैनवास पेंटिंग",
-      "category": "crafts",
-      "image_url": "https://tribesindia.com/public/uploads/all/OvRqgcSe7YSm2sO289c8dKVIUxGGrndQvsBFFuiv.webp",
-      "source_page_url": "https://tribesindia.com/product/gond-canvas-painting-14x10-11"
+      "sku": "CRAFT-0010",
+      "product_name": "बघ प्रिंट cushion cover set",
+      "category": "textiles",
+      "image_url": "https://itokri.com/cdn/shop/files/orange-bagh-printed-cotton-cushion-cover-16-x-16-in-02-covers-529.jpg?v=1765553268",
+      "source_page_url": "https://itokri.com/products/2024-278-1-2-bagh-block-printed-cotton-cushion-cover-16-x-16-in-02"
     },
     {
-      "sku": "CRAFT-0003",
-      "product_name": "गोंड कला painted serving tray",
-      "category": "crafts",
-      "image_url": "https://ahavahcrafts.com/cdn/shop/files/WhatsAppImage2023-07-30at1.01.19PM.jpg?v=1690728335&width=1445",
-      "source_page_url": "https://ahavahcrafts.com/products/gond-wooden-handpainted-tray"
+      "sku": "CRAFT-0011",
+      "product_name": "नंदना block-print fabric",
+      "category": "textiles",
+      "image_url": "https://itokri.com/cdn/shop/files/brown-natural-dyed-block-print-cotton-nandana-fabric-11-fabrics-459.jpg?crop=center&height=2000&v=1773074751&width=2000",
+      "source_page_url": "https://itokri.com/products/natural-dyed-block-print-cotton-nandana-fabric-11-2025-993-1-11"
     },
     {
-      "sku": "CRAFT-0004",
-      "product_name": "पिथोरा / भील लोक चित्रकला - original artwork",
-      "category": "crafts",
-      "image_url": "https://itokri.com/cdn/shop/files/handpainted-bhil-pithora-painting-geeta-bariya-15-x-22-in-folk-art-957.jpg?v=1765772383&width=1445",
-      "source_page_url": "https://itokri.com/products/489914-19-handpainted-bhil-pithora-painting-by-geeta-bariya-15-x-22-in"
+      "sku": "CRAFT-0013",
+      "product_name": "उज्जैन बाटिक printed home linen",
+      "category": "textiles",
+      "image_url": "https://itokri.com/cdn/shop/files/red-cotton-double-hand-batik-bed-sheet-set-41-covers-404.jpg?crop=center&height=2000&v=1763217421&width=2000",
+      "source_page_url": "https://itokri.com/products/cotton-double-hand-batik-print-bed-sheet-set-41-2024-1369-1-41"
     },
     {
-      "sku": "CRAFT-0039",
-      "product_name": "छतरपुर terracotta figurine",
-      "category": "crafts",
-      "image_url": "https://shop.gaatha.com/image/catalog/Gaatha/DSC_4313.jpg",
-      "source_page_url": "https://shop.gaatha.com/handmade-clay-terracotta-monkey"
+      "sku": "CRAFT-0014",
+      "product_name": "बाटिक printed scarf / stole",
+      "category": "textiles",
+      "image_url": "https://itokri.com/cdn/shop/files/green-hand-batik-printed-cotton-stole-04-stoles-947.jpg?v=1765740057",
+      "source_page_url": "https://itokri.com/products/2024-303-2-4-hand-batik-printed-cotton-stole-04"
     },
     {
-      "sku": "CRAFT-0045",
-      "product_name": "handmade pottery water pot / surahi",
-      "category": "crafts",
-      "image_url": "https://www.arknaturals.ae/cdn/shop/files/001_611af82c-caa4-47bd-9270-11075449a1eb.webp?v=1779267562&width=1946",
-      "source_page_url": "https://www.arknaturals.ae/ar/products/terrapura-traditional-terracotta-surahi-4l-handmade-clay-water-pot-ark-naturals"
+      "sku": "CRAFT-0017",
+      "product_name": "चंदेरी dupatta / stole",
+      "category": "textiles",
+      "image_url": "https://itokri.com/cdn/shop/files/0Q8A3543_ab7c169f-5f8a-42ca-987e-ccb32e6e5061.jpg?crop=center&height=2000&v=1777636616&width=2000",
+      "source_page_url": "https://itokri.com/products/bagh-hand-block-print-natural-dyed-chanderi-silk-handloom-dupatta-04-2026-049-3-4"
     },
     {
-      "sku": "CRAFT-0047",
-      "product_name": "बाँस का handmade lamp / lampshade",
-      "category": "crafts",
-      "image_url": "https://product-hub-prd.madeiramadeira.com.br/314092434/images/a0529484-1c3b-460b-aa2e-e24eb123237c09df9506b3e6b18ad7257a9c04.jpg?bg-color=FFF&canvas=1%3A1&width=620",
-      "source_page_url": "https://www.madeiramadeira.com.br/pendente-de-bambu-artesanal-fibra-natural-45-cm-palha-nat23-314092434.html"
+      "sku": "CRAFT-0019",
+      "product_name": "महेश्वरी handloom saree",
+      "category": "textiles",
+      "image_url": "https://itokri.com/cdn/shop/files/black-handloom-maheshwari-saree-resham-zari-border-18-sarees-457.jpg?v=1766328661",
+      "source_page_url": "https://itokri.com/products/handloom-maheshwari-saree-with-resham-zari-border-18-2025-1245-1-18"
+    },
+    {
+      "sku": "CRAFT-0020",
+      "product_name": "महेश्वरी stole / dupatta",
+      "category": "textiles",
+      "image_url": "https://itokri.com/cdn/shop/files/handloom-silk-cotton-maheshwari-dupatta-zari-border-04-dupattas-885.jpg?v=1774694451",
+      "source_page_url": "https://itokri.com/products/handloom-silk-cotton-maheshwari-dupatta-with-zari-border-04-2025-1718-1-4"
     }
   ]
 }
