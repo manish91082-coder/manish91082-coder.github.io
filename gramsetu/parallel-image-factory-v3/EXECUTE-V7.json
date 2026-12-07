@@ -1,11 +1,11 @@
 {
-  "request_id": "gramsetu-v7-rerun-1110-neon-sync-fix-20261208",
-  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-1110.json",
-  "requested_skus": 1110,
+  "request_id": "gramsetu-v7-aggregate-publication-control-20-20261208",
+  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V7-AGGREGATE-CONTROL-20.json",
+  "requested_skus": 20,
   "worker": "scripts/gramsetu_fast_image_wave_v7.py",
   "aggregator": "scripts/gramsetu_parallel_wave_aggregate_v7.py",
   "incremental_shard_sync": "scripts/gramsetu_sync_v7_shard_neon.py",
   "dashboard": "gramsetu/index.html",
   "source_scope": "Canonical v1.50 Batch42C eligible image queue: 1,110 SKUs from 1,203 master records; excludes 93 AI concept SKUs.",
-  "purpose": "Corrected full 20-shard discovery rerun after V7 run 47890260862 produced 82 provisional candidates and 1,028 pending. Exercise fixed per-shard Neon sync and corrected aggregate Neon batch sync. Candidate-only; no production approval."
+  "purpose": "Controlled 20-SKU runtime validation of V7 aggregate rebase/status merge, GitHub gallery publication, Neon sync and Pages deployment. Restore canonical 1,110 manifest after test. Candidate-only; production approval remains zero."
 }
