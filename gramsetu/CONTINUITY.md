@@ -721,3 +721,23 @@ Started from the existing pending tracker, not a new SKU list. First pending gro
 - Current candidate ledger after this screen: 525 rows, 200 SKU IDs, 524 unique image URLs. The two BATCH60 verified binaries remain WEBP_READY only; not published.
 
 Next: continue exact-form search for the remaining pending SKUs. For photo frames, stationery sets, jewellery/document boxes and pilgrimage kits, only use clean product pixels without company/seller branding, packaging logos or watermarks. If no clean source is found, retain Photo Pending rather than forcing an unsuitable image.
+
+
+## 45. BATCH60 review-image publication completed — 7 December 2026
+
+The previous Section 43 transfer blocker is resolved through the existing authorized GitHub Actions binary path. The local Neon storage DNS route remained unavailable, so the Neon presigned PUT was not retried.
+
+- Workflow: GramSetu BATCH60 Binary Transfer, run 47769174117, conclusion SUCCESS.
+- It downloaded the already-completed artifact 16033992884 from run 47761379007, verified both WebP SHA-256 values, dimensions and byte sizes, and committed the files plus manifest.
+- Publication commit: d6452e087d0467a1d4ab1bed5605d8bf5f134190.
+- Files: gramsetu/batch60-review-images/CRAFT-0064.webp, gramsetu/batch60-review-images/CRAFT-0048.webp, and RECOVERED-2-IMAGE-MANIFEST.json.
+- Existing review gallery gramsetu/batch60-review-gallery.html now has 37 image tags; the two new SKU cards are present.
+- Neon media ledger now has exactly two matching rows; candidates 512 and 522 are HTML_EMBEDDED. Selected-scope rows moved from PENDING_DISCOVERY to AI_QA_PASS_PREVIEW_PUBLISHED_RIGHTS_PENDING.
+- Selected-200 status now: 63 preview-published, 6 mapping holds, 131 discovery pending. Media ledger: 90 rows, 77 HTML embeds, 71 unique embedded SKU IDs. BATCH60: 36 embedded assets, gallery 37 tags.
+- Both new assets remain review-only. Visual brand and product-form checks PASS; full-resolution pixel review and source-use rights remain PENDING_REVIEW. Human approvals remain 0; production bucket images remain 0.
+- GitHub gallery and manifest source files are verified present on main. Public Pages HTTP rendering for the latest commit has not been independently verified in this run; do not report live HTTP verification as PASS.
+- The status.json and Neon dashboard snapshots were reconciled to the new counts; stale latest_qa_wave=in_progress was changed to success.
+- BATCH61 initial screen added three exact-source rejections (candidate IDs 527, 528, 530); do not re-run those sources.
+
+### Next execution point
+Continue the existing selected-200 pending queue at 131 SKUs, not from the first 200 and not from a blank search. Exclude 63 already preview-published SKUs; resolve 6 mapping holds separately. Complete pixel/rights review for the two newly published candidates, then prioritize the unresolved exact-form image gaps CRAFT-0062 (higher-resolution Gwalior rug) and CRAFT-0038 (actual Datia/Tikamgarh bell). All new candidates must be checked against the full historical candidate and media ledgers before processing.
