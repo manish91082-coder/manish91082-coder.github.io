@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T11:27:00Z",
+  "updated_at": "2026-12-07T11:40:00Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Latest recheck: primary timeout-fixed Wave 001 run 47807128600 remains IN_PROGRESS at its single image search/OCR/publish step with no artifacts; active job logs endpoint returns BlobNotFound. Duplicate Wave 002 run 47807128700 completed successfully with 3 duplicate-only shard artifacts and is excluded from all counts. Parallel Factory duplicate run 47807128610 completed FAILURE: shards 1-9 failed from unpadded manifest paths, shards 10-13 completed with no usable images; aggregate failed. No new images verified and no Neon SKU rows modified.",
+  "site_status": "Primary Wave 001 run 47807128600 remains reported IN_PROGRESS at image search/OCR step, with no artifacts; active job logs return BlobNotFound. Duplicate Wave 002 is closed success but duplicate-only. Parallel Factory duplicate is closed failure from manifest path mismatch and no usable images. Worker performance patch ac1db201 committed: search capped at 8 results/query, 6 candidates/SKU, 8-second DDGS and OCR timeouts, 8 search workers and 12 download workers. Worker-only commit does not match workflow push path filters and will not retrigger a run. No new images verified; no Neon SKU rows modified.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2377,12 +2377,13 @@
     "issue": "Run remains in_progress with no update for >2h; no artifacts. Treat as orphaned; do not wait before continuing.",
     "next_action": "Inspect stalled job logs once, patch search timeout/worker reliability and relaunch disjoint 100-SKU wave only after confirming original worker has no artifact or output.",
     "replacement_run_id": 47807128600,
-    "replacement_status": "IN_PROGRESS",
+    "replacement_status": "IN_PROGRESS_STALE_OR_UNCONFIRMED",
     "replacement_last_updated_at": "2026-12-07T11:11:56Z",
     "notes": "Original stale run is now cancelled; timeout-fixed replacement has started the worker. Job logs are not yet downloadable while active.",
     "replacement_active_step": "Search, OCR-screen, deduplicate and publish clean images",
     "replacement_artifacts": 0,
-    "replacement_logs": "BlobNotFound while job is active"
+    "replacement_logs": "BlobNotFound at 2026-12-07T11:38:54Z; no artifacts",
+    "worker_performance_patch": "ac1db201247e284e18f08ab8b28b7ae1bf2a133c"
   },
   "wave_002": {
     "run_id": 47803319361,
@@ -2570,5 +2571,16 @@
     "aggregate_status": "FAILURE",
     "failure_cause": "Matrix IDs are unpadded while manifest filenames are padded; FileNotFoundError.",
     "verified_images_credited": 0
+  },
+  "worker_performance_patch": {
+    "commit": "ac1db201247e284e18f08ab8b28b7ae1bf2a133c",
+    "ddgs_timeout_seconds": 8,
+    "ocr_timeout_seconds": 8,
+    "results_per_query": 8,
+    "candidates_per_sku_max": 6,
+    "search_workers": 8,
+    "download_workers": 12,
+    "triggered_workflow": false,
+    "reason": "Bound total search/OCR/download workload and prevent long-tail stalls."
   }
 }
