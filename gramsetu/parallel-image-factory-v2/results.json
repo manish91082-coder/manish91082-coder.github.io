@@ -1,0 +1,12 @@
+{
+  "batch": "FACTORY-V2-BULK-WAVE-001",
+  "shards_completed": 0,
+  "requested_skus": 0,
+  "candidate_images": 0,
+  "pending_or_skipped": 0,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "reports": [],
+  "published": [],
+  "pending": []
+}
