@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T22:12:00+05:30",
+  "updated_at": "2026-12-07T22:38:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V3 pilot 47839376758 fully succeeded and Pages deployed; 28 candidate-only previews, 72 pending, 0 production eligible. Wave 002 run 47841140505 is in progress: prepare success, 16/20 discover shards success, 17/21 jobs completed, no failed jobs at checkpoint; aggregate waiting. 140 unique pending SKUs selected after excluding 28 candidate-previewed IDs. Source audit found pilot candidate false-positive classes (stock/marketplace/vendor listings and generic product-form images); worker must be tightened before production use. No production images embedded.",
+  "site_status": "V3 pilot run 47839376758 succeeded: 28 candidate-only previews, 72 pending, 0 production eligible. Wave 002 run 47841140505 completed SUCCESS: 140 requested, 23 candidate-only previews, 117 no-clean-match/pending, 0 production eligible. Source audit found 23 candidates include stock/marketplace/vendor and non-exact-material matches; none credited as production. Worker V4 source-domain denylist and cow-derived material-evidence gate committed. Wave 003 retry run 47841987465 queued for 117 unmatched SKUs using MANIFEST-003; 20-way parallel; candidate-only. No production images embedded.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2798,6 +2798,24 @@
       "jobs_completed": 17,
       "discover_jobs_success": 16,
       "aggregate_status": "WAITING"
+    },
+    "worker_v4_commit": "3b120279cfc6c6fef9855d019f10fa8be0577680",
+    "wave_002": {
+      "run_id": 47841140505,
+      "status": "COMPLETED_SUCCESS",
+      "requested_skus": 140,
+      "candidate_images": 23,
+      "pending_or_skipped": 117,
+      "production_eligible": 0,
+      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47841140505/gallery/",
+      "source_quality": "Candidate-only; source audit found stock/marketplace/vendor and material mismatch classes; no production credit."
+    },
+    "wave_003": {
+      "run_id": 47841987465,
+      "status": "QUEUED",
+      "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-003.json",
+      "requested_skus": 117,
+      "purpose": "Retry Wave 002 no-clean-match SKUs under V4 denylist and material evidence gates."
     }
   }
 }
