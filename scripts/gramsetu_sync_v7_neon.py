@@ -46,7 +46,7 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
               embedded_assets=EXCLUDED.embedded_assets,status=EXCLUDED.status,
               notes=EXCLUDED.notes,updated_at=now()
         """,(f"GRAMSETU-V7-RUN-{run_id}",f"GitHub Actions V7 run {run_id}",
-             int(results.get("requested_skus",0)),len(rows),len(rows),
+             int(results.get("requested_skus",0)),len(rows),len(rows),len(rows),
              f"{len(rows)} candidate-only review images; brand/form pending, rights unknown, production eligible 0."))
         cur.execute("""
             UPDATE public.gramsetu_public_dashboard_snapshot
