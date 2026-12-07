@@ -1,0 +1,70 @@
+{
+  "batch": "PARALLEL-IMAGE-FACTORY-001-13",
+  "category": "biogas",
+  "items": [
+    {
+      "product_id": "KBR-04-022",
+      "product_name": "गाढ़ा जैविक खाद (Concentrated Organic Fertilizer)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-023",
+      "product_name": "सूखी बायो-स्लरी खाद (Dry Bio-Slurry Manure)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-024",
+      "product_name": "ऑर्गेनिक कम्पोस्ट (Organic Compost)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-028",
+      "product_name": "मिट्टी सुधारक (Soil Conditioner)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-029",
+      "product_name": "कार्बन समृद्ध खाद (Carbon Rich Compost)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-030",
+      "product_name": "माइक्रोबियल खाद (Microbial Compost)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-031",
+      "product_name": "जैव उर्वरक (Bio Fertilizer)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-032",
+      "product_name": "तरल माइक्रो न्यूट्रिएंट (Liquid Micronutrient)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-033",
+      "product_name": "फसल वृद्धि टॉनिक (Crop Growth Tonic)",
+      "category_group": "biogas",
+      "priority": "P2"
+    }
+  ],
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "auto_skip_and_retry": true,
+    "human_approval_queue": false,
+    "direct_github_pages_publish": true
+  }
+}
