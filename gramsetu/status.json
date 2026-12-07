@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Parallel Image Factory 001 added: 13 category shards, up to 10 concurrent GitHub-hosted workers, independent artifacts and one aggregation/publish job. Existing FAST-IMAGE-WAVE-001 overlap guard enabled. No parallel image counts credited until live gallery and SKU ledger verification.",
+  "site_status": "Parallel Image Factory 001 run 47788643171 queued. 13 category shards configured, max 10 concurrent workers. It will begin fan-out after the original Wave 001 completes or its run status is stale for >2 hours. No image counts credited.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2350,6 +2350,11 @@
     "overlap_guard": "Wait for FAST-IMAGE-WAVE-001 run 47787455318 to complete; if its status timestamp is stale by >2 hours, treat it as orphaned and continue.",
     "production_credit": "0 until gallery HTTP and exact SKU catalogue/Neon ledger checks pass",
     "workflow_path": ".github/workflows/gramsetu-parallel-image-factory.yml",
-    "gallery_path": "gramsetu/parallel-image-factory-001/index.html"
+    "gallery_path": "gramsetu/parallel-image-factory-001/index.html",
+    "run_id": 47788643171,
+    "run_status": "PENDING",
+    "gate_status": "Waiting for FAST-IMAGE-WAVE-001 run 47787455318 to finish or become stale (>2h since update)",
+    "images_credited": 0,
+    "updated_at": "2026-12-07T09:18:43Z"
   }
 }
