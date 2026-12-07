@@ -1079,3 +1079,11 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Verified corrected run 47803319361 is IN_PROGRESS. Matrix IDs are now preserved as 01/02/03.
 - Shards 01 and 02 have passed setup and dependency installation and are actively running image search/OCR; shard 03 is installing dependencies.
 - This confirms the manifest-path bug is fixed and actual worker execution has started. No artifacts or verified images are available yet at this checkpoint.
+
+
+## 2026-12-07 · Goal-focused Wave 002 checkpoint
+
+- User direction: avoid unnecessary verification/process overhead; stay focused on completing the catalogue image work.
+- Run 47803319361 remains IN_PROGRESS. All three shard jobs (01, 02, 03) have completed setup/dependency installation and are in the image search/OCR step.
+- No artifacts uploaded yet; no image counts credited. No duplicate run or additional search initiated.
+- Next action: wait for this single run to produce shard artifacts, then do one consolidated output/gallery check and proceed to exact-SKU updates only for accepted images.
