@@ -1426,3 +1426,24 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - Patched `gramsetu/index.html` candidate cards so unverified V7.2 rows no longer inherit the hard-coded “Thumbnail screen PASS” label. Only rows with both brand_status=PASS and product_form_status=PASS receive that label; all others show “Unverified candidate · pixel/form QA pending”. Commit b6e5cc9330da4948061db61fcc5f12015f6dab20.
 - Current verified database/dashboard counters remain: 614 candidate rows, 248 distinct SKU IDs, 12 V7.2 rows; dashboard review WebP 57, review HTML embeds 89, total image tags 105; production eligible 0; pending queue 1,062.
 - Latest Pages deployment was still in progress at last poll; do not assume the browser cache has refreshed until the deployment run succeeds. Next check: GitHub Pages deployment after commit b6e5cc9330da4948061db61fcc5f12015f6dab20.
+
+
+## 13. V7.2 parallel execution and integration checkpoint — 7 December 2026, 23:45 IST
+
+- Canonical GitHub workflow: `.github/workflows/gramsetu-image-factory-v7.yml`.
+- V7.2 benchmark run: [47880466276](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47880466276).
+- Exact scope: `MANIFEST-V7.2-BENCHMARK-50.json`, 50 stratified SKUs, NOT the full 1,110 queue.
+- Parallel execution: prepare succeeded; all 20/20 discover shard jobs succeeded; aggregate succeeded.
+- Aggregate: 12 candidate WebPs, 38 no-clean-match/pending, 0 human-approved, 0 production-eligible.
+- Candidate audit examples include false semantic/source matches (cow ghee source for Lahore retail page, milk shake educational blog image, black gram source for unrelated pulse SKU, chicken tikka retail listing). Therefore this search profile is not approved for a 1,062-SKU scale-up.
+- Neon verified: `gramsetu_image_candidates` has 614 rows / 248 distinct product IDs overall; V7.2 batch has exactly 12 rows / 12 distinct SKUs. All 12 are `WEBP_READY`, visual brand `PENDING`, product form `PENDING`, rights `UNKNOWN`.
+- Neon V7.2 media batch: 50 expected, 12 candidates, 12 review-only files, 0 approved, 12 review HTML embeds, status `IN_REVIEW`.
+- Public dashboard snapshot already contains the 12 V7.2 image records; 12/12 match the Neon candidate ledger. Snapshot had 46 candidate entries at this check.
+- Neon review bucket currently lists 32 objects. Candidate ledger counts: 51 WEBP_READY rows, 47 HTML_EMBEDDED rows, 90 brand+form PASS rows, 93 distinct active candidate SKUs. These are ledger-level values and do not mean production approvals.
+- Latest Pages deployment run [47882712513](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47882712513) completed SUCCESS on commit `6c08d7c5dc05b34c6cb3b03a45e53842d514129e`.
+- User has configured repository variable `GRAMSETU_NEON_SYNC_ENABLED=true`; GitHub UI shows secret names `NEON_DATABASE_URL` and `NEON_API_KEY`. Secret value correctness cannot be verified from the UI screenshot. The post-configuration workflow sync step has NOT yet been exercised.
+- `status.json` now reconciles V7.2 run metrics and deduplicates visual candidate entries by `product_id + image_url`.
+- The live dashboard HTML merges Neon snapshot + GitHub `status.json` and de-duplicates by SKU/image URL. This merge code is present; verify the latest Pages deployment after the new status/continuity commits.
+- Baseline accounting remains: 1,203 total SKUs; 1,110 eligible refresh queue; V6 full-wave run 47847846931 completed 20/20 shards with 48 candidates and 1,062 pending/skipped. V7.2's 50-SKU benchmark does not replace or complete that queue.
+- Immediate next: add safe `workflow_dispatch` and preflight validation; run a controlled 1–3 SKU Neon sync test; verify Neon write + public snapshot + live HTML. Only then reconsider full-queue execution with a materially improved search strategy.
+- Never treat a WEBP candidate or review HTML embed as approved or production complete. Production eligible remains 0.
