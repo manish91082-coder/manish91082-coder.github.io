@@ -1419,3 +1419,10 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - Patched `gramsetu/index.html` candidate cards so unverified V7.2 rows no longer inherit the hard-coded “Thumbnail screen PASS” label. Only rows with both brand_status=PASS and product_form_status=PASS receive that label; all others show “Unverified candidate · pixel/form QA pending”. Commit b6e5cc9330da4948061db61fcc5f12015f6dab20.
 - Current verified database/dashboard counters remain: 614 candidate rows, 248 distinct SKU IDs, 12 V7.2 rows; dashboard review WebP 57, review HTML embeds 89, total image tags 105; production eligible 0; pending queue 1,062.
 - Latest Pages deployment was still in progress at last poll; do not assume the browser cache has refreshed until the deployment run succeeds. Next check: GitHub Pages deployment after commit b6e5cc9330da4948061db61fcc5f12015f6dab20.
+
+
+## 90. Candidate status display corrected — 7 December 2026, 23:45 IST
+
+- Patched `gramsetu/index.html` candidate cards so unverified V7.2 rows no longer inherit the hard-coded “Thumbnail screen PASS” label. Only rows with both brand_status=PASS and product_form_status=PASS receive that label; all others show “Unverified candidate · pixel/form QA pending”. Commit b6e5cc9330da4948061db61fcc5f12015f6dab20.
+- Current verified database/dashboard counters remain: 614 candidate rows, 248 distinct SKU IDs, 12 V7.2 rows; dashboard review WebP 57, review HTML embeds 89, total image tags 105; production eligible 0; pending queue 1,062.
+- Latest Pages deployment was still in progress at last poll; do not assume the browser cache has refreshed until the deployment run succeeds. Next check: GitHub Pages deployment after commit b6e5cc9330da4948061db61fcc5f12015f6dab20.
