@@ -1,0 +1,88 @@
+{
+  "batch": "BATCH60-TEXT-TEST",
+  "skus_requested": 10,
+  "candidate_images_downloaded": 0,
+  "skus_with_candidates": 0,
+  "rows": [
+    {
+      "product_id": "KBR-06-004",
+      "product_name": "गोमय कोस्टर सेट (Coaster Set)",
+      "query": "\"Coaster Set\" cow dung village made product",
+      "pages": [],
+      "candidates": [],
+      "search_error": "No results found."
+    },
+    {
+      "product_id": "KBR-06-008",
+      "product_name": "गोमय की-होल्डर (Key Holder)",
+      "query": "\"Key Holder\" cow dung village made product",
+      "pages": [],
+      "candidates": [],
+      "search_error": "No results found."
+    },
+    {
+      "product_id": "KBR-03-058",
+      "product_name": "हर्बल रूम स्प्रे (Herbal Room Spray)",
+      "query": "\"Herbal Room Spray\" gomutra cow urine based product",
+      "pages": [],
+      "candidates": [],
+      "search_error": "No results found."
+    },
+    {
+      "product_id": "KBR-05-021",
+      "product_name": "पंचगव्य हर्बल हैंडवॉश (Panchagavya Herbal Hand Wash)",
+      "query": "\"Panchagavya Herbal Hand Wash\" panchagavya cow based product",
+      "pages": [],
+      "candidates": [],
+      "search_error": "No results found."
+    },
+    {
+      "product_id": "KBR-04-023",
+      "product_name": "सूखी बायो-स्लरी खाद (Dry Bio-Slurry Manure)",
+      "query": "\"Dry Bio-Slurry Manure\" bio slurry organic manure product",
+      "pages": [],
+      "candidates": [],
+      "search_error": "No results found."
+    },
+    {
+      "product_id": "CRAFT-0030",
+      "product_name": "लकड़ी की wall art / carved panel (Carved Wooden Wall Panel)",
+      "query": "\"Carved Wooden Wall Panel\" Madhya Pradesh handmade artisan product",
+      "pages": [],
+      "candidates": [],
+      "search_error": "No results found."
+    },
+    {
+      "product_id": "CRAFT-0040",
+      "product_name": "सागर terracotta planter / pot (Terracotta Planter)",
+      "query": "\"Terracotta Planter\" Madhya Pradesh handmade artisan product",
+      "pages": [],
+      "candidates": [],
+      "search_error": "No results found."
+    },
+    {
+      "product_id": "CRAFT-0051",
+      "product_name": "जूट के bags / file folders (Jute Bag)",
+      "query": "\"Jute Bag\" Madhya Pradesh handmade artisan product",
+      "pages": [],
+      "candidates": [],
+      "search_error": "No results found."
+    },
+    {
+      "product_id": "MP-0136",
+      "product_name": "coriander spice blends (Coriander Spice Blend)",
+      "query": "\"Coriander Spice Blend\" Indian spice food product",
+      "pages": [],
+      "candidates": [],
+      "search_error": "No results found."
+    },
+    {
+      "product_id": "CRAFT-0023",
+      "product_name": "स्थानीय handloom gamcha / अंगोछा (Handloom Gamcha)",
+      "query": "\"Handloom Gamcha\" Madhya Pradesh handloom product",
+      "pages": [],
+      "candidates": [],
+      "search_error": "No results found."
+    }
+  ]
+}
