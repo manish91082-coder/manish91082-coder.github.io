@@ -1510,3 +1510,15 @@ This is a permanent controlling execution rule for every future GramSetu respons
 6. Update this continuity file and `gramsetu/status.json` whenever the rule, pipeline, counts, blocker, or execution checkpoint changes. This rule supersedes any older workflow note that says a dashboard refresh can wait until the end of a batch.
 
 **Operational acceptance test for each future response:** newly added candidate rows in Neon/status = newly rendered SKU image cards in the live HTML; Pages deployment successful; counts and QA state agree. If one stage fails, state the exact mismatch and do not claim completion.
+
+
+## 17. V7 rerun 47893554762: 20-shard completion and aggregate Git conflict — 8 December 2026
+
+- Canonical run: [47893554762](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47893554762), head SHA `899f07009dbcb90849a44e4231d5bbc3f6c5c569`, manifest targeting 1,110 eligible SKUs.
+- All 20/20 discovery shard jobs completed successfully, including shard 18. The aggregate job generated the consolidated gallery and 97 SKU-specific WebP files.
+- Neon verification for this run: 97 final WebP records under batch `GRAMSETU-V7-RUN-47893554762` plus 97 shard-level remote candidate references; 194 rows total but only 97 distinct product IDs. Do not misreport these as 194 images.
+- Aggregate job failed during Git publication, not discovery or WebP generation. Logs show a rebase conflict in `gramsetu/status.json` while applying aggregate publication commit `9efab41` onto newer `origin/main`. The gallery output was generated, but its files did not land on the canonical main branch.
+- Current main HTML does not contain run ID `47893554762`; therefore **0 new image cards are confirmed live** from this run. Do not count the 97 generated WebPs as published dashboard images yet.
+- QA state for all new candidates remains visual-brand `PENDING`, product-form `PENDING`, rights `UNKNOWN`; no human approvals and 0 production-eligible assets. No promotion permitted.
+- `status.json` was reconciled in commit `0a0ffd1279f88928ceadcba6073ba59668570bab` with 20/20 shard completion, 97 unique candidates, 1,013 pending/no-candidate SKUs (1,110 requested minus 97 candidate yield), 194 Neon rows/97 unique SKUs, 97 final WebPs, aggregate conflict, and 0 live HTML cards.
+- Immediate next engineering action: change aggregate publication to avoid whole-file stale `status.json` replacement (fetch latest main after artifact generation and merge only the V7 run object, or use a dedicated run manifest/gallery index committed independently). Then publish the 97 exact WebP files, merge candidate cards into the main HTML data source, update Neon public snapshot, deploy Pages, and verify the live rendered count. Preserve idempotency and never overwrite concurrent status updates.
