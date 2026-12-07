@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T10:00:00+05:30",
+  "updated_at": "2026-12-07T10:15:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -10,17 +10,17 @@
   "selected_unique_skus": 200,
   "cloud_staged_originals": 7,
   "sha1_verified": 7,
-  "sha256_verified": 7,
-  "remote_visual_candidates": 10,
-  "visual_brand_screen_pass": 10,
-  "full_resolution_review_pass": 34,
+  "sha256_verified": 73,
+  "remote_visual_candidates": 69,
+  "visual_brand_screen_pass": 38,
+  "full_resolution_review_pass": 53,
   "human_approved": 0,
-  "new_webp_files": 47,
-  "new_html_embedded": 28,
+  "new_webp_files": 59,
+  "new_html_embedded": 59,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "LIVE_PROGRESS_DASHBOARD_WITH_BATCH02_TO_BATCH13_REVIEW_AND_AUDIT_PAGES",
-  "deployment_commit": "92dfda55231111aa189b21f43ca54b4713ab5a25",
+  "site_status": "LIVE_WITH_19_IMAGE_BATCH60_GALLERY_AND_200_SKU_QUEUE",
+  "deployment_commit": "186d3287ed5512d54af05c45d4ab45b59ecef8b6",
   "database_api": {
     "enabled": true,
     "auth_provider": "neon_auth",
@@ -704,7 +704,7 @@
     }
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
-  "note": "Live Neon reconciled 7 Dec 2026. Online preview: 59 active WebPs across 53 SKUs, including 28 QA-pass main gallery + 3 earlier Pages review + 9 Neon review + 19 new BATCH60 Pages review. 7 private staged originals; 7 rejected media audit records. Selected 200 = 45 preview-published rights pending, 6 mapping holds, 149 pending discovery. BATCH59 = 24 candidates (9 holds, 15 rejects, 0 pass). BATCH60 = 35 candidates, 19 full-resolution exact-form brand-free passes deployed to QA HTML, 16 rejects, 19 WebP uploads/embeds, 0 human approvals/production embeds. Production bucket empty.",
+  "note": "Storage reconciled against live Neon on 7 Dec 2026: media ledger 73 rows; 59 active preview WebPs across 53 SKUs (28 GitHub QA-pass, 22 GitHub review, 9 Neon review); 7 private staged originals; 7 rejected media audit rows. Neon review bucket physically contains 32 objects, only 9 mapped to current media ledger; 23 are legacy batch objects awaiting reconciliation. Production bucket empty. Selected 200 = 45 preview-published rights pending, 6 mapping holds, 149 pending discovery. BATCH60 = 35 candidate rows, 19 full-resolution brand-free exact-form passes published in 19-image gallery, 16 rejects; zero human approvals/production embeds.",
   "next_resume_step": "Continue BATCH60 consolidated 200-SKU image discovery across the remaining 149 selected SKUs. Use category-level source catalogues to process many distinct exact SKU images per wave; reject visible company logos and wrong product forms. Publish only full-resolution QA-passed WebPs to the online review gallery. Keep rights and human production approval separate. Finish selected 200 before the remaining 1,110 queue.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
@@ -1872,7 +1872,7 @@
     ],
     "mapping_hold": 3
   },
-  "full_resolution_review_checked": 45,
+  "full_resolution_review_checked": 59,
   "brand_pixel_pass_mapping_hold": 6,
   "latest_source_commit": "c8e834be4256ad79330b777ba360a5dd9e89dd78",
   "github_pages_deployment_for_latest_commit": "SUCCESS",
@@ -1964,5 +1964,13 @@
     "gallery_img_tags": 19,
     "pages_deployment_status": "success",
     "pages_deployment_commit": "186d3287ed5512d54af05c45d4ab45b59ecef8b6"
-  }
+  },
+  "selected_scope_preview_published": 45,
+  "selected_scope_mapping_hold": 6,
+  "selected_scope_pending_discovery": 149,
+  "github_pages_review_assets": 22,
+  "neon_review_bucket_objects": 32,
+  "neon_review_bucket_ledgered": 9,
+  "neon_review_bucket_legacy_unledgered": 23,
+  "media_asset_rows": 73
 }
