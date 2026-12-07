@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T00:00:00+05:30",
+  "updated_at": "2026-12-07T18:40:49.681Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 111,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V7 live 1,110-SKU wave is running. At last check 19/20 worker discovery steps had completed successfully and shard 05 was still searching. Initial incremental Neon sync step failed due an untyped JSON parameter; code fix committed for future runs. Eight completed shard artifacts have been reconciled manually into Neon: 22 unique candidate rows, all review-only. Final aggregate + full Neon sync still pending. Production approvals 0.",
+  "site_status": "V7 run 47890260862 completed 20/20 shards and generated 82 raw candidate images across 1,110 requested SKUs; 1,028 pending/no-clean-match. Aggregate gallery generation succeeded, but final Neon sync failed due a 7-placeholder/6-parameter mismatch. Candidate records from the full run are not yet confirmed reconciled in Neon. Fix committed in b1f1b014974a8aeb1e0ced534356cddcc6fe5ef6; corrected rerun queued next. All candidates remain review-only; production approvals 0.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -3416,5 +3416,16 @@
       "unique_skus": 22,
       "review_only": true
     }
+  },
+  "latest_v7_run": {
+    "run_id": "47890260862",
+    "requested_skus": 1110,
+    "shards_completed": 20,
+    "candidate_images": 82,
+    "pending_or_skipped": 1028,
+    "aggregate_gallery_generated": true,
+    "neon_sync": "FAILED_PARAMETER_COUNT_FIXED_IN_COMMIT_b1f1b014",
+    "production_eligible": 0,
+    "next_action": "rerun full V7 wave using corrected Neon sync script"
   }
 }
