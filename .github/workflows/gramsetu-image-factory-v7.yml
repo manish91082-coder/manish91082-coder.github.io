@@ -1,5 +1,6 @@
 name: GramSetu Targeted Image Factory V7
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -34,6 +35,13 @@ jobs:
           print("manifest_path="+path)
           print("request_id="+str(cfg.get("request_id","GRAMSETU-V7")))
           PY
+      - name: Validate incremental Neon sync credentials
+        env:
+          GRAMSETU_NEON_SYNC_ENABLED: ${{ vars.GRAMSETU_NEON_SYNC_ENABLED }}
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+        run: |
+          test "$GRAMSETU_NEON_SYNC_ENABLED" = "true" || { echo "::error::Set repository variable GRAMSETU_NEON_SYNC_ENABLED=true"; exit 1; }
+          test -n "$NEON_DATABASE_URL" || { echo "::error::NEON_DATABASE_URL secret is missing"; exit 1; }
       - id: matrix
         name: Generate balanced 20-way SKU manifests
         env:
@@ -78,9 +86,19 @@ jobs:
         env:
           GRAMSETU_MANIFEST: gramsetu/parallel-image-factory-v2/shards/shard-${{ matrix.shard }}.json
           GRAMSETU_OUTPUT_DIR: parallel-image-factory-v3/runs/${{ github.run_id }}/shards/shard-${{ matrix.shard }}
-          GRAMSETU_SEARCH_WORKERS: '3'
-          GRAMSETU_DOWNLOAD_WORKERS: '6'
+          GRAMSETU_SEARCH_WORKERS: '6'
+          GRAMSETU_DOWNLOAD_WORKERS: '8'
         run: python scripts/gramsetu_fast_image_wave_v7.py
+      - name: Incrementally sync this shard to Neon and live dashboard
+        env:
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+          GRAMSETU_RUN_ID: ${{ github.run_id }}
+          GRAMSETU_SHARD: ${{ matrix.shard }}
+          GRAMSETU_MANIFEST: gramsetu/parallel-image-factory-v2/shards/shard-${{ matrix.shard }}.json
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python -m pip install --disable-pip-version-check "psycopg[binary]"
+          python scripts/gramsetu_sync_v7_shard_neon.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
