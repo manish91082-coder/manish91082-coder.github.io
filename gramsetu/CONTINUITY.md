@@ -1114,3 +1114,12 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - Approval policy distinction: no human approval for candidate gallery generation; no automatic production catalogue publish. OCR/technical checks are not sufficient proof of exact semantic product match, visible-brand absence at all resolutions, or rights clearance. Never remove photographer/copyright watermarks. Production remains gated by those non-human machine-verifiable checks and rights evidence.
 - V3 workflow and aggregator commits: `d0c4ab0d103f2645f32ceae0216b874f5b9db603` and `8952394bebd666dd3ffde74e3da9c45dbfc71b7a` respectively.
 - Next: verify V3 run jobs and aggregate output; if successful, inspect result.json, deduplicate SKU coverage against Neon and existing HTML assets, then scale manifest generation across the remaining authoritative queue. Do not use the old 1,000-SKU estimate until the exact 1,110 unique SKU IDs are recovered and de-duplicated.
+
+
+## 65. V3 matrix-output correction and live 20-shard rerun — 7 December 2026
+
+- First V3 trigger run `47838560248` exposed an orchestration wiring issue: prepare succeeded but no discover matrix was emitted because the workflow output referenced `steps.matrix.outputs.shards` while the matrix-generation step had no `id: matrix`. No candidate images from that run are credited.
+- Corrected the workflow by assigning `id: matrix` to the manifest/matrix generation step. Workflow fix commit: `f2e89e1e1652642d080e1eea1d3cb4d0e1007ed9`.
+- Re-triggered using request ID `v3-matrix-output-fix-rerun-002`; trigger commit `539cdd1b21fa9617ddcc521847e943a8b16ce157`.
+- Current run: `47838716467` — https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47838716467. Prepare job completed successfully and GitHub created all 20 distinct padded shard jobs `discover (00)` through `discover (19)`. At this checkpoint the jobs were running; aggregate results and candidate counts are not yet available.
+- Do not count any of the 100 requested SKUs as completed until the aggregator succeeds and per-SKU binaries/report are reconciled. No production images are being published by this workflow.
