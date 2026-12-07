@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T07:33:15Z",
+  "updated_at": "2026-12-07T07:34:20Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,8 +19,8 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "BATCH60 REVIEW GALLERY SOURCE NOW 47 IMAGE TAGS; BATCH66 KBR-05-046 PANCHAGAVYA DHOOP POWDER COMMITTED; PAGES_BUILD_PENDING; SELECTED_SCOPE_73_PREVIEW_6_HOLD_121_PENDING",
-  "deployment_commit": "7b2bed0b81008d151e82f501a8c07ce011e32ab7",
+  "site_status": "BATCH66 PANCHAGAVYA DHOOP REVIEW IMAGE COMMITTED; GITHUB PAGES BUILD SUCCESS FOR COMMIT f2934f41c2c53d0d96ebe04b7888c8044733cbb0; GALLERY SOURCE 47 IMAGE TAGS; PUBLIC HTTP RENDERING NOT INDEPENDENTLY VERIFIED; SELECTED_SCOPE_73_PREVIEW_6_HOLD_121_PENDING",
+  "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
     "auth_provider": "neon_auth",
@@ -2228,5 +2228,11 @@
     "full_resolution_pixel_review": "PENDING",
     "rights_status": "PENDING_REVIEW",
     "workflow_run_id": 47772647842
+  },
+  "pages_build": {
+    "run_id": 47772760683,
+    "status": "SUCCESS",
+    "commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
+    "public_http_rendering": "NOT_INDEPENDENTLY_VERIFIED"
   }
 }
