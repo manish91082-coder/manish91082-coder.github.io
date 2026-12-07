@@ -16,6 +16,24 @@ BATCH=manifest.get("batch","FAST-IMAGE-WAVE-001")
 OUT.mkdir(parents=True,exist_ok=True)
 STOP=set("the and for from with of in at to by made actual product photo image india no company logo a an on set kit based natural organic premium online buy best price handmade plain unbranded isolated studio".split())
 BAD=re.compile(r"watermark|logo|banner|sprite|icon|avatar|infographic|collage|poster|label|packaging|package|brand|mockup|portrait|hairstyle|hair[- ]?color|anatomy|diagram|illustration|clipart|stock[- ]?image|vector|wallpaper",re.I)
+# V4 quality gate: reject stock libraries and general marketplaces/vendor directories
+# as image evidence. Keep this configurable via GRAMSETU_SOURCE_DENYLIST.
+DEFAULT_DENYLIST={"dreamstime.com","freepik.com","vecteezy.com","pikbest.com","tradeindia.com","indiamart.com","amazon.in","amazon.com","flipkart.com","rs-online.com","printish.com"}
+DENYLIST={x.strip().lower() for x in os.environ.get("GRAMSETU_SOURCE_DENYLIST",",".join(sorted(DEFAULT_DENYLIST))).split(",") if x.strip()}
+def source_blocked(page_url,image_url):
+    for value in (page_url or "", image_url or ""):
+        host=(urlparse(value).hostname or "").lower()
+        if any(host==d or host.endswith("."+d) for d in DENYLIST):
+            return True
+    return False
+def material_evidence_required(item):
+    raw=(item.get("product_name","")+" "+item.get("category_group","")).lower()
+    return any(k in raw for k in ("गोमय","गोबर","gobar","gomay","panchagavya","पंचगव्य","gomutra","गोमूत्र"))
+def has_material_evidence(item,title,page_url,image_url):
+    if not material_evidence_required(item): return True
+    evidence=norm(" ".join([title or "",page_url or "",image_url or ""]))
+    terms={"gomay","gobar","cow dung","cow-dung","panchagavya","panchgavya","gomutra","cow urine","cow-urine"}
+    return any(norm(t) in evidence for t in terms)
 def norm(s): return re.sub(r"[^a-z0-9]+"," ",(s or "").lower())
 def toks(s): return {x for x in norm(s).split() if len(x)>2 and x not in STOP}
 def ocr_text(im):
@@ -48,7 +66,9 @@ def search_item(item):
             title=x.get("title") or ""
             if not image_url or image_url in seen: continue
             seen.add(image_url)
+            if source_blocked(page_url,image_url): continue
             if BAD.search(title+" "+image_url): continue
+            if not has_material_evidence(item,title,page_url,image_url): continue
             title_tokens=toks(title+" "+urlparse(image_url).path.replace("-"," "))
             overlap=len(expected & title_tokens)
             # Require strong lexical agreement and an explicit product-form token.
