@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T11:43:00Z",
+  "updated_at": "2026-12-07T17:18:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "13-shard parallel factory corrected and triggered as run 47812566185; currently waiting at overlap guard because previous 100-SKU run 47807128600 still reports IN_PROGRESS. No artifacts or new verified images. Worker timeout/concurrency patch committed. No Neon SKU changes.",
+  "site_status": "Parallel factory root cause identified and fixed: overlap guard used seq 1 3 instead of seq 1 120, so 13 matrix jobs never launched. Guard now has actions:write and stale-run cancellation gate. Await deliberate trigger and verify shard jobs; no new image credit and no Neon SKU changes.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2584,7 +2584,7 @@
     "reason": "Bound total search/OCR/download workload and prevent long-tail stalls."
   },
   "execution_architecture": {
-    "decision": "GitHub Actions parallel matrix compute; GitHub repo control plane; Neon central media ledger/object storage; avoid paid external compute without verified free quota",
+    "decision": "GitHub Actions matrix remains zero-cost compute; GitHub repo is control plane; Neon is central ledger/object storage. Branches alone are not compute. Fixing stale-run guard before matrix fan-out.",
     "workflow_commit": "4b302e512ef873ebf54d6b14226c23e949487f76",
     "trigger_commit": "b15eec6e88fb73edd8787c92a84770d78030a6e1",
     "parallel_factory_run_id": 47812566185,
@@ -2592,6 +2592,13 @@
     "run_status": "IN_PROGRESS_AT_OVERLAP_GUARD",
     "guarded_wave_id": 47807128600,
     "guarded_wave_last_update": "2026-12-07T11:11:56Z",
-    "images_verified": 0
+    "images_verified": 0,
+    "guard_bug_found": "The previous guard loop ran only 3 checks (45 seconds), despite logging 1/120, 2/120, 3/120. It always timed out before the intended 30-minute wait and skipped all 13 shard jobs.",
+    "guard_fix_commit": "8ba9d70843f7c05bbb071277369eda7f9ce05279",
+    "guard_policy": "Wait up to 30 minutes; if old Wave 001 status is stale >15 minutes, request cancellation using actions:write and wait up to 60 seconds; only then permit disjoint shards.",
+    "matrix_status": "NOT YET STARTED; trigger after guard patch",
+    "old_run_id": 47807128600,
+    "old_run_last_observed": "in_progress; active worker step; no artifacts; no progress timestamp since 11:11:56Z",
+    "verified_images": 0
   }
 }
