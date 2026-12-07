@@ -1100,3 +1100,20 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Therefore accepted/verified images = 0. No image was added to the public gallery and no Neon SKU row was modified. Automated OCR pass is not treated as proof of clean branding or exact product match.
 - GitHub status snapshot updated to record 2 artifacts reviewed, 3 visual rejections, 12 no-clean-match results, 1 active shard, and 0 verified images. Status commit: 8fe0b6f7eda40a9d71cdcd2a5918337f3a2518f1.
 - Next: let shard 01 finish, inspect its artifact once, then close Wave 002 with exact totals. Do not repeat searches for the same 21 SKUs without changing the search strategy; the current query strategy is yielding poor matches for these biogas/liquid-input SKUs.
+
+
+## 2026-12-07 · Wave 002 completed; zero candidates approved
+
+- Corrected workflow run 47803319361 completed successfully. All 3 shard jobs and aggregate-publish succeeded; all 21 assigned SKUs were processed.
+- Downloaded and visually reviewed all 6 worker-published candidates across the 3 shard artifacts. Every candidate was rejected:
+  - KBR-04-034: sprayer-in-use photo, not the foliar spray product itself.
+  - KBR-04-038: visible GreenGate brand logo, product name and printed bag packaging.
+  - KBR-04-041: bottles/containers dominate the image; not a product-only liquid material photo.
+  - KBR-04-043: multiple bottles/containers; wrong exact product form.
+  - KBR-04-047: bottle/product packaging illustration; wrong form.
+  - KBR-04-049: visible MT logo and tea imagery; not compost tea extract.
+- Remaining 15 SKUs returned NO_CLEAN_MATCH. Exact reconciliation: 21 total = 6 rejected candidates + 15 no-clean-match; 0 accepted images.
+- Aggregator had initially labelled the 6 candidates as accepted. Corrected gallery and results ledger: prominent notice now states 0 approved / 6 rejected, and every image tile is marked REJECTED. Gallery is review-only, not a live catalogue feed: https://manish91082-coder.github.io/gramsetu/parallel-image-factory-002/
+- Commits: gallery rejection notice 81f7dca0ac6f203b8ad97043376c8372d47e098e; results visual review 2ecf7561f994e6d468ebeaf00d22c6f43ff7413f; status snapshot commit d13f0969b2e407f32a6c24fee014b877cb7d5ebe.
+- No Neon SKU rows were modified. No production image credit. Automated OCR pass is only a screening aid and did not establish exact product match or absence of brand marks.
+- Rechecked Wave 001 run 47787455318: still reports IN_PROGRESS, last updated 2026-12-07T09:11:36Z, no artifacts; now stale by more than two hours. Do not wait on it. Next action is one targeted log inspection to identify the stalled search call, then fix timeout/retry behavior before restarting a 100-SKU discovery run without overlap.
