@@ -1245,3 +1245,15 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - Updated Neon `public.gramsetu_project_continuity` with the V6 run result and next resume step. The production bucket remains untouched; no new production assets were written.
 - GitHub status.json commit: `dffe95c5e7ef8e7d7a2111e6f3042e4c10d5e320`.
 - The sole critical scale-up blocker remains transfer of the recovered 1,110-SKU source from the local Library file into canonical GitHub storage. The source is recovered; the GitHub master manifest is still absent. Do not mark the full queue as launched.
+
+
+## 76. Full 1,110-SKU master manifest ingested; full V6 wave triggered (8 December 2026)
+
+- Successfully reopened the exact Library source file `GRAMSETU-LOCAL-IMAGE-AUTOPILOT-v3.1.html` (Library file ID `file_00000000fb248211bb165c646f8a970a`) and parsed its embedded `PRODUCTS` array inside the connected execution context.
+- Source validation: 1,203 records; status distribution = 1,058 `PRODUCT_PHOTO_PENDING`, 52 `CC_LICENSED_PRODUCT_TYPE_PHOTO`, 93 `AI_GENERATED_PRODUCT_ONLY`. The first two groups form exactly 1,110 eligible unique SKUs; all 93 AI concept-only records excluded.
+- Created canonical GitHub manifest `gramsetu/parallel-image-factory-v3/MANIFEST-1110.json` with all 1,110 unique IDs, names, category groups, baseline status and evidence metadata. GitHub commit: `be9edba23690455656cc3264bf84946c17caad7d`.
+- Re-fetched and verified the committed manifest: 1,110 items and 1,110 unique product IDs; baseline v1.50 Batch42C.
+- Updated V3 workflow defaults to use `MANIFEST-1110.json` and increased per-shard timeout from 20 to 40 minutes to avoid cutting off long-tail provider delays. Workflow commit: `6ed1dcc993d2b9c2ad7453feb706a202382c5d36`.
+- Triggered the full run by updating watched `EXECUTE.json`. Request ID: `gramsetu-full-1110-v1-50-b42c`; trigger commit: `40b0e4d9ec4754a4f4058fb5cfed5908e6d9f75f`; manifest scope 1,110; expected 20 shards of 55–56 SKUs each. Immediate run lookup had not yet returned a workflow run at the time of this checkpoint; continue polling before claiming it started.
+- GitHub `status.json` now records manifest ingestion and the full-wave trigger. The next state transition is to record the actual Actions run ID, prepare result, 20 shard jobs, and aggregate result.
+- Neon V6 ledger sync is also complete from previous checkpoint: 11 V6 candidate rows and one batch record; all remain review-only. Production bucket remains untouched; production eligible remains zero.
