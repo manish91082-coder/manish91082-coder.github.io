@@ -33,7 +33,7 @@ jobs:
           GRAMSETU_SHARDS: '20'
         run: python scripts/gramsetu_make_shards_v2.py
       - id: matrix
-        run: echo 'shards=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]' >> "$GITHUB_OUTPUT"
+        run: echo 'shards=['00','01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19']' >> "$GITHUB_OUTPUT"
   discover:
     needs: prepare
     runs-on: ubuntu-latest
@@ -48,7 +48,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-          cache: pip
       - name: Install worker dependencies
         run: |
           sudo apt-get update -qq
@@ -56,7 +55,7 @@ jobs:
           python -m pip install --disable-pip-version-check ddgs requests Pillow pytesseract
       - name: Run shard
         env:
-          GRAMSETU_MANIFEST: gramsetu/parallel-image-factory-v2/shards/shard-${{ format('{0:02d}', matrix.shard) }}.json
+          GRAMSETU_MANIFEST: gramsetu/parallel-image-factory-v2/shards/shard-${{ matrix.shard }}.json
           GRAMSETU_OUTPUT_DIR: parallel-image-factory-v2/shard-results/shard-${{ format('{0:02d}', matrix.shard) }}
           GRAMSETU_SEARCH_WORKERS: '3'
           GRAMSETU_DOWNLOAD_WORKERS: '6'
