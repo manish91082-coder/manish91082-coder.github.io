@@ -1156,3 +1156,11 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Accidental Parallel Factory run 47807128610 remains IN_PROGRESS. Shards 1–9 failed immediately because matrix IDs are unpadded while manifest files use padded names. Shards 10–12 completed but produced empty outputs (artifacts 16053428084, 16053694671, 16055035216); shard 13 remains active. No accepted images or Neon changes.
 - Workflow trigger hardening is already committed; these are pre-existing runs and are not new fan-out. Do not launch another overlapping wave. Keep Wave 001 as the sole primary execution and inspect its artifacts once it completes.
 - Verified-image credit for this execution checkpoint remains 0; production bucket remains 0; Neon SKU rows unchanged.
+
+
+## 2026-12-07 · Latest run reconciliation (11:27 UTC)
+
+- Primary timeout-fixed Wave 001 run 47807128600 remains IN_PROGRESS at the single “Search, OCR-screen, deduplicate and publish clean images” step. It has no artifacts. A direct job-log retrieval returned BlobNotFound while the job is active; this is not evidence of success or failure. Do not start an overlapping replacement.
+- Duplicate Wave 002 run 47807128700 is COMPLETED SUCCESS with three shard artifacts (16052529922, 16053209031, 16055040612). It duplicates the 21-SKU scope already fully processed and visually rejected/no-match by original run 47803319361. Exclude it from image counts, production publication and Neon writes.
+- Parallel Image Factory duplicate run 47807128610 is now COMPLETED FAILURE. Shards 1–9 failed from unpadded matrix IDs versus padded manifest filenames; shards 10–13 completed and produced artifacts (16053428084, 16053694671, 16055035216, 16055466375), but the aggregate job failed. No verified image or Neon row update is attributable to this run.
+- All accidental duplicate runs are now closed. Workflow trigger hardening remains in place. Main execution remains Wave 001 only; wait for its actual result/artifact before deciding the next batch. No new verified image credit; production bucket remains 0; Neon selected-scope rows unchanged.
