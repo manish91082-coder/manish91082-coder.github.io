@@ -2671,5 +2671,21 @@
       "pending_or_skipped": 0
     },
     "next_action": "Inspect one failed shard log / reproduce shard command, patch worker, smoke-test one shard, then relaunch 20-way matrix."
+  },
+  "factory_v2_last_run": {
+    "run_id": 47826808000,
+    "run_number": 6,
+    "status": "pending",
+    "conclusion": null,
+    "manifest_skus": 100,
+    "root_cause": "Shard manifests were created only on prepare runner and not shared with worker runners; numeric matrix IDs mismatched zero-padded filenames.",
+    "fix_commits": [
+      "dfe1e5f8fe00fa712d3c7d7b6f0e1437cade32d8",
+      "2c98b0ff91d08a4287f14f8a5f6ab964f3654566"
+    ],
+    "candidate_images_verified": 0,
+    "human_approved": 0,
+    "production_embedded": 0,
+    "updated_at": "2026-12-07T13:06:00Z"
   }
 }
