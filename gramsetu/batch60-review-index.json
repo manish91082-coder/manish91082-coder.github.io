@@ -262,6 +262,32 @@
       "source_page_url": "https://gauamritnaturals.com/products/gau-amrit-panchgavya-soap",
       "rights_status": "PENDING_REVIEW",
       "preview_only": true
+    },
+    {
+      "sku": "CRAFT-0002",
+      "product_name": "गोंड चित्रकला - लकड़ी का wall panel",
+      "image_path": "batch60-review-images/CRAFT-0002.webp",
+      "source_sha256": "6cc6b783c92b79ae2811b5e38f19e854d6d5d47c4674645c4f8119a4cf322880",
+      "webp_sha256": "aef41f6245d3b1407b7f922bd9ffa9976a81926b7ef1d8f6413d41f631ed31a7",
+      "bytes": 49948,
+      "width": 500,
+      "height": 433,
+      "source_page_url": "https://somefinehandicrafts.com/shop/art-works/gond-tribal-art/gond-tribal-art-wall-panel/",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
+    },
+    {
+      "sku": "CRAFT-0005",
+      "product_name": "जनजातीय भित्ति कला - handmade wall panel",
+      "image_path": "batch60-review-images/CRAFT-0005.webp",
+      "source_sha256": "1c5e9e33fa60c68a02697e6b45d15b70d67b12a599c70006fa93325db0a7fcf0",
+      "webp_sha256": "91282756e310d8a0879f811d6716ea54b9a473c6acec2e2e551933804d3ea581",
+      "bytes": 52916,
+      "width": 1000,
+      "height": 800,
+      "source_page_url": "https://somefinehandicrafts.com/shop/art-works/gond-tribal-art/gond-tribal-art-wall-panel-vertical/",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
     }
   ]
 }
