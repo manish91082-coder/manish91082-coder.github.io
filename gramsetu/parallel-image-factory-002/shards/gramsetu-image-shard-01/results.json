@@ -26,15 +26,15 @@
       "product_id": "KBR-04-038",
       "product_name": "वर्मी कम्पोस्ट बेस (Vermicompost Base)",
       "category_group": "biogas",
-      "source_page_url": "https://www.indiamart.com/proddetail/organic-vermicompost-2848951358330.html",
-      "source_image_url": "https://5.imimg.com/data5/ANDROID/Default/2022/11/EG/HB/DB/156383615/product-jpeg-500x500.jpg",
-      "source_title": "Granules Organic vermicompost, 25 Kg Bag at ₹ 16/kg in Nanguneri | ID: 2848951358330",
-      "source_sha256": "bfaef04fce0ad433ef4695dc87242a94dbfdf656da0f6c896242e9ea5457faab",
-      "webp_sha256": "ca350e81450ca19f91b1b265878e79271e827ec23b3396a222601c1909a4eb8d",
-      "width": 500,
-      "height": 500,
+      "source_page_url": "https://centralcoastwormfarm.com/products/organic-vermicompost",
+      "source_image_url": "https://centralcoastwormfarm.com/cdn/shop/files/PureWormCastings_cb1f3a3b-726e-455d-a35b-f0dba12c6911.jpg?v=1692971494&width=1946",
+      "source_title": "Organic Vermicompost – centralcoastwf",
+      "source_sha256": "b68252a26c473d5125060ad205fe4090e5052a90a7cefa1212b0f78698933c01",
+      "webp_sha256": "99a5033fe0fdbd4c8baca3159a57c885732eb9966ff21fbef7734e28e631d2c3",
+      "width": 1591,
+      "height": 1600,
       "ocr_text": [],
-      "candidates_checked": 8,
+      "candidates_checked": 6,
       "image_path": "gramsetu/parallel-image-factory-002/shards/gramsetu-image-shard-01/images/KBR-04-038.webp",
       "public_image_url": "./parallel-image-factory-002/shards/gramsetu-image-shard-01/images/KBR-04-038.webp",
       "published": true
@@ -70,7 +70,7 @@
       "product_name": "ड्रिप न्यूट्रिएंट (Drip Fertigation Input)",
       "category_group": "biogas",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 12
+      "candidates_checked": 8
     },
     {
       "product_id": "KBR-04-039",

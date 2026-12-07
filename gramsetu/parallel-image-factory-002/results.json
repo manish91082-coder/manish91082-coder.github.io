@@ -25,15 +25,15 @@
       "product_id": "KBR-04-038",
       "product_name": "वर्मी कम्पोस्ट बेस (Vermicompost Base)",
       "category_group": "biogas",
-      "source_page_url": "https://www.indiamart.com/proddetail/organic-vermicompost-2848951358330.html",
-      "source_image_url": "https://5.imimg.com/data5/ANDROID/Default/2022/11/EG/HB/DB/156383615/product-jpeg-500x500.jpg",
-      "source_title": "Granules Organic vermicompost, 25 Kg Bag at ₹ 16/kg in Nanguneri | ID: 2848951358330",
-      "source_sha256": "bfaef04fce0ad433ef4695dc87242a94dbfdf656da0f6c896242e9ea5457faab",
-      "webp_sha256": "ca350e81450ca19f91b1b265878e79271e827ec23b3396a222601c1909a4eb8d",
-      "width": 500,
-      "height": 500,
+      "source_page_url": "https://centralcoastwormfarm.com/products/organic-vermicompost",
+      "source_image_url": "https://centralcoastwormfarm.com/cdn/shop/files/PureWormCastings_cb1f3a3b-726e-455d-a35b-f0dba12c6911.jpg?v=1692971494&width=1946",
+      "source_title": "Organic Vermicompost – centralcoastwf",
+      "source_sha256": "b68252a26c473d5125060ad205fe4090e5052a90a7cefa1212b0f78698933c01",
+      "webp_sha256": "99a5033fe0fdbd4c8baca3159a57c885732eb9966ff21fbef7734e28e631d2c3",
+      "width": 1591,
+      "height": 1600,
       "ocr_text": [],
-      "candidates_checked": 8,
+      "candidates_checked": 6,
       "image_path": "gramsetu/parallel-image-factory-002/images/KBR-04-038.webp",
       "public_image_url": "./images/KBR-04-038.webp",
       "published": true
@@ -90,20 +90,20 @@
       "published": true
     },
     {
-      "product_id": "KBR-04-049",
-      "product_name": "ऑर्गेनिक टी एक्सट्रैक्ट (Organic Compost Tea Extract)",
+      "product_id": "KBR-04-050",
+      "product_name": "बायो स्टिमुलेंट (Bio Stimulant)",
       "category_group": "biogas",
-      "source_page_url": "http://www.instant-tea-powder.com/product.html",
-      "source_image_url": "http://www.instant-tea-powder.com/wp-content/uploads/2024/02/White-Tea-Extract1.webp",
-      "source_title": "Products – China Water Soluble Powder, Extract Powder, Tea Extract ...",
-      "source_sha256": "7113ab486fa844faa3fa9c297c3a35eba71dd44b1746cc1a14c1e57147f5b37d",
-      "webp_sha256": "156e6a8b70a3cc15da2f435c5f58c426b2c23bf1e27b1da59b4302786c2fbb02",
-      "width": 800,
-      "height": 800,
+      "source_page_url": "https://newlifemoringa.com/product/plant-growth-bio-stimulant/",
+      "source_image_url": "https://newlifemoringa.com/wp-content/uploads/2023/02/BioStimulant-Plants-5L-600x600.jpg",
+      "source_title": "Plant Growth (Bio Stimulant) - New Life Moringa",
+      "source_sha256": "ff5b2d418c3fa0dc563387594ff793b27550d630ffda5148158d9dc48a39dd94",
+      "webp_sha256": "e9f3217af3774e5bd64faba53554544deac1c26a4eb732daf5d98f8ea5f07138",
+      "width": 600,
+      "height": 600,
       "ocr_text": [],
-      "candidates_checked": 2,
-      "image_path": "gramsetu/parallel-image-factory-002/images/KBR-04-049.webp",
-      "public_image_url": "./images/KBR-04-049.webp",
+      "candidates_checked": 1,
+      "image_path": "gramsetu/parallel-image-factory-002/images/KBR-04-050.webp",
+      "public_image_url": "./images/KBR-04-050.webp",
       "published": true
     }
   ],
@@ -120,7 +120,7 @@
       "product_name": "ड्रिप न्यूट्रिएंट (Drip Fertigation Input)",
       "category_group": "biogas",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 12
+      "candidates_checked": 8
     },
     {
       "product_id": "KBR-04-039",
@@ -169,14 +169,14 @@
       "product_name": "ड्रिप प्रीमियम न्यूट्रिएंट (Premium Drip Nutrient)",
       "category_group": "biogas",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 12
+      "candidates_checked": 13
     },
     {
-      "product_id": "KBR-04-050",
-      "product_name": "बायो स्टिमुलेंट (Bio Stimulant)",
+      "product_id": "KBR-04-049",
+      "product_name": "ऑर्गेनिक टी एक्सट्रैक्ट (Organic Compost Tea Extract)",
       "category_group": "biogas",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 4
+      "candidates_checked": 16
     },
     {
       "product_id": "KBR-04-051",
@@ -204,7 +204,7 @@
       "product_name": "कार्बन फार्मिंग इनपुट (Carbon Farming Input)",
       "category_group": "biogas",
       "result": "NO_CLEAN_MATCH",
-      "candidates_checked": 12
+      "candidates_checked": 18
     },
     {
       "product_id": "KBR-04-055",
@@ -213,40 +213,5 @@
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 1
     }
-  ],
-  "visual_review": {
-    "status": "COMPLETED",
-    "approved": 0,
-    "rejected": 6,
-    "production_eligible": 0,
-    "reviewed_at": "2026-12-07",
-    "rejections": [
-      {
-        "product_id": "KBR-04-034",
-        "reason": "Sprayer-in-use photo; depicts application equipment/action, not the foliar spray product itself."
-      },
-      {
-        "product_id": "KBR-04-038",
-        "reason": "Visible GreenGate brand logo, product name and printed bag packaging."
-      },
-      {
-        "product_id": "KBR-04-041",
-        "reason": "Bottles/containers are the dominant image; not product-only liquid material image, label-free criterion not demonstrated."
-      },
-      {
-        "product_id": "KBR-04-043",
-        "reason": "Multiple bottles/containers; not exact microbial culture product form."
-      },
-      {
-        "product_id": "KBR-04-047",
-        "reason": "Bottle/product packaging illustration; not product-only image."
-      },
-      {
-        "product_id": "KBR-04-049",
-        "reason": "Visible MT brand logo and tea imagery; not compost tea extract product."
-      }
-    ]
-  },
-  "accepted_images": 0,
-  "published_candidates_are_review_only": true
+  ]
 }
