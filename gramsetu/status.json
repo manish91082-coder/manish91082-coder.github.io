@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T11:11:10.906Z",
+  "updated_at": "2026-12-07T11:11:47.464Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "DDGS search timeout patch is committed. Original Wave 001 run 47787455318 remains stale/in_progress since 09:11:36Z with no artifacts; timeout-fixed Wave 001 retry 47807128600 is pending behind it. Accidental path-triggered Wave 002 rerun 47807128700 has 3 active shard jobs; duplicate Parallel Image Factory 001 run 47807128610 is waiting on stale Wave 001. No new image artifacts or verified images available; no Neon rows modified. Wave 002 baseline remains 0 accepted/verified.",
+  "site_status": "DDGS search timeout patch is committed. Original Wave 001 run 47787455318 remains stale/in_progress since 09:11:36Z with no artifacts; timeout-fixed Wave 001 retry 47807128600 is pending behind it. Accidental path-triggered Wave 002 rerun 47807128700 has 3 active shard jobs; duplicate Parallel Image Factory 001 run 47807128610 is waiting on stale Wave 001. No new image artifacts or verified images available; no Neon rows modified. Wave 002 baseline remains 0 accepted/verified. Workflow path filters hardened in three commits to prevent worker-script/workflow edits from retriggering unrelated image waves. Active duplicate runs already launched are unaffected.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2425,5 +2425,15 @@
     "parallel_factory_job": "wait-for-current-wave",
     "blocked_on_run_id": 47787455318,
     "note": "Both were triggered by worker script path filters on timeout patch commit; no cancel action is available through connected GitHub tools. Treat any later outputs as duplicate review-only and do not credit twice."
+  },
+  "workflow_trigger_hardening": {
+    "status": "COMMITTED",
+    "commits": [
+      "d8cd9c68c1e970840ae5a4c3b114b406eacea03b",
+      "ef765967253d79e3d210f402eb89e7d03470f7f1",
+      "85d64c85adc426087772f9105178bb0e7418b948"
+    ],
+    "change": "Removed worker-script and workflow-self paths from all three image workflow push filters. Worker fixes and workflow maintenance no longer automatically retrigger unrelated image runs; manifests remain the intentional trigger.",
+    "effect": "Prevents the exact accidental fan-out seen on timeout patch commit."
   }
 }
