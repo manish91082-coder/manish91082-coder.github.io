@@ -1447,3 +1447,19 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - Baseline accounting remains: 1,203 total SKUs; 1,110 eligible refresh queue; V6 full-wave run 47847846931 completed 20/20 shards with 48 candidates and 1,062 pending/skipped. V7.2's 50-SKU benchmark does not replace or complete that queue.
 - Immediate next: add safe `workflow_dispatch` and preflight validation; run a controlled 1–3 SKU Neon sync test; verify Neon write + public snapshot + live HTML. Only then reconsider full-queue execution with a materially improved search strategy.
 - Never treat a WEBP candidate or review HTML embed as approved or production complete. Production eligible remains 0.
+
+
+## 14. Live incremental execution architecture — 8 December 2026, 00:00 IST
+
+- User goal: discover and complete as many exact, brand-free SKU images as possible, aiming for 1,000 discoveries in 30 minutes. This is a target, not a guaranteed throughput or approval count.
+- V7 workflow now supports both `workflow_dispatch` and push-triggered execution through `gramsetu/parallel-image-factory-v3/EXECUTE-V7.json`.
+- Before workers start, workflow validates `GRAMSETU_NEON_SYNC_ENABLED=true` and presence of `NEON_DATABASE_URL`; no blind discovery run without incremental DB sync.
+- New script `scripts/gramsetu_sync_v7_shard_neon.py`: each completed shard upserts remote preview candidates into `gramsetu_image_candidates`, writes a shard-level `gramsetu_media_batches` ledger row, and appends preview entries into `gramsetu_public_dashboard_snapshot.payload.visual_candidates`. PostgreSQL row updates serialize concurrent shard writes.
+- Main dashboard `gramsetu/index.html` polls Neon every 30 seconds and de-duplicates to one best candidate per SKU, preferring final GitHub Pages WebP over remote preview sources.
+- Worker concurrency increased from 3 search / 6 download workers per shard to 6 search / 8 download workers per shard, across 20 GitHub-hosted runners. This raises throughput but can still be constrained by search provider throttling, network timeouts, exact-form/brand/OCR/duplicate checks and source availability.
+- Candidate image URLs shown during incremental discovery point to original source images, marked `REMOTE_CANDIDATE`, brand/form `PENDING`, rights `UNKNOWN`. They are not final or production-approved.
+- At end of all shards, aggregator publishes final WebP review gallery and `status.json`; final Neon sync upserts GitHub Pages WebP URLs and dashboard snapshot.
+- Canonical full-wave manifest: `gramsetu/parallel-image-factory-v3/MANIFEST-1110.json` (1,110 eligible SKU records; baseline 1,203 total, 93 AI concept SKUs excluded).
+- V7.2 precision benchmark 47880466276 completed 20/20 shards but yielded only 12 candidates / 50 SKUs and 38 pending; several false source matches were identified. Full 1,110 wave is a discovery/review run, not a promise of 1,000 approved images.
+- New V7.2 workflow changes: workflow_dispatch, secret preflight, per-shard Neon sync, 6/8 worker concurrency, dashboard polling/deduplication. Code commits: shard sync script `4466f6b8e3c12b09c9fdfc7c97cf365da4875baf`; workflow `84f0e8a4241b7b6385ecd6208e6a72460ba34bde`; SQL fix `53ccf211f2f8e21378a6ac861489e78eac2a2243`; HTML live polling `972b2a57fe7b3af8379256e8680b3b625ad18761`; status `50784ca72c7892aa000165a60b5b29c01426db6d`.
+- Next: update EXECUTE-V7.json to the canonical 1,110 manifest and launch. Then monitor all 20 workers, validate each incremental Neon shard sync, aggregate gallery, final Neon sync and GitHub Pages deployment. Report discovered candidates separately from exact-form/brand QA and rights approval.
