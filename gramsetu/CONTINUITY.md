@@ -1043,3 +1043,12 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Live Neon recheck: gramsetu_selected_scope_skus still has 121 PENDING_DISCOVERY rows. The first 100 are assigned to Parallel Image Factory 001; 21 remaining pending SKUs are reserved for the next disjoint wave after Wave 001 is reconciled. No status mutation was made to the SKU rows.
 - Operational next action: let the current 100-SKU wave finish or become stale under the guard; then verify 13 shard jobs, aggregate artifacts, public gallery and per-SKU live records. Launch the reserved 21 as the next wave without overlap.
 - This response's changes are committed to GitHub continuity and status. No image totals were increased.
+
+
+## 2026-12-07 · Follow-up execution verification
+
+- Re-polled run 47787455318: still IN_PROGRESS; image search/OCR step remains active, commit and artifact steps pending, no artifacts available. Last GitHub updated_at remains 2026-12-07T09:11:36Z.
+- Re-polled parallel run 47790163107: still IN_PROGRESS in wait-for-current-wave job 146530141663. Category fan-out has not started because the original 100-SKU wave still reports active and has not crossed the configured 2-hour stale threshold at this checkpoint.
+- Re-queried Neon selected scope: 121 PENDING_DISCOVERY, 73 AI_QA_PASS_PREVIEW_PUBLISHED_RIGHTS_PENDING, 6 PIXEL_QA_PASS_MAPPING_HOLD. No SKU rows were modified.
+- Reviewed worker code: search runs with GRAMSETU_SEARCH_WORKERS=2 and downloads with GRAMSETU_DOWNLOAD_WORKERS=4 per shard; candidate downloads have bounded 12s connect / 30s read timeouts. DDGS image search itself currently relies on provider response timing; investigate if it remains stalled after the current run gate resolves.
+- No image artifacts, public gallery, or exact-SKU production HTML embedding verified. Image totals remain unchanged at 0 new credits.
