@@ -1,4 +1,4 @@
-import hashlib, io, json, re, time, html, concurrent.futures, threading
+import hashlib, io, json, re, time, html, concurrent.futures, threading, os
 from pathlib import Path
 from urllib.parse import urlparse, quote
 import requests
@@ -7,11 +7,13 @@ import pytesseract
 from ddgs import DDGS
 
 ROOT=Path("gramsetu")
-REQ=ROOT/"FAST-IMAGE-WAVE-001.json"
-OUT=ROOT/"fast-image-wave-001"
+REQ=Path(os.environ.get("GRAMSETU_MANIFEST", str(ROOT/"FAST-IMAGE-WAVE-001.json")) )
+OUT=ROOT/os.environ.get("GRAMSETU_OUTPUT_DIR", "fast-image-wave-001")
 IMG=OUT/"images"
 IMG.mkdir(parents=True,exist_ok=True)
 manifest=json.loads(REQ.read_text(encoding="utf-8"))
+BATCH=manifest.get("batch","FAST-IMAGE-WAVE-001")
+OUT.mkdir(parents=True,exist_ok=True)
 STOP=set("the and for from with of in at to by made actual product photo image india no company logo a an on set kit based natural organic premium online buy best price handmade plain unbranded isolated studio".split())
 BAD=re.compile(r"watermark|logo|banner|sprite|icon|avatar|infographic|collage|poster|label|packaging|package|brand",re.I)
 def norm(s): return re.sub(r"[^a-z0-9]+"," ",(s or "").lower())
@@ -80,10 +82,10 @@ def process(payload):
             continue
     return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"result":"NO_CLEAN_MATCH","candidates_checked":tried}
 items=manifest["items"]
-with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+with concurrent.futures.ThreadPoolExecutor(max_workers=int(os.environ.get("GRAMSETU_SEARCH_WORKERS","2"))) as ex:
     search_payload=list(ex.map(search_item,items))
 accepted=[]; failures=[]; seen=set()
-with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+with concurrent.futures.ThreadPoolExecutor(max_workers=int(os.environ.get("GRAMSETU_DOWNLOAD_WORKERS","4"))) as ex:
     for result in ex.map(process,search_payload):
         if "image_bytes" not in result:
             failures.append(result); continue
@@ -92,17 +94,17 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
         seen.add(result["source_sha256"]); seen.add(result["webp_sha256"])
         target=Path(result.pop("image_path")); data=result.pop("image_bytes")
         target.write_bytes(data); result["image_path"]=str(target)
-        result["public_image_url"]="./fast-image-wave-001/images/"+target.name
+        result["public_image_url"]="./"+os.environ.get("GRAMSETU_OUTPUT_DIR", "fast-image-wave-001")+"/images/"+target.name
         result["published"]=True
         accepted.append(result)
 # Build directly served HTML gallery with one clean image per successful SKU.
 cards=[]
 for x in accepted:
     cards.append(f'<article><img loading="lazy" src="{html.escape(x["public_image_url"])}" alt="{html.escape(x["product_name"])}"><div><b>{html.escape(x["product_id"])}</b><p>{html.escape(x["product_name"])}</p><small>{x["width"]}×{x["height"]} px · brand-text OCR clear</small><p><a href="{html.escape(x["source_page_url"],quote=True)}" target="_blank" rel="noopener">Source</a></p></div></article>')
-page='<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GramSetu Fast Image Wave 001</title><style>body{font-family:system-ui;margin:0;background:#f3f6f5;color:#19333b}header{background:#153747;color:#fff;padding:24px}main{max-width:1200px;margin:auto;padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}article{background:white;border:1px solid #dce5e3;border-radius:12px;overflow:hidden}img{width:100%;height:210px;object-fit:contain;background:#fff}article div{padding:12px}p{margin:6px 0}small{color:#61737a}</style><header><h1>GramSetu · Fast Image Wave 001</h1><p>100 live pending SKU · साफ़ brand-text-free product image · सीधे प्रकाशित सफल matches</p><b>'+str(len(accepted))+' images published · '+str(len(failures))+' pending/skip</b></header><main><div class="grid">'+''.join(cards)+'</div></main></html>'
+page='<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GramSetu Fast Image Wave 001</title><style>body{font-family:system-ui;margin:0;background:#f3f6f5;color:#19333b}header{background:#153747;color:#fff;padding:24px}main{max-width:1200px;margin:auto;padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}article{background:white;border:1px solid #dce5e3;border-radius:12px;overflow:hidden}img{width:100%;height:210px;object-fit:contain;background:#fff}article div{padding:12px}p{margin:6px 0}small{color:#61737a}</style><header><h1>GramSetu · '+BATCH+'</h1><p>100 live pending SKU · साफ़ brand-text-free product image · सीधे प्रकाशित सफल matches</p><b>'+str(len(accepted))+' images published · '+str(len(failures))+' pending/skip</b></header><main><div class="grid">'+''.join(cards)+'</div></main></html>'
 (OUT/"index.html").write_text(page,encoding="utf-8")
-report={"batch":manifest["batch"],"requested_skus":len(items),"images_published":len(accepted),"skus_without_clean_match":len(failures),"policy":manifest["policy"],"published":accepted,"pending":failures}
-(ROOT/"FAST-IMAGE-WAVE-001-results.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+report={"batch":BATCH,"requested_skus":len(items),"images_published":len(accepted),"skus_without_clean_match":len(failures),"policy":manifest["policy"],"published":accepted,"pending":failures}
+(OUT/"results.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
 # A compact contact sheet for quick operational verification.
 tiles=[]
 for x in accepted:
@@ -113,4 +115,4 @@ if tiles:
     cols=5; sheet=Image.new("RGB",(cols*220,((len(tiles)+cols-1)//cols)*190),(235,240,238))
     for i,t in enumerate(tiles): sheet.paste(t,((i%cols)*220,(i//cols)*190))
     sheet.save(OUT/"contact-sheet.jpg",quality=88)
-print(json.dumps({"batch":manifest["batch"],"requested":len(items),"published":len(accepted),"pending":len(failures)}))
+print(json.dumps({"batch":BATCH,"requested":len(items),"published":len(accepted),"pending":len(failures)}))
