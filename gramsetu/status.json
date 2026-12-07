@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T11:08:05.306Z",
+  "updated_at": "2026-12-07T11:11:10.906Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Wave 002 completed successfully at workflow level; all 21 SKUs processed. 6 automated image candidates were downloaded but all 6 rejected on manual visual review; 15 SKUs returned no clean match. 0 accepted/verified images; no Neon rows modified. Review gallery explicitly marked rejected. Wave 001 remains stale/in_progress since 2026-12-07T09:11:36Z.",
+  "site_status": "DDGS search timeout patch is committed. Original Wave 001 run 47787455318 remains stale/in_progress since 09:11:36Z with no artifacts; timeout-fixed Wave 001 retry 47807128600 is pending behind it. Accidental path-triggered Wave 002 rerun 47807128700 has 3 active shard jobs; duplicate Parallel Image Factory 001 run 47807128610 is waiting on stale Wave 001. No new image artifacts or verified images available; no Neon rows modified. Wave 002 baseline remains 0 accepted/verified.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2296,7 +2296,14 @@
     "manifest_commit": "3931ad8f64fe15c809e299cd5232bc9b24ec561a",
     "worker_commit": "7612a5099e5ae5e88c1ef554514f9be28fa93930",
     "workflow_commit": "345769d44759e5b62d9ff0ca2606cec629ef22b7",
-    "next_action": "Wait for workflow completion; audit contact sheet and verify live gallery render before incrementing counts."
+    "next_action": "Resolve stale Wave 001 concurrency blockage; then process 100-SKU retry and review its output once.",
+    "worker_timeout_fix_commit": "9b361e57a4b42522bae2276a4616848748f445fb",
+    "original_run_id": 47787455318,
+    "original_run_state": "STALE_IN_PROGRESS",
+    "timeout_fixed_retry_run_id": 47807128600,
+    "timeout_fixed_retry_state": "PENDING",
+    "latest_artifacts": 0,
+    "verified_images": 0
   },
   "batch61_audit": {
     "run_id": 47782083035,
@@ -2402,5 +2409,21 @@
     "review_gallery": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-002/",
     "review_gallery_status": "Published as review-only; prominent rejection notice added; all 6 tiles marked REJECTED",
     "completed_at": "2026-12-07T10:53:41Z"
+  },
+  "accidental_runs": {
+    "checked_at": "2026-12-07T11:11:10.906Z",
+    "wave002_duplicate_run_id": 47807128700,
+    "wave002_duplicate_status": "IN_PROGRESS",
+    "wave002_active_shards": [
+      "discover (01)",
+      "discover (02)",
+      "discover (03)"
+    ],
+    "wave002_duplicate_artifacts": 0,
+    "parallel_factory_duplicate_run_id": 47807128610,
+    "parallel_factory_duplicate_status": "IN_PROGRESS",
+    "parallel_factory_job": "wait-for-current-wave",
+    "blocked_on_run_id": 47787455318,
+    "note": "Both were triggered by worker script path filters on timeout patch commit; no cancel action is available through connected GitHub tools. Treat any later outputs as duplicate review-only and do not credit twice."
   }
 }
