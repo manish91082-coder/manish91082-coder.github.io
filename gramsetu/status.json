@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T20:30:00+05:30",
+  "updated_at": "2026-12-07T20:38:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -11,7 +11,7 @@
   "cloud_staged_originals": 7,
   "sha1_verified": 7,
   "sha256_verified": 99,
-  "remote_visual_candidates": 101,
+  "remote_visual_candidates": 149,
   "visual_brand_screen_pass": 63,
   "full_resolution_review_pass": 61,
   "human_approved": 0,
@@ -875,7 +875,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Continue polling GitHub Actions run 47847846931 until all 20 discovery shards and aggregate finish. Then fetch and reconcile run-scoped results.json and shard artifacts against all 1,110 manifest IDs; publish candidate-only gallery, audit candidate quality, sync pending QA records to Neon, and keep production bucket/catalogue embeds unchanged until every approval gate passes.",
+  "next_resume_step": "Full V6 run 47847846931 is complete. Audit 48 candidate previews at pixel level. Reject brand logos and semantic/material mismatches; hold reused binary SHA mappings. Resolve remaining 1,062 no-clean-match SKUs using SKU-specific product-form discovery, then publish only approved review assets and later production assets after separate rights/approval gates.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -2287,7 +2287,7 @@
   "latest_execution": {
     "batch": "GRAMSETU-FULL-1110-V1-50-B42C",
     "workflow_run_id": 47847846931,
-    "state": "IN_PROGRESS",
+    "state": "COMPLETED_SUCCESS",
     "requested_skus": 1110,
     "candidates_downloaded": 0,
     "clean_images_published": 0,
@@ -2296,7 +2296,7 @@
     "manifest_commit": "3931ad8f64fe15c809e299cd5232bc9b24ec561a",
     "worker_commit": "7612a5099e5ae5e88c1ef554514f9be28fa93930",
     "workflow_commit": "345769d44759e5b62d9ff0ca2606cec629ef22b7",
-    "next_action": "Monitor remaining discovery shard 03; when it completes, inspect aggregate reconciliation and results.json.",
+    "next_action": "Complete full-resolution exact-form/no-brand/source audit for 48 candidate assets; handle duplicate binaries, reject mismatch and branded candidates; publish only qualified review-only assets. Keep production bucket and main catalogue embeds at zero until approval.",
     "worker_timeout_fix_commit": "9b361e57a4b42522bae2276a4616848748f445fb",
     "original_run_id": 47787455318,
     "original_run_state": "STALE_IN_PROGRESS",
@@ -2307,7 +2307,11 @@
     "discover_jobs_completed": 19,
     "discover_jobs_running": 1,
     "aggregate_status": "WAITING",
-    "production_eligible": 0
+    "production_eligible": 0,
+    "shards_completed": 20,
+    "candidate_images": 48,
+    "pending_or_skipped": 1062,
+    "neon_candidate_rows_synced": 48
   },
   "batch61_audit": {
     "run_id": 47782083035,
@@ -2895,7 +2899,7 @@
       "request_id": "gramsetu-full-1110-v1-50-b42c",
       "trigger_commit": "40b0e4d9ec4754a4f4058fb5cfed5908e6d9f75f",
       "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-1110.json",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED_SUCCESS",
       "requested_skus": 1110,
       "worker_version": "V6-expanded-denylist",
       "expected_shards": 20,
@@ -2906,13 +2910,19 @@
       "prepare_verified_requested_skus": 1110,
       "prepare_verified_shards": 20,
       "prepare_max_shard_size": 56,
-      "discover_jobs_running": 1,
-      "discover_jobs_completed": 19,
-      "aggregate_status": "WAITING",
+      "discover_jobs_running": 0,
+      "discover_jobs_completed": 20,
+      "aggregate_status": "SUCCESS",
       "failed_jobs": 0,
-      "last_observed_at": "2026-12-07T20:30:00+05:30",
+      "last_observed_at": "2026-12-07T20:38:00+05:30",
       "discover_jobs_queued": 0,
-      "last_observation_source": "Live GitHub job list: prepare SUCCESS; 19/20 discovery shards completed successfully; discovery shard 03 remains IN_PROGRESS; 0 queued; 0 failed."
+      "last_observation_source": "Live GitHub job list: prepare SUCCESS; 19/20 discovery shards completed successfully; discovery shard 03 remains IN_PROGRESS; 0 queued; 0 failed.",
+      "shards_completed": 20,
+      "aggregate_commit": "25e63f5",
+      "aggregate_report": "gramsetu/parallel-image-factory-v3/runs/47847846931/gallery/results.json",
+      "candidate_images": 48,
+      "pending_or_skipped": 1062,
+      "production_eligible": 0
     }
   },
   "capacity_audit": {
@@ -2957,37 +2967,42 @@
   "next_execution_plan": [
     {
       "step": 1,
-      "task": "Recover the 1,110 eligible records from the verified v1.50 Batch42C Library source and transfer them into canonical GitHub storage",
+      "task": "Recover and ingest the verified 1,110 eligible SKU manifest",
       "status": "COMPLETED"
     },
     {
       "step": 2,
-      "task": "Validate unique IDs, category fields, baseline statuses, exclusions and SHA256/source integrity; generate one canonical 1,110-SKU JSON manifest",
+      "task": "Run all 20 V6 discovery shards with exact SKU reconciliation",
       "status": "COMPLETED"
     },
     {
       "step": 3,
-      "task": "Generate 20 balanced shards (55-56 SKUs each), run V6 factory once, enforce exact SKU reconciliation",
-      "status": "IN_PROGRESS_20_DISCOVERY_SHARDS_RUNNING"
+      "task": "Publish run-scoped candidate gallery and aggregate report",
+      "status": "COMPLETED"
     },
     {
       "step": 4,
-      "task": "Publish run-scoped candidate gallery and machine-readable results; never promote candidates automatically to production",
-      "status": "PENDING"
+      "task": "Sync 48 candidate mappings and QA states to Neon idempotently",
+      "status": "COMPLETED"
     },
     {
       "step": 5,
-      "task": "Run SKU-level semantic/product-form/brand-free/source-provenance checks; exclude stock, marketplace, supplier and mismatched images",
-      "status": "PENDING"
+      "task": "Finish full-resolution semantic, material, brand-free and duplicate-image QA",
+      "status": "IN_PROGRESS"
     },
     {
       "step": 6,
-      "task": "Write verified candidate and QA statuses idempotently into Neon, after schema and key audit; keep production bucket isolated",
+      "task": "Download only QA-passing binaries to Neon review storage and publish review gallery; keep production isolated",
       "status": "PENDING"
     },
     {
       "step": 7,
-      "task": "Embed only fully qualified images into catalogue HTML, verify live pages and update counts/continuity",
+      "task": "Continue targeted search for the remaining 1,062 pending SKUs with stricter SKU-specific queries",
+      "status": "PENDING"
+    },
+    {
+      "step": 8,
+      "task": "Promote only fully qualified and approved assets into production catalogue HTML",
       "status": "PENDING"
     }
   ],
@@ -2998,5 +3013,20 @@
     "batch_ledger": "GRAMSETU-V6-RETRY-118",
     "project_continuity_row_updated": true,
     "production_bucket_objects_added": 0
+  },
+  "full_1110_wave_result": {
+    "run_id": 47847846931,
+    "shards_completed": 20,
+    "requested_skus": 1110,
+    "candidate_images": 48,
+    "pending_or_skipped": 1062,
+    "production_eligible": 0,
+    "neon_candidate_rows_synced": 48,
+    "qa_rejected": 3,
+    "duplicate_binary_sha_groups": 2,
+    "duplicate_binary_sku_mappings": 4,
+    "production_bucket_objects": 0,
+    "main_catalogue_embeds": 0,
+    "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47847846931/gallery/"
   }
 }
