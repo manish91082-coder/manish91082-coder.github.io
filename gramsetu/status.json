@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T21:00:00+05:30",
+  "updated_at": "2026-12-07T21:10:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Parallel factory run 47813658643 verified: 13/13 discovery shards and aggregate succeeded; 100 SKUs requested, 25 OCR-clear candidates in review-only gallery, 75 no-clean-match/skipped. Metadata/source-title audit proves semantic false positives (face portrait for face wash, hair-colour image for hair tonic, anatomy diagram for skin cream, mockup pack for farm pack, etc.). All candidate outputs remain unverified; 0 human-approved, 0 production-approved, 0 Neon SKU writes. Worker patch commit 9ecddcc adds rejection terms for mockups/portraits/diagrams/illustrations and requires SKU product-form token agreement. Patch is not yet executed in a new wave.",
+  "site_status": "Parallel factory run 47813658643 verified: 13/13 discovery shards and aggregate succeeded; 100 SKUs requested, 25 OCR-clear candidates in review-only gallery, 75 no-clean-match/skipped. Metadata/source-title audit proves semantic false positives (face portrait for face wash, hair-colour image for hair tonic, anatomy diagram for skin cream, mockup pack for farm pack, etc.). All candidate outputs remain unverified; 0 human-approved, 0 production-approved, 0 Neon SKU writes. Worker patch commit 9ecddcc adds rejection terms for mockups/portraits/diagrams/illustrations and requires SKU product-form token agreement. Patch is not yet executed in a new wave. Retry preparation: 13 disjoint retry manifests created for exactly the 75 NO_CLEAN_MATCH SKUs. Factory workflow now points to retry-{01..13}.json and triggers only from explicit RETRY-20261207.json. First trigger run 47815442001 started before worker-path correction and is running old manifest references; second trigger run 47815499822 is queued with corrected workflow commit and will execute the isolated 75-SKU retry after the concurrency group clears. No production approval or Neon writes.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
