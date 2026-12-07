@@ -1496,3 +1496,17 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - Corrected the aggregate sync tuple by supplying the missing `embedded_assets=len(rows)` parameter. Fix commit: `b1f1b014974a8aeb1e0ced534356cddcc6fe5ef6`.
 - `gramsetu/status.json` updated with exact run result and blocker. Next action: launch a fresh V7 wave from the corrected commit so incremental Neon writes and final aggregate sync are exercised together; then verify Neon row counts, media batch ledger, public snapshot, gallery deployment and Pages build.
 - All candidates remain provisional. No brand/form pass or production approval may be inferred from OCR/technical discovery. Keep visible branding, wrong product form, duplicate binaries and copyright watermark checks as separate QA gates.
+
+
+## 16. Mandatory response-by-response HTML image update rule — 8 December 2026
+
+This is a permanent controlling execution rule for every future GramSetu response/thread:
+
+1. **Every response that discovers, downloads, verifies, or otherwise adds new SKU image candidates must update the online HTML gallery in that same execution cycle.** Do not leave newly discovered image URLs only in chat, logs, ZIP artifacts, CSVs, or a local-only file.
+2. Persist each actual candidate with its exact SKU ID, product name/form, image URL, source page, batch/run ID, binary hash when available, and explicit QA state in Neon and the canonical `gramsetu/status.json`. Then publish/update the corresponding image card(s) in `gramsetu/index.html` or its linked live review gallery, and confirm the GitHub Pages deployment.
+3. The main dashboard must automatically refresh candidate cards from Neon + canonical status data. The polling interval is now **15 seconds** (HTML commit `ae58afe83dea3e1fedeaae63effcf11694c2499f`).
+4. Every assistant response must report the exact newly added image count and the live HTML URL, or explicitly state **0 new images** when no new candidate asset was actually added. Never describe a URL, search result, or candidate record as an embedded image unless the live HTML visibly renders it.
+5. Candidate cards remain review-only until exact product form, visible brand/logo/name/watermark, duplicate-binary, image integrity and applicable rights/provenance checks are completed. Never fabricate, reuse a generic image across SKUs, or promote an unverified candidate to production.
+6. Update this continuity file and `gramsetu/status.json` whenever the rule, pipeline, counts, blocker, or execution checkpoint changes. This rule supersedes any older workflow note that says a dashboard refresh can wait until the end of a batch.
+
+**Operational acceptance test for each future response:** newly added candidate rows in Neon/status = newly rendered SKU image cards in the live HTML; Pages deployment successful; counts and QA state agree. If one stage fails, state the exact mismatch and do not claim completion.
