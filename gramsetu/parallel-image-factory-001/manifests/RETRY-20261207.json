@@ -7,8 +7,8 @@
   "overlap_guard_run_id": 47807128600,
   "policy": "BRAND-FREE-v1 + SEMANTIC-FORM-GATE",
   "execution_request": {
-    "requested_at": "2026-12-07T21:05:00+05:30",
-    "request_id": "retry-75-after-semantic-gate-001",
+    "requested_at": "2026-12-07T21:08:00+05:30",
+    "request_id": "retry-75-after-semantic-gate-002",
     "reason": "Reprocess only 75 no-clean-match SKUs using stricter semantic product-form retrieval; prior 25 candidates remain excluded from production.",
     "worker_patch": "9ecddcced7f337b286bccf979c9eed221e9c59ff",
     "source_run_id": 47813658643,
@@ -18,6 +18,7 @@
       "75 unique SKU IDs only",
       "candidate gallery remains review-only",
       "zero Neon SKU writes before human approval"
-    ]
+    ],
+    "workflow_patch": "fa8a3bf918dabad42bc00aad44522bad383652db"
   }
 }
