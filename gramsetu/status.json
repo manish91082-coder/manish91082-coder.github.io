@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T23:12:00+05:30",
+  "updated_at": "2026-12-07T23:14:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -2824,7 +2824,7 @@
     },
     "v5": {
       "run_id": 47843631230,
-      "status": "IN_PROGRESS",
+      "status": "RUNNING",
       "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-004.json",
       "requested_skus": 118,
       "worker_commit": "d81eb08fe7492e044446e49dda93c59de902e38c",
@@ -2837,7 +2837,11 @@
         "strict 20-shard and expected-SKU reconciliation"
       ],
       "candidate_only": true,
-      "production_eligible": 0
+      "production_eligible": 0,
+      "prepare_status": "SUCCESS",
+      "discover_jobs_created": 20,
+      "discover_jobs_running": 20,
+      "aggregate_status": "WAITING"
     },
     "capacity_audit": {
       "repo_visibility": "public",
