@@ -3505,3 +3505,5 @@
 - QA report committed at gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/QA-AUDIT.json. Gallery index hides the 40 rejected cards, labels 21 held cards, and leaves 36 as full-size QA pending.
 - Main dashboard HTML updated in commit 6f3fc414284615b63f78d7ce04fc2e47af8427e9 to filter the rejected product IDs and label hold status. GitHub Pages live browser rendering remains unverified; the canonical Git source and Neon records are verified.
 - Next: full-resolution QA on the remaining 57 assets, starting with 21 holds and 36 pending; only exact-form, brand-free, unpackaged, integrity-checked, rights-cleared images may be promoted. Keep the remaining 1,013 SKU discovery queue intact and do not rerun completed discovery.
+
+- Controlled test gallery 47896660909 was also QA-filtered: MP-0142's labelled pickle jar was rejected/hidden; 7 of 8 test candidate cards remain visible for review, with 0 production approvals. Updated results commit 5b802e6 and gallery HTML commit 7b976e0.
