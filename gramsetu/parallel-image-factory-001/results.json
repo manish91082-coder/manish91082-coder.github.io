@@ -182,12 +182,13 @@
           "height": 1000,
           "ocr_text": [],
           "candidates_checked": 2,
-          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "review_status": "REJECTED_METADATA_AUDIT",
           "human_approved": false,
           "production_eligible": false,
           "image_path": "gramsetu/parallel-image-factory-001/images/KBR-03-076.webp",
           "public_image_url": "./images/KBR-03-076.webp",
-          "published": true
+          "published": false,
+          "audit_reason": "REJECT_FORM_MISMATCH: source is an empty 15ml PP reagent bottle/container, not the laboratory reagent base substance/product"
         }
       ],
       "pending": [
@@ -326,12 +327,13 @@
           "height": 1000,
           "ocr_text": [],
           "candidates_checked": 3,
-          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "review_status": "REJECTED_METADATA_AUDIT",
           "human_approved": false,
           "production_eligible": false,
           "image_path": "gramsetu/parallel-image-factory-001/images/KBR-03-078.webp",
           "public_image_url": "./images/KBR-03-078.webp",
-          "published": true
+          "published": false,
+          "audit_reason": "REJECT_WEAK_MATCH: source is a molecular diagnostic products category page, not an exact Premium Biotech Kit image"
         },
         {
           "product_id": "CRAFT-0032",
@@ -366,12 +368,13 @@
           "height": 500,
           "ocr_text": [],
           "candidates_checked": 2,
-          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "review_status": "REJECTED_METADATA_AUDIT",
           "human_approved": false,
           "production_eligible": false,
           "image_path": "gramsetu/parallel-image-factory-001/images/KBR-04-023.webp",
           "public_image_url": "./images/KBR-04-023.webp",
-          "published": true
+          "published": false,
+          "audit_reason": "REJECT_FORM_UNPROVEN: source is generic bagged bio-organic manure; dry bio-slurry identity/form is not established"
         }
       ],
       "pending": [
@@ -681,12 +684,13 @@
           "height": 1024,
           "ocr_text": [],
           "candidates_checked": 5,
-          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "review_status": "REJECTED_METADATA_AUDIT",
           "human_approved": false,
           "production_eligible": false,
           "image_path": "gramsetu/parallel-image-factory-001/images/KBR-06-003.webp",
           "public_image_url": "./images/KBR-06-003.webp",
-          "published": true
+          "published": false,
+          "audit_reason": "REJECT_MATERIAL_UNPROVEN: generic picture frame; cow-dung material is not evidenced"
         },
         {
           "product_id": "KBR-04-031",
@@ -852,12 +856,13 @@
           "height": 858,
           "ocr_text": [],
           "candidates_checked": 1,
-          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "review_status": "REJECTED_METADATA_AUDIT",
           "human_approved": false,
           "production_eligible": false,
           "image_path": "gramsetu/parallel-image-factory-001/images/KBR-06-027.webp",
           "public_image_url": "./images/KBR-06-027.webp",
-          "published": true
+          "published": false,
+          "audit_reason": "REJECT_MATERIAL_UNPROVEN: generic white notebook cover; cow-dung material is not evidenced"
         }
       ],
       "pending": [
@@ -1016,12 +1021,13 @@
           "height": 534,
           "ocr_text": [],
           "candidates_checked": 1,
-          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "review_status": "REJECTED_METADATA_AUDIT",
           "human_approved": false,
           "production_eligible": false,
           "image_path": "gramsetu/parallel-image-factory-001/images/MP-0136.webp",
           "public_image_url": "./images/MP-0136.webp",
-          "published": true
+          "published": false,
+          "audit_reason": "REJECT_FORM_MISMATCH: source depicts coriander seeds and powder, not a defined coriander spice blend"
         }
       ],
       "pending": [
@@ -1786,5 +1792,14 @@
       "candidates_checked": 6
     }
   ],
-  "note": "Worker outputs are not catalogue-complete until live HTTP and SKU ledger verification."
+  "note": "Worker outputs are not catalogue-complete until live HTTP and SKU ledger verification.",
+  "audit_summary": {
+    "metadata_audited_candidates": 16,
+    "metadata_rejected": 6,
+    "remaining_review_only": 10,
+    "human_approved": 0,
+    "production_eligible": 0,
+    "neon_writes": 0,
+    "audit_note": "Metadata/source-title audit only. Remaining candidates require pixel-level visual inspection; no image is approved."
+  }
 }
