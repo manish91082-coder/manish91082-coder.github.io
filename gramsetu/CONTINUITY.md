@@ -1199,3 +1199,16 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Status snapshot update commit: 25e7eb2ea159cc0ecc0a5b8cbd49c9ae26b20a6b
 - No new image accepted, no new HTML image embedded, and no Neon SKU status updated. Neon read confirms selected-scope counts remain 73 preview-published/rights-pending, 121 pending discovery, 6 mapping hold.
 - Next: deliberately retrigger factory after verifying the guard patch, then confirm all 13 matrix jobs actually start and report per-shard progress/artifacts. Keep GitHub as control plane; do not create branches merely for appearance, because branches do not provide compute. Evaluate a separate free compute engine only if it can run unattended without introducing billing or credential risk.
+
+
+## 2026-12-07 · Guard repair retrigger verification (17:20 IST)
+
+- Patched workflow commit: `8ba9d70843f7c05bbb071277369eda7f9ce05279`.
+- Updated execution control manifest commit: `7068119448ade81ab2363ec11d5cff83c87957c3`.
+- New factory run: `47813658643` (https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47813658643).
+- At 17:20 IST the run is IN_PROGRESS in job `wait-for-current-wave` (job 146610203190), executing stale-run retirement for old Wave 001 run 47807128600. Old run still reports IN_PROGRESS with updated_at 11:11:56Z and zero artifacts.
+- The 13 discover matrix jobs have not started yet; do not report throughput acceleration as achieved until they appear as running/completed jobs and shard artifacts are produced.
+- Guard fix changes loop to 120 checks, grants actions:write, requests cancellation of a run stale >15 minutes, waits up to 60 seconds, and fails closed if cancellation does not settle.
+- GitHub remains control plane; branches alone do not add compute. Current free compute lane remains hosted GitHub Actions runners. No external always-on paid compute provisioned.
+- Neon live read still shows 73 AI_QA_PASS_PREVIEW_PUBLISHED_RIGHTS_PENDING, 121 PENDING_DISCOVERY, 6 PIXEL_QA_PASS_MAPPING_HOLD. No SKU rows changed.
+- Verified images credited from this execution: 0. Next: confirm old run cancellation, then 13 matrix jobs, then artifacts and single aggregate report; inspect image files against exact SKU before any Neon/catalogue production write.
