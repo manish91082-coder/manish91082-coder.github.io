@@ -850,3 +850,14 @@ Continue the existing selected-200 pending queue at 131 SKUs, not from the first
 - Wave mix is led by priority P1 Gobar, Gomutra and Panchagavya SKUs, followed by P2 biogas/fertilizer rows. Existing candidate-rich records are deliberately included for alternate-source resolution, not counted as zero-history.
 - Current selected-scope truth remains 73 preview-published/right-pending, 6 mapping holds, 121 pending discovery; 0 human approvals and 0 production embeds.
 - Next: execute source research and candidate preflight for this exact manifest, then stage only the verified successes in 20–25 image binary chunks. Do not move to a new manifest until all 100 rows have a recorded terminal discovery state.
+
+
+## 54. BULK-WAVE-001 first source triage pass — 7 December 2026
+
+- Researched the high-priority Gobar, Panchagavya and Gomutra segment of the live 100-SKU manifest. Created `gramsetu/BULK-WAVE-001-SOURCE-TRIAGE.csv` with 12 SKU-level evidence decisions.
+- No new binary was published in this triage pass because the available source images either had visible brand/labels, wrong material, or did not establish the exact product form. This is an intentional quality hold, not an upload failure.
+- Confirmed rejections/holds: elephant-dung coasters are a material mismatch for cow-dung coaster SKU; Cowmade pen holder is not a stationery organizer box; generic cow-dung gift boxes do not prove a pilgrimage souvenir kit; Hetha/Cowpathy/Gau Prasad branded Panchagavya bottles are not acceptable; published Gomutra Arka research photo has visible product label.
+- Source evidence examples: Palkhi explicitly identifies elephant dung coasters; Cowmade identifies its item as a pen/pencil holder; Swadeshi Mandir gift-box listings identify a gift box rather than a pilgrimage kit; Hetha and Cowpathy pages identify their brands; the Gomutra Arka research image has a visible label.
+- Candidate/source decisions are in the CSV. Do not mark these SKUs complete or create image assets from these rejected references.
+- BULK-WAVE-001 remains 100 rows: 73 P1 and 27 P2; categories: 9 Gobar, 32 Gomutra, 30 Panchagavya, 2 spices, 27 biogas. This is a research queue, not 100 assets.
+- Next sequence: continue the same manifest by exact SKU, focus on clean alternate source discovery for the held Panchagavya/Gomutra and Gobar SKUs, then move to binary publishing only when a candidate passes the preflight gates.
