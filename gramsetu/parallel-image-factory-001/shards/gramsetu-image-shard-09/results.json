@@ -1,0 +1,44 @@
+{
+  "batch": "PARALLEL-IMAGE-FACTORY-001-09",
+  "requested_skus": 2,
+  "images_published": 1,
+  "skus_without_clean_match": 1,
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "auto_skip_and_retry": true,
+    "human_approval_queue": false,
+    "direct_github_pages_publish": true
+  },
+  "published": [
+    {
+      "product_id": "MP-0163",
+      "product_name": "turmeric spice blends",
+      "category_group": "spices",
+      "source_page_url": "https://www.freepik.com/premium-photo/indian-turmeric-powder-turmeric-spice-ground-turmeric-isolated-white-background_63035618.htm",
+      "source_image_url": "https://img.freepik.com/premium-photo/indian-turmeric-powder-turmeric-spice-ground-turmeric-isolated-white-background_1004691-3546.jpg?w=2000",
+      "source_title": "Premium Photo | Indian turmeric powder Turmeric spice Ground turmeric ...",
+      "source_sha256": "15f23ae11cac2f48c15a594d63c2cd4a44488c7ad9384e46a24f48700b88d75a",
+      "webp_sha256": "1eed7f554d819a6c4e3e0df97c745c812006420a4dcb802f485396f85e8d2006",
+      "width": 1600,
+      "height": 1066,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-09/images/MP-0163.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-09/images/MP-0163.webp",
+      "published": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "MP-0136",
+      "product_name": "coriander spice blends",
+      "category_group": "spices",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    }
+  ]
+}

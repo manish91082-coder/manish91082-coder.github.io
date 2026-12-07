@@ -1,8 +1,8 @@
 {
   "batch": "PARALLEL-IMAGE-FACTORY-001-11",
   "requested_skus": 2,
-  "images_published": 2,
-  "skus_without_clean_match": 0,
+  "images_published": 0,
+  "skus_without_clean_match": 2,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -13,41 +13,21 @@
     "human_approval_queue": false,
     "direct_github_pages_publish": true
   },
-  "published": [
+  "published": [],
+  "pending": [
     {
       "product_id": "CRAFT-0050",
       "product_name": "बाँस का miniature Sanchi Stupa",
       "category_group": "crafts",
-      "source_page_url": "https://handicraftseller.com/product/stupa-set-buddhist-statue-gold-plated-33327",
-      "source_image_url": "https://handmadeexpo.com/pics/product/33327.jpg",
-      "source_title": "Stupa Set | Price: US$1360 | Statue - Miniature | Gold Plated Statue ...",
-      "source_sha256": "1a89d0a47bc5a95c162fd3b7aa739651473627fa2ba3d13e801fe33fa258385a",
-      "webp_sha256": "c03bd83a07c482aa2914d96920273822890f02e747770a2879cd0221c3dadc45",
-      "width": 1600,
-      "height": 1200,
-      "ocr_text": [],
-      "candidates_checked": 4,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-11/images/CRAFT-0050.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-11/images/CRAFT-0050.webp",
-      "published": true
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
     },
     {
       "product_id": "CRAFT-0053",
       "product_name": "हाथ से बुनी cane / natural fibre lamp décor",
       "category_group": "crafts",
-      "source_page_url": "https://www.indiamart.com/proddetail/cane-natural-floor-lamp-for-office-and-home-decoration-standing-lamp-decor-2857571591297.html",
-      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2025/9/547339261/JU/JV/YS/183303077/cane-natural-floor-lamp-for-office-and-home-decoration-standing-lamp-decor-1000x1000.png",
-      "source_title": "Cane Natural Floor Lamp for Office and Home Decoration Standing Lamp ...",
-      "source_sha256": "738ba1ef38786bd2953d13b31b9f778a6bf3e3571f897d2662e114e9841beab9",
-      "webp_sha256": "dafdbe33ffe21ab227a0d74263f7aa98d1752bd3fe406b8abea302b2e0618737",
-      "width": 667,
-      "height": 1000,
-      "ocr_text": [],
-      "candidates_checked": 1,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-11/images/CRAFT-0053.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-11/images/CRAFT-0053.webp",
-      "published": true
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
     }
-  ],
-  "pending": []
+  ]
 }

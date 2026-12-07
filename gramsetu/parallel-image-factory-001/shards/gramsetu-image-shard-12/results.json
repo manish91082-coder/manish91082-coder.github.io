@@ -1,8 +1,8 @@
 {
   "batch": "PARALLEL-IMAGE-FACTORY-001-12",
   "requested_skus": 6,
-  "images_published": 4,
-  "skus_without_clean_match": 2,
+  "images_published": 2,
+  "skus_without_clean_match": 4,
   "policy": {
     "exact_product_form": true,
     "visible_brand_logo_or_text": false,
@@ -15,54 +15,20 @@
   },
   "published": [
     {
-      "product_id": "CRAFT-0012",
-      "product_name": "नंदना print stole / dupatta",
-      "category_group": "textiles",
-      "source_page_url": "https://www.indiamart.com/proddetail/woven-stole-dupatta-20938561455.html",
-      "source_image_url": "https://5.imimg.com/data5/YO/TY/XN/SELLER-974783/woven-stole-dupatta-1000x1000.JPG",
-      "source_title": "Blue Cotton Woven Stole/Dupatta at best price in Noida | ID: 20938561455",
-      "source_sha256": "7aebe0c5cb833982986063860c6ca46f9f6adf07975eed80e52b531900299917",
-      "webp_sha256": "9565e4b891c644a7f5e1dcf84eacc9b92303a52fd64df6014873ee7d8a4d7e6d",
-      "width": 800,
-      "height": 800,
-      "ocr_text": [],
-      "candidates_checked": 14,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-12/images/CRAFT-0012.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-12/images/CRAFT-0012.webp",
-      "published": true
-    },
-    {
       "product_id": "CRAFT-0023",
       "product_name": "स्थानीय handloom gamcha / अंगोछा",
       "category_group": "textiles",
-      "source_page_url": "https://www.istockphoto.com/photos/handloom",
-      "source_image_url": "https://media.istockphoto.com/id/1071996756/photo/famous-gamcha-cotton-saree-of-bengal.jpg?s=612x612&w=0&k=20&c=nd5fSTpW2mhJG34nWYroCgbKl5ytNrdOzpBDVl5IO1k=",
-      "source_title": "2,400+ Handloom Stock Photos, Pictures & Royalty-Free Images - iStock",
-      "source_sha256": "4d8076b5a62d5f2a3a789691cdba7c6b8a535eeda50ccc3f05aa461ee0cde197",
-      "webp_sha256": "4434c3dfb99dad4375349c9c019a8176502d2798e4ed9a9885d549892ca4c2e0",
-      "width": 612,
-      "height": 612,
+      "source_page_url": "https://www.indiamart.com/alsaba-golden-fabrics/handloom-gamcha.html",
+      "source_image_url": "https://5.imimg.com/data5/ANDROID/Default/2024/5/418606207/WY/EE/OP/222118044/product-jpeg-500x500.jpg",
+      "source_title": "Handloom Gamcha - Cotton Angocha Manufacturer from Tanda",
+      "source_sha256": "8c121f01ed38f8ed159751ebdaae9a96c3fbd001f2babf7b58b4a0afd8b89e23",
+      "webp_sha256": "e9b76f879d4ae2aa7e2532ad85f56c2c33628c38268328bf61bf71cc3573cc84",
+      "width": 417,
+      "height": 500,
       "ocr_text": [],
       "candidates_checked": 2,
       "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-12/images/CRAFT-0023.webp",
       "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-12/images/CRAFT-0023.webp",
-      "published": true
-    },
-    {
-      "product_id": "CRAFT-0052",
-      "product_name": "जूट / प्राकृतिक रेशा baskets और storage",
-      "category_group": "textiles",
-      "source_page_url": "https://www.indiamart.com/proddetail/eco-friendly-jute-baskets-2852394316555.html",
-      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2023/9/342784143/FA/AU/QY/159871087/eco-friendly-jute-baskets-500x500.jpeg",
-      "source_title": "ECO-FRIENDLY JUTE BASKETS at ₹ 190/piece | Jute Basket in Greater Noida ...",
-      "source_sha256": "447b46aa621f43e4d7b1765412ee6d9607d6bf5cd53b3987c1a8d7f694d58560",
-      "webp_sha256": "33029f79e95240aea15ef3c763cf115971f928ac671bc9fdc8b9dce89d0bbbb6",
-      "width": 500,
-      "height": 433,
-      "ocr_text": [],
-      "candidates_checked": 11,
-      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-12/images/CRAFT-0052.webp",
-      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-12/images/CRAFT-0052.webp",
       "published": true
     },
     {
@@ -85,8 +51,22 @@
   ],
   "pending": [
     {
+      "product_id": "CRAFT-0012",
+      "product_name": "नंदना print stole / dupatta",
+      "category_group": "textiles",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
       "product_id": "CRAFT-0015",
       "product_name": "हैंड ब्लॉक प्रिंट home décor fabric",
+      "category_group": "textiles",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0052",
+      "product_name": "जूट / प्राकृतिक रेशा baskets और storage",
       "category_group": "textiles",
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 0
