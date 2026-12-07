@@ -1,23 +1,8 @@
 {
-  "batch": "GRAMSETU-PARALLEL-IMAGE-FACTORY-V3-WAVE-002",
-  "requested_at": "2026-12-07T21:57:00+05:30",
-  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-002.json",
-  "source_scope": "140 unique PENDING_DISCOVERY SKUs from BATCH60-SELECTED-200-MASTER-QUEUE, excluding the 28 candidate-previewed SKUs from V3 run 47839376758; no duplicates",
-  "workers": 20,
-  "search_workers_per_shard": 3,
-  "download_workers_per_shard": 6,
-  "execution_mode": "20-way matrix, run-scoped artifacts and output paths",
-  "approval_mode": "No per-image human approval for candidate gallery publication",
-  "safety_gates": {
-    "exact_product_form_required": true,
-    "visible_brand_logo_or_text_rejected_by_ocr_screen": true,
-    "duplicate_binary_rejected": true,
-    "minimum_dimensions_px": 400,
-    "photographer_or_copyright_watermark_removal": false,
-    "candidate_gallery_only": true,
-    "production_catalogue_publish": false
-  },
-  "note": "A successful run must report actual candidate/pending counts and artifact aggregation; do not count OCR-only candidates as final SKU-complete images.",
-  "execution_request_id": "v3-wave-002-deduplicated-140-20261207",
-  "reason": "Scale proven 20-way V3 pipeline to remaining pending SKUs in selected 200 queue; keep candidates preview-only and production blocked."
+  "request_id": "v4-wave-003-retry-117",
+  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-003.json",
+  "worker_commit": "3b120279cfc6c6fef9855d019f10fa8be0577680",
+  "requested_skus": 117,
+  "created_at": "2026-12-07T22:35:00+05:30",
+  "purpose": "Retry only Wave 002 unmatched SKUs under tightened source-domain and cow-derived-material evidence gates; candidate-only output, no production publish."
 }
