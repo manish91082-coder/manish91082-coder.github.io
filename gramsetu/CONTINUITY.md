@@ -1212,3 +1212,17 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - GitHub remains control plane; branches alone do not add compute. Current free compute lane remains hosted GitHub Actions runners. No external always-on paid compute provisioned.
 - Neon live read still shows 73 AI_QA_PASS_PREVIEW_PUBLISHED_RIGHTS_PENDING, 121 PENDING_DISCOVERY, 6 PIXEL_QA_PASS_MAPPING_HOLD. No SKU rows changed.
 - Verified images credited from this execution: 0. Next: confirm old run cancellation, then 13 matrix jobs, then artifacts and single aggregate report; inspect image files against exact SKU before any Neon/catalogue production write.
+
+
+## 2026-12-07 · First real 13-shard execution and QA audit (17:24 IST)
+
+- Factory run `47813658643` completed SUCCESS. Old monolithic Wave 001 run `47807128600` was cancelled before fan-out.
+- Actual matrix execution: all 13/13 discover jobs completed SUCCESS; aggregate-publish completed SUCCESS; 13 shard artifacts were produced.
+- 100 unique manifest SKUs were processed. Aggregate report: 25 image files placed in the review gallery; 75 SKU rows were no-clean-match/skipped. This is candidate retrieval throughput, not approved-image throughput.
+- Metadata audit of the 25 candidates found clear semantic false positives: Face Wash -> face portrait; Hair Tonic -> hair-colour hairstyle; Hair Oil -> hairstyle; Skin Cream -> skin anatomy diagram; Executive Desk Kit -> MDF desk; Liquid Micronutrient -> liquid-particles illustration; Soil Conditioner -> generic soil/hand image. Other candidates are generic pack mockups, beauty portraits, or unrelated product-form images. OCR-clear did not establish correct SKU form/material.
+- All 25 candidates are explicitly `UNVERIFIED_CANDIDATE_ONLY`; the gallery says REVIEW ONLY, 0 human approved, 0 production approved. They are not credited as completed catalogue images. No Neon updates.
+- Results commit: `af001a90bb2dc6d03696b7c38a3dbb48713aa852`; gallery warning commit: `9244f5f0bb89844363ac50d73a3408ff87b3a997`.
+- Worker quality patch commit: `e1d23404d7617ca5d80fd45c548723932b032ca2`. Multi-word SKU candidates now require at least two matching title tokens; all worker outputs carry explicit candidate-only status, human_approved=false and production_eligible=false.
+- Status commit: `52cc0f5678ed0b42dae48f8d3e5087d25eca0242`.
+- Operational throughput proof: 13 parallel jobs + aggregate completed within 2m37s wall time. This proves real parallel execution, not a measured 13x speedup.
+- Next: visually inspect candidate files and refine product/category query strategy; process the 75 pending SKUs with strict matching. Never push these images into the main catalogue or Neon as approved without exact SKU visual QA.
