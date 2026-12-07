@@ -7,6 +7,10 @@ out=Path("gramsetu/parallel-image-factory-v3/runs")/run_id/"gallery"
 images=out/"images"
 images.mkdir(parents=True,exist_ok=True)
 reports=[]; candidates=[]; pending=[]; seen_skus=set(); seen_hashes=set()
+source_manifest=json.loads(Path(os.environ["GRAMSETU_SOURCE_MANIFEST"]).read_text(encoding="utf-8"))
+expected_ids={str(x["product_id"]) for x in source_manifest.get("items",[])}
+if not expected_ids:
+    raise SystemExit("SOURCE_MANIFEST_EMPTY")
 for folder in sorted(artifact_root.glob("gramsetu-v3-*-shard-*")):
     report_path=folder/"results.json"
     if not report_path.exists():
@@ -36,6 +40,14 @@ cards=[]
 for x in candidates:
     cards.append('<article><img loading="lazy" src="'+html.escape(x["public_image_url"])+'" alt="'+html.escape(x.get("product_name",""))+'"><div><b>'+html.escape(x["product_id"])+'</b><p>'+html.escape(x.get("product_name",""))+'</p><small>Automated OCR/technical screen only · not production-approved</small><p><a href="'+html.escape(x.get("source_page_url",""),quote=True)+'" target="_blank" rel="noopener">Source page</a></p></div></article>')
 requested=sum(int(x.get("requested_skus",0)) for x in reports)
+candidate_ids={str(x.get("product_id")) for x in candidates}
+pending_ids={str(x.get("product_id")) for x in pending if x.get("product_id") is not None}
+reported_ids=candidate_ids | pending_ids
+missing_ids=expected_ids - reported_ids
+unexpected_ids=reported_ids - expected_ids
+overlap_ids=candidate_ids & pending_ids
+if len(reports)!=20 or requested!=len(expected_ids) or missing_ids or unexpected_ids or overlap_ids:
+    raise SystemExit(json.dumps({"AGGREGATE_RECONCILIATION_FAILED":True,"reports":len(reports),"expected_shards":20,"requested":requested,"expected_skus":len(expected_ids),"missing":sorted(missing_ids)[:30],"unexpected":sorted(unexpected_ids)[:30],"candidate_pending_overlap":sorted(overlap_ids)[:30]}))
 summary={"batch":"GRAMSETU-PARALLEL-IMAGE-FACTORY-V3","run_id":run_id,"shards_completed":len(reports),"requested_skus":requested,"candidate_images":len(candidates),"pending_or_skipped":len(pending),"human_approval_required":False,"production_eligible":0,"candidate_only":True,"reports":reports,"published":candidates,"pending":pending}
 page='<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GramSetu V3 Candidate Gallery</title><style>body{font-family:system-ui;margin:0;background:#f3f6f5;color:#19333b}header{background:#153747;color:white;padding:22px}main{max-width:1200px;margin:auto;padding:18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}article{background:white;border:1px solid #dce5e3;border-radius:12px;overflow:hidden}img{width:100%;height:210px;object-fit:contain;background:white}article div{padding:12px}small{color:#8a4d17}</style><header><h1>GramSetu · Parallel Image Factory V3</h1><p>Run '+run_id+' · '+str(len(reports))+' shard reports · '+str(requested)+' SKU requested</p><b>'+str(len(candidates))+' candidate files · '+str(len(pending))+' pending/skipped</b><p>Automatic candidate publication; no per-image human approval. OCR/technical screening is not semantic or rights clearance.</p></header><main><div class="grid">'+''.join(cards)+'</div></main></html>'
 (out/"index.html").write_text(page,encoding="utf-8")
