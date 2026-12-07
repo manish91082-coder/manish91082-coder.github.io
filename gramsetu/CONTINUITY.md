@@ -1291,3 +1291,31 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Gallery rebuilt at `gramsetu/parallel-image-factory-retry-001/index.html` with rejected cards marked and one visual-screen-pass card explicitly requiring human review. Results JSON includes detailed rejection reasons and audit summary.
 - Current totals: 17 candidate images; 16 visual rejects; 1 assistant visual-screen pass pending human approval; 58 pending/no-clean-match; 0 human-approved; 0 production-approved; 0 Neon writes.
 - Next: validate source/provenance for CRAFT-0053 and preserve as review-only until human approval; redesign retrieval for remaining 58 SKUs to search exact product forms/materials, not generic category terms or stock packshots. Do not retry same broad query strategy or update Neon with these candidates.
+
+
+## 2026-12-07 · Isolated retry completed + 17-image visual audit (22:05 IST)
+
+- Run `47817502625` completed SUCCESS. All 13/13 discover shards and aggregate-publish succeeded. Artifacts: 13 uniquely named `gramsetu-retry-image-shard-01..13`. Aggregate result: exactly 75 requested SKUs, 17 unique candidate image files, 58 pending/no-clean-match, no duplicate SKU IDs.
+- Verified shard 08 log explicitly consumed `manifests/retry-08.json`, wrote to isolated retry output root, and uploaded artifact `gramsetu-retry-image-shard-08`. Aggregate commit landed after successful rebase; no concurrent shared-path merge conflict.
+- Downloaded all 13 artifacts and extracted all 17 original WebP candidate images. Inspected the resulting contact sheet. 16/17 candidates rejected:
+  - KBR-03-075: Palm Fatty Acid Distillate label, unrelated to gomutra distillate.
+  - KBR-05-022: visible Panch Gavya pack text/logo/branding.
+  - CRAFT-0028: terracotta house, not wooden miniature tribal house.
+  - KBR-03-078: generic lab-kit category/equipment, exact biotech kit unproven.
+  - KBR-04-023: loose compost in hands, not clean product-only; dry bio-slurry identity unproven.
+  - KBR-03-065: visible Katyayani brand/logo.
+  - KBR-05-029: generic blank lotion bottle, Panchgavya identity unproven.
+  - KBR-05-031: generic blank moisturizer jar, Panchgavya identity unproven.
+  - CRAFT-0040: visible Dreamstime watermark.
+  - KBR-05-036: generic blank pump bottle, sanitizer formulation unproven.
+  - KBR-06-024: acrylic organizer, not gomay-material box.
+  - CRAFT-0049: metal bird feeder, not bamboo.
+  - KBR-04-033: visible Crop's Tonic brand/product label.
+  - KBR-06-027: generic notebook cover, gomay material unproven.
+  - KBR-05-038: generic trigger bottle, exact multipurpose cleaner not established.
+  - KBR-05-039: generic diffuser, Panchgavya identity/formulation unproven.
+- CRAFT-0053 (cane/natural-fibre floor lamp) is the only provisional assistant visual-screen pass: woven/cane-style lamp form visible, no obvious brand/logo/watermark in inspected image. This is NOT human-approved or production-eligible; human approval remains pending.
+- Results JSON now records all 16 `REJECTED_VISUAL_AUDIT` reasons and CRAFT-0053 `ASSISTANT_VISUAL_SCREEN_PASS_HUMAN_REVIEW_PENDING`.
+- Current retry metrics: 75 requested; 17 candidate files; 16 visual rejects; 1 provisional screen pass; 58 pending/no-clean-match; human-approved 0; production-approved 0; Neon writes 0.
+- Gallery: `https://manish91082-coder.github.io/gramsetu/parallel-image-factory-retry-001/`.
+- Next decision: do not spend compute retrying the same generic sources. Tighten category/source constraints for the 58 pending SKUs and seek manufacturer-independent product-only images. Keep CRAFT-0053 in review-only queue pending human approval. No Neon production writes.
