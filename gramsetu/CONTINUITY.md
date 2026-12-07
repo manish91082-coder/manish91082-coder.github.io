@@ -970,3 +970,5 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - No image was promoted, preview-published, or counted as a new SKU image in this step. Existing QA gates remain unchanged: exact product/form match, product-only pixels, no company logo/name, no watermark, and distinct image per SKU.
 - Selected-200 last verified ledger remains 73 preview-published / 121 pending discovery / 6 mapping hold; 0 human approvals and 0 production embeds in that ledger.
 - Next: verify the BATCH61 Actions run, inspect its JSON report and full-resolution contact sheet, reject false positives, then prepare a maximum 20–25 item preflight chunk. Update this continuity file and `status.json` after every substantial execution response.
+
+- Follow-up execution verification: GitHub Actions run `47782083035` appeared after the initial lookup; job `discover` is running and currently executing the search/extract step. This supersedes the earlier “not yet visible” note above. No candidate or publication count is credited before the run completes and its artifact is audited.
