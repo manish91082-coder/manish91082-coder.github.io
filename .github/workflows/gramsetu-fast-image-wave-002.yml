@@ -4,9 +4,7 @@ on:
     branches: [main]
     paths:
       - 'gramsetu/parallel-image-factory-002/manifests/**'
-      - 'scripts/gramsetu_fast_image_wave.py'
       - 'scripts/gramsetu_parallel_image_aggregate_wave002.py'
-      - '.github/workflows/gramsetu-fast-image-wave-002.yml'
 permissions:
   contents: write
   actions: read
