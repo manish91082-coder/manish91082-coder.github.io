@@ -90,7 +90,7 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
                 true
             ) || jsonb_build_object(
                 'last_incremental_v7_shard',jsonb_build_object(
-                    'run_id',%s,'shard',%s,'batch_id',%s,
+                    'run_id',%s::text,'shard',%s::text,'batch_id',%s::text,
                     'requested_skus',%s,'candidate_images',%s,'pending_or_skipped',%s,
                     'synced_at',now(),'production_eligible',0
                 )
