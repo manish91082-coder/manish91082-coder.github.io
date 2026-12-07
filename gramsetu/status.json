@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T21:00:00+05:30",
+  "updated_at": "2026-12-07T15:30:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -2675,46 +2675,43 @@
   "factory_v2_last_run": {
     "run_id": 47826808000,
     "run_number": 6,
-    "status": "pending",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "manifest_skus": 100,
-    "root_cause": "Shard manifests were created only on prepare runner and not shared with worker runners; numeric matrix IDs mismatched zero-padded filenames.",
-    "fix_commits": [
-      "dfe1e5f8fe00fa712d3c7d7b6f0e1437cade32d8",
-      "2c98b0ff91d08a4287f14f8a5f6ab964f3654566"
-    ],
-    "candidate_images_verified": 0,
+    "workers_total": 20,
+    "workers_completed": 20,
+    "workers_failed": 0,
+    "candidate_webp_files": 33,
+    "no_clean_match_or_pending": 67,
+    "candidate_artifacts": 20,
+    "manifest_artifacts": 1,
+    "aggregate_generation": "success",
+    "aggregate_commit": "failure",
+    "aggregate_failure": "Git rebase add/add conflicts because shard-results output paths already existed on main; binary WebP/contact-sheet/HTML/results collisions.",
+    "neon_asset_rows_added": 0,
     "human_approved": 0,
     "production_embedded": 0,
-    "updated_at": "2026-12-07T13:06:00Z"
+    "next_action": "Move aggregate output to a unique run-scoped directory, re-aggregate retained artifacts, inspect SKU-level candidates, then write Neon only after validation.",
+    "run_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47826808000",
+    "updated_at": "2026-12-07T15:30:00+05:30"
   },
   "zero_cost_agent_platform_assessment": {
-    "checked_at": "2026-12-07T13:10:00Z",
-    "recommended": "Activepieces Cloud Free for no-code orchestration, if separate external account authorization is allowed",
-    "free_limits": "100 credits/day; unlimited flows; AI/agent tool calls consume credits",
+    "checked_at": "2026-12-07T15:30:00+05:30",
+    "recommended": "Activepieces Cloud Free as GramSetu-exclusive no-code orchestration/control plane; user agreed to external account authorization",
+    "prior_project_exclusion_audit": {
+      "n8n": "Previously discussed/researched in other projects; excluded from being the new GramSetu platform.",
+      "make": "Previously discussed/researched in other projects; excluded.",
+      "zapier": "Previously discussed/researched in other projects; excluded.",
+      "cloudflare_workers_queues": "Previously proposed in another project; excluded.",
+      "activepieces": "No evidence found of prior authorization, deployment or configured workflows in other projects."
+    },
+    "official_free_plan": "USD 0; no credit card; 1,000 credits/month; unlimited flows; up to 5 users; Flows, Agents, Tables, MCP and API access.",
+    "credit_rules": "Each flow run 1 credit; each agent tool call 1 credit; AI step usage adds model-cost-based credits; monthly reset; Free over-quota runs wait until next month; BYO AI keys not included on Free.",
     "chatgpt_connector_available": false,
     "connected_now": false,
-    "tinyfish": {
-      "installed": true,
-      "wallet_balance_usd": -0.056,
-      "usable_until_topup": false
-    },
-    "replit": {
-      "installed": true,
-      "matching_gramsetu_app": false,
-      "zero_cost_confirmed": false,
-      "created": false
-    },
-    "railway": {
-      "visible_project": "Crypto Holdco Pilot",
-      "gramsetu_project_created": false,
-      "other_project_touched": false
-    },
-    "cloudflare": {
-      "candidate": "Workers+Queues Free",
-      "connected": false,
-      "not_selected_for_immediate_execution": true
-    }
+    "external_signup_url": "https://cloud.activepieces.com/",
+    "architecture": "Activepieces orchestration/control plane; GitHub Actions parallel compute; Neon GramSetu database/storage; GitHub Pages catalogue.",
+    "scope_restriction": "Only canonical GramSetu GitHub repository and Neon project wild-glitter-21378769; do not connect unrelated projects."
   },
   "factory_v2_live_validation": {
     "run_id": 47826808000,
