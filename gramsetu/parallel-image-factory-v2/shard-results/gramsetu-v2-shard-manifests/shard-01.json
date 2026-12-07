@@ -1,0 +1,45 @@
+{
+  "batch": "FACTORY-V2-BULK-WAVE-001-SHARD-01",
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "review_only": true,
+    "human_approval_required": true,
+    "production_eligible": false
+  },
+  "items": [
+    {
+      "product_id": "KBR-06-004",
+      "product_name": "गोमय कोस्टर सेट (Coaster Set)",
+      "category_group": "gobar",
+      "priority": "P1"
+    },
+    {
+      "product_id": "KBR-03-070",
+      "product_name": "पर्यावरण पुनर्स्थापन घोल (Environmental Restoration Solution)",
+      "category_group": "gomutra",
+      "priority": "P1"
+    },
+    {
+      "product_id": "KBR-05-019",
+      "product_name": "पंचगव्य ऑर्गेनिक इनपुट (Organic Farming Input)",
+      "category_group": "panchagavya",
+      "priority": "P1"
+    },
+    {
+      "product_id": "KBR-05-040",
+      "product_name": "पंचगव्य प्रीमियम वेलनेस किट (Premium Wellness Kit)",
+      "category_group": "panchagavya",
+      "priority": "P1"
+    },
+    {
+      "product_id": "KBR-04-033",
+      "product_name": "फसल वृद्धि टॉनिक (Crop Growth Tonic)",
+      "category_group": "biogas",
+      "priority": "P2"
+    }
+  ]
+}

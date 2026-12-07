@@ -1,0 +1,83 @@
+{
+  "batch": "FACTORY-V2-BULK-WAVE-001-SHARD-11",
+  "requested_skus": 5,
+  "candidate_images": 2,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "skus_without_clean_match": 3,
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "review_only": true,
+    "human_approval_required": true,
+    "production_eligible": false
+  },
+  "published": [
+    {
+      "product_id": "KBR-03-080",
+      "product_name": "इको-इंडस्ट्रियल कॉम्बो (Eco Industrial Combo)",
+      "category_group": "gomutra",
+      "source_page_url": "https://www.vecteezy.com/png/56746254-vibrant-abstract-eco-friendly-factory-sustainable-industrial-design-authentic",
+      "source_image_url": "https://static.vecteezy.com/system/resources/previews/056/746/254/non_2x/vibrant-abstract-eco-friendly-factory-sustainable-industrial-design-authentic-free-png.png",
+      "source_title": "vibrant abstract Eco-Friendly Factory Sustainable Industrial Design ...",
+      "source_sha256": "10c7d914d2390b09272fc4c1eac2b87411b811eac7b3847f6459ed315be11b7d",
+      "webp_sha256": "cd6f6c81d8cb789b0616abe7cf6a22be043edfaf935e6ab02c8520ed34fab705",
+      "width": 980,
+      "height": 980,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v2/shard-results/shard-11/images/KBR-03-080.webp",
+      "public_image_url": "./parallel-image-factory-v2/shard-results/shard-11/images/KBR-03-080.webp",
+      "published": true
+    },
+    {
+      "product_id": "MP-0136",
+      "product_name": "coriander spice blends",
+      "category_group": "spices",
+      "source_page_url": "https://www.freepik.com/premium-ai-image/coriander-spice-white-background_225493804.htm",
+      "source_image_url": "https://img.freepik.com/premium-photo/coriander-spice-white-background_1128603-23998.jpg?w=996",
+      "source_title": "Coriander spice on white background | Premium AI-generated image",
+      "source_sha256": "2573acd4ec14acc5ecab666c4ff22740e5c1dcaa19f5784d5e14959ff6638fb1",
+      "webp_sha256": "db85222b92008f3360d51ff400c3982ea9191d552a6fa8e64b5815b1cf3f65fe",
+      "width": 996,
+      "height": 996,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v2/shard-results/shard-11/images/MP-0136.webp",
+      "public_image_url": "./parallel-image-factory-v2/shard-results/shard-11/images/MP-0136.webp",
+      "published": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-03-060",
+      "product_name": "प्रीमियम हर्बल केयर किट (Premium Herbal Care Kit)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-029",
+      "product_name": "पंचगव्य बॉडी लोशन (Body Lotion)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-04-044",
+      "product_name": "जैविक फल पोषण घोल (Organic Fruit Nutrition Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "batch": "FACTORY-V2-BULK-WAVE-001-SHARD-06",
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "review_only": true,
+    "human_approval_required": true,
+    "production_eligible": false
+  },
+  "items": [
+    {
+      "product_id": "KBR-06-027",
+      "product_name": "गोमय नोटबुक कवर (Notebook Cover)",
+      "category_group": "gobar",
+      "priority": "P1"
+    },
+    {
+      "product_id": "KBR-03-075",
+      "product_name": "अनुसंधान ग्रेड गोमूत्र अर्क (Research Grade Distillate)",
+      "category_group": "gomutra",
+      "priority": "P1"
+    },
+    {
+      "product_id": "KBR-05-024",
+      "product_name": "पंचगव्य फेस वॉश (Face Wash)",
+      "category_group": "panchagavya",
+      "priority": "P1"
+    },
+    {
+      "product_id": "KBR-05-045",
+      "product_name": "पंचगव्य जैविक कीट प्रतिरोधक (Natural Insect Repellent)",
+      "category_group": "panchagavya",
+      "priority": "P1"
+    },
+    {
+      "product_id": "KBR-04-039",
+      "product_name": "मशरूम कम्पोस्ट बेस (Mushroom Compost Base)",
+      "category_group": "biogas",
+      "priority": "P2"
+    }
+  ]
+}

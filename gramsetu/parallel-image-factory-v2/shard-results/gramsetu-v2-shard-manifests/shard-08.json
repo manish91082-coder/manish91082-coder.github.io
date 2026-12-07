@@ -1,0 +1,45 @@
+{
+  "batch": "FACTORY-V2-BULK-WAVE-001-SHARD-08",
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "review_only": true,
+    "human_approval_required": true,
+    "production_eligible": false
+  },
+  "items": [
+    {
+      "product_id": "KBR-06-032",
+      "product_name": "गोमय तीर्थ स्मृति किट (Pilgrimage Souvenir Kit)",
+      "category_group": "gobar",
+      "priority": "P1"
+    },
+    {
+      "product_id": "KBR-03-077",
+      "product_name": "निर्यात गुणवत्ता गोमूत्र अर्क (Export Grade Gomutra Ark)",
+      "category_group": "gomutra",
+      "priority": "P1"
+    },
+    {
+      "product_id": "KBR-05-026",
+      "product_name": "पंचगव्य हर्बल शैम्पू (Herbal Shampoo)",
+      "category_group": "panchagavya",
+      "priority": "P1"
+    },
+    {
+      "product_id": "KBR-05-048",
+      "product_name": "पंचगव्य पूजा किट (Panchgavya Pooja Kit)",
+      "category_group": "panchagavya",
+      "priority": "P1"
+    },
+    {
+      "product_id": "KBR-04-041",
+      "product_name": "प्रीमियम तरल जैव उर्वरक (Premium Liquid Bio Fertilizer)",
+      "category_group": "biogas",
+      "priority": "P2"
+    }
+  ]
+}

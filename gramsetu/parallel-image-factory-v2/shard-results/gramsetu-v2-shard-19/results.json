@@ -1,0 +1,70 @@
+{
+  "batch": "FACTORY-V2-BULK-WAVE-001-SHARD-19",
+  "requested_skus": 5,
+  "candidate_images": 1,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "skus_without_clean_match": 4,
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "review_only": true,
+    "human_approval_required": true,
+    "production_eligible": false
+  },
+  "published": [
+    {
+      "product_id": "KBR-05-038",
+      "product_name": "पंचगव्य मल्टीपर्पज़ क्लीनर (Multipurpose Cleaner)",
+      "category_group": "panchagavya",
+      "source_page_url": "https://www.cossmic.com/home-care/multipurpose-cleaner",
+      "source_image_url": "https://staging.cossmic.com/source/images/homeCare/MultipurposeCleaner-img.png",
+      "source_title": "Top Multipurpose Cleaner Manufacturer, best quality suppliers India Cossmic",
+      "source_sha256": "689b6d9b5630e79b25c013f17d2d11774da2800af32598c4f28bf8dd25d15ce6",
+      "webp_sha256": "3730d679fb3d78429eb8e6c3a50ba8ec2de57dbe389399223df5a30101c7efc7",
+      "width": 562,
+      "height": 590,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v2/shard-results/shard-19/images/KBR-05-038.webp",
+      "public_image_url": "./parallel-image-factory-v2/shard-results/shard-19/images/KBR-05-038.webp",
+      "published": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-03-068",
+      "product_name": "एफ्लुएंट ट्रीटमेंट बायो-बूस्टर (Effluent Treatment Bio-Booster)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    },
+    {
+      "product_id": "KBR-03-088",
+      "product_name": "प्राकृतिक इम्यून सपोर्ट बेस (Natural Immune Support Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-04-031",
+      "product_name": "जैव उर्वरक (Bio Fertilizer)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-052",
+      "product_name": "ह्यूमिक समृद्ध घोल (Humic Enriched Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    }
+  ]
+}

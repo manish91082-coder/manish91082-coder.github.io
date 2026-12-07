@@ -1,0 +1,70 @@
+{
+  "batch": "FACTORY-V2-BULK-WAVE-001-SHARD-10",
+  "requested_skus": 5,
+  "candidate_images": 1,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "skus_without_clean_match": 4,
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "review_only": true,
+    "human_approval_required": true,
+    "production_eligible": false
+  },
+  "published": [
+    {
+      "product_id": "KBR-03-059",
+      "product_name": "प्राकृतिक डियो स्प्रे (Natural Deo Spray)",
+      "category_group": "gomutra",
+      "source_page_url": "https://www.istockphoto.com/photos/aluminium-deo",
+      "source_image_url": "https://media.istockphoto.com/id/1139455565/photo/deodorant-spray-white-can-isolated-on-white-background.jpg?s=612x612&w=0&k=20&c=I3s6p1BStZPuCtG1EkqeFIHb6oRkLv96N_0pcFRIpxE=",
+      "source_title": "10+ Aluminium Deo Stock Photos, Pictures & Royalty-Free Images - iStock",
+      "source_sha256": "17797e36bbe4924f7e60eec72c3648fbe883c03f989bda8ba81742fe063b64cb",
+      "webp_sha256": "1e379bb7a554f16fd1820cecb3c7f8eeba311a866b8fa726de0bdfb665f5ca5a",
+      "width": 408,
+      "height": 612,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v2/shard-results/shard-10/images/KBR-03-059.webp",
+      "public_image_url": "./parallel-image-factory-v2/shard-results/shard-10/images/KBR-03-059.webp",
+      "published": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-03-079",
+      "product_name": "ग्रीन टेक्नोलॉजी बायो पैक (Green Technology Bio Pack)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-028",
+      "product_name": "पंचगव्य हेयर ऑयल (Hair Oil)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-050",
+      "product_name": "पंचगव्य मंदिर उपयोग पैक (Temple Utility Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-04-043",
+      "product_name": "प्रीमियम माइक्रोबियल कल्चर (Premium Microbial Culture)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "batch": "FACTORY-V2-BULK-WAVE-001-SHARD-15",
+  "requested_skus": 5,
+  "candidate_images": 1,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "skus_without_clean_match": 4,
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "review_only": true,
+    "human_approval_required": true,
+    "production_eligible": false
+  },
+  "published": [
+    {
+      "product_id": "KBR-04-024",
+      "product_name": "ऑर्गेनिक कम्पोस्ट (Organic Compost)",
+      "category_group": "biogas",
+      "source_page_url": "https://www.landscapesupplyguys.com/products/pure-organic-compost",
+      "source_image_url": "https://www.landscapesupplyguys.com/cdn/shop/products/pure-organic-compost-top_500x500.png?v=1687465859",
+      "source_title": "Pure Organic Compost Fertilizer 1 Yard Bag | Free Calgary Delivery",
+      "source_sha256": "89037c75f5eaababa5e7b84f9a99cf9666d2420f114c1c04b84ca626db1fa315",
+      "webp_sha256": "76291a31824fc9eaeb5c6c78bddfbd0a22669f1374c59dddabf9fde24604dd7c",
+      "width": 500,
+      "height": 500,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v2/shard-results/shard-15/images/KBR-04-024.webp",
+      "public_image_url": "./parallel-image-factory-v2/shard-results/shard-15/images/KBR-04-024.webp",
+      "published": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-03-064",
+      "product_name": "बायोटेक फर्मेंटेशन बेस (Biotech Fermentation Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "KBR-03-084",
+      "product_name": "हर्बल इम्यूनो बूस्टर बेस (Herbal Immuno Booster Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "KBR-05-033",
+      "product_name": "पंचगव्य उबटन (Herbal Ubtan)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-04-048",
+      "product_name": "ड्रिप प्रीमियम न्यूट्रिएंट (Premium Drip Nutrient)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    }
+  ]
+}

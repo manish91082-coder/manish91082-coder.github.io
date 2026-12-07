@@ -1,0 +1,83 @@
+{
+  "batch": "FACTORY-V2-BULK-WAVE-001-SHARD-17",
+  "requested_skus": 5,
+  "candidate_images": 2,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "skus_without_clean_match": 3,
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "review_only": true,
+    "human_approval_required": true,
+    "production_eligible": false
+  },
+  "published": [
+    {
+      "product_id": "KBR-05-036",
+      "product_name": "पंचगव्य सैनिटाइज़र (Natural Sanitizer)",
+      "category_group": "panchagavya",
+      "source_page_url": "https://www.freepik.com/premium-photo/sanitizer-isolated-white-background_18273588.htm",
+      "source_image_url": "https://img.freepik.com/premium-photo/sanitizer-isolated-white-background_172251-1826.jpg",
+      "source_title": "Premium Photo | Sanitizer isolated on white background",
+      "source_sha256": "90f7fa9008c5f487420a4202cf884a6b654e1812ab4933bdd7a4ce8f7f3a4d8d",
+      "webp_sha256": "0af6b3fbc15094bcd082e98403b63b14883de078695bdad7198a79357efd5a35",
+      "width": 626,
+      "height": 572,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v2/shard-results/shard-17/images/KBR-05-036.webp",
+      "public_image_url": "./parallel-image-factory-v2/shard-results/shard-17/images/KBR-05-036.webp",
+      "published": true
+    },
+    {
+      "product_id": "KBR-04-029",
+      "product_name": "कार्बन समृद्ध खाद (Carbon Rich Compost)",
+      "category_group": "biogas",
+      "source_page_url": "https://csagrolk.com/product/bio-carbon-organic-compost-granular-fertilizer/",
+      "source_image_url": "https://csagrolk.com/wp-content/uploads/2024/08/bio-carbon-2.jpg",
+      "source_title": "Bio Carbon Organic Compost Granular Fertilizer - CS Agro",
+      "source_sha256": "0228267ec5d285c6a2fb3a58bc2fda8d9b81d7bbed1de64ec7afe03ff78ba8dd",
+      "webp_sha256": "a64ba42e057f1bb2845018721f0d5ab76b8245439dc1a1e12907a44d2c1b305c",
+      "width": 1080,
+      "height": 1080,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v2/shard-results/shard-17/images/KBR-04-029.webp",
+      "public_image_url": "./parallel-image-factory-v2/shard-results/shard-17/images/KBR-04-029.webp",
+      "published": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-03-066",
+      "product_name": "औद्योगिक डिसइन्फेक्टेंट बेस (Industrial Disinfectant Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-03-086",
+      "product_name": "प्रीमियम आयुर्वेदिक अर्क (Premium Ayurvedic Distillate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "KBR-04-050",
+      "product_name": "बायो स्टिमुलेंट (Bio Stimulant)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    }
+  ]
+}
