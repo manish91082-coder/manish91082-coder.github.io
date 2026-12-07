@@ -37,9 +37,10 @@ def search_item(item):
     results=[]; seen=set()
     for q in queries:
         try:
-            with DDGS() as ddgs:
+            with DDGS(timeout=12) as ddgs:
                 found=list(ddgs.images(q,max_results=12))
         except Exception as e:
+            # Bound provider latency so one stalled image-search request cannot freeze the full 100-SKU wave.
             continue
         for x in found:
             image_url=x.get("image") or x.get("thumbnail")
