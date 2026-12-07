@@ -102,8 +102,20 @@ async function getNeonSnapshot() {
     if (error) throw error;
     if (data && data[0]) {
       const live = data[0].payload || {};
-      const merged = [...(live.visual_candidates || []), ...(fallback.visual_candidates || [])];
-      const unique = new Map(merged.map(x => [String(x.product_id || "") + "|" + String(x.image_url || ""), x]));
+      const merged = [...(fallback.visual_candidates || []), ...(live.visual_candidates || [])];
+      const unique = new Map();
+      const score = x => {
+        const url = String(x.image_url || "");
+        if (url.includes(".github.io/gramsetu/parallel-image-factory-v3/runs/")) return 3;
+        if (String(x.asset_status || "").toUpperCase() === "WEBP_READY" || String(x.asset_status || "").toUpperCase() === "HTML_EMBEDDED") return 2;
+        return 1;
+      };
+      for (const x of merged) {
+        const key = String(x.product_id || "");
+        if (!key) continue;
+        const prev = unique.get(key);
+        if (!prev || score(x) >= score(prev)) unique.set(key, x);
+      }
       return {
         ...live, ...fallback, visual_candidates: [...unique.values()],
         review_webp_files: Math.max(Number(live.review_webp_files || 0), Number(fallback.review_webp_files || 0)),
@@ -180,6 +192,11 @@ refreshStatus().catch(e => {
   console.error(e);
   setLabel("db-sync-status", "Status unavailable; showing published snapshot values");
 });
+// Each completed discovery shard appends candidates to Neon. Refresh the visible board
+// automatically so operators see new SKU previews without reopening the page.
+setInterval(() => {
+  refreshStatus().catch(e => console.warn("GramSetu live refresh failed", e));
+}, 30000);
 </script>
 
 </main><footer>GramSetu Image Catalogue · Online continuity snapshot · Do not treat a staged image as embedded until the live page renders it.</footer></body></html>
