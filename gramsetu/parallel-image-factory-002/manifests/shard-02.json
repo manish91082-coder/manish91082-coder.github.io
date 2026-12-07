@@ -1,0 +1,48 @@
+{
+  "batch": "FAST-IMAGE-WAVE-002",
+  "policy": "Use exact clean product-form photographs only. Reject visible brand logos, brand names, labels, packaging text, watermarks, collages, icons and unrelated objects. OCR is a screening aid, not proof of no branding. Never promote preview assets to production without SKU-level visual review.",
+  "items": [
+    {
+      "product_id": "KBR-04-042",
+      "product_name": "नैनो जैव उर्वरक (Nano Bio Fertilizer)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-043",
+      "product_name": "प्रीमियम माइक्रोबियल कल्चर (Premium Microbial Culture)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-044",
+      "product_name": "जैविक फल पोषण घोल (Organic Fruit Nutrition Solution)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-045",
+      "product_name": "जैविक सब्जी पोषण घोल (Organic Vegetable Nutrition Solution)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-046",
+      "product_name": "फूलों के लिए जैविक पोषक (Flower Crop Nutrient)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-047",
+      "product_name": "हाइड्रोपोनिक बायो न्यूट्रिएंट (Hydroponic Bio Nutrient)",
+      "category_group": "biogas",
+      "priority": "P2"
+    },
+    {
+      "product_id": "KBR-04-048",
+      "product_name": "ड्रिप प्रीमियम न्यूट्रिएंट (Premium Drip Nutrient)",
+      "category_group": "biogas",
+      "priority": "P2"
+    }
+  ]
+}
