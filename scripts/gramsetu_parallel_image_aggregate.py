@@ -1,6 +1,6 @@
 import json, shutil, hashlib
 from pathlib import Path
-ROOT=Path("gramsetu"); BASE=ROOT/"parallel-image-factory-001"; SHARDS=BASE/"shards"; OUT=BASE/"images"; OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path("gramsetu"); BASE=Path(__import__("os").environ.get("GRAMSETU_FACTORY_ROOT", str(ROOT/"parallel-image-factory-001"))); SHARDS=BASE/"shards"; OUT=BASE/"images"; OUT.mkdir(parents=True,exist_ok=True)
 reports=[]
 for p in sorted(SHARDS.glob("gramsetu-image-shard-*/results.json")):
     reports.append(json.loads(p.read_text(encoding="utf-8")))
