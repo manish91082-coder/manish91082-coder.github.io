@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T22:49:00+05:30",
+  "updated_at": "2026-12-07T21:00:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -2639,7 +2639,7 @@
     "next_action": "Review CRAFT-0053 source/provenance and human approval gate; improve candidate search quality for 58 pending SKUs; do not write Neon."
   },
   "factory_v2": {
-    "status": "IMPLEMENTED_RUN_QUEUED",
+    "status": "FAILED_NEEDS_WORKER_DEBUG",
     "manifest": "gramsetu/parallel-image-factory-v2/MANIFEST.json",
     "manifest_source": "gramsetu/BULK-WAVE-001-MANIFEST.csv",
     "manifest_skus": 100,
@@ -2658,7 +2658,18 @@
     "production_eligible": 0,
     "neon_writes": 0,
     "workflow_latest_commit": "7e6c24cb9573dbe32ac9f7e92532fc25d4d1441f",
-    "latest_run_status": "47823702417 pending/queued at checkpoint; corrected YAML removes remaining format() expressions",
-    "verified_candidate_images": 0
+    "latest_run_status": "completed_failure",
+    "verified_candidate_images": 0,
+    "latest_run_id": 47823702417,
+    "prepare_job": "success",
+    "discover_jobs": "20/20 failed at Run shard",
+    "aggregate_job": "success_empty_output",
+    "result_summary": {
+      "requested_skus": 0,
+      "shards_completed": 0,
+      "candidate_images": 0,
+      "pending_or_skipped": 0
+    },
+    "next_action": "Inspect one failed shard log / reproduce shard command, patch worker, smoke-test one shard, then relaunch 20-way matrix."
   }
 }
