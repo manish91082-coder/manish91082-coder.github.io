@@ -72,5 +72,7 @@
     "auto_skip_and_retry": true,
     "human_approval_queue": false,
     "direct_github_pages_publish": true
-  }
+  },
+  "orchestrator_version": "PARALLEL-IMAGE-FACTORY-001",
+  "shards": 13
 }
