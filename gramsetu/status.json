@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T11:11:47.464Z",
+  "updated_at": "2026-12-07T11:15:52.207Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "DDGS search timeout patch is committed. Original Wave 001 run 47787455318 remains stale/in_progress since 09:11:36Z with no artifacts; timeout-fixed Wave 001 retry 47807128600 is pending behind it. Accidental path-triggered Wave 002 rerun 47807128700 has 3 active shard jobs; duplicate Parallel Image Factory 001 run 47807128610 is waiting on stale Wave 001. No new image artifacts or verified images available; no Neon rows modified. Wave 002 baseline remains 0 accepted/verified. Workflow path filters hardened in three commits to prevent worker-script/workflow edits from retriggering unrelated image waves. Active duplicate runs already launched are unaffected.",
+  "site_status": "Stale Wave 001 run 47787455318 has transitioned to CANCELLED; timeout-fixed replacement 47807128600 is now actively running the 100-SKU worker. Duplicate Wave 002 run 47807128700 has 2 shard artifacts and 1 active shard. Parallel Factory duplicate 47807128610 exposed manifest filename padding mismatch; 9 shards failed fast with FileNotFoundError, 3 empty shards succeeded and 1 remains active. No new images verified or Neon rows modified yet.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2370,12 +2370,16 @@
   },
   "wave_001": {
     "run_id": 47787455318,
-    "status": "STALE_IN_PROGRESS",
+    "status": "CANCELLED_BY_GITHUB_CONCURRENCY_REPLACEMENT",
     "last_updated_at": "2026-12-07T09:11:36Z",
     "artifacts": 0,
     "verified_images": 0,
     "issue": "Run remains in_progress with no update for >2h; no artifacts. Treat as orphaned; do not wait before continuing.",
-    "next_action": "Inspect stalled job logs once, patch search timeout/worker reliability and relaunch disjoint 100-SKU wave only after confirming original worker has no artifact or output."
+    "next_action": "Inspect stalled job logs once, patch search timeout/worker reliability and relaunch disjoint 100-SKU wave only after confirming original worker has no artifact or output.",
+    "replacement_run_id": 47807128600,
+    "replacement_status": "IN_PROGRESS",
+    "replacement_last_updated_at": "2026-12-07T11:11:56Z",
+    "notes": "Original stale run is now cancelled; timeout-fixed replacement has started the worker. Job logs are not yet downloadable while active."
   },
   "wave_002": {
     "run_id": 47803319361,
@@ -2424,7 +2428,52 @@
     "parallel_factory_duplicate_status": "IN_PROGRESS",
     "parallel_factory_job": "wait-for-current-wave",
     "blocked_on_run_id": 47787455318,
-    "note": "Both were triggered by worker script path filters on timeout patch commit; no cancel action is available through connected GitHub tools. Treat any later outputs as duplicate review-only and do not credit twice."
+    "note": "Both were triggered by worker script path filters on timeout patch commit; no cancel action is available through connected GitHub tools. Treat any later outputs as duplicate review-only and do not credit twice.",
+    "wave002_duplicate": {
+      "run_id": 47807128700,
+      "status": "IN_PROGRESS",
+      "completed_shards": [
+        "02",
+        "03"
+      ],
+      "active_shards": [
+        "01"
+      ],
+      "artifacts": [
+        16053209031,
+        16055040612
+      ],
+      "note": "Disjoint 21-SKU duplicate processing; review artifacts once only; no SKU credit until visual inspection."
+    },
+    "parallel_factory_duplicate": {
+      "run_id": 47807128610,
+      "status": "IN_PROGRESS",
+      "successful_empty_shards": [
+        "10",
+        "11",
+        "12"
+      ],
+      "active_shards": [
+        "13"
+      ],
+      "failed_shards": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "failure_cause": "Manifest path mismatch: matrix uses unpadded shard IDs but manifest filenames use padded IDs; confirmed FileNotFoundError for shard-2.json and shard-4.json.",
+      "artifacts": [
+        16053428084,
+        16053694671,
+        16055035216
+      ]
+    }
   },
   "workflow_trigger_hardening": {
     "status": "COMMITTED",
@@ -2434,6 +2483,6 @@
       "85d64c85adc426087772f9105178bb0e7418b948"
     ],
     "change": "Removed worker-script and workflow-self paths from all three image workflow push filters. Worker fixes and workflow maintenance no longer automatically retrigger unrelated image runs; manifests remain the intentional trigger.",
-    "effect": "Prevents the exact accidental fan-out seen on timeout patch commit."
+    "effect": "Future worker/workflow edits no longer fan out image runs."
   }
 }
