@@ -88,5 +88,5 @@ status["latest_v7_run"]={
     "pending_or_skipped":len(pending),"dashboard_candidates_added":len(added),
     "production_eligible":0,"status":"CANDIDATE_ONLY_REVIEW_REQUIRED"
 }
-status_path.write_text(json.dumps(status,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+status_path.write_text(json.dumps(status,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print(json.dumps({k:summary[k] for k in ["run_id","shards_completed","requested_skus","candidate_images","pending_or_skipped","production_eligible"]}|{"dashboard_candidates_added":len(added)}))
