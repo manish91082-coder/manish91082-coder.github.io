@@ -19,7 +19,7 @@
   "new_html_embedded": 111,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V7 live 1,110-SKU wave queued on GitHub Actions run 47890260862. Workflow includes 20 parallel shards, mandatory Neon credential preflight, incremental per-shard Neon candidate sync, and 30-second dashboard refresh. Waiting for prepare/runner capacity; no shard result claimed yet.",
+  "site_status": "V7 live 1,110-SKU wave is running. At last check 19/20 worker discovery steps had completed successfully and shard 05 was still searching. Initial incremental Neon sync step failed due an untyped JSON parameter; code fix committed for future runs. Eight completed shard artifacts have been reconciled manually into Neon: 22 unique candidate rows, all review-only. Final aggregate + full Neon sync still pending. Production approvals 0.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -1066,7 +1066,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Poll run 47890260862. Confirm credential preflight, 20 shard jobs, per-shard Neon sync and final aggregation. Update status/continuity with observed counts only.",
+  "next_resume_step": "Wait for shard 05, then verify aggregate job and final Neon sync. Reconcile all 20 shard artifacts, publish final GitHub Pages gallery, verify dashboard and update run totals.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -3402,8 +3402,19 @@
     "start_commit_pending": true,
     "run_id": 47890260862,
     "run_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47890260862",
-    "status": "QUEUED",
+    "status": "IN_PROGRESS",
     "trigger_commit": "25751d32f5eebd770d1a93549f891907202eccf9",
-    "started_at": "2026-12-08T00:24:35+05:30"
+    "started_at": "2026-12-08T00:24:35+05:30",
+    "shards_total": 20,
+    "worker_shards_completed": 19,
+    "worker_shards_running": 1,
+    "worker_shards_discovery_success": 19,
+    "incremental_neon_sync_bug": "SQLSTATE IndeterminateDatatype: jsonb_build_object run_id/shard params needed explicit ::text casts; fixed in commit 71f0e66c35cc71a0c76fa32a88f71c6b075fcce0 for subsequent runs.",
+    "manual_recovery": {
+      "shards": 8,
+      "candidate_rows": 22,
+      "unique_skus": 22,
+      "review_only": true
+    }
   }
 }
