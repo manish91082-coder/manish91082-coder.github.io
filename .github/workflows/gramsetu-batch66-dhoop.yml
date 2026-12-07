@@ -1,0 +1,74 @@
+name: GramSetu BATCH66 Panchagavya Dhoop Product Image
+on:
+  push:
+    paths:
+      - 'gramsetu/.run-batch66-dhoop'
+permissions:
+  contents: write
+jobs:
+  publish-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download and verify loose Panchagavya dhoop powder
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/gramsetu-batch66
+          curl -fL --retry 3 --connect-timeout 20 --max-time 90 'https://img500.exportersindia.com/product_images/bc-500/2023/9/1038739/panchagavya-dhoop-powder-1679983370-6815050.jpeg' -o /tmp/gramsetu-batch66/original.jpg
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          from PIL import Image,ImageOps
+          from pathlib import Path
+          import hashlib,json
+          src=Path('/tmp/gramsetu-batch66/original.jpg')
+          with Image.open(src) as im:
+              im=ImageOps.exif_transpose(im).convert('RGB')
+              w,h=im.size
+              assert min(w,h)>=400,(w,h)
+              out=Path('/tmp/gramsetu-batch66/KBR-05-046.webp')
+              im.save(out,'WEBP',quality=90,method=6)
+          data=out.read_bytes()
+          report={'batch':'BATCH66','sku':'KBR-05-046','candidate_id':547,
+            'source_page_url':'https://www.exportersindia.com/product-detail/brown-panchagavya-nbsp-dhoop-powder-8913922679.htm',
+            'source_image_url':'https://img500.exportersindia.com/product_images/bc-500/2023/9/1038739/panchagavya-dhoop-powder-1679983370-6815050.jpeg',
+            'source_bytes':src.stat().st_size,'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),
+            'webp_bytes':len(data),'webp_sha256':hashlib.sha256(data).hexdigest(),'width':w,'height':h,
+            'visual_brand_status':'PASS_PREVIEW_ONLY','product_form_status':'PASS','rights_status':'PENDING_REVIEW',
+            'pixel_review_status':'PENDING_REVIEW','preview_only':True,'human_approved':False,'production_approved':False}
+          Path('/tmp/gramsetu-batch66/report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          PY
+      - name: Publish review-only asset and update existing gallery
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p gramsetu/batch66-review-images
+          cp /tmp/gramsetu-batch66/KBR-05-046.webp gramsetu/batch66-review-images/KBR-05-046.webp
+          cp /tmp/gramsetu-batch66/report.json gramsetu/batch66-review-images/KBR-05-046-MANIFEST.json
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          p=Path('gramsetu/batch60-review-gallery.html'); html=p.read_text(encoding='utf-8')
+          if 'id="batch66-KBR-05-046"' not in html:
+              card='''<article class="card" id="batch66-KBR-05-046"><img loading="lazy" src="batch66-review-images/KBR-05-046.webp" alt="Panchagavya dhoop powder"><div><h2>KBR-05-046</h2><p>Panchagavya dhoop base / powder</p><p class="meta">BATCH66 · loose product-only powder image · visible brand screen PASS · exact Panchagavya dhoop form PASS · full-resolution pixel review PENDING · rights PENDING_REVIEW · review only</p><p><a href="https://www.exportersindia.com/product-detail/brown-panchagavya-nbsp-dhoop-powder-8913922679.htm" target="_blank" rel="noopener">Source product page</a></p></div></article>'''
+              html=html.replace('</main>',card+'</main>')
+          p.write_text(html,encoding='utf-8')
+          PY
+      - name: Commit review-only image
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gramsetu/batch66-review-images gramsetu/batch60-review-gallery.html
+          git commit -m "GramSetu: add Panchagavya dhoop powder review image"
+          git push
+      - name: Upload QA report
+        uses: actions/upload-artifact@v4
+        with:
+          name: gramsetu-batch66-panchagavya-dhoop-qa
+          path: /tmp/gramsetu-batch66/report.json
+          if-no-files-found: error
