@@ -750,3 +750,24 @@ Continue the existing selected-200 pending queue at 131 SKUs, not from the first
 - GitHub Actions preflight run 47769602701 failed at direct source-image download with HTTP 403. No binary was downloaded, no WebP was generated, and nothing was published. Do not count it as an image completion.
 - Candidate 531 remains PENDING; candidate 532 for KBR-06-023 remains a form HOLD because a generic decorative storage box does not prove jewellery-box function.
 - Next: seek an alternate accessible source image for KBR-06-027 with the same exact notebook form and an acceptable material blend; do not retry the blocked source URL unchanged. Continue remaining selected-scope pending items from the live Neon tracker.
+
+
+## 47. BATCH62 Gwalior carpet review image published — 7 December 2026
+
+- Resumed from the live selected-200 queue; no previously published SKU was rediscovered. Current queue before this wave: 63 preview-published, 6 mapping holds, 131 discovery pending.
+- CRAFT-0062 Gwalior handmade rug / runner: new candidate 535 sourced from the GI Products Gwalior Handmade Carpet catalogue. The image shows a carpet product only, with no visible seller/company logo or watermark on the carpet in the source preview.
+- Source page: https://giproducts.in/products/
+- Source image: https://giproducts.in/wp-content/uploads/2024/10/Gwalior-Handmade-Carpet.jpg
+- GitHub Actions workflow run 47770988268 completed SUCCESS. It downloaded the source, converted to WebP and committed the review asset.
+- Publication commit: 150753fdffe990c9f4d6697a87f28ba4e4b7e294 (subsequent status reconciliation commit: 7a9be18a03ca208c99aa1cb039e6be11059f3818).
+- Review asset: gramsetu/batch62-review-images/CRAFT-0062.webp; manifest: gramsetu/batch62-review-images/CRAFT-0062-MANIFEST.json.
+- Verified source binary: 133,889 bytes; source SHA-256 7e242df8a72fc9848d20b249d9e36d7946ba9cb665f29ed4c3b07656ae412795.
+- Verified WebP: 459x589; 150,300 bytes; SHA-256 3f409c1f800d9566fc8d25ecc845ea649345f5ee8014a96a1720656fbd4c984d.
+- Existing review gallery gramsetu/batch60-review-gallery.html now contains 38 image tags and includes the CRAFT-0062 card. Repository source files are verified present; public Pages HTTP rendering has not been independently checked.
+- Neon candidate 535 is HTML_EMBEDDED. Exactly one media-asset ledger row was inserted (asset_id 5ed183c4-952b-42a3-beb4-a912ed7075e4), linked to the GitHub Pages review object path and verified SHA-256.
+- Selected-scope tracker updated: 64 preview-published/right-pending, 6 mapping holds, 130 pending discovery. BATCH62 batch ledger and dashboard snapshot updated.
+- This is review-only. Full-resolution pixel review remains PENDING_REVIEW, rights remain PENDING_REVIEW, human approval remains false, and production embedded remains false. No production image count increase.
+- BATCH62 candidate 534 for CRAFT-0038 is a bell-metal hanging bell from IndianShelf. The exact bell form and bell-metal material are supported by its product page, but it only says Central India, not Datia/Tikamgarh; an inscription is visible on the product surface. Keep pending for pixel/brand and regional provenance review; do not publish yet.
+- BATCH62 candidate 533 for CRAFT-0062 (Mystore seller listing) remains an alternate only; the GI Products candidate 535 was selected. Do not duplicate the same SKU image.
+- Candidate 33 for KBR-06-026 was re-audited from the full-resolution source image and rejected: visible tree-and-cattle emblem is printed on the file folder. It remains Photo Pending; do not use the image.
+- Next: continue remaining selected-200 pending SKUs, beginning with clean, exact-form KBR-06 items and then MP food/spice products. Do not treat brand-bearing, material-mismatched, or generic lookalike images as completions.
