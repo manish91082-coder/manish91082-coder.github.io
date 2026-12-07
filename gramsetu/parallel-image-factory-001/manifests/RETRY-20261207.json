@@ -1,0 +1,23 @@
+{
+  "batch": "PARALLEL-IMAGE-FACTORY-RETRY-001",
+  "created_at": "2026-12-07",
+  "execution_mode": "13-way-matrix",
+  "shard_manifest_pattern": "gramsetu/parallel-image-factory-001/manifests/retry-{01..13}.json",
+  "source_scope": "Exactly 75 NO_CLEAN_MATCH rows from run 47813658643; disjoint retry scope",
+  "overlap_guard_run_id": 47807128600,
+  "policy": "BRAND-FREE-v1 + SEMANTIC-FORM-GATE",
+  "execution_request": {
+    "requested_at": "2026-12-07T21:05:00+05:30",
+    "request_id": "retry-75-after-semantic-gate-001",
+    "reason": "Reprocess only 75 no-clean-match SKUs using stricter semantic product-form retrieval; prior 25 candidates remain excluded from production.",
+    "worker_patch": "9ecddcced7f337b286bccf979c9eed221e9c59ff",
+    "source_run_id": 47813658643,
+    "required_checks": [
+      "all 13 retry manifests exist",
+      "13 discover jobs complete",
+      "75 unique SKU IDs only",
+      "candidate gallery remains review-only",
+      "zero Neon SKU writes before human approval"
+    ]
+  }
+}
