@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'gramsetu/parallel-image-factory-001/manifests/**'
+      - 'gramsetu/parallel-image-factory-001/manifests/RETRY-20261207.json'
       - 'scripts/gramsetu_parallel_image_aggregate.py'
 permissions:
   contents: write
