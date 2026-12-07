@@ -4,12 +4,12 @@
   "source_gallery": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/",
   "scope": "Visual contact-sheet inspection of all 97 recovered WebP candidate assets. Thumbnail-level triage only; not a substitute for full-resolution OCR, image integrity, source rights, or human production approval.",
   "total_candidates": 97,
-  "rejected_count": 40,
+  "rejected_count": 53,
   "visible_brand_or_packaging_reject_count": 13,
   "wrong_or_unproven_product_form_reject_count": 28,
   "overlap_count": 1,
-  "held_for_semantic_or_provenance_review": 17,
-  "remaining_full_size_review_pending": 40,
+  "held_for_semantic_or_provenance_review": 10,
+  "remaining_full_size_review_pending": 0,
   "rejected": {
     "brand_or_packaging": [
       {
@@ -178,78 +178,269 @@
         "product_id": "KBR-01-096",
         "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
       }
+    ],
+    "full_resolution_auto_qa": [
+      {
+        "product_id": "MP-0007",
+        "reason": "Guatemalan teak bowl is not evidence for the Betul-origin artisan SKU."
+      },
+      {
+        "product_id": "MP-0102",
+        "reason": "Image is a generic lamp and does not establish the bamboo-lamp SKU; binary duplicates MP-0153."
+      },
+      {
+        "product_id": "KBR-06-044",
+        "reason": "Image shows ordinary stationery/boxes, not the exact Gomay table-organizer product."
+      },
+      {
+        "product_id": "CRAFT-0041",
+        "reason": "South Indian wedding décor is not evidence for the Chhindwara terracotta SKU."
+      },
+      {
+        "product_id": "CRAFT-0082",
+        "reason": "South American terracotta idol is not evidence for the Mandla-origin SKU."
+      },
+      {
+        "product_id": "CRAFT-0088",
+        "reason": "Japanese urushi lacquerware is not Jhabua lacquerware."
+      },
+      {
+        "product_id": "CRAFT-0089",
+        "reason": "Japanese lacquerware is not Alirajpur lacquerware."
+      },
+      {
+        "product_id": "OPP-0077",
+        "reason": "Assorted dried leaves do not establish the exact bitter-gourd/fenugreek/moringa leaf SKU."
+      },
+      {
+        "product_id": "OPP-0133",
+        "reason": "Duplicate jute-bag binary also mapped to MP-0260; duplicate image rejected."
+      },
+      {
+        "product_id": "CRAFT-0045",
+        "reason": "Visible retailer watermark/logo on the product image; rejected under brand-free rule."
+      },
+      {
+        "product_id": "FRD-042",
+        "reason": "Image depicts mustard paste/seed preparation, not mustard oil."
+      },
+      {
+        "product_id": "OPP-0016",
+        "reason": "Image/source is brown chickpeas/Bengal gram, not the exact Kabuli chana SKU."
+      },
+      {
+        "product_id": "OPP-0116",
+        "reason": "Image does not establish the Bhil/Pithora painting style; visual subject is inconsistent with the SKU identity."
+      }
     ]
   },
   "hold": [
     {
-      "id": "MP-0007",
-      "reason": "Source is a Guatemalan teak bowl, not evidence for Betul-origin artisan product."
-    },
-    {
-      "id": "MP-0102",
-      "reason": "Bamboo lamp source is relevant, but thumbnail is ambiguous and full-size form needs confirmation."
-    },
-    {
       "id": "KBR-01-034",
-      "reason": "Image shows generic plant-based yogurt; exact flavour/SKU form is not proven."
-    },
-    {
-      "id": "KBR-01-046",
-      "reason": "Ricotta image appears product-form relevant; source is a named cheese retailer and rights remain unknown."
-    },
-    {
-      "id": "KBR-01-045",
-      "reason": "Image shows cream cheese in a bowl, but source is a named brand product; rights/provenance remain unknown."
-    },
-    {
-      "id": "KBR-06-044",
-      "reason": "Tabletop stationery source and image do not yet establish the exact Gomay organizer form."
-    },
-    {
-      "id": "CRAFT-0041",
-      "reason": "Source is South Indian wedding decor; Chhindwara-specific terracotta item is not established."
-    },
-    {
-      "id": "CRAFT-0082",
-      "reason": "Source is a South American terracotta folk idol, not evidence for Mandla origin."
-    },
-    {
-      "id": "CRAFT-0088",
-      "reason": "Source is Japanese urushi lacquerware, not Jhabua lacquerware."
-    },
-    {
-      "id": "CRAFT-0089",
-      "reason": "Source is Japanese lacquerware, not Alirajpur lacquerware."
+      "reason": "Generic plant-based yogurt image does not prove the exact flavoured-yogurt SKU."
     },
     {
       "id": "CRAFT-0065",
-      "reason": "Generic retail carpet source; Shahdol durrie provenance and exact weave are unverified."
-    },
-    {
-      "id": "CRAFT-0038",
-      "reason": "Source page is a general bell-day article, not a product listing; product evidence is weak."
+      "reason": "Generic round retail rug does not prove Shahdol durrie weave/origin."
     },
     {
       "id": "CRAFT-0022",
-      "reason": "Source is a cotton-silk market-trends page; Warasivni product and exact fabric provenance are unverified."
+      "reason": "Fabric swatches are plausible, but Warasivni cotton/silk-cotton provenance is not established."
     },
     {
       "id": "CRAFT-0074",
-      "reason": "Wallet form appears relevant, but source is a named leather brand and rights remain unknown."
+      "reason": "Wallet form is plausible; source image branding/marking and exact maker provenance need a cleaner alternative."
     },
     {
-      "id": "OPP-0077",
-      "reason": "Assorted dried leaves are shown; exact bitter-gourd/fenugreek/moringa leaf composition is unverified."
+      "id": "CRAFT-0010",
+      "reason": "Cushion form is present, but the visible textile pattern does not establish Bagh block-print identity."
+    },
+    {
+      "id": "CRAFT-0039",
+      "reason": "Terracotta figurine form matches, but source is Italian and does not establish Chhatarpur origin."
+    },
+    {
+      "id": "CRAFT-0063",
+      "reason": "Panja durrie form matches; Alirajpur provenance is not established by the source."
+    },
+    {
+      "id": "CRAFT-0075",
+      "reason": "Journal/stationery form is visible, but source is a generic gift article rather than a specific product listing."
+    },
+    {
+      "id": "MP-0069",
+      "reason": "Wooden utility box is plausible, but the broad SKU does not establish this exact item form."
+    },
+    {
+      "id": "OPP-0076",
+      "reason": "Aamras image is visible, but the SKU combines aam papad/aamras and exact variant remains ambiguous."
+    }
+  ],
+  "disposition": "Autonomous full-resolution QA completed for all 40 previously pending canonical candidates. Final canonical 97-SKU disposition: 53 rejected/quarantined, 10 held for unresolved exact SKU/origin evidence, 34 visual QA PASS. No user-side human approval gate is required. Usage rights remain UNKNOWN, so visual QA PASS is not represented as legal rights clearance or production embedding approval.",
+  "production_eligible": 0,
+  "thumbnail_reviewed": 97,
+  "thumbnail_rejected_count": 40,
+  "full_resolution_reviewed": 40,
+  "full_resolution_auto_qa_pass_count": 34,
+  "full_resolution_auto_qa_reject_count": 13,
+  "full_resolution_auto_qa_hold_count": 10,
+  "user_side_human_approval_required": false,
+  "auto_qa_pass": [
+    {
+      "id": "KBR-01-046",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "KBR-01-045",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "CRAFT-0038",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
     },
     {
       "id": "MP-0097",
-      "reason": "Coriander powder is shown; exact spice-blend SKU form is not established."
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
     },
     {
-      "id": "OPP-0133",
-      "reason": "Jute bag form appears relevant, but source is a corporate-products listing; provenance/rights need review."
+      "id": "CRAFT-0028",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "CRAFT-0029",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "CRAFT-0030",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "CRAFT-0040",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "CRAFT-0043",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "CRAFT-0049",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "CRAFT-0051",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "CRAFT-0052",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "CRAFT-0083",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "FRD-030",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "FRD-034",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "KBR-01-011",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "KBR-01-040",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "KBR-01-043",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "KBR-01-057",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "KBR-01-059",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "KBR-01-061",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "KBR-01-085",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "KBR-01-086",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "KBR-02-017",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "LOCAL-0027",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "MP-0088",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "MP-0091",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "MP-0100",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "MP-0104",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "MP-0125",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "MP-0154",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "MP-0157",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "MP-0264",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
+    },
+    {
+      "id": "OPP-0092",
+      "reason": "Full-resolution visual review passed: exact visible product form is plausible and no visible brand/logo/packaging was detected. Source usage rights remain UNKNOWN."
     }
   ],
-  "disposition": "40 rejected candidates are hidden; 17 are held for semantic/provenance review; 40 remain full-size QA pending. No candidate is production-approved.",
-  "production_eligible": 0
+  "source_artifact_reconciliation": {
+    "shard_published_entries": 103,
+    "canonical_neon_candidates": 97,
+    "duplicate_binary_entries_excluded": 6,
+    "duplicate_binary_ids": [
+      "OPP-0047",
+      "KBR-01-029",
+      "KBR-01-070",
+      "LOCAL-0002",
+      "MP-0153",
+      "MP-0260"
+    ],
+    "note": "The 20 shard artifact reports contain 103 published image entries. Six duplicate-binary entries were not imported into the canonical 97-SKU Neon candidate ledger; the 97-SKU QA denominator remains correct."
+  },
+  "policy": {
+    "autonomous_visual_qa": true,
+    "user_side_human_approval_required": false,
+    "rights_status": "UNKNOWN",
+    "production_promotion_requires_rights_resolution": true
+  }
 }

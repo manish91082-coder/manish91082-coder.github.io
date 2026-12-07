@@ -48,7 +48,10 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0007.webp",
           "public_image_url": "./images/MP-0007.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECTED",
+          "qa_reason": "Guatemalan teak bowl is not evidence for Betul-origin product.",
+          "canonical_candidate": true
         }
       ],
       "pending": []
@@ -92,7 +95,10 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0049.webp",
           "public_image_url": "./images/MP-0049.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECTED",
+          "qa_reason": "Ginger extract is not the exact raw ginger product form.",
+          "canonical_candidate": true
         }
       ],
       "pending": []
@@ -136,7 +142,10 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0122.webp",
           "public_image_url": "./images/MP-0122.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "HOLD",
+          "qa_reason": "Kodo flour source is marketplace-based; pack-free image status needs review.",
+          "canonical_candidate": true
         }
       ],
       "pending": []
@@ -180,7 +189,10 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0142.webp",
           "public_image_url": "./images/MP-0142.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECTED",
+          "qa_reason": "Visible labelled Madhura pickle packaging.",
+          "canonical_candidate": true
         }
       ],
       "pending": []
@@ -254,7 +266,10 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/MP-0263.webp",
           "public_image_url": "./images/MP-0263.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "HOLD",
+          "qa_reason": "Generic cultured-yogurt source does not prove the exact curd SKU.",
+          "canonical_candidate": true
         }
       ],
       "pending": []
@@ -298,7 +313,10 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/KBR-01-002.webp",
           "public_image_url": "./images/KBR-01-002.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "AUTO_QA_PASS",
+          "qa_reason": "Full-cream milk visual form passed autonomous screen; rights remain UNKNOWN.",
+          "canonical_candidate": true
         }
       ],
       "pending": []
@@ -612,7 +630,10 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/KBR-01-063.webp",
           "public_image_url": "./images/KBR-01-063.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "HOLD",
+          "qa_reason": "Generic milk image does not establish the flavoured-milk SKU.",
+          "canonical_candidate": true
         }
       ],
       "pending": []
@@ -716,7 +737,10 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/images/FRD-034.webp",
           "public_image_url": "./images/FRD-034.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "AUTO_QA_PASS",
+          "qa_reason": "Unbranded whole mustard seed visual form passed autonomous screen; rights remain UNKNOWN.",
+          "canonical_candidate": true
         }
       ],
       "pending": []
@@ -997,11 +1021,13 @@
     }
   ],
   "qa_summary": {
-    "thumbnail_reviewed": 8,
-    "rejected": 1,
-    "held": 5,
-    "remaining_full_size_qa_pending": 2,
-    "production_eligible": 0,
-    "audit_file": "../../47893554762/gallery/QA-AUDIT.json"
+    "reviewed": 8,
+    "rejected": 3,
+    "held": 3,
+    "auto_qa_pass": 2,
+    "full_size_qa_pending": 0,
+    "user_side_human_approval_required": false,
+    "rights_status": "UNKNOWN",
+    "production_eligible": 0
   }
 }

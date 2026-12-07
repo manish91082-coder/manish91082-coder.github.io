@@ -3528,3 +3528,18 @@
 - Controlled 8-SKU test disposition: 8 total = 1 rejected + 5 held + 2 full-size QA pending; 7 visible cards.
 - Combined across both runs: 102 unique SKU IDs after 3 SKU overlaps = 40 rejected + 21 held + 41 full-size QA pending. Production approved remains 0.
 - Updated both gallery results/index files, the main dashboard summary, status.json and this continuity file to use the corrected per-run and combined counts. Neon snapshot remains synchronized with the global 21-ID hold list and 40-ID reject list.
+
+
+## 24. Autonomous full-resolution QA completed; user-side approval gate removed — 8 December 2026
+
+- User clarified that GramSetu execution does not need a human/user approval step. The workflow now uses autonomous assistant-led visual QA decisions; no user click is required to accept/reject/hold a candidate.
+- Re-downloaded and reconciled all 20 V7 shard artifacts. Shard reports contain 103 published image entries, while the canonical Neon candidate ledger and recovered gallery contain 97 unique candidate SKUs. Six report-only entries are duplicate binaries and remain excluded from the canonical ledger: OPP-0047, KBR-01-029, KBR-01-070, LOCAL-0002, MP-0153 and MP-0260. The 97-SKU denominator remains correct.
+- Completed full-resolution visual review of all 40 previously pending canonical candidates. Technical scan: 97 canonical WebP files reviewed; minimum image dimension 400 px; zero undersized files. OCR scan produced text-like detections on 52 images, mostly low-confidence visual noise; any visible retailer watermark or label is rejected, and no photographer watermark is removed.
+- Final original V7 disposition: 97 = 53 rejected/quarantined + 10 held for unresolved exact SKU/origin evidence + 34 autonomous visual QA PASS; full-size QA pending is now 0.
+- Four new full-resolution rejects: CRAFT-0045 (visible retailer watermark), FRD-042 (not mustard oil), OPP-0016 (brown chickpeas, not Kabuli chana), OPP-0116 (painting style does not establish Bhil/Pithora).
+- Nine former holds were autonomously rejected for source/SKU mismatch or duplicate-image mapping: MP-0007, MP-0102, KBR-06-044, CRAFT-0041, CRAFT-0082, CRAFT-0088, CRAFT-0089, OPP-0077 and OPP-0133.
+- Ten final holds: KBR-01-034, CRAFT-0065, CRAFT-0022, CRAFT-0074, CRAFT-0010, CRAFT-0039, CRAFT-0063, CRAFT-0075, MP-0069 and OPP-0076. Thirty-four images passed the autonomous exact-form/brand-free visual screen.
+- Neon was updated for all 57 formerly held/pending records: 13 changed to REJECTED, 10 remain WEBP_READY/PENDING, 34 are WEBP_READY/PASS. Rights remain UNKNOWN; visual QA PASS is not misrepresented as legal rights clearance. No user-side approval is required, but production promotion remains blocked while rights status is UNKNOWN.
+- Controlled test batch was also autonomously reconciled: 8 candidates = 3 rejected, 3 held, 2 visual QA PASS. Across both runs: 102 unique SKUs = 54 rejected, 13 held, 35 visual QA PASS, 0 full-resolution pending.
+- Updated QA-AUDIT.json, results.json, recovered gallery HTML, controlled test gallery, dashboard summary, status.json and this continuity record in one atomic commit. Public Pages must be re-verified after the latest queued deployment completes; do not claim the new counts are live until then.
+- Next: build a targeted 100-SKU discovery manifest from the remaining 1,013 no-clean-match SKUs, using category-aware exact-form queries and duplicate-image suppression. Do not rerun the completed 1,110-SKU wave.

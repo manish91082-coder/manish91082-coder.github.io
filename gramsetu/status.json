@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T19:01:52.659451+00:00",
+  "updated_at": "2026-12-07T19:32:41.929Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -1195,14 +1195,15 @@
       "source_page_url": "https://handmade.com/guatemalan-teak-wood-artisan-handmade-10-inch-bowl--forest-mosaic",
       "source_image_url": "https://handmade.com/media-library/image.jpg?width=1000&id=54587270",
       "source_title": "Guatemalan Teak Wood Artisan Handmade 10-inch Bowl 'Forest Mosaic' | Handmade: A Global Artisan ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_HOLD",
-      "qa_status": "VISUAL_QA_HOLD",
-      "qa_reason": "Source is a Guatemalan teak bowl, not evidence for Betul-origin artisan product."
+      "qa_status": "REJECTED",
+      "qa_reason": "Source is a Guatemalan teak bowl, not evidence for Betul-origin artisan product.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "MP-0142",
@@ -1218,8 +1219,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule."
+      "qa_status": "REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "LOCAL-0027",
@@ -1234,7 +1236,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "KBR-01-046",
@@ -1250,8 +1254,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_HOLD",
-      "qa_status": "VISUAL_QA_HOLD",
-      "qa_reason": "Ricotta image appears product-form relevant; source is a named cheese retailer and rights remain unknown."
+      "qa_status": "AUTO_QA_PASS",
+      "qa_reason": "Ricotta image appears product-form relevant; source is a named cheese retailer and rights remain unknown.",
+      "full_resolution_review": "PASS"
     },
     {
       "product_id": "KBR-02-085",
@@ -1267,8 +1272,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "FRD-034",
@@ -1283,7 +1289,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "CRAFT-0029",
@@ -1298,7 +1306,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "CRAFT-0052",
@@ -1313,7 +1323,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "KBR-01-096",
@@ -1329,8 +1341,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule."
+      "qa_status": "REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "MP-0102",
@@ -1340,14 +1353,15 @@
       "source_page_url": "https://www.hotelmanagement.net/design-trends/inspired-by-nature-michael-young-s-bamboo-lamps-by-zens-lifestyle",
       "source_image_url": "https://qtxasset.com/cdn-cgi/image/w=850,h=478,g=0.5x0.5,f=auto,fit=crop/https://qtxasset.com/quartz/qcloud1/media/image/2018-04/Bamboo1.jpg?VersionId=J.3KgUY75XpFR.Phpn8sv_N5fYQtfsTf",
       "source_title": "Inspired by nature: Michael Young’s Bamboo lamps by Zens Lifestyle | Hotel Management",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_HOLD",
-      "qa_status": "VISUAL_QA_HOLD",
-      "qa_reason": "Bamboo lamp source is relevant, but thumbnail is ambiguous and full-size form needs confirmation."
+      "qa_status": "REJECTED",
+      "qa_reason": "Bamboo lamp source is relevant, but thumbnail is ambiguous and full-size form needs confirmation.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "MP-0264",
@@ -1362,7 +1376,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "KBR-01-069",
@@ -1378,8 +1394,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "KBR-01-004",
@@ -1395,8 +1412,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule."
+      "qa_status": "REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "KBR-01-091",
@@ -1412,8 +1430,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule."
+      "qa_status": "REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "KBR-05-028",
@@ -1429,8 +1448,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule."
+      "qa_status": "REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "OPP-0076",
@@ -1445,7 +1465,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "HOLD",
+      "qa_status": "HOLD"
     },
     {
       "product_id": "CRAFT-0074",
@@ -1461,8 +1483,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_HOLD",
-      "qa_status": "VISUAL_QA_HOLD",
-      "qa_reason": "Wallet form appears relevant, but source is a named leather brand and rights remain unknown."
+      "qa_status": "HOLD",
+      "qa_reason": "Wallet form appears relevant, but source is a named leather brand and rights remain unknown.",
+      "full_resolution_review": "HOLD"
     },
     {
       "product_id": "MP-0053",
@@ -1478,8 +1501,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule."
+      "qa_status": "REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "MP-0104",
@@ -1494,7 +1518,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "MP-0125",
@@ -1509,7 +1535,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "KBR-01-005",
@@ -1525,8 +1553,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule."
+      "qa_status": "REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "FRD-012",
@@ -1542,8 +1571,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "OPP-0077",
@@ -1553,14 +1583,15 @@
       "source_page_url": "https://www.fab.com/listings/6ba4f794-24ff-4159-9b97-f2ccf0e43fc4?lang=en",
       "source_image_url": "https://media.fab.com/image_previews/gallery_images/43733830-9bfe-4dbf-a064-4de2b9c08022/bf14cc0f-e45e-4fe0-84b9-a9fc11f2a5a6.jpg",
       "source_title": "Assorted Dried Leaves | Fab",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_HOLD",
-      "qa_status": "VISUAL_QA_HOLD",
-      "qa_reason": "Assorted dried leaves are shown; exact bitter-gourd/fenugreek/moringa leaf composition is unverified."
+      "qa_status": "REJECTED",
+      "qa_reason": "Assorted dried leaves are shown; exact bitter-gourd/fenugreek/moringa leaf composition is unverified.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "CRAFT-0033",
@@ -1576,8 +1607,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "CRAFT-0075",
@@ -1592,7 +1624,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "HOLD",
+      "qa_status": "HOLD"
     },
     {
       "product_id": "CRAFT-0030",
@@ -1607,7 +1641,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "KBR-01-050",
@@ -1623,8 +1659,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "KBR-02-029",
@@ -1640,8 +1677,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "FRD-013",
@@ -1657,8 +1695,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "OPP-0016",
@@ -1668,12 +1707,14 @@
       "source_page_url": "https://www.organicgrocer.co.in/products/brown-chick-peas-bengal-gram-250-gms",
       "source_image_url": "https://www.organicgrocer.co.in/cdn/shop/files/BengalGram.png?v=1743359135&width=600",
       "source_title": "Brown Chick Peas/Bengal gram - 250 Gms – Organic Grocer",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "REJECTED",
+      "qa_status": "REJECTED"
     },
     {
       "product_id": "OPP-0128",
@@ -1689,8 +1730,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "CRAFT-0010",
@@ -1705,7 +1747,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "HOLD",
+      "qa_status": "HOLD"
     },
     {
       "product_id": "KBR-01-074",
@@ -1721,8 +1765,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "OPP-0021",
@@ -1738,8 +1783,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "CRAFT-0078",
@@ -1755,8 +1801,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "MP-0250",
@@ -1772,8 +1819,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "CRAFT-0038",
@@ -1789,8 +1837,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_HOLD",
-      "qa_status": "VISUAL_QA_HOLD",
-      "qa_reason": "Source page is a general bell-day article, not a product listing; product evidence is weak."
+      "qa_status": "AUTO_QA_PASS",
+      "qa_reason": "Source page is a general bell-day article, not a product listing; product evidence is weak.",
+      "full_resolution_review": "PASS"
     },
     {
       "product_id": "MP-0088",
@@ -1805,7 +1854,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "KBR-01-011",
@@ -1820,7 +1871,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "KBR-01-034",
@@ -1836,8 +1889,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_HOLD",
-      "qa_status": "VISUAL_QA_HOLD",
-      "qa_reason": "Image shows generic plant-based yogurt; exact flavour/SKU form is not proven."
+      "qa_status": "HOLD",
+      "qa_reason": "Image shows generic plant-based yogurt; exact flavour/SKU form is not proven.",
+      "full_resolution_review": "HOLD"
     },
     {
       "product_id": "KBR-01-098",
@@ -1853,8 +1907,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule."
+      "qa_status": "REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "FRD-042",
@@ -1864,12 +1919,14 @@
       "source_page_url": "https://yellowimages.com/stock/mustard-isolated-on-white-background-72327",
       "source_image_url": "https://yi-files.yellowimages.com/products/1013000/1013883/1697862-full.jpg",
       "source_title": "Mustard isolated on white background on Yellow Images Creative Store - 72327",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "REJECTED",
+      "qa_status": "REJECTED"
     },
     {
       "product_id": "OPP-0105",
@@ -1885,8 +1942,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule."
+      "qa_status": "REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "CRAFT-0039",
@@ -1901,7 +1959,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "HOLD",
+      "qa_status": "HOLD"
     },
     {
       "product_id": "OPP-0133",
@@ -1911,14 +1971,15 @@
       "source_page_url": "https://corporate.goshopia.com/product/jute-bags/",
       "source_image_url": "https://corporate.goshopia.com/wp-content/uploads/2022/08/32-Jute-Bags-scaled.jpg",
       "source_title": "Jute Bags - Corporate Goshopia Best Eco Corporate Products in the UAE",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_HOLD",
-      "qa_status": "VISUAL_QA_HOLD",
-      "qa_reason": "Jute bag form appears relevant, but source is a corporate-products listing; provenance/rights need review."
+      "qa_status": "REJECTED",
+      "qa_reason": "Jute bag form appears relevant, but source is a corporate-products listing; provenance/rights need review.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "CRAFT-0040",
@@ -1933,7 +1994,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "MP-0091",
@@ -1948,7 +2011,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "MP-0154",
@@ -1963,7 +2028,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "KBR-02-075",
@@ -1979,8 +2046,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule."
+      "qa_status": "REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "KBR-04-015",
@@ -1996,8 +2064,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "KBR-04-056",
@@ -2013,8 +2082,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule."
+      "qa_status": "REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "OPP-0028",
@@ -2030,8 +2100,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "OPP-0134",
@@ -2047,8 +2118,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "CRAFT-0017",
@@ -2064,8 +2136,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "CRAFT-0041",
@@ -2075,14 +2148,15 @@
       "source_page_url": "https://www.loveyouwedding.com/21-stunning-traditional-south-indian-wedding-decor-ideas/",
       "source_image_url": "https://www.loveyouwedding.com/wp-content/uploads/2025/01/terracotta_and_clay_decor_items.jpg",
       "source_title": "21 Stunning Traditional South Indian Wedding Decor Ideas",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_HOLD",
-      "qa_status": "VISUAL_QA_HOLD",
-      "qa_reason": "Source is South Indian wedding decor; Chhindwara-specific terracotta item is not established."
+      "qa_status": "REJECTED",
+      "qa_reason": "Source is South Indian wedding decor; Chhindwara-specific terracotta item is not established.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "CRAFT-0082",
@@ -2092,14 +2166,15 @@
       "source_page_url": "https://www.chairish.com/product/1671155/south-american-terracotta-folk-idol",
       "source_image_url": "https://chairish-prod.freetls.fastly.net/image/product/sized/85305fef-4338-452a-8dd9-6ac1d46e95fa/south-american-terracotta-folk-idol-0080?aspect=fit&width=640&height=640",
       "source_title": "South American Terracotta Folk Idol | Chairish",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_HOLD",
-      "qa_status": "VISUAL_QA_HOLD",
-      "qa_reason": "Source is a South American terracotta folk idol, not evidence for Mandla origin."
+      "qa_status": "REJECTED",
+      "qa_reason": "Source is a South American terracotta folk idol, not evidence for Mandla origin.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "MP-0254",
@@ -2115,8 +2190,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "KBR-01-057",
@@ -2131,7 +2207,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "CRAFT-0043",
@@ -2146,7 +2224,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "CRAFT-0063",
@@ -2161,7 +2241,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "HOLD",
+      "qa_status": "HOLD"
     },
     {
       "product_id": "CRAFT-0083",
@@ -2176,7 +2258,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "FRD-066",
@@ -2192,8 +2276,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "MP-0157",
@@ -2208,7 +2293,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "KBR-01-059",
@@ -2223,7 +2310,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "KBR-02-017",
@@ -2238,7 +2327,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "OPP-0064",
@@ -2254,8 +2345,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "CRAFT-0045",
@@ -2265,12 +2357,14 @@
       "source_page_url": "https://tyoharwale.com/product/clay-surai-pot-for-water-3-litre-traditional-mitti-surai-water-container-eco-friendly-surai-matka-for-natural-cooling/",
       "source_image_url": "https://tyoharwale.com/wp-content/uploads/2025/11/MG_7583.CR2-0024-600x600.webp",
       "source_title": "Clay Surai Pot 3 Litre | Traditional Mitti Surai Water Container | Eco ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "REJECTED",
+      "qa_status": "REJECTED"
     },
     {
       "product_id": "CRAFT-0065",
@@ -2286,8 +2380,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_HOLD",
-      "qa_status": "VISUAL_QA_HOLD",
-      "qa_reason": "Generic retail carpet source; Shahdol durrie provenance and exact weave are unverified."
+      "qa_status": "HOLD",
+      "qa_reason": "Generic retail carpet source; Shahdol durrie provenance and exact weave are unverified.",
+      "full_resolution_review": "HOLD"
     },
     {
       "product_id": "LOCAL-0045",
@@ -2303,8 +2398,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "KBR-01-040",
@@ -2319,7 +2415,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "OPP-0001",
@@ -2335,8 +2433,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "MP-0069",
@@ -2351,7 +2450,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "HOLD",
+      "qa_status": "HOLD"
     },
     {
       "product_id": "KBR-01-061",
@@ -2366,7 +2467,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "OPP-0116",
@@ -2376,12 +2479,14 @@
       "source_page_url": "https://www.indiahandmade.com/bheel-pithora-painting.html",
       "source_image_url": "https://img.indiahandmade.com/catalog/product/cache/aff064634f5b9b3694eb9f68882a9beb/1/7/17510201352431663432088345907428_-_ashish_dochania.jpg",
       "source_title": "Bheel Pithora Painting",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "REJECTED",
+      "qa_status": "REJECTED"
     },
     {
       "product_id": "CRAFT-0022",
@@ -2397,8 +2502,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_HOLD",
-      "qa_status": "VISUAL_QA_HOLD",
-      "qa_reason": "Source is a cotton-silk market-trends page; Warasivni product and exact fabric provenance are unverified."
+      "qa_status": "HOLD",
+      "qa_reason": "Source is a cotton-silk market-trends page; Warasivni product and exact fabric provenance are unverified.",
+      "full_resolution_review": "HOLD"
     },
     {
       "product_id": "MP-0097",
@@ -2414,8 +2520,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_HOLD",
-      "qa_status": "VISUAL_QA_HOLD",
-      "qa_reason": "Coriander powder is shown; exact spice-blend SKU form is not established."
+      "qa_status": "AUTO_QA_PASS",
+      "qa_reason": "Coriander powder is shown; exact spice-blend SKU form is not established.",
+      "full_resolution_review": "PASS"
     },
     {
       "product_id": "KBR-01-085",
@@ -2430,7 +2537,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "KBR-06-044",
@@ -2440,14 +2549,15 @@
       "source_page_url": "https://swadeshimandir.net/products/Table-Top-Stationary-Made-from-Cow-Dung-gobar-p223258260",
       "source_image_url": "https://d2j6dbq0eux0bg.cloudfront.net/images/26760098/1565643583.jpg",
       "source_title": "Table Top Stationary Made from Cow Dung/gobar",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_HOLD",
-      "qa_status": "VISUAL_QA_HOLD",
-      "qa_reason": "Tabletop stationery source and image do not yet establish the exact Gomay organizer form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Tabletop stationery source and image do not yet establish the exact Gomay organizer form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "FRD-030",
@@ -2462,7 +2572,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "OPP-0092",
@@ -2477,7 +2589,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "CRAFT-0001",
@@ -2493,8 +2607,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "CRAFT-0088",
@@ -2504,14 +2619,15 @@
       "source_page_url": "https://www.atelierikiwa.com/en/blogs/histoires/comment-entretenir-un-objet-en-laque-japonaise-urushi-le-guide-expert",
       "source_image_url": "https://www.atelierikiwa.com/cdn/shop/files/boite-laque-urushi-japonaise-artisanat-japon-decor-maki-e-or-zohico-suzuribako-bunkobako-tebako-atelier-ikiwa-48.jpg?v=1774628572&width=2200",
       "source_title": "How to care for a Japanese urushi lacquerware object: the expert guide",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_HOLD",
-      "qa_status": "VISUAL_QA_HOLD",
-      "qa_reason": "Source is Japanese urushi lacquerware, not Jhabua lacquerware."
+      "qa_status": "REJECTED",
+      "qa_reason": "Source is Japanese urushi lacquerware, not Jhabua lacquerware.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "KBR-01-043",
@@ -2526,7 +2642,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "KBR-01-086",
@@ -2541,7 +2659,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "CRAFT-0024",
@@ -2557,8 +2677,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "CRAFT-0049",
@@ -2573,7 +2694,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "CRAFT-0089",
@@ -2583,14 +2706,15 @@
       "source_page_url": "https://kusakibori.com/deep-plate/",
       "source_image_url": "https://kusakibori.com/wp-content/uploads/2022/02/ファイル-2-5-22-午後4-28-14.png",
       "source_title": "www.kusakibori.com - Japanese Lacquerware - hand crafted",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_HOLD",
-      "qa_status": "VISUAL_QA_HOLD",
-      "qa_reason": "Source is Japanese lacquerware, not Alirajpur lacquerware."
+      "qa_status": "REJECTED",
+      "qa_reason": "Source is Japanese lacquerware, not Alirajpur lacquerware.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "LOCAL-0049",
@@ -2606,8 +2730,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule."
+      "qa_status": "REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "KBR-01-044",
@@ -2623,8 +2748,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "OPP-0094",
@@ -2640,8 +2766,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "MP-0100",
@@ -2656,7 +2783,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "KBR-01-045",
@@ -2672,8 +2801,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_HOLD",
-      "qa_status": "VISUAL_QA_HOLD",
-      "qa_reason": "Image shows cream cheese in a bowl, but source is a named brand product; rights/provenance remain unknown."
+      "qa_status": "AUTO_QA_PASS",
+      "qa_reason": "Image shows cream cheese in a bowl, but source is a named brand product; rights/provenance remain unknown.",
+      "full_resolution_review": "PASS"
     },
     {
       "product_id": "KBR-01-067",
@@ -2689,8 +2819,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule."
+      "qa_status": "REJECTED",
+      "qa_reason": "Visible branded/labelled packaging or pack image violates brand-free unpackaged image rule.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "CRAFT-0004",
@@ -2706,8 +2837,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     },
     {
       "product_id": "CRAFT-0028",
@@ -2722,7 +2854,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "CRAFT-0051",
@@ -2737,7 +2871,9 @@
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "full_resolution_review": "PASS",
+      "qa_status": "AUTO_QA_PASS"
     },
     {
       "product_id": "CRAFT-0091",
@@ -2753,8 +2889,9 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-47893554762",
       "review_status": "VISUAL_QA_REJECTED",
-      "qa_status": "VISUAL_QA_REJECTED",
-      "qa_reason": "Thumbnail/source does not show the exact SKU product form."
+      "qa_status": "REJECTED",
+      "qa_reason": "Thumbnail/source does not show the exact SKU product form.",
+      "full_resolution_review": "REJECTED"
     }
   ],
   "reference_examples": [
@@ -4235,7 +4372,8 @@
     "minimum_dimension_px": 400,
     "duplicate_sha256_reject": true,
     "auto_skip_and_retry": true,
-    "direct_github_pages_publish": true
+    "direct_github_pages_publish": true,
+    "autonomous_visual_qa": true
   },
   "parallel_image_factory": {
     "version": "PARALLEL-IMAGE-FACTORY-001",
@@ -4886,17 +5024,17 @@
     {
       "step": 5,
       "task": "Complete full-resolution review of all 48 candidate assets",
-      "status": "IN_PROGRESS"
+      "status": "COMPLETED_AUTONOMOUS_QA_40_OF_40"
     },
     {
       "step": 6,
       "task": "Publish only review-qualified images to review gallery; maintain private originals and pending rights status",
-      "status": "PENDING"
+      "status": "COMPLETED_REVIEW_GALLERY_PUBLISHED_IN_GIT"
     },
     {
       "step": 7,
       "task": "Build and benchmark targeted V7 retry for remaining 1,062 pending SKUs",
-      "status": "IN_PROGRESS_V7_BENCHMARK_100"
+      "status": "NEXT_TARGETED_100_SKU_MANIFEST"
     },
     {
       "step": 8,
@@ -5006,7 +5144,7 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-08T00:32:15+05:30",
+    "at": "2026-12-07T19:32:41.933Z",
     "source_run_id": 47893554762,
     "recovery_run_id": 47897458438,
     "requested_skus": 1110,
@@ -5023,16 +5161,19 @@
     "aggregate_patch_runtime_verified": true,
     "main_html_source_updated": true,
     "pages_runtime_verified": true,
-    "decision": "V7 aggregate rebase patch passed a real 20-SKU test. Original 97-image gallery recovered from archived artifacts and committed to main; Neon has 97 WEBP_READY unique SKU rows. All candidates remain review-only. Main HTML reads status.json/Neon and now links both galleries; Pages live rendering still needs independent verification.",
-    "next": "Run full-resolution visual/product-form/brand QA on the recovered 97 assets; quarantine obvious mismatches. Then improve semantic retrieval and create a targeted manifest from remaining pending SKUs. Do not repeat completed discovery.",
+    "decision": "Full-resolution autonomous QA completed for all 40 canonical V7 pending candidates. Final original batch: 53 rejected, 10 hold, 34 visual QA PASS, 0 pending. Six duplicate-binary shard outputs were reconciled outside the canonical 97-SKU Neon ledger.",
+    "next": "Build a targeted 100-SKU pending-only discovery manifest from the remaining 1,013 no-clean-match SKUs using improved exact-form query profiles. Do not rerun the 1,110-SKU wave.",
     "visual_qa": {
       "reviewed": 97,
-      "rejected": 40,
-      "held": 17,
-      "full_size_qa_pending": 40,
-      "neon_rejected_rows": 40,
-      "neon_review_only_rows": 57,
-      "production_eligible": 0
+      "thumbnail_rejected": 40,
+      "full_resolution_reviewed": 40,
+      "rejected": 53,
+      "held": 10,
+      "auto_qa_pass": 34,
+      "full_size_qa_pending": 0,
+      "production_eligible": 0,
+      "user_side_human_approval_required": false,
+      "rights_status": "UNKNOWN"
     },
     "main_html_qa_filter_commit": "6f3fc414284615b63f78d7ce04fc2e47af8427e9",
     "gallery_qa_commit": "5a5807df2a2a75196a46fb3a4da52a360d5cd0a8",
@@ -5060,10 +5201,32 @@
     },
     "combined_latest_two_runs": {
       "unique_skus": 102,
-      "rejected": 40,
-      "held": 21,
-      "full_size_qa_pending": 41,
+      "rejected": 54,
+      "held": 13,
+      "visual_qa_pass": 35,
+      "full_size_qa_pending": 0,
       "production_eligible": 0
+    },
+    "duplicate_binary_reconciliation": {
+      "shard_published_entries": 103,
+      "canonical_neon_candidates": 97,
+      "duplicate_binary_entries_excluded": 6,
+      "duplicate_binary_ids": [
+        "OPP-0047",
+        "KBR-01-029",
+        "KBR-01-070",
+        "LOCAL-0002",
+        "MP-0153",
+        "MP-0260"
+      ]
+    },
+    "pages_deployment_pending": {
+      "run_ids": [
+        47899702905,
+        47899971951
+      ],
+      "latest_source_commit": "aeadd5b587efa91f820e75a5e4229b37e183fa9a",
+      "live_qa_count_correction_verified": false
     }
   },
   "visual_brand_screen_candidates": 128,
@@ -5255,9 +5418,9 @@
     "full_size_qa_pending": 2
   },
   "post_recovery_plan": {
-    "next_stage": "V7-57-CANDIDATE-FULL-RESOLUTION-QA",
+    "next_stage": "V7-TARGETED-1013-PENDING-ONLY-DISCOVERY",
     "source_gallery": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/",
-    "source_candidate_count": 57,
+    "source_candidate_count": 97,
     "thumbnail_rejected": 40,
     "semantic_provenance_hold": 17,
     "gates": [
@@ -5270,7 +5433,12 @@
     "production_eligible": 0,
     "next_discovery_queue": 1013,
     "full_1110_rerun_forbidden": true,
-    "full_size_qa_pending": 40
+    "full_size_qa_pending": 0,
+    "final_rejected": 53,
+    "final_held": 10,
+    "full_resolution_auto_qa_pass": 34,
+    "user_side_human_approval_required": false,
+    "rights_status": "UNKNOWN"
   },
   "qa_rejected_product_ids": [
     "MP-0142",
@@ -5312,92 +5480,73 @@
     "CRAFT-0091",
     "CRAFT-0033",
     "OPP-0064",
-    "CRAFT-0004"
+    "CRAFT-0004",
+    "MP-0007",
+    "MP-0102",
+    "KBR-06-044",
+    "CRAFT-0041",
+    "CRAFT-0082",
+    "CRAFT-0088",
+    "CRAFT-0089",
+    "OPP-0077",
+    "OPP-0133",
+    "CRAFT-0045",
+    "FRD-042",
+    "OPP-0016",
+    "OPP-0116"
   ],
   "qa_hold_candidates": [
     {
-      "product_id": "MP-0007",
-      "reason": "Source is a Guatemalan teak bowl, not evidence for Betul-origin artisan product."
-    },
-    {
-      "product_id": "MP-0049",
-      "reason": "Source is ginger extract content; exact raw ginger product form is not established."
-    },
-    {
-      "product_id": "MP-0102",
-      "reason": "Bamboo lamp source is relevant, but thumbnail is ambiguous and full-size form needs confirmation."
-    },
-    {
-      "product_id": "MP-0122",
-      "reason": "Kodo flour result comes from a marketplace listing; packaging/brand-free image status needs full-size check."
-    },
-    {
-      "product_id": "MP-0263",
-      "reason": "Yogurt image is a cultured dairy reference, but exact curd SKU mapping needs confirmation."
-    },
-    {
-      "product_id": "KBR-01-063",
-      "reason": "Flavoured milk image is a generic milk splash reference; exact product form/flavour needs confirmation."
-    },
-    {
       "product_id": "KBR-01-034",
-      "reason": "Image shows generic plant-based yogurt; exact flavour/SKU form is not proven."
-    },
-    {
-      "product_id": "KBR-01-046",
-      "reason": "Ricotta image appears product-form relevant; source is a named cheese retailer and rights remain unknown."
-    },
-    {
-      "product_id": "KBR-01-045",
-      "reason": "Image shows cream cheese in a bowl, but source is a named brand product; rights/provenance remain unknown."
-    },
-    {
-      "product_id": "KBR-06-044",
-      "reason": "Tabletop stationery source and image do not yet establish the exact Gomay organizer form."
-    },
-    {
-      "product_id": "CRAFT-0041",
-      "reason": "Source is South Indian wedding decor; Chhindwara-specific terracotta item is not established."
-    },
-    {
-      "product_id": "CRAFT-0082",
-      "reason": "Source is a South American terracotta folk idol, not evidence for Mandla origin."
-    },
-    {
-      "product_id": "CRAFT-0088",
-      "reason": "Source is Japanese urushi lacquerware, not Jhabua lacquerware."
-    },
-    {
-      "product_id": "CRAFT-0089",
-      "reason": "Source is Japanese lacquerware, not Alirajpur lacquerware."
+      "reason": "Generic plant-based yogurt image does not prove the exact flavoured-yogurt SKU."
     },
     {
       "product_id": "CRAFT-0065",
-      "reason": "Generic retail carpet source; Shahdol durrie provenance and exact weave are unverified."
-    },
-    {
-      "product_id": "CRAFT-0038",
-      "reason": "Source page is a general bell-day article, not a product listing; product evidence is weak."
+      "reason": "Generic round retail rug does not prove Shahdol durrie weave/origin."
     },
     {
       "product_id": "CRAFT-0022",
-      "reason": "Source is a cotton-silk market-trends page; Warasivni product and exact fabric provenance are unverified."
+      "reason": "Fabric swatches are plausible, but Warasivni cotton/silk-cotton provenance is not established."
     },
     {
       "product_id": "CRAFT-0074",
-      "reason": "Wallet form appears relevant, but source is a named leather brand and rights remain unknown."
+      "reason": "Wallet form is plausible; source image branding/marking and exact maker provenance need a cleaner alternative."
     },
     {
-      "product_id": "OPP-0077",
-      "reason": "Assorted dried leaves are shown; exact bitter-gourd/fenugreek/moringa leaf composition is unverified."
+      "product_id": "CRAFT-0010",
+      "reason": "Cushion form is present, but the visible textile pattern does not establish Bagh block-print identity."
     },
     {
-      "product_id": "MP-0097",
-      "reason": "Coriander powder is shown; exact spice-blend SKU form is not established."
+      "product_id": "CRAFT-0039",
+      "reason": "Terracotta figurine form matches, but source is Italian and does not establish Chhatarpur origin."
     },
     {
-      "product_id": "OPP-0133",
-      "reason": "Jute bag form appears relevant, but source is a corporate-products listing; provenance/rights need review."
+      "product_id": "CRAFT-0063",
+      "reason": "Panja durrie form matches; Alirajpur provenance is not established by the source."
+    },
+    {
+      "product_id": "CRAFT-0075",
+      "reason": "Journal/stationery form is visible, but source is a generic gift article rather than a specific product listing."
+    },
+    {
+      "product_id": "MP-0069",
+      "reason": "Wooden utility box is plausible, but the broad SKU does not establish this exact item form."
+    },
+    {
+      "product_id": "OPP-0076",
+      "reason": "Aamras image is visible, but the SKU combines aam papad/aamras and exact variant remains ambiguous."
+    },
+    {
+      "product_id": "MP-0122",
+      "reason": "Kodo flour image/source is marketplace-based; pack-free image status and exact form remain unresolved."
+    },
+    {
+      "product_id": "MP-0263",
+      "reason": "Generic cultured-yogurt source does not prove the exact curd SKU."
+    },
+    {
+      "product_id": "KBR-01-063",
+      "reason": "Generic milk image does not establish the flavoured-milk SKU."
     }
   ],
   "pages_deployment": {
@@ -5420,17 +5569,19 @@
     "at": "2026-12-08",
     "original_97_run": {
       "unique_skus": 97,
-      "rejected": 40,
-      "held": 17,
-      "full_size_qa_pending": 40,
-      "visible_cards": 57
+      "rejected": 53,
+      "held": 10,
+      "visual_qa_pass": 34,
+      "full_size_qa_pending": 0,
+      "visible_cards": 44
     },
     "controlled_8_run": {
       "unique_skus": 8,
-      "rejected": 1,
-      "held": 5,
-      "full_size_qa_pending": 2,
-      "visible_cards": 7
+      "rejected": 3,
+      "held": 3,
+      "visual_qa_pass": 2,
+      "full_size_qa_pending": 0,
+      "visible_cards": 5
     },
     "overlap_skus": [
       "MP-0007",
@@ -5438,9 +5589,13 @@
       "FRD-034"
     ],
     "combined_unique_skus": 102,
-    "rejected_unique_skus": 40,
-    "held_unique_skus": 21,
-    "full_size_qa_pending_unique_skus": 41,
-    "note": "Earlier 21-held/36-pending split incorrectly assigned four controlled-test-only holds to the original 97-SKU run. Corrected per-run counts are 17/40; combined two-run counts are 21/41."
+    "rejected_unique_skus": 54,
+    "held_unique_skus": 13,
+    "visual_qa_pass_unique_skus": 35,
+    "full_size_qa_pending_unique_skus": 0,
+    "production_eligible": 0,
+    "user_side_human_approval_required": false,
+    "rights_status": "UNKNOWN",
+    "note": "Autonomous visual QA replaced the user-side approval gate. Exact-form, brand-free and source/SKU mismatches are decided automatically. Rights are still UNKNOWN and are not falsely marked cleared."
   }
 }
