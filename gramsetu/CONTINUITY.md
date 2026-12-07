@@ -812,3 +812,20 @@ Continue the existing selected-200 pending queue at 131 SKUs, not from the first
 - Selected-200 tracker now: 72 preview-published/right-pending, 6 mapping holds, 122 pending discovery; 0 human-approved and 0 production-embedded.
 - Dashboard snapshot and status.json updated. No product image was reused across SKUs.
 - Next: move to remaining KBR-06 product forms and Panchagavya/Gomutra products. Search only exact product-form sources with no visible brand logo, and keep review-only until full-resolution pixel review, rights and human approval are resolved.
+
+
+## 51. BATCH66 Panchagavya dhoop powder product image published — 7 December 2026
+
+- Continued from the live selected-200 pending queue after BATCH65. BATCH66 target: KBR-05-046 Panchagavya Dhoop Base / Powder.
+- Candidate 547 source page: https://www.exportersindia.com/product-detail/brown-panchagavya-nbsp-dhoop-powder-8913922679.htm
+- Source page identifies a 99%-purity Panchagavya cow-dung dhoop powder and describes the formulation as desi cow dung mixed with Panchakavya, camphor and herbs; listed ingredients include gomay, samprani, loban, neem, camphor, guggul, jatamasi and devadaru.
+- Source image: https://img500.exportersindia.com/product_images/bc-500/2023/9/1038739/panchagavya-dhoop-powder-1679983370-6815050.jpeg. It shows a loose mound of dhoop powder only; no visible brand, logo, seller name, packaging or watermark on the product pixels.
+- GitHub Actions run 47772647842 completed SUCCESS. Publication commit: 7b2bed0b81008d151e82f501a8c07ce011e32ab7. Status reconciliation commit: a0497cd67ed98f4d16abe1078a4fbfcf2653834f.
+- Review file: gramsetu/batch66-review-images/KBR-05-046.webp; manifest: gramsetu/batch66-review-images/KBR-05-046-MANIFEST.json.
+- Verified source binary: 57,464 bytes; SHA-256 f1a638ad76140d88bd9c2f511788d629ffefd661f6980fc954bc03383269a473.
+- Verified WebP: 500x500; 71,500 bytes; SHA-256 f77c872633ddb6cb07df52a84de6f4e9c49b1168b2d00c862bf1ecb8e3e12f21.
+- Existing review gallery gramsetu/batch60-review-gallery.html now contains 47 image tags. GitHub repository source is verified. The latest Pages build status must be checked before claiming deployment; live HTTP rendering has not yet been independently verified.
+- Neon candidate 547 moved to HTML_EMBEDDED; one media-asset ledger row (asset_id c58accc4-3fa6-43ce-8a3d-9b5b2710e975) was inserted with matching hash, dimensions and byte size. BATCH66 ledger and dashboard snapshot updated.
+- Review-only: rights PENDING_REVIEW, full-resolution pixel review PENDING_REVIEW, human_approved=false, production_embedded=false.
+- Selected-200 tracker now: 73 preview-published/right-pending, 6 mapping holds, 121 pending discovery; 0 human-approved and 0 production-embedded.
+- Next: continue KBR-06 unresolved products only where exact product form and brand-free pixels can be established. For KBR-06-004, elephant-dung coasters remain a material mismatch; for KBR-06-023, generic storage box is not proven as jewellery box; for KBR-06-024, stationery pen stand is not the requested organizer box; for KBR-06-025 document holder no clean exact source has been verified; for KBR-06-027 notebook candidate is a blended elephant/cow dung material and previous exact URL download returned 403; for KBR-06-030 previous desk kit source has visible maker logo; for KBR-06-032 available gift box is not a verified pilgrimage souvenir kit. Do not force these mappings.
