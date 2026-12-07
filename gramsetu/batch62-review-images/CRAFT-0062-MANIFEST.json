@@ -1,0 +1,19 @@
+{
+  "batch": "BATCH62",
+  "sku": "CRAFT-0062",
+  "candidate_id": 535,
+  "source_page_url": "https://giproducts.in/products/",
+  "source_image_url": "https://giproducts.in/wp-content/uploads/2024/10/Gwalior-Handmade-Carpet.jpg",
+  "source_bytes": 133889,
+  "source_sha256": "7e242df8a72fc9848d20b249d9e36d7946ba9cb665f29ed4c3b07656ae412795",
+  "webp_bytes": 150300,
+  "webp_sha256": "3f409c1f800d9566fc8d25ecc845ea649345f5ee8014a96a1720656fbd4c984d",
+  "width": 459,
+  "height": 589,
+  "visual_brand_status": "PASS_PREVIEW_ONLY",
+  "product_form_status": "PASS",
+  "rights_status": "UNKNOWN",
+  "preview_only": true,
+  "human_approved": false,
+  "production_approved": false
+}
