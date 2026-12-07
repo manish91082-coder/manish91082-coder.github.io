@@ -3463,6 +3463,6 @@
 }
 
 - Controlled run started: [47896660909](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47896660909), trigger commit `e340e1a9783e726a43cdfc995405489533f178ee`.
-- Prepare job passed and generated the 20-way shard matrix. At checkpoint, 19 discovery jobs were running, 1 queued, 0 completed; aggregate had not started.
+- Prepare job passed and generated the 20-way shard matrix. Latest live checkpoint: 15/20 jobs completed successfully, 6 running, 0 queued, 0 failed; aggregate has not started.
 - The canonical status/continuity files were updated while this test was running. This deliberately creates a concurrent `status.json` change so the patch's rebase-and-reaggregate logic is tested against a real moving main branch.
 - Do not declare the patch validated until all 20 discovery jobs, aggregate, Neon sync, gallery commit, and Pages deployment have completed successfully.
