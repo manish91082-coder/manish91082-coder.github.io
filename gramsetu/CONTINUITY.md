@@ -1127,3 +1127,14 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - The connected GitHub actions do not expose a cancel-run operation, so these runs have not been cancelled. Do not claim otherwise. Any duplicate Wave 002 outputs are review-only and must not be double-counted or written to Neon.
 - Current verified image credit remains 0 for the new Wave 001/Wave 002 activity. No new artifact, gallery publication, or Neon row update is confirmed.
 - Next execution priority: remove the stale-run concurrency bottleneck and get the 100-SKU timeout-fixed discovery running without duplicate execution; then inspect one consolidated artifact set and manually review exact product form/visible branding before publication.
+
+
+## 2026-12-07 · Workflow trigger hardening completed
+
+- Root cause of duplicate fan-out confirmed in all three YAML workflows: each push filter included the shared worker script `scripts/gramsetu_fast_image_wave.py`, and each also included its own workflow YAML. A shared worker fix therefore launched Wave 002 and Parallel Factory again, while a workflow edit could self-trigger.
+- Corrected all three workflows and committed separately:
+  - Wave 001: `d8cd9c68c1e970840ae5a4c3b114b406eacea03b`
+  - Wave 002: `ef765967253d79e3d210f402eb89e7d03470f7f1`
+  - Parallel Factory 001: `85d64c85adc426087772f9105178bb0e7418b948`
+- Removed shared worker-script and workflow-self paths from push filters. Manifest changes remain the intentional trigger; the factory retains its aggregator-script trigger. This prevents ordinary worker fixes and workflow maintenance from launching unrelated SKU waves.
+- This hardening does not cancel runs already launched. Current duplicate runs remain isolated and any output must be reviewed once, not double-counted. No Neon updates or new image credits are made by this change.
