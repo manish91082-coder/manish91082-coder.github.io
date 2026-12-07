@@ -7,82 +7,172 @@
     {
       "product_id": "KBR-06-004",
       "product_name": "गोमय कोस्टर सेट (Coaster Set)",
-      "query": "\"Coaster Set\" cow dung village made product",
+      "queries": [
+        "Coaster Set India product",
+        "cow dung Coaster Set India",
+        "Coaster Set manufacturer India"
+      ],
       "pages": [],
+      "search_results": [],
       "candidates": [],
-      "search_error": "No results found."
+      "search_errors": [
+        "No results found.",
+        "No results found.",
+        "No results found."
+      ]
     },
     {
       "product_id": "KBR-06-008",
       "product_name": "गोमय की-होल्डर (Key Holder)",
-      "query": "\"Key Holder\" cow dung village made product",
+      "queries": [
+        "Key Holder India product",
+        "cow dung Key Holder India",
+        "Key Holder manufacturer India"
+      ],
       "pages": [],
+      "search_results": [],
       "candidates": [],
-      "search_error": "No results found."
+      "search_errors": [
+        "No results found.",
+        "No results found.",
+        "No results found."
+      ]
     },
     {
       "product_id": "KBR-03-058",
       "product_name": "हर्बल रूम स्प्रे (Herbal Room Spray)",
-      "query": "\"Herbal Room Spray\" gomutra cow urine based product",
+      "queries": [
+        "Herbal Room Spray India product",
+        "gomutra cow urine Herbal Room Spray India",
+        "Herbal Room Spray manufacturer India"
+      ],
       "pages": [],
+      "search_results": [],
       "candidates": [],
-      "search_error": "No results found."
+      "search_errors": [
+        "No results found.",
+        "No results found.",
+        "No results found."
+      ]
     },
     {
       "product_id": "KBR-05-021",
       "product_name": "पंचगव्य हर्बल हैंडवॉश (Panchagavya Herbal Hand Wash)",
-      "query": "\"Panchagavya Herbal Hand Wash\" panchagavya cow based product",
+      "queries": [
+        "Panchagavya Herbal Hand Wash India product",
+        "panchagavya Panchagavya Herbal Hand Wash India",
+        "Panchagavya Herbal Hand Wash manufacturer India"
+      ],
       "pages": [],
+      "search_results": [],
       "candidates": [],
-      "search_error": "No results found."
+      "search_errors": [
+        "No results found.",
+        "No results found.",
+        "No results found."
+      ]
     },
     {
       "product_id": "KBR-04-023",
       "product_name": "सूखी बायो-स्लरी खाद (Dry Bio-Slurry Manure)",
-      "query": "\"Dry Bio-Slurry Manure\" bio slurry organic manure product",
+      "queries": [
+        "Dry Bio-Slurry Manure India product",
+        "bio slurry manure Dry Bio-Slurry Manure India",
+        "Dry Bio-Slurry Manure manufacturer India"
+      ],
       "pages": [],
+      "search_results": [],
       "candidates": [],
-      "search_error": "No results found."
+      "search_errors": [
+        "No results found.",
+        "No results found.",
+        "No results found."
+      ]
     },
     {
       "product_id": "CRAFT-0030",
       "product_name": "लकड़ी की wall art / carved panel (Carved Wooden Wall Panel)",
-      "query": "\"Carved Wooden Wall Panel\" Madhya Pradesh handmade artisan product",
+      "queries": [
+        "Carved Wooden Wall Panel India product",
+        "handmade artisan Madhya Pradesh Carved Wooden Wall Panel India",
+        "Carved Wooden Wall Panel manufacturer India"
+      ],
       "pages": [],
+      "search_results": [],
       "candidates": [],
-      "search_error": "No results found."
+      "search_errors": [
+        "No results found.",
+        "No results found.",
+        "No results found."
+      ]
     },
     {
       "product_id": "CRAFT-0040",
       "product_name": "सागर terracotta planter / pot (Terracotta Planter)",
-      "query": "\"Terracotta Planter\" Madhya Pradesh handmade artisan product",
+      "queries": [
+        "Terracotta Planter India product",
+        "handmade artisan Madhya Pradesh Terracotta Planter India",
+        "Terracotta Planter manufacturer India"
+      ],
       "pages": [],
+      "search_results": [],
       "candidates": [],
-      "search_error": "No results found."
+      "search_errors": [
+        "No results found.",
+        "No results found.",
+        "No results found."
+      ]
     },
     {
       "product_id": "CRAFT-0051",
       "product_name": "जूट के bags / file folders (Jute Bag)",
-      "query": "\"Jute Bag\" Madhya Pradesh handmade artisan product",
+      "queries": [
+        "Jute Bag India product",
+        "handmade artisan Madhya Pradesh Jute Bag India",
+        "Jute Bag manufacturer India"
+      ],
       "pages": [],
+      "search_results": [],
       "candidates": [],
-      "search_error": "No results found."
+      "search_errors": [
+        "No results found.",
+        "No results found.",
+        "No results found."
+      ]
     },
     {
       "product_id": "MP-0136",
       "product_name": "coriander spice blends (Coriander Spice Blend)",
-      "query": "\"Coriander Spice Blend\" Indian spice food product",
+      "queries": [
+        "Coriander Spice Blend India product",
+        "Indian spice Coriander Spice Blend India",
+        "Coriander Spice Blend manufacturer India"
+      ],
       "pages": [],
+      "search_results": [],
       "candidates": [],
-      "search_error": "No results found."
+      "search_errors": [
+        "No results found.",
+        "No results found.",
+        "No results found."
+      ]
     },
     {
       "product_id": "CRAFT-0023",
       "product_name": "स्थानीय handloom gamcha / अंगोछा (Handloom Gamcha)",
-      "query": "\"Handloom Gamcha\" Madhya Pradesh handloom product",
+      "queries": [
+        "Handloom Gamcha India product",
+        "handloom Madhya Pradesh Handloom Gamcha India",
+        "Handloom Gamcha manufacturer India"
+      ],
       "pages": [],
+      "search_results": [],
       "candidates": [],
-      "search_error": "No results found."
+      "search_errors": [
+        "No results found.",
+        "No results found.",
+        "No results found."
+      ]
     }
   ]
 }
