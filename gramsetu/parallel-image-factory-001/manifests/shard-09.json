@@ -1,0 +1,28 @@
+{
+  "batch": "PARALLEL-IMAGE-FACTORY-001-09",
+  "category": "spices",
+  "items": [
+    {
+      "product_id": "MP-0136",
+      "product_name": "coriander spice blends",
+      "category_group": "spices",
+      "priority": "P1"
+    },
+    {
+      "product_id": "MP-0163",
+      "product_name": "turmeric spice blends",
+      "category_group": "spices",
+      "priority": "P1"
+    }
+  ],
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "auto_skip_and_retry": true,
+    "human_approval_queue": false,
+    "direct_github_pages_publish": true
+  }
+}
