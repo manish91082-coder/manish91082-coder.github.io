@@ -32,6 +32,12 @@ jobs:
           GRAMSETU_SOURCE_MANIFEST: ${{ inputs.manifest_path || 'gramsetu/parallel-image-factory-v2/MANIFEST.json' }}
           GRAMSETU_SHARDS: '20'
         run: python scripts/gramsetu_make_shards_v2.py
+      - name: Persist shard manifests for worker jobs
+        uses: actions/upload-artifact@v4
+        with:
+          name: gramsetu-v2-shard-manifests
+          path: gramsetu/parallel-image-factory-v2/shards/
+          retention-days: 1
       - id: matrix
         run: echo 'shards=['00','01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19']' >> "$GITHUB_OUTPUT"
   discover:
@@ -53,6 +59,11 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq tesseract-ocr
           python -m pip install --disable-pip-version-check ddgs requests Pillow pytesseract
+      - name: Download prepared shard manifests
+        uses: actions/download-artifact@v4
+        with:
+          name: gramsetu-v2-shard-manifests
+          path: gramsetu/parallel-image-factory-v2/shards/
       - name: Run shard
         env:
           GRAMSETU_MANIFEST: gramsetu/parallel-image-factory-v2/shards/shard-${{ matrix.shard }}.json
