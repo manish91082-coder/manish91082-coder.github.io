@@ -213,5 +213,40 @@
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 1
     }
-  ]
+  ],
+  "visual_review": {
+    "status": "COMPLETED",
+    "approved": 0,
+    "rejected": 6,
+    "production_eligible": 0,
+    "reviewed_at": "2026-12-07",
+    "rejections": [
+      {
+        "product_id": "KBR-04-034",
+        "reason": "Sprayer-in-use photo; depicts application equipment/action, not the foliar spray product itself."
+      },
+      {
+        "product_id": "KBR-04-038",
+        "reason": "Visible GreenGate brand logo, product name and printed bag packaging."
+      },
+      {
+        "product_id": "KBR-04-041",
+        "reason": "Bottles/containers are the dominant image; not product-only liquid material image, label-free criterion not demonstrated."
+      },
+      {
+        "product_id": "KBR-04-043",
+        "reason": "Multiple bottles/containers; not exact microbial culture product form."
+      },
+      {
+        "product_id": "KBR-04-047",
+        "reason": "Bottle/product packaging illustration; not product-only image."
+      },
+      {
+        "product_id": "KBR-04-049",
+        "reason": "Visible MT brand logo and tea imagery; not compost tea extract product."
+      }
+    ]
+  },
+  "accepted_images": 0,
+  "published_candidates_are_review_only": true
 }
