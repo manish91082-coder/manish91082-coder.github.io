@@ -961,3 +961,12 @@ Added reusable preflight workflow `gramsetu-candidate-preflight.yml` and script 
 Preflight run 47779951697 succeeded, artifact 16042306662. Two of three images downloaded; KBR-04-024 returned 404. Visual inspection: KBR-04-023 image carries prominent overlay text “BIO-SLURRY (DRIED)”, not suitable for the required product-only image. KBR-04-039 is a generic dark compost image and source page does not establish mushroom compost, so exact-form mismatch. Zero candidates from this first preflight are publish-ready. No image was published, and this is the correct QA outcome.
 
 Committed stricter product relevance gates in `scripts/gramsetu_text_image_discovery.py`: block common unrelated result categories, require stronger product-name overlap in search title/page text, and reject unrelated pages before extracting binaries. This prevents BATCH60 false positives from being repeated at scale. Next: strict rediscovery for unfilled selected SKUs, preflight in 20–25 item chunks, then use the generic preview publisher for only exact, brand-free, distinct candidates. Rights remain pending; production stays gated.
+
+
+## 2026-12-07 · BATCH61 strict semantic discovery validation
+- Replaced the prior mixed/noisy 10-SKU text-discovery request with a controlled 10-SKU validation batch spanning crafts, textiles, Panchagavya home-care, spices and dehydrated produce.
+- Trigger commit: `0da0a1b7cb64d4ac5d0dabe0111e137355dc8ccc`.
+- Immediate workflow-run lookup returned no run yet; execution is therefore recorded as dispatched but not confirmed. Do not report candidates until the Actions result and artifact are inspected.
+- No image was promoted, preview-published, or counted as a new SKU image in this step. Existing QA gates remain unchanged: exact product/form match, product-only pixels, no company logo/name, no watermark, and distinct image per SKU.
+- Selected-200 last verified ledger remains 73 preview-published / 121 pending discovery / 6 mapping hold; 0 human approvals and 0 production embeds in that ledger.
+- Next: verify the BATCH61 Actions run, inspect its JSON report and full-resolution contact sheet, reject false positives, then prepare a maximum 20–25 item preflight chunk. Update this continuity file and `status.json` after every substantial execution response.
