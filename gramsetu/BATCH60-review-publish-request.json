@@ -212,5 +212,6 @@
       "expected_webp_sha256": "7cdcfcebbc7b1bf0ef29f0060ef29d7327f02246bc711a680f51f5107d07b372"
     }
   ],
-  "publish_revision": 2
+  "publish_revision": 2,
+  "run_token": "20261207-reuse-existing-webps-v2"
 }
