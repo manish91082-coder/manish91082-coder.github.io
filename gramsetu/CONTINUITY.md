@@ -1287,3 +1287,12 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - Read-only Neon check confirms GRAMSETU-FULL-1110-V1-50-B42C still has 1,110 expected SKUs, 0 candidate rows, 0 binary uploads, 0 approvals and 0 embeds while aggregation is pending. This is correct; no premature partial-shard sync was made. Previous 118-SKU retry remains separately recorded with 11 candidate rows.
 - Updated gramsetu/status.json with 18 completed discovery shards, 2 running, 0 failures and the exact next step. Status commit: 963e4ed40a98bc392ff59321926a30f13ff23c01.
 - Next: poll only the two remaining jobs, then inspect aggregate results and candidate gallery before any Neon writes. All candidate records must remain review-only; production stays untouched.
+
+
+## 80. Full 1,110-SKU wave at 19/20 discovery shards — 7 December 2026, 20:30 IST
+
+- GitHub Actions run 47847846931 now reports 19/20 discovery shards completed successfully. The sole remaining job is discovery shard 03; its current step is Run isolated shard. Prepare remains SUCCESS, with no failed or queued jobs. Aggregate is waiting on that final shard.
+- The final shard has not been restarted. A job-log download attempted before completion returned BlobNotFound, so no failure is inferred; the job's step summary still reports it actively running.
+- Updated gramsetu/status.json with 19 completed discovery shards, one running shard, zero failures and the exact run state. Status commit: 283213156b720c53eb3758ef8f86d9833372da97.
+- Neon batch remains unchanged at 1,110 expected, zero candidates synced, zero binaries, zero approvals and zero embeds. No premature partial output has been written.
+- Immediate next action: continue monitoring shard 03. Once it completes, verify aggregate job, retrieve results.json and candidate gallery, reconcile all 1,110 IDs, and only then sync review-only candidate records.
