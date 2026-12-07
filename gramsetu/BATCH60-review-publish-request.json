@@ -44,6 +44,14 @@
       "expected_webp_sha256": "233a3283d2b3c71e5dfdcaa3543d8cc186cab845f23e79b79bcd87d8da44c2fc"
     },
     {
+      "sku": "CRAFT-0020",
+      "product_name": "महेश्वरी stole / dupatta",
+      "image_url": "https://itokri.com/cdn/shop/files/orange-handloom-silk-cotton-maheshwari-dupatta-zari-border-04-dupattas-627.jpg?v=1775642911",
+      "source_page_url": "https://itokri.com/products/handloom-silk-cotton-maheshwari-dupatta-with-zari-border-04-2025-1718-1-4",
+      "expected_source_sha256": "6accd128cf47843a34983af39b23a9493cdcb9e8ccb42c2f705ba943662c8bf8",
+      "expected_webp_sha256": "04e7a10c089aeec37376bcf23ed759f72ee5b3bb42e2695ec56717ac73f44996"
+    },
+    {
       "sku": "CRAFT-0029",
       "product_name": "हाथ से तराशी लकड़ी की मूर्ति",
       "image_url": "https://api.indianhandicraftshop.com/uploads/1779514312471-564529348.jpeg",
@@ -58,14 +66,6 @@
       "source_page_url": "https://www.mptourism.com/leather-toys-of-indore-madhya-pradesh.html",
       "expected_source_sha256": "097e67a7eab3d1239626e0a0e9d2e7f691cbc32d0ac667870972f6180e11a4c5",
       "expected_webp_sha256": "ed0d6329b1a87428de9b645a0eaf0ec41aa955223003929c02195ff406db4e80"
-    },
-    {
-      "sku": "CRAFT-0032",
-      "product_name": "लकड़ी का puzzle / educational toy",
-      "image_url": "https://skillotoys.com/cdn/shop/files/BuyWoodenIndiaElephantPuzzleBoard-SkilloToys_1.jpg?v=1686676889&width=1946",
-      "source_page_url": "https://skillotoys.com/products/wooden-india-elephant-puzzle-board",
-      "expected_source_sha256": "936c1e507cc11e5502b265c247b2b22ef2a32e6de3125ed5617d041bf7178594",
-      "expected_webp_sha256": "70b6feffe557bf077db76a4a27b23784b6084c86aa06a6daa64de02e303c6a7c"
     },
     {
       "sku": "CRAFT-0033",
