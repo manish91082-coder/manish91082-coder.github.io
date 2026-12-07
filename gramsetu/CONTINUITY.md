@@ -3507,3 +3507,16 @@
 - Next: full-resolution QA on the remaining 57 assets, starting with 21 holds and 36 pending; only exact-form, brand-free, unpackaged, integrity-checked, rights-cleared images may be promoted. Keep the remaining 1,013 SKU discovery queue intact and do not rerun completed discovery.
 
 - Controlled test gallery 47896660909 was also QA-filtered: MP-0142's labelled pickle jar was rejected/hidden; 7 of 8 test candidate cards remain visible for review, with 0 production approvals. Updated results commit 5b802e6 and gallery HTML commit 7b976e0.
+
+## 22. GitHub Pages deployment PASS and public gallery verification — 8 December 2026
+
+- Root .nojekyll committed as b75b55561cad970b15913e8cbdf7679f3a70889d because this repository is a static HTML site with no Jekyll/Liquid templates; this bypasses unnecessary Jekyll processing.
+- GitHub Pages build/deployment run [47899401061](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47899401061), run #693, completed SUCCESS: build job success, deploy job success, final run conclusion success.
+- Earlier Pages build #692 was cancelled when a higher-priority request was queued; #693 deployed the latest main branch successfully.
+- Public live dashboard verified at https://manish91082-coder.github.io/gramsetu/; its updated V7 QA summary is visible.
+- Public recovered gallery verified at https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/: 57 visible candidate cards; 40 rejected cards are hidden. 21 hold labels and 36 full-size-QA-pending items remain review-only.
+- Public QA audit JSON verified at https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/QA-AUDIT.json.
+- Public controlled gallery verified at https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/: 7 visible candidates; labelled MP-0142 is rejected/hidden.
+- Neon totals across all batches: 115 WEBP_READY rows / 103 unique SKUs; 47 HTML_EMBEDDED rows / 47 unique SKUs; 338 REMOTE_CANDIDATE rows / 221 unique SKUs; 311 REJECTED rows / 161 unique SKUs; 32 PENDING rows / 23 unique SKUs. These are cross-batch records, not a single V7 batch count.
+- Dashboard static fallback metrics corrected to 162 review WebP records (WEBP_READY + HTML_EMBEDDED), 47 review HTML embeds, and 128 cumulative thumbnail-screened candidate records. Dynamic refresh continues to read Neon + status.json.
+- Production approval remains 0. The next stage is full-resolution QA of the 57 visible V7 candidates, not another full 1,110-SKU discovery wave.

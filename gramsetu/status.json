@@ -2784,7 +2784,7 @@
     "new_webp_files": 0
   },
   "review_webp_files": 162,
-  "review_html_embedded": 194,
+  "review_html_embedded": 47,
   "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/batch-02-review.html",
   "batch48": {
     "status": "QA_COMPLETE",
@@ -5022,7 +5022,7 @@
     "production_eligible": 0,
     "aggregate_patch_runtime_verified": true,
     "main_html_source_updated": true,
-    "pages_runtime_verified": false,
+    "pages_runtime_verified": true,
     "decision": "V7 aggregate rebase patch passed a real 20-SKU test. Original 97-image gallery recovered from archived artifacts and committed to main; Neon has 97 WEBP_READY unique SKU rows. All candidates remain review-only. Main HTML reads status.json/Neon and now links both galleries; Pages live rendering still needs independent verification.",
     "next": "Run full-resolution visual/product-form/brand QA on the recovered 97 assets; quarantine obvious mismatches. Then improve semantic retrieval and create a targeted manifest from remaining pending SKUs. Do not repeat completed discovery.",
     "visual_qa": {
@@ -5039,7 +5039,25 @@
     "qa_audit_commit": "404057bdec46e782b1fee26120eb17d708d72185",
     "controlled_test_visible_gallery_cards": 7,
     "controlled_test_rejected": 1,
-    "main_dashboard_filter_applied": true
+    "main_dashboard_filter_applied": true,
+    "pages_deployment_run_id": 47899401061,
+    "pages_deployment_status": "SUCCESS",
+    "main_dashboard_live_verified": true,
+    "recovered_gallery_live_cards": 57,
+    "controlled_gallery_live_cards": 7,
+    "qa_audit_live_verified": true,
+    "neon_asset_status_totals": {
+      "webp_ready_rows": 115,
+      "webp_ready_unique_skus": 103,
+      "html_embedded_rows": 47,
+      "html_embedded_unique_skus": 47,
+      "remote_candidate_rows": 338,
+      "remote_candidate_unique_skus": 221,
+      "rejected_rows": 311,
+      "rejected_unique_skus": 161,
+      "pending_rows": 32,
+      "pending_unique_skus": 23
+    }
   },
   "visual_brand_screen_candidates": 128,
   "v7_2_benchmark": {
@@ -5157,7 +5175,10 @@
     "recovery_commit": "2ccdab75c6338623f74d9ccbeb5b3be392b8ea87",
     "visual_qa_rejected": 40,
     "visual_qa_hold": 21,
-    "full_size_qa_pending": 36
+    "full_size_qa_pending": 36,
+    "live_gallery_verified": true,
+    "visible_review_cards": 57,
+    "qa_audit_live": true
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -5221,7 +5242,8 @@
     "visual_qa_rejected": 1,
     "visible_review_candidates": 7,
     "gallery_results_commit": "5b802e6c010ec6540cb34d50514cf51382724199",
-    "gallery_html_commit": "7b976e0c952d651269cf6e6a704e927031db8b0d"
+    "gallery_html_commit": "7b976e0c952d651269cf6e6a704e927031db8b0d",
+    "live_gallery_verified": true
   },
   "post_recovery_plan": {
     "next_stage": "V7-57-CANDIDATE-FULL-RESOLUTION-QA",
@@ -5367,5 +5389,21 @@
       "product_id": "OPP-0133",
       "reason": "Jute bag form appears relevant, but source is a corporate-products listing; provenance/rights need review."
     }
-  ]
+  ],
+  "pages_deployment": {
+    "run_id": 47899401061,
+    "run_number": 693,
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47899401061",
+    "source_commit": "b75b55561cad970b15913e8cbdf7679f3a70889d",
+    "build_status": "SUCCESS",
+    "deploy_status": "SUCCESS",
+    "conclusion": "SUCCESS",
+    "static_site_optimization_commit": "b75b55561cad970b15913e8cbdf7679f3a70889",
+    "live_main_dashboard_verified": true,
+    "live_recovered_gallery_verified": true,
+    "live_qa_audit_verified": true,
+    "live_controlled_gallery_verified": true,
+    "verified_at": "2026-12-07T19:12:14Z",
+    "notes": "Added root .nojekyll to bypass unnecessary Jekyll processing. Pages build #692 was cancelled while a higher-priority request waited; build #693 then completed successfully."
+  }
 }
