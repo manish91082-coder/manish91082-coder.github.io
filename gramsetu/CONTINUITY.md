@@ -1267,3 +1267,13 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - Updated GitHub `status.json` with run ID, manifest, prepare verification and live matrix state. Commit: `c26e75403603911547ebf909ae529eec134222e0`.
 - Neon `gramsetu_media_batches` now has `GRAMSETU-FULL-1110-V1-50-B42C` (expected_skus=1110, status=RESEARCH). Neon `gramsetu_project_continuity` updated with the run and monitoring step. No production media assets were added.
 - Next: poll run 47847846931; confirm shard completions and aggregator. Then parse its results.json, upsert only candidate records to Neon with pending QA statuses, and keep all production counters at zero unless verified.
+
+
+## 78. Full 1,110-SKU V6 live execution refresh — 7 December 2026, 20:28 IST
+
+- Re-read the canonical gramsetu/status.json and this continuity file from main; the current execution remains the full 1,110-SKU run, not the earlier 118-SKU retry.
+- Polled GitHub Actions run 47847846931: prepare job SUCCESS; 12/20 discovery shards SUCCESS; 8/20 discovery shards IN_PROGRESS; 0 queued; 0 failed; aggregate remains WAITING.
+- Confirmed the run has already produced shard artifacts for completed work. These are partial execution artifacts, not the final aggregate and not a candidate/production count.
+- Updated gramsetu/status.json to correct the stale shard counters and record this exact observation. Status update commits: 75e878d196ed902a6c785d88251fe595d1a4f8a8 and reconciliation correction 58f71ff374a02e1cd2294b876d9d01bd78a209f1.
+- No completed work was repeated. No Neon candidate writes, public review/production bucket writes, human approvals or catalogue embeds were made during this checkpoint.
+- Immediate next action: poll only run 47847846931 until all remaining eight shards finish; then inspect the aggregate report and reconcile all 1,110 requested IDs into candidate vs pending/no-match. Publish only candidate previews, apply strict SKU/product-form/brand/source QA, and sync review-only ledger rows idempotently. Production remains blocked until every required approval and integration check passes.
