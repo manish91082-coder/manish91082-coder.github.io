@@ -741,3 +741,12 @@ The previous Section 43 transfer blocker is resolved through the existing author
 
 ### Next execution point
 Continue the existing selected-200 pending queue at 131 SKUs, not from the first 200 and not from a blank search. Exclude 63 already preview-published SKUs; resolve 6 mapping holds separately. Complete pixel/rights review for the two newly published candidates, then prioritize the unresolved exact-form image gaps CRAFT-0062 (higher-resolution Gwalior rug) and CRAFT-0038 (actual Datia/Tikamgarh bell). All new candidates must be checked against the full historical candidate and media ledgers before processing.
+
+
+## 46. BATCH61 notebook candidate preflight — 7 December 2026
+
+- Candidate 531 for KBR-06-027 was found from Namaste-UK's Recycled Dung & Tea Paper Notebook page. The source page explicitly states the paper uses elephant dung, cow dung, tea leaves and recycled cotton rags; this is a blended material, not a pure cow-dung-only product. Keep material suitability pending until the SKU spec allows this blend.
+- Image preview appears to show a notebook with generic “Cow Dung Paper Notebook” text and no company/seller logo. It is a provisional visual candidate only; full-resolution review and rights remain pending.
+- GitHub Actions preflight run 47769602701 failed at direct source-image download with HTTP 403. No binary was downloaded, no WebP was generated, and nothing was published. Do not count it as an image completion.
+- Candidate 531 remains PENDING; candidate 532 for KBR-06-023 remains a form HOLD because a generic decorative storage box does not prove jewellery-box function.
+- Next: seek an alternate accessible source image for KBR-06-027 with the same exact notebook form and an acceptable material blend; do not retry the blocked source URL unchanged. Continue remaining selected-scope pending items from the live Neon tracker.
