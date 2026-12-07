@@ -1,6 +1,6 @@
 {
   "batch": "BATCH60",
-  "purpose": "Second BATCH60 textile-source full-resolution QA export. Download actual product images, convert to WebP in a short-lived artifact, inspect all pixels before publishing.",
+  "purpose": "BATCH60 combined textile + handicraft candidate QA export. Download actual product images, convert to WebP in a short-lived cloud artifact, inspect all pixels before publishing.",
   "items": [
     {
       "sku": "CRAFT-0010",
@@ -50,6 +50,41 @@
       "category": "textiles",
       "image_url": "https://itokri.com/cdn/shop/files/handloom-silk-cotton-maheshwari-dupatta-zari-border-04-dupattas-885.jpg?v=1774694451",
       "source_page_url": "https://itokri.com/products/handloom-silk-cotton-maheshwari-dupatta-with-zari-border-04-2025-1718-1-4"
+    },
+    {
+      "sku": "CRAFT-0029",
+      "product_name": "हाथ से तराशी लकड़ी की मूर्ति",
+      "category": "crafts",
+      "image_url": "https://api.indianhandicraftshop.com/uploads/1779514312471-564529348.jpeg",
+      "source_page_url": "https://indianhandicraftshop.com/"
+    },
+    {
+      "sku": "CRAFT-0031",
+      "product_name": "इंदौर handmade leather toy",
+      "category": "crafts",
+      "image_url": "https://www.mptourism.com/web/image/catalog/New%20blogs/indore.leather-toys.jpg",
+      "source_page_url": "https://www.mptourism.com/leather-toys-of-indore-madhya-pradesh.html"
+    },
+    {
+      "sku": "CRAFT-0032",
+      "product_name": "लकड़ी का puzzle / educational toy",
+      "category": "crafts",
+      "image_url": "https://skillotoys.com/cdn/shop/files/BuyWoodenIndiaElephantPuzzleBoard-SkilloToys_1.jpg?v=1686676889&width=1946",
+      "source_page_url": "https://skillotoys.com/products/wooden-india-elephant-puzzle-board"
+    },
+    {
+      "sku": "CRAFT-0033",
+      "product_name": "धोकरा / bell-metal animal figurine",
+      "category": "crafts",
+      "image_url": "https://i.etsystatic.com/24790918/c/785/785/0/123/il/e8da36/2720736886/il_600x600.2720736886_ruu2.jpg",
+      "source_page_url": "https://www.etsy.com/market/dhokra"
+    },
+    {
+      "sku": "CRAFT-0034",
+      "product_name": "धोकरा tribal musician / dancer sculpture",
+      "category": "crafts",
+      "image_url": "https://www.sowpeace.in/cdn/shop/products/you-me-gold-and-wesowpeacedokdklbrtt-128514.jpg?v=1697935278",
+      "source_page_url": "https://www.sowpeace.in/collections/dokra"
     }
   ]
 }
