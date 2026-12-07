@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T10:45:00+05:30",
+  "updated_at": "2026-12-07T10:43:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 62,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "LIVE_WITH_22_IMAGE_BATCH60_GALLERY_AND_200_SKU_QUEUE",
+  "site_status": "LIVE_WITH_25_IMAGE_BATCH60_GALLERY_AND_200_IMAGE_QA_IN_PROGRESS",
   "deployment_commit": "cb4ae58a1d08a83b736e89b2663f2d05b1be780d",
   "database_api": {
     "enabled": true,
@@ -1254,12 +1254,11 @@
   },
   "selected_200_scope": {
     "total": 200,
-    "webp_review_assets_ready": 54,
-    "pending_discovery": 146,
-    "human_approved": 0,
-    "production_embedded": 0,
+    "preview_published_rights_pending": 51,
     "mapping_hold": 6,
-    "preview_published_rights_pending": 48
+    "pending_discovery": 143,
+    "human_approved": 0,
+    "production_embedded": 0
   },
   "batch43_gobar": {
     "total_skus": 32,
@@ -1794,12 +1793,12 @@
     "mapping_hold": 2,
     "rejected_assets": 1
   },
-  "review_html_embeds": 62,
+  "review_html_embeds": 65,
   "batch56_assets_rejected": [
     "KBR-06-027",
     "KBR-06-032"
   ],
-  "reviewable_webp_files": 62,
+  "reviewable_webp_files": 65,
   "rejected_webp_audit_files": 7,
   "pending_discovery_after_rejections": [
     "KBR-06-004",
@@ -1876,7 +1875,7 @@
   "brand_pixel_pass_mapping_hold": 6,
   "latest_source_commit": "c8e834be4256ad79330b777ba360a5dd9e89dd78",
   "github_pages_deployment_for_latest_commit": "SUCCESS",
-  "active_review_webp_files": 62,
+  "active_review_webp_files": 65,
   "active_review_sku_ids": 56,
   "full_resolution_active_checked": 40,
   "full_resolution_active_pending": 0,
@@ -1956,22 +1955,32 @@
     "exact_form_brand_free_passes": 22,
     "rejected": 16,
     "pending_alternate_or_unverified": 7,
-    "webp_uploaded": 22,
-    "html_embedded": 22,
+    "webp_uploaded": 25,
+    "html_embedded": 25,
     "approved_assets": 0,
     "gallery_url": "https://manish91082-coder.github.io/gramsetu/batch60-review-gallery.html",
-    "gallery_img_tags": 22,
+    "gallery_img_tags": 25,
     "pages_deployment_status": "success",
-    "pages_deployment_commit": "cb4ae58a1d08a83b736e89b2663f2d05b1be780d"
+    "pages_deployment_commit": "cb4ae58a1d08a83b736e89b2663f2d05b1be780d",
+    "candidate_rows": 414,
+    "bulk_discovery_skus_queried": 152,
+    "bulk_discovery_images_downloaded": 347,
+    "bulk_discovery_skus_with_candidates": 146,
+    "bulk_discovery_skus_with_three_candidates": 99,
+    "bulk_discovery_skus_zero_candidates": 6,
+    "visual_qa_batch_images": 200,
+    "visual_qa_batch_status": "IN_PROGRESS",
+    "exact_form_brand_free_passes_published": 25,
+    "rejected_candidates": 17
   },
-  "selected_scope_preview_published": 48,
+  "selected_scope_preview_published": 51,
   "selected_scope_mapping_hold": 6,
-  "selected_scope_pending_discovery": 146,
-  "github_pages_review_assets": 25,
+  "selected_scope_pending_discovery": 143,
+  "github_pages_review_assets": 28,
   "neon_review_bucket_objects": 32,
   "neon_review_bucket_ledgered": 9,
   "neon_review_bucket_legacy_unledgered": 23,
-  "media_asset_rows": 76,
+  "media_asset_rows": 79,
   "total_html_image_tags": 91,
   "html_gallery_pages": 15,
   "unique_sku_ids_across_html": 56
