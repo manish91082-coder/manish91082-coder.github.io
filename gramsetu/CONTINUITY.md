@@ -3494,3 +3494,14 @@
 - Initial source-title audit flags semantic/provenance mismatches that must be rejected or manually resolved before approval; examples include Betul teak mapped to a Guatemalan bowl, Jhābua lacquerware mapped to Japanese urushi, and cheese slices mapped to a cheese wheel.
 - Next stage: full-resolution image-by-image QA of the 97 recovered assets, exact product-form validation, visible brand/logo/text/watermark screening, duplicate and rights/provenance review. Quarantine mismatches; do not use the current V7 retrieval profile for another full 1,110-SKU wave.
 - Remaining discovery queue stays 1,013. After QA and retrieval-quality improvement, generate a targeted pending-only manifest. Do not repeat completed discovery.
+
+## 21. Visual thumbnail QA of recovered V7 assets — 8 December 2026
+
+- Downloaded and visually inspected the original 20 shard contact sheets and all 97 recovered SKU-specific WebP candidates. This was a thumbnail-level triage, not full-size legal/rights approval.
+- 40 of 97 candidates were rejected and quarantined: 13 visible branded/labelled packaging or pack images, plus 28 wrong/unproven product-form mismatches (one SKU overlaps both groups).
+- 21 additional candidates are held for source/provenance/semantic confirmation. Examples: Betul teak mapped to a Guatemalan bowl; Jhabua and Alirajpur lacquerware mapped to Japanese urushi; Mandla terracotta mapped to a South American idol; other generic sources without exact district/product evidence.
+- 36 remaining candidates are still full-size QA pending. None of the 57 retained/held candidates is approved for production; rights remain unknown.
+- Neon updates were applied non-destructively: original batch 47893554762 now has 40 rows asset_status=REJECTED (27 product-form rejects, 12 brand rejects, 1 both) and 57 rows WEBP_READY/PENDING. Controlled test batch 47896660909 has 1 rejected candidate and 7 WEBP_READY/PENDING.
+- QA report committed at gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/QA-AUDIT.json. Gallery index hides the 40 rejected cards, labels 21 held cards, and leaves 36 as full-size QA pending.
+- Main dashboard HTML updated in commit 6f3fc414284615b63f78d7ce04fc2e47af8427e9 to filter the rejected product IDs and label hold status. GitHub Pages live browser rendering remains unverified; the canonical Git source and Neon records are verified.
+- Next: full-resolution QA on the remaining 57 assets, starting with 21 holds and 36 pending; only exact-form, brand-free, unpackaged, integrity-checked, rights-cleared images may be promoted. Keep the remaining 1,013 SKU discovery queue intact and do not rerun completed discovery.
