@@ -1,0 +1,275 @@
+{
+  "batch": "BATCH62",
+  "skus_requested": 3,
+  "candidate_images_downloaded": 3,
+  "skus_with_candidates": 1,
+  "policy": {
+    "product_schema_required": true,
+    "collection_pages_rejected": true,
+    "minimum_dimensions_px": 300,
+    "source_binary_dedup": true,
+    "no_auto_publish": true
+  },
+  "rows": [
+    {
+      "product_id": "KBR-05-020",
+      "product_name": "पंचगव्य प्रीमियम फार्म पैक (Premium Farm Pack)",
+      "queries": [
+        "\"Premium Farm Pack\" product India",
+        "panchagavya cow based \"Premium Farm Pack\" product",
+        "\"Premium Farm Pack\" manufacturer product page India"
+      ],
+      "pages": [
+        {
+          "url": "https://www.indiapost.gov.in/mail&Parcel/mailproducts/internationalservices/inttrackedpackets",
+          "rejected": "PAGE_FETCH_OR_SCHEMA_FAILURE",
+          "error": "HTTPSConnectionPool(host='www.indiapost.gov.in', port=443): Read timed out. (read timeout=12)"
+        },
+        {
+          "url": "https://organicfoodsindia.com/",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://mfpindia.in/",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://www.amitexindia.com/",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://www.samsonite.in/",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://skippi.in/",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://www.vsttractors.com/",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://catchfoods.com/",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://abcfruits.com/",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://shimlahills.com/",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://regalkitchenfoods.com/",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://ariesagro.com/",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://fermentislife.com/",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://www.greenproventures.com/",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        }
+      ],
+      "candidates": [],
+      "search_errors": [
+        "No results found."
+      ]
+    },
+    {
+      "product_id": "KBR-04-041",
+      "product_name": "प्रीमियम तरल जैव उर्वरक (Premium Liquid Bio Fertilizer)",
+      "queries": [
+        "\"Premium Liquid Bio Fertilizer\" product India",
+        "bio fertilizer organic manure \"Premium Liquid Bio Fertilizer\" product",
+        "\"Premium Liquid Bio Fertilizer\" manufacturer product page India"
+      ],
+      "pages": [
+        {
+          "url": "https://www.amazon.in/ARIHANT-Fertilizer-Horticulture-Enzyme-Based-Formulation/dp/B0FFZ81X44",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://www.amazon.in/biofertilizer-liquid/s?k=biofertilizer+liquid",
+          "rejected": "PAGE_FETCH_OR_SCHEMA_FAILURE",
+          "error": "503 Server Error: Service Unavailable for url: https://www.amazon.in/biofertilizer-liquid/s?k=biofertilizer+liquid"
+        },
+        {
+          "url": "https://www.agriplexindia.com/collections/liquid-biofertilizers",
+          "rejected": "COLLECTION_OR_CATEGORY_URL"
+        },
+        {
+          "url": "https://www.exportersindia.com/indian-suppliers/liquid-bio-fertilizer.htm",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://www.tradeindia.com/manufacturers/liquid-bio-fertilizer.html",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://iplbiologicals.com/product/bio-npk-ltr/",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://www.iffco.in/en/liquid-consortia",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Organic_fertilizer",
+          "rejected": "PAGE_FETCH_OR_SCHEMA_FAILURE",
+          "error": "429 Client Error: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please cont"
+        },
+        {
+          "url": "https://www.oakleyacresfarms.com/product-page/organic-sheep-manure",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://www.bobvila.com/reviews/best-organic-fertilizers/",
+          "title": "The Best Organic Fertilizers of 2026",
+          "product_schema_match": true,
+          "images_found": 8,
+          "candidates_downloaded": 3
+        }
+      ],
+      "candidates": [
+        {
+          "rank": 1,
+          "image_url": "https://www.bobvila.com/wp-content/uploads/2026/05/Brut-Organic-Worm-Castings-for-Plants.jpg?quality=85",
+          "source_page_url": "https://www.bobvila.com/reviews/best-organic-fertilizers/",
+          "source_title": "The Best Organic Fertilizers of 2026",
+          "source_sha256": "4ada8d404de51be1cef1d7b86aa2992e00415cca768560de3f4e04dea65d91e6",
+          "webp_sha256": "811fadc8078d40752d8b19234e42bb6f26f7d1ebbd8456e670ecebd96e018f82",
+          "width": 1500,
+          "height": 1500,
+          "webp_path": "gramsetu/batch62-output/webp/KBR-04-041__1.webp",
+          "download_status": "DOWNLOADED_UNREVIEWED",
+          "product_schema_match": true
+        },
+        {
+          "rank": 2,
+          "image_url": "https://www.bobvila.com/wp-content/uploads/2026/05/Grow-Queen-All-in-One-Complete-Organic-Plant-Food.jpg?quality=85",
+          "source_page_url": "https://www.bobvila.com/reviews/best-organic-fertilizers/",
+          "source_title": "The Best Organic Fertilizers of 2026",
+          "source_sha256": "f10181a73b902cf0f1929e2a63ab6b6912f4c85ae90ec995bfb7a5e82a53dd2d",
+          "webp_sha256": "b3bc2d03da59878ef796aa4f6c316791e7f3ea2d8b3fbeab022b7eb5e8cf9b7d",
+          "width": 1500,
+          "height": 1500,
+          "webp_path": "gramsetu/batch62-output/webp/KBR-04-041__2.webp",
+          "download_status": "DOWNLOADED_UNREVIEWED",
+          "product_schema_match": true
+        },
+        {
+          "rank": 3,
+          "image_url": "https://www.bobvila.com/wp-content/uploads/2026/05/Neptunes-Harvest-Fish-Seaweed-Liquid-Fertilizer.jpg?quality=85",
+          "source_page_url": "https://www.bobvila.com/reviews/best-organic-fertilizers/",
+          "source_title": "The Best Organic Fertilizers of 2026",
+          "source_sha256": "ae72740c8c934bb647a5e1c7a9da9b2f5623a2c92550eb484e04c429167cda00",
+          "webp_sha256": "2eb8f73c6cd6d99aedf77010db79c70f4958b268cba7ac98af4db5b0cb83226e",
+          "width": 1500,
+          "height": 1500,
+          "webp_path": "gramsetu/batch62-output/webp/KBR-04-041__3.webp",
+          "download_status": "DOWNLOADED_UNREVIEWED",
+          "product_schema_match": true
+        }
+      ]
+    },
+    {
+      "product_id": "CRAFT-0040",
+      "product_name": "सागर terracotta planter / pot",
+      "queries": [
+        "\"सागर terracotta planter / pot\" product India",
+        "Madhya Pradesh handmade artisan \"सागर terracotta planter / pot\" product",
+        "\"सागर terracotta planter / pot\" manufacturer product page India"
+      ],
+      "pages": [
+        {
+          "url": "https://www.amazon.in/terracotta-planters/s?k=terracotta+planters",
+          "rejected": "PAGE_FETCH_OR_SCHEMA_FAILURE",
+          "error": "503 Server Error: Service Unavailable for url: https://www.amazon.in/terracotta-planters/s?k=terracotta+planters"
+        },
+        {
+          "url": "https://www.amazon.in/Terracotta-Pots/s?k=Terracotta+Pots",
+          "rejected": "PAGE_FETCH_OR_SCHEMA_FAILURE",
+          "error": "503 Server Error: Service Unavailable for url: https://www.amazon.in/Terracotta-Pots/s?k=Terracotta+Pots"
+        },
+        {
+          "url": "https://dir.indiamart.com/impcat/terra-cotta-planter.html",
+          "rejected": "PAGE_FETCH_OR_SCHEMA_FAILURE",
+          "error": "429 Client Error: Too Many Requests for url: https://dir.indiamart.com/impcat/terra-cotta-planter.html"
+        },
+        {
+          "url": "https://www.etsy.com/in-en/market/terracotta_planter",
+          "rejected": "COLLECTION_OR_CATEGORY_URL"
+        },
+        {
+          "url": "https://dir.indiamart.com/impcat/terracotta-pots.html",
+          "rejected": "PAGE_FETCH_OR_SCHEMA_FAILURE",
+          "error": "429 Client Error: Too Many Requests for url: https://dir.indiamart.com/impcat/terracotta-pots.html"
+        },
+        {
+          "url": "https://harshdeepindia.com/",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://mybageecha.com/collections/buy-terracotta-pots",
+          "rejected": "COLLECTION_OR_CATEGORY_URL"
+        },
+        {
+          "url": "https://bino.bot/find/handmade-terracotta-pottery-madhya-pradesh-home-decor",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://shop.gaatha.com/buy-handicrafts-madhya-pradesh",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://www.facebook.com/Design.Sachii/posts/bring-a-piece-of-madhya-pradeshs-rich-culture-and-craftsmanship-to-your-garden-w/713869777423135/",
+          "rejected": "PAGE_FETCH_OR_SCHEMA_FAILURE",
+          "error": "400 Client Error: Bad Request for url: https://www.facebook.com/Design.Sachii/posts/bring-a-piece-of-madhya-pradeshs-rich-culture-and-craftsmanship-to"
+        },
+        {
+          "url": "https://travel.india.com/guide/web-stories/7-handicraft-markets-one-can-shop-in-madhya-pradesh-7272746/",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://www.mptourism.com/terracotta-art-of-madhya-pradesh.html",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://bino.bot/find/madhya-pradesh-handmade-terracotta-pottery-kesur",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://dir.indiamart.com/impcat/terra-cotta-planter.html?biz=10",
+          "rejected": "PAGE_FETCH_OR_SCHEMA_FAILURE",
+          "error": "429 Client Error: Too Many Requests for url: https://dir.indiamart.com/impcat/terra-cotta-planter.html?biz=10"
+        },
+        {
+          "url": "https://www.indiamart.com/polytek-india/",
+          "rejected": "PAGE_FETCH_OR_SCHEMA_FAILURE",
+          "error": "429 Client Error: Too Many Requests for url: https://www.indiamart.com/polytek-india/"
+        },
+        {
+          "url": "https://www.exportersindia.com/indian-suppliers/terracotta-pot.htm",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://www.terracottabysachii.com/",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        },
+        {
+          "url": "https://www.exportersindia.com/indian-suppliers/terracotta.htm",
+          "rejected": "NO_EXACT_PRODUCT_SCHEMA"
+        }
+      ],
+      "candidates": []
+    }
+  ]
+}
