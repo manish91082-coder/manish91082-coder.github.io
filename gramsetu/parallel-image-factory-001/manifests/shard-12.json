@@ -1,0 +1,52 @@
+{
+  "batch": "PARALLEL-IMAGE-FACTORY-001-12",
+  "category": "textiles",
+  "items": [
+    {
+      "product_id": "CRAFT-0012",
+      "product_name": "नंदना print stole / dupatta",
+      "category_group": "textiles",
+      "priority": "P2"
+    },
+    {
+      "product_id": "CRAFT-0015",
+      "product_name": "हैंड ब्लॉक प्रिंट home décor fabric",
+      "category_group": "textiles",
+      "priority": "P2"
+    },
+    {
+      "product_id": "CRAFT-0023",
+      "product_name": "स्थानीय handloom gamcha / अंगोछा",
+      "category_group": "textiles",
+      "priority": "P2"
+    },
+    {
+      "product_id": "CRAFT-0052",
+      "product_name": "जूट / प्राकृतिक रेशा baskets और storage",
+      "category_group": "textiles",
+      "priority": "P2"
+    },
+    {
+      "product_id": "CRAFT-0063",
+      "product_name": "अलीराजपुर Punja durrie",
+      "category_group": "textiles",
+      "priority": "P2"
+    },
+    {
+      "product_id": "CRAFT-0065",
+      "product_name": "शहडोल Dari / Kaleen",
+      "category_group": "textiles",
+      "priority": "P2"
+    }
+  ],
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "auto_skip_and_retry": true,
+    "human_approval_queue": false,
+    "direct_github_pages_publish": true
+  }
+}
