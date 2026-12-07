@@ -1,13 +1,20 @@
 {
   "batch": "BATCH60",
-  "purpose": "Final replacement candidate for CRAFT-0013. Verify full-resolution pixel branding and exact Ujjain batik bedsheet form, then convert to WebP.",
+  "purpose": "Two additional Madhya Pradesh handloom product candidates. Verify exact fabric form and no visible company/seller logos at full resolution.",
   "items": [
     {
-      "sku": "CRAFT-0013",
-      "product_name": "उज्जैन बाटिक printed home linen",
+      "sku": "CRAFT-0018",
+      "product_name": "चंदेरी fabric / unstitched suit material",
       "category": "textiles",
-      "image_url": "https://itokri.com/cdn/shop/files/red-cotton-double-hand-batik-bed-sheet-set-14-covers-755.jpg?v=1765854486",
-      "source_page_url": "https://itokri.com/products/cotton-double-hand-batik-print-bed-sheet-set-14-2024-1369-1-14"
+      "image_url": "https://itokri.com/cdn/shop/files/brown-traditional-chanderi-silk-pure-handloom-fabric-fabrics-932.jpg?crop=center&height=2000&v=1765964596&width=2000",
+      "source_page_url": "https://itokri.com/products/2023-608-1-7-traditional-chanderi-silk-pure-handloom-fabric"
+    },
+    {
+      "sku": "CRAFT-0022",
+      "product_name": "वारासिवनी cotton / silk-cotton fabric",
+      "category": "textiles",
+      "image_url": "https://www.mptourism.com/web/image/catalog/Blog%20Image/process_7-44.jpg",
+      "source_page_url": "https://www.mptourism.com/waraseoni-sarees-madhya-pradesh.html"
     }
   ]
 }
