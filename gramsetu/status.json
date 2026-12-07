@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T15:30:00+05:30",
+  "updated_at": "2026-12-07T21:05:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -2727,5 +2727,31 @@
     "human_approved": 0,
     "production_embedded": 0,
     "run_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47826808000"
+  },
+  "activepieces_automation_audit": {
+    "workspace": "GramSetu Automation",
+    "workspace_exists": true,
+    "flows_created": 0,
+    "connections_created": 0,
+    "activepieces_chatgpt_connector_available": false,
+    "browser_control_available": false,
+    "github_connector_available": true,
+    "neon_connector_available": true,
+    "neon_live_counts": {
+      "gramsetu_tables": 7,
+      "selected_scope_rows": 200,
+      "selected_unique_skus": 200,
+      "media_batches": 26,
+      "media_assets": 100,
+      "image_candidates": 542
+    },
+    "master_1203_sku_table_verified": false,
+    "existing_factory_v2_workflow": "enabled; manifest_path input; no arbitrary SKU payload input",
+    "credentials_entered_or_shared": false,
+    "database_writes_made": 0,
+    "github_secrets_created": 0,
+    "production_publishes": 0,
+    "safe_next_step": "User-side OAuth authorization for GitHub and PostgreSQL in Activepieces is required; do not request secrets in ChatGPT. Then design deduplicated orchestration based on canonical master SKU source.",
+    "audit_at": "2026-12-07T21:05:00+05:30"
   }
 }
