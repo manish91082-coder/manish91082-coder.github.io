@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T21:42:00+05:30",
+  "updated_at": "2026-12-07T22:05:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Retry run 47817007699 completed successfully: 13/13 shards, aggregate success; 75 requested, 16 unique candidate files, 59 pending. Metadata audit rejected 6/16 due product-form/material mismatch or unproven identity; 10 remain review-only and require actual pixel inspection. 0 human-approved, 0 production-approved, 0 Neon writes. Gallery HTML now labels rejected candidates and says review-only. Fixed retry aggregator to glob gramsetu-retry-image-shard-* inside isolated root. New isolated retry run 47817502625 queued at commit c61951183551d19ae735afbc0cc71fe1299055b8; verify it reads retry manifests, produces 13 isolated artifacts, aggregate reports exactly 75, and no conflicts. Isolated retry run 47817502625 now in progress. Verified shard 08 log explicitly reads manifests/retry-08.json and writes to gramsetu/parallel-image-factory-retry-001/shards/gramsetu-retry-image-shard-08; artifact is uniquely named gramsetu-retry-image-shard-08. Current jobs: 4/13 discover jobs complete at checkpoint; artifacts 5. This proves isolated path wiring is active. Wait for all 13 shards and aggregate report before counting any outputs.",
+  "site_status": "Isolated retry run 47817502625 COMPLETED SUCCESS: 13/13 shards, aggregate success; 75 SKU requests, 17 unique image candidates, 58 no-clean-match/pending. All 17 original WebP assets were downloaded from run artifacts and pixel-inspected. 16 rejected for wrong SKU/product form, visible branding/logo, watermark, or unsupported product identity. CRAFT-0053 cane floor lamp passed assistant visual screening (correct cane lamp form; no visible logo/watermark), but remains human-approval pending and is not production-approved. 0 human-approved, 0 production-approved, 0 Neon writes. Isolated retry gallery updated with rejection labels.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2621,5 +2621,21 @@
     "worker_quality_patch": "006ceafd38a6f981c15fd3c8fe400347d472a83e",
     "quality_finding": "25 automatically accepted files are only OCR-clear candidates, not SKU-verified images. Metadata audit exposed obvious semantic mismatches (e.g. Face Wash mapped to portrait, Hair Oil mapped to hair-style image, Executive Desk Kit mapped to MDF desk). All 25 remain review-only and receive zero production credit.",
     "next_action": "Run visual audit of 25 candidate files; improve candidate retrieval and strict title token match before retrying pending 75 SKUs."
+  },
+  "parallel_image_factory_retry_001": {
+    "run_id": 47817502625,
+    "status": "COMPLETED_SUCCESS",
+    "requested_skus": 75,
+    "shards_completed": 13,
+    "unique_candidate_files": 17,
+    "no_clean_match_or_pending": 58,
+    "visual_rejected": 16,
+    "assistant_visual_screen_pass": 1,
+    "human_approved": 0,
+    "production_approved": 0,
+    "neon_writes": 0,
+    "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-retry-001/",
+    "artifact_pixel_review": "All 17 original WebP images extracted and inspected",
+    "next_action": "Review CRAFT-0053 source/provenance and human approval gate; improve candidate search quality for 58 pending SKUs; do not write Neon."
   }
 }
