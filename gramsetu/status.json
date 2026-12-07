@@ -3457,7 +3457,16 @@
     "test_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-V7-AGGREGATE-CONTROL-20.json",
     "requested_skus": 20,
     "purpose": "Validate aggregate rebase/status merge + gallery commit + Neon sync + Pages deploy; no full 1,110-SKU rediscovery.",
-    "status": "MANIFEST_CREATED_CONFIG_NOT_SWITCHED",
-    "production_eligible": 0
+    "status": "RUNNING_CONTROLLED_20",
+    "production_eligible": 0,
+    "run_id": 47896660909,
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47896660909",
+    "trigger_commit": "e340e1a9783e726a43cdfc995405489533f178ee",
+    "prepare_status": "SUCCESS",
+    "discovery_jobs_total": 20,
+    "discovery_jobs_running": 19,
+    "discovery_jobs_queued": 1,
+    "discovery_jobs_completed": 0,
+    "aggregate_status": "WAITING"
   }
 }
