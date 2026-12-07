@@ -31,5 +31,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add gramsetu/BATCH60-discovery-results.json
-          git commit -m "data(gramsetu): record bulk image discovery candidates"
+          git commit -m "data(gramsetu): record bulk image discovery candidates" || echo "No discovery result changes to commit"
+          git pull --rebase origin main
           git push
