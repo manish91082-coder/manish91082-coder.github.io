@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T12:35:00+05:30",
+  "updated_at": "2026-12-07T12:55:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -705,7 +705,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Continue targeted product-page sourcing across remaining 133 selected-200 SKUs. Prioritize verified MP crafts/textiles: Budhni wooden dolls, Dindori wrought-iron garden decor, Waraseoni gamcha/lugda, Gwalior carpet, Ali Rajpur/Sidhi/Shahdol durries. Then exact source pages for gomutra/panchagavya/biogas. Do not use Assam-origin bamboo products in the MP selected catalogue. Avoid broad DDG image batches. Keep preview rights pending and production approval zero.",
+  "next_resume_step": "Complete 18-image targeted QA workflow 47761379007. Publish only exact-form brand-free passes. Continue remaining 133 selected-200 SKUs with product-page sources; prioritize MP crafts/textiles, then exact gomutra/panchagavya/biogas sources. Avoid broad DDG image batches. Keep rights pending and production approvals zero.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -1951,11 +1951,11 @@
   "batch60": {
     "status": "IN_REVIEW",
     "expected_skus": 168,
-    "candidate_rows": 438,
+    "candidate_rows": 456,
     "exact_form_brand_free_passes_published": 34,
     "rejected": 230,
     "pending_alternates": 8,
-    "remote_candidates_unreviewed": 166,
+    "remote_candidates_unreviewed": 184,
     "webp_uploaded": 34,
     "html_embedded": 34,
     "approved_assets": 0,
@@ -1971,6 +1971,12 @@
       "failed": 0,
       "exact_form_brand_free_passes": 3,
       "rejected": 5
+    },
+    "latest_qa_wave": {
+      "workflow_run_id": 47761379007,
+      "status": "in_progress",
+      "requested": 18,
+      "scope": "Gwalior carpet, Sidhi ODOP dari, Datia bell-metal bell, Khandwa bamboo product gallery"
     }
   },
   "selected_scope_preview_published": 61,
