@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'gramsetu/BATCH60-review-publish-request.json'
+concurrency:
+  group: gramsetu-batch60-review-publish
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -12,6 +15,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -51,4 +56,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add gramsetu/batch60-review-images gramsetu/batch60-review-gallery.html gramsetu/batch60-review-index.json
           git commit -m "feat(gramsetu): publish batch60 QA review gallery"
+          git pull --rebase origin main
           git push
