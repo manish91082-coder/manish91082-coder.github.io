@@ -1072,3 +1072,10 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Patched .github/workflows/gramsetu-fast-image-wave-002.yml to quote matrix shard IDs ['01','02','03']; commit 3d98e18bb64199ae38a722a7e71a0e1393455c97.
 - Push created corrected run 47803319361, currently QUEUED: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47803319361
 - No SKU or Neon records changed; verified image credit remains zero. Continue polling corrected run, then inspect logs/artifacts and rendered gallery.
+
+
+## 2026-12-07 · Wave 002 corrected retry started
+
+- Verified corrected run 47803319361 is IN_PROGRESS. Matrix IDs are now preserved as 01/02/03.
+- Shards 01 and 02 have passed setup and dependency installation and are actively running image search/OCR; shard 03 is installing dependencies.
+- This confirms the manifest-path bug is fixed and actual worker execution has started. No artifacts or verified images are available yet at this checkpoint.
