@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T00:12:00+05:30",
+  "updated_at": "2026-12-08T00:14:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -2863,9 +2863,14 @@
       "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-004.json",
       "requested_skus": 118,
       "worker_version": "V6-expanded-denylist",
-      "status": "TRIGGER_COMMIT_PUSHED_RUN_NOT_YET_VISIBLE",
+      "status": "IN_PROGRESS",
       "production_eligible": 0,
-      "note": "Trigger file updated on watched path. Immediate workflow-run lookup returned no run; verify GitHub event/run visibility before claiming execution."
+      "note": "Trigger file updated on watched path. Immediate workflow-run lookup returned no run; verify GitHub event/run visibility before claiming execution.",
+      "workflow_run_id": 47845615586,
+      "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47845615586",
+      "prepare_status": "SUCCESS",
+      "discover_jobs_created": 20,
+      "discover_jobs_running": 20
     }
   },
   "capacity_audit": {
