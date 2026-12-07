@@ -1,0 +1,76 @@
+{
+  "batch": "PARALLEL-IMAGE-FACTORY-001-10",
+  "category": "crafts",
+  "items": [
+    {
+      "product_id": "CRAFT-0006",
+      "product_name": "कस्टम नाम / घर / संस्था commissioned folk painting",
+      "category_group": "crafts",
+      "priority": "P2"
+    },
+    {
+      "product_id": "CRAFT-0024",
+      "product_name": "हाथकरघा lugda / पारंपरिक drape",
+      "category_group": "crafts",
+      "priority": "P2"
+    },
+    {
+      "product_id": "CRAFT-0027",
+      "product_name": "हाथ से रंगी लकड़ी की गुड़िया",
+      "category_group": "crafts",
+      "priority": "P2"
+    },
+    {
+      "product_id": "CRAFT-0028",
+      "product_name": "लकड़ी की miniature tribal house",
+      "category_group": "crafts",
+      "priority": "P2"
+    },
+    {
+      "product_id": "CRAFT-0032",
+      "product_name": "लकड़ी का puzzle / educational toy",
+      "category_group": "crafts",
+      "priority": "P2"
+    },
+    {
+      "product_id": "CRAFT-0037",
+      "product_name": "wrought-iron garden / balcony décor",
+      "category_group": "crafts",
+      "priority": "P2"
+    },
+    {
+      "product_id": "CRAFT-0038",
+      "product_name": "हस्तनिर्मित धातु घंटी / bell décor",
+      "category_group": "crafts",
+      "priority": "P2"
+    },
+    {
+      "product_id": "CRAFT-0040",
+      "product_name": "सागर terracotta planter / pot",
+      "category_group": "crafts",
+      "priority": "P2"
+    },
+    {
+      "product_id": "CRAFT-0041",
+      "product_name": "छिंदवाड़ा terracotta décor",
+      "category_group": "crafts",
+      "priority": "P2"
+    },
+    {
+      "product_id": "CRAFT-0049",
+      "product_name": "बाँस का bird feeder / garden product",
+      "category_group": "crafts",
+      "priority": "P2"
+    }
+  ],
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "auto_skip_and_retry": true,
+    "human_approval_queue": false,
+    "direct_github_pages_publish": true
+  }
+}
