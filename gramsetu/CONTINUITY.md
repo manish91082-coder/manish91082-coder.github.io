@@ -1041,3 +1041,63 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Current viable zero-additional-hosting baseline: ChatGPT directly operates GitHub and Neon through existing connectors; GitHub Actions provides scheduled/event-driven compute; GitHub is the command/control ledger and Neon is catalogue/storage. TinyFish may be reserved for narrowly scoped one-time web UI interactions only if user approves any metered use and wallet is funded; otherwise do not invoke its metered browser/agent tools.
 - Next research gate: evaluate whether the existing Vercel connector and/or another already-available ChatGPT connector can create/manage a hosted workflow endpoint without separate paid usage, and whether a provider has a supported first-party ChatGPT connector. Require proof of connector actions and free-tier execution quotas before selecting. Avoid assuming a browser login alone exposes a platform as an assistant tool.
 - No external platform was newly connected, no credentials were requested, no TinyFish wallet top-up/auto-reload occurred, no image processing or production publishing occurred in this audit.
+
+## 63. Full connector and managed-compute audit — 7 December 2026
+
+### User's controlling architecture decision
+- User prefers already-hosted web platforms with one-time sign-in/OAuth and a direct ChatGPT connector. Do not provision an Oracle VM, VPS, Docker host, or self-hosted orchestrator by default.
+- The architecture must be no-hosting/zero-additional-cost first. Distinguish an app login from a callable ChatGPT connector.
+
+### Live connector inventory relevant to GramSetu
+- GitHub: connected. 89 tools include repository/file operations, issues/PRs, workflow artifacts, job logs and reruns. No explicit workflow-dispatch tool is exposed; a push to a watched path can trigger the existing Actions workflow.
+- Neon: connected. 141 tools include SQL, storage, serverless functions, scheduled function triggers and project/branch controls.
+- TinyFish: connected. 34 tools include browser automation, saved sign-in profiles, web search/fetch and run polling. It is metered; wallet audit returned -$0.056, auto-reload unconfigured. Agent steps cost $0.016 and browser minutes $0.002. Do not use for bulk image processing and do not top up or enable auto-reload without explicit approval.
+- Vercel: connector installed, but live team discovery returned zero teams. Project listing returned 403 for team scope manish91082-1603 and requested reauthorization. No Vercel project is verified accessible through this connection yet. Vercel Hobby is personal-use only and has short function duration/limited included CPU; not selected for the bulk image factory.
+- Railway: connector authenticated. Account has one personal workspace with one existing project, Crypto Holdco Pilot, unrelated to GramSetu. Railway offers functions, automations, cron and webhook tools, but free plan includes only $1 monthly resource credit; Hobby starts at $5/month. Not selected because it introduces a separate runtime cost and the existing project is unrelated.
+- Replit: connector installed, but list_apps returned no editable apps. It can create and publish cloud apps, but it is not selected as the batch execution engine.
+- Supabase: connected, with two active projects, both unrelated to GramSetu (supabase ai content creation claude antigravity, daily1000-agent-runtime). Edge Functions are available, but creating a separate runtime there is unnecessary while GramSetu already has Neon Functions and GitHub Actions.
+- Airtable: connected and has automation builder capabilities, but GramSetu's authoritative catalogue and queue are already in Neon; Airtable is not selected as the execution engine.
+- Dropbox: connected for file storage/workflows, not a compute/orchestration engine.
+- Native ChatGPT Automations: available for scheduled assistant check-ins and reports (up to hourly). Useful for monitoring and continuity, not a bulk worker runtime.
+- Other available namespaces (Binance, Bigdata.com, CoinGecko, TradingCursor, Bybit, CryptoAudit, TraderSpy, LONA Trading Assistant, Exum, Loris, Gate Info, Changelly, The Coin Daily, TickerLayer, AlgoVault, Ask Gina, DEBYKO, MongoDB Atlas, OpenAI Platform, etc.) are not suitable GramSetu image-processing orchestrators.
+
+### Platform directory discovery
+- Plugin Directory searches for Activepieces, n8n, Make.com, Zapier, Pipedream, IFTTT and Windmill did not surface a dedicated direct ChatGPT connector for these orchestration platforms. Search results are not exhaustive; no connection is claimed.
+- Monday.com has an available connector that supports project/work management and automation-related operations, but it is not a verified zero-cost high-throughput image-processing runner. Not selected.
+- A browser login alone does not make a platform callable from ChatGPT. TinyFish can use saved browser sessions, but its agent/browser operations are metered.
+
+### Critical discovery: Neon Functions are already deployed in GramSetu
+Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefly-bipkh5qy found eight function deployments:
+- Successful deployments: gsbatch42d, gsbatch49, gshash, gshash3, gsremain, gsretry, gswebp48 (7).
+- Failed deployment: gsbatch52, with error Cannot find package sharp imported from /opt/function/index.mjs.
+- Neon Function Triggers on this branch: 0.
+- Neon supports schedule and storage-object-created triggers; no external always-on scheduler/server is needed. Current Free-plan published limits include 1M function invocations, 10 active and 400 waiting capacity-hours/month, subject to actual project plan and usage.
+- Do not invoke, replace, or schedule any existing function until its deployed source, side effects, secrets, idempotency, and SKU scope have been audited. Existing function names and successful deployment status alone do not prove safe execution.
+
+### GitHub Actions audit
+- Canonical repo remains manish91082-coder/manish91082-coder.github.io.
+- Existing workflow .github/workflows/gramsetu-parallel-image-factory.yml is already configured for parallel shards and artifact aggregation, and can be started by a watched-path push without a separate server.
+- Current workflow has a hard-coded old RUN_ID=47807128600, fixed manifest/shard output paths, and an aggregation/push step that previously suffered overlapping output paths and add/add conflicts. It is NOT safe to turn into an hourly unattended dispatcher yet.
+- Official GitHub docs state standard GitHub-hosted runners are free and unlimited for public repositories. Current repo is public. Artifact retention/storage and third-party source availability still need controls.
+- GitHub connector exposes no explicit workflow_dispatch action. A commit to a watched manifest/script path can trigger the existing workflow; Actions can also use schedule triggers internally.
+
+### OpenAI custom MCP compatibility
+- OpenAI's current Help Center says full custom MCP support for write/modify actions is available on ChatGPT Business and Enterprise/Edu; Pro can connect custom MCP servers with read/fetch permissions only. Current user plan in this session is Go, so do not assume a newly hosted custom MCP server can be connected for write actions from this account. Existing first-party connectors remain usable.
+- Do not create a custom Neon MCP server solely to solve this; it adds build/security/hosting work and does not provide the required write-enabled connection under the current plan.
+
+### Final architecture decision
+1. Primary compute: GitHub Actions standard hosted runners in the existing public canonical repository, using isolated run-scoped manifests and artifacts. No self-hosted runner and no new hosting.
+2. Database/state: existing Neon project and tables remain the source of truth.
+3. Optional native scheduler: Neon Function Triggers may later invoke an audited Neon Function on a schedule or storage event. Keep all triggers disabled until each target function's source, permissions, retries, SKU leasing and idempotency have been verified.
+4. ChatGPT control plane: direct GitHub + Neon connectors for inspection, safe file/DB operations and status reconciliation. Push-triggered workflow commits provide an indirect run command; Actions artifacts/logs return the result.
+5. Monitoring: native ChatGPT Automations may run periodic status audits and report meaningful progress. They do not replace the batch compute engine.
+6. Exclude from bulk execution: TinyFish (metered), Railway (new runtime spend), Vercel (team authorization not complete and Hobby limits), Replit (no existing apps and not batch runner), Supabase (unrelated projects), Airtable (not the current source of truth), Activepieces/n8n/Make/Zapier/Pipedream/Windmill (no direct connector confirmed in current Plugin Directory).
+7. Before launching another large wave, fix the old hard-coded run gate and run-scoped artifact collision. Start with a controlled 50-SKU pilot, prove artifact aggregation and Neon reconciliation end-to-end, then scale parallelism. Never enable automatic production publishing; human approval remains required.
+
+### Audit effects
+- This audit was read-only across platform accounts and GramSetu database state.
+- No new platform account or project was created.
+- No OAuth/SSO reauthorization was requested.
+- No Neon trigger was created or enabled.
+- No TinyFish run, wallet top-up or auto-reload was initiated.
+- No image batch was run and no production asset was published.
