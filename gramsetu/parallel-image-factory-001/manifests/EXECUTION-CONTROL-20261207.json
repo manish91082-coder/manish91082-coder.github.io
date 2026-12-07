@@ -6,5 +6,18 @@
   "source_scope": "Existing 13 disjoint category shards of selected 200-SKU scope",
   "overlap_guard_run_id": 47807128600,
   "policy": "BRAND-FREE-v1",
-  "note": "Control record to intentionally trigger corrected 13-shard workflow; does not add or duplicate SKU assignments."
+  "note": "Control record to intentionally trigger corrected 13-shard workflow; does not add or duplicate SKU assignments.",
+  "execution_request": {
+    "requested_at": "2026-12-07T17:19:00+05:30",
+    "request_id": "guard-repair-retrigger-001",
+    "reason": "Start corrected 13-shard parallel image factory after guard loop repair; cancel stale Wave001 before processing overlapping 100-SKU scope.",
+    "guard_workflow_commit": "8ba9d70843f7c05bbb071277369eda7f9ce05279",
+    "required_checks": [
+      "old Wave001 reaches completed/cancelled",
+      "13 discover matrix jobs start",
+      "each shard emits artifact or explicit no-match result",
+      "aggregate report generated once",
+      "no production/Neon credit without visual QA"
+    ]
+  }
 }
