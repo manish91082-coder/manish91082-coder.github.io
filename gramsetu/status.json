@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T22:42:00+05:30",
+  "updated_at": "2026-12-07T23:12:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V3 pilot run 47839376758 succeeded: 28 candidate-only previews, 72 pending, 0 production eligible. Wave 002 run 47841140505 completed SUCCESS: 140 requested, 23 candidate-only previews, 117 no-clean-match/pending, 0 production eligible. Source audit found 23 candidates include stock/marketplace/vendor and non-exact-material matches; none credited as production. Worker V4 source-domain denylist and cow-derived material-evidence gate committed. Wave 003 retry run 47841987465 running: prepare SUCCESS, 20 discover jobs created, 19 in progress at latest poll, no failed jobs for 117 unmatched SKUs using MANIFEST-003; 20-way parallel; candidate-only. No production images embedded.",
+  "site_status": "V3 V4 retry run 47841987465 completed SUCCESS: 117 requested, 18 candidate-only, 99 pending, 0 production eligible, runtime ~100 seconds. V5 bulk run 47843631230 launched for 118 unique pending SKUs from Neon selected scope, excluding 18 candidate-previewed IDs. V5 adds third category-aware search query, pip dependency cache, removes repeated apt-get update, and strict aggregator checks for all 20 shard reports plus exact expected SKU coverage. Run currently preparing; results not yet known. GitHub Free public standard runners: 20 concurrent jobs, matrix cap 256; 20-way architecture is the free ceiling. Full 1,000-SKU source manifest not present: Neon selected scope contains 200 rows only, not the 1,110 claimed eligible queue.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2821,6 +2821,32 @@
       "prepare_status": "SUCCESS",
       "discover_jobs_created": 20,
       "failed_jobs": 0
+    },
+    "v5": {
+      "run_id": 47843631230,
+      "status": "IN_PROGRESS",
+      "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-004.json",
+      "requested_skus": 118,
+      "worker_commit": "d81eb08fe7492e044446e49dda93c59de902e38c",
+      "aggregator_commit": "0f8134f3c400435740ccfd97b9b7b289767099d6",
+      "workflow_commit": "ccb79ef752d34ddd9d585d8c704b53c6588a40a0",
+      "optimizations": [
+        "third category-aware query",
+        "pip dependency cache",
+        "remove apt-get update per shard",
+        "strict 20-shard and expected-SKU reconciliation"
+      ],
+      "candidate_only": true,
+      "production_eligible": 0
+    },
+    "capacity_audit": {
+      "repo_visibility": "public",
+      "free_standard_runner_concurrency": 20,
+      "matrix_jobs_max": 256,
+      "measured_v4_117_sku_runtime_seconds": 100,
+      "one_thousand_sku_target_minutes": 30,
+      "full_1110_sku_manifest_available": false,
+      "neon_selected_scope_rows": 200
     }
   }
 }
