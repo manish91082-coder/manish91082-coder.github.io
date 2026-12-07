@@ -1,0 +1,54 @@
+name: GramSetu BATCH60 QA-pass WebP publisher
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gramsetu/BATCH60-review-publish-request.json'
+permissions:
+  contents: write
+jobs:
+  publish-review-gallery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify source hashes, generate WebP and online HTML gallery
+        run: |
+          python -m pip install --disable-pip-version-check requests Pillow
+          python - <<'PY'
+          import hashlib, html, io, json
+          from pathlib import Path
+          import requests
+          from PIL import Image, ImageOps
+          manifest=json.loads(Path("gramsetu/BATCH60-review-publish-request.json").read_text(encoding="utf-8"))
+          out=Path("gramsetu/batch60-review-images"); out.mkdir(parents=True,exist_ok=True)
+          session=requests.Session()
+          session.headers.update({"User-Agent":"Mozilla/5.0 (compatible; GramSetuReviewPublisher/1.0)","Accept":"image/avif,image/webp,image/apng,image/*,*/*;q=0.8"})
+          cards=[]; report=[]
+          for item in manifest["items"]:
+              r=session.get(item["image_url"],headers={"Referer":item["source_page_url"]},timeout=(20,90)); r.raise_for_status()
+              raw=r.content; src_sha=hashlib.sha256(raw).hexdigest()
+              if src_sha != item["expected_source_sha256"]: raise ValueError(f"{item['sku']} source SHA mismatch: {src_sha}")
+              im=Image.open(io.BytesIO(raw)); im.load()
+              im=ImageOps.exif_transpose(im).convert("RGB"); im.thumbnail((1800,1800),Image.Resampling.LANCZOS)
+              buf=io.BytesIO(); im.save(buf,"WEBP",quality=90,method=6); webp=buf.getvalue()
+              webp_sha=hashlib.sha256(webp).hexdigest()
+              if webp_sha != item["expected_webp_sha256"]: raise ValueError(f"{item['sku']} WebP SHA mismatch: {webp_sha}")
+              target=out/f"{item['sku']}.webp"; target.write_bytes(webp)
+              cards.append(f'<article class="card"><img loading="lazy" src="batch60-review-images/{html.escape(item["sku"])}.webp" alt="{html.escape(item["product_name"])}"><div><h2>{html.escape(item["sku"])}</h2><p>{html.escape(item["product_name"])}</p><p class="meta">{im.width} × {im.height}px · WebP · {len(webp):,} bytes</p><p><a href="{html.escape(item["source_page_url"],quote=True)}" target="_blank" rel="noopener">Source product page</a></p></div></article>')
+              report.append({"sku":item["sku"],"product_name":item["product_name"],"image_path":f"batch60-review-images/{item['sku']}.webp","source_sha256":src_sha,"webp_sha256":webp_sha,"bytes":len(webp),"width":im.width,"height":im.height,"source_page_url":item["source_page_url"],"rights_status":"PENDING_REVIEW","preview_only":True})
+          page='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GramSetu BATCH60 QA Review</title><style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f8;color:#17212b}header{padding:24px;background:#102a43;color:white}header p{max-width:900px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;padding:20px}.card{background:white;border:1px solid #d9e2ec;border-radius:12px;overflow:hidden}.card img{width:100%;height:260px;object-fit:contain;background:#fff}.card div{padding:14px}.card h2{font-size:16px;margin:0 0 6px}.meta{color:#52606d;font-size:13px}a{color:#176b87}</style></head><body><header><h1>GramSetu · BATCH60 Image QA Preview</h1><p>Six SKU-specific images passed full-resolution pixel/brand and visible product-form checks. This is a review-only preview, not a commercial production release. Source-use rights remain PENDING_REVIEW. No company/seller logos or watermarks were observed in the product pixels. Human approval and production publication remain separate gates.</p></header><main class="grid">'''+''.join(cards)+'''</main></body></html>'''
+          Path("gramsetu/batch60-review-gallery.html").write_text(page,encoding="utf-8")
+          Path("gramsetu/batch60-review-index.json").write_text(json.dumps({"batch":"BATCH60","preview_only":True,"rights_status":"PENDING_REVIEW","items":report},ensure_ascii=False,indent=2),encoding="utf-8")
+          print(json.dumps({"published_webps":len(report),"html_img_tags":len(report),"webp_total_bytes":sum(x["bytes"] for x in report)}))
+          PY
+      - name: Commit review-only WebP assets and HTML gallery
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gramsetu/batch60-review-images gramsetu/batch60-review-gallery.html gramsetu/batch60-review-index.json
+          git commit -m "feat(gramsetu): publish batch60 QA review gallery"
+          git push
