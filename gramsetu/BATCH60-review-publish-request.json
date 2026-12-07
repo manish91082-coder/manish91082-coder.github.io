@@ -202,6 +202,14 @@
       "source_page_url": "https://www.indiamart.com/anagha-organic-fertlizer-and-manure/",
       "expected_source_sha256": "bcb73557cb224e9fe2aaf436d1e1fb4e99d628df5e03b8764fe0b0de796d3db6",
       "expected_webp_sha256": "74833ae4aafdefd305cf1b0ef843ee39b30bb870cf87d31ce4b25023449d3576"
+    },
+    {
+      "sku": "KBR-06-008",
+      "product_name": "गोमय की-होल्डर (Key Holder)",
+      "image_url": "https://amritksheer.com/cdn/shop/files/WhatsApp-Image-2026-01-13-at-12.21.26-PM-3.jpg?v=1777115406&width=1000",
+      "source_page_url": "https://amritksheer.com/products/hand-painted-cow-dung-key-holder-featuring-traditional-warli-art",
+      "expected_source_sha256": "e64f79b7c3d5eaf1672203b153e6ee040a349d2f5d4e6866a48d0b29a37c14d5",
+      "expected_webp_sha256": "7cdcfcebbc7b1bf0ef29f0060ef29d7327f02246bc711a680f51f5107d07b372"
     }
   ],
   "publish_revision": 2
