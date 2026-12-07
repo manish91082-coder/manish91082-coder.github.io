@@ -1,10 +1,11 @@
 {
-  "request_id": "gramsetu-v7.2-benchmark-50",
-  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V7.2-BENCHMARK-50.json",
-  "requested_skus": 50,
+  "request_id": "gramsetu-v7-live-1110-shard-neon",
+  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-1110.json",
+  "requested_skus": 1110,
   "worker": "scripts/gramsetu_fast_image_wave_v7.py",
   "aggregator": "scripts/gramsetu_parallel_wave_aggregate_v7.py",
-  "source_run_id": 47875924970,
-  "source_scope": "50 stratified SKUs sampled across categories from strict V7.1 benchmark universe",
-  "purpose": "V7.2 precision benchmark with editorial/marketplace source blocks and SKU-specific critical identity gates; candidate-only and no production."
+  "incremental_shard_sync": "scripts/gramsetu_sync_v7_shard_neon.py",
+  "dashboard": "gramsetu/index.html",
+  "source_scope": "Canonical v1.50 Batch42C eligible image queue: 1,110 SKUs from 1,203 master records; excludes 93 AI concept SKUs.",
+  "purpose": "Live 20-way discovery. Each completed shard writes provisional source-image candidates to Neon and dashboard snapshot; HTML polls Neon every 30 seconds. Aggregate publishes final GitHub Pages WebP review gallery. Strict brand-free/exact-form/OCR/duplicate screening. Candidate-only; rights and human QA pending; no production approval."
 }
