@@ -1064,3 +1064,11 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Commits: manifests 9405851c51bd6c42ccf3d3b48af968fad763e6ae, 160066330e255b5583153a5d13e087ecf3053c6d, da3539650e28de38186b64b06610a395bd16f7f4; aggregator fd268135ea080c505c49554413db1c2d61888a62; workflow b513e30fe8df375e783ae327a733ce039abb8e2a.
 - Neon unchanged: 121 pending discovery, 73 preview/right pending, 6 mapping holds. No new images credited or production assets embedded.
 - Next: poll Wave 002 jobs and artifacts; inspect gallery/images before any SKU or Neon status update. Separately diagnose stalled Wave 001 and fix the false-success gate in its workflow.
+
+
+## 2026-12-07 · Wave 002 first-run failure and immediate fix
+
+- Wave 002 run 47803211288 started and exposed a configuration bug before image search: YAML parsed matrix values 01/02/03 as numbers 1/2/3, so worker looked for shard-1.json rather than shard-01.json. All three jobs failed at manifest read; zero searches/images ran.
+- Patched .github/workflows/gramsetu-fast-image-wave-002.yml to quote matrix shard IDs ['01','02','03']; commit 3d98e18bb64199ae38a722a7e71a0e1393455c97.
+- Push created corrected run 47803319361, currently QUEUED: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47803319361
+- No SKU or Neon records changed; verified image credit remains zero. Continue polling corrected run, then inspect logs/artifacts and rendered gallery.
