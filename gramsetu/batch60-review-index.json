@@ -418,6 +418,45 @@
       "source_page_url": "https://www.terracottabysachii.com/products/mp-terracotta-craft-votive-animal-figurines",
       "rights_status": "PENDING_REVIEW",
       "preview_only": true
+    },
+    {
+      "sku": "CRAFT-0036",
+      "product_name": "Dindori wrought-iron wall art",
+      "image_path": "batch60-review-images/CRAFT-0036.webp",
+      "source_sha256": "e29a631fea1cd20c6e8eb06e5a126f5dd80c65c6faa6b3efdc984f3fb7601d43",
+      "webp_sha256": "fdbc4752fb76b4fdc5642c56c4381beec87e4bab1c49edb4c677acdd62b876d5",
+      "bytes": 43814,
+      "width": 543,
+      "height": 343,
+      "source_page_url": "https://www.mptourism.com/wrought-iron-craft-barga-dindori-madhya-pradesh.html",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
+    },
+    {
+      "sku": "CRAFT-0044",
+      "product_name": "मिट्टी के planter, vase और home décor",
+      "image_path": "batch60-review-images/CRAFT-0044.webp",
+      "source_sha256": "a6698b007c71798d580fa19aae1cefffc183b221d16b7d44e028ac17e6638126",
+      "webp_sha256": "1b391e9dea0064591a6d1fb0130b4b70e6fb25f88086ff278af54bc70d620d3c",
+      "bytes": 254134,
+      "width": 1024,
+      "height": 1024,
+      "source_page_url": "https://www.terracottabysachii.com/products/mp-terracotta-craft-animal-figure-planter-elephant",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
+    },
+    {
+      "sku": "CRAFT-0021",
+      "product_name": "Waraseoni handloom saree",
+      "image_path": "batch60-review-images/CRAFT-0021.webp",
+      "source_sha256": "367612b87984db794dcb96ca83821dc3e9b5bcd2efea2f96ca179f4e02e36146",
+      "webp_sha256": "1c75aa43338843b001e446b6cafbda0bee1233667edcade49181839b7b0288a9",
+      "bytes": 38890,
+      "width": 616,
+      "height": 724,
+      "source_page_url": "https://nift.ac.in/chhaap2026/ParagJain.html",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
     }
   ]
 }
