@@ -50,7 +50,7 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 <div class="rule"><strong><span class="pill warning">DO NOT</span> Watermark हटाना</strong><div class="small">Photographer/copyright watermark न हटाएँ। ऐसी image reject करके clean alternative खोजें।</div></div>
 </div></section>
 <section class="panel"><h2>Neon WebP Review · Product Candidates</h2>
-<p class="small">V7 recovery · Run 47893554762: 20/20 shards से 97 SKU-specific WebP candidate files recover करके GitHub gallery और status snapshot में प्रकाशित किए गए; Neon में 97 unique SKU records सत्यापित हैं। सभी 97 review-only हैं: brand QA PENDING, product-form QA PENDING, rights UNKNOWN और production approvals 0। Controlled publication test · Run 47896660909: 20/20 shards, 8 additional candidates और 12 pending; 0 production approvals। Candidate cards नीचे status.json + Neon snapshot से deduplicate होकर load होते हैं।</p>
+<p class="small">V7 recovery · Run 47893554762: 97 SKU-specific WebP candidates recovered and synced to Neon. Thumbnail QA screened all 97: 40 obvious brand/packaging or wrong-form mismatches rejected and hidden; 21 held for semantic/provenance review; 36 remain full-size QA pending. 0 production approvals. Controlled publication test · Run 47896660909: 8 candidates, 12 pending, all review-only. Rejected SKUs are excluded from the main candidate grid.</p>
 <p class="small"><a href="./parallel-image-factory-v3/runs/47893554762/gallery/">Open recovered V7 gallery · 97 candidate WebP images</a> · <a href="./parallel-image-factory-v3/runs/47896660909/gallery/">Open controlled test gallery · 8 candidates</a></p>
 <div id="candidate-grid" class="candidate-grid"><p class="small">Neon database से candidates load हो रहे हैं…</p></div>
 <div id="pani-puri-example" class="small" style="margin-top:16px"></div>
@@ -140,18 +140,25 @@ function setLabel(id, text) {
   if (node) node.textContent = text;
 }
 function renderCandidates(items, examples=[]) {
+  const rejectedIds = new Set(window.gramsetuQaRejectedIds || []);
+  const visibleItems = items.filter(x =>
+    !rejectedIds.has(String(x.product_id || "")) &&
+    String(x.asset_status || "").toUpperCase() !== "REJECTED" &&
+    String(x.brand_status || x.visual_brand_status || "").toUpperCase() !== "REJECT" &&
+    String(x.product_form_status || "").toUpperCase() !== "REJECT"
+  );
   const grid = document.getElementById("candidate-grid");
   if (grid) {
-    if (!items.length) {
+    if (!visibleItems.length) {
       grid.innerHTML = '<p class="small">अभी कोई candidate image दर्ज नहीं है।</p>';
     } else {
-      grid.innerHTML = items.map(x => `
+      grid.innerHTML = visibleItems.map(x => `
         <article class="candidate">
           <img loading="lazy" decoding="async" src="${String(x.image_url||"")}" alt="${String(x.product_name||x.product_id||"Product image").replace(/[&<>"']/g,"")}" referrerpolicy="no-referrer">
           <div class="meta">
             <strong>${String(x.product_name||"").replace(/[&<>"']/g,"")}</strong>
             <div class="small">${String(x.product_id||"")} · ${String(x.category||"")}</div>
-            <span class="status">${((x.brand_status || x.visual_brand_status) === "PASS" && x.product_form_status === "PASS") ? "Thumbnail screen PASS · full-size QA pending" : "Unverified candidate · pixel/form QA pending"}</span>
+            <span class="status">${x.review_status === "VISUAL_QA_HOLD" ? "HOLD · semantic/provenance QA pending" : (((x.brand_status || x.visual_brand_status) === "PASS" && x.product_form_status === "PASS") ? "Thumbnail screen PASS · full-size QA pending" : "Unverified candidate · pixel/form QA pending")}</span>
             <div class="small"><a href="${String(x.source_page_url||"#")}" target="_blank" rel="noopener noreferrer">Source page</a></div>
           </div>
         </article>`).join("");
