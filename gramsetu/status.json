@@ -2687,5 +2687,48 @@
     "human_approved": 0,
     "production_embedded": 0,
     "updated_at": "2026-12-07T13:06:00Z"
+  },
+  "zero_cost_agent_platform_assessment": {
+    "checked_at": "2026-12-07T13:10:00Z",
+    "recommended": "Activepieces Cloud Free for no-code orchestration, if separate external account authorization is allowed",
+    "free_limits": "100 credits/day; unlimited flows; AI/agent tool calls consume credits",
+    "chatgpt_connector_available": false,
+    "connected_now": false,
+    "tinyfish": {
+      "installed": true,
+      "wallet_balance_usd": -0.056,
+      "usable_until_topup": false
+    },
+    "replit": {
+      "installed": true,
+      "matching_gramsetu_app": false,
+      "zero_cost_confirmed": false,
+      "created": false
+    },
+    "railway": {
+      "visible_project": "Crypto Holdco Pilot",
+      "gramsetu_project_created": false,
+      "other_project_touched": false
+    },
+    "cloudflare": {
+      "candidate": "Workers+Queues Free",
+      "connected": false,
+      "not_selected_for_immediate_execution": true
+    }
+  },
+  "factory_v2_live_validation": {
+    "run_id": 47826808000,
+    "status": "in_progress",
+    "workers_total": 20,
+    "workers_completed": 19,
+    "workers_running": 1,
+    "completed_worker_skus": 95,
+    "candidate_webp_files": 33,
+    "no_clean_match_or_pending": 62,
+    "master_catalogue_embeds": 0,
+    "neon_asset_rows_added": 0,
+    "human_approved": 0,
+    "production_embedded": 0,
+    "run_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47826808000"
   }
 }
