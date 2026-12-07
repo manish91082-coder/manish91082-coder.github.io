@@ -1277,3 +1277,13 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - Updated gramsetu/status.json to correct the stale shard counters and record this exact observation. Status update commits: 75e878d196ed902a6c785d88251fe595d1a4f8a8 and reconciliation correction 58f71ff374a02e1cd2294b876d9d01bd78a209f1.
 - No completed work was repeated. No Neon candidate writes, public review/production bucket writes, human approvals or catalogue embeds were made during this checkpoint.
 - Immediate next action: poll only run 47847846931 until all remaining eight shards finish; then inspect the aggregate report and reconcile all 1,110 requested IDs into candidate vs pending/no-match. Publish only candidate previews, apply strict SKU/product-form/brand/source QA, and sync review-only ledger rows idempotently. Production remains blocked until every required approval and integration check passes.
+
+
+## 79. Full 1,110-SKU V6 wave advanced to final two shards — 7 December 2026, 20:29 IST
+
+- Re-polled Actions run 47847846931. Prepare remains SUCCESS; 18/20 discovery shards are now complete; only discovery shards 03 and 05 remain IN_PROGRESS; no queued or failed jobs; aggregate remains WAITING.
+- This is a live progress advance from the 12/20 discovery checkpoint. No shard was restarted and no completed work was repeated.
+- Read-only Neon schema audit completed for gramsetu_image_candidates, gramsetu_media_assets, gramsetu_media_batches and gramsetu_project_continuity. Candidate table has idempotent UNIQUE(product_id, image_url); media asset table has UNIQUE(object_key); media batch table is keyed by batch_id. These are the constraints to use for the upcoming idempotent sync.
+- Read-only Neon check confirms GRAMSETU-FULL-1110-V1-50-B42C still has 1,110 expected SKUs, 0 candidate rows, 0 binary uploads, 0 approvals and 0 embeds while aggregation is pending. This is correct; no premature partial-shard sync was made. Previous 118-SKU retry remains separately recorded with 11 candidate rows.
+- Updated gramsetu/status.json with 18 completed discovery shards, 2 running, 0 failures and the exact next step. Status commit: 963e4ed40a98bc392ff59321926a30f13ff23c01.
+- Next: poll only the two remaining jobs, then inspect aggregate results and candidate gallery before any Neon writes. All candidate records must remain review-only; production stays untouched.
