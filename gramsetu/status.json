@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T00:37:00+05:30",
+  "updated_at": "2026-12-08T00:40:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -2891,11 +2891,20 @@
       "request_id": "gramsetu-full-1110-v1-50-b42c",
       "trigger_commit": "40b0e4d9ec4754a4f4058fb5cfed5908e6d9f75f",
       "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-1110.json",
-      "status": "TRIGGER_COMMITTED_AWAITING_RUN_VISIBILITY",
+      "status": "IN_PROGRESS",
       "requested_skus": 1110,
       "worker_version": "V6-expanded-denylist",
       "expected_shards": 20,
-      "shard_size": "55-56"
+      "shard_size": "55-56",
+      "workflow_run_id": 47847846931,
+      "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47847846931",
+      "prepare_status": "SUCCESS",
+      "prepare_verified_requested_skus": 1110,
+      "prepare_verified_shards": 20,
+      "prepare_max_shard_size": 56,
+      "discover_jobs_running": 20,
+      "discover_jobs_completed": 0,
+      "aggregate_status": "WAITING"
     }
   },
   "capacity_audit": {
@@ -2951,7 +2960,7 @@
     {
       "step": 3,
       "task": "Generate 20 balanced shards (55-56 SKUs each), run V6 factory once, enforce exact SKU reconciliation",
-      "status": "TRIGGER_COMMITTED_AWAITING_RUN_VISIBILITY"
+      "status": "IN_PROGRESS_20_DISCOVERY_SHARDS_RUNNING"
     },
     {
       "step": 4,
