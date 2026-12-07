@@ -1,0 +1,60 @@
+name: GramSetu BATCH61 Targeted Candidate Preflight
+on:
+  push:
+    paths:
+      - 'gramsetu/.run-batch61-targeted'
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GramSetu
+        uses: actions/checkout@v4
+      - name: Download and convert one exact-form candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/batch61/originals /tmp/batch61/webp
+          curl -fL --retry 3 --retry-delay 2 'https://www.namaste-uk.com/shopimages/products/normal/NB45-2.jpg' -o /tmp/batch61/originals/KBR-06-027.jpg
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+          import hashlib, json
+          src=Path('/tmp/batch61/originals/KBR-06-027.jpg')
+          with Image.open(src) as im:
+              im=ImageOps.exif_transpose(im).convert('RGB')
+              width,height=im.size
+              assert width>=300 and height>=300,(width,height)
+              out=Path('/tmp/batch61/webp/KBR-06-027.webp')
+              im.save(out,'WEBP',quality=88,method=6)
+          data=out.read_bytes()
+          report={
+            'batch':'BATCH61',
+            'sku':'KBR-06-027',
+            'candidate_id':531,
+            'source_page_url':'https://www.namaste-uk.com/product.php/10762/1679/recycled-dung-tea-paper-notebooks',
+            'source_image_url':'https://www.namaste-uk.com/shopimages/products/normal/NB45-2.jpg',
+            'source_material_claim':'elephant dung + cow dung + tea leaves + recycled cotton rags',
+            'source_bytes':src.stat().st_size,
+            'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),
+            'webp_bytes':len(data),
+            'webp_sha256':hashlib.sha256(data).hexdigest(),
+            'width':width,
+            'height':height,
+            'visual_brand_status':'PENDING_FULL_RESOLUTION_REVIEW',
+            'product_form_status':'PASS_PROVISIONAL',
+            'material_suitability':'PENDING_GRAMSETU_SPEC_CONFIRMATION',
+            'rights_status':'UNKNOWN',
+            'published':False
+          }
+          Path('/tmp/batch61/report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          PY
+      - name: Upload candidate review artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gramsetu-batch61-kbr-06-027-preflight
+          path: /tmp/batch61/
+          if-no-files-found: error
