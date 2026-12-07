@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T22:12:00+05:30",
+  "updated_at": "2026-12-07T22:47:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Isolated retry run 47817502625 SUCCESS: 13/13 shards, 75 requested, 17 candidates, 58 pending. All 17 original WebP files downloaded and visually inspected: 16 rejected, 1 provisional assistant visual-screen pass (CRAFT-0053, human approval pending). Results JSON now records 16 rejection reasons. Pending 58 triaged: 36 targeted image retry ready, 11 category+product definition review (especially suspicious gomutra taxonomy), 11 product definition review. 0 human-approved, 0 production-approved, 0 Neon writes. Triage file gramsetu/parallel-image-factory-retry-001/pending-triage.json.",
+  "site_status": "Isolated retry run 47817502625 SUCCESS: 13/13 shards, 75 requested, 17 candidates, 58 pending. All 17 original WebP files downloaded and visually inspected: 16 rejected, 1 provisional assistant visual-screen pass (CRAFT-0053, human approval pending). Results JSON now records 16 rejection reasons. Pending 58 triaged: 36 targeted image retry ready, 11 category+product definition review (especially suspicious gomutra taxonomy), 11 product definition review. 0 human-approved, 0 production-approved, 0 Neon writes. Triage file gramsetu/parallel-image-factory-retry-001/pending-triage.json. Factory V2 implementation: 20-way matrix, disjoint 100-SKU manifest derived from existing BULK-WAVE-001 CSV (not 1,000; authoritative 1,000-SKU source manifest not located in repo), 3 search workers + 6 download workers per shard, candidate-only output. Initial run failed before image retrieval due invalid Actions format specifier and missing pip cache manifest; workflow fixed in commit 4ffdfde3dbfe0090a59bebad6efe6188d45483c5. New corrected run 47823534920 queued; older duplicate run 47823452867 may still execute first. No image completion credited yet.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2637,5 +2637,24 @@
     "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-retry-001/",
     "artifact_pixel_review": "All 17 original WebP images extracted and inspected",
     "next_action": "Review CRAFT-0053 source/provenance and human approval gate; improve candidate search quality for 58 pending SKUs; do not write Neon."
+  },
+  "factory_v2": {
+    "status": "IMPLEMENTED_RUN_QUEUED",
+    "manifest": "gramsetu/parallel-image-factory-v2/MANIFEST.json",
+    "manifest_source": "gramsetu/BULK-WAVE-001-MANIFEST.csv",
+    "manifest_skus": 100,
+    "parallel_shards": 20,
+    "search_workers_per_shard": 3,
+    "download_workers_per_shard": 6,
+    "workflow": ".github/workflows/gramsetu-image-factory-v2.yml",
+    "workflow_run_ids": [
+      47823398261,
+      47823452867,
+      47823534920
+    ],
+    "first_run_failure": "GitHub Actions expression format '{0:02d}' unsupported; pip cache lacked requirements.txt; corrected in commit 4ffdfde3dbfe0090a59bebad6efe6188d45483c5",
+    "human_approved": 0,
+    "production_eligible": 0,
+    "neon_writes": 0
   }
 }
