@@ -1380,3 +1380,30 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - GitHub Actions on this public repository remains the only currently connected, confirmed $0 compute path: official GitHub docs state standard hosted runner usage is free for public repositories.
 - Factory V2 run 47826808000 successfully passed the shard-manifest artifact handoff: prepare succeeded and all 20 worker jobs started. At the latest check 19/20 workers had completed; one was still running. From the 19 completed worker logs, 95 requested SKUs yielded 33 candidate WebP files and 62 no-clean-match/pending. These are isolated shard artifacts, not yet merged into the master catalogue or Neon ledger. No human approvals or production embeds are credited. Run URL: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47826808000.
 - Next: wait for shard 18 and aggregate job, inspect exact SKU/candidate artifacts, then fix search-provider discovery quality/coverage before scaling. A no-code Activepieces workspace remains an optional additional control plane only if user authorizes its separate external account connection; GitHub Actions continues as compute.
+
+
+## 19. Activepieces selection and Factory V2 run 47826808000 — 7 December 2026
+
+### Platform decision
+- User explicitly agreed to one-time external account authorization for a new no-code orchestration platform.
+- Cross-project context audit: n8n, Make and Zapier were previously discussed/researched in other projects; Cloudflare Workers/Queues was also previously proposed in another project. Do not reuse these as the new GramSetu platform.
+- Activepieces has no evidence of prior account authorization, deployment or workflow configuration in the user's other projects. It is selected as the GramSetu-exclusive no-code orchestration candidate.
+- Current official Activepieces Cloud Free pricing page: USD $0, no credit card, 1,000 credits/month, unlimited flows, up to 5 users, Flows/Agents/Tables, MCP and API access. Credit pool resets monthly; unused/over-quota executions wait until next month. Each flow run costs 1 credit; agent tool calls cost 1 credit each; AI step usage is model-cost-based and additional. Free plan does not include BYO AI provider keys; do not assume unlimited free model inference.
+- ChatGPT plugin/connector search did not surface an Activepieces connector. External account must be created/authorized in Activepieces Cloud UI; ChatGPT cannot directly provision or connect the account in this session.
+- Architecture decision: Activepieces is control-plane/orchestrator only (schedules, dispatch, retry policy, status notifications); GitHub Actions remains the zero-cost parallel compute engine; Neon remains GramSetu's central media ledger/object store; GitHub Pages remains the online catalogue. Do not move heavy image download/OCR/WebP work into Activepieces flows.
+- Keep all authorization scoped to GramSetu only. Connect only the canonical repo `manish91082-coder/manish91082-coder.github.io` and the GramSetu Neon project `wild-glitter-21378769`; never grant access to unrelated repositories or databases. Do not paste tokens/passwords into ChatGPT.
+- Signup URL: https://cloud.activepieces.com/ (choose Free; no card). Workspace should be named `GramSetu Automation`.
+
+### Factory V2 run 47826808000 final audit
+- Workflow URL: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47826808000
+- Prepare job: PASS. All 20/20 discover workers completed successfully; the shard-manifest artifact handoff fix worked.
+- Scope: 100 requested SKUs. Candidate artifacts: 33 WebP files. No-clean-match/pending: 67 SKUs. Candidate files remain isolated in 20 GitHub Actions shard artifacts (plus the shard-manifest artifact); they have not been merged into the master catalogue or Neon ledger.
+- Aggregate gallery step generated its local review output, but the commit step FAILED because shard-result paths overlapped files already present on main; Git rebase produced add/add conflicts for binary WebP, contact-sheet, HTML and results files. This is a publication/merge-path failure, not a worker execution failure.
+- No Neon asset rows added; no human approvals; no production images; no production HTML embeds. Candidate count is not an approved-image count.
+- Next engineering action: change aggregator output to a unique run-scoped directory (e.g. `gramsetu/parallel-image-factory-v2/runs/<run_id>/`) and avoid rewriting already tracked shard-result paths; rerun aggregation from retained artifacts, then inspect SKU-level candidates before any Neon write.
+- Do not launch the 1,000-SKU wave until the 100-SKU aggregation path is proven end-to-end and the run artifacts are reconciled.
+
+### Status accounting
+- 1,203 total catalogue SKUs; selected work scope remains 200; eligible refresh queue remains 1,110.
+- Factory V2 latest run: 100 requested, 33 candidate WebPs, 67 no-clean-match/pending, 0 human-approved, 0 production-embedded.
+- Existing preview-only and rights-review counts remain separate; no promotion to production is authorized by candidate discovery alone.
