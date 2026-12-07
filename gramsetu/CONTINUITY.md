@@ -1117,3 +1117,13 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Commits: gallery rejection notice 81f7dca0ac6f203b8ad97043376c8372d47e098e; results visual review 2ecf7561f994e6d468ebeaf00d22c6f43ff7413f; status snapshot commit d13f0969b2e407f32a6c24fee014b877cb7d5ebe.
 - No Neon SKU rows were modified. No production image credit. Automated OCR pass is only a screening aid and did not establish exact product match or absence of brand marks.
 - Rechecked Wave 001 run 47787455318: still reports IN_PROGRESS, last updated 2026-12-07T09:11:36Z, no artifacts; now stale by more than two hours. Do not wait on it. Next action is one targeted log inspection to identify the stalled search call, then fix timeout/retry behavior before restarting a 100-SKU discovery run without overlap.
+
+
+## 2026-12-07 · Timeout patch deployed; duplicate workflow side effects isolated
+
+- Worker reliability patch committed: `9b361e57a4b42522bae2276a4616848748f445fb`; DDGS image search now has an explicit 12-second provider timeout.
+- Consolidated GitHub check confirms original Wave 001 run `47787455318` is still `IN_PROGRESS`, last updated at `2026-12-07T09:11:36Z`; its publish/search step is still active and it has no artifacts. This is an orphaned/stale run, not completed work.
+- The patch commit triggered path-filter side effects: Wave 002 duplicate run `47807128700` started 3 discover shards (01/02/03), currently in image search/OCR with no artifacts yet; Parallel Image Factory duplicate run `47807128610` is waiting on stale Wave 001; timeout-fixed Wave 001 retry `47807128600` is pending behind the original run.
+- The connected GitHub actions do not expose a cancel-run operation, so these runs have not been cancelled. Do not claim otherwise. Any duplicate Wave 002 outputs are review-only and must not be double-counted or written to Neon.
+- Current verified image credit remains 0 for the new Wave 001/Wave 002 activity. No new artifact, gallery publication, or Neon row update is confirmed.
+- Next execution priority: remove the stale-run concurrency bottleneck and get the 100-SKU timeout-fixed discovery running without duplicate execution; then inspect one consolidated artifact set and manually review exact product form/visible branding before publication.
