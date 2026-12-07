@@ -1357,3 +1357,14 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - The 20-way fan-out itself did start. The remaining defect is inside the shard worker execution, not the matrix preparation or aggregate step. Next engineering action: retrieve/inspect one failed shard log (or reproduce the shard command locally in Actions), identify the exact exception, patch the worker, and run a single-shard smoke test before relaunching all 20. Do not rerun the 100-SKU matrix blindly.
 - Latest Pages deployment after the run: `47823772753`, completed successfully. This confirms deployment of the repository snapshot, not successful image discovery.
 - Current Factory V2 truth: 100 SKUs in manifest; 20 shards configured; 0 candidate images verified; 0 production images; 0 HTML image embeds from V2; 0 Neon production writes.
+
+
+## 2026-12-07 · Factory V2 shard persistence repair
+
+- Root cause confirmed from failed shard job 146644607252 in run 47823702417: every worker failed before image search because its expected manifest file was absent (FileNotFoundError: gramsetu/parallel-image-factory-v2/shards/shard-5.json). The prepare job created shard files only on its ephemeral runner; they were not transferred to the 20 worker runners. In addition, matrix values were normalized to numeric IDs while the generator only wrote zero-padded filenames.
+- Patched workflow to upload prepared shard manifests as a GitHub Actions artifact in prepare and download that artifact in every discover job before executing the worker.
+- Patched shard generator to write both zero-padded (shard-05.json) and numeric (shard-5.json) filenames, preserving unique shard contents.
+- Commits: workflow dfe1e5f8fe00fa712d3c7d7b6f0e1437cade32d8; shard generator 2c98b0ff91d08a4287f14f8a5f6ab964f3654566.
+- Auto-triggered validation run: 47826808000 (run #6), currently pending at last check. No worker jobs had been scheduled yet. Do not count any images until job artifacts/results confirm them.
+- Scope truth unchanged: manifest contains 100 unique SKUs, not 1,000. The previous run generated 0 candidates. This repair addresses worker file handoff only; search-provider reliability, candidate quality, throughput, HTML integration and Neon synchronization still require verification.
+- Candidate images remain review-only; human approvals 0; production embeds 0; production bucket remains 0 unless later verified by live checks.
