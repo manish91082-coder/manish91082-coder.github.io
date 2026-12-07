@@ -1,20 +1,20 @@
 {
-  "batch": "BATCH60-TARGETED-02",
-  "purpose": "Two targeted exact product-page images. Full-resolution QA must verify exact product form and absence of visible company/seller logo or watermark. Do not publish unless both gates pass.",
+  "batch": "BATCH60-TARGETED-03",
+  "purpose": "Full-resolution QA for exact Gwalior craft product images. Check visible company/seller logos and exact SKU form; do not publish unless both pass.",
   "items": [
     {
-      "sku": "CRAFT-0030__target2",
-      "product_name": "CRAFT-0030 | Carved wooden wall panel | Dobri Arts Triveni panel",
+      "sku": "CRAFT-0054__target1",
+      "product_name": "CRAFT-0054 | Gwalior stone-carved wall panel | Rams Stone India",
       "category": "crafts",
-      "image_url": "https://www.dobriarts.com/cdn/shop/files/Arusha_hand_carved_mango_wood_Pa.webp?v=1771573261&width=1946",
-      "source_page_url": "https://www.dobriarts.com/products/triveni-triple-medallion-carved-wall-panel"
+      "image_url": "https://www.ramsstoneindia.com/Product_image/Gwalior-mint-wall-panel-stone-image.jpg",
+      "source_page_url": "https://www.ramsstoneindia.com/product-details.aspx?PId=297"
     },
     {
-      "sku": "CRAFT-0051__target1",
-      "product_name": "CRAFT-0051 | Jute bag | IndiaHandmade CV186",
-      "category": "crafts",
-      "image_url": "https://img.indiahandmade.com/catalog/product/cache/5018707d3d5e5a8443fdcc92cbd84bd8/m/a/mad935905-2.jpg",
-      "source_page_url": "https://www.indiahandmade.com/jute-bag-cv186-mad935905.html"
+      "sku": "CRAFT-0061__target1",
+      "product_name": "CRAFT-0061 | Gwalior hand-knotted carpet | Swadesh",
+      "category": "textiles",
+      "image_url": "https://cdn.swadeshonline.com/v2/patient-paper-41f385/swad-p/wrkr/products/pictures/item/free/original/f8KEqC9Cqg-471026871001_2_FV.jpg",
+      "source_page_url": "https://www.swadeshonline.com/product/traditional-persian-red-oriental-gwalior-wool-hand-knotted-carpet-8327568"
     }
   ]
 }
