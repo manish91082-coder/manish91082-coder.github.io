@@ -1,0 +1,271 @@
+{
+  "audit_id": "GRAMSETU-V7-97-THUMBNAIL-QA-20261208",
+  "source_run_id": 47893554762,
+  "source_gallery": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/",
+  "scope": "Visual contact-sheet inspection of all 97 recovered WebP candidate assets. Thumbnail-level triage only; not a substitute for full-resolution OCR, image integrity, source rights, or human production approval.",
+  "total_candidates": 97,
+  "rejected_count": 40,
+  "visible_brand_or_packaging_reject_count": 13,
+  "wrong_or_unproven_product_form_reject_count": 28,
+  "overlap_count": 1,
+  "held_for_semantic_or_provenance_review": 21,
+  "remaining_full_size_review_pending": 36,
+  "rejected": {
+    "brand_or_packaging": [
+      {
+        "product_id": "MP-0142",
+        "reason": "Visible branded/product packaging or labelled pack in thumbnail; violates GramSetu brand-free unpackaged product-image rule."
+      },
+      {
+        "product_id": "KBR-01-004",
+        "reason": "Visible branded/product packaging or labelled pack in thumbnail; violates GramSetu brand-free unpackaged product-image rule."
+      },
+      {
+        "product_id": "KBR-01-005",
+        "reason": "Visible branded/product packaging or labelled pack in thumbnail; violates GramSetu brand-free unpackaged product-image rule."
+      },
+      {
+        "product_id": "KBR-01-091",
+        "reason": "Visible branded/product packaging or labelled pack in thumbnail; violates GramSetu brand-free unpackaged product-image rule."
+      },
+      {
+        "product_id": "KBR-05-028",
+        "reason": "Visible branded/product packaging or labelled pack in thumbnail; violates GramSetu brand-free unpackaged product-image rule."
+      },
+      {
+        "product_id": "MP-0053",
+        "reason": "Visible branded/product packaging or labelled pack in thumbnail; violates GramSetu brand-free unpackaged product-image rule."
+      },
+      {
+        "product_id": "OPP-0105",
+        "reason": "Visible branded/product packaging or labelled pack in thumbnail; violates GramSetu brand-free unpackaged product-image rule."
+      },
+      {
+        "product_id": "KBR-02-075",
+        "reason": "Visible branded/product packaging or labelled pack in thumbnail; violates GramSetu brand-free unpackaged product-image rule."
+      },
+      {
+        "product_id": "KBR-04-056",
+        "reason": "Visible branded/product packaging or labelled pack in thumbnail; violates GramSetu brand-free unpackaged product-image rule."
+      },
+      {
+        "product_id": "KBR-01-067",
+        "reason": "Visible branded/product packaging or labelled pack in thumbnail; violates GramSetu brand-free unpackaged product-image rule."
+      },
+      {
+        "product_id": "KBR-01-096",
+        "reason": "Visible branded/product packaging or labelled pack in thumbnail; violates GramSetu brand-free unpackaged product-image rule."
+      },
+      {
+        "product_id": "KBR-01-098",
+        "reason": "Visible branded/product packaging or labelled pack in thumbnail; violates GramSetu brand-free unpackaged product-image rule."
+      },
+      {
+        "product_id": "LOCAL-0049",
+        "reason": "Visible branded/product packaging or labelled pack in thumbnail; violates GramSetu brand-free unpackaged product-image rule."
+      }
+    ],
+    "wrong_or_unproven_product_form": [
+      {
+        "product_id": "KBR-02-085",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "KBR-01-069",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "KBR-01-050",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "KBR-02-029",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "FRD-012",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "FRD-013",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "OPP-0128",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "KBR-01-074",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "OPP-0021",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "CRAFT-0078",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "MP-0250",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "KBR-04-015",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "OPP-0028",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "OPP-0134",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "CRAFT-0017",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "MP-0254",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "FRD-066",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "LOCAL-0045",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "OPP-0001",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "CRAFT-0001",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "CRAFT-0024",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "KBR-01-044",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "OPP-0094",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "CRAFT-0091",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "CRAFT-0033",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "OPP-0064",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "CRAFT-0004",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      },
+      {
+        "product_id": "KBR-01-096",
+        "reason": "Thumbnail/source title does not show the exact SKU product form; reject rather than misrepresent."
+      }
+    ]
+  },
+  "hold": [
+    {
+      "id": "MP-0007",
+      "reason": "Source is a Guatemalan teak bowl, not evidence for Betul-origin artisan product."
+    },
+    {
+      "id": "MP-0049",
+      "reason": "Source is ginger extract content; exact raw ginger product form is not established."
+    },
+    {
+      "id": "MP-0102",
+      "reason": "Bamboo lamp source is relevant, but thumbnail is ambiguous and full-size form needs confirmation."
+    },
+    {
+      "id": "MP-0122",
+      "reason": "Kodo flour result comes from a marketplace listing; packaging/brand-free image status needs full-size check."
+    },
+    {
+      "id": "MP-0263",
+      "reason": "Yogurt image is a cultured dairy reference, but exact curd SKU mapping needs confirmation."
+    },
+    {
+      "id": "KBR-01-063",
+      "reason": "Flavoured milk image is a generic milk splash reference; exact product form/flavour needs confirmation."
+    },
+    {
+      "id": "KBR-01-034",
+      "reason": "Image shows generic plant-based yogurt; exact flavour/SKU form is not proven."
+    },
+    {
+      "id": "KBR-01-046",
+      "reason": "Ricotta image appears product-form relevant; source is a named cheese retailer and rights remain unknown."
+    },
+    {
+      "id": "KBR-01-045",
+      "reason": "Image shows cream cheese in a bowl, but source is a named brand product; rights/provenance remain unknown."
+    },
+    {
+      "id": "KBR-06-044",
+      "reason": "Tabletop stationery source and image do not yet establish the exact Gomay organizer form."
+    },
+    {
+      "id": "CRAFT-0041",
+      "reason": "Source is South Indian wedding decor; Chhindwara-specific terracotta item is not established."
+    },
+    {
+      "id": "CRAFT-0082",
+      "reason": "Source is a South American terracotta folk idol, not evidence for Mandla origin."
+    },
+    {
+      "id": "CRAFT-0088",
+      "reason": "Source is Japanese urushi lacquerware, not Jhabua lacquerware."
+    },
+    {
+      "id": "CRAFT-0089",
+      "reason": "Source is Japanese lacquerware, not Alirajpur lacquerware."
+    },
+    {
+      "id": "CRAFT-0065",
+      "reason": "Generic retail carpet source; Shahdol durrie provenance and exact weave are unverified."
+    },
+    {
+      "id": "CRAFT-0038",
+      "reason": "Source page is a general bell-day article, not a product listing; product evidence is weak."
+    },
+    {
+      "id": "CRAFT-0022",
+      "reason": "Source is a cotton-silk market-trends page; Warasivni product and exact fabric provenance are unverified."
+    },
+    {
+      "id": "CRAFT-0074",
+      "reason": "Wallet form appears relevant, but source is a named leather brand and rights remain unknown."
+    },
+    {
+      "id": "OPP-0077",
+      "reason": "Assorted dried leaves are shown; exact bitter-gourd/fenugreek/moringa leaf composition is unverified."
+    },
+    {
+      "id": "MP-0097",
+      "reason": "Coriander powder is shown; exact spice-blend SKU form is not established."
+    },
+    {
+      "id": "OPP-0133",
+      "reason": "Jute bag form appears relevant, but source is a corporate-products listing; provenance/rights need review."
+    }
+  ],
+  "disposition": "Rejected candidates are marked REJECTED in Neon/status and hidden from the main candidate grid and visible recovery gallery. Held candidates remain review-only. Remaining candidates are not approved; full-size QA and rights review are still required.",
+  "production_eligible": 0
+}
