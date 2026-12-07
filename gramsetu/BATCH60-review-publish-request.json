@@ -210,6 +210,22 @@
       "source_page_url": "https://amritksheer.com/products/hand-painted-cow-dung-key-holder-featuring-traditional-warli-art",
       "expected_source_sha256": "e64f79b7c3d5eaf1672203b153e6ee040a349d2f5d4e6866a48d0b29a37c14d5",
       "expected_webp_sha256": "7cdcfcebbc7b1bf0ef29f0060ef29d7327f02246bc711a680f51f5107d07b372"
+    },
+    {
+      "sku": "CRAFT-0030",
+      "product_name": "लकड़ी की wall art / carved panel (Carved Wooden Wall Panel)",
+      "image_url": "https://www.dobriarts.com/cdn/shop/files/Arusha_hand_carved_mango_wood_Pa.webp?v=1771573261&width=1946",
+      "source_page_url": "https://www.dobriarts.com/products/triveni-triple-medallion-carved-wall-panel",
+      "expected_source_sha256": "28fb9ceba5f379e7ce90ab4c83f25cccde64e8546ac1672c1b965cb30dd32329",
+      "expected_webp_sha256": "137805ef05a67353b4d47b458edd07ab4261e57c1d0f11516aac815367c60e8c"
+    },
+    {
+      "sku": "CRAFT-0051",
+      "product_name": "जूट के bags / file folders (Jute Bag)",
+      "image_url": "https://img.indiahandmade.com/catalog/product/cache/5018707d3d5e5a8443fdcc92cbd84bd8/m/a/mad935905-2.jpg",
+      "source_page_url": "https://www.indiahandmade.com/jute-bag-cv186-mad935905.html",
+      "expected_source_sha256": "2713cfca17c25efed4bb06c35217150ad939e41e0e32ada4623553ecd8690ef7",
+      "expected_webp_sha256": "0e940121429eef2aa56dc4fe613276b3a5eb152dfd5b42beb5912953a601e446"
     }
   ],
   "publish_revision": 2,
