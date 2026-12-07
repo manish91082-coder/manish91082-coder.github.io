@@ -18,7 +18,7 @@ STOP=set("the and for from with of in at to by made actual product photo image i
 BAD=re.compile(r"watermark|logo|banner|sprite|icon|avatar|infographic|collage|poster|label|packaging|package|brand|mockup|portrait|hairstyle|hair[- ]?color|anatomy|diagram|illustration|clipart|stock[- ]?image|stock photo|royalty free|vector|wallpaper|blouse guide|table design|company name|manufacturer in india|online buy|price and specification",re.I)
 # V4 quality gate: reject stock libraries and general marketplaces/vendor directories
 # as image evidence. Keep this configurable via GRAMSETU_SOURCE_DENYLIST.
-DEFAULT_DENYLIST={"dreamstime.com","freepik.com","vecteezy.com","pikbest.com","istockphoto.com","rawpixel.com","tradeindia.com","indiamart.com","amazon.in","amazon.com","flipkart.com","rs-online.com","printish.com","homedepot.com","exportersindia.com","made-in-china.com","alibaba.com","etsy.com","walmart.com","ebay.com","aliexpress.com","temu.com","target.com","wayfair.com","diy.com","notonthehighstreet.com","adobe.com","ftcdn.net","depositphotos.com","pngtree.com","pinterest.com","stockcake.com","stock.adobe.com","shutterstock.com","gettyimages.com","dreamstime.com","123rf.com","alamy.com","istockphoto.com","canstockphoto.com","bigstockphoto.com","freepik.com","vecteezy.com","stockvault.net","picfair.com","500px.com","flickr.com"}
+DEFAULT_DENYLIST={"dreamstime.com","freepik.com","vecteezy.com","pikbest.com","istockphoto.com","rawpixel.com","tradeindia.com","indiamart.com","amazon.in","amazon.com","flipkart.com","rs-online.com","printish.com","homedepot.com","exportersindia.com","made-in-china.com","alibaba.com","etsy.com","walmart.com","ebay.com","aliexpress.com","temu.com","target.com","wayfair.com","diy.com","notonthehighstreet.com","adobe.com","ftcdn.net","depositphotos.com","pngtree.com","pinterest.com","stockcake.com","stock.adobe.com","shutterstock.com","gettyimages.com","dreamstime.com","123rf.com","alamy.com","istockphoto.com","canstockphoto.com","bigstockphoto.com","freepik.com","vecteezy.com","stockvault.net","picfair.com","500px.com","flickr.com","threndostyles.com","dunelm.com","bennettsbedrooms.com","sealane.com.au","bazaar.shopclues.com","shopclues.com","pixabay.com","publicdomainpictures.net","storage.googleapis.com","thenovicechefblog.com","seasonsinternational.in","dairyco.in","vdsagrofarming.com","ifemanufacturing.co.uk"}
 DENYLIST={x.strip().lower() for x in os.environ.get("GRAMSETU_SOURCE_DENYLIST",",".join(sorted(DEFAULT_DENYLIST))).split(",") if x.strip()}
 def source_blocked(page_url,image_url):
     for value in (page_url or "", image_url or ""):
@@ -37,7 +37,7 @@ def has_material_evidence(item,title,page_url,image_url):
 def norm(s):
     value=(s or "").lower()
     value=re.sub(r"[^a-z0-9]+"," ",value)
-    return re.sub(r"\\s+"," ",value).strip()
+    return re.sub(r"\s+"," ",value).strip()
 def toks(s): return {x for x in norm(s).split() if len(x)>2 and x not in STOP}
 def ocr_text(im):
     # Upscale small text and inspect all regions; any legible commercial text is a skip.
@@ -207,6 +207,24 @@ def search_item(item):
             ]
             sku_forms=[g for g in form_groups if expected & g]
             if sku_forms and not any(title_tokens & g for g in sku_forms): continue
+            # SKU-specific critical identity gates: broad category overlap is not enough.
+            low_name=norm(name)
+            critical=[]
+            if "bagh" in low_name or "बघ" in name:
+                critical=[{"bagh"},{"print","printed","printing","block"}]
+            elif "maheshwari" in low_name or "महेश्वरी" in name:
+                critical=[{"maheshwari","maheshvari"}]
+            elif "chironji" in low_name or "chirounji" in low_name or "चिरौंजी" in name:
+                critical=[{"chironji","chirounji","charoli","buchanania"}]
+            elif "garlic powder" in low_name or ("garlic" in low_name and "powder" in low_name) or ("लहसुन" in name and "पाउडर" in name):
+                critical=[{"garlic"},{"powder"}]
+            elif "paneer" in low_name or "पनीर" in name:
+                critical=[{"paneer","chenna"}]
+            elif "mustard" in low_name and ("seed" in low_name or "seeds" in low_name):
+                critical=[{"mustard"},{"seed","seeds"}]
+            elif "onion flakes" in low_name:
+                critical=[{"onion"},{"flake","flakes"}]
+            if critical and not all(title_tokens & group for group in critical): continue
             results.append({"image_url":image_url,"source_page_url":page_url or image_url,"title":title,"query":q,"overlap":overlap})
     return item,results[:8]
 
