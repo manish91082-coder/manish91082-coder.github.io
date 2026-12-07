@@ -15,7 +15,7 @@ manifest=json.loads(REQ.read_text(encoding="utf-8"))
 BATCH=manifest.get("batch","FAST-IMAGE-WAVE-001")
 OUT.mkdir(parents=True,exist_ok=True)
 STOP=set("the and for from with of in at to by made actual product photo image india no company logo a an on set kit based natural organic premium online buy best price handmade plain unbranded isolated studio".split())
-BAD=re.compile(r"watermark|logo|banner|sprite|icon|avatar|infographic|collage|poster|label|packaging|package|brand",re.I)
+BAD=re.compile(r"watermark|logo|banner|sprite|icon|avatar|infographic|collage|poster|label|packaging|package|brand|mockup|portrait|hairstyle|hair[- ]?color|anatomy|diagram|illustration|clipart|stock[- ]?image|vector|wallpaper",re.I)
 def norm(s): return re.sub(r"[^a-z0-9]+"," ",(s or "").lower())
 def toks(s): return {x for x in norm(s).split() if len(x)>2 and x not in STOP}
 def ocr_text(im):
@@ -51,8 +51,24 @@ def search_item(item):
             if BAD.search(title+" "+image_url): continue
             title_tokens=toks(title+" "+urlparse(image_url).path.replace("-"," "))
             overlap=len(expected & title_tokens)
-            min_overlap=1 if len(expected)==1 else 2
+            # Require strong lexical agreement and an explicit product-form token.
+            # A generic face/desk/liquid/soil photo must not pass merely by sharing
+            # one broad noun with a SKU such as face wash, hair tonic or soil conditioner.
+            min_overlap=2 if len(expected)>1 else 1
             if overlap<min_overlap: continue
+            form_groups = [
+                {"spray","deodorant","deo"}, {"soap","handwash","wash"},
+                {"shampoo"}, {"tonic"}, {"oil"}, {"cream","lotion"},
+                {"balm"}, {"powder"}, {"flour"}, {"grain","wheat","rice","millet"},
+                {"seed","seeds"}, {"granule","granules","pellet","pellets"},
+                {"fertilizer","manure","compost"}, {"extract","distillate","ark"},
+                {"pulp","puree"}, {"flake","flakes"}, {"slice","slices"},
+                {"candle","diya"}, {"holder","stand"}, {"coaster"},
+                {"folder"}, {"basket"}, {"textile","fabric","cloth"},
+                {"durrie","rug"}, {"gamcha","towel"}
+            ]
+            sku_forms=[g for g in form_groups if expected & g]
+            if sku_forms and not any(title_tokens & g for g in sku_forms): continue
             results.append({"image_url":image_url,"source_page_url":page_url or image_url,"title":title,"query":q,"overlap":overlap})
     return item,results[:6]
 def process(payload):
