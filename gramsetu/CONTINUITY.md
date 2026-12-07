@@ -707,3 +707,17 @@ The actual PUT attempt failed because the execution environment could not resolv
 
 ### Next exact action
 Resume with transfer via an execution environment that can reach Neon storage, or use an already-authorized GitHub Actions binary-upload path. Do not retry the same failed local DNS PUT. Once binary transfer succeeds, verify remote object existence and SHA-256, then insert exactly two media-asset rows and update the existing BATCH60 gallery. Continue only after this step with the 133 pending selected-200 tracker, excluding published and held IDs as previously defined.
+
+
+## 44. Selected-scope follow-on discovery — BATCH61 initial screen — 7 December 2026
+
+Started from the existing pending tracker, not a new SKU list. First pending group includes KBR-06-003/004/023–027/030/032 and subsequent Panchagavya/Gomutra items. Image search was restricted to exact cow-dung product forms and visible brand/logo rejection.
+
+- KBR-06-004 coaster search returned a set explicitly made from elephant dung, so rejected as wrong raw material.
+- KBR-06-027 notebook/diary candidate has visible printed cow/tree emblem and branding, so rejected.
+- KBR-06-032 devotional gift kit shows the I Love Mayapur brand/logo and is not verified as a GramSetu cow-dung souvenir product, so rejected.
+- Search results for photo frame and desk stationery also contained visible brand/printed content. Existing product-specific candidate rows conflicted with the same URLs; no duplicate row was created.
+- No new BATCH61 image was approved or published. Three rejection records were added to Neon candidate ledger (candidate IDs 527, 528, 530). This is deliberate fail-closed behavior; do not replace these with generic product-type photos or AI illustrations.
+- Current candidate ledger after this screen: 525 rows, 200 SKU IDs, 524 unique image URLs. The two BATCH60 verified binaries remain WEBP_READY only; not published.
+
+Next: continue exact-form search for the remaining pending SKUs. For photo frames, stationery sets, jewellery/document boxes and pilgrimage kits, only use clean product pixels without company/seller branding, packaging logos or watermarks. If no clean source is found, retain Photo Pending rather than forcing an unsuitable image.
