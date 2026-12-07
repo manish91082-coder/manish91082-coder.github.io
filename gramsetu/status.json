@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T11:40:00+05:30",
+  "updated_at": "2026-12-07T11:45:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -20,7 +20,7 @@
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
   "site_status": "LIVE_WITH_28_IMAGE_BATCH60_GALLERY_AND_TARGETED_SOURCE_DISCOVERY",
-  "deployment_commit": "fcdba4ebe4af860019a3e215790688f6d7cfcc0c",
+  "deployment_commit": "cd76cd775b8787d7bb27e5bafa08457a45b7d178",
   "database_api": {
     "enabled": true,
     "auth_provider": "neon_auth",
@@ -1960,7 +1960,7 @@
     "approved_assets": 0,
     "gallery_url": "https://manish91082-coder.github.io/gramsetu/batch60-review-gallery.html",
     "gallery_img_tags": 28,
-    "pages_deployment_status": "in_progress",
+    "pages_deployment_status": "success",
     "pages_deployment_commit": "cd76cd775b8787d7bb27e5bafa08457a45b7d178",
     "candidate_rows": 418,
     "bulk_discovery_skus_queried": 152,
