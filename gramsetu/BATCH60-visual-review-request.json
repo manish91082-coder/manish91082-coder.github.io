@@ -1,13 +1,48 @@
 {
   "batch": "BATCH60",
-  "purpose": "Dhokra bull stable-source replacement. Verify actual product form and pixel branding, convert to WebP, hash and inspect.",
+  "purpose": "Six product-gallery image variants for KBR-05-035 Panchagavya soap from Gau Amrit Naturals, Sitamau MP. Download all variants and inspect full-resolution pixels to select a brand-free exact-form image.",
   "items": [
     {
-      "sku": "CRAFT-0033",
-      "product_name": "धोकरा / bell-metal animal figurine",
-      "category": "crafts",
-      "image_url": "https://utkalikaodisha.com/wp-content/uploads/2024/07/2.jpg",
-      "source_page_url": "https://utkalikaodisha.com/product/dhokra-crafted-bull/"
+      "sku": "KBR-05-035-v1",
+      "product_name": "Gau Amrit Panchagavya Soap image variant 1",
+      "category": "panchagavya",
+      "image_url": "https://cdn.sanity.io/images/2i0fpe38/production/2cd25c77094630ad95e0c652008db14835113744-1254x1254.png",
+      "source_page_url": "https://gauamritnaturals.com/products/gau-amrit-panchgavya-soap"
+    },
+    {
+      "sku": "KBR-05-035-v2",
+      "product_name": "Gau Amrit Panchagavya Soap image variant 2",
+      "category": "panchagavya",
+      "image_url": "https://cdn.sanity.io/images/2i0fpe38/production/25c552e5d39258cd11a4dcf105ef0f5ae5026f28-1254x1254.png",
+      "source_page_url": "https://gauamritnaturals.com/products/gau-amrit-panchgavya-soap"
+    },
+    {
+      "sku": "KBR-05-035-v3",
+      "product_name": "Gau Amrit Panchagavya Soap image variant 3",
+      "category": "panchagavya",
+      "image_url": "https://cdn.sanity.io/images/2i0fpe38/production/d27ad633e43457139769da45e1bf6157aec4cd51-1254x1254.png",
+      "source_page_url": "https://gauamritnaturals.com/products/gau-amrit-panchgavya-soap"
+    },
+    {
+      "sku": "KBR-05-035-v4",
+      "product_name": "Gau Amrit Panchagavya Soap image variant 4",
+      "category": "panchagavya",
+      "image_url": "https://cdn.sanity.io/images/2i0fpe38/production/056d9314aa182fa3c3b00ebf5f9f7fa980c3fdc5-1254x1254.png",
+      "source_page_url": "https://gauamritnaturals.com/products/gau-amrit-panchgavya-soap"
+    },
+    {
+      "sku": "KBR-05-035-v5",
+      "product_name": "Gau Amrit Panchagavya Soap image variant 5",
+      "category": "panchagavya",
+      "image_url": "https://cdn.sanity.io/images/2i0fpe38/production/830ddbe41f3c4c96d56af6d20f6a3c9cd5380893-1254x1254.png",
+      "source_page_url": "https://gauamritnaturals.com/products/gau-amrit-panchgavya-soap"
+    },
+    {
+      "sku": "KBR-05-035-v6",
+      "product_name": "Gau Amrit Panchagavya Soap image variant 6",
+      "category": "panchagavya",
+      "image_url": "https://cdn.sanity.io/images/2i0fpe38/production/3745927711c60b9ae23443d4cd56764ad36d319b-1254x1254.png",
+      "source_page_url": "https://gauamritnaturals.com/products/gau-amrit-panchgavya-soap"
     }
   ]
 }
