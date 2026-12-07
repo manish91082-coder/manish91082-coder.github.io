@@ -51,7 +51,7 @@ def search_item(item):
     english=re.search(r"\(([^)]+)\)",name)
     query_name=english.group(1) if english else name
     expected=toks(query_name)
-    queries=[f'"{query_name}" unbranded product photo isolated white background',f'{query_name} plain product image no label no logo']
+    queries=[f'"{query_name}" unbranded product photo isolated white background',f'{query_name} plain product image no label no logo',f'{query_name} {item.get("category_group","")} exact product close-up no logo']
     results=[]; seen=set()
     for q in queries:
         try:
