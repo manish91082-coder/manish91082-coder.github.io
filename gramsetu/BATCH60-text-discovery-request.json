@@ -1,57 +1,57 @@
 {
-  "batch": "BATCH60-TEXT-TEST",
+  "batch": "BATCH61-STRICT-SEMANTIC-VALIDATION",
   "max_candidates_per_sku": 3,
   "items": [
     {
-      "product_id": "KBR-06-004",
-      "product_name": "गोमय कोस्टर सेट (Coaster Set)",
-      "category_group": "gobar"
-    },
-    {
-      "product_id": "KBR-06-008",
-      "product_name": "गोमय की-होल्डर (Key Holder)",
-      "category_group": "gobar"
-    },
-    {
-      "product_id": "KBR-03-058",
-      "product_name": "हर्बल रूम स्प्रे (Herbal Room Spray)",
-      "category_group": "gomutra"
-    },
-    {
-      "product_id": "KBR-05-021",
-      "product_name": "पंचगव्य हर्बल हैंडवॉश (Panchagavya Herbal Hand Wash)",
-      "category_group": "panchagavya"
-    },
-    {
-      "product_id": "KBR-04-023",
-      "product_name": "सूखी बायो-स्लरी खाद (Dry Bio-Slurry Manure)",
-      "category_group": "biogas"
-    },
-    {
       "product_id": "CRAFT-0030",
-      "product_name": "लकड़ी की wall art / carved panel (Carved Wooden Wall Panel)",
+      "product_name": "Carved Wooden Wall Panel",
       "category_group": "crafts"
     },
     {
       "product_id": "CRAFT-0040",
-      "product_name": "सागर terracotta planter / pot (Terracotta Planter)",
+      "product_name": "Terracotta Planter",
       "category_group": "crafts"
     },
     {
       "product_id": "CRAFT-0051",
-      "product_name": "जूट के bags / file folders (Jute Bag)",
+      "product_name": "Jute Bag",
       "category_group": "crafts"
     },
     {
-      "product_id": "MP-0136",
-      "product_name": "coriander spice blends (Coriander Spice Blend)",
+      "product_id": "CRAFT-0023",
+      "product_name": "Handloom Gamcha",
+      "category_group": "textiles"
+    },
+    {
+      "product_id": "KBR-05-021",
+      "product_name": "Panchagavya Herbal Hand Wash",
+      "category_group": "panchagavya"
+    },
+    {
+      "product_id": "KBR-05-022",
+      "product_name": "Panchagavya Liquid Soap",
+      "category_group": "panchagavya"
+    },
+    {
+      "product_id": "KBR-05-037",
+      "product_name": "Panchagavya Natural Floor Cleaner",
+      "category_group": "panchagavya"
+    },
+    {
+      "product_id": "MP-0137",
+      "product_name": "Dry Ginger Slices",
       "category_group": "spices"
     },
     {
-      "product_id": "CRAFT-0023",
-      "product_name": "स्थानीय handloom gamcha / अंगोछा (Handloom Gamcha)",
-      "category_group": "textiles"
+      "product_id": "MP-0161",
+      "product_name": "Dried Turmeric Fingers",
+      "category_group": "spices"
+    },
+    {
+      "product_id": "MP-0164",
+      "product_name": "Dehydrated Onion Flakes",
+      "category_group": "produce"
     }
   ],
-  "run_token": "20261207-relevance-filter-v2"
+  "run_token": "20261207-strict-filter-smoke-01"
 }
