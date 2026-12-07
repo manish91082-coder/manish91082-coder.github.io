@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T10:43:00+05:30",
+  "updated_at": "2026-12-07T10:50:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -15,11 +15,11 @@
   "visual_brand_screen_pass": 48,
   "full_resolution_review_pass": 56,
   "human_approved": 0,
-  "new_webp_files": 62,
-  "new_html_embedded": 62,
+  "new_webp_files": 65,
+  "new_html_embedded": 65,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "LIVE_WITH_25_IMAGE_BATCH60_GALLERY_AND_200_IMAGE_QA_IN_PROGRESS",
+  "site_status": "LIVE_WITH_25_IMAGE_BATCH60_GALLERY_AND_BULK_QA_RELEVANCE_REWORK",
   "deployment_commit": "cb4ae58a1d08a83b736e89b2663f2d05b1be780d",
   "database_api": {
     "enabled": true,
@@ -1969,9 +1969,12 @@
     "bulk_discovery_skus_with_three_candidates": 99,
     "bulk_discovery_skus_zero_candidates": 6,
     "visual_qa_batch_images": 200,
-    "visual_qa_batch_status": "IN_PROGRESS",
+    "visual_qa_batch_status": "COMPLETE_REJECTED_LOW_RELEVANCE",
     "exact_form_brand_free_passes_published": 25,
-    "rejected_candidates": 17
+    "rejected_candidates": 17,
+    "visual_qa_batch_downloaded": 198,
+    "visual_qa_batch_download_failed": 2,
+    "visual_qa_batch_rejected_wrong_form": 198
   },
   "selected_scope_preview_published": 51,
   "selected_scope_mapping_hold": 6,
