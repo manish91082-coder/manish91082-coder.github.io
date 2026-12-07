@@ -1473,3 +1473,15 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - Run is configured for 20 shards, 6 search workers and 8 download workers per shard; credential preflight is mandatory.
 - Main dashboard polls Neon every 30 seconds; each successful shard is designed to sync provisional source-image previews to Neon.
 - Latest status checkpoint commit: `0e78943ba1f7317b0fb3ff586864def479260a75`.
+
+
+### 14.2 Run 47890260862 execution + sync defect recovery checkpoint
+
+- Run [47890260862](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47890260862) accepted the 1,110-SKU manifest; prepare job succeeded, including mandatory `NEON_DATABASE_URL` + repository variable preflight.
+- At checkpoint: 19/20 discovery worker steps completed successfully; shard 05 still running. All 19 completed matrix jobs show job failure because the subsequent incremental Neon SQL step failed, not because the discovery worker failed.
+- Root cause from job logs: `psycopg.errors.IndeterminateDatatype: could not determine data type of parameter $2` inside `jsonb_build_object`. Explicit `::text` casts added in sync script commit `71f0e66c35cc71a0c76fa32a88f71c6b075fcce0`. This fix cannot change already-running jobs, because each runner checked out the original run SHA.
+- Eight completed shard artifacts were recovered manually from GitHub and reconciled to Neon: shard 07 (5 rows) plus shards 01,04,06,09,12,17,19 (18 additional rows). Neon now has 22 distinct candidate rows across these 8 shards (duplicate-binary records were excluded). All are `REMOTE_CANDIDATE`, brand/form `PENDING`, rights `UNKNOWN`; 0 production approved.
+- Corresponding 8 shard media batch ledgers were updated in Neon; dashboard snapshot has the candidate preview entries. Main HTML auto-refreshes from Neon every 30 seconds and prefers final GitHub Pages WebP URLs when available.
+- Latest Pages build for commit `71f0e66c35cc71a0c76fa32a88f71c6b075fcce0` succeeded: run [47890626933](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47890626933).
+- Latest status checkpoint commit: `3f4af6d37f76a1b1660c1968893137ae3d6e3243`.
+- Current run is expected to proceed to the aggregate job because aggregate has `if: always()`; it must reconcile all 20 shard artifacts and perform the final Neon sync. Do not call the wave complete until aggregate and final Neon sync succeed.
