@@ -1,0 +1,103 @@
+{
+  "batch": "PARALLEL-IMAGE-FACTORY-001-13",
+  "requested_skus": 9,
+  "images_published": 2,
+  "skus_without_clean_match": 7,
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "auto_skip_and_retry": true,
+    "human_approval_queue": false,
+    "direct_github_pages_publish": true
+  },
+  "published": [
+    {
+      "product_id": "KBR-04-028",
+      "product_name": "मिट्टी सुधारक (Soil Conditioner)",
+      "category_group": "biogas",
+      "source_page_url": "https://www.thespruce.com/healthy-soil-and-how-to-make-it-2539853",
+      "source_image_url": "https://www.thespruce.com/thmb/q9xqnDSEs9-0PAZNkYMIwgxmDlw=/4206x2798/filters:fill(auto,1)/healthy-soil-and-how-to-make-it-2539853-hero-fdf9b0280dca41cb8ae9614e6fc4a0b0.jpg",
+      "source_title": "Healthy Soil and How to Make It",
+      "source_sha256": "31eac81bfeb5905de407526fca3fd036ea9c487cb11ca0c8743d7bee53f8baa1",
+      "webp_sha256": "04ff753709847a1c5032d986ade7b5cb1816a7f41cc5f42927636b9f29502f59",
+      "width": 1600,
+      "height": 1064,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-13/images/KBR-04-028.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-13/images/KBR-04-028.webp",
+      "published": true
+    },
+    {
+      "product_id": "KBR-04-032",
+      "product_name": "तरल माइक्रो न्यूट्रिएंट (Liquid Micronutrient)",
+      "category_group": "biogas",
+      "source_page_url": "https://www.thoughtco.com/definition-of-liquid-604558",
+      "source_image_url": "https://www.thoughtco.com/thmb/99Yj0YtL2qYrzlbsSrtgoU2lH6Q=/5113x3409/filters:fill(auto,1)/waterdrops-splashing-on-water-surface-522937305-582494ed5f9b58d5b15af89b.jpg",
+      "source_title": "Liquid Definition in Chemistry",
+      "source_sha256": "b47bfa5f07757f49d095359cde16934d36f28fe1be1adf2653dbd5df134da759",
+      "webp_sha256": "f25bb2d173960b42b8521e12e8adcbd33576049b92346004e5f549d3a1bbe84f",
+      "width": 1600,
+      "height": 1067,
+      "ocr_text": [],
+      "candidates_checked": 6,
+      "image_path": "gramsetu/parallel-image-factory-001/shards/gramsetu-image-shard-13/images/KBR-04-032.webp",
+      "public_image_url": "./parallel-image-factory-001/shards/gramsetu-image-shard-13/images/KBR-04-032.webp",
+      "published": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-04-022",
+      "product_name": "गाढ़ा जैविक खाद (Concentrated Organic Fertilizer)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-023",
+      "product_name": "सूखी बायो-स्लरी खाद (Dry Bio-Slurry Manure)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-024",
+      "product_name": "ऑर्गेनिक कम्पोस्ट (Organic Compost)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-029",
+      "product_name": "कार्बन समृद्ध खाद (Carbon Rich Compost)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-030",
+      "product_name": "माइक्रोबियल खाद (Microbial Compost)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-031",
+      "product_name": "जैव उर्वरक (Bio Fertilizer)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-033",
+      "product_name": "फसल वृद्धि टॉनिक (Crop Growth Tonic)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    }
+  ]
+}
