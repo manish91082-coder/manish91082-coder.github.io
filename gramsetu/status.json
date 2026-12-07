@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T21:40:00+05:30",
+  "updated_at": "2026-12-07T22:00:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V3 run 47839376758: prepare success; 20 shards created and running. Previous completed run 47838716467 had 20/20 worker success and 30 candidate images/70 pending from 100 SKU, but aggregate push failed non-fast-forward so gallery was not committed. Rebase-before-push fix committed; new retry is in progress. No new images credited as deployed.",
+  "site_status": "V3 run 47839376758 completed SUCCESS: 20/20 discovery shards and aggregate job succeeded; 100 SKUs processed, 28 candidate-only WebPs committed to run-scoped HTML gallery, 72 pending/skipped, 0 production eligible. Gallery commit 815dc1f3eb17648f54e489498ef56cad19e1d3f0; GitHub Pages deployment run 47839867967 succeeded. Wave 002 prepared from the 200-SKU master queue: 140 unique PENDING_DISCOVERY SKUs after excluding the 28 already candidate-previewed; run 47841140505 queued. Candidate images remain unverified and are not counted as production catalogue completion.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2755,8 +2755,8 @@
     "audit_at": "2026-12-07T21:05:00+05:30"
   },
   "parallel_image_factory_v3": {
-    "workflow_run_id": 47839376758,
-    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47839376758",
+    "workflow_run_id": 47841140505,
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47841140505",
     "manifest": "gramsetu/parallel-image-factory-v2/MANIFEST.json",
     "requested_skus": 100,
     "parallel_shards": 20,
@@ -2774,6 +2774,26 @@
     "candidate_images_verified": 0,
     "production_eligible": 0,
     "approval_mode": "AUTO_CANDIDATE_PREVIEW_NO_HUMAN_CLICK",
-    "production_publish": "BLOCKED_PENDING_SEMANTIC_QA_AND_RIGHTS"
+    "production_publish": "BLOCKED_PENDING_SEMANTIC_QA_AND_RIGHTS",
+    "previous_completed_run": {
+      "id": 47839376758,
+      "status": "SUCCESS",
+      "workers_success": 20,
+      "aggregate": "SUCCESS",
+      "requested_skus": 100,
+      "candidate_images": 28,
+      "pending_or_skipped": 72,
+      "gallery_commit": "815dc1f3eb17648f54e489498ef56cad19e1d3f0",
+      "pages_deployment_run": 47839867967
+    },
+    "current_wave": {
+      "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-002.json",
+      "requested_skus": 140,
+      "unique_skus": 140,
+      "source": "BATCH60-SELECTED-200-MASTER-QUEUE.json",
+      "selection": "PENDING_DISCOVERY excluding 28 candidate-previewed SKUs from run 47839376758",
+      "run_id": 47841140505,
+      "status": "QUEUED"
+    }
   }
 }
