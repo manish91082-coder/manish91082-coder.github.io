@@ -258,6 +258,30 @@
       "source_page_url": "https://www.terracottabysachii.com/products/mp-terracotta-craft-votive-animal-figurines",
       "expected_source_sha256": "e997cc20d12d8b3a9a57cfefc9f3741877127758e991ff56eed33e52703133d2",
       "expected_webp_sha256": "717058902818a651993e209a135d9685def185711d07150558757c6152f327d9"
+    },
+    {
+      "sku": "CRAFT-0036",
+      "product_name": "Dindori wrought-iron wall art",
+      "image_url": "https://www.mptourism.com/web/image/Wrought-Iron-Craft.webp",
+      "source_page_url": "https://www.mptourism.com/wrought-iron-craft-barga-dindori-madhya-pradesh.html",
+      "expected_source_sha256": "e29a631fea1cd20c6e8eb06e5a126f5dd80c65c6faa6b3efdc984f3fb7601d43",
+      "expected_webp_sha256": "fdbc4752fb76b4fdc5642c56c4381beec87e4bab1c49edb4c677acdd62b876d5"
+    },
+    {
+      "sku": "CRAFT-0044",
+      "product_name": "मिट्टी के planter, vase और home décor",
+      "image_url": "https://www.terracottabysachii.com/cdn/shop/products/MPElephantHolderscumplantersL.webp?v=1671621379&width=1946",
+      "source_page_url": "https://www.terracottabysachii.com/products/mp-terracotta-craft-animal-figure-planter-elephant",
+      "expected_source_sha256": "a6698b007c71798d580fa19aae1cefffc183b221d16b7d44e028ac17e6638126",
+      "expected_webp_sha256": "1b391e9dea0064591a6d1fb0130b4b70e6fb25f88086ff278af54bc70d620d3c"
+    },
+    {
+      "sku": "CRAFT-0021",
+      "product_name": "Waraseoni handloom saree",
+      "image_url": "https://nift.ac.in/chhaap2026/assets/parag_4.webp",
+      "source_page_url": "https://nift.ac.in/chhaap2026/ParagJain.html",
+      "expected_source_sha256": "367612b87984db794dcb96ca83821dc3e9b5bcd2efea2f96ca179f4e02e36146",
+      "expected_webp_sha256": "1c75aa43338843b001e446b6cafbda0bee1233667edcade49181839b7b0288a9"
     }
   ],
   "publish_revision": 2,
