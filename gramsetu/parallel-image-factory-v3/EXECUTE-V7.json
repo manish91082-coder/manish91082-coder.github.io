@@ -1,0 +1,10 @@
+{
+  "request_id": "gramsetu-v7-benchmark-100",
+  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V7-BENCHMARK-100.json",
+  "requested_skus": 100,
+  "worker": "scripts/gramsetu_fast_image_wave_v7.py",
+  "aggregator": "scripts/gramsetu_parallel_wave_aggregate_v7.py",
+  "source_run_id": 47847846931,
+  "source_scope": "100 stratified pending SKUs across product categories",
+  "purpose": "Benchmark multilingual/category-aware discovery against canonical V6 pending queue; all outputs candidate-only and production gated."
+}
