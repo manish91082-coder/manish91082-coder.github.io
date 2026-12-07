@@ -1485,3 +1485,14 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - Latest Pages build for commit `71f0e66c35cc71a0c76fa32a88f71c6b075fcce0` succeeded: run [47890626933](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47890626933).
 - Latest status checkpoint commit: `3f4af6d37f76a1b1660c1968893137ae3d6e3243`.
 - Current run is expected to proceed to the aggregate job because aggregate has `if: always()`; it must reconcile all 20 shard artifacts and perform the final Neon sync. Do not call the wave complete until aggregate and final Neon sync succeed.
+
+
+## 15. V7 full-wave result and Neon sync repair — 8 December 2026
+
+- Canonical full-wave run: GitHub Actions run `47890260862`, manifest `gramsetu/parallel-image-factory-v3/MANIFEST-1110.json`, 1,110 eligible SKUs, 20 shards.
+- All 20 shard discovery jobs completed and artifacts were uploaded. Aggregate script ran successfully and reported **82 candidate image files**, **1,028 pending/no-clean-match**, **0 production-eligible**.
+- The run's aggregate Neon sync failed after gallery aggregation because `scripts/gramsetu_sync_v7_neon.py` supplied 6 parameters for 7 SQL placeholders in the media-batch insert. Do not claim the 82 full-wave candidate rows were all synced to Neon.
+- Earlier incremental shard sync failures in this run used the old checked-out code and failed on PostgreSQL indeterminate parameter types. Explicit text casts were already added in a later commit, but did not alter the in-flight run.
+- Corrected the aggregate sync tuple by supplying the missing `embedded_assets=len(rows)` parameter. Fix commit: `b1f1b014974a8aeb1e0ced534356cddcc6fe5ef6`.
+- `gramsetu/status.json` updated with exact run result and blocker. Next action: launch a fresh V7 wave from the corrected commit so incremental Neon writes and final aggregate sync are exercised together; then verify Neon row counts, media batch ledger, public snapshot, gallery deployment and Pages build.
+- All candidates remain provisional. No brand/form pass or production approval may be inferred from OCR/technical discovery. Keep visible branding, wrong product form, duplicate binaries and copyright watermark checks as separate QA gates.
