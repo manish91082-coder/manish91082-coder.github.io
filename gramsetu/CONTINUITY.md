@@ -771,3 +771,29 @@ Continue the existing selected-200 pending queue at 131 SKUs, not from the first
 - BATCH62 candidate 533 for CRAFT-0062 (Mystore seller listing) remains an alternate only; the GI Products candidate 535 was selected. Do not duplicate the same SKU image.
 - Candidate 33 for KBR-06-026 was re-audited from the full-resolution source image and rejected: visible tree-and-cattle emblem is printed on the file folder. It remains Photo Pending; do not use the image.
 - Next: continue remaining selected-200 pending SKUs, beginning with clean, exact-form KBR-06 items and then MP food/spice products. Do not treat brand-bearing, material-mismatched, or generic lookalike images as completions.
+
+
+## 48. BATCH63 bell image source download failure — 7 December 2026
+
+- Candidate 536 for CRAFT-0038 was selected from an IndianShelf bell-metal hanging temple bell product page. Product page confirms hanging temple bell form and bell-metal material; it describes artisans from Central India, not Datia/Tikamgarh specifically.
+- GitHub Actions run 47771187063 failed during the source image download/preflight step. No WebP was created, no file was committed, no gallery card was added, and no Neon media asset row was inserted.
+- Neon batch ledger records BATCH63 as CLOSED with 0 binaries and 0 embeds; dashboard snapshot records CLOSED_SOURCE_DOWNLOAD_FAILED. Candidate 536 remains PENDING and must not be counted as complete.
+- Earlier candidate 534 has a surface inscription that still needs pixel review. Do not reuse either bell candidate until a clean, accessible binary passes the brand/pixel screen and the SKU's required provenance is clarified.
+
+## 49. BATCH64 six MP food product images published — 7 December 2026
+
+- GitHub Actions workflow run 47771290390 completed SUCCESS and committed six review-only WebP images into the existing GramSetu review gallery.
+- Image publication commit: 5371de4f93728bd114aea8f3edb45ced5a52a846. Status reconciliation commits: cc4cc2fba205636ae009a869beb81799dc83a2b5 and 4854e897231380f97b46768761466a90f4d785c2.
+- Updated gallery source: gramsetu/batch60-review-gallery.html. It now contains 44 image tags, including one BATCH62 image and six BATCH64 images. Public Pages HTTP rendering remains not independently verified.
+- Six successful SKUs, all with source and WebP SHA-256 recorded in Neon and the BATCH64 manifest:
+  - MP-0180 crystallised ginger — 1200x1200, 109,276-byte WebP, SHA-256 2d8d28248fee7f8e61f6d67581601c8380d072710087a1ed755a2c8eb53bd54a.
+  - MP-0139 ginger pickle — 480x480, 18,396-byte WebP, SHA-256 f7896e0f3a948df2e2f9858c643bda7a93746da64a0ad96e18d9eb8e892738e3.
+  - MP-0166 onion paste / puree — 400x400, 12,908-byte WebP, SHA-256 ecab025360d2aa85970b38da93f82128a2031b1fef1e7903ff3bab0d283cac9e.
+  - MP-0168 guava leather / fruit bar — 800x800, 128,064-byte WebP, SHA-256 a9412055d045635129f5cf49def73249625632844a7ef8c4ddc63764d5a8afc2.
+  - MP-0169 guava jam / preserve — 1200x900, 180,884-byte WebP, SHA-256 66971024e8b379ca1bc1839e055582801a33a3dd31fdaafcc304c21cf7bb41ae.
+  - MP-0183 mahua flower powder / mix — 500x500, 70,332-byte WebP, SHA-256 fe210f6a9e45b147a4041beb6a96e6b3e4e3a06cac691bbae3c3d41414053e92.
+- Two source downloads failed and remain pending: MP-0181 ginger paste (source host returned download failure) and MP-0178 millet dosa/idli/khichdi mix (source host returned download failure). No images were published for these two.
+- Neon ledger now contains six BATCH64 media-asset rows, all html_embedded=true, sha256_verified=true, preview_only=true, product_match_status=PASS, brand_review_status=PASS, pixel_review_status=PENDING_REVIEW, rights_status=PENDING_REVIEW. No human approvals and no production embeds.
+- Selected-200 tracker now: 70 preview-published/right-pending, 6 mapping holds, 124 discovery pending; 0 human-approved and 0 production-embedded.
+- BATCH64 media batch ledger: 8 expected, 8 candidates, 6 binaries uploaded, 6 embeds, status IN_REVIEW. Dashboard snapshot and status.json updated.
+- Next execution: continue the remaining PENDING_DISCOVERY queue. First find alternate accessible exact-form sources for MP-0181 and MP-0178; then complete KBR-06 clean exact-form products and remaining Panchagavya/Gomutra items. Keep all assets review-only until pixel review, rights and human approval are complete.
