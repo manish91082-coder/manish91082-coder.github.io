@@ -1329,3 +1329,16 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Product-definition review flags generic “base/standard/concentrate/booster/medium/combo/pack” names where the exact retail form or pack contents are not clear. Define physical form before searching.
 - The 36 retry-ready SKUs have sufficiently concrete product-form names for a targeted query retry. Next execution should use SKU-specific form synonyms, not generic “unbranded product photo” searches, and continue to reject branded packs, visible logos, watermark and generic placeholder images.
 - Current image status unchanged: 75 requested; 17 candidate files; 16 visual rejects; 1 provisional assistant visual-screen pass (CRAFT-0053, human approval pending); 58 pending split as above. Human-approved 0; production-approved 0; Neon writes 0.
+
+
+## 12. Image Factory V2 implementation — 7 December 2026
+
+- Added isolated v2 execution path: `gramsetu/parallel-image-factory-v2/`.
+- Created `MANIFEST.json` from the existing `gramsetu/BULK-WAVE-001-MANIFEST.csv`: 100 pending-discovery SKUs. This is a 100-SKU wave, NOT a 1,000-SKU manifest. The authoritative 1,000-SKU source list has not yet been located/validated in the repository; do not claim 1,000 are queued.
+- Added `scripts/gramsetu_make_shards_v2.py` to split items into 20 disjoint shards, 5 SKUs per shard for this 100-SKU pilot.
+- Added `.github/workflows/gramsetu-image-factory-v2.yml`: max-parallel 20; 3 search workers and 6 download workers per shard; each shard writes to a unique output directory and uploads its own artifact. Candidate-only, human approval required; no Neon writes.
+- Added `scripts/gramsetu_parallel_wave_aggregate_v2.py` and aggregate job to build consolidated review gallery and results from shard artifacts.
+- Initial run 47823398261 failed before retrieval: unsupported GitHub Actions format specifier `{0:02d}` and setup-python pip cache had no requirements.txt/pyproject.toml. Fixed by using string shard IDs `00`–`19` and removing pip cache in commit `4ffdfde3dbfe0090a59bebad6efe6188d45483c5`.
+- Runs 47823452867 (older workflow revision) and 47823534920 (corrected revision) were queued at checkpoint. No candidate counts or elapsed completion time can yet be claimed.
+- Current state: Factory V2 code implemented; corrected workflow execution pending. 0 human approvals, 0 production approvals, 0 Neon production writes.
+- Next: inspect corrected run jobs/logs; fix any worker/runtime issues; only after successful pilot measure actual per-SKU throughput. Then locate/reconstruct and validate the full pending SKU queue before generating a larger manifest. Do not scale to 1,000 by duplicating SKUs or mixing taxonomy-review cases.
