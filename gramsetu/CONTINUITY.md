@@ -1052,3 +1052,15 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Re-queried Neon selected scope: 121 PENDING_DISCOVERY, 73 AI_QA_PASS_PREVIEW_PUBLISHED_RIGHTS_PENDING, 6 PIXEL_QA_PASS_MAPPING_HOLD. No SKU rows were modified.
 - Reviewed worker code: search runs with GRAMSETU_SEARCH_WORKERS=2 and downloads with GRAMSETU_DOWNLOAD_WORKERS=4 per shard; candidate downloads have bounded 12s connect / 30s read timeouts. DDGS image search itself currently relies on provider response timing; investigate if it remains stalled after the current run gate resolves.
 - No image artifacts, public gallery, or exact-SKU production HTML embedding verified. Image totals remain unchanged at 0 new credits.
+
+
+## 2026-12-07 · Wave 001 gate diagnosis and disjoint Wave 002 launch
+
+- Inspected completed run 47790163107 logs. The gate performed exactly 30 one-minute checks, then wrote proceed=false. The discover matrix and aggregate-publish jobs were skipped. GitHub reported overall run success despite zero image work; classify this as CONTROL-FLOW-ONLY, not processing success.
+- Original run 47787455318 remains IN_PROGRESS, last updated 2026-12-07T09:11:36Z, still at search/OCR step, with no artifacts. The connected GitHub actions tools expose read and rerun operations but no cancel operation; no unsupported write request was attempted.
+- Reconciled the 100 IDs in FAST-IMAGE-WAVE-001.json against all 121 Neon PENDING_DISCOVERY records. Exactly 21 pending IDs remain disjoint from Wave 001; all 21 are biogas category SKUs KBR-04-034, KBR-04-035, KBR-04-037 through KBR-04-055 with listed gaps as in the manifests.
+- Created independent Wave 002 with 3 shards of 7 SKUs each, separate concurrency group and workflow, reusing the bounded search/OCR worker and adding a dedicated Wave 002 aggregator. This avoids waiting on the stalled Wave 001 and avoids duplicate SKU processing.
+- Wave 002 workflow run 47803211288 queued at 2026-12-07T10:45:00Z: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47803211288
+- Commits: manifests 9405851c51bd6c42ccf3d3b48af968fad763e6ae, 160066330e255b5583153a5d13e087ecf3053c6d, da3539650e28de38186b64b06610a395bd16f7f4; aggregator fd268135ea080c505c49554413db1c2d61888a62; workflow b513e30fe8df375e783ae327a733ce039abb8e2a.
+- Neon unchanged: 121 pending discovery, 73 preview/right pending, 6 mapping holds. No new images credited or production assets embedded.
+- Next: poll Wave 002 jobs and artifacts; inspect gallery/images before any SKU or Neon status update. Separately diagnose stalled Wave 001 and fix the false-success gate in its workflow.
