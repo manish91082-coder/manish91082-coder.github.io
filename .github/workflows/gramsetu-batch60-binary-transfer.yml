@@ -1,0 +1,89 @@
+name: GramSetu BATCH60 Binary Transfer
+on:
+  push:
+    paths:
+      - 'gramsetu/.run-batch60-transfer'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  transfer-review-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GramSetu repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download the already-completed BATCH60 artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: gramsetu-batch60-visual-review
+          repository: ${{ github.repository }}
+          run-id: 47761379007
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/gramsetu-artifact
+      - name: Verify, extract and publish two review-only WebP assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s /tmp/gramsetu-artifact/BATCH60-visual-review.zip
+          mkdir -p /tmp/gramsetu-batch60
+          unzip -q /tmp/gramsetu-artifact/BATCH60-visual-review.zip -d /tmp/gramsetu-batch60
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import hashlib, json, shutil
+          root=Path('/tmp/gramsetu-batch60')
+          repo=Path('.')
+          specs=[
+            ('CRAFT-0064-V4.webp','CRAFT-0064.webp','0b7c77f5fb89e6e32381b0ced1c6939f5fa0c75df3f56488daa1ce6578b2d7ff',(960,1280),285814),
+            ('CRAFT-0048-V5.webp','CRAFT-0048.webp','3daea6de49f52adb776ea0cef3efe7c21d834a89f5c96481a3576ff3ad333933',(1125,884),131354),
+          ]
+          out=repo/'gramsetu'/'batch60-review-images'
+          out.mkdir(parents=True,exist_ok=True)
+          manifest=[]
+          for src_name,dst_name,expected_sha,expected_size,expected_bytes in specs:
+              src=root/'webp'/src_name
+              data=src.read_bytes()
+              digest=hashlib.sha256(data).hexdigest()
+              assert digest==expected_sha,(src_name,digest)
+              assert len(data)==expected_bytes,(src_name,len(data))
+              with Image.open(src) as im:
+                  assert im.format=='WEBP'
+                  assert im.size==expected_size,(src_name,im.size)
+              dst=out/dst_name
+              if dst.exists():
+                  assert hashlib.sha256(dst.read_bytes()).hexdigest()==expected_sha,'Existing file hash mismatch'
+              else:
+                  shutil.copy2(src,dst)
+              manifest.append({'sku':dst_name.removesuffix('.webp'),'file':dst_name,'sha256':digest,'bytes':len(data),'width':expected_size[0],'height':expected_size[1],'visual_brand':'PASS','product_form':'PASS','rights':'PENDING_REVIEW','preview_only':True})
+          manifest_path=out/'RECOVERED-2-IMAGE-MANIFEST.json'
+          manifest_path.write_text(json.dumps({'batch':'BATCH60','artifact_run_id':47761379007,'artifact_id':16033992884,'images':manifest,'production_approved':False},ensure_ascii=False,indent=2),encoding='utf-8')
+          gallery=repo/'gramsetu'/'batch60-review-gallery.html'
+          html=gallery.read_text(encoding='utf-8')
+          cards=[
+          '''<article class="card" id="recovered-CRAFT-0064"><img loading="lazy" src="batch60-review-images/CRAFT-0064.webp" alt="Sidhi cotton durrie / rug"><div><h2>CRAFT-0064</h2><p>Sidhi cotton durrie / rug</p><p class="meta">960 × 1280px · WebP · 285,814 bytes · Brand PASS · Product form PASS · Rights PENDING_REVIEW · Preview only</p><p><a href="https://sidhi.nic.in/en/one-district-one-product-dari-sidhi/" target="_blank" rel="noopener">Source product page</a></p></div></article>''',
+          '''<article class="card" id="recovered-CRAFT-0048"><img loading="lazy" src="batch60-review-images/CRAFT-0048.webp" alt="Bamboo serving tray with tableware"><div><h2>CRAFT-0048</h2><p>Bamboo serving tray with tableware</p><p class="meta">1125 × 884px · WebP · 131,354 bytes · Brand PASS · Product form PASS · Rights PENDING_REVIEW · Preview only</p><p><a href="https://www.mkskhandwa.com/mksproducts" target="_blank" rel="noopener">Source product page</a></p></div></article>'''
+          ]
+          for card,marker in zip(cards,['id="recovered-CRAFT-0064"','id="recovered-CRAFT-0048"']):
+              if marker not in html:
+                  html=html.replace('</main>',card+'</main>')
+          html=html.replace('35 SKU-specific images passed full-resolution pixel/brand and visible product-form checks. This is a review-only preview, not a commercial production release. Source-use rights remain PENDING_REVIEW.',
+                            '35 existing review images plus 2 recovered SKU-specific candidates. The two additions passed visible brand and product-form checks. This is a review-only preview, not a commercial production release. Source-use rights remain PENDING_REVIEW.')
+          gallery.write_text(html,encoding='utf-8')
+          print(json.dumps(manifest,indent=2))
+          PY
+      - name: Commit review-only assets and gallery
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gramsetu/batch60-review-images/CRAFT-0064.webp gramsetu/batch60-review-images/CRAFT-0048.webp gramsetu/batch60-review-images/RECOVERED-2-IMAGE-MANIFEST.json gramsetu/batch60-review-gallery.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "GramSetu: publish two recovered BATCH60 review WebPs"
+            git push
+          fi
