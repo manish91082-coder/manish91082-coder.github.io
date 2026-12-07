@@ -18,7 +18,7 @@ STOP=set("the and for from with of in at to by made actual product photo image i
 BAD=re.compile(r"watermark|logo|banner|sprite|icon|avatar|infographic|collage|poster|label|packaging|package|brand|mockup|portrait|hairstyle|hair[- ]?color|anatomy|diagram|illustration|clipart|stock[- ]?image|vector|wallpaper",re.I)
 # V4 quality gate: reject stock libraries and general marketplaces/vendor directories
 # as image evidence. Keep this configurable via GRAMSETU_SOURCE_DENYLIST.
-DEFAULT_DENYLIST={"dreamstime.com","freepik.com","vecteezy.com","pikbest.com","tradeindia.com","indiamart.com","amazon.in","amazon.com","flipkart.com","rs-online.com","printish.com"}
+DEFAULT_DENYLIST={"dreamstime.com","freepik.com","vecteezy.com","pikbest.com","istockphoto.com","rawpixel.com","tradeindia.com","indiamart.com","amazon.in","amazon.com","flipkart.com","rs-online.com","printish.com","homedepot.com","exportersindia.com","made-in-china.com","alibaba.com","etsy.com"}
 DENYLIST={x.strip().lower() for x in os.environ.get("GRAMSETU_SOURCE_DENYLIST",",".join(sorted(DEFAULT_DENYLIST))).split(",") if x.strip()}
 def source_blocked(page_url,image_url):
     for value in (page_url or "", image_url or ""):
