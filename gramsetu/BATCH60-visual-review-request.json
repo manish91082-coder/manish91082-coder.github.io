@@ -1,27 +1,34 @@
 {
   "batch": "BATCH60",
-  "purpose": "Three organic fertilizer product candidates from separate source pages: dry bio-slurry, compost/manure blend, and mushroom compost. Verify exact material/form and no company logo at full resolution.",
+  "purpose": "Four Madhya Pradesh organic fertilizer product candidates: PROM enriched manure, organic fertilizer granules, cow-dung powder, and vermicompost. Inspect full-resolution pixels for exact form and visible company logos.",
   "items": [
     {
-      "sku": "KBR-04-023",
-      "product_name": "सूखी बायो-स्लरी खाद (Dry Bio-Slurry Manure)",
+      "sku": "KBR-04-025",
+      "product_name": "समृद्ध जैविक खाद (Enriched Organic Manure)",
       "category": "biogas",
-      "image_url": "https://cdn-img.freshdi.com/640x640/files/716c5c10223ea894bd0fdc5e6a5bda81.png",
-      "source_page_url": "https://freshdi.com/product/Cow-Dung-manure-QKpCVp"
+      "image_url": "https://5.imimg.com/data5/SELLER/Default/2026/7/622028475/BW/MF/NC/48650896/phosphate-rich-organic-manure-prom-500x500.jpg",
+      "source_page_url": "https://www.indiamart.com/anagha-organic-fertlizer-and-manure/"
     },
     {
-      "sku": "KBR-04-024",
-      "product_name": "ऑर्गेनिक कम्पोस्ट (Organic Compost)",
+      "sku": "KBR-04-026",
+      "product_name": "ऑर्गेनिक फर्टिलाइज़र ग्रैन्यूल्स (Organic Fertilizer Granules)",
       "category": "biogas",
-      "image_url": "https://amgardens.com/cdn/shop/files/EvergreenCompost_Manure1.jpg?v=1716571221&width=1200",
-      "source_page_url": "https://amgardens.com/products/black-kow-manure-copy"
+      "image_url": "https://2.wlimg.com/product_images/bc-500/2025/3/14432388/organic-vermicompost-manure-1742553385-7900287.jpg",
+      "source_page_url": "https://www.solankijaivikfarming.in/"
     },
     {
-      "sku": "KBR-04-039",
-      "product_name": "मशरूम कम्पोस्ट बेस (Mushroom Compost Base)",
+      "sku": "KBR-04-027",
+      "product_name": "ऑर्गेनिक फर्टिलाइज़र पाउडर (Organic Fertilizer Powder)",
       "category": "biogas",
-      "image_url": "https://mobileimages.lowes.com/productimages/6bc29458-f2de-4f2a-9313-9735aa500d82/75112221.png?size=pdhism",
-      "source_page_url": "https://www.lowes.com/pd/Organic-Valley-40-lb-Compost-Provides-Organic-Nutrients/999989434"
+      "image_url": "https://5.imimg.com/data5/SELLER/Default/2026/6/616953811/QF/ZQ/YH/48650896/1-kg-cow-dung-powder-500x500.webp",
+      "source_page_url": "https://www.indiamart.com/anagha-organic-fertlizer-and-manure/"
+    },
+    {
+      "sku": "KBR-04-038",
+      "product_name": "वर्मी कम्पोस्ट बेस (Vermicompost Base)",
+      "category": "biogas",
+      "image_url": "https://img1.exportersindia.com/product_images/bc-500/2025/6/14755860/vermi-compost-1748841205-8105676.jpeg",
+      "source_page_url": "https://www.exportersindia.com/bloom-mantra-organics/"
     }
   ]
 }
