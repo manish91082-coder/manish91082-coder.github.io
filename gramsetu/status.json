@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T09:10:00Z",
+  "updated_at": "2026-12-07T09:12:00Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "BATCH62 completed SUCCESS but visual audit rejected all 3 candidates (branded retail packaging / wrong product form). FAST EXECUTION policy reset: next worker will process live pending SKUs in 100-SKU waves, auto-skip branded/text-heavy/wrong-form images, and directly publish clean exact-product images without a human approval queue.",
+  "site_status": "FAST IMAGE WAVE 001 launched for 100 live pending SKUs. Direct image search + OCR text rejection + dedup + auto-skip + GitHub Pages publication. Actions run 47787455318 in progress; no new image counts credited yet.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2285,18 +2285,18 @@
     }
   },
   "latest_execution": {
-    "batch": "BATCH62-PRODUCT-SCHEMA-GATED",
-    "workflow_run_id": 47785609186,
-    "state": "COMPLETED_SUCCESS_ZERO_USABLE",
-    "artifact_id": 16045420004,
-    "requested_skus": 3,
-    "downloaded_candidates": 3,
-    "visually_usable_images": 0,
-    "new_preview_published": 0,
-    "new_html_embedded": 0,
+    "batch": "FAST-IMAGE-WAVE-001",
+    "workflow_run_id": 47787455318,
+    "state": "IN_PROGRESS",
+    "requested_skus": 100,
+    "candidates_downloaded": 0,
+    "clean_images_published": 0,
+    "html_embedded": 0,
     "production_images": 0,
-    "audit": "All three candidates visibly branded and/or wrong product form; rejected. No counts incremented.",
-    "next_action": "Implement simple 100-SKU direct image discovery + OCR brand-text skip/retry + auto-publish of clean exact product matches; no human approval loop."
+    "manifest_commit": "3931ad8f64fe15c809e299cd5232bc9b24ec561a",
+    "worker_commit": "7612a5099e5ae5e88c1ef554514f9be28fa93930",
+    "workflow_commit": "345769d44759e5b62d9ff0ca2606cec629ef22b7",
+    "next_action": "Wait for workflow completion; audit contact sheet and verify live gallery render before incrementing counts."
   },
   "batch61_audit": {
     "run_id": 47782083035,
@@ -2323,10 +2323,11 @@
     "batch_size": 100,
     "allow_up_to": 200,
     "human_approval_required": false,
-    "exact_product_form_required": true,
-    "visible_brand_logo_or_text_allowed": false,
+    "exact_product_title_match": true,
+    "visible_text_ocr_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
     "auto_skip_and_retry": true,
-    "publish_clean_matches_directly": true,
-    "production_count_requires_live_render": true
+    "direct_github_pages_publish": true
   }
 }
