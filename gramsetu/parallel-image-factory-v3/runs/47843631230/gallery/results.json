@@ -1,0 +1,2475 @@
+{
+  "batch": "GRAMSETU-PARALLEL-IMAGE-FACTORY-V3",
+  "run_id": "47843631230",
+  "shards_completed": 20,
+  "requested_skus": 118,
+  "candidate_images": 12,
+  "pending_or_skipped": 106,
+  "human_approval_required": false,
+  "production_eligible": 0,
+  "candidate_only": true,
+  "reports": [
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-00",
+      "requested_skus": 6,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-05-028",
+          "product_name": "पंचगव्य हेयर ऑयल (Hair Oil)",
+          "category_group": "panchagavya",
+          "source_page_url": "https://prithvimart.com/products/hetha-panchagavya-hair-oil",
+          "source_image_url": "https://prithvimart.com/cdn/shop/files/Herbaloilbhringraj_1024x1024_2x_9ac926dc-2306-4023-9ac7-2c13d63f3ec5.webp?v=1732294327&width=730",
+          "source_title": "Hetha Panchagavya Hair Oil",
+          "source_sha256": "53185eba3cb920eccde25f1764866a97075db3cc318d989af60c77bcf4e9e291",
+          "webp_sha256": "666e2e3e982ec07b0c00bb82fe8c8a2ab4d252030045a5a426926894d4458d41",
+          "width": 730,
+          "height": 733,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/KBR-05-028.webp",
+          "public_image_url": "./images/KBR-05-028.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-03-058",
+          "product_name": "हर्बल रूम स्प्रे (Herbal Room Spray)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-078",
+          "product_name": "प्रीमियम बायोटेक किट (Premium Biotech Kit)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-050",
+          "product_name": "पंचगव्य मंदिर उपयोग पैक (Temple Utility Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "CRAFT-0038",
+          "product_name": "हस्तनिर्मित धातु घंटी / bell décor",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-038",
+          "product_name": "वर्मी कम्पोस्ट बेस (Vermicompost Base)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-01",
+      "requested_skus": 6,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "CRAFT-0040",
+          "product_name": "सागर terracotta planter / pot",
+          "category_group": "crafts",
+          "source_page_url": "https://www.istockphoto.com/photos/planter",
+          "source_image_url": "https://media.istockphoto.com/id/1298515744/photo/empty-flower-pot.jpg?s=612x612&w=0&k=20&c=brQZoiKIMRt-85dTM0Jl6wjWJVhIeacYBej4XbEzTxI=",
+          "source_title": "1,265,500+ Planter Stock Photos, Pictures & Royalty-Free Images - iStock",
+          "source_sha256": "652f8f9ad4ba90554df4ac84eded8f240694da7684918534cc47d8cefc1d69cc",
+          "webp_sha256": "6718b272b8b956502183124a97295072f504d0d2e5ef30ebdbec97ec44a489cf",
+          "width": 612,
+          "height": 612,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/CRAFT-0040.webp",
+          "public_image_url": "./images/CRAFT-0040.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-03-059",
+          "product_name": "प्राकृतिक डियो स्प्रे (Natural Deo Spray)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-079",
+          "product_name": "ग्रीन टेक्नोलॉजी बायो पैक (Green Technology Bio Pack)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-029",
+          "product_name": "पंचगव्य बॉडी लोशन (Body Lotion)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-003",
+          "product_name": "गोमय फोटो फ्रेम (Photo Frame)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-039",
+          "product_name": "मशरूम कम्पोस्ट बेस (Mushroom Compost Base)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-02",
+      "requested_skus": 6,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 6,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-060",
+          "product_name": "प्रीमियम हर्बल केयर किट (Premium Herbal Care Kit)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-080",
+          "product_name": "इको-इंडस्ट्रियल कॉम्बो (Eco Industrial Combo)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-030",
+          "product_name": "पंचगव्य स्किन क्रीम (Skin Cream)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-06-004",
+          "product_name": "गोमय कोस्टर सेट (Coaster Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "CRAFT-0041",
+          "product_name": "छिंदवाड़ा terracotta décor",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-040",
+          "product_name": "प्रीमियम ऑर्गेनिक फार्म पैक (Premium Organic Farm Pack)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-03",
+      "requested_skus": 6,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "CRAFT-0049",
+          "product_name": "बाँस का bird feeder / garden product",
+          "category_group": "crafts",
+          "source_page_url": "https://www.homedepot.com/p/Large-Black-Metal-Hanging-Wild-Bird-Seed-Feeder-5-lbs-1-Pack-28CPH003005/331932034",
+          "source_image_url": "https://images.thdstatic.com/productImages/9e3e9182-82c5-4721-9875-6f3b5ff87dbb/svn/black-bird-feeders-28cph003005-64_600.jpg",
+          "source_title": "Large Black Metal Hanging Wild Bird Seed Feeder - 5 lbs. 1-Pack 28CPH003005 - The Home Depot",
+          "source_sha256": "e1b19bc44e3250acd7f6ddccf07bad98e8e17058384b5569ab847156b3b2e7ad",
+          "webp_sha256": "671fbef28e5f62a185b8e4333893fe672aae5664dca275bef81da2f82428ef56",
+          "width": 600,
+          "height": 600,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/CRAFT-0049.webp",
+          "public_image_url": "./images/CRAFT-0049.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-03-061",
+          "product_name": "औद्योगिक बायो-एंजाइम (Industrial Bio-Enzyme)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-081",
+          "product_name": "प्रीमियम गोमूत्र कॉन्सन्ट्रेट (Premium Gomutra Concentrate)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-031",
+          "product_name": "पंचगव्य मॉइस्चराइज़र (Moisturizer)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "KBR-06-023",
+          "product_name": "गोमय ज्वेलरी बॉक्स (Jewellery Box)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-041",
+          "product_name": "प्रीमियम तरल जैव उर्वरक (Premium Liquid Bio Fertilizer)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-04",
+      "requested_skus": 6,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 6,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-062",
+          "product_name": "बायो-सर्फैक्टेंट बेस (Bio-Surfactant Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-082",
+          "product_name": "नैनो बायो एक्टिवेटर (Nano Bio Activator)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-032",
+          "product_name": "पंचगव्य फेस पैक (Face Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        },
+        {
+          "product_id": "KBR-06-024",
+          "product_name": "गोमय स्टेशनरी बॉक्स (Stationery Organizer Box)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "CRAFT-0052",
+          "product_name": "जूट / प्राकृतिक रेशा baskets और storage",
+          "category_group": "textiles",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-042",
+          "product_name": "नैनो जैव उर्वरक (Nano Bio Fertilizer)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-05",
+      "requested_skus": 6,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 6,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-063",
+          "product_name": "सूक्ष्मजीव संवर्धन माध्यम (Microbial Growth Medium)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-084",
+          "product_name": "हर्बल इम्यूनो बूस्टर बेस (Herbal Immuno Booster Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-033",
+          "product_name": "पंचगव्य उबटन (Herbal Ubtan)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-025",
+          "product_name": "गोमय डॉक्यूमेंट होल्डर (Document Holder)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "CRAFT-0053",
+          "product_name": "हाथ से बुनी cane / natural fibre lamp décor",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-043",
+          "product_name": "प्रीमियम माइक्रोबियल कल्चर (Premium Microbial Culture)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-06",
+      "requested_skus": 6,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 6,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-064",
+          "product_name": "बायोटेक फर्मेंटेशन बेस (Biotech Fermentation Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-085",
+          "product_name": "बायो डिफेंस कॉन्सन्ट्रेट (Bio Defense Concentrate)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-034",
+          "product_name": "पंचगव्य लिप बाम (Lip Balm)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-026",
+          "product_name": "गोमय फाइल फोल्डर (Eco File Folder)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "CRAFT-0063",
+          "product_name": "अलीराजपुर Punja durrie",
+          "category_group": "textiles",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-04-044",
+          "product_name": "जैविक फल पोषण घोल (Organic Fruit Nutrition Solution)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-07",
+      "requested_skus": 6,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 6,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-065",
+          "product_name": "बायो-कल्चर एक्टिवेटर (Bio-Culture Activator)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-086",
+          "product_name": "प्रीमियम आयुर्वेदिक अर्क (Premium Ayurvedic Distillate)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-036",
+          "product_name": "पंचगव्य सैनिटाइज़र (Natural Sanitizer)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-027",
+          "product_name": "गोमय नोटबुक कवर (Notebook Cover)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "CRAFT-0065",
+          "product_name": "शहडोल Dari / Kaleen",
+          "category_group": "textiles",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-045",
+          "product_name": "जैविक सब्जी पोषण घोल (Organic Vegetable Nutrition Solution)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-08",
+      "requested_skus": 6,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-05-037",
+          "product_name": "पंचगव्य फ्लोर क्लीनर (Natural Floor Cleaner)",
+          "category_group": "panchagavya",
+          "source_page_url": "https://vaidayu.com/the-ancient-secret-for-a-clean-home-why-vaidayus-panchagavya-floor-cleaner-is-the-natural-choice/",
+          "source_image_url": "https://vaidayu.com/wp-content/uploads/2025/09/Chemical-Free-pet-friendly-panchgavya-herbal-floor-floor-cleaner-for-home-and-office-for-tiles-and-marble.png",
+          "source_title": "The Ancient Secret for a Clean Home: Why Vaidayu's Panchagavya Floor Cleaner is the Natural ...",
+          "source_sha256": "d1cc093ff9d1b871656e026d70386f4b7ee0c913e24a3277f15cb6aab55d62bc",
+          "webp_sha256": "34c013526ccf08e9781f8302a0044030b258e7908dc7be7d7e5ad675e1fe0269",
+          "width": 1344,
+          "height": 768,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/KBR-05-037.webp",
+          "public_image_url": "./images/KBR-05-037.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-03-066",
+          "product_name": "औद्योगिक डिसइन्फेक्टेंट बेस (Industrial Disinfectant Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-087",
+          "product_name": "हर्बल न्यूट्रास्यूटिकल बेस (Herbal Nutraceutical Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-030",
+          "product_name": "गोमय एग्जीक्यूटिव डेस्क किट (Executive Desk Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-022",
+          "product_name": "गाढ़ा जैविक खाद (Concentrated Organic Fertilizer)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-04-046",
+          "product_name": "फूलों के लिए जैविक पोषक (Flower Crop Nutrient)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-09",
+      "requested_skus": 6,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 6,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-067",
+          "product_name": "अपशिष्ट उपचार एक्टिवेटर (Waste Treatment Activator)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-088",
+          "product_name": "प्राकृतिक इम्यून सपोर्ट बेस (Natural Immune Support Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-038",
+          "product_name": "पंचगव्य मल्टीपर्पज़ क्लीनर (Multipurpose Cleaner)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-032",
+          "product_name": "गोमय तीर्थ स्मृति किट (Pilgrimage Souvenir Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-023",
+          "product_name": "सूखी बायो-स्लरी खाद (Dry Bio-Slurry Manure)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-04-047",
+          "product_name": "हाइड्रोपोनिक बायो न्यूट्रिएंट (Hydroponic Bio Nutrient)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-10",
+      "requested_skus": 6,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-04-024",
+          "product_name": "ऑर्गेनिक कम्पोस्ट (Organic Compost)",
+          "category_group": "biogas",
+          "source_page_url": "https://www.rawpixel.com/image/12391341/png-white-background",
+          "source_image_url": "https://images.rawpixel.com/image_png_1100/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA4L3Jhd3BpeGVsb2ZmaWNlMTVfY29tcG9zdF9ib3hfaXNvbGF0ZWRfb25fd2hpdGVfYmFja2dyb3VuZF9iNmFjN2Q0OC00NGU0LTRiZWYtODRmMi0xMDMwNmQ4ZDE4ZTgucG5n.png",
+          "source_title": "PNG Compost box plant soil | Premium PNG - rawpixel",
+          "source_sha256": "957e99c4e2126d9f9b279762ef0dbd29ba0e467d3ffe887166a7548c8416fb7e",
+          "webp_sha256": "4b5cfa4a155e617ea08bcf6e18ce939cda1aaccae1a0b8e5a96809c17146ce68",
+          "width": 1100,
+          "height": 791,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/KBR-04-024.webp",
+          "public_image_url": "./images/KBR-04-024.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-03-068",
+          "product_name": "एफ्लुएंट ट्रीटमेंट बायो-बूस्टर (Effluent Treatment Bio-Booster)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-089",
+          "product_name": "बायो रिसर्च स्टैंडर्ड (Bio Research Standard)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-039",
+          "product_name": "पंचगव्य एयर फ्रेशनर (Natural Air Freshener)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "MP-0136",
+          "product_name": "coriander spice blends",
+          "category_group": "spices",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        },
+        {
+          "product_id": "KBR-04-048",
+          "product_name": "ड्रिप प्रीमियम न्यूट्रिएंट (Premium Drip Nutrient)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-11",
+      "requested_skus": 6,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-04-049",
+          "product_name": "ऑर्गेनिक टी एक्सट्रैक्ट (Organic Compost Tea Extract)",
+          "category_group": "biogas",
+          "source_page_url": "http://www.instant-tea-powder.com/product.html",
+          "source_image_url": "http://www.instant-tea-powder.com/wp-content/uploads/2024/02/White-Tea-Extract1.webp",
+          "source_title": "Products – China Water Soluble Powder, Extract Powder, Tea Extract ...",
+          "source_sha256": "7113ab486fa844faa3fa9c297c3a35eba71dd44b1746cc1a14c1e57147f5b37d",
+          "webp_sha256": "156e6a8b70a3cc15da2f435c5f58c426b2c23bf1e27b1da59b4302786c2fbb02",
+          "width": 800,
+          "height": 800,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/KBR-04-049.webp",
+          "public_image_url": "./images/KBR-04-049.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-03-069",
+          "product_name": "बायो रिमेडिएशन कॉन्सन्ट्रेट (Bioremediation Concentrate)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-019",
+          "product_name": "पंचगव्य ऑर्गेनिक इनपुट (Organic Farming Input)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-040",
+          "product_name": "पंचगव्य प्रीमियम वेलनेस किट (Premium Wellness Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "MP-0163",
+          "product_name": "turmeric spice blends",
+          "category_group": "spices",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "KBR-04-028",
+          "product_name": "मिट्टी सुधारक (Soil Conditioner)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-12",
+      "requested_skus": 6,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-04-029",
+          "product_name": "कार्बन समृद्ध खाद (Carbon Rich Compost)",
+          "category_group": "biogas",
+          "source_page_url": "https://carbonearth.co.uk/product-category/compost/",
+          "source_image_url": "https://carbonearth.co.uk/wp-content/uploads/2025/11/Carbon-Earth-Compost-Bag-3D-v7-1024x1024.webp",
+          "source_title": "Garden Compost Shropshire | Bulk & Bagged Compost | Carbon Earth",
+          "source_sha256": "221d01b167e6abf83738fd584cb4c30e45ce61dfc9f46aac656e8d8f9697c589",
+          "webp_sha256": "c058f9aa64365e4b770693fd6402dfd154f88c4b295039f0f5c1a52a9c5ff82a",
+          "width": 1024,
+          "height": 1024,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/KBR-04-029.webp",
+          "public_image_url": "./images/KBR-04-029.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-03-070",
+          "product_name": "पर्यावरण पुनर्स्थापन घोल (Environmental Restoration Solution)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-020",
+          "product_name": "पंचगव्य प्रीमियम फार्म पैक (Premium Farm Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-041",
+          "product_name": "पंचगव्य पशु त्वचा स्प्रे (Veterinary Skin Spray)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "CRAFT-0006",
+          "product_name": "कस्टम नाम / घर / संस्था commissioned folk painting",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-050",
+          "product_name": "बायो स्टिमुलेंट (Bio Stimulant)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-13",
+      "requested_skus": 6,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 6,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-071",
+          "product_name": "जैविक जल शोधक बेस (Bio Water Treatment Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-021",
+          "product_name": "पंचगव्य हर्बल हैंडवॉश (Panchgavya Herbal Hand Wash)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        },
+        {
+          "product_id": "KBR-05-042",
+          "product_name": "पंचगव्य खुर देखभाल घोल (Hoof Care Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "CRAFT-0012",
+          "product_name": "नंदना print stole / dupatta",
+          "category_group": "textiles",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        },
+        {
+          "product_id": "KBR-04-030",
+          "product_name": "माइक्रोबियल खाद (Microbial Compost)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-051",
+          "product_name": "सीवीड मिश्रित जैव घोल (Seaweed Bio Blend)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-14",
+      "requested_skus": 6,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 6,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-072",
+          "product_name": "तालाब उपचार घोल (Pond Treatment Solution)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-022",
+          "product_name": "पंचगव्य लिक्विड सोप (Panchgavya Liquid Soap)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        },
+        {
+          "product_id": "KBR-05-043",
+          "product_name": "पंचगव्य पशु स्वच्छता घोल (Animal Hygiene Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "CRAFT-0015",
+          "product_name": "हैंड ब्लॉक प्रिंट home décor fabric",
+          "category_group": "textiles",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-031",
+          "product_name": "जैव उर्वरक (Bio Fertilizer)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3
+        },
+        {
+          "product_id": "KBR-04-052",
+          "product_name": "ह्यूमिक समृद्ध घोल (Humic Enriched Solution)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-15",
+      "requested_skus": 6,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "CRAFT-0023",
+          "product_name": "स्थानीय handloom gamcha / अंगोछा",
+          "category_group": "textiles",
+          "source_page_url": "https://www.istockphoto.com/photos/handloom",
+          "source_image_url": "https://media.istockphoto.com/id/1071996756/photo/famous-gamcha-cotton-saree-of-bengal.jpg?s=612x612&w=0&k=20&c=nd5fSTpW2mhJG34nWYroCgbKl5ytNrdOzpBDVl5IO1k=",
+          "source_title": "2,400+ Handloom Stock Photos, Pictures & Royalty-Free Images - iStock",
+          "source_sha256": "4d8076b5a62d5f2a3a789691cdba7c6b8a535eeda50ccc3f05aa461ee0cde197",
+          "webp_sha256": "4434c3dfb99dad4375349c9c019a8176502d2798e4ed9a9885d549892ca4c2e0",
+          "width": 612,
+          "height": 612,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/CRAFT-0023.webp",
+          "public_image_url": "./images/CRAFT-0023.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-03-073",
+          "product_name": "एक्वाकल्चर बायो एक्टिवेटर (Aquaculture Bio Activator)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-023",
+          "product_name": "पंचगव्य स्नान जेल (Bath Gel)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-044",
+          "product_name": "पंचगव्य डेयरी शेड क्लीनर (Dairy Shed Cleaner)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-032",
+          "product_name": "तरल माइक्रो न्यूट्रिएंट (Liquid Micronutrient)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 4
+        },
+        {
+          "product_id": "KBR-04-053",
+          "product_name": "फुल्विक समृद्ध घोल (Fulvic Enriched Solution)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-16",
+      "requested_skus": 6,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 6,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-074",
+          "product_name": "बायो कैटेलिस्ट बेस (Bio Catalyst Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-024",
+          "product_name": "पंचगव्य फेस वॉश (Face Wash)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-045",
+          "product_name": "पंचगव्य जैविक कीट प्रतिरोधक (Natural Insect Repellent)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "CRAFT-0024",
+          "product_name": "हाथकरघा lugda / पारंपरिक drape",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-033",
+          "product_name": "फसल वृद्धि टॉनिक (Crop Growth Tonic)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        },
+        {
+          "product_id": "KBR-04-054",
+          "product_name": "कार्बन फार्मिंग इनपुट (Carbon Farming Input)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-17",
+      "requested_skus": 6,
+      "candidate_images": 2,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 4,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-05-025",
+          "product_name": "पंचगव्य फेस क्लेंज़र (Face Cleanser)",
+          "category_group": "panchagavya",
+          "source_page_url": "https://hetha.in/products/panchagavya-face-wash",
+          "source_image_url": "https://hetha.in/cdn/shop/files/Face_wash_1024x1024@2x.png?v=1773222752",
+          "source_title": "Panchagavya Face Wash - Handcrafted Ayurvedic Cleanser",
+          "source_sha256": "50dc16692a75f6c88e7f970cd226452fb199c2bc2fd9c23ae4897e1e12794c73",
+          "webp_sha256": "21b2d4d7fe264919e6dff871497116220e71db6a4b28bcd31b5bd6413ae74b0c",
+          "width": 1024,
+          "height": 1536,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/KBR-05-025.webp",
+          "public_image_url": "./images/KBR-05-025.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-05-047",
+          "product_name": "पंचगव्य हवन सामग्री (Panchgavya Havan Mix)",
+          "category_group": "panchagavya",
+          "source_page_url": "https://www.exportersindia.com/product-detail/gomay-panchgavya-havan-cup-1498374733.htm",
+          "source_image_url": "https://img1.exportersindia.com/product_images/bc-full/2025/8/7008371/cup-1-3--1-1754022151_8240256_2574231.jpg",
+          "source_title": "Cow Dung Gomay Panchgavya Havan Cup, Shape : Round for Pooja at Rs 38 ...",
+          "source_sha256": "ff67ce3592e41bbc6fea8a9d3a2405a8daece4b7169e7c715d63abf8a853bc38",
+          "webp_sha256": "56fa302516b647f849f62e0fecec6d50c74c185c4f797945d90c74b2e430c30a",
+          "width": 541,
+          "height": 799,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/KBR-05-047.webp",
+          "public_image_url": "./images/KBR-05-047.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-03-075",
+          "product_name": "अनुसंधान ग्रेड गोमूत्र अर्क (Research Grade Distillate)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "CRAFT-0027",
+          "product_name": "हाथ से रंगी लकड़ी की गुड़िया",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-034",
+          "product_name": "जैविक पर्ण स्प्रे (Organic Foliar Spray)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        },
+        {
+          "product_id": "KBR-04-055",
+          "product_name": "ऑर्गेनिक सर्टिफिकेशन पैक (Organic Certification Pack)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-18",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-076",
+          "product_name": "प्रयोगशाला अभिकर्मक बेस (Laboratory Reagent Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-026",
+          "product_name": "पंचगव्य हर्बल शैम्पू (Herbal Shampoo)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-048",
+          "product_name": "पंचगव्य पूजा किट (Panchgavya Pooja Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        },
+        {
+          "product_id": "CRAFT-0028",
+          "product_name": "लकड़ी की miniature tribal house",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        },
+        {
+          "product_id": "KBR-04-035",
+          "product_name": "जड़ विकास घोल (Root Growth Solution)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V5-BULK-118-SHARD-19",
+      "requested_skus": 5,
+      "candidate_images": 2,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-03-077",
+          "product_name": "निर्यात गुणवत्ता गोमूत्र अर्क (Export Grade Gomutra Ark)",
+          "category_group": "gomutra",
+          "source_page_url": "https://govigyanshop.com/product/kamdhenu-gomutra-ark-200ml/",
+          "source_image_url": "https://govigyanshop.com/wp-content/uploads/2024/10/Gomutra-Ark-500ml-02.jpg",
+          "source_title": "Goumotra Ark 200 ml | Pure Cow Gomutra Ark Online - Govigyan",
+          "source_sha256": "60c502c9115c47b0be727fd7e9e22df410f4421783f5cbcc2dbde4b19a2ef9e5",
+          "webp_sha256": "bbe0de777db7fd37c63555b721ebc18bcff4b5f1be32e754b11386d225f83b8d",
+          "width": 872,
+          "height": 722,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/KBR-03-077.webp",
+          "public_image_url": "./images/KBR-03-077.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "CRAFT-0032",
+          "product_name": "लकड़ी का puzzle / educational toy",
+          "category_group": "crafts",
+          "source_page_url": "https://beststar-zhituoxing.en.made-in-china.com/product/YdkmDpBKCnVS/China-Wooden-Puzzle-Toy-Baby-Wooden-Block-Toy-Educational-Kindergarten-Toy-Children-Learning-Toy.html",
+          "source_image_url": "https://image.made-in-china.com/2f0j00hizUgInCCOqP/Wooden-Puzzle-Toy-Baby-Wooden-Block-Toy-Educational-Kindergarten-Toy-Children-Learning-Toy.jpg",
+          "source_title": "Wooden Puzzle Toy, Baby Wooden Block Toy, Educational Kindergarten Toy, Children Learning Toy ...",
+          "source_sha256": "53cbbd9093a28453bde6087dbc1a4752f3bb867217fe1482eee1833d24cf55d3",
+          "webp_sha256": "3c62bc4aa2c0f2a4197138563322fdb5979990098d28af9d55dd8f288cdf1ce3",
+          "width": 1600,
+          "height": 950,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/CRAFT-0032.webp",
+          "public_image_url": "./images/CRAFT-0032.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-027",
+          "product_name": "पंचगव्य हेयर टॉनिक (Hair Tonic)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-049",
+          "product_name": "पंचगव्य अभिषेक द्रव्य (Abhishek Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-037",
+          "product_name": "ड्रिप न्यूट्रिएंट (Drip Fertigation Input)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        }
+      ]
+    }
+  ],
+  "published": [
+    {
+      "product_id": "KBR-05-028",
+      "product_name": "पंचगव्य हेयर ऑयल (Hair Oil)",
+      "category_group": "panchagavya",
+      "source_page_url": "https://prithvimart.com/products/hetha-panchagavya-hair-oil",
+      "source_image_url": "https://prithvimart.com/cdn/shop/files/Herbaloilbhringraj_1024x1024_2x_9ac926dc-2306-4023-9ac7-2c13d63f3ec5.webp?v=1732294327&width=730",
+      "source_title": "Hetha Panchagavya Hair Oil",
+      "source_sha256": "53185eba3cb920eccde25f1764866a97075db3cc318d989af60c77bcf4e9e291",
+      "webp_sha256": "666e2e3e982ec07b0c00bb82fe8c8a2ab4d252030045a5a426926894d4458d41",
+      "width": 730,
+      "height": 733,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/KBR-05-028.webp",
+      "public_image_url": "./images/KBR-05-028.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "CRAFT-0040",
+      "product_name": "सागर terracotta planter / pot",
+      "category_group": "crafts",
+      "source_page_url": "https://www.istockphoto.com/photos/planter",
+      "source_image_url": "https://media.istockphoto.com/id/1298515744/photo/empty-flower-pot.jpg?s=612x612&w=0&k=20&c=brQZoiKIMRt-85dTM0Jl6wjWJVhIeacYBej4XbEzTxI=",
+      "source_title": "1,265,500+ Planter Stock Photos, Pictures & Royalty-Free Images - iStock",
+      "source_sha256": "652f8f9ad4ba90554df4ac84eded8f240694da7684918534cc47d8cefc1d69cc",
+      "webp_sha256": "6718b272b8b956502183124a97295072f504d0d2e5ef30ebdbec97ec44a489cf",
+      "width": 612,
+      "height": 612,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/CRAFT-0040.webp",
+      "public_image_url": "./images/CRAFT-0040.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "CRAFT-0049",
+      "product_name": "बाँस का bird feeder / garden product",
+      "category_group": "crafts",
+      "source_page_url": "https://www.homedepot.com/p/Large-Black-Metal-Hanging-Wild-Bird-Seed-Feeder-5-lbs-1-Pack-28CPH003005/331932034",
+      "source_image_url": "https://images.thdstatic.com/productImages/9e3e9182-82c5-4721-9875-6f3b5ff87dbb/svn/black-bird-feeders-28cph003005-64_600.jpg",
+      "source_title": "Large Black Metal Hanging Wild Bird Seed Feeder - 5 lbs. 1-Pack 28CPH003005 - The Home Depot",
+      "source_sha256": "e1b19bc44e3250acd7f6ddccf07bad98e8e17058384b5569ab847156b3b2e7ad",
+      "webp_sha256": "671fbef28e5f62a185b8e4333893fe672aae5664dca275bef81da2f82428ef56",
+      "width": 600,
+      "height": 600,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/CRAFT-0049.webp",
+      "public_image_url": "./images/CRAFT-0049.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-05-037",
+      "product_name": "पंचगव्य फ्लोर क्लीनर (Natural Floor Cleaner)",
+      "category_group": "panchagavya",
+      "source_page_url": "https://vaidayu.com/the-ancient-secret-for-a-clean-home-why-vaidayus-panchagavya-floor-cleaner-is-the-natural-choice/",
+      "source_image_url": "https://vaidayu.com/wp-content/uploads/2025/09/Chemical-Free-pet-friendly-panchgavya-herbal-floor-floor-cleaner-for-home-and-office-for-tiles-and-marble.png",
+      "source_title": "The Ancient Secret for a Clean Home: Why Vaidayu's Panchagavya Floor Cleaner is the Natural ...",
+      "source_sha256": "d1cc093ff9d1b871656e026d70386f4b7ee0c913e24a3277f15cb6aab55d62bc",
+      "webp_sha256": "34c013526ccf08e9781f8302a0044030b258e7908dc7be7d7e5ad675e1fe0269",
+      "width": 1344,
+      "height": 768,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/KBR-05-037.webp",
+      "public_image_url": "./images/KBR-05-037.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-04-024",
+      "product_name": "ऑर्गेनिक कम्पोस्ट (Organic Compost)",
+      "category_group": "biogas",
+      "source_page_url": "https://www.rawpixel.com/image/12391341/png-white-background",
+      "source_image_url": "https://images.rawpixel.com/image_png_1100/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA4L3Jhd3BpeGVsb2ZmaWNlMTVfY29tcG9zdF9ib3hfaXNvbGF0ZWRfb25fd2hpdGVfYmFja2dyb3VuZF9iNmFjN2Q0OC00NGU0LTRiZWYtODRmMi0xMDMwNmQ4ZDE4ZTgucG5n.png",
+      "source_title": "PNG Compost box plant soil | Premium PNG - rawpixel",
+      "source_sha256": "957e99c4e2126d9f9b279762ef0dbd29ba0e467d3ffe887166a7548c8416fb7e",
+      "webp_sha256": "4b5cfa4a155e617ea08bcf6e18ce939cda1aaccae1a0b8e5a96809c17146ce68",
+      "width": 1100,
+      "height": 791,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/KBR-04-024.webp",
+      "public_image_url": "./images/KBR-04-024.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-04-049",
+      "product_name": "ऑर्गेनिक टी एक्सट्रैक्ट (Organic Compost Tea Extract)",
+      "category_group": "biogas",
+      "source_page_url": "http://www.instant-tea-powder.com/product.html",
+      "source_image_url": "http://www.instant-tea-powder.com/wp-content/uploads/2024/02/White-Tea-Extract1.webp",
+      "source_title": "Products – China Water Soluble Powder, Extract Powder, Tea Extract ...",
+      "source_sha256": "7113ab486fa844faa3fa9c297c3a35eba71dd44b1746cc1a14c1e57147f5b37d",
+      "webp_sha256": "156e6a8b70a3cc15da2f435c5f58c426b2c23bf1e27b1da59b4302786c2fbb02",
+      "width": 800,
+      "height": 800,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/KBR-04-049.webp",
+      "public_image_url": "./images/KBR-04-049.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-04-029",
+      "product_name": "कार्बन समृद्ध खाद (Carbon Rich Compost)",
+      "category_group": "biogas",
+      "source_page_url": "https://carbonearth.co.uk/product-category/compost/",
+      "source_image_url": "https://carbonearth.co.uk/wp-content/uploads/2025/11/Carbon-Earth-Compost-Bag-3D-v7-1024x1024.webp",
+      "source_title": "Garden Compost Shropshire | Bulk & Bagged Compost | Carbon Earth",
+      "source_sha256": "221d01b167e6abf83738fd584cb4c30e45ce61dfc9f46aac656e8d8f9697c589",
+      "webp_sha256": "c058f9aa64365e4b770693fd6402dfd154f88c4b295039f0f5c1a52a9c5ff82a",
+      "width": 1024,
+      "height": 1024,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/KBR-04-029.webp",
+      "public_image_url": "./images/KBR-04-029.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "CRAFT-0023",
+      "product_name": "स्थानीय handloom gamcha / अंगोछा",
+      "category_group": "textiles",
+      "source_page_url": "https://www.istockphoto.com/photos/handloom",
+      "source_image_url": "https://media.istockphoto.com/id/1071996756/photo/famous-gamcha-cotton-saree-of-bengal.jpg?s=612x612&w=0&k=20&c=nd5fSTpW2mhJG34nWYroCgbKl5ytNrdOzpBDVl5IO1k=",
+      "source_title": "2,400+ Handloom Stock Photos, Pictures & Royalty-Free Images - iStock",
+      "source_sha256": "4d8076b5a62d5f2a3a789691cdba7c6b8a535eeda50ccc3f05aa461ee0cde197",
+      "webp_sha256": "4434c3dfb99dad4375349c9c019a8176502d2798e4ed9a9885d549892ca4c2e0",
+      "width": 612,
+      "height": 612,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/CRAFT-0023.webp",
+      "public_image_url": "./images/CRAFT-0023.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-05-025",
+      "product_name": "पंचगव्य फेस क्लेंज़र (Face Cleanser)",
+      "category_group": "panchagavya",
+      "source_page_url": "https://hetha.in/products/panchagavya-face-wash",
+      "source_image_url": "https://hetha.in/cdn/shop/files/Face_wash_1024x1024@2x.png?v=1773222752",
+      "source_title": "Panchagavya Face Wash - Handcrafted Ayurvedic Cleanser",
+      "source_sha256": "50dc16692a75f6c88e7f970cd226452fb199c2bc2fd9c23ae4897e1e12794c73",
+      "webp_sha256": "21b2d4d7fe264919e6dff871497116220e71db6a4b28bcd31b5bd6413ae74b0c",
+      "width": 1024,
+      "height": 1536,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/KBR-05-025.webp",
+      "public_image_url": "./images/KBR-05-025.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-05-047",
+      "product_name": "पंचगव्य हवन सामग्री (Panchgavya Havan Mix)",
+      "category_group": "panchagavya",
+      "source_page_url": "https://www.exportersindia.com/product-detail/gomay-panchgavya-havan-cup-1498374733.htm",
+      "source_image_url": "https://img1.exportersindia.com/product_images/bc-full/2025/8/7008371/cup-1-3--1-1754022151_8240256_2574231.jpg",
+      "source_title": "Cow Dung Gomay Panchgavya Havan Cup, Shape : Round for Pooja at Rs 38 ...",
+      "source_sha256": "ff67ce3592e41bbc6fea8a9d3a2405a8daece4b7169e7c715d63abf8a853bc38",
+      "webp_sha256": "56fa302516b647f849f62e0fecec6d50c74c185c4f797945d90c74b2e430c30a",
+      "width": 541,
+      "height": 799,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/KBR-05-047.webp",
+      "public_image_url": "./images/KBR-05-047.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-03-077",
+      "product_name": "निर्यात गुणवत्ता गोमूत्र अर्क (Export Grade Gomutra Ark)",
+      "category_group": "gomutra",
+      "source_page_url": "https://govigyanshop.com/product/kamdhenu-gomutra-ark-200ml/",
+      "source_image_url": "https://govigyanshop.com/wp-content/uploads/2024/10/Gomutra-Ark-500ml-02.jpg",
+      "source_title": "Goumotra Ark 200 ml | Pure Cow Gomutra Ark Online - Govigyan",
+      "source_sha256": "60c502c9115c47b0be727fd7e9e22df410f4421783f5cbcc2dbde4b19a2ef9e5",
+      "webp_sha256": "bbe0de777db7fd37c63555b721ebc18bcff4b5f1be32e754b11386d225f83b8d",
+      "width": 872,
+      "height": 722,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/KBR-03-077.webp",
+      "public_image_url": "./images/KBR-03-077.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "CRAFT-0032",
+      "product_name": "लकड़ी का puzzle / educational toy",
+      "category_group": "crafts",
+      "source_page_url": "https://beststar-zhituoxing.en.made-in-china.com/product/YdkmDpBKCnVS/China-Wooden-Puzzle-Toy-Baby-Wooden-Block-Toy-Educational-Kindergarten-Toy-Children-Learning-Toy.html",
+      "source_image_url": "https://image.made-in-china.com/2f0j00hizUgInCCOqP/Wooden-Puzzle-Toy-Baby-Wooden-Block-Toy-Educational-Kindergarten-Toy-Children-Learning-Toy.jpg",
+      "source_title": "Wooden Puzzle Toy, Baby Wooden Block Toy, Educational Kindergarten Toy, Children Learning Toy ...",
+      "source_sha256": "53cbbd9093a28453bde6087dbc1a4752f3bb867217fe1482eee1833d24cf55d3",
+      "webp_sha256": "3c62bc4aa2c0f2a4197138563322fdb5979990098d28af9d55dd8f288cdf1ce3",
+      "width": 1600,
+      "height": 950,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/images/CRAFT-0032.webp",
+      "public_image_url": "./images/CRAFT-0032.webp",
+      "published": true,
+      "human_approval_required": false
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-03-058",
+      "product_name": "हर्बल रूम स्प्रे (Herbal Room Spray)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-078",
+      "product_name": "प्रीमियम बायोटेक किट (Premium Biotech Kit)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-050",
+      "product_name": "पंचगव्य मंदिर उपयोग पैक (Temple Utility Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0038",
+      "product_name": "हस्तनिर्मित धातु घंटी / bell décor",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-038",
+      "product_name": "वर्मी कम्पोस्ट बेस (Vermicompost Base)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-059",
+      "product_name": "प्राकृतिक डियो स्प्रे (Natural Deo Spray)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-079",
+      "product_name": "ग्रीन टेक्नोलॉजी बायो पैक (Green Technology Bio Pack)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-029",
+      "product_name": "पंचगव्य बॉडी लोशन (Body Lotion)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-003",
+      "product_name": "गोमय फोटो फ्रेम (Photo Frame)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-039",
+      "product_name": "मशरूम कम्पोस्ट बेस (Mushroom Compost Base)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-03-060",
+      "product_name": "प्रीमियम हर्बल केयर किट (Premium Herbal Care Kit)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-080",
+      "product_name": "इको-इंडस्ट्रियल कॉम्बो (Eco Industrial Combo)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-030",
+      "product_name": "पंचगव्य स्किन क्रीम (Skin Cream)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-06-004",
+      "product_name": "गोमय कोस्टर सेट (Coaster Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0041",
+      "product_name": "छिंदवाड़ा terracotta décor",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-040",
+      "product_name": "प्रीमियम ऑर्गेनिक फार्म पैक (Premium Organic Farm Pack)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-061",
+      "product_name": "औद्योगिक बायो-एंजाइम (Industrial Bio-Enzyme)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-081",
+      "product_name": "प्रीमियम गोमूत्र कॉन्सन्ट्रेट (Premium Gomutra Concentrate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-031",
+      "product_name": "पंचगव्य मॉइस्चराइज़र (Moisturizer)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-06-023",
+      "product_name": "गोमय ज्वेलरी बॉक्स (Jewellery Box)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-041",
+      "product_name": "प्रीमियम तरल जैव उर्वरक (Premium Liquid Bio Fertilizer)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-03-062",
+      "product_name": "बायो-सर्फैक्टेंट बेस (Bio-Surfactant Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-082",
+      "product_name": "नैनो बायो एक्टिवेटर (Nano Bio Activator)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-032",
+      "product_name": "पंचगव्य फेस पैक (Face Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-06-024",
+      "product_name": "गोमय स्टेशनरी बॉक्स (Stationery Organizer Box)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0052",
+      "product_name": "जूट / प्राकृतिक रेशा baskets और storage",
+      "category_group": "textiles",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-042",
+      "product_name": "नैनो जैव उर्वरक (Nano Bio Fertilizer)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    },
+    {
+      "product_id": "KBR-03-063",
+      "product_name": "सूक्ष्मजीव संवर्धन माध्यम (Microbial Growth Medium)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-084",
+      "product_name": "हर्बल इम्यूनो बूस्टर बेस (Herbal Immuno Booster Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-033",
+      "product_name": "पंचगव्य उबटन (Herbal Ubtan)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-025",
+      "product_name": "गोमय डॉक्यूमेंट होल्डर (Document Holder)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0053",
+      "product_name": "हाथ से बुनी cane / natural fibre lamp décor",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-043",
+      "product_name": "प्रीमियम माइक्रोबियल कल्चर (Premium Microbial Culture)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-03-064",
+      "product_name": "बायोटेक फर्मेंटेशन बेस (Biotech Fermentation Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-085",
+      "product_name": "बायो डिफेंस कॉन्सन्ट्रेट (Bio Defense Concentrate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-034",
+      "product_name": "पंचगव्य लिप बाम (Lip Balm)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-026",
+      "product_name": "गोमय फाइल फोल्डर (Eco File Folder)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0063",
+      "product_name": "अलीराजपुर Punja durrie",
+      "category_group": "textiles",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-04-044",
+      "product_name": "जैविक फल पोषण घोल (Organic Fruit Nutrition Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-065",
+      "product_name": "बायो-कल्चर एक्टिवेटर (Bio-Culture Activator)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-086",
+      "product_name": "प्रीमियम आयुर्वेदिक अर्क (Premium Ayurvedic Distillate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-036",
+      "product_name": "पंचगव्य सैनिटाइज़र (Natural Sanitizer)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-027",
+      "product_name": "गोमय नोटबुक कवर (Notebook Cover)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0065",
+      "product_name": "शहडोल Dari / Kaleen",
+      "category_group": "textiles",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-045",
+      "product_name": "जैविक सब्जी पोषण घोल (Organic Vegetable Nutrition Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-03-066",
+      "product_name": "औद्योगिक डिसइन्फेक्टेंट बेस (Industrial Disinfectant Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-087",
+      "product_name": "हर्बल न्यूट्रास्यूटिकल बेस (Herbal Nutraceutical Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-030",
+      "product_name": "गोमय एग्जीक्यूटिव डेस्क किट (Executive Desk Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-022",
+      "product_name": "गाढ़ा जैविक खाद (Concentrated Organic Fertilizer)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-04-046",
+      "product_name": "फूलों के लिए जैविक पोषक (Flower Crop Nutrient)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-03-067",
+      "product_name": "अपशिष्ट उपचार एक्टिवेटर (Waste Treatment Activator)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-088",
+      "product_name": "प्राकृतिक इम्यून सपोर्ट बेस (Natural Immune Support Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-038",
+      "product_name": "पंचगव्य मल्टीपर्पज़ क्लीनर (Multipurpose Cleaner)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-032",
+      "product_name": "गोमय तीर्थ स्मृति किट (Pilgrimage Souvenir Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-023",
+      "product_name": "सूखी बायो-स्लरी खाद (Dry Bio-Slurry Manure)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-04-047",
+      "product_name": "हाइड्रोपोनिक बायो न्यूट्रिएंट (Hydroponic Bio Nutrient)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-03-068",
+      "product_name": "एफ्लुएंट ट्रीटमेंट बायो-बूस्टर (Effluent Treatment Bio-Booster)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-089",
+      "product_name": "बायो रिसर्च स्टैंडर्ड (Bio Research Standard)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-039",
+      "product_name": "पंचगव्य एयर फ्रेशनर (Natural Air Freshener)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "MP-0136",
+      "product_name": "coriander spice blends",
+      "category_group": "spices",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-04-048",
+      "product_name": "ड्रिप प्रीमियम न्यूट्रिएंट (Premium Drip Nutrient)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-03-069",
+      "product_name": "बायो रिमेडिएशन कॉन्सन्ट्रेट (Bioremediation Concentrate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-019",
+      "product_name": "पंचगव्य ऑर्गेनिक इनपुट (Organic Farming Input)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-040",
+      "product_name": "पंचगव्य प्रीमियम वेलनेस किट (Premium Wellness Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "MP-0163",
+      "product_name": "turmeric spice blends",
+      "category_group": "spices",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-04-028",
+      "product_name": "मिट्टी सुधारक (Soil Conditioner)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "KBR-03-070",
+      "product_name": "पर्यावरण पुनर्स्थापन घोल (Environmental Restoration Solution)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-020",
+      "product_name": "पंचगव्य प्रीमियम फार्म पैक (Premium Farm Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-041",
+      "product_name": "पंचगव्य पशु त्वचा स्प्रे (Veterinary Skin Spray)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0006",
+      "product_name": "कस्टम नाम / घर / संस्था commissioned folk painting",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-050",
+      "product_name": "बायो स्टिमुलेंट (Bio Stimulant)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-03-071",
+      "product_name": "जैविक जल शोधक बेस (Bio Water Treatment Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-021",
+      "product_name": "पंचगव्य हर्बल हैंडवॉश (Panchgavya Herbal Hand Wash)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-05-042",
+      "product_name": "पंचगव्य खुर देखभाल घोल (Hoof Care Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0012",
+      "product_name": "नंदना print stole / dupatta",
+      "category_group": "textiles",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "KBR-04-030",
+      "product_name": "माइक्रोबियल खाद (Microbial Compost)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-051",
+      "product_name": "सीवीड मिश्रित जैव घोल (Seaweed Bio Blend)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-03-072",
+      "product_name": "तालाब उपचार घोल (Pond Treatment Solution)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-022",
+      "product_name": "पंचगव्य लिक्विड सोप (Panchgavya Liquid Soap)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-05-043",
+      "product_name": "पंचगव्य पशु स्वच्छता घोल (Animal Hygiene Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0015",
+      "product_name": "हैंड ब्लॉक प्रिंट home décor fabric",
+      "category_group": "textiles",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-031",
+      "product_name": "जैव उर्वरक (Bio Fertilizer)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    },
+    {
+      "product_id": "KBR-04-052",
+      "product_name": "ह्यूमिक समृद्ध घोल (Humic Enriched Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-03-073",
+      "product_name": "एक्वाकल्चर बायो एक्टिवेटर (Aquaculture Bio Activator)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-023",
+      "product_name": "पंचगव्य स्नान जेल (Bath Gel)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-044",
+      "product_name": "पंचगव्य डेयरी शेड क्लीनर (Dairy Shed Cleaner)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-032",
+      "product_name": "तरल माइक्रो न्यूट्रिएंट (Liquid Micronutrient)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "KBR-04-053",
+      "product_name": "फुल्विक समृद्ध घोल (Fulvic Enriched Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    },
+    {
+      "product_id": "KBR-03-074",
+      "product_name": "बायो कैटेलिस्ट बेस (Bio Catalyst Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-024",
+      "product_name": "पंचगव्य फेस वॉश (Face Wash)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-045",
+      "product_name": "पंचगव्य जैविक कीट प्रतिरोधक (Natural Insect Repellent)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0024",
+      "product_name": "हाथकरघा lugda / पारंपरिक drape",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-033",
+      "product_name": "फसल वृद्धि टॉनिक (Crop Growth Tonic)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-04-054",
+      "product_name": "कार्बन फार्मिंग इनपुट (Carbon Farming Input)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-03-075",
+      "product_name": "अनुसंधान ग्रेड गोमूत्र अर्क (Research Grade Distillate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0027",
+      "product_name": "हाथ से रंगी लकड़ी की गुड़िया",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-034",
+      "product_name": "जैविक पर्ण स्प्रे (Organic Foliar Spray)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-04-055",
+      "product_name": "ऑर्गेनिक सर्टिफिकेशन पैक (Organic Certification Pack)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-076",
+      "product_name": "प्रयोगशाला अभिकर्मक बेस (Laboratory Reagent Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-026",
+      "product_name": "पंचगव्य हर्बल शैम्पू (Herbal Shampoo)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-048",
+      "product_name": "पंचगव्य पूजा किट (Panchgavya Pooja Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "CRAFT-0028",
+      "product_name": "लकड़ी की miniature tribal house",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-04-035",
+      "product_name": "जड़ विकास घोल (Root Growth Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    },
+    {
+      "product_id": "KBR-05-027",
+      "product_name": "पंचगव्य हेयर टॉनिक (Hair Tonic)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-049",
+      "product_name": "पंचगव्य अभिषेक द्रव्य (Abhishek Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-037",
+      "product_name": "ड्रिप न्यूट्रिएंट (Drip Fertigation Input)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    }
+  ]
+}
