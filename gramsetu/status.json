@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T10:45:33Z",
+  "updated_at": "2026-12-07T10:45:48Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Wave 002 first attempt failed before image search due YAML numeric coercion of zero-padded shard names. Workflow corrected to quote shard IDs; new run 47803319361 queued. No images credited. Wave 001 remains stalled.",
+  "site_status": "Corrected Wave 002 run 47803319361 is now active. Shards 01 and 02 are in image search/OCR; shard 03 is installing dependencies. No output artifacts or verified images yet. Neon remains unchanged.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2371,7 +2371,7 @@
   },
   "wave_002": {
     "run_id": 47803319361,
-    "status": "QUEUED",
+    "status": "IN_PROGRESS",
     "sku_count": 21,
     "shards": 3,
     "shard_size": 7,
@@ -2382,6 +2382,12 @@
       "run_id": 47803211288,
       "conclusion": "FAILURE",
       "cause": "YAML parsed unquoted 01/02/03 as numeric 1/2/3, causing shard manifest FileNotFoundError; fixed by quoting matrix values."
-    }
+    },
+    "active_jobs": [
+      "discover (01)",
+      "discover (02)",
+      "discover (03)"
+    ],
+    "stage": "Two shards actively running image search/OCR; third shard installing dependencies"
   }
 }
