@@ -829,3 +829,14 @@ Continue the existing selected-200 pending queue at 131 SKUs, not from the first
 - Review-only: rights PENDING_REVIEW, full-resolution pixel review PENDING_REVIEW, human_approved=false, production_embedded=false.
 - Selected-200 tracker now: 73 preview-published/right-pending, 6 mapping holds, 121 pending discovery; 0 human-approved and 0 production-embedded.
 - Next: continue KBR-06 unresolved products only where exact product form and brand-free pixels can be established. For KBR-06-004, elephant-dung coasters remain a material mismatch; for KBR-06-023, generic storage box is not proven as jewellery box; for KBR-06-024, stationery pen stand is not the requested organizer box; for KBR-06-025 document holder no clean exact source has been verified; for KBR-06-027 notebook candidate is a blended elephant/cow dung material and previous exact URL download returned 403; for KBR-06-030 previous desk kit source has visible maker logo; for KBR-06-032 available gift box is not a verified pilgrimage souvenir kit. Do not force these mappings.
+
+
+## 52. BULK-IMAGE-COMPLETION-v1 execution plan committed — 7 December 2026
+
+- User direction: accelerate the GramSetu image programme in large 100–200 SKU waves and preserve continuity without project drift.
+- Live Neon selected-scope reconciliation was run before planning. It returned exactly 73 `AI_QA_PASS_PREVIEW_PUBLISHED_RIGHTS_PENDING`, 6 `PIXEL_QA_PASS_MAPPING_HOLD`, and 121 `PENDING_DISCOVERY` rows (200 unique selected SKUs).
+- Master scope remains 1,203 catalogue SKUs and 1,110 eligible image queue under the verified v1.50 Batch42C baseline. Do not treat the selected 200 as an additive queue or claim the 1,110 images already exist.
+- New operating plan committed at `gramsetu/BULK-IMAGE-COMPLETION-PLAN.md`. It uses 100-SKU discovery waves, 20–25 image binary upload chunks, 10–12 waves for the 1,110 eligible queue, with separate discovery, binary, pixel, rights and human-approval gates.
+- Hard gates retained: exact product form/material, no visible company/seller brand/logo/name/watermark, no cross-SKU image reuse, no AI-generated substitute presented as a real product photo, and no production promotion without rights clearance and human approval.
+- Immediate next execution: construct the next 100-SKU manifest from the live 121 pending selected-200 rows, not from an old static list; run duplicate/brand/form/access preflight, then publish successful binaries in 20–25-image chunks. Continue all remaining eligible rows after the selected-200 tranche.
+- This commit records the strategy and does not inflate image-completion counts. Current truth: 73 preview-published/right-pending, 6 mapping holds, 121 discovery pending, 0 human approvals, 0 production embeds.
