@@ -1,12 +1,13 @@
 {
-  "request_id": "gramsetu-v6-retry-118",
-  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-004.json",
-  "requested_skus": 118,
+  "request_id": "gramsetu-full-1110-v1-50-b42c",
+  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-1110.json",
+  "requested_skus": 1110,
   "worker_version": "V6-expanded-denylist",
   "worker_commit": "04b4c60bbd0d1bb3380a64be30f3980683229342",
   "aggregate_commit": "0f8134f3c400435740ccfd97b9b7b289767099d6",
   "workflow_commit": "ccb79ef752d34ddd9d585d8c704b53c6588a40a0",
   "requirements_file": "requirements-gramsetu.txt",
-  "created_at": "2026-12-08T00:10:00+05:30",
-  "purpose": "V6 retry of the 118-SKU pending-discovery manifest using expanded source denylist. Reconcile all 20 shards; publish candidate-only gallery; do not promote to production."
+  "created_at": "2026-12-08T00:35:00+05:30",
+  "purpose": "Full recovered 1,110 eligible SKU image discovery wave. 20 balanced shards; strict reconciliation; publish candidate-only gallery; zero automatic production promotion.",
+  "source_baseline": "v1.50 Batch42C"
 }
