@@ -1,5 +1,5 @@
 {
-  "request_id": "gramsetu-v7-live-1110-shard-neon",
+  "request_id": "gramsetu-v7-rerun-1110-neon-sync-fix-20261208",
   "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-1110.json",
   "requested_skus": 1110,
   "worker": "scripts/gramsetu_fast_image_wave_v7.py",
@@ -7,5 +7,5 @@
   "incremental_shard_sync": "scripts/gramsetu_sync_v7_shard_neon.py",
   "dashboard": "gramsetu/index.html",
   "source_scope": "Canonical v1.50 Batch42C eligible image queue: 1,110 SKUs from 1,203 master records; excludes 93 AI concept SKUs.",
-  "purpose": "Live 20-way discovery. Each completed shard writes provisional source-image candidates to Neon and dashboard snapshot; HTML polls Neon every 30 seconds. Aggregate publishes final GitHub Pages WebP review gallery. Strict brand-free/exact-form/OCR/duplicate screening. Candidate-only; rights and human QA pending; no production approval."
+  "purpose": "Corrected full 20-shard discovery rerun after V7 run 47890260862 produced 82 provisional candidates and 1,028 pending. Exercise fixed per-shard Neon sync and corrected aggregate Neon batch sync. Candidate-only; no production approval."
 }
