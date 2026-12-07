@@ -9,7 +9,7 @@ on:
       manifest_path:
         description: Source manifest path
         required: true
-        default: gramsetu/parallel-image-factory-v3/MANIFEST-004.json
+        default: gramsetu/parallel-image-factory-v3/MANIFEST-1110.json
 permissions:
   contents: write
   actions: read
@@ -29,7 +29,7 @@ jobs:
       - id: matrix
         name: Generate disjoint 20-way SKU manifests
         env:
-          GRAMSETU_SOURCE_MANIFEST: ${{ inputs.manifest_path || 'gramsetu/parallel-image-factory-v3/MANIFEST-004.json' }}
+          GRAMSETU_SOURCE_MANIFEST: ${{ inputs.manifest_path || 'gramsetu/parallel-image-factory-v3/MANIFEST-1110.json' }}
           GRAMSETU_SHARDS: '20'
         run: |
           python scripts/gramsetu_make_shards_v2.py
@@ -45,7 +45,7 @@ jobs:
   discover:
     needs: prepare
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -95,7 +95,7 @@ jobs:
         env:
           GRAMSETU_RUN_ID: ${{ github.run_id }}
           GRAMSETU_ARTIFACT_ROOT: /tmp/gramsetu-v3-artifacts
-          GRAMSETU_SOURCE_MANIFEST: ${{ inputs.manifest_path || 'gramsetu/parallel-image-factory-v3/MANIFEST-004.json' }}
+          GRAMSETU_SOURCE_MANIFEST: ${{ inputs.manifest_path || 'gramsetu/parallel-image-factory-v3/MANIFEST-1110.json' }}
         run: python scripts/gramsetu_parallel_wave_aggregate_v3.py
       - name: Commit only isolated gallery and run report
         run: |
