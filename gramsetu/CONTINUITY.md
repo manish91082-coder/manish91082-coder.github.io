@@ -1123,3 +1123,14 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - Re-triggered using request ID `v3-matrix-output-fix-rerun-002`; trigger commit `539cdd1b21fa9617ddcc521847e943a8b16ce157`.
 - Current run: `47838716467` — https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47838716467. Prepare job completed successfully and GitHub created all 20 distinct padded shard jobs `discover (00)` through `discover (19)`. At this checkpoint the jobs were running; aggregate results and candidate counts are not yet available.
 - Do not count any of the 100 requested SKUs as completed until the aggregator succeeds and per-SKU binaries/report are reconciled. No production images are being published by this workflow.
+
+
+## 66. V3 pilot outcome and aggregate push-race repair — 7 December 2026
+
+- Run `47838716467`: all 20/20 discover workers succeeded; aggregation computed 100 requested, 30 candidate images, 70 pending/skipped, production eligible 0. The gallery files were generated and 32 files staged/committed in the runner, but GitHub rejected push because remote `main` advanced after checkout (non-fast-forward). Therefore this run's gallery was not committed to the canonical repository and is not counted as deployed gallery output.
+- Fixed aggregate job to `git pull --rebase origin main` immediately before push. Commit: `b0889ebbde4725e27bf724f65ae0d61532c9ea26`.
+- Also fixed workflow path filter to watch `gramsetu/parallel-image-factory-v3/EXECUTE.json`, so an execution-request file change can reliably trigger a new run. Commit: `4954c72e2548a867637ad6be3ed023835358887c`.
+- New retry request ID `v3-pilot-retry-after-rebase-fix-003`, trigger commit `b915b9294d118cf421f0a64b7604817be04962b2`. Run `47839376758`: prepare success; 20 shard jobs created and executing; aggregate not yet reported at checkpoint. URL: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47839376758.
+- First V3 attempt `47838560248` failed to create the matrix due missing step id; second attempt `47838716467` successfully ran all shards but failed push; third attempt `47839376758` is the first run with both matrix-output and rebase-before-push fixes.
+- The worker currently uses title/path lexical matching and Tesseract OCR; this is candidate screening only. OCR-clear is not a semantic product identity proof, complete brand-free visual proof, or copyright/rights clearance. No human click is required for candidate gallery creation, but no production publish is authorized from this screening alone.
+- Next: verify run `47839376758` aggregator commit. Then use the exact authoritative SKU queue and prior batch outputs to deduplicate the remaining work; do not assume the 1,110 count until unique IDs are reconciled. Keep the run-scoped candidate gallery separate from production catalogue.
