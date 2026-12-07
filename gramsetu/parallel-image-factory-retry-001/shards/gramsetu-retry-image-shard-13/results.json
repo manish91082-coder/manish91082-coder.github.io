@@ -1,0 +1,72 @@
+{
+  "batch": "PARALLEL-IMAGE-FACTORY-RETRY-20261207-13",
+  "requested_skus": 5,
+  "candidate_images": 1,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "skus_without_clean_match": 4,
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "auto_skip_and_retry": true,
+    "human_approval_queue": false,
+    "direct_github_pages_publish": true,
+    "review_only": true,
+    "human_approval_required": true
+  },
+  "published": [
+    {
+      "product_id": "KBR-05-039",
+      "product_name": "पंचगव्य एयर फ्रेशनर (Natural Air Freshener)",
+      "category_group": "panchagavya",
+      "source_page_url": "https://www.dreamstime.com/royalty-free-stock-image-air-freshener-isolated-image28923286",
+      "source_image_url": "https://thumbs.dreamstime.com/b/air-freshener-isolated-28923286.jpg",
+      "source_title": "Air freshener isolated stock photo. Image of treatment - 28923286",
+      "source_sha256": "2b565e4dbb98c62755fc752fa96de36305f6fd9482b6c5e24cfb1269a13378aa",
+      "webp_sha256": "ccc0d2f711842f0b3a48c5207b8dfb9cff1ca4a44da47d59a6a8b2a44ca147d9",
+      "width": 675,
+      "height": 900,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-retry-001/shards/gramsetu-retry-image-shard-13/images/KBR-05-039.webp",
+      "public_image_url": "./parallel-image-factory-retry-001/shards/gramsetu-retry-image-shard-13/images/KBR-05-039.webp",
+      "published": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-03-073",
+      "product_name": "एक्वाकल्चर बायो एक्टिवेटर (Aquaculture Bio Activator)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-03-088",
+      "product_name": "प्राकृतिक इम्यून सपोर्ट बेस (Natural Immune Support Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "MP-0136",
+      "product_name": "coriander spice blends",
+      "category_group": "spices",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "CRAFT-0012",
+      "product_name": "नंदना print stole / dupatta",
+      "category_group": "textiles",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    }
+  ]
+}

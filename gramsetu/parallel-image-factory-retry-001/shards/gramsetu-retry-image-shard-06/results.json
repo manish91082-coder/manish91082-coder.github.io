@@ -1,0 +1,79 @@
+{
+  "batch": "PARALLEL-IMAGE-FACTORY-RETRY-20261207-06",
+  "requested_skus": 6,
+  "candidate_images": 1,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "skus_without_clean_match": 5,
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "auto_skip_and_retry": true,
+    "human_approval_queue": false,
+    "direct_github_pages_publish": true,
+    "review_only": true,
+    "human_approval_required": true
+  },
+  "published": [
+    {
+      "product_id": "KBR-03-065",
+      "product_name": "बायो-कल्चर एक्टिवेटर (Bio-Culture Activator)",
+      "category_group": "gomutra",
+      "source_page_url": "https://www.bighaat.com/products/katyayani-decomposting-culture-activator-bio-fertilizer",
+      "source_image_url": "https://cdn.shopify.com/s/files/1/0722/2059/files/COMPOSTACTIVATOR_ChengalarayaJayasek.png?v=1694089818",
+      "source_title": "Buy Decomposting Culture Activator (Bio Fertilizer) @ ₹479 | BigHaat",
+      "source_sha256": "8d4bef7b68de9b17bdbbb67570ab48edc159f70a5c2b59c63858a37aaf7f0d52",
+      "webp_sha256": "a8b46e137932d301c3ff8547fb9ca8b6c544f0a8f53d2b3f676ea61d3b36ec1c",
+      "width": 480,
+      "height": 600,
+      "ocr_text": [],
+      "candidates_checked": 5,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-retry-001/shards/gramsetu-retry-image-shard-06/images/KBR-03-065.webp",
+      "public_image_url": "./parallel-image-factory-retry-001/shards/gramsetu-retry-image-shard-06/images/KBR-03-065.webp",
+      "published": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-03-079",
+      "product_name": "ग्रीन टेक्नोलॉजी बायो पैक (Green Technology Bio Pack)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-025",
+      "product_name": "पंचगव्य फेस क्लेंज़र (Face Cleanser)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-05-048",
+      "product_name": "पंचगव्य पूजा किट (Panchgavya Pooja Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "CRAFT-0037",
+      "product_name": "wrought-iron garden / balcony décor",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-04-024",
+      "product_name": "ऑर्गेनिक कम्पोस्ट (Organic Compost)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    }
+  ]
+}

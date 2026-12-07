@@ -1,0 +1,92 @@
+{
+  "batch": "PARALLEL-IMAGE-FACTORY-RETRY-20261207-04",
+  "requested_skus": 6,
+  "candidate_images": 2,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "skus_without_clean_match": 4,
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "auto_skip_and_retry": true,
+    "human_approval_queue": false,
+    "direct_github_pages_publish": true,
+    "review_only": true,
+    "human_approval_required": true
+  },
+  "published": [
+    {
+      "product_id": "KBR-05-022",
+      "product_name": "पंचगव्य लिक्विड सोप (Panchgavya Liquid Soap)",
+      "category_group": "panchagavya",
+      "source_page_url": "https://lalaherbal.com/products/panchgavya-soap",
+      "source_image_url": "https://lalaherbal.com/cdn/shop/files/PanchagavyaSoap.png?v=1769412361&width=1024",
+      "source_title": "Panchgavya Soap – Lalas Herbal",
+      "source_sha256": "19bff05154f04d560709f6cd23213375b95d12f79849d724621c2758539959d9",
+      "webp_sha256": "57ea5d1bcf9ac72c12459fd2cee2508d979c91ef6e19935b56e0d9f7accc8989",
+      "width": 1024,
+      "height": 1024,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-retry-001/shards/gramsetu-retry-image-shard-04/images/KBR-05-022.webp",
+      "public_image_url": "./parallel-image-factory-retry-001/shards/gramsetu-retry-image-shard-04/images/KBR-05-022.webp",
+      "published": true
+    },
+    {
+      "product_id": "CRAFT-0028",
+      "product_name": "लकड़ी की miniature tribal house",
+      "category_group": "crafts",
+      "source_page_url": "https://www.indoscraft.com/products/terracotta-tribal-house-10-x-9-inch--ODTKT000103",
+      "source_image_url": "https://www.indoscraft.com/media/uploads/product/thumbs/1708328844_3c.jpg",
+      "source_title": "Terracotta tribal house (10 x 9 Inch) - Odisha Terracotta Home Décor",
+      "source_sha256": "f7e358fbd4a5b623ddba1e59531bd3f765dfa837d95eaac27ed510e4355b5f9d",
+      "webp_sha256": "8e4887dd3e27951a2db4f9019df9279d92b8d19a9bd25ddeb2bb6ca33462ceab",
+      "width": 900,
+      "height": 1235,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-retry-001/shards/gramsetu-retry-image-shard-04/images/CRAFT-0028.webp",
+      "public_image_url": "./parallel-image-factory-retry-001/shards/gramsetu-retry-image-shard-04/images/CRAFT-0028.webp",
+      "published": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-03-063",
+      "product_name": "सूक्ष्मजीव संवर्धन माध्यम (Microbial Growth Medium)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-03-077",
+      "product_name": "निर्यात गुणवत्ता गोमूत्र अर्क (Export Grade Gomutra Ark)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-05-043",
+      "product_name": "पंचगव्य पशु स्वच्छता घोल (Animal Hygiene Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-04-022",
+      "product_name": "गाढ़ा जैविक खाद (Concentrated Organic Fertilizer)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    }
+  ]
+}

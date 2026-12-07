@@ -1,0 +1,92 @@
+{
+  "batch": "PARALLEL-IMAGE-FACTORY-RETRY-20261207-05",
+  "requested_skus": 6,
+  "candidate_images": 2,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "skus_without_clean_match": 4,
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "auto_skip_and_retry": true,
+    "human_approval_queue": false,
+    "direct_github_pages_publish": true,
+    "review_only": true,
+    "human_approval_required": true
+  },
+  "published": [
+    {
+      "product_id": "KBR-03-078",
+      "product_name": "प्रीमियम बायोटेक किट (Premium Biotech Kit)",
+      "category_group": "gomutra",
+      "source_page_url": "https://cenmed.com/pharma-biotech-laboratory-kits/",
+      "source_image_url": "https://cdn11.bigcommerce.com/s-2u2oi3cvy8/images/stencil/original/image-manager/adobestock-366550961.jpeg?t=1747314714",
+      "source_title": "Custom Lab Kits for Pharma & Biotech Labs | Cenmed",
+      "source_sha256": "1e39a5e80bb3b58c8cb07f3a75954f8e086711563d2659dbd2128d3216d1eceb",
+      "webp_sha256": "eace66dc56414fd99dcb3576b412ef728fcaf0055d1ca20d98cbd892be4085c2",
+      "width": 800,
+      "height": 530,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-retry-001/shards/gramsetu-retry-image-shard-05/images/KBR-03-078.webp",
+      "public_image_url": "./parallel-image-factory-retry-001/shards/gramsetu-retry-image-shard-05/images/KBR-03-078.webp",
+      "published": true
+    },
+    {
+      "product_id": "KBR-04-023",
+      "product_name": "सूखी बायो-स्लरी खाद (Dry Bio-Slurry Manure)",
+      "category_group": "biogas",
+      "source_page_url": "https://mohinaecosolution.com/our-products/",
+      "source_image_url": "https://mohinaecosolution.com/wp-content/uploads/2023/10/Dry-Bio-Organic-Manure.png",
+      "source_title": "Our Products | Mohina Eco Solution",
+      "source_sha256": "d55ddc2f4f9fa95606a66b32587296affe7d92e7c30846cd4543e5d893dca107",
+      "webp_sha256": "bc2c24263b4a82b6cf9eddc057cc40441c2f6b35975bb01fe8e39b22e5289061",
+      "width": 624,
+      "height": 624,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-retry-001/shards/gramsetu-retry-image-shard-05/images/KBR-04-023.webp",
+      "public_image_url": "./parallel-image-factory-retry-001/shards/gramsetu-retry-image-shard-05/images/KBR-04-023.webp",
+      "published": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-03-064",
+      "product_name": "बायोटेक फर्मेंटेशन बेस (Biotech Fermentation Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "KBR-05-023",
+      "product_name": "पंचगव्य स्नान जेल (Bath Gel)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-05-044",
+      "product_name": "पंचगव्य डेयरी शेड क्लीनर (Dairy Shed Cleaner)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "CRAFT-0032",
+      "product_name": "लकड़ी का puzzle / educational toy",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "batch": "PARALLEL-IMAGE-FACTORY-RETRY-20261207-12",
+  "requested_skus": 5,
+  "candidate_images": 2,
+  "human_approved": 0,
+  "production_eligible": 0,
+  "skus_without_clean_match": 3,
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "auto_skip_and_retry": true,
+    "human_approval_queue": false,
+    "direct_github_pages_publish": true,
+    "review_only": true,
+    "human_approval_required": true
+  },
+  "published": [
+    {
+      "product_id": "KBR-05-038",
+      "product_name": "पंचगव्य मल्टीपर्पज़ क्लीनर (Multipurpose Cleaner)",
+      "category_group": "panchagavya",
+      "source_page_url": "https://www.dreamstime.com/white-spray-bottle-studio-photography-multipurpose-cleaner-isolated-background-image167405310",
+      "source_image_url": "https://thumbs.dreamstime.com/b/white-spray-bottle-studio-photography-multipurpose-cleaner-isolated-background-167405310.jpg",
+      "source_title": "White Spray Bottle. Studio Photography of Spray Multipurpose Cleaner ...",
+      "source_sha256": "bd013b79f7fe007b814e302058419fb7f9cdb27a4d40614e828b2312a4715cdd",
+      "webp_sha256": "525a267ed1d9f91865988744593f5205ec56dcf633fbfd50e75e93964016dede",
+      "width": 800,
+      "height": 800,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-retry-001/shards/gramsetu-retry-image-shard-12/images/KBR-05-038.webp",
+      "public_image_url": "./parallel-image-factory-retry-001/shards/gramsetu-retry-image-shard-12/images/KBR-05-038.webp",
+      "published": true
+    },
+    {
+      "product_id": "CRAFT-0053",
+      "product_name": "हाथ से बुनी cane / natural fibre lamp décor",
+      "category_group": "crafts",
+      "source_page_url": "https://www.indiamart.com/proddetail/cane-natural-floor-lamp-for-office-and-home-decoration-standing-lamp-decor-2857571591297.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2025/9/547339261/JU/JV/YS/183303077/cane-natural-floor-lamp-for-office-and-home-decoration-standing-lamp-decor-1000x1000.png",
+      "source_title": "Cane Natural Floor Lamp for Office and Home Decoration Standing Lamp ...",
+      "source_sha256": "738ba1ef38786bd2953d13b31b9f778a6bf3e3571f897d2662e114e9841beab9",
+      "webp_sha256": "dafdbe33ffe21ab227a0d74263f7aa98d1752bd3fe406b8abea302b2e0618737",
+      "width": 667,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-retry-001/shards/gramsetu-retry-image-shard-12/images/CRAFT-0053.webp",
+      "public_image_url": "./parallel-image-factory-retry-001/shards/gramsetu-retry-image-shard-12/images/CRAFT-0053.webp",
+      "published": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-03-072",
+      "product_name": "तालाब उपचार घोल (Pond Treatment Solution)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-03-087",
+      "product_name": "हर्बल न्यूट्रास्यूटिकल बेस (Herbal Nutraceutical Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-032",
+      "product_name": "गोमय तीर्थ स्मृति किट (Pilgrimage Souvenir Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    }
+  ]
+}
