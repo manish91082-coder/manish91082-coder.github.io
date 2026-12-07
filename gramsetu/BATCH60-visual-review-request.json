@@ -1,19 +1,19 @@
 {
   "batch": "BATCH60-TARGETED-04",
-  "purpose": "Two targeted, source-page-verified Madhya Pradesh craft candidates for selected-200. Full-resolution download, visual brand-logo/watermark inspection, exact-form verification and WebP conversion. Do not publish until pixel QA passes.",
+  "purpose": "Check two alternate full-resolution gallery images for the exact Bhopal bamboo miniature Sanchi Stupa SKU. Select only if pixel review finds no visible company/seller logo or watermark.",
   "items": [
     {
-      "sku": "CRAFT-0035",
-      "product_name": "पीतल / bell-metal पूजा दीपक",
+      "sku": "CRAFT-0050-ALT1",
+      "product_name": "Bamboo miniature Sanchi Stupa alternate photo 1",
       "category": "crafts",
-      "image_url": "https://giheritage.com/cdn/shop/files/brass-peacock-oil-diya-lamp-bell-metal-h_1920x.png?v=1763200105",
-      "source_page_url": "https://giheritage.com/products/brass-peacock-oil-diya-lamp-bell-metal"
+      "image_url": "https://shop.gaatha.com/image/cache/wp/gj/Lalit-Soni---Dosk-Online-Solution-(MPT)/24_04_2024/01s-bamboo-miniature-(7)-1100x1100h.webp",
+      "source_page_url": "https://shop.gaatha.com/bamboo-miniature-sanchi-stupa"
     },
     {
-      "sku": "CRAFT-0050",
-      "product_name": "बाँस का miniature Sanchi Stupa",
+      "sku": "CRAFT-0050-ALT2",
+      "product_name": "Bamboo miniature Sanchi Stupa alternate photo 2",
       "category": "crafts",
-      "image_url": "https://shop.gaatha.com/image/cache/wp/gj/Lalit-Soni---Dosk-Online-Solution-(MPT)/24_04_2024/Handmade-From-Bamboo-Miniature-Sanchi-Stupa-1100x1100w.webp",
+      "image_url": "https://shop.gaatha.com/image/cache/wp/gj/Lalit-Soni---Dosk-Online-Solution-(MPT)/24_04_2024/01s-bamboo-miniature-(8)-1100x1100h.webp",
       "source_page_url": "https://shop.gaatha.com/bamboo-miniature-sanchi-stupa"
     }
   ]
