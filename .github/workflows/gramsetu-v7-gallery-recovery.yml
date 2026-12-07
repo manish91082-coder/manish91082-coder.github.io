@@ -1,0 +1,78 @@
+name: GramSetu V7 Failed Gallery Recovery
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gramsetu/parallel-image-factory-v3/RECOVER-V7.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: gramsetu-v7-gallery-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load recovery request
+        id: config
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          cfg=json.loads(Path("gramsetu/parallel-image-factory-v3/RECOVER-V7.json").read_text(encoding="utf-8"))
+          if cfg.get("source_run_id") != 47893554762:
+              raise SystemExit("Unexpected source run; recovery is intentionally pinned.")
+          if cfg.get("expected_shards") != 20:
+              raise SystemExit("Expected exactly 20 source shard artifacts.")
+          print("source_run_id="+str(cfg["source_run_id"]))
+          print("manifest_path="+str(cfg["manifest_path"]))
+          PY
+      - name: Download original V7 shard artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: gramsetu-v7-47893554762-shard-*
+          run-id: ${{ steps.config.outputs.source_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/gramsetu-v7-artifacts
+          merge-multiple: false
+      - name: Aggregate and reconcile all original shards
+        env:
+          GRAMSETU_RUN_ID: ${{ steps.config.outputs.source_run_id }}
+          GRAMSETU_ARTIFACT_ROOT: /tmp/gramsetu-v7-artifacts
+          GRAMSETU_SOURCE_MANIFEST: ${{ steps.config.outputs.manifest_path }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/gramsetu_parallel_wave_aggregate_v7.py
+      - name: Rebase against latest main without stale status
+        run: |
+          git checkout -- gramsetu/status.json
+          git fetch origin main
+          git rebase origin/main
+      - name: Merge recovered run into latest status
+        env:
+          GRAMSETU_RUN_ID: ${{ steps.config.outputs.source_run_id }}
+          GRAMSETU_ARTIFACT_ROOT: /tmp/gramsetu-v7-artifacts
+          GRAMSETU_SOURCE_MANIFEST: ${{ steps.config.outputs.manifest_path }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/gramsetu_parallel_wave_aggregate_v7.py
+      - name: Sync recovered candidates to Neon
+        env:
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+          GRAMSETU_RUN_ID: ${{ steps.config.outputs.source_run_id }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python -m pip install --disable-pip-version-check "psycopg[binary]"
+          python scripts/gramsetu_sync_v7_neon.py
+      - name: Commit recovered WebP gallery and status
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add gramsetu/parallel-image-factory-v3/runs/47893554762/gallery gramsetu/status.json
+          git commit -m "recover(gramsetu): publish V7 gallery 47893554762"
+          git push origin HEAD:main
