@@ -861,3 +861,17 @@ Continue the existing selected-200 pending queue at 131 SKUs, not from the first
 - Candidate/source decisions are in the CSV. Do not mark these SKUs complete or create image assets from these rejected references.
 - BULK-WAVE-001 remains 100 rows: 73 P1 and 27 P2; categories: 9 Gobar, 32 Gomutra, 30 Panchagavya, 2 spices, 27 biogas. This is a research queue, not 100 assets.
 - Next sequence: continue the same manifest by exact SKU, focus on clean alternate source discovery for the held Panchagavya/Gomutra and Gobar SKUs, then move to binary publishing only when a candidate passes the preflight gates.
+
+
+## 55. BULK-WAVE-001 second source triage pass — 7 December 2026
+
+- Extended `gramsetu/BULK-WAVE-001-SOURCE-TRIAGE.csv` by 8 SKU decisions; audit now contains 21 SKU-level decisions across the first 100-SKU manifest.
+- KBR-05-047: Gau Dhooli page confirms a Panchagavya-based havan mix, but its product pixels show a sealed transparent bag, so rejected under product-only image requirement. Life Changing Astro page confirms Panchgavya dhoop powder formulation but its image still requires pixel clearance.
+- KBR-05-019: Panchagavya agricultural input page documents liquid form and cow-derived ingredients, but no brand-free product-only pixels were verified; held.
+- KBR-03-075: 2019 research source documents collection of 250 ml Gomutra Ark. An amber liquid glass photograph appears clean in the PDF screenshot, but source PDF binary retrieval failed; no crop or asset generated. The alternate graduated glass has visible BORO markings; held.
+- KBR-04-023: MP gaushala/biogas presentation documents digester slurry and shows brown digested material in a hand, but dry state is not established; held.
+- KBR-04-024: Mhow cow-dung manure image is product-only and clean, but the source does not establish biogas-derived compost; rejected for process mismatch.
+- KBR-04-038 and KBR-04-039: loose vermicompost and spent-mushroom-substrate compost sources are relevant leads, but direct pixels remain unverified; held pending pixel inspection and distinctness check.
+- KBR-05-032: generic/Cowpathy ubtan images do not prove Panchagavya face-pack composition; rejected/held.
+- No new binaries were published in this pass. Audit decisions are evidence-based and must not be counted as image completion.
+- Wave 001 remains open. Continue exact-SKU discovery; binary pipeline remains gated on a verified product-only, brand-free image and unique URL/hash.
