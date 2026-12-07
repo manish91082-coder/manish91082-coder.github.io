@@ -1173,3 +1173,15 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - The Wave 001 workflow push filter watches only its manifest, not the worker script, so this performance patch does not trigger another run or overlap the active one. It will apply to the next deliberate manifest-triggered execution.
 - Duplicate Wave 002 run 47807128700 remains duplicate-only; Parallel Factory run 47807128610 is closed failure from padded/unpadded manifest mismatch. Neither produces image credit.
 - Current verified-image credit remains 0; production bucket remains 0; Neon SKU rows unchanged. Next: allow primary run to resolve, then inspect result artifact. If GitHub continues reporting stale active state with no artifact, use a controlled manifest revision/retry only after confirming the current run is terminal or explicitly superseded.
+
+
+## 2026-12-07 · Parallel compute architecture upgrade (11:43 UTC)
+
+- User correctly challenged the prior speed-up: increasing Python thread counts inside one long GitHub Actions job did not prove end-to-end throughput. The 100-SKU Wave 001 remains one monolithic job and is still reported IN_PROGRESS with no artifacts.
+- Decision: retain GitHub as source-of-truth/control plane and run compute as a GitHub Actions matrix, rather than creating empty branches that do not execute work. Configure 13 independent hosted runner jobs, one per disjoint category shard, max-parallel=13, explicit zero-padded shard IDs 01–13.
+- Corrected workflow `.github/workflows/gramsetu-parallel-image-factory.yml`; commit `4b302e512ef873ebf54d6b14226c23e949487f76`. This fixes the prior unpadded matrix path bug and raises matrix concurrency from 10 to 13.
+- Added execution-control manifest `gramsetu/parallel-image-factory-001/manifests/EXECUTION-CONTROL-20261207.json`; commit `b15eec6e88fb73edd8787c92a84770d78030a6e1`, triggering factory run `47812566185`.
+- Run URL: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47812566185. At 11:43 UTC it is IN_PROGRESS at wait-for-current-wave. Guard checks old 100-SKU run `47807128600`, still IN_PROGRESS with last update 11:11:56Z. The 13 shard jobs have NOT started yet. Do not claim parallel processing has started until discover matrix jobs appear.
+- Worker optimization commit `ac1db201247e284e18f08ab8b28b7ae1bf2a133c` remains ready for subsequent shards: bounded DDGS/OCR timeouts and capped candidate workload.
+- Railway can provision services, but a free always-on compute entitlement is not verified; Replit app deployment is not a guaranteed always-on batch worker. Do not create potentially billable services. Current zero-additional-cost route is GitHub hosted runners with parallel matrix; Neon remains central record/storage layer.
+- Verified images from these new executions: 0. No production images or Neon SKU status writes. Next: monitor the overlap guard; when 13 matrix jobs launch, track each shard artifact and aggregate once. If Wave 001 remains orphaned, isolate/retire its SKU assignments before retrying to prevent overlap.
