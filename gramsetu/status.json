@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T10:53:02.732Z",
+  "updated_at": "2026-12-07T11:08:05.306Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Wave 002: two of three shard artifacts inspected. Three candidate images downloaded; all three rejected at visual review for SKU mismatch, visible brand/logo, or bottle/packaging/product-form mismatch. Twelve SKUs across completed shards have no clean match. Shard 01 remains in progress. No new images credited, no Neon rows changed.",
+  "site_status": "Wave 002 completed successfully at workflow level; all 21 SKUs processed. 6 automated image candidates were downloaded but all 6 rejected on manual visual review; 15 SKUs returned no clean match. 0 accepted/verified images; no Neon rows modified. Review gallery explicitly marked rejected. Wave 001 remains stale/in_progress since 2026-12-07T09:11:36Z.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2363,15 +2363,16 @@
   },
   "wave_001": {
     "run_id": 47787455318,
-    "status": "IN_PROGRESS",
+    "status": "STALE_IN_PROGRESS",
     "last_updated_at": "2026-12-07T09:11:36Z",
     "artifacts": 0,
     "verified_images": 0,
-    "issue": "Search/OCR step appears stalled; no exposed cancel action through connected GitHub tool."
+    "issue": "Run remains in_progress with no update for >2h; no artifacts. Treat as orphaned; do not wait before continuing.",
+    "next_action": "Inspect stalled job logs once, patch search timeout/worker reliability and relaunch disjoint 100-SKU wave only after confirming original worker has no artifact or output."
   },
   "wave_002": {
     "run_id": 47803319361,
-    "status": "PARTIAL_OUTPUT_IN_PROGRESS",
+    "status": "COMPLETED_NO_ACCEPTED_IMAGES",
     "sku_count": 21,
     "shards": 3,
     "shard_size": 7,
@@ -2383,19 +2384,23 @@
       "conclusion": "FAILURE",
       "cause": "YAML parsed unquoted 01/02/03 as numeric 1/2/3, causing shard manifest FileNotFoundError; fixed by quoting matrix values."
     },
-    "active_jobs": [
-      "discover (01)"
-    ],
-    "stage": "Shards 02 and 03 completed; artifacts reviewed. 3 candidate images found and all 3 rejected at visual review; 12 SKUs no clean match. Shard 01 still running.",
-    "artifacts_reviewed": 2,
-    "candidates_downloaded": 3,
-    "visual_review_rejected": 3,
-    "no_clean_match": 12,
+    "active_jobs": [],
+    "stage": "All 3 shards and aggregate-publish completed. 21 SKUs processed; 6 candidates visually rejected; 15 no-clean-match; 0 approved.",
+    "artifacts_reviewed": 3,
+    "candidates_downloaded": 6,
+    "visual_review_rejected": 6,
+    "no_clean_match": 15,
     "neon_rows_updated": 0,
     "rejection_reasons": [
-      "KBR-04-043: bottles/containers rather than exact product-form photograph",
-      "KBR-04-047: bottle/product packaging image, not product-only form",
-      "KBR-04-049: visible MT brand logo and tea imagery; unrelated to compost tea extract"
-    ]
+      "KBR-04-034: sprayer-in-use image, not foliar spray product",
+      "KBR-04-038: visible GreenGate brand and printed bag",
+      "KBR-04-041: bottles/containers dominate, not product-only image",
+      "KBR-04-043: bottles/containers, wrong product form",
+      "KBR-04-047: bottle/packaging illustration",
+      "KBR-04-049: visible MT brand and tea imagery; product mismatch"
+    ],
+    "review_gallery": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-002/",
+    "review_gallery_status": "Published as review-only; prominent rejection notice added; all 6 tiles marked REJECTED",
+    "completed_at": "2026-12-07T10:53:41Z"
   }
 }
