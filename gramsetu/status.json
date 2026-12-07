@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T22:00:00+05:30",
+  "updated_at": "2026-12-07T22:12:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V3 run 47839376758 completed SUCCESS: 20/20 discovery shards and aggregate job succeeded; 100 SKUs processed, 28 candidate-only WebPs committed to run-scoped HTML gallery, 72 pending/skipped, 0 production eligible. Gallery commit 815dc1f3eb17648f54e489498ef56cad19e1d3f0; GitHub Pages deployment run 47839867967 succeeded. Wave 002 prepared from the 200-SKU master queue: 140 unique PENDING_DISCOVERY SKUs after excluding the 28 already candidate-previewed; run 47841140505 queued. Candidate images remain unverified and are not counted as production catalogue completion.",
+  "site_status": "V3 pilot 47839376758 fully succeeded and Pages deployed; 28 candidate-only previews, 72 pending, 0 production eligible. Wave 002 run 47841140505 is in progress: prepare success, 16/20 discover shards success, 17/21 jobs completed, no failed jobs at checkpoint; aggregate waiting. 140 unique pending SKUs selected after excluding 28 candidate-previewed IDs. Source audit found pilot candidate false-positive classes (stock/marketplace/vendor listings and generic product-form images); worker must be tightened before production use. No production images embedded.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2793,7 +2793,11 @@
       "source": "BATCH60-SELECTED-200-MASTER-QUEUE.json",
       "selection": "PENDING_DISCOVERY excluding 28 candidate-previewed SKUs from run 47839376758",
       "run_id": 47841140505,
-      "status": "QUEUED"
+      "status": "IN_PROGRESS",
+      "jobs_total": 21,
+      "jobs_completed": 17,
+      "discover_jobs_success": 16,
+      "aggregate_status": "WAITING"
     }
   }
 }
