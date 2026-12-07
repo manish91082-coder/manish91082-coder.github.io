@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-06T18:36:00Z",
+  "updated_at": "2026-12-07T09:15:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -704,8 +704,8 @@
     }
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
-  "note": "BATCH48–51 now contain 26 actual WebP review assets, embedded in four public review galleries. Selected 200 has 19 review-ready SKUs and 181 pending discovery. Full-resolution QA/human approval remain 0; production catalogue embeds and production bucket images remain 0.",
-  "next_resume_step": "Publish the 28 distinct exact-form QA-pass product images (26 selected-200 SKUs plus 2 outside-scope master SKUs) to Neon gramsetu-product-images through a secure cloud-to-cloud route, then embed them in the online catalogue. Keep 6 mapping holds and 168 selected-200 SKUs pending discovery. Do not begin BATCH59 until production publishing and the first live embeds are verified.",
+  "note": "Live Neon reconciled 7 Dec 2026. Online preview: 40 active WebPs across 34 SKUs, including 28 in QA-pass gallery; 7 private staged originals; 7 rejected audit records. Selected 200 = 26 preview-published rights pending, 6 mapping holds, 168 pending discovery. BATCH59 = 24 candidates (9 holds, 15 rejects, 0 pass). BATCH60 = 168-SKU consolidated queue; first 50-SKU search slice yielded 7 candidate records, all rejected, 0 WebP uploads/HTML embeds. Production bucket remains empty.",
+  "next_resume_step": "Continue BATCH60 consolidated 200-SKU image discovery across the 168 pending selected SKUs. Process bulk search and image candidates by exact SKU, never duplicate images, reject visible seller/company logos and wrong product forms. Publish only brand-free exact-form images to online QA preview as verified WebP + HTML; keep production rights/approval gate separate. Finish selected 200 before 1,110 queue.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -1258,8 +1258,6 @@
     "pending_discovery": 168,
     "human_approved": 0,
     "production_embedded": 0,
-    "selected_scope_source": "BATCH42D-200SKU-IMAGE-STATUS-AND-EVIDENCE-v5.csv",
-    "full_visual_pass_pending_approval": 0,
     "mapping_hold": 6,
     "preview_published_rights_pending": 26
   },
@@ -1900,9 +1898,9 @@
   "batch59": {
     "status": "RESEARCH",
     "expected_skus": 38,
-    "candidates_found": 15,
+    "candidates_found": 24,
     "generic_or_form_holds": 9,
-    "visible_brand_or_form_rejects": 6,
+    "visible_brand_or_form_rejects": 15,
     "exact_form_approved": 0,
     "binaries_uploaded": 0,
     "html_embedded": 0,
@@ -1950,5 +1948,17 @@
   "qa_pass_preview_pages_deployment_commit": "7e8f5549b85a1951331aad9f7ab1095ac343bff4",
   "qa_pass_preview_deployment_success": true,
   "qa_pass_preview_http_verified": false,
-  "qa_pass_preview_urls_reconciled_in_neon": true
+  "qa_pass_preview_urls_reconciled_in_neon": true,
+  "batch60": {
+    "status": "RESEARCH",
+    "expected_skus": 168,
+    "candidates_found": 7,
+    "exact_form_brand_free_passes": 0,
+    "rejected": 7,
+    "holds": 0,
+    "binaries_uploaded": 0,
+    "html_embedded": 0,
+    "manifest_path": "BATCH60-SELECTED-200-MASTER-QUEUE.json",
+    "search_slice_queried_skus": 50
+  }
 }
