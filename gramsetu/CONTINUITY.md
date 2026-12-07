@@ -1249,3 +1249,14 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Corrected retry trigger run `47815499822` is queued behind the factory concurrency group. It has not started jobs yet. Expected source scope is exactly 75 pending IDs from the prior aggregate report.
 - No Neon SKU writes, no production image approvals. Do not count outputs from run `47815442001`; inspect and credit only the corrected retry run after its manifest/job state is confirmed.
 - Next: allow the current duplicate run to settle, then verify queued run `47815499822` actually reads retry manifests, 13 shards complete, aggregate reports exactly 75 requested, and every candidate remains review-only.
+
+
+## 2026-12-07 · Retry diagnostics, manifest repair and isolated output fix (21:20 IST)
+
+- Retry run `47815499822` terminal result: 12/13 discover jobs SUCCESS, shard 06 FAILURE, aggregate-publish FAILURE.
+- Shard 06 failed before search because SKU `KBR-05-025` lacked `product_name`; exact exception was `KeyError: 'product_name'`. The same incomplete metadata condition was checked across all retry manifests. Six records were restored from the original authoritative shard manifests: KBR-05-025, KBR-05-040, CRAFT-0006, CRAFT-0015, CRAFT-0037, KBR-04-024.
+- Aggregate log showed add/add conflicts on binary WebP files and content conflicts on shared `parallel-image-factory-001/index.html`, `results.json`, and shard outputs. Root cause: separate executions wrote into identical paths and aggregator used `git pull --rebase` after concurrent artifact commits.
+- Patched aggregator to support environment-defined `GRAMSETU_FACTORY_ROOT` (commit `f17828285338ce5c796249e481575047650a52dd`). Patched workflow to use a dedicated `parallel-image-factory-retry-001` root and uniquely named retry artifacts (commit `1ac7b431e3b23ff2b19fdc7ad5cab38bb81d9723`).
+- Follow-on run `47817007699` was triggered by the aggregator script commit before the workflow isolation commit landed. It therefore checks out commit `f178282`: correct retry manifests and semantic worker, but legacy shared output path. Treat this run as candidate-only and non-final; it must not overwrite/replace the canonical prior result or grant image credit. At this checkpoint, discover jobs are still running and no artifacts are yet reported.
+- Next execution must be triggered only after run `47817007699` reaches terminal state, using a deliberate update to the explicit retry control manifest so the workflow checks out the isolation patch. Verify that the run's workflow commit contains `GRAMSETU_FACTORY_ROOT=gramsetu/parallel-image-factory-retry-001`, that its artifacts are named `gramsetu-retry-image-shard-XX`, and that aggregate reports exactly 75 requested SKU rows.
+- No candidate is production-approved. No Neon SKU status writes have occurred.
