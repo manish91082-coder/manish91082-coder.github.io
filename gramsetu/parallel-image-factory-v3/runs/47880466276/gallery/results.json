@@ -1,0 +1,1524 @@
+{
+  "batch": "GRAMSETU-TARGETED-IMAGE-FACTORY-V7",
+  "run_id": "47880466276",
+  "shards_completed": 20,
+  "requested_skus": 50,
+  "candidate_images": 12,
+  "pending_or_skipped": 38,
+  "human_approval_required": false,
+  "production_eligible": 0,
+  "candidate_only": true,
+  "reports": [
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-00",
+      "requested_skus": 3,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-01-026",
+          "product_name": "गाय का घी (Cow Ghee)",
+          "category_group": "dairy",
+          "source_page_url": "https://thenaturesstore.com/products/desi-ghee-paratha-deal-green-box-in-lahore?variant=49815348216112",
+          "source_image_url": "https://thenaturesstore.com/cdn/shop/products/AslikhalisdesigheeinPakistan.jpg?v=1747289312&width=1445",
+          "source_title": "Buy Pure Ghee (Cow & Buffalo) - Only for Lahore | Green Box in Pakistan ...",
+          "source_sha256": "9c6c42123749d53c4ca8e53b7f5df06cd44ab2d29525c93d1e47578469fdae30",
+          "webp_sha256": "05ce1f3adee4761df57efdbf5d3d20d1fd633f509435375cc5128266c80fbc96",
+          "width": 1080,
+          "height": 1080,
+          "ocr_text": [],
+          "candidates_checked": 6,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/KBR-01-026.webp",
+          "public_image_url": "./images/KBR-01-026.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-04-005",
+          "product_name": "संपीड़ित बायोगैस (Compressed Biogas)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-03-045",
+          "product_name": "हर्बल स्किन क्लेंज़र (Herbal Skin Cleanser)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-01",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0007",
+          "product_name": "Betul Teak - artisan collection",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "FRD-011",
+          "product_name": "मक्का आटा",
+          "category_group": "flours",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "OPP-0010",
+          "product_name": "कंगनी / काकुन",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-02",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-01-002",
+          "product_name": "फुल क्रीम दूध (Full Cream Milk)",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-045",
+          "product_name": "गोबर सीलिंग पैनल (Ceiling Panel)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "FRD-056",
+          "product_name": "डिटर्जेंट पाउडर",
+          "category_group": "homecare",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-03",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "FRD-010",
+          "product_name": "मल्टीग्रेन आटा",
+          "category_group": "flours",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        },
+        {
+          "product_id": "KBR-03-025",
+          "product_name": "हर्बल सैनिटाइज़र बेस (Herbal Sanitizer Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0051",
+          "product_name": "रीवा इंद्रहार",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-04",
+      "requested_skus": 3,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-01-070",
+          "product_name": "मिल्क शेक (Milk Shake)",
+          "category_group": "",
+          "source_page_url": "https://skatingbuffalo.blogspot.com/2013/04/m-is-for-milk.html",
+          "source_image_url": "https://1.bp.blogspot.com/-KoehwbWf2a8/UTFLiQYT18I/AAAAAAAACuY/_yKbVJhAiAo/s1600/milk+1.jpg",
+          "source_title": "Skating Buffalo: M is for Milk",
+          "source_sha256": "be93b80ed3b7aabe06958c091afd550dc7fae6719261353383cd6f1fcf6b8833",
+          "webp_sha256": "e95eacc8239f87cee9c18252e4cb6c8adc88f5963c5c1082fc2a93a12074b77d",
+          "width": 1200,
+          "height": 798,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/KBR-01-070.webp",
+          "public_image_url": "./images/KBR-01-070.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-025",
+          "product_name": "पूजा किट (Pooja Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "FRD-009",
+          "product_name": "चक्की फ्रेश गेहूँ आटा",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-05",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-005",
+          "product_name": "जैविक कीटनाशक (Bio Pesticide)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "FRD-055",
+          "product_name": "लिक्विड डिटर्जेंट",
+          "category_group": "homecare",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-046",
+          "product_name": "पंचगव्य धूप द्रव्य (Panchgavya Dhoop Base)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-06",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0122",
+          "product_name": "kodo-kutki flour",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0027",
+          "product_name": "भिंड पानीपुरी / गोलगप्पा",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "OPP-0048",
+          "product_name": "लहसुन पाउडर",
+          "category_group": "pantry",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-07",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "FRD-054",
+          "product_name": "डिशवॉश लिक्विड",
+          "category_group": "homecare",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-01-064",
+          "product_name": "केसर दूध (Kesar Milk)",
+          "category_group": "",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "OPP-0073",
+          "product_name": "इमली pulp / concentrate",
+          "category_group": "produce",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-08",
+      "requested_skus": 3,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "FRD-039",
+          "product_name": "चना मसाला",
+          "category_group": "pulses",
+          "source_page_url": "https://blackgram.com/2020/01/24/black-gram-vs-chickpeas/",
+          "source_image_url": "https://blackgram.com/wp-content/uploads/2020/01/BG-Picture-Chickpeas--1024x683.jpg",
+          "source_title": "Black Gram vs Chickpeas: Complete Nutrition Comparison",
+          "source_sha256": "dee00c450e68a19c8ddb7a226c3c8625f9df6e1ea19d35d4c92f156cbe7a9bd0",
+          "webp_sha256": "3fcf1f22de9645f9d85b3103ce02330ee253580a172cdc8621b75e0146a38b6b",
+          "width": 1024,
+          "height": 683,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/FRD-039.webp",
+          "public_image_url": "./images/FRD-039.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "MP-0241",
+          "product_name": "महुआ फूल खाद्य grade product",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-026",
+          "product_name": "पंचगव्य हर्बल शैम्पू (Herbal Shampoo)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 4
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-09",
+      "requested_skus": 3,
+      "candidate_images": 2,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-01-063",
+          "product_name": "फ्लेवर मिल्क (Flavoured Milk)",
+          "category_group": "",
+          "source_page_url": "https://actnss.org/resources/is-flavoured-milk-good-for-kids/",
+          "source_image_url": "https://actnss.org/wordpress/wp-content/uploads/2022/08/milk-splashing-strawberry-chocolate.jpg",
+          "source_title": "Is flavoured milk good for kids? | ACT Nutrition Support Service",
+          "source_sha256": "36be892507e0f392c17e1b1eee386f741ec6558d20cdd1c97ce085f0281469c9",
+          "webp_sha256": "4a72070f77e721508587cc3a8745689a06dc8edd570c175aeed44c2da343d927",
+          "width": 1145,
+          "height": 916,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/KBR-01-063.webp",
+          "public_image_url": "./images/KBR-01-063.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "OPP-0047",
+          "product_name": "सरसों दाना",
+          "category_group": "pantry",
+          "source_page_url": "https://foodishsnacks.com/product/whole-mustard-seeds-rai-sarson-100g/",
+          "source_image_url": "https://foodishsnacks.com/wp-content/uploads/2024/02/WHOLE-MUSTARD-SEEDS-W2-1024x1024.jpg",
+          "source_title": "WHOLE MUSTARD SEEDS/RAI/SARSON 100G - Foodish Snacks",
+          "source_sha256": "70360ac14655446314b7cc6f40885b8251582cf7b21f58d8b15d8681f50a02df",
+          "webp_sha256": "28a4d08bba41412c9b2be8754f818bf1a841a5960b84007863c019102b9ea6c9",
+          "width": 1024,
+          "height": 1024,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/OPP-0047.webp",
+          "public_image_url": "./images/OPP-0047.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "MP-0052",
+          "product_name": "Vidisha कृषि उपकरण एवं फार्म टूल्स",
+          "category_group": "rural-enterprise",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-10",
+      "requested_skus": 2,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "MP-0164",
+          "product_name": "dehydrated onion flakes",
+          "category_group": "produce",
+          "source_page_url": "https://muktaaglobal.com/dehydrated-onion-flakes-powder-a-convenient-flavorful-fresh-onion-alternative/",
+          "source_image_url": "https://muktaaglobal.com/wp-content/uploads/2025/03/download.jpeg",
+          "source_title": "Dehydrated Onion Flakes & Powder – A Convenient & Flavorful Fresh Onion Alternative",
+          "source_sha256": "480f56e3f7993861297f0aa86c5457e372f056c6da31c3f6581a6521b2aa749b",
+          "webp_sha256": "c7bcd45bd4e3671bbcdf61a5bc715e3429f27ae5bd2201fd8a5a732dfd0563cd",
+          "width": 1344,
+          "height": 768,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/MP-0164.webp",
+          "public_image_url": "./images/MP-0164.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-006",
+          "product_name": "पंचगव्य बीज उपचार घोल (Seed Treatment Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-11",
+      "requested_skus": 2,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "OPP-0016",
+          "product_name": "काबुली चना",
+          "category_group": "pulses",
+          "source_page_url": "https://www.organicgrocer.co.in/products/brown-chick-peas-bengal-gram-250-gms",
+          "source_image_url": "https://www.organicgrocer.co.in/cdn/shop/files/BengalGram.png?v=1743359135&width=600",
+          "source_title": "Brown Chick Peas/Bengal gram - 250 Gms – Organic Grocer",
+          "source_sha256": "de2e391665e22ff435921e2db5b7ceeea224a272c5d687f2939c390fe36039cd",
+          "webp_sha256": "cf3bfcd1d3350f6ac9aeb099a66c72229e4726b4428086cb1671bd97673d351f",
+          "width": 600,
+          "height": 400,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/OPP-0016.webp",
+          "public_image_url": "./images/OPP-0016.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "MP-0008",
+          "product_name": "Bhind Mustard",
+          "category_group": "pantry",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-12",
+      "requested_skus": 2,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "MP-0264",
+          "product_name": "पनीर",
+          "category_group": "rural-enterprise",
+          "source_page_url": "https://www.spinneys.com/en-ae/catalogue/chicken-tikka-masala_32834/",
+          "source_image_url": "https://prod-spinneys-cdn-new.azureedge.net/media/cache/ea/be/eabe0e86e5f9ef1b4cc0c010d1759932.jpg",
+          "source_title": "Fresh Paneer Cheese KG - Spinneys United Arab Emirates",
+          "source_sha256": "e8d82fb72bf718834bcc5544d381fa61c3e8dd97a6729541ebc3d5ef0d6ebaed",
+          "webp_sha256": "13eec3c74dc3eb9694d8c3b77f7db13d6161ac59674e0bc7809132d7c370923e",
+          "width": 600,
+          "height": 600,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/MP-0264.webp",
+          "public_image_url": "./images/MP-0264.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "MP-0142",
+          "product_name": "aonla pickle / chutney",
+          "category_group": "produce",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-13",
+      "requested_skus": 2,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "FRD-034",
+          "product_name": "राई / सरसों",
+          "category_group": "spices",
+          "source_page_url": "https://www.newportflavors.com/products/organic-mustard-seed-flavor-extract-without-diacetyl",
+          "source_image_url": "https://www.newportflavors.com/cdn/shop/files/NF-7305_ORG_ND.png?v=1755022982&width=1500",
+          "source_title": "Organic Mustard Seed Extract Without Diacetyl – Newport Flavors & Fragrances",
+          "source_sha256": "9893921821af6850097be237921df57e7d850cc5e2103feb6be6482bf99c3891",
+          "webp_sha256": "7e76df49bb83fda77e9e1573248441f15d690886ff108159efcd87083121e3bf",
+          "width": 1000,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/FRD-034.webp",
+          "public_image_url": "./images/FRD-034.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "MP-0013",
+          "product_name": "Damoh Gram",
+          "category_group": "pulses",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-14",
+      "requested_skus": 2,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "MP-0263",
+          "product_name": "दही / cultured curd",
+          "category_group": "rural-enterprise",
+          "source_page_url": "https://www.lifestyleasia.com/ind/dining/food/a-cultured-guide-to-the-key-differences-between-a-jar-of-yoghurt-and-curd/",
+          "source_image_url": "https://images.lifestyleasia.com/wp-content/uploads/sites/7/2022/08/05150803/Untitled-design-9.jpg",
+          "source_title": "A cultured guide to the key differences between a jar of yoghurt and curd",
+          "source_sha256": "12cf6a8a248f5014d8875871830aa5dbd835c692e52cfaf7d2da9c02889f2271",
+          "webp_sha256": "dbd22daba448e1008fb17b6ff9ce381f126cd0b82c426a6f0a2cec1851afc843",
+          "width": 800,
+          "height": 800,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/MP-0263.webp",
+          "public_image_url": "./images/MP-0263.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "MP-0050",
+          "product_name": "Ujjain Batik Print - artisan collection",
+          "category_group": "textiles",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-15",
+      "requested_skus": 2,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0030",
+          "product_name": "नर्मदापुरम स्थानीय प्रकृति एवं ग्रामीण अनुभव",
+          "category_group": "services",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-046",
+          "product_name": "फूलों के लिए जैविक पोषक (Flower Crop Nutrient)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-16",
+      "requested_skus": 2,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "MP-0101",
+          "product_name": "bamboo baskets / trays",
+          "category_group": "crafts",
+          "source_page_url": "https://www.joom.com/en/products/6321e62424ba6801ed584c18",
+          "source_image_url": "https://img.joomcdn.net/803c04979aec394b2b4b6f2042a1e5354ed42c28_original.jpeg",
+          "source_title": "Buy Handmade bamboo snack baskets, hand baskets, bamboo baskets, mini ...",
+          "source_sha256": "3cfbeef67556293ebb86a097f07abc5d01d9ec69be353dcbfae7a8a9b5295463",
+          "webp_sha256": "33fb9e17262fe508040e40e0c03ddeefc328690056f59dd83d33190ed0febe54",
+          "width": 800,
+          "height": 800,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/MP-0101.webp",
+          "public_image_url": "./images/MP-0101.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "MP-0049",
+          "product_name": "Tikamgarh Ginger",
+          "category_group": "spices",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-17",
+      "requested_skus": 2,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-01-046",
+          "product_name": "रिकोटा चीज़ (Ricotta Cheese)",
+          "category_group": "dairy",
+          "source_page_url": "https://www.bombayfarmingcohyd.com/product-page/ricotta-cheese-500gms",
+          "source_image_url": "https://static.wixstatic.com/media/9894ed_aefc2d74216a4d02b3f1ffb9a5d11fa2~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_85,enc_avif,quality_auto/9894ed_aefc2d74216a4d02b3f1ffb9a5d11fa2~mv2.jpg",
+          "source_title": "Ricotta Cheese (500gms) | BombayFarmingCo Hyd",
+          "source_sha256": "08c0b4aac6bee653c6c76237fe79c87f1928a211fc7dd799b5d0322758a4d591",
+          "webp_sha256": "a5319ca7c6fa40f0fa9f4df7152e903c40f2f011c207d24701bdb119f4003371",
+          "width": 1200,
+          "height": 800,
+          "ocr_text": [],
+          "candidates_checked": 7,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/KBR-01-046.webp",
+          "public_image_url": "./images/KBR-01-046.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "CRAFT-0052",
+          "product_name": "जूट / प्राकृतिक रेशा baskets और storage",
+          "category_group": "textiles",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-18",
+      "requested_skus": 2,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-04-025",
+          "product_name": "समृद्ध जैविक खाद (Enriched Organic Manure)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "FRD-012",
+          "product_name": "ज्वार आटा",
+          "category_group": "flours",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 7
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7.2-BENCHMARK-50-SHARD-19",
+      "requested_skus": 2,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0076",
+          "product_name": "banana fibre craft",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-065",
+          "product_name": "गोबर कोस्टर सेट (Coaster Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    }
+  ],
+  "published": [
+    {
+      "product_id": "KBR-01-026",
+      "product_name": "गाय का घी (Cow Ghee)",
+      "category_group": "dairy",
+      "source_page_url": "https://thenaturesstore.com/products/desi-ghee-paratha-deal-green-box-in-lahore?variant=49815348216112",
+      "source_image_url": "https://thenaturesstore.com/cdn/shop/products/AslikhalisdesigheeinPakistan.jpg?v=1747289312&width=1445",
+      "source_title": "Buy Pure Ghee (Cow & Buffalo) - Only for Lahore | Green Box in Pakistan ...",
+      "source_sha256": "9c6c42123749d53c4ca8e53b7f5df06cd44ab2d29525c93d1e47578469fdae30",
+      "webp_sha256": "05ce1f3adee4761df57efdbf5d3d20d1fd633f509435375cc5128266c80fbc96",
+      "width": 1080,
+      "height": 1080,
+      "ocr_text": [],
+      "candidates_checked": 6,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/KBR-01-026.webp",
+      "public_image_url": "./images/KBR-01-026.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-01-070",
+      "product_name": "मिल्क शेक (Milk Shake)",
+      "category_group": "",
+      "source_page_url": "https://skatingbuffalo.blogspot.com/2013/04/m-is-for-milk.html",
+      "source_image_url": "https://1.bp.blogspot.com/-KoehwbWf2a8/UTFLiQYT18I/AAAAAAAACuY/_yKbVJhAiAo/s1600/milk+1.jpg",
+      "source_title": "Skating Buffalo: M is for Milk",
+      "source_sha256": "be93b80ed3b7aabe06958c091afd550dc7fae6719261353383cd6f1fcf6b8833",
+      "webp_sha256": "e95eacc8239f87cee9c18252e4cb6c8adc88f5963c5c1082fc2a93a12074b77d",
+      "width": 1200,
+      "height": 798,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/KBR-01-070.webp",
+      "public_image_url": "./images/KBR-01-070.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "FRD-039",
+      "product_name": "चना मसाला",
+      "category_group": "pulses",
+      "source_page_url": "https://blackgram.com/2020/01/24/black-gram-vs-chickpeas/",
+      "source_image_url": "https://blackgram.com/wp-content/uploads/2020/01/BG-Picture-Chickpeas--1024x683.jpg",
+      "source_title": "Black Gram vs Chickpeas: Complete Nutrition Comparison",
+      "source_sha256": "dee00c450e68a19c8ddb7a226c3c8625f9df6e1ea19d35d4c92f156cbe7a9bd0",
+      "webp_sha256": "3fcf1f22de9645f9d85b3103ce02330ee253580a172cdc8621b75e0146a38b6b",
+      "width": 1024,
+      "height": 683,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/FRD-039.webp",
+      "public_image_url": "./images/FRD-039.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-01-063",
+      "product_name": "फ्लेवर मिल्क (Flavoured Milk)",
+      "category_group": "",
+      "source_page_url": "https://actnss.org/resources/is-flavoured-milk-good-for-kids/",
+      "source_image_url": "https://actnss.org/wordpress/wp-content/uploads/2022/08/milk-splashing-strawberry-chocolate.jpg",
+      "source_title": "Is flavoured milk good for kids? | ACT Nutrition Support Service",
+      "source_sha256": "36be892507e0f392c17e1b1eee386f741ec6558d20cdd1c97ce085f0281469c9",
+      "webp_sha256": "4a72070f77e721508587cc3a8745689a06dc8edd570c175aeed44c2da343d927",
+      "width": 1145,
+      "height": 916,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/KBR-01-063.webp",
+      "public_image_url": "./images/KBR-01-063.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "OPP-0047",
+      "product_name": "सरसों दाना",
+      "category_group": "pantry",
+      "source_page_url": "https://foodishsnacks.com/product/whole-mustard-seeds-rai-sarson-100g/",
+      "source_image_url": "https://foodishsnacks.com/wp-content/uploads/2024/02/WHOLE-MUSTARD-SEEDS-W2-1024x1024.jpg",
+      "source_title": "WHOLE MUSTARD SEEDS/RAI/SARSON 100G - Foodish Snacks",
+      "source_sha256": "70360ac14655446314b7cc6f40885b8251582cf7b21f58d8b15d8681f50a02df",
+      "webp_sha256": "28a4d08bba41412c9b2be8754f818bf1a841a5960b84007863c019102b9ea6c9",
+      "width": 1024,
+      "height": 1024,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/OPP-0047.webp",
+      "public_image_url": "./images/OPP-0047.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "MP-0164",
+      "product_name": "dehydrated onion flakes",
+      "category_group": "produce",
+      "source_page_url": "https://muktaaglobal.com/dehydrated-onion-flakes-powder-a-convenient-flavorful-fresh-onion-alternative/",
+      "source_image_url": "https://muktaaglobal.com/wp-content/uploads/2025/03/download.jpeg",
+      "source_title": "Dehydrated Onion Flakes & Powder – A Convenient & Flavorful Fresh Onion Alternative",
+      "source_sha256": "480f56e3f7993861297f0aa86c5457e372f056c6da31c3f6581a6521b2aa749b",
+      "webp_sha256": "c7bcd45bd4e3671bbcdf61a5bc715e3429f27ae5bd2201fd8a5a732dfd0563cd",
+      "width": 1344,
+      "height": 768,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/MP-0164.webp",
+      "public_image_url": "./images/MP-0164.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "OPP-0016",
+      "product_name": "काबुली चना",
+      "category_group": "pulses",
+      "source_page_url": "https://www.organicgrocer.co.in/products/brown-chick-peas-bengal-gram-250-gms",
+      "source_image_url": "https://www.organicgrocer.co.in/cdn/shop/files/BengalGram.png?v=1743359135&width=600",
+      "source_title": "Brown Chick Peas/Bengal gram - 250 Gms – Organic Grocer",
+      "source_sha256": "de2e391665e22ff435921e2db5b7ceeea224a272c5d687f2939c390fe36039cd",
+      "webp_sha256": "cf3bfcd1d3350f6ac9aeb099a66c72229e4726b4428086cb1671bd97673d351f",
+      "width": 600,
+      "height": 400,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/OPP-0016.webp",
+      "public_image_url": "./images/OPP-0016.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "MP-0264",
+      "product_name": "पनीर",
+      "category_group": "rural-enterprise",
+      "source_page_url": "https://www.spinneys.com/en-ae/catalogue/chicken-tikka-masala_32834/",
+      "source_image_url": "https://prod-spinneys-cdn-new.azureedge.net/media/cache/ea/be/eabe0e86e5f9ef1b4cc0c010d1759932.jpg",
+      "source_title": "Fresh Paneer Cheese KG - Spinneys United Arab Emirates",
+      "source_sha256": "e8d82fb72bf718834bcc5544d381fa61c3e8dd97a6729541ebc3d5ef0d6ebaed",
+      "webp_sha256": "13eec3c74dc3eb9694d8c3b77f7db13d6161ac59674e0bc7809132d7c370923e",
+      "width": 600,
+      "height": 600,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/MP-0264.webp",
+      "public_image_url": "./images/MP-0264.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "FRD-034",
+      "product_name": "राई / सरसों",
+      "category_group": "spices",
+      "source_page_url": "https://www.newportflavors.com/products/organic-mustard-seed-flavor-extract-without-diacetyl",
+      "source_image_url": "https://www.newportflavors.com/cdn/shop/files/NF-7305_ORG_ND.png?v=1755022982&width=1500",
+      "source_title": "Organic Mustard Seed Extract Without Diacetyl – Newport Flavors & Fragrances",
+      "source_sha256": "9893921821af6850097be237921df57e7d850cc5e2103feb6be6482bf99c3891",
+      "webp_sha256": "7e76df49bb83fda77e9e1573248441f15d690886ff108159efcd87083121e3bf",
+      "width": 1000,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/FRD-034.webp",
+      "public_image_url": "./images/FRD-034.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "MP-0263",
+      "product_name": "दही / cultured curd",
+      "category_group": "rural-enterprise",
+      "source_page_url": "https://www.lifestyleasia.com/ind/dining/food/a-cultured-guide-to-the-key-differences-between-a-jar-of-yoghurt-and-curd/",
+      "source_image_url": "https://images.lifestyleasia.com/wp-content/uploads/sites/7/2022/08/05150803/Untitled-design-9.jpg",
+      "source_title": "A cultured guide to the key differences between a jar of yoghurt and curd",
+      "source_sha256": "12cf6a8a248f5014d8875871830aa5dbd835c692e52cfaf7d2da9c02889f2271",
+      "webp_sha256": "dbd22daba448e1008fb17b6ff9ce381f126cd0b82c426a6f0a2cec1851afc843",
+      "width": 800,
+      "height": 800,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/MP-0263.webp",
+      "public_image_url": "./images/MP-0263.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "MP-0101",
+      "product_name": "bamboo baskets / trays",
+      "category_group": "crafts",
+      "source_page_url": "https://www.joom.com/en/products/6321e62424ba6801ed584c18",
+      "source_image_url": "https://img.joomcdn.net/803c04979aec394b2b4b6f2042a1e5354ed42c28_original.jpeg",
+      "source_title": "Buy Handmade bamboo snack baskets, hand baskets, bamboo baskets, mini ...",
+      "source_sha256": "3cfbeef67556293ebb86a097f07abc5d01d9ec69be353dcbfae7a8a9b5295463",
+      "webp_sha256": "33fb9e17262fe508040e40e0c03ddeefc328690056f59dd83d33190ed0febe54",
+      "width": 800,
+      "height": 800,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/MP-0101.webp",
+      "public_image_url": "./images/MP-0101.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-01-046",
+      "product_name": "रिकोटा चीज़ (Ricotta Cheese)",
+      "category_group": "dairy",
+      "source_page_url": "https://www.bombayfarmingcohyd.com/product-page/ricotta-cheese-500gms",
+      "source_image_url": "https://static.wixstatic.com/media/9894ed_aefc2d74216a4d02b3f1ffb9a5d11fa2~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_85,enc_avif,quality_auto/9894ed_aefc2d74216a4d02b3f1ffb9a5d11fa2~mv2.jpg",
+      "source_title": "Ricotta Cheese (500gms) | BombayFarmingCo Hyd",
+      "source_sha256": "08c0b4aac6bee653c6c76237fe79c87f1928a211fc7dd799b5d0322758a4d591",
+      "webp_sha256": "a5319ca7c6fa40f0fa9f4df7152e903c40f2f011c207d24701bdb119f4003371",
+      "width": 1200,
+      "height": 800,
+      "ocr_text": [],
+      "candidates_checked": 7,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/47880466276/gallery/images/KBR-01-046.webp",
+      "public_image_url": "./images/KBR-01-046.webp",
+      "published": true,
+      "human_approval_required": false
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-04-005",
+      "product_name": "संपीड़ित बायोगैस (Compressed Biogas)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-03-045",
+      "product_name": "हर्बल स्किन क्लेंज़र (Herbal Skin Cleanser)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "MP-0007",
+      "product_name": "Betul Teak - artisan collection",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "FRD-011",
+      "product_name": "मक्का आटा",
+      "category_group": "flours",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "OPP-0010",
+      "product_name": "कंगनी / काकुन",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-01-002",
+      "product_name": "फुल क्रीम दूध (Full Cream Milk)",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-045",
+      "product_name": "गोबर सीलिंग पैनल (Ceiling Panel)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "FRD-056",
+      "product_name": "डिटर्जेंट पाउडर",
+      "category_group": "homecare",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "FRD-010",
+      "product_name": "मल्टीग्रेन आटा",
+      "category_group": "flours",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-03-025",
+      "product_name": "हर्बल सैनिटाइज़र बेस (Herbal Sanitizer Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0051",
+      "product_name": "रीवा इंद्रहार",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-025",
+      "product_name": "पूजा किट (Pooja Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "FRD-009",
+      "product_name": "चक्की फ्रेश गेहूँ आटा",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-03-005",
+      "product_name": "जैविक कीटनाशक (Bio Pesticide)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "FRD-055",
+      "product_name": "लिक्विड डिटर्जेंट",
+      "category_group": "homecare",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-046",
+      "product_name": "पंचगव्य धूप द्रव्य (Panchgavya Dhoop Base)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "MP-0122",
+      "product_name": "kodo-kutki flour",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0027",
+      "product_name": "भिंड पानीपुरी / गोलगप्पा",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "OPP-0048",
+      "product_name": "लहसुन पाउडर",
+      "category_group": "pantry",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "FRD-054",
+      "product_name": "डिशवॉश लिक्विड",
+      "category_group": "homecare",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-01-064",
+      "product_name": "केसर दूध (Kesar Milk)",
+      "category_group": "",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "OPP-0073",
+      "product_name": "इमली pulp / concentrate",
+      "category_group": "produce",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "MP-0241",
+      "product_name": "महुआ फूल खाद्य grade product",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-026",
+      "product_name": "पंचगव्य हर्बल शैम्पू (Herbal Shampoo)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "MP-0052",
+      "product_name": "Vidisha कृषि उपकरण एवं फार्म टूल्स",
+      "category_group": "rural-enterprise",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-006",
+      "product_name": "पंचगव्य बीज उपचार घोल (Seed Treatment Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "MP-0008",
+      "product_name": "Bhind Mustard",
+      "category_group": "pantry",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "MP-0142",
+      "product_name": "aonla pickle / chutney",
+      "category_group": "produce",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "MP-0013",
+      "product_name": "Damoh Gram",
+      "category_group": "pulses",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "MP-0050",
+      "product_name": "Ujjain Batik Print - artisan collection",
+      "category_group": "textiles",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "MP-0030",
+      "product_name": "नर्मदापुरम स्थानीय प्रकृति एवं ग्रामीण अनुभव",
+      "category_group": "services",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-046",
+      "product_name": "फूलों के लिए जैविक पोषक (Flower Crop Nutrient)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "MP-0049",
+      "product_name": "Tikamgarh Ginger",
+      "category_group": "spices",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0052",
+      "product_name": "जूट / प्राकृतिक रेशा baskets और storage",
+      "category_group": "textiles",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-04-025",
+      "product_name": "समृद्ध जैविक खाद (Enriched Organic Manure)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "FRD-012",
+      "product_name": "ज्वार आटा",
+      "category_group": "flours",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 7
+    },
+    {
+      "product_id": "MP-0076",
+      "product_name": "banana fibre craft",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-065",
+      "product_name": "गोबर कोस्टर सेट (Coaster Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    }
+  ]
+}
