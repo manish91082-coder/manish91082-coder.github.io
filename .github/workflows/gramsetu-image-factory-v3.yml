@@ -9,7 +9,7 @@ on:
       manifest_path:
         description: Source manifest path
         required: true
-        default: gramsetu/parallel-image-factory-v2/MANIFEST.json
+        default: gramsetu/parallel-image-factory-v3/MANIFEST-002.json
 permissions:
   contents: write
   actions: read
@@ -29,7 +29,7 @@ jobs:
       - id: matrix
         name: Generate disjoint 20-way SKU manifests
         env:
-          GRAMSETU_SOURCE_MANIFEST: ${{ inputs.manifest_path || 'gramsetu/parallel-image-factory-v2/MANIFEST.json' }}
+          GRAMSETU_SOURCE_MANIFEST: ${{ inputs.manifest_path || 'gramsetu/parallel-image-factory-v3/MANIFEST-002.json' }}
           GRAMSETU_SHARDS: '20'
         run: |
           python scripts/gramsetu_make_shards_v2.py
