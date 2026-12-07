@@ -1199,3 +1199,14 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - V5 benchmark extrapolation: 118 SKUs / 133 seconds implies approximately 18.8 minutes for 1,000 SKUs and 20.8 minutes for 1,110 SKUs at a linear rate. This is a planning estimate only; provider rate limits, query volume, source availability and larger per-shard payloads may change runtime.
 - Important yield distinction: V5 found 12 candidates from 118 SKUs (10.2%); these are not 12 production-approved images. Therefore 1,000 SKUs searched within 30 minutes is plausible on the current 20-runner architecture, but 1,000 final usable images within 30 minutes is not supported by measured yield.
 - Next technical step: ingest the recovered 1,110 source records into a compressed GitHub manifest, split into 20 shards (about 55–56 SKUs each), run one complete V6 batch, and inspect per-SKU candidate yield/source quality before any catalogue promotion. No production assets or live catalogue embeds have been created by V5.
+
+
+## 73. V6 retry trigger and full-queue ingestion checkpoint (8 December 2026)
+
+- Repository visibility re-verified: `public`; default branch `main`; linked account has admin/maintain/push permissions.
+- V6 retry trigger committed by updating the watched `gramsetu/parallel-image-factory-v3/EXECUTE.json` path.
+- Trigger commit: `3a2459a2efaf3f01132a54eb24765d0359e405b2`.
+- Request: `gramsetu-v6-retry-118`; manifest: `MANIFEST-004.json`; scope: 118 SKU; worker V6 expanded denylist commit `04b4c60bbd0d1bb3380a64be30f3980683229342`.
+- Immediate GitHub workflow-run lookup for the trigger commit returned no run. Execution is therefore recorded as trigger committed, run not yet visible, not as started/completed.
+- The recovered 1,110-SKU master queue is still not ingested into GitHub. It remains the main scale-up blocker. Do not claim the 1,110 wave has launched until its manifest is present and a run is observed.
+- Current operational rule remains: candidate previews only; production promotion remains blocked pending exact SKU match, brand-free image screening, source/provenance checks and asset integration.
