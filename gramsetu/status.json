@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T23:30:00+05:30",
+  "updated_at": "2026-12-07T23:40:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -3495,5 +3495,28 @@
     "production_eligible": 0,
     "qa_status": "PENDING_PIXEL_AND_FORM_REVIEW",
     "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47880466276"
+  },
+  "root_cause_repair": {
+    "discovered": "V7 workflow only committed gallery; no Neon sync. Main index only rendered Neon dashboard snapshot; did not consume run gallery. Neon snapshot stale.",
+    "v7_2_run": 47880466276,
+    "candidate_webps_added": 12,
+    "neon_candidate_rows_added": 12,
+    "dashboard_review_webp_files": 57,
+    "dashboard_review_html_embedded": 89,
+    "dashboard_total_html_image_tags": 105,
+    "production_eligible": 0,
+    "pending_skus_unchanged": 1062,
+    "pending_explanation": "12 are candidate-only pending pixel/form/rights QA; 38 benchmark SKUs have no clean match. No SKU is removed from pending until approved."
+  },
+  "automation_patch": {
+    "aggregator_commit": "ddb216b6404ffc90cccd1e1066380810aabd2ce8",
+    "aggregator_newline_fix": "e14702c31e396a2a8f3ab859d194459fca7dcc3b",
+    "html_merge_commit": "162a31071d663e65e9a10546805175201cbab42b",
+    "neon_sync_script_commit": "5bcca0051c929db03663672b4704f6b0102e69be",
+    "workflow_commit": "7044a131d1ac94020e1924ca6ab31187dcf8c81a",
+    "neon_sync_requires_repo_variable": "GRAMSETU_NEON_SYNC_ENABLED=true",
+    "neon_sync_requires_secret": "NEON_DATABASE_URL",
+    "current_run_neon_synced_manually": true,
+    "next": "Set repository Actions secret NEON_DATABASE_URL and repository variable GRAMSETU_NEON_SYNC_ENABLED=true once; then V7 aggregate will sync Neon automatically."
   }
 }
