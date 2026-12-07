@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T23:14:00+05:30",
+  "updated_at": "2026-12-07T23:25:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V3 V4 retry run 47841987465 completed SUCCESS: 117 requested, 18 candidate-only, 99 pending, 0 production eligible, runtime ~100 seconds. V5 bulk run 47843631230 launched for 118 unique pending SKUs from Neon selected scope, excluding 18 candidate-previewed IDs. V5 adds third category-aware search query, pip dependency cache, removes repeated apt-get update, and strict aggregator checks for all 20 shard reports plus exact expected SKU coverage. Run currently preparing; results not yet known. GitHub Free public standard runners: 20 concurrent jobs, matrix cap 256; 20-way architecture is the free ceiling. Full 1,000-SKU source manifest not present: Neon selected scope contains 200 rows only, not the 1,110 claimed eligible queue.",
+  "site_status": "V5 bulk run 47843631230 COMPLETED SUCCESS: 118 unique SKUs, 12 candidate-only images, 106 pending, 0 production eligible, 20/20 discover shards and strict aggregate reconciliation passed; runtime 133 seconds. Source audit of 12 candidates found additional stock/retailer/vendor false positives (iStock, Home Depot, rawpixel, ExportersIndia, Made-in-China); expanded V6 denylist committed. Recovered full v1.50 Batch42C embedded 1,203-SKU source in personal Library HTML v3.1: exact eligible queue is 1,110 = 1,058 PRODUCT_PHOTO_PENDING + 52 CC_LICENSED_PRODUCT_TYPE_PHOTO; 93 AI concepts excluded. GitHub/Neon currently contain only selected 200 scope; full 1,110 manifest still needs to be ingested into GitHub. 20 concurrent free runners; V5 benchmark 118/133s implies ~18.8 min per 1,000 SKUs and ~20.8 min per 1,110 by linear estimate, not guaranteed. Yield 12/118 candidates, so this is SKU search throughput, not 1,000 verified images.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2824,7 +2824,7 @@
     },
     "v5": {
       "run_id": 47843631230,
-      "status": "RUNNING",
+      "status": "COMPLETED_SUCCESS",
       "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-004.json",
       "requested_skus": 118,
       "worker_commit": "d81eb08fe7492e044446e49dda93c59de902e38c",
@@ -2841,7 +2841,11 @@
       "prepare_status": "SUCCESS",
       "discover_jobs_created": 20,
       "discover_jobs_running": 20,
-      "aggregate_status": "WAITING"
+      "aggregate_status": "WAITING",
+      "candidate_images": 12,
+      "pending_or_skipped": 106,
+      "runtime_seconds": 133,
+      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47843631230/gallery/"
     },
     "capacity_audit": {
       "repo_visibility": "public",
@@ -2851,6 +2855,35 @@
       "one_thousand_sku_target_minutes": 30,
       "full_1110_sku_manifest_available": false,
       "neon_selected_scope_rows": 200
-    }
+    },
+    "worker_v6_denylist_commit": "04b4c60bbd0d1bb3380a64be30f3980683229342"
+  },
+  "capacity_audit": {
+    "repo_visibility": "public",
+    "free_standard_runner_concurrency": 20,
+    "matrix_jobs_max": 256,
+    "v5_benchmark": {
+      "run_id": 47843631230,
+      "requested_skus": 118,
+      "runtime_seconds": 133,
+      "candidate_images": 12,
+      "pending": 106,
+      "production_eligible": 0
+    },
+    "projected_runtime_minutes": {
+      "for_1000_skus": 18.8,
+      "for_1110_skus": 20.8,
+      "method": "linear extrapolation from V5 benchmark; not a guaranteed SLA"
+    },
+    "recovered_master_source": {
+      "file": "GRAMSETU-LOCAL-IMAGE-AUTOPILOT-v3.1.html",
+      "library_file_id": "file_00000000fb248211bb165c646f8a970a",
+      "catalogue_skus": 1203,
+      "eligible_queue": 1110,
+      "photo_pending": 1058,
+      "remote_cc_references": 52,
+      "ai_concepts_excluded": 93
+    },
+    "master_manifest_ingested_to_github": false
   }
 }
