@@ -1210,3 +1210,27 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - Immediate GitHub workflow-run lookup for the trigger commit returned no run. Execution is therefore recorded as trigger committed, run not yet visible, not as started/completed.
 - The recovered 1,110-SKU master queue is still not ingested into GitHub. It remains the main scale-up blocker. Do not claim the 1,110 wave has launched until its manifest is present and a run is observed.
 - Current operational rule remains: candidate previews only; production promotion remains blocked pending exact SKU match, brand-free image screening, source/provenance checks and asset integration.
+
+
+## 74. V6 retry completed; canonical next-execution plan (8 December 2026)
+
+- V6 retry run `47845615586` is now verified COMPLETED SUCCESS. GitHub reports 22/22 jobs successful: prepare, 20 discovery shards and aggregate.
+- Exact run summary from the committed gallery `results.json`: 118 requested SKUs; 11 candidate-only files; 107 pending/no-clean-match; 0 production eligible. This is not 11 production-ready images.
+- Gallery: https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47845615586/gallery/ . Machine-readable results: https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47845615586/gallery/results.json . Workflow: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47845615586 .
+- The earlier note that the run was not yet visible is superseded: subsequent GitHub polling confirmed run 47845615586 and its successful completion.
+
+### Canonical next-execution plan (owned by this project thread)
+
+1. Recover and transfer the verified 1,110 eligible records from the Library source `GRAMSETU-LOCAL-IMAGE-AUTOPILOT-v3.1.html` (v1.50 Batch42C) into canonical GitHub storage. Exclude the 93 AI concept-only records.
+2. Validate 1,110 unique SKU IDs, required names/categories/statuses and source integrity; commit one canonical master manifest.
+3. Generate 20 balanced shards (55–56 SKUs each) and launch one V6 full-queue run, with strict requested/candidate/pending reconciliation.
+4. Publish a run-scoped candidate gallery and machine-readable results. Candidate publication is allowed; automatic production promotion is not.
+5. Audit each candidate for exact product form, no visible seller/manufacturer/brand identity, no stock/marketplace/supplier listing, no commercial watermark, and reliable source/provenance. Never remove photographer watermarks.
+6. Inspect Neon table schemas and unique keys, then write candidate/QA statuses idempotently. Keep the public production bucket empty until all gates pass.
+7. Embed only fully qualified images in the catalogue HTML, verify live Pages rendering, and reconcile HTML, Neon, status.json and this continuity log.
+
+### Current hard blocker and integrity rule
+
+- The full 1,110-SKU source has been recovered and parsed in Library, but the manifest has NOT yet been transferred into GitHub. Therefore the full-queue run has NOT launched. The 118-SKU V6 retry is complete.
+- V6 result: 11/118 candidate-only (9.32%); 107/118 pending (90.68%); 0 production eligible. Do not use search throughput as a proxy for usable image throughput.
+- Every subsequent chat should resume from `gramsetu/status.json` and this `gramsetu/CONTINUITY.md` section, not reconstruct the project from conversational memory. The canonical repo is `manish91082-coder/manish91082-coder.github.io`.
