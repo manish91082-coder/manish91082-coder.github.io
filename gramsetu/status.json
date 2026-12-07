@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T22:43:00+05:30",
+  "updated_at": "2026-12-07T22:46:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -3094,7 +3094,7 @@
     "expected_shards": 20,
     "worker_commit": "c85c5ac2a0d3247170bb844657f28fdd9644dd95",
     "trigger_commit": "1ad86b77460b3655ee199fcca142bdca63c68c42",
-    "status": "QUEUED",
+    "status": "RUNNING",
     "candidate_images": null,
     "pending": null,
     "production_eligible": 0,
@@ -3102,6 +3102,11 @@
       "Expanded stock/marketplace/retailer source denylist",
       "Corrected whitespace normalization",
       "Added SKU-specific identity gates for Bagh print, Maheshwari, Chironji, garlic powder, paneer, mustard seeds and onion flakes"
-    ]
+    ],
+    "prepare_status": "SUCCESS",
+    "discovery_jobs_running": 20,
+    "discovery_jobs_completed": 0,
+    "discovery_jobs_failed": 0,
+    "aggregate_status": "WAITING"
   }
 }
