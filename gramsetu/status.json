@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T07:08:08.840Z",
+  "updated_at": "2026-12-07T07:21:30Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -10,17 +10,17 @@
   "selected_unique_skus": 200,
   "cloud_staged_originals": 7,
   "sha1_verified": 7,
-  "sha256_verified": 88,
-  "remote_visual_candidates": 86,
+  "sha256_verified": 89,
+  "remote_visual_candidates": 87,
   "visual_brand_screen_pass": 53,
   "full_resolution_review_pass": 61,
   "human_approved": 0,
-  "new_webp_files": 77,
-  "new_html_embedded": 77,
+  "new_webp_files": 78,
+  "new_html_embedded": 78,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "REPO_UPDATED_WITH_37_IMAGE_BATCH60_GALLERY; PAGES_HTTP_NOT_INDEPENDENTLY_VERIFIED; 131_SELECTED_SKUS_PENDING",
-  "deployment_commit": "d6452e087d0467a1d4ab1bed5605d8bf5f134190",
+  "site_status": "BATCH60_GALLERY_NOW_38_IMAGE_TAGS; BATCH62 CRAFT-0062 REVIEW WEBP COMMITTED; PAGES_HTTP_NOT_INDEPENDENTLY_VERIFIED; SELECTED_SCOPE_64_PREVIEW_6_HOLD_130_PENDING",
+  "deployment_commit": "150753fdffe990c9f4d6697a87f28ba4e4b7e294",
   "database_api": {
     "enabled": true,
     "auth_provider": "neon_auth",
@@ -693,6 +693,23 @@
       "public_url": null,
       "rejected": true,
       "review_notes": "REJECT: red maker logo and text visibly printed on desk-kit packaging; replace candidate."
+    },
+    {
+      "product_id": "CRAFT-0062",
+      "product_name": "Gwalior handmade carpet / runner",
+      "category": "textiles",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/batch62-review-images/CRAFT-0062.webp",
+      "source_page_url": "https://giproducts.in/products/",
+      "source_image_url": "https://giproducts.in/wp-content/uploads/2024/10/Gwalior-Handmade-Carpet.jpg",
+      "webp_object_key": "gramsetu/batch62-review-images/CRAFT-0062.webp",
+      "asset_status": "HTML_EMBEDDED",
+      "webp_sha256": "3f409c1f800d9566fc8d25ecc845ea649345f5ee8014a96a1720656fbd4c984d",
+      "dimensions": "459x589",
+      "byte_size": 150300,
+      "full_resolution_pixel_review": "PENDING",
+      "brand_review_status": "PASS_PREVIEW_ONLY",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
     }
   ],
   "reference_examples": [
@@ -1998,5 +2015,13 @@
   "total_html_image_tags": 93,
   "html_gallery_pages": 15,
   "unique_sku_ids_across_html": 58,
-  "github_pages_qa_pass_assets": 28
+  "github_pages_qa_pass_assets": 28,
+  "selected_scope": {
+    "total": 200,
+    "preview_published": 64,
+    "mapping_hold": 6,
+    "pending_discovery": 130,
+    "human_approved": 0,
+    "production_embedded": 0
+  }
 }
