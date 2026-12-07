@@ -797,3 +797,18 @@ Continue the existing selected-200 pending queue at 131 SKUs, not from the first
 - Selected-200 tracker now: 70 preview-published/right-pending, 6 mapping holds, 124 discovery pending; 0 human-approved and 0 production-embedded.
 - BATCH64 media batch ledger: 8 expected, 8 candidates, 6 binaries uploaded, 6 embeds, status IN_REVIEW. Dashboard snapshot and status.json updated.
 - Next execution: continue the remaining PENDING_DISCOVERY queue. First find alternate accessible exact-form sources for MP-0181 and MP-0178; then complete KBR-06 clean exact-form products and remaining Panchagavya/Gomutra items. Keep all assets review-only until pixel review, rights and human approval are complete.
+
+
+## 50. BATCH65 alternate food sources recovered and published — 7 December 2026
+
+- BATCH64's two source-download failures were resolved through alternate, exact-form sources; no previous image URL was retried.
+- GitHub Actions run 47771676113 completed successfully. Publication commit: fa120e6e3b683cd6a8ef01700ec67d6decdc1b5e. Status reconciliation commit: 3e8f9fbde51e4e5e90dc0a8eb027eefa6162a983.
+- MP-0181 ginger paste: PerkChops source page and plain ramekin image. WebP 656x656, 15,224 bytes, SHA-256 f18d69b2d166087e62613b351ef06852336a75fb20c939ddaeb42c50ba9204e7.
+- MP-0178 multi-millet dosa mix: Delish with Love millet-dosa collection page, bowl of loose mix and prepared dosas. WebP 1007x1337, 85,242 bytes, SHA-256 f256cfc33b33fdd0cc5809c768bc0b392c9510fa81821aa8072c7a1e012fbcad.
+- Both images committed to gramsetu/batch65-review-images/ and inserted into gramsetu/batch60-review-gallery.html. Gallery now has 46 image tags. Public Pages HTTP rendering remains not independently verified.
+- Neon candidate IDs 545 and 546 moved to HTML_EMBEDDED; two media-asset rows were created and then rechecked/corrected so SHA-256, dimensions and byte sizes match the BATCH65 manifest exactly.
+- Both assets are review-only: pixel review PENDING_REVIEW, rights PENDING_REVIEW, human_approved=false, production_embedded=false.
+- BATCH65 media batch ledger: 2 expected, 2 candidates, 2 binaries uploaded, 2 embeds, status IN_REVIEW.
+- Selected-200 tracker now: 72 preview-published/right-pending, 6 mapping holds, 122 pending discovery; 0 human-approved and 0 production-embedded.
+- Dashboard snapshot and status.json updated. No product image was reused across SKUs.
+- Next: move to remaining KBR-06 product forms and Panchagavya/Gomutra products. Search only exact product-form sources with no visible brand logo, and keep review-only until full-resolution pixel review, rights and human approval are resolved.
