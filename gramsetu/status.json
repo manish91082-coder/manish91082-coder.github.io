@@ -3464,9 +3464,9 @@
     "trigger_commit": "e340e1a9783e726a43cdfc995405489533f178ee",
     "prepare_status": "SUCCESS",
     "discovery_jobs_total": 20,
-    "discovery_jobs_running": 6,
+    "discovery_jobs_running": 4,
     "discovery_jobs_queued": 0,
-    "discovery_jobs_completed": 15,
+    "discovery_jobs_completed": 17,
     "aggregate_status": "WAITING_FOR_DISCOVERY",
     "discovery_jobs_failed": 0,
     "last_observed_at": "2026-12-08T00:25:00+05:30"
