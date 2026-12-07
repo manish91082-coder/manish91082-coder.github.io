@@ -1463,3 +1463,13 @@ Read-only inspection of Neon project wild-glitter-21378769, branch br-dry-firefl
 - V7.2 precision benchmark 47880466276 completed 20/20 shards but yielded only 12 candidates / 50 SKUs and 38 pending; several false source matches were identified. Full 1,110 wave is a discovery/review run, not a promise of 1,000 approved images.
 - New V7.2 workflow changes: workflow_dispatch, secret preflight, per-shard Neon sync, 6/8 worker concurrency, dashboard polling/deduplication. Code commits: shard sync script `4466f6b8e3c12b09c9fdfc7c97cf365da4875baf`; workflow `84f0e8a4241b7b6385ecd6208e6a72460ba34bde`; SQL fix `53ccf211f2f8e21378a6ac861489e78eac2a2243`; HTML live polling `972b2a57fe7b3af8379256e8680b3b625ad18761`; status `50784ca72c7892aa000165a60b5b29c01426db6d`.
 - Next: update EXECUTE-V7.json to the canonical 1,110 manifest and launch. Then monitor all 20 workers, validate each incremental Neon shard sync, aggregate gallery, final Neon sync and GitHub Pages deployment. Report discovered candidates separately from exact-form/brand QA and rights approval.
+
+
+### 14.1 Live wave launch checkpoint
+
+- Triggered full canonical 1,110-SKU V7 execution by commit `25751d32f5eebd770d1a93549f891907202eccf9`.
+- GitHub Actions run: [47890260862](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47890260862).
+- Last observed run state: `QUEUED`; no worker completion or Neon incremental upsert is claimed yet.
+- Run is configured for 20 shards, 6 search workers and 8 download workers per shard; credential preflight is mandatory.
+- Main dashboard polls Neon every 30 seconds; each successful shard is designed to sync provisional source-image previews to Neon.
+- Latest status checkpoint commit: `0e78943ba1f7317b0fb3ff586864def479260a75`.
