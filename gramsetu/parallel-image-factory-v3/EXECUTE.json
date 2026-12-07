@@ -1,0 +1,21 @@
+{
+  "batch": "GRAMSETU-PARALLEL-IMAGE-FACTORY-V3",
+  "requested_at": "2026-12-07T21:00:00+05:30",
+  "manifest_path": "gramsetu/parallel-image-factory-v2/MANIFEST.json",
+  "source_scope": "Existing 100 unique SKU manifest; no new SKU assignments in this run",
+  "workers": 20,
+  "search_workers_per_shard": 3,
+  "download_workers_per_shard": 6,
+  "execution_mode": "20-way matrix, run-scoped artifacts and output paths",
+  "approval_mode": "No per-image human approval for candidate gallery publication",
+  "safety_gates": {
+    "exact_product_form_required": true,
+    "visible_brand_logo_or_text_rejected_by_ocr_screen": true,
+    "duplicate_binary_rejected": true,
+    "minimum_dimensions_px": 400,
+    "photographer_or_copyright_watermark_removal": false,
+    "candidate_gallery_only": true,
+    "production_catalogue_publish": false
+  },
+  "note": "A successful run must report actual candidate/pending counts and artifact aggregation; do not count OCR-only candidates as final SKU-complete images."
+}
