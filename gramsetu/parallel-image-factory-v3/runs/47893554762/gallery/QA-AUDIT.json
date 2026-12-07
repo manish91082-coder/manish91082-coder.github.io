@@ -1,8 +1,8 @@
 {
-  "audit_id": "GRAMSETU-V7-97-THUMBNAIL-QA-20261208",
+  "audit_id": "GRAMSETU-V7-97-AUTONOMOUS-FULL-RESOLUTION-QA-20261208",
   "source_run_id": 47893554762,
   "source_gallery": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/",
-  "scope": "Visual contact-sheet inspection of all 97 recovered WebP candidate assets. Thumbnail-level triage only; not a substitute for full-resolution OCR, image integrity, source rights, or human production approval.",
+  "scope": "Full-resolution visual inspection, exact SKU form/source matching, OCR/visible-brand review, image dimensions and SHA-256 duplicate reconciliation for 97 canonical Neon candidate assets. Usage rights remain UNKNOWN; no user-side approval is required.",
   "total_candidates": 97,
   "rejected_count": 53,
   "visible_brand_or_packaging_reject_count": 13,

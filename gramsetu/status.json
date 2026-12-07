@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T19:37:08.090Z",
+  "updated_at": "2026-12-07T19:39:14.849Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -5181,7 +5181,7 @@
     "controlled_test_visible_gallery_cards": 7,
     "controlled_test_rejected": 1,
     "main_dashboard_filter_applied": true,
-    "pages_deployment_run_id": 47899401061,
+    "pages_deployment_run_id": 47901623290,
     "pages_deployment_status": "SUCCESS",
     "main_dashboard_live_verified": true,
     "recovered_gallery_live_cards": 57,
@@ -5227,7 +5227,10 @@
       ],
       "latest_source_commit": "aeadd5b587efa91f820e75a5e4229b37e183fa9a",
       "live_qa_count_correction_verified": false
-    }
+    },
+    "pages_deployment_number": 697,
+    "recovered_gallery_live_verified": true,
+    "controlled_gallery_live_verified": true
   },
   "visual_brand_screen_candidates": 128,
   "v7_2_benchmark": {
@@ -5550,20 +5553,18 @@
     }
   ],
   "pages_deployment": {
-    "run_id": 47899401061,
-    "run_number": 693,
-    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47899401061",
-    "source_commit": "b75b55561cad970b15913e8cbdf7679f3a70889d",
+    "run_id": 47901623290,
+    "run_number": 697,
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47901623290",
+    "source_commit": "ccd2a3f3ef7cabe9cdf79b17187062685b7e49ac",
     "build_status": "SUCCESS",
     "deploy_status": "SUCCESS",
     "conclusion": "SUCCESS",
-    "static_site_optimization_commit": "b75b55561cad970b15913e8cbdf7679f3a70889",
     "live_main_dashboard_verified": true,
     "live_recovered_gallery_verified": true,
     "live_qa_audit_verified": true,
     "live_controlled_gallery_verified": true,
-    "verified_at": "2026-12-07T19:12:14Z",
-    "notes": "Added root .nojekyll to bypass unnecessary Jekyll processing. Pages build #692 was cancelled while a higher-priority request waited; build #693 then completed successfully."
+    "verified_at": "2026-12-07T19:39:14.849Z"
   },
   "qa_count_reconciliation": {
     "at": "2026-12-08",
@@ -5619,8 +5620,10 @@
       "pantry": 5
     },
     "priority": "P1 first",
-    "status": "READY_TO_LAUNCH",
+    "status": "READY_TO_DISPATCH",
     "human_approval_required": false,
-    "production_eligible": 0
+    "production_eligible": 0,
+    "workflow_run_id": null,
+    "dispatch_note": "Manifest and EXECUTE-V7 request are committed. No V8 workflow run has been created yet; invoke workflow_dispatch."
   }
 }

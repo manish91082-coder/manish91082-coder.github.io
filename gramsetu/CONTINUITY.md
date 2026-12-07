@@ -3552,3 +3552,12 @@
 - New manifest: gramsetu/parallel-image-factory-v3/MANIFEST-V8-PENDING-100.json. Request file: gramsetu/parallel-image-factory-v3/EXECUTE-V7.json now points to this exact manifest and triggers the existing V7 20-shard worker.
 - Autonomous discovery and candidate preview publishing are enabled. User-side human approval is not required. Exact-form, brand-free, OCR, minimum-dimension and duplicate-hash gates remain mandatory; production eligibility remains false until semantic/rights gates are satisfied.
 - Do not rerun MANIFEST-1110.json or repeat V7 candidate SKUs. Next checkpoint is the live V8 Actions run, all 20 shard results, Neon reconciliation and gallery publication.
+
+
+## 26. Pages #697 live verification and V8 dispatch readiness — 8 December 2026
+
+- Pages #696 and #697 succeeded; run #697 deployed commit ccd2a3f3ef7cabe9cdf79b17187062685b7e49ac. Build, deploy and status-report jobs passed.
+- Public dashboard verified: V7 shows 53 rejected, 10 held, 34 visual QA PASS and 0 full-resolution pending. Controlled run shows 3 rejected, 3 held and 2 PASS.
+- Public recovered gallery verified: 44 visible cards (34 PASS + 10 HOLD); controlled gallery: 5 visible cards (2 PASS + 3 HOLD). QA-AUDIT.json live verified.
+- V8 manifest is committed. The pending-only queue is 846; the next 100 SKUs are category-stratified. No V8 discovery run has been created yet because the manual workflow_dispatch action is still pending.
+- User-side human approval remains disabled. Rights remain UNKNOWN; production promotion is separate from visual QA.
