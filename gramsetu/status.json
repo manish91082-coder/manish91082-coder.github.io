@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "BULK-IMAGE-COMPLETION-v1 PLAN COMMITTED; LIVE SELECTED-200 73 PREVIEW / 6 HOLD / 121 PENDING; 0 HUMAN APPROVALS; 0 PRODUCTION EMBEDS; NEXT: 100-SKU LIVE MANIFEST",
+  "site_status": "BULK-IMAGE-COMPLETION-v1 ACTIVE; WAVE-001 LIVE MANIFEST 100 SKUS; 13 SOURCE TRIAGE DECISIONS; 0 NEW BINARIES IN THIS TRIAGE PASS; SELECTED-200 73 PREVIEW / 6 HOLD / 121 PENDING; 0 HUMAN APPROVALS; 0 PRODUCTION EMBEDS",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2257,6 +2257,25 @@
       "binary_sha256_and_webp_validation",
       "rights_review",
       "human_approval_before_production"
-    ]
+    ],
+    "wave_001": {
+      "manifest_file": "gramsetu/BULK-WAVE-001-MANIFEST.csv",
+      "manifest_skus": 100,
+      "priority_mix": {
+        "P1": 73,
+        "P2": 27
+      },
+      "category_mix": {
+        "gobar": 9,
+        "gomutra": 32,
+        "panchagavya": 30,
+        "spices": 2,
+        "biogas": 27
+      },
+      "source_triage_file": "gramsetu/BULK-WAVE-001-SOURCE-TRIAGE.csv",
+      "sku_triage_decisions": 13,
+      "new_binaries_published": 0,
+      "note": "First 13 source decisions were holds/rejections; no image was forced through quality gates."
+    }
   }
 }
