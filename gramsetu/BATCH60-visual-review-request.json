@@ -1,90 +1,13 @@
 {
   "batch": "BATCH60",
-  "purpose": "BATCH60 combined textile + handicraft candidate QA export. Download actual product images, convert to WebP in a short-lived cloud artifact, inspect all pixels before publishing.",
+  "purpose": "Final replacement candidate for CRAFT-0013. Verify full-resolution pixel branding and exact Ujjain batik bedsheet form, then convert to WebP.",
   "items": [
-    {
-      "sku": "CRAFT-0010",
-      "product_name": "बघ प्रिंट cushion cover set",
-      "category": "textiles",
-      "image_url": "https://itokri.com/cdn/shop/files/orange-bagh-printed-cotton-cushion-cover-16-x-16-in-02-covers-529.jpg?v=1765553268",
-      "source_page_url": "https://itokri.com/products/2024-278-1-2-bagh-block-printed-cotton-cushion-cover-16-x-16-in-02"
-    },
-    {
-      "sku": "CRAFT-0011",
-      "product_name": "नंदना block-print fabric",
-      "category": "textiles",
-      "image_url": "https://itokri.com/cdn/shop/files/brown-natural-dyed-block-print-cotton-nandana-fabric-11-fabrics-459.jpg?crop=center&height=2000&v=1773074751&width=2000",
-      "source_page_url": "https://itokri.com/products/natural-dyed-block-print-cotton-nandana-fabric-11-2025-993-1-11"
-    },
     {
       "sku": "CRAFT-0013",
       "product_name": "उज्जैन बाटिक printed home linen",
       "category": "textiles",
-      "image_url": "https://itokri.com/cdn/shop/files/3T1A1196_9a3f8fe2-7b66-4f7c-a986-84e451e5b8cf.jpg?v=1736333632",
-      "source_page_url": "https://itokri.com/products/cotton-double-hand-batik-print-bed-sheet-set-41-2024-1369-1-41"
-    },
-    {
-      "sku": "CRAFT-0014",
-      "product_name": "बाटिक printed scarf / stole",
-      "category": "textiles",
-      "image_url": "https://itokri.com/cdn/shop/files/green-hand-batik-printed-cotton-stole-04-stoles-947.jpg?v=1765740057",
-      "source_page_url": "https://itokri.com/products/2024-303-2-4-hand-batik-printed-cotton-stole-04"
-    },
-    {
-      "sku": "CRAFT-0017",
-      "product_name": "चंदेरी dupatta / stole",
-      "category": "textiles",
-      "image_url": "https://itokri.com/cdn/shop/files/0Q8A3543_ab7c169f-5f8a-42ca-987e-ccb32e6e5061.jpg?crop=center&height=2000&v=1777636616&width=2000",
-      "source_page_url": "https://itokri.com/products/bagh-hand-block-print-natural-dyed-chanderi-silk-handloom-dupatta-04-2026-049-3-4"
-    },
-    {
-      "sku": "CRAFT-0019",
-      "product_name": "महेश्वरी handloom saree",
-      "category": "textiles",
-      "image_url": "https://itokri.com/cdn/shop/files/black-handloom-maheshwari-saree-resham-zari-border-18-sarees-457.jpg?v=1766328661",
-      "source_page_url": "https://itokri.com/products/handloom-maheshwari-saree-with-resham-zari-border-18-2025-1245-1-18"
-    },
-    {
-      "sku": "CRAFT-0020",
-      "product_name": "महेश्वरी stole / dupatta",
-      "category": "textiles",
-      "image_url": "https://itokri.com/cdn/shop/files/orange-handloom-silk-cotton-maheshwari-dupatta-zari-border-04-dupattas-627.jpg?v=1775642911",
-      "source_page_url": "https://itokri.com/products/handloom-silk-cotton-maheshwari-dupatta-with-zari-border-04-2025-1718-1-4"
-    },
-    {
-      "sku": "CRAFT-0029",
-      "product_name": "हाथ से तराशी लकड़ी की मूर्ति",
-      "category": "crafts",
-      "image_url": "https://api.indianhandicraftshop.com/uploads/1779514312471-564529348.jpeg",
-      "source_page_url": "https://indianhandicraftshop.com/"
-    },
-    {
-      "sku": "CRAFT-0031",
-      "product_name": "इंदौर handmade leather toy",
-      "category": "crafts",
-      "image_url": "https://www.mptourism.com/web/image/catalog/New%20blogs/indore.leather-toys.jpg",
-      "source_page_url": "https://www.mptourism.com/leather-toys-of-indore-madhya-pradesh.html"
-    },
-    {
-      "sku": "CRAFT-0032",
-      "product_name": "लकड़ी का puzzle / educational toy",
-      "category": "crafts",
-      "image_url": "https://skillotoys.com/cdn/shop/files/BuyWoodenIndiaElephantPuzzleBoard-SkilloToys_1.jpg?v=1686676889&width=1946",
-      "source_page_url": "https://skillotoys.com/products/wooden-india-elephant-puzzle-board"
-    },
-    {
-      "sku": "CRAFT-0033",
-      "product_name": "धोकरा / bell-metal animal figurine",
-      "category": "crafts",
-      "image_url": "https://i.etsystatic.com/24790918/c/785/785/0/123/il/e8da36/2720736886/il_600x600.2720736886_ruu2.jpg",
-      "source_page_url": "https://www.etsy.com/market/dhokra"
-    },
-    {
-      "sku": "CRAFT-0034",
-      "product_name": "धोकरा tribal musician / dancer sculpture",
-      "category": "crafts",
-      "image_url": "https://www.sowpeace.in/cdn/shop/products/you-me-gold-and-wesowpeacedokdklbrtt-128514.jpg?v=1697935278",
-      "source_page_url": "https://www.sowpeace.in/collections/dokra"
+      "image_url": "https://itokri.com/cdn/shop/files/red-cotton-double-hand-batik-bed-sheet-set-14-covers-755.jpg?v=1765854486",
+      "source_page_url": "https://itokri.com/products/cotton-double-hand-batik-print-bed-sheet-set-14-2024-1369-1-14"
     }
   ]
 }
