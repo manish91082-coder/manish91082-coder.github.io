@@ -192,11 +192,14 @@ refreshStatus().catch(e => {
   console.error(e);
   setLabel("db-sync-status", "Status unavailable; showing published snapshot values");
 });
-// Each completed discovery shard appends candidates to Neon. Refresh the visible board
-// automatically so operators see new SKU previews without reopening the page.
+// CONTINUITY RULE: every assistant execution response that adds/discovers new
+// SKU image candidates must persist them to status.json + Neon and publish the
+// corresponding image cards in this HTML before reporting completion. Never invent
+// image cards; only render actual candidate URLs recorded in the data sources.
+// Poll frequently so newly synced candidates appear without a manual page reload.
 setInterval(() => {
   refreshStatus().catch(e => console.warn("GramSetu live refresh failed", e));
-}, 30000);
+}, 15000);
 </script>
 
 </main><footer>GramSetu Image Catalogue · Online continuity snapshot · Do not treat a staged image as embedded until the live page renders it.</footer></body></html>
