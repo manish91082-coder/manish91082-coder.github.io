@@ -1,0 +1,20 @@
+{
+  "batch": "BATCH66",
+  "sku": "KBR-05-046",
+  "candidate_id": 547,
+  "source_page_url": "https://www.exportersindia.com/product-detail/brown-panchagavya-nbsp-dhoop-powder-8913922679.htm",
+  "source_image_url": "https://img500.exportersindia.com/product_images/bc-500/2023/9/1038739/panchagavya-dhoop-powder-1679983370-6815050.jpeg",
+  "source_bytes": 57464,
+  "source_sha256": "f1a638ad76140d88bd9c2f511788d629ffefd661f6980fc954bc03383269a473",
+  "webp_bytes": 71500,
+  "webp_sha256": "f77c872633ddb6cb07df52a84de6f4e9c49b1168b2d00c862bf1ecb8e3e12f21",
+  "width": 500,
+  "height": 500,
+  "visual_brand_status": "PASS_PREVIEW_ONLY",
+  "product_form_status": "PASS",
+  "rights_status": "PENDING_REVIEW",
+  "pixel_review_status": "PENDING_REVIEW",
+  "preview_only": true,
+  "human_approved": false,
+  "production_approved": false
+}
