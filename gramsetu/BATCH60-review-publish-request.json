@@ -122,6 +122,30 @@
       "source_page_url": "https://www.sowpeace.in/collections/dokra",
       "expected_source_sha256": "3a4bd9a23695d44ba84a52034d200d8c34b447d00ee846de9da169c04c473196",
       "expected_webp_sha256": "8187ca2d8c823ef45c047ee9e347d8cc3883ba011421de174df50df3a3342d6a"
+    },
+    {
+      "sku": "CRAFT-0013",
+      "product_name": "उज्जैन बाटिक printed home linen",
+      "image_url": "https://itokri.com/cdn/shop/files/red-cotton-double-hand-batik-bed-sheet-set-14-covers-755.jpg?v=1765854486",
+      "source_page_url": "https://itokri.com/products/cotton-double-hand-batik-print-bed-sheet-set-14-2024-1369-1-14",
+      "expected_source_sha256": "5e6af4682bad029705fdd671ddb0cac5afc7be07b1a0ceae7e009c35fc71b9c5",
+      "expected_webp_sha256": "98f2808d2bc7a0d4ba9b732131fd3be8988c6c172900141449fd1299d7343071"
+    },
+    {
+      "sku": "CRAFT-0018",
+      "product_name": "चंदेरी fabric / unstitched suit material",
+      "image_url": "https://itokri.com/cdn/shop/files/brown-traditional-chanderi-silk-pure-handloom-fabric-fabrics-932.jpg?crop=center&height=2000&v=1765964596&width=2000",
+      "source_page_url": "https://itokri.com/products/2023-608-1-7-traditional-chanderi-silk-pure-handloom-fabric",
+      "expected_source_sha256": "d5350b44bf8d22542156e56aff860592441a2ce079fcefa321105d2a782a2aa3",
+      "expected_webp_sha256": "352a7deffea05c5f67a0b58c2ea54288e43da919dacbefb59f83a72112b22852"
+    },
+    {
+      "sku": "CRAFT-0022",
+      "product_name": "वारासिवनी cotton / silk-cotton fabric",
+      "image_url": "https://www.mptourism.com/web/image/catalog/Blog%20Image/process_7-44.jpg",
+      "source_page_url": "https://www.mptourism.com/waraseoni-sarees-madhya-pradesh.html",
+      "expected_source_sha256": "3a55e3d62aae9290392d03ad0c41485273796095c8bffc6bfbab7e8c67284b98",
+      "expected_webp_sha256": "c42372af40136ca9818c024875e5b3f026024da38d848a03e92f683d841378c1"
     }
   ]
 }
