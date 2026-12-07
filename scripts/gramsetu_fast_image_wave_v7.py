@@ -15,10 +15,10 @@ manifest=json.loads(REQ.read_text(encoding="utf-8"))
 BATCH=manifest.get("batch","FAST-IMAGE-WAVE-001")
 OUT.mkdir(parents=True,exist_ok=True)
 STOP=set("the and for from with of in at to by made actual product photo image india no company logo a an on set kit based natural organic premium online buy best price handmade plain unbranded isolated studio".split())
-BAD=re.compile(r"watermark|logo|banner|sprite|icon|avatar|infographic|collage|poster|label|packaging|package|brand|mockup|portrait|hairstyle|hair[- ]?color|anatomy|diagram|illustration|clipart|stock[- ]?image|vector|wallpaper",re.I)
+BAD=re.compile(r"watermark|logo|banner|sprite|icon|avatar|infographic|collage|poster|label|packaging|package|brand|mockup|portrait|hairstyle|hair[- ]?color|anatomy|diagram|illustration|clipart|stock[- ]?image|stock photo|royalty free|vector|wallpaper|blouse guide|table design|company name|manufacturer in india|online buy|price and specification",re.I)
 # V4 quality gate: reject stock libraries and general marketplaces/vendor directories
 # as image evidence. Keep this configurable via GRAMSETU_SOURCE_DENYLIST.
-DEFAULT_DENYLIST={"dreamstime.com","freepik.com","vecteezy.com","pikbest.com","istockphoto.com","rawpixel.com","tradeindia.com","indiamart.com","amazon.in","amazon.com","flipkart.com","rs-online.com","printish.com","homedepot.com","exportersindia.com","made-in-china.com","alibaba.com","etsy.com","walmart.com","ebay.com","aliexpress.com","temu.com","target.com","wayfair.com","diy.com","notonthehighstreet.com"}
+DEFAULT_DENYLIST={"dreamstime.com","freepik.com","vecteezy.com","pikbest.com","istockphoto.com","rawpixel.com","tradeindia.com","indiamart.com","amazon.in","amazon.com","flipkart.com","rs-online.com","printish.com","homedepot.com","exportersindia.com","made-in-china.com","alibaba.com","etsy.com","walmart.com","ebay.com","aliexpress.com","temu.com","target.com","wayfair.com","diy.com","notonthehighstreet.com","adobe.com","ftcdn.net","depositphotos.com","pngtree.com","pinterest.com","stockcake.com","stock.adobe.com","shutterstock.com","gettyimages.com","dreamstime.com","123rf.com","alamy.com","istockphoto.com","canstockphoto.com","bigstockphoto.com","freepik.com","vecteezy.com","stockvault.net","picfair.com","500px.com","flickr.com"}
 DENYLIST={x.strip().lower() for x in os.environ.get("GRAMSETU_SOURCE_DENYLIST",",".join(sorted(DEFAULT_DENYLIST))).split(",") if x.strip()}
 def source_blocked(page_url,image_url):
     for value in (page_url or "", image_url or ""):
@@ -34,7 +34,10 @@ def has_material_evidence(item,title,page_url,image_url):
     evidence=norm(" ".join([title or "",page_url or "",image_url or ""]))
     terms={"gomay","gobar","cow dung","cow-dung","panchagavya","panchgavya","gomutra","cow urine","cow-urine"}
     return any(norm(t) in evidence for t in terms)
-def norm(s): return re.sub(r"[^a-z0-9]+"," ",(s or "").lower())
+def norm(s):
+    value=(s or "").lower()
+    value=re.sub(r"[^a-z0-9]+"," ",value)
+    return re.sub(r"\\s+"," ",value).strip()
 def toks(s): return {x for x in norm(s).split() if len(x)>2 and x not in STOP}
 def ocr_text(im):
     # Upscale small text and inspect all regions; any legible commercial text is a skip.
@@ -122,7 +125,29 @@ def aliases_for(seed, name, category):
     parts=[]
     for key,value in ALIAS_RULES:
         if key in low: parts.append(value)
-    # Add category context only as a query hint, not as evidence of product identity.
+    # Explicit material/product-form synonyms; never turn category into SKU evidence.
+    if any(k in low for k in ("bagh print","bagh block","बघ प्रिंट")):
+        parts.append("Bagh hand block printed cotton fabric textile")
+    if any(k in low for k in ("maheshwari","महेश्वरी")):
+        parts.append("Maheshwari handloom saree dupatta silk cotton textile")
+    if any(k in low for k in ("batik","बाटिक")):
+        parts.append("Batik hand dyed wax resist printed textile")
+    if any(k in low for k in ("chirounji","chironji","चिरौंजी")):
+        parts.append("charoli Buchanania lanzan kernels almond-like edible seed")
+    if any(k in low for k in ("damoh gram","roasted gram","भुना चना")):
+        parts.append("roasted Bengal gram chana chickpea")
+    if any(k in low for k in ("mustard seed","सरसों दाना","राई")):
+        parts.append("whole mustard seeds rai sarson grain")
+    if any(k in low for k in ("full cream milk","फुल क्रीम दूध")):
+        parts.append("plain milk in glass jug bowl no carton")
+    if any(k in low for k in ("flavoured milk","flavor milk","फ्लेवर मिल्क")):
+        parts.append("flavoured milk beverage glass")
+    if any(k in low for k in ("buttermilk","white butter","सफेद मक्खन")):
+        parts.append("white cultured butter makhan")
+    if any(k in low for k in ("paneer","पनीर")):
+        parts.append("paneer fresh Indian cottage cheese block")
+    if any(k in low for k in ("garlic powder","लहसुन पाउडर")):
+        parts.append("dehydrated garlic powder spice")
     return " ".join(dict.fromkeys(parts))
 def search_item(item):
     name=item["product_name"]
