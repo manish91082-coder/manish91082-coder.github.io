@@ -1319,3 +1319,13 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Current retry metrics: 75 requested; 17 candidate files; 16 visual rejects; 1 provisional screen pass; 58 pending/no-clean-match; human-approved 0; production-approved 0; Neon writes 0.
 - Gallery: `https://manish91082-coder.github.io/gramsetu/parallel-image-factory-retry-001/`.
 - Next decision: do not spend compute retrying the same generic sources. Tighten category/source constraints for the 58 pending SKUs and seek manufacturer-independent product-only images. Keep CRAFT-0053 in review-only queue pending human approval. No Neon production writes.
+
+
+## 2026-12-07 · Pending SKU triage before next image wave (22:12 IST)
+
+- Created `gramsetu/parallel-image-factory-retry-001/pending-triage.json` from the 58 no-clean-match SKUs in run 47817502625.
+- Triage result: 36 `TARGETED_IMAGE_RETRY_READY`; 11 `CATEGORY_AND_PRODUCT_DEFINITION_REVIEW`; 11 `PRODUCT_DEFINITION_REVIEW`.
+- Category-review flags focus on questionable KBR-03 entries filed under gomutra despite industrial/lab/biotech terms (e.g. lab reagent, microbial growth medium, effluent treatment, aquaculture/pond treatment, bioremediation, nano bio activator). Do not invent a gomutra-derived product image for these; first establish actual saleable item, ingredient basis, material and correct category.
+- Product-definition review flags generic “base/standard/concentrate/booster/medium/combo/pack” names where the exact retail form or pack contents are not clear. Define physical form before searching.
+- The 36 retry-ready SKUs have sufficiently concrete product-form names for a targeted query retry. Next execution should use SKU-specific form synonyms, not generic “unbranded product photo” searches, and continue to reject branded packs, visible logos, watermark and generic placeholder images.
+- Current image status unchanged: 75 requested; 17 candidate files; 16 visual rejects; 1 provisional assistant visual-screen pass (CRAFT-0053, human approval pending); 58 pending split as above. Human-approved 0; production-approved 0; Neon writes 0.
