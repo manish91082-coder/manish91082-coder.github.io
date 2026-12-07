@@ -1,20 +1,13 @@
 {
   "batch": "BATCH60",
-  "purpose": "Two additional Madhya Pradesh handloom product candidates. Verify exact fabric form and no visible company/seller logos at full resolution.",
+  "purpose": "Dhokra bull stable-source replacement. Verify actual product form and pixel branding, convert to WebP, hash and inspect.",
   "items": [
     {
-      "sku": "CRAFT-0018",
-      "product_name": "चंदेरी fabric / unstitched suit material",
-      "category": "textiles",
-      "image_url": "https://itokri.com/cdn/shop/files/brown-traditional-chanderi-silk-pure-handloom-fabric-fabrics-932.jpg?crop=center&height=2000&v=1765964596&width=2000",
-      "source_page_url": "https://itokri.com/products/2023-608-1-7-traditional-chanderi-silk-pure-handloom-fabric"
-    },
-    {
-      "sku": "CRAFT-0022",
-      "product_name": "वारासिवनी cotton / silk-cotton fabric",
-      "category": "textiles",
-      "image_url": "https://www.mptourism.com/web/image/catalog/Blog%20Image/process_7-44.jpg",
-      "source_page_url": "https://www.mptourism.com/waraseoni-sarees-madhya-pradesh.html"
+      "sku": "CRAFT-0033",
+      "product_name": "धोकरा / bell-metal animal figurine",
+      "category": "crafts",
+      "image_url": "https://utkalikaodisha.com/wp-content/uploads/2024/07/2.jpg",
+      "source_page_url": "https://utkalikaodisha.com/product/dhokra-crafted-bull/"
     }
   ]
 }
