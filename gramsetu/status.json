@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T11:20:00Z",
+  "updated_at": "2026-12-07T11:27:00Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Timeout-fixed Wave 001 run 47807128600 remains in the 100-SKU image-search/OCR step with no artifacts. Accidental duplicate Wave 002 run 47807128700 has completed all 3 shards and aggregation; outputs are duplicate-only and excluded from credit. Parallel Factory duplicate 47807128610 remains in progress with shard 13 active; shards 1-9 failed due unpadded manifest IDs and shards 10-12 produced empty outputs. No new images verified and no Neon SKU rows modified.",
+  "site_status": "Latest recheck: primary timeout-fixed Wave 001 run 47807128600 remains IN_PROGRESS at its single image search/OCR/publish step with no artifacts; active job logs endpoint returns BlobNotFound. Duplicate Wave 002 run 47807128700 completed successfully with 3 duplicate-only shard artifacts and is excluded from all counts. Parallel Factory duplicate run 47807128610 completed FAILURE: shards 1-9 failed from unpadded manifest paths, shards 10-13 completed with no usable images; aggregate failed. No new images verified and no Neon SKU rows modified.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2381,7 +2381,8 @@
     "replacement_last_updated_at": "2026-12-07T11:11:56Z",
     "notes": "Original stale run is now cancelled; timeout-fixed replacement has started the worker. Job logs are not yet downloadable while active.",
     "replacement_active_step": "Search, OCR-screen, deduplicate and publish clean images",
-    "replacement_artifacts": 0
+    "replacement_artifacts": 0,
+    "replacement_logs": "BlobNotFound while job is active"
   },
   "wave_002": {
     "run_id": 47803319361,
@@ -2417,7 +2418,7 @@
     "completed_at": "2026-12-07T10:53:41Z"
   },
   "accidental_runs": {
-    "checked_at": "2026-12-07T11:20:00Z",
+    "checked_at": "2026-12-07T11:27:00Z",
     "wave002_duplicate_run_id": 47807128700,
     "wave002_duplicate_status": "COMPLETED_SUCCESS_DUPLICATE_ONLY",
     "wave002_active_shards": [
@@ -2431,10 +2432,10 @@
       16055040612
     ],
     "parallel_factory_duplicate_run_id": 47807128610,
-    "parallel_factory_duplicate_status": "IN_PROGRESS",
+    "parallel_factory_duplicate_status": "COMPLETED_FAILURE",
     "parallel_factory_job": "wait-for-current-wave",
     "blocked_on_run_id": 47787455318,
-    "note": "Duplicate Wave 002 run completed; do not double-count or update Neon. Parallel factory run remains active only on shard 13; no image credit.",
+    "note": "All accidental duplicate runs are closed. Wave 002 is duplicate-only. Parallel factory manifest path mismatch caused 9 shard failures; remaining shards completed without approved/published candidates. Do not credit or write Neon.",
     "wave002_duplicate": {
       "run_id": 47807128700,
       "status": "IN_PROGRESS",
@@ -2507,8 +2508,16 @@
     "parallel_factory_artifacts": [
       16053428084,
       16053694671,
-      16055035216
-    ]
+      16055035216,
+      16055466375
+    ],
+    "parallel_factory_completed_shards": [
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "parallel_factory_aggregate": "FAILED"
   },
   "workflow_trigger_hardening": {
     "status": "COMMITTED",
@@ -2534,7 +2543,7 @@
   },
   "parallel_factory_duplicate": {
     "run_id": 47807128610,
-    "status": "IN_PROGRESS",
+    "status": "COMPLETED_FAILURE",
     "failed_shards": [
       "1",
       "2",
@@ -2546,19 +2555,20 @@
       "8",
       "9"
     ],
-    "completed_empty_shards": [
+    "completed_shards": [
       "10",
       "11",
-      "12"
-    ],
-    "active_shards": [
+      "12",
       "13"
     ],
     "artifacts": [
       16053428084,
       16053694671,
-      16055035216
+      16055035216,
+      16055466375
     ],
-    "failure_cause": "Matrix IDs are unpadded but manifest filenames are padded; FileNotFoundError."
+    "aggregate_status": "FAILURE",
+    "failure_cause": "Matrix IDs are unpadded while manifest filenames are padded; FileNotFoundError.",
+    "verified_images_credited": 0
   }
 }
