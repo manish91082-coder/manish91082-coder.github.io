@@ -3449,5 +3449,15 @@
     "html_commit": "ae58afe83dea3e1fedeaae63effcf11694c2499f",
     "continuity_commit": "feefa1da464e7ecdefbbbea077e9e5424f7f7f92",
     "qa": "Candidate-only until exact form, brand/watermark, duplicate, integrity and rights/provenance gates pass."
+  },
+  "aggregate_patch_validation": {
+    "at": "2026-12-08T00:25:00+05:30",
+    "patch_commit": "7d3832f1bf01dfd67430ba013e902c1ccd236550",
+    "patch_runtime_verified": false,
+    "test_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-V7-AGGREGATE-CONTROL-20.json",
+    "requested_skus": 20,
+    "purpose": "Validate aggregate rebase/status merge + gallery commit + Neon sync + Pages deploy; no full 1,110-SKU rediscovery.",
+    "status": "MANIFEST_CREATED_CONFIG_NOT_SWITCHED",
+    "production_eligible": 0
   }
 }
