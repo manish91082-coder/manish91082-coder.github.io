@@ -56,7 +56,7 @@ jobs:
       - name: Run shard
         env:
           GRAMSETU_MANIFEST: gramsetu/parallel-image-factory-v2/shards/shard-${{ matrix.shard }}.json
-          GRAMSETU_OUTPUT_DIR: parallel-image-factory-v2/shard-results/shard-${{ format('{0:02d}', matrix.shard) }}
+          GRAMSETU_OUTPUT_DIR: parallel-image-factory-v2/shard-results/shard-${{ matrix.shard }}
           GRAMSETU_SEARCH_WORKERS: '3'
           GRAMSETU_DOWNLOAD_WORKERS: '6'
         run: python scripts/gramsetu_fast_image_wave.py
@@ -64,7 +64,7 @@ jobs:
         if: always()
         with:
           name: gramsetu-v2-shard-${{ matrix.shard }}
-          path: gramsetu/parallel-image-factory-v2/shard-results/shard-${{ format('{0:02d}', matrix.shard) }}/
+          path: gramsetu/parallel-image-factory-v2/shard-results/shard-${{ matrix.shard }}/
           if-no-files-found: ignore
           retention-days: 7
   aggregate:
