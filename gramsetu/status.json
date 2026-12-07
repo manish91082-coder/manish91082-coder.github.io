@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T00:00:00Z",
+  "updated_at": "2026-12-07T08:45:00Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "GENERIC PREVIEW PUBLISHER EMPTY-MANIFEST TEST PASS (47779720964). PREFLIGHT TEST PASS (47779951697): 2/3 DOWNLOADED, 1 SOURCE 404; BOTH DOWNLOADED CANDIDATES REJECTED FOR PRODUCT-ONLY/EXACT-FORM QA. STRICT SEMANTIC DISCOVERY FILTER COMMITTED. NO NEW SKU IMAGES PUBLISHED. NEON SELECTED-200 LAST VERIFIED 73 PREVIEW, 121 PENDING, 6 MAPPING HOLD.",
+  "site_status": "BATCH61 STRICT SEMANTIC DISCOVERY VALIDATION DISPATCHED VIA PUSH COMMIT 0da0a1b7cb64d4ac5d0dabe0111e137355dc8ccc (10 SKUs: crafts, textiles, panchagavya, spices, produce). Workflow run lookup immediately after push returned no run yet; awaiting/verification pending. No new images claimed or published. Previous verified selected-200 ledger remains 73 preview / 121 pending / 6 mapping hold; 0 human approvals, 0 production embeds for this selected-200 track.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2283,5 +2283,15 @@
         "reason": "Exact formulation, product form or unbranded product-only pixels not established."
       }
     }
+  },
+  "latest_execution": {
+    "batch": "BATCH61-STRICT-SEMANTIC-VALIDATION",
+    "commit": "0da0a1b7cb64d4ac5d0dabe0111e137355dc8ccc",
+    "requested_skus": 10,
+    "workflow_status": "PUSH_COMMITTED_RUN_NOT_YET_VISIBLE",
+    "discovery_candidates_published": 0,
+    "pixel_qa_pass": 0,
+    "preview_published": 0,
+    "note": "Strict semantic filter smoke-validation batch. Candidate discovery output must be inspected before any publication."
   }
 }
