@@ -5036,7 +5036,10 @@
     },
     "main_html_qa_filter_commit": "6f3fc414284615b63f78d7ce04fc2e47af8427e9",
     "gallery_qa_commit": "5a5807df2a2a75196a46fb3a4da52a360d5cd0a8",
-    "qa_audit_commit": "404057bdec46e782b1fee26120eb17d708d72185"
+    "qa_audit_commit": "404057bdec46e782b1fee26120eb17d708d72185",
+    "controlled_test_visible_gallery_cards": 7,
+    "controlled_test_rejected": 1,
+    "main_dashboard_filter_applied": true
   },
   "visual_brand_screen_candidates": 128,
   "v7_2_benchmark": {
@@ -5216,7 +5219,9 @@
     "status": "PASS_CANDIDATE_ONLY",
     "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/",
     "visual_qa_rejected": 1,
-    "visible_review_candidates": 7
+    "visible_review_candidates": 7,
+    "gallery_results_commit": "5b802e6c010ec6540cb34d50514cf51382724199",
+    "gallery_html_commit": "7b976e0c952d651269cf6e6a704e927031db8b0d"
   },
   "post_recovery_plan": {
     "next_stage": "V7-57-CANDIDATE-FULL-RESOLUTION-QA",
