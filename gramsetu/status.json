@@ -4880,19 +4880,25 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-08T22:00:00+05:30",
-    "run_id": 47893554762,
+    "at": "2026-12-08T00:32:15+05:30",
+    "source_run_id": 47893554762,
+    "recovery_run_id": 47897458438,
     "requested_skus": 1110,
     "shards_completed": 20,
-    "candidate_images": 97,
+    "candidate_images_recovered": 97,
     "pending_no_clean_match": 1013,
-    "neon_candidate_rows": 194,
     "neon_unique_skus": 97,
     "final_webp_files": 97,
-    "main_html_image_cards_added": 0,
+    "dashboard_candidate_records_added": 97,
+    "visual_candidate_entries_total": 162,
+    "visual_candidate_unique_product_ids": 152,
+    "duplicate_sku_entries": 10,
     "production_eligible": 0,
-    "decision": "20/20 shards succeeded; 97 SKU-specific WebP candidate assets generated and Neon-synced. Aggregate gallery commit blocked by status.json rebase conflict. All candidates review-only; 0 production approvals.",
-    "next": "Validate patched V7 aggregate workflow with a small controlled manifest; avoid repeating the full 1,110-SKU wave just to test Git publication."
+    "aggregate_patch_runtime_verified": true,
+    "main_html_source_updated": true,
+    "pages_runtime_verified": false,
+    "decision": "V7 aggregate rebase patch passed a real 20-SKU test. Original 97-image gallery recovered from archived artifacts and committed to main; Neon has 97 WEBP_READY unique SKU rows. All candidates remain review-only. Main HTML reads status.json/Neon and now links both galleries; Pages live rendering still needs independent verification.",
+    "next": "Run full-resolution visual/product-form/brand QA on the recovered 97 assets; quarantine obvious mismatches. Then improve semantic retrieval and create a targeted manifest from remaining pending SKUs. Do not repeat completed discovery."
   },
   "visual_brand_screen_candidates": 128,
   "v7_2_benchmark": {
@@ -4995,13 +5001,19 @@
     }
   },
   "latest_v7_run": {
-    "run_id": "47893554762",
+    "run_id": 47893554762,
     "requested_skus": 1110,
+    "shards_completed": 20,
     "candidate_images": 97,
     "pending_or_skipped": 1013,
     "dashboard_candidates_added": 97,
+    "neon_unique_skus": 97,
+    "final_webp_files": 97,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED"
+    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED",
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47893554762",
+    "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/",
+    "recovery_commit": "2ccdab75c6338623f74d9ccbeb5b3be392b8ea87"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -5013,24 +5025,70 @@
     "qa": "Candidate-only until exact form, brand/watermark, duplicate, integrity and rights/provenance gates pass."
   },
   "aggregate_patch_validation": {
-    "at": "2026-12-08T00:25:00+05:30",
+    "at": "2026-12-08T00:32:15+05:30",
     "patch_commit": "7d3832f1bf01dfd67430ba013e902c1ccd236550",
-    "patch_runtime_verified": false,
+    "patch_runtime_verified": true,
     "test_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-V7-AGGREGATE-CONTROL-20.json",
     "requested_skus": 20,
-    "purpose": "Validate aggregate rebase/status merge + gallery commit + Neon sync + Pages deploy; no full 1,110-SKU rediscovery.",
-    "status": "RUNNING_CONTROLLED_20",
-    "production_eligible": 0,
     "run_id": 47896660909,
     "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47896660909",
     "trigger_commit": "e340e1a9783e726a43cdfc995405489533f178ee",
-    "prepare_status": "SUCCESS",
-    "discovery_jobs_total": 20,
-    "discovery_jobs_running": 4,
-    "discovery_jobs_queued": 0,
-    "discovery_jobs_completed": 17,
-    "aggregate_status": "WAITING_FOR_DISCOVERY",
-    "discovery_jobs_failed": 0,
-    "last_observed_at": "2026-12-08T00:25:00+05:30"
+    "shards_completed": 20,
+    "candidate_images": 8,
+    "pending_or_skipped": 12,
+    "aggregate_reconciliation": "PASS",
+    "latest_main_rebase": "PASS",
+    "neon_candidate_rows_upserted": 8,
+    "git_gallery_commit": "3059ddcca6a8dca0ab17daf052eeb5ab6264ccd9",
+    "gallery_committed": true,
+    "production_eligible": 0,
+    "status": "PASS_CONTROLLED_20",
+    "note": "Runtime validation proves aggregate/rebase/Neon/gallery Git publication. GitHub Pages runtime rendering was not independently confirmed."
+  },
+  "gallery_recovery": {
+    "source_run_id": 47893554762,
+    "source_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-1110.json",
+    "recovery_workflow_run_id": 47897458438,
+    "recovery_workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47897458438",
+    "recovery_commit": "2ccdab75c6338623f74d9ccbeb5b3be392b8ea87",
+    "shards_recovered": 20,
+    "requested_skus": 1110,
+    "candidate_webp_files": 97,
+    "unique_candidate_skus": 97,
+    "pending_no_clean_match": 1013,
+    "neon_webp_ready_rows": 97,
+    "dashboard_candidate_records_added": 97,
+    "gallery_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/",
+    "production_eligible": 0,
+    "visual_brand_status": "PENDING",
+    "product_form_status": "PENDING",
+    "rights_status": "UNKNOWN",
+    "publication_status": "GITHUB_MAIN_COMMITTED_PAGES_NOT_INDEPENDENTLY_VERIFIED"
+  },
+  "latest_controlled_publication_test": {
+    "run_id": 47896660909,
+    "requested_skus": 20,
+    "candidate_images": 8,
+    "pending_or_skipped": 12,
+    "dashboard_candidates_added": 8,
+    "production_eligible": 0,
+    "status": "PASS_CANDIDATE_ONLY",
+    "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/"
+  },
+  "post_recovery_plan": {
+    "next_stage": "V7-97-CANDIDATE-VISUAL-QA",
+    "source_gallery": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/results.json",
+    "source_candidate_count": 97,
+    "gates": [
+      "exact SKU product form",
+      "visible company/seller logo or brand name",
+      "visible text/watermark",
+      "binary integrity and duplicate hash",
+      "source/provenance and rights"
+    ],
+    "automatic_promotion": false,
+    "production_eligible": 0,
+    "next_discovery_queue": 1013,
+    "full_1110_rerun_forbidden": true
   }
 }
