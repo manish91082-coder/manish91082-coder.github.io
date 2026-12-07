@@ -1,0 +1,81 @@
+name: GramSetu BATCH62 Gwalior Rug Review Publish
+on:
+  push:
+    paths:
+      - 'gramsetu/.run-batch62-rug'
+permissions:
+  contents: write
+jobs:
+  publish-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download and convert exact GI Gwalior carpet image
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/gramsetu-batch62
+          curl -fL --retry 3 --retry-delay 2 'https://giproducts.in/wp-content/uploads/2024/10/Gwalior-Handmade-Carpet.jpg' -o /tmp/gramsetu-batch62/original.jpg
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+          import hashlib, json
+          src=Path('/tmp/gramsetu-batch62/original.jpg')
+          with Image.open(src) as im:
+              im=ImageOps.exif_transpose(im).convert('RGB')
+              w,h=im.size
+              assert w >= 400 and h >= 400, (w,h)
+              out=Path('/tmp/gramsetu-batch62/CRAFT-0062.webp')
+              im.save(out,'WEBP',quality=90,method=6)
+          data=out.read_bytes()
+          report={
+            'batch':'BATCH62','sku':'CRAFT-0062','candidate_id':535,
+            'source_page_url':'https://giproducts.in/products/',
+            'source_image_url':'https://giproducts.in/wp-content/uploads/2024/10/Gwalior-Handmade-Carpet.jpg',
+            'source_bytes':src.stat().st_size,'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),
+            'webp_bytes':len(data),'webp_sha256':hashlib.sha256(data).hexdigest(),
+            'width':w,'height':h,'visual_brand_status':'PASS_PREVIEW_ONLY',
+            'product_form_status':'PASS','rights_status':'UNKNOWN','preview_only':True,
+            'human_approved':False,'production_approved':False
+          }
+          Path('/tmp/gramsetu-batch62/report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          PY
+      - name: Publish review-only image and update existing gallery
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p gramsetu/batch62-review-images
+          cp /tmp/gramsetu-batch62/CRAFT-0062.webp gramsetu/batch62-review-images/CRAFT-0062.webp
+          cp /tmp/gramsetu-batch62/report.json gramsetu/batch62-review-images/CRAFT-0062-MANIFEST.json
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          p=Path('gramsetu/batch60-review-gallery.html')
+          html=p.read_text(encoding='utf-8')
+          marker='id="batch62-CRAFT-0062"'
+          if marker not in html:
+              card='''<article class="card" id="batch62-CRAFT-0062"><img loading="lazy" src="batch62-review-images/CRAFT-0062.webp" alt="Gwalior handmade carpet"><div><h2>CRAFT-0062</h2><p>Gwalior handmade carpet / runner</p><p class="meta">GI-product source · WebP · visible brand screen PASS on source preview · product form PASS · full-resolution pixel review PENDING · rights UNKNOWN · review only</p><p><a href="https://giproducts.in/products/" target="_blank" rel="noopener">Source GI product catalogue</a></p></div></article>'''
+              html=html.replace('</main>',card+'</main>')
+          p.write_text(html,encoding='utf-8')
+          report=json.loads(Path('gramsetu/batch62-review-images/CRAFT-0062-MANIFEST.json').read_text(encoding='utf-8'))
+          Path('gramsetu/batch62-review-images/BATCH62-MANIFEST.json').write_text(json.dumps({'batch':'BATCH62','images':[report],'production_approved':False},ensure_ascii=False,indent=2),encoding='utf-8')
+          PY
+      - name: Commit review-only asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gramsetu/batch62-review-images gramsetu/batch60-review-gallery.html
+          git commit -m "GramSetu: add Gwalior carpet review image"
+          git push
+      - name: Upload QA report
+        uses: actions/upload-artifact@v4
+        with:
+          name: gramsetu-batch62-gwalior-rug-qa
+          path: /tmp/gramsetu-batch62/report.json
+          if-no-files-found: error
