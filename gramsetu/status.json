@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T00:25:00+05:30",
+  "updated_at": "2026-12-08T00:37:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -2886,6 +2886,16 @@
         "project_continuity_updated": true,
         "production_bucket_untouched": true
       }
+    },
+    "full_1110_wave": {
+      "request_id": "gramsetu-full-1110-v1-50-b42c",
+      "trigger_commit": "40b0e4d9ec4754a4f4058fb5cfed5908e6d9f75f",
+      "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-1110.json",
+      "status": "TRIGGER_COMMITTED_AWAITING_RUN_VISIBILITY",
+      "requested_skus": 1110,
+      "worker_version": "V6-expanded-denylist",
+      "expected_shards": 20,
+      "shard_size": "55-56"
     }
   },
   "capacity_audit": {
@@ -2914,24 +2924,34 @@
       "remote_cc_references": 52,
       "ai_concepts_excluded": 93
     },
-    "master_manifest_ingested_to_github": false,
-    "next_blocker": "Full 1,110-SKU manifest is recovered from Library but not ingested into GitHub. Current V6 run used the 118-SKU MANIFEST-004 retry."
+    "master_manifest_ingested_to_github": true,
+    "next_blocker": "Full 1,110-SKU manifest is recovered from Library but not ingested into GitHub. Current V6 run used the 118-SKU MANIFEST-004 retry.",
+    "master_manifest": {
+      "path": "gramsetu/parallel-image-factory-v3/MANIFEST-1110.json",
+      "commit": "be9edba23690455656cc3264bf84946c17caad7d",
+      "baseline": "v1.50 Batch42C",
+      "source_total": 1203,
+      "eligible": 1110,
+      "unique_ids": 1110,
+      "excluded_ai_concepts": 93,
+      "verified_on_github": true
+    }
   },
   "next_execution_plan": [
     {
       "step": 1,
       "task": "Recover the 1,110 eligible records from the verified v1.50 Batch42C Library source and transfer them into canonical GitHub storage",
-      "status": "BLOCKED_ON_LOCAL_TO_GITHUB_TRANSFER"
+      "status": "COMPLETED"
     },
     {
       "step": 2,
       "task": "Validate unique IDs, category fields, baseline statuses, exclusions and SHA256/source integrity; generate one canonical 1,110-SKU JSON manifest",
-      "status": "PENDING"
+      "status": "COMPLETED"
     },
     {
       "step": 3,
       "task": "Generate 20 balanced shards (55-56 SKUs each), run V6 factory once, enforce exact SKU reconciliation",
-      "status": "PENDING"
+      "status": "TRIGGER_COMMITTED_AWAITING_RUN_VISIBILITY"
     },
     {
       "step": 4,
