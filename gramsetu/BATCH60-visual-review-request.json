@@ -1,20 +1,13 @@
 {
-  "batch": "BATCH60-TARGETED-03",
-  "purpose": "Full-resolution QA for exact Gwalior craft product images. Check visible company/seller logos and exact SKU form; do not publish unless both pass.",
+  "batch": "BATCH60-TARGETED-04",
+  "purpose": "Full-resolution QA for exact MP-origin handloom gamcha product image. Verify actual gamcha form and no visible company/seller logo or watermark.",
   "items": [
     {
-      "sku": "CRAFT-0054__target1",
-      "product_name": "CRAFT-0054 | Gwalior stone-carved wall panel | Rams Stone India",
-      "category": "crafts",
-      "image_url": "https://www.ramsstoneindia.com/Product_image/Gwalior-mint-wall-panel-stone-image.jpg",
-      "source_page_url": "https://www.ramsstoneindia.com/product-details.aspx?PId=297"
-    },
-    {
-      "sku": "CRAFT-0061__target1",
-      "product_name": "CRAFT-0061 | Gwalior hand-knotted carpet | Swadesh",
+      "sku": "CRAFT-0023__target1",
+      "product_name": "CRAFT-0023 | Sagar MP handloom gamcha | IndiaHandmade / Shramdaan",
       "category": "textiles",
-      "image_url": "https://cdn.swadeshonline.com/v2/patient-paper-41f385/swad-p/wrkr/products/pictures/item/free/original/f8KEqC9Cqg-471026871001_2_FV.jpg",
-      "source_page_url": "https://www.swadeshonline.com/product/traditional-persian-red-oriental-gwalior-wool-hand-knotted-carpet-8327568"
+      "image_url": "https://img.indiahandmade.com/catalog/product/cache/a6d28210d326ae257c535fcd32c319af/h/f/hfgcgp310053a.png",
+      "source_page_url": "https://www.indiahandmade.com/gamchha-red-and-white-space-dyed-gamchha-with-white-stripes-hfgcgp310053.html"
     }
   ]
 }
