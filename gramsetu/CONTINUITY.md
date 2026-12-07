@@ -1531,3 +1531,11 @@ This is a permanent controlling execution rule for every future GramSetu respons
 - This preventive fix is **not yet runtime-verified**. Existing run 47893554762 cannot be retroactively repaired by editing the workflow. Its generated gallery files are still not on main, and its 97 WebP cards are not confirmed live.
 - Canonical status records 97 distinct candidate SKUs, 97 final WebPs, 1,013 pending/no-candidate SKUs out of 1,110, 194 Neon rows including shard-level remote references, 0 live HTML cards from that run, and 0 production approvals.
 - Next: validate the patched workflow on a controlled small V7 run, verify aggregate and Pages deployment, then confirm the main dashboard displays the exact published candidate count. Do not launch another full 1,110-SKU wave merely to test the publication fix.
+
+
+## 19. Controlled V7 aggregate publication validation — 8 December 2026
+
+- Added a 20-SKU controlled manifest at `gramsetu/parallel-image-factory-v3/MANIFEST-V7-AGGREGATE-CONTROL-20.json`, derived from the first 20 entries of the existing V7 100-SKU benchmark manifest; no baseline SKU inventory was changed.
+- Purpose is to exercise the unverified aggregate fix from commit `7d3832f1bf01dfd67430ba013e902c1ccd236550`: discard stale local status edit, rebase latest `main`, deterministically re-aggregate, sync Neon, and commit the run gallery/status.
+- This is a real 20-SKU discovery test, not a synthetic/no-op test. Candidate assets remain review-only; production eligibility remains 0.
+- Next action: switch `EXECUTE-V7.json` to this controlled manifest, allow the GitHub Actions run to complete, then verify all 20 shards, aggregate reconciliation, Neon sync, gallery commit, and Pages deployment. Restore `EXECUTE-V7.json` to the canonical 1,110-SKU manifest after the test.
