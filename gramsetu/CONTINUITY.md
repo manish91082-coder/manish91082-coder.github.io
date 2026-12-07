@@ -1185,3 +1185,17 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Worker optimization commit `ac1db201247e284e18f08ab8b28b7ae1bf2a133c` remains ready for subsequent shards: bounded DDGS/OCR timeouts and capped candidate workload.
 - Railway can provision services, but a free always-on compute entitlement is not verified; Replit app deployment is not a guaranteed always-on batch worker. Do not create potentially billable services. Current zero-additional-cost route is GitHub hosted runners with parallel matrix; Neon remains central record/storage layer.
 - Verified images from these new executions: 0. No production images or Neon SKU status writes. Next: monitor the overlap guard; when 13 matrix jobs launch, track each shard artifact and aggregate once. If Wave 001 remains orphaned, isolate/retire its SKU assignments before retrying to prevent overlap.
+
+
+## 2026-12-07 · Parallel factory guard root-cause fix (17:18 IST)
+
+- Freshly checked Wave 001 run 47807128600: still IN_PROGRESS at the image search/OCR/publish step, with zero artifacts and no updated_at movement since 11:11:56Z. Job steps confirm install completed but the monolithic worker has not reached commit or artifact upload.
+- Freshly checked parallel factory run 47812566185: completed successfully but discover and aggregate were SKIPPED. Its guard log showed only checks 1/120, 2/120 and 3/120 before exiting, despite the workflow being intended to wait up to 120 checks. Root cause: shell loop was `seq 1 3`, not `seq 1 120`. Thus no parallel shard jobs had started.
+- Patched `.github/workflows/gramsetu-parallel-image-factory.yml`:
+  - Changed guard loop to 120 checks (30-minute ceiling).
+  - Added Actions write permission so a genuinely stale Wave 001 run can be explicitly cancelled by the runner.
+  - If run status timestamp is stale >15 minutes, request cancellation and wait up to 60 seconds for terminal state; if it does not settle, fail closed rather than risk duplicate SKU processing.
+- Workflow patch commit: 8ba9d70843f7c05bbb071277369eda7f9ce05279
+- Status snapshot update commit: 25e7eb2ea159cc0ecc0a5b8cbd49c9ae26b20a6b
+- No new image accepted, no new HTML image embedded, and no Neon SKU status updated. Neon read confirms selected-scope counts remain 73 preview-published/rights-pending, 121 pending discovery, 6 mapping hold.
+- Next: deliberately retrigger factory after verifying the guard patch, then confirm all 13 matrix jobs actually start and report per-shard progress/artifacts. Keep GitHub as control plane; do not create branches merely for appearance, because branches do not provide compute. Evaluate a separate free compute engine only if it can run unattended without introducing billing or credential risk.
