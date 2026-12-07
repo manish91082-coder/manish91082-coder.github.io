@@ -1075,12 +1075,13 @@
       "height": 1600,
       "ocr_text": [],
       "candidates_checked": 1,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "REJECTED_METADATA_AUDIT",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-retry-001/images/KBR-03-075.webp",
       "public_image_url": "./images/KBR-03-075.webp",
-      "published": true
+      "published": false,
+      "audit_reason": "REJECTED_METADATA_AUDIT: source is palm fatty acid distillate, not gomutra distillate"
     },
     {
       "product_id": "KBR-05-022",
@@ -1115,12 +1116,13 @@
       "height": 1235,
       "ocr_text": [],
       "candidates_checked": 4,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "REJECTED_METADATA_AUDIT",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-retry-001/images/CRAFT-0028.webp",
       "public_image_url": "./images/CRAFT-0028.webp",
-      "published": true
+      "published": false,
+      "audit_reason": "REJECTED_METADATA_AUDIT: source explicitly identifies terracotta tribal house, while SKU is wooden miniature tribal house"
     },
     {
       "product_id": "KBR-03-078",
@@ -1135,12 +1137,13 @@
       "height": 530,
       "ocr_text": [],
       "candidates_checked": 1,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "REJECTED_METADATA_AUDIT",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-retry-001/images/KBR-03-078.webp",
       "public_image_url": "./images/KBR-03-078.webp",
-      "published": true
+      "published": false,
+      "audit_reason": "REJECTED_METADATA_AUDIT: broad custom lab kits category page; no exact Premium Biotech Kit image identified"
     },
     {
       "product_id": "KBR-04-023",
@@ -1195,12 +1198,13 @@
       "height": 1600,
       "ocr_text": [],
       "candidates_checked": 2,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "REJECTED_METADATA_AUDIT",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-retry-001/images/KBR-05-029.webp",
       "public_image_url": "./images/KBR-05-029.webp",
-      "published": true
+      "published": false,
+      "audit_reason": "REJECTED_METADATA_AUDIT: generic stock body-lotion image; panchgavya identity/material not evidenced"
     },
     {
       "product_id": "KBR-05-031",
@@ -1215,12 +1219,13 @@
       "height": 920,
       "ocr_text": [],
       "candidates_checked": 1,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "REJECTED_METADATA_AUDIT",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-retry-001/images/KBR-05-031.webp",
       "public_image_url": "./images/KBR-05-031.webp",
-      "published": true
+      "published": false,
+      "audit_reason": "REJECTED_METADATA_AUDIT: generic AI moisturizer image; panchgavya identity/material not evidenced"
     },
     {
       "product_id": "CRAFT-0040",
@@ -1255,12 +1260,13 @@
       "height": 572,
       "ocr_text": [],
       "candidates_checked": 1,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "REJECTED_METADATA_AUDIT",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-retry-001/images/KBR-05-036.webp",
       "public_image_url": "./images/KBR-05-036.webp",
-      "published": true
+      "published": false,
+      "audit_reason": "REJECTED_METADATA_AUDIT: generic sanitizer stock image; panchgavya identity/material not evidenced"
     },
     {
       "product_id": "KBR-06-024",
@@ -1275,12 +1281,13 @@
       "height": 800,
       "ocr_text": [],
       "candidates_checked": 1,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "REJECTED_METADATA_AUDIT",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-retry-001/images/KBR-06-024.webp",
       "public_image_url": "./images/KBR-06-024.webp",
-      "published": true
+      "published": false,
+      "audit_reason": "REJECTED_METADATA_AUDIT: source is clear acrylic desk organizer, not gomay stationery box"
     },
     {
       "product_id": "CRAFT-0049",
@@ -1295,12 +1302,13 @@
       "height": 600,
       "ocr_text": [],
       "candidates_checked": 3,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "REJECTED_METADATA_AUDIT",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-retry-001/images/CRAFT-0049.webp",
       "public_image_url": "./images/CRAFT-0049.webp",
-      "published": true
+      "published": false,
+      "audit_reason": "REJECTED_METADATA_AUDIT: source explicitly identifies black metal bird feeder, not bamboo bird feeder"
     },
     {
       "product_id": "KBR-04-033",
@@ -1335,12 +1343,13 @@
       "height": 858,
       "ocr_text": [],
       "candidates_checked": 1,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "REJECTED_METADATA_AUDIT",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-retry-001/images/KBR-06-027.webp",
       "public_image_url": "./images/KBR-06-027.webp",
-      "published": true
+      "published": false,
+      "audit_reason": "REJECTED_METADATA_AUDIT: generic white notebook cover; gomay material is not evidenced"
     },
     {
       "product_id": "KBR-05-038",
@@ -1355,12 +1364,13 @@
       "height": 800,
       "ocr_text": [],
       "candidates_checked": 1,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "REJECTED_METADATA_AUDIT",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-retry-001/images/KBR-05-038.webp",
       "public_image_url": "./images/KBR-05-038.webp",
-      "published": true
+      "published": false,
+      "audit_reason": "REJECTED_METADATA_AUDIT: generic spray-bottle stock image; exact multipurpose-cleaner liquid/product is not established"
     },
     {
       "product_id": "CRAFT-0053",
@@ -1395,12 +1405,13 @@
       "height": 900,
       "ocr_text": [],
       "candidates_checked": 2,
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "review_status": "REJECTED_METADATA_AUDIT",
       "human_approved": false,
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-retry-001/images/KBR-05-039.webp",
       "public_image_url": "./images/KBR-05-039.webp",
-      "published": true
+      "published": false,
+      "audit_reason": "REJECTED_METADATA_AUDIT: generic air-freshener stock image; panchgavya identity/material not evidenced"
     }
   ],
   "pending": [
@@ -1811,5 +1822,14 @@
       "candidates_checked": 6
     }
   ],
-  "note": "Worker outputs are not catalogue-complete until live HTTP and SKU ledger verification."
+  "note": "Worker outputs are not catalogue-complete until live HTTP and SKU ledger verification.",
+  "audit_summary": {
+    "metadata_audited_candidates": 17,
+    "metadata_rejected": 11,
+    "remaining_review_only": 6,
+    "human_approved": 0,
+    "production_eligible": 0,
+    "neon_writes": 0,
+    "audit_note": "Source-title/product-form audit only. Remaining candidates are review-only pending pixel-level inspection for exact product match and visible branding."
+  }
 }
