@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T23:05:00+05:30",
+  "updated_at": "2026-12-07T23:12:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -3125,6 +3125,18 @@
     "pending": 77,
     "production_eligible": 0,
     "decision": "HOLD_FULL_SCALE_UNTIL_QUALITY_GATES_IMPROVED",
-    "next": "Build V7.2 source/form scoring and per-category query policies; run a fresh 50-SKU benchmark before retrying the 1,062 pending queue."
+    "next": "Monitor V7.2 run 47880466276 and audit all candidate source/title/form before any larger wave.",
+    "next_v7_2_run_id": 47880466276,
+    "next_v7_2_workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47880466276",
+    "next_v7_2_status": "IN_PROGRESS",
+    "v7_2_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-V7.2-BENCHMARK-50.json",
+    "v7_2_requested_skus": 50,
+    "v7_2_worker_commit": "6f402ab07fb1425b2149b76065c3374c2a363bbe",
+    "v7_2_trigger_commit": "3721063d2bdaacdd07f812354c60bf6f59c49078",
+    "v7_2_changes": [
+      "Added editorial/recipe/guide/thumbnail source-title rejection terms",
+      "Blocked known false-positive source domains from V7.1 audit",
+      "Added critical identity tokens for Ricotta, cow ghee, bell-metal, curd, full-cream milk, coffee milk, jaggery syrup, onion powder, millet flakes, banana fibre and wooden idol"
+    ]
   }
 }
