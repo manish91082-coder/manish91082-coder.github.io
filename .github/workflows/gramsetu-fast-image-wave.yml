@@ -1,0 +1,47 @@
+name: GramSetu Fast Image Wave 001 · 100 SKU
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gramsetu/FAST-IMAGE-WAVE-001.json'
+      - 'scripts/gramsetu_fast_image_wave.py'
+      - '.github/workflows/gramsetu-fast-image-wave.yml'
+permissions:
+  contents: write
+concurrency:
+  group: gramsetu-fast-image-wave
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OCR and image search
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr
+          python -m pip install --disable-pip-version-check ddgs requests Pillow pytesseract
+      - name: Search, OCR-screen, deduplicate and publish clean images
+        run: python scripts/gramsetu_fast_image_wave.py
+      - name: Commit published images, gallery and result report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add gramsetu/fast-image-wave-001 gramsetu/FAST-IMAGE-WAVE-001-results.json
+          git commit -m "feat(gramsetu): publish fast image wave 001"
+          git pull --rebase origin main
+          git push
+      - name: Upload run report
+        uses: actions/upload-artifact@v4
+        with:
+          name: gramsetu-fast-image-wave-001
+          path: |
+            gramsetu/FAST-IMAGE-WAVE-001-results.json
+            gramsetu/fast-image-wave-001/contact-sheet.jpg
+          retention-days: 7
