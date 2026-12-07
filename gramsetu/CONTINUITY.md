@@ -1226,3 +1226,15 @@ Committed stricter product relevance gates in `scripts/gramsetu_text_image_disco
 - Status commit: `52cc0f5678ed0b42dae48f8d3e5087d25eca0242`.
 - Operational throughput proof: 13 parallel jobs + aggregate completed within 2m37s wall time. This proves real parallel execution, not a measured 13x speedup.
 - Next: visually inspect candidate files and refine product/category query strategy; process the 75 pending SKUs with strict matching. Never push these images into the main catalogue or Neon as approved without exact SKU visual QA.
+
+
+## 2026-12-07 · Run 47813658643 audit and semantic worker hardening (21:00 IST)
+
+- Re-fetched canonical `status.json`, continuity, worker script, factory workflow, aggregate result and matrix job/artifact state.
+- Run `47813658643`: 13/13 discover jobs SUCCESS, aggregate-publish SUCCESS, 13 shard artifacts present. Aggregate report confirms 100 requested, 25 gallery candidate files, 75 pending/skipped.
+- Candidate metadata/source-title audit confirms OCR-clear is not SKU verification. False positives include face portrait for Face Wash, hair-colour image for Hair Tonic, hair-style image for Hair Oil, anatomy diagram for Skin Cream, sachet mockup for Premium Farm Pack, desk image for Executive Desk Kit, liquid-particles graphic for Liquid Micronutrient, and generic soil illustration for Soil Conditioner.
+- No candidates from this wave are approved. All remain review-only; 0 human approvals, 0 production images and 0 Neon SKU writes.
+- Worker quality patch committed: `9ecddcced7f337b286bccf979c9eed221e9c59ff`. It expands rejection terms for mockups, portraits, hairstyle/hair-colour, anatomy, diagrams, illustrations, clipart, stock images, vectors and wallpaper. It also requires a SKU product-form token (e.g. wash, shampoo, tonic, oil, cream, powder, granule, extract, pulp, flakes, slices, holder, basket, textile) to appear in candidate title/URL metadata when the SKU has a known form token.
+- This is a retrieval precision gate, not visual QA. It cannot prove brand-free pixels or exact SKU identity. The patched worker has not yet been executed in a new wave.
+- Important reconciliation: this current `status.json` snapshot is newer than some older continuity sections. Treat the new run state above as the latest factory checkpoint; do not treat older baseline counters in earlier sections as current run outputs.
+- Next action: construct a disjoint retry manifest from the 75 no-clean-match rows only, run the patched worker through the 13-shard hosted Actions matrix, inspect candidate images, and keep all unreviewed files out of the production catalogue/Neon SKU ledger.
