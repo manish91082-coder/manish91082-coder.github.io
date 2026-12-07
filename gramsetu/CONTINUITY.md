@@ -900,3 +900,14 @@ Live Neon refresh at this checkpoint: candidate asset_status counts HTML_EMBEDDE
 Wave 001 current source triage before this update: 29 rows, 25 unique product IDs; 75 unique IDs had no triage row. Added three more research decisions: KBR-06-026 file folder held for pixel/brand inspection; KBR-03-060 premium kit has no exact multi-item kit source; KBR-03-063 microbial growth medium held because the surfaced effluent microbial culture source does not prove gomutra-specific composition. No new binary or SKU completion claimed in this research pass.
 
 Next: continue the remaining Wave 001 IDs in 10–20 SKU research tranches, publish clean candidates immediately through existing 20–25-image binary chunks, then roll into Waves B–E until all 1,110 eligible IDs are reconciled.
+
+
+## 54. Wave 001 research tranche 2 — 7 December 2026
+
+Resumed from the live Wave 001 manifest and latest source-triage file. Researched the next ten unique Gomutra SKUs: KBR-03-062 and KBR-03-064 through KBR-03-072. Added ten source decisions; no image binary was published in this tranche because the available sources did not establish a distinct, exact-form, gomutra-specific and brand-free product image. Decisions include no-exact-source and holds for composition, process or visible branding. This is discovery progress, not image completion.
+
+Evidence notes: research on cow-urine diesel emulsion describes a formulation using 10% cow urine and 4% surfactant, but it does not supply a product photo for the GramSetu Bio-Surfactant Base SKU. A commercial cow-urine product enriched with microorganisms exists but is a branded retail presentation, unsuitable under the current image policy. Effluent and pond microbial products found in the search are generic or branded and do not prove gomutra-specific formulation. Bioremediation service imagery shows field application/restored water bodies rather than sellable product containers.
+
+Wave 001 triage now contains 42 rows covering 38 unique IDs; 62 unique manifest IDs remain without a triage row. No new binaries, preview publications or HTML embeds are claimed. Selected-200 live scope remains 73 preview/right-pending, 6 mapping holds, 121 pending; 0 human approvals and 0 production embeds.
+
+Next: research the next 10–15 untriaged Wave 001 IDs, prioritizing the remaining Gomutra and Panchagavya product families. Continue to skip unsuitable sources rather than force a match; move to the next ID rapidly.
