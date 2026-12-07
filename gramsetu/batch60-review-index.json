@@ -405,6 +405,19 @@
       "source_page_url": "https://giheritage.com/products/brass-peacock-oil-diya-lamp-bell-metal",
       "rights_status": "PENDING_REVIEW",
       "preview_only": true
+    },
+    {
+      "sku": "CRAFT-0043",
+      "product_name": "terracotta animal / folk toys",
+      "image_path": "batch60-review-images/CRAFT-0043.webp",
+      "source_sha256": "e997cc20d12d8b3a9a57cfefc9f3741877127758e991ff56eed33e52703133d2",
+      "webp_sha256": "717058902818a651993e209a135d9685def185711d07150558757c6152f327d9",
+      "bytes": 229322,
+      "width": 1024,
+      "height": 1024,
+      "source_page_url": "https://www.terracottabysachii.com/products/mp-terracotta-craft-votive-animal-figurines",
+      "rights_status": "PENDING_REVIEW",
+      "preview_only": true
     }
   ]
 }
