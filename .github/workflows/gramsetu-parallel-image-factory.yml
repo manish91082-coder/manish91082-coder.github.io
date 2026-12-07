@@ -67,7 +67,7 @@ jobs:
           python -m pip install --disable-pip-version-check ddgs requests Pillow pytesseract
       - name: Search and screen category shard
         env:
-          GRAMSETU_MANIFEST: gramsetu/parallel-image-factory-001/manifests/shard-${{ matrix.shard }}.json
+          GRAMSETU_MANIFEST: gramsetu/parallel-image-factory-001/manifests/retry-${{ matrix.shard }}.json
           GRAMSETU_OUTPUT_DIR: parallel-image-factory-001/shards/gramsetu-image-shard-${{ matrix.shard }}
           GRAMSETU_SEARCH_WORKERS: '2'
           GRAMSETU_DOWNLOAD_WORKERS: '4'
