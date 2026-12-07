@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T22:00:00+05:30",
+  "updated_at": "2026-12-08T22:20:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 111,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V7 run 47893554762: all 20/20 shards successful; 97 unique SKU candidate WebPs generated and synced to Neon (194 rows including 97 shard-level remote references). Aggregate job failed at Git rebase due status.json content conflict. Main HTML currently contains 0 cards from this run. All 97 remain review-only: brand/form PENDING, rights UNKNOWN, 0 production approvals. Newly added live HTML image cards this response: 0.",
+  "site_status": "V7 run 47893554762: all 20/20 shards successful; 97 unique SKU candidate WebPs generated and synced to Neon (194 rows including 97 shard-level remote references). Aggregate job failed at Git rebase due status.json content conflict. Main HTML currently contains 0 cards from this run. All 97 remain review-only: brand/form PENDING, rights UNKNOWN, 0 production approvals. Newly added live HTML image cards this response: 0. V7 aggregate publication conflict prevention committed in workflow fix 7d3832f; not runtime-verified. No new live HTML cards added.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -3317,7 +3317,7 @@
     "main_html_image_cards_added": 0,
     "production_eligible": 0,
     "decision": "20/20 shards succeeded; 97 SKU-specific WebP candidate assets generated and Neon-synced. Aggregate gallery commit blocked by status.json rebase conflict. All candidates review-only; 0 production approvals.",
-    "next": "Fix aggregate Git publication conflict, publish exact 97 gallery assets to canonical Pages path, reconcile main HTML cards/status/snapshot and verify deployment."
+    "next": "Validate patched V7 aggregate workflow with a small controlled manifest; avoid repeating the full 1,110-SKU wave just to test Git publication."
   },
   "visual_brand_screen_candidates": 23,
   "v7_2_benchmark": {
@@ -3437,7 +3437,9 @@
     "production_eligible": 0,
     "main_html_cards_added": 0,
     "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47893554762",
-    "next_action": "Resolve aggregate commit strategy to avoid status.json rebase conflict; publish run gallery and synchronize canonical status + public snapshot + main HTML, then verify Pages."
+    "next_action": "Validate patched aggregate workflow (commit 7d3832f) using a small controlled manifest; then recover and publish existing run gallery if artifacts can be retrieved. Do not launch another full 1,110-SKU wave for testing.",
+    "workflow_fix_commit": "7d3832f1bf01dfd67430ba013e902c1ccd236550",
+    "workflow_fix_runtime_verified": false
   },
   "response_by_response_html_rule": {
     "enabled": true,
