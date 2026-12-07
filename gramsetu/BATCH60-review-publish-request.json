@@ -203,5 +203,6 @@
       "expected_source_sha256": "bcb73557cb224e9fe2aaf436d1e1fb4e99d628df5e03b8764fe0b0de796d3db6",
       "expected_webp_sha256": "74833ae4aafdefd305cf1b0ef843ee39b30bb870cf87d31ce4b25023449d3576"
     }
-  ]
+  ],
+  "publish_revision": 2
 }
