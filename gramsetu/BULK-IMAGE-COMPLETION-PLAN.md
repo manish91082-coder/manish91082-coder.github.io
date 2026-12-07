@@ -99,3 +99,12 @@ A second reusable workflow was added to remove the next manual bottleneck: `.git
 Candidate preflight run 47779951697 succeeded; artifact 16042306662 (213,225 bytes) contains the report and contact sheet. Results: 2/3 binaries downloaded, 1/3 source returned HTTP 404. KBR-04-023 Dry Bio-Slurry downloaded at 640x640 but the image itself contains prominent overlaid text “BIO-SLURRY (DRIED)”, so it fails the product-only image rule and is not published. KBR-04-039 Mushroom Compost downloaded at 646x646 but its pixels show generic dark compost and the linked Lowes page is generic compost, not proof of mushroom compost; reject for exact-form evidence. KBR-04-024 Organic Compost direct image URL returned 404; replace source candidate. Thus this preflight produced zero publish-ready images, correctly preventing catalogue contamination.
 
 Also tightened `scripts/gramsetu_text_image_discovery.py`: blocks common unrelated result classes and requires a stricter product-name/title/page-text relevance threshold before downloading images. This addresses the exact failure mode found in BATCH60 (family photos, medical images, unrelated maps). Next: run strict discovery against Wave 001 unfilled SKUs, preflight candidate binaries in 20–25 chunks, and only then mark the four PASS gates and send to the generic publisher. No approvals required for this process.
+
+
+## V8 targeted pending-only wave — 8 December 2026
+
+- Historical Neon deduplication found 264 unique SKUs with active candidate/image records. Excluding V7 and controlled-run processed IDs leaves 846 unique pending-only SKUs from the 1,110 eligible master queue.
+- V8 wave selects 100 SKUs by category-stratified quotas: dairy=18, crafts=14, spices=12, produce=10, textiles=8, local-food=8, gobar=10, gomutra=5, panchagavya=5, rural-enterprise=5, pantry=5.
+- Manifest: `gramsetu/parallel-image-factory-v3/MANIFEST-V8-PENDING-100.json`. Existing V7 workflow is reused; 20 parallel shards; no new infrastructure.
+- No user-side approval step. Candidate images auto-publish to review gallery only after technical gates. Rights/semantic checks remain distinct from visual QA; production is not auto-enabled.
+- Do not rerun the completed 1,110-SKU manifest.

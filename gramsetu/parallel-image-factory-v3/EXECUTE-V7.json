@@ -1,11 +1,12 @@
 {
-  "request_id": "gramsetu-v7-aggregate-publication-control-20-20261208",
-  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V7-AGGREGATE-CONTROL-20.json",
-  "requested_skus": 20,
+  "request_id": "gramsetu-v8-pending-only-100-20261208",
+  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V8-PENDING-100.json",
+  "requested_skus": 100,
   "worker": "scripts/gramsetu_fast_image_wave_v7.py",
   "aggregator": "scripts/gramsetu_parallel_wave_aggregate_v7.py",
   "incremental_shard_sync": "scripts/gramsetu_sync_v7_shard_neon.py",
   "dashboard": "gramsetu/index.html",
-  "source_scope": "Canonical v1.50 Batch42C eligible image queue: 1,110 SKUs from 1,203 master records; excludes 93 AI concept SKUs.",
-  "purpose": "Controlled 20-SKU runtime validation of V7 aggregate rebase/status merge, GitHub gallery publication, Neon sync and Pages deployment. Restore canonical 1,110 manifest after test. Candidate-only; production approval remains zero."
+  "source_scope": "846 unique pending-only SKUs after excluding 264 active Neon candidate SKUs and all V7/controlled-run processed IDs; 100 selected by category-stratified priority quotas.",
+  "purpose": "Execute the next 100-SKU V8 discovery wave only. Do not repeat the 1,110-SKU run. Automatically publish candidate previews after technical gates; user-side approval is not required. Production eligibility remains false until rights/semantic gates are satisfied.",
+  "user_side_human_approval_required": false
 }

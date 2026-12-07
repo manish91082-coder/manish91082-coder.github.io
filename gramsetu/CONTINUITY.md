@@ -3543,3 +3543,12 @@
 - Controlled test batch was also autonomously reconciled: 8 candidates = 3 rejected, 3 held, 2 visual QA PASS. Across both runs: 102 unique SKUs = 54 rejected, 13 held, 35 visual QA PASS, 0 full-resolution pending.
 - Updated QA-AUDIT.json, results.json, recovered gallery HTML, controlled test gallery, dashboard summary, status.json and this continuity record in one atomic commit. Public Pages must be re-verified after the latest queued deployment completes; do not claim the new counts are live until then.
 - Next: build a targeted 100-SKU discovery manifest from the remaining 1,013 no-clean-match SKUs, using category-aware exact-form queries and duplicate-image suppression. Do not rerun the completed 1,110-SKU wave.
+
+
+## 25. V8 targeted pending-only discovery wave prepared — 8 December 2026
+
+- Built a fresh pending-only queue from the canonical 1,110-SKU manifest and live Neon candidate ledger. Deduplication excluded 264 unique SKUs with active WEBP_READY / HTML_EMBEDDED / REMOTE_CANDIDATE / BINARY_DOWNLOADED records, plus explicit V7/controlled-run IDs. The resulting unique discovery queue is 846 SKUs.
+- Selected the next 100 SKUs with category-stratified quotas: dairy 18, crafts 14, spices 12, produce 10, textiles 8, local-food 8, gobar 10, gomutra 5, panchagavya 5, rural-enterprise 5, pantry 5. P1 items are selected first within each category.
+- New manifest: gramsetu/parallel-image-factory-v3/MANIFEST-V8-PENDING-100.json. Request file: gramsetu/parallel-image-factory-v3/EXECUTE-V7.json now points to this exact manifest and triggers the existing V7 20-shard worker.
+- Autonomous discovery and candidate preview publishing are enabled. User-side human approval is not required. Exact-form, brand-free, OCR, minimum-dimension and duplicate-hash gates remain mandatory; production eligibility remains false until semantic/rights gates are satisfied.
+- Do not rerun MANIFEST-1110.json or repeat V7 candidate SKUs. Next checkpoint is the live V8 Actions run, all 20 shard results, Neon reconciliation and gallery publication.

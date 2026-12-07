@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T19:32:41.929Z",
+  "updated_at": "2026-12-07T19:37:08.090Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -5034,12 +5034,12 @@
     {
       "step": 7,
       "task": "Build and benchmark targeted V7 retry for remaining 1,062 pending SKUs",
-      "status": "NEXT_TARGETED_100_SKU_MANIFEST"
+      "status": "V8_PENDING_ONLY_100_LAUNCHING"
     },
     {
       "step": 8,
       "task": "Continue remaining pending queue in parallel waves until no-clean-match SKUs are minimized",
-      "status": "PENDING"
+      "status": "PENDING_AFTER_V8"
     },
     {
       "step": 9,
@@ -5162,7 +5162,7 @@
     "main_html_source_updated": true,
     "pages_runtime_verified": true,
     "decision": "Full-resolution autonomous QA completed for all 40 canonical V7 pending candidates. Final original batch: 53 rejected, 10 hold, 34 visual QA PASS, 0 pending. Six duplicate-binary shard outputs were reconciled outside the canonical 97-SKU Neon ledger.",
-    "next": "Build a targeted 100-SKU pending-only discovery manifest from the remaining 1,013 no-clean-match SKUs using improved exact-form query profiles. Do not rerun the 1,110-SKU wave.",
+    "next": "V8 pending-only 100-SKU wave; 846 SKUs remain after Neon historical-candidate deduplication. No full 1,110-SKU rerun.",
     "visual_qa": {
       "reviewed": 97,
       "thumbnail_rejected": 40,
@@ -5597,5 +5597,30 @@
     "user_side_human_approval_required": false,
     "rights_status": "UNKNOWN",
     "note": "Autonomous visual QA replaced the user-side approval gate. Exact-form, brand-free and source/SKU mismatches are decided automatically. Rights are still UNKNOWN and are not falsely marked cleared."
+  },
+  "targeted_discovery_v8": {
+    "batch": "GRAMSETU-V8-PENDING-ONLY-100",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V8-PENDING-100.json",
+    "source_queue": 846,
+    "active_neon_skus_excluded": 264,
+    "processed_v7_skus_excluded": 102,
+    "requested_skus": 100,
+    "category_counts": {
+      "dairy": 18,
+      "crafts": 14,
+      "spices": 12,
+      "produce": 10,
+      "textiles": 8,
+      "local-food": 8,
+      "gobar": 10,
+      "gomutra": 5,
+      "panchagavya": 5,
+      "rural-enterprise": 5,
+      "pantry": 5
+    },
+    "priority": "P1 first",
+    "status": "READY_TO_LAUNCH",
+    "human_approval_required": false,
+    "production_eligible": 0
   }
 }
