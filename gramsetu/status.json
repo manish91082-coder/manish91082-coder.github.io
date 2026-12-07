@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T11:40:00Z",
+  "updated_at": "2026-12-07T11:43:00Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Primary Wave 001 run 47807128600 remains reported IN_PROGRESS at image search/OCR step, with no artifacts; active job logs return BlobNotFound. Duplicate Wave 002 is closed success but duplicate-only. Parallel Factory duplicate is closed failure from manifest path mismatch and no usable images. Worker performance patch ac1db201 committed: search capped at 8 results/query, 6 candidates/SKU, 8-second DDGS and OCR timeouts, 8 search workers and 12 download workers. Worker-only commit does not match workflow push path filters and will not retrigger a run. No new images verified; no Neon SKU rows modified.",
+  "site_status": "13-shard parallel factory corrected and triggered as run 47812566185; currently waiting at overlap guard because previous 100-SKU run 47807128600 still reports IN_PROGRESS. No artifacts or new verified images. Worker timeout/concurrency patch committed. No Neon SKU changes.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2582,5 +2582,16 @@
     "download_workers": 12,
     "triggered_workflow": false,
     "reason": "Bound total search/OCR/download workload and prevent long-tail stalls."
+  },
+  "execution_architecture": {
+    "decision": "GitHub Actions parallel matrix compute; GitHub repo control plane; Neon central media ledger/object storage; avoid paid external compute without verified free quota",
+    "workflow_commit": "4b302e512ef873ebf54d6b14226c23e949487f76",
+    "trigger_commit": "b15eec6e88fb73edd8787c92a84770d78030a6e1",
+    "parallel_factory_run_id": 47812566185,
+    "parallelism": 13,
+    "run_status": "IN_PROGRESS_AT_OVERLAP_GUARD",
+    "guarded_wave_id": 47807128600,
+    "guarded_wave_last_update": "2026-12-07T11:11:56Z",
+    "images_verified": 0
   }
 }
