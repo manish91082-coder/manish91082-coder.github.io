@@ -1,0 +1,14 @@
+{
+  "batch": "GRAMSETU-PARALLEL-IMAGE-FACTORY-V3",
+  "run_id": "47838560248",
+  "shards_completed": 0,
+  "requested_skus": 0,
+  "candidate_images": 0,
+  "pending_or_skipped": 0,
+  "human_approval_required": false,
+  "production_eligible": 0,
+  "candidate_only": true,
+  "reports": [],
+  "published": [],
+  "pending": []
+}
