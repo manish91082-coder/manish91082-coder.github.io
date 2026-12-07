@@ -7,8 +7,6 @@ on:
 permissions:
   contents: write
   actions: read
-env:
-  NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
 concurrency:
   group: gramsetu-image-factory-v7
   cancel-in-progress: false
@@ -108,7 +106,7 @@ jobs:
           GRAMSETU_SOURCE_MANIFEST: ${{ needs.prepare.outputs.manifest_path }}
         run: python scripts/gramsetu_parallel_wave_aggregate_v7.py
       - name: Sync candidate records and dashboard snapshot to Neon
-        if: ${{ env.NEON_DATABASE_URL != '' }}
+        if: ${{ vars.GRAMSETU_NEON_SYNC_ENABLED == 'true' }}
         env:
           NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
           GRAMSETU_RUN_ID: ${{ github.run_id }}
@@ -117,7 +115,7 @@ jobs:
           python -m pip install --disable-pip-version-check "psycopg[binary]"
           python scripts/gramsetu_sync_v7_neon.py
       - name: Report Neon sync configuration
-        if: ${{ env.NEON_DATABASE_URL == '' }}
+        if: ${{ vars.GRAMSETU_NEON_SYNC_ENABLED != 'true' }}
         run: echo "NEON_DATABASE_URL secret is not configured; GitHub status.json is updated, Neon sync skipped."
       - name: Commit isolated V7 gallery
         run: |
