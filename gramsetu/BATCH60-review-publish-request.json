@@ -146,6 +146,14 @@
       "source_page_url": "https://www.mptourism.com/waraseoni-sarees-madhya-pradesh.html",
       "expected_source_sha256": "3a55e3d62aae9290392d03ad0c41485273796095c8bffc6bfbab7e8c67284b98",
       "expected_webp_sha256": "c42372af40136ca9818c024875e5b3f026024da38d848a03e92f683d841378c1"
+    },
+    {
+      "sku": "CRAFT-0033",
+      "product_name": "धोकरा / bell-metal animal figurine",
+      "image_url": "https://utkalikaodisha.com/wp-content/uploads/2024/07/2.jpg",
+      "source_page_url": "https://utkalikaodisha.com/product/dhokra-crafted-bull/",
+      "expected_source_sha256": "9722bf6772e5e3fa56cd3c027562bbfbd371eb2a08bab4564bd90de679b1ec54",
+      "expected_webp_sha256": "e1d849bab1ef5c92384b425d00fe5b4d6258bcfcf6b205e2670bc8d04422fd54"
     }
   ]
 }
