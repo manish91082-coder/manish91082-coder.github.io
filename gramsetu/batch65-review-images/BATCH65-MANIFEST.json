@@ -1,0 +1,45 @@
+{
+  "batch": "BATCH65",
+  "images": [
+    {
+      "sku": "MP-0181",
+      "candidate_id": 545,
+      "product_name": "ginger paste",
+      "source_page_url": "https://perkchops.com/ingredients/ginger-paste",
+      "source_image_url": "https://res.cloudinary.com/perkchops/image/upload/c_scale%2Cw_656/v1600259692/ingredients/20208161534/ndfir2rjbilc4sum7xpl.png",
+      "source_bytes": 149740,
+      "source_sha256": "248186f706e2dca49c4e9e3b38ee8ec50055b27a46da133311568343e61fa61a",
+      "webp_bytes": 15224,
+      "webp_sha256": "f18d69b2d166087e62613b351ef06852336a75fb20c939ddaeb42c50ba9204e7",
+      "width": 656,
+      "height": 656,
+      "rights_status": "PENDING_REVIEW",
+      "visual_brand_status": "PASS_PREVIEW_ONLY",
+      "product_form_status": "PASS",
+      "pixel_review_status": "PENDING_REVIEW",
+      "preview_only": true,
+      "human_approved": false,
+      "production_approved": false
+    },
+    {
+      "sku": "MP-0178",
+      "candidate_id": 546,
+      "product_name": "multi-millet dosa mix",
+      "source_page_url": "https://www.delishwithlove.com/collections/millet-dosa",
+      "source_image_url": "https://www.delishwithlove.com/cdn/shop/collections/Dosa_mix_-_collection_1.jpg?v=1731419814",
+      "source_bytes": 127510,
+      "source_sha256": "165ced618c9664f1c4b7c89b4f3f2f5dc997ef34d262543635be1b50a0c5f788",
+      "webp_bytes": 85242,
+      "webp_sha256": "f256cfc33b33fdd0cc5809c768bc0b392c9510fa81821aa8072c7a1e012fbcad",
+      "width": 1007,
+      "height": 1337,
+      "rights_status": "PENDING_REVIEW",
+      "visual_brand_status": "PASS_PREVIEW_ONLY",
+      "product_form_status": "PASS",
+      "pixel_review_status": "PENDING_REVIEW",
+      "preview_only": true,
+      "human_approved": false,
+      "production_approved": false
+    }
+  ]
+}
