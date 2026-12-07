@@ -88,16 +88,30 @@ with DDGS() as ddgs:
     ranked=[]
     for query,res in allres:
       title=res.get("title",""); body=res.get("body",""); url=res.get("href") or res.get("url")
-      overlap=len(expected & tokens(title+" "+body+" "+url))
+      haystack=title+" "+body+" "+url
+      overlap=len(expected & tokens(haystack))
+      phrase=name.lower().strip()
+      title_text=(title+" "+url).lower()
       row["search_results"].append({"query":query,"title":title,"url":url,"snippet":body[:280],"overlap":overlap})
-      if overlap<1: continue
-      if re.search(r"getty|alamy|istock|shutterstock|pinterest|stock photo|powerpoint|pptx|infographic|celebrity|actor|film|movie|sunglasses|sports medicine",title+" "+url,re.I): continue
+      # Strict semantic gate: reject unrelated search-engine leakage before page fetch.
+      blocked=r"getty|alamy|istock|shutterstock|pinterest|stock photo|powerpoint|pptx|infographic|celebrity|actor|film|movie|sunglasses|sports medicine|fetus|medical case|checkpoint charlie|snorkel|tourism|weather report"
+      if re.search(blocked,title+" "+url,re.I): continue
+      min_overlap=1 if len(expected)<=2 else max(2,(len(expected)+1)//2)
+      exact_phrase=phrase and phrase in title_text
+      if overlap<min_overlap and not exact_phrase: continue
       ranked.append((overlap,res))
     ranked.sort(key=lambda x:x[0],reverse=True)
     for overlap,res in ranked[:6]:
       page=res.get("href") or res.get("url")
       try:
         ptitle,ptext,prel,imgs=get_images(page,expected)
+        page_haystack=(ptitle+" "+ptext[:12000]).lower()
+        exact_page=bool(phrase and phrase in page_haystack)
+        page_overlap=len(expected & tokens(page_haystack))
+        required=1 if len(expected)<=2 else max(2,(len(expected)+1)//2)
+        if not exact_page and page_overlap<required:
+          row["pages"].append({"url":page,"title":ptitle or res.get("title"),"search_title":res.get("title"),"search_overlap":overlap,"page_relevance":prel,"images_found":0,"rejected":"STRICT_PRODUCT_TEXT_RELEVANCE"})
+          continue
         row["pages"].append({"url":page,"title":ptitle or res.get("title"),"search_title":res.get("title"),"search_overlap":overlap,"page_relevance":prel,"images_found":len(imgs)})
         if prel<1: continue
         for imurl in imgs:
