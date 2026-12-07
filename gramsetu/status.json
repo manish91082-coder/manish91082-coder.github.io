@@ -5030,8 +5030,13 @@
       "rejected": 40,
       "held": 21,
       "full_size_qa_pending": 36,
+      "neon_rejected_rows": 40,
+      "neon_review_only_rows": 57,
       "production_eligible": 0
-    }
+    },
+    "main_html_qa_filter_commit": "6f3fc414284615b63f78d7ce04fc2e47af8427e9",
+    "gallery_qa_commit": "5a5807df2a2a75196a46fb3a4da52a360d5cd0a8",
+    "qa_audit_commit": "404057bdec46e782b1fee26120eb17d708d72185"
   },
   "visual_brand_screen_candidates": 128,
   "v7_2_benchmark": {
@@ -5209,31 +5214,26 @@
     "dashboard_candidates_added": 8,
     "production_eligible": 0,
     "status": "PASS_CANDIDATE_ONLY",
-    "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/"
+    "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47896660909/gallery/",
+    "visual_qa_rejected": 1,
+    "visible_review_candidates": 7
   },
   "post_recovery_plan": {
-    "next_stage": "V7-97-CANDIDATE-VISUAL-QA",
-    "source_gallery": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/results.json",
-    "source_candidate_count": 97,
+    "next_stage": "V7-57-CANDIDATE-FULL-RESOLUTION-QA",
+    "source_gallery": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/",
+    "source_candidate_count": 57,
+    "thumbnail_rejected": 40,
+    "semantic_provenance_hold": 21,
     "gates": [
-      "exact SKU product form",
-      "visible company/seller logo or brand name",
-      "visible text/watermark",
+      "full-resolution exact SKU form",
+      "brand/logo/label/packaging and watermark",
       "binary integrity and duplicate hash",
-      "source/provenance and rights"
+      "source provenance and usage rights"
     ],
     "automatic_promotion": false,
     "production_eligible": 0,
     "next_discovery_queue": 1013,
-    "full_1110_rerun_forbidden": true,
-    "thumbnail_qa": {
-      "reviewed": 97,
-      "rejected": 40,
-      "held": 21,
-      "full_size_qa_pending": 36,
-      "production_eligible": 0,
-      "audit_file": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/QA-AUDIT.json"
-    }
+    "full_1110_rerun_forbidden": true
   },
   "qa_rejected_product_ids": [
     "MP-0142",
