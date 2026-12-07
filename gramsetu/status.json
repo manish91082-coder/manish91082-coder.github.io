@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T23:40:00+05:30",
+  "updated_at": "2026-12-07T23:45:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -3517,6 +3517,8 @@
     "neon_sync_requires_repo_variable": "GRAMSETU_NEON_SYNC_ENABLED=true",
     "neon_sync_requires_secret": "NEON_DATABASE_URL",
     "current_run_neon_synced_manually": true,
-    "next": "Set repository Actions secret NEON_DATABASE_URL and repository variable GRAMSETU_NEON_SYNC_ENABLED=true once; then V7 aggregate will sync Neon automatically."
+    "next": "Set repository Actions secret NEON_DATABASE_URL and repository variable GRAMSETU_NEON_SYNC_ENABLED=true once; then V7 aggregate will sync Neon automatically.",
+    "qa_label_commit": "b6e5cc9330da4948061db61fcc5f12015f6dab20",
+    "qa_label_behavior": "Only existing PASS/PASS records show thumbnail-screen PASS; new V7 candidate records show unverified candidate pixel/form QA pending."
   }
 }
