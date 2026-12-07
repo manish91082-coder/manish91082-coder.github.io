@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T22:38:00+05:30",
+  "updated_at": "2026-12-07T22:42:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V3 pilot run 47839376758 succeeded: 28 candidate-only previews, 72 pending, 0 production eligible. Wave 002 run 47841140505 completed SUCCESS: 140 requested, 23 candidate-only previews, 117 no-clean-match/pending, 0 production eligible. Source audit found 23 candidates include stock/marketplace/vendor and non-exact-material matches; none credited as production. Worker V4 source-domain denylist and cow-derived material-evidence gate committed. Wave 003 retry run 47841987465 queued for 117 unmatched SKUs using MANIFEST-003; 20-way parallel; candidate-only. No production images embedded.",
+  "site_status": "V3 pilot run 47839376758 succeeded: 28 candidate-only previews, 72 pending, 0 production eligible. Wave 002 run 47841140505 completed SUCCESS: 140 requested, 23 candidate-only previews, 117 no-clean-match/pending, 0 production eligible. Source audit found 23 candidates include stock/marketplace/vendor and non-exact-material matches; none credited as production. Worker V4 source-domain denylist and cow-derived material-evidence gate committed. Wave 003 retry run 47841987465 running: prepare SUCCESS, 20 discover jobs created, 19 in progress at latest poll, no failed jobs for 117 unmatched SKUs using MANIFEST-003; 20-way parallel; candidate-only. No production images embedded.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -2812,10 +2812,15 @@
     },
     "wave_003": {
       "run_id": 47841987465,
-      "status": "QUEUED",
+      "status": "RUNNING",
       "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-003.json",
       "requested_skus": 117,
-      "purpose": "Retry Wave 002 no-clean-match SKUs under V4 denylist and material evidence gates."
+      "purpose": "Retry Wave 002 no-clean-match SKUs under V4 denylist and material evidence gates.",
+      "jobs_total": 21,
+      "jobs_completed": 1,
+      "prepare_status": "SUCCESS",
+      "discover_jobs_created": 20,
+      "failed_jobs": 0
     }
   }
 }
