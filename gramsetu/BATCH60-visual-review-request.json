@@ -1,27 +1,111 @@
 {
   "batch": "BATCH60",
-  "purpose": "Full-resolution review of three additional compost and bio-slurry candidates. Verify exact product form and no company/seller logo before acceptance.",
+  "purpose": "Fifteen Madhya Pradesh source image variants: seven Gwalior CBG/dry bio-manure evidence photos from PIB and eight button mushroom compost product images from Rewa/Jabalpur suppliers. Inspect all full-resolution pixels, select only actual product material photos without logos.",
   "items": [
     {
-      "sku": "KBR-04-023",
-      "product_name": "सूखी बायो-स्लरी खाद (Dry Bio-Slurry Manure)",
+      "sku": "KBR-04-023-v1",
+      "product_name": "Adarsh Gaushala Gwalior CBG plant / dry bio-manure evidence 1",
       "category": "biogas",
-      "image_url": "https://cdn-img.freshdi.com/640x640/files/716c5c10223ea894bd0fdc5e6a5bda81.png",
-      "source_page_url": "https://freshdi.com/product/Cow-Dung-manure-QKpCVp"
+      "image_url": "https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9768_20260902_10000501.png",
+      "source_page_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2315501&lang=11&reg=6"
     },
     {
-      "sku": "KBR-04-024",
-      "product_name": "ऑर्गेनिक कम्पोस्ट (Organic Compost)",
+      "sku": "KBR-04-023-v2",
+      "product_name": "Adarsh Gaushala Gwalior CBG plant / dry bio-manure evidence 2",
       "category": "biogas",
-      "image_url": "https://amgardens.com/cdn/shop/files/EvergreenCompost_Manure1.jpg?v=1716571221&width=1200",
-      "source_page_url": "https://amgardens.com/products/black-kow-manure-copy"
+      "image_url": "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/sep/image003_20260927115139_aed84a.jpg",
+      "source_page_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2315501&lang=11&reg=6"
     },
     {
-      "sku": "KBR-04-039",
-      "product_name": "मशरूम कम्पोस्ट बेस (Mushroom Compost Base)",
+      "sku": "KBR-04-023-v3",
+      "product_name": "Adarsh Gaushala Gwalior CBG plant / dry bio-manure evidence 3",
       "category": "biogas",
-      "image_url": "https://mobileimages.lowes.com/productimages/6bc29458-f2de-4f2a-9313-9735aa500d82/75112221.png?size=pdhism",
-      "source_page_url": "https://www.lowes.com/pd/Organic-Valley-40-lb-Compost-Provides-Organic-Nutrients/999989434"
+      "image_url": "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/sep/image004_20260927115207_ebc662.jpg",
+      "source_page_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2315501&lang=11&reg=6"
+    },
+    {
+      "sku": "KBR-04-023-v4",
+      "product_name": "Adarsh Gaushala Gwalior CBG plant / dry bio-manure evidence 4",
+      "category": "biogas",
+      "image_url": "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/sep/image005_20260927115237_6d9e86.jpg",
+      "source_page_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2315501&lang=11&reg=6"
+    },
+    {
+      "sku": "KBR-04-023-v5",
+      "product_name": "Adarsh Gaushala Gwalior CBG plant / dry bio-manure evidence 5",
+      "category": "biogas",
+      "image_url": "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/sep/image006_20260927115250_7229cb.jpg",
+      "source_page_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2315501&lang=11&reg=6"
+    },
+    {
+      "sku": "KBR-04-023-v6",
+      "product_name": "Adarsh Gaushala Gwalior CBG plant / dry bio-manure evidence 6",
+      "category": "biogas",
+      "image_url": "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/sep/image007_20260927115317_427b17.jpg",
+      "source_page_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2315501&lang=11&reg=6"
+    },
+    {
+      "sku": "KBR-04-023-v7",
+      "product_name": "Adarsh Gaushala Gwalior CBG plant / dry bio-manure evidence 7",
+      "category": "biogas",
+      "image_url": "https://static.pib.gov.in/WriteReadData/userfiles/image/2026/sep/image008_20260927115417_2634c4.jpg",
+      "source_page_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2315501&lang=11&reg=6"
+    },
+    {
+      "sku": "KBR-04-039-v8",
+      "product_name": "Madhya Pradesh Button Mushroom Compost image 1",
+      "category": "biogas",
+      "image_url": "https://img1.exportersindia.com/product_images/bc-full/2026/1/14062981/button-mushroom-compost-1767285306-8260120.jpg",
+      "source_page_url": "https://www.exportersindia.com/product-detail/button-mushroom-compost-3413479892.htm"
+    },
+    {
+      "sku": "KBR-04-039-v9",
+      "product_name": "Madhya Pradesh Button Mushroom Compost image 2",
+      "category": "biogas",
+      "image_url": "https://img1.exportersindia.com/product_images/bc-full/2026/1/14062981/button-mus-1767284477_8260120_2716940.jpg",
+      "source_page_url": "https://www.exportersindia.com/product-detail/button-mushroom-compost-3413479892.htm"
+    },
+    {
+      "sku": "KBR-04-039-v10",
+      "product_name": "Madhya Pradesh Button Mushroom Compost image 3",
+      "category": "biogas",
+      "image_url": "https://img1.exportersindia.com/product_images/bc-full/2026/1/14062981/button-mus-1767284527_8260120_2716942.jpg",
+      "source_page_url": "https://www.exportersindia.com/product-detail/button-mushroom-compost-3413479892.htm"
+    },
+    {
+      "sku": "KBR-04-039-v11",
+      "product_name": "Madhya Pradesh Button Mushroom Compost image 4",
+      "category": "biogas",
+      "image_url": "https://img1.exportersindia.com/product_images/bc-full/2026/1/14062981/button-mus-1767284795_8260120_2716944.jpg",
+      "source_page_url": "https://www.exportersindia.com/product-detail/button-mushroom-compost-3413479892.htm"
+    },
+    {
+      "sku": "KBR-04-039-v12",
+      "product_name": "Madhya Pradesh Button Mushroom Compost image 5",
+      "category": "biogas",
+      "image_url": "https://img1.exportersindia.com/product_images/bc-full/2026/1/14062981/screenshot-1767285326_8260120_2716945.jpg",
+      "source_page_url": "https://www.exportersindia.com/product-detail/button-mushroom-compost-3413479892.htm"
+    },
+    {
+      "sku": "KBR-04-039-v13",
+      "product_name": "Madhya Pradesh Button Mushroom Compost image 6",
+      "category": "biogas",
+      "image_url": "https://2.wlimg.com/product_images/bc-500/2026/8/15915001/button-mushroom-compost-9152342-pv1.jpeg",
+      "source_page_url": "https://www.agromush.co.in/products.htm"
+    },
+    {
+      "sku": "KBR-04-039-v14",
+      "product_name": "Madhya Pradesh Button Mushroom Compost image 7",
+      "category": "biogas",
+      "image_url": "https://2.wlimg.com/product_images/bc-500/2026/8/15915001/nutrient-rich-button-mushroom-compost-9152444-pv1.jpeg",
+      "source_page_url": "https://www.agromush.co.in/products.htm"
+    },
+    {
+      "sku": "KBR-04-039-v15",
+      "product_name": "Madhya Pradesh Button Mushroom Compost image 8",
+      "category": "biogas",
+      "image_url": "https://2.wlimg.com/product_images/bc-500/2026/8/15915001/organic-button-mushroom-compost-9152421-pv1.jpeg",
+      "source_page_url": "https://www.agromush.co.in/products.htm"
     }
   ]
 }
