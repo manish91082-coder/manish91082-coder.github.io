@@ -840,3 +840,13 @@ Continue the existing selected-200 pending queue at 131 SKUs, not from the first
 - Hard gates retained: exact product form/material, no visible company/seller brand/logo/name/watermark, no cross-SKU image reuse, no AI-generated substitute presented as a real product photo, and no production promotion without rights clearance and human approval.
 - Immediate next execution: construct the next 100-SKU manifest from the live 121 pending selected-200 rows, not from an old static list; run duplicate/brand/form/access preflight, then publish successful binaries in 20–25-image chunks. Continue all remaining eligible rows after the selected-200 tranche.
 - This commit records the strategy and does not inflate image-completion counts. Current truth: 73 preview-published/right-pending, 6 mapping holds, 121 discovery pending, 0 human approvals, 0 production embeds.
+
+
+## 53. BULK-WAVE-001 live 100-SKU manifest generated — 7 December 2026
+
+- Queried the live Neon `gramsetu_selected_scope_skus` table, filtered strictly to `PENDING_DISCOVERY`, and joined historical candidate/media counts by product_id before creating the manifest.
+- Created `gramsetu/BULK-WAVE-001-MANIFEST.csv` with **100 unique SKU rows**. Each row includes product ID/name, category, priority, baseline visual state, next action and prior candidate/media row counts to prevent blind rediscovery.
+- The manifest is a discovery/preflight work queue, not 100 claimed image completions. Historical candidate counts are retained so every source must be re-audited, and duplicate image URLs/hashes must be rejected.
+- Wave mix is led by priority P1 Gobar, Gomutra and Panchagavya SKUs, followed by P2 biogas/fertilizer rows. Existing candidate-rich records are deliberately included for alternate-source resolution, not counted as zero-history.
+- Current selected-scope truth remains 73 preview-published/right-pending, 6 mapping holds, 121 pending discovery; 0 human approvals and 0 production embeds.
+- Next: execute source research and candidate preflight for this exact manifest, then stage only the verified successes in 20–25 image binary chunks. Do not move to a new manifest until all 100 rows have a recorded terminal discovery state.
