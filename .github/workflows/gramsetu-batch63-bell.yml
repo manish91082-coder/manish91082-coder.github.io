@@ -1,0 +1,79 @@
+name: GramSetu BATCH63 Bell Metal Review Publish
+on:
+  push:
+    paths:
+      - 'gramsetu/.run-batch63-bell'
+permissions:
+  contents: write
+jobs:
+  publish-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download and convert bell metal hanging bell
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/gramsetu-batch63
+          curl -fL --retry 3 --retry-delay 2 'https://www.indianshelf.in/file/media/2024-07/64925Handcrafted-Traditional-Hanging-Temple-Bell-Made-of-Bell-Metal-SNH-240-%285%29.JPG' -o /tmp/gramsetu-batch63/original.jpg
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+          import hashlib, json
+          src=Path('/tmp/gramsetu-batch63/original.jpg')
+          with Image.open(src) as im:
+              im=ImageOps.exif_transpose(im).convert('RGB')
+              w,h=im.size
+              assert w >= 400 and h >= 400,(w,h)
+              out=Path('/tmp/gramsetu-batch63/CRAFT-0038.webp')
+              im.save(out,'WEBP',quality=90,method=6)
+          data=out.read_bytes()
+          report={'batch':'BATCH63','sku':'CRAFT-0038','candidate_id':536,
+            'source_page_url':'https://www.indianshelf.in/handcrafted-traditional-hanging-temple-bell-made-of-bell-metal/',
+            'source_image_url':'https://www.indianshelf.in/file/media/2024-07/64925Handcrafted-Traditional-Hanging-Temple-Bell-Made-of-Bell-Metal-SNH-240-%285%29.JPG',
+            'source_bytes':src.stat().st_size,'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),
+            'webp_bytes':len(data),'webp_sha256':hashlib.sha256(data).hexdigest(),'width':w,'height':h,
+            'visual_brand_status':'PASS_PREVIEW_ONLY','product_form_status':'PASS','rights_status':'UNKNOWN',
+            'regional_provenance':'Central India stated; Datia/Tikamgarh not independently verified',
+            'preview_only':True,'human_approved':False,'production_approved':False}
+          Path('/tmp/gramsetu-batch63/report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          PY
+      - name: Publish review-only image and update existing gallery
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p gramsetu/batch63-review-images
+          cp /tmp/gramsetu-batch63/CRAFT-0038.webp gramsetu/batch63-review-images/CRAFT-0038.webp
+          cp /tmp/gramsetu-batch63/report.json gramsetu/batch63-review-images/CRAFT-0038-MANIFEST.json
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          p=Path('gramsetu/batch60-review-gallery.html')
+          html=p.read_text(encoding='utf-8')
+          marker='id="batch63-CRAFT-0038"'
+          if marker not in html:
+              card='''<article class="card" id="batch63-CRAFT-0038"><img loading="lazy" src="batch63-review-images/CRAFT-0038.webp" alt="Bell metal hanging temple bell"><div><h2>CRAFT-0038</h2><p>Handmade metal bell / bell décor</p><p class="meta">Bell-metal material and hanging bell form confirmed · visible brand screen PASS on source preview · full-resolution pixel review PENDING · Central India provenance stated, Datia/Tikamgarh not verified · rights UNKNOWN · review only</p><p><a href="https://www.indianshelf.in/handcrafted-traditional-hanging-temple-bell-made-of-bell-metal/" target="_blank" rel="noopener">Source product page</a></p></div></article>'''
+              html=html.replace('</main>',card+'</main>')
+          p.write_text(html,encoding='utf-8')
+          report=json.loads(Path('gramsetu/batch63-review-images/CRAFT-0038-MANIFEST.json').read_text(encoding='utf-8'))
+          Path('gramsetu/batch63-review-images/BATCH63-MANIFEST.json').write_text(json.dumps({'batch':'BATCH63','images':[report],'production_approved':False},ensure_ascii=False,indent=2),encoding='utf-8')
+          PY
+      - name: Commit review-only asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gramsetu/batch63-review-images gramsetu/batch60-review-gallery.html
+          git commit -m "GramSetu: add bell metal hanging bell review image"
+          git push
+      - name: Upload QA report
+        uses: actions/upload-artifact@v4
+        with:
+          name: gramsetu-batch63-bell-metal-qa
+          path: /tmp/gramsetu-batch63/report.json
+          if-no-files-found: error
