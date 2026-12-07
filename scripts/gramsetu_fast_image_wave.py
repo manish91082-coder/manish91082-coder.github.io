@@ -51,7 +51,7 @@ def search_item(item):
             if BAD.search(title+" "+image_url): continue
             title_tokens=toks(title+" "+urlparse(image_url).path.replace("-"," "))
             overlap=len(expected & title_tokens)
-            min_overlap=1 if len(expected)<=2 else 2
+            min_overlap=1 if len(expected)==1 else 2
             if overlap<min_overlap: continue
             results.append({"image_url":image_url,"source_page_url":page_url or image_url,"title":title,"query":q,"overlap":overlap})
     return item,results[:6]
@@ -78,7 +78,7 @@ def process(payload):
             b=io.BytesIO(); im.save(b,"WEBP",quality=88,method=6)
             webp=b.getvalue(); wsha=hashlib.sha256(webp).hexdigest()
             target=IMG/f"{sku}.webp"
-            return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"image_path":str(target),"image_bytes":webp,"source_page_url":cand["source_page_url"],"source_image_url":cand["image_url"],"source_title":cand["title"],"source_sha256":sha,"webp_sha256":wsha,"width":im.width,"height":im.height,"ocr_text":[],"candidates_checked":tried}
+            return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"image_path":str(target),"image_bytes":webp,"source_page_url":cand["source_page_url"],"source_image_url":cand["image_url"],"source_title":cand["title"],"source_sha256":sha,"webp_sha256":wsha,"width":im.width,"height":im.height,"ocr_text":[],"candidates_checked":tried,"review_status":"UNVERIFIED_CANDIDATE_ONLY","human_approved":False,"production_eligible":False}
         except Exception:
             continue
     return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"result":"NO_CLEAN_MATCH","candidates_checked":tried}
@@ -101,10 +101,10 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=int(os.environ.get("GRAMS
 # Build directly served HTML gallery with one clean image per successful SKU.
 cards=[]
 for x in accepted:
-    cards.append(f'<article><img loading="lazy" src="{html.escape(x["public_image_url"])}" alt="{html.escape(x["product_name"])}"><div><b>{html.escape(x["product_id"])}</b><p>{html.escape(x["product_name"])}</p><small>{x["width"]}×{x["height"]} px · brand-text OCR clear</small><p><a href="{html.escape(x["source_page_url"],quote=True)}" target="_blank" rel="noopener">Source</a></p></div></article>')
-page='<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GramSetu Fast Image Wave 001</title><style>body{font-family:system-ui;margin:0;background:#f3f6f5;color:#19333b}header{background:#153747;color:#fff;padding:24px}main{max-width:1200px;margin:auto;padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}article{background:white;border:1px solid #dce5e3;border-radius:12px;overflow:hidden}img{width:100%;height:210px;object-fit:contain;background:#fff}article div{padding:12px}p{margin:6px 0}small{color:#61737a}</style><header><h1>GramSetu · '+BATCH+'</h1><p>100 live pending SKU · साफ़ brand-text-free product image · सीधे प्रकाशित सफल matches</p><b>'+str(len(accepted))+' images published · '+str(len(failures))+' pending/skip</b></header><main><div class="grid">'+''.join(cards)+'</div></main></html>'
+    cards.append(f'<article><img loading="lazy" src="{html.escape(x["public_image_url"])}" alt="{html.escape(x["product_name"])}"><div><b>{html.escape(x["product_id"])}</b><p>{html.escape(x["product_name"])}</p><small>{x["width"]}×{x["height"]} px · OCR clear · UNVERIFIED CANDIDATE · visual QA required</small><p><a href="{html.escape(x["source_page_url"],quote=True)}" target="_blank" rel="noopener">Source</a></p></div></article>')
+page='<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GramSetu Fast Image Wave 001</title><style>body{font-family:system-ui;margin:0;background:#f3f6f5;color:#19333b}header{background:#153747;color:#fff;padding:24px}main{max-width:1200px;margin:auto;padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}article{background:white;border:1px solid #dce5e3;border-radius:12px;overflow:hidden}img{width:100%;height:210px;object-fit:contain;background:#fff}article div{padding:12px}p{margin:6px 0}small{color:#61737a}</style><header><h1>GramSetu · '+BATCH+'</h1><p>100 live pending SKU · OCR-screened candidate images · human visual QA pending</p><b>'+str(len(accepted))+' candidate images · '+str(len(failures))+' pending/skip</b></header><main><div class="grid">'+''.join(cards)+'</div></main></html>'
 (OUT/"index.html").write_text(page,encoding="utf-8")
-report={"batch":BATCH,"requested_skus":len(items),"images_published":len(accepted),"skus_without_clean_match":len(failures),"policy":manifest["policy"],"published":accepted,"pending":failures}
+report={"batch":BATCH,"requested_skus":len(items),"candidate_images":len(accepted),"human_approved":0,"production_eligible":0,"skus_without_clean_match":len(failures),"policy":manifest["policy"],"published":accepted,"pending":failures}
 (OUT/"results.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
 # A compact contact sheet for quick operational verification.
 tiles=[]
