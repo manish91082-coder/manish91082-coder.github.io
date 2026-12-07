@@ -19,7 +19,7 @@
   "new_html_embedded": 88,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Isolated retry run 47817502625 COMPLETED SUCCESS: 13/13 shards, aggregate success; 75 SKU requests, 17 unique image candidates, 58 no-clean-match/pending. All 17 original WebP assets were downloaded from run artifacts and pixel-inspected. 16 rejected for wrong SKU/product form, visible branding/logo, watermark, or unsupported product identity. CRAFT-0053 cane floor lamp passed assistant visual screening (correct cane lamp form; no visible logo/watermark), but remains human-approval pending and is not production-approved. 0 human-approved, 0 production-approved, 0 Neon writes. Isolated retry gallery updated with rejection labels.",
+  "site_status": "Isolated retry run 47817502625 completed SUCCESS: 13/13 discover shards, aggregate-publish SUCCESS, 75 requested, 17 unique candidates, 58 pending/no-clean-match. Downloaded all 13 artifacts and inspected all 17 original WebP files in contact sheet: 16 visual rejects; CRAFT-0053 is one provisional assistant visual-screen pass only, human approval pending. Results JSON records explicit rejection reasons and status. Human-approved=0, production-approved=0, Neon writes=0. Retry gallery: https://manish91082-coder.github.io/gramsetu/parallel-image-factory-retry-001/",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
