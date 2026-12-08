@@ -3747,3 +3747,13 @@
 - Neon candidate ledger updated: 6 REJECTED/REJECT, 4 remain WEBP_READY/PENDING with per-SKU notes. Public snapshot updated; rejected IDs excluded from main candidate grid. V14 SOURCE-QA-AUDIT.json and gallery labels published.
 - Pixel-level QA PASS: 0. Rights UNKNOWN for all 10. Production eligible 0.
 - Next: prepare V15 from 101 safe unique SKUs, excluding all V14 IDs and prior candidate/QA dispositions. Keep 20-way parallel discovery and incremental Neon sync.
+
+
+## 42. V15 final 100-SKU manifest prepared and single-run trigger configured — 8 December 2026
+
+- V14 run #17 / 48016397477 completed SUCCESS: 20/20 shards, 10 candidate WebP files, 6 source/duplicate rejects, 4 source holds, 0 pixel-level QA PASS. Neon sync and gallery publication succeeded.
+- Recomputed the safe pending-only queue after V14 using MANIFEST-1110, current non-rejected Neon candidate IDs, V7 benchmark, V8/V9/V10/V11/V12/V13/V14 manifests and QA dispositions. Exact remaining safe queue: 101 unique SKUs.
+- Created `MANIFEST-V15-PENDING-100.json` in commit 9971ee4fe9d340b0c1bf371221081e94345d97c3. It contains exactly 100 unique SKUs, category-stratified and P1-first; one final SKU remains: OPP-0096 (गोबर आधारित seedling pots).
+- V15 quotas: {"gobar":58,"gomutra":16,"panchagavya":12,"biogas":12,"dairy":1,"local-food":1}.
+- Updated status.json, dashboard and EXECUTE-V7.json to point to V15. The EXECUTE-V7.json path update is the only trigger; exactly one Actions run is expected. Do not dispatch a duplicate.
+- After V15: process OPP-0096 in a dedicated one-SKU final pass, reconcile the separate 45-entry reserve, then produce a final SKU-level accounting of the 1,110 refresh queue and production-ready subset. Rights remain UNKNOWN until verified.
