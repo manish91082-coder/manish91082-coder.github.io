@@ -41,6 +41,17 @@ elif (
     and recovered.get("gallery_published") is True
 ):
     run_id=latest_run_id
+elif (
+    str(dashboard.get("retry_dispatcher",{}).get("requeue_failed_run_id",""))==latest_run_id
+    and dashboard.get("retry_dispatcher",{}).get("requeue_allowed") is True
+):
+    # Known worker-code failure: reuse the most recent completed successful run
+    # for backlog reconciliation. Failed-run IDs remain in the persistent queue.
+    prior_success=next((r for r in runs if r.get("status")=="completed" and r.get("conclusion")=="success"),None)
+    if not prior_success:
+        print(json.dumps({"dispatch":"SKIPPED_NO_PRIOR_SUCCESS_FOR_REQUEUE","latest":latest}))
+        sys.exit(0)
+    run_id=str(prior_success["databaseId"])
 else:
     print(json.dumps({"dispatch":"SKIPPED_LATEST_RUN_NOT_SUCCESSFUL","latest":latest,"recovery_checkpoint":recovered}))
     sys.exit(0)
