@@ -3630,3 +3630,5 @@
 - V9 run #12 completed SUCCESS (20/20 shards, aggregate and Neon sync success). Rights remain UNKNOWN and production eligibility 0.
 
 - V10 push-triggered execution has started automatically as GitHub Actions run #13 (ID 48009452706). At the latest checkpoint the prepare job was in progress. Do not manually launch a duplicate run.
+
+- V10 run #13 progress checkpoint: 5/20 discovery shards completed successfully, 15 remained in progress, zero shard failures. Status.json updated. Do not dispatch another copy.
