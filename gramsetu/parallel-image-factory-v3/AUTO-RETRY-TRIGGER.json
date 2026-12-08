@@ -3,7 +3,7 @@
   "trigger": "start bounded retry controller",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-08T12:12:30Z",
-  "retry_attempt": 8,
-  "note": "Continue after recovered V7 run 48056447633 SUCCESS. Reconcile 25 published / 175 pending, then select next 200 untouched IDs. Apply BRAND-FREE-v2 + SKU-FORM-GATES-v5; validate worker syntax before fan-out."
+  "created_at": "2026-12-08T12:20:30Z",
+  "retry_attempt": 9,
+  "note": "Continue after wave 5 run 48057134372 SUCCESS and source-title audit. Reconcile 18 retained preview candidates / 26 source-QA rejects / 182 pending from the 200-SKU wave. Dispatch the next 200 untouched backlog IDs with BRAND-FREE-v2 + SKU-FORM-GATES-v5 and the new aggregator SOURCE_QA_REJECT-v1 gate. Run py_compile preflight before fan-out."
 }
