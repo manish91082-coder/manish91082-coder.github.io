@@ -20,7 +20,7 @@ BAD=re.compile(r"watermark|logo|banner|sprite|icon|avatar|infographic|collage|po
 # as image evidence. Keep this configurable via GRAMSETU_SOURCE_DENYLIST.
 DEFAULT_DENYLIST={"dreamstime.com","freepik.com","vecteezy.com","pikbest.com","istockphoto.com","rawpixel.com","ftcdn.net","depositphotos.com","pngtree.com","stock.adobe.com","shutterstock.com","gettyimages.com","123rf.com","alamy.com","canstockphoto.com","bigstockphoto.com","stockvault.net","picfair.com","turbosquid.com","nicepng.com","pinterest.com","youtube.com","youtu.be"}
 DENYLIST={x.strip().lower() for x in os.environ.get("GRAMSETU_SOURCE_DENYLIST",",".join(sorted(DEFAULT_DENYLIST))).split(",") if x.strip()}
-NON_PRODUCT_SOURCE = re.compile(r"\b(?:facts?\.net|news|association|initiative|high jump|supply chain|identification system|pics? in hd|images? png|3d model|blog|how to|tutorial|guide|article|spoiler|tonight|wwe|scheme|athletics)\b|similarpng|pngitem|pngall|free transparent backgrounds",re.I)
+NON_PRODUCT_SOURCE = re.compile(r"\b(?:facts?\.net|news|association|initiative|high jump|supply chain|identification system|pics? in hd|images? png|3d model|blog|how to|tutorial|guide|article|spoiler|tonight|wwe|scheme|athletics)\b|similarpng|pngitem|pngall|free transparent backgrounds|business making|making best out of waste|pulses processing|product category|category page",re.I)
 def source_blocked(page_url,image_url):
     for value in (page_url or "", image_url or ""):
         host=(urlparse(value).hostname or "").lower()
@@ -96,6 +96,14 @@ def passes_product_form_gate(item,title,page_url):
       (("flower crop nutrient",),("flower crop nutrient","flowering plant fertilizer","flower nutrient"),("pics","photos","images","hd")),
       (("global horticulture pack",),("horticulture pack","nursery pack","garden input pack"),("energy","supply chain","crisis")),
       (("high value nursery input",),("nursery input","nursery plant nutrient","seedling input"),("high jump","athletics")),
+      (("wooden furniture",),("furniture","chair","table","bed","cabinet","sofa","wardrobe","stool","bench","desk"),("spoon","cutlery","utensil")),
+      (("nimadi dal pithi","dal pithi","pithi"),("dal pithi","nimadi pithi","pithi recipe"),("pulses processing","raw pulses","pulses category")),
+      (("dal bafla","dal baati","dal bati","bafla"),("dal bafla","dal baati","dal bati","bafla"),("pulses processing","raw pulses","pulses category")),
+      (("dal paniye","dal panniye","paniye"),("dal paniye","paniye","alirajpur dal"),("pulses processing","raw pulses","pulses category")),
+      (("eco luxury range",),("eco luxury range","gobar luxury range","cow dung luxury range"),("business making","best out of waste","article","blog")),
+      (("kadaknath chicken",),("kadaknath","black chicken"),("chicken feed","poultry equipment")),
+      (("damoh gram",),("bengal gram","chickpea","gram"),("gram flour","besan")),
+      (("cloth jacket","artisan jacket"),("jacket","coat","outerwear"),("fabric roll","fabric swatch")),
       (("vehicle grade bio cng",),("vehicle grade bio cng","bio cng","compressed biogas"),("scheme","university","buses","news")),
     ]
     for triggers,required,forbidden in rules:
@@ -121,7 +129,7 @@ HINDI_HINTS = {
     "दीया":"diya lamp", "दीपक":"diya lamp", "दही":"curd yogurt", "मक्खन":"butter",
     "घी":"ghee clarified butter", "दूध":"milk", "पनीर":"paneer cheese",
     "आटा":"flour", "गेहूँ":"wheat", "चावल":"rice", "धान":"paddy rice",
-    "दाल":"lentils pulses", "चना":"chickpea gram", "मक्का":"maize corn", "ज्वार":"jowar sorghum", "मूंग":"moong mung green gram", "मूँग":"moong mung green gram", "लाल":"red", "पाउडर":"powder",
+    "दाल":"lentils pulses", "चना":"chickpea gram", "मक्का":"maize corn", "ज्वार":"jowar sorghum", "मूंग":"moong mung green gram", "मूँग":"moong mung green gram", "लाल":"red", "पाउडर":"powder", "पिठी":"pithi", "बाफला":"bafla", "पानिये":"paniye",
     "कोदो":"kodo millet", "कुटकी":"kutki little millet", "महुआ":"mahua flower",
     "हल्दी":"turmeric", "अदरक":"ginger", "लहसुन":"garlic", "प्याज":"onion",
     "सरसों":"mustard", "राई":"mustard seed", "धनिया":"coriander",
