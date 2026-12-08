@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T13:30:00+05:30",
+  "updated_at": "2026-12-08T13:47:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -5849,7 +5849,7 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-08T13:30:00+05:30",
+    "at": "2026-12-08T13:47:00+05:30",
     "completed_batch": "V9 100-SKU pending-only",
     "workflow_run_id": "48008559269",
     "workflow_run_number": 12,
@@ -5861,7 +5861,12 @@
       "reject": 10
     },
     "remaining_queue": 646,
-    "next_action": "Prepare V10 pending-only category-stratified manifest; exclude all V8 and V9 SKUs and historical active candidates."
+    "next_batch": "V10 100-SKU pending-only",
+    "next_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-V10-PENDING-100.json",
+    "next_action": "Update EXECUTE-V7.json to V10 manifest and allow one push-triggered workflow run.",
+    "user_side_human_approval_required": false,
+    "rights_status": "UNKNOWN",
+    "production_eligible": 0
   },
   "visual_brand_screen_candidates": 215,
   "v7_2_benchmark": {
@@ -6478,5 +6483,38 @@
     "remaining_queue": 646,
     "production_eligible": 0,
     "rights_status": "UNKNOWN"
+  },
+  "targeted_discovery_v10": {
+    "batch": "GRAMSETU-V10-PENDING-ONLY-100",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V10-PENDING-100.json",
+    "source_queue": 646,
+    "requested_skus": 100,
+    "remaining_queue_after_selection": 546,
+    "category_counts": {
+      "gobar": 11,
+      "gomutra": 8,
+      "panchagavya": 8,
+      "biogas": 8,
+      "dairy": 10,
+      "local-food": 10,
+      "crafts": 8,
+      "grains": 8,
+      "produce": 6,
+      "flours": 5,
+      "pulses": 5,
+      "spices": 5,
+      "homecare": 3,
+      "pantry": 2,
+      "textiles": 2,
+      "rural-enterprise": 1
+    },
+    "priority": "P1 first within each category",
+    "status": "READY_TO_DISPATCH",
+    "human_approval_required": false,
+    "production_eligible": 0,
+    "rights_status": "UNKNOWN",
+    "manifest_commit": "aa421bc4ea98125454e941a23d3122c44f56daab",
+    "workflow_run_id": null,
+    "dispatch_note": "V10 manifest ready. EXECUTE-V7.json will be updated last to trigger exactly one run. V8 and V9 manifest IDs are excluded."
   }
 }
