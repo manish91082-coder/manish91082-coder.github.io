@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T11:36:28.128Z",
+  "updated_at": "2026-12-08T11:40:09.277Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 469,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Discovery policy v2: accept exact product-form, brand-free product photos including plain unbranded packaging; generic product/ingredient/quantity text allowed, visible brand/logo/company identity and photographer watermark rejected. Rights UNKNOWN does not block review-gallery preview; it still blocks production approval. Latest 1,110-SKU sweep found 96 candidates and 1,014 no-clean-match due restrictive search/OCR/source filters. V7 worker filters widened and search concurrency tuned; autonomous 200-SKU retries will prioritize never-tried SKUs before retries.",
+  "site_status": "BRAND-FREE-v2 retry wave in progress: 200 SKUs, 20-way matrix. 38 candidate images have reached Neon across 13 shard batches so far; 8/20 shard jobs completed at last checkpoint. Final aggregate, gallery integration and Pages publication pending. Rights UNKNOWN does not block preview; production gate remains separate.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -9688,5 +9688,17 @@
     "historical_count_delta_status": "RETIRED_AS_UNMAPPED_COUNT_ONLY_NOT_MISSING_SKUS",
     "production_eligible": 0,
     "image_catalogue_complete": false
+  },
+  "latest_retry_wave": {
+    "run_id": 48051639120,
+    "controller_run_id": 48051480059,
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261208T113758Z.json",
+    "requested_skus": 200,
+    "candidates_synced_so_far": 38,
+    "completed_shards": 8,
+    "total_shards": 20,
+    "workflow_status": "IN_PROGRESS",
+    "policy": "BRAND-FREE-v2",
+    "production_eligible": 0
   }
 }
