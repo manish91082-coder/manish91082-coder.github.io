@@ -50,7 +50,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0262.webp",
           "public_image_url": "./images/MP-0262.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "ABP LIVE publisher logo visibly present; reject.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -125,7 +130,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0119.webp",
           "public_image_url": "./images/MP-0119.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Whole dried red chilli; clean product-only image, no visible brand/watermark.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         },
         {
           "product_id": "MP-0246",
@@ -146,7 +156,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0246.webp",
           "public_image_url": "./images/MP-0246.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Image/source is Nilgiris saree, not Chanderi; regional SKU mismatch.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -334,7 +349,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0041.webp",
           "public_image_url": "./images/MP-0041.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Sehore wooden toy walker visually matches wooden-toy listing; preview only.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         },
         {
           "product_id": "LOCAL-0006",
@@ -355,7 +375,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/LOCAL-0006.webp",
           "public_image_url": "./images/LOCAL-0006.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Image shows raw lentils, not Malwa dal-bafla.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -483,7 +508,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0068.webp",
           "public_image_url": "./images/MP-0068.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Visible Lovepik watermark/logo.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         },
         {
           "product_id": "MP-0077",
@@ -504,7 +534,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0077.webp",
           "public_image_url": "./images/MP-0077.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Orange squash bottle has printed commercial label/packaging.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -572,7 +607,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/KBR-01-009.webp",
           "public_image_url": "./images/KBR-01-009.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Stylized/illustrative yogurt cup, not a real product photograph.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -647,7 +687,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/KBR-01-012.webp",
           "public_image_url": "./images/KBR-01-012.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Salted lassi in glass; clean image without visible branding.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -722,7 +767,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/KBR-01-013.webp",
           "public_image_url": "./images/KBR-01-013.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Source title is butter/makhan and image is not buttermilk.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         },
         {
           "product_id": "MP-0086",
@@ -743,7 +793,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0086.webp",
           "public_image_url": "./images/MP-0086.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Unbranded bamboo woven trays/baskets; correct visible product form.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         },
         {
           "product_id": "KBR-05-005",
@@ -764,7 +819,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/KBR-05-005.webp",
           "public_image_url": "./images/KBR-05-005.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Branded Panchagavya container and printed label.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -825,7 +885,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0087.webp",
           "public_image_url": "./images/MP-0087.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Unbranded bamboo lamp; exact product form visible.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -900,7 +965,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/KBR-01-016.webp",
           "public_image_url": "./images/KBR-01-016.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Moksha-branded paneer packaging; packaging not allowed.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         },
         {
           "product_id": "MP-0117",
@@ -921,7 +991,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0117.webp",
           "public_image_url": "./images/MP-0117.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Visible supplier footer/contact/logo watermark.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         },
         {
           "product_id": "MP-0039",
@@ -942,7 +1017,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0039.webp",
           "public_image_url": "./images/MP-0039.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Thickness/woodworking machine, not an established agricultural-tool SKU.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -1003,7 +1083,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/KBR-01-017.webp",
           "public_image_url": "./images/KBR-01-017.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Source URL is chicken tikka masala; low-fat paneer match is unsupported.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         },
         {
           "product_id": "MP-0033",
@@ -1024,7 +1109,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0033.webp",
           "public_image_url": "./images/MP-0033.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "HOLD",
+          "qa_reason": "Ginger form is correct and unbranded, but Niwari origin is not established.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -1152,7 +1242,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/KBR-01-019.webp",
           "public_image_url": "./images/KBR-01-019.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Fresh cream in bowl; clean product-only image.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -1287,7 +1382,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/KBR-01-022.webp",
           "public_image_url": "./images/KBR-01-022.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Visible TAZO brand and product text overlay.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -1482,7 +1582,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/KBR-02-013.webp",
           "public_image_url": "./images/KBR-02-013.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Cow-dung brick form supported by source; preview only.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         },
         {
           "product_id": "MP-0084",
@@ -1503,7 +1608,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0084.webp",
           "public_image_url": "./images/MP-0084.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Visible text overlay on jaggery syrup image.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -2542,5 +2652,18 @@
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 4
     }
-  ]
+  ],
+  "autonomous_qa": {
+    "completed": true,
+    "review_method": "full-resolution visual inspection of the 22 + 20 WebP candidates; exact SKU form, visible brands/logos/packaging/watermarks and source-page mismatch",
+    "user_side_human_approval_required": false,
+    "rights_status": "UNKNOWN",
+    "production_eligible": 0,
+    "counts": {
+      "candidate_images": 22,
+      "pass": 7,
+      "hold": 1,
+      "reject": 14
+    }
+  }
 }
