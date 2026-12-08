@@ -1,0 +1,105 @@
+{
+  "project": "GramSetu",
+  "run_id": "48014746780",
+  "batch": "GRAMSETU-V12-PENDING-ONLY-100",
+  "requested_skus": 100,
+  "shards_completed": 20,
+  "candidate_webp_files": 19,
+  "pending_or_skipped": 81,
+  "audit_date": "2026-12-08",
+  "method": "Source-page product identity and SKU semantic check using source-page titles/content and selected source image asset paths. No claim of pixel-level visual inspection.",
+  "summary": {
+    "source_reject": 9,
+    "source_hold": 10,
+    "pixel_level_visual_qa_pass": 0,
+    "pixel_level_visual_qa_pending": 10,
+    "rights_unknown": 19,
+    "production_eligible": 0
+  },
+  "rejected": [
+    {
+      "product_id": "KBR-01-081",
+      "reason": "Part Two Payas denim shirt source, unrelated to Chhena Payas."
+    },
+    {
+      "product_id": "KBR-01-090",
+      "reason": "Blog post about milk as a movie prop, not milk fudge."
+    },
+    {
+      "product_id": "KBR-01-093",
+      "reason": "Caramel sauce recipe, not caramel pudding."
+    },
+    {
+      "product_id": "KBR-01-094",
+      "reason": "Instant chocolate pudding mix requiring preparation, not ready pudding product."
+    },
+    {
+      "product_id": "KBR-01-095",
+      "reason": "Dairy-free dessert article, not a dairy dessert product."
+    },
+    {
+      "product_id": "KBR-04-064",
+      "reason": "3D wastewater-treatment plant visualization, not an effluent-treatment bio-mix product."
+    },
+    {
+      "product_id": "LOCAL-0065",
+      "reason": "Yogurt/curd PNG, not Vidisha dahi lassi."
+    },
+    {
+      "product_id": "OPP-0113",
+      "reason": "Laundry-mistakes editorial article, not reetha/shikakai laundry-cleaner product."
+    },
+    {
+      "product_id": "OPP-0114",
+      "reason": "Household-chores editorial article, not neem-based household cleaner."
+    }
+  ],
+  "held": [
+    {
+      "product_id": "CRAFT-0058",
+      "reason": "Generic custom miniature-model fabrication service; exact Gwalior Fort model subject is not established."
+    },
+    {
+      "product_id": "KBR-01-083",
+      "reason": "Sandesh product listing matches form, but retailer/brand and exact image pixels/rights require review."
+    },
+    {
+      "product_id": "KBR-01-084",
+      "reason": "Rajbhog product page identified by title, but page timed out; pixels, branding and rights unverified."
+    },
+    {
+      "product_id": "KBR-01-087",
+      "reason": "Mango malai-roll product variant; exact target SKU fit, packaging/branding and rights unverified."
+    },
+    {
+      "product_id": "KBR-02-061",
+      "reason": "Exact cow-dung pen stand page found, but listing identifies Swadeshi Mandir brand; image pixels need review."
+    },
+    {
+      "product_id": "KBR-02-063",
+      "reason": "Exact cow-dung double photo-frame page found, but listing identifies Swadeshi Mandir brand; image pixels need review."
+    },
+    {
+      "product_id": "KBR-02-071",
+      "reason": "Cow-dung rakhi source is an editorial report about Jaipur production, not a seller listing or MP-origin proof."
+    },
+    {
+      "product_id": "KBR-05-059",
+      "reason": "WoW Nandi panchagavya homepage found, but Premium Panchagavya Combo exact product/image is not identified."
+    },
+    {
+      "product_id": "OPP-0071",
+      "reason": "Garlic flakes product matches one half of paste/flakes SKU; paste variant and exact image form need confirmation."
+    },
+    {
+      "product_id": "OPP-0131",
+      "reason": "Handmade Indian dhurrie form matches, but Sidhi origin/provenance is not established."
+    }
+  ],
+  "rules": [
+    "Reject when cited source clearly identifies a different product form or unrelated subject.",
+    "Hold where exact pixels, visible branding, exact SKU form, local origin or rights are not verified.",
+    "Do not count WEBP_READY as visual QA PASS.",
+    "Do not promote to production while rights status is UNKNOWN."
+  ]
+}

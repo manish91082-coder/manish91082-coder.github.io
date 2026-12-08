@@ -3691,3 +3691,15 @@
 - V12 quotas: {"gobar":20,"gomutra":10,"panchagavya":10,"biogas":10,"dairy":11,"local-food":11,"crafts":7,"grains":5,"flours":4,"pulses":1,"spices":2,"pantry":3,"produce":2,"homecare":2,"textiles":2}.
 - Updated status.json, dashboard and EXECUTE-V7.json to point to V12. The EXECUTE-V7.json path update is the only trigger; exactly one Actions run is expected. Do not dispatch a duplicate.
 - Next: verify one run ID, monitor all 20 discovery shards and aggregate/Neon sync, then run source/SKU QA and pixel-level QA separately. Rights remain UNKNOWN; production eligible remains 0.
+
+
+## 37. V12 run #15 completed and source-level QA recorded — 8 December 2026
+
+- V12 manifest: 100 unique pending-only SKUs from the 401-SKU safe queue; 301 safe IDs remain after selection.
+- GitHub Actions run #15 / 48014746780 completed SUCCESS: 20/20 discovery shards, aggregate successful, Neon candidate sync successful, gallery committed. No failed jobs.
+- Results: 19 candidate WebP files, 81 no-candidate/no-clean-match. Neon media batch records 19 binaries uploaded and 19 review-only embeds; 0 approved assets.
+- Source-page/SKU audit: 9 rejects — KBR-01-081 (denim shirt vs Chhena Payas), KBR-01-090 (milk/movie-prop blog vs milk fudge), KBR-01-093 (caramel sauce vs pudding), KBR-01-094 (pudding mix vs ready pudding), KBR-01-095 (dairy-free dessert article), KBR-04-064 (wastewater plant visualization vs bio-mix product), LOCAL-0065 (curd PNG vs lassi), OPP-0113 (laundry editorial vs cleaner), OPP-0114 (household chores editorial vs neem cleaner).
+- Held 10: CRAFT-0058, KBR-01-083, KBR-01-084, KBR-01-087, KBR-02-061, KBR-02-063, KBR-02-071, KBR-05-059, OPP-0071, OPP-0131. These require pixel/brand/rights or exact-origin/product-form verification. Source-level HOLD is not pixel QA PASS.
+- Neon candidate ledger updated: 9 REJECTED/REJECT, 10 remain WEBP_READY/PENDING with per-SKU notes. Public snapshot updated; rejected IDs excluded from main candidate grid. V12 SOURCE-QA-AUDIT.json and gallery labels published.
+- Pixel-level QA PASS: 0. Rights UNKNOWN for all 19. Production eligible 0.
+- Next: prepare V13 from 301 safe unique SKUs, excluding all V12 IDs and prior candidate/QA dispositions. Keep 20-way parallel discovery and incremental Neon sync.

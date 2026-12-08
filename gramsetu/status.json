@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T07:56:39.566395+00:00",
+  "updated_at": "2026-12-08T07:59:06.819Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -6579,30 +6579,30 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-08T07:53:08.995Z",
-    "completed_batch": "V11 pending-only 100-SKU",
-    "workflow_run_id": "48013714236",
-    "workflow_run_number": 14,
+    "at": "2026-12-08T07:59:06.819Z",
+    "completed_batch": "V12 pending-only 100-SKU",
+    "workflow_run_id": "48014746780",
+    "workflow_run_number": 15,
     "workflow_status": "SUCCESS",
     "shards_successful": 20,
     "shards_total": 20,
-    "candidate_webp_files": 12,
-    "pending_or_skipped": 88,
+    "candidate_webp_files": 19,
+    "pending_or_skipped": 81,
     "qa": {
-      "source_reject": 5,
-      "source_hold": 7,
+      "source_reject": 9,
+      "source_hold": 10,
       "visual_pixel_pass": 0,
-      "visual_pixel_pending": 7
+      "visual_pixel_pending": 10
     },
-    "remaining_safe_queue": 401,
+    "remaining_safe_queue": 301,
     "reconciliation_reserve": 45,
-    "next_batch": "V12 pending-only 100-SKU",
-    "next_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-V12-PENDING-100.json",
-    "next_action": "Prepare V12 from 401 remaining safe unique SKUs, excluding all V11 manifest IDs and every prior active/processed/QA-disposition ID. Reconcile the separate 45-entry reserve in parallel.",
+    "next_batch": "V13 pending-only 100-SKU",
+    "next_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-V13-PENDING-100.json",
+    "next_action": "Prepare V13 from the remaining 301 safe unique SKUs, excluding V12 manifest IDs and all prior active/processed/QA-disposition IDs. Reconcile the separate 45-entry reserve in parallel.",
     "user_side_human_approval_required": false,
     "rights_status": "UNKNOWN",
     "production_eligible": 0,
-    "note": "V11 run #14 succeeded across 20/20 shards and aggregate/Neon sync. 12 WebP candidates: 5 source/SKU rejects, 7 source holds; no pixel-level QA PASS. Production remains 0."
+    "note": "V12 run #15 succeeded across 20/20 shards and aggregate/Neon sync. 19 WebP candidates: 9 source/SKU rejects, 10 source holds; no pixel-level QA PASS. Production remains 0."
   },
   "visual_brand_screen_candidates": 263,
   "v7_2_benchmark": {
@@ -6711,7 +6711,7 @@
     "pending_or_skipped": 81,
     "dashboard_candidates_added": 19,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED"
+    "status": "CANDIDATE_ONLY_SOURCE_QA_REVIEW_REQUIRED"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -6841,7 +6841,12 @@
     "KBR-01-067",
     "KBR-01-069",
     "KBR-01-074",
+    "KBR-01-081",
+    "KBR-01-090",
     "KBR-01-091",
+    "KBR-01-093",
+    "KBR-01-094",
+    "KBR-01-095",
     "KBR-01-096",
     "KBR-01-098",
     "KBR-02-029",
@@ -6855,6 +6860,7 @@
     "KBR-04-015",
     "KBR-04-018",
     "KBR-04-056",
+    "KBR-04-064",
     "KBR-05-005",
     "KBR-05-028",
     "KBR-06-044",
@@ -6863,6 +6869,7 @@
     "LOCAL-0018",
     "LOCAL-0045",
     "LOCAL-0049",
+    "LOCAL-0065",
     "MP-0007",
     "MP-0039",
     "MP-0053",
@@ -6889,6 +6896,8 @@
     "OPP-0077",
     "OPP-0094",
     "OPP-0105",
+    "OPP-0113",
+    "OPP-0114",
     "OPP-0115",
     "OPP-0116",
     "OPP-0123",
@@ -7031,6 +7040,46 @@
     {
       "product_id": "OPP-0129",
       "reason": "Turkish stone-craft supplier; Jabalpur origin and exact SKU form not established."
+    },
+    {
+      "product_id": "CRAFT-0058",
+      "reason": "Generic custom miniature-model fabrication service; exact Gwalior Fort model subject is not established."
+    },
+    {
+      "product_id": "KBR-01-083",
+      "reason": "Sandesh product listing matches form, but retailer/brand and exact image pixels/rights require review."
+    },
+    {
+      "product_id": "KBR-01-084",
+      "reason": "Rajbhog product page identified by title, but page timed out; pixels, branding and rights unverified."
+    },
+    {
+      "product_id": "KBR-01-087",
+      "reason": "Mango malai-roll product variant; exact target SKU fit, packaging/branding and rights unverified."
+    },
+    {
+      "product_id": "KBR-02-061",
+      "reason": "Exact cow-dung pen stand page found, but listing identifies Swadeshi Mandir brand; image pixels need review."
+    },
+    {
+      "product_id": "KBR-02-063",
+      "reason": "Exact cow-dung double photo-frame page found, but listing identifies Swadeshi Mandir brand; image pixels need review."
+    },
+    {
+      "product_id": "KBR-02-071",
+      "reason": "Cow-dung rakhi source is an editorial report about Jaipur production, not a seller listing or MP-origin proof."
+    },
+    {
+      "product_id": "KBR-05-059",
+      "reason": "WoW Nandi panchagavya homepage found, but Premium Panchagavya Combo exact product/image is not identified."
+    },
+    {
+      "product_id": "OPP-0071",
+      "reason": "Garlic flakes product matches one half of paste/flakes SKU; paste variant and exact image form need confirmation."
+    },
+    {
+      "product_id": "OPP-0131",
+      "reason": "Handmade Indian dhurrie form matches, but Sidhi origin/provenance is not established."
     }
   ],
   "pages_deployment": {
@@ -7382,27 +7431,27 @@
       "pending_discovery_skus": 121
     },
     "latest_run": {
-      "run_id": "48013714236",
-      "run_number": 14,
-      "batch": "GRAMSETU-V11-PENDING-ONLY-100",
+      "run_id": "48014746780",
+      "run_number": 15,
+      "batch": "GRAMSETU-V12-PENDING-ONLY-100",
       "conclusion": "SUCCESS",
       "requested_skus": 100,
       "shards_completed": 20,
-      "candidate_webp_files": 12,
-      "pending_or_skipped": 88,
+      "candidate_webp_files": 19,
+      "pending_or_skipped": 81,
       "source_qa": {
-        "rejected": 5,
-        "hold": 7,
+        "rejected": 9,
+        "hold": 10,
         "pixel_level_visual_qa_pass": 0,
-        "pixel_level_visual_qa_pending": 7
+        "pixel_level_visual_qa_pending": 10
       },
       "rights_status": "UNKNOWN",
       "production_eligible": 0,
-      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48013714236/gallery/",
-      "results_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48013714236/gallery/results.json"
+      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48014746780/gallery/",
+      "results_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48014746780/gallery/results.json"
     },
     "latest_candidate_grid": {
-      "snapshot_records": 228,
+      "snapshot_records": 247,
       "snapshot_unique_skus": 206,
       "latest_v10_records": 17,
       "latest_v9_records": 16,
@@ -7414,7 +7463,11 @@
       "v11_records": 12,
       "v11_rejected": 5,
       "v11_hold": 7,
-      "v11_pass": 0
+      "v11_pass": 0,
+      "v12_records": 19,
+      "v12_rejected": 9,
+      "v12_hold": 10,
+      "v12_pass": 0
     },
     "screenshot_counter_audit": {
       "reported_review_only_webp_count": 204,
@@ -7495,10 +7548,24 @@
       "textiles": 2
     },
     "priority": "P1 first within each category",
-    "status": "MANIFEST_COMMITTED_TRIGGER_PENDING",
+    "status": "COMPLETED",
     "human_approval_required": false,
     "production_eligible": 0,
     "rights_status": "UNKNOWN",
-    "manifest_commit": "bde639cbefe2502575f080d3e242dc941914ef9b"
+    "manifest_commit": "bde639cbefe2502575f080d3e242dc941914ef9b",
+    "workflow_status": "success",
+    "workflow_run_id": "48014746780",
+    "workflow_run_number": 15,
+    "shards_successful": 20,
+    "shards_total": 20,
+    "candidate_webp_files": 19,
+    "no_candidate_or_pending": 81,
+    "source_audit": {
+      "rejected": 9,
+      "hold": 10,
+      "visual_pixel_qa_pass": 0,
+      "visual_pixel_qa_pending": 10
+    },
+    "source_audit_method": "Source-page product identity and SKU semantic check; pixel-level inspection not claimed."
   }
 }
