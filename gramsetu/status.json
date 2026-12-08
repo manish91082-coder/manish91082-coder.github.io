@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T13:14:00+05:30",
+  "updated_at": "2026-12-08T13:18:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -5551,8 +5551,10 @@
     "production_eligible": 0,
     "workflow_run_id": "48008559269",
     "workflow_run_number": 12,
-    "workflow_status": "queued",
-    "note": "V9 started automatically from EXECUTE-V7.json push trigger; 20 discovery shards queued, prepare passed."
+    "workflow_status": "in_progress",
+    "note": "V9 started automatically from EXECUTE-V7.json push trigger; 20 discovery shards queued, prepare passed.",
+    "shards_successful": 12,
+    "shards_total": 20
   },
   "visual_brand_screen_candidates": 190,
   "v7_2_benchmark": {
@@ -6077,9 +6079,11 @@
     "rights_status": "UNKNOWN",
     "manifest_commit": "644b839b3c842955f77f0b8a5beecc2a97615ea2",
     "workflow_run_id": "48008559269",
-    "dispatch_note": "V9 manifest is ready. EXECUTE-V7.json will be updated last to point to V9 and trigger the existing push-path workflow. All 100 V8 manifest IDs are excluded.",
+    "dispatch_note": "Run #12 (48008559269) has started automatically. Prepare passed; discovery shards are executing. Do not manually dispatch another copy.",
     "workflow_run_number": 12,
-    "workflow_status": "queued",
-    "dispatch_commit": "6ab6873581887d28d5b396798449c0889beaecdb"
+    "workflow_status": "in_progress",
+    "dispatch_commit": "6ab6873581887d28d5b396798449c0889beaecdb",
+    "shards_successful": 12,
+    "shards_total": 20
   }
 }
