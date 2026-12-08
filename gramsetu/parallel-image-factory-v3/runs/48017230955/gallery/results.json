@@ -1,0 +1,2066 @@
+{
+  "batch": "GRAMSETU-TARGETED-IMAGE-FACTORY-V7",
+  "run_id": "48017230955",
+  "shards_completed": 20,
+  "requested_skus": 100,
+  "candidate_images": 4,
+  "pending_or_skipped": 96,
+  "human_approval_required": false,
+  "production_eligible": 0,
+  "candidate_only": true,
+  "reports": [
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-00",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-086",
+          "product_name": "प्रीमियम आयुर्वेदिक अर्क (Premium Ayurvedic Distillate)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-04-098",
+          "product_name": "इकोसिस्टम रिस्टोरेशन पैक (Ecosystem Restoration Pack)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-06-056",
+          "product_name": "गोमय संस्थागत डेकोर कलेक्शन (Institutional Décor Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-076",
+          "product_name": "गोमय कार्बन न्यूट्रल लाइफस्टाइल किट (Carbon Neutral Lifestyle Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-096",
+          "product_name": "गोमय ग्रामीण उद्यमिता स्टार्टर किट (Rural Enterprise Starter Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-01",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-088",
+          "product_name": "प्राकृतिक इम्यून सपोर्ट बेस (Natural Immune Support Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-099",
+          "product_name": "ग्लोबल ऑर्गेनिक कॉम्बो (Global Organic Combo)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-057",
+          "product_name": "गोमय विश्वविद्यालय प्रदर्शनी किट (University Exhibition Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-077",
+          "product_name": "गोमय सर्कुलर इकोनॉमी स्टार्टर पैक (Circular Economy Starter Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-097",
+          "product_name": "गोमय ग्रामोद्योग मेगा पैक (Village Industry Mega Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-02",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-089",
+          "product_name": "बायो रिसर्च स्टैंडर्ड (Bio Research Standard)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-100",
+          "product_name": "बायो-स्लरी मेगा इम्पैक्ट किट (Bio-Slurry Mega Impact Kit)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-058",
+          "product_name": "गोमय CSR प्रदर्शनी पैक (CSR Exhibition Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-078",
+          "product_name": "गोमय ग्लोबल आर्टिजन सीरीज़ (Global Artisan Series)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-098",
+          "product_name": "गोमय फ्रेंचाइज़ लॉन्च किट (Franchise Launch Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-03",
+      "requested_skus": 5,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 4,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-03-090",
+          "product_name": "फार्मा ग्रेड गोमूत्र बेस (Pharma Grade Gomutra Base)",
+          "category_group": "gomutra",
+          "source_page_url": "https://pujahome.com/products/cow-gomutra-50ml-bottle-pack",
+          "source_image_url": "https://pujahome.com/cdn/shop/files/IMG_0736-Photoroom.jpg?v=1710775726&width=1445",
+          "source_title": "Pujahome Cow Gomutra 100% Gomutra Ark, Natural and Organic 50ML Bottle",
+          "source_sha256": "eae463a34312b9e3ccb3b45b1cac7374851c35877c537d01931558a269b82077",
+          "webp_sha256": "762f2192ef470f5995aea3a3dc3864986f94eb53f12220a2882a022e2ac48f25",
+          "width": 1445,
+          "height": 1445,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48017230955/gallery/images/KBR-03-090.webp",
+          "public_image_url": "./images/KBR-03-090.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-091",
+          "product_name": "ESG मास्टर पैकेज (ESG Master Package)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-059",
+          "product_name": "गोमय ग्रीन बिल्डिंग डिस्प्ले किट (Green Building Display Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-079",
+          "product_name": "गोमय ESG ब्रांड कलेक्शन (ESG Brand Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-099",
+          "product_name": "गोमय ग्लोबल सिग्नेचर पोर्टफोलियो (Global Signature Portfolio)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-04",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-091",
+          "product_name": "मेडिकल रिसर्च ग्रेड अर्क (Medical Research Grade Distillate)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-092",
+          "product_name": "सर्कुलर बायोइकोनॉमी मास्टर किट (Circular Bioeconomy Master Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-060",
+          "product_name": "गोमय प्रीमियम इंस्टीट्यूशनल कलेक्शन (Premium Institutional Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-080",
+          "product_name": "गोमय प्रीमियम ग्लोबल एक्सपोर्ट किट (Premium Global Export Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-100",
+          "product_name": "गोमय अल्टीमेट मास्टर कलेक्शन (Gomaya Ultimate Master Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-05",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-092",
+          "product_name": "निर्यात गुणवत्ता हर्बल बेस (Export Herbal Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-093",
+          "product_name": "ग्रीन इनोवेशन कलेक्शन (Green Innovation Collection)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-061",
+          "product_name": "गोमय डिज़ाइनर वॉल आर्ट (Designer Wall Art)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-081",
+          "product_name": "गोमय हेरिटेज सिग्नेचर कलेक्शन (Heritage Signature Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "OPP-0086",
+          "product_name": "पनीर whey utilisation",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-06",
+      "requested_skus": 5,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 4,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [
+        {
+          "product_id": "OPP-0087",
+          "product_name": "गोबर से बने ईंधन केक",
+          "category_group": "gobar",
+          "source_page_url": "https://revolusisinstore.com/product/cow-dung-gobar-powder-900gm/",
+          "source_image_url": "https://revolusisinstore.com/wp-content/uploads/2023/10/WhatsApp-Image-2023-10-17-at-3.30.27-PM-1.jpeg",
+          "source_title": "Cow Dung/ Gobar Powder 900gm | Revolusis Instore",
+          "source_sha256": "b3bfc7aa83d5d89d7e5380861cc1db195212faad8e0d419d762c01fa0c77d668",
+          "webp_sha256": "1bda7fbacd734d260ecb8bdda7d6570e982c6594df58de0c312501aa86c44ed4",
+          "width": 1600,
+          "height": 1600,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48017230955/gallery/images/OPP-0087.webp",
+          "public_image_url": "./images/OPP-0087.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-03-093",
+          "product_name": "इको हेल्थ कॉन्सन्ट्रेट (Eco Health Concentrate)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-094",
+          "product_name": "बायो हेरिटेज एक्सपोर्ट पैक (Bio Heritage Export Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-062",
+          "product_name": "गोमय लक्ज़री सेंटरपीस (Luxury Centerpiece)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-082",
+          "product_name": "गोमय लक्ज़री आर्ट किट (Luxury Art Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-07",
+      "requested_skus": 5,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 4,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [
+        {
+          "product_id": "OPP-0089",
+          "product_name": "गोबर धूप कोन",
+          "category_group": "gobar",
+          "source_page_url": "https://avantagirgausevatrust.co.in/product/cow-dung-powder-gobar-powder/",
+          "source_image_url": "https://avantagirgausevatrust.co.in/wp-content/uploads/2026/04/ChatGPT-Image-Apr-28-2026-03_38_05-PM-600x480.png",
+          "source_title": "Cow Dung Powder (Gobar Powder) - Aashapura Gaushala Products",
+          "source_sha256": "4064a18cb14d0efafba8c9da360c1bffa91355821808a093d0b47f897b10b7cc",
+          "webp_sha256": "9cf31da7fe69f7a05ce68db66c894dfd154591b2884e9d5cdc61d96a940de27a",
+          "width": 600,
+          "height": 480,
+          "ocr_text": [],
+          "candidates_checked": 5,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48017230955/gallery/images/OPP-0089.webp",
+          "public_image_url": "./images/OPP-0089.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-03-094",
+          "product_name": "ग्रीन बायोटेक बेस (Green Biotech Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-095",
+          "product_name": "इको विलेज डेवलपमेंट किट (Eco Village Development Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-063",
+          "product_name": "गोमय प्रीमियम इंटीरियर पैनल (Premium Interior Panel)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-083",
+          "product_name": "गोमय इंटरनेशनल डिज़ाइन सीरीज़ (International Design Series)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-08",
+      "requested_skus": 5,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 4,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [
+        {
+          "product_id": "OPP-0090",
+          "product_name": "गोबर हवन कप",
+          "category_group": "gobar",
+          "source_page_url": "https://revolusisinstore.com/product/cow-dung-gobar-powder-900gm/",
+          "source_image_url": "https://revolusisinstore.com/wp-content/uploads/2023/10/WhatsApp-Image-2023-10-17-at-3.30.27-PM-1.jpeg",
+          "source_title": "Cow Dung/ Gobar Powder 900gm | Revolusis Instore",
+          "source_sha256": "b3bfc7aa83d5d89d7e5380861cc1db195212faad8e0d419d762c01fa0c77d668",
+          "webp_sha256": "1bda7fbacd734d260ecb8bdda7d6570e982c6594df58de0c312501aa86c44ed4",
+          "width": 1600,
+          "height": 1600,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48017230955/shards/shard-08/images/OPP-0090.webp",
+          "public_image_url": "./parallel-image-factory-v3/runs/48017230955/shards/shard-08/images/OPP-0090.webp",
+          "published": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-03-095",
+          "product_name": "जैविक प्रोटेक्शन कॉन्सन्ट्रेट (Organic Protection Concentrate)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-096",
+          "product_name": "नेचर पॉजिटिव सॉल्यूशन पैक (Nature Positive Solution Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-064",
+          "product_name": "गोमय आर्ट गैलरी कलेक्शन (Art Gallery Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-084",
+          "product_name": "गोमय प्रीमियम हेरिटेज गिफ्ट बॉक्स (Premium Heritage Gift Box)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-09",
+      "requested_skus": 5,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 4,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [
+        {
+          "product_id": "OPP-0091",
+          "product_name": "गोबर दीये",
+          "category_group": "gobar",
+          "source_page_url": "https://revolusisinstore.com/product/cow-dung-gobar-powder-900gm/",
+          "source_image_url": "https://revolusisinstore.com/wp-content/uploads/2023/10/WhatsApp-Image-2023-10-17-at-3.30.27-PM-1.jpeg",
+          "source_title": "Cow Dung/ Gobar Powder 900gm | Revolusis Instore",
+          "source_sha256": "b3bfc7aa83d5d89d7e5380861cc1db195212faad8e0d419d762c01fa0c77d668",
+          "webp_sha256": "1bda7fbacd734d260ecb8bdda7d6570e982c6594df58de0c312501aa86c44ed4",
+          "width": 1600,
+          "height": 1600,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48017230955/shards/shard-09/images/OPP-0091.webp",
+          "public_image_url": "./parallel-image-factory-v3/runs/48017230955/shards/shard-09/images/OPP-0091.webp",
+          "published": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-03-096",
+          "product_name": "हाई वैल्यू एग्री बायो इनपुट (High Value Agri Bio Input)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-097",
+          "product_name": "ग्लोबल प्रीमियम ब्रांड कलेक्शन (Global Premium Brand Collection)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-065",
+          "product_name": "गोमय बुटीक गिफ्ट सेट (Boutique Gift Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-085",
+          "product_name": "गोमय संग्रहालय प्रदर्शनी किट (Museum Exhibition Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-10",
+      "requested_skus": 5,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 4,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [
+        {
+          "product_id": "OPP-0093",
+          "product_name": "गोबर गमले",
+          "category_group": "gobar",
+          "source_page_url": "https://avantagirgausevatrust.co.in/product/cow-dung-powder-gobar-powder/",
+          "source_image_url": "https://avantagirgausevatrust.co.in/wp-content/uploads/2026/04/ChatGPT-Image-Apr-28-2026-03_38_05-PM-600x480.png",
+          "source_title": "Cow Dung Powder (Gobar Powder) - Aashapura Gaushala Products",
+          "source_sha256": "4064a18cb14d0efafba8c9da360c1bffa91355821808a093d0b47f897b10b7cc",
+          "webp_sha256": "9cf31da7fe69f7a05ce68db66c894dfd154591b2884e9d5cdc61d96a940de27a",
+          "width": 600,
+          "height": 480,
+          "ocr_text": [],
+          "candidates_checked": 7,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48017230955/shards/shard-10/images/OPP-0093.webp",
+          "public_image_url": "./parallel-image-factory-v3/runs/48017230955/shards/shard-10/images/OPP-0093.webp",
+          "published": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-03-097",
+          "product_name": "ग्लोबल एक्सपोर्ट बायो पैक (Global Export Bio Pack)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-098",
+          "product_name": "इंस्टीट्यूशनल मेगा सप्लाई पैक (Institutional Mega Supply Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-066",
+          "product_name": "गोमय लक्ज़री होटल कलेक्शन (Luxury Hotel Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-086",
+          "product_name": "गोमय अंतरराष्ट्रीय सांस्कृतिक संग्रह (International Cultural Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-11",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-098",
+          "product_name": "इंस्टीट्यूशनल सप्लाई पैक (Institutional Supply Pack)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-099",
+          "product_name": "पंचगव्य ग्लोबल इम्पैक्ट कॉम्बो (Global Impact Combo)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-067",
+          "product_name": "गोमय रिसॉर्ट प्रीमियम डेकोर (Premium Resort Décor)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-087",
+          "product_name": "गोमय लक्ज़री होम ब्रांड पैक (Luxury Home Brand Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "OPP-0095",
+          "product_name": "वर्मी कम्पोस्ट",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-12",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-099",
+          "product_name": "प्रीमियम वैल्यू एडेड कॉम्बो (Premium Value Added Combo)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-100",
+          "product_name": "पंचगव्य अल्टीमेट मास्टर किट (Panchgavya Ultimate Master Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-068",
+          "product_name": "गोमय एक्सपोर्ट रिटेल पैक (Export Retail Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-088",
+          "product_name": "गोमय ग्लोबल लाइफस्टाइल कलेक्शन (Global Lifestyle Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "OPP-0097",
+          "product_name": "गोमूत्र आधारित agricultural input (proposal)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-13",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-100",
+          "product_name": "गोमूत्र मेगा वैल्यू किट (Gomutra Mega Value Kit)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-049",
+          "product_name": "गोमय पर्यावरण जागरूकता किट (Environmental Awareness Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-069",
+          "product_name": "गोमय इंटरनेशनल होम कलेक्शन (International Home Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-089",
+          "product_name": "गोमय इको लक्ज़री रेंज (Eco Luxury Range)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "OPP-0098",
+          "product_name": "गोमूत्र आधारित farm formulation (proposal)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-14",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-04-092",
+          "product_name": "जैव विविधता संवर्धन पैक (Biodiversity Enhancement Pack)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        },
+        {
+          "product_id": "KBR-06-050",
+          "product_name": "गोमय स्कूल एक्टिविटी किट (School Activity Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-070",
+          "product_name": "गोमय डिज़ाइनर गिफ्ट हैम्पर (Designer Gift Hamper)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-090",
+          "product_name": "गोमय डिज़ाइनर एक्सपोर्ट सीरीज़ (Designer Export Series)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "OPP-0099",
+          "product_name": "पंचगव्य कृषि formulation (proposal)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-15",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-04-093",
+          "product_name": "जलवायु अनुकूल कृषि पैक (Climate Resilient Farming Pack)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-06-051",
+          "product_name": "गोमय संग्रहालय स्मृति चिन्ह (Museum Souvenir)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-071",
+          "product_name": "गोमय स्मार्ट इको डेस्क सेट (Smart Eco Desk Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-091",
+          "product_name": "गोमय ग्रीन ब्रांड पोर्टफोलियो (Green Brand Portfolio)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "OPP-0100",
+          "product_name": "पंचगव्य garden input (proposal)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-16",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-04-094",
+          "product_name": "कार्बन न्यूट्रल फार्म पैकेज (Carbon Neutral Farm Package)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-052",
+          "product_name": "गोमय सांस्कृतिक विरासत किट (Cultural Heritage Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-072",
+          "product_name": "गोमय प्रीमियम ऑफिस कलेक्शन (Premium Office Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-092",
+          "product_name": "गोमय ESG ग्लोबल किट (ESG Global Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "OPP-0101",
+          "product_name": "गोबर bio-slurry",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-17",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-04-095",
+          "product_name": "ग्रीन इकोनॉमी इनपुट (Green Economy Input)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-053",
+          "product_name": "गोमय होटल वेलकम किट (Hotel Welcome Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-073",
+          "product_name": "गोमय सस्टेनेबल डिज़ाइन किट (Sustainable Design Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-093",
+          "product_name": "गोमय कार्बन पॉजिटिव कलेक्शन (Carbon Positive Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "OPP-0102",
+          "product_name": "गोबर से biogas",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-18",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-04-096",
+          "product_name": "नेचर पॉजिटिव बायो किट (Nature Positive Bio Kit)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-054",
+          "product_name": "गोमय रिसॉर्ट डेकोर पैक (Resort Décor Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-074",
+          "product_name": "गोमय इंटरनेशनल गिफ्ट कलेक्शन (International Gift Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-094",
+          "product_name": "गोमय सर्कुलर बायोइकोनॉमी मास्टर पैक (Circular Bioeconomy Master Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "OPP-0103",
+          "product_name": "गोबर आधारित organic matter blends",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V15-PENDING-ONLY-100-SHARD-19",
+      "requested_skus": 5,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 4,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [
+        {
+          "product_id": "LOCAL-0101",
+          "product_name": "निमाड़ी दाल पिठी",
+          "category_group": "local-food",
+          "source_page_url": "https://www.buhlergroup.com/global/en/industries/Pulses/Lentils.html",
+          "source_image_url": "https://dam.buhlergroup.com/rendition/8a9ee8807eb34afab5ae9f36b4a7ce8b/-FJPG-TwebTeaser_4x3-S1024x768",
+          "source_title": "Lentils | Pulses Processing | Bühler Group",
+          "source_sha256": "c6193727cf009ac1fb687eb4f688c9a8ca3fd1d3c9d42e9d83d45b1db6f42048",
+          "webp_sha256": "f3ed4fa1a497570469fbbb251b9005861479aecd5f3a38d6cbb674f08b6cd3f9",
+          "width": 1024,
+          "height": 768,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48017230955/gallery/images/LOCAL-0101.webp",
+          "public_image_url": "./images/LOCAL-0101.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-04-097",
+          "product_name": "सर्कुलर बायोइकोनॉमी पैक (Circular Bioeconomy Pack)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-06-055",
+          "product_name": "गोमय होमस्टे गिफ्ट पैक (Homestay Gift Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-075",
+          "product_name": "गोमय ग्रीन लिविंग पैक (Green Living Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-095",
+          "product_name": "गोमय ग्लोबल हेरिटेज मास्टर किट (Global Heritage Master Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    }
+  ],
+  "published": [
+    {
+      "product_id": "KBR-03-090",
+      "product_name": "फार्मा ग्रेड गोमूत्र बेस (Pharma Grade Gomutra Base)",
+      "category_group": "gomutra",
+      "source_page_url": "https://pujahome.com/products/cow-gomutra-50ml-bottle-pack",
+      "source_image_url": "https://pujahome.com/cdn/shop/files/IMG_0736-Photoroom.jpg?v=1710775726&width=1445",
+      "source_title": "Pujahome Cow Gomutra 100% Gomutra Ark, Natural and Organic 50ML Bottle",
+      "source_sha256": "eae463a34312b9e3ccb3b45b1cac7374851c35877c537d01931558a269b82077",
+      "webp_sha256": "762f2192ef470f5995aea3a3dc3864986f94eb53f12220a2882a022e2ac48f25",
+      "width": 1445,
+      "height": 1445,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48017230955/gallery/images/KBR-03-090.webp",
+      "public_image_url": "./images/KBR-03-090.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "OPP-0087",
+      "product_name": "गोबर से बने ईंधन केक",
+      "category_group": "gobar",
+      "source_page_url": "https://revolusisinstore.com/product/cow-dung-gobar-powder-900gm/",
+      "source_image_url": "https://revolusisinstore.com/wp-content/uploads/2023/10/WhatsApp-Image-2023-10-17-at-3.30.27-PM-1.jpeg",
+      "source_title": "Cow Dung/ Gobar Powder 900gm | Revolusis Instore",
+      "source_sha256": "b3bfc7aa83d5d89d7e5380861cc1db195212faad8e0d419d762c01fa0c77d668",
+      "webp_sha256": "1bda7fbacd734d260ecb8bdda7d6570e982c6594df58de0c312501aa86c44ed4",
+      "width": 1600,
+      "height": 1600,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48017230955/gallery/images/OPP-0087.webp",
+      "public_image_url": "./images/OPP-0087.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "OPP-0089",
+      "product_name": "गोबर धूप कोन",
+      "category_group": "gobar",
+      "source_page_url": "https://avantagirgausevatrust.co.in/product/cow-dung-powder-gobar-powder/",
+      "source_image_url": "https://avantagirgausevatrust.co.in/wp-content/uploads/2026/04/ChatGPT-Image-Apr-28-2026-03_38_05-PM-600x480.png",
+      "source_title": "Cow Dung Powder (Gobar Powder) - Aashapura Gaushala Products",
+      "source_sha256": "4064a18cb14d0efafba8c9da360c1bffa91355821808a093d0b47f897b10b7cc",
+      "webp_sha256": "9cf31da7fe69f7a05ce68db66c894dfd154591b2884e9d5cdc61d96a940de27a",
+      "width": 600,
+      "height": 480,
+      "ocr_text": [],
+      "candidates_checked": 5,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48017230955/gallery/images/OPP-0089.webp",
+      "public_image_url": "./images/OPP-0089.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "LOCAL-0101",
+      "product_name": "निमाड़ी दाल पिठी",
+      "category_group": "local-food",
+      "source_page_url": "https://www.buhlergroup.com/global/en/industries/Pulses/Lentils.html",
+      "source_image_url": "https://dam.buhlergroup.com/rendition/8a9ee8807eb34afab5ae9f36b4a7ce8b/-FJPG-TwebTeaser_4x3-S1024x768",
+      "source_title": "Lentils | Pulses Processing | Bühler Group",
+      "source_sha256": "c6193727cf009ac1fb687eb4f688c9a8ca3fd1d3c9d42e9d83d45b1db6f42048",
+      "webp_sha256": "f3ed4fa1a497570469fbbb251b9005861479aecd5f3a38d6cbb674f08b6cd3f9",
+      "width": 1024,
+      "height": 768,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48017230955/gallery/images/LOCAL-0101.webp",
+      "public_image_url": "./images/LOCAL-0101.webp",
+      "published": true,
+      "human_approval_required": false
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-03-086",
+      "product_name": "प्रीमियम आयुर्वेदिक अर्क (Premium Ayurvedic Distillate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-04-098",
+      "product_name": "इकोसिस्टम रिस्टोरेशन पैक (Ecosystem Restoration Pack)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-06-056",
+      "product_name": "गोमय संस्थागत डेकोर कलेक्शन (Institutional Décor Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-076",
+      "product_name": "गोमय कार्बन न्यूट्रल लाइफस्टाइल किट (Carbon Neutral Lifestyle Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-096",
+      "product_name": "गोमय ग्रामीण उद्यमिता स्टार्टर किट (Rural Enterprise Starter Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-088",
+      "product_name": "प्राकृतिक इम्यून सपोर्ट बेस (Natural Immune Support Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-099",
+      "product_name": "ग्लोबल ऑर्गेनिक कॉम्बो (Global Organic Combo)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-057",
+      "product_name": "गोमय विश्वविद्यालय प्रदर्शनी किट (University Exhibition Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-077",
+      "product_name": "गोमय सर्कुलर इकोनॉमी स्टार्टर पैक (Circular Economy Starter Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-097",
+      "product_name": "गोमय ग्रामोद्योग मेगा पैक (Village Industry Mega Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-089",
+      "product_name": "बायो रिसर्च स्टैंडर्ड (Bio Research Standard)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-100",
+      "product_name": "बायो-स्लरी मेगा इम्पैक्ट किट (Bio-Slurry Mega Impact Kit)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-058",
+      "product_name": "गोमय CSR प्रदर्शनी पैक (CSR Exhibition Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-078",
+      "product_name": "गोमय ग्लोबल आर्टिजन सीरीज़ (Global Artisan Series)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-098",
+      "product_name": "गोमय फ्रेंचाइज़ लॉन्च किट (Franchise Launch Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-091",
+      "product_name": "ESG मास्टर पैकेज (ESG Master Package)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-059",
+      "product_name": "गोमय ग्रीन बिल्डिंग डिस्प्ले किट (Green Building Display Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-079",
+      "product_name": "गोमय ESG ब्रांड कलेक्शन (ESG Brand Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-099",
+      "product_name": "गोमय ग्लोबल सिग्नेचर पोर्टफोलियो (Global Signature Portfolio)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-091",
+      "product_name": "मेडिकल रिसर्च ग्रेड अर्क (Medical Research Grade Distillate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-092",
+      "product_name": "सर्कुलर बायोइकोनॉमी मास्टर किट (Circular Bioeconomy Master Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-060",
+      "product_name": "गोमय प्रीमियम इंस्टीट्यूशनल कलेक्शन (Premium Institutional Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-080",
+      "product_name": "गोमय प्रीमियम ग्लोबल एक्सपोर्ट किट (Premium Global Export Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-100",
+      "product_name": "गोमय अल्टीमेट मास्टर कलेक्शन (Gomaya Ultimate Master Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-092",
+      "product_name": "निर्यात गुणवत्ता हर्बल बेस (Export Herbal Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-093",
+      "product_name": "ग्रीन इनोवेशन कलेक्शन (Green Innovation Collection)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-061",
+      "product_name": "गोमय डिज़ाइनर वॉल आर्ट (Designer Wall Art)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-081",
+      "product_name": "गोमय हेरिटेज सिग्नेचर कलेक्शन (Heritage Signature Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "OPP-0086",
+      "product_name": "पनीर whey utilisation",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-093",
+      "product_name": "इको हेल्थ कॉन्सन्ट्रेट (Eco Health Concentrate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-094",
+      "product_name": "बायो हेरिटेज एक्सपोर्ट पैक (Bio Heritage Export Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-062",
+      "product_name": "गोमय लक्ज़री सेंटरपीस (Luxury Centerpiece)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-082",
+      "product_name": "गोमय लक्ज़री आर्ट किट (Luxury Art Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-094",
+      "product_name": "ग्रीन बायोटेक बेस (Green Biotech Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-095",
+      "product_name": "इको विलेज डेवलपमेंट किट (Eco Village Development Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-063",
+      "product_name": "गोमय प्रीमियम इंटीरियर पैनल (Premium Interior Panel)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-083",
+      "product_name": "गोमय इंटरनेशनल डिज़ाइन सीरीज़ (International Design Series)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "OPP-0090",
+      "result": "DUPLICATE_BINARY"
+    },
+    {
+      "product_id": "KBR-03-095",
+      "product_name": "जैविक प्रोटेक्शन कॉन्सन्ट्रेट (Organic Protection Concentrate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-096",
+      "product_name": "नेचर पॉजिटिव सॉल्यूशन पैक (Nature Positive Solution Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-064",
+      "product_name": "गोमय आर्ट गैलरी कलेक्शन (Art Gallery Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-084",
+      "product_name": "गोमय प्रीमियम हेरिटेज गिफ्ट बॉक्स (Premium Heritage Gift Box)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "OPP-0091",
+      "result": "DUPLICATE_BINARY"
+    },
+    {
+      "product_id": "KBR-03-096",
+      "product_name": "हाई वैल्यू एग्री बायो इनपुट (High Value Agri Bio Input)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-097",
+      "product_name": "ग्लोबल प्रीमियम ब्रांड कलेक्शन (Global Premium Brand Collection)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-065",
+      "product_name": "गोमय बुटीक गिफ्ट सेट (Boutique Gift Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-085",
+      "product_name": "गोमय संग्रहालय प्रदर्शनी किट (Museum Exhibition Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "OPP-0093",
+      "result": "DUPLICATE_BINARY"
+    },
+    {
+      "product_id": "KBR-03-097",
+      "product_name": "ग्लोबल एक्सपोर्ट बायो पैक (Global Export Bio Pack)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-098",
+      "product_name": "इंस्टीट्यूशनल मेगा सप्लाई पैक (Institutional Mega Supply Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-066",
+      "product_name": "गोमय लक्ज़री होटल कलेक्शन (Luxury Hotel Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-086",
+      "product_name": "गोमय अंतरराष्ट्रीय सांस्कृतिक संग्रह (International Cultural Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-098",
+      "product_name": "इंस्टीट्यूशनल सप्लाई पैक (Institutional Supply Pack)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-099",
+      "product_name": "पंचगव्य ग्लोबल इम्पैक्ट कॉम्बो (Global Impact Combo)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-067",
+      "product_name": "गोमय रिसॉर्ट प्रीमियम डेकोर (Premium Resort Décor)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-087",
+      "product_name": "गोमय लक्ज़री होम ब्रांड पैक (Luxury Home Brand Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "OPP-0095",
+      "product_name": "वर्मी कम्पोस्ट",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-099",
+      "product_name": "प्रीमियम वैल्यू एडेड कॉम्बो (Premium Value Added Combo)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-100",
+      "product_name": "पंचगव्य अल्टीमेट मास्टर किट (Panchgavya Ultimate Master Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-068",
+      "product_name": "गोमय एक्सपोर्ट रिटेल पैक (Export Retail Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-088",
+      "product_name": "गोमय ग्लोबल लाइफस्टाइल कलेक्शन (Global Lifestyle Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "OPP-0097",
+      "product_name": "गोमूत्र आधारित agricultural input (proposal)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-100",
+      "product_name": "गोमूत्र मेगा वैल्यू किट (Gomutra Mega Value Kit)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-049",
+      "product_name": "गोमय पर्यावरण जागरूकता किट (Environmental Awareness Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-069",
+      "product_name": "गोमय इंटरनेशनल होम कलेक्शन (International Home Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-089",
+      "product_name": "गोमय इको लक्ज़री रेंज (Eco Luxury Range)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "OPP-0098",
+      "product_name": "गोमूत्र आधारित farm formulation (proposal)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-092",
+      "product_name": "जैव विविधता संवर्धन पैक (Biodiversity Enhancement Pack)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-06-050",
+      "product_name": "गोमय स्कूल एक्टिविटी किट (School Activity Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-070",
+      "product_name": "गोमय डिज़ाइनर गिफ्ट हैम्पर (Designer Gift Hamper)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-090",
+      "product_name": "गोमय डिज़ाइनर एक्सपोर्ट सीरीज़ (Designer Export Series)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "OPP-0099",
+      "product_name": "पंचगव्य कृषि formulation (proposal)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-093",
+      "product_name": "जलवायु अनुकूल कृषि पैक (Climate Resilient Farming Pack)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-06-051",
+      "product_name": "गोमय संग्रहालय स्मृति चिन्ह (Museum Souvenir)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-071",
+      "product_name": "गोमय स्मार्ट इको डेस्क सेट (Smart Eco Desk Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-091",
+      "product_name": "गोमय ग्रीन ब्रांड पोर्टफोलियो (Green Brand Portfolio)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "OPP-0100",
+      "product_name": "पंचगव्य garden input (proposal)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-094",
+      "product_name": "कार्बन न्यूट्रल फार्म पैकेज (Carbon Neutral Farm Package)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-052",
+      "product_name": "गोमय सांस्कृतिक विरासत किट (Cultural Heritage Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-072",
+      "product_name": "गोमय प्रीमियम ऑफिस कलेक्शन (Premium Office Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-092",
+      "product_name": "गोमय ESG ग्लोबल किट (ESG Global Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "OPP-0101",
+      "product_name": "गोबर bio-slurry",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-095",
+      "product_name": "ग्रीन इकोनॉमी इनपुट (Green Economy Input)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-053",
+      "product_name": "गोमय होटल वेलकम किट (Hotel Welcome Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-073",
+      "product_name": "गोमय सस्टेनेबल डिज़ाइन किट (Sustainable Design Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-093",
+      "product_name": "गोमय कार्बन पॉजिटिव कलेक्शन (Carbon Positive Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "OPP-0102",
+      "product_name": "गोबर से biogas",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-096",
+      "product_name": "नेचर पॉजिटिव बायो किट (Nature Positive Bio Kit)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-054",
+      "product_name": "गोमय रिसॉर्ट डेकोर पैक (Resort Décor Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-074",
+      "product_name": "गोमय इंटरनेशनल गिफ्ट कलेक्शन (International Gift Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-094",
+      "product_name": "गोमय सर्कुलर बायोइकोनॉमी मास्टर पैक (Circular Bioeconomy Master Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "OPP-0103",
+      "product_name": "गोबर आधारित organic matter blends",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-097",
+      "product_name": "सर्कुलर बायोइकोनॉमी पैक (Circular Bioeconomy Pack)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-06-055",
+      "product_name": "गोमय होमस्टे गिफ्ट पैक (Homestay Gift Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-075",
+      "product_name": "गोमय ग्रीन लिविंग पैक (Green Living Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-095",
+      "product_name": "गोमय ग्लोबल हेरिटेज मास्टर किट (Global Heritage Master Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    }
+  ]
+}
