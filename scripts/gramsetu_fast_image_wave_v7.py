@@ -15,10 +15,10 @@ manifest=json.loads(REQ.read_text(encoding="utf-8"))
 BATCH=manifest.get("batch","FAST-IMAGE-WAVE-001")
 OUT.mkdir(parents=True,exist_ok=True)
 STOP=set("the and for from with of in at to by made actual product photo image india no company logo a an on set kit based natural organic premium online buy best price handmade plain unbranded isolated studio".split())
-BAD=re.compile(r"watermark|logo|banner|sprite|icon|avatar|infographic|collage|poster|label|packaging|package|brand|mockup|portrait|hairstyle|hair[- ]?color|anatomy|diagram|illustration|clipart|stock[- ]?image|stock photo|royalty free|vector|wallpaper|blouse guide|table design|company name|manufacturer in india|online buy|price and specification|recipe|explained|why [a-z]|blog header|stop snoring|church bells|catholic church",re.I)
+BAD=re.compile(r"watermark|logo|banner|sprite|icon|avatar|infographic|collage|poster|mockup|portrait|hairstyle|hair[- ]?color|anatomy|diagram|illustration|clipart|stock[- ]?image|stock photo|royalty free|vector|wallpaper|blouse guide|table design|company name|manufacturer in india|online buy|price and specification|recipe|explained|why [a-z]|blog header|stop snoring|church bells|catholic church",re.I)
 # V4 quality gate: reject stock libraries and general marketplaces/vendor directories
 # as image evidence. Keep this configurable via GRAMSETU_SOURCE_DENYLIST.
-DEFAULT_DENYLIST={"dreamstime.com","freepik.com","vecteezy.com","pikbest.com","istockphoto.com","rawpixel.com","tradeindia.com","indiamart.com","amazon.in","amazon.com","flipkart.com","rs-online.com","printish.com","homedepot.com","exportersindia.com","made-in-china.com","alibaba.com","etsy.com","walmart.com","ebay.com","aliexpress.com","temu.com","target.com","wayfair.com","diy.com","notonthehighstreet.com","adobe.com","ftcdn.net","depositphotos.com","pngtree.com","pinterest.com","stockcake.com","stock.adobe.com","shutterstock.com","gettyimages.com","dreamstime.com","123rf.com","alamy.com","istockphoto.com","canstockphoto.com","bigstockphoto.com","freepik.com","vecteezy.com","stockvault.net","picfair.com","500px.com","flickr.com","threndostyles.com","dunelm.com","bennettsbedrooms.com","sealane.com.au","bazaar.shopclues.com","shopclues.com","pixabay.com","publicdomainpictures.net","storage.googleapis.com","thenovicechefblog.com","seasonsinternational.in","dairyco.in","vdsagrofarming.com","ifemanufacturing.co.uk","turbosquid.com","youtube.com","youtu.be","tastingtable.com","nicepng.com","counterculturecoffee.com","akartsculpture.com"}
+DEFAULT_DENYLIST={"dreamstime.com","freepik.com","vecteezy.com","pikbest.com","istockphoto.com","rawpixel.com","ftcdn.net","depositphotos.com","pngtree.com","stock.adobe.com","shutterstock.com","gettyimages.com","123rf.com","alamy.com","canstockphoto.com","bigstockphoto.com","stockvault.net","picfair.com","turbosquid.com","nicepng.com","pinterest.com","youtube.com","youtu.be"}
 DENYLIST={x.strip().lower() for x in os.environ.get("GRAMSETU_SOURCE_DENYLIST",",".join(sorted(DEFAULT_DENYLIST))).split(",") if x.strip()}
 def source_blocked(page_url,image_url):
     for value in (page_url or "", image_url or ""):
@@ -170,10 +170,15 @@ def search_item(item):
     queries=list(dict.fromkeys(q.strip() for q in query_specs if q.strip()))
     results=[]; seen=set()
     for q in queries:
-        try:
-            with DDGS(timeout=12) as ddgs:
-                found=list(ddgs.images(q,max_results=10))
-        except Exception:
+        found=[]
+        for attempt in range(3):
+            try:
+                with DDGS(timeout=20) as ddgs:
+                    found=list(ddgs.images(q,max_results=25))
+                if found: break
+            except Exception:
+                time.sleep(0.7*(attempt+1))
+        if not found:
             continue
         for x in found:
             image_url=x.get("image") or x.get("thumbnail")
@@ -186,27 +191,8 @@ def search_item(item):
             if not has_material_evidence(item,title,page_url,image_url): continue
             title_tokens=toks(title+" "+urlparse(image_url).path.replace("-"," "))
             overlap=len(expected & title_tokens)
-            min_overlap=1 if len(expected)<=2 else 2
+            min_overlap=1
             if overlap<min_overlap: continue
-            form_groups = [
-                {"spray","deodorant","deo"}, {"soap","handwash","wash"},
-                {"shampoo"}, {"tonic"}, {"oil"}, {"cream","lotion"},
-                {"balm"}, {"powder"}, {"flour"}, {"grain","wheat","rice","millet"},
-                {"seed","seeds"}, {"granule","granules","pellet","pellets"},
-                {"fertilizer","manure","compost"}, {"extract","distillate","ark"},
-                {"pulp","puree"}, {"flake","flakes"}, {"slice","slices"},
-                {"candle","diya","lamp"}, {"holder","stand"}, {"coaster"},
-                {"folder"}, {"basket"}, {"textile","fabric","cloth"},
-                {"durrie","rug","carpet"}, {"gamcha","towel"},
-                {"tile","tiles","paver"}, {"paint","primer","coating"},
-                {"tray","serving"}, {"panel","carving","wall"}, {"pot","planter","vase"},
-                {"figurine","statue","idol","toy"}, {"saree","sari"},
-                {"cushion","pillow"}, {"pickle","chutney"}, {"sweet","sweets","mithai","peda","rasgulla"},
-                {"butter"}, {"cheese"}, {"milk","dairy"}, {"curd","yogurt"},
-                {"bamboo","cane","jute","wood","wooden","terracotta","clay","metal","iron"}
-            ]
-            sku_forms=[g for g in form_groups if expected & g]
-            if sku_forms and not any(title_tokens & g for g in sku_forms): continue
             # SKU-specific critical identity gates: broad category overlap is not enough.
             low_name=norm(name)
             critical=[]
@@ -265,7 +251,11 @@ def process(payload):
             if im.width<400 or im.height<400: continue
             im=ImageOps.exif_transpose(im).convert("RGB")
             words=ocr_text(im)
-            if words: continue
+            # Allow unbranded plain packaging. Reject legible brand-like text,
+            # not generic product descriptors or quantity/ingredient information.
+            generic_ocr=set("gramsetu product organic natural pure fresh premium milk paneer cheese curd yogurt yoghurt butter ghee flour wheat rice atta dal pulse lentil chana gram maize corn millet spice turmeric ginger garlic onion mustard oil salt sugar jaggery gur honey pickle chutney juice squash water phenyl cleaner cleaning liquid powder soap detergent dishwash floor fresh cow dung gobar gomay gomutra panchagavya diya lamp candle holder stand tray basket handmade india net wt weight kg g ml litre liter ltr mfg batch expiry use best before ingredients nutrition".split())
+            brand_like=[x for x in words if x.lower() not in generic_ocr and not re.fullmatch(r"[0-9]+([.,][0-9]+)?",x)]
+            if brand_like: continue
             # Only simple product shots: avoid extreme panoramas and tiny thumbnails.
             ratio=im.width/max(1,im.height)
             if ratio>2.2 or ratio<0.42: continue
