@@ -1,0 +1,198 @@
+{
+  "project": "GramSetu",
+  "run_id": 48006382243,
+  "reviewed_at": "2026-12-08",
+  "requested_skus": 100,
+  "raw_candidate_images": 22,
+  "shards_completed": 20,
+  "unique_manifest_skus_processed": 100,
+  "qa_method": "Full-resolution visual inspection of candidate WebP files and source-page/product-title cross-check. User-side approval disabled.",
+  "disposition": {
+    "pass": 7,
+    "hold": 1,
+    "reject": 14,
+    "visible_gallery_cards": 8
+  },
+  "production_eligible": 0,
+  "rights_status": "UNKNOWN",
+  "human_approval_required": false,
+  "duplicate_wave_note": "Primary V8 candidate batch.",
+  "decisions": [
+    {
+      "product_id": "MP-0262",
+      "qa_status": "REJECT",
+      "reason": "ABP LIVE publisher logo visibly present.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "MP-0119",
+      "qa_status": "PASS",
+      "reason": "Whole dried red chilli; clean product-only image.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "MP-0246",
+      "qa_status": "REJECT",
+      "reason": "Nilgiris saree, not Chanderi; regional SKU mismatch.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "MP-0041",
+      "qa_status": "PASS",
+      "reason": "Sehore wooden toy walker matches wooden-toy listing.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "LOCAL-0006",
+      "qa_status": "REJECT",
+      "reason": "Raw lentils, not Malwa dal-bafla.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "MP-0068",
+      "qa_status": "REJECT",
+      "reason": "Visible Lovepik watermark/logo.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "MP-0077",
+      "qa_status": "REJECT",
+      "reason": "Commercial orange-squash bottle label/packaging.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "KBR-01-009",
+      "qa_status": "REJECT",
+      "reason": "Stylized illustration, not a real product photograph.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "KBR-01-012",
+      "qa_status": "PASS",
+      "reason": "Salted lassi in glass; no visible branding.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "KBR-01-013",
+      "qa_status": "REJECT",
+      "reason": "Butter/makhan source and curd-like image, not buttermilk.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "MP-0086",
+      "qa_status": "PASS",
+      "reason": "Unbranded bamboo woven trays/baskets.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "KBR-05-005",
+      "qa_status": "REJECT",
+      "reason": "Branded Panchagavya container/label.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "MP-0087",
+      "qa_status": "PASS",
+      "reason": "Unbranded bamboo lamp; correct product form.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "KBR-01-016",
+      "qa_status": "REJECT",
+      "reason": "Moksha-branded paneer packaging.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "MP-0117",
+      "qa_status": "REJECT",
+      "reason": "Supplier footer/contact/logo watermark.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "MP-0039",
+      "qa_status": "REJECT",
+      "reason": "Thickness/woodworking machine, not established agricultural tool.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "KBR-01-017",
+      "qa_status": "REJECT",
+      "reason": "Source URL is chicken tikka masala; paneer match unsupported.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "MP-0033",
+      "qa_status": "HOLD",
+      "reason": "Ginger form is correct, but Niwari origin is unproven.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "KBR-01-019",
+      "qa_status": "PASS",
+      "reason": "Fresh cream in bowl; clean product-only image.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "KBR-01-022",
+      "qa_status": "REJECT",
+      "reason": "Visible TAZO brand/text overlay.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "KBR-02-013",
+      "qa_status": "PASS",
+      "reason": "Cow-dung brick form supported by source.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "MP-0084",
+      "qa_status": "REJECT",
+      "reason": "Visible text overlay on jaggery syrup image.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    }
+  ]
+}
