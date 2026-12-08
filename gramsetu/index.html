@@ -153,7 +153,7 @@ function renderCandidates(items, examples=[], rejectedIds=[]) {
     String(x.product_form_status || "").toUpperCase() !== "REJECT"
   );
   // Newest discovery runs first so freshly synced SKU images surface immediately.
-  const runNumber = x => Number((String(x.image_url || "").match(/runs\\/(\\d+)\\//) || [])[1] || 0);
+  const runNumber = x => Number((String(x.image_url || "").match(/runs\/(\d+)\//) || [])[1] || 0);
   visibleItems.sort((a, b) => runNumber(b) - runNumber(a));
   const grid = document.getElementById("candidate-grid");
   if (grid) {
