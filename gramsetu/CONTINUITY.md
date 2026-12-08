@@ -3604,3 +3604,16 @@
 - V9 dispatch completed automatically from the EXECUTE-V7.json push-path trigger. GitHub Actions run #12 (ID 48008559269) is now queued; prepare passed and the 20 discovery shard jobs are queued/in progress. Do not manually launch a second V9 run. Status.json records the run ID and queued state.
 
 - V9 run #12 progress checkpoint: prepare succeeded; 12/20 discovery shards are confirmed successful and 8 remain in progress. Sixteen run artifacts (including manifest bundle) are visible. No shard failures reported at this checkpoint. Do not dispatch another copy.
+
+
+## 30. V9 run #12 completed; full-resolution QA reconciled — 8 December 2026
+
+- V9 GitHub Actions run #12, ID 48008559269, completed SUCCESS. All 20/20 discovery shards succeeded; all 22 jobs succeeded; aggregate gallery publication, rebase, Neon sync and Git push all succeeded. Twenty-one artifacts are available (20 shard artifacts plus manifest bundle).
+- V9 manifest requested 100 SKUs; worker summary counter reported 25 candidates and 75 pending/skipped. The aggregate results contain 26 published SKU entries, 26 unique SKU IDs and 25 unique SHA-256 binaries. FRD-021 and FRD-023 share one binary hash; both were rejected because the mixed-lentil image does not establish the exact SKU forms, and the duplicate mapping is forbidden.
+- Completed full-resolution QA for all 26 candidate SKU entries: 12 PASS, 4 HOLD, 10 REJECT, 0 full-resolution pending. PASS cards are preview-only; rights remain UNKNOWN; production eligibility remains 0.
+- PASS: MP-0155 tomato puree, KBR-01-036 strawberry milkshake, KBR-02-018 cow-dung granules, KBR-01-037 flavoured milk, KBR-01-038 chocolate milk, KBR-02-026 cow-dung Ganesh idol, KBR-02-027 cow-dung Lakshmi idol, FRD-011 maize flour, MP-0103 bamboo storage boxes, MP-0152 bamboo trays, MP-0141 amla powder, KBR-01-033 mango shrikhand.
+- HOLD: MP-0248 Dindori wrought-iron wall art (origin not established); MP-0035 Raisen basmati rice (origin not established); MP-0256 Sarangpur handloom cotton (origin not established); MP-0163 turmeric spice blend (exact blend composition not established).
+- REJECT: KBR-01-035 illustrative yogurt graphic; KBR-01-039 coffee drink instead of coffee milk; LOCAL-0018 raw lentils instead of Ujjain dal-bafla; KBR-04-004 text-heavy generic biogas infographic; FRD-021 and FRD-023 wrong mixed-pulse image and duplicate binary; FRD-010 all-purpose flour instead of multigrain atta; KBR-03-010 branded Panchagavya bottle; KBR-04-008 Bio-Ethanol plant illustration instead of Bio-CNG; MP-0146 branded Green Leaves orange squash bottle.
+- Updated Neon ledger, both V9 gallery results and QA-AUDIT.json, filtered V9 gallery index.html, main status.json, public Neon snapshot and continuity. Main dashboard candidate list now includes only canonical PASS/HOLD decisions for these V9 IDs; rejected IDs are excluded.
+- V9 remaining pending-only queue is 646. Cumulative V8+V9: 200 unique SKUs processed, 56 unique candidate SKU IDs, 24 PASS, 6 HOLD, 26 REJECT, 144 no-clean-match/no-candidate; production eligible remains 0.
+- Next: prepare V10 from the remaining 646, excluding every V8 and V9 manifest SKU and historical active candidates. Update EXECUTE-V7.json only after V10 manifest, status and continuity are committed; trigger one run and do not duplicate dispatch.
