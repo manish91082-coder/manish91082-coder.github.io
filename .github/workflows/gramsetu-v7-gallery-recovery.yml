@@ -90,6 +90,7 @@ jobs:
       - name: Commit recovered gallery with race-safe retry and continuity checkpoint
         env:
           SOURCE_RUN_ID: ${{ steps.config.outputs.source_run_id }}
+          GRAMSETU_RUN_ID: ${{ steps.config.outputs.source_run_id }}
           GRAMSETU_ARTIFACT_ROOT: /tmp/gramsetu-v7-artifacts
           GRAMSETU_SOURCE_MANIFEST: ${{ steps.config.outputs.manifest_path }}
           GITHUB_REPOSITORY: ${{ github.repository }}
