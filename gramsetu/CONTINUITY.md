@@ -3941,3 +3941,12 @@
 - Safe pending queue: 0. This closes registry accounting only, not image catalogue completion. Existing candidates still require full-resolution pixel/form QA, reuse-rights verification and production approval; production eligible remains 0.
 - Dashboard data calculation: public snapshot 269 records / 259 unique SKUs; after merge, SKU deduplication and reject filters, 168 non-rejected candidate cards with image URLs are available to the dashboard renderer. They are review candidates, not production-approved images.
 - Reconciliation artifact: `gramsetu/parallel-image-factory-v3/RECONCILIATION-1110-MASTER.json`.
+
+## 51. Zero-cost full 1,110-SKU sweep and bounded retry automation — 8 December 2026
+
+- Triggered full canonical `MANIFEST-1110.json` sweep through existing V7 workflow. Run #20 / ID `48024111745`, trigger commit `2965df57f183e46c49847392832c81bfefbd2a6b`.
+- Prepare succeeded and generated 20 disjoint shards. V7 worker settings: max-parallel 20, 6 search threads and 8 download threads per shard. At checkpoint, 3 discovery shards had succeeded, 17 were in progress, 0 failed; 5 candidate rows across 5 SKUs and 4 shard batches had reached Neon incrementally. Aggregate and final snapshot sync were still pending.
+- Updated `gramsetu/parallel-image-factory-v3/EXECUTE-V7.json` to point to the canonical 1,110-SKU manifest. Existing V7 workflow verifies Neon secret/enablement before fan-out, syncs each shard incrementally to Neon, aggregates a run-scoped WebP gallery, reconciles all 20 shard results, then syncs the consolidated dashboard snapshot.
+- Added `.github/workflows/gramsetu-zero-cost-retry-dispatcher.yml` and `scripts/gramsetu_autonomous_retry_dispatch.py`. Scheduled every 30 minutes; skips while a V7 run is active; reads the latest successful run's pending/no-clean-match IDs; retains a backlog; dispatches up to 200 IDs per retry wave; caps each SKU at 3 additional attempts; uses the same 20-way V7 matrix and existing Neon/GitHub/Pages path. These new scheduled retry components are committed but have not yet completed their first scheduled runtime test.
+- No TinyFish, paid image-search API, paid browser, or new subscription is used. GitHub Actions and Neon use existing configured accounts/quotas; usage remains subject to their free-tier limits.
+- No claim of 1,110 completed images is made. Discovery candidates remain review-only; production approval stays 0 until product-form, pixel/brand and reuse-rights gates pass.
