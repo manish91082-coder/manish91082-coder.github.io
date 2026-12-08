@@ -44,8 +44,3 @@ jobs:
           git add gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-*.json gramsetu/parallel-image-factory-v3/AUTO-RETRY-STATE.json gramsetu/parallel-image-factory-v3/EXECUTE-V7.json
           git commit -m "GramSetu: queue bounded zero-cost autonomous retry wave"
           git push origin HEAD:main
-      - name: Dispatch the existing 20-worker V7 matrix
-        if: steps.queue.outputs.dispatch == 'READY'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run gramsetu-image-factory-v7.yml --ref main
