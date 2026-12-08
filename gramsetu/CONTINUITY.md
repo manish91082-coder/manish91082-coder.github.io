@@ -3617,3 +3617,14 @@
 - Updated Neon ledger, both V9 gallery results and QA-AUDIT.json, filtered V9 gallery index.html, main status.json, public Neon snapshot and continuity. Main dashboard candidate list now includes only canonical PASS/HOLD decisions for these V9 IDs; rejected IDs are excluded.
 - V9 remaining pending-only queue is 646. Cumulative V8+V9: 200 unique SKUs processed, 56 unique candidate SKU IDs, 24 PASS, 6 HOLD, 26 REJECT, 144 no-clean-match/no-candidate; production eligible remains 0.
 - Next: prepare V10 from the remaining 646, excluding every V8 and V9 manifest SKU and historical active candidates. Update EXECUTE-V7.json only after V10 manifest, status and continuity are committed; trigger one run and do not duplicate dispatch.
+
+
+## 31. V10 next 100-SKU manifest prepared — 8 December 2026
+
+- Reconciled the pending-only queue after V9: 646 unique SKUs remain.
+- Excluded the current active Neon candidate ledger, explicit prior V7/controlled candidate IDs, all 100 V8 manifest SKUs and all 100 V9 manifest SKUs. Queue arithmetic independently returned 646.
+- Created gramsetu/parallel-image-factory-v3/MANIFEST-V10-PENDING-100.json; commit aa421bc4ea98125454e941a23d3122c44f56daab.
+- Category quotas: gobar 11, gomutra 8, panchagavya 8, biogas 8, dairy 10, local-food 10, crafts 8, grains 8, produce 6, flours 5, pulses 5, spices 5, homecare 3, pantry 2, textiles 2, rural-enterprise 1. P1 first within each category.
+- Remaining queue after V10 selection: 546. V8+V9 cumulative unique processed scope: 200 SKUs, 56 unique candidate IDs, 24 PASS, 6 HOLD, 26 REJECT, 144 no-clean-match/no-candidate.
+- Next action: point EXECUTE-V7.json at V10 manifest as the final write and allow the existing push-path trigger to start one run. Do not dispatch a duplicate.
+- V9 run #12 completed SUCCESS (20/20 shards, aggregate and Neon sync success). Rights remain UNKNOWN and production eligibility 0.
