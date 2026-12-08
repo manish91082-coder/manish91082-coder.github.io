@@ -3988,3 +3988,11 @@
 - Retry manifest: gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261208T113758Z.json. First wave is executing at this checkpoint; no new candidate count is claimed until aggregate completion.
 - Main dashboard: https://manish91082-coder.github.io/gramsetu/ . Full sweep: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48024111745 . Retry run: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48051639120 .
 - Next: verify 20/20 retry shards, candidate image semantics, Neon sync, HTML candidate-grid visibility and Pages deployment; then process remaining untried SKUs in 200-SKU waves. Preview status is not production approval.
+
+
+## 56. First BRAND-FREE-v2 retry wave live checkpoint — 8 December 2026
+
+- Retry V7 run 48051639120 remains IN_PROGRESS. The 20-way matrix is active; 8 of 20 shard jobs had completed at the latest checkpoint.
+- Neon incremental sync contains 38 candidate rows across 13 shard batches for this run. This is an interim count, not the final aggregate unique-SKU total. The aggregate, final Neon sync, consolidated HTML gallery and Pages deployment are still pending.
+- status.json commit c3faf890924ba28ecc38ca11300246e36a0db096 records the interim checkpoint. Neon project continuity updated at 2026-12-08T11:40:17Z.
+- Next: wait for all 20 shards, inspect final results.json published/pending arrays, verify SKU uniqueness and image files, confirm candidate cards in main HTML/Neon snapshot, and verify Pages deployment before claiming promotion complete.
