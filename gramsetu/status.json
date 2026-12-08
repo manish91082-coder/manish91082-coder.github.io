@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T12:01:50.000Z",
+  "updated_at": "2026-12-08T12:06:30.000Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 588,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V7 wave 3 run 48055022579 completed: 200 SKUs, 20/20 shards SUCCESS, aggregate SUCCESS, 26 unique preview candidates, 174 pending/no-clean-match. Neon has incremental shard candidate rows; two obvious product-form mismatches were excluded from the aggregate gallery and are being marked rejected. All candidates remain preview-only, rights UNKNOWN, production eligible 0. Next wave uses BRAND-FREE-v2 plus SKU-FORM-GATES-v4 with Hindi alias expansion and non-product-page rejection.",
+  "site_status": "V7 run 48055972269 failed before discovery due a missing comma in the new SKU-FORM-GATES-v4 rule list. No candidate count is credited. All 200 selected SKUs remain in the backlog; their attempt counters were reset to 0 for a clean retry. The worker syntax was fixed, and the V7 workflow now runs py_compile before fan-out. Last successful run remains 48055022579 (26 candidates, 174 pending).",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -11491,6 +11491,18 @@
     "latest_v7_run_id": 48055022579,
     "latest_v7_run_status": "SUCCESS",
     "next_wave_policy": "SKU-FORM-GATES-v4",
-    "next_wave_limit": 200
+    "next_wave_limit": 200,
+    "requeue_failed_run_id": 48055972269,
+    "requeue_allowed": true,
+    "last_successful_v7_run_id": 48055022579,
+    "requeue_ids": 200,
+    "requeue_reason": "Known worker syntax failure; attempts reset; use prior successful run only for backlog reconciliation."
+  },
+  "failed_v7_run": {
+    "run_id": 48055972269,
+    "reason": "WORKER_SYNTAX_ERROR_MISSING_COMMA",
+    "requeue_allowed": true,
+    "attempts_reset": 200,
+    "credited_candidates": 0
   }
 }
