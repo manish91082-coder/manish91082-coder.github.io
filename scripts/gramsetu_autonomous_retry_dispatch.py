@@ -27,7 +27,23 @@ if not runs or runs[0].get("status")!="completed" or runs[0].get("conclusion")!=
     sys.exit(0)
 
 latest=runs[0]
-run_id=str(latest["databaseId"])
+latest_run_id=str(latest["databaseId"])
+# A V7 run may finish discovery + aggregate + Neon sync successfully, then fail
+# only because its final git push races another main-branch commit. The recovery
+# workflow records an explicit SUCCESS checkpoint after publishing that exact run.
+dashboard=json.loads(Path("gramsetu/status.json").read_text(encoding="utf-8"))
+recovered=dashboard.get("latest_v7_run",{})
+if latest.get("status")=="completed" and latest.get("conclusion")=="success":
+    run_id=latest_run_id
+elif (
+    str(recovered.get("run_id",""))==latest_run_id
+    and recovered.get("workflow_status")=="SUCCESS"
+    and recovered.get("gallery_published") is True
+):
+    run_id=latest_run_id
+else:
+    print(json.dumps({"dispatch":"SKIPPED_LATEST_RUN_NOT_SUCCESSFUL","latest":latest,"recovery_checkpoint":recovered}))
+    sys.exit(0)
 result_path=ROOT/"runs"/run_id/"gallery"/"results.json"
 if not result_path.exists():
     print(json.dumps({"dispatch":"SKIPPED_RESULTS_NOT_PUBLISHED","run_id":run_id}))
