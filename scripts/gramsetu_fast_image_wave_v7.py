@@ -39,7 +39,8 @@ def norm(s):
     value=re.sub(r"[^a-z0-9]+"," ",value)
     return re.sub(r"\s+"," ",value).strip()
 def passes_product_form_gate(item,title,page_url):
-    n=norm(item.get("product_name",""))
+    raw_name=item.get("product_name","")
+    n=norm(raw_name+" "+english_seed(raw_name))
     t=norm((title or "")+" "+urlparse(page_url or "").path.replace("-"," "))
     # Product-form gates: broad category overlap is insufficient for these SKUs.
     rules=[
@@ -104,7 +105,7 @@ HINDI_HINTS = {
     "दीया":"diya lamp", "दीपक":"diya lamp", "दही":"curd yogurt", "मक्खन":"butter",
     "घी":"ghee clarified butter", "दूध":"milk", "पनीर":"paneer cheese",
     "आटा":"flour", "गेहूँ":"wheat", "चावल":"rice", "धान":"paddy rice",
-    "दाल":"lentils pulses", "चना":"chickpea gram", "मक्का":"maize corn",
+    "दाल":"lentils pulses", "चना":"chickpea gram", "मक्का":"maize corn", "ज्वार":"jowar sorghum", "मूंग":"moong mung green gram", "मूँग":"moong mung green gram",
     "कोदो":"kodo millet", "कुटकी":"kutki little millet", "महुआ":"mahua flower",
     "हल्दी":"turmeric", "अदरक":"ginger", "लहसुन":"garlic", "प्याज":"onion",
     "सरसों":"mustard", "राई":"mustard seed", "धनिया":"coriander",
