@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T12:20:00.000Z",
+  "updated_at": "2026-12-08T14:00:00.000Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 657,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Wave 5 run 48057134372 SUCCESS: 20/20 shards, 44 technical candidates, 156 initial pending. Independent source-title QA rejected 26 clear mismatches/branded sources. Corrected gallery retains 18 preview candidates; 182 pending/rejected. Neon rows marked REJECTED and qa_rejected_product_ids filters the main HTML. Pages deployment 48058171935 SUCCESS. Production eligible 0; rights UNKNOWN.",
+  "site_status": "Wave 5 (48057134372) completed 20/20; 44 raw candidates audited, 26 rejected, 18 retained preview-only; 182 pending/rejected. Wave 6 run 48075453135 active: 200 untouched IDs, 20 shards dispatched, py_compile preflight PASS, zero failures at start. Source QA gate v1 enabled in aggregator. Production eligible 0; rights UNKNOWN.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -12566,7 +12566,7 @@
   },
   "retry_dispatcher": {
     "recovery_aware": true,
-    "last_dispatcher_run_id": 48057105945,
+    "last_dispatcher_run_id": 48075422465,
     "latest_v7_run_id": "48057134372",
     "latest_v7_run_status": "SUCCESS",
     "next_wave_policy": "SKU-FORM-GATES-v5 + SOURCE_QA_REJECT-v1",
@@ -12576,8 +12576,8 @@
     "last_successful_v7_run_id": 48055022579,
     "requeue_ids": 200,
     "requeue_reason": "Known worker syntax failure; attempts reset; use prior successful run only for backlog reconciliation.",
-    "active_v7_run_id": 48057134372,
-    "active_v7_run_status": "SUCCESS"
+    "active_v7_run_id": 48075453135,
+    "active_v7_run_status": "RUNNING"
   },
   "failed_v7_run": {
     "run_id": 48055972269,
@@ -12589,18 +12589,16 @@
     "requeue_resolved": true
   },
   "active_v7_wave": {
-    "run_id": "48057134372",
-    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261208T121139Z.json",
+    "run_id": "48075453135",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261208T135524Z.json",
     "requested_skus": 200,
     "shards_total": 20,
-    "shards_completed": 20,
-    "status": "COMPLETED",
-    "dispatcher_run_id": 48057105945,
+    "shards_completed": 0,
+    "status": "RUNNING",
+    "dispatcher_run_id": 48075422465,
     "policy_version": "BRAND-FREE-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
-    "previous_wave_overlap": 0,
-    "candidate_images": 18,
-    "pending_or_skipped": 182,
-    "source_qa_rejected": 26
+    "source_qa_gate": "SOURCE_QA_REJECT-v1",
+    "previous_wave_overlap": 0
   }
 }
