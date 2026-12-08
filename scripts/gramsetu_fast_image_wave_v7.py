@@ -20,7 +20,7 @@ BAD=re.compile(r"watermark|logo|banner|sprite|icon|avatar|infographic|collage|po
 # as image evidence. Keep this configurable via GRAMSETU_SOURCE_DENYLIST.
 DEFAULT_DENYLIST={"dreamstime.com","freepik.com","vecteezy.com","pikbest.com","istockphoto.com","rawpixel.com","ftcdn.net","depositphotos.com","pngtree.com","stock.adobe.com","shutterstock.com","gettyimages.com","123rf.com","alamy.com","canstockphoto.com","bigstockphoto.com","stockvault.net","picfair.com","turbosquid.com","nicepng.com","pinterest.com","youtube.com","youtu.be"}
 DENYLIST={x.strip().lower() for x in os.environ.get("GRAMSETU_SOURCE_DENYLIST",",".join(sorted(DEFAULT_DENYLIST))).split(",") if x.strip()}
-NON_PRODUCT_SOURCE = re.compile(r"\\b(?:facts?\\.net|news|association|initiative|high jump|supply chain|identification system|pics? in hd|images? png|3d model|blog|how to|tutorial|guide|article|spoiler|tonight|wwe|scheme|athletics)\\b|similarpng|pngitem|pngall|free transparent backgrounds",re.I)
+NON_PRODUCT_SOURCE = re.compile(r"\b(?:facts?\.net|news|association|initiative|high jump|supply chain|identification system|pics? in hd|images? png|3d model|blog|how to|tutorial|guide|article|spoiler|tonight|wwe|scheme|athletics)\b|similarpng|pngitem|pngall|free transparent backgrounds",re.I)
 def source_blocked(page_url,image_url):
     for value in (page_url or "", image_url or ""):
         host=(urlparse(value).hostname or "").lower()
