@@ -38,6 +38,56 @@ def norm(s):
     value=(s or "").lower()
     value=re.sub(r"[^a-z0-9]+"," ",value)
     return re.sub(r"\s+"," ",value).strip()
+def passes_product_form_gate(item,title,page_url):
+    n=norm(item.get("product_name",""))
+    t=norm((title or "")+" "+urlparse(page_url or "").path.replace("-"," "))
+    # Product-form gates: broad category overlap is insufficient for these SKUs.
+    rules=[
+      (("herbal body wash",),("body wash","shower gel","body cleanser"),("gomutra ark","cow urine ark")),
+      (("havan mix",),("havan mix","havan samagri","havan ingredients","homa mix"),("gobar uple","cow dung cake","fuel cake")),
+      (("eco furniture board",),("furniture board","eco board","fiberboard","fibreboard","cow dung board"),("planter","grow pot","flower pot")),
+      (("dairy nutrition mix",),("dairy nutrition mix","milk nutrition mix","dairy supplement mix"),("facts","article","blog","nutrition facts")),
+      (("pooja kit","puja kit"),("pooja kit","puja kit","worship kit","prayer kit"),("diya only","single diya")),
+      (("milk syrup base",),("milk syrup","dairy syrup","milk concentrate","milk base"),("almond milk orgeat","orgeat syrup")),
+      (("sports nutrition base",),("sports nutrition","sports drink mix","sports protein blend"),("sports association","sports skills","community")),
+      (("natural cow dung paint",),("cow dung paint","gobar paint","natural cow dung paint"),("upla","cow dung cake","fuel cake")),
+      (("export incense base",),("incense base","dhoop base","incense powder","incense raw material"),("incense cone","dhoop cone","finished incense")),
+      (("health drink base",),("health drink","health beverage","nutrition drink","health drink mix"),("health skills","health facts","article","blog")),
+      (("premium havan kit",),("havan kit","hawan kit","havan set","hawan set"),("havan cups only","diya only","dhoop cone only")),
+      (("diya decoration kit",),("diya decoration kit","diya set","decorated diya kit","diya craft kit"),("diya only","single diya")),
+      (("eco art canvas",),("eco art canvas","cow dung canvas","gobar art canvas","canvas art"),("general collection","product collection")),
+      (("eco packaging filler",),("packaging filler","packing filler","protective filler","packaging material"),("business article","news","blog","business making")),
+      (("cow dung charcoal",),("cow dung charcoal","charcoal briquette","cow dung briquette","biochar"),("machine","briquetting machine")),
+      (("cow dung wall panel",),("cow dung wall panel","gobar wall panel","decorative wall panel","wall panel"),("agnihotra yajna","yajna fuel")),
+      (("filtered cow urine",),("filtered cow urine","filtered gomutra","gomutra filtered"),("bbc news","news article","shops in london")),
+      (("wooden lacquer turned toy","wooden lacquer-turned toy"),("toy","spinning top","pull toy","wooden toy"),("rolling pin","kankavati","bowl","plate")),
+      (("leather toy","leather puppet","leather toy puppet"),("leather toy","puppet","marionette","leather puppet"),("upholstery fabric","faux leather fabric","fabric for")),
+      (("terracotta animal","folk toys","terracotta folk toy"),("terracotta toy","animal figurine","folk toy","clay animal","animal toy"),("pottery","flower pot","vase","terracotta pot")),
+      (("lugda","traditional drape"),("lugda","saree","sari","garment drape","wearable drape"),("curtain","drape panel","window panel")),
+      (("red chilli powder","red chili powder"),("chilli powder","chili powder","ground chilli","ground chili"),("whole chilli","whole chili","dried whole")),
+      (("jowar flour",),("jowar flour","sorghum flour","jowar"),("rice flour","rice powder")),
+      (("moong dal","mung dal"),("moong","mung","green gram"),("masoor","red lentil")),
+      (("pickle raw material","raw material for pickle"),("raw mango","pickle ingredients","pickle spice","raw pickle material","pickle masala"),("dill pickle","finished pickle","pickle bucket","pickled cucumber")),
+      (("coffee creamer",),("coffee creamer","powder creamer","liquid creamer","non dairy creamer"),("ceramic","server","jug","pitcher","sauce vessel")),
+      (("milk fudge",),("milk fudge","fudge","barfi","burfi","kalakand"),("milk facts","milk article","m is for milk")),
+      (("chocolate ice cream",),("chocolate ice cream","frozen chocolate dessert"),("chocolate treat","brownie","keto treat")),
+      (("white butter",),("white butter","butter"),("white png","transparent white","white background")),
+      (("dairy protein base",),("dairy protein","milk protein","whey","casein"),("women protein powder","sports supplement","protein guide")),
+      (("rasgulla base","chhena"),("chhena","chenna","paneer","curd cheese"),("rasgulla sweet","rasgulla recipe","finished rasgulla")),
+      (("whipping cream",),("whipping cream","heavy cream","cream for whipping"),("whipped cream topping","ready whipped cream")),
+      (("bamboo bird feeder",),("bird feeder","birdhouse","bird house"),("garden decor products","garden decor ideas")),
+      (("embroidery cap","embroidered cap"),("embroidered cap","embroidery cap","threadwork cap","embroidered hat"),("plain cap","perforated hat")),
+      (("gond painting","gond art"),("gond art","gond painting","tribal painting","folk painting"),("generic wood wall panel","natural wood art wall panel")),
+      (("terracotta toys","terracotta home decor"),("terracotta toy","terracotta decor","terracotta figurine","clay figurine"),("pottery ideas","decor ideas","flower pot")),
+      (("seasonal dal","grain combo","dal grain combo"),("dal combo","pulse combo","grain combo","lentil mix","pulses mix","mixed grains"),("processing equipment","pulses processing"))
+    ]
+    for triggers,required,forbidden in rules:
+        if any(norm(k) in n for k in triggers):
+            if any(norm(k) in t for k in forbidden):
+                return False
+            return any(norm(k) in t for k in required)
+    return True
+
 def toks(s): return {x for x in norm(s).split() if len(x)>2 and x not in STOP}
 def ocr_text(im):
     # Upscale small text and inspect all regions; generic product, ingredient and quantity text is allowed, unknown brand-like text is held.
@@ -193,6 +243,7 @@ def search_item(item):
             overlap=len(expected & title_tokens)
             min_overlap=1
             if overlap<min_overlap: continue
+            if not passes_product_form_gate(item,title,page_url): continue
             # SKU-specific critical identity gates: broad category overlap is not enough.
             low_name=norm(name)
             critical=[]
