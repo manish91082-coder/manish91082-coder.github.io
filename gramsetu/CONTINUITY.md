@@ -3713,3 +3713,15 @@
 - V13 quotas: {"gobar":25,"gomutra":15,"panchagavya":12,"biogas":12,"dairy":14,"local-food":12,"crafts":7,"grains":3}.
 - Updated status.json, dashboard and EXECUTE-V7.json to point to V13. The EXECUTE-V7.json path update is the only trigger; exactly one Actions run is expected. Do not dispatch a duplicate.
 - Next: verify one run ID, monitor all 20 discovery shards and aggregate/Neon sync, then run source/SKU QA and pixel-level QA separately. Rights remain UNKNOWN; production eligible remains 0.
+
+
+## 39. V13 run #16 completed and source-level QA recorded — 8 December 2026
+
+- V13 manifest: 100 unique pending-only SKUs from the 301-SKU safe queue; 201 safe IDs remain after selection.
+- GitHub Actions run #16 / 48015603274 completed SUCCESS: 20/20 discovery shards, aggregate successful, Neon candidate sync successful, gallery committed. No failed jobs.
+- Results: 7 candidate WebP files, 93 no-candidate/no-clean-match. Neon media batch records 7 binaries uploaded and 7 review-only embeds; 0 approved assets.
+- Source-page/SKU audit: 5 rejects — KBR-01-106 (nail cover base vs milk syrup base), KBR-01-107 (stainless food/beverage equipment vs dairy beverage base), KBR-01-108 (protein-shake health article vs product base), KBR-04-074 (precision-farming article vs bio pack), LOCAL-0077 (kothmir chutney vs Nimadi sesame chutney).
+- Held 2: CRAFT-0071 (generic papier-mâché vase kit; Ujjain origin/product identity unproven) and KBR-01-104 (casein product category page; exact SKU image and pixels unverified). Source-level HOLD is not pixel QA PASS.
+- Neon candidate ledger updated: 5 REJECTED/REJECT, 2 remain WEBP_READY/PENDING with per-SKU notes. Public snapshot updated; rejected IDs excluded from main candidate grid. V13 SOURCE-QA-AUDIT.json and gallery labels published.
+- Pixel-level QA PASS: 0. Rights UNKNOWN for all 7. Production eligible 0.
+- Next: prepare V14 from 201 safe unique SKUs, excluding all V13 IDs and prior candidate/QA dispositions. Keep 20-way parallel discovery and incremental Neon sync.

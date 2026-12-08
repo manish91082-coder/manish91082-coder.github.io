@@ -1,0 +1,57 @@
+{
+  "project": "GramSetu",
+  "run_id": "48015603274",
+  "batch": "GRAMSETU-V13-PENDING-ONLY-100",
+  "requested_skus": 100,
+  "shards_completed": 20,
+  "candidate_webp_files": 7,
+  "pending_or_skipped": 93,
+  "audit_date": "2026-12-08",
+  "method": "Source-page product identity and SKU semantic check using source-page titles/content and selected source image asset paths. No claim of pixel-level visual inspection.",
+  "summary": {
+    "source_reject": 5,
+    "source_hold": 2,
+    "pixel_level_visual_qa_pass": 0,
+    "pixel_level_visual_qa_pending": 2,
+    "rights_unknown": 7,
+    "production_eligible": 0
+  },
+  "rejected": [
+    {
+      "product_id": "KBR-01-106",
+      "reason": "Nail-polish camouflage cover base named Milk, not a milk syrup/food base."
+    },
+    {
+      "product_id": "KBR-01-107",
+      "reason": "Stainless-steel food/beverage equipment supplier, not a dairy beverage base product."
+    },
+    {
+      "product_id": "KBR-01-108",
+      "reason": "Protein-shake health article, not a protein shake base product image."
+    },
+    {
+      "product_id": "KBR-04-074",
+      "reason": "Precision-agriculture explainer article, not a precision-farming bio-pack product."
+    },
+    {
+      "product_id": "LOCAL-0077",
+      "reason": "Coriander/kothmir chutney source, not Nimadi sesame chutney."
+    }
+  ],
+  "held": [
+    {
+      "product_id": "CRAFT-0071",
+      "reason": "Papier-mâché vase craft kit; exact Ujjain decorative-art SKU and local provenance are not established."
+    },
+    {
+      "product_id": "KBR-01-104",
+      "reason": "Casein/casein protein products appear on the source category page, but exact casein-base SKU image and brand-free pixels are unverified."
+    }
+  ],
+  "rules": [
+    "Reject when cited source clearly identifies a different product form or unrelated subject.",
+    "Hold where exact pixels, visible branding, exact SKU form, local origin or rights are not verified.",
+    "Do not count WEBP_READY as visual QA PASS.",
+    "Do not promote to production while rights status is UNKNOWN."
+  ]
+}
