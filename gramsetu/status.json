@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T08:38:03.264Z",
+  "updated_at": "2026-12-08T08:40:16.382Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -12,14 +12,14 @@
   "sha1_verified": 7,
   "sha256_verified": 99,
   "remote_visual_candidates": 149,
-  "visual_brand_screen_pass": 63,
-  "full_resolution_review_pass": 61,
+  "visual_brand_screen_pass": 64,
+  "full_resolution_review_pass": 62,
   "human_approved": 0,
   "new_webp_files": 373,
   "new_html_embedded": 373,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V16 run 48017988778 SUCCESS: 20/20 shards and aggregate succeeded; OPP-0096 candidate WebP and gallery committed as 4846eba; Neon candidate synced and public snapshot contains OPP-0096 (269 candidate records). Candidate is SOURCE_QA_HOLD_PIXEL_QA_PENDING; pixel QA PASS 0, rights UNKNOWN, production eligible 0. Latest verified Pages deployment #698 uses older commit 1a8148c2; Pages deployment for 4846eba not verified, so master dashboard live refresh remains pending verification. Safe queue 0; 45 historical reserve entries unresolved.",
+  "site_status": "V16 run 48017988778 SUCCESS: 20/20 shards and aggregate; OPP-0096 candidate WebP synced to Neon and published in its run gallery. Full-resolution pixel review now PASS for brand-free visible pixels and exact cow-manure square nursery-pot form. Rights remain UNKNOWN; preview-only; production eligible 0. Main dashboard renderer now prioritizes newest runs. GitHub Pages build/deploy for dashboard commit d1e76645 was queued as run #768; latest visual QA/report commit below will trigger a subsequent Pages deployment. Safe pending queue 0; 45 historical reserve entries unresolved.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -4642,11 +4642,14 @@
       "source_image_url": "https://www.growersgoods.com/includes/work/image_cache/png/885e65df01031d294e69bcbd8b1522e0.thumb.png",
       "source_title": "Cow Dung Pots & Containers | #1 US Wholesaler | Growers' Goods",
       "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "brand_status": "PASS",
+      "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48017988778",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_status": "VISUAL_QA_PASS",
+      "visual_brand_status": "PASS",
+      "pixel_review_status": "PASS",
+      "pixel_review_notes": "One brown square molded-fiber nursery pot on a plain white background; no visible brand identity or commercial packaging. Source page verifies cow-manure square biodegradable pot; reuse rights UNKNOWN."
     }
   ],
   "reference_examples": [
@@ -6929,7 +6932,7 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-08T08:38:03.264Z",
+    "at": "2026-12-08T08:40:16.382Z",
     "completed_batch": "V16 final OPP-0096 one-SKU",
     "workflow_run_id": "48017988778",
     "workflow_run_number": 19,
@@ -6941,9 +6944,10 @@
     "pending_or_skipped": 0,
     "qa": {
       "source_reject": 0,
-      "source_hold": 1,
-      "visual_pixel_pass": 0,
-      "visual_pixel_pending": 1
+      "source_hold": 0,
+      "visual_pixel_pass": 1,
+      "visual_pixel_pending": 0,
+      "rights_unknown": 1
     },
     "remaining_safe_queue": 0,
     "reconciliation_reserve": 45,
@@ -6957,7 +6961,9 @@
     "next_batch": "Final 45-SKU reconciliation",
     "next_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-FINAL-RECONCILIATION-45.json",
     "next_action": "Reconstruct the 45-entry historical queue discrepancy against source manifests, candidate creation timestamps, and QA dispositions. Do not create another discovery manifest until the exact 45 unique SKU IDs are proven. Then reconcile the full 1,110 queue and continue pixel-level brand/form and rights QA.",
-    "note": "V16 completed successfully: 20/20 shards, aggregate/rebase, Neon sync and Git gallery commit. OPP-0096 is candidate-only/source hold, not pixel QA PASS or production-approved. Main dashboard HTML reads status.json + Neon snapshot and refreshes every 15 seconds, but Pages deployment after the V16 commit is not verified."
+    "note": "OPP-0096 full-resolution pixels reviewed: no visible brand/logo/packaging/watermark; source page verifies cow-manure 5-inch square biodegradable pot. Preview-only because rights remain UNKNOWN. V10-V15 candidates still require pixel-level review.",
+    "post_run_pixel_qa": "PASS_PREVIEW_ONLY",
+    "visual_qa_report": "gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/PIXEL-QA-REPORT.json"
   },
   "visual_brand_screen_candidates": 285,
   "v7_2_benchmark": {
@@ -7079,7 +7085,11 @@
     "latest_candidate_gallery": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/",
     "latest_candidate_run": "48017988778",
     "latest_candidate_synced_to_neon": true,
-    "main_dashboard_pages_deployment_pending": true
+    "main_dashboard_pages_deployment_pending": true,
+    "latest_candidate_review_status": "VISUAL_QA_PASS",
+    "latest_candidate_rights_status": "UNKNOWN",
+    "latest_candidate_preview_only": true,
+    "latest_visual_qa_report": "gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/PIXEL-QA-REPORT.json"
   },
   "aggregate_patch_validation": {
     "at": "2026-12-08T00:32:15+05:30",
@@ -7481,10 +7491,6 @@
     {
       "product_id": "KBR-03-090",
       "reason": "Cow gomutra ark product page matches base substance, but source is regular 50 ml pack, not verified pharma-grade SKU; visible brand/packaging and rights unverified."
-    },
-    {
-      "product_id": "OPP-0096",
-      "reason": "Source page confirms biodegradable cow-dung nursery pots and exact seedling-pot form, but the commercial CowPots brand is explicitly named on the source page; selected image pixels, visible brand identity and reuse rights are unverified."
     }
   ],
   "pages_deployment": {
@@ -8167,10 +8173,18 @@
       "visual_pixel_qa_pass": 0,
       "visual_pixel_qa_pending": 1
     },
-    "source_audit_method": "Source-page product identity check; pixel-level inspection not claimed."
+    "source_audit_method": "Source-page product identity check; pixel-level inspection not claimed.",
+    "post_run_pixel_qa": {
+      "status": "PASS_PREVIEW_ONLY",
+      "visual_pixel_pass": 1,
+      "visual_pixel_pending": 0,
+      "rights_status": "UNKNOWN",
+      "production_eligible": 0,
+      "report": "gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/PIXEL-QA-REPORT.json"
+    }
   },
   "latest_dashboard_publication_checkpoint": {
-    "at": "2026-12-08T08:38:03.264Z",
+    "at": "2026-12-08T08:40:16.382Z",
     "run_id": "48017988778",
     "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/",
     "gallery_commit": "4846eba079f06d50cbec8772a0514f88d2fc6004",
@@ -8185,6 +8199,13 @@
       "status": "SUCCESS",
       "note": "Last verified Pages deployment predates V16 gallery commit 4846eba. A newer Pages deployment for the V16 content commit has not been found; public master dashboard refresh remains unverified."
     },
-    "live_master_dashboard_verified": false
-  }
+    "live_master_dashboard_verified": false,
+    "latest_candidate_review_status": "VISUAL_QA_PASS",
+    "latest_candidate_rights_status": "UNKNOWN",
+    "latest_candidate_preview_only": true,
+    "latest_visual_qa_report": "gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/PIXEL-QA-REPORT.json",
+    "previous_pages_deployment_run": 48021469060,
+    "previous_pages_deployment_status": "PENDING_AT_LAST_CHECK"
+  },
+  "latest_visual_qa_report": "gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/PIXEL-QA-REPORT.json"
 }

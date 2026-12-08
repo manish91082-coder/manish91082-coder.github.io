@@ -1,0 +1,41 @@
+{
+  "project": "GramSetu",
+  "run_id": "48017988778",
+  "batch": "GRAMSETU-V16-FINAL-1-SKU",
+  "product_id": "OPP-0096",
+  "product_name": "गोबर आधारित seedling pots",
+  "reviewed_at": "2026-12-08T08:40:16.382Z",
+  "review_type": "full-resolution WebP pixel inspection + source-page product identity verification",
+  "asset": {
+    "url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/images/OPP-0096.webp",
+    "sha256": "1361d624ee3300d8943ea79e492fdbe1838100e4ff8cb6d71929446d5bbd977c",
+    "dimensions": "480x490",
+    "mime_type": "image/webp"
+  },
+  "visual_review": {
+    "result": "PASS_PREVIEW_ONLY",
+    "visible_company_or_seller_brand": false,
+    "visible_logo_or_brand_name": false,
+    "visible_packaging": false,
+    "visible_qr_or_barcode": false,
+    "visible_watermark": false,
+    "observed_pixels": "One brown square molded-fiber nursery pot on a plain white background; no visible brand identity or commercial packaging.",
+    "product_form_match": "PASS",
+    "material_claim": "Source page identifies the 5-inch square pot as cow manure; the material cannot be independently inferred from pixels alone."
+  },
+  "source_page": {
+    "url": "https://www.growersgoods.com/cowpot-5-square-p-22",
+    "title": "Cow Dung Pots – 5” Square CowPot",
+    "verified_facts": [
+      "Type: Cow Manure",
+      "Shape: Square",
+      "Height: 5 inches",
+      "Biodegradable",
+      "Source page explicitly names CowPots as a commercial brand"
+    ]
+  },
+  "rights_status": "UNKNOWN",
+  "production_eligible": false,
+  "preview_only": true,
+  "decision": "Visual brand/form QA PASS. Keep candidate preview-only because reuse rights are not verified. Do not place in production catalogue or production bucket."
+}

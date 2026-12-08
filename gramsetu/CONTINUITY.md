@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T08:38:03.264Z",
+  "updated_at": "2026-12-08T08:40:16.382Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 111,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V16 run 48017988778 SUCCESS: 20/20 shards and aggregate succeeded; OPP-0096 candidate WebP and gallery committed as 4846eba; Neon candidate synced and public snapshot contains OPP-0096 (269 candidate records). Candidate is SOURCE_QA_HOLD_PIXEL_QA_PENDING; pixel QA PASS 0, rights UNKNOWN, production eligible 0. Latest verified Pages deployment #698 uses older commit 1a8148c2; Pages deployment for 4846eba not verified, so master dashboard live refresh remains pending verification. Safe queue 0; 45 historical reserve entries unresolved.",
+  "site_status": "V16 run 48017988778 SUCCESS: 20/20 shards and aggregate; OPP-0096 candidate WebP synced to Neon and published in its run gallery. Full-resolution pixel review now PASS for brand-free visible pixels and exact cow-manure square nursery-pot form. Rights remain UNKNOWN; preview-only; production eligible 0. Main dashboard renderer now prioritizes newest runs. GitHub Pages build/deploy for dashboard commit d1e76645 was queued as run #768; latest visual QA/report commit below will trigger a subsequent Pages deployment. Safe pending queue 0; 45 historical reserve entries unresolved.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -1066,7 +1066,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Reconstruct the 45-entry historical queue discrepancy against source manifests, candidate creation timestamps, and QA dispositions. Do not create another discovery manifest until the exact 45 unique SKU IDs are proven. Then reconcile the full 1,110 queue and continue pixel-level brand/form and rights QA.",
+  "next_resume_step": "Reconcile the exact 45 historical reserve SKU IDs from source manifests, candidate timestamps and QA disposition ledgers. Then continue full-resolution brand/form and rights review for V10-V15 candidates. OPP-0096 passed pixel/form QA but remains preview-only because rights are UNKNOWN; production embeds remain 0.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -3305,7 +3305,7 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-08T08:38:03.264Z",
+    "at": "2026-12-08T08:40:16.382Z",
     "completed_batch": "V16 final OPP-0096 one-SKU",
     "workflow_run_id": "48017988778",
     "workflow_run_number": 19,
@@ -3317,9 +3317,10 @@
     "pending_or_skipped": 0,
     "qa": {
       "source_reject": 0,
-      "source_hold": 1,
-      "visual_pixel_pass": 0,
-      "visual_pixel_pending": 1
+      "source_hold": 0,
+      "visual_pixel_pass": 1,
+      "visual_pixel_pending": 0,
+      "rights_unknown": 1
     },
     "remaining_safe_queue": 0,
     "reconciliation_reserve": 45,
@@ -3333,7 +3334,9 @@
     "next_batch": "Final 45-SKU reconciliation",
     "next_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-FINAL-RECONCILIATION-45.json",
     "next_action": "Reconstruct the 45-entry historical queue discrepancy against source manifests, candidate creation timestamps, and QA dispositions. Do not create another discovery manifest until the exact 45 unique SKU IDs are proven. Then reconcile the full 1,110 queue and continue pixel-level brand/form and rights QA.",
-    "note": "V16 completed successfully: 20/20 shards, aggregate/rebase, Neon sync and Git gallery commit. OPP-0096 is candidate-only/source hold, not pixel QA PASS or production-approved. Main dashboard HTML reads status.json + Neon snapshot and refreshes every 15 seconds, but Pages deployment after the V16 commit is not verified."
+    "note": "OPP-0096 full-resolution pixels reviewed: no visible brand/logo/packaging/watermark; source page verifies cow-manure 5-inch square biodegradable pot. Preview-only because rights remain UNKNOWN. V10-V15 candidates still require pixel-level review.",
+    "post_run_pixel_qa": "PASS_PREVIEW_ONLY",
+    "visual_qa_report": "gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/PIXEL-QA-REPORT.json"
   },
   "visual_brand_screen_candidates": 23,
   "v7_2_benchmark": {
@@ -3477,7 +3480,7 @@
     "production_eligible": 0
   },
   "latest_resume_checkpoint": {
-    "at": "2026-12-08T08:38:03.264Z",
+    "at": "2026-12-08T08:40:16.382Z",
     "current_run": "48017988778",
     "current_batch": "V16 final OPP-0096",
     "shards": "20/20 SUCCESS",
@@ -3486,13 +3489,13 @@
     "candidate_gallery_commit": "4846eba079f06d50cbec8772a0514f88d2fc6004",
     "public_snapshot_records": 269,
     "latest_candidate": "OPP-0096",
-    "latest_candidate_status": "SOURCE_QA_HOLD_PIXEL_QA_PENDING",
+    "latest_candidate_status": "VISUAL_QA_PASS_PREVIEW_ONLY",
     "latest_candidate_gallery": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/",
     "production_eligible": 0,
     "rights_status": "UNKNOWN",
     "safe_pending_queue": 0,
     "reconciliation_reserve": 45,
-    "next_action": "Reconstruct the 45-entry historical queue discrepancy against source manifests, candidate creation timestamps, and QA dispositions. Do not create another discovery manifest until the exact 45 unique SKU IDs are proven. Then reconcile the full 1,110 queue and continue pixel-level brand/form and rights QA.",
+    "next_action": "Reconcile the exact 45 historical reserve SKU IDs. Then continue full-resolution visual and rights QA for remaining candidates; do not promote preview-only assets to production.",
     "pages_deployment": "PENDING: last verified Pages deployment #698 source commit 1a8148c2 predates gallery commit 4846eba"
   },
   "pages_deployment_latest": {
@@ -3522,7 +3525,8 @@
       "note": "Last verified Pages deployment predates V16 gallery commit 4846eba. A newer Pages deployment for the V16 content commit has not been found; public master dashboard refresh remains unverified."
     },
     "live_master_dashboard_verified": false
-  }
+  },
+  "latest_visual_qa_report": "gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/PIXEL-QA-REPORT.json"
 }
 
 - Controlled run started: [47896660909](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47896660909), trigger commit `e340e1a9783e726a43cdfc995405489533f178ee`.
@@ -3882,3 +3886,14 @@
 - Neon ledger reconciliation: candidate ledger 1,153 rows / 461 unique SKUs; media_assets 100 rows / 87 unique SKUs, all 100 preview_only and rights PENDING_REVIEW; public snapshot 269 records / 259 unique SKUs. These are separate ledgers and must not be added together.
 - Queue: safe pending-only queue = 0; 45 historical entries remain unresolved as distinct SKU IDs. Do not declare the 1,110 refresh queue complete until the 45-entry reserve is reconciled.
 - Next action: reconstruct exact 45 unique SKU IDs from source manifests, candidate creation timestamps and QA dispositions; then produce final distinct-SKU disposition accounting. Keep production bucket and production embeds at 0 until semantic, pixel, rights and approval gates are satisfied.
+
+
+## 49. V16 OPP-0096 full-resolution pixel QA completed — 8 December 2026
+
+- Retrieved the committed WebP binary `OPP-0096.webp` (SHA-256 `1361d624ee3300d8943ea79e492fdbe1838100e4ff8cb6d71929446d5bbd977c`, 480×490) and inspected the actual pixels.
+- Visual result: one brown square molded-fiber nursery pot on white background; no visible seller/company brand, logo, brand name, packaging, QR/barcode or watermark. Pixel brand screen PASS.
+- Opened the source product page and verified exact product form/material claims: 5-inch square cow-manure pot, biodegradable. The source page names CowPots as a commercial brand, but the selected image pixels themselves are unbranded.
+- Product-form QA PASS; full-resolution pixel QA PASS. Rights/reuse permission remains UNKNOWN, therefore preview-only and production eligible remains 0. No human production approval is implied.
+- Neon candidate rows for OPP-0096 were updated to brand PASS / product-form PASS / rights UNKNOWN. The public snapshot card now carries `VISUAL_QA_PASS`; the main dashboard will label it “AUTONOMOUS VISUAL QA PASS · rights pending”.
+- Report: `gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/PIXEL-QA-REPORT.json`. Candidate gallery updated to show the QA decision and rights restriction.
+- Next: reconcile the 45 historical queue reserve IDs, then pixel/rights review V10–V15 candidate images. Do not claim the 1,110 queue complete or promote OPP-0096 to production.
