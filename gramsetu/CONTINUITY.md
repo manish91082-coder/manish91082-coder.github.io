@@ -3659,3 +3659,13 @@
 - Added V10 source audit JSON and updated V10 gallery cards with clear reject/hold labels. Main dashboard copy now reports 10 source rejects, 7 holds and 0 pixel-level visual QA PASS.
 - Rights remain UNKNOWN for all 17; production eligible remains 0. The 17 WebP files remain technical candidate binaries, not commercial production images.
 - The 546 remaining pending-only queue is the source for V11. Next: prepare MANIFEST-V11-PENDING-100.json by excluding all V10 manifest IDs plus prior processed/active IDs, validate uniqueness and queue arithmetic, then update EXECUTE-V7.json only after all V11 continuity/status/dashboard artifacts are committed. Do not dispatch duplicate runs.
+
+
+## 34. V11 manifest committed and single-run trigger configured — 8 December 2026
+
+- Created `gramsetu/parallel-image-factory-v3/MANIFEST-V11-PENDING-100.json` in commit edff650ef96f0de25803e4a67e9828176b8419cd.
+- V11 contains exactly 100 unique SKU IDs, category-stratified and P1-first, preserving canonical MANIFEST-1110 ordering.
+- Conservative safe queue: 501 unique IDs after excluding current non-rejected Neon candidates, V7 benchmark, V8/V9/V10 manifests and all prior QA reject/hold IDs. Remaining safe queue after selection: 401.
+- Previous V10 status reported 546 remaining. 45 IDs are held in a reconciliation reserve because their current canonical status cannot be safely reconstructed. They are not counted as ready queue and not silently discarded.
+- Updated status.json, main dashboard and EXECUTE-V7.json to point to V11. The EXECUTE-V7.json push-path change is the only dispatch trigger; exactly one run is expected. No manual duplicate dispatch.
+- Next: verify the single Actions run ID, monitor 20 discovery shards, aggregate and Neon sync; then audit all V11 candidates with source/SKU QA and pixel-level QA kept separate. Rights remain UNKNOWN and production eligibility 0.

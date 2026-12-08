@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T07:43:05.209Z",
+  "updated_at": "2026-12-08T07:47:24.535Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -6005,6 +6005,11 @@
       "step": 9,
       "task": "Promote independently approved images to production and verify main catalogue",
       "status": "PENDING"
+    },
+    {
+      "step": 10,
+      "task": "Execute V11 100-SKU pending-only wave from the conservative 501-SKU safe queue; reconcile the 45-entry reserve separately.",
+      "status": "MANIFEST_COMMITTED_AWAITING_SINGLE_PUSH_TRIGGER"
     }
   ],
   "database_sync_checkpoint": {
@@ -6912,5 +6917,39 @@
       "verified_media_assets_unique_skus": 87,
       "conclusion": "204 is not supported as the current unique image count. It is a stale/legacy aggregate counter and must not be presented as verified distinct images."
     }
+  },
+  "targeted_discovery_v11": {
+    "batch": "GRAMSETU-V11-PENDING-ONLY-100",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V11-PENDING-100.json",
+    "source_queue": 501,
+    "previously_reported_queue": 546,
+    "reconciliation_reserve": 45,
+    "requested_skus": 100,
+    "remaining_safe_queue_after_selection": 401,
+    "category_counts": {
+      "grains": 7,
+      "local-food": 10,
+      "dairy": 10,
+      "gobar": 15,
+      "gomutra": 9,
+      "biogas": 9,
+      "panchagavya": 9,
+      "flours": 3,
+      "spices": 4,
+      "rural-enterprise": 1,
+      "pulses": 3,
+      "pantry": 2,
+      "produce": 4,
+      "homecare": 3,
+      "textiles": 2,
+      "crafts": 8,
+      "uncategorized": 1
+    },
+    "priority": "P1 first within each category",
+    "status": "MANIFEST_COMMITTED_TRIGGER_PENDING",
+    "human_approval_required": false,
+    "production_eligible": 0,
+    "rights_status": "UNKNOWN",
+    "manifest_commit": "edff650ef96f0de25803e4a67e9828176b8419cd"
   }
 }
