@@ -1,15 +1,32 @@
 {
-  "request_id": "gramsetu-v16-final-opp-0096-20261208",
-  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V16-FINAL-1.json",
-  "requested_skus": 1,
+  "request_id": "gramsetu-full-1110-zero-cost-20way-20261208",
+  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-1110.json",
+  "requested_skus": 1110,
   "worker": "scripts/gramsetu_fast_image_wave_v7.py",
   "aggregator": "scripts/gramsetu_parallel_wave_aggregate_v7.py",
   "incremental_shard_sync": "scripts/gramsetu_sync_v7_shard_neon.py",
+  "final_neon_sync": "scripts/gramsetu_sync_v7_neon.py",
   "dashboard": "gramsetu/index.html",
-  "source_scope": "Final unprocessed safe SKU OPP-0096 (gobar-based seedling pots) only. The separate 45-entry reconciliation reserve is not included in this one-SKU run.",
-  "purpose": "Execute final OPP-0096 discovery with the existing factory. Keep candidate-only and Neon sync policies. No production promotion before exact SKU, pixel, brand and rights gates.",
-  "user_side_human_approval_required": false,
+  "source_scope": "Canonical full 1,110-SKU image registry. Run all 20 disjoint shards. Discover/download only product-form-matched unbranded candidate photos; record no-match SKUs as pending; preserve rights UNKNOWN and production_eligible=0 until rights/QA evidence exists.",
+  "purpose": "Zero-cost full-catalogue discovery sweep. Each shard incrementally syncs candidates into Neon; aggregate writes a run-scoped WebP gallery and merges GitHub status; final Neon sync publishes the consolidated snapshot for the live HTML dashboard. Do not fabricate images or promote unverified assets.",
   "dispatch_mode": "push_path_trigger",
-  "dispatch_intent": "Start exactly one final OPP-0096 run through the existing EXECUTE-V7.json push-path trigger. Do not dispatch a duplicate.",
-  "updated_at": "2026-12-08T08:15:48.535Z"
+  "dispatch_intent": "Start exactly one 1,110-SKU sweep via the existing V7 push trigger. Twenty disjoint matrix shards, max-parallel 20; each worker uses 6 search and 8 download threads. No duplicate dispatch.",
+  "zero_cost_policy": {
+    "paid_browser": false,
+    "paid_image_api": false,
+    "paid_search_api": false,
+    "github_actions": "public-repository-hosted-runners",
+    "neon": "existing-free-tier-project"
+  },
+  "qa_policy": {
+    "exact_product_form": true,
+    "brand_logo_text_reject": true,
+    "packaging_watermark_reject": true,
+    "ocr_screen": true,
+    "duplicate_sha256_reject": true,
+    "rights_unknown_by_default": true,
+    "review_only": true,
+    "production_eligible": false
+  },
+  "updated_at": "2026-12-08T08:54:48.815Z"
 }
