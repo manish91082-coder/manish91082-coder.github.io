@@ -1,0 +1,2119 @@
+{
+  "batch": "GRAMSETU-TARGETED-IMAGE-FACTORY-V7",
+  "run_id": "48015603274",
+  "shards_completed": 20,
+  "requested_skus": 100,
+  "candidate_images": 7,
+  "pending_or_skipped": 93,
+  "human_approval_required": false,
+  "production_eligible": 0,
+  "candidate_only": true,
+  "reports": [
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-00",
+      "requested_skus": 5,
+      "candidate_images": 2,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [
+        {
+          "product_id": "LOCAL-0077",
+          "product_name": "निमाड़ी तिल की चटनी",
+          "category_group": "local-food",
+          "source_page_url": "https://www.mgcfood.com/product/kothmir-chutney/",
+          "source_image_url": "https://www.mgcfood.com/wp-content/uploads/2023/08/kothmir-chutney-600x566.png",
+          "source_title": "Kothmir Chutney – Madhubhai Gordhanbhai Chevdawala",
+          "source_sha256": "fde215688118abb43149d4fe07090507391df5d48f74faaac8f1b24e73edb303",
+          "webp_sha256": "1e8f474835df3888a1666cc5e940a41c39dd33d8c6a5c9fd4c3ddae58b498770",
+          "width": 600,
+          "height": 566,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48015603274/gallery/images/LOCAL-0077.webp",
+          "public_image_url": "./images/LOCAL-0077.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-01-108",
+          "product_name": "प्रोटीन शेक बेस (Protein Shake Base)",
+          "category_group": "dairy",
+          "source_page_url": "https://www.delish.com/food-news/a45158110/are-protein-shakes-healthy/",
+          "source_image_url": "https://hips.hearstapps.com/hmg-prod/images/protein-sport-shake-banana-and-powder-fitness-food-royalty-free-image-1695148245.jpg?crop=0.668xw:1.00xh;0.287xw,0&resize=640:*",
+          "source_title": "Are Protein Shakes Healthy? Here's What You Need To Know",
+          "source_sha256": "76a03a1078f7892bbd8c52393b96e955446a47f348dc0910a02ce4e6d42b7593",
+          "webp_sha256": "3a175205d8a6dbc93855e58078101dd4bf3e6ea7e560e93467f094445ee2f97f",
+          "width": 640,
+          "height": 639,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48015603274/gallery/images/KBR-01-108.webp",
+          "public_image_url": "./images/KBR-01-108.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-099",
+          "product_name": "गोबर औद्योगिक एब्जॉर्बेंट (Industrial Absorbent)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-057",
+          "product_name": "ऑर्गेनिक पालतू देखभाल स्प्रे (Pet Care Spray)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-068",
+          "product_name": "जलवायु स्मार्ट कृषि घोल (Climate Smart Farming Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-01",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0078",
+          "product_name": "निमाड़ी बाफला",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-01-109",
+          "product_name": "स्पोर्ट्स न्यूट्रिशन बेस (Sports Nutrition Base)",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-100",
+          "product_name": "गोबर ईको मल्टीपरपज़ ब्लॉक (Eco Multipurpose Block)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-060",
+          "product_name": "प्रीमियम हर्बल केयर किट (Premium Herbal Care Kit)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3
+        },
+        {
+          "product_id": "KBR-05-069",
+          "product_name": "रीजनरेटिव एग्रीकल्चर पैक (Regenerative Agriculture Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-02",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0079",
+          "product_name": "बुरहानपुरी बिरयानी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-080",
+          "product_name": "गोबर जर्नल (Eco Journal)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-101",
+          "product_name": "गोबर 3D डेकोर पैनल (3D Decorative Panel)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-065",
+          "product_name": "सीवेज ट्रीटमेंट एक्टिवेटर (Sewage Treatment Activator)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-070",
+          "product_name": "ग्रीन फार्म सर्टिफिकेशन किट (Green Farm Certification Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-03",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0080",
+          "product_name": "निमाड़ी तवा फिश",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-081",
+          "product_name": "गोबर एयर फ्रेशनर ब्लॉक (Air Freshener Block)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-102",
+          "product_name": "गोबर मॉड्यूलर वॉल सिस्टम (Modular Wall System)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-067",
+          "product_name": "खनन क्षेत्र पुनर्वास मिश्रण (Mine Rehabilitation Mix)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-071",
+          "product_name": "सस्टेनेबल फार्मिंग कॉम्बो (Sustainable Farming Combo)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-04",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0081",
+          "product_name": "निमाड़ी सुलेमानी चिकन",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-082",
+          "product_name": "गोबर प्राकृतिक दुर्गंध नाशक (Natural Odour Absorber)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-103",
+          "product_name": "गोबर फॉल्स सीलिंग बोर्ड (False Ceiling Board)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-068",
+          "product_name": "कार्बन सीक्वेस्ट्रेशन इनपुट (Carbon Sequestration Input)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-072",
+          "product_name": "पंचगव्य इको रिस्टोरेशन पैक (Eco Restoration Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-05",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0082",
+          "product_name": "झाबुआ कड़कनाथ व्यंजन",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-083",
+          "product_name": "गोबर रेफ्रिजरेटर डिओडोराइज़र (Refrigerator Deodorizer)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-104",
+          "product_name": "गोबर थर्मल इंसुलेशन शीट (Thermal Insulation Sheet)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-069",
+          "product_name": "बायो रिमेडिएशन कंसन्ट्रेट (Bioremediation Concentrate)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-073",
+          "product_name": "बायोडायवर्सिटी सपोर्ट पैक (Biodiversity Support Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-06",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0083",
+          "product_name": "निमाड़ी दराबा",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-084",
+          "product_name": "गोबर वार्डरोब फ्रेशनर (Wardrobe Freshener)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-106",
+          "product_name": "गोबर इको फर्नीचर बोर्ड (Eco Furniture Board)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-070",
+          "product_name": "झील पुनर्जीवन जैव घोल (Lake Restoration Bio Solution)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "FRD-043",
+          "product_name": "मूँगफली तेल",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-07",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0084",
+          "product_name": "निमाड़ी कुसली",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-086",
+          "product_name": "गोबर प्राकृतिक कीट प्रतिरोधक (Natural Insect Repellent)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-043",
+          "product_name": "हर्बल हेयर टॉनिक (Herbal Hair Tonic)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-071",
+          "product_name": "नदी पुनर्जीवन जैव घोल (River Restoration Bio Solution)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "FRD-044",
+          "product_name": "तिल तेल",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-08",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0085",
+          "product_name": "निमाड़ी लवंग लतिका",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-087",
+          "product_name": "गोबर फ्यूमिगेशन ब्रिकेट (Fumigation Briquette)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "KBR-03-044",
+          "product_name": "हर्बल फेस वॉश बेस (Herbal Face Wash Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-072",
+          "product_name": "ग्रीन कैंपस न्यूट्रिएंट पैक (Green Campus Nutrient Pack)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "FRD-045",
+          "product_name": "सोयाबीन तेल",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-09",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0086",
+          "product_name": "मालवा पापड़ की सब्जी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-088",
+          "product_name": "गोबर स्मजिंग केक (Smudging Cake)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "KBR-03-046",
+          "product_name": "हर्बल बॉडी वॉश (Herbal Body Wash)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-073",
+          "product_name": "स्मार्ट फार्म इनपुट (Smart Farm Input)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        },
+        {
+          "product_id": "FRD-046",
+          "product_name": "सूरजमुखी तेल",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-10",
+      "requested_skus": 5,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 4,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-04-074",
+          "product_name": "प्रिसिजन फार्मिंग बायो पैक (Precision Farming Bio Pack)",
+          "category_group": "biogas",
+          "source_page_url": "https://www.merikheti.com/blog/what-is-new-age-farming-precision-farming",
+          "source_image_url": "https://www.merikheti.com/assets/post_images/m-2021-04-presicion-farming.jpg",
+          "source_title": "जानिए क्या है नए ज़माने की खेती: प्रिसिजन फार्मिंग (Precision agriculture)",
+          "source_sha256": "1b3a756900ec728a5eccdec26a488164378381260a4b8f45b9c65defa4284603",
+          "webp_sha256": "d1699022e2099e7d5e0e32279550fe90d06b4dfb3a59a4991d6fa22387996646",
+          "width": 750,
+          "height": 500,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48015603274/gallery/images/KBR-04-074.webp",
+          "public_image_url": "./images/KBR-04-074.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "LOCAL-0087",
+          "product_name": "मालवा साबूदाना खिचड़ी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-089",
+          "product_name": "गोबर धुआँ शोधन ब्लॉक (Air Purification Block)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-047",
+          "product_name": "हर्बल हैंड वॉश (Herbal Hand Wash)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "OPP-0007",
+          "product_name": "कोदो",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-11",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0088",
+          "product_name": "मालवा पालक पूरी एवं आलू सब्जी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-090",
+          "product_name": "गोबर पूजा वेदी (Pooja Altar Block)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-048",
+          "product_name": "हर्बल लिक्विड सोप (Herbal Liquid Soap)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-075",
+          "product_name": "IoT न्यूट्रिएंट बेस (IoT Nutrient Base)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "OPP-0008",
+          "product_name": "कुटकी",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-12",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-01-100",
+          "product_name": "हॉट चॉकलेट डेयरी बेस (Hot Chocolate Dairy Base)",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-091",
+          "product_name": "गोबर यज्ञ वेदी (Yagya Platform)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-049",
+          "product_name": "हर्बल बाथ जेल (Herbal Bath Gel)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-076",
+          "product_name": "R&D परीक्षण घोल (R&D Trial Solution)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        },
+        {
+          "product_id": "OPP-0009",
+          "product_name": "सांवा / सामक",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-13",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-01-101",
+          "product_name": "डेयरी प्रोटीन बेस (Dairy Protein Base)",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-092",
+          "product_name": "गोबर कम्पोस्ट स्टार्टर (Compost Starter)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-050",
+          "product_name": "हर्बल फेस टोनर (Herbal Face Toner)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-04-077",
+          "product_name": "विश्वविद्यालय अनुसंधान पैक (University Research Pack)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "CRAFT-0069",
+          "product_name": "tribal-inspired silver jewellery",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-14",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-01-102",
+          "product_name": "व्हे कॉन्सन्ट्रेट (Whey Concentrate)",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-093",
+          "product_name": "गोबर बायो-कल्चर बेस (Bio Culture Base)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-051",
+          "product_name": "पशु त्वचा स्प्रे (Veterinary Skin Spray)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-060",
+          "product_name": "पंचगव्य मेगा वैल्यू किट (Panchgavya Mega Value Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "CRAFT-0070",
+          "product_name": "हाथ की embroidery cap / accessory",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-15",
+      "requested_skus": 5,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 4,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [
+        {
+          "product_id": "CRAFT-0071",
+          "product_name": "उज्जैन Papier-Mâché decorative art",
+          "category_group": "crafts",
+          "source_page_url": "https://www.cleverpatch.com.au/products/by-occasion/mother-s-day/papier-mache/papier-mache-vase-kit",
+          "source_image_url": "https://www.cleverpatch.com.au/images/ProductImages/500/18965.jpg",
+          "source_title": "Papier Mache Vase Kit - CleverPatch | CleverPatch - Art & Craft Supplies",
+          "source_sha256": "5a36469197a067c77922d8bd2c80fa74d595424a516a45b66339d568b2ca785f",
+          "webp_sha256": "03a0956a4f524d53def2c43de0a42ac2221a57b64f0793659442f1500fe1b44c",
+          "width": 500,
+          "height": 500,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48015603274/gallery/images/CRAFT-0071.webp",
+          "public_image_url": "./images/CRAFT-0071.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-01-103",
+          "product_name": "लैक्टोज पाउडर (Lactose Powder)",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-094",
+          "product_name": "गोबर एंजाइम एक्टिवेटर (Enzyme Activator)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-052",
+          "product_name": "पशु घाव स्प्रे (Veterinary Wound Spray)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-061",
+          "product_name": "निर्यात गुणवत्ता पंचगव्य (Export Grade Panchgavya)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-16",
+      "requested_skus": 5,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 4,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-01-104",
+          "product_name": "केसीन बेस (Casein Base)",
+          "category_group": "dairy",
+          "source_page_url": "https://eklavyabiotech.co.in/category/milk-based-proteins",
+          "source_image_url": "https://eklavyabiotech.co.in/images/micellar-casein.jpg",
+          "source_title": "Eklavya Biotech Private Limited | Based Manufacturer of Agriculture, Food, and Nutraceutical ...",
+          "source_sha256": "fe971a15de67d3459f155a3bd913567dcd7333681dd5c51fff111db7a0af5e70",
+          "webp_sha256": "13c27132aeb4fc26abb21b54ceaec74e507347d29d2464837addd167c5050552",
+          "width": 1200,
+          "height": 800,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48015603274/gallery/images/KBR-01-104.webp",
+          "public_image_url": "./images/KBR-01-104.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-095",
+          "product_name": "गोबर बायो रिमेडिएशन मिक्स (Bioremediation Mix)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-053",
+          "product_name": "पशु कीट प्रतिरोधक (Veterinary Fly Repellent)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-062",
+          "product_name": "पंचगव्य रिसर्च ग्रेड बेस (Research Grade Base)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "CRAFT-0072",
+          "product_name": "Papier-Mâché mask / figurine",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-17",
+      "requested_skus": 5,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 5,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-01-105",
+          "product_name": "डेयरी न्यूट्रिशन मिक्स (Dairy Nutrition Mix)",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-096",
+          "product_name": "गोबर ऑयल स्पिल एब्जॉर्बेंट (Oil Spill Absorbent)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-054",
+          "product_name": "डेयरी शेड सैनिटाइज़र (Dairy Shed Sanitizer)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-063",
+          "product_name": "प्रयोगशाला मानक पंचगव्य (Laboratory Standard Panchgavya)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "CRAFT-0073",
+          "product_name": "इंदौर leather toy / puppet",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-18",
+      "requested_skus": 5,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 4,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-01-106",
+          "product_name": "मिल्क सिरप बेस (Milk Syrup Base)",
+          "category_group": "dairy",
+          "source_page_url": "https://nanosupplies.ca/products/touch-cover-base-milk-shine-13-ml-copy",
+          "source_image_url": "https://nanosupplies.ca/cdn/shop/files/milk_bas.webp?v=1774062565&width=1946",
+          "source_title": "TOUCH Cover base Milk, 13 ml – NANO.supplies",
+          "source_sha256": "61671e2bc1b6cc61f2dc85c3598db0a981e22c0c27ea965c8e0fb6eb4766d30c",
+          "webp_sha256": "9202544112c061bcc1ddf632e9a99dd100401ffdb97557753cc2cbf5d4765aba",
+          "width": 1080,
+          "height": 1080,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48015603274/gallery/images/KBR-01-106.webp",
+          "public_image_url": "./images/KBR-01-106.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-097",
+          "product_name": "गोबर ईको पैकेजिंग फिलर (Eco Packaging Filler)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-055",
+          "product_name": "थन स्वच्छता घोल (Udder Hygiene Solution)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-064",
+          "product_name": "माइक्रोबियल रिसर्च किट (Microbial Research Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "CRAFT-0079",
+          "product_name": "handmade basket / planter / storage set",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V13-PENDING-ONLY-100-SHARD-19",
+      "requested_skus": 5,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 4,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "visible_packaging_or_watermark": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "autonomous_visual_qa": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-01-107",
+          "product_name": "डेयरी बेवरेज बेस (Dairy Beverage Base)",
+          "category_group": "dairy",
+          "source_page_url": "https://www.vnestainless.com/food-beverage",
+          "source_image_url": "https://www.vnestainless.com/images/uploaded/dairy.webp",
+          "source_title": "VNE Stainless | Food & Beverage",
+          "source_sha256": "8b7ca824266a024d331f51998b2d246878acc26462835634fd63e8adf08b6c7b",
+          "webp_sha256": "e19f6166b5c24c2922d12eda2ae1ac26d82859bf31c1e6596c937de3abdadf71",
+          "width": 500,
+          "height": 621,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48015603274/gallery/images/KBR-01-107.webp",
+          "public_image_url": "./images/KBR-01-107.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-098",
+          "product_name": "गोबर बायोडिग्रेडेबल फिलर (Biodegradable Filler)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-056",
+          "product_name": "खुर स्वच्छता घोल (Hoof Care Solution)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-065",
+          "product_name": "ऑर्गेनिक रिसर्च पैक (Organic Research Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "CRAFT-0081",
+          "product_name": "handmade gift hamper - MP crafts assortment",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    }
+  ],
+  "published": [
+    {
+      "product_id": "LOCAL-0077",
+      "product_name": "निमाड़ी तिल की चटनी",
+      "category_group": "local-food",
+      "source_page_url": "https://www.mgcfood.com/product/kothmir-chutney/",
+      "source_image_url": "https://www.mgcfood.com/wp-content/uploads/2023/08/kothmir-chutney-600x566.png",
+      "source_title": "Kothmir Chutney – Madhubhai Gordhanbhai Chevdawala",
+      "source_sha256": "fde215688118abb43149d4fe07090507391df5d48f74faaac8f1b24e73edb303",
+      "webp_sha256": "1e8f474835df3888a1666cc5e940a41c39dd33d8c6a5c9fd4c3ddae58b498770",
+      "width": 600,
+      "height": 566,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48015603274/gallery/images/LOCAL-0077.webp",
+      "public_image_url": "./images/LOCAL-0077.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-01-108",
+      "product_name": "प्रोटीन शेक बेस (Protein Shake Base)",
+      "category_group": "dairy",
+      "source_page_url": "https://www.delish.com/food-news/a45158110/are-protein-shakes-healthy/",
+      "source_image_url": "https://hips.hearstapps.com/hmg-prod/images/protein-sport-shake-banana-and-powder-fitness-food-royalty-free-image-1695148245.jpg?crop=0.668xw:1.00xh;0.287xw,0&resize=640:*",
+      "source_title": "Are Protein Shakes Healthy? Here's What You Need To Know",
+      "source_sha256": "76a03a1078f7892bbd8c52393b96e955446a47f348dc0910a02ce4e6d42b7593",
+      "webp_sha256": "3a175205d8a6dbc93855e58078101dd4bf3e6ea7e560e93467f094445ee2f97f",
+      "width": 640,
+      "height": 639,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48015603274/gallery/images/KBR-01-108.webp",
+      "public_image_url": "./images/KBR-01-108.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-04-074",
+      "product_name": "प्रिसिजन फार्मिंग बायो पैक (Precision Farming Bio Pack)",
+      "category_group": "biogas",
+      "source_page_url": "https://www.merikheti.com/blog/what-is-new-age-farming-precision-farming",
+      "source_image_url": "https://www.merikheti.com/assets/post_images/m-2021-04-presicion-farming.jpg",
+      "source_title": "जानिए क्या है नए ज़माने की खेती: प्रिसिजन फार्मिंग (Precision agriculture)",
+      "source_sha256": "1b3a756900ec728a5eccdec26a488164378381260a4b8f45b9c65defa4284603",
+      "webp_sha256": "d1699022e2099e7d5e0e32279550fe90d06b4dfb3a59a4991d6fa22387996646",
+      "width": 750,
+      "height": 500,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48015603274/gallery/images/KBR-04-074.webp",
+      "public_image_url": "./images/KBR-04-074.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "CRAFT-0071",
+      "product_name": "उज्जैन Papier-Mâché decorative art",
+      "category_group": "crafts",
+      "source_page_url": "https://www.cleverpatch.com.au/products/by-occasion/mother-s-day/papier-mache/papier-mache-vase-kit",
+      "source_image_url": "https://www.cleverpatch.com.au/images/ProductImages/500/18965.jpg",
+      "source_title": "Papier Mache Vase Kit - CleverPatch | CleverPatch - Art & Craft Supplies",
+      "source_sha256": "5a36469197a067c77922d8bd2c80fa74d595424a516a45b66339d568b2ca785f",
+      "webp_sha256": "03a0956a4f524d53def2c43de0a42ac2221a57b64f0793659442f1500fe1b44c",
+      "width": 500,
+      "height": 500,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48015603274/gallery/images/CRAFT-0071.webp",
+      "public_image_url": "./images/CRAFT-0071.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-01-104",
+      "product_name": "केसीन बेस (Casein Base)",
+      "category_group": "dairy",
+      "source_page_url": "https://eklavyabiotech.co.in/category/milk-based-proteins",
+      "source_image_url": "https://eklavyabiotech.co.in/images/micellar-casein.jpg",
+      "source_title": "Eklavya Biotech Private Limited | Based Manufacturer of Agriculture, Food, and Nutraceutical ...",
+      "source_sha256": "fe971a15de67d3459f155a3bd913567dcd7333681dd5c51fff111db7a0af5e70",
+      "webp_sha256": "13c27132aeb4fc26abb21b54ceaec74e507347d29d2464837addd167c5050552",
+      "width": 1200,
+      "height": 800,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48015603274/gallery/images/KBR-01-104.webp",
+      "public_image_url": "./images/KBR-01-104.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-01-106",
+      "product_name": "मिल्क सिरप बेस (Milk Syrup Base)",
+      "category_group": "dairy",
+      "source_page_url": "https://nanosupplies.ca/products/touch-cover-base-milk-shine-13-ml-copy",
+      "source_image_url": "https://nanosupplies.ca/cdn/shop/files/milk_bas.webp?v=1774062565&width=1946",
+      "source_title": "TOUCH Cover base Milk, 13 ml – NANO.supplies",
+      "source_sha256": "61671e2bc1b6cc61f2dc85c3598db0a981e22c0c27ea965c8e0fb6eb4766d30c",
+      "webp_sha256": "9202544112c061bcc1ddf632e9a99dd100401ffdb97557753cc2cbf5d4765aba",
+      "width": 1080,
+      "height": 1080,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48015603274/gallery/images/KBR-01-106.webp",
+      "public_image_url": "./images/KBR-01-106.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-01-107",
+      "product_name": "डेयरी बेवरेज बेस (Dairy Beverage Base)",
+      "category_group": "dairy",
+      "source_page_url": "https://www.vnestainless.com/food-beverage",
+      "source_image_url": "https://www.vnestainless.com/images/uploaded/dairy.webp",
+      "source_title": "VNE Stainless | Food & Beverage",
+      "source_sha256": "8b7ca824266a024d331f51998b2d246878acc26462835634fd63e8adf08b6c7b",
+      "webp_sha256": "e19f6166b5c24c2922d12eda2ae1ac26d82859bf31c1e6596c937de3abdadf71",
+      "width": 500,
+      "height": 621,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48015603274/gallery/images/KBR-01-107.webp",
+      "public_image_url": "./images/KBR-01-107.webp",
+      "published": true,
+      "human_approval_required": false
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-02-099",
+      "product_name": "गोबर औद्योगिक एब्जॉर्बेंट (Industrial Absorbent)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-057",
+      "product_name": "ऑर्गेनिक पालतू देखभाल स्प्रे (Pet Care Spray)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-068",
+      "product_name": "जलवायु स्मार्ट कृषि घोल (Climate Smart Farming Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0078",
+      "product_name": "निमाड़ी बाफला",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-01-109",
+      "product_name": "स्पोर्ट्स न्यूट्रिशन बेस (Sports Nutrition Base)",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-100",
+      "product_name": "गोबर ईको मल्टीपरपज़ ब्लॉक (Eco Multipurpose Block)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-060",
+      "product_name": "प्रीमियम हर्बल केयर किट (Premium Herbal Care Kit)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    },
+    {
+      "product_id": "KBR-05-069",
+      "product_name": "रीजनरेटिव एग्रीकल्चर पैक (Regenerative Agriculture Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0079",
+      "product_name": "बुरहानपुरी बिरयानी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-080",
+      "product_name": "गोबर जर्नल (Eco Journal)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-101",
+      "product_name": "गोबर 3D डेकोर पैनल (3D Decorative Panel)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-065",
+      "product_name": "सीवेज ट्रीटमेंट एक्टिवेटर (Sewage Treatment Activator)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-070",
+      "product_name": "ग्रीन फार्म सर्टिफिकेशन किट (Green Farm Certification Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0080",
+      "product_name": "निमाड़ी तवा फिश",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-081",
+      "product_name": "गोबर एयर फ्रेशनर ब्लॉक (Air Freshener Block)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-102",
+      "product_name": "गोबर मॉड्यूलर वॉल सिस्टम (Modular Wall System)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-067",
+      "product_name": "खनन क्षेत्र पुनर्वास मिश्रण (Mine Rehabilitation Mix)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-071",
+      "product_name": "सस्टेनेबल फार्मिंग कॉम्बो (Sustainable Farming Combo)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0081",
+      "product_name": "निमाड़ी सुलेमानी चिकन",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-082",
+      "product_name": "गोबर प्राकृतिक दुर्गंध नाशक (Natural Odour Absorber)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-103",
+      "product_name": "गोबर फॉल्स सीलिंग बोर्ड (False Ceiling Board)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-068",
+      "product_name": "कार्बन सीक्वेस्ट्रेशन इनपुट (Carbon Sequestration Input)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-072",
+      "product_name": "पंचगव्य इको रिस्टोरेशन पैक (Eco Restoration Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "LOCAL-0082",
+      "product_name": "झाबुआ कड़कनाथ व्यंजन",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-083",
+      "product_name": "गोबर रेफ्रिजरेटर डिओडोराइज़र (Refrigerator Deodorizer)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-104",
+      "product_name": "गोबर थर्मल इंसुलेशन शीट (Thermal Insulation Sheet)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-069",
+      "product_name": "बायो रिमेडिएशन कंसन्ट्रेट (Bioremediation Concentrate)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-073",
+      "product_name": "बायोडायवर्सिटी सपोर्ट पैक (Biodiversity Support Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0083",
+      "product_name": "निमाड़ी दराबा",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-084",
+      "product_name": "गोबर वार्डरोब फ्रेशनर (Wardrobe Freshener)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-106",
+      "product_name": "गोबर इको फर्नीचर बोर्ड (Eco Furniture Board)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-070",
+      "product_name": "झील पुनर्जीवन जैव घोल (Lake Restoration Bio Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "FRD-043",
+      "product_name": "मूँगफली तेल",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0084",
+      "product_name": "निमाड़ी कुसली",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-086",
+      "product_name": "गोबर प्राकृतिक कीट प्रतिरोधक (Natural Insect Repellent)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-043",
+      "product_name": "हर्बल हेयर टॉनिक (Herbal Hair Tonic)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-071",
+      "product_name": "नदी पुनर्जीवन जैव घोल (River Restoration Bio Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "FRD-044",
+      "product_name": "तिल तेल",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0085",
+      "product_name": "निमाड़ी लवंग लतिका",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-087",
+      "product_name": "गोबर फ्यूमिगेशन ब्रिकेट (Fumigation Briquette)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-03-044",
+      "product_name": "हर्बल फेस वॉश बेस (Herbal Face Wash Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-072",
+      "product_name": "ग्रीन कैंपस न्यूट्रिएंट पैक (Green Campus Nutrient Pack)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "FRD-045",
+      "product_name": "सोयाबीन तेल",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0086",
+      "product_name": "मालवा पापड़ की सब्जी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-088",
+      "product_name": "गोबर स्मजिंग केक (Smudging Cake)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-03-046",
+      "product_name": "हर्बल बॉडी वॉश (Herbal Body Wash)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-073",
+      "product_name": "स्मार्ट फार्म इनपुट (Smart Farm Input)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "FRD-046",
+      "product_name": "सूरजमुखी तेल",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0087",
+      "product_name": "मालवा साबूदाना खिचड़ी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-089",
+      "product_name": "गोबर धुआँ शोधन ब्लॉक (Air Purification Block)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-047",
+      "product_name": "हर्बल हैंड वॉश (Herbal Hand Wash)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "OPP-0007",
+      "product_name": "कोदो",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "LOCAL-0088",
+      "product_name": "मालवा पालक पूरी एवं आलू सब्जी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-090",
+      "product_name": "गोबर पूजा वेदी (Pooja Altar Block)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-048",
+      "product_name": "हर्बल लिक्विड सोप (Herbal Liquid Soap)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-075",
+      "product_name": "IoT न्यूट्रिएंट बेस (IoT Nutrient Base)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "OPP-0008",
+      "product_name": "कुटकी",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-01-100",
+      "product_name": "हॉट चॉकलेट डेयरी बेस (Hot Chocolate Dairy Base)",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-091",
+      "product_name": "गोबर यज्ञ वेदी (Yagya Platform)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-049",
+      "product_name": "हर्बल बाथ जेल (Herbal Bath Gel)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-076",
+      "product_name": "R&D परीक्षण घोल (R&D Trial Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "OPP-0009",
+      "product_name": "सांवा / सामक",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-01-101",
+      "product_name": "डेयरी प्रोटीन बेस (Dairy Protein Base)",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-092",
+      "product_name": "गोबर कम्पोस्ट स्टार्टर (Compost Starter)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-050",
+      "product_name": "हर्बल फेस टोनर (Herbal Face Toner)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-077",
+      "product_name": "विश्वविद्यालय अनुसंधान पैक (University Research Pack)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0069",
+      "product_name": "tribal-inspired silver jewellery",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-01-102",
+      "product_name": "व्हे कॉन्सन्ट्रेट (Whey Concentrate)",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-093",
+      "product_name": "गोबर बायो-कल्चर बेस (Bio Culture Base)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-051",
+      "product_name": "पशु त्वचा स्प्रे (Veterinary Skin Spray)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-060",
+      "product_name": "पंचगव्य मेगा वैल्यू किट (Panchgavya Mega Value Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0070",
+      "product_name": "हाथ की embroidery cap / accessory",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-01-103",
+      "product_name": "लैक्टोज पाउडर (Lactose Powder)",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-094",
+      "product_name": "गोबर एंजाइम एक्टिवेटर (Enzyme Activator)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-052",
+      "product_name": "पशु घाव स्प्रे (Veterinary Wound Spray)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-061",
+      "product_name": "निर्यात गुणवत्ता पंचगव्य (Export Grade Panchgavya)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-095",
+      "product_name": "गोबर बायो रिमेडिएशन मिक्स (Bioremediation Mix)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-053",
+      "product_name": "पशु कीट प्रतिरोधक (Veterinary Fly Repellent)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-062",
+      "product_name": "पंचगव्य रिसर्च ग्रेड बेस (Research Grade Base)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0072",
+      "product_name": "Papier-Mâché mask / figurine",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-01-105",
+      "product_name": "डेयरी न्यूट्रिशन मिक्स (Dairy Nutrition Mix)",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-096",
+      "product_name": "गोबर ऑयल स्पिल एब्जॉर्बेंट (Oil Spill Absorbent)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-054",
+      "product_name": "डेयरी शेड सैनिटाइज़र (Dairy Shed Sanitizer)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-063",
+      "product_name": "प्रयोगशाला मानक पंचगव्य (Laboratory Standard Panchgavya)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0073",
+      "product_name": "इंदौर leather toy / puppet",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-02-097",
+      "product_name": "गोबर ईको पैकेजिंग फिलर (Eco Packaging Filler)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-055",
+      "product_name": "थन स्वच्छता घोल (Udder Hygiene Solution)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-064",
+      "product_name": "माइक्रोबियल रिसर्च किट (Microbial Research Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "CRAFT-0079",
+      "product_name": "handmade basket / planter / storage set",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-098",
+      "product_name": "गोबर बायोडिग्रेडेबल फिलर (Biodegradable Filler)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-056",
+      "product_name": "खुर स्वच्छता घोल (Hoof Care Solution)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-065",
+      "product_name": "ऑर्गेनिक रिसर्च पैक (Organic Research Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "CRAFT-0081",
+      "product_name": "handmade gift hamper - MP crafts assortment",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    }
+  ]
+}
