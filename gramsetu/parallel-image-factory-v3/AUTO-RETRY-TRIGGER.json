@@ -3,7 +3,7 @@
   "trigger": "start bounded retry controller",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-08T11:54:30Z",
-  "retry_attempt": 4,
-  "note": "Retry controller after correcting recovery-checkpoint branch ordering; use successful recovery run 48051639120 and select next 200 untouched SKUs."
+  "created_at": "2026-12-08T11:56:00Z",
+  "retry_attempt": 5,
+  "note": "Launch next untouched 200-SKU wave after successful run 48054312285. Product-form gate v3 now rejects known wrong-form results (e.g. ingredients vs finished product, machine vs product, generic articles, wrong variety, unrelated craft object); BRAND-FREE-v2 OCR allowance remains active."
 }
