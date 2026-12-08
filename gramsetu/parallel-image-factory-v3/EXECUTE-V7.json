@@ -1,5 +1,5 @@
 {
-  "request_id": "gramsetu-v8-pending-only-100-20261208",
+  "request_id": "gramsetu-v8-pending-only-100-20261208-autostart",
   "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V8-PENDING-100.json",
   "requested_skus": 100,
   "worker": "scripts/gramsetu_fast_image_wave_v7.py",
@@ -8,5 +8,8 @@
   "dashboard": "gramsetu/index.html",
   "source_scope": "846 unique pending-only SKUs after excluding 264 active Neon candidate SKUs and all V7/controlled-run processed IDs; 100 selected by category-stratified priority quotas.",
   "purpose": "Execute the next 100-SKU V8 discovery wave only. Do not repeat the 1,110-SKU run. Automatically publish candidate previews after technical gates; user-side approval is not required. Production eligibility remains false until rights/semantic gates are satisfied.",
-  "user_side_human_approval_required": false
+  "user_side_human_approval_required": false,
+  "dispatch_mode": "push_path_trigger",
+  "dispatch_intent": "Start the prepared V8 100-SKU pending-only workflow via the workflow's existing push trigger on EXECUTE-V7.json; no user-side image approval.",
+  "updated_at": "2026-12-08T12:25:00+05:30"
 }
