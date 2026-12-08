@@ -1,0 +1,4253 @@
+{
+  "batch": "GRAMSETU-TARGETED-IMAGE-FACTORY-V7",
+  "run_id": "48056447633",
+  "shards_completed": 20,
+  "requested_skus": 200,
+  "candidate_images": 25,
+  "pending_or_skipped": 175,
+  "human_approval_required": false,
+  "production_eligible": 0,
+  "candidate_only": true,
+  "reports": [
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-00",
+      "requested_skus": 10,
+      "candidate_images": 2,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 8,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-06-013",
+          "product_name": "गोमय दीप सजावट सेट (Decorative Diya Set)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.amazon.in/MAA-AADISHAKTI-Colourful-Panchgavya-Festivals/dp/B0CXPZ3PGV",
+          "source_image_url": "https://m.media-amazon.com/images/I/51QEnsbxWvL.jpg",
+          "source_title": "Buy MAA AADISHAKTI Handmade Cow Dung Diya L Colourful Diyas Natural ...",
+          "source_sha256": "f2ddbf265eba8fff5d57eb0d036031f69b89c221bc0ae1cdbdc5ee7aab24efa2",
+          "webp_sha256": "dd33f9fda8a54c649260c36ac9d17648c7e4058b4893660afdcedcc270e213db",
+          "width": 645,
+          "height": 677,
+          "ocr_text": [],
+          "candidates_checked": 6,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-013.webp",
+          "public_image_url": "./images/KBR-06-013.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "LOCAL-0027",
+          "product_name": "भिंड पानीपुरी / गोलगप्पा",
+          "category_group": "local-food",
+          "source_page_url": "https://www.zepto.com/pn/wah-luft-pani-puri-pellets-golgappa-puchka-golgappe-pani-poori-papad-packet/pvid/2bf9febf-8380-408a-89a5-0cab38f0bc8b",
+          "source_image_url": "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1200-1200,pr-true,f-auto,q-40,dpr-2/cms/product_variant/320259f1-8402-4d5c-a5d5-4821deb1805b/Wah-Luft-Pani-Puri-Pellets-Golgappa-Puchka-Golgappe-Pani-Poori-Papad-Packet.jpg",
+          "source_title": "Wah Luft Pani Puri Pellets - Buy at ₹89 Online | Instant Delivery - Zepto",
+          "source_sha256": "8ba999be3dbf613186b7b100d43b93aecd0f3c61e3dc072c45cc0287eb5a8b19",
+          "webp_sha256": "b6c276fd9ee6ac7d2aa081996ceb5edd949bd5ae839e69d4663f06822e9c5e13",
+          "width": 940,
+          "height": 940,
+          "ocr_text": [],
+          "candidates_checked": 6,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/LOCAL-0027.webp",
+          "public_image_url": "./images/LOCAL-0027.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-093",
+          "product_name": "ग्रीन इनोवेशन कलेक्शन (Green Innovation Collection)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-033",
+          "product_name": "गोमय महाकाल स्मारिका (Mahakal Eco Souvenir)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        },
+        {
+          "product_id": "KBR-06-053",
+          "product_name": "गोमय होटल वेलकम किट (Hotel Welcome Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-073",
+          "product_name": "गोमय सस्टेनेबल डिज़ाइन किट (Sustainable Design Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        },
+        {
+          "product_id": "KBR-06-093",
+          "product_name": "गोमय कार्बन पॉजिटिव कलेक्शन (Carbon Positive Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0052",
+          "product_name": "नीमच कैरी का पानी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0077",
+          "product_name": "निमाड़ी तिल की चटनी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "MP-0007",
+          "product_name": "Betul Teak - artisan collection",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-01",
+      "requested_skus": 10,
+      "candidate_images": 3,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 7,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-06-014",
+          "product_name": "गोमय उपहार बॉक्स (Gift Box)",
+          "category_group": "gobar",
+          "source_page_url": "https://swadeshimandir.net/products/SUPRISE-BOX-MADE-FROM-COW-DUNG-GOBAR-p223263056",
+          "source_image_url": "https://d2j6dbq0eux0bg.cloudfront.net/images/26760098/1565647558.jpg",
+          "source_title": "SUPRISE BOX MADE FROM COW DUNG/ GOBAR",
+          "source_sha256": "2a1dfcff9201a66d133306f3307e5824bee07d52848a037def531a595092d6f7",
+          "webp_sha256": "eb53d102136484f7c5769b37c4ad6a32a9f24507711835945d18334e9b621177",
+          "width": 800,
+          "height": 800,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-014.webp",
+          "public_image_url": "./images/KBR-06-014.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-06-034",
+          "product_name": "गोमय मंदिर उपहार पैक (Temple Gift Pack)",
+          "category_group": "gobar",
+          "source_page_url": "https://swadeshimandir.net/products/Gift-Box-Made-from-Cow-Dung-Gobar-p223657024",
+          "source_image_url": "https://d2j6dbq0eux0bg.cloudfront.net/images/26760098/1569539070.jpg",
+          "source_title": "Gift Box Made from Cow Dung/Gobar",
+          "source_sha256": "3f2796da9b01b6a910f1b63ac31f2d3269aa49554567b8c0d063edf777b08595",
+          "webp_sha256": "fded6477657c7be31daa3db3e108d7b98d8266d97f939c0d18f8c7e361a4f3dc",
+          "width": 500,
+          "height": 500,
+          "ocr_text": [],
+          "candidates_checked": 5,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-034.webp",
+          "public_image_url": "./images/KBR-06-034.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-06-054",
+          "product_name": "गोमय रिसॉर्ट डेकोर पैक (Resort Décor Pack)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.flipkart.com/herbalaid-gobar-uple-hawan-kund-cow-dung-set-pack-5-pcs-cake-cakes-upla/p/itmd3ca376611c02",
+          "source_image_url": "https://rukminim1.flixcart.com/image/832/832/jsyyufk0/havan-items/x/a/m/gobar-uple-for-hawan-kund-cow-dung-set-pack-of-5-pcs-cow-cake-original-imaf384kyfkfgvnf.jpeg?q=70",
+          "source_title": "HerbalAid Gobar Uple for Hawan Kund Cow Dung Set Pack of 5 Pcs Cow Cake ...",
+          "source_sha256": "2fc619d132f77239b03083a012be518695ea1ec47f0f0a968eecd1a6b8b4a433",
+          "webp_sha256": "f360a2ea67f7a14ba0478132b457b020ca7bc76384a77cce1cdd3cffa619928f",
+          "width": 818,
+          "height": 832,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-054.webp",
+          "public_image_url": "./images/KBR-06-054.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-094",
+          "product_name": "बायो हेरिटेज एक्सपोर्ट पैक (Bio Heritage Export Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-074",
+          "product_name": "गोमय इंटरनेशनल गिफ्ट कलेक्शन (International Gift Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-094",
+          "product_name": "गोमय सर्कुलर बायोइकोनॉमी मास्टर पैक (Circular Bioeconomy Master Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0032",
+          "product_name": "बुरहानपुर केले के चिप्स",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0053",
+          "product_name": "नीमच खसखस ठंडाई",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0078",
+          "product_name": "निमाड़ी बाफला",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "MP-0008",
+          "product_name": "Bhind Mustard",
+          "category_group": "pantry",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-02",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [
+        {
+          "product_id": "MP-0009",
+          "product_name": "Bhopal Zari Jardozi - artisan collection",
+          "category_group": "crafts",
+          "source_page_url": "https://www.dsource.in/resource/zari-zardozi-embroidery-bhopal-madhya-pradesh/products",
+          "source_image_url": "https://dsource.in/sites/default/files/styles/mini_responsivecustom_user_moblie_1x/public/resource/zari-zardozi-embroidery-bhopal-madhya-pradesh/products/minigallery/17174/5.jpg?itok=vUitF_O_&timestamp=1501067095",
+          "source_title": "D'source Products | Zari Zardozi Embroidery - Bhopal, Madhya Pradesh | D'Source Digital Online ...",
+          "source_sha256": "5840fb3122b0f147f1d087e26d0ce2b4b2026b751b22715314f5c4fbf329ec7e",
+          "webp_sha256": "ee4c4c08c736a4cb61a092648690b55e778aac1da1be7f0a1afddc6b56caae65",
+          "width": 1000,
+          "height": 667,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/MP-0009.webp",
+          "public_image_url": "./images/MP-0009.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-095",
+          "product_name": "इको विलेज डेवलपमेंट किट (Eco Village Development Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3
+        },
+        {
+          "product_id": "KBR-06-015",
+          "product_name": "गोमय वॉल हैंगिंग (Wall Hanging)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-035",
+          "product_name": "गोमय आध्यात्मिक उपहार संग्रह (Spiritual Gift Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-055",
+          "product_name": "गोमय होमस्टे गिफ्ट पैक (Homestay Gift Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-075",
+          "product_name": "गोमय ग्रीन लिविंग पैक (Green Living Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-095",
+          "product_name": "गोमय ग्लोबल हेरिटेज मास्टर किट (Global Heritage Master Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0033",
+          "product_name": "बुरहानपुरी दाल-चावल",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "LOCAL-0054",
+          "product_name": "नीमच चूरमा",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0079",
+          "product_name": "बुरहानपुरी बिरयानी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-03",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [
+        {
+          "product_id": "MP-0011",
+          "product_name": "Chhatarpur Wooden Furniture - artisan collection",
+          "category_group": "crafts",
+          "source_page_url": "https://www.brisbanecupsupplies.com.au/products/16cm-unbranded-wooden-spoon-fsc™-certified-birchwood-bulk-pack-of-2000",
+          "source_image_url": "https://www.brisbanecupsupplies.com.au/cdn/shop/files/HY-16S-2000.jpg?v=1773890318&width=1445",
+          "source_title": "16cm Unbranded Wooden Spoon – FSC™ Certified Birchwood (Bulk Pack of 2 ...",
+          "source_sha256": "a157207b44b159b469c50404579e7ef8e22811da361a6019758e56f6f553fb2c",
+          "webp_sha256": "7b40f21342ca9711da01399b2c0fc1cba05b7695abed3ca804763f2f5a26f8f2",
+          "width": 800,
+          "height": 800,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/MP-0011.webp",
+          "public_image_url": "./images/MP-0011.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-096",
+          "product_name": "नेचर पॉजिटिव सॉल्यूशन पैक (Nature Positive Solution Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-016",
+          "product_name": "गोमय सजावटी मूर्ति (Decorative Figurine)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-036",
+          "product_name": "गोमय निर्यात सजावटी सेट (Export Decorative Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-056",
+          "product_name": "गोमय संस्थागत डेकोर कलेक्शन (Institutional Décor Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-076",
+          "product_name": "गोमय कार्बन न्यूट्रल लाइफस्टाइल किट (Carbon Neutral Lifestyle Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-096",
+          "product_name": "गोमय ग्रामीण उद्यमिता स्टार्टर किट (Rural Enterprise Starter Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0034",
+          "product_name": "बुरहानपुर दराबा",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0055",
+          "product_name": "नीमच गोंद पाक",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0080",
+          "product_name": "निमाड़ी तवा फिश",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-04",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [
+        {
+          "product_id": "MP-0013",
+          "product_name": "Damoh Gram",
+          "category_group": "pulses",
+          "source_page_url": "https://www.indiamart.com/proddetail/bengal-gram-26264626462.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2022/8/OX/KK/MJ/7566750/d9-1000x1000.png",
+          "source_title": "Unbranded Annigeri Bengal gram, 50 Kg, Karnataka at best price in Gadag",
+          "source_sha256": "1bfba3ed43185f7f466df2f8ab36a32b750413bb36e7773db9b3b737a898bcab",
+          "webp_sha256": "769ea430230a4853b3070514e38567399c195cb31d5009924a37d346f58e689c",
+          "width": 960,
+          "height": 549,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/MP-0013.webp",
+          "public_image_url": "./images/MP-0013.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-097",
+          "product_name": "ग्लोबल प्रीमियम ब्रांड कलेक्शन (Global Premium Brand Collection)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-017",
+          "product_name": "गोमय त्योहार सजावट किट (Festival Decoration Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-037",
+          "product_name": "गोमय लक्ज़री गिफ्ट हैम्पर (Luxury Gift Hamper)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-057",
+          "product_name": "गोमय विश्वविद्यालय प्रदर्शनी किट (University Exhibition Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-077",
+          "product_name": "गोमय सर्कुलर इकोनॉमी स्टार्टर पैक (Circular Economy Starter Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-097",
+          "product_name": "गोमय ग्रामोद्योग मेगा पैक (Village Industry Mega Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3
+        },
+        {
+          "product_id": "LOCAL-0035",
+          "product_name": "बुरहानपुरी मावा जलेबी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0056",
+          "product_name": "नीमच आमपाक",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0081",
+          "product_name": "निमाड़ी सुलेमानी चिकन",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-05",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-06-058",
+          "product_name": "गोमय CSR प्रदर्शनी पैक (CSR Exhibition Pack)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.amazon.in/Swastik-Finds-Natural-Gobar-Handmade/dp/B0DG54QYTJ",
+          "source_image_url": "https://m.media-amazon.com/images/I/41yajhXNwZL.jpg",
+          "source_title": "Swastik Finds - Natural Cow Dung, Gobar ke Upale/Kande/Upale for Hawan |400 gm Pack| Handmade ...",
+          "source_sha256": "7c1bf2ddb211963763e59d3eb535cdac69c60121a961b6514cee2e274baafbee",
+          "webp_sha256": "b1513efbc028ec67909430c930b96821fdf2d3911720558e59475a9f18e02a32",
+          "width": 433,
+          "height": 577,
+          "ocr_text": [],
+          "candidates_checked": 8,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-058.webp",
+          "public_image_url": "./images/KBR-06-058.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-098",
+          "product_name": "इंस्टीट्यूशनल मेगा सप्लाई पैक (Institutional Mega Supply Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-018",
+          "product_name": "गोमय होम डेकोर कलेक्शन (Home Décor Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        },
+        {
+          "product_id": "KBR-06-038",
+          "product_name": "गोमय प्रीमियम आर्टिजन कलेक्शन (Premium Artisan Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-078",
+          "product_name": "गोमय ग्लोबल आर्टिजन सीरीज़ (Global Artisan Series)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-098",
+          "product_name": "गोमय फ्रेंचाइज़ लॉन्च किट (Franchise Launch Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0036",
+          "product_name": "भोपाली पोहा-जलेबी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0057",
+          "product_name": "नीमच मालपुआ",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0082",
+          "product_name": "झाबुआ कड़कनाथ व्यंजन",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "MP-0015",
+          "product_name": "Dewas Bamboo - artisan collection",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-06",
+      "requested_skus": 10,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 10,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-05-099",
+          "product_name": "पंचगव्य ग्लोबल इम्पैक्ट कॉम्बो (Global Impact Combo)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-019",
+          "product_name": "गोमय इको गिफ्ट हैम्पर (Eco Gift Hamper)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-039",
+          "product_name": "गोमय ग्लोबल ब्रांड किट (Global Brand Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-059",
+          "product_name": "गोमय ग्रीन बिल्डिंग डिस्प्ले किट (Green Building Display Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-079",
+          "product_name": "गोमय ESG ब्रांड कलेक्शन (ESG Brand Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-099",
+          "product_name": "गोमय ग्लोबल सिग्नेचर पोर्टफोलियो (Global Signature Portfolio)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0037",
+          "product_name": "भोपाली रबड़ी-जलेबी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0058",
+          "product_name": "नीमच मक्के की रबड़ी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0083",
+          "product_name": "निमाड़ी दराबा",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "MP-0019",
+          "product_name": "Gwalior Sandstone Tiles - artisan collection",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-07",
+      "requested_skus": 10,
+      "candidate_images": 2,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 8,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-05-100",
+          "product_name": "पंचगव्य अल्टीमेट मास्टर किट (Panchgavya Ultimate Master Kit)",
+          "category_group": "panchagavya",
+          "source_page_url": "https://www.mangalbhawan.com/product/handicraft-panchgavya-om-wall-hanging-frame",
+          "source_image_url": "https://www.mangalbhawan.com/public/uploads/all/wAx5guKwBCRBtL53UaMK8vJbITDVexzBDVRQ9qEE.jpg",
+          "source_title": "Panchgavya Om Wall Hanging Frame | Mangal Bhawan",
+          "source_sha256": "f1bc81a1374c5da6cb5e5d9709ba2bd12d38baa8d50f5b888f9480ccddf55c7d",
+          "webp_sha256": "90ab69488f37902bd41182304e75c930ce2d77bbd475b88874dea13022bee53e",
+          "width": 800,
+          "height": 800,
+          "ocr_text": [],
+          "candidates_checked": 7,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-05-100.webp",
+          "public_image_url": "./images/KBR-05-100.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "MP-0020",
+          "product_name": "Harda Bamboo - artisan collection",
+          "category_group": "crafts",
+          "source_page_url": "https://yibamboo.en.made-in-china.com/product/NZFQJxUHXfVd/China-Eco-Friendly-100-Organic-Bamboo-Products-Wholesale.html",
+          "source_image_url": "https://image.made-in-china.com/2f0j00wcUYpZAhfekg/Eco-Friendly-100-Organic-Bamboo-Products-Wholesale.jpg",
+          "source_title": "Eco Friendly 100% Organic Bamboo Products Wholesale - 2026 Bamboo ...",
+          "source_sha256": "0164534f7a9dd664f710bc83d988d6ae1de9751f1455c10b15a3dfc304aa8fcc",
+          "webp_sha256": "e4b4adeba12543eecbbd8d7e8f238c7089df8522f97fc6de1b28d057f44ac8b8",
+          "width": 944,
+          "height": 944,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/MP-0020.webp",
+          "public_image_url": "./images/MP-0020.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-06-020",
+          "product_name": "गोमय प्रीमियम लाइफस्टाइल किट (Premium Lifestyle Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-040",
+          "product_name": "गोमय सिग्नेचर एक्सपोर्ट कलेक्शन (Signature Export Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-06-060",
+          "product_name": "गोमय प्रीमियम इंस्टीट्यूशनल कलेक्शन (Premium Institutional Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-080",
+          "product_name": "गोमय प्रीमियम ग्लोबल एक्सपोर्ट किट (Premium Global Export Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3
+        },
+        {
+          "product_id": "KBR-06-100",
+          "product_name": "गोमय अल्टीमेट मास्टर कलेक्शन (Gomaya Ultimate Master Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "LOCAL-0038",
+          "product_name": "सुलेमानी चाय",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0059",
+          "product_name": "नीमच मक्की के ढोकले",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0084",
+          "product_name": "निमाड़ी कुसली",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-08",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [
+        {
+          "product_id": "MP-0023",
+          "product_name": "Jhabua Kadaknath Chicken",
+          "category_group": "rural-enterprise",
+          "source_page_url": "https://www.indiamart.com/proddetail/original-kadaknath-chicken-2852642725948.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2023/10/354208800/MS/CV/YA/196449011/frozen-chicken-gizzard-500x500.jpg",
+          "source_title": "Black Original Kadaknath Chicken, For Meal, 1.5kg at ₹ 599/kg in Jabalpur",
+          "source_sha256": "cf33f9a48a50b0b644fdd349c2a32f3f92990934e11dea8ab255b701880e4bd7",
+          "webp_sha256": "d5301c8329d7ef6b9ed93bd84ca45019f5ec0b4c2f6e03a227ba28b5b82c2a4d",
+          "width": 500,
+          "height": 500,
+          "ocr_text": [],
+          "candidates_checked": 5,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/MP-0023.webp",
+          "public_image_url": "./images/MP-0023.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-06-001",
+          "product_name": "गोमय सजावटी दीवार पैनल (Decorative Wall Panel)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-021",
+          "product_name": "गोमय इको पैकेजिंग ट्रे (Eco Packaging Tray)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-041",
+          "product_name": "गोमय टेबल मैट (Eco Table Mat)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-061",
+          "product_name": "गोमय डिज़ाइनर वॉल आर्ट (Designer Wall Art)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-081",
+          "product_name": "गोमय हेरिटेज सिग्नेचर कलेक्शन (Heritage Signature Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0002",
+          "product_name": "कड़ाही वाला दूध",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "LOCAL-0039",
+          "product_name": "भोपाली पान",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0060",
+          "product_name": "नीमच हाजा / संजा",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0085",
+          "product_name": "निमाड़ी लवंग लतिका",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-09",
+      "requested_skus": 10,
+      "candidate_images": 3,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 7,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-06-002",
+          "product_name": "गोमय नेम प्लेट (Eco Name Plate)",
+          "category_group": "gobar",
+          "source_page_url": "https://cowmade.com/",
+          "source_image_url": "https://cowmade.com/cdn/shop/files/eco-friendly-recycling-concept.jpg?v=1714542658&width=1750",
+          "source_title": "Cowmade - Sustainable Handcrafted Cow Dung Products",
+          "source_sha256": "0e4771a18b8086d88495c05a6ce7d26dde5a1b83c07204cf20fab02ea481bd8d",
+          "webp_sha256": "71ad3d293932435b57f47b03df7d1fc55ec5fee2ffe219de6419da17a0c27448",
+          "width": 1600,
+          "height": 1600,
+          "ocr_text": [],
+          "candidates_checked": 8,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-002.webp",
+          "public_image_url": "./images/KBR-06-002.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "LOCAL-0006",
+          "product_name": "मालवा दाल-बाफला",
+          "category_group": "local-food",
+          "source_page_url": "https://www.buhlergroup.com/global/en/industries/Pulses/Lentils.html",
+          "source_image_url": "https://dam.buhlergroup.com/rendition/8a9ee8807eb34afab5ae9f36b4a7ce8b/-FJPG-TwebTeaser_4x3-S1024x768",
+          "source_title": "Lentils | Pulses Processing | Bühler Group",
+          "source_sha256": "c6193727cf009ac1fb687eb4f688c9a8ca3fd1d3c9d42e9d83d45b1db6f42048",
+          "webp_sha256": "f3ed4fa1a497570469fbbb251b9005861479aecd5f3a38d6cbb674f08b6cd3f9",
+          "width": 1024,
+          "height": 768,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/LOCAL-0006.webp",
+          "public_image_url": "./images/LOCAL-0006.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "MP-0024",
+          "product_name": "Katni Katni Stone - artisan collection",
+          "category_group": "crafts",
+          "source_page_url": "https://dir.indiamart.com/impcat/katni-marble.html",
+          "source_image_url": "https://5.imimg.com/data5/HJ/NE/WS/SELLER-87694255/katni-marble-1000x1000.jpg",
+          "source_title": "Katni Marble - Katni Marble Stone Latest Price, Manufacturers & Suppliers",
+          "source_sha256": "80988c4e9f1d8b1d1de9a201efdc137bb914a54ee192f53e34236e94f0d9f7e6",
+          "webp_sha256": "3dab9df6e82ea7ce8b5f45f39ee9209d2168c409be8c635bd66d5fab75252477",
+          "width": 1000,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 6,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/MP-0024.webp",
+          "public_image_url": "./images/MP-0024.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-06-022",
+          "product_name": "गोमय गिफ्ट पैकेजिंग बॉक्स (Gift Packaging Box)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-042",
+          "product_name": "गोमय कोस्टर प्रीमियम सेट (Premium Coaster Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-062",
+          "product_name": "गोमय लक्ज़री सेंटरपीस (Luxury Centerpiece)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-082",
+          "product_name": "गोमय लक्ज़री आर्ट किट (Luxury Art Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "LOCAL-0041",
+          "product_name": "सुरखी की मंगोड़ी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0061",
+          "product_name": "नीमच हरी अफीम पत्ती भाजी (culinary reference only)",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "LOCAL-0086",
+          "product_name": "मालवा पापड़ की सब्जी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-10",
+      "requested_skus": 10,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 10,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-06-003",
+          "product_name": "गोमय फोटो फ्रेम (Photo Frame)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-023",
+          "product_name": "गोमय ज्वेलरी बॉक्स (Jewellery Box)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-043",
+          "product_name": "गोमय लैम्प शेड (Eco Lamp Shade)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-063",
+          "product_name": "गोमय प्रीमियम इंटीरियर पैनल (Premium Interior Panel)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-083",
+          "product_name": "गोमय इंटरनेशनल डिज़ाइन सीरीज़ (International Design Series)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0007",
+          "product_name": "इंदौरी पोहा-जलेबी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0042",
+          "product_name": "सागर गुजराती नमकीन",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0064",
+          "product_name": "विदिशा मिक्स कचौरी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0087",
+          "product_name": "मालवा साबूदाना खिचड़ी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "MP-0029",
+          "product_name": "Morena Mustard",
+          "category_group": "pantry",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-11",
+      "requested_skus": 10,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 10,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-06-004",
+          "product_name": "गोमय कोस्टर सेट (Coaster Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-024",
+          "product_name": "गोमय स्टेशनरी बॉक्स (Stationery Organizer Box)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-044",
+          "product_name": "गोमय टेबल ऑर्गेनाइज़र (Premium Table Organizer)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-064",
+          "product_name": "गोमय आर्ट गैलरी कलेक्शन (Art Gallery Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "KBR-06-084",
+          "product_name": "गोमय प्रीमियम हेरिटेज गिफ्ट बॉक्स (Premium Heritage Gift Box)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0008",
+          "product_name": "शाही शिकंजी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0043",
+          "product_name": "चिरौंजी की बर्फी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0066",
+          "product_name": "विदिशा सेव नमकीन",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0088",
+          "product_name": "मालवा पालक पूरी एवं आलू सब्जी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "MP-0030",
+          "product_name": "नर्मदापुरम स्थानीय प्रकृति एवं ग्रामीण अनुभव",
+          "category_group": "services",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-12",
+      "requested_skus": 10,
+      "candidate_images": 2,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 8,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-06-005",
+          "product_name": "गोमय पेन स्टैंड (Pen Stand)",
+          "category_group": "gobar",
+          "source_page_url": "https://garudalife.in/pen-stand-made-from-cow-dung-gobar",
+          "source_image_url": "https://garudalife.in/cache/large/product/97010/SDMYLYNTZGAG.webp",
+          "source_title": "Pen Stand Made from Cow Dung/gobar | Garuda Life",
+          "source_sha256": "d618ad2c9eea85c14f0f9766bf01da3b806d6297128175501797f2c77b735839",
+          "webp_sha256": "3e6bf1df0787842973bbd35fd9503ee1c3d18097bfa3fe6713ce7887f50a83d7",
+          "width": 480,
+          "height": 480,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-005.webp",
+          "public_image_url": "./images/KBR-06-005.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "LOCAL-0011",
+          "product_name": "इंदौरी दाल-बाफला",
+          "category_group": "local-food",
+          "source_page_url": "https://www.buhlergroup.com/global/en/industries/Pulses/Lentils.html",
+          "source_image_url": "https://dam.buhlergroup.com/rendition/8a9ee8807eb34afab5ae9f36b4a7ce8b/-FJPG-TwebTeaser_4x3-S1024x768",
+          "source_title": "Lentils | Pulses Processing | Bühler Group",
+          "source_sha256": "c6193727cf009ac1fb687eb4f688c9a8ca3fd1d3c9d42e9d83d45b1db6f42048",
+          "webp_sha256": "f3ed4fa1a497570469fbbb251b9005861479aecd5f3a38d6cbb674f08b6cd3f9",
+          "width": 1024,
+          "height": 768,
+          "ocr_text": [],
+          "candidates_checked": 6,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/shards/shard-12/images/LOCAL-0011.webp",
+          "public_image_url": "./parallel-image-factory-v3/runs/48056447633/shards/shard-12/images/LOCAL-0011.webp",
+          "published": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-06-025",
+          "product_name": "गोमय डॉक्यूमेंट होल्डर (Document Holder)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        },
+        {
+          "product_id": "KBR-06-045",
+          "product_name": "गोमय वॉल क्लॉक फ्रेम (Eco Wall Clock Frame)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-06-065",
+          "product_name": "गोमय बुटीक गिफ्ट सेट (Boutique Gift Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "KBR-06-085",
+          "product_name": "गोमय संग्रहालय प्रदर्शनी किट (Museum Exhibition Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0044",
+          "product_name": "निमाड़ी अमाड़ी भाजी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0067",
+          "product_name": "जबलपुर पोहा-जलेबी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0089",
+          "product_name": "मालवा मटर पुलाव",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "MP-0033",
+          "product_name": "Niwari Ginger",
+          "category_group": "spices",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-13",
+      "requested_skus": 10,
+      "candidate_images": 3,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 7,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [
+        {
+          "product_id": "LOCAL-0012",
+          "product_name": "सराफा food street assortment",
+          "category_group": "local-food",
+          "source_page_url": "https://ikumen.blog/food-in-a-desert/",
+          "source_image_url": "https://s.inyourpocket.com/gallery/brighton/2019/12/shutterstock-1567433683.jpg",
+          "source_title": "Food Consulting & Training Home - ikumen",
+          "source_sha256": "c3fc1d75b5b9a42175057f8e53075c68fcbf23734e1c34bcc7df1d9924e5046e",
+          "webp_sha256": "c7bd3f0a8a6fffa7ec1b26d6b17ed0769b35abe9b2a53b35b277f90a002aa103",
+          "width": 1600,
+          "height": 1066,
+          "ocr_text": [],
+          "candidates_checked": 7,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/LOCAL-0012.webp",
+          "public_image_url": "./images/LOCAL-0012.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "LOCAL-0045",
+          "product_name": "निमाड़ी दाल-बाती",
+          "category_group": "local-food",
+          "source_page_url": "https://www.buhlergroup.com/global/en/industries/Pulses/Lentils.html",
+          "source_image_url": "https://dam.buhlergroup.com/rendition/8a9ee8807eb34afab5ae9f36b4a7ce8b/-FJPG-TwebTeaser_4x3-S1024x768",
+          "source_title": "Lentils | Pulses Processing | Bühler Group",
+          "source_sha256": "c6193727cf009ac1fb687eb4f688c9a8ca3fd1d3c9d42e9d83d45b1db6f42048",
+          "webp_sha256": "f3ed4fa1a497570469fbbb251b9005861479aecd5f3a38d6cbb674f08b6cd3f9",
+          "width": 1024,
+          "height": 768,
+          "ocr_text": [],
+          "candidates_checked": 6,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/shards/shard-13/images/LOCAL-0045.webp",
+          "public_image_url": "./parallel-image-factory-v3/runs/48056447633/shards/shard-13/images/LOCAL-0045.webp",
+          "published": true
+        },
+        {
+          "product_id": "MP-0035",
+          "product_name": "Raisen Basmati Rice",
+          "category_group": "grains",
+          "source_page_url": "https://nativesweetsandsnacks.com/product/basmati-rice-பாஸ்மதி-அரிசி-1kg/",
+          "source_image_url": "https://nativesweetsandsnacks.com/wp-content/uploads/2021/11/basmati-ricej.jpg",
+          "source_title": "Basmati Rice |Send Sweets to USA |Sweet delivery in USA",
+          "source_sha256": "22e73a4a2fa27702ba79efc40f65f0f011f7af761da50908ed3659f7d7367fa6",
+          "webp_sha256": "0993440abfca748fe4a0d2b8791523e9d9a05dffffb28220ed7578323231ca32",
+          "width": 600,
+          "height": 600,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/MP-0035.webp",
+          "public_image_url": "./images/MP-0035.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-06-006",
+          "product_name": "गोमय डेस्क ऑर्गेनाइज़र (Desk Organizer)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "KBR-06-026",
+          "product_name": "गोमय फाइल फोल्डर (Eco File Folder)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-046",
+          "product_name": "गोमय बुक स्टैंड (Book Stand)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-066",
+          "product_name": "गोमय लक्ज़री होटल कलेक्शन (Luxury Hotel Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-086",
+          "product_name": "गोमय अंतरराष्ट्रीय सांस्कृतिक संग्रह (International Cultural Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0068",
+          "product_name": "कटनी स्वीट कॉर्न",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0090",
+          "product_name": "मालवा चक्की की शाक",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-14",
+      "requested_skus": 10,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 10,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-06-007",
+          "product_name": "गोमय मोबाइल स्टैंड (Mobile Stand)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-027",
+          "product_name": "गोमय नोटबुक कवर (Notebook Cover)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-047",
+          "product_name": "गोमय पुस्तक चिन्ह (Eco Bookmark Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-067",
+          "product_name": "गोमय रिसॉर्ट प्रीमियम डेकोर (Premium Resort Décor)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-087",
+          "product_name": "गोमय लक्ज़री होम ब्रांड पैक (Luxury Home Brand Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0015",
+          "product_name": "उज्जैन कचोरी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0046",
+          "product_name": "निमाड़ी पूरन पोली",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0069",
+          "product_name": "मंडला कोदो-कुटकी खीर",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "LOCAL-0091",
+          "product_name": "मालवा पानिया",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "MP-0038",
+          "product_name": "Rewa Bamboo - artisan collection",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-15",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-06-068",
+          "product_name": "गोमय एक्सपोर्ट रिटेल पैक (Export Retail Pack)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/export-quality-cow-dung-24660470462.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2024/11/462579608/MC/IF/HG/106152242/export-quality-cow-dung-1000x1000.png",
+          "source_title": "EXPORT QUALITY COW DUNG at ₹ 100/piece | Panvel | ID: 24660470462",
+          "source_sha256": "3f5eeb131e3cdb3d4d26e4d1107d3b77f867a81c0f2bda5d276acd268f654e50",
+          "webp_sha256": "a1727546ed7954cee37296eae18c167ebd89cd4da34f22bbc9f343b597d16bac",
+          "width": 970,
+          "height": 962,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-068.webp",
+          "public_image_url": "./images/KBR-06-068.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-06-008",
+          "product_name": "गोमय की-होल्डर (Key Holder)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-028",
+          "product_name": "गोमय विज़िटिंग कार्ड केस (Business Card Case)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-06-048",
+          "product_name": "गोमय शैक्षणिक किट (Educational Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-088",
+          "product_name": "गोमय ग्लोबल लाइफस्टाइल कलेक्शन (Global Lifestyle Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0017",
+          "product_name": "उज्जैन गुलाब जामुन",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0047",
+          "product_name": "निमाड़ी गट्टे की सब्जी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0071",
+          "product_name": "छिंदवाड़ा खोये की जलेबी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0092",
+          "product_name": "मांडू भट्टा भरता",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "MP-0039",
+          "product_name": "Sagar कृषि उपकरण एवं फार्म टूल्स",
+          "category_group": "rural-enterprise",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-16",
+      "requested_skus": 10,
+      "candidate_images": 3,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 7,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-06-089",
+          "product_name": "गोमय इको लक्ज़री रेंज (Eco Luxury Range)",
+          "category_group": "gobar",
+          "source_page_url": "https://hindi.thebetterindia.com/मध्य-प्रदेश/eco-friendly-business-cow-dung-products-making-best-out-waste/",
+          "source_image_url": "https://img-cdn.publive.online/filters:format(webp)/hindi-betterindia/media/media_files/uploads/2021/09/Goshilp-8.jpg",
+          "source_title": "Cow Dung Products, Eco Friendly Business Making Best Out Of Waste",
+          "source_sha256": "a8001610f15bbfe1e042da825d8fa2c77e1b2fe640910e4571ddd4a865f7321a",
+          "webp_sha256": "529122db5404b460ebcfb3156c6bb207b563104e1f960d20e10ac66d975c14f7",
+          "width": 1200,
+          "height": 680,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-089.webp",
+          "public_image_url": "./images/KBR-06-089.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "LOCAL-0018",
+          "product_name": "उज्जैन दाल-बाफला",
+          "category_group": "local-food",
+          "source_page_url": "https://www.buhlergroup.com/global/en/industries/Pulses/Lentils.html",
+          "source_image_url": "https://dam.buhlergroup.com/rendition/8a9ee8807eb34afab5ae9f36b4a7ce8b/-FJPG-TwebTeaser_4x3-S1024x768",
+          "source_title": "Lentils | Pulses Processing | Bühler Group",
+          "source_sha256": "c6193727cf009ac1fb687eb4f688c9a8ca3fd1d3c9d42e9d83d45b1db6f42048",
+          "webp_sha256": "f3ed4fa1a497570469fbbb251b9005861479aecd5f3a38d6cbb674f08b6cd3f9",
+          "width": 1024,
+          "height": 768,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/shards/shard-16/images/LOCAL-0018.webp",
+          "public_image_url": "./parallel-image-factory-v3/runs/48056447633/shards/shard-16/images/LOCAL-0018.webp",
+          "published": true
+        },
+        {
+          "product_id": "MP-0041",
+          "product_name": "Sehore Wooden Toys & Handicrafts - artisan collection",
+          "category_group": "crafts",
+          "source_page_url": "https://giheritage.com/products/walker-sehore-wooden-toys",
+          "source_image_url": "https://giheritage.com/cdn/shop/files/walker-sehore-wooden-toys-h.jpg?v=1763202279&width=1445",
+          "source_title": "Walker Sehore Wooden Toys– Gi Heritage",
+          "source_sha256": "72f3b64a1fa26c5375d4f28a4fcf61293c724908981344cc7ee1a0f5ba9fef66",
+          "webp_sha256": "b1bc741acd259f835f449d0149ef21dbce3fdde36bd22ecb32c9047ef64c5bd8",
+          "width": 1000,
+          "height": 668,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/MP-0041.webp",
+          "public_image_url": "./images/MP-0041.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-06-009",
+          "product_name": "गोमय मोमबत्ती स्टैंड (Candle Holder)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-029",
+          "product_name": "गोमय कॉर्पोरेट गिफ्ट सेट (Corporate Gift Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-049",
+          "product_name": "गोमय पर्यावरण जागरूकता किट (Environmental Awareness Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-069",
+          "product_name": "गोमय इंटरनेशनल होम कलेक्शन (International Home Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0048",
+          "product_name": "अमली री कढ़ी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0072",
+          "product_name": "डिंडोरी सिकिया खीर",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0098",
+          "product_name": "खाचरोद रेवड़ी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-17",
+      "requested_skus": 10,
+      "candidate_images": 3,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 7,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-06-010",
+          "product_name": "गोमय फ्लावर वास (Flower Vase)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-hanging-flower-pot-24105875062.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2021/10/PQ/LC/AC/140155764/cow-dung-hanging-flower-pot-1000x1000.jpg",
+          "source_title": "Cow Dung Hanging Flower Pot at best price in Ranchi by Gravytelus Eventmanagement | ID: 24105875062",
+          "source_sha256": "bda84d5d752d491eadda7c9f280ebf9c1be1d8a4956ceb73b8d027b2ecbba1e1",
+          "webp_sha256": "16e3fa6dd7e26672c0d44f777e1c74e40079f27a15c42d03ce4e23825dbbbe65",
+          "width": 1000,
+          "height": 867,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-010.webp",
+          "public_image_url": "./images/KBR-06-010.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "LOCAL-0049",
+          "product_name": "तिल की चटनी",
+          "category_group": "local-food",
+          "source_page_url": "https://www.mgcfood.com/product/kothmir-chutney/",
+          "source_image_url": "https://www.mgcfood.com/wp-content/uploads/2023/08/kothmir-chutney-600x566.png",
+          "source_title": "Kothmir Chutney – Madhubhai Gordhanbhai Chevdawala",
+          "source_sha256": "fde215688118abb43149d4fe07090507391df5d48f74faaac8f1b24e73edb303",
+          "webp_sha256": "1e8f474835df3888a1666cc5e940a41c39dd33d8c6a5c9fd4c3ddae58b498770",
+          "width": 600,
+          "height": 566,
+          "ocr_text": [],
+          "candidates_checked": 8,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/LOCAL-0049.webp",
+          "public_image_url": "./images/LOCAL-0049.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "LOCAL-0099",
+          "product_name": "झाबुआ दाल पानिया",
+          "category_group": "local-food",
+          "source_page_url": "https://www.buhlergroup.com/global/en/industries/Pulses/Lentils.html",
+          "source_image_url": "https://dam.buhlergroup.com/rendition/8a9ee8807eb34afab5ae9f36b4a7ce8b/-FJPG-TwebTeaser_4x3-S1024x768",
+          "source_title": "Lentils | Pulses Processing | Bühler Group",
+          "source_sha256": "c6193727cf009ac1fb687eb4f688c9a8ca3fd1d3c9d42e9d83d45b1db6f42048",
+          "webp_sha256": "f3ed4fa1a497570469fbbb251b9005861479aecd5f3a38d6cbb674f08b6cd3f9",
+          "width": 1024,
+          "height": 768,
+          "ocr_text": [],
+          "candidates_checked": 6,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/shards/shard-17/images/LOCAL-0099.webp",
+          "public_image_url": "./parallel-image-factory-v3/runs/48056447633/shards/shard-17/images/LOCAL-0099.webp",
+          "published": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-06-030",
+          "product_name": "गोमय एग्जीक्यूटिव डेस्क किट (Executive Desk Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-050",
+          "product_name": "गोमय स्कूल एक्टिविटी किट (School Activity Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-070",
+          "product_name": "गोमय डिज़ाइनर गिफ्ट हैम्पर (Designer Gift Hamper)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-090",
+          "product_name": "गोमय डिज़ाइनर एक्सपोर्ट सीरीज़ (Designer Export Series)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "LOCAL-0019",
+          "product_name": "आलू बड़ा",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0073",
+          "product_name": "नरसिंहपुर भरता बाटी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "MP-0044",
+          "product_name": "Shajapur Onion",
+          "category_group": "produce",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-18",
+      "requested_skus": 10,
+      "candidate_images": 3,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 7,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [
+        {
+          "product_id": "LOCAL-0023",
+          "product_name": "भिंड दाल टिक्कड़",
+          "category_group": "local-food",
+          "source_page_url": "https://www.buhlergroup.com/global/en/industries/Pulses/Lentils.html",
+          "source_image_url": "https://dam.buhlergroup.com/rendition/8a9ee8807eb34afab5ae9f36b4a7ce8b/-FJPG-TwebTeaser_4x3-S1024x768",
+          "source_title": "Lentils | Pulses Processing | Bühler Group",
+          "source_sha256": "c6193727cf009ac1fb687eb4f688c9a8ca3fd1d3c9d42e9d83d45b1db6f42048",
+          "webp_sha256": "f3ed4fa1a497570469fbbb251b9005861479aecd5f3a38d6cbb674f08b6cd3f9",
+          "width": 1024,
+          "height": 768,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/shards/shard-18/images/LOCAL-0023.webp",
+          "public_image_url": "./parallel-image-factory-v3/runs/48056447633/shards/shard-18/images/LOCAL-0023.webp",
+          "published": true
+        },
+        {
+          "product_id": "LOCAL-0100",
+          "product_name": "अलीराजपुर दाल पानिये",
+          "category_group": "local-food",
+          "source_page_url": "https://noana.eu/products/pulses/",
+          "source_image_url": "https://noana.eu/wp-content/uploads/2021/08/PULSES-_-Red-Lentils-unpeeled-1024x767.jpg",
+          "source_title": "Pulses – Noana",
+          "source_sha256": "b291483ab0de27e68f293958e3912900e2457ad1bf4f69158edef752e451a2f1",
+          "webp_sha256": "a2e098c966e572824e58b7c2997c7d3647b2046d0e9c2cd357bb41c5c3eb3ffa",
+          "width": 1024,
+          "height": 767,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/LOCAL-0100.webp",
+          "public_image_url": "./images/LOCAL-0100.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "MP-0046",
+          "product_name": "Shivpuri Cloth Jacket - artisan collection",
+          "category_group": "crafts",
+          "source_page_url": "https://www.depop.com/products/walktalkvintage1-vintage-unbranded-wool-jacket-very-9aaa/",
+          "source_image_url": "https://media-photos.depop.com/b1/18577201/2390750116_cda2a27b67204d4e864a37136c80bee1/P0.jpg",
+          "source_title": "Vintage Unbranded Wool Jacket Very good condition... - Depop",
+          "source_sha256": "4158fdffe09ce604a19264896bd6dd98170d86516e0a6932927d7049121769c9",
+          "webp_sha256": "a04fe107f635536a85b5b345d330b42f5275fc006dad4e65e3bb897b67e4653d",
+          "width": 1280,
+          "height": 1280,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/MP-0046.webp",
+          "public_image_url": "./images/MP-0046.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-06-011",
+          "product_name": "गोमय पूजा थाली (Pooja Plate)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-031",
+          "product_name": "गोमय पर्यटन स्मृति चिन्ह (Tourism Souvenir)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-051",
+          "product_name": "गोमय संग्रहालय स्मृति चिन्ह (Museum Souvenir)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-071",
+          "product_name": "गोमय स्मार्ट इको डेस्क सेट (Smart Eco Desk Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-091",
+          "product_name": "गोमय ग्रीन ब्रांड पोर्टफोलियो (Green Brand Portfolio)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0050",
+          "product_name": "रीवा रसाज की कढ़ी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0074",
+          "product_name": "सिवनी कुंडे के पेड़े",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T120734Z-SHARD-19",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v4",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true
+      },
+      "published": [
+        {
+          "product_id": "LOCAL-0101",
+          "product_name": "निमाड़ी दाल पिठी",
+          "category_group": "local-food",
+          "source_page_url": "https://noana.eu/products/pulses/",
+          "source_image_url": "https://noana.eu/wp-content/uploads/2021/08/PULSES-_-Red-Lentils-unpeeled-1024x767.jpg",
+          "source_title": "Pulses – Noana",
+          "source_sha256": "b291483ab0de27e68f293958e3912900e2457ad1bf4f69158edef752e451a2f1",
+          "webp_sha256": "a2e098c966e572824e58b7c2997c7d3647b2046d0e9c2cd357bb41c5c3eb3ffa",
+          "width": 1024,
+          "height": 767,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/shards/shard-19/images/LOCAL-0101.webp",
+          "public_image_url": "./parallel-image-factory-v3/runs/48056447633/shards/shard-19/images/LOCAL-0101.webp",
+          "published": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-06-012",
+          "product_name": "गोमय धूप स्टैंड (Incense Holder)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-032",
+          "product_name": "गोमय तीर्थ स्मृति किट (Pilgrimage Souvenir Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-052",
+          "product_name": "गोमय सांस्कृतिक विरासत किट (Cultural Heritage Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-072",
+          "product_name": "गोमय प्रीमियम ऑफिस कलेक्शन (Premium Office Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-092",
+          "product_name": "गोमय ESG ग्लोबल किट (ESG Global Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0026",
+          "product_name": "भिंड कलाकंद",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0051",
+          "product_name": "रीवा इंद्रहार",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0076",
+          "product_name": "निमाड़ी अमली री कढ़ी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "MP-0047",
+          "product_name": "Sidhi Carpet - artisan collection",
+          "category_group": "textiles",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        }
+      ]
+    }
+  ],
+  "published": [
+    {
+      "product_id": "KBR-06-013",
+      "product_name": "गोमय दीप सजावट सेट (Decorative Diya Set)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.amazon.in/MAA-AADISHAKTI-Colourful-Panchgavya-Festivals/dp/B0CXPZ3PGV",
+      "source_image_url": "https://m.media-amazon.com/images/I/51QEnsbxWvL.jpg",
+      "source_title": "Buy MAA AADISHAKTI Handmade Cow Dung Diya L Colourful Diyas Natural ...",
+      "source_sha256": "f2ddbf265eba8fff5d57eb0d036031f69b89c221bc0ae1cdbdc5ee7aab24efa2",
+      "webp_sha256": "dd33f9fda8a54c649260c36ac9d17648c7e4058b4893660afdcedcc270e213db",
+      "width": 645,
+      "height": 677,
+      "ocr_text": [],
+      "candidates_checked": 6,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-013.webp",
+      "public_image_url": "./images/KBR-06-013.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "LOCAL-0027",
+      "product_name": "भिंड पानीपुरी / गोलगप्पा",
+      "category_group": "local-food",
+      "source_page_url": "https://www.zepto.com/pn/wah-luft-pani-puri-pellets-golgappa-puchka-golgappe-pani-poori-papad-packet/pvid/2bf9febf-8380-408a-89a5-0cab38f0bc8b",
+      "source_image_url": "https://cdn.zeptonow.com/production/ik-seo/tr:w-470,ar-1200-1200,pr-true,f-auto,q-40,dpr-2/cms/product_variant/320259f1-8402-4d5c-a5d5-4821deb1805b/Wah-Luft-Pani-Puri-Pellets-Golgappa-Puchka-Golgappe-Pani-Poori-Papad-Packet.jpg",
+      "source_title": "Wah Luft Pani Puri Pellets - Buy at ₹89 Online | Instant Delivery - Zepto",
+      "source_sha256": "8ba999be3dbf613186b7b100d43b93aecd0f3c61e3dc072c45cc0287eb5a8b19",
+      "webp_sha256": "b6c276fd9ee6ac7d2aa081996ceb5edd949bd5ae839e69d4663f06822e9c5e13",
+      "width": 940,
+      "height": 940,
+      "ocr_text": [],
+      "candidates_checked": 6,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/LOCAL-0027.webp",
+      "public_image_url": "./images/LOCAL-0027.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-014",
+      "product_name": "गोमय उपहार बॉक्स (Gift Box)",
+      "category_group": "gobar",
+      "source_page_url": "https://swadeshimandir.net/products/SUPRISE-BOX-MADE-FROM-COW-DUNG-GOBAR-p223263056",
+      "source_image_url": "https://d2j6dbq0eux0bg.cloudfront.net/images/26760098/1565647558.jpg",
+      "source_title": "SUPRISE BOX MADE FROM COW DUNG/ GOBAR",
+      "source_sha256": "2a1dfcff9201a66d133306f3307e5824bee07d52848a037def531a595092d6f7",
+      "webp_sha256": "eb53d102136484f7c5769b37c4ad6a32a9f24507711835945d18334e9b621177",
+      "width": 800,
+      "height": 800,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-014.webp",
+      "public_image_url": "./images/KBR-06-014.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-034",
+      "product_name": "गोमय मंदिर उपहार पैक (Temple Gift Pack)",
+      "category_group": "gobar",
+      "source_page_url": "https://swadeshimandir.net/products/Gift-Box-Made-from-Cow-Dung-Gobar-p223657024",
+      "source_image_url": "https://d2j6dbq0eux0bg.cloudfront.net/images/26760098/1569539070.jpg",
+      "source_title": "Gift Box Made from Cow Dung/Gobar",
+      "source_sha256": "3f2796da9b01b6a910f1b63ac31f2d3269aa49554567b8c0d063edf777b08595",
+      "webp_sha256": "fded6477657c7be31daa3db3e108d7b98d8266d97f939c0d18f8c7e361a4f3dc",
+      "width": 500,
+      "height": 500,
+      "ocr_text": [],
+      "candidates_checked": 5,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-034.webp",
+      "public_image_url": "./images/KBR-06-034.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-054",
+      "product_name": "गोमय रिसॉर्ट डेकोर पैक (Resort Décor Pack)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.flipkart.com/herbalaid-gobar-uple-hawan-kund-cow-dung-set-pack-5-pcs-cake-cakes-upla/p/itmd3ca376611c02",
+      "source_image_url": "https://rukminim1.flixcart.com/image/832/832/jsyyufk0/havan-items/x/a/m/gobar-uple-for-hawan-kund-cow-dung-set-pack-of-5-pcs-cow-cake-original-imaf384kyfkfgvnf.jpeg?q=70",
+      "source_title": "HerbalAid Gobar Uple for Hawan Kund Cow Dung Set Pack of 5 Pcs Cow Cake ...",
+      "source_sha256": "2fc619d132f77239b03083a012be518695ea1ec47f0f0a968eecd1a6b8b4a433",
+      "webp_sha256": "f360a2ea67f7a14ba0478132b457b020ca7bc76384a77cce1cdd3cffa619928f",
+      "width": 818,
+      "height": 832,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-054.webp",
+      "public_image_url": "./images/KBR-06-054.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "MP-0009",
+      "product_name": "Bhopal Zari Jardozi - artisan collection",
+      "category_group": "crafts",
+      "source_page_url": "https://www.dsource.in/resource/zari-zardozi-embroidery-bhopal-madhya-pradesh/products",
+      "source_image_url": "https://dsource.in/sites/default/files/styles/mini_responsivecustom_user_moblie_1x/public/resource/zari-zardozi-embroidery-bhopal-madhya-pradesh/products/minigallery/17174/5.jpg?itok=vUitF_O_&timestamp=1501067095",
+      "source_title": "D'source Products | Zari Zardozi Embroidery - Bhopal, Madhya Pradesh | D'Source Digital Online ...",
+      "source_sha256": "5840fb3122b0f147f1d087e26d0ce2b4b2026b751b22715314f5c4fbf329ec7e",
+      "webp_sha256": "ee4c4c08c736a4cb61a092648690b55e778aac1da1be7f0a1afddc6b56caae65",
+      "width": 1000,
+      "height": 667,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/MP-0009.webp",
+      "public_image_url": "./images/MP-0009.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "MP-0011",
+      "product_name": "Chhatarpur Wooden Furniture - artisan collection",
+      "category_group": "crafts",
+      "source_page_url": "https://www.brisbanecupsupplies.com.au/products/16cm-unbranded-wooden-spoon-fsc™-certified-birchwood-bulk-pack-of-2000",
+      "source_image_url": "https://www.brisbanecupsupplies.com.au/cdn/shop/files/HY-16S-2000.jpg?v=1773890318&width=1445",
+      "source_title": "16cm Unbranded Wooden Spoon – FSC™ Certified Birchwood (Bulk Pack of 2 ...",
+      "source_sha256": "a157207b44b159b469c50404579e7ef8e22811da361a6019758e56f6f553fb2c",
+      "webp_sha256": "7b40f21342ca9711da01399b2c0fc1cba05b7695abed3ca804763f2f5a26f8f2",
+      "width": 800,
+      "height": 800,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/MP-0011.webp",
+      "public_image_url": "./images/MP-0011.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "MP-0013",
+      "product_name": "Damoh Gram",
+      "category_group": "pulses",
+      "source_page_url": "https://www.indiamart.com/proddetail/bengal-gram-26264626462.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2022/8/OX/KK/MJ/7566750/d9-1000x1000.png",
+      "source_title": "Unbranded Annigeri Bengal gram, 50 Kg, Karnataka at best price in Gadag",
+      "source_sha256": "1bfba3ed43185f7f466df2f8ab36a32b750413bb36e7773db9b3b737a898bcab",
+      "webp_sha256": "769ea430230a4853b3070514e38567399c195cb31d5009924a37d346f58e689c",
+      "width": 960,
+      "height": 549,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/MP-0013.webp",
+      "public_image_url": "./images/MP-0013.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-058",
+      "product_name": "गोमय CSR प्रदर्शनी पैक (CSR Exhibition Pack)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.amazon.in/Swastik-Finds-Natural-Gobar-Handmade/dp/B0DG54QYTJ",
+      "source_image_url": "https://m.media-amazon.com/images/I/41yajhXNwZL.jpg",
+      "source_title": "Swastik Finds - Natural Cow Dung, Gobar ke Upale/Kande/Upale for Hawan |400 gm Pack| Handmade ...",
+      "source_sha256": "7c1bf2ddb211963763e59d3eb535cdac69c60121a961b6514cee2e274baafbee",
+      "webp_sha256": "b1513efbc028ec67909430c930b96821fdf2d3911720558e59475a9f18e02a32",
+      "width": 433,
+      "height": 577,
+      "ocr_text": [],
+      "candidates_checked": 8,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-058.webp",
+      "public_image_url": "./images/KBR-06-058.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-05-100",
+      "product_name": "पंचगव्य अल्टीमेट मास्टर किट (Panchgavya Ultimate Master Kit)",
+      "category_group": "panchagavya",
+      "source_page_url": "https://www.mangalbhawan.com/product/handicraft-panchgavya-om-wall-hanging-frame",
+      "source_image_url": "https://www.mangalbhawan.com/public/uploads/all/wAx5guKwBCRBtL53UaMK8vJbITDVexzBDVRQ9qEE.jpg",
+      "source_title": "Panchgavya Om Wall Hanging Frame | Mangal Bhawan",
+      "source_sha256": "f1bc81a1374c5da6cb5e5d9709ba2bd12d38baa8d50f5b888f9480ccddf55c7d",
+      "webp_sha256": "90ab69488f37902bd41182304e75c930ce2d77bbd475b88874dea13022bee53e",
+      "width": 800,
+      "height": 800,
+      "ocr_text": [],
+      "candidates_checked": 7,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-05-100.webp",
+      "public_image_url": "./images/KBR-05-100.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "MP-0020",
+      "product_name": "Harda Bamboo - artisan collection",
+      "category_group": "crafts",
+      "source_page_url": "https://yibamboo.en.made-in-china.com/product/NZFQJxUHXfVd/China-Eco-Friendly-100-Organic-Bamboo-Products-Wholesale.html",
+      "source_image_url": "https://image.made-in-china.com/2f0j00wcUYpZAhfekg/Eco-Friendly-100-Organic-Bamboo-Products-Wholesale.jpg",
+      "source_title": "Eco Friendly 100% Organic Bamboo Products Wholesale - 2026 Bamboo ...",
+      "source_sha256": "0164534f7a9dd664f710bc83d988d6ae1de9751f1455c10b15a3dfc304aa8fcc",
+      "webp_sha256": "e4b4adeba12543eecbbd8d7e8f238c7089df8522f97fc6de1b28d057f44ac8b8",
+      "width": 944,
+      "height": 944,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/MP-0020.webp",
+      "public_image_url": "./images/MP-0020.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "MP-0023",
+      "product_name": "Jhabua Kadaknath Chicken",
+      "category_group": "rural-enterprise",
+      "source_page_url": "https://www.indiamart.com/proddetail/original-kadaknath-chicken-2852642725948.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2023/10/354208800/MS/CV/YA/196449011/frozen-chicken-gizzard-500x500.jpg",
+      "source_title": "Black Original Kadaknath Chicken, For Meal, 1.5kg at ₹ 599/kg in Jabalpur",
+      "source_sha256": "cf33f9a48a50b0b644fdd349c2a32f3f92990934e11dea8ab255b701880e4bd7",
+      "webp_sha256": "d5301c8329d7ef6b9ed93bd84ca45019f5ec0b4c2f6e03a227ba28b5b82c2a4d",
+      "width": 500,
+      "height": 500,
+      "ocr_text": [],
+      "candidates_checked": 5,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/MP-0023.webp",
+      "public_image_url": "./images/MP-0023.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-002",
+      "product_name": "गोमय नेम प्लेट (Eco Name Plate)",
+      "category_group": "gobar",
+      "source_page_url": "https://cowmade.com/",
+      "source_image_url": "https://cowmade.com/cdn/shop/files/eco-friendly-recycling-concept.jpg?v=1714542658&width=1750",
+      "source_title": "Cowmade - Sustainable Handcrafted Cow Dung Products",
+      "source_sha256": "0e4771a18b8086d88495c05a6ce7d26dde5a1b83c07204cf20fab02ea481bd8d",
+      "webp_sha256": "71ad3d293932435b57f47b03df7d1fc55ec5fee2ffe219de6419da17a0c27448",
+      "width": 1600,
+      "height": 1600,
+      "ocr_text": [],
+      "candidates_checked": 8,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-002.webp",
+      "public_image_url": "./images/KBR-06-002.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "LOCAL-0006",
+      "product_name": "मालवा दाल-बाफला",
+      "category_group": "local-food",
+      "source_page_url": "https://www.buhlergroup.com/global/en/industries/Pulses/Lentils.html",
+      "source_image_url": "https://dam.buhlergroup.com/rendition/8a9ee8807eb34afab5ae9f36b4a7ce8b/-FJPG-TwebTeaser_4x3-S1024x768",
+      "source_title": "Lentils | Pulses Processing | Bühler Group",
+      "source_sha256": "c6193727cf009ac1fb687eb4f688c9a8ca3fd1d3c9d42e9d83d45b1db6f42048",
+      "webp_sha256": "f3ed4fa1a497570469fbbb251b9005861479aecd5f3a38d6cbb674f08b6cd3f9",
+      "width": 1024,
+      "height": 768,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/LOCAL-0006.webp",
+      "public_image_url": "./images/LOCAL-0006.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "MP-0024",
+      "product_name": "Katni Katni Stone - artisan collection",
+      "category_group": "crafts",
+      "source_page_url": "https://dir.indiamart.com/impcat/katni-marble.html",
+      "source_image_url": "https://5.imimg.com/data5/HJ/NE/WS/SELLER-87694255/katni-marble-1000x1000.jpg",
+      "source_title": "Katni Marble - Katni Marble Stone Latest Price, Manufacturers & Suppliers",
+      "source_sha256": "80988c4e9f1d8b1d1de9a201efdc137bb914a54ee192f53e34236e94f0d9f7e6",
+      "webp_sha256": "3dab9df6e82ea7ce8b5f45f39ee9209d2168c409be8c635bd66d5fab75252477",
+      "width": 1000,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 6,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/MP-0024.webp",
+      "public_image_url": "./images/MP-0024.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-005",
+      "product_name": "गोमय पेन स्टैंड (Pen Stand)",
+      "category_group": "gobar",
+      "source_page_url": "https://garudalife.in/pen-stand-made-from-cow-dung-gobar",
+      "source_image_url": "https://garudalife.in/cache/large/product/97010/SDMYLYNTZGAG.webp",
+      "source_title": "Pen Stand Made from Cow Dung/gobar | Garuda Life",
+      "source_sha256": "d618ad2c9eea85c14f0f9766bf01da3b806d6297128175501797f2c77b735839",
+      "webp_sha256": "3e6bf1df0787842973bbd35fd9503ee1c3d18097bfa3fe6713ce7887f50a83d7",
+      "width": 480,
+      "height": 480,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-005.webp",
+      "public_image_url": "./images/KBR-06-005.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "LOCAL-0012",
+      "product_name": "सराफा food street assortment",
+      "category_group": "local-food",
+      "source_page_url": "https://ikumen.blog/food-in-a-desert/",
+      "source_image_url": "https://s.inyourpocket.com/gallery/brighton/2019/12/shutterstock-1567433683.jpg",
+      "source_title": "Food Consulting & Training Home - ikumen",
+      "source_sha256": "c3fc1d75b5b9a42175057f8e53075c68fcbf23734e1c34bcc7df1d9924e5046e",
+      "webp_sha256": "c7bd3f0a8a6fffa7ec1b26d6b17ed0769b35abe9b2a53b35b277f90a002aa103",
+      "width": 1600,
+      "height": 1066,
+      "ocr_text": [],
+      "candidates_checked": 7,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/LOCAL-0012.webp",
+      "public_image_url": "./images/LOCAL-0012.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "MP-0035",
+      "product_name": "Raisen Basmati Rice",
+      "category_group": "grains",
+      "source_page_url": "https://nativesweetsandsnacks.com/product/basmati-rice-பாஸ்மதி-அரிசி-1kg/",
+      "source_image_url": "https://nativesweetsandsnacks.com/wp-content/uploads/2021/11/basmati-ricej.jpg",
+      "source_title": "Basmati Rice |Send Sweets to USA |Sweet delivery in USA",
+      "source_sha256": "22e73a4a2fa27702ba79efc40f65f0f011f7af761da50908ed3659f7d7367fa6",
+      "webp_sha256": "0993440abfca748fe4a0d2b8791523e9d9a05dffffb28220ed7578323231ca32",
+      "width": 600,
+      "height": 600,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/MP-0035.webp",
+      "public_image_url": "./images/MP-0035.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-068",
+      "product_name": "गोमय एक्सपोर्ट रिटेल पैक (Export Retail Pack)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/export-quality-cow-dung-24660470462.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2024/11/462579608/MC/IF/HG/106152242/export-quality-cow-dung-1000x1000.png",
+      "source_title": "EXPORT QUALITY COW DUNG at ₹ 100/piece | Panvel | ID: 24660470462",
+      "source_sha256": "3f5eeb131e3cdb3d4d26e4d1107d3b77f867a81c0f2bda5d276acd268f654e50",
+      "webp_sha256": "a1727546ed7954cee37296eae18c167ebd89cd4da34f22bbc9f343b597d16bac",
+      "width": 970,
+      "height": 962,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-068.webp",
+      "public_image_url": "./images/KBR-06-068.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-089",
+      "product_name": "गोमय इको लक्ज़री रेंज (Eco Luxury Range)",
+      "category_group": "gobar",
+      "source_page_url": "https://hindi.thebetterindia.com/मध्य-प्रदेश/eco-friendly-business-cow-dung-products-making-best-out-waste/",
+      "source_image_url": "https://img-cdn.publive.online/filters:format(webp)/hindi-betterindia/media/media_files/uploads/2021/09/Goshilp-8.jpg",
+      "source_title": "Cow Dung Products, Eco Friendly Business Making Best Out Of Waste",
+      "source_sha256": "a8001610f15bbfe1e042da825d8fa2c77e1b2fe640910e4571ddd4a865f7321a",
+      "webp_sha256": "529122db5404b460ebcfb3156c6bb207b563104e1f960d20e10ac66d975c14f7",
+      "width": 1200,
+      "height": 680,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-089.webp",
+      "public_image_url": "./images/KBR-06-089.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "MP-0041",
+      "product_name": "Sehore Wooden Toys & Handicrafts - artisan collection",
+      "category_group": "crafts",
+      "source_page_url": "https://giheritage.com/products/walker-sehore-wooden-toys",
+      "source_image_url": "https://giheritage.com/cdn/shop/files/walker-sehore-wooden-toys-h.jpg?v=1763202279&width=1445",
+      "source_title": "Walker Sehore Wooden Toys– Gi Heritage",
+      "source_sha256": "72f3b64a1fa26c5375d4f28a4fcf61293c724908981344cc7ee1a0f5ba9fef66",
+      "webp_sha256": "b1bc741acd259f835f449d0149ef21dbce3fdde36bd22ecb32c9047ef64c5bd8",
+      "width": 1000,
+      "height": 668,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/MP-0041.webp",
+      "public_image_url": "./images/MP-0041.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-010",
+      "product_name": "गोमय फ्लावर वास (Flower Vase)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-hanging-flower-pot-24105875062.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2021/10/PQ/LC/AC/140155764/cow-dung-hanging-flower-pot-1000x1000.jpg",
+      "source_title": "Cow Dung Hanging Flower Pot at best price in Ranchi by Gravytelus Eventmanagement | ID: 24105875062",
+      "source_sha256": "bda84d5d752d491eadda7c9f280ebf9c1be1d8a4956ceb73b8d027b2ecbba1e1",
+      "webp_sha256": "16e3fa6dd7e26672c0d44f777e1c74e40079f27a15c42d03ce4e23825dbbbe65",
+      "width": 1000,
+      "height": 867,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/KBR-06-010.webp",
+      "public_image_url": "./images/KBR-06-010.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "LOCAL-0049",
+      "product_name": "तिल की चटनी",
+      "category_group": "local-food",
+      "source_page_url": "https://www.mgcfood.com/product/kothmir-chutney/",
+      "source_image_url": "https://www.mgcfood.com/wp-content/uploads/2023/08/kothmir-chutney-600x566.png",
+      "source_title": "Kothmir Chutney – Madhubhai Gordhanbhai Chevdawala",
+      "source_sha256": "fde215688118abb43149d4fe07090507391df5d48f74faaac8f1b24e73edb303",
+      "webp_sha256": "1e8f474835df3888a1666cc5e940a41c39dd33d8c6a5c9fd4c3ddae58b498770",
+      "width": 600,
+      "height": 566,
+      "ocr_text": [],
+      "candidates_checked": 8,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/LOCAL-0049.webp",
+      "public_image_url": "./images/LOCAL-0049.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "LOCAL-0100",
+      "product_name": "अलीराजपुर दाल पानिये",
+      "category_group": "local-food",
+      "source_page_url": "https://noana.eu/products/pulses/",
+      "source_image_url": "https://noana.eu/wp-content/uploads/2021/08/PULSES-_-Red-Lentils-unpeeled-1024x767.jpg",
+      "source_title": "Pulses – Noana",
+      "source_sha256": "b291483ab0de27e68f293958e3912900e2457ad1bf4f69158edef752e451a2f1",
+      "webp_sha256": "a2e098c966e572824e58b7c2997c7d3647b2046d0e9c2cd357bb41c5c3eb3ffa",
+      "width": 1024,
+      "height": 767,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/LOCAL-0100.webp",
+      "public_image_url": "./images/LOCAL-0100.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "MP-0046",
+      "product_name": "Shivpuri Cloth Jacket - artisan collection",
+      "category_group": "crafts",
+      "source_page_url": "https://www.depop.com/products/walktalkvintage1-vintage-unbranded-wool-jacket-very-9aaa/",
+      "source_image_url": "https://media-photos.depop.com/b1/18577201/2390750116_cda2a27b67204d4e864a37136c80bee1/P0.jpg",
+      "source_title": "Vintage Unbranded Wool Jacket Very good condition... - Depop",
+      "source_sha256": "4158fdffe09ce604a19264896bd6dd98170d86516e0a6932927d7049121769c9",
+      "webp_sha256": "a04fe107f635536a85b5b345d330b42f5275fc006dad4e65e3bb897b67e4653d",
+      "width": 1280,
+      "height": 1280,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/MP-0046.webp",
+      "public_image_url": "./images/MP-0046.webp",
+      "published": true,
+      "human_approval_required": false
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-05-093",
+      "product_name": "ग्रीन इनोवेशन कलेक्शन (Green Innovation Collection)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-033",
+      "product_name": "गोमय महाकाल स्मारिका (Mahakal Eco Souvenir)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "KBR-06-053",
+      "product_name": "गोमय होटल वेलकम किट (Hotel Welcome Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-073",
+      "product_name": "गोमय सस्टेनेबल डिज़ाइन किट (Sustainable Design Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "KBR-06-093",
+      "product_name": "गोमय कार्बन पॉजिटिव कलेक्शन (Carbon Positive Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0052",
+      "product_name": "नीमच कैरी का पानी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0077",
+      "product_name": "निमाड़ी तिल की चटनी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "MP-0007",
+      "product_name": "Betul Teak - artisan collection",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-094",
+      "product_name": "बायो हेरिटेज एक्सपोर्ट पैक (Bio Heritage Export Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-074",
+      "product_name": "गोमय इंटरनेशनल गिफ्ट कलेक्शन (International Gift Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-094",
+      "product_name": "गोमय सर्कुलर बायोइकोनॉमी मास्टर पैक (Circular Bioeconomy Master Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0032",
+      "product_name": "बुरहानपुर केले के चिप्स",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0053",
+      "product_name": "नीमच खसखस ठंडाई",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0078",
+      "product_name": "निमाड़ी बाफला",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "MP-0008",
+      "product_name": "Bhind Mustard",
+      "category_group": "pantry",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-095",
+      "product_name": "इको विलेज डेवलपमेंट किट (Eco Village Development Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    },
+    {
+      "product_id": "KBR-06-015",
+      "product_name": "गोमय वॉल हैंगिंग (Wall Hanging)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-035",
+      "product_name": "गोमय आध्यात्मिक उपहार संग्रह (Spiritual Gift Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-055",
+      "product_name": "गोमय होमस्टे गिफ्ट पैक (Homestay Gift Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-075",
+      "product_name": "गोमय ग्रीन लिविंग पैक (Green Living Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-095",
+      "product_name": "गोमय ग्लोबल हेरिटेज मास्टर किट (Global Heritage Master Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0033",
+      "product_name": "बुरहानपुरी दाल-चावल",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "LOCAL-0054",
+      "product_name": "नीमच चूरमा",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0079",
+      "product_name": "बुरहानपुरी बिरयानी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-096",
+      "product_name": "नेचर पॉजिटिव सॉल्यूशन पैक (Nature Positive Solution Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-016",
+      "product_name": "गोमय सजावटी मूर्ति (Decorative Figurine)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-036",
+      "product_name": "गोमय निर्यात सजावटी सेट (Export Decorative Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-056",
+      "product_name": "गोमय संस्थागत डेकोर कलेक्शन (Institutional Décor Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-076",
+      "product_name": "गोमय कार्बन न्यूट्रल लाइफस्टाइल किट (Carbon Neutral Lifestyle Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-096",
+      "product_name": "गोमय ग्रामीण उद्यमिता स्टार्टर किट (Rural Enterprise Starter Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0034",
+      "product_name": "बुरहानपुर दराबा",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0055",
+      "product_name": "नीमच गोंद पाक",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0080",
+      "product_name": "निमाड़ी तवा फिश",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-097",
+      "product_name": "ग्लोबल प्रीमियम ब्रांड कलेक्शन (Global Premium Brand Collection)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-017",
+      "product_name": "गोमय त्योहार सजावट किट (Festival Decoration Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-037",
+      "product_name": "गोमय लक्ज़री गिफ्ट हैम्पर (Luxury Gift Hamper)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-057",
+      "product_name": "गोमय विश्वविद्यालय प्रदर्शनी किट (University Exhibition Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-077",
+      "product_name": "गोमय सर्कुलर इकोनॉमी स्टार्टर पैक (Circular Economy Starter Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-097",
+      "product_name": "गोमय ग्रामोद्योग मेगा पैक (Village Industry Mega Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    },
+    {
+      "product_id": "LOCAL-0035",
+      "product_name": "बुरहानपुरी मावा जलेबी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0056",
+      "product_name": "नीमच आमपाक",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0081",
+      "product_name": "निमाड़ी सुलेमानी चिकन",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-098",
+      "product_name": "इंस्टीट्यूशनल मेगा सप्लाई पैक (Institutional Mega Supply Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-018",
+      "product_name": "गोमय होम डेकोर कलेक्शन (Home Décor Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "KBR-06-038",
+      "product_name": "गोमय प्रीमियम आर्टिजन कलेक्शन (Premium Artisan Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-078",
+      "product_name": "गोमय ग्लोबल आर्टिजन सीरीज़ (Global Artisan Series)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-098",
+      "product_name": "गोमय फ्रेंचाइज़ लॉन्च किट (Franchise Launch Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0036",
+      "product_name": "भोपाली पोहा-जलेबी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0057",
+      "product_name": "नीमच मालपुआ",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0082",
+      "product_name": "झाबुआ कड़कनाथ व्यंजन",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "MP-0015",
+      "product_name": "Dewas Bamboo - artisan collection",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-099",
+      "product_name": "पंचगव्य ग्लोबल इम्पैक्ट कॉम्बो (Global Impact Combo)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-019",
+      "product_name": "गोमय इको गिफ्ट हैम्पर (Eco Gift Hamper)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-039",
+      "product_name": "गोमय ग्लोबल ब्रांड किट (Global Brand Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-059",
+      "product_name": "गोमय ग्रीन बिल्डिंग डिस्प्ले किट (Green Building Display Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-079",
+      "product_name": "गोमय ESG ब्रांड कलेक्शन (ESG Brand Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-099",
+      "product_name": "गोमय ग्लोबल सिग्नेचर पोर्टफोलियो (Global Signature Portfolio)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0037",
+      "product_name": "भोपाली रबड़ी-जलेबी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0058",
+      "product_name": "नीमच मक्के की रबड़ी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0083",
+      "product_name": "निमाड़ी दराबा",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "MP-0019",
+      "product_name": "Gwalior Sandstone Tiles - artisan collection",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-06-020",
+      "product_name": "गोमय प्रीमियम लाइफस्टाइल किट (Premium Lifestyle Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-040",
+      "product_name": "गोमय सिग्नेचर एक्सपोर्ट कलेक्शन (Signature Export Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-06-060",
+      "product_name": "गोमय प्रीमियम इंस्टीट्यूशनल कलेक्शन (Premium Institutional Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-080",
+      "product_name": "गोमय प्रीमियम ग्लोबल एक्सपोर्ट किट (Premium Global Export Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    },
+    {
+      "product_id": "KBR-06-100",
+      "product_name": "गोमय अल्टीमेट मास्टर कलेक्शन (Gomaya Ultimate Master Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "LOCAL-0038",
+      "product_name": "सुलेमानी चाय",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0059",
+      "product_name": "नीमच मक्की के ढोकले",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0084",
+      "product_name": "निमाड़ी कुसली",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-001",
+      "product_name": "गोमय सजावटी दीवार पैनल (Decorative Wall Panel)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-021",
+      "product_name": "गोमय इको पैकेजिंग ट्रे (Eco Packaging Tray)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-041",
+      "product_name": "गोमय टेबल मैट (Eco Table Mat)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-061",
+      "product_name": "गोमय डिज़ाइनर वॉल आर्ट (Designer Wall Art)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-081",
+      "product_name": "गोमय हेरिटेज सिग्नेचर कलेक्शन (Heritage Signature Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0002",
+      "product_name": "कड़ाही वाला दूध",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "LOCAL-0039",
+      "product_name": "भोपाली पान",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0060",
+      "product_name": "नीमच हाजा / संजा",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0085",
+      "product_name": "निमाड़ी लवंग लतिका",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-022",
+      "product_name": "गोमय गिफ्ट पैकेजिंग बॉक्स (Gift Packaging Box)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-042",
+      "product_name": "गोमय कोस्टर प्रीमियम सेट (Premium Coaster Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-062",
+      "product_name": "गोमय लक्ज़री सेंटरपीस (Luxury Centerpiece)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-082",
+      "product_name": "गोमय लक्ज़री आर्ट किट (Luxury Art Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "LOCAL-0041",
+      "product_name": "सुरखी की मंगोड़ी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0061",
+      "product_name": "नीमच हरी अफीम पत्ती भाजी (culinary reference only)",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "LOCAL-0086",
+      "product_name": "मालवा पापड़ की सब्जी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-003",
+      "product_name": "गोमय फोटो फ्रेम (Photo Frame)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-023",
+      "product_name": "गोमय ज्वेलरी बॉक्स (Jewellery Box)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-043",
+      "product_name": "गोमय लैम्प शेड (Eco Lamp Shade)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-063",
+      "product_name": "गोमय प्रीमियम इंटीरियर पैनल (Premium Interior Panel)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-083",
+      "product_name": "गोमय इंटरनेशनल डिज़ाइन सीरीज़ (International Design Series)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0007",
+      "product_name": "इंदौरी पोहा-जलेबी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0042",
+      "product_name": "सागर गुजराती नमकीन",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0064",
+      "product_name": "विदिशा मिक्स कचौरी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0087",
+      "product_name": "मालवा साबूदाना खिचड़ी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "MP-0029",
+      "product_name": "Morena Mustard",
+      "category_group": "pantry",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-06-004",
+      "product_name": "गोमय कोस्टर सेट (Coaster Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-024",
+      "product_name": "गोमय स्टेशनरी बॉक्स (Stationery Organizer Box)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-044",
+      "product_name": "गोमय टेबल ऑर्गेनाइज़र (Premium Table Organizer)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-064",
+      "product_name": "गोमय आर्ट गैलरी कलेक्शन (Art Gallery Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-06-084",
+      "product_name": "गोमय प्रीमियम हेरिटेज गिफ्ट बॉक्स (Premium Heritage Gift Box)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0008",
+      "product_name": "शाही शिकंजी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0043",
+      "product_name": "चिरौंजी की बर्फी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0066",
+      "product_name": "विदिशा सेव नमकीन",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0088",
+      "product_name": "मालवा पालक पूरी एवं आलू सब्जी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "MP-0030",
+      "product_name": "नर्मदापुरम स्थानीय प्रकृति एवं ग्रामीण अनुभव",
+      "category_group": "services",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0011",
+      "result": "DUPLICATE_BINARY"
+    },
+    {
+      "product_id": "KBR-06-025",
+      "product_name": "गोमय डॉक्यूमेंट होल्डर (Document Holder)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "KBR-06-045",
+      "product_name": "गोमय वॉल क्लॉक फ्रेम (Eco Wall Clock Frame)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-06-065",
+      "product_name": "गोमय बुटीक गिफ्ट सेट (Boutique Gift Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-06-085",
+      "product_name": "गोमय संग्रहालय प्रदर्शनी किट (Museum Exhibition Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0044",
+      "product_name": "निमाड़ी अमाड़ी भाजी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0067",
+      "product_name": "जबलपुर पोहा-जलेबी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0089",
+      "product_name": "मालवा मटर पुलाव",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "MP-0033",
+      "product_name": "Niwari Ginger",
+      "category_group": "spices",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "LOCAL-0045",
+      "result": "DUPLICATE_BINARY"
+    },
+    {
+      "product_id": "KBR-06-006",
+      "product_name": "गोमय डेस्क ऑर्गेनाइज़र (Desk Organizer)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-06-026",
+      "product_name": "गोमय फाइल फोल्डर (Eco File Folder)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-046",
+      "product_name": "गोमय बुक स्टैंड (Book Stand)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-066",
+      "product_name": "गोमय लक्ज़री होटल कलेक्शन (Luxury Hotel Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-086",
+      "product_name": "गोमय अंतरराष्ट्रीय सांस्कृतिक संग्रह (International Cultural Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0068",
+      "product_name": "कटनी स्वीट कॉर्न",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0090",
+      "product_name": "मालवा चक्की की शाक",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-007",
+      "product_name": "गोमय मोबाइल स्टैंड (Mobile Stand)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-027",
+      "product_name": "गोमय नोटबुक कवर (Notebook Cover)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-047",
+      "product_name": "गोमय पुस्तक चिन्ह (Eco Bookmark Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-067",
+      "product_name": "गोमय रिसॉर्ट प्रीमियम डेकोर (Premium Resort Décor)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-087",
+      "product_name": "गोमय लक्ज़री होम ब्रांड पैक (Luxury Home Brand Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0015",
+      "product_name": "उज्जैन कचोरी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0046",
+      "product_name": "निमाड़ी पूरन पोली",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0069",
+      "product_name": "मंडला कोदो-कुटकी खीर",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "LOCAL-0091",
+      "product_name": "मालवा पानिया",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "MP-0038",
+      "product_name": "Rewa Bamboo - artisan collection",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-06-008",
+      "product_name": "गोमय की-होल्डर (Key Holder)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-028",
+      "product_name": "गोमय विज़िटिंग कार्ड केस (Business Card Case)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-06-048",
+      "product_name": "गोमय शैक्षणिक किट (Educational Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-088",
+      "product_name": "गोमय ग्लोबल लाइफस्टाइल कलेक्शन (Global Lifestyle Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0017",
+      "product_name": "उज्जैन गुलाब जामुन",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0047",
+      "product_name": "निमाड़ी गट्टे की सब्जी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0071",
+      "product_name": "छिंदवाड़ा खोये की जलेबी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0092",
+      "product_name": "मांडू भट्टा भरता",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "MP-0039",
+      "product_name": "Sagar कृषि उपकरण एवं फार्म टूल्स",
+      "category_group": "rural-enterprise",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "LOCAL-0018",
+      "result": "DUPLICATE_BINARY"
+    },
+    {
+      "product_id": "KBR-06-009",
+      "product_name": "गोमय मोमबत्ती स्टैंड (Candle Holder)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-029",
+      "product_name": "गोमय कॉर्पोरेट गिफ्ट सेट (Corporate Gift Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-049",
+      "product_name": "गोमय पर्यावरण जागरूकता किट (Environmental Awareness Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-069",
+      "product_name": "गोमय इंटरनेशनल होम कलेक्शन (International Home Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0048",
+      "product_name": "अमली री कढ़ी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0072",
+      "product_name": "डिंडोरी सिकिया खीर",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0098",
+      "product_name": "खाचरोद रेवड़ी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0099",
+      "result": "DUPLICATE_BINARY"
+    },
+    {
+      "product_id": "KBR-06-030",
+      "product_name": "गोमय एग्जीक्यूटिव डेस्क किट (Executive Desk Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-050",
+      "product_name": "गोमय स्कूल एक्टिविटी किट (School Activity Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-070",
+      "product_name": "गोमय डिज़ाइनर गिफ्ट हैम्पर (Designer Gift Hamper)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-090",
+      "product_name": "गोमय डिज़ाइनर एक्सपोर्ट सीरीज़ (Designer Export Series)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "LOCAL-0019",
+      "product_name": "आलू बड़ा",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0073",
+      "product_name": "नरसिंहपुर भरता बाटी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "MP-0044",
+      "product_name": "Shajapur Onion",
+      "category_group": "produce",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "LOCAL-0023",
+      "result": "DUPLICATE_BINARY"
+    },
+    {
+      "product_id": "KBR-06-011",
+      "product_name": "गोमय पूजा थाली (Pooja Plate)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-031",
+      "product_name": "गोमय पर्यटन स्मृति चिन्ह (Tourism Souvenir)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-051",
+      "product_name": "गोमय संग्रहालय स्मृति चिन्ह (Museum Souvenir)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-071",
+      "product_name": "गोमय स्मार्ट इको डेस्क सेट (Smart Eco Desk Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-091",
+      "product_name": "गोमय ग्रीन ब्रांड पोर्टफोलियो (Green Brand Portfolio)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0050",
+      "product_name": "रीवा रसाज की कढ़ी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0074",
+      "product_name": "सिवनी कुंडे के पेड़े",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0101",
+      "result": "DUPLICATE_BINARY"
+    },
+    {
+      "product_id": "KBR-06-012",
+      "product_name": "गोमय धूप स्टैंड (Incense Holder)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-032",
+      "product_name": "गोमय तीर्थ स्मृति किट (Pilgrimage Souvenir Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-052",
+      "product_name": "गोमय सांस्कृतिक विरासत किट (Cultural Heritage Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-072",
+      "product_name": "गोमय प्रीमियम ऑफिस कलेक्शन (Premium Office Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-092",
+      "product_name": "गोमय ESG ग्लोबल किट (ESG Global Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0026",
+      "product_name": "भिंड कलाकंद",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0051",
+      "product_name": "रीवा इंद्रहार",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0076",
+      "product_name": "निमाड़ी अमली री कढ़ी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "MP-0047",
+      "product_name": "Sidhi Carpet - artisan collection",
+      "category_group": "textiles",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    }
+  ]
+}
