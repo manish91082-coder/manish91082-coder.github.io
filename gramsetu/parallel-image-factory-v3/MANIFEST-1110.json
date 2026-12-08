@@ -24,10 +24,13 @@
     "rights_blocks_preview": false,
     "rights_blocks_production": true,
     "version": "BRAND-FREE-v2",
-    "product_form_gate_version": "SKU-FORM-GATES-v4",
+    "product_form_gate_version": "SKU-FORM-GATES-v5",
     "strict_source_title_product_form_match": true,
     "hindi_name_alias_expansion": true,
-    "non_product_source_pages_reject": true
+    "non_product_source_pages_reject": true,
+    "local_food_exact_dish_match": true,
+    "artisan_material_and_object_form_match": true,
+    "packaging_and_kit_completeness_match": true
   },
   "items": [
     {
