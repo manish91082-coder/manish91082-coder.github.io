@@ -110,7 +110,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0119.webp",
           "public_image_url": "./images/MP-0119.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Repeated SKU from the same manifest; this run's alternative candidate is not canonical. Keep run 10's clean chilli image.",
+          "canonical_sku_decision": false,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         },
         {
           "product_id": "MP-0246",
@@ -131,7 +136,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0246.webp",
           "public_image_url": "./images/MP-0246.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Repeated SKU from the same manifest; source still identifies Nilgiris saree, not Chanderi.",
+          "canonical_sku_decision": false,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -259,7 +269,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0270.webp",
           "public_image_url": "./images/MP-0270.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "HOLD",
+          "qa_reason": "Clarified butter/ghee shown, but SKU is specifically ghee-residue-based food use; exact by-product form not established.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -334,7 +349,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0041.webp",
           "public_image_url": "./images/MP-0041.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Repeated SKU from the same manifest; retain run 10's canonical Sehore wooden-toy image.",
+          "canonical_sku_decision": false,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         },
         {
           "product_id": "LOCAL-0006",
@@ -355,7 +375,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/LOCAL-0006.webp",
           "public_image_url": "./images/LOCAL-0006.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Repeated SKU; raw lentils are not Malwa dal-bafla.",
+          "canonical_sku_decision": false,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -423,7 +448,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0054.webp",
           "public_image_url": "./images/MP-0054.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Orange marmalade/preserve form visible; no visible brand or watermark.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -498,7 +528,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0077.webp",
           "public_image_url": "./images/MP-0077.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Repeated SKU; orange squash bottle has printed commercial label/packaging.",
+          "canonical_sku_decision": false,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -573,7 +608,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/KBR-01-009.webp",
           "public_image_url": "./images/KBR-01-009.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Repeated SKU; stylized yogurt graphic is not a real product photograph.",
+          "canonical_sku_decision": false,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         },
         {
           "product_id": "LOCAL-0011",
@@ -594,7 +634,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/LOCAL-0011.webp",
           "public_image_url": "./images/LOCAL-0011.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Image shows raw pulses, not Indori dal-bafla.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -722,7 +767,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0086.webp",
           "public_image_url": "./images/MP-0086.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Repeated SKU; retain run 10's canonical unbranded bamboo tray image.",
+          "canonical_sku_decision": false,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         },
         {
           "product_id": "KBR-05-005",
@@ -743,7 +793,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/KBR-05-005.webp",
           "public_image_url": "./images/KBR-05-005.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Repeated SKU; branded Panchagavya container.",
+          "canonical_sku_decision": false,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -811,7 +866,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0087.webp",
           "public_image_url": "./images/MP-0087.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Repeated SKU; retain run 10's canonical bamboo lamp image.",
+          "canonical_sku_decision": false,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -946,7 +1006,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0033.webp",
           "public_image_url": "./images/MP-0033.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Repeated SKU; alternate image is ginger powder, not whole Niwari ginger; retain run 10 hold.",
+          "canonical_sku_decision": false,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -1021,7 +1086,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/KBR-01-018.webp",
           "public_image_url": "./images/KBR-01-018.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Plain cottage-cheese wheel; correct visible product form, no visible brand.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -1156,7 +1226,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/KBR-01-020.webp",
           "public_image_url": "./images/KBR-01-020.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Plain whipped cream form; no visible brand or watermark.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -1231,7 +1306,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/KBR-01-022.webp",
           "public_image_url": "./images/KBR-01-022.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Repeated SKU; visible TAZO brand/text overlay.",
+          "canonical_sku_decision": false,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         },
         {
           "product_id": "MP-0071",
@@ -1252,7 +1332,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0071.webp",
           "public_image_url": "./images/MP-0071.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Visible MRD / Royal Delight brand and printed mustard-oil bottle label.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -1320,7 +1405,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0072.webp",
           "public_image_url": "./images/MP-0072.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Unbranded whole mustard seeds visible; exact product form.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -1395,7 +1485,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0009.webp",
           "public_image_url": "./images/MP-0009.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Bhopal zari/zardozi embroidered textile visible; source identifies Bhopal craft.",
+          "canonical_sku_decision": true,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -1470,7 +1565,12 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0084.webp",
           "public_image_url": "./images/MP-0084.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Repeated SKU; visible text overlay on jaggery syrup image.",
+          "canonical_sku_decision": false,
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -2488,5 +2588,19 @@
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 0
     }
-  ]
+  ],
+  "autonomous_qa": {
+    "completed": true,
+    "review_method": "full-resolution visual inspection of the 22 + 20 WebP candidates; exact SKU form, visible brands/logos/packaging/watermarks and source-page mismatch",
+    "user_side_human_approval_required": false,
+    "rights_status": "UNKNOWN",
+    "production_eligible": 0,
+    "counts": {
+      "candidate_images": 20,
+      "pass": 5,
+      "hold": 1,
+      "reject": 14,
+      "duplicate_sku_reprocessed": 12
+    }
+  }
 }
