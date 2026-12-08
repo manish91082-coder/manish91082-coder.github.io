@@ -3681,3 +3681,13 @@
 - Neon candidate ledger updated: 5 REJECTED/REJECT, 7 remain WEBP_READY/PENDING with per-SKU hold notes. Public dashboard snapshot updated; 5 rejected IDs excluded from main candidate grid. V11 SOURCE-QA-AUDIT.json and gallery labels published.
 - Pixel-level QA PASS: 0. Rights UNKNOWN for all 12. Production eligible 0.
 - Next: prepare V12 from 401 safe unique SKUs, excluding all V11 IDs and prior candidate/QA dispositions; reconcile the separate 45-entry reserve without duplicate processing. Keep 20-way parallel discovery and incremental Neon sync.
+
+
+## 36. V12 pending-only manifest prepared and single-run trigger configured — 8 December 2026
+
+- V11 run #14 / 48013714236 completed SUCCESS; 12 candidate WebP files, 5 source rejects, 7 source holds, 0 pixel-level QA PASS. Neon sync and gallery publication succeeded.
+- Recomputed the safe pending-only queue after V11 using MANIFEST-1110, current non-rejected Neon candidate IDs, V7 benchmark, V8/V9/V10/V11 manifests and QA dispositions. Exact remaining safe queue: 401 unique SKUs.
+- Created `MANIFEST-V12-PENDING-100.json` in commit bde639cbefe2502575f080d3e242dc941914ef9b. It contains exactly 100 unique SKUs, P1-first and category-stratified; 301 safe SKUs remain after selection.
+- V12 quotas: {"gobar":20,"gomutra":10,"panchagavya":10,"biogas":10,"dairy":11,"local-food":11,"crafts":7,"grains":5,"flours":4,"pulses":1,"spices":2,"pantry":3,"produce":2,"homecare":2,"textiles":2}.
+- Updated status.json, dashboard and EXECUTE-V7.json to point to V12. The EXECUTE-V7.json path update is the only trigger; exactly one Actions run is expected. Do not dispatch a duplicate.
+- Next: verify one run ID, monitor all 20 discovery shards and aggregate/Neon sync, then run source/SKU QA and pixel-level QA separately. Rights remain UNKNOWN; production eligible remains 0.

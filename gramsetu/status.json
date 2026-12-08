@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T07:53:08.995Z",
+  "updated_at": "2026-12-08T07:54:35.599Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -6190,6 +6190,11 @@
       "step": 10,
       "task": "Execute V11 100-SKU pending-only wave from the conservative 501-SKU safe queue; reconcile the 45-entry reserve separately.",
       "status": "MANIFEST_COMMITTED_AWAITING_SINGLE_PUSH_TRIGGER"
+    },
+    {
+      "step": 11,
+      "task": "Execute V12 pending-only 100-SKU wave from the 401-SKU safe queue; maintain 20-way parallel discovery, incremental Neon sync and candidate-only publication.",
+      "status": "MANIFEST_COMMITTED_AWAITING_SINGLE_PUSH_TRIGGER"
     }
   ],
   "database_sync_checkpoint": {
@@ -7180,5 +7185,35 @@
       "visual_pixel_qa_pending": 7
     },
     "source_audit_method": "Source-page product identity and SKU semantic check; pixel-level inspection not claimed."
+  },
+  "targeted_discovery_v12": {
+    "batch": "GRAMSETU-V12-PENDING-ONLY-100",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V12-PENDING-100.json",
+    "source_queue": 401,
+    "requested_skus": 100,
+    "remaining_safe_queue_after_selection": 301,
+    "category_quotas": {
+      "gobar": 20,
+      "gomutra": 10,
+      "panchagavya": 10,
+      "biogas": 10,
+      "dairy": 11,
+      "local-food": 11,
+      "crafts": 7,
+      "grains": 5,
+      "flours": 4,
+      "pulses": 1,
+      "spices": 2,
+      "pantry": 3,
+      "produce": 2,
+      "homecare": 2,
+      "textiles": 2
+    },
+    "priority": "P1 first within each category",
+    "status": "MANIFEST_COMMITTED_TRIGGER_PENDING",
+    "human_approval_required": false,
+    "production_eligible": 0,
+    "rights_status": "UNKNOWN",
+    "manifest_commit": "bde639cbefe2502575f080d3e242dc941914ef9b"
   }
 }
