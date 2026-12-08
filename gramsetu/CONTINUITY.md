@@ -3646,3 +3646,16 @@
 - Selected 200-scope ledger: 73 preview-published SKUs, 6 mapping holds, 121 pending discovery. This is a distinct selected-scope metric and must not be added to the master 1,110 queue.
 - Updated main dashboard labels and V10 run links. Fixed the client-side stale merge. Added explicit media-asset versus candidate-ledger reconciliation and clarified that html_embedded flags do not prove a live browser image load. Production bucket remains 0.
 - Next: verify the V10 gallery images actually load from the public site; run autonomous exact-SKU/brand pixel QA on the 17 candidate images; update Neon and status.json; then reconcile V10 queue consumption and prepare next 100 only after deduplicating all processed IDs. Do not credit unverified images as approved.
+
+
+## 32. V10 source-level QA and Neon/dashboard reconciliation — 8 December 2026
+
+- Verified GitHub Pages deployment #738 for commit 12797483d8f6270ecbe267b0efdcdb683d9accff completed SUCCESS.
+- Re-opened V10 run #13 (48009452706): 100 requested SKUs, 20/20 discovery shards, aggregate SUCCESS, 17 candidate WebP files and 83 no-candidate/no-clean-match.
+- Retrieved all 17 V10 candidate records from Neon and fetched the source pages. This pass is source-page/SKU semantic QA, not pixel-level image inspection.
+- Rejected 10 clear source/product mismatches: FRD-029 (brown Kala Chana vs white chickpea SKU); FRD-067 (lentil-processing solutions page vs mixed pulses combo); KBR-01-042 (selected image asset is testimonial graphic vs cheddar); KBR-02-039 (cow-dung manure vs charcoal); KBR-04-010 (airsoft propellant vs green/biogas energy); KBR-04-018 (academic RE/TES review figure vs product image); MP-0255 (firearm accessories vs Bhopali batua/zari); MP-0259 (Chinese Tang-style terracotta horse vs target local pottery SKU); OPP-0115 (Lithuanian oil paintings vs Gond paintings); OPP-0123 (generic imported decorative bell vs Dhokra/bell-metal artisan product).
+- Held 7: FRD-032, KBR-01-041, KBR-01-054, KBR-01-056, KBR-04-017, MP-0108, MP-0252. Reasons recorded per SKU in Neon and SOURCE-QA-AUDIT.json. They are not visual QA PASS.
+- Neon gramsetu_image_candidates updated: 10 REJECTED/REJECT and 7 remain WEBP_READY with product_form_status PENDING plus per-SKU hold notes. Public snapshot current.visual_candidates updated with 10 rejected and 7 source-hold statuses; qa_rejected_product_ids extended so rejected images are excluded from the main candidate grid.
+- Added V10 source audit JSON and updated V10 gallery cards with clear reject/hold labels. Main dashboard copy now reports 10 source rejects, 7 holds and 0 pixel-level visual QA PASS.
+- Rights remain UNKNOWN for all 17; production eligible remains 0. The 17 WebP files remain technical candidate binaries, not commercial production images.
+- The 546 remaining pending-only queue is the source for V11. Next: prepare MANIFEST-V11-PENDING-100.json by excluding all V10 manifest IDs plus prior processed/active IDs, validate uniqueness and queue arithmetic, then update EXECUTE-V7.json only after all V11 continuity/status/dashboard artifacts are committed. Do not dispatch duplicate runs.

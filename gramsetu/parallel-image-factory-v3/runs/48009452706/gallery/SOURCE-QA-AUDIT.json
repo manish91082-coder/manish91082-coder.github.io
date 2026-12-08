@@ -1,0 +1,97 @@
+{
+  "project": "GramSetu",
+  "run_id": "48009452706",
+  "batch": "GRAMSETU-V10-PENDING-ONLY-100",
+  "requested_skus": 100,
+  "shards_completed": 20,
+  "candidate_webp_files": 17,
+  "pending_or_skipped": 83,
+  "audit_date": "2026-12-08",
+  "method": "Source-page product identity and SKU semantic check using source-page titles/content and selected source image asset paths. No claim of pixel-level visual inspection.",
+  "summary": {
+    "source_reject": 10,
+    "source_hold": 7,
+    "pixel_level_visual_qa_pass": 0,
+    "pixel_level_visual_qa_pending": 7,
+    "rights_unknown": 17,
+    "production_eligible": 0
+  },
+  "rejected": [
+    {
+      "product_id": "FRD-029",
+      "reason": "Kala Chana/brown chickpeas source; target is white chickpeas."
+    },
+    {
+      "product_id": "FRD-067",
+      "reason": "Industrial lentil-processing solutions page, not a seasonal mixed pulses/grains product photo."
+    },
+    {
+      "product_id": "KBR-01-042",
+      "reason": "Selected source image asset is a customer-testimonial graphic, not cheddar cheese photography."
+    },
+    {
+      "product_id": "KBR-02-039",
+      "reason": "Source is cow-dung manure/compost, not cow-dung charcoal."
+    },
+    {
+      "product_id": "KBR-04-010",
+      "reason": "Airsoft propellant gas, unrelated to green/biogas energy."
+    },
+    {
+      "product_id": "KBR-04-018",
+      "reason": "Academic renewable-energy/thermal-storage review figure, not a product-specific thermal-energy pack photo."
+    },
+    {
+      "product_id": "MP-0255",
+      "reason": "Firearm-accessory source, unrelated to Bhopali batua/zari accessories."
+    },
+    {
+      "product_id": "MP-0259",
+      "reason": "Tang-style terracotta horse sculpture from China, not the target local pottery/terracotta SKU."
+    },
+    {
+      "product_id": "OPP-0115",
+      "reason": "Lithuanian artist's oil-painting collection, not Gond paintings."
+    },
+    {
+      "product_id": "OPP-0123",
+      "reason": "Generic imported decorative metal bell, not Dhokra/bell-metal artisan identity."
+    }
+  ],
+  "held": [
+    {
+      "product_id": "FRD-032",
+      "reason": "Coriander product page identified; pixels, branding and rights remain unverified."
+    },
+    {
+      "product_id": "KBR-01-041",
+      "reason": "Mozzarella article source; exact pixels, brand-free status and rights remain unverified."
+    },
+    {
+      "product_id": "KBR-01-054",
+      "reason": "Skimmed milk powder source product identified; exact pixels, packaging/branding and rights remain unverified."
+    },
+    {
+      "product_id": "KBR-01-056",
+      "reason": "Generic ice-cream PNG; exact SKU fit, brand-free pixels and rights remain unverified."
+    },
+    {
+      "product_id": "KBR-04-017",
+      "reason": "Hybrid microgrid research-news image; catalogue product/service classification remains unresolved."
+    },
+    {
+      "product_id": "MP-0108",
+      "reason": "Green split-pea product source identified; exact pixels, packaging/branding and rights remain unverified."
+    },
+    {
+      "product_id": "MP-0252",
+      "reason": "General DIY stone-craft source; Jabalpur origin and exact SKU identity not established."
+    }
+  ],
+  "rules": [
+    "Reject when the cited source clearly identifies a different product form or unrelated subject.",
+    "Hold where exact pixels, visible branding, exact SKU form, local origin or rights are not verified.",
+    "Do not count WEBP_READY as visual QA PASS.",
+    "Do not promote to production while rights status is UNKNOWN."
+  ]
+}
