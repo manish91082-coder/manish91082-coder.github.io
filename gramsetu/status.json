@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T08:14:08.226Z",
+  "updated_at": "2026-12-08T08:15:48.535Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -6810,6 +6810,11 @@
       "step": 14,
       "task": "Execute V15 100-SKU pending-only wave; after it, reconcile and process the final reserved OPP-0096 SKU plus the separate 45-entry reserve.",
       "status": "MANIFEST_COMMITTED_AWAITING_SINGLE_PUSH_TRIGGER"
+    },
+    {
+      "step": 15,
+      "task": "Execute final OPP-0096 one-SKU discovery, then reconcile 45-entry reserve and produce full 1,110-SKU disposition accounting.",
+      "status": "MANIFEST_COMMITTED_AWAITING_SINGLE_PUSH_TRIGGER"
     }
   ],
   "database_sync_checkpoint": {
@@ -8061,5 +8066,18 @@
       "visual_pixel_qa_pending": 1
     },
     "source_audit_method": "Source-page product identity and SKU semantic check; pixel-level inspection not claimed."
+  },
+  "targeted_discovery_v16": {
+    "batch": "GRAMSETU-V16-FINAL-1-SKU",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V16-FINAL-1.json",
+    "source_queue": 1,
+    "requested_skus": 1,
+    "remaining_safe_queue_after_selection": 0,
+    "final_sku": "OPP-0096",
+    "status": "MANIFEST_COMMITTED_TRIGGER_PENDING",
+    "human_approval_required": false,
+    "production_eligible": 0,
+    "rights_status": "UNKNOWN",
+    "manifest_commit": "01c4db190c6dd7b382892aecb974ae13970d8ca6"
   }
 }

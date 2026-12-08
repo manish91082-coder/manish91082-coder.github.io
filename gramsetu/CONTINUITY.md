@@ -3769,3 +3769,12 @@
 - Neon candidate ledger updated: 3 REJECTED/REJECT, 1 remains WEBP_READY/PENDING with per-SKU note. Public snapshot updated; rejected IDs excluded from main candidate grid. V15 SOURCE-QA-AUDIT.json and gallery labels published.
 - Pixel-level QA PASS: 0. Rights UNKNOWN for all 4. Production eligible 0.
 - Next: process final safe SKU OPP-0096 in a dedicated 1-SKU pass; then reconcile the separate 45-entry reserve and produce final per-SKU accounting. Do not mark 1,110 queue complete before this reconciliation.
+
+
+## 44. V16 final one-SKU manifest prepared and single-run trigger configured — 8 December 2026
+
+- V15 run #18 / 48017230955 completed SUCCESS: 20/20 shards, 4 candidate WebP files, 3 source rejects, 1 source hold, 0 pixel-level QA PASS. Neon sync and gallery publication succeeded.
+- Safe pending-only queue after V15: exactly one SKU remains, OPP-0096 (गोबर आधारित seedling pots), priority P1.
+- Created `MANIFEST-V16-FINAL-1.json` in commit 01c4db190c6dd7b382892aecb974ae13970d8ca6. It contains exactly one unique SKU and excludes the separate 45-entry reconciliation reserve.
+- Updated status.json, dashboard and EXECUTE-V7.json to point to V16. The EXECUTE-V7.json path update is the only trigger; exactly one final run is expected. Do not dispatch a duplicate.
+- After V16: reconcile the separate 45-entry reserve against the 1,110 master, all historical run manifests, Neon candidate statuses, QA rejects/holds and current public snapshot. Produce exact SKU-level disposition totals. Do not declare completion while any SKU remains unaccounted for.

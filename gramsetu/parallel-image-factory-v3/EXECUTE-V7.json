@@ -1,15 +1,15 @@
 {
-  "request_id": "gramsetu-v15-pending-only-100-20261208",
-  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V15-PENDING-100.json",
-  "requested_skus": 100,
+  "request_id": "gramsetu-v16-final-opp-0096-20261208",
+  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V16-FINAL-1.json",
+  "requested_skus": 1,
   "worker": "scripts/gramsetu_fast_image_wave_v7.py",
   "aggregator": "scripts/gramsetu_parallel_wave_aggregate_v7.py",
   "incremental_shard_sync": "scripts/gramsetu_sync_v7_shard_neon.py",
   "dashboard": "gramsetu/index.html",
-  "source_scope": "101 unique safe pending-only SKUs remaining after V14; this wave processes 100 and reserves final SKU OPP-0096 for a dedicated final pass. Excludes current non-rejected Neon candidates, V7 benchmark and all V8/V9/V10/V11/V12/V13/V14 manifests and prior QA dispositions.",
-  "purpose": "Execute V15 100-SKU pending-only discovery using 20 parallel workers, incremental Neon sync and automatic candidate gallery. No user-side approval. No production promotion before exact SKU, pixel, brand and rights gates.",
+  "source_scope": "Final unprocessed safe SKU OPP-0096 (gobar-based seedling pots) only. The separate 45-entry reconciliation reserve is not included in this one-SKU run.",
+  "purpose": "Execute final OPP-0096 discovery with the existing factory. Keep candidate-only and Neon sync policies. No production promotion before exact SKU, pixel, brand and rights gates.",
   "user_side_human_approval_required": false,
   "dispatch_mode": "push_path_trigger",
-  "dispatch_intent": "Start exactly one V15 run through the existing EXECUTE-V7.json push-path trigger. Do not dispatch a duplicate.",
-  "updated_at": "2026-12-08T08:11:00.344Z"
+  "dispatch_intent": "Start exactly one final OPP-0096 run through the existing EXECUTE-V7.json push-path trigger. Do not dispatch a duplicate.",
+  "updated_at": "2026-12-08T08:15:48.535Z"
 }
