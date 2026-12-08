@@ -3,7 +3,7 @@
   "trigger": "start bounded retry controller",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-08T11:52:30Z",
-  "retry_attempt": 3,
-  "note": "Resume the 1,110-SKU backlog after recovered V7 run 48051639120: use recovery checkpoint as successful source, reconcile 59 published / 141 pending, then dispatch next bounded wave from remaining backlog. BRAND-FREE-v2 generic product/ingredient/quantity text allowed."
+  "created_at": "2026-12-08T11:54:30Z",
+  "retry_attempt": 4,
+  "note": "Retry controller after correcting recovery-checkpoint branch ordering; use successful recovery run 48051639120 and select next 200 untouched SKUs."
 }
