@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T22:20:00+05:30",
+  "updated_at": "2026-12-08T08:38:03.264Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 111,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V7 run 47893554762: all 20/20 shards successful; 97 unique SKU candidate WebPs generated and synced to Neon (194 rows including 97 shard-level remote references). Aggregate job failed at Git rebase due status.json content conflict. Main HTML currently contains 0 cards from this run. All 97 remain review-only: brand/form PENDING, rights UNKNOWN, 0 production approvals. Newly added live HTML image cards this response: 0. V7 aggregate publication conflict prevention committed in workflow fix 7d3832f; not runtime-verified. No new live HTML cards added.",
+  "site_status": "V16 run 48017988778 SUCCESS: 20/20 shards and aggregate succeeded; OPP-0096 candidate WebP and gallery committed as 4846eba; Neon candidate synced and public snapshot contains OPP-0096 (269 candidate records). Candidate is SOURCE_QA_HOLD_PIXEL_QA_PENDING; pixel QA PASS 0, rights UNKNOWN, production eligible 0. Latest verified Pages deployment #698 uses older commit 1a8148c2; Pages deployment for 4846eba not verified, so master dashboard live refresh remains pending verification. Safe queue 0; 45 historical reserve entries unresolved.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -1066,7 +1066,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Wait for shard 05, then verify aggregate job and final Neon sync. Reconcile all 20 shard artifacts, publish final GitHub Pages gallery, verify dashboard and update run totals.",
+  "next_resume_step": "Reconstruct the 45-entry historical queue discrepancy against source manifests, candidate creation timestamps, and QA dispositions. Do not create another discovery manifest until the exact 45 unique SKU IDs are proven. Then reconcile the full 1,110 queue and continue pixel-level brand/form and rights QA.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -3305,19 +3305,35 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-08T22:00:00+05:30",
-    "run_id": 47893554762,
-    "requested_skus": 1110,
-    "shards_completed": 20,
-    "candidate_images": 97,
-    "pending_no_clean_match": 1013,
-    "neon_candidate_rows": 194,
-    "neon_unique_skus": 97,
-    "final_webp_files": 97,
-    "main_html_image_cards_added": 0,
+    "at": "2026-12-08T08:38:03.264Z",
+    "completed_batch": "V16 final OPP-0096 one-SKU",
+    "workflow_run_id": "48017988778",
+    "workflow_run_number": 19,
+    "workflow_status": "SUCCESS",
+    "shards_successful": 20,
+    "shards_total": 20,
+    "aggregate_status": "SUCCESS",
+    "candidate_webp_files": 1,
+    "pending_or_skipped": 0,
+    "qa": {
+      "source_reject": 0,
+      "source_hold": 1,
+      "visual_pixel_pass": 0,
+      "visual_pixel_pending": 1
+    },
+    "remaining_safe_queue": 0,
+    "reconciliation_reserve": 45,
+    "rights_status": "UNKNOWN",
     "production_eligible": 0,
-    "decision": "20/20 shards succeeded; 97 SKU-specific WebP candidate assets generated and Neon-synced. Aggregate gallery commit blocked by status.json rebase conflict. All candidates review-only; 0 production approvals.",
-    "next": "Validate patched V7 aggregate workflow with a small controlled manifest; avoid repeating the full 1,110-SKU wave just to test Git publication."
+    "latest_gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/",
+    "latest_gallery_commit": "4846eba079f06d50cbec8772a0514f88d2fc6004",
+    "neon_candidate_synced": true,
+    "public_snapshot_includes_candidate": true,
+    "main_dashboard_deployment": "PENDING_VERIFICATION",
+    "next_batch": "Final 45-SKU reconciliation",
+    "next_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-FINAL-RECONCILIATION-45.json",
+    "next_action": "Reconstruct the 45-entry historical queue discrepancy against source manifests, candidate creation timestamps, and QA dispositions. Do not create another discovery manifest until the exact 45 unique SKU IDs are proven. Then reconcile the full 1,110 queue and continue pixel-level brand/form and rights QA.",
+    "note": "V16 completed successfully: 20/20 shards, aggregate/rebase, Neon sync and Git gallery commit. OPP-0096 is candidate-only/source hold, not pixel QA PASS or production-approved. Main dashboard HTML reads status.json + Neon snapshot and refreshes every 15 seconds, but Pages deployment after the V16 commit is not verified."
   },
   "visual_brand_screen_candidates": 23,
   "v7_2_benchmark": {
@@ -3459,6 +3475,53 @@
     "purpose": "Validate aggregate rebase/status merge + gallery commit + Neon sync + Pages deploy; no full 1,110-SKU rediscovery.",
     "status": "MANIFEST_CREATED_CONFIG_NOT_SWITCHED",
     "production_eligible": 0
+  },
+  "latest_resume_checkpoint": {
+    "at": "2026-12-08T08:38:03.264Z",
+    "current_run": "48017988778",
+    "current_batch": "V16 final OPP-0096",
+    "shards": "20/20 SUCCESS",
+    "aggregate": "SUCCESS",
+    "neon_sync": "SUCCESS",
+    "candidate_gallery_commit": "4846eba079f06d50cbec8772a0514f88d2fc6004",
+    "public_snapshot_records": 269,
+    "latest_candidate": "OPP-0096",
+    "latest_candidate_status": "SOURCE_QA_HOLD_PIXEL_QA_PENDING",
+    "latest_candidate_gallery": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/",
+    "production_eligible": 0,
+    "rights_status": "UNKNOWN",
+    "safe_pending_queue": 0,
+    "reconciliation_reserve": 45,
+    "next_action": "Reconstruct the 45-entry historical queue discrepancy against source manifests, candidate creation timestamps, and QA dispositions. Do not create another discovery manifest until the exact 45 unique SKU IDs are proven. Then reconcile the full 1,110 queue and continue pixel-level brand/form and rights QA.",
+    "pages_deployment": "PENDING: last verified Pages deployment #698 source commit 1a8148c2 predates gallery commit 4846eba"
+  },
+  "pages_deployment_latest": {
+    "run_id": 47901860704,
+    "run_number": 698,
+    "source_commit": "1a8148c2e37a50a812c0452aaa984505aba792de",
+    "status": "SUCCESS",
+    "note": "Last verified Pages deployment predates V16 gallery commit 4846eba. A newer Pages deployment for the V16 content commit has not been found; public master dashboard refresh remains unverified.",
+    "dashboard_reconciliation_required": true,
+    "latest_content_commit": "4846eba079f06d50cbec8772a0514f88d2fc6004",
+    "deployment_for_latest_content_verified": false
+  },
+  "latest_dashboard_publication_checkpoint": {
+    "at": "2026-12-08T08:38:03.264Z",
+    "run_id": "48017988778",
+    "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/",
+    "gallery_commit": "4846eba079f06d50cbec8772a0514f88d2fc6004",
+    "github_gallery_file_committed": true,
+    "neon_snapshot_includes_candidate": true,
+    "master_dashboard_html_dynamic_refresh_seconds": 15,
+    "pages_deployment_run_for_gallery_commit": null,
+    "last_verified_pages_deployment": {
+      "run_id": 47901860704,
+      "run_number": 698,
+      "source_commit": "1a8148c2e37a50a812c0452aaa984505aba792de",
+      "status": "SUCCESS",
+      "note": "Last verified Pages deployment predates V16 gallery commit 4846eba. A newer Pages deployment for the V16 content commit has not been found; public master dashboard refresh remains unverified."
+    },
+    "live_master_dashboard_verified": false
   }
 }
 
@@ -3806,3 +3869,16 @@
 - Replaced the stale V7.2-only project continuity paragraph in the main dashboard with the current V16 checkpoint.
 - Added direct links to V10–V16 source QA audit JSON files.
 - Dashboard now states: V16 OPP-0096 is held for brand/pixel/rights verification; V10–V16 runs succeeded; safe pending queue 0; 45 historical queue entries remain unresolved; rights UNKNOWN; production embeds 0.
+
+
+## 48. V16 publication reconciliation and next resume point — 8 December 2026
+
+- Canonical repository: `manish91082-coder/manish91082-coder.github.io`; canonical paths: `gramsetu/CONTINUITY.md`, `gramsetu/status.json`, and `gramsetu/index.html`.
+- V10–V16 latest run ledger: 20/20 discovery shards and aggregate SUCCESS for all seven runs. V16 run `48017988778` requested one final SKU, OPP-0096; its WebP candidate was committed in gallery commit `4846eba`.
+- OPP-0096 is source identity HOLD pending pixel-level brand/form review and rights verification. It is candidate-only; visual pixel QA PASS = 0 for V16; rights UNKNOWN; production eligible = 0.
+- Neon main branch `br-dry-firefly-bipkh5qy`, project `wild-glitter-21378769`: latest public snapshot has 269 candidate records and includes OPP-0096. The main dashboard reads GitHub status.json plus the Neon public snapshot and polls every 15 seconds; its renderer includes candidate cards and excludes rejected candidates.
+- V16 gallery URL: https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/
+- The V16 gallery/status commit is newer than the last verified Pages deployment #698 (source commit `1a8148c2`). No Pages deployment for `4846eba` has been verified. Therefore repository publication is confirmed, but live master-dashboard deployment is still an open verification item.
+- Neon ledger reconciliation: candidate ledger 1,153 rows / 461 unique SKUs; media_assets 100 rows / 87 unique SKUs, all 100 preview_only and rights PENDING_REVIEW; public snapshot 269 records / 259 unique SKUs. These are separate ledgers and must not be added together.
+- Queue: safe pending-only queue = 0; 45 historical entries remain unresolved as distinct SKU IDs. Do not declare the 1,110 refresh queue complete until the 45-entry reserve is reconciled.
+- Next action: reconstruct exact 45 unique SKU IDs from source manifests, candidate creation timestamps and QA dispositions; then produce final distinct-SKU disposition accounting. Keep production bucket and production embeds at 0 until semantic, pixel, rights and approval gates are satisfied.
