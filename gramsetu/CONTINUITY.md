@@ -4032,3 +4032,13 @@
 - Master `MANIFEST-1110.json` policy now records BRAND-FREE-v2 + SKU-FORM-GATES-v4. Generic product, ingredient, nutrition and quantity text remains allowed; unknown brand-like OCR remains rejected; rights UNKNOWN does not block preview but blocks production approval.
 - Recovery-aware dispatcher run `48054992150` SUCCESS selected 200 untouched SKUs for V7 run `48055022579`; previous-wave overlap = 0. The next wave should reconcile 26 published and 174 pending before selecting the next 200 untried IDs.
 - Current public gallery remains review-only. Production eligible = 0; full-resolution visual, brand and rights gates remain separate.
+
+
+## V7 requeued wave completion · 2026-12-08
+
+- Failed v4 attempt `48055972269` was a worker syntax defect only. Its 200 selected IDs were preserved in the retry backlog and attempt counters reset to 0; no candidates were credited from that failed run.
+- Recovery-aware dispatcher run `48056417314` requeued the exact same 200 IDs with zero overlap. Prepare `py_compile` preflight passed.
+- V7 run `48056447633` completed SUCCESS: 20/20 shards, aggregate SUCCESS, 25 unique preview candidates, 175 pending/no-clean-match, 0 production eligible. GitHub commit `fc031d843bafb794402c1d172f0e47f9f0a6a5d1`.
+- This run used BRAND-FREE-v2 + the first SKU-FORM-GATES-v4 revision. Audit still found some weak source-title matches; all candidates remain review-only.
+- Worker rules were expanded after this run to SKU-FORM-GATES-v5: furniture vs utensils, local dish vs raw pulses, gift/kit completeness, vase vs planter, export retail pack vs raw material, local artisan object form, and broader non-product source rejection.
+- Master manifest `MANIFEST-1110.json` now records SKU-FORM-GATES-v5. The next 200-SKU wave must use v5; verify its manifest before fan-out.
