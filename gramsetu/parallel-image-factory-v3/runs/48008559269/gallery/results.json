@@ -50,7 +50,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-01-035.webp",
           "public_image_url": "./images/KBR-01-035.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Stylized Greek yogurt illustration, not a real product photograph.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         },
         {
           "product_id": "MP-0155",
@@ -71,7 +75,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/MP-0155.webp",
           "public_image_url": "./images/MP-0155.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Tomato puree/pulp in pan; source is organic tomato pulp; no visible brand.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -139,7 +147,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-01-036.webp",
           "public_image_url": "./images/KBR-01-036.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Strawberry milkshake poured into glass; no visible brand.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -214,7 +226,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-02-018.webp",
           "public_image_url": "./images/KBR-02-018.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Loose cow-dung fertilizer granules/pellets; exact product form visible.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         },
         {
           "product_id": "KBR-01-037",
@@ -235,7 +251,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-01-037.webp",
           "public_image_url": "./images/KBR-01-037.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Flavoured milk drinks in glasses; no visible brand.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         },
         {
           "product_id": "MP-0248",
@@ -256,7 +276,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/MP-0248.webp",
           "public_image_url": "./images/MP-0248.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "HOLD",
+          "qa_reason": "Wrought-iron wall art form visible, but Dindori provenance is not established.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -317,7 +341,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-01-038.webp",
           "public_image_url": "./images/KBR-01-038.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Chocolate milk drink; no visible brand.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         },
         {
           "product_id": "MP-0035",
@@ -338,7 +366,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/MP-0035.webp",
           "public_image_url": "./images/MP-0035.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "HOLD",
+          "qa_reason": "Basmati rice form visible, but Raisen origin is not established.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         },
         {
           "product_id": "MP-0256",
@@ -359,7 +391,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/MP-0256.webp",
           "public_image_url": "./images/MP-0256.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "HOLD",
+          "qa_reason": "Handloom cotton fabric visible, but Sarangpur origin is not established.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -420,7 +456,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-01-039.webp",
           "public_image_url": "./images/KBR-01-039.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Image is a coffee drink, not coffee-flavoured milk.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -555,7 +595,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/LOCAL-0018.webp",
           "public_image_url": "./images/LOCAL-0018.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Raw lentils, not Ujjain dal-bafla.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -750,7 +794,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-02-026.webp",
           "public_image_url": "./images/KBR-02-026.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Cow-dung Ganesh idol; source identifies cow-dung idol.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -825,7 +873,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-02-027.webp",
           "public_image_url": "./images/KBR-02-027.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Cow-dung Lakshmi idol; source product listing supports exact form.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         },
         {
           "product_id": "KBR-04-004",
@@ -846,7 +898,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-04-004.webp",
           "public_image_url": "./images/KBR-04-004.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Generic biogas infographic with visible text, not a real product/plant photograph.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -914,7 +970,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/FRD-021.webp",
           "public_image_url": "./images/FRD-021.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Mixed lentil image does not establish exact moong dal SKU; duplicate SHA-256 shared with FRD-023.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -988,7 +1048,13 @@
           "production_eligible": false,
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/shards/shard-12/images/FRD-023.webp",
           "public_image_url": "./parallel-image-factory-v3/runs/48008559269/shards/shard-12/images/FRD-023.webp",
-          "published": true
+          "published": true,
+          "qa_status": "REJECT",
+          "qa_reason": "Same binary SHA-256 as FRD-021; mixed lentils do not establish exact masoor dal SKU; shard image path not copied to gallery.",
+          "rights_status": "UNKNOWN",
+          "human_approval_required": false,
+          "gallery_visible": false,
+          "duplicate_of": "FRD-021"
         }
       ],
       "pending": [
@@ -1063,7 +1129,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/FRD-010.webp",
           "public_image_url": "./images/FRD-010.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Source is all-purpose flour, not multigrain atta.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -1138,7 +1208,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-03-010.webp",
           "public_image_url": "./images/KBR-03-010.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Visible Panchagavya Dard Nivaran label, logo and printed text on bottle.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         },
         {
           "product_id": "KBR-04-008",
@@ -1159,7 +1233,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-04-008.webp",
           "public_image_url": "./images/KBR-04-008.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Industrial plant illustration/source is Bio-Ethanol, not industrial Bio-CNG.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         },
         {
           "product_id": "FRD-011",
@@ -1180,7 +1258,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/FRD-011.webp",
           "public_image_url": "./images/FRD-011.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Maize flour in bowl with corn; matches corn flour form.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -1241,7 +1323,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/MP-0103.webp",
           "public_image_url": "./images/MP-0103.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Plain bamboo storage boxes; correct visible product form.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -1316,7 +1402,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/MP-0163.webp",
           "public_image_url": "./images/MP-0163.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "HOLD",
+          "qa_reason": "Clean powder image, but source does not establish exact turmeric spice-blend composition.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -1391,7 +1481,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/MP-0152.webp",
           "public_image_url": "./images/MP-0152.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Unbranded woven bamboo trays; exact form visible.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         },
         {
           "product_id": "MP-0141",
@@ -1412,7 +1506,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/MP-0141.webp",
           "public_image_url": "./images/MP-0141.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Amla powder in bowl; no visible branding.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -1480,7 +1578,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/MP-0146.webp",
           "public_image_url": "./images/MP-0146.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "REJECT",
+          "qa_reason": "Visible Green Leaves commercial brand and printed orange squash label.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": false
         }
       ],
       "pending": [
@@ -1555,7 +1657,11 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-01-033.webp",
           "public_image_url": "./images/KBR-01-033.webp",
           "published": true,
-          "human_approval_required": false
+          "human_approval_required": false,
+          "qa_status": "PASS",
+          "qa_reason": "Mango shrikhand in bowl; clean product image.",
+          "rights_status": "UNKNOWN",
+          "gallery_visible": true
         }
       ],
       "pending": [
@@ -2640,5 +2746,29 @@
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 0
     }
-  ]
+  ],
+  "autonomous_qa": {
+    "completed": true,
+    "reviewed_at": "2026-12-08",
+    "method": "Full-resolution visual inspection and source-page/SKU form cross-check; no user-side approval.",
+    "raw_candidate_counter": 25,
+    "published_entries": 26,
+    "unique_candidate_skus": 26,
+    "unique_binary_sha256": 25,
+    "duplicate_binary_pairs": [
+      [
+        "FRD-021",
+        "FRD-023"
+      ]
+    ],
+    "disposition": {
+      "pass": 12,
+      "hold": 4,
+      "reject": 10,
+      "visible_gallery_cards": 16
+    },
+    "human_approval_required": false,
+    "rights_status": "UNKNOWN",
+    "production_eligible": 0
+  }
 }
