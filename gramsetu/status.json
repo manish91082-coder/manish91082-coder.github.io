@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T11:48:42.713488+00:00",
+  "updated_at": "2026-12-08T11:49:03.000Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 528,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "BRAND-FREE-v2 retry wave in progress: 200 SKUs, 20-way matrix. 38 candidate images have reached Neon across 13 shard batches so far; 8/20 shard jobs completed at last checkpoint. Final aggregate, gallery integration and Pages publication pending. Rights UNKNOWN does not block preview; production gate remains separate.",
+  "site_status": "V7 retry wave 48051639120 completed successfully: 20/20 discovery shards, aggregate reconciliation PASS, 59 unique SKU-specific WebP candidate images published in the review gallery and synced to Neon, 141/200 SKUs remain no-clean-match. The main dashboard candidate grid reads the merged Neon snapshot plus this status.json. All 59 remain preview-only; rights UNKNOWN; SKU-level semantic/brand QA pending; production eligible 0. Next: audit candidate matches, then dispatch the next bounded 200-SKU wave.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -9404,7 +9404,16 @@
     "pending_or_skipped": 141,
     "dashboard_candidates_added": 59,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED"
+    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED",
+    "workflow_status": "SUCCESS",
+    "shards_completed": 20,
+    "aggregate_status": "SUCCESS",
+    "gallery_files": 59,
+    "gallery_published": true,
+    "neon_sync_status": "SUCCESS",
+    "dashboard_snapshot_sync": "SUCCESS",
+    "main_html_integration": "Dynamic candidate grid via Neon snapshot + status.json",
+    "recovery_workflow_run_id": 48053237703
   },
   "response_by_response_html_rule": {
     "enabled": true,
