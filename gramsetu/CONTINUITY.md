@@ -4052,3 +4052,14 @@
 - Manifest policy verified: BRAND-FREE-v2 + SKU-FORM-GATES-v5, strict source-title/product-form matching, Hindi alias expansion, non-product page rejection.
 - Previous completed wave `48056447633`: 25 preview candidates, 175 pending/no-clean-match, 0 production eligible. No rights or production approval is inferred.
 - Next: verify 20/20 shard completion, aggregate, compare source-title/product-form quality, sync Neon, publish review gallery, update HTML and Pages, then continue the remaining backlog.
+
+
+## Wave 5 source-title audit and correction · 2026-12-08
+
+- V7 run `48057134372` completed SUCCESS: 20/20 shards, 44 technical candidates, 156 initial pending; Pages deployment `48058171935` SUCCESS.
+- Cross-check found Neon had 47 shard-level candidate rows but the consolidated gallery had 44 unique SKUs; the aggregate correctly kept the 44 binaries.
+- Independent source-title audit rejected 26 obvious mismatches or branded sources (e.g. PNG/icon/article/recipe pages, wrong grain or dairy form, branded candy/spices, decorative wheat stalks, unrelated textile/craft items). Rejected IDs are listed in `status.json` under `qa_rejected_product_ids`; Neon rows are `asset_status=REJECTED`, `product_form_status=REJECT`.
+- Corrected Wave 5 review gallery `runs/48057134372/gallery/` now retains 18 candidates; 182 SKUs are pending/rejected. The remaining 18 are still unverified candidates, not production approved.
+- Main HTML dynamically renders the live candidate ledger and filters IDs in `qa_rejected_product_ids`; the corrected status snapshot is the control for hiding rejected cards.
+- Aggregator script now applies `SOURCE_QA_REJECT-v1` before publishing future gallery cards. It rejects obvious generic image assets, articles, recipes, unrelated product-form results and several source-title failure patterns.
+- Current production eligible remains 0; rights UNKNOWN. Continue discovery without claiming commercial clearance.
