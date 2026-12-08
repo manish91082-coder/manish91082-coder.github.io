@@ -81,7 +81,7 @@ def passes_product_form_gate(item,title,page_url):
       (("embroidery cap","embroidered cap"),("embroidered cap","embroidery cap","threadwork cap","embroidered hat"),("plain cap","perforated hat")),
       (("gond painting","gond art"),("gond art","gond painting","tribal painting","folk painting"),("generic wood wall panel","natural wood art wall panel")),
       (("terracotta toys","terracotta home decor"),("terracotta toy","terracotta decor","terracotta figurine","clay figurine"),("pottery ideas","decor ideas","flower pot")),
-      (("seasonal dal","grain combo","dal grain combo"),("dal combo","pulse combo","grain combo","lentil mix","pulses mix","mixed grains"),("processing equipment","pulses processing"))
+      (("seasonal dal","grain combo","dal grain combo"),("dal combo","pulse combo","grain combo","lentil mix","pulses mix","mixed grains"),("processing equipment","pulses processing")),
       (("pharma grade gomutra base",),("gomutra base","cow urine base","cow urine extract","gomutra extract"),("ghanvati","tablet","capsule")),
       (("green gas pack",),("biogas kit","bio cng","compressed biogas","biogas cylinder"),("camping gas","propane","butane","lpg")),
       (("carbon credit energy unit",),("carbon credit certificate","carbon offset credit","carbon credit token"),("initiative","energy led","offset initiative")),
