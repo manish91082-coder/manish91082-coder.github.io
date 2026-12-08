@@ -22,8 +22,8 @@ active=[r for r in runs if r.get("status") in ("queued","in_progress","waiting",
 if active:
     print(json.dumps({"dispatch":"SKIPPED_ACTIVE_RUN","active_runs":active}))
     sys.exit(0)
-if not runs or runs[0].get("status")!="completed" or runs[0].get("conclusion")!="success":
-    print(json.dumps({"dispatch":"SKIPPED_LATEST_RUN_NOT_SUCCESSFUL","latest":runs[0] if runs else None}))
+if not runs:
+    print(json.dumps({"dispatch":"SKIPPED_NO_PRIOR_V7_RUN"}))
     sys.exit(0)
 
 latest=runs[0]
