@@ -3996,3 +3996,14 @@
 - Neon incremental sync contains 38 candidate rows across 13 shard batches for this run. This is an interim count, not the final aggregate unique-SKU total. The aggregate, final Neon sync, consolidated HTML gallery and Pages deployment are still pending.
 - status.json commit c3faf890924ba28ecc38ca11300246e36a0db096 records the interim checkpoint. Neon project continuity updated at 2026-12-08T11:40:17Z.
 - Next: wait for all 20 shards, inspect final results.json published/pending arrays, verify SKU uniqueness and image files, confirm candidate cards in main HTML/Neon snapshot, and verify Pages deployment before claiming promotion complete.
+
+
+## V7 retry gallery recovery · 48051639120
+
+- Source execution: GitHub Actions run 48051639120; all 20/20 discovery shards completed successfully.
+- Reconciled request: 200 SKUs; 59 unique image candidates; 141 pending/no-clean-match.
+- Aggregate: SUCCESS; 59 candidate WebP files and gallery index/results generated from original shard artifacts, with no rediscovery.
+- Neon: incremental and final candidate sync; candidate-only, rights UNKNOWN, production eligible 0.
+- Publication recovery: use race-safe fetch/reset/re-aggregate/Neon-sync/push loop to prevent concurrent workflow pushes from losing this gallery.
+- Image policy: correct SKU/product form and no visible company brand/logo/name; generic product text and plain unbranded packaging allowed. Candidate status remains preview-only until SKU-level semantic/brand QA; rights review is separate and does not block preview.
+- Next: verify gallery files on main, main catalogue rendering, Neon snapshot counts, and GitHub Pages deployment; then reconcile pending SKUs before next bounded retry wave.
