@@ -1,11 +1,6 @@
 #!/usr/bin/env python3
-"""Zero-cost retry dispatcher for GramSetu V7.
-
-Reads the latest completed V7 gallery result, retries only no-clean-match SKU IDs,
-caps each retry wave at 200 SKUs, and allows at most three additional retries/SKU.
-An active V7 run always blocks dispatch to prevent duplicate work.
-"""
-import json, os, subprocess, sys
+"""Zero-cost bounded retry dispatcher for the GramSetu V7 20-worker matrix."""
+import json, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -27,14 +22,11 @@ active=[r for r in runs if r.get("status") in ("queued","in_progress","waiting",
 if active:
     print(json.dumps({"dispatch":"SKIPPED_ACTIVE_RUN","active_runs":active}))
     sys.exit(0)
-if not runs:
-    print('{"dispatch":"SKIPPED_NO_PRIOR_V7_RUN"}')
+if not runs or runs[0].get("status")!="completed" or runs[0].get("conclusion")!="success":
+    print(json.dumps({"dispatch":"SKIPPED_LATEST_RUN_NOT_SUCCESSFUL","latest":runs[0] if runs else None}))
     sys.exit(0)
 
-latest=next((r for r in runs if r.get("status")=="completed" and r.get("conclusion")=="success"),None)
-if not latest:
-    print('{"dispatch":"SKIPPED_NO_SUCCESSFUL_V7_RUN"}')
-    sys.exit(0)
+latest=runs[0]
 run_id=str(latest["databaseId"])
 result_path=ROOT/"runs"/run_id/"gallery"/"results.json"
 if not result_path.exists():
@@ -44,61 +36,72 @@ if not result_path.exists():
 master=json.loads(MASTER.read_text(encoding="utf-8"))
 master_by_id={str(x["product_id"]):x for x in master.get("items",[])}
 results=json.loads(result_path.read_text(encoding="utf-8"))
-state=json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {"schema_version":1,"attempts":{},"last_source_run":None}
+state=json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {"schema_version":1,"attempts":{},"backlog":[]}
 attempts=state.setdefault("attempts",{})
-pending_ids=sorted({str(x.get("product_id")) for x in results.get("pending",[]) if x.get("product_id") and str(x.get("product_id")) in master_by_id})
-retry=[]
-exhausted=[]
-for pid in pending_ids:
-    n=int(attempts.get(pid,0))
-    if n<MAX_RETRIES:
-        attempts[pid]=n+1
-        retry.append(master_by_id[pid] | {"selection_reason":f"no clean match in prior run {run_id}; autonomous retry {n+1}/{MAX_RETRIES}"})
-    else:
-        exhausted.append(pid)
+backlog=set(str(x) for x in state.get("backlog",[]) if str(x) in master_by_id)
+pending_ids={str(x.get("product_id")) for x in results.get("pending",[]) if x.get("product_id") and str(x.get("product_id")) in master_by_id}
+published_ids={str(x.get("product_id")) for x in results.get("published",[]) if x.get("product_id")}
+backlog.update(pending_ids)
+backlog.difference_update(published_ids)
 
+eligible=[]
+exhausted=[]
+for pid in sorted(backlog):
+    if int(attempts.get(pid,0)) >= MAX_RETRIES:
+        exhausted.append(pid)
+    else:
+        eligible.append(pid)
+
+selected_ids=eligible[:MAX_WAVE]
+for pid in selected_ids:
+    attempts[pid]=int(attempts.get(pid,0))+1
+backlog.difference_update(selected_ids)
+backlog.difference_update(exhausted)
+state["backlog"]=sorted(backlog)
 state["last_source_run"]=run_id
 state["last_evaluated_at"]=datetime.now(timezone.utc).isoformat()
 state["pending_ids_seen"]=len(pending_ids)
-state["retry_ids_selected"]=min(len(retry),MAX_WAVE)
+state["retry_ids_selected"]=len(selected_ids)
+state["retry_ids_remaining"]=len(backlog)
 state["retry_ids_exhausted"]=sorted(set(state.get("retry_ids_exhausted",[])) | set(exhausted))
-if not retry:
+
+if not selected_ids:
     STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({"dispatch":"NO_RETRY_IDS","source_run":run_id,"pending":len(pending_ids),"exhausted":len(exhausted)}))
+    print(json.dumps({"dispatch":"NO_RETRY_IDS","source_run":run_id,"pending":len(pending_ids),"backlog":len(backlog),"exhausted":len(exhausted)}))
     sys.exit(0)
 
-selected=retry[:MAX_WAVE]
 wave=f"AUTO-RETRY-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
 manifest_path=ROOT/f"MANIFEST-{wave}.json"
+items=[master_by_id[pid] | {"selection_reason":f"no clean match in prior run {run_id}; autonomous retry {attempts[pid]}/{MAX_RETRIES}"} for pid in selected_ids]
 manifest={
  "batch":f"GRAMSETU-{wave}",
  "created_at":datetime.now(timezone.utc).isoformat(),
- "source":f"Autonomous retry queue generated from successful V7 run {run_id}; only pending/no-clean-match IDs from canonical 1,110-SKU master.",
+ "source":f"Autonomous retry queue from successful V7 run {run_id}; bounded backlog from canonical 1,110-SKU master.",
  "baseline_release":master.get("baseline_release"),
  "baseline_total_skus":master.get("baseline_total_skus",1203),
  "eligible_refresh_queue":1110,
- "source_queue_size":len(selected),
- "requested_skus":len(selected),
+ "source_queue_size":len(items),
+ "requested_skus":len(items),
  "retry_attempt_limit":MAX_RETRIES,
  "retry_wave":wave,
  "policy":master.get("policy",{}),
- "items":selected
+ "items":items
 }
 manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 execute={
  "request_id":f"gramsetu-{wave.lower()}",
  "manifest_path":str(manifest_path),
- "requested_skus":len(selected),
+ "requested_skus":len(items),
  "worker":"scripts/gramsetu_fast_image_wave_v7.py",
  "aggregator":"scripts/gramsetu_parallel_wave_aggregate_v7.py",
  "incremental_shard_sync":"scripts/gramsetu_sync_v7_shard_neon.py",
  "final_neon_sync":"scripts/gramsetu_sync_v7_neon.py",
  "dashboard":"gramsetu/index.html",
- "source_scope":f"{len(selected)} no-clean-match SKUs from prior successful run {run_id}; retry wave {wave}.",
- "purpose":"Zero-cost bounded autonomous retry. Incremental Neon sync per shard, consolidated Neon sync, GitHub gallery and Pages publication. No fake images or production promotion.",
+ "source_scope":f"{len(items)} no-clean-match SKUs from prior successful run {run_id}; retry wave {wave}.",
+ "purpose":"Zero-cost bounded autonomous retry; incremental Neon sync, consolidated Neon sync, GitHub gallery and Pages publication. No fake images or production promotion.",
  "dispatch_mode":"workflow_dispatch_from_scheduled_retry_controller",
  "updated_at":datetime.now(timezone.utc).isoformat()
 }
 EXECUTE.write_text(json.dumps(execute,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-print(json.dumps({"dispatch":"READY","source_run":run_id,"pending_ids":len(pending_ids),"selected":len(selected),"exhausted":len(exhausted),"manifest":str(manifest_path),"wave":wave}))
+print(json.dumps({"dispatch":"READY","source_run":run_id,"pending_ids":len(pending_ids),"selected":len(items),"backlog_remaining":len(backlog),"exhausted":len(exhausted),"manifest":str(manifest_path),"wave":wave}))
