@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T08:26:51.222Z",
+  "updated_at": "2026-12-08T08:38:03.264Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 373,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V7 run 47893554762: all 20/20 shards successful; 97 unique SKU candidate WebPs generated and synced to Neon (194 rows including 97 shard-level remote references). Aggregate job failed at Git rebase due status.json content conflict. Main HTML currently contains 0 cards from this run. All 97 remain review-only: brand/form PENDING, rights UNKNOWN, 0 production approvals. Newly added live HTML image cards this response: 0. V7 aggregate publication conflict prevention committed in workflow fix 7d3832f; not runtime-verified. No new live HTML cards added.",
+  "site_status": "V16 run 48017988778 SUCCESS: 20/20 shards and aggregate succeeded; OPP-0096 candidate WebP and gallery committed as 4846eba; Neon candidate synced and public snapshot contains OPP-0096 (269 candidate records). Candidate is SOURCE_QA_HOLD_PIXEL_QA_PENDING; pixel QA PASS 0, rights UNKNOWN, production eligible 0. Latest verified Pages deployment #698 uses older commit 1a8148c2; Pages deployment for 4846eba not verified, so master dashboard live refresh remains pending verification. Safe queue 0; 45 historical reserve entries unresolved.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -6929,13 +6929,14 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-08T08:19:09.336Z",
+    "at": "2026-12-08T08:38:03.264Z",
     "completed_batch": "V16 final OPP-0096 one-SKU",
     "workflow_run_id": "48017988778",
     "workflow_run_number": 19,
     "workflow_status": "SUCCESS",
     "shards_successful": 20,
     "shards_total": 20,
+    "aggregate_status": "SUCCESS",
     "candidate_webp_files": 1,
     "pending_or_skipped": 0,
     "qa": {
@@ -6946,13 +6947,17 @@
     },
     "remaining_safe_queue": 0,
     "reconciliation_reserve": 45,
-    "next_batch": "Final 45-SKU reconciliation",
-    "next_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-FINAL-RECONCILIATION-45.json",
-    "next_action": "Resolve the 45-entry historical queue discrepancy against original V10 selection filters, candidate-ledger creation timestamps, all prior run manifests and source/QA disposition IDs. Do not claim the 1,110 queue complete until each reserve SKU is identified and dispositioned.",
-    "user_side_human_approval_required": false,
     "rights_status": "UNKNOWN",
     "production_eligible": 0,
-    "note": "V16 run #19 succeeded across 20/20 shards and aggregate/Neon sync. OPP-0096 produced one exact cow-dung seedling-pot candidate; source match confirmed, but commercial CowPots brand, image pixels and rights remain unverified, so HOLD. Safe queue is 0; 45 historical reserve entries remain to reconcile."
+    "latest_gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/",
+    "latest_gallery_commit": "4846eba079f06d50cbec8772a0514f88d2fc6004",
+    "neon_candidate_synced": true,
+    "public_snapshot_includes_candidate": true,
+    "main_dashboard_deployment": "PENDING_VERIFICATION",
+    "next_batch": "Final 45-SKU reconciliation",
+    "next_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-FINAL-RECONCILIATION-45.json",
+    "next_action": "Reconstruct the 45-entry historical queue discrepancy against source manifests, candidate creation timestamps, and QA dispositions. Do not create another discovery manifest until the exact 45 unique SKU IDs are proven. Then reconcile the full 1,110 queue and continue pixel-level brand/form and rights QA.",
+    "note": "V16 completed successfully: 20/20 shards, aggregate/rebase, Neon sync and Git gallery commit. OPP-0096 is candidate-only/source hold, not pixel QA PASS or production-approved. Main dashboard HTML reads status.json + Neon snapshot and refreshes every 15 seconds, but Pages deployment after the V16 commit is not verified."
   },
   "visual_brand_screen_candidates": 285,
   "v7_2_benchmark": {
@@ -7070,7 +7075,11 @@
     "refresh_interval_seconds": 15,
     "html_commit": "ae58afe83dea3e1fedeaae63effcf11694c2499f",
     "continuity_commit": "feefa1da464e7ecdefbbbea077e9e5424f7f7f92",
-    "qa": "Candidate-only until exact form, brand/watermark, duplicate, integrity and rights/provenance gates pass."
+    "qa": "Candidate-only until exact form, brand/watermark, duplicate, integrity and rights/provenance gates pass.",
+    "latest_candidate_gallery": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/",
+    "latest_candidate_run": "48017988778",
+    "latest_candidate_synced_to_neon": true,
+    "main_dashboard_pages_deployment_pending": true
   },
   "aggregate_patch_validation": {
     "at": "2026-12-08T00:32:15+05:30",
@@ -7573,20 +7582,31 @@
   "pages_deployment_latest": {
     "run_id": 47901860704,
     "run_number": 698,
-    "build_status": "SUCCESS",
-    "deploy_status": "SUCCESS",
-    "conclusion": "SUCCESS",
     "source_commit": "1a8148c2e37a50a812c0452aaa984505aba792de",
-    "verified_at": "2026-12-08T12:25:00+05:30",
-    "dashboard_reconciliation_required": true
+    "status": "SUCCESS",
+    "note": "Last verified Pages deployment predates V16 gallery commit 4846eba. A newer Pages deployment for the V16 content commit has not been found; public master dashboard refresh remains unverified.",
+    "dashboard_reconciliation_required": true,
+    "latest_content_commit": "4846eba079f06d50cbec8772a0514f88d2fc6004",
+    "deployment_for_latest_content_verified": false
   },
   "latest_resume_checkpoint": {
-    "at": "2026-12-08T12:28:00+05:30",
-    "pages_698": "SUCCESS",
-    "v8_manifest": "100_SKUS_READY",
-    "v8_workflow": "NOT_STARTED",
-    "trigger_commit": "e06784074e9139c60728bf2b84decbe124ae8211",
-    "note": "Do not count V8 SKUs as discovered until a workflow run exists."
+    "at": "2026-12-08T08:38:03.264Z",
+    "current_run": "48017988778",
+    "current_batch": "V16 final OPP-0096",
+    "shards": "20/20 SUCCESS",
+    "aggregate": "SUCCESS",
+    "neon_sync": "SUCCESS",
+    "candidate_gallery_commit": "4846eba079f06d50cbec8772a0514f88d2fc6004",
+    "public_snapshot_records": 269,
+    "latest_candidate": "OPP-0096",
+    "latest_candidate_status": "SOURCE_QA_HOLD_PIXEL_QA_PENDING",
+    "latest_candidate_gallery": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/",
+    "production_eligible": 0,
+    "rights_status": "UNKNOWN",
+    "safe_pending_queue": 0,
+    "reconciliation_reserve": 45,
+    "next_action": "Reconstruct the 45-entry historical queue discrepancy against source manifests, candidate creation timestamps, and QA dispositions. Do not create another discovery manifest until the exact 45 unique SKU IDs are proven. Then reconcile the full 1,110 queue and continue pixel-level brand/form and rights QA.",
+    "pages_deployment": "PENDING: last verified Pages deployment #698 source commit 1a8148c2 predates gallery commit 4846eba"
   },
   "v8_reconciled_execution": {
     "batch": "GRAMSETU-V8-PENDING-ONLY-100",
@@ -8148,5 +8168,23 @@
       "visual_pixel_qa_pending": 1
     },
     "source_audit_method": "Source-page product identity check; pixel-level inspection not claimed."
+  },
+  "latest_dashboard_publication_checkpoint": {
+    "at": "2026-12-08T08:38:03.264Z",
+    "run_id": "48017988778",
+    "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/",
+    "gallery_commit": "4846eba079f06d50cbec8772a0514f88d2fc6004",
+    "github_gallery_file_committed": true,
+    "neon_snapshot_includes_candidate": true,
+    "master_dashboard_html_dynamic_refresh_seconds": 15,
+    "pages_deployment_run_for_gallery_commit": null,
+    "last_verified_pages_deployment": {
+      "run_id": 47901860704,
+      "run_number": 698,
+      "source_commit": "1a8148c2e37a50a812c0452aaa984505aba792de",
+      "status": "SUCCESS",
+      "note": "Last verified Pages deployment predates V16 gallery commit 4846eba. A newer Pages deployment for the V16 content commit has not been found; public master dashboard refresh remains unverified."
+    },
+    "live_master_dashboard_verified": false
   }
 }
