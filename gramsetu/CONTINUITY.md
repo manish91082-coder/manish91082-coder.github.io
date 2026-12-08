@@ -3735,3 +3735,15 @@
 - V14 quotas: {"gobar":32,"gomutra":16,"panchagavya":15,"biogas":13,"dairy":10,"local-food":8,"crafts":4,"grains":2}.
 - Updated status.json, dashboard and EXECUTE-V7.json to point to V14. The EXECUTE-V7.json path update is the only trigger; exactly one Actions run is expected. Do not dispatch a duplicate.
 - Next: verify one run ID, monitor all 20 discovery shards and aggregate/Neon sync, then run source/SKU QA and pixel-level QA separately. Rights remain UNKNOWN; production eligible remains 0.
+
+
+## 41. V14 run #17 completed and source/duplicate QA recorded — 8 December 2026
+
+- V14 manifest: 100 unique pending-only SKUs from the 201-SKU safe queue; 101 safe IDs remain after selection.
+- GitHub Actions run #17 / 48016397477 completed SUCCESS: 20/20 discovery shards, aggregate successful, Neon candidate sync successful, gallery committed. No failed jobs.
+- Results: 10 candidate WebP files, 90 no-candidate/no-clean-match. Neon media batch records 10 binaries uploaded and 10 review-only embeds; 0 approved assets.
+- Source/SKU audit: 6 rejects — CRAFT-0087 (Maxi-Cosi baby rolling toy vs Tikaṃgarh lacquerware), KBR-04-080 (university biology research page vs bio-slurry kit), KBR-04-084 (university lab certification vs biogas green certification), LOCAL-0099 (lentil processing vs Jhabua dal paniya), OPP-0078 (movie-prop milk blog vs fresh milk and duplicate SHA-256 with V12 KBR-01-090), OPP-0079 (generic yogurt PNG and duplicate SHA-256 with V12 LOCAL-0065).
+- Held 4: FRD-047 (ghee listing, pixel/brand/rights pending), KBR-01-073 (kalakand listing, pixel/brand/rights pending), OPP-0014 (generic corn image does not establish roasted maize), OPP-0081 (general nutrition homepage, paneer identity not established).
+- Neon candidate ledger updated: 6 REJECTED/REJECT, 4 remain WEBP_READY/PENDING with per-SKU notes. Public snapshot updated; rejected IDs excluded from main candidate grid. V14 SOURCE-QA-AUDIT.json and gallery labels published.
+- Pixel-level QA PASS: 0. Rights UNKNOWN for all 10. Production eligible 0.
+- Next: prepare V15 from 101 safe unique SKUs, excluding all V14 IDs and prior candidate/QA dispositions. Keep 20-way parallel discovery and incremental Neon sync.

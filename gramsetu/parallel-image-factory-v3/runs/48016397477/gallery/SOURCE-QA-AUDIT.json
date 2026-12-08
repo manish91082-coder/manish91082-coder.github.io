@@ -1,0 +1,70 @@
+{
+  "project": "GramSetu",
+  "run_id": "48016397477",
+  "batch": "GRAMSETU-V14-PENDING-ONLY-100",
+  "requested_skus": 100,
+  "shards_completed": 20,
+  "candidate_webp_files": 10,
+  "pending_or_skipped": 90,
+  "audit_date": "2026-12-08",
+  "method": "Source-page product identity and SKU semantic check plus cross-run SHA-256 duplicate comparison. No claim of pixel-level visual inspection.",
+  "summary": {
+    "source_reject": 6,
+    "source_hold": 4,
+    "pixel_level_visual_qa_pass": 0,
+    "pixel_level_visual_qa_pending": 4,
+    "rights_unknown": 10,
+    "production_eligible": 0
+  },
+  "rejected": [
+    {
+      "product_id": "CRAFT-0087",
+      "reason": "Maxi-Cosi baby rolling toy source, not Tikaṃgarh lacquerware turned décor/toy."
+    },
+    {
+      "product_id": "KBR-04-080",
+      "reason": "University biology research page, not a premium bio-slurry research kit product."
+    },
+    {
+      "product_id": "KBR-04-084",
+      "reason": "University laboratory certification program, not a biogas/green certification package."
+    },
+    {
+      "product_id": "LOCAL-0099",
+      "reason": "Industrial lentil-processing solutions, not Jhabua dal paniya prepared-food product."
+    },
+    {
+      "product_id": "OPP-0078",
+      "reason": "Movie-prop blog post, not fresh milk product photography; binary duplicates KBR-01-090 from V12."
+    },
+    {
+      "product_id": "OPP-0079",
+      "reason": "Generic yogurt/curd PNG; binary duplicates LOCAL-0065 from V12, prohibited cross-SKU reuse."
+    }
+  ],
+  "held": [
+    {
+      "product_id": "FRD-047",
+      "reason": "Organic cow ghee product page matches form, but pixels, visible brand/packaging and rights require verification."
+    },
+    {
+      "product_id": "KBR-01-073",
+      "reason": "Kalakand product listing identified, but exact pixels, retailer branding and rights unverified."
+    },
+    {
+      "product_id": "OPP-0014",
+      "reason": "Public-domain corn image, but generic maize is not clearly roasted maize."
+    },
+    {
+      "product_id": "OPP-0081",
+      "reason": "General nutrition-article homepage; exact paneer image/product match not established."
+    }
+  ],
+  "rules": [
+    "Reject when source clearly identifies a different product form or unrelated subject.",
+    "Reject exact SHA-256 duplicate image reuse across different SKUs.",
+    "Hold where exact pixels, visible branding, exact SKU form, local origin or rights are not verified.",
+    "Do not count WEBP_READY as visual QA PASS.",
+    "Do not promote to production while rights status is UNKNOWN."
+  ]
+}
