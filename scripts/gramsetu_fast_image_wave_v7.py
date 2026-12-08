@@ -104,6 +104,14 @@ def passes_product_form_gate(item,title,page_url):
       (("kadaknath chicken",),("kadaknath","black chicken"),("chicken feed","poultry equipment")),
       (("damoh gram",),("bengal gram","chickpea","gram"),("gram flour","besan")),
       (("cloth jacket","artisan jacket"),("jacket","coat","outerwear"),("fabric roll","fabric swatch")),
+      (("resort decor pack","resort décor pack"),("resort decor pack","resort gift pack","decor pack","décor pack"),("gobar uple","cow dung cake","fuel cake")),
+      (("panchgavya ultimate master kit",),("panchgavya ultimate master kit","ultimate master kit","panchgavya kit"),("wall hanging","om wall frame","single frame")),
+      (("csr exhibition pack",),("csr exhibition pack","exhibition display pack","display pack","exhibition kit"),("uple","cow dung cake","fuel cake")),
+      (("eco name plate","eco nameplate"),("eco name plate","eco nameplate","cow dung name plate","gobar name plate"),("generic cow dung products","product collection")),
+      (("export retail pack",),("export retail pack","export pack","retail pack"),("raw cow dung","cow dung at","cow dung per piece")),
+      (("flower vase",),("flower vase","vase"),("hanging flower pot","planter","flower pot")),
+      (("sarafa food street assortment",),("food street assortment","street food assortment","food assortment"),("food consulting","training","consulting")),
+      (("basmati rice",),("basmati rice","basmati"),("send sweets","sweet delivery","sweets to usa")),
       (("vehicle grade bio cng",),("vehicle grade bio cng","bio cng","compressed biogas"),("scheme","university","buses","news")),
     ]
     for triggers,required,forbidden in rules:
