@@ -1,0 +1,31 @@
+{
+  "project": "GramSetu",
+  "run_id": "48017988778",
+  "batch": "GRAMSETU-V16-FINAL-1-SKU",
+  "requested_skus": 1,
+  "shards_completed": 20,
+  "candidate_webp_files": 1,
+  "pending_or_skipped": 0,
+  "audit_date": "2026-12-08",
+  "method": "Source-page product identity check. No claim of pixel-level visual inspection.",
+  "summary": {
+    "source_reject": 0,
+    "source_hold": 1,
+    "pixel_level_visual_qa_pass": 0,
+    "pixel_level_visual_qa_pending": 1,
+    "rights_unknown": 1,
+    "production_eligible": 0
+  },
+  "held": [
+    {
+      "product_id": "OPP-0096",
+      "reason": "Source page confirms biodegradable cow-dung nursery pots and exact seedling-pot form, but the commercial CowPots brand is explicitly named on the source page; selected image pixels, visible brand identity and reuse rights are unverified."
+    }
+  ],
+  "rules": [
+    "Source page must match exact product form.",
+    "Commercial brand named by source is not automatically proof that logo is visible in selected image; inspect pixels before deciding.",
+    "Do not count WEBP_READY as visual QA PASS.",
+    "Do not promote to production while image-use rights remain UNKNOWN."
+  ]
+}

@@ -3778,3 +3778,12 @@
 - Created `MANIFEST-V16-FINAL-1.json` in commit 01c4db190c6dd7b382892aecb974ae13970d8ca6. It contains exactly one unique SKU and excludes the separate 45-entry reconciliation reserve.
 - Updated status.json, dashboard and EXECUTE-V7.json to point to V16. The EXECUTE-V7.json path update is the only trigger; exactly one final run is expected. Do not dispatch a duplicate.
 - After V16: reconcile the separate 45-entry reserve against the 1,110 master, all historical run manifests, Neon candidate statuses, QA rejects/holds and current public snapshot. Produce exact SKU-level disposition totals. Do not declare completion while any SKU remains unaccounted for.
+
+
+## 45. V16 final safe SKU completed; historical reserve remains open — 8 December 2026
+
+- V16 run #19 / 48017988778 completed SUCCESS: requested 1 SKU, 20/20 shards, aggregate and Neon sync successful; 1 WebP candidate generated.
+- Final safe SKU OPP-0096 (गोबर आधारित seedling pots) has a source page confirming biodegradable cow-dung nursery-pot form. Source page explicitly names commercial CowPots; selected image pixels, visible brand identity and usage rights remain unverified. Candidate is HOLD, not visual QA PASS.
+- Neon candidate ledger and public snapshot updated. Gallery card and SOURCE-QA-AUDIT.json published. Production eligible remains 0.
+- Safe pending-only queue after V16: 0. However, a 45-entry discrepancy remains between the earlier V10-reported remaining queue (546) and the conservative reconstructed safe queue (501). Do not mark the 1,110 refresh queue complete while these 45 historical entries are unresolved.
+- Next: reconstruct the 45 reserve SKU IDs from historical candidate creation timestamps, original V10 exclusion sets, V7/V8/V9/V10 manifests and QA disposition history. Create a dedicated reconciliation manifest only after the exact 45 IDs are proven unique and still require work. Then produce final 1,110-SKU accounting by distinct SKU and disposition. Keep rights UNKNOWN and production approval 0 unless separately evidenced.

@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T08:17:39.003382+00:00",
+  "updated_at": "2026-12-08T08:19:09.336Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -6929,30 +6929,30 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-08T08:14:08.226Z",
-    "completed_batch": "V15 pending-only 100-SKU",
-    "workflow_run_id": "48017230955",
-    "workflow_run_number": 18,
+    "at": "2026-12-08T08:19:09.336Z",
+    "completed_batch": "V16 final OPP-0096 one-SKU",
+    "workflow_run_id": "48017988778",
+    "workflow_run_number": 19,
     "workflow_status": "SUCCESS",
     "shards_successful": 20,
     "shards_total": 20,
-    "candidate_webp_files": 4,
-    "pending_or_skipped": 96,
+    "candidate_webp_files": 1,
+    "pending_or_skipped": 0,
     "qa": {
-      "source_reject": 3,
+      "source_reject": 0,
       "source_hold": 1,
       "visual_pixel_pass": 0,
       "visual_pixel_pending": 1
     },
-    "remaining_safe_queue": 1,
+    "remaining_safe_queue": 0,
     "reconciliation_reserve": 45,
-    "next_batch": "V16 final 1-SKU pass",
-    "next_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-V16-FINAL-1.json",
-    "next_action": "Process the final safe SKU OPP-0096 in a dedicated 1-SKU pass, then reconcile the 45-entry reserve from source queue arithmetic and candidate/QA ledgers. Do not call the 1,110 queue complete until every SKU is dispositioned.",
+    "next_batch": "Final 45-SKU reconciliation",
+    "next_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-FINAL-RECONCILIATION-45.json",
+    "next_action": "Resolve the 45-entry historical queue discrepancy against original V10 selection filters, candidate-ledger creation timestamps, all prior run manifests and source/QA disposition IDs. Do not claim the 1,110 queue complete until each reserve SKU is identified and dispositioned.",
     "user_side_human_approval_required": false,
     "rights_status": "UNKNOWN",
     "production_eligible": 0,
-    "note": "V15 run #18 succeeded across 20/20 shards and aggregate/Neon sync. 4 WebP candidates: 3 source/SKU rejects, 1 source hold; no pixel-level QA PASS. One safe SKU OPP-0096 remains, plus a separate 45-entry reconciliation reserve."
+    "note": "V16 run #19 succeeded across 20/20 shards and aggregate/Neon sync. OPP-0096 produced one exact cow-dung seedling-pot candidate; source match confirmed, but commercial CowPots brand, image pixels and rights remain unverified, so HOLD. Safe queue is 0; 45 historical reserve entries remain to reconcile."
   },
   "visual_brand_screen_candidates": 285,
   "v7_2_benchmark": {
@@ -7061,7 +7061,7 @@
     "pending_or_skipped": 0,
     "dashboard_candidates_added": 1,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED"
+    "status": "CANDIDATE_ONLY_SOURCE_QA_HOLD"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -7472,6 +7472,10 @@
     {
       "product_id": "KBR-03-090",
       "reason": "Cow gomutra ark product page matches base substance, but source is regular 50 ml pack, not verified pharma-grade SKU; visible brand/packaging and rights unverified."
+    },
+    {
+      "product_id": "OPP-0096",
+      "reason": "Source page confirms biodegradable cow-dung nursery pots and exact seedling-pot form, but the commercial CowPots brand is explicitly named on the source page; selected image pixels, visible brand identity and reuse rights are unverified."
     }
   ],
   "pages_deployment": {
@@ -7823,27 +7827,27 @@
       "pending_discovery_skus": 121
     },
     "latest_run": {
-      "run_id": "48017230955",
-      "run_number": 18,
-      "batch": "GRAMSETU-V15-PENDING-ONLY-100",
+      "run_id": "48017988778",
+      "run_number": 19,
+      "batch": "GRAMSETU-V16-FINAL-1-SKU",
       "conclusion": "SUCCESS",
-      "requested_skus": 100,
+      "requested_skus": 1,
       "shards_completed": 20,
-      "candidate_webp_files": 4,
-      "pending_or_skipped": 96,
+      "candidate_webp_files": 1,
+      "pending_or_skipped": 0,
       "source_qa": {
-        "rejected": 3,
+        "rejected": 0,
         "hold": 1,
         "pixel_level_visual_qa_pass": 0,
         "pixel_level_visual_qa_pending": 1
       },
       "rights_status": "UNKNOWN",
       "production_eligible": 0,
-      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017230955/gallery/",
-      "results_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017230955/gallery/results.json"
+      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/",
+      "results_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/results.json"
     },
     "latest_candidate_grid": {
-      "snapshot_records": 268,
+      "snapshot_records": 269,
       "snapshot_unique_skus": 206,
       "latest_v10_records": 17,
       "latest_v9_records": 16,
@@ -7871,7 +7875,11 @@
       "v15_records": 4,
       "v15_rejected": 3,
       "v15_hold": 1,
-      "v15_pass": 0
+      "v15_pass": 0,
+      "v16_records": 1,
+      "v16_rejected": 0,
+      "v16_hold": 1,
+      "v16_pass": 0
     },
     "screenshot_counter_audit": {
       "reported_review_only_webp_count": 204,
@@ -8089,10 +8097,24 @@
     "requested_skus": 1,
     "remaining_safe_queue_after_selection": 0,
     "final_sku": "OPP-0096",
-    "status": "MANIFEST_COMMITTED_TRIGGER_PENDING",
+    "status": "COMPLETED",
     "human_approval_required": false,
     "production_eligible": 0,
     "rights_status": "UNKNOWN",
-    "manifest_commit": "01c4db190c6dd7b382892aecb974ae13970d8ca6"
+    "manifest_commit": "01c4db190c6dd7b382892aecb974ae13970d8ca6",
+    "workflow_status": "success",
+    "workflow_run_id": "48017988778",
+    "workflow_run_number": 19,
+    "shards_successful": 20,
+    "shards_total": 20,
+    "candidate_webp_files": 1,
+    "no_candidate_or_pending": 0,
+    "source_audit": {
+      "rejected": 0,
+      "hold": 1,
+      "visual_pixel_qa_pass": 0,
+      "visual_pixel_qa_pending": 1
+    },
+    "source_audit_method": "Source-page product identity check; pixel-level inspection not claimed."
   }
 }
