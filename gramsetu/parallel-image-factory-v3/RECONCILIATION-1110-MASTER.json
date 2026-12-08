@@ -1,0 +1,91 @@
+{
+  "project": "GRAMSETU-IMAGE-CATALOGUE",
+  "generated_at": "2026-12-08T08:47:33.833Z",
+  "canonical_master": {
+    "path": "gramsetu/parallel-image-factory-v3/MANIFEST-1110.json",
+    "unique_skus": 1110,
+    "baseline_total": 1203,
+    "excluded_ai_concept_skus": 93
+  },
+  "evidence_ledgers": {
+    "neon_candidate_ledger": {
+      "rows": 1153,
+      "unique_product_ids": 461,
+      "master_skus": 460,
+      "non_master_reference_ids": [
+        "EXAMPLE-PANI-PURI"
+      ]
+    },
+    "discovery_manifests": [
+      {
+        "name": "V7-BENCHMARK",
+        "path": "gramsetu/parallel-image-factory-v3/MANIFEST-V7-BENCHMARK-100.json",
+        "raw_entries": 100
+      },
+      {
+        "name": "V8",
+        "path": "gramsetu/parallel-image-factory-v3/MANIFEST-V8-PENDING-100.json",
+        "raw_entries": 100
+      },
+      {
+        "name": "V9",
+        "path": "gramsetu/parallel-image-factory-v3/MANIFEST-V9-PENDING-100.json",
+        "raw_entries": 100
+      },
+      {
+        "name": "V10",
+        "path": "gramsetu/parallel-image-factory-v3/MANIFEST-V10-PENDING-100.json",
+        "raw_entries": 100
+      },
+      {
+        "name": "V11",
+        "path": "gramsetu/parallel-image-factory-v3/MANIFEST-V11-PENDING-100.json",
+        "raw_entries": 100
+      },
+      {
+        "name": "V12",
+        "path": "gramsetu/parallel-image-factory-v3/MANIFEST-V12-PENDING-100.json",
+        "raw_entries": 100
+      },
+      {
+        "name": "V13",
+        "path": "gramsetu/parallel-image-factory-v3/MANIFEST-V13-PENDING-100.json",
+        "raw_entries": 100
+      },
+      {
+        "name": "V14",
+        "path": "gramsetu/parallel-image-factory-v3/MANIFEST-V14-PENDING-100.json",
+        "raw_entries": 100
+      },
+      {
+        "name": "V15",
+        "path": "gramsetu/parallel-image-factory-v3/MANIFEST-V15-PENDING-100.json",
+        "raw_entries": 100
+      },
+      {
+        "name": "V16",
+        "path": "gramsetu/parallel-image-factory-v3/MANIFEST-V16-FINAL-1.json",
+        "raw_entries": 1
+      }
+    ],
+    "manifest_union_unique_skus": 869,
+    "candidate_manifest_overlap_unique_skus": 219,
+    "union_coverage_unique_skus": 1110,
+    "unmatched_master_skus": 0
+  },
+  "historical_queue_delta": {
+    "v10_reported_remaining": 546,
+    "v11_safe_source_queue": 501,
+    "arithmetic_delta": 45,
+    "disposition": "RETIRED_AS_UNMAPPED_HISTORICAL_COUNT_DELTA_NOT_45_MISSING_MASTER_SKUS",
+    "explanation": "The saved V10 source queue was a count, not a persisted 546-ID manifest. Cross-ledger set reconciliation covers all 1,110 canonical master SKUs: candidate-ledger IDs plus V7 benchmark and V8-V16 manifest IDs produce 1,110/1,110 coverage with zero unmatched IDs. The 45 is therefore not an open list of missing SKU identities. It remains recorded as a historical count discrepancy, not an unprocessed-SKU queue."
+  },
+  "result": {
+    "registry_status": "ACCOUNTED_FOR_1110_OF_1110",
+    "safe_pending_queue": 0,
+    "unmatched_master_skus": 0,
+    "production_eligible": 0,
+    "image_catalogue_complete": false,
+    "remaining_work": "pixel-level visual QA, rights verification and production approval"
+  }
+}

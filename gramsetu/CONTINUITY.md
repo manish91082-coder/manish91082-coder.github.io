@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T08:40:16.382Z",
+  "updated_at": "2026-12-08T08:47:33.833Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 111,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V16 run 48017988778 SUCCESS: 20/20 shards and aggregate; OPP-0096 candidate WebP synced to Neon and published in its run gallery. Full-resolution pixel review now PASS for brand-free visible pixels and exact cow-manure square nursery-pot form. Rights remain UNKNOWN; preview-only; production eligible 0. Main dashboard renderer now prioritizes newest runs. GitHub Pages build/deploy for dashboard commit d1e76645 was queued as run #768; latest visual QA/report commit below will trigger a subsequent Pages deployment. Safe pending queue 0; 45 historical reserve entries unresolved.",
+  "site_status": "Registry reconciliation complete: all 1,110 canonical master SKUs are accounted for across Neon candidate ledger and V7/V8-V16 manifests; 0 unmatched SKU IDs and 0 safe pending queue. Historical V10 546 vs V11 501 difference is a 45-count delta, not 45 missing SKU IDs, and is retired from the open queue. Latest OPP-0096 visual pixel/form QA PASS, rights UNKNOWN, preview-only. Image catalogue is not complete: continue visual QA, rights verification and production gates; production eligible 0.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -1066,7 +1066,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Reconcile the exact 45 historical reserve SKU IDs from source manifests, candidate timestamps and QA disposition ledgers. Then continue full-resolution brand/form and rights review for V10-V15 candidates. OPP-0096 passed pixel/form QA but remains preview-only because rights are UNKNOWN; production embeds remain 0.",
+  "next_resume_step": "Continue image-level QA and rights verification across existing candidate cards; do not dispatch another discovery wave until new verified pending SKUs appear.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -3305,7 +3305,7 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-08T08:40:16.382Z",
+    "at": "2026-12-08T08:47:33.833Z",
     "completed_batch": "V16 final OPP-0096 one-SKU",
     "workflow_run_id": "48017988778",
     "workflow_run_number": 19,
@@ -3323,7 +3323,7 @@
       "rights_unknown": 1
     },
     "remaining_safe_queue": 0,
-    "reconciliation_reserve": 45,
+    "reconciliation_reserve": 0,
     "rights_status": "UNKNOWN",
     "production_eligible": 0,
     "latest_gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/",
@@ -3331,12 +3331,15 @@
     "neon_candidate_synced": true,
     "public_snapshot_includes_candidate": true,
     "main_dashboard_deployment": "PENDING_VERIFICATION",
-    "next_batch": "Final 45-SKU reconciliation",
+    "next_batch": "Visual QA and rights verification",
     "next_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-FINAL-RECONCILIATION-45.json",
-    "next_action": "Reconstruct the 45-entry historical queue discrepancy against source manifests, candidate creation timestamps, and QA dispositions. Do not create another discovery manifest until the exact 45 unique SKU IDs are proven. Then reconcile the full 1,110 queue and continue pixel-level brand/form and rights QA.",
+    "next_action": "Continue full-resolution pixel/form and reuse-rights review for existing non-rejected candidate cards. Do not create another discovery manifest while safe pending queue is zero. Production approval remains 0.",
     "note": "OPP-0096 full-resolution pixels reviewed: no visible brand/logo/packaging/watermark; source page verifies cow-manure 5-inch square biodegradable pot. Preview-only because rights remain UNKNOWN. V10-V15 candidates still require pixel-level review.",
     "post_run_pixel_qa": "PASS_PREVIEW_ONLY",
-    "visual_qa_report": "gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/PIXEL-QA-REPORT.json"
+    "visual_qa_report": "gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/PIXEL-QA-REPORT.json",
+    "historical_count_delta": 45,
+    "unmatched_master_skus": 0,
+    "registry_coverage": "1110/1110"
   },
   "visual_brand_screen_candidates": 23,
   "v7_2_benchmark": {
@@ -3480,7 +3483,7 @@
     "production_eligible": 0
   },
   "latest_resume_checkpoint": {
-    "at": "2026-12-08T08:40:16.382Z",
+    "at": "2026-12-08T08:47:33.833Z",
     "current_run": "48017988778",
     "current_batch": "V16 final OPP-0096",
     "shards": "20/20 SUCCESS",
@@ -3489,14 +3492,18 @@
     "candidate_gallery_commit": "4846eba079f06d50cbec8772a0514f88d2fc6004",
     "public_snapshot_records": 269,
     "latest_candidate": "OPP-0096",
-    "latest_candidate_status": "VISUAL_QA_PASS_PREVIEW_ONLY",
+    "latest_candidate_status": "SOURCE_QA_HOLD_PIXEL_QA_PENDING",
     "latest_candidate_gallery": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/",
     "production_eligible": 0,
     "rights_status": "UNKNOWN",
     "safe_pending_queue": 0,
     "reconciliation_reserve": 45,
-    "next_action": "Reconcile the exact 45 historical reserve SKU IDs. Then continue full-resolution visual and rights QA for remaining candidates; do not promote preview-only assets to production.",
-    "pages_deployment": "PENDING: last verified Pages deployment #698 source commit 1a8148c2 predates gallery commit 4846eba"
+    "next_action": "Continue image-level QA and rights verification across existing candidate cards; do not dispatch another discovery wave until new verified pending SKUs appear.",
+    "pages_deployment": "PENDING: last verified Pages deployment #698 source commit 1a8148c2 predates gallery commit 4846eba",
+    "registry_coverage": "1110/1110",
+    "unmatched_master_skus": 0,
+    "historical_count_delta": 45,
+    "historical_count_delta_status": "RETIRED_AS_COUNT_ONLY_NOT_MISSING_SKUS"
   },
   "pages_deployment_latest": {
     "run_id": 47901860704,
@@ -3509,7 +3516,7 @@
     "deployment_for_latest_content_verified": false
   },
   "latest_dashboard_publication_checkpoint": {
-    "at": "2026-12-08T08:38:03.264Z",
+    "at": "2026-12-08T08:47:33.833Z",
     "run_id": "48017988778",
     "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/",
     "gallery_commit": "4846eba079f06d50cbec8772a0514f88d2fc6004",
@@ -3524,9 +3531,35 @@
       "status": "SUCCESS",
       "note": "Last verified Pages deployment predates V16 gallery commit 4846eba. A newer Pages deployment for the V16 content commit has not been found; public master dashboard refresh remains unverified."
     },
-    "live_master_dashboard_verified": false
+    "live_master_dashboard_verified": false,
+    "latest_candidate_review_status": "VISUAL_QA_PASS",
+    "latest_candidate_rights_status": "UNKNOWN",
+    "latest_candidate_preview_only": true,
+    "latest_visual_qa_report": "gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/PIXEL-QA-REPORT.json",
+    "previous_pages_deployment_run": 48021469060,
+    "previous_pages_deployment_status": "PENDING_AT_LAST_CHECK",
+    "registry_coverage": "1110/1110",
+    "unmatched_master_skus": 0,
+    "historical_count_delta": 45,
+    "historical_count_delta_status": "COUNT_ONLY_NOT_MISSING_SKUS",
+    "dashboard_candidate_cards_after_dedup_reject_filter": 168,
+    "public_snapshot_records": 269,
+    "public_snapshot_unique_skus": 259
   },
-  "latest_visual_qa_report": "gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/PIXEL-QA-REPORT.json"
+  "latest_visual_qa_report": "gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/PIXEL-QA-REPORT.json",
+  "master_registry_reconciliation": {
+    "report_path": "gramsetu/parallel-image-factory-v3/RECONCILIATION-1110-MASTER.json",
+    "registry_coverage": "1110/1110",
+    "unmatched_master_skus": 0,
+    "safe_pending_queue": 0,
+    "candidate_ledger_master_skus": 460,
+    "manifest_union_unique_skus": 869,
+    "candidate_manifest_overlap": 219,
+    "historical_count_delta": 45,
+    "historical_count_delta_status": "RETIRED_AS_UNMAPPED_COUNT_ONLY_NOT_MISSING_SKUS",
+    "production_eligible": 0,
+    "image_catalogue_complete": false
+  }
 }
 
 - Controlled run started: [47896660909](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/47896660909), trigger commit `e340e1a9783e726a43cdfc995405489533f178ee`.
@@ -3897,3 +3930,14 @@
 - Neon candidate rows for OPP-0096 were updated to brand PASS / product-form PASS / rights UNKNOWN. The public snapshot card now carries `VISUAL_QA_PASS`; the main dashboard will label it “AUTONOMOUS VISUAL QA PASS · rights pending”.
 - Report: `gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/PIXEL-QA-REPORT.json`. Candidate gallery updated to show the QA decision and rights restriction.
 - Next: reconcile the 45 historical queue reserve IDs, then pixel/rights review V10–V15 candidate images. Do not claim the 1,110 queue complete or promote OPP-0096 to production.
+
+
+## 50. Canonical 1,110-SKU registry reconciliation — 8 December 2026
+
+- Reconciled canonical `MANIFEST-1110.json` against the Neon candidate ledger and V7 benchmark + V8–V16 discovery manifests.
+- Canonical master: 1,110 unique SKUs. Neon candidate ledger: 1,153 rows / 461 unique product IDs, of which 460 belong to the master; one non-master reference example (`EXAMPLE-PANI-PURI`) is excluded from the catalogue count.
+- V7 benchmark + V8–V16 manifests: 901 raw entries / 869 unique SKU IDs. Candidate/master overlap: 219. Union coverage: 1,110/1,110. Unmatched master IDs: 0.
+- The V10 reported remaining count (546) and V11 safe source queue (501) differ by 45. The saved V10 source queue was a count, not a persisted 546-ID manifest. Since the cross-ledger union accounts for all 1,110 canonical IDs, the 45 is retired as an unmapped historical count delta, not treated as 45 missing SKU IDs or an open discovery queue.
+- Safe pending queue: 0. This closes registry accounting only, not image catalogue completion. Existing candidates still require full-resolution pixel/form QA, reuse-rights verification and production approval; production eligible remains 0.
+- Dashboard data calculation: public snapshot 269 records / 259 unique SKUs; after merge, SKU deduplication and reject filters, 168 non-rejected candidate cards with image URLs are available to the dashboard renderer. They are review candidates, not production-approved images.
+- Reconciliation artifact: `gramsetu/parallel-image-factory-v3/RECONCILIATION-1110-MASTER.json`.
