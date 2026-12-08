@@ -1,0 +1,7 @@
+{
+  "project": "GramSetu",
+  "trigger": "start bounded retry controller",
+  "max_wave": 200,
+  "policy": "BRAND-FREE-v2",
+  "created_at": "2026-12-08T11:36:53.795Z"
+}
