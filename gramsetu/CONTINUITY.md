@@ -3602,3 +3602,5 @@
 - Production eligibility remains 0; all preview rights UNKNOWN; no user-side image approval required.
 
 - V9 dispatch completed automatically from the EXECUTE-V7.json push-path trigger. GitHub Actions run #12 (ID 48008559269) is now queued; prepare passed and the 20 discovery shard jobs are queued/in progress. Do not manually launch a second V9 run. Status.json records the run ID and queued state.
+
+- V9 run #12 progress checkpoint: prepare succeeded; 12/20 discovery shards are confirmed successful and 8 remain in progress. Sixteen run artifacts (including manifest bundle) are visible. No shard failures reported at this checkpoint. Do not dispatch another copy.
