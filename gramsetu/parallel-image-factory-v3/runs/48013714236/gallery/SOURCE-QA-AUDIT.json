@@ -1,0 +1,77 @@
+{
+  "project": "GramSetu",
+  "run_id": "48013714236",
+  "batch": "GRAMSETU-V11-PENDING-ONLY-100",
+  "requested_skus": 100,
+  "shards_completed": 20,
+  "candidate_webp_files": 12,
+  "pending_or_skipped": 88,
+  "audit_date": "2026-12-08",
+  "method": "Source-page product identity and SKU semantic check using source-page titles/content and selected source image asset paths. No claim of pixel-level visual inspection.",
+  "summary": {
+    "source_reject": 5,
+    "source_hold": 7,
+    "pixel_level_visual_qa_pass": 0,
+    "pixel_level_visual_qa_pending": 7,
+    "rights_unknown": 12,
+    "production_eligible": 0
+  },
+  "rejected": [
+    {
+      "product_id": "FRD-002",
+      "reason": "South African maize/corn seed source, not food-maize product photography."
+    },
+    {
+      "product_id": "OPP-0042",
+      "reason": "Retail turmeric powder only; target SKU combines whole turmeric and powder."
+    },
+    {
+      "product_id": "OPP-0126",
+      "reason": "Bamboo table runner source, not a bamboo lamp/home décor product."
+    },
+    {
+      "product_id": "OPP-0127",
+      "reason": "Terracotta tile sample, not a terracotta décor object."
+    },
+    {
+      "product_id": "OPP-0135",
+      "reason": "Fashion-accessory quality standards article, not a leather toy/accessory product image."
+    }
+  ],
+  "held": [
+    {
+      "product_id": "KBR-01-066",
+      "reason": "Dairy-company homepage; exact elaichi milk product image and brand-free status unverified."
+    },
+    {
+      "product_id": "KBR-01-071",
+      "reason": "Rasgulla stock-image page is bot-blocked; pixels and usage rights unverified."
+    },
+    {
+      "product_id": "KBR-01-072",
+      "reason": "Rasmalai product listing matches dessert form, but pixels, packaging/brand and rights unverified."
+    },
+    {
+      "product_id": "KBR-01-077",
+      "reason": "Basundi recipe page, not a seller/product listing; exact product image and rights unverified."
+    },
+    {
+      "product_id": "KBR-01-079",
+      "reason": "Kheer recipe page, not a seller/product listing; exact product image and rights unverified."
+    },
+    {
+      "product_id": "KBR-05-030",
+      "reason": "Panchagavya shaving cream is related but not the exact skin-cream SKU; pixels and branding need review."
+    },
+    {
+      "product_id": "OPP-0129",
+      "reason": "Turkish stone-craft supplier; Jabalpur origin and exact SKU form not established."
+    }
+  ],
+  "rules": [
+    "Reject when cited source clearly identifies a different product form or unrelated subject.",
+    "Hold where exact pixels, visible branding, exact SKU form, local origin or rights are not verified.",
+    "Do not count WEBP_READY as visual QA PASS.",
+    "Do not promote to production while rights status is UNKNOWN."
+  ]
+}

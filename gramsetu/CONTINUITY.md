@@ -3669,3 +3669,15 @@
 - Previous V10 status reported 546 remaining. 45 IDs are held in a reconciliation reserve because their current canonical status cannot be safely reconstructed. They are not counted as ready queue and not silently discarded.
 - Updated status.json, main dashboard and EXECUTE-V7.json to point to V11. The EXECUTE-V7.json push-path change is the only dispatch trigger; exactly one run is expected. No manual duplicate dispatch.
 - Next: verify the single Actions run ID, monitor 20 discovery shards, aggregate and Neon sync; then audit all V11 candidates with source/SKU QA and pixel-level QA kept separate. Rights remain UNKNOWN and production eligibility 0.
+
+
+## 35. V11 run #14 completed and source-level QA recorded — 8 December 2026
+
+- V11 manifest: 100 unique pending-only SKUs from the conservative 501-SKU safe queue; separate 45-entry reconciliation reserve remains held.
+- GitHub Actions run #14 / 48013714236 completed SUCCESS: prepare successful, 20/20 discovery shards successful, aggregate successful, Neon candidate sync successful, gallery committed. No failed jobs.
+- Results: 12 candidate WebP files, 88 no-candidate/no-clean-match. Neon media batch records 12 binaries uploaded and 12 review-only embeds, 0 approved assets; candidate rows are WEBP_READY with brand/form pending before source QA.
+- Source-page/SKU audit completed for all 12: 5 rejected (FRD-002 maize seed instead of food-maize product; OPP-0042 powder-only turmeric source for whole+powder SKU; OPP-0126 bamboo table runner instead of lamp; OPP-0127 terracotta tile sample instead of decor object; OPP-0135 fashion-accessory standards article instead of leather toy/accessory).
+- Held 7: KBR-01-066, KBR-01-071, KBR-01-072, KBR-01-077, KBR-01-079, KBR-05-030, OPP-0129. They require pixel/brand/rights or exact origin/product-form verification. Source-level HOLD is not pixel QA PASS.
+- Neon candidate ledger updated: 5 REJECTED/REJECT, 7 remain WEBP_READY/PENDING with per-SKU hold notes. Public dashboard snapshot updated; 5 rejected IDs excluded from main candidate grid. V11 SOURCE-QA-AUDIT.json and gallery labels published.
+- Pixel-level QA PASS: 0. Rights UNKNOWN for all 12. Production eligible 0.
+- Next: prepare V12 from 401 safe unique SKUs, excluding all V11 IDs and prior candidate/QA dispositions; reconcile the separate 45-entry reserve without duplicate processing. Keep 20-way parallel discovery and incremental Neon sync.

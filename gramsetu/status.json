@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T07:49:57.996434+00:00",
+  "updated_at": "2026-12-08T07:53:08.995Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -6289,30 +6289,30 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-08T07:43:05.209Z",
-    "completed_batch": "V10 pending-only 100-SKU",
-    "workflow_run_id": "48009452706",
-    "workflow_run_number": 13,
+    "at": "2026-12-08T07:53:08.995Z",
+    "completed_batch": "V11 pending-only 100-SKU",
+    "workflow_run_id": "48013714236",
+    "workflow_run_number": 14,
     "workflow_status": "SUCCESS",
     "shards_successful": 20,
+    "shards_total": 20,
+    "candidate_webp_files": 12,
+    "pending_or_skipped": 88,
     "qa": {
-      "source_reject": 10,
+      "source_reject": 5,
       "source_hold": 7,
       "visual_pixel_pass": 0,
       "visual_pixel_pending": 7
     },
-    "remaining_queue": 546,
-    "next_batch": "V11 pending-only 100-SKU",
-    "next_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-V11-PENDING-100.json",
-    "next_action": "Prepare V11 from the remaining 546 unique pending-only SKUs, excluding every V10 SKU and all previous active/processed candidates. Do not dispatch until V11 manifest, status, dashboard and continuity are committed.",
+    "remaining_safe_queue": 401,
+    "reconciliation_reserve": 45,
+    "next_batch": "V12 pending-only 100-SKU",
+    "next_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-V12-PENDING-100.json",
+    "next_action": "Prepare V12 from 401 remaining safe unique SKUs, excluding all V11 manifest IDs and every prior active/processed/QA-disposition ID. Reconcile the separate 45-entry reserve in parallel.",
     "user_side_human_approval_required": false,
     "rights_status": "UNKNOWN",
     "production_eligible": 0,
-    "note": "V10 aggregate and Neon sync succeeded. Source-level audit rejected 10 mismatched candidates and held 7 for pixel/branding/rights checks. No candidate received pixel-level QA PASS.",
-    "shards_total": 20,
-    "candidate_webp_files": 17,
-    "pending_or_skipped": 83,
-    "candidate_visual_qa_pending": 17
+    "note": "V11 run #14 succeeded across 20/20 shards and aggregate/Neon sync. 12 WebP candidates: 5 source/SKU rejects, 7 source holds; no pixel-level QA PASS. Production remains 0."
   },
   "visual_brand_screen_candidates": 244,
   "v7_2_benchmark": {
@@ -6421,7 +6421,7 @@
     "pending_or_skipped": 88,
     "dashboard_candidates_added": 12,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED"
+    "status": "CANDIDATE_ONLY_SOURCE_QA_REVIEW_REQUIRED"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -6526,6 +6526,7 @@
     "CRAFT-0088",
     "CRAFT-0089",
     "CRAFT-0091",
+    "FRD-002",
     "FRD-010",
     "FRD-012",
     "FRD-013",
@@ -6593,6 +6594,7 @@
     "OPP-0016",
     "OPP-0021",
     "OPP-0028",
+    "OPP-0042",
     "OPP-0064",
     "OPP-0077",
     "OPP-0094",
@@ -6600,9 +6602,12 @@
     "OPP-0115",
     "OPP-0116",
     "OPP-0123",
+    "OPP-0126",
+    "OPP-0127",
     "OPP-0128",
     "OPP-0133",
-    "OPP-0134"
+    "OPP-0134",
+    "OPP-0135"
   ],
   "qa_hold_candidates": [
     {
@@ -6708,6 +6713,34 @@
     {
       "product_id": "MP-0252",
       "reason": "General DIY stone-craft source; Jabalpur origin and exact SKU identity not established."
+    },
+    {
+      "product_id": "KBR-01-066",
+      "reason": "Dairy-company homepage; exact elaichi milk product image and brand-free status unverified."
+    },
+    {
+      "product_id": "KBR-01-071",
+      "reason": "Rasgulla stock-image page is bot-blocked; pixels and usage rights unverified."
+    },
+    {
+      "product_id": "KBR-01-072",
+      "reason": "Rasmalai product listing matches dessert form, but pixels, packaging/brand and rights unverified."
+    },
+    {
+      "product_id": "KBR-01-077",
+      "reason": "Basundi recipe page, not a seller/product listing; exact product image and rights unverified."
+    },
+    {
+      "product_id": "KBR-01-079",
+      "reason": "Kheer recipe page, not a seller/product listing; exact product image and rights unverified."
+    },
+    {
+      "product_id": "KBR-05-030",
+      "reason": "Panchagavya shaving cream is related but not the exact skin-cream SKU; pixels and branding need review."
+    },
+    {
+      "product_id": "OPP-0129",
+      "reason": "Turkish stone-craft supplier; Jabalpur origin and exact SKU form not established."
     }
   ],
   "pages_deployment": {
@@ -7059,29 +7092,27 @@
       "pending_discovery_skus": 121
     },
     "latest_run": {
-      "run_id": "48009452706",
-      "run_number": 13,
-      "batch": "GRAMSETU-V10-PENDING-ONLY-100",
+      "run_id": "48013714236",
+      "run_number": 14,
+      "batch": "GRAMSETU-V11-PENDING-ONLY-100",
       "conclusion": "SUCCESS",
       "requested_skus": 100,
       "shards_completed": 20,
-      "candidate_webp_files": 17,
-      "pending_or_skipped": 83,
-      "brand_status_pending": 17,
-      "product_form_pending": 17,
-      "rights_status": "UNKNOWN",
-      "production_eligible": 0,
-      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48009452706/gallery/",
-      "results_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48009452706/gallery/results.json",
+      "candidate_webp_files": 12,
+      "pending_or_skipped": 88,
       "source_qa": {
-        "rejected": 10,
+        "rejected": 5,
         "hold": 7,
         "pixel_level_visual_qa_pass": 0,
         "pixel_level_visual_qa_pending": 7
-      }
+      },
+      "rights_status": "UNKNOWN",
+      "production_eligible": 0,
+      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48013714236/gallery/",
+      "results_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48013714236/gallery/results.json"
     },
     "latest_candidate_grid": {
-      "snapshot_records": 216,
+      "snapshot_records": 228,
       "snapshot_unique_skus": 206,
       "latest_v10_records": 17,
       "latest_v9_records": 16,
@@ -7089,7 +7120,11 @@
       "note": "Snapshot visual_candidates are preview records, not production images; the UI must deduplicate by SKU and filter rejects.",
       "v10_rejected": 10,
       "v10_hold": 7,
-      "v10_pass": 0
+      "v10_pass": 0,
+      "v11_records": 12,
+      "v11_rejected": 5,
+      "v11_hold": 7,
+      "v11_pass": 0
     },
     "screenshot_counter_audit": {
       "reported_review_only_webp_count": 204,
@@ -7126,10 +7161,24 @@
       "uncategorized": 1
     },
     "priority": "P1 first within each category",
-    "status": "MANIFEST_COMMITTED_TRIGGER_PENDING",
+    "status": "COMPLETED",
     "human_approval_required": false,
     "production_eligible": 0,
     "rights_status": "UNKNOWN",
-    "manifest_commit": "edff650ef96f0de25803e4a67e9828176b8419cd"
+    "manifest_commit": "edff650ef96f0de25803e4a67e9828176b8419cd",
+    "workflow_status": "success",
+    "workflow_run_id": "48013714236",
+    "workflow_run_number": 14,
+    "shards_successful": 20,
+    "shards_total": 20,
+    "candidate_webp_files": 12,
+    "no_candidate_or_pending": 88,
+    "source_audit": {
+      "rejected": 5,
+      "hold": 7,
+      "visual_pixel_qa_pass": 0,
+      "visual_pixel_qa_pending": 7
+    },
+    "source_audit_method": "Source-page product identity and SKU semantic check; pixel-level inspection not claimed."
   }
 }
