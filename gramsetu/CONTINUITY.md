@@ -3799,3 +3799,10 @@
 - Dashboard's old 204 count was stale. Correct top metric is 210 WEBP_READY candidate records across 166 unique SKUs (207 hashed rows / 172 distinct hashes). Candidate ledger, public snapshot and media_assets ledger are shown separately.
 - Fixed dashboard JS to use the reconciled candidate-ledger values rather than stale media_assets totals or Math.max merges. Snapshot counts are deduplicated by SKU in the browser renderer; rejected IDs remain filtered.
 - The final safe queue is 0 after V16. A 45-entry discrepancy remains between V10's reported 546 remaining and the conservative 501-SKU reconstructed queue. Those 45 are not yet identified as distinct SKUs; keep reconciliation reserve open and do not mark the 1,110 refresh queue complete.
+
+
+## 47. Public dashboard continuity text refreshed — 8 December 2026
+
+- Replaced the stale V7.2-only project continuity paragraph in the main dashboard with the current V16 checkpoint.
+- Added direct links to V10–V16 source QA audit JSON files.
+- Dashboard now states: V16 OPP-0096 is held for brand/pixel/rights verification; V10–V16 runs succeeded; safe pending queue 0; 45 historical queue entries remain unresolved; rights UNKNOWN; production embeds 0.
