@@ -1,0 +1,47 @@
+name: GramSetu Zero-Cost Autonomous Retry Dispatcher
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: gramsetu-zero-cost-retry-dispatcher
+  cancel-in-progress: false
+jobs:
+  dispatch-next-safe-wave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check prior run and build bounded retry manifest
+        id: queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/gramsetu_autonomous_retry_dispatch.py | tee /tmp/gramsetu-dispatch.json
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          d=json.load(open('/tmp/gramsetu-dispatch.json'))
+          print("dispatch="+d.get("dispatch","UNKNOWN"))
+          print("manifest="+d.get("manifest",""))
+          PY
+      - name: Commit retry queue and execution pointer
+        if: steps.queue.outputs.dispatch == 'READY'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-*.json gramsetu/parallel-image-factory-v3/AUTO-RETRY-STATE.json gramsetu/parallel-image-factory-v3/EXECUTE-V7.json
+          git commit -m "GramSetu: queue bounded zero-cost autonomous retry wave"
+          git push origin HEAD:main
+      - name: Dispatch the existing 20-worker V7 matrix
+        if: steps.queue.outputs.dispatch == 'READY'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run gramsetu-image-factory-v7.yml --ref main
