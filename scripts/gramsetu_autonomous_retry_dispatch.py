@@ -55,7 +55,8 @@ for pid in sorted(backlog):
 selected_ids=eligible[:MAX_WAVE]
 for pid in selected_ids:
     attempts[pid]=int(attempts.get(pid,0))+1
-backlog.difference_update(selected_ids)
+# Keep selected IDs in backlog until a later successful V7 result publishes them.
+# This makes dispatch failures and interrupted runs recoverable without losing SKUs.
 backlog.difference_update(exhausted)
 state["backlog"]=sorted(backlog)
 state["last_source_run"]=run_id
