@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T13:55:00+05:30",
+  "updated_at": "2026-12-08T14:00:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -5849,12 +5849,12 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-08T13:55:00+05:30",
+    "at": "2026-12-08T14:00:00+05:30",
     "completed_batch": "V9 100-SKU pending-only",
     "workflow_run_id": "48009452706",
     "workflow_run_number": 13,
     "workflow_status": "in_progress",
-    "shards_successful": 20,
+    "shards_successful": 5,
     "qa": {
       "pass": 12,
       "hold": 4,
@@ -5867,7 +5867,8 @@
     "user_side_human_approval_required": false,
     "rights_status": "UNKNOWN",
     "production_eligible": 0,
-    "note": "V10 run #13 created automatically; prepare job is in progress."
+    "note": "V10 run #13 created automatically; prepare job is in progress.",
+    "shards_total": 20
   },
   "visual_brand_screen_candidates": 215,
   "v7_2_benchmark": {
@@ -6519,6 +6520,8 @@
     "dispatch_note": "V10 run #13 was created automatically from the EXECUTE-V7.json push trigger. Do not dispatch a duplicate.",
     "workflow_run_number": 13,
     "workflow_status": "in_progress",
-    "dispatch_commit": "981cf0c19f01d5671c4309c609008e21240f0c6e"
+    "dispatch_commit": "981cf0c19f01d5671c4309c609008e21240f0c6e",
+    "shards_successful": 5,
+    "shards_total": 20
   }
 }
