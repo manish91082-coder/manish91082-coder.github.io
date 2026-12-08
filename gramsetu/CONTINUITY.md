@@ -3565,7 +3565,7 @@
 
 ## 27. Resume checkpoint: Pages #698 verified; V8 dispatch still blocked — 8 December 2026
 
-- Verified GitHub Pages run #698 (run ID 47901860704) completed SUCCESS for commit 1a8148c2e37f7abe9cdf79b17187062685b7e49ac. This confirms the dashboard correction deployment completed.
+- Verified GitHub Pages run #698 (run ID 47901860704) completed SUCCESS for commit 1a8148c2e37a50a812c0452aaa984505aba792de. This confirms the dashboard correction deployment completed.
 - Rechecked the canonical V8 manifest: 100 SKUs, category quotas intact, pending-only source queue 846, active Neon SKUs excluded 264, previously processed V7/controlled IDs excluded 102. The manifest itself is READY; no discovery run has started.
 - Updated EXECUTE-V7.json to an auto-start request and committed it as e06784074e9139c60728bf2b84decbe124ae8211. The workflow has a push path filter for EXECUTE-V7.json, but no Actions run was created for this commit. GitHub content commits made through the connected GitHub app do not provide a reliable workflow trigger in this environment; do not claim the V8 workers started.
 - GitHub connector exposes workflow-run reads and reruns but no workflow_dispatch action. TinyFish browser automation previously returned an insufficient-wallet error and explicitly must not be retried until funded. Preserve the zero-cost path: one manual Run workflow click on the existing workflow page, branch main. This is an execution trigger only, not image approval.
