@@ -4006,4 +4006,7 @@
 - Neon: incremental and final candidate sync; candidate-only, rights UNKNOWN, production eligible 0.
 - Publication recovery: use race-safe fetch/reset/re-aggregate/Neon-sync/push loop to prevent concurrent workflow pushes from losing this gallery.
 - Image policy: correct SKU/product form and no visible company brand/logo/name; generic product text and plain unbranded packaging allowed. Candidate status remains preview-only until SKU-level semantic/brand QA; rights review is separate and does not block preview.
-- Next: verify gallery files on main, main catalogue rendering, Neon snapshot counts, and GitHub Pages deployment; then reconcile pending SKUs before next bounded retry wave.
+- Main HTML integration: 59 SKU-specific cards added to `gramsetu/index.html` in commit `9f2df4a3191a248a792686c1b8d8b693c63b9430`; standalone gallery link added. Static HTML section verified at 59 cards; repository contains 59/59 corresponding WebP files.
+- GitHub Pages deployment for the HTML integration: run `48053709284` SUCCESS.
+- Neon public snapshot and project continuity updated with 59 candidate rows, 20/20 shards, 141 pending/no-clean-match, rights UNKNOWN, and production eligible 0.
+- Next: SKU-level brand/product-form QA on the 59 preview candidates, then continue remaining no-clean-match SKUs in bounded 200-SKU waves.
