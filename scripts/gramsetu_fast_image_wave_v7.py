@@ -20,6 +20,7 @@ BAD=re.compile(r"watermark|logo|banner|sprite|icon|avatar|infographic|collage|po
 # as image evidence. Keep this configurable via GRAMSETU_SOURCE_DENYLIST.
 DEFAULT_DENYLIST={"dreamstime.com","freepik.com","vecteezy.com","pikbest.com","istockphoto.com","rawpixel.com","ftcdn.net","depositphotos.com","pngtree.com","stock.adobe.com","shutterstock.com","gettyimages.com","123rf.com","alamy.com","canstockphoto.com","bigstockphoto.com","stockvault.net","picfair.com","turbosquid.com","nicepng.com","pinterest.com","youtube.com","youtu.be"}
 DENYLIST={x.strip().lower() for x in os.environ.get("GRAMSETU_SOURCE_DENYLIST",",".join(sorted(DEFAULT_DENYLIST))).split(",") if x.strip()}
+NON_PRODUCT_SOURCE = re.compile(r"\\b(?:facts?\\.net|news|association|initiative|high jump|supply chain|identification system|pics? in hd|images? png|3d model|blog|how to|tutorial|guide|article|spoiler|tonight|wwe|scheme|athletics)\\b|similarpng|pngitem|pngall|free transparent backgrounds",re.I)
 def source_blocked(page_url,image_url):
     for value in (page_url or "", image_url or ""):
         host=(urlparse(value).hostname or "").lower()
@@ -81,6 +82,21 @@ def passes_product_form_gate(item,title,page_url):
       (("gond painting","gond art"),("gond art","gond painting","tribal painting","folk painting"),("generic wood wall panel","natural wood art wall panel")),
       (("terracotta toys","terracotta home decor"),("terracotta toy","terracotta decor","terracotta figurine","clay figurine"),("pottery ideas","decor ideas","flower pot")),
       (("seasonal dal","grain combo","dal grain combo"),("dal combo","pulse combo","grain combo","lentil mix","pulses mix","mixed grains"),("processing equipment","pulses processing"))
+      (("pharma grade gomutra base",),("gomutra base","cow urine base","cow urine extract","gomutra extract"),("ghanvati","tablet","capsule")),
+      (("green gas pack",),("biogas kit","bio cng","compressed biogas","biogas cylinder"),("camping gas","propane","butane","lpg")),
+      (("carbon credit energy unit",),("carbon credit certificate","carbon offset credit","carbon credit token"),("initiative","energy led","offset initiative")),
+      (("green impact combo",),("green impact combo","impact combo kit","eco impact kit"),("impact driver","3d model","cordless tool")),
+      (("university research pack",),("university research pack","research kit","laboratory kit","lab pack"),("wooden spoon","spoon","cutlery")),
+      (("premium liquid bio fertilizer",),("liquid bio fertilizer","biofertilizer","bio fertilizer"),("ammonium sulphate","ammonium sulfate","chemical fertilizer","urea")),
+      (("industrial microbial culture",),("microbial culture","bio culture","bacterial culture","industrial microbial"),("identification system","identification kit")),
+      (("heritage panchgavya series",),("panchgavya series","panchgavya collection","heritage panchgavya"),("pain relief","single pain relief product")),
+      (("gomutra mega value kit",),("gomutra kit","cow urine kit","mega value kit"),("gomutra cow urine","single bottle","ark bottle")),
+      (("raw biogas",),("raw biogas","biogas raw gas","raw bio gas"),("wwe","tonight","spoiler","news")),
+      (("sewage treatment activator",),("sewage treatment activator","effluent treatment bio activator","bio activator"),("separator","screw press","machine")),
+      (("flower crop nutrient",),("flower crop nutrient","flowering plant fertilizer","flower nutrient"),("pics","photos","images","hd")),
+      (("global horticulture pack",),("horticulture pack","nursery pack","garden input pack"),("energy","supply chain","crisis")),
+      (("high value nursery input",),("nursery input","nursery plant nutrient","seedling input"),("high jump","athletics")),
+      (("vehicle grade bio cng",),("vehicle grade bio cng","bio cng","compressed biogas"),("scheme","university","buses","news")),
     ]
     for triggers,required,forbidden in rules:
         if any(norm(k) in n for k in triggers):
@@ -238,6 +254,7 @@ def search_item(item):
             if not image_url or image_url in seen: continue
             seen.add(image_url)
             if source_blocked(page_url,image_url): continue
+            if NON_PRODUCT_SOURCE.search(title): continue
             if BAD.search(title+" "+image_url): continue
             if not has_material_evidence(item,title,page_url,image_url): continue
             title_tokens=toks(title+" "+urlparse(image_url).path.replace("-"," "))
