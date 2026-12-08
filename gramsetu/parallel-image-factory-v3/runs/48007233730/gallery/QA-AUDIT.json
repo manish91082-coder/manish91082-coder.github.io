@@ -1,0 +1,182 @@
+{
+  "project": "GramSetu",
+  "run_id": 48007233730,
+  "reviewed_at": "2026-12-08",
+  "requested_skus": 100,
+  "raw_candidate_images": 20,
+  "shards_completed": 20,
+  "unique_manifest_skus_processed": 100,
+  "qa_method": "Full-resolution visual inspection of candidate WebP files and source-page/product-title cross-check. User-side approval disabled.",
+  "disposition": {
+    "pass": 5,
+    "hold": 1,
+    "reject": 14,
+    "visible_gallery_cards": 6
+  },
+  "production_eligible": 0,
+  "rights_status": "UNKNOWN",
+  "human_approval_required": false,
+  "duplicate_wave_note": "Second execution repeated the same 100-SKU manifest. Twelve candidate SKU IDs overlap run 48006382243 and are excluded from canonical unique-SKU totals.",
+  "decisions": [
+    {
+      "product_id": "MP-0119",
+      "qa_status": "REJECT",
+      "reason": "Repeated SKU from same manifest; retain run 10 canonical image.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": false
+    },
+    {
+      "product_id": "MP-0246",
+      "qa_status": "REJECT",
+      "reason": "Repeated SKU; Nilgiris source is not Chanderi.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": false
+    },
+    {
+      "product_id": "MP-0270",
+      "qa_status": "HOLD",
+      "reason": "Clarified butter shown; exact ghee-residue food form unproven.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "MP-0041",
+      "qa_status": "REJECT",
+      "reason": "Repeated SKU; retain run 10 canonical image.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": false
+    },
+    {
+      "product_id": "LOCAL-0006",
+      "qa_status": "REJECT",
+      "reason": "Repeated SKU; raw lentils are not dal-bafla.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": false
+    },
+    {
+      "product_id": "MP-0054",
+      "qa_status": "PASS",
+      "reason": "Orange marmalade/preserve; no visible brand.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "MP-0077",
+      "qa_status": "REJECT",
+      "reason": "Repeated SKU; commercial bottle label.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": false
+    },
+    {
+      "product_id": "KBR-01-009",
+      "qa_status": "REJECT",
+      "reason": "Repeated SKU; illustrative graphic, not product photo.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": false
+    },
+    {
+      "product_id": "LOCAL-0011",
+      "qa_status": "REJECT",
+      "reason": "Raw pulses, not Indori dal-bafla.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "MP-0086",
+      "qa_status": "REJECT",
+      "reason": "Repeated SKU; retain run 10 canonical image.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": false
+    },
+    {
+      "product_id": "KBR-05-005",
+      "qa_status": "REJECT",
+      "reason": "Repeated SKU; branded Panchagavya container.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": false
+    },
+    {
+      "product_id": "MP-0087",
+      "qa_status": "REJECT",
+      "reason": "Repeated SKU; retain run 10 canonical image.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": false
+    },
+    {
+      "product_id": "MP-0033",
+      "qa_status": "REJECT",
+      "reason": "Repeated SKU; ginger powder, not whole Niwari ginger.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": false
+    },
+    {
+      "product_id": "KBR-01-018",
+      "qa_status": "PASS",
+      "reason": "Plain cottage-cheese wheel; correct visible product form.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "KBR-01-020",
+      "qa_status": "PASS",
+      "reason": "Plain whipped cream form; no visible brand.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "KBR-01-022",
+      "qa_status": "REJECT",
+      "reason": "Repeated SKU; visible TAZO brand/text.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": false
+    },
+    {
+      "product_id": "MP-0071",
+      "qa_status": "REJECT",
+      "reason": "Visible MRD/Royal Delight brand and bottle label.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "MP-0072",
+      "qa_status": "PASS",
+      "reason": "Unbranded whole mustard seeds; exact form.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "MP-0009",
+      "qa_status": "PASS",
+      "reason": "Bhopal zari/zardozi embroidered textile; source identifies Bhopal craft.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": true
+    },
+    {
+      "product_id": "MP-0084",
+      "qa_status": "REJECT",
+      "reason": "Repeated SKU; visible text overlay.",
+      "rights_status": "UNKNOWN",
+      "production_eligible": false,
+      "canonical_sku_decision": false
+    }
+  ]
+}
