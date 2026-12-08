@@ -3950,3 +3950,15 @@
 - Added `.github/workflows/gramsetu-zero-cost-retry-dispatcher.yml` and `scripts/gramsetu_autonomous_retry_dispatch.py`. Scheduled every 30 minutes; skips while a V7 run is active; reads the latest successful run's pending/no-clean-match IDs; retains a backlog; dispatches up to 200 IDs per retry wave; caps each SKU at 3 additional attempts; uses the same 20-way V7 matrix and existing Neon/GitHub/Pages path. These new scheduled retry components are committed but have not yet completed their first scheduled runtime test.
 - No TinyFish, paid image-search API, paid browser, or new subscription is used. GitHub Actions and Neon use existing configured accounts/quotas; usage remains subject to their free-tier limits.
 - No claim of 1,110 completed images is made. Discovery candidates remain review-only; production approval stays 0 until product-form, pixel/brand and reuse-rights gates pass.
+
+
+## 52. V7 full 1,110-SKU sweep completed and HTML gallery integrated — 8 December 2026
+
+- GitHub Actions run #20 / ID 48024111745 completed successfully. All 20 discovery shards and the aggregate job succeeded; no failed jobs.
+- Canonical scope: 1,110 SKUs. Final run ledger: 96 unique image candidates published as WebP review assets; 1,014 pending/skipped; production eligible 0. This is a discovery sweep, not completion of the full catalogue.
+- Neon final run batch `GRAMSETU-V7-RUN-48024111745`: 96 rows / 96 distinct product IDs, all with image URLs. Per-shard incremental batches were also synced. Neon total rows reported across all run-specific batch labels: 177 rows / 105 distinct SKUs because the ledger retains both consolidated and shard-level batch rows; do not sum them as unique products.
+- Integrated all 96 actual run image files into `gramsetu/index.html` in a dedicated review-only gallery section. Each card uses its own SKU-specific WebP file and source-page link where available; no generic placeholders. Cards are explicitly marked candidate-only and not production-approved.
+- Public review gallery: `gramsetu/parallel-image-factory-v3/runs/48024111745/gallery/`. Main catalogue remains `https://manish91082-coder.github.io/gramsetu/`.
+- Result discrepancy resolved: the top-level aggregate `candidate_images` and top-level `published` arrays both equal 96; the report-level sum must not be used as an independent total because of report aggregation semantics. The 1,014 pending/skipped IDs are preserved for retry waves.
+- Retry dispatcher audit: master manifest schema correctly uses `items`; aggregate result schema exposes top-level `pending` and `published` arrays, matching the script. The dispatcher has not yet completed a scheduled runtime test. It will retry at most 200 IDs per wave, maximum 3 additional attempts per SKU, only after a successful completed V7 run and when no V7 run is active.
+- No paid browser or paid search API used. Production approval remains 0; all new assets remain preview/review-only pending exact product-form, pixel/brand and reuse-rights review.
