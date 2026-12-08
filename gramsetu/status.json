@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T07:13:48.999176+00:00",
+  "updated_at": "2026-12-08T13:30:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -3279,21 +3279,6 @@
       "review_notes": "Bhopal zari/zardozi embroidered textile visible; source identifies Bhopal craft."
     },
     {
-      "product_id": "KBR-01-035",
-      "product_name": "पीने वाला योगर्ट (Drinking Yogurt)",
-      "category": "dairy",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-01-035.webp",
-      "source_page_url": "https://www.emojis.com/emoji/cup-of-greek-yogurt-open-with-smooth-creamy-white-surface-soft-swirls-and-gent-Qqt2958AZG1",
-      "source_image_url": "https://imgproxy.attic.sh/insecure/f:webp/q:90/w:1920/plain/https://attic.sh/1rg3wv852iv39c2x4rxjye4fiqog",
-      "source_title": "cup of Greek yogurt, open with smooth creamy white surface, soft swirls and gentle peaks, dense ...",
-      "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
-      "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
-    },
-    {
       "product_id": "MP-0155",
       "product_name": "tomato puree / pulp",
       "category": "produce",
@@ -3302,11 +3287,16 @@
       "source_image_url": "https://cdn.vilgain.com/image/product/detail-photo-desktop/68d7d100-8a35-4be3-b4dc-791e1ef23bb7?v=1776246835",
       "source_title": "Organic Tomato Puree, No Added Salt | Vilgain",
       "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "brand_status": "PASS",
+      "visual_brand_status": "PASS",
+      "product_form_status": "PASS",
+      "review_status": "VISUAL_QA_PASS",
       "rights_status": "UNKNOWN",
+      "preview_only": true,
+      "human_approval_required": false,
+      "production_eligible": false,
       "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_notes": "Autonomous exact-form/brand-free visual QA PASS; preview only."
     },
     {
       "product_id": "KBR-01-036",
@@ -3317,11 +3307,16 @@
       "source_image_url": "https://images.milkandmore.co.uk/image/upload/w_iw/f_auto,q_auto:eco/d_back_up_image.jpg,w_1200,c_scale/v1/products/75103_2.jpg",
       "source_title": "Derby Hill Dairy Strawberry Milkshake in Glass | Milk & More",
       "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "brand_status": "PASS",
+      "visual_brand_status": "PASS",
+      "product_form_status": "PASS",
+      "review_status": "VISUAL_QA_PASS",
       "rights_status": "UNKNOWN",
+      "preview_only": true,
+      "human_approval_required": false,
+      "production_eligible": false,
       "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_notes": "Autonomous exact-form/brand-free visual QA PASS; preview only."
     },
     {
       "product_id": "KBR-02-018",
@@ -3332,11 +3327,16 @@
       "source_image_url": "https://www.biofertilizermachine.com/wp-content/uploads/2019/01/Organic-fertilizer-granules-2-2.jpg",
       "source_title": "Cow Dung Organic Fertilizer Production Line - bio pellet fertilizer ...",
       "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "brand_status": "PASS",
+      "visual_brand_status": "PASS",
+      "product_form_status": "PASS",
+      "review_status": "VISUAL_QA_PASS",
       "rights_status": "UNKNOWN",
+      "preview_only": true,
+      "human_approval_required": false,
+      "production_eligible": false,
       "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_notes": "Autonomous exact-form/brand-free visual QA PASS; preview only."
     },
     {
       "product_id": "KBR-01-037",
@@ -3347,11 +3347,16 @@
       "source_image_url": "https://actnss.org/wordpress/wp-content/uploads/2022/08/milk-splashing-strawberry-chocolate.jpg",
       "source_title": "Is flavoured milk good for kids? | ACT Nutrition Support Service",
       "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "brand_status": "PASS",
+      "visual_brand_status": "PASS",
+      "product_form_status": "PASS",
+      "review_status": "VISUAL_QA_PASS",
       "rights_status": "UNKNOWN",
+      "preview_only": true,
+      "human_approval_required": false,
+      "production_eligible": false,
       "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_notes": "Autonomous exact-form/brand-free visual QA PASS; preview only."
     },
     {
       "product_id": "MP-0248",
@@ -3362,11 +3367,16 @@
       "source_image_url": "https://www.bernardbeneito.com/wp-content/uploads/2018/09/current-wrought-iron-wall-art-intended-for-wall-art-luxury-wood-and-iron-wall-art-wood-and-iron-wall-art.jpg",
       "source_title": "The Enduring Charm of Wrought Iron Wall Decor",
       "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
+      "brand_status": "PASS",
+      "visual_brand_status": "PASS",
       "product_form_status": "PENDING",
+      "review_status": "VISUAL_QA_HOLD",
       "rights_status": "UNKNOWN",
+      "preview_only": true,
+      "human_approval_required": false,
+      "production_eligible": false,
       "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_notes": "Wrought-iron wall art form visible, but Dindori provenance is not established."
     },
     {
       "product_id": "KBR-01-038",
@@ -3377,11 +3387,16 @@
       "source_image_url": "https://images.fineartamerica.com/images-medium-large-5/chocolate-milk-jack-andersen.jpg",
       "source_title": "Chocolate Milk by Jack Andersen",
       "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "brand_status": "PASS",
+      "visual_brand_status": "PASS",
+      "product_form_status": "PASS",
+      "review_status": "VISUAL_QA_PASS",
       "rights_status": "UNKNOWN",
+      "preview_only": true,
+      "human_approval_required": false,
+      "production_eligible": false,
       "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_notes": "Autonomous exact-form/brand-free visual QA PASS; preview only."
     },
     {
       "product_id": "MP-0035",
@@ -3392,11 +3407,16 @@
       "source_image_url": "https://nativesweetsandsnacks.com/wp-content/uploads/2021/11/basmati-ricej.jpg",
       "source_title": "Basmati Rice |Send Sweets to USA |Sweet delivery in USA",
       "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
+      "brand_status": "PASS",
+      "visual_brand_status": "PASS",
       "product_form_status": "PENDING",
+      "review_status": "VISUAL_QA_HOLD",
       "rights_status": "UNKNOWN",
+      "preview_only": true,
+      "human_approval_required": false,
+      "production_eligible": false,
       "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_notes": "Basmati rice form visible, but Raisen origin is not established."
     },
     {
       "product_id": "MP-0256",
@@ -3407,41 +3427,16 @@
       "source_image_url": "https://loomandstars.com/cdn/shop/files/white-handloom-khadi-cotton-fabric.jpg?v=1685629963&width=1445",
       "source_title": "Essential Handloom Cotton – Loom and Stars",
       "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
+      "brand_status": "PASS",
+      "visual_brand_status": "PASS",
       "product_form_status": "PENDING",
+      "review_status": "VISUAL_QA_HOLD",
       "rights_status": "UNKNOWN",
+      "preview_only": true,
+      "human_approval_required": false,
+      "production_eligible": false,
       "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
-    },
-    {
-      "product_id": "KBR-01-039",
-      "product_name": "कॉफी मिल्क (Coffee Milk)",
-      "category": "dairy",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-01-039.webp",
-      "source_page_url": "https://www.pngitem.com/middle/hmobxim_coffee-milk-hd-png-download/",
-      "source_image_url": "https://www.pngitem.com/pimgs/m/529-5298326_coffee-milk-hd-png-download.png",
-      "source_title": "Coffee Milk, HD Png Download , Transparent Png Image - PNGitem",
-      "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
-      "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
-    },
-    {
-      "product_id": "LOCAL-0018",
-      "product_name": "उज्जैन दाल-बाफला",
-      "category": "local-food",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/LOCAL-0018.webp",
-      "source_page_url": "https://noana.eu/products/pulses/",
-      "source_image_url": "https://noana.eu/wp-content/uploads/2021/08/PULSES-_-Red-Lentils-unpeeled-1024x767.jpg",
-      "source_title": "Pulses – Noana",
-      "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
-      "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_notes": "Handloom cotton fabric visible, but Sarangpur origin is not established."
     },
     {
       "product_id": "KBR-02-026",
@@ -3452,11 +3447,16 @@
       "source_image_url": "https://st1.photogallery.ind.sh/wp-content/uploads/indiacom/ganeshs-idol-made-of-cow-dung-201609-1473665637.jpg?impolicy=Medium_Widthonly&w=700",
       "source_title": "Ganesh’s idol made of cow dung",
       "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "brand_status": "PASS",
+      "visual_brand_status": "PASS",
+      "product_form_status": "PASS",
+      "review_status": "VISUAL_QA_PASS",
       "rights_status": "UNKNOWN",
+      "preview_only": true,
+      "human_approval_required": false,
+      "production_eligible": false,
       "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_notes": "Autonomous exact-form/brand-free visual QA PASS; preview only."
     },
     {
       "product_id": "KBR-02-027",
@@ -3467,86 +3467,16 @@
       "source_image_url": "https://www.gaonkihaat.com/wp-content/uploads/2022/09/DSC_8745-1024x683.jpg",
       "source_title": "Lakhsmi Ji Idol Made with Desi Cow Dung – Gaon Ki Haat",
       "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "brand_status": "PASS",
+      "visual_brand_status": "PASS",
+      "product_form_status": "PASS",
+      "review_status": "VISUAL_QA_PASS",
       "rights_status": "UNKNOWN",
+      "preview_only": true,
+      "human_approval_required": false,
+      "production_eligible": false,
       "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
-    },
-    {
-      "product_id": "KBR-04-004",
-      "product_name": "बायोगैस हीट एनर्जी (Biogas Heat Energy)",
-      "category": "biogas",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-04-004.webp",
-      "source_page_url": "https://www.skyscrapercity.com/threads/renewable-energy-for-india.868674/page-69",
-      "source_image_url": "https://mysuruinfrahub.com/wp-content/uploads/2023/12/2301.i105.005.S.m005.c13.isometric-biogas_11zon.jpg",
-      "source_title": "Renewable Energy For India | Page 69 | SkyscraperCity Forum",
-      "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
-      "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
-    },
-    {
-      "product_id": "FRD-021",
-      "product_name": "मूंग दाल",
-      "category": "pulses",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/FRD-021.webp",
-      "source_page_url": "https://www.buhlergroup.com/global/en/industries/Pulses/Lentils.html",
-      "source_image_url": "https://dam.buhlergroup.com/rendition/8a9ee8807eb34afab5ae9f36b4a7ce8b/-FJPG-TwebTeaser_4x3-S1024x768",
-      "source_title": "Lentils | Pulses Processing | Bühler Group",
-      "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
-      "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
-    },
-    {
-      "product_id": "FRD-010",
-      "product_name": "मल्टीग्रेन आटा",
-      "category": "flours",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/FRD-010.webp",
-      "source_page_url": "https://nulifemarket.com/gf/all-purpose-flour/",
-      "source_image_url": "https://nulifemarket.com/wp-content/uploads/2018/03/bowl_white-pearled-grain-flour.png",
-      "source_title": "Gluten Free All-Purpose Flour | Nu Life Market",
-      "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
-      "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
-    },
-    {
-      "product_id": "KBR-03-010",
-      "product_name": "पंचगव्य घोल (Panchgavya Solution)",
-      "category": "gomutra",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-03-010.webp",
-      "source_page_url": "https://www.gavayaamritam.com/product/panchgavya-pain-relief/",
-      "source_image_url": "https://www.gavayaamritam.com/wp-content/uploads/2022/11/pain-relife-oil.jpeg",
-      "source_title": "Panchgavya Pain Relief - Gavayaamritam",
-      "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
-      "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
-    },
-    {
-      "product_id": "KBR-04-008",
-      "product_name": "औद्योगिक Bio-CNG (Industrial Bio-CNG)",
-      "category": "biogas",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-04-008.webp",
-      "source_page_url": "https://www.renatohitech.in/",
-      "source_image_url": "https://cpimg.tistatic.com/09372324/b/4/Industrial-CNG-Plant.jpg",
-      "source_title": "Bio Ethanol Plant Manufacturer, Chemical Processing Plant at Best Price ...",
-      "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
-      "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_notes": "Autonomous exact-form/brand-free visual QA PASS; preview only."
     },
     {
       "product_id": "FRD-011",
@@ -3557,11 +3487,16 @@
       "source_image_url": "https://staticcookist.akamaized.net/wp-content/uploads/sites/22/2022/12/iStock-1066358590.jpg",
       "source_title": "Cornstarch Vs Corn Flour: Key Differences",
       "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "brand_status": "PASS",
+      "visual_brand_status": "PASS",
+      "product_form_status": "PASS",
+      "review_status": "VISUAL_QA_PASS",
       "rights_status": "UNKNOWN",
+      "preview_only": true,
+      "human_approval_required": false,
+      "production_eligible": false,
       "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_notes": "Autonomous exact-form/brand-free visual QA PASS; preview only."
     },
     {
       "product_id": "MP-0103",
@@ -3572,11 +3507,16 @@
       "source_image_url": "https://mediahub.debenhams.com/m5018705336749_natural_xl.jpeg",
       "source_title": "Storage | Set Of Two Kankyo Bamboo Storage Boxes | Premier Housewares",
       "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "brand_status": "PASS",
+      "visual_brand_status": "PASS",
+      "product_form_status": "PASS",
+      "review_status": "VISUAL_QA_PASS",
       "rights_status": "UNKNOWN",
+      "preview_only": true,
+      "human_approval_required": false,
+      "production_eligible": false,
       "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_notes": "Autonomous exact-form/brand-free visual QA PASS; preview only."
     },
     {
       "product_id": "MP-0163",
@@ -3587,11 +3527,16 @@
       "source_image_url": "https://theolivetwist.com/cdn/shop/products/tumeric.jpg?v=1606860634",
       "source_title": "Spice Blends available at The Olive Twist Page 2",
       "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
+      "brand_status": "PASS",
+      "visual_brand_status": "PASS",
       "product_form_status": "PENDING",
+      "review_status": "VISUAL_QA_HOLD",
       "rights_status": "UNKNOWN",
+      "preview_only": true,
+      "human_approval_required": false,
+      "production_eligible": false,
       "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_notes": "Clean powder image, but source does not establish exact turmeric spice-blend composition."
     },
     {
       "product_id": "MP-0152",
@@ -3602,11 +3547,16 @@
       "source_image_url": "https://www.yibamboo.com/wp-content/uploads/2023/10/woven-bamboo-trays-4.jpg",
       "source_title": "Woven Bamboo Trays | Wholesale Bamboo Products | Yi Bamboo",
       "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "brand_status": "PASS",
+      "visual_brand_status": "PASS",
+      "product_form_status": "PASS",
+      "review_status": "VISUAL_QA_PASS",
       "rights_status": "UNKNOWN",
+      "preview_only": true,
+      "human_approval_required": false,
+      "production_eligible": false,
       "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_notes": "Autonomous exact-form/brand-free visual QA PASS; preview only."
     },
     {
       "product_id": "MP-0141",
@@ -3617,26 +3567,16 @@
       "source_image_url": "https://www.hennacanada.ca/cdn/shop/products/etsyamla.jpg?v=1619897479&width=1946",
       "source_title": "Organic Amla Powder, 100g – Henna Canada",
       "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "brand_status": "PASS",
+      "visual_brand_status": "PASS",
+      "product_form_status": "PASS",
+      "review_status": "VISUAL_QA_PASS",
       "rights_status": "UNKNOWN",
+      "preview_only": true,
+      "human_approval_required": false,
+      "production_eligible": false,
       "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
-    },
-    {
-      "product_id": "MP-0146",
-      "product_name": "orange juice / squash",
-      "category": "produce",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/MP-0146.webp",
-      "source_page_url": "https://asiafarm.com.sg/product/orange-squash/",
-      "source_image_url": "https://asiafarm.com.sg/wp-content/uploads/2024/09/1L-Orange.png",
-      "source_title": "Orange Squash – Asia Farm",
-      "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
-      "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_notes": "Autonomous exact-form/brand-free visual QA PASS; preview only."
     },
     {
       "product_id": "KBR-01-033",
@@ -3647,11 +3587,16 @@
       "source_image_url": "https://myfoodstory.com/wp-content/uploads/2022/05/Mango-Shrikhand-1-1024x1536.jpg",
       "source_title": "Mango Shrikhand - My Food Story",
       "asset_status": "WEBP_READY",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "brand_status": "PASS",
+      "visual_brand_status": "PASS",
+      "product_form_status": "PASS",
+      "review_status": "VISUAL_QA_PASS",
       "rights_status": "UNKNOWN",
+      "preview_only": true,
+      "human_approval_required": false,
+      "production_eligible": false,
       "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY"
+      "review_notes": "Autonomous exact-form/brand-free visual QA PASS; preview only."
     }
   ],
   "reference_examples": [
@@ -5904,32 +5849,19 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-08T13:14:00+05:30",
-    "completed_batch": "V8 100-SKU pending-only",
-    "completed_runs": [
-      "48006382243",
-      "48007233730"
-    ],
-    "canonical_v8_qa": {
-      "pass": 12,
-      "hold": 2,
-      "reject": 16,
-      "unique_candidate_skus": 30,
-      "processed_unique_skus": 100,
-      "remaining_queue": 746
-    },
-    "next_batch": "V9 100-SKU pending-only",
-    "next_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-V9-PENDING-100.json",
-    "next_action": "Update EXECUTE-V7.json to V9 manifest and trigger one run; never repeat V8 manifest.",
-    "user_side_human_approval_required": false,
-    "rights_status": "UNKNOWN",
-    "production_eligible": 0,
+    "at": "2026-12-08T13:30:00+05:30",
+    "completed_batch": "V9 100-SKU pending-only",
     "workflow_run_id": "48008559269",
     "workflow_run_number": 12,
-    "workflow_status": "in_progress",
-    "note": "V9 started automatically from EXECUTE-V7.json push trigger; 20 discovery shards queued, prepare passed.",
-    "shards_successful": 12,
-    "shards_total": 20
+    "workflow_status": "SUCCESS",
+    "shards_successful": 20,
+    "qa": {
+      "pass": 12,
+      "hold": 4,
+      "reject": 10
+    },
+    "remaining_queue": 646,
+    "next_action": "Prepare V10 pending-only category-stratified manifest; exclude all V8 and V9 SKUs and historical active candidates."
   },
   "visual_brand_screen_candidates": 215,
   "v7_2_benchmark": {
@@ -6033,12 +5965,15 @@
   },
   "latest_v7_run": {
     "run_id": "48008559269",
+    "run_number": 12,
     "requested_skus": 100,
     "candidate_images": 25,
+    "published_candidate_entries": 26,
+    "unique_candidate_skus": 26,
     "pending_or_skipped": 75,
-    "dashboard_candidates_added": 25,
+    "dashboard_candidates_added": 26,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED"
+    "status": "AUTONOMOUS_QA_COMPLETE"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -6199,7 +6134,17 @@
     "KBR-01-022",
     "MP-0084",
     "LOCAL-0011",
-    "MP-0071"
+    "MP-0071",
+    "KBR-01-035",
+    "KBR-01-039",
+    "LOCAL-0018",
+    "KBR-04-004",
+    "FRD-021",
+    "FRD-023",
+    "FRD-010",
+    "KBR-03-010",
+    "KBR-04-008",
+    "MP-0146"
   ],
   "qa_hold_candidates": [
     {
@@ -6261,6 +6206,22 @@
     {
       "product_id": "MP-0270",
       "reason": "Clarified butter/ghee shown, but exact ghee-residue-based food form is not established."
+    },
+    {
+      "product_id": "MP-0248",
+      "reason": "Wrought-iron wall art form visible, but Dindori provenance is not established."
+    },
+    {
+      "product_id": "MP-0035",
+      "reason": "Basmati rice form visible, but Raisen origin is not established."
+    },
+    {
+      "product_id": "MP-0256",
+      "reason": "Handloom cotton fabric visible, but Sarangpur origin is not established."
+    },
+    {
+      "product_id": "MP-0163",
+      "reason": "Clean powder image, but source does not establish exact turmeric spice-blend composition."
     }
   ],
   "pages_deployment": {
@@ -6447,17 +6408,75 @@
       "services": 1
     },
     "priority": "P1 first within each category",
-    "status": "RUNNING",
+    "status": "QA_COMPLETE",
     "human_approval_required": false,
     "production_eligible": 0,
     "rights_status": "UNKNOWN",
     "manifest_commit": "644b839b3c842955f77f0b8a5beecc2a97615ea2",
     "workflow_run_id": "48008559269",
-    "dispatch_note": "Run #12 (48008559269) has started automatically. Prepare passed; discovery shards are executing. Do not manually dispatch another copy.",
+    "dispatch_note": "V9 completed successfully; 20/20 shards and aggregate/Neon sync succeeded. QA completed autonomously.",
     "workflow_run_number": 12,
-    "workflow_status": "in_progress",
+    "workflow_status": "SUCCESS",
     "dispatch_commit": "6ab6873581887d28d5b396798449c0889beaecdb",
-    "shards_successful": 12,
-    "shards_total": 20
+    "shards_successful": 20,
+    "shards_total": 20,
+    "worker_candidate_counter": 25,
+    "published_entries": 26,
+    "unique_candidate_skus": 26,
+    "qa_disposition": {
+      "pass": 12,
+      "hold": 4,
+      "reject": 10
+    },
+    "remaining_queue": 646,
+    "duplicate_binary_pairs": [
+      [
+        "FRD-021",
+        "FRD-023"
+      ]
+    ]
+  },
+  "v9_reconciled_execution": {
+    "batch": "GRAMSETU-V9-PENDING-ONLY-100",
+    "run_id": "48008559269",
+    "run_number": 12,
+    "conclusion": "SUCCESS",
+    "shards_completed": 20,
+    "requested_skus": 100,
+    "worker_candidate_counter": 25,
+    "published_entries": 26,
+    "unique_candidate_skus": 26,
+    "unique_binary_sha256": 25,
+    "duplicate_binary_pairs": [
+      [
+        "FRD-021",
+        "FRD-023"
+      ]
+    ],
+    "pending_or_skipped": 75,
+    "qa_disposition": {
+      "pass": 12,
+      "hold": 4,
+      "reject": 10,
+      "full_resolution_pending": 0
+    },
+    "no_clean_match_or_no_candidate": 74,
+    "remaining_queue": 646,
+    "user_side_human_approval_required": false,
+    "rights_status": "UNKNOWN",
+    "production_eligible": 0
+  },
+  "cumulative_v8_v9": {
+    "unique_skus_processed": 200,
+    "candidate_unique_skus": 56,
+    "qa_disposition": {
+      "pass": 24,
+      "hold": 6,
+      "reject": 26
+    },
+    "no_clean_match_or_no_candidate": 144,
+    "remaining_queue": 646,
+    "production_eligible": 0,
+    "rights_status": "UNKNOWN"
   }
 }
