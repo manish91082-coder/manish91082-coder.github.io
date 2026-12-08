@@ -1,0 +1,45 @@
+{
+  "project": "GramSetu",
+  "run_id": "48017230955",
+  "batch": "GRAMSETU-V15-PENDING-ONLY-100",
+  "requested_skus": 100,
+  "shards_completed": 20,
+  "candidate_webp_files": 4,
+  "pending_or_skipped": 96,
+  "audit_date": "2026-12-08",
+  "method": "Source-page product identity and SKU semantic check. No claim of pixel-level visual inspection.",
+  "summary": {
+    "source_reject": 3,
+    "source_hold": 1,
+    "pixel_level_visual_qa_pass": 0,
+    "pixel_level_visual_qa_pending": 1,
+    "rights_unknown": 4,
+    "production_eligible": 0
+  },
+  "rejected": [
+    {
+      "product_id": "LOCAL-0101",
+      "reason": "Industrial lentil-processing solutions source, not Nimadi dal pithi prepared-food product."
+    },
+    {
+      "product_id": "OPP-0087",
+      "reason": "Cow-dung powder source, not formed fuel cakes."
+    },
+    {
+      "product_id": "OPP-0089",
+      "reason": "Cow-dung powder source, not formed cow-dung incense cones."
+    }
+  ],
+  "held": [
+    {
+      "product_id": "KBR-03-090",
+      "reason": "Cow gomutra ark product page matches base substance, but source is regular 50 ml pack, not verified pharma-grade SKU; visible brand/packaging and rights unverified."
+    }
+  ],
+  "rules": [
+    "Reject when cited source clearly identifies a different product form or unrelated subject.",
+    "Hold where exact grade, exact SKU form, visible branding, pixels or rights are not verified.",
+    "Do not count WEBP_READY as visual QA PASS.",
+    "Do not promote to production while rights status is UNKNOWN."
+  ]
+}

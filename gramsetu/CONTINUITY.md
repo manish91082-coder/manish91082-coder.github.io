@@ -3757,3 +3757,15 @@
 - V15 quotas: {"gobar":58,"gomutra":16,"panchagavya":12,"biogas":12,"dairy":1,"local-food":1}.
 - Updated status.json, dashboard and EXECUTE-V7.json to point to V15. The EXECUTE-V7.json path update is the only trigger; exactly one Actions run is expected. Do not dispatch a duplicate.
 - After V15: process OPP-0096 in a dedicated one-SKU final pass, reconcile the separate 45-entry reserve, then produce a final SKU-level accounting of the 1,110 refresh queue and production-ready subset. Rights remain UNKNOWN until verified.
+
+
+## 43. V15 run #18 completed and source-level QA recorded — 8 December 2026
+
+- V15 manifest: 100 unique pending-only SKUs from the final 101-SKU safe queue; one SKU remains: OPP-0096 (गोबर आधारित seedling pots).
+- GitHub Actions run #18 / 48017230955 completed SUCCESS: 20/20 discovery shards, aggregate successful, Neon candidate sync successful, gallery committed. No failed jobs.
+- Results: 4 candidate WebP files, 96 no-candidate/no-clean-match. Neon media batch records 4 binaries uploaded and 4 review-only embeds; 0 approved assets.
+- Source/SKU audit: 3 rejects — LOCAL-0101 (lentil-processing page vs Nimadi dal pithi), OPP-0087 (gobar powder vs fuel cakes), OPP-0089 (gobar powder vs incense cones).
+- Held 1: KBR-03-090. The source is a regular 50 ml gomutra ark product, not verified pharma-grade SKU; pixels, visible brand/packaging and rights remain unverified.
+- Neon candidate ledger updated: 3 REJECTED/REJECT, 1 remains WEBP_READY/PENDING with per-SKU note. Public snapshot updated; rejected IDs excluded from main candidate grid. V15 SOURCE-QA-AUDIT.json and gallery labels published.
+- Pixel-level QA PASS: 0. Rights UNKNOWN for all 4. Production eligible 0.
+- Next: process final safe SKU OPP-0096 in a dedicated 1-SKU pass; then reconcile the separate 45-entry reserve and produce final per-SKU accounting. Do not mark 1,110 queue complete before this reconciliation.
