@@ -1,15 +1,15 @@
 {
-  "request_id": "gramsetu-v9-pending-only-100-20261208",
-  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V9-PENDING-100.json",
+  "request_id": "gramsetu-v10-pending-only-100-20261208",
+  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V10-PENDING-100.json",
   "requested_skus": 100,
   "worker": "scripts/gramsetu_fast_image_wave_v7.py",
   "aggregator": "scripts/gramsetu_parallel_wave_aggregate_v7.py",
   "incremental_shard_sync": "scripts/gramsetu_sync_v7_shard_neon.py",
   "dashboard": "gramsetu/index.html",
-  "source_scope": "746 unique pending-only SKUs after excluding active Neon candidate SKUs, prior V7/controlled IDs and every SKU in completed V8 manifest; next 100 selected category-stratified with P1 first.",
-  "purpose": "Execute the next V9 100-SKU pending-only discovery wave only. Do not repeat V8 or the 1,110-SKU wave. Automatically publish candidate previews after technical gates; user-side approval is not required. Production eligibility remains false until rights/semantic gates are satisfied.",
+  "source_scope": "646 unique pending-only SKUs after excluding current active Neon candidates, all prior V7/controlled IDs and every SKU in completed V8/V9 manifests; next 100 selected category-stratified with P1 first.",
+  "purpose": "Execute the next V10 100-SKU pending-only discovery wave only. Do not repeat V7/V8/V9 or the 1,110-SKU wave. Automatically publish candidate previews after technical gates; user-side approval is not required. Production eligibility remains false until rights/semantic gates are satisfied.",
   "user_side_human_approval_required": false,
   "dispatch_mode": "push_path_trigger",
   "dispatch_intent": "Start the prepared V8 100-SKU pending-only workflow via the workflow's existing push trigger on EXECUTE-V7.json; no user-side image approval.",
-  "updated_at": "2026-12-08T13:05:00+05:30"
+  "updated_at": "2026-12-08T13:50:00+05:30"
 }
