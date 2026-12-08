@@ -2,6 +2,10 @@ name: GramSetu Zero-Cost Autonomous Retry Dispatcher
 on:
   schedule:
     - cron: '*/30 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'gramsetu/parallel-image-factory-v3/AUTO-RETRY-TRIGGER.json'
   workflow_dispatch:
 permissions:
   contents: write
