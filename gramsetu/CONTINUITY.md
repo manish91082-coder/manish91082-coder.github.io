@@ -3600,3 +3600,5 @@
 - Status.json records V8 QA totals (12 PASS, 2 HOLD, 16 REJECT across 30 unique candidate SKUs; 70 no-clean-match) and V9 readiness. Main dashboard now renders autonomous PASS/HOLD labels and hides rejected candidate IDs.
 - Next action: update EXECUTE-V7.json to the V9 manifest as the final preparation step. Its existing push-path trigger should start one new 20-shard run. Verify the resulting run ID before claiming V9 started.
 - Production eligibility remains 0; all preview rights UNKNOWN; no user-side image approval required.
+
+- V9 dispatch completed automatically from the EXECUTE-V7.json push-path trigger. GitHub Actions run #12 (ID 48008559269) is now queued; prepare passed and the 20 discovery shard jobs are queued/in progress. Do not manually launch a second V9 run. Status.json records the run ID and queued state.
