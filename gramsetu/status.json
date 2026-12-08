@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T12:11:30.000Z",
+  "updated_at": "2026-12-08T12:12:45.000Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 613,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V7 run 48056447633 completed SUCCESS: the exact 200 SKUs from syntax-failed run 48055972269 were requeued and completed with 20/20 successful shards, preflight py_compile PASS, 25 unique preview candidates and 175 pending/no-clean-match. All candidates remain review-only; rights UNKNOWN; production eligible 0. Next worker policy is BRAND-FREE-v2 + SKU-FORM-GATES-v5, adding stricter local-food, furniture, gift-pack, vase, export-pack and non-product-page matching.",
+  "site_status": "V7 wave 5 run 48057134372 is active: 200 untouched SKUs, 20/20 discovery workers dispatched, prepare and py_compile preflight SUCCESS, no worker failures at checkpoint. Manifest uses BRAND-FREE-v2 + SKU-FORM-GATES-v5. Previous successful run 48056447633 yielded 25 preview candidates and 175 pending. All candidates remain review-only; rights UNKNOWN; production eligible 0.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -11864,7 +11864,7 @@
   },
   "retry_dispatcher": {
     "recovery_aware": true,
-    "last_dispatcher_run_id": 48054992150,
+    "last_dispatcher_run_id": 48057105945,
     "latest_v7_run_id": "48056447633",
     "latest_v7_run_status": "SUCCESS",
     "next_wave_policy": "SKU-FORM-GATES-v5",
@@ -11873,7 +11873,9 @@
     "requeue_allowed": true,
     "last_successful_v7_run_id": 48055022579,
     "requeue_ids": 200,
-    "requeue_reason": "Known worker syntax failure; attempts reset; use prior successful run only for backlog reconciliation."
+    "requeue_reason": "Known worker syntax failure; attempts reset; use prior successful run only for backlog reconciliation.",
+    "active_v7_run_id": 48057134372,
+    "active_v7_run_status": "RUNNING"
   },
   "failed_v7_run": {
     "run_id": 48055972269,
@@ -11883,5 +11885,17 @@
     "credited_candidates": 0,
     "requeued_by_run": "48056447633",
     "requeue_resolved": true
+  },
+  "active_v7_wave": {
+    "run_id": "48057134372",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261208T121139Z.json",
+    "requested_skus": 200,
+    "shards_total": 20,
+    "shards_completed": 0,
+    "status": "RUNNING",
+    "dispatcher_run_id": 48057105945,
+    "policy_version": "BRAND-FREE-v2",
+    "product_form_gate_version": "SKU-FORM-GATES-v5",
+    "previous_wave_overlap": 0
   }
 }
