@@ -4010,3 +4010,14 @@
 - GitHub Pages deployment for the HTML integration: run `48053709284` SUCCESS.
 - Neon public snapshot and project continuity updated with 59 candidate rows, 20/20 shards, 141 pending/no-clean-match, rights UNKNOWN, and production eligible 0.
 - Next: SKU-level brand/product-form QA on the 59 preview candidates, then continue remaining no-clean-match SKUs in bounded 200-SKU waves.
+
+
+## V7 retry dispatcher recovery-awareness · 2026-12-08
+
+- Root cause: original V7 run 48051639120 completed all 20 shards and aggregate/Neon sync but GitHub marked the run failed only because the final push raced another main-branch commit. Recovery workflow 48053237703 published the original artifacts successfully; do not rediscover this wave.
+- Dispatcher fix: `scripts/gramsetu_autonomous_retry_dispatch.py` now accepts the latest V7 run only when its exact run ID matches `status.json.latest_v7_run`, `workflow_status=SUCCESS`, and `gallery_published=true`. A later unrelated failed run cannot inherit an older recovery checkpoint.
+- Policy v2: canonical `MANIFEST-1110.json` now specifies exact product-form matching, no visible company brand/logo/name, plain unbranded packaging allowed, generic product/ingredient/quantity text allowed, unknown brand-like OCR held, rights not blocking preview, and production eligibility remaining 0 until QA/rights gates.
+- Worker update: `scripts/gramsetu_fast_image_wave_v7.py` generic OCR vocabulary expanded for ingredients, nutrition, packaging descriptors, and quantity units; brand-like unknown text remains rejected.
+- Retry state at checkpoint: 1,014 IDs in backlog; 200 IDs have attempt 1. After the dispatcher reconciles run 48051639120, 59 published IDs should leave the backlog and 141 no-clean-match IDs remain at attempt 1. The next wave should prioritize 200 untouched IDs (attempt 0), not immediately repeat the 141.
+- Trigger pointer: `AUTO-RETRY-TRIGGER.json` advanced to retry_attempt 3. Dispatcher schedule is every 30 minutes UTC. Push-trigger execution is not yet verified; confirm the scheduled controller run before claiming the next wave dispatched.
+- Next execution: verify dispatcher run selects 200 untried SKUs; verify generated manifest carries BRAND-FREE-v2; then run 20 shards, aggregate, sync Neon, embed candidate cards in main HTML, and deploy Pages. Keep all candidates preview-only and rights UNKNOWN until cleared.
