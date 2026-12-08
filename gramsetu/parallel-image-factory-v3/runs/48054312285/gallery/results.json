@@ -1,0 +1,4386 @@
+{
+  "batch": "GRAMSETU-TARGETED-IMAGE-FACTORY-V7",
+  "run_id": "48054312285",
+  "shards_completed": 20,
+  "requested_skus": 200,
+  "candidate_images": 34,
+  "pending_or_skipped": 166,
+  "human_approval_required": false,
+  "production_eligible": 0,
+  "candidate_only": true,
+  "reports": [
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-00",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [
+        {
+          "product_id": "KBR-03-046",
+          "product_name": "हर्बल बॉडी वॉश (Herbal Body Wash)",
+          "category_group": "gomutra",
+          "source_page_url": "https://www.netmeds.com/product/krishnas-herbal-ayurveda-gomutra-ark-tharparkar-cow-1000-ml-lui4h1-8309054",
+          "source_image_url": "https://cdn.nmz5.de/v2/plain-cake-860195/netmed/wrkr/products/assets/item/free/resize-w:400/GuAH5ofwKp-krishnas_herbal_ayurveda_gomutra_ark_tharparkar_cow_1000_ml_204659_3_4.jpg",
+          "source_title": "Buy Krishna's Herbal & Ayurveda Gomutra Ark (Tharparkar Cow) 1000 ml Online at Discounted Price ...",
+          "source_sha256": "b495bffa1bece4b8aa247dac35fe6786bb1b21583745617db276ebff39f0805f",
+          "webp_sha256": "7c6c21bcfa79e3341d2b619ed82b3aec1c783ce59ea2195e6b0b3c6e555416a5",
+          "width": 400,
+          "height": 400,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-03-046.webp",
+          "public_image_url": "./images/KBR-03-046.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-01-102",
+          "product_name": "व्हे कॉन्सन्ट्रेट (Whey Concentrate)",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-023",
+          "product_name": "पूजा धूप पाउडर (Dhoop Powder)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-045",
+          "product_name": "गोबर सीलिंग पैनल (Ceiling Panel)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-065",
+          "product_name": "गोबर कोस्टर सेट (Coaster Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-085",
+          "product_name": "गोबर मच्छर भगाने की टिकिया (Mosquito Repellent Cake)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-105",
+          "product_name": "गोबर बायो-कॉम्पोज़िट बोर्ड (Bio Composite Board)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-006",
+          "product_name": "जैविक फफूंदनाशक (Bio Fungicide)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-03-026",
+          "product_name": "प्राकृतिक फर्श क्लीनर (Natural Floor Cleaner)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "KBR-03-066",
+          "product_name": "औद्योगिक डिसइन्फेक्टेंट बेस (Industrial Disinfectant Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-01",
+      "requested_skus": 10,
+      "candidate_images": 3,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 7,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [
+        {
+          "product_id": "KBR-02-024",
+          "product_name": "हवन मिश्रण (Havan Mix)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.flipkart.com/herbalaid-gobar-uple-hawan-kund-cow-dung-set-pack-5-pcs-cake-cakes-upla/p/itmd3ca376611c02",
+          "source_image_url": "https://rukminim1.flixcart.com/image/832/832/jsyyufk0/havan-items/x/a/m/gobar-uple-for-hawan-kund-cow-dung-set-pack-of-5-pcs-cow-cake-original-imaf384kyfkfgvnf.jpeg?q=70",
+          "source_title": "HerbalAid Gobar Uple for Hawan Kund Cow Dung Set Pack of 5 Pcs Cow Cake | Cow Dung Cakes gobar ...",
+          "source_sha256": "2fc619d132f77239b03083a012be518695ea1ec47f0f0a968eecd1a6b8b4a433",
+          "webp_sha256": "f360a2ea67f7a14ba0478132b457b020ca7bc76384a77cce1cdd3cffa619928f",
+          "width": 818,
+          "height": 832,
+          "ocr_text": [],
+          "candidates_checked": 5,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-024.webp",
+          "public_image_url": "./images/KBR-02-024.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-02-066",
+          "product_name": "गोबर की-चेन (Key Chain)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-key-chain-2854203713388.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2024/12/474203532/AM/HO/AC/118032832/cow-dung-key-chain-1000x1000.png",
+          "source_title": "Cow Dung Key Chain at ₹ 50/piece | Cow dung Cake for Manure in Ratlam | ID: 2854203713388",
+          "source_sha256": "1b5366936f1c10014c29123aeede8993dde3575b41dcacc8cab0ba9a7f0e2567",
+          "webp_sha256": "2cdad24cfedb5fb58afb39481ff065b146ff996b7cb57a3495ed250fd0572741",
+          "width": 999,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-066.webp",
+          "public_image_url": "./images/KBR-02-066.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-02-106",
+          "product_name": "गोबर इको फर्नीचर बोर्ड (Eco Furniture Board)",
+          "category_group": "gobar",
+          "source_page_url": "https://exim.stedderglobal.com/cow-dung-based-products/cow-dung-planters-pots/",
+          "source_image_url": "https://exim.stedderglobal.com/wp-content/uploads/2025/07/cow-pot.png",
+          "source_title": "Cow Dung Planters / Pots (Eco-Friendly Biodegradable Grow Pots) - Exporting Agricultural ...",
+          "source_sha256": "0913c198e6179d5f5c2c1dec7196e0f1c9c9748047cedcc46c4fd83fe96f2917",
+          "webp_sha256": "5554e9c34cb3c4ee461fc1d8b18a950a5f702db51da10b07d01ce3e1752b7567",
+          "width": 1024,
+          "height": 1024,
+          "ocr_text": [],
+          "candidates_checked": 5,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-106.webp",
+          "public_image_url": "./images/KBR-02-106.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-01-103",
+          "product_name": "लैक्टोज पाउडर (Lactose Powder)",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-046",
+          "product_name": "गोबर ध्वनि रोधक पैनल (Acoustic Panel)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-086",
+          "product_name": "गोबर प्राकृतिक कीट प्रतिरोधक (Natural Insect Repellent)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "KBR-03-007",
+          "product_name": "जैविक पौध वृद्धि प्रोत्साहक (Plant Growth Promoter)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-027",
+          "product_name": "हर्बल मल्टीपर्पज़ क्लीनर (Herbal Multipurpose Cleaner)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 7
+        },
+        {
+          "product_id": "KBR-03-047",
+          "product_name": "हर्बल हैंड वॉश (Herbal Hand Wash)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 4
+        },
+        {
+          "product_id": "KBR-03-067",
+          "product_name": "अपशिष्ट उपचार एक्टिवेटर (Waste Treatment Activator)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-02",
+      "requested_skus": 10,
+      "candidate_images": 3,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 7,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [
+        {
+          "product_id": "KBR-01-105",
+          "product_name": "डेयरी न्यूट्रिशन मिक्स (Dairy Nutrition Mix)",
+          "category_group": "dairy",
+          "source_page_url": "https://facts.net/dairy-facts/",
+          "source_image_url": "https://facts.net/wp-content/uploads/2023/05/types-of-dairy-products-730x487.jpg",
+          "source_title": "10 Fascinating Facts About Dairy - Facts.net",
+          "source_sha256": "17e9cfe9e59eb3af462cdbffb898206ed1f9f24e48004c45ef39b9a3d35b125e",
+          "webp_sha256": "95a2f017c65a880f95956b1dbc5944bd6d3f45e56ffb9454518fde025739bac7",
+          "width": 730,
+          "height": 487,
+          "ocr_text": [],
+          "candidates_checked": 7,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-01-105.webp",
+          "public_image_url": "./images/KBR-01-105.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-02-025",
+          "product_name": "पूजा किट (Pooja Kit)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/hand-made-desi-cow-dung-panchagavya-gobar-diya-vilakku-for-diwali-and-pooja-24-pcs-2849008878197.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2022/12/OI/MO/UZ/25501738/hand-made-desi-cow-dung-panchagavya-gobar-diya-vilakku-for-diwali-and-pooja-24-pcs-1000x1000.jpg",
+          "source_title": "Hand Made Desi Cow Dung Panchagavya Gobar Diya Vilakku for Diwali and Pooja 24 pcs at ₹ 500 ...",
+          "source_sha256": "949c2358652aaebeb8d879afa7eb6983e133c8bbe29b260733c07c4169661d1c",
+          "webp_sha256": "4af507d41d8e5e2c787bc91749bddaa1e1bf83236fbd228545edd8b41985c319",
+          "width": 997,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-025.webp",
+          "public_image_url": "./images/KBR-02-025.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-02-047",
+          "product_name": "गोबर ईको ब्रिक (Eco Brick)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-brick-eco-friendly-brick-2852520104833.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2023/9/346615892/GM/PX/RE/120037962/cow-dung-brick-eco-friendly-brick-1000x1000.jpg",
+          "source_title": "Cow Dung Brick Eco Friendly Brick at ₹ 11/piece | SEML Bricks in Bagalkot | ID: 2852520104833",
+          "source_sha256": "78b221c698925f8dd70898ae49de85b10afe97dfdd759066287f93bc7354bb4b",
+          "webp_sha256": "9da67216cabf654f8bd7cee6a819ad9ff2204de0685ad7233778963ae11352c5",
+          "width": 681,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-047.webp",
+          "public_image_url": "./images/KBR-02-047.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-067",
+          "product_name": "गोबर रेफ्रिजरेटर मैग्नेट (Fridge Magnet)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 4
+        },
+        {
+          "product_id": "KBR-02-087",
+          "product_name": "गोबर फ्यूमिगेशन ब्रिकेट (Fumigation Briquette)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-107",
+          "product_name": "गोबर साउंड इंसुलेशन मैट (Sound Insulation Mat)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "KBR-03-008",
+          "product_name": "तरल जैव उर्वरक (Liquid Bio Fertilizer)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-028",
+          "product_name": "प्राकृतिक टॉयलेट क्लीनर (Natural Toilet Cleaner)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-048",
+          "product_name": "हर्बल लिक्विड सोप (Herbal Liquid Soap)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-068",
+          "product_name": "एफ्लुएंट ट्रीटमेंट बायो-बूस्टर (Effluent Treatment Bio-Booster)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-03",
+      "requested_skus": 10,
+      "candidate_images": 3,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 7,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [
+        {
+          "product_id": "KBR-01-106",
+          "product_name": "मिल्क सिरप बेस (Milk Syrup Base)",
+          "category_group": "dairy",
+          "source_page_url": "https://emilyfabulous.com/almond-milk-orgeat-syrup/",
+          "source_image_url": "https://emilyfabulous.com/wp-content/uploads/2023/03/almond-milk-orgeat-syrup-640x640.jpg",
+          "source_title": "Almond Milk Orgeat Syrup | EmilyFabulous",
+          "source_sha256": "235789fa5ecae6e3bc4277aae82c66d3ab3856323eecd84f5e827fc7103343e2",
+          "webp_sha256": "4385a03be9912398e1335f3f775b262aa57136f84ea856e31a1c4abff687bbc3",
+          "width": 640,
+          "height": 640,
+          "ocr_text": [],
+          "candidates_checked": 8,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-01-106.webp",
+          "public_image_url": "./images/KBR-01-106.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-02-026",
+          "product_name": "गोबर गणेश प्रतिमा (Cow Dung Ganesh Idol)",
+          "category_group": "gobar",
+          "source_page_url": "https://shop.panchayatudsar.com/product/cow-dung-ganesh-idol/",
+          "source_image_url": "https://shop.panchayatudsar.com/wp-content/uploads/2022/01/Gau-Dhooli-Cow-Dung-Ganesh-Idol-2-1100x1100-1.jpg",
+          "source_title": "Buy Online The Ganesh Ji Idol made with Desi Cow Dung",
+          "source_sha256": "bdb663ed9fef695ad0d0632f11fade45afa2bfa38809896ad59c9e62b9365930",
+          "webp_sha256": "ce43e85ebad1a60f79ae30853f0111536029a7cfd4d04b1d1964a1cfbd073e92",
+          "width": 1100,
+          "height": 1100,
+          "ocr_text": [],
+          "candidates_checked": 5,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-026.webp",
+          "public_image_url": "./images/KBR-02-026.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-02-088",
+          "product_name": "गोबर स्मजिंग केक (Smudging Cake)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/5-inch-mukhia-natural-gobar-cow-dung-cake-2858895257973.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2026/3/588689519/GU/WU/JH/264391340/5-inch-mukhia-natural-gobar-cow-dung-cake-1000x1000.jpg",
+          "source_title": "5 Inch Mukhia Natural Gobar Cow Dung Cake, Packaging Size: Loose at ...",
+          "source_sha256": "2b3fd688fcc193dfb46668e35c5aa1fdbd0efe04156f2bafca1f1d32b87e92e4",
+          "webp_sha256": "11e484b19baf11c508f15b0599501ee56b1316679c18bb613bd61a9c40c6ec2d",
+          "width": 1000,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 5,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-088.webp",
+          "public_image_url": "./images/KBR-02-088.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-048",
+          "product_name": "गोबर रूफ शीट (Roof Sheet)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-068",
+          "product_name": "गोबर वॉल हैंगिंग (Wall Hanging)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-108",
+          "product_name": "गोबर कार इंटीरियर पैनल (Automotive Interior Panel)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-009",
+          "product_name": "जैविक फसल टॉनिक (Organic Crop Tonic)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-029",
+          "product_name": "हर्बल डिसइन्फेक्टेंट (Herbal Disinfectant)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        },
+        {
+          "product_id": "KBR-03-049",
+          "product_name": "हर्बल बाथ जेल (Herbal Bath Gel)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 4
+        },
+        {
+          "product_id": "KBR-03-069",
+          "product_name": "बायो रिमेडिएशन कॉन्सन्ट्रेट (Bioremediation Concentrate)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-04",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [
+        {
+          "product_id": "KBR-02-049",
+          "product_name": "गोबर क्ले प्लास्टर (Cow Dung Clay Plaster)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-vedic-plaster-16398622048.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2022/2/GE/VD/KI/3473264/cow-dung-vedic-plaster-1000x1000.jpg",
+          "source_title": "Cow Dung Vedic Plaster at ₹ 325/bag | in Jaipur | ID: 16398622048",
+          "source_sha256": "b0c713b5ae6b992017424265913c74b1d8c17a8ffab3e8e3376e021c71f4f0fa",
+          "webp_sha256": "32275621047d2d50bac5938e9cec1849d9a18afb03532169d3676d0296a220a1",
+          "width": 750,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 6,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-049.webp",
+          "public_image_url": "./images/KBR-02-049.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-01-107",
+          "product_name": "डेयरी बेवरेज बेस (Dairy Beverage Base)",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-028",
+          "product_name": "गोबर शिवलिंग (Cow Dung Shivling)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-069",
+          "product_name": "गोबर सजावटी मूर्ति (Decorative Figurine)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-089",
+          "product_name": "गोबर धुआँ शोधन ब्लॉक (Air Purification Block)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-109",
+          "product_name": "गोबर बायो-पैलेट प्रीमियम (Premium Bio Pellet)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-010",
+          "product_name": "पंचगव्य घोल (Panchgavya Solution)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-03-030",
+          "product_name": "एंटी-ओडर स्प्रे (Anti-Odour Spray)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-050",
+          "product_name": "हर्बल फेस टोनर (Herbal Face Toner)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 4
+        },
+        {
+          "product_id": "KBR-03-070",
+          "product_name": "पर्यावरण पुनर्स्थापन घोल (Environmental Restoration Solution)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-05",
+      "requested_skus": 10,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 10,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-01-108",
+          "product_name": "प्रोटीन शेक बेस (Protein Shake Base)",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-029",
+          "product_name": "गोबर दीपदान सेट (Cow Dung Diya Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-050",
+          "product_name": "गोबर पेंट बेस (Cow Dung Paint Base)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-070",
+          "product_name": "गोबर हस्तशिल्प सेट (Handicraft Gift Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-090",
+          "product_name": "गोबर पूजा वेदी (Pooja Altar Block)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-110",
+          "product_name": "गोबर ग्रीन फ्यूल लॉग (Green Fuel Log)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-011",
+          "product_name": "जीवामृत बेस (Jeevamrut Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-031",
+          "product_name": "पशु शेड सैनिटाइज़र (Animal Shed Sanitizer)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-051",
+          "product_name": "पशु त्वचा स्प्रे (Veterinary Skin Spray)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-071",
+          "product_name": "जैविक जल शोधक बेस (Bio Water Treatment Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-06",
+      "requested_skus": 10,
+      "candidate_images": 4,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 6,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [
+        {
+          "product_id": "KBR-01-109",
+          "product_name": "स्पोर्ट्स न्यूट्रिशन बेस (Sports Nutrition Base)",
+          "category_group": "dairy",
+          "source_page_url": "https://sportsfacilityexpert.com/2024/10/09/understanding-the-role-of-a-youth-sports-association/",
+          "source_image_url": "https://sportsfacilityexpert.com/wp-content/uploads_4b2ow/AdobeStock_18714731-1024x641-1024x585.jpeg",
+          "source_title": "Youth Sports Association: Understanding Roles In The Community - Sports ...",
+          "source_sha256": "e79dfd62fa5d9833a5e846f9ae723e24abf1ba3da3948df4de26b7b7bca63e16",
+          "webp_sha256": "b4db571d7796421706544b0e9faee032e6b80656779ff38d9794ebfa1bad32e0",
+          "width": 1024,
+          "height": 585,
+          "ocr_text": [],
+          "candidates_checked": 8,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-01-109.webp",
+          "public_image_url": "./images/KBR-01-109.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-02-031",
+          "product_name": "गोबर हवन कुंड (Cow Dung Havan Kund)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.tradeindia.com/products/gomay-cow-dung-havan-kund-8578843.html",
+          "source_image_url": "https://tiimg.tistatic.com/fp/1/008/578/gomay-cow-dung-havan-kund-843.jpg",
+          "source_title": "Indian Gomay Cow Dung Havan Kund at Best Price in Ambernath | Shree ...",
+          "source_sha256": "c02fe79fca19c52dc186dc3ffdd738f1ab016d0e10b35ada17e125be9862d27d",
+          "webp_sha256": "fc709e93060125ebe0ddc929c5b4923fae835df8cecc0645fa6548b908b55f1e",
+          "width": 500,
+          "height": 500,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-031.webp",
+          "public_image_url": "./images/KBR-02-031.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-02-051",
+          "product_name": "गोबर प्राकृतिक पेंट (Natural Cow Dung Paint)",
+          "category_group": "gobar",
+          "source_page_url": "https://mydukaan.io/sharmaenterprises22/products/organic-pure-cow-dung-gobar-upla-uplay-cow-kande-cow-dung-cake-for-hawan-puja-religious-purpose",
+          "source_image_url": "https://dms.mydukaan.io/original/jpeg/media/aa02b04b-3e51-4400-970d-065cb662f642.jpg",
+          "source_title": "Organic Pure Cow Dung Gobar Upla/uplay Cow/Kande/Cow Dung Cake for ...",
+          "source_sha256": "4de5fef7f88ade7fddb4ff01bc911a3268932ed3741fce66f50b8f0b9860b31f",
+          "webp_sha256": "e2e1022d5ef53e326da50b883b126d835151f721867afc91417ad90dd8766d64",
+          "width": 1080,
+          "height": 720,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-051.webp",
+          "public_image_url": "./images/KBR-02-051.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-02-111",
+          "product_name": "गोबर निर्यात ग्रेड अगरबत्ती बेस (Export Incense Base)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/natural-cow-gobar-dhoop-incense-cone-20900370897.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2020/9/DG/XO/MP/15494539/natural-cow-gobar-dhoop-incense-cone-1000x1000.jpg",
+          "source_title": "Natural Cow Gobar Dhoop Incense Cone at ₹ 200/kg | Handmade Incense ...",
+          "source_sha256": "e12626a0adae074fcf8175a96caf142c4a65a87d2d61b246d89dbf93f5d56954",
+          "webp_sha256": "a80045a716bd96ee39ea7b98e239c2f987a1702b1273a2dfc828fbcf82570749",
+          "width": 1000,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-111.webp",
+          "public_image_url": "./images/KBR-02-111.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-071",
+          "product_name": "गोबर राखी (Cow Dung Rakhi)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-091",
+          "product_name": "गोबर यज्ञ वेदी (Yagya Platform)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-012",
+          "product_name": "घन जीवामृत बेस (Ghan Jeevamrut Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-032",
+          "product_name": "ऑर्गेनिक फार्म स्प्रे (Organic Farm Spray)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-052",
+          "product_name": "पशु घाव स्प्रे (Veterinary Wound Spray)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-072",
+          "product_name": "तालाब उपचार घोल (Pond Treatment Solution)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-07",
+      "requested_skus": 10,
+      "candidate_images": 2,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 8,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [
+        {
+          "product_id": "KBR-01-110",
+          "product_name": "हेल्थ ड्रिंक बेस (Health Drink Base)",
+          "category_group": "dairy",
+          "source_page_url": "https://innergia.life/en/health-skills/",
+          "source_image_url": "https://innergia.life/wp-content/uploads/2024/09/Health-Skills-1-scaled.jpg",
+          "source_title": "What are Health Skills and how to develop them for better health | Innergia®",
+          "source_sha256": "0a3389feab31f69496fdb9ee7b42ab6af75eb148389b3db0295c33a0dee108ed",
+          "webp_sha256": "822d25ce3886674dfaa35771eb4f3d8afddfd3a9c35d34f31b07252252c3099d",
+          "width": 1600,
+          "height": 800,
+          "ocr_text": [],
+          "candidates_checked": 5,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-01-110.webp",
+          "public_image_url": "./images/KBR-01-110.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-02-112",
+          "product_name": "गोबर प्रीमियम हवन किट (Premium Havan Kit)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.amazon.in/live/video/11a7b0071a2846a5a63a706798a66696",
+          "source_image_url": "https://m.media-amazon.com/images/I/61MNETkt-BL.jpg",
+          "source_title": "Watch Param Surbhi Premium Havan Deep& 16 Handmade Cow Dung Cups on Amazon Live",
+          "source_sha256": "77ca03b7b993bb8b85897a406a1d3dba8982e199f7a8e57a328d52bf85b82302",
+          "webp_sha256": "6dba29592e24dc79963564d34be7eaa4ebc098f8b57a1049c5cf8dd1556fcdf2",
+          "width": 640,
+          "height": 1130,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-112.webp",
+          "public_image_url": "./images/KBR-02-112.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-032",
+          "product_name": "ईको गमला (Eco Plant Pot)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-052",
+          "product_name": "गोबर वॉल कोटिंग (Wall Coating)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-072",
+          "product_name": "गोबर शुभ-लाभ सेट (Shubh Labh Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-092",
+          "product_name": "गोबर कम्पोस्ट स्टार्टर (Compost Starter)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-013",
+          "product_name": "बीज उपचार घोल (Seed Treatment Solution)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-033",
+          "product_name": "हर्बल एयर फ्रेशनर बेस (Herbal Air Freshener Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-03-053",
+          "product_name": "पशु कीट प्रतिरोधक (Veterinary Fly Repellent)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-073",
+          "product_name": "एक्वाकल्चर बायो एक्टिवेटर (Aquaculture Bio Activator)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-08",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [
+        {
+          "product_id": "KBR-02-073",
+          "product_name": "गोबर तोरण (Decorative Toran)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-made-decorative-toran-2858141930212.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2025/12/566296286/CD/XY/FT/248170293/whatsapp-image-2025-12-09-at-10-51-59-am-1000x1000.jpeg",
+          "source_title": "Brown Cow Dung Decorative Toran with Mirror Work (3.5ft) at ₹ 300/piece ...",
+          "source_sha256": "9bcb98c019f242474f9c0fc3f8545a879659344e10d839dc4feba5405b7b0a24",
+          "webp_sha256": "3b2b493ac2faee711d9455f29c4d47b5ff5d155fc0014532fdd6b977238e8e80",
+          "width": 1000,
+          "height": 563,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-073.webp",
+          "public_image_url": "./images/KBR-02-073.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-001",
+          "product_name": "कच्चा गोबर (Raw Cow Dung)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-033",
+          "product_name": "नर्सरी पॉट (Nursery Pot)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-053",
+          "product_name": "गोबर गार्डन मल्च (Garden Mulch)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-093",
+          "product_name": "गोबर बायो-कल्चर बेस (Bio Culture Base)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-113",
+          "product_name": "गोबर ऑर्गेनिक गार्डन किट (Organic Garden Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "KBR-03-014",
+          "product_name": "माइक्रो न्यूट्रिएंट स्प्रे (Micronutrient Spray)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-034",
+          "product_name": "मच्छर प्रतिरोधक स्प्रे (Mosquito Repellent Spray)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-054",
+          "product_name": "डेयरी शेड सैनिटाइज़र (Dairy Shed Sanitizer)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-074",
+          "product_name": "बायो कैटेलिस्ट बेस (Bio Catalyst Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-09",
+      "requested_skus": 10,
+      "candidate_images": 3,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 7,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [
+        {
+          "product_id": "KBR-02-004",
+          "product_name": "जैविक खाद (Organic Manure)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-manure-for-plants-dried-powder-fertilizer-for-desi-gobar-100-organic-2851285093955.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2023/5/311074236/BZ/MW/WP/13106983/cow-dung-manure-for-plants-dried-powder-fertilizer-for-desi-gobar-100-organic-1000x1000.jpg",
+          "source_title": "Cow Dung Manure for Plants Dried Powder Fertilizer for Desi Gobar 100% ...",
+          "source_sha256": "224c01544fbf153a40dcc8edfdf0d17ef8a1ca8fbde588e0d84d5f562ff162a8",
+          "webp_sha256": "aa5781fc1002198d097c429f6341771d81c5bca2f5b8acc62ebe6e143a45c596",
+          "width": 1000,
+          "height": 476,
+          "ocr_text": [],
+          "candidates_checked": 5,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-004.webp",
+          "public_image_url": "./images/KBR-02-004.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-02-034",
+          "product_name": "सीड बॉल (Seed Ball)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.exportersindia.com/product-detail/non-ionic-cow-dung-seed-balls-5519782.htm",
+          "source_image_url": "https://img2.exportersindia.com/product_images/bc-full/2020/7/7518216/cow-dung-seed-balls-1594727179-5519782.jpeg",
+          "source_title": "Cow Dung Seed Balls, For Decoration at Best Price in Gandhinagar - ID ...",
+          "source_sha256": "07e6ffc69735eb307ac04c01452e1336de04e6a1beb3fd5b771cf624e5694204",
+          "webp_sha256": "ebb8e83f7e29980b75193b41099781135783b507a784fbf709072e4f4450250c",
+          "width": 800,
+          "height": 419,
+          "ocr_text": [],
+          "candidates_checked": 6,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-034.webp",
+          "public_image_url": "./images/KBR-02-034.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-02-074",
+          "product_name": "गोबर दीप सजावट किट (Diya Decoration Kit)",
+          "category_group": "gobar",
+          "source_page_url": "https://dir.indiamart.com/impcat/cow-dung-diya.html",
+          "source_image_url": "https://5.imimg.com/data5/IOS/Default/2023/9/344165246/MJ/OH/XY/127553712/product-jpeg-1000x1000.png",
+          "source_title": "Cow Dung Diya - Gobar Diya Latest Price, Manufacturers & Suppliers",
+          "source_sha256": "1a4d09273384f027d2a9725d0977bbb83caab369f41455a9ce765286c0b3dee0",
+          "webp_sha256": "8c30ed1440113707b9346dba30f2773f6be499db63e2dea162261aaaf69ca96e",
+          "width": 900,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 5,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-074.webp",
+          "public_image_url": "./images/KBR-02-074.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-054",
+          "product_name": "गोबर मिट्टी सुधारक (Soil Conditioner)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-094",
+          "product_name": "गोबर एंजाइम एक्टिवेटर (Enzyme Activator)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-114",
+          "product_name": "गोबर कार्बन क्रेडिट बायोमास ब्लॉक (Carbon Credit Biomass Block)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 4
+        },
+        {
+          "product_id": "KBR-03-015",
+          "product_name": "पत्ती पोषक स्प्रे (Foliar Nutrient Spray)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-035",
+          "product_name": "कीट प्रतिरोधक स्प्रे (Insect Repellent Spray)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-055",
+          "product_name": "थन स्वच्छता घोल (Udder Hygiene Solution)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-075",
+          "product_name": "अनुसंधान ग्रेड गोमूत्र अर्क (Research Grade Distillate)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-10",
+      "requested_skus": 10,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 10,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-02-005",
+          "product_name": "वर्मी कम्पोस्ट (Vermicompost)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-035",
+          "product_name": "सीडलिंग ट्रे (Seedling Tray)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-055",
+          "product_name": "गोबर माइक्रोबियल कम्पोस्ट (Microbial Compost)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "KBR-02-075",
+          "product_name": "गोबर गिफ्ट बॉक्स (Gift Box)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-095",
+          "product_name": "गोबर बायो रिमेडिएशन मिक्स (Bioremediation Mix)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-115",
+          "product_name": "गोबर सीड स्टार्टर किट (Seed Starter Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-016",
+          "product_name": "रूट बूस्टर (Root Booster)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-036",
+          "product_name": "हर्बल पौध संरक्षक (Herbal Plant Protector)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-056",
+          "product_name": "खुर स्वच्छता घोल (Hoof Care Solution)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-076",
+          "product_name": "प्रयोगशाला अभिकर्मक बेस (Laboratory Reagent Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-11",
+      "requested_skus": 10,
+      "candidate_images": 3,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 7,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [
+        {
+          "product_id": "KBR-02-006",
+          "product_name": "गोबर खाद मिश्रण (Enriched Organic Manure)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/organic-enriched-cow-dung-manure-50-kg-2850802010962.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2023/4/300801796/MF/GK/UW/1507536/organic-cow-dung-manure-500x500.jpeg",
+          "source_title": "Organic Enriched Cow Dung Manure - 50 Kg at best price in Tiruvallur",
+          "source_sha256": "feba4c961aadcc61f31b87c7f6668890f3d190517afdcad6e3e060d7c4dceb0d",
+          "webp_sha256": "75ed1e113c5f9330a1804cb2739794aad05bbd4a474ab43e920604a844a264af",
+          "width": 500,
+          "height": 500,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-006.webp",
+          "public_image_url": "./images/KBR-02-006.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-02-036",
+          "product_name": "बायो फ्यूल ब्रिकेट (Bio Fuel Briquette)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/70mm-cow-dung-biomass-briquette-2852881521148.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2023/11/362226981/RA/AS/YT/138623542/70mm-cow-dung-boimass-briquette-1000x1000.jpg",
+          "source_title": "70mm Cow Dung Biomass Briquette at ₹ 6/kg in Ludhiana | ID: 2852881521148",
+          "source_sha256": "81cb00296ebd654fa138f6468c32c8a4e8c7d1f7f406277cacc795484ad71676",
+          "webp_sha256": "d16ef4c71b08237f442aea66b7c24263b6f8af6a66ffbf02b8be83e4f79564f9",
+          "width": 780,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 5,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-036.webp",
+          "public_image_url": "./images/KBR-02-036.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-02-116",
+          "product_name": "गोबर इको आर्ट कैनवास (Eco Art Canvas)",
+          "category_group": "gobar",
+          "source_page_url": "https://upharkaro.com/collections/eco-friendly-cow-dung-products-sustainable-sacred-handcrafted",
+          "source_image_url": "https://upharkaro.com/cdn/shop/files/Maa-Lakshmi-Cow-Dung-Charan-_-Eco-Friendly-Gobar-Paduka-for-Diwali-_-Puja-Upharkaro-8307471.jpg?v=1773309487&width=533",
+          "source_title": "Eco-Friendly Cow Dung Products – Sustainable, Sacred & Handcrafted–Upharkaro",
+          "source_sha256": "edbb223c8bd11d956abfaefcf70fd97d561cfa48e112b518388c096f39a6910f",
+          "webp_sha256": "d79b4944b099182eade7e2125a708e2a24079798f8d682ffd6be55cfd3f0f328",
+          "width": 533,
+          "height": 799,
+          "ocr_text": [],
+          "candidates_checked": 5,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-116.webp",
+          "public_image_url": "./images/KBR-02-116.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-056",
+          "product_name": "गोबर बायो फर्टिलाइज़र (Bio Fertilizer)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-076",
+          "product_name": "गोबर क्राफ्ट शीट (Craft Sheet)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-096",
+          "product_name": "गोबर ऑयल स्पिल एब्जॉर्बेंट (Oil Spill Absorbent)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-03-017",
+          "product_name": "मिट्टी सक्रियक (Soil Activator)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-037",
+          "product_name": "हर्बल गार्डन टॉनिक (Herbal Garden Tonic)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 4
+        },
+        {
+          "product_id": "KBR-03-057",
+          "product_name": "ऑर्गेनिक पालतू देखभाल स्प्रे (Pet Care Spray)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-03-078",
+          "product_name": "प्रीमियम बायोटेक किट (Premium Biotech Kit)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-12",
+      "requested_skus": 10,
+      "candidate_images": 2,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 8,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [
+        {
+          "product_id": "KBR-02-009",
+          "product_name": "हवन कप (Havan Cups)",
+          "category_group": "gobar",
+          "source_page_url": "https://ifestore.com/product/buy-online-panchagavya-sambrani-havan-cups/",
+          "source_image_url": "https://ifestore.com/wp-content/uploads/2023/08/heaven-cup-6.jpg",
+          "source_title": "Panchagavya Havan Cups | Tribalight | Order online from IFE Store",
+          "source_sha256": "9109ade9255f584977a04dac3c0848a40e8ea759079ed9934635cd998536dfaa",
+          "webp_sha256": "308708bcec5f32680790e61730d7754b98459930c1b256baa9275c9ebacebb08",
+          "width": 1000,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 7,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-009.webp",
+          "public_image_url": "./images/KBR-02-009.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-02-097",
+          "product_name": "गोबर ईको पैकेजिंग फिलर (Eco Packaging Filler)",
+          "category_group": "gobar",
+          "source_page_url": "https://hindi.thebetterindia.com/मध्य-प्रदेश/eco-friendly-business-cow-dung-products-making-best-out-waste/",
+          "source_image_url": "https://img-cdn.publive.online/filters:format(webp)/hindi-betterindia/media/media_files/uploads/2021/09/Goshilp-8.jpg",
+          "source_title": "Cow Dung Products, Eco Friendly Business Making Best Out Of Waste",
+          "source_sha256": "a8001610f15bbfe1e042da825d8fa2c77e1b2fe640910e4571ddd4a865f7321a",
+          "webp_sha256": "529122db5404b460ebcfb3156c6bb207b563104e1f960d20e10ac66d975c14f7",
+          "width": 1200,
+          "height": 680,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-097.webp",
+          "public_image_url": "./images/KBR-02-097.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-037",
+          "product_name": "गोबर ईंधन ब्लॉक (Fuel Block)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-057",
+          "product_name": "गोबर ग्रो बैग फिलिंग (Grow Bag Mix)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-077",
+          "product_name": "गोबर हैंडमेड पेपर (Handmade Paper)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-117",
+          "product_name": "गोबर प्रीमियम गिफ्ट हैम्पर (Premium Gift Hamper)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-018",
+          "product_name": "कम्पोस्ट एक्टिवेटर (Compost Activator)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-038",
+          "product_name": "बायो एक्टिवेटर (Bio Activator)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-03-058",
+          "product_name": "हर्बल रूम स्प्रे (Herbal Room Spray)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 4
+        },
+        {
+          "product_id": "KBR-03-079",
+          "product_name": "ग्रीन टेक्नोलॉजी बायो पैक (Green Technology Bio Pack)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-13",
+      "requested_skus": 10,
+      "candidate_images": 2,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 8,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [
+        {
+          "product_id": "KBR-02-038",
+          "product_name": "स्मोकलेस फ्यूल केक (Smokeless Fuel Cake)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.exportersindia.com/product-detail/3-5-inch-round-cow-dung-fuel-cake-5661656191.htm",
+          "source_image_url": "https://img500.exportersindia.com/product_images/bc-500/2025/12/15393153/3-5-inch-round-cow-dung-fuel-cake-1766566713-8499275.jpeg",
+          "source_title": "3.5 Inch Round Cow Dung Fuel Cake at Rs 4 in Ghaziabad - ID: 8499275 | Farmoura Pvt Ltd",
+          "source_sha256": "a51395446dbd6035809a9ae5c53b5bf69b0723fde2f4e0582d308ce7fe10c134",
+          "webp_sha256": "0ca77a0c2cb48d5c49137f22d89b7b7a8052e54cef7634a48cc37dd5ce8e249a",
+          "width": 500,
+          "height": 500,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-038.webp",
+          "public_image_url": "./images/KBR-02-038.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-02-118",
+          "product_name": "गोबर होटल वेलकम किट (Eco Hotel Welcome Kit)",
+          "category_group": "gobar",
+          "source_page_url": "https://upharkaro.com/collections/eco-friendly-cow-dung-products-sustainable-sacred-handcrafted",
+          "source_image_url": "https://upharkaro.com/cdn/shop/files/Maa-Lakshmi-Cow-Dung-Charan-_-Eco-Friendly-Gobar-Paduka-for-Diwali-_-Puja-Upharkaro-8307471.jpg?v=1773309487&width=533",
+          "source_title": "Eco-Friendly Cow Dung Products – Sustainable, Sacred & Handcrafted–Upharkaro",
+          "source_sha256": "edbb223c8bd11d956abfaefcf70fd97d561cfa48e112b518388c096f39a6910f",
+          "webp_sha256": "d79b4944b099182eade7e2125a708e2a24079798f8d682ffd6be55cfd3f0f328",
+          "width": 533,
+          "height": 799,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/shards/shard-13/images/KBR-02-118.webp",
+          "public_image_url": "./parallel-image-factory-v3/runs/48054312285/shards/shard-13/images/KBR-02-118.webp",
+          "published": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-010",
+          "product_name": "हवन समिधा (Cow Dung Havan Samidha)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-058",
+          "product_name": "गोबर मशरूम कम्पोस्ट (Mushroom Compost)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-078",
+          "product_name": "गोबर ग्रीटिंग कार्ड (Greeting Card)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-098",
+          "product_name": "गोबर बायोडिग्रेडेबल फिलर (Biodegradable Filler)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3
+        },
+        {
+          "product_id": "KBR-03-019",
+          "product_name": "बायो एंजाइम बेस (Bio Enzyme Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-03-039",
+          "product_name": "बायो कल्चर प्रमोटर (Bio Culture Promoter)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-03-059",
+          "product_name": "प्राकृतिक डियो स्प्रे (Natural Deo Spray)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-080",
+          "product_name": "इको-इंडस्ट्रियल कॉम्बो (Eco Industrial Combo)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-14",
+      "requested_skus": 10,
+      "candidate_images": 2,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 8,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [
+        {
+          "product_id": "KBR-02-011",
+          "product_name": "गोबर दीया (Cow Dung Diyas)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-diya-2853672759212.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2024/3/401674306/EN/PA/ZO/86320047/cow-dung-diya-1000x1000.png",
+          "source_title": "Cow Dung Diya at ₹ 7/piece | Cow Dung Diya in Chennai | ID: 2853672759212",
+          "source_sha256": "4ad3e481bf901dbd7726ec1f4bae393d5cd23ea301dbaca5a0a526a1065c952b",
+          "webp_sha256": "3e000e38e859c09a288ce39d356b79345af4e35cd98e85e1d9053c4d70f26852",
+          "width": 1000,
+          "height": 893,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-011.webp",
+          "public_image_url": "./images/KBR-02-011.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-02-039",
+          "product_name": "गोबर चारकोल (Cow Dung Charcoal)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/charcoal-briquette-machine-cow-dung-log-pallet-machine-2850636051497.html",
+          "source_image_url": "https://5.imimg.com/data5/ANDROID/Default/2023/4/297213200/KP/HK/DI/79113733/product-jpeg-1000x1000.jpg",
+          "source_title": "Charcoal Briquette Machine / cow dung log ( pallet ) machine at ₹ 45000 | Charcoal Briquetting ...",
+          "source_sha256": "2088fa7f83b77fa277ce2ed9216c9e4d9098fbf24f4a2f5ad89cb9e05a942a26",
+          "webp_sha256": "6c712bb382a76d40ff032fcf88185327c46e1d8234e3a775cf428d92d8665aa6",
+          "width": 1000,
+          "height": 750,
+          "ocr_text": [],
+          "candidates_checked": 5,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-039.webp",
+          "public_image_url": "./images/KBR-02-039.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-059",
+          "product_name": "गोबर पशु बिछावन (Animal Bedding)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-02-079",
+          "product_name": "गोबर नोटबुक कवर (Notebook Cover)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-02-099",
+          "product_name": "गोबर औद्योगिक एब्जॉर्बेंट (Industrial Absorbent)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-02-119",
+          "product_name": "गोबर मंदिर पूजन किट (Temple Ritual Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-020",
+          "product_name": "फार्म सैनिटाइज़र बेस (Farm Sanitizer Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-040",
+          "product_name": "ऑर्गेनिक इनपुट कॉन्सन्ट्रेट (Organic Input Concentrate)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-060",
+          "product_name": "प्रीमियम हर्बल केयर किट (Premium Herbal Care Kit)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3
+        },
+        {
+          "product_id": "KBR-03-082",
+          "product_name": "नैनो बायो एक्टिवेटर (Nano Bio Activator)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-15",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [
+        {
+          "product_id": "KBR-03-021",
+          "product_name": "गोमूत्र हर्बल टॉनिक (Herbal Cow Urine Tonic)",
+          "category_group": "gomutra",
+          "source_page_url": "https://www.indiamart.com/proddetail/r-k-cow-urine-23290822062.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2021/3/KZ/QE/XF/69849807/dsc067901598285907581-1000x1000.jpg",
+          "source_title": "R K Cow Urine at Rs 30/bottle | Malad West | Mumbai| ID: 23290822062",
+          "source_sha256": "90af1fa76cb2639a2040cd5b7aaef5f48962a8cd6d45394b7c06227e78fe23dd",
+          "webp_sha256": "fc89b9c710b8002397a69366e419ae2f294868c871e2a0b28959e48ebfe42967",
+          "width": 667,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-03-021.webp",
+          "public_image_url": "./images/KBR-03-021.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-016",
+          "product_name": "गोबर राख (Cow Dung Ash)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-040",
+          "product_name": "बायोमास पेलेट (Biomass Pellet)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-060",
+          "product_name": "गोबर बायो एंज़ाइम बेस (Bio-Enzyme Base)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-080",
+          "product_name": "गोबर जर्नल (Eco Journal)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-100",
+          "product_name": "गोबर ईको मल्टीपरपज़ ब्लॉक (Eco Multipurpose Block)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-120",
+          "product_name": "गोबर एक्सपोर्ट कॉम्बो पैक (Export Combo Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-041",
+          "product_name": "हर्बल शैम्पू बेस (Herbal Shampoo Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 4
+        },
+        {
+          "product_id": "KBR-03-061",
+          "product_name": "औद्योगिक बायो-एंजाइम (Industrial Bio-Enzyme)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-083",
+          "product_name": "हाई पोटेंसी गोमूत्र अर्क (High Potency Gomutra Ark)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-16",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [
+        {
+          "product_id": "KBR-02-018",
+          "product_name": "गोबर ग्रैन्यूल (Cow Dung Granules)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-2856512174430.html",
+          "source_image_url": "https://5.imimg.com/data5/ANDROID/Default/2025/5/510518179/SM/CW/RU/245928940/prod-20250514-1035313923628755782694995-jpg-1000x1000.jpg",
+          "source_title": "Granules Cow Dung, 25 kg at ₹ 1000/kg in Gandhidham | ID: 2856512174430",
+          "source_sha256": "1e90663c5a82534a1af8c833368b9be51e8c71430c38eb3dd9c3f19b3bb65dbb",
+          "webp_sha256": "edd9a073965db1e6243b955c061ab1dc01567c3be91662477be21dd9c6009e87",
+          "width": 750,
+          "height": 763,
+          "ocr_text": [],
+          "candidates_checked": 7,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-018.webp",
+          "public_image_url": "./images/KBR-02-018.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-041",
+          "product_name": "गोबर फ्लोर टाइल (Cow Dung Floor Tile)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-061",
+          "product_name": "गोबर पेन स्टैंड (Cow Dung Pen Stand)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-081",
+          "product_name": "गोबर एयर फ्रेशनर ब्लॉक (Air Freshener Block)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-101",
+          "product_name": "गोबर 3D डेकोर पैनल (3D Decorative Panel)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-001",
+          "product_name": "कच्चा गोमूत्र (Raw Cow Urine)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-03-022",
+          "product_name": "आयुर्वेदिक गोमूत्र अर्क (Ayurvedic Gomutra Ark)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-03-042",
+          "product_name": "हर्बल हेयर ऑयल बेस (Herbal Hair Oil Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        },
+        {
+          "product_id": "KBR-03-062",
+          "product_name": "बायो-सर्फैक्टेंट बेस (Bio-Surfactant Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-084",
+          "product_name": "हर्बल इम्यूनो बूस्टर बेस (Herbal Immuno Booster Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-17",
+      "requested_skus": 10,
+      "candidate_images": 3,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 7,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [
+        {
+          "product_id": "KBR-02-042",
+          "product_name": "गोबर वॉल पैनल (Cow Dung Wall Panel)",
+          "category_group": "gobar",
+          "source_page_url": "https://shopee.co.id/Gobar-Cow-Dung-untuk-Agnihotra-yajna-i.4139584.933897077",
+          "source_image_url": "https://down-id.img.susercontent.com/file/2c649784d7bee7e7f9c284a1a9deda17",
+          "source_title": "Jual Gobar Cow Dung untuk Agnihotra yajna | Shopee Indonesia",
+          "source_sha256": "f9e8209407d31b63121ee2ad275c53e2b6aed68b5533d8d5609301d567b2aaa3",
+          "webp_sha256": "d79d4c216edab8b641afa325b415845b8ad0a3eb7c9bf7f3894ca3a9f46bed6f",
+          "width": 640,
+          "height": 640,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-042.webp",
+          "public_image_url": "./images/KBR-02-042.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-03-002",
+          "product_name": "फ़िल्टर किया हुआ गोमूत्र (Filtered Cow Urine)",
+          "category_group": "gomutra",
+          "source_page_url": "https://www.bbc.com/news/uk-england-london-35749269",
+          "source_image_url": "https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/62D1/production/_88679252_img_6357.jpg",
+          "source_title": "Cow urine sold alongside food in London shops - BBC News",
+          "source_sha256": "9d9dc401823137d9851d8efb53e614fbfc6492d21800d8bcce6b1495ada8d21d",
+          "webp_sha256": "402bc45d3cc01396c4adb13237ad50de704f8b7b3ca239074412645b100c6f72",
+          "width": 976,
+          "height": 549,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-03-002.webp",
+          "public_image_url": "./images/KBR-03-002.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-03-043",
+          "product_name": "हर्बल हेयर टॉनिक (Herbal Hair Tonic)",
+          "category_group": "gomutra",
+          "source_page_url": "https://www.netmeds.com/product/krishnas-herbal-ayurveda-gomutra-ark-tharparkar-cow-1000-ml-lui4h1-8309054",
+          "source_image_url": "https://cdn.nmz5.de/v2/plain-cake-860195/netmed/wrkr/products/assets/item/free/resize-w:400/GuAH5ofwKp-krishnas_herbal_ayurveda_gomutra_ark_tharparkar_cow_1000_ml_204659_3_4.jpg",
+          "source_title": "Buy Krishna's Herbal & Ayurveda Gomutra Ark (Tharparkar Cow) 1000 ml ...",
+          "source_sha256": "b495bffa1bece4b8aa247dac35fe6786bb1b21583745617db276ebff39f0805f",
+          "webp_sha256": "7c6c21bcfa79e3341d2b619ed82b3aec1c783ce59ea2195e6b0b3c6e555416a5",
+          "width": 400,
+          "height": 400,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/shards/shard-17/images/KBR-03-043.webp",
+          "public_image_url": "./parallel-image-factory-v3/runs/48054312285/shards/shard-17/images/KBR-03-043.webp",
+          "published": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-019",
+          "product_name": "ऑर्गेनिक पॉटिंग मिक्स (Organic Potting Mix)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-062",
+          "product_name": "गोबर डेस्क ऑर्गेनाइज़र (Desk Organizer)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-082",
+          "product_name": "गोबर प्राकृतिक दुर्गंध नाशक (Natural Odour Absorber)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-102",
+          "product_name": "गोबर मॉड्यूलर वॉल सिस्टम (Modular Wall System)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-023",
+          "product_name": "हर्बल इम्यूनिटी टॉनिक बेस (Herbal Immunity Tonic Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-063",
+          "product_name": "सूक्ष्मजीव संवर्धन माध्यम (Microbial Growth Medium)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-085",
+          "product_name": "बायो डिफेंस कॉन्सन्ट्रेट (Bio Defense Concentrate)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-18",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [
+        {
+          "product_id": "KBR-03-003",
+          "product_name": "गोमूत्र अर्क (Cow Urine Distillate / Ark)",
+          "category_group": "gomutra",
+          "source_page_url": "https://www.indiamart.com/proddetail/gau-ark-cow-urine-2849457541455.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2022/12/UX/VK/ML/149683662/hair-oil-1000x1000.jpg",
+          "source_title": "Gau Ark (Cow Urine) at ₹ 160/bottle in Mumbai | ID: 2849457541455",
+          "source_sha256": "270fc7080c0b78da4d90102045d159857973d87b3a1568a6040ee6af3ff85892",
+          "webp_sha256": "0bddcd46762274957c32ac79a9d6232e805986d2db103dd4c3df04c91ab1b91f",
+          "width": 1000,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 7,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-03-003.webp",
+          "public_image_url": "./images/KBR-03-003.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-021",
+          "product_name": "गोबर अगरबत्ती (Cow Dung Agarbatti)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-043",
+          "product_name": "गोबर इंसुलेशन बोर्ड (Insulation Board)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-063",
+          "product_name": "गोबर फोटो फ्रेम (Photo Frame)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-083",
+          "product_name": "गोबर रेफ्रिजरेटर डिओडोराइज़र (Refrigerator Deodorizer)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-103",
+          "product_name": "गोबर फॉल्स सीलिंग बोर्ड (False Ceiling Board)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-024",
+          "product_name": "डिटॉक्स हर्बल बेस (Detox Herbal Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-044",
+          "product_name": "हर्बल फेस वॉश बेस (Herbal Face Wash Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        },
+        {
+          "product_id": "KBR-03-064",
+          "product_name": "बायोटेक फर्मेंटेशन बेस (Biotech Fermentation Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-086",
+          "product_name": "प्रीमियम आयुर्वेदिक अर्क (Premium Ayurvedic Distillate)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261208T115433Z-SHARD-19",
+      "requested_skus": 10,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 10,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2"
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-02-022",
+          "product_name": "अगरबत्ती बेस पाउडर (Incense Base Powder)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-02-044",
+          "product_name": "गोबर पार्टिकल बोर्ड (Particle Board)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-064",
+          "product_name": "गोबर नेम प्लेट (Name Plate)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "KBR-02-084",
+          "product_name": "गोबर वार्डरोब फ्रेशनर (Wardrobe Freshener)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-02-104",
+          "product_name": "गोबर थर्मल इंसुलेशन शीट (Thermal Insulation Sheet)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-005",
+          "product_name": "जैविक कीटनाशक (Bio Pesticide)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3
+        },
+        {
+          "product_id": "KBR-03-025",
+          "product_name": "हर्बल सैनिटाइज़र बेस (Herbal Sanitizer Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        },
+        {
+          "product_id": "KBR-03-045",
+          "product_name": "हर्बल स्किन क्लेंज़र (Herbal Skin Cleanser)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 4
+        },
+        {
+          "product_id": "KBR-03-065",
+          "product_name": "बायो-कल्चर एक्टिवेटर (Bio-Culture Activator)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-03-087",
+          "product_name": "हर्बल न्यूट्रास्यूटिकल बेस (Herbal Nutraceutical Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3
+        }
+      ]
+    }
+  ],
+  "published": [
+    {
+      "product_id": "KBR-03-046",
+      "product_name": "हर्बल बॉडी वॉश (Herbal Body Wash)",
+      "category_group": "gomutra",
+      "source_page_url": "https://www.netmeds.com/product/krishnas-herbal-ayurveda-gomutra-ark-tharparkar-cow-1000-ml-lui4h1-8309054",
+      "source_image_url": "https://cdn.nmz5.de/v2/plain-cake-860195/netmed/wrkr/products/assets/item/free/resize-w:400/GuAH5ofwKp-krishnas_herbal_ayurveda_gomutra_ark_tharparkar_cow_1000_ml_204659_3_4.jpg",
+      "source_title": "Buy Krishna's Herbal & Ayurveda Gomutra Ark (Tharparkar Cow) 1000 ml Online at Discounted Price ...",
+      "source_sha256": "b495bffa1bece4b8aa247dac35fe6786bb1b21583745617db276ebff39f0805f",
+      "webp_sha256": "7c6c21bcfa79e3341d2b619ed82b3aec1c783ce59ea2195e6b0b3c6e555416a5",
+      "width": 400,
+      "height": 400,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-03-046.webp",
+      "public_image_url": "./images/KBR-03-046.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-024",
+      "product_name": "हवन मिश्रण (Havan Mix)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.flipkart.com/herbalaid-gobar-uple-hawan-kund-cow-dung-set-pack-5-pcs-cake-cakes-upla/p/itmd3ca376611c02",
+      "source_image_url": "https://rukminim1.flixcart.com/image/832/832/jsyyufk0/havan-items/x/a/m/gobar-uple-for-hawan-kund-cow-dung-set-pack-of-5-pcs-cow-cake-original-imaf384kyfkfgvnf.jpeg?q=70",
+      "source_title": "HerbalAid Gobar Uple for Hawan Kund Cow Dung Set Pack of 5 Pcs Cow Cake | Cow Dung Cakes gobar ...",
+      "source_sha256": "2fc619d132f77239b03083a012be518695ea1ec47f0f0a968eecd1a6b8b4a433",
+      "webp_sha256": "f360a2ea67f7a14ba0478132b457b020ca7bc76384a77cce1cdd3cffa619928f",
+      "width": 818,
+      "height": 832,
+      "ocr_text": [],
+      "candidates_checked": 5,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-024.webp",
+      "public_image_url": "./images/KBR-02-024.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-066",
+      "product_name": "गोबर की-चेन (Key Chain)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-key-chain-2854203713388.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2024/12/474203532/AM/HO/AC/118032832/cow-dung-key-chain-1000x1000.png",
+      "source_title": "Cow Dung Key Chain at ₹ 50/piece | Cow dung Cake for Manure in Ratlam | ID: 2854203713388",
+      "source_sha256": "1b5366936f1c10014c29123aeede8993dde3575b41dcacc8cab0ba9a7f0e2567",
+      "webp_sha256": "2cdad24cfedb5fb58afb39481ff065b146ff996b7cb57a3495ed250fd0572741",
+      "width": 999,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-066.webp",
+      "public_image_url": "./images/KBR-02-066.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-106",
+      "product_name": "गोबर इको फर्नीचर बोर्ड (Eco Furniture Board)",
+      "category_group": "gobar",
+      "source_page_url": "https://exim.stedderglobal.com/cow-dung-based-products/cow-dung-planters-pots/",
+      "source_image_url": "https://exim.stedderglobal.com/wp-content/uploads/2025/07/cow-pot.png",
+      "source_title": "Cow Dung Planters / Pots (Eco-Friendly Biodegradable Grow Pots) - Exporting Agricultural ...",
+      "source_sha256": "0913c198e6179d5f5c2c1dec7196e0f1c9c9748047cedcc46c4fd83fe96f2917",
+      "webp_sha256": "5554e9c34cb3c4ee461fc1d8b18a950a5f702db51da10b07d01ce3e1752b7567",
+      "width": 1024,
+      "height": 1024,
+      "ocr_text": [],
+      "candidates_checked": 5,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-106.webp",
+      "public_image_url": "./images/KBR-02-106.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-01-105",
+      "product_name": "डेयरी न्यूट्रिशन मिक्स (Dairy Nutrition Mix)",
+      "category_group": "dairy",
+      "source_page_url": "https://facts.net/dairy-facts/",
+      "source_image_url": "https://facts.net/wp-content/uploads/2023/05/types-of-dairy-products-730x487.jpg",
+      "source_title": "10 Fascinating Facts About Dairy - Facts.net",
+      "source_sha256": "17e9cfe9e59eb3af462cdbffb898206ed1f9f24e48004c45ef39b9a3d35b125e",
+      "webp_sha256": "95a2f017c65a880f95956b1dbc5944bd6d3f45e56ffb9454518fde025739bac7",
+      "width": 730,
+      "height": 487,
+      "ocr_text": [],
+      "candidates_checked": 7,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-01-105.webp",
+      "public_image_url": "./images/KBR-01-105.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-025",
+      "product_name": "पूजा किट (Pooja Kit)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/hand-made-desi-cow-dung-panchagavya-gobar-diya-vilakku-for-diwali-and-pooja-24-pcs-2849008878197.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2022/12/OI/MO/UZ/25501738/hand-made-desi-cow-dung-panchagavya-gobar-diya-vilakku-for-diwali-and-pooja-24-pcs-1000x1000.jpg",
+      "source_title": "Hand Made Desi Cow Dung Panchagavya Gobar Diya Vilakku for Diwali and Pooja 24 pcs at ₹ 500 ...",
+      "source_sha256": "949c2358652aaebeb8d879afa7eb6983e133c8bbe29b260733c07c4169661d1c",
+      "webp_sha256": "4af507d41d8e5e2c787bc91749bddaa1e1bf83236fbd228545edd8b41985c319",
+      "width": 997,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-025.webp",
+      "public_image_url": "./images/KBR-02-025.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-047",
+      "product_name": "गोबर ईको ब्रिक (Eco Brick)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-brick-eco-friendly-brick-2852520104833.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2023/9/346615892/GM/PX/RE/120037962/cow-dung-brick-eco-friendly-brick-1000x1000.jpg",
+      "source_title": "Cow Dung Brick Eco Friendly Brick at ₹ 11/piece | SEML Bricks in Bagalkot | ID: 2852520104833",
+      "source_sha256": "78b221c698925f8dd70898ae49de85b10afe97dfdd759066287f93bc7354bb4b",
+      "webp_sha256": "9da67216cabf654f8bd7cee6a819ad9ff2204de0685ad7233778963ae11352c5",
+      "width": 681,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-047.webp",
+      "public_image_url": "./images/KBR-02-047.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-01-106",
+      "product_name": "मिल्क सिरप बेस (Milk Syrup Base)",
+      "category_group": "dairy",
+      "source_page_url": "https://emilyfabulous.com/almond-milk-orgeat-syrup/",
+      "source_image_url": "https://emilyfabulous.com/wp-content/uploads/2023/03/almond-milk-orgeat-syrup-640x640.jpg",
+      "source_title": "Almond Milk Orgeat Syrup | EmilyFabulous",
+      "source_sha256": "235789fa5ecae6e3bc4277aae82c66d3ab3856323eecd84f5e827fc7103343e2",
+      "webp_sha256": "4385a03be9912398e1335f3f775b262aa57136f84ea856e31a1c4abff687bbc3",
+      "width": 640,
+      "height": 640,
+      "ocr_text": [],
+      "candidates_checked": 8,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-01-106.webp",
+      "public_image_url": "./images/KBR-01-106.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-026",
+      "product_name": "गोबर गणेश प्रतिमा (Cow Dung Ganesh Idol)",
+      "category_group": "gobar",
+      "source_page_url": "https://shop.panchayatudsar.com/product/cow-dung-ganesh-idol/",
+      "source_image_url": "https://shop.panchayatudsar.com/wp-content/uploads/2022/01/Gau-Dhooli-Cow-Dung-Ganesh-Idol-2-1100x1100-1.jpg",
+      "source_title": "Buy Online The Ganesh Ji Idol made with Desi Cow Dung",
+      "source_sha256": "bdb663ed9fef695ad0d0632f11fade45afa2bfa38809896ad59c9e62b9365930",
+      "webp_sha256": "ce43e85ebad1a60f79ae30853f0111536029a7cfd4d04b1d1964a1cfbd073e92",
+      "width": 1100,
+      "height": 1100,
+      "ocr_text": [],
+      "candidates_checked": 5,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-026.webp",
+      "public_image_url": "./images/KBR-02-026.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-088",
+      "product_name": "गोबर स्मजिंग केक (Smudging Cake)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/5-inch-mukhia-natural-gobar-cow-dung-cake-2858895257973.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2026/3/588689519/GU/WU/JH/264391340/5-inch-mukhia-natural-gobar-cow-dung-cake-1000x1000.jpg",
+      "source_title": "5 Inch Mukhia Natural Gobar Cow Dung Cake, Packaging Size: Loose at ...",
+      "source_sha256": "2b3fd688fcc193dfb46668e35c5aa1fdbd0efe04156f2bafca1f1d32b87e92e4",
+      "webp_sha256": "11e484b19baf11c508f15b0599501ee56b1316679c18bb613bd61a9c40c6ec2d",
+      "width": 1000,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 5,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-088.webp",
+      "public_image_url": "./images/KBR-02-088.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-049",
+      "product_name": "गोबर क्ले प्लास्टर (Cow Dung Clay Plaster)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-vedic-plaster-16398622048.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2022/2/GE/VD/KI/3473264/cow-dung-vedic-plaster-1000x1000.jpg",
+      "source_title": "Cow Dung Vedic Plaster at ₹ 325/bag | in Jaipur | ID: 16398622048",
+      "source_sha256": "b0c713b5ae6b992017424265913c74b1d8c17a8ffab3e8e3376e021c71f4f0fa",
+      "webp_sha256": "32275621047d2d50bac5938e9cec1849d9a18afb03532169d3676d0296a220a1",
+      "width": 750,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 6,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-049.webp",
+      "public_image_url": "./images/KBR-02-049.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-01-109",
+      "product_name": "स्पोर्ट्स न्यूट्रिशन बेस (Sports Nutrition Base)",
+      "category_group": "dairy",
+      "source_page_url": "https://sportsfacilityexpert.com/2024/10/09/understanding-the-role-of-a-youth-sports-association/",
+      "source_image_url": "https://sportsfacilityexpert.com/wp-content/uploads_4b2ow/AdobeStock_18714731-1024x641-1024x585.jpeg",
+      "source_title": "Youth Sports Association: Understanding Roles In The Community - Sports ...",
+      "source_sha256": "e79dfd62fa5d9833a5e846f9ae723e24abf1ba3da3948df4de26b7b7bca63e16",
+      "webp_sha256": "b4db571d7796421706544b0e9faee032e6b80656779ff38d9794ebfa1bad32e0",
+      "width": 1024,
+      "height": 585,
+      "ocr_text": [],
+      "candidates_checked": 8,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-01-109.webp",
+      "public_image_url": "./images/KBR-01-109.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-031",
+      "product_name": "गोबर हवन कुंड (Cow Dung Havan Kund)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.tradeindia.com/products/gomay-cow-dung-havan-kund-8578843.html",
+      "source_image_url": "https://tiimg.tistatic.com/fp/1/008/578/gomay-cow-dung-havan-kund-843.jpg",
+      "source_title": "Indian Gomay Cow Dung Havan Kund at Best Price in Ambernath | Shree ...",
+      "source_sha256": "c02fe79fca19c52dc186dc3ffdd738f1ab016d0e10b35ada17e125be9862d27d",
+      "webp_sha256": "fc709e93060125ebe0ddc929c5b4923fae835df8cecc0645fa6548b908b55f1e",
+      "width": 500,
+      "height": 500,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-031.webp",
+      "public_image_url": "./images/KBR-02-031.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-051",
+      "product_name": "गोबर प्राकृतिक पेंट (Natural Cow Dung Paint)",
+      "category_group": "gobar",
+      "source_page_url": "https://mydukaan.io/sharmaenterprises22/products/organic-pure-cow-dung-gobar-upla-uplay-cow-kande-cow-dung-cake-for-hawan-puja-religious-purpose",
+      "source_image_url": "https://dms.mydukaan.io/original/jpeg/media/aa02b04b-3e51-4400-970d-065cb662f642.jpg",
+      "source_title": "Organic Pure Cow Dung Gobar Upla/uplay Cow/Kande/Cow Dung Cake for ...",
+      "source_sha256": "4de5fef7f88ade7fddb4ff01bc911a3268932ed3741fce66f50b8f0b9860b31f",
+      "webp_sha256": "e2e1022d5ef53e326da50b883b126d835151f721867afc91417ad90dd8766d64",
+      "width": 1080,
+      "height": 720,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-051.webp",
+      "public_image_url": "./images/KBR-02-051.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-111",
+      "product_name": "गोबर निर्यात ग्रेड अगरबत्ती बेस (Export Incense Base)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/natural-cow-gobar-dhoop-incense-cone-20900370897.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2020/9/DG/XO/MP/15494539/natural-cow-gobar-dhoop-incense-cone-1000x1000.jpg",
+      "source_title": "Natural Cow Gobar Dhoop Incense Cone at ₹ 200/kg | Handmade Incense ...",
+      "source_sha256": "e12626a0adae074fcf8175a96caf142c4a65a87d2d61b246d89dbf93f5d56954",
+      "webp_sha256": "a80045a716bd96ee39ea7b98e239c2f987a1702b1273a2dfc828fbcf82570749",
+      "width": 1000,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-111.webp",
+      "public_image_url": "./images/KBR-02-111.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-01-110",
+      "product_name": "हेल्थ ड्रिंक बेस (Health Drink Base)",
+      "category_group": "dairy",
+      "source_page_url": "https://innergia.life/en/health-skills/",
+      "source_image_url": "https://innergia.life/wp-content/uploads/2024/09/Health-Skills-1-scaled.jpg",
+      "source_title": "What are Health Skills and how to develop them for better health | Innergia®",
+      "source_sha256": "0a3389feab31f69496fdb9ee7b42ab6af75eb148389b3db0295c33a0dee108ed",
+      "webp_sha256": "822d25ce3886674dfaa35771eb4f3d8afddfd3a9c35d34f31b07252252c3099d",
+      "width": 1600,
+      "height": 800,
+      "ocr_text": [],
+      "candidates_checked": 5,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-01-110.webp",
+      "public_image_url": "./images/KBR-01-110.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-112",
+      "product_name": "गोबर प्रीमियम हवन किट (Premium Havan Kit)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.amazon.in/live/video/11a7b0071a2846a5a63a706798a66696",
+      "source_image_url": "https://m.media-amazon.com/images/I/61MNETkt-BL.jpg",
+      "source_title": "Watch Param Surbhi Premium Havan Deep& 16 Handmade Cow Dung Cups on Amazon Live",
+      "source_sha256": "77ca03b7b993bb8b85897a406a1d3dba8982e199f7a8e57a328d52bf85b82302",
+      "webp_sha256": "6dba29592e24dc79963564d34be7eaa4ebc098f8b57a1049c5cf8dd1556fcdf2",
+      "width": 640,
+      "height": 1130,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-112.webp",
+      "public_image_url": "./images/KBR-02-112.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-073",
+      "product_name": "गोबर तोरण (Decorative Toran)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-made-decorative-toran-2858141930212.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2025/12/566296286/CD/XY/FT/248170293/whatsapp-image-2025-12-09-at-10-51-59-am-1000x1000.jpeg",
+      "source_title": "Brown Cow Dung Decorative Toran with Mirror Work (3.5ft) at ₹ 300/piece ...",
+      "source_sha256": "9bcb98c019f242474f9c0fc3f8545a879659344e10d839dc4feba5405b7b0a24",
+      "webp_sha256": "3b2b493ac2faee711d9455f29c4d47b5ff5d155fc0014532fdd6b977238e8e80",
+      "width": 1000,
+      "height": 563,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-073.webp",
+      "public_image_url": "./images/KBR-02-073.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-004",
+      "product_name": "जैविक खाद (Organic Manure)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-manure-for-plants-dried-powder-fertilizer-for-desi-gobar-100-organic-2851285093955.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2023/5/311074236/BZ/MW/WP/13106983/cow-dung-manure-for-plants-dried-powder-fertilizer-for-desi-gobar-100-organic-1000x1000.jpg",
+      "source_title": "Cow Dung Manure for Plants Dried Powder Fertilizer for Desi Gobar 100% ...",
+      "source_sha256": "224c01544fbf153a40dcc8edfdf0d17ef8a1ca8fbde588e0d84d5f562ff162a8",
+      "webp_sha256": "aa5781fc1002198d097c429f6341771d81c5bca2f5b8acc62ebe6e143a45c596",
+      "width": 1000,
+      "height": 476,
+      "ocr_text": [],
+      "candidates_checked": 5,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-004.webp",
+      "public_image_url": "./images/KBR-02-004.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-034",
+      "product_name": "सीड बॉल (Seed Ball)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.exportersindia.com/product-detail/non-ionic-cow-dung-seed-balls-5519782.htm",
+      "source_image_url": "https://img2.exportersindia.com/product_images/bc-full/2020/7/7518216/cow-dung-seed-balls-1594727179-5519782.jpeg",
+      "source_title": "Cow Dung Seed Balls, For Decoration at Best Price in Gandhinagar - ID ...",
+      "source_sha256": "07e6ffc69735eb307ac04c01452e1336de04e6a1beb3fd5b771cf624e5694204",
+      "webp_sha256": "ebb8e83f7e29980b75193b41099781135783b507a784fbf709072e4f4450250c",
+      "width": 800,
+      "height": 419,
+      "ocr_text": [],
+      "candidates_checked": 6,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-034.webp",
+      "public_image_url": "./images/KBR-02-034.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-074",
+      "product_name": "गोबर दीप सजावट किट (Diya Decoration Kit)",
+      "category_group": "gobar",
+      "source_page_url": "https://dir.indiamart.com/impcat/cow-dung-diya.html",
+      "source_image_url": "https://5.imimg.com/data5/IOS/Default/2023/9/344165246/MJ/OH/XY/127553712/product-jpeg-1000x1000.png",
+      "source_title": "Cow Dung Diya - Gobar Diya Latest Price, Manufacturers & Suppliers",
+      "source_sha256": "1a4d09273384f027d2a9725d0977bbb83caab369f41455a9ce765286c0b3dee0",
+      "webp_sha256": "8c30ed1440113707b9346dba30f2773f6be499db63e2dea162261aaaf69ca96e",
+      "width": 900,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 5,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-074.webp",
+      "public_image_url": "./images/KBR-02-074.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-006",
+      "product_name": "गोबर खाद मिश्रण (Enriched Organic Manure)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/organic-enriched-cow-dung-manure-50-kg-2850802010962.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2023/4/300801796/MF/GK/UW/1507536/organic-cow-dung-manure-500x500.jpeg",
+      "source_title": "Organic Enriched Cow Dung Manure - 50 Kg at best price in Tiruvallur",
+      "source_sha256": "feba4c961aadcc61f31b87c7f6668890f3d190517afdcad6e3e060d7c4dceb0d",
+      "webp_sha256": "75ed1e113c5f9330a1804cb2739794aad05bbd4a474ab43e920604a844a264af",
+      "width": 500,
+      "height": 500,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-006.webp",
+      "public_image_url": "./images/KBR-02-006.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-036",
+      "product_name": "बायो फ्यूल ब्रिकेट (Bio Fuel Briquette)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/70mm-cow-dung-biomass-briquette-2852881521148.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2023/11/362226981/RA/AS/YT/138623542/70mm-cow-dung-boimass-briquette-1000x1000.jpg",
+      "source_title": "70mm Cow Dung Biomass Briquette at ₹ 6/kg in Ludhiana | ID: 2852881521148",
+      "source_sha256": "81cb00296ebd654fa138f6468c32c8a4e8c7d1f7f406277cacc795484ad71676",
+      "webp_sha256": "d16ef4c71b08237f442aea66b7c24263b6f8af6a66ffbf02b8be83e4f79564f9",
+      "width": 780,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 5,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-036.webp",
+      "public_image_url": "./images/KBR-02-036.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-116",
+      "product_name": "गोबर इको आर्ट कैनवास (Eco Art Canvas)",
+      "category_group": "gobar",
+      "source_page_url": "https://upharkaro.com/collections/eco-friendly-cow-dung-products-sustainable-sacred-handcrafted",
+      "source_image_url": "https://upharkaro.com/cdn/shop/files/Maa-Lakshmi-Cow-Dung-Charan-_-Eco-Friendly-Gobar-Paduka-for-Diwali-_-Puja-Upharkaro-8307471.jpg?v=1773309487&width=533",
+      "source_title": "Eco-Friendly Cow Dung Products – Sustainable, Sacred & Handcrafted–Upharkaro",
+      "source_sha256": "edbb223c8bd11d956abfaefcf70fd97d561cfa48e112b518388c096f39a6910f",
+      "webp_sha256": "d79b4944b099182eade7e2125a708e2a24079798f8d682ffd6be55cfd3f0f328",
+      "width": 533,
+      "height": 799,
+      "ocr_text": [],
+      "candidates_checked": 5,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-116.webp",
+      "public_image_url": "./images/KBR-02-116.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-009",
+      "product_name": "हवन कप (Havan Cups)",
+      "category_group": "gobar",
+      "source_page_url": "https://ifestore.com/product/buy-online-panchagavya-sambrani-havan-cups/",
+      "source_image_url": "https://ifestore.com/wp-content/uploads/2023/08/heaven-cup-6.jpg",
+      "source_title": "Panchagavya Havan Cups | Tribalight | Order online from IFE Store",
+      "source_sha256": "9109ade9255f584977a04dac3c0848a40e8ea759079ed9934635cd998536dfaa",
+      "webp_sha256": "308708bcec5f32680790e61730d7754b98459930c1b256baa9275c9ebacebb08",
+      "width": 1000,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 7,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-009.webp",
+      "public_image_url": "./images/KBR-02-009.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-097",
+      "product_name": "गोबर ईको पैकेजिंग फिलर (Eco Packaging Filler)",
+      "category_group": "gobar",
+      "source_page_url": "https://hindi.thebetterindia.com/मध्य-प्रदेश/eco-friendly-business-cow-dung-products-making-best-out-waste/",
+      "source_image_url": "https://img-cdn.publive.online/filters:format(webp)/hindi-betterindia/media/media_files/uploads/2021/09/Goshilp-8.jpg",
+      "source_title": "Cow Dung Products, Eco Friendly Business Making Best Out Of Waste",
+      "source_sha256": "a8001610f15bbfe1e042da825d8fa2c77e1b2fe640910e4571ddd4a865f7321a",
+      "webp_sha256": "529122db5404b460ebcfb3156c6bb207b563104e1f960d20e10ac66d975c14f7",
+      "width": 1200,
+      "height": 680,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-097.webp",
+      "public_image_url": "./images/KBR-02-097.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-038",
+      "product_name": "स्मोकलेस फ्यूल केक (Smokeless Fuel Cake)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.exportersindia.com/product-detail/3-5-inch-round-cow-dung-fuel-cake-5661656191.htm",
+      "source_image_url": "https://img500.exportersindia.com/product_images/bc-500/2025/12/15393153/3-5-inch-round-cow-dung-fuel-cake-1766566713-8499275.jpeg",
+      "source_title": "3.5 Inch Round Cow Dung Fuel Cake at Rs 4 in Ghaziabad - ID: 8499275 | Farmoura Pvt Ltd",
+      "source_sha256": "a51395446dbd6035809a9ae5c53b5bf69b0723fde2f4e0582d308ce7fe10c134",
+      "webp_sha256": "0ca77a0c2cb48d5c49137f22d89b7b7a8052e54cef7634a48cc37dd5ce8e249a",
+      "width": 500,
+      "height": 500,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-038.webp",
+      "public_image_url": "./images/KBR-02-038.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-011",
+      "product_name": "गोबर दीया (Cow Dung Diyas)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-diya-2853672759212.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2024/3/401674306/EN/PA/ZO/86320047/cow-dung-diya-1000x1000.png",
+      "source_title": "Cow Dung Diya at ₹ 7/piece | Cow Dung Diya in Chennai | ID: 2853672759212",
+      "source_sha256": "4ad3e481bf901dbd7726ec1f4bae393d5cd23ea301dbaca5a0a526a1065c952b",
+      "webp_sha256": "3e000e38e859c09a288ce39d356b79345af4e35cd98e85e1d9053c4d70f26852",
+      "width": 1000,
+      "height": 893,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-011.webp",
+      "public_image_url": "./images/KBR-02-011.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-039",
+      "product_name": "गोबर चारकोल (Cow Dung Charcoal)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/charcoal-briquette-machine-cow-dung-log-pallet-machine-2850636051497.html",
+      "source_image_url": "https://5.imimg.com/data5/ANDROID/Default/2023/4/297213200/KP/HK/DI/79113733/product-jpeg-1000x1000.jpg",
+      "source_title": "Charcoal Briquette Machine / cow dung log ( pallet ) machine at ₹ 45000 | Charcoal Briquetting ...",
+      "source_sha256": "2088fa7f83b77fa277ce2ed9216c9e4d9098fbf24f4a2f5ad89cb9e05a942a26",
+      "webp_sha256": "6c712bb382a76d40ff032fcf88185327c46e1d8234e3a775cf428d92d8665aa6",
+      "width": 1000,
+      "height": 750,
+      "ocr_text": [],
+      "candidates_checked": 5,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-039.webp",
+      "public_image_url": "./images/KBR-02-039.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-03-021",
+      "product_name": "गोमूत्र हर्बल टॉनिक (Herbal Cow Urine Tonic)",
+      "category_group": "gomutra",
+      "source_page_url": "https://www.indiamart.com/proddetail/r-k-cow-urine-23290822062.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2021/3/KZ/QE/XF/69849807/dsc067901598285907581-1000x1000.jpg",
+      "source_title": "R K Cow Urine at Rs 30/bottle | Malad West | Mumbai| ID: 23290822062",
+      "source_sha256": "90af1fa76cb2639a2040cd5b7aaef5f48962a8cd6d45394b7c06227e78fe23dd",
+      "webp_sha256": "fc89b9c710b8002397a69366e419ae2f294868c871e2a0b28959e48ebfe42967",
+      "width": 667,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-03-021.webp",
+      "public_image_url": "./images/KBR-03-021.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-018",
+      "product_name": "गोबर ग्रैन्यूल (Cow Dung Granules)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-2856512174430.html",
+      "source_image_url": "https://5.imimg.com/data5/ANDROID/Default/2025/5/510518179/SM/CW/RU/245928940/prod-20250514-1035313923628755782694995-jpg-1000x1000.jpg",
+      "source_title": "Granules Cow Dung, 25 kg at ₹ 1000/kg in Gandhidham | ID: 2856512174430",
+      "source_sha256": "1e90663c5a82534a1af8c833368b9be51e8c71430c38eb3dd9c3f19b3bb65dbb",
+      "webp_sha256": "edd9a073965db1e6243b955c061ab1dc01567c3be91662477be21dd9c6009e87",
+      "width": 750,
+      "height": 763,
+      "ocr_text": [],
+      "candidates_checked": 7,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-018.webp",
+      "public_image_url": "./images/KBR-02-018.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-02-042",
+      "product_name": "गोबर वॉल पैनल (Cow Dung Wall Panel)",
+      "category_group": "gobar",
+      "source_page_url": "https://shopee.co.id/Gobar-Cow-Dung-untuk-Agnihotra-yajna-i.4139584.933897077",
+      "source_image_url": "https://down-id.img.susercontent.com/file/2c649784d7bee7e7f9c284a1a9deda17",
+      "source_title": "Jual Gobar Cow Dung untuk Agnihotra yajna | Shopee Indonesia",
+      "source_sha256": "f9e8209407d31b63121ee2ad275c53e2b6aed68b5533d8d5609301d567b2aaa3",
+      "webp_sha256": "d79d4c216edab8b641afa325b415845b8ad0a3eb7c9bf7f3894ca3a9f46bed6f",
+      "width": 640,
+      "height": 640,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-02-042.webp",
+      "public_image_url": "./images/KBR-02-042.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-03-002",
+      "product_name": "फ़िल्टर किया हुआ गोमूत्र (Filtered Cow Urine)",
+      "category_group": "gomutra",
+      "source_page_url": "https://www.bbc.com/news/uk-england-london-35749269",
+      "source_image_url": "https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/62D1/production/_88679252_img_6357.jpg",
+      "source_title": "Cow urine sold alongside food in London shops - BBC News",
+      "source_sha256": "9d9dc401823137d9851d8efb53e614fbfc6492d21800d8bcce6b1495ada8d21d",
+      "webp_sha256": "402bc45d3cc01396c4adb13237ad50de704f8b7b3ca239074412645b100c6f72",
+      "width": 976,
+      "height": 549,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-03-002.webp",
+      "public_image_url": "./images/KBR-03-002.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-03-003",
+      "product_name": "गोमूत्र अर्क (Cow Urine Distillate / Ark)",
+      "category_group": "gomutra",
+      "source_page_url": "https://www.indiamart.com/proddetail/gau-ark-cow-urine-2849457541455.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2022/12/UX/VK/ML/149683662/hair-oil-1000x1000.jpg",
+      "source_title": "Gau Ark (Cow Urine) at ₹ 160/bottle in Mumbai | ID: 2849457541455",
+      "source_sha256": "270fc7080c0b78da4d90102045d159857973d87b3a1568a6040ee6af3ff85892",
+      "webp_sha256": "0bddcd46762274957c32ac79a9d6232e805986d2db103dd4c3df04c91ab1b91f",
+      "width": 1000,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 7,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48054312285/gallery/images/KBR-03-003.webp",
+      "public_image_url": "./images/KBR-03-003.webp",
+      "published": true,
+      "human_approval_required": false
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-01-102",
+      "product_name": "व्हे कॉन्सन्ट्रेट (Whey Concentrate)",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-023",
+      "product_name": "पूजा धूप पाउडर (Dhoop Powder)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-045",
+      "product_name": "गोबर सीलिंग पैनल (Ceiling Panel)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-065",
+      "product_name": "गोबर कोस्टर सेट (Coaster Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-085",
+      "product_name": "गोबर मच्छर भगाने की टिकिया (Mosquito Repellent Cake)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-105",
+      "product_name": "गोबर बायो-कॉम्पोज़िट बोर्ड (Bio Composite Board)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-006",
+      "product_name": "जैविक फफूंदनाशक (Bio Fungicide)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-03-026",
+      "product_name": "प्राकृतिक फर्श क्लीनर (Natural Floor Cleaner)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-03-066",
+      "product_name": "औद्योगिक डिसइन्फेक्टेंट बेस (Industrial Disinfectant Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-01-103",
+      "product_name": "लैक्टोज पाउडर (Lactose Powder)",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-046",
+      "product_name": "गोबर ध्वनि रोधक पैनल (Acoustic Panel)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-086",
+      "product_name": "गोबर प्राकृतिक कीट प्रतिरोधक (Natural Insect Repellent)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-03-007",
+      "product_name": "जैविक पौध वृद्धि प्रोत्साहक (Plant Growth Promoter)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-027",
+      "product_name": "हर्बल मल्टीपर्पज़ क्लीनर (Herbal Multipurpose Cleaner)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 7
+    },
+    {
+      "product_id": "KBR-03-047",
+      "product_name": "हर्बल हैंड वॉश (Herbal Hand Wash)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "KBR-03-067",
+      "product_name": "अपशिष्ट उपचार एक्टिवेटर (Waste Treatment Activator)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-067",
+      "product_name": "गोबर रेफ्रिजरेटर मैग्नेट (Fridge Magnet)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "KBR-02-087",
+      "product_name": "गोबर फ्यूमिगेशन ब्रिकेट (Fumigation Briquette)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-107",
+      "product_name": "गोबर साउंड इंसुलेशन मैट (Sound Insulation Mat)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-03-008",
+      "product_name": "तरल जैव उर्वरक (Liquid Bio Fertilizer)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-028",
+      "product_name": "प्राकृतिक टॉयलेट क्लीनर (Natural Toilet Cleaner)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-048",
+      "product_name": "हर्बल लिक्विड सोप (Herbal Liquid Soap)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-068",
+      "product_name": "एफ्लुएंट ट्रीटमेंट बायो-बूस्टर (Effluent Treatment Bio-Booster)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-048",
+      "product_name": "गोबर रूफ शीट (Roof Sheet)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-068",
+      "product_name": "गोबर वॉल हैंगिंग (Wall Hanging)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-108",
+      "product_name": "गोबर कार इंटीरियर पैनल (Automotive Interior Panel)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-009",
+      "product_name": "जैविक फसल टॉनिक (Organic Crop Tonic)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-029",
+      "product_name": "हर्बल डिसइन्फेक्टेंट (Herbal Disinfectant)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "KBR-03-049",
+      "product_name": "हर्बल बाथ जेल (Herbal Bath Gel)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "KBR-03-069",
+      "product_name": "बायो रिमेडिएशन कॉन्सन्ट्रेट (Bioremediation Concentrate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-01-107",
+      "product_name": "डेयरी बेवरेज बेस (Dairy Beverage Base)",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-028",
+      "product_name": "गोबर शिवलिंग (Cow Dung Shivling)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-069",
+      "product_name": "गोबर सजावटी मूर्ति (Decorative Figurine)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-089",
+      "product_name": "गोबर धुआँ शोधन ब्लॉक (Air Purification Block)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-109",
+      "product_name": "गोबर बायो-पैलेट प्रीमियम (Premium Bio Pellet)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-010",
+      "product_name": "पंचगव्य घोल (Panchgavya Solution)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-03-030",
+      "product_name": "एंटी-ओडर स्प्रे (Anti-Odour Spray)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-050",
+      "product_name": "हर्बल फेस टोनर (Herbal Face Toner)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "KBR-03-070",
+      "product_name": "पर्यावरण पुनर्स्थापन घोल (Environmental Restoration Solution)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-01-108",
+      "product_name": "प्रोटीन शेक बेस (Protein Shake Base)",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-029",
+      "product_name": "गोबर दीपदान सेट (Cow Dung Diya Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-050",
+      "product_name": "गोबर पेंट बेस (Cow Dung Paint Base)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-070",
+      "product_name": "गोबर हस्तशिल्प सेट (Handicraft Gift Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-090",
+      "product_name": "गोबर पूजा वेदी (Pooja Altar Block)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-110",
+      "product_name": "गोबर ग्रीन फ्यूल लॉग (Green Fuel Log)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-011",
+      "product_name": "जीवामृत बेस (Jeevamrut Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-031",
+      "product_name": "पशु शेड सैनिटाइज़र (Animal Shed Sanitizer)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-051",
+      "product_name": "पशु त्वचा स्प्रे (Veterinary Skin Spray)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-071",
+      "product_name": "जैविक जल शोधक बेस (Bio Water Treatment Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-071",
+      "product_name": "गोबर राखी (Cow Dung Rakhi)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-091",
+      "product_name": "गोबर यज्ञ वेदी (Yagya Platform)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-012",
+      "product_name": "घन जीवामृत बेस (Ghan Jeevamrut Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-032",
+      "product_name": "ऑर्गेनिक फार्म स्प्रे (Organic Farm Spray)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-052",
+      "product_name": "पशु घाव स्प्रे (Veterinary Wound Spray)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-072",
+      "product_name": "तालाब उपचार घोल (Pond Treatment Solution)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-032",
+      "product_name": "ईको गमला (Eco Plant Pot)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-052",
+      "product_name": "गोबर वॉल कोटिंग (Wall Coating)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-072",
+      "product_name": "गोबर शुभ-लाभ सेट (Shubh Labh Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-092",
+      "product_name": "गोबर कम्पोस्ट स्टार्टर (Compost Starter)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-013",
+      "product_name": "बीज उपचार घोल (Seed Treatment Solution)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-033",
+      "product_name": "हर्बल एयर फ्रेशनर बेस (Herbal Air Freshener Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-03-053",
+      "product_name": "पशु कीट प्रतिरोधक (Veterinary Fly Repellent)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-073",
+      "product_name": "एक्वाकल्चर बायो एक्टिवेटर (Aquaculture Bio Activator)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-001",
+      "product_name": "कच्चा गोबर (Raw Cow Dung)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-033",
+      "product_name": "नर्सरी पॉट (Nursery Pot)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-053",
+      "product_name": "गोबर गार्डन मल्च (Garden Mulch)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-093",
+      "product_name": "गोबर बायो-कल्चर बेस (Bio Culture Base)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-113",
+      "product_name": "गोबर ऑर्गेनिक गार्डन किट (Organic Garden Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-03-014",
+      "product_name": "माइक्रो न्यूट्रिएंट स्प्रे (Micronutrient Spray)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-034",
+      "product_name": "मच्छर प्रतिरोधक स्प्रे (Mosquito Repellent Spray)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-054",
+      "product_name": "डेयरी शेड सैनिटाइज़र (Dairy Shed Sanitizer)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-074",
+      "product_name": "बायो कैटेलिस्ट बेस (Bio Catalyst Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-054",
+      "product_name": "गोबर मिट्टी सुधारक (Soil Conditioner)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-094",
+      "product_name": "गोबर एंजाइम एक्टिवेटर (Enzyme Activator)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-114",
+      "product_name": "गोबर कार्बन क्रेडिट बायोमास ब्लॉक (Carbon Credit Biomass Block)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "KBR-03-015",
+      "product_name": "पत्ती पोषक स्प्रे (Foliar Nutrient Spray)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-035",
+      "product_name": "कीट प्रतिरोधक स्प्रे (Insect Repellent Spray)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-055",
+      "product_name": "थन स्वच्छता घोल (Udder Hygiene Solution)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-075",
+      "product_name": "अनुसंधान ग्रेड गोमूत्र अर्क (Research Grade Distillate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "KBR-02-005",
+      "product_name": "वर्मी कम्पोस्ट (Vermicompost)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-035",
+      "product_name": "सीडलिंग ट्रे (Seedling Tray)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-055",
+      "product_name": "गोबर माइक्रोबियल कम्पोस्ट (Microbial Compost)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-02-075",
+      "product_name": "गोबर गिफ्ट बॉक्स (Gift Box)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-095",
+      "product_name": "गोबर बायो रिमेडिएशन मिक्स (Bioremediation Mix)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-115",
+      "product_name": "गोबर सीड स्टार्टर किट (Seed Starter Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-016",
+      "product_name": "रूट बूस्टर (Root Booster)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-036",
+      "product_name": "हर्बल पौध संरक्षक (Herbal Plant Protector)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-056",
+      "product_name": "खुर स्वच्छता घोल (Hoof Care Solution)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-076",
+      "product_name": "प्रयोगशाला अभिकर्मक बेस (Laboratory Reagent Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-056",
+      "product_name": "गोबर बायो फर्टिलाइज़र (Bio Fertilizer)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-076",
+      "product_name": "गोबर क्राफ्ट शीट (Craft Sheet)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-096",
+      "product_name": "गोबर ऑयल स्पिल एब्जॉर्बेंट (Oil Spill Absorbent)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-03-017",
+      "product_name": "मिट्टी सक्रियक (Soil Activator)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-037",
+      "product_name": "हर्बल गार्डन टॉनिक (Herbal Garden Tonic)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "KBR-03-057",
+      "product_name": "ऑर्गेनिक पालतू देखभाल स्प्रे (Pet Care Spray)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-03-078",
+      "product_name": "प्रीमियम बायोटेक किट (Premium Biotech Kit)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-037",
+      "product_name": "गोबर ईंधन ब्लॉक (Fuel Block)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-057",
+      "product_name": "गोबर ग्रो बैग फिलिंग (Grow Bag Mix)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-077",
+      "product_name": "गोबर हैंडमेड पेपर (Handmade Paper)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-117",
+      "product_name": "गोबर प्रीमियम गिफ्ट हैम्पर (Premium Gift Hamper)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-018",
+      "product_name": "कम्पोस्ट एक्टिवेटर (Compost Activator)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-038",
+      "product_name": "बायो एक्टिवेटर (Bio Activator)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-03-058",
+      "product_name": "हर्बल रूम स्प्रे (Herbal Room Spray)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "KBR-03-079",
+      "product_name": "ग्रीन टेक्नोलॉजी बायो पैक (Green Technology Bio Pack)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-118",
+      "result": "DUPLICATE_BINARY"
+    },
+    {
+      "product_id": "KBR-02-010",
+      "product_name": "हवन समिधा (Cow Dung Havan Samidha)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-058",
+      "product_name": "गोबर मशरूम कम्पोस्ट (Mushroom Compost)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-078",
+      "product_name": "गोबर ग्रीटिंग कार्ड (Greeting Card)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-098",
+      "product_name": "गोबर बायोडिग्रेडेबल फिलर (Biodegradable Filler)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    },
+    {
+      "product_id": "KBR-03-019",
+      "product_name": "बायो एंजाइम बेस (Bio Enzyme Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-03-039",
+      "product_name": "बायो कल्चर प्रमोटर (Bio Culture Promoter)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-03-059",
+      "product_name": "प्राकृतिक डियो स्प्रे (Natural Deo Spray)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-080",
+      "product_name": "इको-इंडस्ट्रियल कॉम्बो (Eco Industrial Combo)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-02-059",
+      "product_name": "गोबर पशु बिछावन (Animal Bedding)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-02-079",
+      "product_name": "गोबर नोटबुक कवर (Notebook Cover)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-02-099",
+      "product_name": "गोबर औद्योगिक एब्जॉर्बेंट (Industrial Absorbent)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-02-119",
+      "product_name": "गोबर मंदिर पूजन किट (Temple Ritual Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-020",
+      "product_name": "फार्म सैनिटाइज़र बेस (Farm Sanitizer Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-040",
+      "product_name": "ऑर्गेनिक इनपुट कॉन्सन्ट्रेट (Organic Input Concentrate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-060",
+      "product_name": "प्रीमियम हर्बल केयर किट (Premium Herbal Care Kit)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    },
+    {
+      "product_id": "KBR-03-082",
+      "product_name": "नैनो बायो एक्टिवेटर (Nano Bio Activator)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-016",
+      "product_name": "गोबर राख (Cow Dung Ash)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-040",
+      "product_name": "बायोमास पेलेट (Biomass Pellet)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-060",
+      "product_name": "गोबर बायो एंज़ाइम बेस (Bio-Enzyme Base)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-080",
+      "product_name": "गोबर जर्नल (Eco Journal)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-100",
+      "product_name": "गोबर ईको मल्टीपरपज़ ब्लॉक (Eco Multipurpose Block)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-120",
+      "product_name": "गोबर एक्सपोर्ट कॉम्बो पैक (Export Combo Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-041",
+      "product_name": "हर्बल शैम्पू बेस (Herbal Shampoo Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "KBR-03-061",
+      "product_name": "औद्योगिक बायो-एंजाइम (Industrial Bio-Enzyme)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-083",
+      "product_name": "हाई पोटेंसी गोमूत्र अर्क (High Potency Gomutra Ark)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-041",
+      "product_name": "गोबर फ्लोर टाइल (Cow Dung Floor Tile)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-061",
+      "product_name": "गोबर पेन स्टैंड (Cow Dung Pen Stand)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-081",
+      "product_name": "गोबर एयर फ्रेशनर ब्लॉक (Air Freshener Block)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-101",
+      "product_name": "गोबर 3D डेकोर पैनल (3D Decorative Panel)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-001",
+      "product_name": "कच्चा गोमूत्र (Raw Cow Urine)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-03-022",
+      "product_name": "आयुर्वेदिक गोमूत्र अर्क (Ayurvedic Gomutra Ark)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-03-042",
+      "product_name": "हर्बल हेयर ऑयल बेस (Herbal Hair Oil Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "KBR-03-062",
+      "product_name": "बायो-सर्फैक्टेंट बेस (Bio-Surfactant Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-084",
+      "product_name": "हर्बल इम्यूनो बूस्टर बेस (Herbal Immuno Booster Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-03-043",
+      "result": "DUPLICATE_BINARY"
+    },
+    {
+      "product_id": "KBR-02-019",
+      "product_name": "ऑर्गेनिक पॉटिंग मिक्स (Organic Potting Mix)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-062",
+      "product_name": "गोबर डेस्क ऑर्गेनाइज़र (Desk Organizer)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-082",
+      "product_name": "गोबर प्राकृतिक दुर्गंध नाशक (Natural Odour Absorber)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-102",
+      "product_name": "गोबर मॉड्यूलर वॉल सिस्टम (Modular Wall System)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-023",
+      "product_name": "हर्बल इम्यूनिटी टॉनिक बेस (Herbal Immunity Tonic Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-063",
+      "product_name": "सूक्ष्मजीव संवर्धन माध्यम (Microbial Growth Medium)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-085",
+      "product_name": "बायो डिफेंस कॉन्सन्ट्रेट (Bio Defense Concentrate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-021",
+      "product_name": "गोबर अगरबत्ती (Cow Dung Agarbatti)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-043",
+      "product_name": "गोबर इंसुलेशन बोर्ड (Insulation Board)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-063",
+      "product_name": "गोबर फोटो फ्रेम (Photo Frame)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-083",
+      "product_name": "गोबर रेफ्रिजरेटर डिओडोराइज़र (Refrigerator Deodorizer)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-103",
+      "product_name": "गोबर फॉल्स सीलिंग बोर्ड (False Ceiling Board)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-024",
+      "product_name": "डिटॉक्स हर्बल बेस (Detox Herbal Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-044",
+      "product_name": "हर्बल फेस वॉश बेस (Herbal Face Wash Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "KBR-03-064",
+      "product_name": "बायोटेक फर्मेंटेशन बेस (Biotech Fermentation Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-086",
+      "product_name": "प्रीमियम आयुर्वेदिक अर्क (Premium Ayurvedic Distillate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "KBR-02-022",
+      "product_name": "अगरबत्ती बेस पाउडर (Incense Base Powder)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-044",
+      "product_name": "गोबर पार्टिकल बोर्ड (Particle Board)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-064",
+      "product_name": "गोबर नेम प्लेट (Name Plate)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-02-084",
+      "product_name": "गोबर वार्डरोब फ्रेशनर (Wardrobe Freshener)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-02-104",
+      "product_name": "गोबर थर्मल इंसुलेशन शीट (Thermal Insulation Sheet)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-005",
+      "product_name": "जैविक कीटनाशक (Bio Pesticide)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    },
+    {
+      "product_id": "KBR-03-025",
+      "product_name": "हर्बल सैनिटाइज़र बेस (Herbal Sanitizer Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "KBR-03-045",
+      "product_name": "हर्बल स्किन क्लेंज़र (Herbal Skin Cleanser)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "KBR-03-065",
+      "product_name": "बायो-कल्चर एक्टिवेटर (Bio-Culture Activator)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-03-087",
+      "product_name": "हर्बल न्यूट्रास्यूटिकल बेस (Herbal Nutraceutical Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    }
+  ]
+}
