@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-07T19:50:08.418209+00:00",
+  "updated_at": "2026-12-08T12:28:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -5912,6 +5912,28 @@
     "human_approval_required": false,
     "production_eligible": 0,
     "workflow_run_id": null,
-    "dispatch_note": "Manifest and EXECUTE-V7 request are committed. No V8 workflow run has been created yet; invoke workflow_dispatch."
+    "dispatch_note": "Manifest and EXECUTE-V7 request are committed. No V8 workflow run has been created yet; invoke workflow_dispatch.",
+    "last_dispatch_attempt_commit": "e06784074e9139c60728bf2b84decbe124ae8211",
+    "last_dispatch_attempt": "PUSH_COMMIT_CREATED_BUT_NO_ACTIONS_RUN",
+    "dispatch_blocker": "GitHub connector can write repository contents but exposes no workflow_dispatch action; connector-generated content commits did not create an Actions run.",
+    "next_action": "One-time GitHub Actions Run workflow click on main, or use an authorized workflow_dispatch API credential outside this connector.",
+    "user_side_human_approval_required": false
+  },
+  "pages_deployment_latest": {
+    "run_id": 47901860704,
+    "run_number": 698,
+    "build_status": "SUCCESS",
+    "deploy_status": "SUCCESS",
+    "conclusion": "SUCCESS",
+    "source_commit": "1a8148c2e37a50a812c0452aaa984505aba792de",
+    "verified_at": "2026-12-08T12:25:00+05:30"
+  },
+  "latest_resume_checkpoint": {
+    "at": "2026-12-08T12:28:00+05:30",
+    "pages_698": "SUCCESS",
+    "v8_manifest": "100_SKUS_READY",
+    "v8_workflow": "NOT_STARTED",
+    "trigger_commit": "e06784074e9139c60728bf2b84decbe124ae8211",
+    "note": "Do not count V8 SKUs as discovered until a workflow run exists."
   }
 }
