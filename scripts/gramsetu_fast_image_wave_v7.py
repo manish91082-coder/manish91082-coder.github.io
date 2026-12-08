@@ -40,7 +40,7 @@ def norm(s):
     return re.sub(r"\s+"," ",value).strip()
 def toks(s): return {x for x in norm(s).split() if len(x)>2 and x not in STOP}
 def ocr_text(im):
-    # Upscale small text and inspect all regions; any legible commercial text is a skip.
+    # Upscale small text and inspect all regions; generic product, ingredient and quantity text is allowed, unknown brand-like text is held.
     probe=im.copy()
     probe.thumbnail((1800,1800))
     if probe.width<900:
@@ -253,7 +253,7 @@ def process(payload):
             words=ocr_text(im)
             # Allow unbranded plain packaging. Reject legible brand-like text,
             # not generic product descriptors or quantity/ingredient information.
-            generic_ocr=set("gramsetu product organic natural pure fresh premium milk paneer cheese curd yogurt yoghurt butter ghee flour wheat rice atta dal pulse lentil chana gram maize corn millet spice turmeric ginger garlic onion mustard oil salt sugar jaggery gur honey pickle chutney juice squash water phenyl cleaner cleaning liquid powder soap detergent dishwash floor fresh cow dung gobar gomay gomutra panchagavya diya lamp candle holder stand tray basket handmade india net wt weight kg g ml litre liter ltr mfg batch expiry use best before ingredients nutrition".split())
+            generic_ocr=set("""gramsetu product products organic natural pure fresh premium milk paneer cheese curd yogurt yoghurt butter ghee flour wheat rice atta dal pulse lentil chana gram maize corn millet spice spices turmeric ginger garlic onion mustard oil salt sugar jaggery gur honey pickle chutney juice squash water phenyl cleaner cleaning liquid powder soap detergent dishwash floor cow dung gobar gomay gomutra panchagavya diya lamp candle holder stand tray basket handmade india net wt weight kg g gm gram grams ml millilitre milliliter litre liter ltr l pcs piece pieces pack packet pouch jar bottle carton container bag box sachet quantity volume count servings serving size per pack ingredients ingredient nutrition facts nutrition carbohydrate protein fat fibre fiber calories sodium sugar added preservative preservatives artificial colour color flavour flavor contains may contain allergen allergens gluten free vegan vegetarian nonveg veg whole ground crushed dried dehydrated sliced flakes granules seed seeds grain grains pulses beans chickpea lentil urad moong masoor toor arhar chana rajma peanut groundnut sesame til coconut almond cashew walnut raisin dates cardamom elaichi clove laung cinnamon dalchini cumin jeera coriander dhania pepper kali mirch fennel saunf fenugreek methi ajwain carom asafoetida hing chilli chili red green black white mustard rai sunflower safflower soybean sesame castor coconut refined unrefined filtered cold pressed edible cooking refined oil desi cow buffalo goat handmade artisan traditional village made in madhya pradesh mp fssai agmark isi iso mfg manufactured packed packer marketer batch lot expiry use before best before net wt net weight mrp mrp rs rupees customer care contact toll free address phone email website""".split())
             brand_like=[x for x in words if x.lower() not in generic_ocr and not re.fullmatch(r"[0-9]+([.,][0-9]+)?",x)]
             if brand_like: continue
             # Only simple product shots: avoid extreme panoramas and tiny thumbnails.
