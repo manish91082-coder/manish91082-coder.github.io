@@ -4021,3 +4021,14 @@
 - Retry state at checkpoint: 1,014 IDs in backlog; 200 IDs have attempt 1. After the dispatcher reconciles run 48051639120, 59 published IDs should leave the backlog and 141 no-clean-match IDs remain at attempt 1. The next wave should prioritize 200 untouched IDs (attempt 0), not immediately repeat the 141.
 - Trigger pointer: `AUTO-RETRY-TRIGGER.json` advanced to retry_attempt 3. Dispatcher schedule is every 30 minutes UTC. Push-trigger execution is not yet verified; confirm the scheduled controller run before claiming the next wave dispatched.
 - Next execution: verify dispatcher run selects 200 untried SKUs; verify generated manifest carries BRAND-FREE-v2; then run 20 shards, aggregate, sync Neon, embed candidate cards in main HTML, and deploy Pages. Keep all candidates preview-only and rights UNKNOWN until cleared.
+
+
+## V7 wave 3 completion and SKU-FORM-GATES-v4 rollout · 2026-12-08
+
+- V7 run `48055022579` completed SUCCESS: 200 requested, 20/20 shards successful, aggregate SUCCESS, 26 unique gallery candidates, 174 pending/no-clean-match, production eligible 0.
+- Neon incremental sync recorded 27 shard-level candidate rows. The consolidated gallery retained 26; two shard-only mismatches were excluded (KBR-03-091: Ghanvati tablets vs gomutra base; KBR-04-083: wooden spoon vs ESG fertilizer). The aggregate-only KBR-05-005 record is present in the consolidated run batch.
+- Candidate-only quality audit still found false matches among broad product names. Do not treat OCR pass or token overlap as exact product-form approval.
+- Worker revision after run 48055022579: `SKU-FORM-GATES-v4`, with Hindi-to-English alias expansion, explicit gates for biogas/carbon credit/nursery/fertilizer/microbial/gomutra product forms, and non-product source-page rejection (news, facts, association, 3D model, image search, guides, etc.). Run 48055022579 used the earlier gate revision; v4 applies to subsequent waves.
+- Master `MANIFEST-1110.json` policy now records BRAND-FREE-v2 + SKU-FORM-GATES-v4. Generic product, ingredient, nutrition and quantity text remains allowed; unknown brand-like OCR remains rejected; rights UNKNOWN does not block preview but blocks production approval.
+- Recovery-aware dispatcher run `48054992150` SUCCESS selected 200 untouched SKUs for V7 run `48055022579`; previous-wave overlap = 0. The next wave should reconcile 26 published and 174 pending before selecting the next 200 untried IDs.
+- Current public gallery remains review-only. Production eligible = 0; full-resolution visual, brand and rights gates remain separate.
