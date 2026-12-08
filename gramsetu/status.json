@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T13:47:00+05:30",
+  "updated_at": "2026-12-08T13:55:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -5849,11 +5849,11 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-08T13:47:00+05:30",
+    "at": "2026-12-08T13:55:00+05:30",
     "completed_batch": "V9 100-SKU pending-only",
-    "workflow_run_id": "48008559269",
-    "workflow_run_number": 12,
-    "workflow_status": "SUCCESS",
+    "workflow_run_id": "48009452706",
+    "workflow_run_number": 13,
+    "workflow_status": "in_progress",
     "shards_successful": 20,
     "qa": {
       "pass": 12,
@@ -5866,7 +5866,8 @@
     "next_action": "Update EXECUTE-V7.json to V10 manifest and allow one push-triggered workflow run.",
     "user_side_human_approval_required": false,
     "rights_status": "UNKNOWN",
-    "production_eligible": 0
+    "production_eligible": 0,
+    "note": "V10 run #13 created automatically; prepare job is in progress."
   },
   "visual_brand_screen_candidates": 215,
   "v7_2_benchmark": {
@@ -6509,12 +6510,15 @@
       "rural-enterprise": 1
     },
     "priority": "P1 first within each category",
-    "status": "READY_TO_DISPATCH",
+    "status": "RUNNING",
     "human_approval_required": false,
     "production_eligible": 0,
     "rights_status": "UNKNOWN",
     "manifest_commit": "aa421bc4ea98125454e941a23d3122c44f56daab",
-    "workflow_run_id": null,
-    "dispatch_note": "V10 manifest ready. EXECUTE-V7.json will be updated last to trigger exactly one run. V8 and V9 manifest IDs are excluded."
+    "workflow_run_id": "48009452706",
+    "dispatch_note": "V10 run #13 was created automatically from the EXECUTE-V7.json push trigger. Do not dispatch a duplicate.",
+    "workflow_run_number": 13,
+    "workflow_status": "in_progress",
+    "dispatch_commit": "981cf0c19f01d5671c4309c609008e21240f0c6e"
   }
 }
