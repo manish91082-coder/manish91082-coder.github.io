@@ -3632,3 +3632,17 @@
 - V10 push-triggered execution has started automatically as GitHub Actions run #13 (ID 48009452706). At the latest checkpoint the prepare job was in progress. Do not manually launch a duplicate run.
 
 - V10 run #13 progress checkpoint: 5/20 discovery shards completed successfully, 15 remained in progress, zero shard failures. Status.json updated. Do not dispatch another copy.
+
+
+## 28. Dashboard image-count mismatch audit and V10 reconciliation — 8 December 2026
+
+- User screenshot showed 204 “Review-only WebP assets” and 7 “Cloud originals hash-verified”. The 204 figure is not supported as the current distinct image count. It is a stale/legacy aggregate counter and must not be called 204 unique images.
+- Live Neon SQL reconciliation: `gramsetu_media_assets` = 100 asset records, 87 unique SKUs, 87 rows with html_embedded=true (81 unique SKUs), 66 SHA-256 verified records, 100 preview_only=true, 100 rights_status=PENDING_REVIEW, 0 production bucket objects. The 7 cloud-staged originals are a separate subset/counter, not the total catalogue image count.
+- Separate candidate ledger `gramsetu_image_candidates` = 1,042 rows / 405 unique SKUs. Status row counts: WEBP_READY 195, HTML_EMBEDDED 47, REMOTE_CANDIDATE 375, REJECTED 393, PENDING 32. Distinct-SKU counts overlap across statuses and attempts; never sum them. 204 is not a verified unique-SKU or asset count.
+- Main dashboard's previous JavaScript merge was incorrect: `{...live, ...fallback}` allowed the older GitHub status to overwrite live Neon fields, and `Math.max()` preserved stale inflated counts even when the authoritative count decreased. This caused counter drift. Fix reverses merge precedence, removes Math.max for counters, and displays explicitly reconciled ledger metrics.
+- The screenshot's 1,203 master SKU breakdown remains 1,058 photo-pending + 52 existing remote references + 93 separate AI concept SKUs; the eligible actual-image refresh queue is 1,110. These are master catalogue categories, not current generated image counts.
+- Latest factory run #13 / ID 48009452706 (V10 pending-only): 100 requested, 20/20 discovery shards SUCCESS, aggregate SUCCESS, 17 WebP candidate files and 83 pending/no-clean-match. All 17 are WEBP_READY records but brand/form status is still PENDING and rights UNKNOWN. They are review candidates, not QA PASS or production images. Public gallery: https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48009452706/gallery/
+- V10's 17 candidate records are present in the public Neon snapshot visual_candidates array, but are not part of the older media_assets ledger. This two-ledger split explains why candidate generation and the headline “review-only WebP” counter did not move together.
+- Selected 200-scope ledger: 73 preview-published SKUs, 6 mapping holds, 121 pending discovery. This is a distinct selected-scope metric and must not be added to the master 1,110 queue.
+- Updated main dashboard labels and V10 run links. Fixed the client-side stale merge. Added explicit media-asset versus candidate-ledger reconciliation and clarified that html_embedded flags do not prove a live browser image load. Production bucket remains 0.
+- Next: verify the V10 gallery images actually load from the public site; run autonomous exact-SKU/brand pixel QA on the 17 candidate images; update Neon and status.json; then reconcile V10 queue consumption and prepare next 100 only after deduplicating all processed IDs. Do not credit unverified images as approved.

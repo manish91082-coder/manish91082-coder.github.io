@@ -31,8 +31,8 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 <div class="card"><div class="num" id="kpi-master">1,203</div><div class="label">Master SKU</div></div>
 <div class="card"><div class="num" id="kpi-queue">1,110</div><div class="label">Image refresh queue</div></div>
 <div class="card"><div class="num" id="kpi-selected">200</div><div class="label">Selected unique SKU scope</div></div>
-<div class="card"><div class="num" id="kpi-review-ready">36</div><div class="label">Selected SKUs with review WebP / 200</div></div>
-<div class="card"><div class="num" id="kpi-review-total">44</div><div class="label">Review-only WebP assets · not production</div></div>
+<div class="card"><div class="num" id="kpi-review-ready">73</div><div class="label">Selected SKUs with preview WebP / 200</div></div>
+<div class="card"><div class="num" id="kpi-review-total">100</div><div class="label">Media asset records · 87 unique SKUs</div></div>
 <div class="card"><div class="num" id="kpi-staged">7</div><div class="label">Cloud originals hash-verified</div></div>
 </div>
 <section class="panel"><h2>Master Catalogue Progress</h2>
@@ -51,24 +51,25 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 </div></section>
 <section class="panel"><h2>Neon WebP Review · Product Candidates</h2>
 <p class="small">V7 recovery · Run 47893554762: 97 canonical SKU-specific WebP candidates recovered and synced to Neon. Autonomous full-resolution QA completed: 53 rejected/hidden, 10 held for unresolved SKU/origin evidence, 34 visual QA PASS, 0 pending. User-side human approval is not required. Controlled publication test · Run 47896660909: 8 candidates, 3 rejected, 3 held and 2 visual QA PASS. Across both runs there are 102 unique SKU IDs: 54 rejected, 13 held and 35 visual QA PASS. Usage rights remain UNKNOWN; production promotion is not claimed. Rejected SKUs are excluded from the main candidate grid.</p>
-<p class="small"><a href="./parallel-image-factory-v3/runs/47893554762/gallery/">Open recovered V7 gallery · 97 candidate WebP images</a> · <a href="./parallel-image-factory-v3/runs/47896660909/gallery/">Open controlled test gallery · 8 candidates</a> · <a href="./parallel-image-factory-v3/runs/47893554762/gallery/QA-AUDIT.json">Open thumbnail QA audit</a></p>
+<p class="small"><a href="./parallel-image-factory-v3/runs/48009452706/gallery/">Open latest V10 gallery · 17 new candidate WebP images</a> · <a href="./parallel-image-factory-v3/runs/48009452706/gallery/results.json">V10 machine-readable results</a> · <a href="./parallel-image-factory-v3/runs/47893554762/gallery/">Open V7 recovery gallery</a></p>
 <div id="candidate-grid" class="candidate-grid"><p class="small">Neon database से candidates load हो रहे हैं…</p></div>
 <div id="pani-puri-example" class="small" style="margin-top:16px"></div>
 <p class="small" id="candidate-sync-note">Candidate image URLs central Neon database से पढ़े जाते हैं; source host बदलने पर preview टूट सकता है।</p></section>
 <section class="panel"><h2>Current Cloud & HTML Status</h2>
-<div class="row"><span>Neon private originals</span><strong>7</strong></div>
-<div class="row"><span>SHA-1 verified</span><strong><span id="val-sha1">7</span> / 7</strong></div>
-<div class="row"><span>SHA-256 verified</span><strong><span id="val-sha256">7</span> / 7</strong></div>
+<div class="row"><span>Cloud originals staged</span><strong>7</strong></div>
+<div class="row"><span>Cloud originals SHA-1 verified</span><strong><span id="val-sha1">7</span> / 7</strong></div>
+<div class="row"><span>Cloud originals SHA-256 verified</span><strong>7 / 7</strong></div>
+<div class="row"><span>Media asset ledger SHA-256 verified</span><strong>66 / 100</strong></div>
 <div class="row"><span>Brand review PASS</span><strong id="val-brand">0</strong></div>
 <div class="row"><span>Thumbnail-screened candidate records</span><strong id="val-candidates">128</strong></div>
 <div class="row"><span>Production catalogue embeds</span><strong id="val-embedded">0</strong></div>
-<div class="row"><span>Neon review WebP files</span><strong><span id="val-review-webp">162</span></strong></div>
-<div class="row"><span>Review HTML embeds</span><strong><span id="val-review-embeds">47</span></strong></div>
+<div class="row"><span>Media asset records / unique SKUs</span><strong>100 / 87</strong></div>
+<div class="row"><span>HTML-embedded ledger rows / unique SKUs</span><strong>87 / 81</strong></div>
 <div class="row"><span>Private pending review</span><strong id="val-private">7</strong></div>
 <div class="row"><span>Production bucket images</span><strong id="val-production">0</strong></div>
 <p class="small" id="db-sync-status">Connecting to Neon live status…</p><p class="small" id="db-sync-time"></p>
 <div class="row"><span>Website image bucket (production)</span><strong>0 objects</strong></div>
-<p class="small">V7 recovery में 97 candidate WebP files वापस publish हुए: 40 brand/packaging या wrong-form mismatches reject और hidden, 21 semantic/provenance hold पर, 36 full-size QA pending। Neon में कुल 115 WEBP_READY rows (103 unique SKU) और 47 HTML_EMBEDDED review rows हैं। Controlled test में 8 candidates में से 1 reject हुआ और 7 review gallery में हैं। Production approvals और production catalogue embeds अभी 0 हैं।</p>
+<p class="small">Ledger reconciliation (8 Dec 2026): Neon media_assets में 100 preview-only asset records / 87 unique SKUs हैं; इनमें 87 rows (81 unique SKUs) पर HTML-embedded flag है और 66/100 binaries SHA-256 verified हैं। ये flags public browser rendering या rights clearance का प्रमाण नहीं हैं। Production bucket objects: 0. Candidate ledger अलग है: 1,042 rows / 405 unique SKUs, जिसमें अलग-अलग attempts के कारण SKU overlap है।</p>
 </section>
 <section class="panel"><h2>Selected 200 SKU · Category Slices</h2>
 <div class="row"><span>Gobar</span><strong>32</strong></div>
@@ -118,12 +119,12 @@ async function getNeonSnapshot() {
         if (!prev || score(x) >= score(prev)) unique.set(key, x);
       }
       return {
-        ...live, ...fallback, visual_candidates: [...unique.values()],
-        review_webp_files: Math.max(Number(live.review_webp_files || 0), Number(fallback.review_webp_files || 0)),
-        review_html_embedded: Math.max(Number(live.review_html_embedded || 0), Number(fallback.review_html_embedded || 0)),
-        total_html_image_tags: Math.max(Number(live.total_html_image_tags || 0), Number(fallback.total_html_image_tags || 0)),
+        ...fallback, ...live,
+        visual_candidates: [...unique.values()],
+        dashboard_reconciliation: fallback.dashboard_reconciliation || live.dashboard_reconciliation || {},
+        qa_rejected_product_ids: fallback.qa_rejected_product_ids || live.qa_rejected_product_ids || [],
         synced_at: data[0].updated_at,
-        source: "Neon + latest GitHub status reconciliation"
+        source: "Neon live snapshot + canonical GitHub reconciliation"
       };
     }
   } catch (e) {
@@ -176,8 +177,11 @@ async function refreshStatus() {
   setText("kpi-master", p.total_skus);
   setText("kpi-queue", p.eligible_refresh_queue);
   setText("kpi-selected", p.selected_unique_skus);
-  setText("kpi-review-ready", p.selected_200_scope?.webp_review_assets_ready ?? p.selected_200_review_ready_skus ?? 0);
-  setText("kpi-review-total", p.review_webp_files ?? p.new_webp_files ?? 0);
+  const audit = p.dashboard_reconciliation || {};
+  const media = audit.media_assets_ledger || {};
+  const selected = audit.selected_200_scope || {};
+  setText("kpi-review-ready", selected.preview_published_skus ?? p.selected_200_scope?.webp_review_assets_ready ?? 0);
+  setText("kpi-review-total", media.rows ?? p.review_webp_files ?? 0);
   setText("kpi-staged", p.cloud_staged_originals);
   setText("val-pending", p.photo_pending);
   setText("val-remote", p.remote_image_references);
@@ -186,8 +190,8 @@ async function refreshStatus() {
   setText("val-sha256", p.binary_sha256_verified);
   setText("val-brand", p.brand_review_pass);
   setText("val-embedded", p.html_embedded_new);
-  setText("val-review-webp", p.review_webp_files ?? p.new_webp_files ?? 0);
-  setText("val-review-embeds", p.review_html_embedded ?? p.review_html_embeds ?? 0);
+  setText("val-review-webp", media.rows ?? p.review_webp_files ?? 0);
+  setText("val-review-embeds", media.html_embedded_rows ?? p.review_html_embedded ?? 0);
   setText("val-production", p.production_bucket_images);
   setText("val-private", p.private_pending_review);
   const last = p.synced_at || p.updated_at || p.updated_at_ist || "";

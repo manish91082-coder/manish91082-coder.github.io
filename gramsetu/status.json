@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T07:19:50.997385+00:00",
+  "updated_at": "2026-12-08T13:02:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -6104,26 +6104,29 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-08T14:00:00+05:30",
-    "completed_batch": "V9 100-SKU pending-only",
+    "at": "2026-12-08T13:02:00+05:30",
+    "completed_batch": "V10 pending-only 100-SKU",
     "workflow_run_id": "48009452706",
     "workflow_run_number": 13,
-    "workflow_status": "in_progress",
-    "shards_successful": 5,
+    "workflow_status": "SUCCESS",
+    "shards_successful": 20,
     "qa": {
       "pass": 12,
       "hold": 4,
       "reject": 10
     },
-    "remaining_queue": 646,
+    "remaining_queue": 546,
     "next_batch": "V10 100-SKU pending-only",
     "next_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-V10-PENDING-100.json",
-    "next_action": "Update EXECUTE-V7.json to V10 manifest and allow one push-triggered workflow run.",
+    "next_action": "Audit the 17 V10 WebP files for exact SKU/product form and brand-free pixels, then reconcile all 100 processed SKUs against Neon and publish the 17 candidate cards in the dashboard. Only after this QA checkpoint prepare the next pending-only 100-SKU manifest.",
     "user_side_human_approval_required": false,
     "rights_status": "UNKNOWN",
     "production_eligible": 0,
-    "note": "V10 run #13 created automatically; prepare job is in progress.",
-    "shards_total": 20
+    "note": "Run #13 aggregate and Neon sync succeeded. All 17 newly generated V10 candidate records still have visual_brand_status=PENDING and product_form_status=PENDING. Do not count them as QA PASS.",
+    "shards_total": 20,
+    "candidate_webp_files": 17,
+    "pending_or_skipped": 83,
+    "candidate_visual_qa_pending": 17
   },
   "visual_brand_screen_candidates": 232,
   "v7_2_benchmark": {
@@ -6582,7 +6585,8 @@
     "deploy_status": "SUCCESS",
     "conclusion": "SUCCESS",
     "source_commit": "1a8148c2e37a50a812c0452aaa984505aba792de",
-    "verified_at": "2026-12-08T12:25:00+05:30"
+    "verified_at": "2026-12-08T12:25:00+05:30",
+    "dashboard_reconciliation_required": true
   },
   "latest_resume_checkpoint": {
     "at": "2026-12-08T12:28:00+05:30",
@@ -6775,5 +6779,81 @@
     "dispatch_commit": "981cf0c19f01d5671c4309c609008e21240f0c6e",
     "shards_successful": 5,
     "shards_total": 20
+  },
+  "dashboard_reconciliation": {
+    "as_of": "2026-12-08T13:02:00+05:30",
+    "source_of_truth": "Neon live SQL reconciliation; counts are explicitly separated by ledger and must not be added across ledgers.",
+    "master_catalogue": {
+      "total_skus": 1203,
+      "eligible_refresh_queue": 1110,
+      "photo_pending": 1058,
+      "existing_remote_references": 52,
+      "ai_concept_skus_separate": 93
+    },
+    "media_assets_ledger": {
+      "rows": 100,
+      "unique_skus": 87,
+      "html_embedded_rows": 87,
+      "html_embedded_unique_skus": 81,
+      "sha256_verified_rows": 66,
+      "preview_only_rows": 100,
+      "rights_pending_rows": 100,
+      "production_bucket_objects": 0
+    },
+    "image_candidate_ledger": {
+      "rows": 1042,
+      "unique_skus": 405,
+      "status_rows": {
+        "WEBP_READY": 195,
+        "HTML_EMBEDDED": 47,
+        "REMOTE_CANDIDATE": 375,
+        "REJECTED": 393,
+        "PENDING": 32
+      },
+      "status_unique_skus": {
+        "WEBP_READY": 151,
+        "HTML_EMBEDDED": 47,
+        "REMOTE_CANDIDATE": 258,
+        "REJECTED": 205,
+        "PENDING": 23
+      },
+      "warning": "The same SKU can appear in multiple statuses across different attempts. Never sum status-specific unique SKU counts."
+    },
+    "selected_200_scope": {
+      "total_skus": 200,
+      "preview_published_skus": 73,
+      "mapping_hold_skus": 6,
+      "pending_discovery_skus": 121
+    },
+    "latest_run": {
+      "run_id": "48009452706",
+      "run_number": 13,
+      "batch": "GRAMSETU-V10-PENDING-ONLY-100",
+      "conclusion": "SUCCESS",
+      "requested_skus": 100,
+      "shards_completed": 20,
+      "candidate_webp_files": 17,
+      "pending_or_skipped": 83,
+      "brand_status_pending": 17,
+      "product_form_pending": 17,
+      "rights_status": "UNKNOWN",
+      "production_eligible": 0,
+      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48009452706/gallery/",
+      "results_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48009452706/gallery/results.json"
+    },
+    "latest_candidate_grid": {
+      "snapshot_records": 216,
+      "snapshot_unique_skus": 206,
+      "latest_v10_records": 17,
+      "latest_v9_records": 16,
+      "latest_v8_records": 14,
+      "note": "Snapshot visual_candidates are preview records, not production images; the UI must deduplicate by SKU and filter rejects."
+    },
+    "screenshot_counter_audit": {
+      "reported_review_only_webp_count": 204,
+      "verified_media_assets_rows": 100,
+      "verified_media_assets_unique_skus": 87,
+      "conclusion": "204 is not supported as the current unique image count. It is a stale/legacy aggregate counter and must not be presented as verified distinct images."
+    }
   }
 }
