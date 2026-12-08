@@ -3976,3 +3976,15 @@
 - Recursive Git tree audit: all 96 SKU-specific WebP files referenced by run 48024111745 exist in the repository; missing files = 0. Main HTML contains 96 V7 review cards and references all 96 SKU image paths.
 - Main dashboard HTML commit: `0ae0a8240ad2fa13d96fc776165bd758bcefe1f7`. Public page deployment succeeded. Browser-rendered naturalWidth / actual image-load audit is still not independently performed; static repository-path integrity is PASS.
 - Production eligibility remains 0. All 96 assets are candidate-only until per-SKU semantic, pixel/brand and reuse-rights checks are completed.
+
+
+## 55. Brand-free discovery policy v2 and first retry wave — 8 December 2026
+
+- Root cause of 1,014 pending/skipped: the 20-way matrix completed, but the worker accepted only 96 images. This was not an HTML upload failure. Filters were over-restrictive: DuckDuckGo image search returned only 10 results/query; most multi-token SKUs required two title/URL token matches plus a separate product-form token group; marketplace/vendor sources were broadly blocked; OCR rejected every readable word; and transient search errors were silently treated as no-match.
+- Updated scripts/gramsetu_fast_image_wave_v7.py (commit ba83ce16eeff3e8be45a70e78983dbaabf6fa8d5): 25 results/query, transient search retries, one grounded title token plus SKU-specific critical-form checks, plain unbranded packaging allowed, generic product/ingredient/quantity OCR text allowed, visible brand-like text and watermark still rejected, wider source coverage beyond stock libraries.
+- Tuned search concurrency to 3 threads per shard while retaining 20 parallel shards and 8 download threads per shard, reducing DDG throttling pressure.
+- Status policy updated to BRAND-FREE-v2. Rights UNKNOWN does not block preview gallery publication; it remains a separate production-use gate. Exact product-form match and absence of visible brand/logo/company name remain mandatory.
+- Retry controller first runtime run 48051480059 succeeded. A GITHUB_TOKEN push did not trigger V7, so explicit workflow_dispatch was restored. Retry ordering now prioritizes never-tried SKUs before retries. Controller successfully dispatched V7 retry run 48051639120 with 200 SKUs from the 1,014 pending backlog.
+- Retry manifest: gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261208T113758Z.json. First wave is executing at this checkpoint; no new candidate count is claimed until aggregate completion.
+- Main dashboard: https://manish91082-coder.github.io/gramsetu/ . Full sweep: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48024111745 . Retry run: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48051639120 .
+- Next: verify 20/20 retry shards, candidate image semantics, Neon sync, HTML candidate-grid visibility and Pages deployment; then process remaining untried SKUs in 200-SKU waves. Preview status is not production approval.
