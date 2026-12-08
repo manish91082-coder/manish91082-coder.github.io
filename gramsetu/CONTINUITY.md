@@ -3968,3 +3968,11 @@
 
 - Patched `scripts/gramsetu_autonomous_retry_dispatch.py` (commit `4346ae2e03cac32424fb87048a7fb75a22e5861e`). Selected retry IDs now remain in the persistent backlog until a subsequent successful V7 result publishes them. A failed `gh workflow run` dispatch or interrupted retry run therefore cannot silently discard selected SKUs.
 - The controller still skips when any V7 run is active, uses only the latest successful V7 gallery results, caps waves at 200 SKUs and caps each SKU at 3 retry attempts. Scheduled runtime validation remains pending.
+
+
+## 54. V7 run 20 Pages deployment and image-file integrity verified — 8 December 2026
+
+- GitHub Pages deployment run `48049660941` completed SUCCESS for head commit `08d5bc86db072e2112f3bf5555961ee74646be7e`.
+- Recursive Git tree audit: all 96 SKU-specific WebP files referenced by run 48024111745 exist in the repository; missing files = 0. Main HTML contains 96 V7 review cards and references all 96 SKU image paths.
+- Main dashboard HTML commit: `0ae0a8240ad2fa13d96fc776165bd758bcefe1f7`. Public page deployment succeeded. Browser-rendered naturalWidth / actual image-load audit is still not independently performed; static repository-path integrity is PASS.
+- Production eligibility remains 0. All 96 assets are candidate-only until per-SKU semantic, pixel/brand and reuse-rights checks are completed.
