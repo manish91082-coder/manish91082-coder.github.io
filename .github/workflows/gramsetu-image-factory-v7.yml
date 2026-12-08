@@ -22,6 +22,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Validate V7 worker and aggregator syntax
+        run: |
+          python -m py_compile scripts/gramsetu_fast_image_wave_v7.py scripts/gramsetu_parallel_wave_aggregate_v7.py
       - id: config
         name: Load exact V7 request manifest
         run: |
@@ -148,10 +151,36 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check "psycopg[binary]"
           python scripts/gramsetu_sync_v7_neon.py
-      - name: Commit isolated V7 gallery and merged status
+      - name: Commit isolated V7 gallery with race-safe retry
+        env:
+          GRAMSETU_RUN_ID: ${{ github.run_id }}
+          GRAMSETU_ARTIFACT_ROOT: /tmp/gramsetu-v7-artifacts
+          GRAMSETU_SOURCE_MANIFEST: ${{ needs.prepare.outputs.manifest_path }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
-          git add gramsetu/parallel-image-factory-v3/runs/${{ github.run_id }}/gallery gramsetu/status.json
-          git commit -m "feat(gramsetu): publish V7 candidate batch ${{ github.run_id }}"
-          git push origin HEAD:main
+          for attempt in 1 2 3 4 5 6 7 8; do
+            echo "Race-safe gallery publication attempt $attempt/8"
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/gramsetu_parallel_wave_aggregate_v7.py
+            python -m pip install --disable-pip-version-check "psycopg[binary]"
+            python scripts/gramsetu_sync_v7_neon.py
+            git add "gramsetu/parallel-image-factory-v3/runs/$GRAMSETU_RUN_ID/gallery" gramsetu/status.json
+            if git diff --cached --quiet; then
+              echo "Gallery and status are already current on main."
+              exit 0
+            fi
+            git commit -m "feat(gramsetu): publish V7 candidate batch $GRAMSETU_RUN_ID"
+            if git push origin HEAD:main; then
+              echo "V7 gallery published successfully."
+              exit 0
+            fi
+            echo "Concurrent main update detected; re-aggregate from latest main."
+            sleep 2
+          done
+          echo "V7 gallery publication failed after 8 race-safe attempts."
+          exit 1
