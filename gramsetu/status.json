@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T13:02:00+05:30",
+  "updated_at": "2026-12-08T13:14:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -5529,7 +5529,7 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-08T13:02:00+05:30",
+    "at": "2026-12-08T13:14:00+05:30",
     "completed_batch": "V8 100-SKU pending-only",
     "completed_runs": [
       "48006382243",
@@ -5548,7 +5548,11 @@
     "next_action": "Update EXECUTE-V7.json to V9 manifest and trigger one run; never repeat V8 manifest.",
     "user_side_human_approval_required": false,
     "rights_status": "UNKNOWN",
-    "production_eligible": 0
+    "production_eligible": 0,
+    "workflow_run_id": "48008559269",
+    "workflow_run_number": 12,
+    "workflow_status": "queued",
+    "note": "V9 started automatically from EXECUTE-V7.json push trigger; 20 discovery shards queued, prepare passed."
   },
   "visual_brand_screen_candidates": 190,
   "v7_2_benchmark": {
@@ -6067,12 +6071,15 @@
       "services": 1
     },
     "priority": "P1 first within each category",
-    "status": "READY_TO_DISPATCH",
+    "status": "RUNNING",
     "human_approval_required": false,
     "production_eligible": 0,
     "rights_status": "UNKNOWN",
     "manifest_commit": "644b839b3c842955f77f0b8a5beecc2a97615ea2",
-    "workflow_run_id": null,
-    "dispatch_note": "V9 manifest is ready. EXECUTE-V7.json will be updated last to point to V9 and trigger the existing push-path workflow. All 100 V8 manifest IDs are excluded."
+    "workflow_run_id": "48008559269",
+    "dispatch_note": "V9 manifest is ready. EXECUTE-V7.json will be updated last to point to V9 and trigger the existing push-path workflow. All 100 V8 manifest IDs are excluded.",
+    "workflow_run_number": 12,
+    "workflow_status": "queued",
+    "dispatch_commit": "6ab6873581887d28d5b396798449c0889beaecdb"
   }
 }
