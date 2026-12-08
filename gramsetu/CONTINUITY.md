@@ -3962,3 +3962,9 @@
 - Result discrepancy resolved: the top-level aggregate `candidate_images` and top-level `published` arrays both equal 96; the report-level sum must not be used as an independent total because of report aggregation semantics. The 1,014 pending/skipped IDs are preserved for retry waves.
 - Retry dispatcher audit: master manifest schema correctly uses `items`; aggregate result schema exposes top-level `pending` and `published` arrays, matching the script. The dispatcher has not yet completed a scheduled runtime test. It will retry at most 200 IDs per wave, maximum 3 additional attempts per SKU, only after a successful completed V7 run and when no V7 run is active.
 - No paid browser or paid search API used. Production approval remains 0; all new assets remain preview/review-only pending exact product-form, pixel/brand and reuse-rights review.
+
+
+## 53. Retry queue crash-safety hardening — 8 December 2026
+
+- Patched `scripts/gramsetu_autonomous_retry_dispatch.py` (commit `4346ae2e03cac32424fb87048a7fb75a22e5861e`). Selected retry IDs now remain in the persistent backlog until a subsequent successful V7 result publishes them. A failed `gh workflow run` dispatch or interrupted retry run therefore cannot silently discard selected SKUs.
+- The controller still skips when any V7 run is active, uses only the latest successful V7 gallery results, caps waves at 200 SKUs and caps each SKU at 3 retry attempts. Scheduled runtime validation remains pending.
