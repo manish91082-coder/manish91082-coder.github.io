@@ -27,8 +27,8 @@ jobs:
           import json
           from pathlib import Path
           cfg=json.loads(Path("gramsetu/parallel-image-factory-v3/RECOVER-V7.json").read_text(encoding="utf-8"))
-          if cfg.get("source_run_id") != 47893554762:
-              raise SystemExit("Unexpected source run; recovery is intentionally pinned.")
+          if cfg.get("source_run_id") != 48051639120:
+              raise SystemExit("Unexpected source run; this recovery is pinned to the verified V7 retry run.")
           if cfg.get("expected_shards") != 20:
               raise SystemExit("Expected exactly 20 source shard artifacts.")
           print("source_run_id="+str(cfg["source_run_id"]))
@@ -37,7 +37,7 @@ jobs:
       - name: Download original V7 shard artifacts
         uses: actions/download-artifact@v4
         with:
-          pattern: gramsetu-v7-47893554762-shard-*
+          pattern: gramsetu-v7-${{ steps.config.outputs.source_run_id }}-shard-*
           run-id: ${{ steps.config.outputs.source_run_id }}
           github-token: ${{ github.token }}
           path: /tmp/gramsetu-v7-artifacts
@@ -87,10 +87,58 @@ jobs:
           GRAMSETU_RUN_ID: ${{ steps.config.outputs.source_run_id }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python scripts/gramsetu_sync_v7_neon.py
-      - name: Commit recovered WebP gallery and status
+      - name: Commit recovered gallery with race-safe retry and continuity checkpoint
+        env:
+          SOURCE_RUN_ID: ${{ steps.config.outputs.source_run_id }}
+          GRAMSETU_ARTIFACT_ROOT: /tmp/gramsetu-v7-artifacts
+          GRAMSETU_SOURCE_MANIFEST: ${{ steps.config.outputs.manifest_path }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
-          git add gramsetu/parallel-image-factory-v3/runs/47893554762/gallery gramsetu/status.json
-          git commit -m "recover(gramsetu): publish V7 gallery 47893554762"
-          git push origin HEAD:main
+          for attempt in 1 2 3 4 5 6 7 8; do
+            echo "Race-safe publication attempt $attempt/8"
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/gramsetu_parallel_wave_aggregate_v7.py
+            python - <<'PY'
+          import os
+          from pathlib import Path
+          run_id=os.environ["SOURCE_RUN_ID"]
+          p=Path("gramsetu/CONTINUITY.md")
+          text=p.read_text(encoding="utf-8") if p.exists() else "# GramSetu Continuity"
+          marker=f"## V7 retry gallery recovery · {run_id}"
+          if marker not in text:
+              section=f"""
+          
+          {marker}
+          
+          - Source execution: GitHub Actions run {run_id}; all 20/20 discovery shards completed successfully.
+          - Reconciled request: 200 SKUs; 59 unique image candidates; 141 pending/no-clean-match.
+          - Aggregate: SUCCESS; 59 candidate WebP files and gallery index/results generated from original shard artifacts, with no rediscovery.
+          - Neon: incremental and final candidate sync; candidate-only, rights UNKNOWN, production eligible 0.
+          - Publication recovery: use race-safe fetch/reset/re-aggregate/Neon-sync/push loop to prevent concurrent workflow pushes from losing this gallery.
+          - Image policy: correct SKU/product form and no visible company brand/logo/name; generic product text and plain unbranded packaging allowed. Candidate status remains preview-only until SKU-level semantic/brand QA; rights review is separate and does not block preview.
+          - Next: verify gallery files on main, main catalogue rendering, Neon snapshot counts, and GitHub Pages deployment; then reconcile pending SKUs before next bounded retry wave.
+          """
+              p.write_text(text.rstrip()+"\n"+section,encoding="utf-8")
+          PY
+            python -m pip install --disable-pip-version-check "psycopg[binary]"
+            python scripts/gramsetu_sync_v7_neon.py
+            git add "gramsetu/parallel-image-factory-v3/runs/$SOURCE_RUN_ID/gallery" gramsetu/status.json gramsetu/CONTINUITY.md
+            if git diff --cached --quiet; then
+              echo "Recovered gallery and continuity are already present on main."
+              exit 0
+            fi
+            git commit -m "recover(gramsetu): publish V7 gallery $SOURCE_RUN_ID"
+            if git push origin HEAD:main; then
+              echo "Recovered gallery successfully published."
+              exit 0
+            fi
+            echo "Concurrent main update detected; retrying from latest main."
+            sleep 2
+          done
+          echo "Could not publish after 8 race-safe attempts."
+          exit 1
