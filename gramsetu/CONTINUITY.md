@@ -4042,3 +4042,13 @@
 - This run used BRAND-FREE-v2 + the first SKU-FORM-GATES-v4 revision. Audit still found some weak source-title matches; all candidates remain review-only.
 - Worker rules were expanded after this run to SKU-FORM-GATES-v5: furniture vs utensils, local dish vs raw pulses, gift/kit completeness, vase vs planter, export retail pack vs raw material, local artisan object form, and broader non-product source rejection.
 - Master manifest `MANIFEST-1110.json` now records SKU-FORM-GATES-v5. The next 200-SKU wave must use v5; verify its manifest before fan-out.
+
+
+## V7 wave 5 active · SKU-FORM-GATES-v5 · 2026-12-08
+
+- Recovery-aware dispatcher run `48057105945` SUCCESS.
+- V7 run `48057134372` active; manifest `MANIFEST-AUTO-RETRY-20261208T121139Z.json`; 200 untouched IDs, zero overlap with prior wave.
+- Prepare job SUCCESS; `py_compile` preflight PASS; all 20 discovery shards dispatched; 0 worker failures at checkpoint.
+- Manifest policy verified: BRAND-FREE-v2 + SKU-FORM-GATES-v5, strict source-title/product-form matching, Hindi alias expansion, non-product page rejection.
+- Previous completed wave `48056447633`: 25 preview candidates, 175 pending/no-clean-match, 0 production eligible. No rights or production approval is inferred.
+- Next: verify 20/20 shard completion, aggregate, compare source-title/product-form quality, sync Neon, publish review gallery, update HTML and Pages, then continue the remaining backlog.
