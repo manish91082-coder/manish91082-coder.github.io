@@ -23,7 +23,11 @@
     "brand_like_ocr_reject": true,
     "rights_blocks_preview": false,
     "rights_blocks_production": true,
-    "version": "BRAND-FREE-v2"
+    "version": "BRAND-FREE-v2",
+    "product_form_gate_version": "SKU-FORM-GATES-v4",
+    "strict_source_title_product_form_match": true,
+    "hindi_name_alias_expansion": true,
+    "non_product_source_pages_reject": true
   },
   "items": [
     {
