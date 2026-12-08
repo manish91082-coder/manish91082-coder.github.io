@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T12:45:00+05:30",
+  "updated_at": "2026-12-08T13:02:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -5529,93 +5529,26 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-07T19:32:41.933Z",
-    "source_run_id": 47893554762,
-    "recovery_run_id": 47897458438,
-    "requested_skus": 1110,
-    "shards_completed": 20,
-    "candidate_images_recovered": 97,
-    "pending_no_clean_match": 1013,
-    "neon_unique_skus": 97,
-    "final_webp_files": 97,
-    "dashboard_candidate_records_added": 97,
-    "visual_candidate_entries_total": 162,
-    "visual_candidate_unique_product_ids": 152,
-    "duplicate_sku_entries": 10,
-    "production_eligible": 0,
-    "aggregate_patch_runtime_verified": true,
-    "main_html_source_updated": true,
-    "pages_runtime_verified": true,
-    "decision": "Full-resolution autonomous QA completed for all 40 canonical V7 pending candidates. Final original batch: 53 rejected, 10 hold, 34 visual QA PASS, 0 pending. Six duplicate-binary shard outputs were reconciled outside the canonical 97-SKU Neon ledger.",
-    "next": "V8 pending-only 100-SKU wave; 846 SKUs remain after Neon historical-candidate deduplication. No full 1,110-SKU rerun.",
-    "visual_qa": {
-      "reviewed": 97,
-      "thumbnail_rejected": 40,
-      "full_resolution_reviewed": 40,
-      "rejected": 53,
-      "held": 10,
-      "auto_qa_pass": 34,
-      "full_size_qa_pending": 0,
-      "production_eligible": 0,
-      "user_side_human_approval_required": false,
-      "rights_status": "UNKNOWN"
+    "at": "2026-12-08T13:02:00+05:30",
+    "completed_batch": "V8 100-SKU pending-only",
+    "completed_runs": [
+      "48006382243",
+      "48007233730"
+    ],
+    "canonical_v8_qa": {
+      "pass": 12,
+      "hold": 2,
+      "reject": 16,
+      "unique_candidate_skus": 30,
+      "processed_unique_skus": 100,
+      "remaining_queue": 746
     },
-    "main_html_qa_filter_commit": "6f3fc414284615b63f78d7ce04fc2e47af8427e9",
-    "gallery_qa_commit": "5a5807df2a2a75196a46fb3a4da52a360d5cd0a8",
-    "qa_audit_commit": "404057bdec46e782b1fee26120eb17d708d72185",
-    "controlled_test_visible_gallery_cards": 7,
-    "controlled_test_rejected": 1,
-    "main_dashboard_filter_applied": true,
-    "pages_deployment_run_id": 47901623290,
-    "pages_deployment_status": "SUCCESS",
-    "main_dashboard_live_verified": true,
-    "recovered_gallery_live_cards": 57,
-    "controlled_gallery_live_cards": 7,
-    "qa_audit_live_verified": true,
-    "neon_asset_status_totals": {
-      "webp_ready_rows": 115,
-      "webp_ready_unique_skus": 103,
-      "html_embedded_rows": 47,
-      "html_embedded_unique_skus": 47,
-      "remote_candidate_rows": 338,
-      "remote_candidate_unique_skus": 221,
-      "rejected_rows": 311,
-      "rejected_unique_skus": 161,
-      "pending_rows": 32,
-      "pending_unique_skus": 23
-    },
-    "combined_latest_two_runs": {
-      "unique_skus": 102,
-      "rejected": 54,
-      "held": 13,
-      "visual_qa_pass": 35,
-      "full_size_qa_pending": 0,
-      "production_eligible": 0
-    },
-    "duplicate_binary_reconciliation": {
-      "shard_published_entries": 103,
-      "canonical_neon_candidates": 97,
-      "duplicate_binary_entries_excluded": 6,
-      "duplicate_binary_ids": [
-        "OPP-0047",
-        "KBR-01-029",
-        "KBR-01-070",
-        "LOCAL-0002",
-        "MP-0153",
-        "MP-0260"
-      ]
-    },
-    "pages_deployment_pending": {
-      "run_ids": [
-        47899702905,
-        47899971951
-      ],
-      "latest_source_commit": "aeadd5b587efa91f820e75a5e4229b37e183fa9a",
-      "live_qa_count_correction_verified": false
-    },
-    "pages_deployment_number": 697,
-    "recovered_gallery_live_verified": true,
-    "controlled_gallery_live_verified": true
+    "next_batch": "V9 100-SKU pending-only",
+    "next_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-V9-PENDING-100.json",
+    "next_action": "Update EXECUTE-V7.json to V9 manifest and trigger one run; never repeat V8 manifest.",
+    "user_side_human_approval_required": false,
+    "rights_status": "UNKNOWN",
+    "production_eligible": 0
   },
   "visual_brand_screen_candidates": 190,
   "v7_2_benchmark": {
@@ -6107,5 +6040,39 @@
     "rights_status": "UNKNOWN",
     "production_eligible": 0,
     "note": "Both Actions runs succeeded. Run 11 repeated the same 100-SKU manifest; its 12 overlapping candidate SKUs are not double-counted. Canonical 100-SKU denominator is retained."
+  },
+  "targeted_discovery_v9": {
+    "batch": "GRAMSETU-V9-PENDING-ONLY-100",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V9-PENDING-100.json",
+    "source_queue": 746,
+    "requested_skus": 100,
+    "remaining_queue_after_selection": 646,
+    "category_counts": {
+      "gobar": 11,
+      "gomutra": 8,
+      "panchagavya": 8,
+      "biogas": 8,
+      "dairy": 10,
+      "local-food": 10,
+      "crafts": 8,
+      "grains": 8,
+      "spices": 6,
+      "produce": 5,
+      "textiles": 4,
+      "pantry": 4,
+      "pulses": 3,
+      "flours": 2,
+      "homecare": 2,
+      "rural-enterprise": 2,
+      "services": 1
+    },
+    "priority": "P1 first within each category",
+    "status": "READY_TO_DISPATCH",
+    "human_approval_required": false,
+    "production_eligible": 0,
+    "rights_status": "UNKNOWN",
+    "manifest_commit": "644b839b3c842955f77f0b8a5beecc2a97615ea2",
+    "workflow_run_id": null,
+    "dispatch_note": "V9 manifest is ready. EXECUTE-V7.json will be updated last to point to V9 and trigger the existing push-path workflow. All 100 V8 manifest IDs are excluded."
   }
 }
