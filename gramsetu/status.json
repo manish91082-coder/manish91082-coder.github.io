@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T12:01:41.515494+00:00",
+  "updated_at": "2026-12-08T12:01:50.000Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 588,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V7 retry wave 48051639120 completed: 20/20 shards, aggregate SUCCESS, 59 unique SKU-specific WebP candidate images published to Neon and gallery, and all 59 cards statically embedded in gramsetu/index.html. GitHub Pages deployment 48053709284 SUCCESS. 141/200 SKUs remain no-clean-match. Candidates are preview-only; rights UNKNOWN; SKU-level semantic/brand QA pending; production eligible 0.",
+  "site_status": "V7 wave 3 run 48055022579 completed: 200 SKUs, 20/20 shards SUCCESS, aggregate SUCCESS, 26 unique preview candidates, 174 pending/no-clean-match. Neon has incremental shard candidate rows; two obvious product-form mismatches were excluded from the aggregate gallery and are being marked rejected. All candidates remain preview-only, rights UNKNOWN, production eligible 0. Next wave uses BRAND-FREE-v2 plus SKU-FORM-GATES-v4 with Hindi alias expansion and non-product-page rejection.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -10304,7 +10304,16 @@
     "pending_or_skipped": 174,
     "dashboard_candidates_added": 26,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED"
+    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED",
+    "workflow_status": "SUCCESS",
+    "shards_completed": 20,
+    "aggregate_status": "SUCCESS",
+    "gallery_files": 26,
+    "gallery_published": true,
+    "neon_sync_status": "SUCCESS",
+    "worker_policy_version": "BRAND-FREE-v2",
+    "product_form_gate_version": "SKU-FORM-GATES-v3",
+    "next_policy_version": "SKU-FORM-GATES-v4"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -11475,5 +11484,13 @@
     "workflow_status": "IN_PROGRESS",
     "policy": "BRAND-FREE-v2",
     "production_eligible": 0
+  },
+  "retry_dispatcher": {
+    "recovery_aware": true,
+    "last_dispatcher_run_id": 48054992150,
+    "latest_v7_run_id": 48055022579,
+    "latest_v7_run_status": "SUCCESS",
+    "next_wave_policy": "SKU-FORM-GATES-v4",
+    "next_wave_limit": 200
   }
 }
