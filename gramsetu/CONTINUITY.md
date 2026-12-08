@@ -3628,3 +3628,5 @@
 - Remaining queue after V10 selection: 546. V8+V9 cumulative unique processed scope: 200 SKUs, 56 unique candidate IDs, 24 PASS, 6 HOLD, 26 REJECT, 144 no-clean-match/no-candidate.
 - Next action: point EXECUTE-V7.json at V10 manifest as the final write and allow the existing push-path trigger to start one run. Do not dispatch a duplicate.
 - V9 run #12 completed SUCCESS (20/20 shards, aggregate and Neon sync success). Rights remain UNKNOWN and production eligibility 0.
+
+- V10 push-triggered execution has started automatically as GitHub Actions run #13 (ID 48009452706). At the latest checkpoint the prepare job was in progress. Do not manually launch a duplicate run.
