@@ -17,7 +17,13 @@
     "human_approval_required": false,
     "production_eligible": false,
     "candidate_gallery_auto_publish": true,
-    "production_rights_and_semantic_qa_required": true
+    "production_rights_and_semantic_qa_required": true,
+    "generic_product_text_allowed": true,
+    "plain_unbranded_packaging_allowed": true,
+    "brand_like_ocr_reject": true,
+    "rights_blocks_preview": false,
+    "rights_blocks_production": true,
+    "version": "BRAND-FREE-v2"
   },
   "items": [
     {
