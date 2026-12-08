@@ -52,6 +52,7 @@ for pid in sorted(backlog):
     else:
         eligible.append(pid)
 
+eligible.sort(key=lambda pid: (int(attempts.get(pid,0)), pid))
 selected_ids=eligible[:MAX_WAVE]
 for pid in selected_ids:
     attempts[pid]=int(attempts.get(pid,0))+1
