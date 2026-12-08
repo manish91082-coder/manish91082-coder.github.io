@@ -32,7 +32,7 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 <div class="card"><div class="num" id="kpi-queue">1,110</div><div class="label">Image refresh queue</div></div>
 <div class="card"><div class="num" id="kpi-selected">200</div><div class="label">Selected unique SKU scope</div></div>
 <div class="card"><div class="num" id="kpi-review-ready">73</div><div class="label">Selected SKUs with preview WebP / 200</div></div>
-<div class="card"><div class="num" id="kpi-review-total">100</div><div class="label">Media asset records · 87 unique SKUs</div></div>
+<div class="card"><div class="num" id="kpi-review-total">210</div><div class="label">WebP-ready candidate records · 166 unique SKUs</div></div>
 <div class="card"><div class="num" id="kpi-staged">7</div><div class="label">Cloud originals hash-verified</div></div>
 </div>
 <section class="panel"><h2>Master Catalogue Progress</h2>
@@ -59,17 +59,21 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 <div class="row"><span>Cloud originals staged</span><strong>7</strong></div>
 <div class="row"><span>Cloud originals SHA-1 verified</span><strong><span id="val-sha1">7</span> / 7</strong></div>
 <div class="row"><span>Cloud originals SHA-256 verified</span><strong>7 / 7</strong></div>
-<div class="row"><span>Media asset ledger SHA-256 verified</span><strong>66 / 100</strong></div>
-<div class="row"><span>Brand review PASS</span><strong id="val-brand">0</strong></div>
-<div class="row"><span>Thumbnail-screened candidate records</span><strong id="val-candidates">128</strong></div>
-<div class="row"><span>Production catalogue embeds</span><strong id="val-embedded">0</strong></div>
+<div class="row"><span>Neon candidate ledger rows / unique SKUs</span><strong id="val-candidate-ledger">1,153 / 461</strong></div>
+<div class="row"><span>WebP-ready candidate rows / unique SKUs</span><strong id="val-review-webp">210 / 166</strong></div>
+<div class="row"><span>WebP rows with SHA-256 / distinct hashes</span><strong id="val-webp-hashes">207 / 172</strong></div>
+<div class="row"><span>Candidate HTML_EMBEDDED rows / unique SKUs</span><strong id="val-review-embeds">47 / 47</strong></div>
+<div class="row"><span>Media asset ledger SHA-256 verified / unique SKUs</span><strong id="val-media-sha256">66 / 53</strong></div>
 <div class="row"><span>Media asset records / unique SKUs</span><strong>100 / 87</strong></div>
-<div class="row"><span>HTML-embedded ledger rows / unique SKUs</span><strong>87 / 81</strong></div>
+<div class="row"><span>Media asset HTML flags / unique SKUs</span><strong>87 / 81</strong></div>
+<div class="row"><span>Public preview snapshot records / unique SKUs</span><strong id="val-candidates">269 / 259</strong></div>
+<div class="row"><span>Snapshot QA: visual pass / hold / unverified / rejected</span><strong>24 / 20 / 115 / 54</strong></div>
+<div class="row"><span>Production catalogue embeds</span><strong id="val-embedded">0</strong></div>
 <div class="row"><span>Private pending review</span><strong id="val-private">7</strong></div>
 <div class="row"><span>Production bucket images</span><strong id="val-production">0</strong></div>
 <p class="small" id="db-sync-status">Connecting to Neon live status…</p><p class="small" id="db-sync-time"></p>
 <div class="row"><span>Website image bucket (production)</span><strong>0 objects</strong></div>
-<p class="small">Ledger reconciliation (8 Dec 2026): Neon media_assets में 100 preview-only asset records / 87 unique SKUs हैं; इनमें 87 rows (81 unique SKUs) पर HTML-embedded flag है और 66/100 binaries SHA-256 verified हैं। ये flags public browser rendering या rights clearance का प्रमाण नहीं हैं। Production bucket objects: 0. Candidate ledger अलग है: 1,042 rows / 405 unique SKUs, जिसमें अलग-अलग attempts के कारण SKU overlap है।</p>
+<p class="small">Live ledger reconciliation (8 Dec 2026): candidate ledger में 1,153 rows / 461 unique SKUs हैं; 210 WEBP_READY rows / 166 unique SKUs (207 rows hashed, 172 distinct hashes), 47 HTML_EMBEDDED rows, 433 REMOTE_CANDIDATE, 431 REJECTED और 32 PENDING rows हैं। Status-wise SKU counts overlap करते हैं। Public snapshot में 269 records / 259 unique SKUs हैं: 24 VISUAL_QA_PASS, 19 पुराने HOLD, 1 source HOLD, 115 unverified, 46 unclassified और 54 rejected records। Media-assets ledger अलग है: 100 records / 87 unique SKUs; 87 HTML flags / 81 unique; 66 SHA-256 verified / 53 unique. ये review flags public browser load, usage rights या production approval का प्रमाण नहीं। Production bucket: 0 objects; production eligible: 0.</p>
 </section>
 <section class="panel"><h2>Selected 200 SKU · Category Slices</h2>
 <div class="row"><span>Gobar</span><strong>32</strong></div>
@@ -179,9 +183,11 @@ async function refreshStatus() {
   setText("kpi-selected", p.selected_unique_skus);
   const audit = p.dashboard_reconciliation || {};
   const media = audit.media_assets_ledger || {};
+  const ledger = audit.image_candidate_ledger || {};
+  const snapshot = audit.public_snapshot || {};
   const selected = audit.selected_200_scope || {};
   setText("kpi-review-ready", selected.preview_published_skus ?? p.selected_200_scope?.webp_review_assets_ready ?? 0);
-  setText("kpi-review-total", media.rows ?? p.review_webp_files ?? 0);
+  setText("kpi-review-total", ledger.status_rows?.WEBP_READY ?? p.review_webp_files ?? 0);
   setText("kpi-staged", p.cloud_staged_originals);
   setText("val-pending", p.photo_pending);
   setText("val-remote", p.remote_image_references);
@@ -190,15 +196,18 @@ async function refreshStatus() {
   setText("val-sha256", p.binary_sha256_verified);
   setText("val-brand", p.brand_review_pass);
   setText("val-embedded", p.html_embedded_new);
-  setText("val-review-webp", media.rows ?? p.review_webp_files ?? 0);
-  setText("val-review-embeds", media.html_embedded_rows ?? p.review_html_embedded ?? 0);
+  setLabel("val-candidate-ledger", `${ledger.rows ?? 0} / ${ledger.unique_skus ?? 0}`);
+  setLabel("val-review-webp", `${ledger.status_rows?.WEBP_READY ?? 0} / ${ledger.status_unique_skus?.WEBP_READY ?? 0}`);
+  setLabel("val-webp-hashes", `${ledger.webp_hashed_rows ?? 0} / ${ledger.webp_unique_hashes ?? 0}`);
+  setLabel("val-review-embeds", `${ledger.status_rows?.HTML_EMBEDDED ?? 0} / ${ledger.status_unique_skus?.HTML_EMBEDDED ?? 0}`);
+  setLabel("val-media-sha256", `${media.sha256_verified_rows ?? 0} / ${media.sha256_verified_unique_skus ?? 0}`);
   setText("val-production", p.production_bucket_images);
   setText("val-private", p.private_pending_review);
   const last = p.synced_at || p.updated_at || p.updated_at_ist || "";
   setLabel("db-sync-status", "Live status source: " + (p.source || "published snapshot"));
   setLabel("db-sync-time", last ? "Last synced: " + new Date(last).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) : "Status snapshot loaded");
   renderCandidates(p.visual_candidates || [], p.reference_examples || [], p.qa_rejected_product_ids || []);
-  setText("val-candidates", p.visual_brand_screen_candidates || 0);
+  setLabel("val-candidates", `${snapshot.records ?? 0} / ${snapshot.unique_skus ?? 0}`);
 }
 refreshStatus().catch(e => {
   console.error(e);

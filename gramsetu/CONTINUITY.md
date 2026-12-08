@@ -3787,3 +3787,15 @@
 - Neon candidate ledger and public snapshot updated. Gallery card and SOURCE-QA-AUDIT.json published. Production eligible remains 0.
 - Safe pending-only queue after V16: 0. However, a 45-entry discrepancy remains between the earlier V10-reported remaining queue (546) and the conservative reconstructed safe queue (501). Do not mark the 1,110 refresh queue complete while these 45 historical entries are unresolved.
 - Next: reconstruct the 45 reserve SKU IDs from historical candidate creation timestamps, original V10 exclusion sets, V7/V8/V9/V10 manifests and QA disposition history. Create a dedicated reconciliation manifest only after the exact 45 IDs are proven unique and still require work. Then produce final 1,110-SKU accounting by distinct SKU and disposition. Keep rights UNKNOWN and production approval 0 unless separately evidenced.
+
+
+## 46. Full live ledger reconciliation and dashboard counter correction — 8 December 2026
+
+- Current Neon `gramsetu_image_candidates`: 1,153 rows / 461 distinct SKUs / 735 distinct binary hashes. Status row counts: WEBP_READY 210 (166 unique SKUs), HTML_EMBEDDED 47 (47), REMOTE_CANDIDATE 433 (316), REJECTED 431 (242), PENDING 32 (23). Per-status SKU counts overlap; do not sum.
+- WEBP_READY has 207 rows with SHA-256 and 172 distinct hashes. WEBP_READY is a technical candidate state, not pixel QA PASS, rights clearance or production approval.
+- Current public snapshot: 269 records / 259 unique SKUs. Status rows: 24 VISUAL_QA_PASS, 19 VISUAL_QA_HOLD, 1 SOURCE_QA_HOLD_PIXEL_QA_PENDING, 115 UNVERIFIED_CANDIDATE_ONLY, 46 with no review status; asset_status: 205 WEBP_READY, 10 HTML_EMBEDDED, 54 REJECTED (53 unique rejected SKUs).
+- Separate media_assets ledger: 100 rows / 87 unique SKUs; 87 HTML flags / 81 unique SKUs; 66 SHA-256 verified rows / 53 unique SKUs; 100 preview_only; 100 rights PENDING_REVIEW.
+- Selected 200-scope ledger: 73 preview-published, 6 mapping holds, 121 pending discovery. Production embeds 0; production bucket objects 0; production eligible 0.
+- Dashboard's old 204 count was stale. Correct top metric is 210 WEBP_READY candidate records across 166 unique SKUs (207 hashed rows / 172 distinct hashes). Candidate ledger, public snapshot and media_assets ledger are shown separately.
+- Fixed dashboard JS to use the reconciled candidate-ledger values rather than stale media_assets totals or Math.max merges. Snapshot counts are deduplicated by SKU in the browser renderer; rejected IDs remain filtered.
+- The final safe queue is 0 after V16. A 45-entry discrepancy remains between V10's reported 546 remaining and the conservative 501-SKU reconstructed queue. Those 45 are not yet identified as distinct SKUs; keep reconciliation reserve open and do not mark the 1,110 refresh queue complete.

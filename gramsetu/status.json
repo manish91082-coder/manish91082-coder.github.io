@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T08:19:09.336Z",
+  "updated_at": "2026-12-08T08:26:51.222Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -7782,7 +7782,7 @@
     "source_audit_method": "Source-page product identity and SKU semantic check. Pixel-level visual inspection is not claimed."
   },
   "dashboard_reconciliation": {
-    "as_of": "2026-12-08T13:02:00+05:30",
+    "as_of": "2026-12-08T08:26:51.222Z",
     "source_of_truth": "Neon live SQL reconciliation; counts are explicitly separated by ledger and must not be added across ledgers.",
     "master_catalogue": {
       "total_skus": 1203,
@@ -7797,28 +7797,33 @@
       "html_embedded_rows": 87,
       "html_embedded_unique_skus": 81,
       "sha256_verified_rows": 66,
+      "sha256_verified_unique_skus": 53,
       "preview_only_rows": 100,
       "rights_pending_rows": 100,
       "production_bucket_objects": 0
     },
     "image_candidate_ledger": {
-      "rows": 1042,
-      "unique_skus": 405,
+      "rows": 1153,
+      "unique_skus": 461,
+      "unique_binary_hashes": 735,
       "status_rows": {
-        "WEBP_READY": 195,
+        "WEBP_READY": 210,
         "HTML_EMBEDDED": 47,
-        "REMOTE_CANDIDATE": 375,
-        "REJECTED": 393,
+        "REMOTE_CANDIDATE": 433,
+        "REJECTED": 431,
         "PENDING": 32
       },
       "status_unique_skus": {
-        "WEBP_READY": 151,
+        "WEBP_READY": 166,
         "HTML_EMBEDDED": 47,
-        "REMOTE_CANDIDATE": 258,
-        "REJECTED": 205,
+        "REMOTE_CANDIDATE": 316,
+        "REJECTED": 242,
         "PENDING": 23
       },
-      "warning": "The same SKU can appear in multiple statuses across different attempts. Never sum status-specific unique SKU counts."
+      "webp_hashed_rows": 207,
+      "webp_unique_hashes": 172,
+      "html_embedded_hashed_rows": 41,
+      "warning": "Rows and per-status unique SKU counts overlap across attempts. Do not sum status-specific unique counts. WEBP_READY is not visual QA PASS or production approval."
     },
     "selected_200_scope": {
       "total_skus": 200,
@@ -7848,7 +7853,7 @@
     },
     "latest_candidate_grid": {
       "snapshot_records": 269,
-      "snapshot_unique_skus": 206,
+      "snapshot_unique_skus": 259,
       "latest_v10_records": 17,
       "latest_v9_records": 16,
       "latest_v8_records": 14,
@@ -7883,9 +7888,36 @@
     },
     "screenshot_counter_audit": {
       "reported_review_only_webp_count": 204,
-      "verified_media_assets_rows": 100,
-      "verified_media_assets_unique_skus": 87,
-      "conclusion": "204 is not supported as the current unique image count. It is a stale/legacy aggregate counter and must not be presented as verified distinct images."
+      "current_webp_ready_candidate_rows": 210,
+      "current_webp_ready_unique_skus": 166,
+      "current_webp_hashed_rows": 207,
+      "current_webp_unique_hashes": 172,
+      "media_assets_rows": 100,
+      "media_assets_unique_skus": 87,
+      "conclusion": "204 is stale. Current Neon candidate ledger contains 210 WEBP_READY rows across 166 unique SKUs (207 hashed rows, 172 distinct hashes). Keep media_assets and candidate-ledger counts separate."
+    },
+    "public_snapshot": {
+      "records": 269,
+      "unique_skus": 259,
+      "asset_status_rows": {
+        "WEBP_READY": 205,
+        "HTML_EMBEDDED": 10,
+        "REJECTED": 54
+      },
+      "asset_status_unique_skus": {
+        "WEBP_READY": 204,
+        "HTML_EMBEDDED": 10,
+        "REJECTED": 53
+      },
+      "review_status_rows": {
+        "VISUAL_QA_PASS": 24,
+        "VISUAL_QA_HOLD": 19,
+        "SOURCE_QA_HOLD_PIXEL_QA_PENDING": 1,
+        "UNVERIFIED_CANDIDATE_ONLY": 115,
+        "UNCLASSIFIED": 46
+      },
+      "qa_rejected_product_ids": 117,
+      "note": "Snapshot cards are review previews. The 24 VISUAL_QA_PASS entries still have rights UNKNOWN and are not production approved."
     }
   },
   "targeted_discovery_v11": {
