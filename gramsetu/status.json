@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T09:04:15.433742+00:00",
+  "updated_at": "2026-12-08T09:06:00+00:00",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 469,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Registry reconciliation complete: all 1,110 canonical master SKUs are accounted for across Neon candidate ledger and V7/V8-V16 manifests; 0 unmatched SKU IDs and 0 safe pending queue. Historical V10 546 vs V11 501 difference is a 45-count delta, not 45 missing SKU IDs, and is retired from the open queue. Latest OPP-0096 visual pixel/form QA PASS, rights UNKNOWN, preview-only. Image catalogue is not complete: continue visual QA, rights verification and production gates; production eligible 0.",
+  "site_status": "Registry reconciliation complete: all 1,110 canonical master SKUs are accounted for across Neon candidate ledger and V7/V8-V16 manifests; 0 unmatched SKU IDs and 0 safe pending queue. Historical V10 546 vs V11 501 difference is a 45-count delta, not 45 missing SKU IDs, and is retired from the open queue. Latest OPP-0096 visual pixel/form QA PASS, rights UNKNOWN, preview-only. Image catalogue is not complete: continue visual QA, rights verification and production gates; production eligible 0. Latest V7 full sweep run 48024111745 completed: 96 candidate images embedded in the main dashboard for review; 1,014 SKUs pending/skipped; production eligible remains 0 pending semantic, pixel and rights QA.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -8510,12 +8510,17 @@
   },
   "latest_v7_run": {
     "run_id": "48024111745",
+    "workflow_run_number": 20,
+    "status": "success",
     "requested_skus": 1110,
     "candidate_images": 96,
     "pending_or_skipped": 1014,
-    "dashboard_candidates_added": 96,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED"
+    "html_gallery_path": "parallel-image-factory-v3/runs/48024111745/gallery/",
+    "html_embedded_in_main_dashboard": true,
+    "neon_candidate_rows": 96,
+    "neon_unique_skus": 96,
+    "completed_shards": 20
   },
   "response_by_response_html_rule": {
     "enabled": true,
