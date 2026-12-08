@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T11:49:03.000Z",
+  "updated_at": "2026-12-08T11:51:23.000Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 528,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V7 retry wave 48051639120 completed successfully: 20/20 discovery shards, aggregate reconciliation PASS, 59 unique SKU-specific WebP candidate images published in the review gallery and synced to Neon, 141/200 SKUs remain no-clean-match. The main dashboard candidate grid reads the merged Neon snapshot plus this status.json. All 59 remain preview-only; rights UNKNOWN; SKU-level semantic/brand QA pending; production eligible 0. Next: audit candidate matches, then dispatch the next bounded 200-SKU wave.",
+  "site_status": "V7 retry wave 48051639120 completed: 20/20 shards, aggregate SUCCESS, 59 unique SKU-specific WebP candidate images published to Neon and gallery, and all 59 cards statically embedded in gramsetu/index.html. GitHub Pages deployment 48053709284 SUCCESS. 141/200 SKUs remain no-clean-match. Candidates are preview-only; rights UNKNOWN; SKU-level semantic/brand QA pending; production eligible 0.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -9412,8 +9412,12 @@
     "gallery_published": true,
     "neon_sync_status": "SUCCESS",
     "dashboard_snapshot_sync": "SUCCESS",
-    "main_html_integration": "Dynamic candidate grid via Neon snapshot + status.json",
-    "recovery_workflow_run_id": 48053237703
+    "main_html_integration": "59 static SKU-specific cards in gramsetu/index.html plus live Neon candidate grid",
+    "recovery_workflow_run_id": 48053237703,
+    "main_html_static_cards": 59,
+    "main_html_commit": "9f2df4a3191a248a792686c1b8d8b693c63b9430",
+    "pages_deployment_run_id": 48053709284,
+    "pages_deployment_status": "SUCCESS"
   },
   "response_by_response_html_rule": {
     "enabled": true,
