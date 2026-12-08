@@ -4063,3 +4063,13 @@
 - Main HTML dynamically renders the live candidate ledger and filters IDs in `qa_rejected_product_ids`; the corrected status snapshot is the control for hiding rejected cards.
 - Aggregator script now applies `SOURCE_QA_REJECT-v1` before publishing future gallery cards. It rejects obvious generic image assets, articles, recipes, unrelated product-form results and several source-title failure patterns.
 - Current production eligible remains 0; rights UNKNOWN. Continue discovery without claiming commercial clearance.
+
+
+## Wave 6 resumed · source QA gate active · 2026-12-08
+
+- Wave 5 `48057134372`: 20/20 shards SUCCESS; 44 raw technical candidates, independent source-title QA rejected 26, 18 retained preview-only, 182 pending/rejected. Pages deployment `48058171935` SUCCESS before the final source-QA status refresh; later Pages build is triggered by updated status.
+- Main status and Neon snapshot now carry `qa_rejected_product_ids`; the main HTML candidate renderer excludes these IDs.
+- Neon rows for the 26 rejected product IDs in Wave 5 are marked `asset_status=REJECTED` and `product_form_status=REJECT`.
+- Aggregator `scripts/gramsetu_parallel_wave_aggregate_v7.py` now applies `SOURCE_QA_REJECT-v1` before candidate gallery publication. Worker remains BRAND-FREE-v2 + SKU-FORM-GATES-v5.
+- Recovery-aware dispatcher `48075422465` SUCCESS. Wave 6 run `48075453135` active with 200 untouched IDs; manifest `MANIFEST-AUTO-RETRY-20261208T135524Z.json`; zero overlap; 20 workers dispatched; prepare and py_compile preflight PASS; 0 failures at initial check.
+- Remaining retry backlog is 852 IDs. Wave 6 is the current resume pointer. Do not count technical candidates as approved images; production eligible remains 0 and rights UNKNOWN.
