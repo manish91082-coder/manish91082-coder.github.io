@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-08T09:06:00+00:00",
+  "updated_at": "2026-12-08T11:27:00+00:00",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -8520,7 +8520,12 @@
     "html_embedded_in_main_dashboard": true,
     "neon_candidate_rows": 96,
     "neon_unique_skus": 96,
-    "completed_shards": 20
+    "completed_shards": 20,
+    "pages_deployment": {
+      "run_id": 48049660941,
+      "status": "success",
+      "head_sha": "08d5bc86db072e2112f3bf5555961ee74646be7e"
+    }
   },
   "response_by_response_html_rule": {
     "enabled": true,
