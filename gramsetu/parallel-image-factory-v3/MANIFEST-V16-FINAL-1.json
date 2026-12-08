@@ -1,0 +1,44 @@
+{
+  "batch": "GRAMSETU-V16-FINAL-1-SKU",
+  "created_at": "2026-12-08T08:15:24.149Z",
+  "source": "Final unprocessed safe SKU remaining after V15, cross-checked against current candidate/QA ledgers and V7/V8/V9/V10/V11/V12/V13/V14/V15 manifests.",
+  "baseline_release": "v1.50 Batch42C",
+  "baseline_total_skus": 1203,
+  "eligible_refresh_queue": 1110,
+  "source_queue_size": 1,
+  "requested_skus": 1,
+  "remaining_safe_queue_after_selection": 0,
+  "selection_strategy": {
+    "type": "final_single_sku_reconciliation",
+    "priority": "P1",
+    "reason": "Process last remaining safe SKU individually to avoid leaving a one-item tail unprocessed."
+  },
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "visible_packaging_or_watermark": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "review_only": true,
+    "human_approval_required": false,
+    "production_eligible": false,
+    "candidate_gallery_auto_publish": true,
+    "production_rights_and_semantic_qa_required": true,
+    "autonomous_visual_qa": true
+  },
+  "worker": "scripts/gramsetu_fast_image_wave_v7.py",
+  "items": [
+    {
+      "product_id": "OPP-0096",
+      "product_name": "गोबर आधारित seedling pots",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "selection_reason": "Final one-SKU pending-only pass. This is the only unprocessed safe ID after V15; do not merge it with the 45-entry reconciliation reserve."
+    }
+  ]
+}
