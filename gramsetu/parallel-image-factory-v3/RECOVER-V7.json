@@ -9,6 +9,6 @@
   "candidate_only": true,
   "production_eligible": 0,
   "purpose": "Recover the exact 20 completed shard artifacts from V7 retry run 48051639120; aggregate the 59 unique candidate WebP files, reconcile current status, sync Neon, and publish the gallery without rediscovery. Use race-safe retry against latest main.",
-  "trigger_nonce": "recovery-v7-48051639120-race-safe-20261208",
-  "requested_at": "2026-12-08T17:20:00+05:30"
+  "trigger_nonce": "recovery-v7-48051639120-race-safe-fix2-20261208",
+  "requested_at": "2026-12-08T17:24:00+05:30"
 }
