@@ -3589,3 +3589,14 @@
 - V8 queue arithmetic: source queue 846; 100 unique manifest SKUs processed; remaining pending-only queue 746. Do not count the duplicate run #11 as another 100-SKU decrement.
 - User-side human approval remains disabled. Visual QA PASS is preview-only; rights UNKNOWN; production eligibility 0.
 - Next: prepare V9 from the remaining 746 pending-only SKUs, exclude every SKU in the completed V8 manifest (including no-clean-match SKUs), category-stratify the next 100, then update EXECUTE-V7.json to the V9 manifest before dispatch. Never repeat the V8 manifest.
+
+
+## 29. V9 next 100-SKU pending-only manifest prepared — 8 December 2026
+
+- Rebuilt the next queue from MANIFEST-1110.json against the current Neon active candidate ledger, explicit prior V7/controlled candidate IDs, and all 100 SKU IDs in the completed V8 manifest.
+- The resulting pending-only queue is 746 unique SKUs, matching the reconciled V8 remaining-queue count. V8 was processed once as a unique 100-SKU scope; its second workflow run is treated as a duplicate execution, not another 100 SKUs.
+- Created gramsetu/parallel-image-factory-v3/MANIFEST-V9-PENDING-100.json with 100 category-stratified SKUs and P1-first selection. Quotas: gobar 11, gomutra 8, panchagavya 8, biogas 8, dairy 10, local-food 10, crafts 8, grains 8, spices 6, produce 5, textiles 4, pantry 4, pulses 3, flours 2, homecare 2, rural-enterprise 2, services 1.
+- Manifest commit: 644b839b3c842955f77f0b8a5beecc2a97615ea2. The 100 V8 manifest IDs are explicitly excluded; no V8 SKU is repeated in V9.
+- Status.json records V8 QA totals (12 PASS, 2 HOLD, 16 REJECT across 30 unique candidate SKUs; 70 no-clean-match) and V9 readiness. Main dashboard now renders autonomous PASS/HOLD labels and hides rejected candidate IDs.
+- Next action: update EXECUTE-V7.json to the V9 manifest as the final preparation step. Its existing push-path trigger should start one new 20-shard run. Verify the resulting run ID before claiming V9 started.
+- Production eligibility remains 0; all preview rights UNKNOWN; no user-side image approval required.
