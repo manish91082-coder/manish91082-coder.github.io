@@ -19,6 +19,10 @@ for folder in sorted(artifact_root.glob("gramsetu-v7-*-shard-*")):
     reports.append(data)
     for item in data.get("published",[]):
         sku=item.get("product_id")
+        source_reason=source_qa_reason(item)
+        if source_reason:
+            pending.append({"product_id":sku,"result":"REJECTED_SOURCE_QA","reason":source_reason})
+            continue
         src=folder/"images"/(str(sku)+".webp")
         if not sku or sku in seen_skus or not src.exists():
             pending.append({"product_id":sku,"result":"MISSING_OR_DUPLICATE_SKU_BINARY"})
@@ -36,6 +40,51 @@ for folder in sorted(artifact_root.glob("gramsetu-v7-*-shard-*")):
         item["production_eligible"]=False
         candidates.append(item)
     pending.extend(data.get("pending",[]))
+SOURCE_QA_REJECT = re.compile(
+    r"png image|free download|svg .*symbol|interdiction|marketing: definition|web.story|"
+    r"interior design ideas|name tags|badges in|fio papier|crochelicidade|"
+    r"artificial plant|wheat stalks|broken heart images|dark red solid color|"
+    r"dill pickle|life sciences|cold chain|milling products|green millet flour|"
+    r"ai generated textile|free photo|facts?\.net|news article|3d model|"
+    r"product category|category page|how to|tutorial|blog post",
+    re.I
+)
+def source_qa_reason(item):
+    title=str(item.get("source_title",""))
+    page=str(item.get("source_page_url",""))
+    pid=str(item.get("product_id",""))
+    # Source-level exclusions discovered during Wave 5 audit.
+    if SOURCE_QA_REJECT.search(title):
+        return "SOURCE_TITLE_NON_PRODUCT_OR_UNRELATED"
+    exact_bad={
+      "MP-0053":"orange juice/squash matched a generic PNG image",
+      "MP-0058":"mahua soap matched an unrelated SVG icon",
+      "MP-0066":"branded Colombina ginger candy",
+      "MP-0073":"mustard oil cake matched a marketing article",
+      "MP-0107":"green millet flour is not graded green peas",
+      "MP-0109":"cold-chain article is not frozen peas",
+      "MP-0135":"branded Deep Spices coriander powder",
+      "MP-0142":"branded Madhura aonla pickle",
+      "MP-0159":"recipe web-story is not dessert base",
+      "MP-0165":"branded Hayashi onion powder",
+      "MP-0171":"branded Engineered Garments waistcoat",
+      "MP-0180":"branded Sugar Bear ginger candy",
+      "MP-0244":"generic interior design inspiration is not Ujjain batik linen",
+      "MP-0249":"generic metal name tags are not Bharewa craft",
+      "MP-0250":"yarn/thread is not papier-mache decor",
+      "MP-0253":"goat metal craft is not a justified Khajuraho craft match",
+      "MP-0254":"bamboo-form lamp does not establish bamboo material",
+      "OPP-0001":"decorative wheat stalks are not whole wheat grain",
+      "OPP-0038":"rice flour mixture is not water-chestnut flour",
+      "OPP-0039":"generic milling category is not thalipeeth mix",
+      "OPP-0041":"broken-heart imagery is not broken wheat",
+      "OPP-0043":"plain red background is not chilli",
+      "OPP-0060":"dill pickle bucket is not requested Indian pickle/chutney",
+      "OPP-0077":"generic dried leaves are not the specified leaves",
+      "OPP-0078":"skimmed milk powder is not fresh milk",
+      "OPP-0110":"generic AI textile image is not laundry bar"
+    }
+    return exact_bad.get(pid)
 cards=[]
 for x in candidates:
     cards.append('<article><img loading="lazy" src="'+html.escape(x["public_image_url"])+'" alt="'+html.escape(x.get("product_name",""))+'"><div><b>'+html.escape(x["product_id"])+'</b><p>'+html.escape(x.get("product_name",""))+'</p><small>Automated OCR/technical screen only · not production-approved</small><p><a href="'+html.escape(x.get("source_page_url",""),quote=True)+'" target="_blank" rel="noopener">Source page</a></p></div></article>')
