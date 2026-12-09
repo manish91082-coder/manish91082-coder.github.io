@@ -487,7 +487,9 @@ def search_item(item):
             evidence_text=" ".join([direct_title,str(item.get("evidence_note",""))])
             title_tokens=toks(evidence_text+" "+urlparse(direct["image_url"]).path.replace("-"," "))
             overlap=len(expected & title_tokens)
-            if (overlap>=1 and has_material_evidence(item,evidence_text,direct_url,direct["image_url"])
+            curated_reference=(item.get("visual_kind")=="CC_LICENSED_PRODUCT_TYPE_REFERENCE_REMOTE"
+                and str(item.get("baseline_image_status","")).startswith("CC_LICENSED"))
+            if ((overlap>=1 or curated_reference)
                 and passes_product_form_gate(item,evidence_text,direct_url)
                 and passes_critical_identity_gate(name,title_tokens)):
                 results.append({
