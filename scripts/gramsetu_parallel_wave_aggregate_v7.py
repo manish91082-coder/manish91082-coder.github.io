@@ -7,6 +7,9 @@ SOURCE_QA_REJECT = re.compile(
     r"anti moisture powder|mustard flower|dairy and egg free|dairy free foods|homework help|skating buffalo|"
     r"pakistan atlas|clay crafts pottery projects|press release|news article|postmodernism|chromed brass|"
     r"frozen yogurt|gobar kande|cow dung manure.*dried powder|curd powder|detergent powder|"
+    r"rajasthan innovation|can help you earn lakhs|here.s how|sustainable handcrafted cow dung products|"
+    r"hard plastic.*farm animals|commercial cooking range|gomutra ark|climate.smart agriculture|"
+    r"wood spork|product certification services|embodied carbon|solar builder|"
     r"interior design ideas|name tags|badges in|fio papier|crochelicidade|"
     r"artificial plant|wheat stalks|broken heart images|dark red solid color|"
     r"dill pickle|life sciences|cold chain|milling products|green millet flour|"
@@ -75,7 +78,18 @@ def source_qa_reason(item):
       "OPP-0079":"curd powder is not fresh curd",
       "OPP-0093":"gobar kande fuel cakes are not gobar pots",
       "OPP-0101":"dried cow-dung manure powder is not bio-slurry",
-      "OPP-0123":"generic metal bell is not Dhokra bell-metal craft"
+      "OPP-0123":"generic metal bell is not Dhokra bell-metal craft",
+      "KBR-02-077":"editorial story about cow-dung paper is not a product-only handmade-paper source",
+      "KBR-02-100":"generic Cowmade home page does not identify an eco multipurpose block SKU",
+      "KBR-03-010":"Panchgavya pain-relief product is not a general Panchgavya solution",
+      "KBR-02-055":"cow-dung manure source does not establish microbial compost form",
+      "KBR-04-073":"plastic farm-animal replicas are unrelated to smart farm input",
+      "KBR-04-014":"commercial cooking range is not a community cooking-gas service",
+      "KBR-03-042":"Gomutra Ark is unrelated to herbal hair-oil base",
+      "KBR-04-082":"climate-smart agriculture editorial article is not a bio-input product",
+      "KBR-04-019":"wooden spork is unrelated to rural energy pack",
+      "KBR-04-084":"certification service page is not a physical green-certification product",
+      "KBR-04-085":"embodied-carbon editorial article is not a carbon-credit agri kit"
     }
     return exact_bad.get(pid)
 
