@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Recovery round 2 run 48312026378 COMPLETED: 20/20 shards and aggregate SUCCESS; Neon sync and GitHub gallery publication SUCCESS. 11 raw candidates were found; post-publication source/product-form audit rejected 7 mismatches, leaving 4 candidate-only images. 282/293 SKUs were no-clean-match or duplicate. Automatic dispatcher queued round 3 run 48312803215 for 200 pending IDs; 20 shards are running. Dynamic candidate pool after source-QA filters: 577 unique candidates; media-assets HTML embeds: 81 unique SKUs; production approved: 0.",
+  "site_status": "Recovery round 3 run 48312803215 COMPLETED: 20/20 shards and aggregate SUCCESS; Neon sync and GitHub gallery publication SUCCESS. Three raw candidates were all rejected after source/product-form audit; 197 no-clean-match and 1 duplicate. Dynamic candidate pool after all 13 manual source-QA rejects: 578 unique candidates. 81 media-assets HTML embeds; production approved: 0. Recovery backlog after reconciliation: 481 SKUs; bounded dispatcher continues.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -5438,13 +5438,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48312803215/gallery/images/KBR-04-063.webp",
       "source_page_url": "https://www.huntersproducts.com.au/biological-treatments",
       "source_title": "Biological Treatments | Hunters Products",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48312803215",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312803215/gallery/images/KBR-04-063.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312803215/gallery/images/KBR-04-063.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Waste-treatment bio solution SKU matched a generic biological-treatment category page; no exact SKU/product evidence."
     },
     {
       "product_id": "KBR-04-064",
@@ -5558,13 +5560,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48312803215/gallery/images/KBR-04-078.webp",
       "source_page_url": "https://businessday.ng/pro/article/the-esg-advantage-in-agriculture-and-food-security/",
       "source_title": "The ESG advantage in agriculture and food security - Businessday NG",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48312803215",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312803215/gallery/images/KBR-04-078.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312803215/gallery/images/KBR-04-078.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "ESG agriculture package SKU matched an editorial article about ESG in agriculture; no physical SKU image."
     },
     {
       "product_id": "KBR-04-079",
@@ -5723,13 +5727,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48312803215/gallery/images/KBR-04-091.webp",
       "source_page_url": "https://packnfresh.com/the-10-most-innovative-sustainable-packaging-ideas-for-2025/",
       "source_title": "Top 10 Sustainable Packaging Trends for Food Brands | Pack’n Fresh",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48312803215",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312803215/gallery/images/KBR-04-091.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312803215/gallery/images/KBR-04-091.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Sustainable agriculture pack SKU matched a packaging-trends editorial article; no exact product image."
     },
     {
       "product_id": "KBR-04-092",
@@ -12756,7 +12762,10 @@
     "source_qa_rejected": 0,
     "duplicate_binary_rejected": 1,
     "commons_candidates": 0,
-    "commons_license_sample": ""
+    "commons_license_sample": "",
+    "usable_candidate_images_after_source_qa": 0,
+    "source_qa_rejected_after_audit": 3,
+    "neon_sync_status": "SUCCESS"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -12912,7 +12921,10 @@
     "OPP-0029",
     "MP-0176",
     "KBR-06-097",
-    "MP-0029"
+    "MP-0029",
+    "KBR-04-078",
+    "KBR-04-091",
+    "KBR-04-063"
   ],
   "qa_hold_candidates": [
     {
@@ -13881,7 +13893,12 @@
     "round_2_pending": 282,
     "round_3_run_id": "48312803215",
     "round_3_requested_skus": 200,
-    "round_3_status": "RUNNING"
+    "round_3_status": "RUNNING",
+    "round_3_raw_candidates": 3,
+    "round_3_source_qa_rejected": 3,
+    "round_3_usable_candidates": 0,
+    "round_3_pending": 197,
+    "round_4_status": "AWAITING_DISPATCH"
   },
   "retry_dispatcher": {
     "recovery_aware": true,
@@ -13943,22 +13960,22 @@
     "candidate_ledger_rows": 2202,
     "candidate_ledger_unique_skus": 685,
     "candidate_ledger_html_embedded_unique_skus": 81,
-    "candidate_ledger_webp_ready_unique_skus": 455,
-    "candidate_ledger_rejected_unique_skus": 316,
-    "candidate_visible_unique_skus": 581,
+    "candidate_ledger_webp_ready_unique_skus": 452,
+    "candidate_ledger_rejected_unique_skus": 319,
+    "candidate_visible_unique_skus": 578,
     "html_product_brand_pass_unique_skus": 75,
     "html_rights_pending_unique_skus": 81,
     "html_rights_cleared_unique_skus": 0,
     "production_eligible": 0,
     "as_of": "2026-12-09",
-    "qa_rejected_source_skus_total": 175,
+    "qa_rejected_source_skus_total": 185,
     "qa_rejected_skus_with_alternative_candidates": 125,
-    "qa_rejected_skus_still_hidden": 50,
+    "qa_rejected_skus_still_hidden": 60,
     "main_html_static_sku_image_refs": 79,
-    "main_html_dynamic_candidate_cards": 562,
-    "main_html_unique_sku_images": 562,
+    "main_html_dynamic_candidate_cards": 578,
+    "main_html_unique_sku_images": 578,
     "main_html_static_img_tags": 156,
-    "main_html_estimated_img_tags": 718
+    "main_html_estimated_img_tags": 734
   },
   "candidate_ledger": {
     "rows": 2202,
@@ -14000,7 +14017,7 @@
   },
   "main_html_image_unique_skus": 81,
   "preview_html_embedded_unique_skus": 81,
-  "preview_candidate_visible_unique_skus": 581,
+  "preview_candidate_visible_unique_skus": 578,
   "production_embedded_images": 0,
   "production_eligible": 0,
   "qa_rejected_source_sku_ids": [
@@ -14184,7 +14201,10 @@
     "OPP-0029",
     "MP-0176",
     "KBR-06-097",
-    "MP-0029"
+    "MP-0029",
+    "KBR-04-078",
+    "KBR-04-091",
+    "KBR-04-063"
   ],
   "qa_rejected_source_skus_total": 175,
   "qa_rejected_skus_with_alternative_candidates": 125,
