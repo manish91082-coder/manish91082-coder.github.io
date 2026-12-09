@@ -3,7 +3,7 @@
   "trigger": "start bounded retry controller",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-09T14:23:00Z",
-  "retry_attempt": 24,
-  "note": "ROUND 8 REQUEST: Round 7 V7 run 48322243876 verified 20/20 shards, aggregate SUCCESS, Neon sync SUCCESS, 7 final gallery candidate files, 193 pending/no-clean-match. GitHub Pages deployment run 48322857539 SUCCESS for commit 4cdde68c084144cb22ec99553f7c67ed7f9cfcc6. Post-publication audit added exact retryable source exclusions for OPP-0053, OPP-0085, OPP-0112, MP-0175 and FRD-024; preserve these URL/title exclusions in next manifest. Dispatch bounded next 200-SKU wave from latest main; keep preview-only rights/brand/product-form gates and production_eligible=0."
+  "created_at": "2026-12-09T15:03:41.356Z",
+  "retry_attempt": 25,
+  "note": "ROUND 9 REQUEST: Round 8 V7 run 48324177484 completed 20/20 shards, aggregate SUCCESS, Neon final sync SUCCESS, gallery commit 843f5fbfa443714f7f072905c33d8723b94e9c9a and GitHub Pages run 48325904427 SUCCESS. Post-publication source audit: 12 raw candidates, 6 rejected and quarantined (KBR-04-008, CRAFT-0057, FRD-043, KBR-02-016, FRD-056, KBR-04-063), 6 provisional retained, 188 no-clean-match. Preserve all exact URL/title exclusions from status.json, including these six new sources. Dispatch next bounded 200-SKU wave from latest main with 20 workers; verify all six exclusions appear in manifest. Keep rights UNKNOWN, candidate-only, human approval required and production_eligible=0."
 }
