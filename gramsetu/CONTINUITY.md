@@ -4113,3 +4113,35 @@
 - Sync script now reconciles duplicate/source-QA shard rows before counting, refreshes the candidate/media ledgers, recomputes GitHub image-path counts, writes the updated `status.json`, and then updates the Neon snapshot. This closes the earlier stale-status/Neon mismatch.
 - Retry dispatcher now checks every five minutes and has a completion trigger configured; manual trigger was also written after Wave 9. Wave 9 result is being applied to the 781-ID retry backlog before Wave 10 manifest selection.
 - Production eligible remains 0; human visual QA and rights clearance remain separate gates.
+
+
+## 2026-12-09 live reconciliation and publication blocker repair
+
+### Verified counts (GitHub tree + live Neon SQL + canonical status)
+
+- GitHub repository tree: 1,156 WebP files across 592 unique SKU image IDs. File count includes historical batch copies and repeated SKU versions; do not call this 1,156 unique approved product images.
+- Neon candidate ledger: 2,048 rows / 633 unique SKUs. Current states: 570 WEBP_READY rows / 425 unique SKUs; 541 REJECTED rows / 281 unique SKUs; 134 HTML_EMBEDDED rows / 81 unique SKUs; 771 REMOTE_CANDIDATE rows / 503 unique SKUs; 32 PENDING rows / 23 unique SKUs.
+- Candidate grid after status/source filtering: 511 unique visible candidates. Media asset ledger: 100 rows / 87 unique SKUs / 81 HTML-embedded preview SKUs / 53 SHA256-verified SKUs / 0 rights-cleared / 0 production-bucket objects.
+- GitHub file-to-media HTML reconciliation: 1,156 WebP files; 592 unique SKU image IDs; 79 of the 81 media HTML SKUs overlap GitHub SKU image files; 2 media records have no corresponding GitHub SKU file; 513 GitHub SKU IDs are not marked HTML-embedded.
+- Production approval remains 0. All 81 main HTML media embeds are preview-only with rights PENDING_REVIEW. Candidate visibility is not production approval.
+
+### Wave 9 source QA correction
+
+- Run `48240924444`: 20/20 shards and aggregate SUCCESS; 36 raw candidates, 164 initial pending, 5 duplicate binaries.
+- Source-title review rejected 26 of 36 gallery candidates: unrelated article/tutorial/PNG sources, wrong product forms, generic non-product pages and explicitly branded Amul/Shreeji/NARS candidates.
+- Corrected standalone gallery retains 10 preview-only candidates; pending/rejected total 190; source QA rejects 29 including the original prefiltered 3; production eligible 0.
+- Neon candidate rows for the 26 IDs were marked REJECTED for this run. Snapshot/status candidate records were marked REJECTED; preserve older alternate candidates where they exist.
+- QA reject registry now contains 152 source-rejected SKU IDs; 81 have an alternate candidate and 71 remain hidden.
+
+### Pipeline blockers fixed
+
+- Aggregator previously incremented `new_html_embedded`, `review_html_embedded`, and `total_html_image_tags` whenever it added a standalone review-gallery candidate. This falsely counted candidate discovery as main HTML embedding. Counter logic is fixed: only `new_webp_files` and `review_webp_files` increment for gallery assets; HTML embed counters remain tied to the media-assets ledger.
+- Regex-only source-title filter missed common failures (transparent PNG, recipe/editorial pages, wrong powder/form, branded dairy/cosmetic products). Added explicit SKU-level Wave 9 rejection rules and broader title patterns to `scripts/gramsetu_parallel_wave_aggregate_v7.py`.
+- Retry dispatcher previously requeued all pending results, including terminal `REJECTED_SOURCE_QA` items. It now records `source_qa_hold_ids` and excludes those IDs from the retry backlog until a genuinely new source is supplied.
+- Code preflight `48244629128` SUCCESS: all V7 scripts compile and source-QA terminal-hold assertions pass.
+- Main dashboard reads the Neon public snapshot + GitHub fallback, filters rejected IDs/statuses, and refreshes every 15 seconds. Latest snapshot reconciled to 511 visible candidate SKUs and 81 preview HTML embeds.
+
+### Immediate next action
+
+- Dispatch the next bounded 200-SKU wave only after the above preflight PASS. Confirm dispatcher excludes the 26 terminal source-QA rejects, verify 20/20 workers, source-QA-filtered gallery, Neon row counts, status snapshot and Pages deployment.
+- Continue 20-worker waves against the remaining untouched/retryable backlog. Do not report 1,000 complete until 1,000 distinct SKU-matched images are visible in the main HTML and independently reconciled to GitHub + Neon. Do not label preview assets production-approved while rights and human approval are outstanding.
