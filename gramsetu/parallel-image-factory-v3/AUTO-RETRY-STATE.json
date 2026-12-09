@@ -2165,7 +2165,7 @@
     "OPP-0131"
   ],
   "dispatch_recovery": {
-    "status": "ROUND_4_RUNNING",
+    "status": "ROUND_4_COMPLETED",
     "source_exhausted_ids": 493,
     "selected_limit": 200,
     "excluded_source_qa_holds": 70,
@@ -2203,7 +2203,11 @@
     "round_4_run_id": "48316872177",
     "round_4_manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T135051Z.json",
     "round_4_selected": 200,
-    "round_4_commons_source_urls": 11
+    "round_4_commons_source_urls": 11,
+    "round_4_raw_candidates": 10,
+    "round_4_usable_candidates_after_audit": 2,
+    "round_4_rejected_after_audit": 10,
+    "round_4_pending": 190
   },
   "source_qa_hold_ids": [
     "CRAFT-0003",
@@ -3638,7 +3642,7 @@
     ]
   },
   "recovery_round_4": {
-    "status": "RUNNING",
+    "status": "COMPLETED",
     "run_id": "48316872177",
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T135051Z.json",
     "requested_skus": 200,
@@ -3849,6 +3853,29 @@
     "parallel_workers": 20,
     "neon_incremental_sync": true,
     "interim_neon_rows": 6,
-    "interim_unique_skus": 6
+    "interim_unique_skus": 6,
+    "completed_at": "2026-12-09T19:28:00+05:30",
+    "candidate_images_raw": 10,
+    "source_qa_rejected_workflow": 5,
+    "source_qa_rejected_after_audit": 10,
+    "usable_candidate_images_after_audit": 2,
+    "pending_or_skipped": 190,
+    "shards_completed": 20,
+    "aggregate_status": "SUCCESS",
+    "neon_sync_status": "SUCCESS",
+    "post_audit_rejected_ids": [
+      "CRAFT-0057",
+      "KBR-04-004",
+      "KBR-04-005",
+      "KBR-04-006",
+      "FRD-056"
+    ]
+  },
+  "recovery_round_5": {
+    "status": "AWAITING_SCHEDULED_DISPATCH",
+    "source_run_id": "48316872177",
+    "pending_ids": 190,
+    "recovery_backlog": 481,
+    "policy": "Prefer curated Commons exact product-form references first, then diverse search engines; attempts recorded; source-QA rejects requeued for alternative source."
   }
 }
