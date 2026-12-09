@@ -4505,3 +4505,11 @@
 - Exact source URLs are added to the manual rejection/alternate-source registry. Neon dashboard snapshot now reports 6/6 manual rejects, 0 preview-only, 0 human-approved and 0 production-approved.
 - New worker patch adds exact product-form rules for regenerative farming kit, premium gift hamper, bath gel vs dishwashing soap, hair tonic vs hair oil, yagya platform and village wellness kit; adds source/packaging markers for bottle, jar, box, bag, container, label and known brand tokens. These gates are intended to prevent this exact class of mismatch on alternate-source retries.
 - The 200-SKU yield was only 6 retained candidates from 200, all 6 rejected after audit. Do not count any of them as catalogue completion. Continue alternate-source retry for these SKUs and diagnose high raw-search/zero-prefilter cases before scaling blindly.
+
+
+## Per-gate search/download diagnostics — 2026-12-09T18:03:44.548Z
+
+- V7 worker now records per-SKU rejection counts for source-blocked URLs, non-product sources, bad image URLs, missing material evidence, identity-token overlap, product-form gate, critical identity gate, manual rejected sources, duplicate URLs, low-resolution files, packaging OCR markers, brand/non-generic OCR text, aspect ratio, and download/decode errors.
+- Successful candidate records retain the actual OCR words and download-rejection counters for audit. This closes the previous observability gap where DDGS/Bing returned hundreds of raw hits but the logs only showed `prefilter_candidates=0` without identifying the failing gate.
+- Exact SKU-form guards added for regenerative farming kit, premium gift hamper, bath gel vs dishwashing soap, hair tonic vs hair oil, yagya platform, and village wellness kit. Packaging/source/brand terms expanded for bottles, jars, boxes, bags, containers, labels, and known source brands.
+- Preflight for product-form patch `e777428e4ddf5635f0cef909e33a77dda1859b62` passed. This new diagnostics patch will be preflighted separately before the next autonomous retry wave.

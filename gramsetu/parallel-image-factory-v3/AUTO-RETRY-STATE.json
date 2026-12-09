@@ -4134,7 +4134,7 @@
     ],
     "pages_deployment_latest": "Pending final check; newer main commits superseded several intermediate Pages runs."
   },
-  "updated_at": "2026-12-09T18:02:10.226Z",
+  "updated_at": "2026-12-09T18:03:44.548Z",
   "recovery_round_7": {
     "status": "COMPLETED",
     "run_id": "48322243876",
@@ -4452,6 +4452,9 @@
     "preview_only_remaining": 0,
     "pending_or_skipped": 194,
     "production_eligible": 0,
-    "updated_at": "2026-12-09T18:02:10.226Z"
-  }
+    "updated_at": "2026-12-09T18:03:44.548Z",
+    "diagnostic_filter_version": "V7-FILTER-REASONS-v1",
+    "product_form_gate_patch": "SKU-FORM-GATES-v6"
+  },
+  "diagnostic_filter_version": "V7-FILTER-REASONS-v1"
 }

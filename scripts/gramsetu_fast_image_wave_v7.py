@@ -603,6 +603,9 @@ def search_item(item):
         f'"{name}" वास्तविक उत्पाद फोटो बिना लोगो'
     ]
     queries=list(dict.fromkeys(q.strip() for q in query_specs if q.strip()))
+    filter_rejects={}
+    def reject(reason):
+        filter_rejects[reason]=filter_rejects.get(reason,0)+1
     results=[]; seen=set(); provider_counts={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}; query_counts={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}; provider_errors={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}
     # First resolve curated Commons source pages already stored in the canonical SKU master.
     # This avoids losing known licensed product-type references by repeating generic search.
@@ -646,17 +649,27 @@ def search_item(item):
             image_url=x.get("image") or x.get("thumbnail")
             page_url=x.get("url") or x.get("source")
             title=x.get("title") or ""
-            if not image_url or image_url in seen: continue
+            if not image_url:
+                reject("missing_image_url"); continue
+            if image_url in seen:
+                reject("duplicate_image_url"); continue
             seen.add(image_url)
-            if source_blocked(page_url,image_url): continue
-            if NON_PRODUCT_SOURCE.search(title+" "+page_url): continue
-            if BAD.search(title+" "+image_url): continue
-            if not has_material_evidence(item,title,page_url,image_url): continue
+            if source_blocked(page_url,image_url):
+                reject("source_blocked"); continue
+            if NON_PRODUCT_SOURCE.search(title+" "+page_url):
+                reject("non_product_source"); continue
+            if BAD.search(title+" "+image_url):
+                reject("bad_image_url"); continue
+            if not has_material_evidence(item,title,page_url,image_url):
+                reject("material_evidence_missing"); continue
             title_tokens=toks(title+" "+urlparse(image_url).path.replace("-"," "))
             overlap=len(expected & title_tokens)
-            if overlap<min_overlap: continue
-            if not passes_product_form_gate(item,title,page_url): continue
-            if not passes_critical_identity_gate(name,title_tokens): continue
+            if overlap<min_overlap:
+                reject("identity_overlap"); continue
+            if not passes_product_form_gate(item,title,page_url):
+                reject("product_form_gate"); continue
+            if not passes_critical_identity_gate(name,title_tokens):
+                reject("critical_identity_gate"); continue
             results.append({"image_url":image_url,"source_page_url":page_url or image_url,"title":title,"query":q,"overlap":overlap})
         if len(results)>=8:
             break
@@ -676,12 +689,18 @@ def search_item(item):
                 if not image_url or image_url in seen: continue
                 seen.add(image_url)
                 if source_blocked(page_url,image_url): continue
-                if NON_PRODUCT_SOURCE.search(title) or BAD.search(title+" "+image_url): continue
-                if not has_material_evidence(item,title,page_url,image_url): continue
+                if NON_PRODUCT_SOURCE.search(title) or BAD.search(title+" "+image_url):
+                    reject("non_product_or_bad_image_url"); continue
+                if not has_material_evidence(item,title,page_url,image_url):
+                    reject("material_evidence_missing"); continue
                 title_tokens=toks(title+" "+urlparse(image_url).path.replace("-"," "))
                 overlap=len(expected & title_tokens)
-                if overlap<min_overlap or not passes_product_form_gate(item,title,page_url): continue
-                if not passes_critical_identity_gate(name,title_tokens): continue
+                if overlap<min_overlap:
+                    reject("identity_overlap"); continue
+                if not passes_product_form_gate(item,title,page_url):
+                    reject("product_form_gate"); continue
+                if not passes_critical_identity_gate(name,title_tokens):
+                    reject("critical_identity_gate"); continue
                 results.append({
                     "image_url":image_url,"source_page_url":page_url,"title":title,
                     "query":"Bing Images: "+bq,"overlap":overlap,
@@ -708,10 +727,14 @@ def search_item(item):
                 if source_blocked(page_url,image_url): continue
                 if NON_PRODUCT_SOURCE.search(title) or BAD.search(title+" "+image_url): continue
                 evidence=title+" "+x.get("tags","")
-                if not has_material_evidence(item,evidence,page_url,image_url): continue
+                if not has_material_evidence(item,evidence,page_url,image_url):
+                    reject("material_evidence_missing"); continue
                 title_tokens=toks(evidence+" "+urlparse(image_url).path.replace("-"," "))
                 overlap=len(expected & title_tokens)
-                if overlap<min_overlap or not passes_product_form_gate(item,title+" "+x.get("tags",""),page_url): continue
+                if overlap<min_overlap:
+                    reject("identity_overlap"); continue
+                if not passes_product_form_gate(item,title+" "+x.get("tags",""),page_url):
+                    reject("product_form_gate"); continue
                 if not passes_critical_identity_gate(name,title_tokens): continue
                 results.append({
                     "image_url":image_url,"source_page_url":page_url,"title":title,
@@ -783,44 +806,51 @@ def search_item(item):
         if any(x in url for x in ("/blog/","/article/","/forum/","linkedin.com","skyscrapercity.com")): score-=200
         return score
     filtered.sort(key=source_score,reverse=True)
-    item["_search_diagnostics"]={"provider_raw_results":provider_counts,"query_attempts":query_counts,"provider_errors":provider_errors,"prefilter_candidates":len(results),"post_source_filter_candidates":len(filtered)}
+    item["_search_diagnostics"]={"provider_raw_results":provider_counts,"query_attempts":query_counts,"provider_errors":provider_errors,"filter_rejects":filter_rejects,"prefilter_candidates":len(results),"post_source_filter_candidates":len(filtered)}
     print(f"[{item.get('product_id')}] search diagnostics: {json.dumps(item['_search_diagnostics'],ensure_ascii=False)}",flush=True)
     return item,filtered[:8]
 
 def process(payload):
     item, candidates=payload
-    sku=item["product_id"]; tried=0
+    sku=item["product_id"]; tried=0; download_rejections={}
+    def reject_download(reason):
+        download_rejections[reason]=download_rejections.get(reason,0)+1
     for cand in candidates:
         tried+=1
         try:
             r=requests.get(cand["image_url"],headers={"User-Agent":"Mozilla/5.0 (compatible; GramSetuImageBot/1.0)"},timeout=(12,30))
             r.raise_for_status()
             raw=r.content
-            if not raw or len(raw)>15*1024*1024: continue
+            if not raw or len(raw)>15*1024*1024:
+                reject_download("empty_or_oversized"); continue
             sha=hashlib.sha256(raw).hexdigest()
             im=Image.open(io.BytesIO(raw)); im.load()
-            if im.width<400 or im.height<400: continue
+            if im.width<400 or im.height<400:
+                reject_download("low_resolution"); continue
             im=ImageOps.exif_transpose(im).convert("RGB")
             words=ocr_text(im)
             # GramSetu policy: product-only photos; reject retail/label/packaging markers even when the package is unbranded.
             packaging_markers={"mrp","fssai","batch","expiry","mfg","manufactured","packed","packaging","pouch","packet","sachet","carton","bottle","jar","box","bag","container","label","gift","retail","barcode","ingredients","customer","website","contact","address","weight","before","patanjali","krishna","wow","nandi","bodhishop","pakronics","greenstem","swadeshimandir"}
-            if any(w.lower().strip(".,:;()[]{}") in packaging_markers for w in words): continue
+            if any(w.lower().strip(".,:;()[]{}") in packaging_markers for w in words):
+                reject_download("packaging_marker"); continue
             # Reject legible brand-like text,
             # not generic product descriptors or quantity/ingredient information.
             generic_ocr=set("""gramsetu product products organic natural pure fresh premium milk paneer cheese curd yogurt yoghurt butter ghee flour wheat rice atta dal pulse lentil chana gram maize corn millet spice spices turmeric ginger garlic onion mustard oil salt sugar jaggery gur honey pickle chutney juice squash water phenyl cleaner cleaning liquid powder soap detergent dishwash floor cow dung gobar gomay gomutra panchagavya diya lamp candle holder stand tray basket handmade india net wt weight kg g gm gram grams ml millilitre milliliter litre liter ltr l pcs piece pieces pack packet pouch jar bottle carton container bag box sachet quantity volume count servings serving size per pack ingredients ingredient nutrition facts nutrition carbohydrate protein fat fibre fiber calories sodium sugar added preservative preservatives artificial colour color flavour flavor contains may contain allergen allergens gluten free vegan vegetarian nonveg veg whole ground crushed dried dehydrated sliced flakes granules seed seeds grain grains pulses beans chickpea lentil urad moong masoor toor arhar chana rajma peanut groundnut sesame til coconut almond cashew walnut raisin dates cardamom elaichi clove laung cinnamon dalchini cumin jeera coriander dhania pepper kali mirch fennel saunf fenugreek methi ajwain carom asafoetida hing chilli chili red green black white mustard rai sunflower safflower soybean sesame castor coconut refined unrefined filtered cold pressed edible cooking refined oil desi cow buffalo goat handmade artisan traditional village made in madhya pradesh mp fssai agmark isi iso mfg manufactured packed packer marketer batch lot expiry use before best before net wt net weight mrp mrp rs rupees customer care contact toll free address phone email website""".split())
             brand_like=[x for x in words if x.lower() not in generic_ocr and not re.fullmatch(r"[0-9]+([.,][0-9]+)?",x)]
-            if brand_like: continue
+            if brand_like:
+                reject_download("brand_or_non_generic_ocr_text"); continue
             # Only simple product shots: avoid extreme panoramas and tiny thumbnails.
             ratio=im.width/max(1,im.height)
-            if ratio>2.2 or ratio<0.42: continue
+            if ratio>2.2 or ratio<0.42:
+                reject_download("aspect_ratio"); continue
             im.thumbnail((1600,1600),Image.Resampling.LANCZOS)
             b=io.BytesIO(); im.save(b,"WEBP",quality=88,method=6)
             webp=b.getvalue(); wsha=hashlib.sha256(webp).hexdigest()
             target=IMG/f"{sku}.webp"
-            return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"image_path":str(target),"image_bytes":webp,"source_page_url":cand["source_page_url"],"source_image_url":cand["image_url"],"source_title":cand["title"],"source_sha256":sha,"webp_sha256":wsha,"width":im.width,"height":im.height,"ocr_text":[],"candidates_checked":tried,"search_diagnostics":item.get("_search_diagnostics",{}),"license_name":cand.get("license_name",""),"license_url":cand.get("license_url",""),"artist":cand.get("artist",""),"review_status":"UNVERIFIED_CANDIDATE_ONLY","human_approved":False,"production_eligible":False}
+            return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"image_path":str(target),"image_bytes":webp,"source_page_url":cand["source_page_url"],"source_image_url":cand["image_url"],"source_title":cand["title"],"source_sha256":sha,"webp_sha256":wsha,"width":im.width,"height":im.height,"ocr_text":words,"candidates_checked":tried,"search_diagnostics":item.get("_search_diagnostics",{}),"download_rejections":download_rejections,"license_name":cand.get("license_name",""),"license_url":cand.get("license_url",""),"artist":cand.get("artist",""),"review_status":"UNVERIFIED_CANDIDATE_ONLY","human_approved":False,"production_eligible":False}
         except Exception:
-            continue
-    return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"result":"NO_CLEAN_MATCH","candidates_checked":tried,"search_diagnostics":item.get("_search_diagnostics",{})}
+            reject_download("download_or_decode_error"); continue
+    return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"result":"NO_CLEAN_MATCH","candidates_checked":tried,"search_diagnostics":item.get("_search_diagnostics",{}),"download_rejections":download_rejections}
 items=manifest["items"]
 with concurrent.futures.ThreadPoolExecutor(max_workers=int(os.environ.get("GRAMSETU_SEARCH_WORKERS","8"))) as ex:
     search_payload=list(ex.map(search_item,items))
