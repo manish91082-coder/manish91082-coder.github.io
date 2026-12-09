@@ -3,7 +3,7 @@
   "trigger": "start bounded retry controller",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-09T18:04:47.214Z",
-  "retry_attempt": 28,
-  "note": "ROUND 13 REQUEST: V7 run 48367206493 completed 20/20 shards and aggregate SUCCESS for 200 SKUs. Six retained images were all rejected by pixel audit; exact source URLs/titles are now quarantined in status.json and AUTO-RETRY-STATE.json. Dispatch the next bounded 200-SKU wave using worker SKU-FORM-GATES-v6 + V7-FILTER-REASONS-v1, preserving exact manual rejected source exclusions. Measure filter_rejects and download_rejections per SKU. Candidate-only; product-only photos only; no brand, packaging, generic or wrong-form images; human approval required; rights UNKNOWN; production_eligible=0."
+  "created_at": "2026-12-09T18:12:43.970Z",
+  "retry_attempt": 29,
+  "note": "ROUND 14 REQUEST: V7 run 48369501049 completed 20/20 shards and aggregate SUCCESS for 165 SKUs. Ten candidates found; five manually rejected (OPP-0102, MP-0265, OPP-0066, MP-0015, OPP-0084); five preview-only (MP-0267, MP-0158, OPP-0022, LOCAL-0078, MP-0172), rights UNKNOWN; 155 pending. Manual source rejects are non-terminal: 85 SKUs have retry attempts reset once and are back in backlog (218 total), with exact prior URLs/titles excluded. Dispatch next bounded wave using strict product-only policy, SKU-FORM-GATES-v6, SOURCE_QA_REJECT-v2 and V7-FILTER-REASONS-v1. Candidate-only; no production promotion."
 }
