@@ -113,7 +113,7 @@ manifest={
  "requested_skus":len(items),
  "retry_attempt_limit":MAX_RETRIES,
  "retry_wave":wave,
- "policy":master.get("policy",{}),
+ "policy":{**master.get("policy",{}),"human_approval_required":True,"candidate_gallery_auto_publish":True,"review_only":True,"production_eligible":False,"rights_blocks_production":True,"rights_blocks_preview":False},
  "items":items
 }
 manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -133,4 +133,9 @@ execute={
 }
 EXECUTE.write_text(json.dumps(execute,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+dashboard["active_v7_wave"]={"run_id":None,"manifest_path":str(manifest_path),"requested_skus":len(items),"shards_total":20,"shards_completed":0,"status":"QUEUED","dispatcher_run_id":None,"policy_version":"BRAND-FREE-v2","product_form_gate_version":"SKU-FORM-GATES-v5","source_qa_gate":"SOURCE_QA_REJECT-v1","commons_fallback":"WIKIMEDIA-COMMONS-v1","previous_wave_overlap":0}
+dashboard["retry_dispatcher"]={**dashboard.get("retry_dispatcher",{}),"last_dispatcher_source_run_id":run_id,"active_v7_run_status":"QUEUED","active_manifest_path":str(manifest_path),"next_wave_limit":MAX_WAVE,"retry_backlog":len(backlog),"next_wave_policy":"BRAND-FREE-v2 + SKU-FORM-GATES-v5 + SOURCE_QA_REJECT-v1 + WIKIMEDIA-COMMONS-v1"}
+dashboard["site_status"]=f"Next retry wave queued: {len(items)} untouched SKUs, 20 workers; source run {run_id}; backlog {len(backlog)}. Preview-only, production eligible 0."
+dashboard["updated_at"]=datetime.now(timezone.utc).isoformat()
+Path("gramsetu/status.json").write_text(json.dumps(dashboard,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print(json.dumps({"dispatch":"READY","source_run":run_id,"pending_ids":len(pending_ids),"selected":len(items),"backlog_remaining":len(backlog),"exhausted":len(exhausted),"manifest":str(manifest_path),"wave":wave}))
