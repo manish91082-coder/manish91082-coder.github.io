@@ -207,7 +207,7 @@ for folder in sorted(artifact_root.glob("gramsetu-v7-*-shard-*")):
         item["image_path"]=str(dst)
         item["public_image_url"]="./images/"+dst.name
         item["review_status"]="UNVERIFIED_CANDIDATE_ONLY"
-        item["human_approval_required"]=False
+        item["human_approval_required"]=True
         item["production_eligible"]=False
         candidates.append(item)
     pending.extend(data.get("pending",[]))
