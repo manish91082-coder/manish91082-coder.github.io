@@ -21,8 +21,8 @@ BAD=re.compile(r"watermark|logo|banner|sprite|icon|avatar|infographic|collage|po
 DEFAULT_DENYLIST={"dreamstime.com","freepik.com","vecteezy.com","pikbest.com","istockphoto.com","rawpixel.com","ftcdn.net","depositphotos.com","pngtree.com","stock.adobe.com","shutterstock.com","gettyimages.com","123rf.com","alamy.com","canstockphoto.com","bigstockphoto.com","stockvault.net","picfair.com","turbosquid.com","nicepng.com","pinterest.com","youtube.com","youtu.be"}
 DENYLIST={x.strip().lower() for x in os.environ.get("GRAMSETU_SOURCE_DENYLIST",",".join(sorted(DEFAULT_DENYLIST))).split(",") if x.strip()}
 NON_PRODUCT_SOURCE = re.compile(r"\b(?:facts?\.net|news|association|initiative|high jump|supply chain|identification system|pics? in hd|images? png|3d model|blog|how to|tutorial|guide|article|spoiler|tonight|wwe|scheme|athletics)\b|similarpng|pngitem|pngall|free transparent backgrounds|business making|making best out of waste|pulses processing|product category|category page",re.I)
-NON_PRODUCT_SOURCE_EXTRA = re.compile(r"pixabay\.com/images/search|free (?:stock )?images?|stock photos?|stock images?|image search|search results|image gallery|combo pack|pack of [0-9]+|bundle pack|gift set|retail pack|packaging|biomedical.*waste|waste treatment plant|esg policy|agrierp\.com/company/esg",re.I)
-KNOWN_BRAND_SOURCE = re.compile(r"\b(?:patanjali|cowpathy|hetha|sdf india|sdfindia|macwins|relishinc|modernist pantry|happy soils|vedalex|coracao|daraz|khuvi organics|hunters products|agrierp)\b|hetha\.in|sdfindia\.co\.in",re.I)
+NON_PRODUCT_SOURCE_EXTRA = re.compile(r"pixabay\.com/images/search|free (?:stock )?images?|stock photos?|stock images?|image search|search results|image gallery|combo pack|pack of [0-9]+|bundle pack|gift set|retail pack|packaging|\b(?:200\s?kg|ibc|bulk drum|industrial drum)\b|honey background|watercolor|background png|biomedical.*waste|waste treatment plant|esg policy|agrierp\.com/company/esg",re.I)
+KNOWN_BRAND_SOURCE = re.compile(r"\b(?:patanjali|cowpathy|hetha|sdf india|sdfindia|macwins|relishinc|modernist pantry|happy soils|vedalex|coracao|daraz|khuvi organics|hunters products|agrierp|aktivo|ikea)\b|hetha\.in|sdfindia\.co\.in",re.I)
 def source_blocked(page_url,image_url):
     for value in (page_url or "", image_url or ""):
         host=(urlparse(value).hostname or "").lower()
@@ -47,6 +47,11 @@ def passes_product_form_gate(item,title,page_url):
     t=norm((title or "")+" "+urlparse(page_url or "").path.replace("-"," "))
     # Product-form gates: broad category overlap is insufficient for these SKUs.
     rules=[
+      (("toor dal","arhar dal","pigeon pea"),("toor dal","arhar dal","pigeon pea","split pigeon peas"),("yellow lentils","yellow split peas","generic pulses")),
+      (("chana dal","split chickpea","split bengal gram"),("chana dal","split chickpea","split bengal gram"),("whole chickpea","whole chana","lentils nutrition","lentil nutrition")),
+      (("cow dung acoustic panel","gobar acoustic panel","acoustic panel"),("cow dung acoustic panel","gobar acoustic panel","cow dung board","gobar board"),("acoustic guitar","guitar","soundproofing foam")),
+      (("animal bedding","cow dung bedding","livestock bedding"),("animal bedding","cow dung bedding","livestock bedding"),("news article","animal husbandry news","editorial")),
+      (("handmade carpet","handmade rug","gwalior rug"),("handmade carpet","handmade rug","gwalior rug","gwalior carpet"),("ikea","category","carpet collection")),
       (("barnyard millet","sama rice","samak"),("barnyard millet","sama rice","samak"),("raw paddy","paddy rice","rice flour")),
       (("foxtail millet","kangni","kakun"),("foxtail millet","kangni","kakun"),("foxtail millet flour","millet flour")),
       (("sattu","roasted gram flour","roasted chickpea flour"),("sattu","roasted gram flour","roasted chickpea flour"),("besan ladoo","prepared snack")),
@@ -159,6 +164,10 @@ def passes_product_form_gate(item,title,page_url):
       (("basmati rice",),("basmati rice","basmati"),("send sweets","sweet delivery","sweets to usa")),
       (("vehicle grade bio cng",),("vehicle grade bio cng","bio cng","compressed biogas"),("scheme","university","buses","news")),
     ]
+    if "poha jalebi" in n or "jalebi poha" in n:
+        return (any(x in t for x in ("poha","flattened rice","beaten rice")) and any(x in t for x in ("jalebi","imarti")) and not any(x in t for x in ("microscope","scientific image")))
+    if "chhena" in n or "rasgulla base" in n:
+        return any(x in t for x in ("chhena","chenna","paneer","curd cheese")) and not any(x in t for x in ("prepared rasgulla","rasgulla sweet","syrup balls"))
     for triggers,required,forbidden in rules:
         if any(norm(k) in n for k in triggers):
             if any(norm(k) in t for k in forbidden):
