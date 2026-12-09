@@ -253,7 +253,7 @@ def commons_image_search(query,limit=30):
             out=[]
             for page in pages.values():
                 info=(page.get("imageinfo") or [{}])[0]
-                image_url=info.get("thumburl") or info.get("url")
+                image_url=info.get("url") or info.get("thumburl")
                 title=str(page.get("title","")).removeprefix("File:")
                 if not image_url or not title:
                     continue
@@ -518,7 +518,7 @@ def search_item(item):
             if not image_url or image_url in seen: continue
             seen.add(image_url)
             if source_blocked(page_url,image_url): continue
-            if NON_PRODUCT_SOURCE.search(title): continue
+            if NON_PRODUCT_SOURCE.search(title+" "+page_url): continue
             if BAD.search(title+" "+image_url): continue
             if not has_material_evidence(item,title,page_url,image_url): continue
             title_tokens=toks(title+" "+urlparse(image_url).path.replace("-"," "))
