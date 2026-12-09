@@ -2177,7 +2177,7 @@
     "OPP-0131"
   ],
   "dispatch_recovery": {
-    "status": "COMPLETED_SUCCESS_CANDIDATE_ONLY",
+    "status": "ROUND_2_RUNNING",
     "source_exhausted_ids": 493,
     "selected_limit": 200,
     "excluded_source_qa_holds": 70,
@@ -2197,7 +2197,9 @@
     "aggregate_status": "SUCCESS",
     "neon_sync_status": "SUCCESS",
     "github_push_commit": "27cab2c",
-    "round_2_manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-ROUND2-20261209T184800Z.json"
+    "round_2_manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-ROUND2-20261209T184800Z.json",
+    "round_2_run_id": "48312026378",
+    "round_2_started_at": "2026-12-09T18:49:00+05:30"
   },
   "source_qa_hold_ids": [
     "CRAFT-0003",
@@ -3359,6 +3361,8 @@
     ],
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-ROUND2-20261209T184800Z.json",
     "search_strategy": "QUERY-EXPANSION-v2 plus newly pinned exact source-form rejection rules",
-    "status": "READY_TO_DISPATCH"
+    "status": "RUNNING",
+    "run_id": "48312026378",
+    "started_at": "2026-12-09T18:49:00+05:30"
   }
 }
