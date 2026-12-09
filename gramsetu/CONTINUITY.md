@@ -4145,3 +4145,18 @@
 
 - Dispatch the next bounded 200-SKU wave only after the above preflight PASS. Confirm dispatcher excludes the 26 terminal source-QA rejects, verify 20/20 workers, source-QA-filtered gallery, Neon row counts, status snapshot and Pages deployment.
 - Continue 20-worker waves against the remaining untouched/retryable backlog. Do not report 1,000 complete until 1,000 distinct SKU-matched images are visible in the main HTML and independently reconciled to GitHub + Neon. Do not label preview assets production-approved while rights and human approval are outstanding.
+
+
+## Wave 10 QA and live candidate reconciliation · 2026-12-09
+
+- Wave 10 V7 run `48244760084`: 20/20 workers SUCCESS, aggregate SUCCESS, 14 raw candidates, 186 initial pending. Independent source-title audit rejected 11 wrong-form/editorial candidates and retained 3 preview-only candidates; final pending/rejected 197 (includes 1 duplicate), production eligible 0.
+- Rejected wave 10 IDs: `KBR-02-077`, `KBR-02-100`, `KBR-03-010`, `KBR-02-055`, `KBR-04-073`, `KBR-04-014`, `KBR-03-042`, `KBR-04-082`, `KBR-04-019`, `KBR-04-084`, `KBR-04-085`. Neon candidate rows and dashboard candidate records are marked REJECTED for this run. Preserve prior non-rejected alternatives for `KBR-04-014` and `KBR-04-084`.
+- Source-QA terminal hold registry now contains 40 IDs across Waves 9-10; these are excluded from autonomous retry dispatch. Retry backlog before the next dispatch is 608.
+- Live Neon candidate ledger after Wave 10: 2,075 rows / 642 unique SKUs; 573 WEBP_READY rows / 428 unique SKUs; 563 REJECTED rows / 290 unique SKUs; 134 HTML_EMBEDDED rows / 81 unique SKUs; 773 REMOTE_CANDIDATE rows / 504 unique SKUs; 32 PENDING rows / 23 unique SKUs. Hashes: 1,963 rows / 1,085 distinct SHA256 values.
+- Main dashboard snapshot after restoring alternatives and filtering rejects: 557 unique visible candidate SKUs. Media assets ledger remains 81 preview HTML embeds, 53 SHA256-verified unique SKUs, 0 rights-cleared and 0 production approved.
+- GitHub tree: 1,156 WebP files / 592 unique SKU IDs; 79 of 81 media HTML SKU IDs overlap a GitHub SKU image file; 2 media records lack a matching GitHub SKU file. Historical batch copies account for repeated SKU file IDs.
+- Fixed dashboard dedupe: newer REJECTED / brand-REJECT / form-REJECT candidate rows score below usable alternatives, so a rejected newest source no longer displaces a prior candidate for the same SKU.
+- Fixed aggregator counter semantics: standalone candidate-gallery additions no longer increment main HTML embed counters. Main HTML preview embeds are ledgered independently.
+- Fixed retry dispatcher: `REJECTED_SOURCE_QA` rows are recorded in `source_qa_hold_ids` and excluded from future retry backlog until a genuinely new source appears.
+- Wave 10 exact bad-source rules added to aggregator. Code preflight `48245387828` SUCCESS; pinned wave 9/10 regression assertions are being run under `48245569962`.
+- Next action: wait for preflight `48245569962` SUCCESS, then dispatch next 200 retryable untouched SKUs. Verify 20/20, candidate source audit, Neon, dashboard, Pages deployment before further dispatch.
