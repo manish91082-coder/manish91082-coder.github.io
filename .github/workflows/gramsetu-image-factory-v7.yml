@@ -79,6 +79,13 @@ jobs:
           cache-dependency-path: requirements-gramsetu.txt
       - name: Install worker dependencies
         run: |
+          for attempt in 1 2 3; do
+            if sudo apt-get update -qq; then
+              break
+            fi
+            echo "APT index refresh failed (attempt $attempt/3); retrying."
+            sleep $((attempt * 3))
+          done
           sudo apt-get install -y -qq tesseract-ocr
           python -m pip install --disable-pip-version-check --cache-dir ~/.cache/pip -r requirements-gramsetu.txt
       - uses: actions/download-artifact@v4
