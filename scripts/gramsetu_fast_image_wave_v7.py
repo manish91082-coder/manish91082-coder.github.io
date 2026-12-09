@@ -360,7 +360,7 @@ def search_item(item):
             min_overlap=1
             if overlap<min_overlap: continue
             if not passes_product_form_gate(item,title,page_url): continue
-                    if not passes_critical_identity_gate(name,title_tokens): continue
+            if not passes_critical_identity_gate(name,title_tokens): continue
             results.append({"image_url":image_url,"source_page_url":page_url or image_url,"title":title,"query":q,"overlap":overlap})
         if len(results)>=8:
             break
