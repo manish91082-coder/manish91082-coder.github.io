@@ -4235,3 +4235,15 @@
 - Latest verified before round 4: 1,263 repository image paths / 638 unique SKU filename IDs; Neon 2,202 rows / 685 unique candidate SKUs; 578 dynamic candidate cards; 81 media-ledger HTML-embedded unique SKUs; 0 rights-cleared and 0 production-approved.
 - Public Pages HTML is still showing round 3 at this checkpoint; round 4 publication is not yet complete. The run must pass all shards, aggregate, Neon sync, gallery push, then Pages deployment and live-page verification.
 - Recovery state JSON updated to record round 4 run, manifest, 200 IDs, and interim Neon progress. Do not claim 1,000+ final images until 1,000 distinct SKU-matched cards are verified on the live main catalogue.
+
+
+## V7 Recovery Resume — Round 4 audited, Round 5 running — 2026-12-09 19:33 IST
+
+- Round 4 run `48316872177` completed: 200 requested, all 20 discovery shards SUCCESS, aggregate SUCCESS, Neon sync SUCCESS, GitHub gallery commit and Pages run were initiated.
+- Round 4 produced 10 raw candidate files. Five additional source mismatches were manually quarantined: CRAFT-0057 (architectural editorial article), KBR-04-004 (general forum thread), KBR-04-005 (plant/equipment listing for compressed biogas product), KBR-04-006 (LinkedIn editorial article), FRD-056 (leek powder instead of detergent powder). Together with five earlier automated source-QA rejects, Neon now shows 8 REJECTED rows and 2 WEBP_READY rows for this run. The two candidate-only usable files are not production-approved.
+- The live status snapshot after run 4 reports 580 dynamic candidate SKU cards, 81 HTML_EMBEDDED media-ledger SKUs, 646 GitHub unique SKU image IDs, Neon 2,223 candidate rows / 692 unique SKUs, 462 WEBP_READY unique IDs before this run's final sync; rights-cleared and production-approved remain 0. Counts must be re-queried after round-five sync; do not sum unlike metrics.
+- Root retry deadlock corrected: dispatcher retry ceiling increased from 3 to 6, because attempt histogram showed 251 SKUs already at attempt 3 and would otherwise be excluded before the 1,000-SKU target. Curated Commons file references now bypass overly restrictive generic material-evidence check only when the master marks them as CC-licensed product-type references and the product-form and critical-identity gates still pass. Bing fallback remains.
+- Triggered the explicit retry controller via AUTO-RETRY-TRIGGER.json. Dispatcher run `48318924529` SUCCESS; it committed a new manifest and dispatched run `48318968270` with 200 IDs and 20 discovery workers.
+- Round-five manifest: `gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T140151Z.json`; EXECUTE-V7.json confirms 200 IDs, fast worker, Neon incremental sync, aggregate, final Neon sync, GitHub gallery and Pages publication path.
+- Current round-five run is in progress. Verify all 20 shards, aggregate, source QA, Neon sync, gallery, then Pages deployment and live HTML. Current 1,000+ target is not complete.
+- Exact scope remains GramSetu V7 and the canonical GitHub repo only. Preserve terminal holds; no fabricated images or false production approvals.
