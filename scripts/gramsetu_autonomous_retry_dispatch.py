@@ -70,9 +70,10 @@ backlog=set(str(x) for x in state.get("backlog",[]) if str(x) in master_by_id)
 pending_rows=[x for x in results.get("pending",[]) if x.get("product_id") and str(x.get("product_id")) in master_by_id]
 # A source-QA rejection is a terminal hold for this candidate, not a no-match
 # retry. Re-running the same SKU without a new source only burns worker capacity.
-source_qa_hold_ids={str(x["product_id"]) for x in pending_rows if x.get("result")=="REJECTED_SOURCE_QA"}
-pending_ids={str(x["product_id"]) for x in pending_rows if x.get("result")!="REJECTED_SOURCE_QA"}
 manual_qa_rejected_ids={str(x) for x in dashboard.get("manual_source_reject_ids",[])}
+source_qa_hold_ids={str(x["product_id"]) for x in pending_rows if x.get("result")=="REJECTED_SOURCE_QA" and str(x["product_id"]) not in manual_qa_rejected_ids}
+pending_ids={str(x["product_id"]) for x in pending_rows if x.get("result")!="REJECTED_SOURCE_QA"}
+backlog.update(manual_qa_rejected_ids.intersection({str(x["product_id"]) for x in pending_rows}))
 published_ids={str(x.get("product_id")) for x in results.get("published",[]) if x.get("product_id") and str(x.get("product_id")) not in manual_qa_rejected_ids}
 backlog.update(pending_ids)
 backlog.difference_update(published_ids)
@@ -110,7 +111,14 @@ if not selected_ids:
 
 wave=f"AUTO-RETRY-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
 manifest_path=ROOT/f"MANIFEST-{wave}.json"
-items=[master_by_id[pid] | {"selection_reason":f"no clean match in prior run {run_id}; autonomous retry {attempts[pid]}/{MAX_RETRIES}; curated source-page first when present; Bing Images fallback enabled"} for pid in selected_ids]
+items=[]
+for pid in selected_ids:
+    item=dict(master_by_id[pid])
+    rejected_sources=dashboard.get("manual_source_reject_sources",{}).get(pid,[])
+    item["manual_rejected_source_urls"]=[str(x.get("source_page_url","")) for x in rejected_sources if x.get("source_page_url")]
+    item["manual_rejected_source_titles"]=[str(x.get("source_title","")) for x in rejected_sources if x.get("source_title")]
+    item["selection_reason"]=f"no clean match in prior run {run_id}; autonomous retry {attempts[pid]}/{MAX_RETRIES}; curated source-page first when present; Bing Images fallback enabled"
+    items.append(item)
 manifest={
  "batch":f"GRAMSETU-{wave}",
  "created_at":datetime.now(timezone.utc).isoformat(),
