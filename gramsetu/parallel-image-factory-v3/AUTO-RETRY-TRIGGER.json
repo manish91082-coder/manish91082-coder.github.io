@@ -3,7 +3,7 @@
   "trigger": "start bounded retry controller",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-08T12:20:30Z",
-  "retry_attempt": 9,
-  "note": "Continue after wave 5 run 48057134372 SUCCESS and source-title audit. Reconcile 18 retained preview candidates / 26 source-QA rejects / 182 pending from the 200-SKU wave. Dispatch the next 200 untouched backlog IDs with BRAND-FREE-v2 + SKU-FORM-GATES-v5 and the new aggregator SOURCE_QA_REJECT-v1 gate. Run py_compile preflight before fan-out."
+  "created_at": "2026-12-09T05:46:10Z",
+  "retry_attempt": 10,
+  "note": "Wave 6 48075453135 recovered from 20/20 original artifacts, gallery published and Neon synced. Dispatch next 200 untouched SKUs now; use v5 form gate + source QA gate."
 }
