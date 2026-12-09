@@ -54,6 +54,9 @@ jobs:
             echo "Retry queue commit attempt $attempt/5"
             git fetch origin main
             git reset --hard origin/main
+            # The preflight queue pass leaves an untracked manifest in the checkout.
+            # Remove only untracked AUTO-RETRY manifests before recomputing from fresh main.
+            git clean -f -- 'gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-*.json'
             python scripts/gramsetu_autonomous_retry_dispatch.py | tee /tmp/gramsetu-dispatch-retry.json
             dispatch="$(python -c 'import json; print(json.load(open("/tmp/gramsetu-dispatch-retry.json")).get("dispatch","UNKNOWN"))')"
             if [ "$dispatch" != "READY" ]; then
