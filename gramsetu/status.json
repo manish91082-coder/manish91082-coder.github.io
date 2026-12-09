@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T15:27:18.344Z",
+  "updated_at": "2026-12-09T15:32:15.102Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Round 11 V7 run 48335948499 launched from Round 10 source run 48332770489; prepare SUCCESS; 20 discovery workers started; aggregate/Neon/gallery/Pages pending. Manifest 200 SKUs; 25 selected SKUs carry 30 exact rejected-source URL/title references. Hindi query expansion and SKU-specific product-form gates are active. Production eligible 0. Round 11 interim source QA: five exact mismatches added before aggregate (KBR-04-059 skincare combo, KBR-04-078 ESG course, KBR-05-018 academic PDF, KBR-05-027 hair oil vs tonic, LOCAL-0007 poha-only vs poha-jalebi combo). These remain retryable with exact URL/title exclusions. Round 11 interim source QA: KBR-05-025 face pack rejected for face cleanser SKU; KBR-05-084 informational Panchagavya article rejected for physical Ayurveda collection SKU.",
+  "site_status": "Round 11 V7 run 48335948499 active: 19/20 discovery shards SUCCESS, only discover (03) remains in isolated V7 search; 0 failed, 0 queued. Interim Neon sync has 8 candidate rows from completed shards. Seven exact source mismatches have been added to the manual reject registry before aggregate; one provisional source remains for audit. Aggregate, final Neon sync, gallery and Pages pending. Production eligible 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -14689,7 +14689,7 @@
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T152440Z.json",
     "requested_skus": 200,
     "shards_total": 20,
-    "shards_completed": 0,
+    "shards_completed": 19,
     "status": "RUNNING",
     "dispatcher_run_id": "48335895609",
     "policy_version": "BRAND-FREE-v2",
@@ -14697,7 +14697,7 @@
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "commons_fallback": "WIKIMEDIA-COMMONS-v1",
     "previous_wave_overlap": 0,
-    "active_discovery_shards": 20,
+    "active_discovery_shards": 1,
     "queued_discovery_shards": 0,
     "source_reject_injection": {
       "skus_with_rejected_sources": 25,
@@ -14708,7 +14708,10 @@
     "prepare_status": "SUCCESS",
     "aggregate_status": "PENDING",
     "neon_sync_status": "PENDING",
-    "gallery_published": false
+    "gallery_published": false,
+    "interim_neon_candidate_rows": 8,
+    "interim_neon_unique_skus": 8,
+    "interim_manual_source_rejects_added": 7
   },
   "image_reconciliation": {
     "github_image_file_paths": 1329,
