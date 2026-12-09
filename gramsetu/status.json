@@ -13353,5 +13353,6 @@
   "qa_rejected_skus_with_alternative_candidates": 72,
   "qa_rejected_skus_still_hidden": 64,
   "html_embedded_new": 0,
-  "rights_status": "UNKNOWN"
+  "rights_status": "UNKNOWN",
+  "code_preflight_requested_at": "2026-12-09T06:10:00Z"
 }
