@@ -1486,9 +1486,9 @@
     "OPP-0111",
     "OPP-0112"
   ],
-  "last_source_run": "48322243876",
-  "last_evaluated_at": "2026-12-09T14:28:01.997457+00:00",
-  "pending_ids_seen": 191,
+  "last_source_run": "48324177484",
+  "last_evaluated_at": "2026-12-09T15:03:06.547Z",
+  "pending_ids_seen": 194,
   "retry_ids_selected": 200,
   "retry_ids_remaining": 468,
   "retry_ids_exhausted": [
@@ -4217,7 +4217,7 @@
     ],
     "pages_deployment_latest": "Pending final check; newer main commits superseded several intermediate Pages runs."
   },
-  "updated_at": "2026-12-09T14:31:00Z",
+  "updated_at": "2026-12-09T15:03:06.547Z",
   "recovery_round_7": {
     "status": "COMPLETED",
     "run_id": "48322243876",
@@ -4263,7 +4263,7 @@
     "audit_note": "Seven gallery files were published. Five source/SKU matches were flagged for exact-source exclusion and retry; the remaining two are still provisional and rights UNKNOWN. No image is production-approved."
   },
   "recovery_round_8": {
-    "status": "RUNNING",
+    "status": "COMPLETED",
     "run_id": "48324177484",
     "dispatcher_run_id": "48324134249",
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T142801Z.json",
@@ -4275,13 +4275,20 @@
     "items_with_manual_rejected_sources": 23,
     "manual_rejected_source_urls_and_titles": 50,
     "prepare_status": "SUCCESS",
-    "completed_discovery_shards": 19,
-    "active_discovery_shards": 1,
+    "completed_discovery_shards": 20,
+    "active_discovery_shards": 0,
     "queued_discovery_shards": 0,
     "production_eligible": 0,
-    "note": "20/20 discovery workers are IN_PROGRESS; wait for shard outputs and aggregate before counting candidates.",
-    "aggregate_status": "PENDING",
-    "neon_sync_status": "PENDING",
-    "gallery_published": false
+    "note": "20/20 discovery shards, aggregate, Neon sync, gallery publication and Pages deployment succeeded. Post-publication audit quarantined six exact source/product-form mismatches; six provisional candidates remain, rights UNKNOWN and production eligible 0.",
+    "aggregate_status": "SUCCESS",
+    "neon_sync_status": "SUCCESS",
+    "gallery_published": true,
+    "gallery_commit": "843f5fbfa443714f7f072905c33d8723b94e9c9a",
+    "pages_deployment": "SUCCESS",
+    "pages_run_id": "48325904427",
+    "raw_candidate_images": 12,
+    "usable_candidate_images_after_source_qa": 6,
+    "source_qa_rejected_after_audit": 6,
+    "no_clean_match": 188
   }
 }
