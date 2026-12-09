@@ -214,7 +214,7 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             "production_eligible":0,"as_of":datetime.now(timezone.utc).date().isoformat()
         })
         html_source=Path("gramsetu/index.html").read_text(encoding="utf-8") if Path("gramsetu/index.html").exists() else ""
-        static_img_tags=len(re.findall(r"<img\\b",html_source,flags=re.I))
+        static_img_tags=len(re.findall(r"<img\b",html_source,flags=re.I))
         image_reconciliation.update({
             "main_html_dynamic_candidate_cards":visible_count,
             "main_html_unique_sku_images":visible_count,
