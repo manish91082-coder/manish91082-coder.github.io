@@ -70,20 +70,27 @@ backlog=set(str(x) for x in state.get("backlog",[]) if str(x) in master_by_id)
 pending_rows=[x for x in results.get("pending",[]) if x.get("product_id") and str(x.get("product_id")) in master_by_id]
 # A source-QA rejection is a terminal hold for this candidate, not a no-match
 # retry. Re-running the same SKU without a new source only burns worker capacity.
-manual_qa_rejected_ids={str(x) for x in dashboard.get("manual_source_reject_ids",[])}
-source_qa_hold_ids={str(x["product_id"]) for x in pending_rows if x.get("result")=="REJECTED_SOURCE_QA" and str(x["product_id"]) not in manual_qa_rejected_ids}
+terminal_qa_hold_ids={str(x) for x in dashboard.get("qa_rejected_product_ids",[])}
+manual_qa_rejected_ids={str(x) for x in dashboard.get("manual_source_reject_ids",[])} - terminal_qa_hold_ids
+existing_source_qa_hold_ids={str(x) for x in state.get("source_qa_hold_ids",[])} - manual_qa_rejected_ids
+new_source_qa_hold_ids={str(x["product_id"]) for x in pending_rows if x.get("result")=="REJECTED_SOURCE_QA" and str(x["product_id"]) not in manual_qa_rejected_ids}
+source_qa_hold_ids=existing_source_qa_hold_ids | new_source_qa_hold_ids
 pending_ids={str(x["product_id"]) for x in pending_rows if x.get("result")!="REJECTED_SOURCE_QA"}
 backlog.update(manual_qa_rejected_ids.intersection({str(x["product_id"]) for x in pending_rows}))
 published_ids={str(x.get("product_id")) for x in results.get("published",[]) if x.get("product_id") and str(x.get("product_id")) not in manual_qa_rejected_ids}
 backlog.update(pending_ids)
 backlog.difference_update(published_ids)
 backlog.difference_update(source_qa_hold_ids)
-state["source_qa_hold_ids"]=sorted(set(state.get("source_qa_hold_ids",[])) | source_qa_hold_ids)
-state["source_qa_hold_reasons"]={**state.get("source_qa_hold_reasons",{}),**{str(x["product_id"]):str(x.get("reason","REJECTED_SOURCE_QA")) for x in pending_rows if x.get("result")=="REJECTED_SOURCE_QA"}}
+backlog.difference_update(terminal_qa_hold_ids)
+state["source_qa_hold_ids"]=sorted(source_qa_hold_ids)
+state["source_qa_hold_reasons"]={k:v for k,v in state.get("source_qa_hold_reasons",{}).items() if str(k) not in manual_qa_rejected_ids}
+state["source_qa_hold_reasons"].update({str(x["product_id"]):str(x.get("reason","REJECTED_SOURCE_QA")) for x in pending_rows if x.get("result")=="REJECTED_SOURCE_QA" and str(x["product_id"]) not in manual_qa_rejected_ids})
 
 eligible=[]
 exhausted=[]
 for pid in sorted(backlog):
+    if pid in terminal_qa_hold_ids or pid in source_qa_hold_ids:
+        continue
     if int(attempts.get(pid,0)) >= MAX_RETRIES:
         exhausted.append(pid)
     else:
