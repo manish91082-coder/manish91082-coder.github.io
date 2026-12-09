@@ -29,6 +29,11 @@ def source_qa_reason(item, manual_source_reject_sources=None, terminal_qa_hold_i
     pid=str(item.get("product_id",""))
     if pid in (terminal_qa_hold_ids or set()):
         return "TERMINAL_PRODUCT_QA_HOLD"
+    source_text=title+" "+page
+    if re.search(r"pixabay\.com/images/search|free (?:stock )?images?|stock photos?|stock images?|image search|search results|image gallery|combo pack|pack of [0-9]+|bundle pack|gift set|retail pack|packaging|biomedical.*waste|waste treatment plant|esg policy|agrierp\.com/company/esg",source_text,re.I):
+        return "SOURCE_QA_NON_PRODUCT_OR_PACKAGING_PAGE"
+    if re.search(r"\b(?:patanjali|cowpathy|hetha|sdf india|sdfindia|macwins|relishinc|modernist pantry|happy soils|vedalex|coracao|daraz|khuvi organics|hunters products|agrierp)\b|hetha\.in|sdfindia\.co\.in",source_text,re.I):
+        return "SOURCE_QA_BRANDED_RETAIL_SOURCE"
     # Reject only the exact previously audited source for this SKU; different sources remain eligible.
     def _source_key(value):
         parsed=urlparse(str(value or ""))
