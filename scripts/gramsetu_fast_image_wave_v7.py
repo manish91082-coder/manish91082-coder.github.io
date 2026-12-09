@@ -319,6 +319,9 @@ def search_item(item):
     category=item.get("category_group","")
     category_hint=CATEGORY_HINTS.get(category,"actual product photograph plain background")
     expected=toks(query_name+" "+aliases)
+    # Compound SKU names need at least two independent identity tokens.
+    # Single-token staples retain a one-token threshold.
+    min_overlap=2 if len(expected)>=2 else 1
     if not expected:
         # Last resort: retain literal name to allow Unicode-capable search engines to try it.
         query_name=name
@@ -357,7 +360,6 @@ def search_item(item):
             if not has_material_evidence(item,title,page_url,image_url): continue
             title_tokens=toks(title+" "+urlparse(image_url).path.replace("-"," "))
             overlap=len(expected & title_tokens)
-            min_overlap=1
             if overlap<min_overlap: continue
             if not passes_product_form_gate(item,title,page_url): continue
             if not passes_critical_identity_gate(name,title_tokens): continue
@@ -378,7 +380,7 @@ def search_item(item):
                 if not has_material_evidence(item,title,page_url,image_url): continue
                 title_tokens=toks(title+" "+urlparse(image_url).path.replace("-"," "))
                 overlap=len(expected & title_tokens)
-                if overlap<1 or not passes_product_form_gate(item,title,page_url): continue
+                if overlap<min_overlap or not passes_product_form_gate(item,title,page_url): continue
                 if not passes_critical_identity_gate(name,title_tokens): continue
                 results.append({
                     "image_url":image_url,"source_page_url":page_url,"title":title,
