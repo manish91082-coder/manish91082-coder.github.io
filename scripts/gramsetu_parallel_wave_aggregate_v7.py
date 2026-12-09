@@ -23,10 +23,12 @@ SOURCE_QA_REJECT = re.compile(
     r"designer export series|green brand portfolio|products collection",
     re.I
 )
-def source_qa_reason(item, manual_source_reject_sources=None):
+def source_qa_reason(item, manual_source_reject_sources=None, terminal_qa_hold_ids=None):
     title=str(item.get("source_title",""))
     page=str(item.get("source_page_url",""))
     pid=str(item.get("product_id",""))
+    if pid in (terminal_qa_hold_ids or set()):
+        return "TERMINAL_PRODUCT_QA_HOLD"
     # Reject only the exact previously audited source for this SKU; different sources remain eligible.
     def _source_key(value):
         parsed=urlparse(str(value or ""))
@@ -174,6 +176,7 @@ if not expected_ids:
 status_path=Path("gramsetu/status.json")
 status_snapshot=json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists() else {}
 manual_source_reject_sources=status_snapshot.get("manual_source_reject_sources",{})
+terminal_qa_hold_ids={str(x) for x in status_snapshot.get("qa_rejected_product_ids",[])}
 for folder in sorted(artifact_root.glob("gramsetu-v7-*-shard-*")):
     report_path=folder/"results.json"
     if not report_path.exists():
@@ -182,7 +185,7 @@ for folder in sorted(artifact_root.glob("gramsetu-v7-*-shard-*")):
     reports.append(data)
     for item in data.get("published",[]):
         sku=item.get("product_id")
-        source_reason=source_qa_reason(item,manual_source_reject_sources)
+        source_reason=source_qa_reason(item,manual_source_reject_sources,terminal_qa_hold_ids)
         if source_reason:
             pending.append({"product_id":sku,"result":"REJECTED_SOURCE_QA","reason":source_reason})
             continue
@@ -254,10 +257,7 @@ for field in ["new_webp_files","review_webp_files"]:
     status[field]=int(status.get(field,0))+len(added)
 # Keep embed counters tied to the independently reconciled media-assets ledger.
 # Never inflate HTML counters when only a standalone review gallery was created.
-manual_rejects={str(x) for x in status.get("manual_source_reject_ids",[])}
-newly_accepted_ids={str(x.get("product_id")) for x in candidates if x.get("product_id")}
-if manual_rejects & newly_accepted_ids:
-    status["manual_source_reject_ids"]=sorted(manual_rejects-newly_accepted_ids)
+# Manual source rejects remain retryable until an explicit post-publication QA pass clears them.
 status["latest_v7_run"]={
     "run_id":run_id,"requested_skus":requested,"candidate_images":len(candidates),
     "pending_or_skipped":len(pending),"dashboard_candidates_added":len(added),
