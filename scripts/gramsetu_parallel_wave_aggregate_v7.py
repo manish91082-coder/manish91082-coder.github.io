@@ -30,20 +30,7 @@ def source_qa_reason(item):
     if SOURCE_QA_REJECT.search(title):
         return "SOURCE_TITLE_NON_PRODUCT_OR_UNRELATED"
     exact_bad={
-      "FRD-063":"Peanut SKU was matched to Green Gram/Moong; wrong commodity identity.",
-      "KBR-04-008":"Industrial Bio-CNG SKU matched a bio-ethanol plant listing; different gas/fuel product.",
-      "KBR-04-078":"ESG agriculture package SKU matched an editorial article about ESG in agriculture; no physical SKU image.",
-      "KBR-04-091":"Sustainable agriculture pack SKU matched a packaging-trends editorial article; no exact product image.",
-      "KBR-04-063":"Waste-treatment bio solution SKU matched a generic biological-treatment category page; no exact SKU/product evidence.",
-      "OPP-0012":"Poha/flattened rice SKU matched raw paddy rice; wrong processing form.",
-      "OPP-0085":"Chhena/rasgulla base SKU matched a ready-made rasgulla gift pack; wrong product form.",
-      "OPP-0029":"Moong badi/mangodi SKU matched loose moong dal; wrong processed product form.",
-      "MP-0176":"Kodo-kutki flour blend SKU matched single-ingredient kodo millet flour; incomplete product identity.",
-      "KBR-06-097":"Village-industry mega pack SKU matched a cow-dung-cake-only mega pack; incomplete pack identity.",
-      "MP-0029":"Morena mustard SKU matched mustard oil; wrong commodity/product form.",
 
-      "KBR-01-047":"Liquid whey base SKU was matched to a whey-protein editorial blog; not an exact product-form source.",
-      "KBR-02-114":"Biomass block SKU was matched to a briquetting machine listing; wrong product form.",
       "MP-0053":"orange juice/squash matched a generic PNG image",
       "MP-0058":"mahua soap matched an unrelated SVG icon",
       "MP-0066":"branded Colombina ginger candy",
@@ -124,6 +111,27 @@ def source_qa_reason(item):
       "MP-0076":"banana-fibre paper is not the requested banana-fibre craft product",
       "OPP-0048":"generic dehydrated powder page does not identify garlic powder"
     }
+    source_text=(title+" "+page).lower().replace("_"," ").replace("-"," ")
+    source_specific_bad={
+      "FRD-063":(("green gram","moong"),"Peanut SKU matched a Green Gram/Moong source page."),
+      "KBR-01-047":(("lets talk liquid whey","let’s talk liquid whey"),"Liquid-whey SKU matched the audited editorial page, not a product listing."),
+      "KBR-02-114":(("briquetting machine",),"Biomass-block SKU matched a briquetting-machine source page."),
+      "KBR-04-008":(("bio ethanol",),"Bio-CNG SKU matched a bio-ethanol plant source page."),
+      "KBR-04-078":(("esg advantage in agriculture","esg advantage"),"ESG agriculture pack SKU matched an editorial article."),
+      "KBR-04-091":(("packaging trends",),"Sustainable agriculture pack SKU matched a packaging-trends article."),
+      "KBR-04-063":(("biological treatments",),"Waste-treatment bio solution SKU matched a generic biological-treatment category page."),
+      "OPP-0012":(("paddy rice",),"Poha SKU matched raw paddy rice, not flattened rice."),
+      "OPP-0085":(("rasgulla gift pack","gift pack"),"Chhena/rasgulla-base SKU matched a ready-made gift pack."),
+      "OPP-0029":(("moong dal",),"Moong-badi SKU matched loose moong dal."),
+      "KBR-06-097":(("cow dung cake mega pack",),"Village-industry mega pack SKU matched a cow-dung-cake-only pack."),
+      "MP-0029":(("mustard oil",),"Morena mustard SKU matched mustard oil, not mustard seed.")
+    }
+    if pid=="MP-0176" and "kodo millet flour" in source_text and "kutki" not in source_text:
+        return "Kodo-kutki flour SKU matched single-ingredient kodo millet flour."
+    if pid in source_specific_bad:
+        terms,reason=source_specific_bad[pid]
+        if any(term in source_text for term in terms):
+            return reason
     return exact_bad.get(pid)
 
 
