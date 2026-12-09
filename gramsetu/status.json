@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T06:11:00.567110+00:00",
+  "updated_at": "2026-12-09T11:58:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Wave 9 completed SUCCESS: 20/20 shards, 21 candidates, 179 pending, 9 source-QA rejects, one Commons candidate with CC BY-SA 4.0 metadata. Wave 10 run 48240924444 active: 200 untouched SKUs, 20 workers, prepare and four-script py_compile PASS, zero failures at initial check. Retry backlog after Wave 9 reconciliation: 760. Source-level reject filter corrected: 72 SKUs with an alternative non-rejected candidate are visible again; only 64 with no valid alternative remain globally hidden.",
+  "site_status": "Wave 9 run 48240924444: 20/20 shards and aggregate SUCCESS. Independent source-title audit rejected 26 of 36 gallery candidates; 10 retained preview-only, 190 pending/rejected. Neon candidate rows and dashboard records marked rejected for current-run mismatches. Main catalogue preview embed count remains 81; 0 rights-cleared/production approved. GitHub Pages deployment triggered by latest reconciliation.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -773,13 +773,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/CRAFT-0056.webp",
       "source_page_url": "https://craftsout.com/clay-crafts-pottery/",
       "source_title": "17 Beautiful Clay Crafts Pottery Projects For Beginners",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/CRAFT-0056.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/CRAFT-0056.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "generic pottery tutorial is not a Sanchi stupa miniature"
     },
     {
       "product_id": "CRAFT-0058",
@@ -1193,13 +1195,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/CRAFT-0088.webp",
       "source_page_url": "https://www.jacksonville.com/press-release/story/1028131/oriental-artisan-unveils-rare-lacquerware-collection/",
       "source_title": "Oriental Artisan Unveils Rare Lacquerware Collection - The Florida ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/CRAFT-0088.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/CRAFT-0088.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Florida press release/article is not Jhabua lacquerware product"
     },
     {
       "product_id": "CRAFT-0089",
@@ -1748,13 +1752,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-013.webp",
       "source_page_url": "https://richmondmom.com/list-of-dairy-products-around-the-world/",
       "source_title": "17 List of Dairy Products Around the World - Richmond Mom",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-013.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-013.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "dairy-product list article is not buttermilk product image"
     },
     {
       "product_id": "KBR-01-016",
@@ -2003,13 +2009,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-035.webp",
       "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFrozen_yogurt_%281%29.jpg",
       "source_title": "Frozen yogurt (1).jpg",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-035.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-035.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "frozen yogurt is not drinking yogurt"
     },
     {
       "product_id": "KBR-01-036",
@@ -2138,13 +2146,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-044.webp",
       "source_page_url": "https://www.pngplay.com/image/548880",
       "source_title": "Cheese Slices Transparent PNG",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-044.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-044.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "transparent PNG asset is not an authentic cheese-slice product photo"
     },
     {
       "product_id": "KBR-01-045",
@@ -2258,13 +2268,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-055.webp",
       "source_page_url": "https://steragro.com/our-products/",
       "source_title": "Premium Dairy Products Manufacturer & Suppliers | Nova Dairy India",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-055.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-055.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "generic dairy manufacturer category page does not identify dairy whitener SKU"
     },
     {
       "product_id": "KBR-01-056",
@@ -2483,13 +2495,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-072.webp",
       "source_page_url": "https://mithaiandmore.in/products/rasmalai",
       "source_title": "Rasmalai by shreeji dairy sweets Ahmedabad | Mithai and More",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "brand_status": "REJECT",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-072.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-072.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Shreeji-branded Rasmalai source is not brand-free"
     },
     {
       "product_id": "KBR-01-073",
@@ -2543,13 +2557,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-076.webp",
       "source_page_url": "https://www.zepto.com/pn/amul-rabri-cup/pvid/579bf27b-6d7a-4aa8-83d2-2d3455e515d8",
       "source_title": "Buy Amul Rabri (Cup) Online - Price @ ₹25 | Instant Delivery | Zepto",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "brand_status": "REJECT",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-076.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-076.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Amul-branded Rabri source is not brand-free"
     },
     {
       "product_id": "KBR-01-077",
@@ -2588,13 +2604,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-080.webp",
       "source_page_url": "https://pakistanatlas.com/food/phirni/",
       "source_title": "Phirni | Pakistan Atlas",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-080.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-080.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Pakistan Atlas editorial page is not a product-only Phirni source"
     },
     {
       "product_id": "KBR-01-081",
@@ -2693,13 +2711,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-088.webp",
       "source_page_url": "https://skatingbuffalo.blogspot.com/2013/04/m-is-for-milk.html",
       "source_title": "Skating Buffalo: M is for Milk",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-088.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-088.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Skating Buffalo milk article is unrelated to milk cake"
     },
     {
       "product_id": "KBR-01-090",
@@ -2783,13 +2803,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-095.webp",
       "source_page_url": "https://creator.warbirds-online.org/dairy-and-egg-free-products-dairy-free-foods/",
       "source_title": "Dairy And Egg Free Products _ Dairy Free Foods – ATEEP",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-095.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-095.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "dairy-free foods page does not match dairy dessert"
     },
     {
       "product_id": "KBR-01-096",
@@ -2813,13 +2835,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-097.webp",
       "source_page_url": "https://desserthungry.com/valentines-cheesecake-ideas/",
       "source_title": "15 Valentine's Cheesecake Ideas, from Mini Bites to Centerpieces ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-097.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-097.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "cheesecake inspiration article is not cheesecake filling product"
     },
     {
       "product_id": "KBR-01-098",
@@ -2918,13 +2942,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-107.webp",
       "source_page_url": "https://www.nutritionadvance.com/lactaid-pills-lactose-intolerance/",
       "source_title": "Lactaid Pills: An Effective Solution For Lactose Intolerance?",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-107.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-107.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Lactaid pills are unrelated to dairy beverage base"
     },
     {
       "product_id": "KBR-01-108",
@@ -3188,13 +3214,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-02-023.webp",
       "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-handmade-guggal-dhoop-2858001551373.html",
       "source_title": "Cow Dung Handmade Guggal Dhoop at ₹ 190/pack | Guggal Dhoop Original in ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-02-023.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-02-023.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "guggal dhoop product source does not establish dhoop powder form"
     },
     {
       "product_id": "KBR-02-024",
@@ -8843,13 +8871,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0044.webp",
       "source_page_url": "https://www.tradeindia.com/products/anti-moisture-powder-9150378.html",
       "source_title": "Anti Moisture Powder - 99% Purity, White Powder Form | Industrial Grade ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0044.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0044.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "industrial anti-moisture powder is not coriander"
     },
     {
       "product_id": "OPP-0047",
@@ -8858,13 +8888,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0047.webp",
       "source_page_url": "https://commons.wikimedia.org/wiki/File%3ADew_kissed_mustard_flower_01.jpg",
       "source_title": "Dew kissed mustard flower 01.jpg",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0047.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0047.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "mustard flower is not mustard seed"
     },
     {
       "product_id": "OPP-0049",
@@ -8873,13 +8905,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0049.webp",
       "source_page_url": "https://www.narscosmetics.com/USA/soft-matte-advanced-perfecting-powder/999NAC0000153.html",
       "source_title": "Soft Matte Advanced Perfecting Setting Powder | NARS Cosmetics",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "brand_status": "REJECT",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0049.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0049.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "NARS cosmetic setting powder is not ginger powder"
     },
     {
       "product_id": "OPP-0058",
@@ -8888,13 +8922,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0058.webp",
       "source_page_url": "https://a2z2go.com/unbranded-all-purpose-detergent-powder-1kg-x30.html",
       "source_title": "Unbranded All Purpose Detergent Powder 1kg x30",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0058.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0058.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "detergent powder is not jaggery"
     },
     {
       "product_id": "OPP-0060",
@@ -9023,13 +9059,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0079.webp",
       "source_page_url": "https://www.indiamart.com/proddetail/curd-powder-2855173670748.html",
       "source_title": "Curd Powder at ₹ 450/kg | Yogurt Powder in Surat | ID: 2855173670748",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0079.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0079.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "curd powder is not fresh curd"
     },
     {
       "product_id": "OPP-0081",
@@ -9158,13 +9196,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0093.webp",
       "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-gobar-kande-2850624518773.html",
       "source_title": "Cow Dung gobar kande at Rs 2.5/piece | Cow waste in Akalkot | ID ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0093.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0093.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "gobar kande fuel cakes are not gobar pots"
     },
     {
       "product_id": "OPP-0094",
@@ -9203,13 +9243,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0101.webp",
       "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-manure-for-plants-dried-powder-fertilizer-for-desi-gobar-100-organic-2851285093955.html",
       "source_title": "Cow Dung Manure for Plants Dried Powder Fertilizer for Desi Gobar 100% ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0101.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0101.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "dried cow-dung manure powder is not bio-slurry"
     },
     {
       "product_id": "OPP-0103",
@@ -9368,13 +9410,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0123.webp",
       "source_page_url": "https://www.hobbylobby.com/crafts-hobbies/basic-crafts/bells/-traditional-metal-bell/p/81194547",
       "source_title": "Traditional Metal Bell | Hobby Lobby | 2453512",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0123.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0123.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "generic metal bell is not Dhokra bell-metal craft"
     },
     {
       "product_id": "OPP-0125",
@@ -11961,11 +12005,11 @@
   "latest_v7_run": {
     "run_id": "48240924444",
     "requested_skus": 200,
-    "candidate_images": 36,
-    "pending_or_skipped": 164,
-    "dashboard_candidates_added": 36,
+    "candidate_images": 10,
+    "pending_or_skipped": 190,
+    "dashboard_candidates_added": 10,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED",
+    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED_SOURCE_QA_FILTERED",
     "workflow_status": "SUCCESS",
     "aggregate_status": "SUCCESS",
     "gallery_published": true,
@@ -11973,7 +12017,7 @@
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
     "pages_deployment": "PENDING",
-    "source_qa_rejected": 3,
+    "source_qa_rejected": 29,
     "duplicate_binary_rejected": 5,
     "commons_candidates": 6,
     "commons_license_sample": "Public domain"
@@ -13134,17 +13178,18 @@
     "requested_skus": 200,
     "shards_total": 20,
     "shards_completed": 20,
-    "status": "COMPLETED",
+    "status": "COMPLETED_SOURCE_QA_FILTERED",
     "dispatcher_run_id": 48240902033,
     "policy_version": "BRAND-FREE-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "commons_fallback": "WIKIMEDIA-COMMONS-v1",
     "previous_wave_overlap": 0,
-    "candidate_images": 36,
-    "pending_or_skipped": 164,
+    "candidate_images": 10,
+    "pending_or_skipped": 190,
     "aggregate_status": "SUCCESS",
-    "gallery_published": true
+    "gallery_published": true,
+    "source_qa_rejected": 29
   },
   "image_reconciliation": {
     "github_image_file_paths": 1189,
