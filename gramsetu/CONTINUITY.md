@@ -4172,3 +4172,16 @@
 - Worker search now requires at least two independent identity tokens for compound SKU names; one-token staples retain a one-token threshold. This prevents a broad material/category overlap (e.g. "cow dung" or "herbal") from satisfying a multiword SKU such as a specific kit, solution, service or product form.
 - Code preflight `48246064655` SUCCESS after the compound-SKU threshold and regression assertions. Aggregator exact source rejection rules now cover Wave 11 failures.
 - Next action: run the next 200 retryable SKUs with the updated compound identity gate; exclude all 51 terminal source-QA holds; reconcile every batch to Neon + live dashboard + GitHub Pages before dispatching the next wave.
+
+
+## Wave 12 audit, Openverse fallback and live HTML reconciliation · 2026-12-09
+
+- Wave 12 run `48246516146`: 20/20 workers and aggregate SUCCESS; 18 raw candidates, 182 initial pending. Independent audit rejected 5 additional product/regional/editorial mismatches; 13 retained preview-only; final pending/rejected 187; source QA rejects 19; duplicate binaries 0; production eligible 0.
+- Rejected Wave 12 IDs: `MP-0070`, `MP-0256`, `LOCAL-0077`, `MP-0076`, `OPP-0048`. Preserve earlier alternatives for `LOCAL-0077` and `MP-0256`; hide the three without alternatives.
+- Source-QA registry: 175 source-rejected SKU IDs, 125 with a non-rejected alternative candidate, 50 hidden. Terminal source-QA hold total across Waves 9-12: 70.
+- Live Neon candidate ledger: 2,142 rows / 658 unique SKUs; 588 WEBP_READY rows / 436 unique SKUs; 604 REJECTED rows / 304 unique SKUs; 134 HTML_EMBEDDED rows / 81 unique SKUs; 784 REMOTE_CANDIDATE rows / 512 unique SKUs; 32 PENDING rows / 23 unique SKUs. Hashes: 2,030 rows / 1,112 distinct SHA256 values.
+- GitHub tree: 1,201 WebP files / 614 unique SKU IDs. Main HTML static markup has 156 img tags and 79 SKU-specific local image references; all 79 overlap the dynamic candidate grid. Main HTML dynamic candidate grid currently exposes 562 unique SKU candidates (not all production-approved).
+- Media assets ledger remains 100 rows / 87 unique SKUs / 81 records marked HTML-embedded / 53 SHA256-verified unique SKUs / 0 rights-cleared / 0 production approved. The 81 ledger flag spans preview/review releases; main index's static SKU image refs are 79. Keep these metrics separate.
+- Added Openverse anonymous API fallback with `license_type=commercial`, `category=photograph`, `size=large`, `filter_dead=true`; records title, source landing URL, license, creator. It runs after DuckDuckGo and before Wikimedia Commons when fewer than eight candidates are found. License metadata does not itself clear rights; production remains blocked pending verification.
+- Compound SKU matching threshold remains two identity tokens for multi-token product names, one for single-token staples. Preflight `48246712685` SUCCESS for Openverse fallback; Wave 12 exact source QA regressions are added to the next preflight.
+- Next action: preflight exact Wave 12 rejects, then dispatch next 200 retryable IDs. Exclude all 70 terminal source-QA holds. Monitor Openverse rate limits and actual license metadata; reconcile gallery, Neon and Pages before next wave.
