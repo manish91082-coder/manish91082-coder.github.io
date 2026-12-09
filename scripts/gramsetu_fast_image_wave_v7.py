@@ -151,8 +151,70 @@ HINDI_HINTS = {
     "घड़ा":"pot vessel", "थाली":"plate", "पानीपुरी":"pani puri golgappa",
     "गोलगप्पा":"golgappa pani puri", "पेड़ा":"peda Indian sweet",
     "रसगुल्ला":"rasgulla Indian sweet", "मेवा":"dry fruit nuts",
-    "केला":"banana", "आंवला":"amla aonla Indian gooseberry"
-}
+    "केला":"banana", "आंवला":"amla aonla Indian gooseberry",
+    "सांवा":"barnyard millet sama millet samak rice vrat rice",
+    "सामक":"barnyard millet sama millet samak rice vrat rice",
+    "कंगनी":"foxtail millet kangni kakun",
+    "काकुन":"foxtail millet kangni kakun",
+    "सत्तू":"sattu roasted gram flour roasted chickpea flour",
+    "ग्लास क्लीनर":"glass cleaner window cleaner",
+    "छाछ":"buttermilk chaas",
+    "मसाला छाछ":"spiced buttermilk masala chaas",
+    "दलिया":"daliya broken wheat cracked wheat porridge",
+    "किचन क्लीनर":"kitchen cleaner degreaser",
+    "मुरमुरा":"puffed rice murmura",
+    "लाई":"puffed rice lai",
+    "खोया":"khoya mawa milk solids",
+    "मावा":"khoya mawa milk solids",
+    "सूजी":"semolina rava sooji",
+    "मैदा":"maida refined wheat flour",
+    "गुड़":"jaggery gur",
+    "लोबिया":"cowpea black eyed peas lobia",
+    "वर्मी कम्पोस्ट":"vermicompost worm compost",
+    "मेथी दाना":"fenugreek seeds methi dana",
+    "शक्कर":"sugar khandsari",
+    "खांड":"khandsari raw cane sugar",
+    "मटकी":"moth beans matki",
+    "मोठ":"moth beans matki",
+    "हींग मिश्रण":"asafoetida hing spice blend",
+    "शहद":"honey",
+    "गरम मसाला":"garam masala Indian spice blend",
+    "सब्जी मसाला":"vegetable masala spice mix",
+    "सांभर मसाला":"sambar masala spice blend",
+    "नमकीन मसाला":"namkeen masala snack seasoning",
+    "किचन किंग":"kitchen king masala spice blend",
+    "पापड़":"papad papadum",
+    "बड़ी":"wadi badi lentil dumplings",
+    "आँवला कैंडी":"amla candy gooseberry candy",
+    "मुरब्बा":"amla murabba gooseberry preserve",
+    "संतरा जूस":"orange juice",
+    "स्क्वैश":"orange squash fruit concentrate",
+    "अमरूद पल्प":"guava pulp",
+    "जैम":"guava jam",
+    "सीताफल पल्प":"custard apple pulp sitaphal pulp",
+    "बाजरा":"pearl millet bajra",
+    "रागी":"finger millet ragi",
+    "मंडुआ":"finger millet mandua",
+    "जौ":"barley grain",
+    "फ्लोर क्लीनर":"floor cleaner",
+    "टॉयलेट क्लीनर":"toilet cleaner",
+    "हैंडवॉश":"hand wash liquid soap",
+    "डिशवॉश लिक्विड":"dishwashing liquid dish soap",
+    "लिक्विड डिटर्जेंट":"liquid laundry detergent",
+    "बाथरूम क्लीनर":"bathroom cleaner",
+    "मल्टीपर्पज क्लीनर":"multipurpose cleaner all purpose cleaner",
+    "टमाटर प्यूरी":"tomato puree",
+    "टमाटर सॉस":"tomato sauce ketchup",
+    "इडली":"idli",
+    "डोसा":"dosa",
+    "मिलेट मिक्स":"millet mix",
+    "अलसी तेल":"flaxseed oil linseed oil",
+    "सोयाबीन तेल":"soybean oil",
+    "तिल":"sesame seed til",
+    "चिक्की":"chikki brittle",
+    "सूरजमुखी तेल":"sunflower oil",
+    "पोहा":"poha flattened rice beaten rice",
+    "धान":"paddy rice
 ALIAS_RULES = [
     ("pani puri", "golgappa Indian street food hollow puri"),
     ("golgappa", "pani puri Indian snack"),
@@ -459,7 +521,11 @@ def search_item(item):
     expected=toks(query_name+" "+aliases)
     # Compound SKU names need at least two independent identity tokens.
     # Single-token staples retain a one-token threshold.
-    min_overlap=2 if len(expected)>=2 else 1  # enforced by V7 code preflight
+    # Hindi-only master names must still search via their mapped English seed.
+    # Permit one exact identity-token overlap for those translated names; product-form,
+    # material, source, OCR and critical-identity gates remain mandatory.
+    has_ascii_name=bool(re.search(r"[A-Za-z0-9]",name))
+    min_overlap=1 if not has_ascii_name or len(toks(query_name))<=2 else 2
     if not expected:
         # Last resort: retain literal name to allow Unicode-capable search engines to try it.
         query_name=name
