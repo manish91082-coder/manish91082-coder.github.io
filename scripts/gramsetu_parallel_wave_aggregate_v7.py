@@ -7,7 +7,7 @@ SOURCE_QA_REJECT = re.compile(
     r"artificial plant|wheat stalks|broken heart images|dark red solid color|"
     r"dill pickle|life sciences|cold chain|milling products|green millet flour|"
     r"ai generated textile|free photo|facts?\.net|news article|3d model|"
-    r"product category|category page|how to|tutorial|blog post",
+    r"product category|category page|how to|tutorial|blog post|eco-friendly cow dung products|sustainable sacred handcrafted|global lifestyle collection|international home collection|designer export series|green brand portfolio|products collection",
     re.I
 )
 def source_qa_reason(item):
