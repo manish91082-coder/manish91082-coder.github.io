@@ -248,7 +248,9 @@ def search_item(item):
         f'"{query_name}" exact form close up plain white background no watermark',
         f'{query_name} {aliases} actual product-only photograph without company brand',
         f'{query_name} {category_hint} exact object photograph no logo',
-        f'"{name}" product image actual object no label no logo'
+        f'"{name}" product image actual object no label no logo',
+        f'{query_name} {aliases} unbranded isolated product close-up photograph',
+        f'"{query_name}" product photograph site:commons.wikimedia.org'
     ]
     queries=list(dict.fromkeys(q.strip() for q in query_specs if q.strip()))
     results=[]; seen=set()
@@ -257,7 +259,7 @@ def search_item(item):
         for attempt in range(3):
             try:
                 with DDGS(timeout=20) as ddgs:
-                    found=list(ddgs.images(q,max_results=25))
+                    found=list(ddgs.images(q,max_results=35))
                 if found: break
             except Exception:
                 time.sleep(0.7*(attempt+1))
@@ -319,6 +321,8 @@ def search_item(item):
                 critical=[{"wood","wooden"},{"idol","statue","figurine","sculpture"}]
             if critical and not all(title_tokens & group for group in critical): continue
             results.append({"image_url":image_url,"source_page_url":page_url or image_url,"title":title,"query":q,"overlap":overlap})
+        if len(results)>=8:
+            break
     return item,results[:8]
 
 def process(payload):
