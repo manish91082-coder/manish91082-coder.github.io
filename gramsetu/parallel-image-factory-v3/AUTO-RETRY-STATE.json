@@ -4204,7 +4204,7 @@
     ],
     "pages_deployment_latest": "Pending final check; newer main commits superseded several intermediate Pages runs."
   },
-  "updated_at": "2026-12-09T15:25:36.551Z",
+  "updated_at": "2026-12-09T15:32:23.776Z",
   "recovery_round_7": {
     "status": "COMPLETED",
     "run_id": "48322243876",
@@ -4355,14 +4355,17 @@
     "selected_skus_with_manual_rejected_sources": 25,
     "manual_rejected_source_urls_and_titles": 30,
     "prepare_status": "SUCCESS",
-    "completed_discovery_shards": 0,
-    "active_discovery_shards": 20,
+    "completed_discovery_shards": 19,
+    "active_discovery_shards": 1,
     "queued_discovery_shards": 0,
     "aggregate_status": "PENDING",
     "neon_sync_status": "PENDING",
     "gallery_published": false,
     "production_eligible": 0,
     "search_yield_patch": "56 Hindi seed mappings + SKU-specific form gates; compare to Round 10's 131 zero-candidate records.",
-    "note": "Round 11 started using updated Hindi/English query seeds and exact product-form gates. Manifest contains 30 rejected source URL/title exclusions across 25 selected SKUs; all verified."
+    "note": "19/20 discovery shards SUCCESS, discover (03) still searching, 0 failures. Interim Neon: 8 candidate rows. Seven exact source mismatches added to manual reject registry before aggregate; final aggregate pending.",
+    "interim_neon_candidate_rows": 8,
+    "interim_neon_unique_skus": 8,
+    "interim_manual_source_rejects_added": 7
   }
 }
