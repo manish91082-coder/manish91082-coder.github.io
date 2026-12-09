@@ -3,7 +3,7 @@
   "trigger": "start bounded retry controller",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-09T14:18:01.008Z",
-  "retry_attempt": 23,
-  "note": "ROUND 7: Round 6 run 48320802445 verified 20/20 shards, aggregate SUCCESS, Neon sync SUCCESS, 8 raw WEBP_READY candidates and 192 pending. Audit added six exact source rejects (KBR-02-120, KBR-04-004, KBR-04-063, KBR-04-071, KBR-04-078, KBR-05-025); two records (KBR-03-001, KBR-04-061) remain candidate-only/unverified. Aggregator strict source rejection patch passed Code Preflight run 48321793214. Dispatch next bounded 200-SKU wave from latest main; rejected URLs/titles must be excluded; keep rights/brand/form gates and production_eligible=0."
+  "created_at": "2026-12-09T14:23:00Z",
+  "retry_attempt": 24,
+  "note": "ROUND 8 REQUEST: Round 7 V7 run 48322243876 verified 20/20 shards, aggregate SUCCESS, Neon sync SUCCESS, 7 final gallery candidate files, 193 pending/no-clean-match. GitHub Pages deployment run 48322857539 SUCCESS for commit 4cdde68c084144cb22ec99553f7c67ed7f9cfcc6. Post-publication audit added exact retryable source exclusions for OPP-0053, OPP-0085, OPP-0112, MP-0175 and FRD-024; preserve these URL/title exclusions in next manifest. Dispatch bounded next 200-SKU wave from latest main; keep preview-only rights/brand/product-form gates and production_eligible=0."
 }
