@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Zero-cost bounded retry dispatcher for the GramSetu V7 20-worker matrix."""
-# Dashboard and candidate publication contracts are preflight-tested alongside this dispatcher.
+# Dashboard, source-QA regression SKUs and candidate publication contracts are preflight-tested alongside this dispatcher.
 import json, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
