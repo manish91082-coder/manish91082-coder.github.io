@@ -264,7 +264,12 @@ for field in ["new_webp_files","review_webp_files"]:
 # Never inflate HTML counters when only a standalone review gallery was created.
 # Manual source rejects remain retryable until an explicit post-publication QA pass clears them.
 status["latest_v7_run"]={
-    "run_id":run_id,"requested_skus":requested,"candidate_images":len(candidates),
+    "run_id":run_id,"requested_skus":requested,
+    "raw_candidate_images":summary["raw_candidate_images"],
+    "candidate_images":len(candidates),"usable_candidate_images_after_source_qa":len(candidates),
+    "source_qa_rejected":summary["source_qa_rejected"],
+    "source_qa_rejected_after_audit":summary["source_qa_rejected"],
+    "no_clean_match":summary["no_clean_match"],
     "pending_or_skipped":len(pending),"dashboard_candidates_added":len(added),
     "production_eligible":0,"status":"CANDIDATE_ONLY_REVIEW_REQUIRED",
     "workflow_status":"SUCCESS","aggregate_status":"SUCCESS","gallery_published":True,
