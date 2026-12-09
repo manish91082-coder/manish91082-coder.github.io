@@ -21,7 +21,7 @@ BAD=re.compile(r"watermark|logo|banner|sprite|icon|avatar|infographic|collage|po
 DEFAULT_DENYLIST={"dreamstime.com","freepik.com","vecteezy.com","pikbest.com","istockphoto.com","rawpixel.com","ftcdn.net","depositphotos.com","pngtree.com","stock.adobe.com","shutterstock.com","gettyimages.com","123rf.com","alamy.com","canstockphoto.com","bigstockphoto.com","stockvault.net","picfair.com","turbosquid.com","nicepng.com","pinterest.com","youtube.com","youtu.be"}
 DENYLIST={x.strip().lower() for x in os.environ.get("GRAMSETU_SOURCE_DENYLIST",",".join(sorted(DEFAULT_DENYLIST))).split(",") if x.strip()}
 NON_PRODUCT_SOURCE = re.compile(r"\b(?:facts?\.net|news|association|initiative|high jump|supply chain|identification system|pics? in hd|images? png|3d model|blog|how to|tutorial|guide|article|spoiler|tonight|wwe|scheme|athletics)\b|similarpng|pngitem|pngall|free transparent backgrounds|business making|making best out of waste|pulses processing|product category|category page",re.I)
-NON_PRODUCT_SOURCE_EXTRA = re.compile(r"pixabay\.com/images/search|free (?:stock )?images?|stock photos?|stock images?|image search|search results|image gallery|combo pack|pack of [0-9]+|bundle pack|gift set|retail pack|packaging|\b(?:pouch|packet|sachet|carton|retail bottle|retail jar|200\s?kg|ibc|bulk drum|industrial drum)\b|honey background|watercolor|background png|biomedical.*waste|waste treatment plant|esg policy|agrierp\.com/company/esg",re.I)
+NON_PRODUCT_SOURCE_EXTRA = re.compile(r"pixabay\.com/images/search|free (?:stock )?images?|stock photos?|stock images?|image search|search results|image gallery|combo pack|pack of [0-9]+|bundle pack|gift set|retail pack|packaging|\b(?:pouch|packet|sachet|carton|bottle|jar|box|bag|container|label|gift box|gift hamper|retail bottle|retail jar|200\s?kg|ibc|bulk drum|industrial drum)\b|honey background|watercolor|background png|biomedical.*waste|waste treatment plant|esg policy|agrierp\.com/company/esg",re.I)
 KNOWN_BRAND_SOURCE = re.compile(r"\b(?:patanjali|cowpathy|hetha|sdf india|sdfindia|macwins|relishinc|modernist pantry|happy soils|vedalex|coracao|daraz|khuvi organics|hunters products|agrierp|aktivo|ikea)\b|hetha\.in|sdfindia\.co\.in",re.I)
 def source_blocked(page_url,image_url):
     for value in (page_url or "", image_url or ""):
@@ -47,6 +47,12 @@ def passes_product_form_gate(item,title,page_url):
     t=norm((title or "")+" "+urlparse(page_url or "").path.replace("-"," "))
     # Product-form gates: broad category overlap is insufficient for these SKUs.
     rules=[
+      (("regenerative farming kit","regenerative agriculture kit"),("regenerative farming","regenerative agriculture","soil regeneration kit","soil health kit"),("microbit","electronics","smart farming kit","sensor kit","electronic kit")),
+      (("premium gift hamper","gobar gift hamper"),("premium gift hamper","gobar gift hamper","cow dung gift hamper"),("gift box","gift packaging","gift hamper box")),
+      (("bath gel","body wash","shower gel"),("bath gel","body wash","shower gel"),("dishwashing","dish washing","dishwash","utensil soap","dish washing soap")),
+      (("hair tonic","panchagavya hair tonic"),("hair tonic","panchagavya hair tonic"),("hair oil","shampoo","conditioner")),
+      (("yagya platform","yajna platform","havan platform"),("yagya platform","yajna platform","havan platform","havan altar"),("patanjali","retail box","packaging")),
+      (("village wellness kit","panchagavya wellness kit"),("village wellness kit","panchagavya wellness kit","herbal wellness kit"),("gift box","gift hamper","product collection","panchagavya products")),
       (("toor dal","arhar dal","pigeon pea"),("toor dal","arhar dal","pigeon pea","split pigeon peas"),("yellow lentils","yellow split peas","generic pulses")),
       (("chana dal","split chickpea","split bengal gram"),("chana dal","split chickpea","split bengal gram"),("whole chickpea","whole chana","lentils nutrition","lentil nutrition")),
       (("cow dung acoustic panel","gobar acoustic panel","acoustic panel"),("cow dung acoustic panel","gobar acoustic panel","cow dung board","gobar board"),("acoustic guitar","guitar","soundproofing foam")),
@@ -797,7 +803,7 @@ def process(payload):
             im=ImageOps.exif_transpose(im).convert("RGB")
             words=ocr_text(im)
             # GramSetu policy: product-only photos; reject retail/label/packaging markers even when the package is unbranded.
-            packaging_markers={"mrp","fssai","batch","expiry","mfg","manufactured","packed","packaging","pouch","packet","sachet","carton","barcode","ingredients","customer","website","contact","address","weight","before"}
+            packaging_markers={"mrp","fssai","batch","expiry","mfg","manufactured","packed","packaging","pouch","packet","sachet","carton","bottle","jar","box","bag","container","label","gift","retail","barcode","ingredients","customer","website","contact","address","weight","before","patanjali","krishna","wow","nandi","bodhishop","pakronics","greenstem","swadeshimandir"}
             if any(w.lower().strip(".,:;()[]{}") in packaging_markers for w in words): continue
             # Reject legible brand-like text,
             # not generic product descriptors or quantity/ingredient information.

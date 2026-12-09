@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T17:58:25.354726+00:00",
+  "updated_at": "2026-12-09T18:02:10.226Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Controlled V7 precision validation 48366648657 completed 20/20. Six candidate WebPs generated from 20 SKUs; four rejected after pixel/source audit (honey bottle packaging, branded orange squash bottle, branded cleaner bottle, Indore editorial photo for Jabalpur SKU). Two remain preview-only: OPP-0017 Toor Dal and FRD-018 Sooji; rights UNKNOWN. Neon and public snapshot reconciled; production approved 0. Product-only policy hardened in worker commit 2f8a4ed.",
+  "site_status": "200-SKU retry run 48367206493 completed 20/20 shards and aggregate SUCCESS: 9 raw candidates, 6 retained before manual audit, 2 source-QA rejects, 1 duplicate, 194 pending. All 6 retained images failed manual product-only/SKU pixel audit and were quarantined in Neon and gallery. Zero preview-only and zero production-approved. Exact rejected sources are held for alternate-source retry.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -14960,25 +14960,23 @@
     "image_catalogue_complete": false
   },
   "latest_retry_wave": {
-    "run_id": "48360587546",
-    "diagnostic_run_id": "48359831784",
-    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T172116Z.json",
+    "run_id": "48367206493",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T175345Z.json",
     "requested_skus": 200,
-    "parallel_workers": 20,
-    "completed_shards": 20,
+    "shards_completed": 20,
     "workflow_status": "SUCCESS",
-    "raw_candidates": 18,
-    "retained_before_manual_audit": 17,
-    "source_qa_rejected_workflow": 1,
-    "manual_source_rejected_after_audit": 10,
-    "provisional_candidates_after_audit": 7,
-    "pending_or_skipped": 183,
-    "zero_download_candidate_skus": 70,
-    "neon_rows_verified": 17,
-    "gallery_published": true,
-    "pages_deployment_run_id": "48361792230",
-    "pages_deployment_status": "SUCCESS",
-    "production_eligible": 0
+    "aggregate_status": "SUCCESS",
+    "raw_candidate_images": 9,
+    "candidate_images_retained": 6,
+    "source_qa_rejected": 2,
+    "duplicate_binary_rejected": 1,
+    "manual_pixel_rejected": 6,
+    "preview_only_remaining": 0,
+    "pending_or_skipped": 194,
+    "neon_rows_reconciled": 6,
+    "production_eligible": 0,
+    "human_approved": 0,
+    "updated_at": "2026-12-09T18:02:10.226Z"
   },
   "retry_dispatcher": {
     "recovery_aware": true,
@@ -15388,7 +15386,11 @@
     "LOCAL-0067",
     "FRD-018",
     "MP-0156",
-    "OPP-0010"
+    "OPP-0010",
+    "KBR-04-086",
+    "KBR-02-117",
+    "KBR-02-091",
+    "KBR-05-051"
   ],
   "manual_source_reject_reasons": {
     "FRD-063": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed.",
@@ -15423,7 +15425,7 @@
     "KBR-03-071": "Cow-based SKU matched a Coach perfume listing; unrelated product.",
     "KBR-03-078": "Cow-based SKU matched a Honda Civic listing; unrelated product.",
     "KBR-05-026": "Panchagavya shampoo source is a branded retail listing; brand-free product photo required.",
-    "KBR-05-027": "Panchagavya hair tonic SKU matched a hair-oil product page; product form does not match.",
+    "KBR-05-027": "Image shows labelled hair-oil bottle, not hair tonic; packaging and product-form mismatch.",
     "KBR-05-029": "Panchagavya lotion source is a branded retail listing; brand-free product photo required.",
     "KBR-05-031": "Cow-based SKU matched a Hallmark movie article; unrelated content.",
     "KBR-06-004": "Cow-dung coaster SKU matched elephant-dung coasters; wrong material.",
@@ -15433,7 +15435,7 @@
     "KBR-03-080": "Cow-based SKU matched a urinary-sediment/crystal article; unrelated content.",
     "KBR-03-068": "Cow-based SKU matched a Caravaggio biography; unrelated content.",
     "KBR-03-074": "Cow-based SKU matched a celebrity event photo; unrelated content.",
-    "KBR-05-023": "Panchgavya shower-gel source is a branded Cowpathy retail listing; brand-free photo required.",
+    "KBR-05-023": "Image shows branded dishwashing gel bottles, not the bath-gel SKU; packaging and product-form mismatch.",
     "KBR-03-064": "Cow-based SKU matched an unrelated Flickr gallery; exact product form not verified.",
     "KBR-03-082": "Cow-based SKU matched a meme; unrelated content.",
     "KBR-05-025": "Panchagavya face-cleanser SKU matched a face-pack product page; product form is different.",
@@ -15467,7 +15469,11 @@
     "LOCAL-0067": "Editorial source is about Indore poha-jalebi, not the Jabalpur-specific SKU; locality/source mismatch and rights unknown.",
     "FRD-018": "Full-resolution pixel audit shows visible OotyMart retailer watermark; asset rejected under brand-free policy.",
     "MP-0156": "Full-resolution pixel audit shows only a labelled tomato-chutney retail pouch; user requires product-only imagery, not packaging.",
-    "OPP-0010": "Full-resolution pixel audit shows Amaro branded retail packet/logo; asset rejected under brand-free policy."
+    "OPP-0010": "Full-resolution pixel audit shows Amaro branded retail packet/logo; asset rejected under brand-free policy.",
+    "KBR-04-086": "Image is a Microbit/electronics smart-farming kit, not the regenerative-farming SKU.",
+    "KBR-02-117": "Image is decorative gift-box/packaging presentation; user requires product-only, non-packaging images.",
+    "KBR-02-091": "Image is a Patanjali-branded retail box, not a product-only cow-dung yagya platform image.",
+    "KBR-05-051": "Image is a packaged gift hamper/box presentation from a generic brand collection, not a product-only village wellness kit image."
   },
   "manual_source_reject_sources": {
     "CRAFT-0057": [
@@ -15794,6 +15800,11 @@
         "source_title": "Organic Panchgavya Herbal Hair Oil | Herbal Hair Care",
         "source_page_url": "https://www.kemfree.com/health/organic-ayurvedic/organic-cow-based-products/panchgavya-herbal-hair-oil",
         "reason": "Panchagavya hair tonic SKU matched a hair-oil product page; product form does not match."
+      },
+      {
+        "source_title": "Panchagavya Herbal Hair Oil at ₹ 120/bottle | हर्बल केश तेल in Mumbai ...",
+        "source_page_url": "https://www.indiamart.com/proddetail/panchagavya-herbal-hair-oil-2850664068033.html",
+        "reason": "Image shows labelled hair-oil bottle, not hair tonic; packaging and product-form mismatch."
       }
     ],
     "KBR-05-029": [
@@ -15864,6 +15875,11 @@
         "source_title": "Cowpathy Panchgavya Himalayan Flowers Shower Gel",
         "source_page_url": "https://www.refreshyourlife.in/categories/natural-body-wash",
         "reason": "Panchgavya shower-gel source is a branded Cowpathy retail listing; brand-free photo required."
+      },
+      {
+        "source_title": "Panchagavya Dish Washing Soap – Bodhishop.in",
+        "source_page_url": "https://bodhishop.in/collections/panchagavya-cleaning-products",
+        "reason": "Image shows branded dishwashing gel bottles, not the bath-gel SKU; packaging and product-form mismatch."
       }
     ],
     "KBR-03-064": [
@@ -16162,6 +16178,34 @@
         "source_title": "Foxtail Millet Kangni – Amaro Foods",
         "source_page_url": "https://amarofoods.in/product/foxtail-millet-kangni-kang/",
         "reason": "Full-resolution pixel audit shows Amaro branded retail packet/logo; asset rejected under brand-free policy."
+      }
+    ],
+    "KBR-04-086": [
+      {
+        "source_title": "Buy Smart Farming Kit with Microbit v2 PAKR-K1233 Pakronics Bundle",
+        "source_page_url": "https://www.pakronics.com.au/products/smart-farming-kit-with-microbit-v2-pakr-k1233",
+        "reason": "Image is a Microbit/electronics smart-farming kit, not the regenerative-farming SKU."
+      }
+    ],
+    "KBR-02-117": [
+      {
+        "source_title": "Gift Box Made from Cow Dung/Gobar",
+        "source_page_url": "https://swadeshimandir.net/products/Gift-Box-Made-from-Cow-Dung-Gobar-p223657024",
+        "reason": "Image is decorative gift-box/packaging presentation; user requires product-only, non-packaging images."
+      }
+    ],
+    "KBR-02-091": [
+      {
+        "source_title": "yagya darshan",
+        "source_page_url": "https://yagyadarshan.com/product.php",
+        "reason": "Image is a Patanjali-branded retail box, not a product-only cow-dung yagya platform image."
+      }
+    ],
+    "KBR-05-051": [
+      {
+        "source_title": "WoW Nandi: Pure Panchgavya Products for Natural & Sustainable Wellness ...",
+        "source_page_url": "https://www.wownandi.com/",
+        "reason": "Image is a packaged gift hamper/box presentation from a generic brand collection, not a product-only village wellness kit image."
       }
     ]
   },

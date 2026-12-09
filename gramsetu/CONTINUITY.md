@@ -4496,3 +4496,12 @@
 - Two visually plausible preview candidates remain: `OPP-0017` Toor/Arhar Dal loose split pigeon peas in bowl; `FRD-018` loose semolina in bowl with no visible brand or packaging. Both remain rights UNKNOWN, visual/product-form PENDING in Neon, and are not production-approved.
 - Neon snapshot now reports run `48366648657`, four post-audit rejects, two preview-only, zero human approvals and zero production approvals. No images were inserted into the main product catalogue HTML.
 - The run used worker commit `da348330f4218b8dc6b45a0f42629c26d4942fc0`; the stricter no-packaging OCR/source-marker patch landed after the run at `2f8a4ed891d81b298331814b3c6787e232b4191c`. Validate that packaging patch separately before scaling beyond a small cohort.
+
+
+## 200-SKU retry wave 48367206493: full pixel/source audit — 2026-12-09T18:02:10.226Z
+
+- V7 completed 20/20 shards and aggregate SUCCESS for 200 requested SKUs. Nine raw candidate images were found; six were retained by the automated source gate, two were source-QA rejected, one duplicate binary was rejected, and 194 SKUs remained pending/skipped. Neon synced six retained rows.
+- All six retained images failed manual pixel/source audit and were marked REJECTED in Neon; gallery now has zero visible preview cards. Rejections: `KBR-04-086` electronics/Microbit smart-farming kit instead of regenerative farming kit; `KBR-02-117` gift-box/packaging presentation; `KBR-05-023` branded dishwashing gel bottles instead of bath gel; `KBR-05-027` labelled hair-oil bottle instead of hair tonic; `KBR-02-091` Patanjali-branded retail box instead of a cow-dung yagya platform; `KBR-05-051` packaged gift-hamper presentation instead of product-only village wellness kit.
+- Exact source URLs are added to the manual rejection/alternate-source registry. Neon dashboard snapshot now reports 6/6 manual rejects, 0 preview-only, 0 human-approved and 0 production-approved.
+- New worker patch adds exact product-form rules for regenerative farming kit, premium gift hamper, bath gel vs dishwashing soap, hair tonic vs hair oil, yagya platform and village wellness kit; adds source/packaging markers for bottle, jar, box, bag, container, label and known brand tokens. These gates are intended to prevent this exact class of mismatch on alternate-source retries.
+- The 200-SKU yield was only 6 retained candidates from 200, all 6 rejected after audit. Do not count any of them as catalogue completion. Continue alternate-source retry for these SKUs and diagnose high raw-search/zero-prefilter cases before scaling blindly.

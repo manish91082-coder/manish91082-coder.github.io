@@ -2191,7 +2191,13 @@
     "FRD-062",
     "OPP-0063",
     "OPP-0111",
-    "LOCAL-0067"
+    "LOCAL-0067",
+    "KBR-04-086",
+    "KBR-02-117",
+    "KBR-05-023",
+    "KBR-05-027",
+    "KBR-02-091",
+    "KBR-05-051"
   ],
   "source_qa_hold_reasons": {
     "OPP-0078": "skimmed milk powder is not fresh milk",
@@ -2268,7 +2274,13 @@
     "FRD-062": "Honey is shown only in retail bottles; user requires product-only, unpackaged imagery.",
     "OPP-0063": "Orange squash is shown in a branded Green Leaves retail bottle; brand and packaging disallowed.",
     "OPP-0111": "All-purpose cleaner is shown in a branded ECOTotal retail spray bottle; brand and packaging disallowed.",
-    "LOCAL-0067": "Editorial source is about Indore poha-jalebi, not the Jabalpur-specific SKU; locality/source mismatch and rights unknown."
+    "LOCAL-0067": "Editorial source is about Indore poha-jalebi, not the Jabalpur-specific SKU; locality/source mismatch and rights unknown.",
+    "KBR-04-086": "Image is a Microbit/electronics smart-farming kit, not the regenerative-farming SKU.",
+    "KBR-02-117": "Image is decorative gift-box/packaging presentation; user requires product-only, non-packaging images.",
+    "KBR-05-023": "Image shows branded dishwashing gel bottles, not the bath-gel SKU; packaging and product-form mismatch.",
+    "KBR-05-027": "Image shows labelled hair-oil bottle, not hair tonic; packaging and product-form mismatch.",
+    "KBR-02-091": "Image is a Patanjali-branded retail box, not a product-only cow-dung yagya platform image.",
+    "KBR-05-051": "Image is a packaged gift hamper/box presentation from a generic brand collection, not a product-only village wellness kit image."
   },
   "recovery_round_1": {
     "created_at": "2026-12-09T18:30:00+05:30",
@@ -4122,7 +4134,7 @@
     ],
     "pages_deployment_latest": "Pending final check; newer main commits superseded several intermediate Pages runs."
   },
-  "updated_at": "2026-12-09T17:55:04.441Z",
+  "updated_at": "2026-12-09T18:02:10.226Z",
   "recovery_round_7": {
     "status": "COMPLETED",
     "run_id": "48322243876",
@@ -4370,7 +4382,7 @@
       "OPP-0066"
     ]
   },
-  "source_qa_hold_count": 75,
+  "source_qa_hold_count": 81,
   "next_validation": {
     "status": "COMPLETED_CANDIDATE_ONLY_AUDIT_REQUIRED",
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V7-VALIDATION-20-20261209T1749Z.json",
@@ -4429,5 +4441,17 @@
     "human_approved": 0,
     "worker_commit_used": "da348330f4218b8dc6b45a0f42629c26d4942fc0",
     "updated_at": "2026-12-09T17:55:04.441Z"
+  },
+  "latest_retry_wave": {
+    "run_id": "48367206493",
+    "requested_skus": 200,
+    "shards_completed": 20,
+    "raw_candidate_images": 9,
+    "candidate_images_retained": 6,
+    "manual_pixel_rejected": 6,
+    "preview_only_remaining": 0,
+    "pending_or_skipped": 194,
+    "production_eligible": 0,
+    "updated_at": "2026-12-09T18:02:10.226Z"
   }
 }

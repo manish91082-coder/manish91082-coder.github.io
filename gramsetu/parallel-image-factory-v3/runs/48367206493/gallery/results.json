@@ -12522,5 +12522,72 @@
         "post_source_filter_candidates": 3
       }
     }
-  ]
+  ],
+  "manual_audit": {
+    "audited_at": "2026-12-09T18:02:10.226Z",
+    "quarantined_count": 6,
+    "quarantined_product_ids": [
+      "KBR-04-086",
+      "KBR-02-117",
+      "KBR-05-023",
+      "KBR-05-027",
+      "KBR-02-091",
+      "KBR-05-051"
+    ],
+    "visible_preview_count": 0,
+    "production_eligible": 0,
+    "note": "All six retained images were rejected after pixel/source audit. No candidate remains preview-only."
+  },
+  "post_pixel_audit": {
+    "audited_at": "2026-12-09T18:02:10.226Z",
+    "reviewed_product_ids": [
+      "KBR-04-086",
+      "KBR-02-117",
+      "KBR-05-023",
+      "KBR-05-027",
+      "KBR-02-091",
+      "KBR-05-051"
+    ],
+    "rejected": [
+      {
+        "product_id": "KBR-04-086",
+        "source_title": "Buy Smart Farming Kit with Microbit v2 PAKR-K1233 Pakronics Bundle",
+        "source_page_url": "https://www.pakronics.com.au/products/smart-farming-kit-with-microbit-v2-pakr-k1233",
+        "reason": "Image is a Microbit/electronics smart-farming kit, not the regenerative-farming SKU."
+      },
+      {
+        "product_id": "KBR-02-117",
+        "source_title": "Gift Box Made from Cow Dung/Gobar",
+        "source_page_url": "https://swadeshimandir.net/products/Gift-Box-Made-from-Cow-Dung-Gobar-p223657024",
+        "reason": "Image is decorative gift-box/packaging presentation; user requires product-only, non-packaging images."
+      },
+      {
+        "product_id": "KBR-05-023",
+        "source_title": "Panchagavya Dish Washing Soap – Bodhishop.in",
+        "source_page_url": "https://bodhishop.in/collections/panchagavya-cleaning-products",
+        "reason": "Image shows branded dishwashing gel bottles, not the bath-gel SKU; packaging and product-form mismatch."
+      },
+      {
+        "product_id": "KBR-05-027",
+        "source_title": "Panchagavya Herbal Hair Oil at ₹ 120/bottle | हर्बल केश तेल in Mumbai ...",
+        "source_page_url": "https://www.indiamart.com/proddetail/panchagavya-herbal-hair-oil-2850664068033.html",
+        "reason": "Image shows labelled hair-oil bottle, not hair tonic; packaging and product-form mismatch."
+      },
+      {
+        "product_id": "KBR-02-091",
+        "source_title": "yagya darshan",
+        "source_page_url": "https://yagyadarshan.com/product.php",
+        "reason": "Image is a Patanjali-branded retail box, not a product-only cow-dung yagya platform image."
+      },
+      {
+        "product_id": "KBR-05-051",
+        "source_title": "WoW Nandi: Pure Panchgavya Products for Natural & Sustainable Wellness ...",
+        "source_page_url": "https://www.wownandi.com/",
+        "reason": "Image is a packaged gift hamper/box presentation from a generic brand collection, not a product-only village wellness kit image."
+      }
+    ],
+    "preview_only": [],
+    "human_approved": 0,
+    "production_eligible": 0
+  }
 }
