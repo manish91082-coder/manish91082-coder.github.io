@@ -1,4 +1,5 @@
-import json, os
+import json, os, re
+from datetime import datetime, timezone
 from pathlib import Path
 import psycopg
 
@@ -35,6 +36,35 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
                   binary_sha256=EXCLUDED.binary_sha256, public_object_key=EXCLUDED.public_object_key,
                   updated_at=now()
             """,row)
+        # Incremental shard sync can contain binaries rejected by the final cross-shard deduper.
+        # Mark these explicitly so Neon never advertises them as live candidates.
+        duplicate_ids=[
+            str(x.get("product_id")) for x in results.get("pending",[])
+            if x.get("product_id") and x.get("result")=="DUPLICATE_BINARY"
+        ]
+        source_rejected_ids=[
+            str(x.get("product_id")) for x in results.get("pending",[])
+            if x.get("product_id") and x.get("result") in ("REJECTED_SOURCE_QA","SOURCE_QA_REJECTED")
+        ]
+        if duplicate_ids:
+            cur.execute("""
+                UPDATE public.gramsetu_image_candidates
+                SET asset_status='REJECTED',product_form_status='PENDING',
+                    visual_brand_status='PENDING',rights_status='UNKNOWN',
+                    edit_notes='Rejected by final cross-shard SHA256 deduplication; not eligible for gallery publication.',
+                    updated_at=now()
+                WHERE batch_id LIKE %s AND product_id = ANY(%s)
+            """,(f"GRAMSETU-V7-RUN-{run_id}-SHARD-%",duplicate_ids))
+        if source_rejected_ids:
+            cur.execute("""
+                UPDATE public.gramsetu_image_candidates
+                SET asset_status='REJECTED',product_form_status='REJECT',
+                    visual_brand_status='PENDING',rights_status='UNKNOWN',
+                    edit_notes='Rejected by final SOURCE_QA_REJECT-v1 before gallery publication.',
+                    updated_at=now()
+                WHERE batch_id LIKE %s AND product_id = ANY(%s)
+            """,(f"GRAMSETU-V7-RUN-{run_id}-SHARD-%",source_rejected_ids))
+
         # Reconcile the canonical candidate and media ledgers after every V7 sync.
         cur.execute("""
             SELECT COUNT(*),COUNT(DISTINCT product_id),
@@ -149,35 +179,82 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
         status["html_embedded_new"]=0
         status["production_eligible"]=0
         status["rights_status"]="UNKNOWN"
+        # Recompute GitHub file-path and SKU filename counts from this checkout,
+        # including the current run's local gallery before the race-safe commit.
+        image_files=[
+            p for p in Path("gramsetu").rglob("*")
+            if p.is_file() and p.suffix.lower() in {".webp",".png",".jpg",".jpeg"}
+        ]
+        sku_file_re=re.compile(r"^((?:CRAFT|FRD|KBR|LOCAL|MP|OPP)-\\d+)\\.(?:webp|png|jpe?g)$",re.I)
+        github_sku_ids=set()
+        for image_path in image_files:
+            match=sku_file_re.match(image_path.name)
+            if match:
+                github_sku_ids.add(match.group(1))
+        cur.execute("SELECT DISTINCT product_id FROM public.gramsetu_media_assets WHERE html_embedded=true")
+        media_html_ids={str(r[0]) for r in cur.fetchall()}
+        overlap_ids=github_sku_ids & media_html_ids
+        image_reconciliation=status.get("image_reconciliation",{})
+        image_reconciliation.update({
+            "github_image_file_paths":len(image_files),
+            "github_unique_sku_image_ids":len(github_sku_ids),
+            "github_unique_ids_not_marked_html_embedded":len(github_sku_ids-overlap_ids),
+            "media_assets_html_embedded_unique_skus":len(media_html_ids),
+            "github_ids_overlapping_html_embedded":len(overlap_ids),
+            "media_embedded_ids_not_found_as_github_sku_file":len(media_html_ids-overlap_ids),
+            "candidate_ledger_rows":cand_rows,
+            "candidate_ledger_unique_skus":cand_skus,
+            "candidate_ledger_html_embedded_unique_skus":cand_embedded,
+            "candidate_ledger_webp_ready_unique_skus":cand_webp,
+            "candidate_ledger_rejected_unique_skus":cand_rejected,
+            "candidate_visible_unique_skus":visible_count,
+            "html_product_brand_pass_unique_skus":media_pass,
+            "html_rights_pending_unique_skus":media_rights_pending,
+            "html_rights_cleared_unique_skus":media_rights_cleared,
+            "production_eligible":0,"as_of":datetime.now(timezone.utc).date().isoformat()
+        })
+        status["image_reconciliation"]=image_reconciliation
+        latest=status.get("latest_v7_run",{})
+        commons_candidates=[
+            x for x in results.get("published",[])
+            if "commons.wikimedia.org" in str(x.get("source_page_url",""))
+        ]
+        latest.update({
+            "run_id":run_id,"requested_skus":int(results.get("requested_skus",0)),
+            "candidate_images":len(results.get("published",[])),
+            "pending_or_skipped":len(results.get("pending",[])),
+            "source_qa_rejected":len(source_rejected_ids),
+            "duplicate_binary_rejected":len(duplicate_ids),
+            "commons_candidates":len(commons_candidates),
+            "commons_license_sample":(commons_candidates[0].get("license_name","") if commons_candidates else ""),
+            "workflow_status":"SUCCESS","aggregate_status":"SUCCESS",
+            "gallery_published":True,"production_eligible":0,"pages_deployment":"PENDING"
+        })
+        status["latest_v7_run"]=latest
+        audit=status.get("dashboard_reconciliation",{})
+        audit["image_candidate_ledger"]=status["candidate_ledger"]
+        audit["media_assets_ledger"]=status["media_assets_ledger"]
+        audit["public_snapshot"]={
+            **audit.get("public_snapshot",{}),
+            "records":len(visual_candidates),"unique_skus":len(visual_candidates),
+            "asset_status_rows":status_rows,"asset_status_unique_skus":status_unique_skus,
+            "note":"One selected candidate per SKU; preview-only, not production approval."
+        }
+        audit["latest_run"]={
+            "run_id":run_id,"requested_skus":int(results.get("requested_skus",0)),
+            "shards_completed":20,"candidate_webp_files":len(results.get("published",[])),
+            "pending_or_skipped":len(results.get("pending",[])),
+            "source_qa_rejected":len(source_rejected_ids),
+            "duplicate_binary_rejected":len(duplicate_ids),
+            "commons_candidates":len(commons_candidates),
+            "commons_license_sample":(commons_candidates[0].get("license_name","") if commons_candidates else ""),
+            "rights_status":"UNKNOWN","production_eligible":0,
+            "gallery_url":f"https://{owner}.github.io/gramsetu/parallel-image-factory-v3/runs/{run_id}/gallery/"
+        }
+        status["dashboard_reconciliation"]=audit
+        status["updated_at"]=datetime.now(timezone.utc).isoformat()
+        Path("gramsetu/status.json").write_text(json.dumps(status,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
 
-        # Incremental shard sync can contain binaries rejected by the final cross-shard deduper.
-        # Mark these explicitly so Neon never advertises them as live candidates.
-        duplicate_ids=[
-            str(x.get("product_id")) for x in results.get("pending",[])
-            if x.get("product_id") and x.get("result")=="DUPLICATE_BINARY"
-        ]
-        source_rejected_ids=[
-            str(x.get("product_id")) for x in results.get("pending",[])
-            if x.get("product_id") and x.get("result") in ("REJECTED_SOURCE_QA","SOURCE_QA_REJECTED")
-        ]
-        if duplicate_ids:
-            cur.execute("""
-                UPDATE public.gramsetu_image_candidates
-                SET asset_status='REJECTED',product_form_status='PENDING',
-                    visual_brand_status='PENDING',rights_status='UNKNOWN',
-                    edit_notes='Rejected by final cross-shard SHA256 deduplication; not eligible for gallery publication.',
-                    updated_at=now()
-                WHERE batch_id LIKE %s AND product_id = ANY(%s)
-            """,(f"GRAMSETU-V7-RUN-{run_id}-SHARD-%",duplicate_ids))
-        if source_rejected_ids:
-            cur.execute("""
-                UPDATE public.gramsetu_image_candidates
-                SET asset_status='REJECTED',product_form_status='REJECT',
-                    visual_brand_status='PENDING',rights_status='UNKNOWN',
-                    edit_notes='Rejected by final SOURCE_QA_REJECT-v1 before gallery publication.',
-                    updated_at=now()
-                WHERE batch_id LIKE %s AND product_id = ANY(%s)
-            """,(f"GRAMSETU-V7-RUN-{run_id}-SHARD-%",source_rejected_ids))
         cur.execute("""
             INSERT INTO public.gramsetu_media_batches
             (batch_id,source_release,expected_skus,candidates_found,binaries_uploaded,
