@@ -137,7 +137,17 @@ for field in ["new_webp_files","new_html_embedded","review_webp_files","review_h
 status["latest_v7_run"]={
     "run_id":run_id,"requested_skus":requested,"candidate_images":len(candidates),
     "pending_or_skipped":len(pending),"dashboard_candidates_added":len(added),
-    "production_eligible":0,"status":"CANDIDATE_ONLY_REVIEW_REQUIRED"
+    "production_eligible":0,"status":"CANDIDATE_ONLY_REVIEW_REQUIRED",
+    "workflow_status":"SUCCESS","aggregate_status":"SUCCESS","gallery_published":True,
+    "shards_completed":len(reports),"source_qa_gate":"SOURCE_QA_REJECT-v1",
+    "product_form_gate_version":"SKU-FORM-GATES-v5","pages_deployment":"PENDING"
 }
+active=status.get("active_v7_wave",{})
+active.update({
+    "run_id":run_id,"status":"COMPLETED","shards_completed":len(reports),
+    "candidate_images":len(candidates),"pending_or_skipped":len(pending),
+    "aggregate_status":"SUCCESS","gallery_published":True
+})
+status["active_v7_wave"]=active
 status_path.write_text(json.dumps(status,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print(json.dumps({k:summary[k] for k in ["run_id","shards_completed","requested_skus","candidate_images","pending_or_skipped","production_eligible"]}|{"dashboard_candidates_added":len(added)}))
