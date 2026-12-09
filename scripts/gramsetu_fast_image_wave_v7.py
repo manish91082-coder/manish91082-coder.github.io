@@ -588,7 +588,7 @@ def search_item(item):
         f'"{name}" वास्तविक उत्पाद फोटो बिना लोगो'
     ]
     queries=list(dict.fromkeys(q.strip() for q in query_specs if q.strip()))
-    results=[]; seen=set(); provider_counts={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}
+    results=[]; seen=set(); provider_counts={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}; query_counts={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}; provider_errors={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}
     # First resolve curated Commons source pages already stored in the canonical SKU master.
     # This avoids losing known licensed product-type references by repeating generic search.
     direct_url=str(item.get("source_page_url","") or "")
@@ -613,7 +613,8 @@ def search_item(item):
                     "provider":"Wikimedia Commons manifest reference"
                 })
                 seen.add(direct["image_url"])
-    for q in queries[:6]:
+    for q in queries[:10]:
+        query_counts["DDGS"]+=1
         found=[]
         for attempt in range(2):
             try:
@@ -621,6 +622,7 @@ def search_item(item):
                     found=list(ddgs.images(q,max_results=30))
                 if found: break
             except Exception:
+                provider_errors["DDGS"]+=1
                 time.sleep(0.3*(attempt+1))
         provider_counts["DDGS"]+=len(found)
         if not found:
@@ -651,6 +653,7 @@ def search_item(item):
             f'{query_name} {aliases} actual object close-up photograph'
         ]))
         for bq in bing_queries:
+            query_counts["Bing"]+=1
             bing_found=bing_image_search(bq,limit=30)
             provider_counts["Bing"]+=len(bing_found)
             for x in bing_found:
@@ -680,6 +683,7 @@ def search_item(item):
             f"{name} {category_hint}".strip()[:200]
         ]))
         for ov_query in ov_queries:
+            query_counts["Openverse"]+=1
             ov_found=openverse_image_search(ov_query,limit=15)
             provider_counts["Openverse"]+=len(ov_found)
             for x in ov_found:
@@ -713,6 +717,7 @@ def search_item(item):
             f"{query_name} actual product photograph"
         ]))
         for cq in commons_queries:
+            query_counts["Commons"]+=1
             commons_found=commons_image_search(cq,limit=30)
             provider_counts["Commons"]+=len(commons_found)
             for x in commons_found:
@@ -763,7 +768,8 @@ def search_item(item):
         if any(x in url for x in ("/blog/","/article/","/forum/","linkedin.com","skyscrapercity.com")): score-=200
         return score
     filtered.sort(key=source_score,reverse=True)
-    print(f"[{item.get('product_id')}] search diagnostics: {provider_counts}; prefilter={len(results)}; retained={len(filtered)}")
+    item["_search_diagnostics"]={"provider_raw_results":provider_counts,"query_attempts":query_counts,"provider_errors":provider_errors,"prefilter_candidates":len(results),"post_source_filter_candidates":len(filtered)}
+    print(f"[{item.get('product_id')}] search diagnostics: {json.dumps(item['_search_diagnostics'],ensure_ascii=False)}",flush=True)
     return item,filtered[:8]
 
 def process(payload):
@@ -793,10 +799,10 @@ def process(payload):
             b=io.BytesIO(); im.save(b,"WEBP",quality=88,method=6)
             webp=b.getvalue(); wsha=hashlib.sha256(webp).hexdigest()
             target=IMG/f"{sku}.webp"
-            return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"image_path":str(target),"image_bytes":webp,"source_page_url":cand["source_page_url"],"source_image_url":cand["image_url"],"source_title":cand["title"],"source_sha256":sha,"webp_sha256":wsha,"width":im.width,"height":im.height,"ocr_text":[],"candidates_checked":tried,"license_name":cand.get("license_name",""),"license_url":cand.get("license_url",""),"artist":cand.get("artist",""),"review_status":"UNVERIFIED_CANDIDATE_ONLY","human_approved":False,"production_eligible":False}
+            return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"image_path":str(target),"image_bytes":webp,"source_page_url":cand["source_page_url"],"source_image_url":cand["image_url"],"source_title":cand["title"],"source_sha256":sha,"webp_sha256":wsha,"width":im.width,"height":im.height,"ocr_text":[],"candidates_checked":tried,"search_diagnostics":item.get("_search_diagnostics",{}),"license_name":cand.get("license_name",""),"license_url":cand.get("license_url",""),"artist":cand.get("artist",""),"review_status":"UNVERIFIED_CANDIDATE_ONLY","human_approved":False,"production_eligible":False}
         except Exception:
             continue
-    return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"result":"NO_CLEAN_MATCH","candidates_checked":tried}
+    return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"result":"NO_CLEAN_MATCH","candidates_checked":tried,"search_diagnostics":item.get("_search_diagnostics",{})}
 items=manifest["items"]
 with concurrent.futures.ThreadPoolExecutor(max_workers=int(os.environ.get("GRAMSETU_SEARCH_WORKERS","8"))) as ex:
     search_payload=list(ex.map(search_item,items))
