@@ -3,7 +3,7 @@
   "trigger": "start bounded retry controller",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-09T12:12:00+05:30",
-  "retry_attempt": 14,
-  "note": "Wave 10 run 48244760084 SUCCESS 20/20; 14 raw candidates independently audited, 3 retained preview-only, 11 source/form mismatches terminal-held, 197 pending. Code preflight 48245569962 PASS including pinned wave 9/10 reject regressions, dashboard alternative preference and truthful HTML counters. Dispatch next 200 retryable IDs only; exclude all 40 terminal source-QA holds."
+  "created_at": "2026-12-09T12:18:00+05:30",
+  "retry_attempt": 15,
+  "note": "Wave 11 run 48245667324 SUCCESS 20/20; 13 raw candidates audited, 2 retained preview-only, 11 rejected wrong-form/unrelated, 198 pending. Code preflight 48246064655 PASS; compound SKU matching now requires two independent identity tokens. Dispatch next 200 retryable SKUs only; exclude all 51 terminal source-QA holds."
 }
