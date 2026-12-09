@@ -2158,7 +2158,7 @@
     "OPP-0131"
   ],
   "dispatch_recovery": {
-    "status": "ROUND_5_RUNNING",
+    "status": "ROUND_5_COMPLETED",
     "source_exhausted_ids": 493,
     "selected_limit": 200,
     "excluded_source_qa_holds": 70,
@@ -2206,7 +2206,14 @@
     "round_5_selected": 200,
     "round_5_source_run_id": "48316872177",
     "retry_attempt_limit": 6,
-    "recovery_backlog_after_dispatch": 474
+    "recovery_backlog_after_dispatch": 474,
+    "round_5_raw_candidates": 14,
+    "round_5_usable_candidates_after_audit": 6,
+    "round_5_source_qa_rejected": 8,
+    "round_5_duplicate_binary_rejected": 1,
+    "round_5_pending": 186,
+    "round_5_pages_deployment": "SUCCESS",
+    "recovery_backlog_after_round5": 474
   },
   "source_qa_hold_ids": [
     "CRAFT-0003",
@@ -3881,7 +3888,7 @@
     ]
   },
   "recovery_round_5": {
-    "status": "RUNNING",
+    "status": "COMPLETED",
     "run_id": "48318968270",
     "started_at": "2026-12-09T14:01:51Z",
     "requested_skus": 200,
@@ -4092,6 +4099,20 @@
     "parallel_workers": 20,
     "attempt_limit": 6,
     "curated_commons_priority": true,
-    "bing_fallback": true
+    "bing_fallback": true,
+    "completed_at": "2026-12-09T19:35:00+05:30",
+    "candidate_images_raw": 14,
+    "usable_candidate_images_after_source_qa": 6,
+    "source_qa_rejected_after_audit": 8,
+    "duplicate_binary_rejected": 1,
+    "pending_or_skipped": 186,
+    "shards_completed": 20,
+    "aggregate_status": "SUCCESS",
+    "neon_sync_status": "SUCCESS",
+    "gallery_published": true,
+    "pages_deployment": "SUCCESS",
+    "pages_deployment_run_id": "48319668708",
+    "candidate_only": true,
+    "production_eligible": 0
   }
 }
