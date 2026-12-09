@@ -1488,9 +1488,9 @@
     "OPP-0111",
     "OPP-0112"
   ],
-  "last_source_run": "48320802445",
-  "last_evaluated_at": "2026-12-09T14:18:25.974413+00:00",
-  "pending_ids_seen": 191,
+  "last_source_run": "48322243876",
+  "last_evaluated_at": "2026-12-09T14:22:41Z",
+  "pending_ids_seen": 193,
   "retry_ids_selected": 200,
   "retry_ids_remaining": 470,
   "retry_ids_exhausted": [
@@ -4219,9 +4219,9 @@
     ],
     "pages_deployment_latest": "Pending final check; newer main commits superseded several intermediate Pages runs."
   },
-  "updated_at": "2026-12-09T14:19:08.376Z",
+  "updated_at": "2026-12-09T14:22:41Z",
   "recovery_round_7": {
-    "status": "RUNNING",
+    "status": "COMPLETED",
     "run_id": "48322243876",
     "dispatcher_run_id": "48322198687",
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T141825Z.json",
@@ -4233,8 +4233,8 @@
     "items_with_manual_rejected_sources": 34,
     "manual_rejected_source_urls_injected": 39,
     "prepare_status": "SUCCESS",
-    "completed_discovery_shards": 0,
-    "active_discovery_shards": 20,
+    "completed_discovery_shards": 20,
+    "active_discovery_shards": 0,
     "queued_discovery_shards": 0,
     "worker_changes": [
       "strict aggregator rejects for generic image-search pages, branded retail, combo/bundle packs, packaging and non-product pages",
@@ -4242,6 +4242,26 @@
       "curated source page first and Bing fallback",
       "preserve terminal source QA holds"
     ],
-    "production_eligible": 0
+    "production_eligible": 0,
+    "completed_at": "2026-12-09T14:22:41Z",
+    "candidate_images": 7,
+    "pending_or_skipped": 193,
+    "aggregate_status": "SUCCESS",
+    "neon_sync_status": "SUCCESS",
+    "neon_candidate_rows_upserted": 7,
+    "gallery_published": true,
+    "gallery_commit": "4cdde68c084144cb22ec99553f7c67ed7f9cfcc6",
+    "pages_deployment_status": "SUCCESS",
+    "pages_deployment_run_id": "48322857539",
+    "pages_deployment_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48322857539",
+    "post_publication_manual_reject_ids": [
+      "OPP-0053",
+      "OPP-0085",
+      "OPP-0112",
+      "MP-0175",
+      "FRD-024"
+    ],
+    "provisional_candidates_after_manual_audit": 2,
+    "audit_note": "Seven gallery files were published. Five source/SKU matches were flagged for exact-source exclusion and retry; the remaining two are still provisional and rights UNKNOWN. No image is production-approved."
   }
 }
