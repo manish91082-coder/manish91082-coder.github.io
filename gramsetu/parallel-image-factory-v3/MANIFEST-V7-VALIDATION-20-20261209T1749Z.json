@@ -1,0 +1,354 @@
+{
+  "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z",
+  "items": [
+    {
+      "product_id": "OPP-0017",
+      "product_name": "अरहर / तुअर दाल",
+      "category_group": "pulses",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.iralda.com/en/products/pulses/",
+        "https://www.ktcingredients.com/products/pulses/",
+        "https://www.indiamart.com/jms-slg-agro-company/organic-pulses.html"
+      ],
+      "manual_rejected_source_titles": [
+        "Pulses | lentils, chickpeas and peas | Industrias Ralda",
+        "Pulses - KTC BV",
+        "Organic Pulses - Yellow Lentils Pulses Wholesale Sellers from Guntur"
+      ],
+      "selection_reason": "no clean match in prior run 48359831784; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "FRD-024",
+      "product_name": "चना दाल",
+      "category_group": "pulses",
+      "priority": "P1",
+      "baseline_image_status": "CC_LICENSED_PRODUCT_TYPE_PHOTO",
+      "visual_kind": "CC_LICENSED_PRODUCT_TYPE_REFERENCE_REMOTE",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Chana_dal.jpg",
+      "evidence_note": "Raw split chana dal in steel tray; exact chana dal product-form reference only. GramSetu seller, grade, origin and lot are not proven.",
+      "manual_rejected_source_urls": [
+        "https://www.turkishexporter.net/en/pulses-chickpea-tr-425352",
+        "https://healthjade.com/lentils/"
+      ],
+      "manual_rejected_source_titles": [
+        "Pulses - Chickpea",
+        "Lentils - Nutrition Facts, Carbs, Protein & Calories - Health Benefits"
+      ],
+      "selection_reason": "no clean match in prior run 48359831784; autonomous retry 6/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "OPP-0085",
+      "product_name": "छेना / रसगुल्ला base",
+      "category_group": "dairy",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.tradeindia.com/products/rasgulla-gift-pack-with-9-months-of-shelf-life-8473228.html",
+        "https://www.indiamart.com/chandigarh-sweets-limited-chandigarh/sweets.html",
+        "https://www.thespruceeats.com/milk-based-indian-sweets-and-desserts-1957852",
+        "https://spusht.blogspot.com/2013/10/rasgulla-paneer-balls-in-sugar-syrup-indian-dessert.html",
+        "https://www.indiamart.com/proddetail/indian-rasgulla-sweet-16286266048.html"
+      ],
+      "manual_rejected_source_titles": [
+        "Indian Sweet Rasgulla Gift Pack 1 Kg at Best Price in Bhiwani | Ganpati ...",
+        "Sweets - Traditional Indian Sweets Manufacturer from Chandigarh",
+        "Milk-Based Indian Sweets and Desserts",
+        "Spusht: Rasgulla: Paneer Balls in Sugar Syrup | Indian Dessert",
+        "Indian Sweet Rasgulla at Rs 25/piece | Rasgulla in Bisalpur | ID: 16286266048"
+      ],
+      "selection_reason": "no clean match in prior run 48359831784; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "LOCAL-0067",
+      "product_name": "जबलपुर पोहा-जलेबी",
+      "category_group": "local-food",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://commons.wikimedia.org/wiki/File%3AFlattened_rice_under_a_microscope_1.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "Flattened rice under a microscope 1.jpg"
+      ],
+      "selection_reason": "no clean match in prior run 48359831784; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "FRD-018",
+      "product_name": "सूजी",
+      "category_group": "flours",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://ootymart.com/product/rava-500g-sooji-ooty-home-delivery/"
+      ],
+      "manual_rejected_source_titles": [
+        "Rava 500g Online Fresh Sooji Semolina Ooty Home Delivery - Ooty Mart"
+      ],
+      "selection_reason": "no clean match in prior run 48359831784; autonomous retry 6/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "MP-0156",
+      "product_name": "tomato sauce / chutney",
+      "category_group": "produce",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.tradeindia.com/products/original-taste-tomato-chutney-for-eating-8364546.html"
+      ],
+      "manual_rejected_source_titles": [
+        "Red Original Taste Tomato Chutney For Eating at Best Price in Ulhasnagar | Mahavir Enterprises"
+      ],
+      "selection_reason": "no clean match in prior run 48359831784; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "OPP-0010",
+      "product_name": "कंगनी / काकुन",
+      "category_group": "grains",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://amarofoods.in/product/foxtail-millet-kangni-kang/"
+      ],
+      "manual_rejected_source_titles": [
+        "Foxtail Millet Kangni – Amaro Foods"
+      ],
+      "selection_reason": "no clean match in prior run 48359831784; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "FRD-062",
+      "product_name": "शहद",
+      "category_group": "pantry",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://favpng.com/png_view/sauces-cuisine-honey-background-png/rBhtPgch"
+      ],
+      "manual_rejected_source_titles": [
+        "Honey Background, PNG, 1440x900px, Watercolor, Cuisine, Food, Fruit, Fruit Preserves Download Free"
+      ],
+      "selection_reason": "no clean match in prior run 48359831784; autonomous retry 6/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "OPP-0063",
+      "product_name": "संतरा जूस / स्क्वैश",
+      "category_group": "produce",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://thanhcongvina.com/product/200kg-tcvn-drum-orange-juice-concentrate/"
+      ],
+      "manual_rejected_source_titles": [
+        "200kg TCVN Drum Orange Juice Concentrate - Thanh Cong Vina"
+      ],
+      "selection_reason": "no clean match in prior run 48359831784; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "OPP-0111",
+      "product_name": "मल्टीपर्पज क्लीनर",
+      "category_group": "homecare",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.choice.com.au/products/home-and-living/laundry-and-cleaning/surface-cleaners/aktivo-all-purpose-cleaner"
+      ],
+      "manual_rejected_source_titles": [
+        "Aktivo All Purpose Cleaner review - CHOICE"
+      ],
+      "selection_reason": "no clean match in prior run 48359831784; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-02-046",
+      "product_name": "गोबर ध्वनि रोधक पैनल (Acoustic Panel)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "http://www.coregeek.net/woodshopblog/acousticbuild1"
+      ],
+      "manual_rejected_source_titles": [
+        "Building An Acoustic Guitar For The First Time - Part 1: Planning and Prepping — Coregeek"
+      ],
+      "selection_reason": "no clean match in prior run 48359831784; autonomous retry 6/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-02-059",
+      "product_name": "गोबर पशु बिछावन (Animal Bedding)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://livestockanimalnews.com/earn-more-money-from-cow-dung-animal-husbandry/"
+      ],
+      "manual_rejected_source_titles": [
+        "Animal Husbandry: गोबर एक कमाई अनेक... कैसे बढ़ा सकते हैं पशु पालक अपनी आमदनी, जानें यहां ..."
+      ],
+      "selection_reason": "no clean match in prior run 48359831784; autonomous retry 6/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-03-039",
+      "product_name": "बायो कल्चर प्रमोटर (Bio Culture Promoter)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "no clean match in prior run 48332770489; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-03-040",
+      "product_name": "ऑर्गेनिक इनपुट कॉन्सन्ट्रेट (Organic Input Concentrate)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "no clean match in prior run 48332770489; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-03-041",
+      "product_name": "हर्बल शैम्पू बेस (Herbal Shampoo Base)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "no clean match in prior run 48332770489; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-03-044",
+      "product_name": "हर्बल फेस वॉश बेस (Herbal Face Wash Base)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "no clean match in prior run 48332770489; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-04-009",
+      "product_name": "बॉटल्ड Bio-CNG (Bottled Bio-CNG)",
+      "category_group": "biogas",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "no clean match in prior run 48332770489; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-04-070",
+      "product_name": "झील पुनर्जीवन जैव घोल (Lake Restoration Bio Solution)",
+      "category_group": "biogas",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "no clean match in prior run 48332770489; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-05-008",
+      "product_name": "पंचगव्य जड़ विकास घोल (Root Development Solution)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "no clean match in prior run 48332770489; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-05-009",
+      "product_name": "पंचगव्य माइक्रो न्यूट्रिएंट (Micro Nutrient Mix)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "no clean match in prior run 48332770489; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    }
+  ],
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "review_only": true,
+    "human_approval_required": true,
+    "production_eligible": false,
+    "candidate_gallery_auto_publish": true,
+    "production_rights_and_semantic_qa_required": true,
+    "generic_product_text_allowed": true,
+    "plain_unbranded_packaging_allowed": true,
+    "brand_like_ocr_reject": true,
+    "rights_blocks_preview": false,
+    "rights_blocks_production": true,
+    "version": "BRAND-FREE-v2",
+    "product_form_gate_version": "SKU-FORM-GATES-v5",
+    "strict_source_title_product_form_match": true,
+    "hindi_name_alias_expansion": true,
+    "non_product_source_pages_reject": true,
+    "local_food_exact_dish_match": true,
+    "artisan_material_and_object_form_match": true,
+    "packaging_and_kit_completeness_match": true
+  },
+  "validation_scope": "20-SKU precision validation after worker identity/product-form gate patch; exact prior rejected source URLs/titles excluded; candidate-only, no production promotion.",
+  "created_at": "2026-12-09T17:50:37.726Z"
+}

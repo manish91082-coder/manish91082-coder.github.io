@@ -4473,3 +4473,10 @@
 - Three additional assets failed the user’s no-brand/no-packaging requirement: `FRD-018` has a visible OotyMart watermark; `MP-0156` is only a labelled tomato-chutney pouch; `OPP-0010` is an Amaro branded packet. Their gallery cards are removed, exact source records are marked rejected in Neon, and exact sources are added to the retry hold registry. Product identity may be correct for some, but the image asset is not acceptable.
 - Four candidates remain visually plausible and preview-only: `FRD-016` (sattu), `FRD-035` (fenugreek seeds), `MP-0267` (mawa/khoya), `OPP-0066` (custard apple pulp). All rights remain UNKNOWN. Human approval 0; production approval 0.
 - Round 12 total now: 13 of 17 candidate assets quarantined/rejected; 4 preview-only. Public snapshot refreshed. The main product catalogue HTML remains unchanged.
+
+
+## Controlled 20-SKU worker validation dispatched — 2026-12-09T17:50:37.726Z
+
+- Added a bounded validation manifest `gramsetu/parallel-image-factory-v3/MANIFEST-V7-VALIDATION-20-20261209T1749Z.json` with 20 SKUs: four product-form false-match cases (toor dal, chana dal, chhena base, poha-jalebi), six brand/packaging/editorial cases, two cow-material cases, and eight provider-diagnostic controls.
+- Injected all exact previously rejected source URLs and titles for these SKUs into `manual_rejected_source_urls` / `manual_rejected_source_titles` so the patched worker must seek alternatives and cannot recycle the quarantined source.
+- Updated the existing `EXECUTE-V7.json` pointer to dispatch this 20-SKU test through the repository's push trigger. This is a controlled validation, not another 200-SKU wave. Main catalogue production promotion remains blocked pending visual and rights QA.

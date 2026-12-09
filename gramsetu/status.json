@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T17:49:08.580Z",
+  "updated_at": "2026-12-09T17:50:37.726Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -16209,5 +16209,36 @@
       "MP-0267",
       "OPP-0066"
     ]
+  },
+  "next_validation": {
+    "status": "DISPATCHED_BY_EXECUTE_V7_PUSH",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V7-VALIDATION-20-20261209T1749Z.json",
+    "requested_skus": 20,
+    "sku_ids": [
+      "OPP-0017",
+      "FRD-024",
+      "OPP-0085",
+      "LOCAL-0067",
+      "FRD-018",
+      "MP-0156",
+      "OPP-0010",
+      "FRD-062",
+      "OPP-0063",
+      "OPP-0111",
+      "KBR-02-046",
+      "KBR-02-059",
+      "KBR-03-039",
+      "KBR-03-040",
+      "KBR-03-041",
+      "KBR-03-044",
+      "KBR-04-009",
+      "KBR-04-070",
+      "KBR-05-008",
+      "KBR-05-009"
+    ],
+    "prior_rejected_source_exclusions": 19,
+    "worker_commit": "cc35b206dcad0243c11074f57a1478a30caf30b7",
+    "created_at": "2026-12-09T17:50:37.726Z",
+    "goal": "Measure source relevance and product-form precision before scaling."
   }
 }
