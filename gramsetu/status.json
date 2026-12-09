@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T14:36:22.695438+00:00",
+  "updated_at": "2026-12-09T15:02:24.387Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,8 +19,8 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Round 8 V7 run 48324177484: prepare SUCCESS; 19/20 discovery shards completed successfully, only discover (14) remains active, 0 queued, 0 failed. Aggregate, final Neon sync, gallery publication and Pages deployment pending. Production eligible 0.",
-  "deployment_commit": "4cdde68c084144cb22ec99553f7c67ed7f9cfcc6",
+  "site_status": "Round 8 V7 run 48324177484 COMPLETED: 20/20 discovery shards SUCCESS, aggregate SUCCESS, final Neon sync SUCCESS, gallery commit 843f5fbfa443714f7f072905c33d8723b94e9c9a, GitHub Pages run 48325904427 SUCCESS. Post-publication audit: 12 raw candidates, 6 exact-source/product-form rejects quarantined, 6 provisional candidates retained, 188 no-clean-match/pending; production eligible 0.",
+  "deployment_commit": "843f5fbfa443714f7f072905c33d8723b94e9c9a",
   "database_api": {
     "enabled": true,
     "auth_provider": "neon_auth",
@@ -818,13 +818,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48324177484/gallery/images/CRAFT-0057.webp",
       "source_page_url": "https://juweimodel.en.made-in-china.com/product/UXuELorjYAWV/China-Miniature-Architectural-Model-Making-JW-62-.html",
       "source_title": "Miniature Architectural Model Making (JW-62) - 2026 Architectural Model Building, Commercial ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48324177484",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48324177484/gallery/images/CRAFT-0057.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48324177484/gallery/images/CRAFT-0057.webp",
+      "review_status": "SOURCE_QA_REJECTED_POST_PUBLICATION",
+      "edit_notes": "Exact source excluded after post-publication SKU/source audit; retry with alternate exact-form source."
     },
     {
       "product_id": "CRAFT-0058",
@@ -1628,13 +1630,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48324177484/gallery/images/FRD-043.webp",
       "source_page_url": "https://www.rawjoy.us/products/whole-green-gram-moong-mung-small-beans-55-lb-microgreens-sprouting-salad-seeds",
       "source_title": "Whole Green Gram Moong Mung Small Beans 55 lb Microgreens Sprouting Sa – RawJoy",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48324177484",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48324177484/gallery/images/FRD-043.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48324177484/gallery/images/FRD-043.webp",
+      "review_status": "SOURCE_QA_REJECTED_POST_PUBLICATION",
+      "edit_notes": "Exact source excluded after post-publication SKU/source audit; retry with alternate exact-form source."
     },
     {
       "product_id": "FRD-047",
@@ -1703,13 +1707,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48324177484/gallery/images/FRD-056.webp",
       "source_page_url": "https://www.walmart.com/ip/unbranded-2-Pcs-Dispenser-Powder-Boxes-Samples-Outdoor-Container/15225366917",
       "source_title": "unbranded 2 Pcs Dispenser Powder Boxes Samples Outdoor Container ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48324177484",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48324177484/gallery/images/FRD-056.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48324177484/gallery/images/FRD-056.webp",
+      "review_status": "SOURCE_QA_REJECTED_POST_PUBLICATION",
+      "edit_notes": "Exact source excluded after post-publication SKU/source audit; retry with alternate exact-form source."
     },
     {
       "product_id": "FRD-063",
@@ -3443,13 +3449,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48324177484/gallery/images/KBR-02-016.webp",
       "source_page_url": "https://aarambh.health/products/cow-dung-ash-bronze-copper",
       "source_title": "Aarambh® Cow Dung Ash (Bronze & Copper) – Aarambh Health",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48324177484",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48324177484/gallery/images/KBR-02-016.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48324177484/gallery/images/KBR-02-016.webp",
+      "review_status": "SOURCE_QA_REJECTED_POST_PUBLICATION",
+      "edit_notes": "Exact source excluded after post-publication SKU/source audit; retry with alternate exact-form source."
     },
     {
       "product_id": "KBR-02-017",
@@ -5048,13 +5056,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48324177484/gallery/images/KBR-04-008.webp",
       "source_page_url": "https://www.tradeindia.com/products/industrial-bio-cbg-and-cng-plant-c9372321.html",
       "source_title": "High Performance Industrial Bio Cbg And Cng Plant at Best Price in ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48324177484",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48324177484/gallery/images/KBR-04-008.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48324177484/gallery/images/KBR-04-008.webp",
+      "review_status": "SOURCE_QA_REJECTED_POST_PUBLICATION",
+      "edit_notes": "Exact source excluded after post-publication SKU/source audit; retry with alternate exact-form source."
     },
     {
       "product_id": "KBR-04-010",
@@ -5783,13 +5793,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48324177484/gallery/images/KBR-04-063.webp",
       "source_page_url": "https://www.techman.co.th/product/38671-33444/bio-solution-powder",
       "source_title": "BIO SOLUTION (POWDER)",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48324177484",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48324177484/gallery/images/KBR-04-063.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48324177484/gallery/images/KBR-04-063.webp",
+      "review_status": "SOURCE_QA_REJECTED_POST_PUBLICATION",
+      "edit_notes": "Exact source excluded after post-publication SKU/source audit; retry with alternate exact-form source."
     },
     {
       "product_id": "KBR-04-064",
@@ -13337,13 +13349,18 @@
     "shards_completed": 20,
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
-    "pages_deployment": "PENDING",
-    "source_qa_rejected": 0,
+    "pages_deployment": "SUCCESS",
+    "source_qa_rejected": 6,
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
     "commons_license_sample": "",
-    "usable_candidate_images_after_source_qa": 12,
-    "source_qa_rejected_after_audit": 0
+    "usable_candidate_images_after_source_qa": 6,
+    "source_qa_rejected_after_audit": 6,
+    "raw_candidate_images": 12,
+    "no_clean_match": 188,
+    "pages_run_id": "48325904427",
+    "audit_status": "POST_PUBLICATION_SOURCE_QA_RECONCILED",
+    "audit_updated_at": "2026-12-09T15:02:24.387Z"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -14525,7 +14542,7 @@
     "commons_fallback": "WIKIMEDIA-COMMONS-v1",
     "previous_wave_overlap": 0,
     "prepare_status": "SUCCESS",
-    "active_discovery_shards": 1,
+    "active_discovery_shards": 0,
     "queued_discovery_shards": 0,
     "source_reject_injection": {
       "skus_with_rejected_sources": 23,
@@ -14535,7 +14552,12 @@
     "aggregate_status": "SUCCESS",
     "candidate_images": 12,
     "pending_or_skipped": 188,
-    "gallery_published": true
+    "gallery_published": true,
+    "neon_sync_status": "SUCCESS",
+    "usable_candidate_images_after_source_qa": 6,
+    "source_qa_rejected_after_audit": 6,
+    "pages_deployment": "SUCCESS",
+    "pages_run_id": "48325904427"
   },
   "image_reconciliation": {
     "github_image_file_paths": 1314,
@@ -14872,32 +14894,33 @@
     "OPP-0053",
     "OPP-0075",
     "OPP-0085",
-    "OPP-0112"
+    "OPP-0112",
+    "KBR-02-016"
   ],
   "manual_source_reject_reasons": {
     "FRD-063": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed.",
     "KBR-01-047": "Audited editorial page was not a product listing; alternative liquid-whey source still allowed.",
     "KBR-02-114": "Briquetting-machine page was wrong product form; alternative biomass-block source still allowed.",
-    "KBR-04-008": "Industrial Bio-CNG SKU matched plant/equipment imagery, not the gas product.",
+    "KBR-04-008": "Industrial Bio-CNG SKU matched an industrial plant/equipment listing and plant photograph, not the compressed Bio-CNG gas product.",
     "KBR-04-078": "ESG Agriculture Package SKU matched a corporate ESG policy graphic, not a physical product image.",
     "KBR-04-091": "Packaging-trends editorial article was not a product pack; alternative source still allowed.",
-    "KBR-04-063": "Waste Treatment Bio Solution SKU matched a treatment-plant/equipment image, not the specified bio-solution product.",
+    "KBR-04-063": "Source title identifies powder but the selected source image URL identifies BIO SOLUTION LIQUID; product-form evidence conflicts, so reject this exact image/source pending a consistent match.",
     "OPP-0012": "Raw paddy rice was not poha/flattened rice; alternative poha source still allowed.",
     "OPP-0085": "Chhena/rasgulla-base SKU matched a general sweets/desserts editorial page and prepared rasgulla imagery; wrong product form for a base ingredient.",
     "OPP-0029": "Loose moong dal was not moong badi/mangodi; alternative source still allowed.",
     "MP-0176": "Single-ingredient kodo flour was not the kodo-kutki blend; alternative source still allowed.",
     "KBR-06-097": "Cow-dung-cake-only pack was not the full village-industry mega pack; alternative source still allowed.",
     "MP-0029": "Mustard oil was not the Morena mustard commodity; alternative mustard-seed source still allowed.",
-    "CRAFT-0057": "Khajuraho temple miniature SKU matched an editorial article about architectural models; no exact Khajuraho miniature product image.",
+    "CRAFT-0057": "Khajuraho temple miniature SKU matched a generic architectural model-making listing; no evidence the pictured model is Khajuraho temple architecture.",
     "FRD-048": "Ghee source is a branded retail product/packaging image; brand-free loose product image required.",
     "KBR-04-004": "Biogas Heat Energy SKU matched a generic Pixabay search-results page, not an exact product/process image.",
     "KBR-04-005": "Compressed biogas SKU matched a commercial biogas plant listing; plant/equipment is not the compressed biogas product itself.",
     "KBR-04-006": "Bio-CNG SKU matched a LinkedIn editorial article, not an exact product photograph.",
     "KBR-01-103": "Lactose image is a branded retail product/packaging image; brand-free loose powder photo required.",
-    "FRD-056": "Detergent powder SKU matched leek powder; wrong commodity.",
+    "FRD-056": "Detergent-powder SKU matched powder dispenser/storage boxes, not detergent powder.",
     "KBR-03-086": "Gomutra ark source is a branded retail product listing; retry with a brand-free product-type source.",
     "MP-0184": "Mahua seed-oil soap SKU matched a Mahua flower listing; wrong product form.",
-    "FRD-043": "Peanut-oil SKU matched green gram/moong; wrong product.",
+    "FRD-043": "Peanut-oil SKU matched whole green gram/moong seeds, a different commodity.",
     "KBR-01-078": "Doodh Pak image is a branded packaged retail listing; loose product-only image required.",
     "KBR-01-100": "Hot chocolate dairy-base SKU matched a vegan hot-chocolate collection; wrong product form.",
     "MP-0059": "Kodo millet flour source is a branded/packaged retail listing; brand-free loose flour photo required.",
@@ -14933,7 +14956,8 @@
     "OPP-0053": "Peanut-oil SKU matched whole green gram/moong seeds; wrong product identity. Exclude this exact source and retry with peanut/groundnut oil product-only evidence.",
     "OPP-0112": "Home-care refill-pack SKU matched generic cosmetics stock imagery; no evidence of the requested refill/home-care product form.",
     "MP-0175": "Custom-size textile décor SKU matched a generic textile manufacturer/product catalogue, not an exact textile décor item.",
-    "FRD-024": "Chana-dal SKU source title only establishes chickpea/pulses, not split chana dal product form. Hold this exact source pending exact split-dal evidence."
+    "FRD-024": "Chana-dal SKU source title only establishes chickpea/pulses, not split chana dal product form. Hold this exact source pending exact split-dal evidence.",
+    "KBR-02-016": "Cow-dung ash source is a named branded retail product listing; brand-free product-only source required."
   },
   "manual_source_reject_sources": {
     "CRAFT-0057": [
@@ -14941,6 +14965,11 @@
         "source_title": "Working in miniature: the use of models in contemporary architectural practice, some examples ...",
         "source_page_url": "https://www.vam.ac.uk/blog/projects/working-in-miniature-the-use-of-models-in-contemporary-architectural-practice-some-examples",
         "reason": "Khajuraho miniature SKU matched an unrelated architectural-practice editorial article."
+      },
+      {
+        "source_title": "Miniature Architectural Model Making (JW-62) - 2026 Architectural Model Building, Commercial ...",
+        "source_page_url": "https://juweimodel.en.made-in-china.com/product/UXuELorjYAWV/China-Miniature-Architectural-Model-Making-JW-62-.html",
+        "reason": "Khajuraho temple miniature SKU matched a generic architectural model-making listing; no evidence the pictured model is Khajuraho temple architecture."
       }
     ],
     "FRD-048": [
@@ -14981,6 +15010,11 @@
         "source_title": "Industrial Bio Cng Gas Plant at 115000000.00 INR in Indore | Finsen ...",
         "source_page_url": "https://www.tradeindia.com/products/bio-cng-gas-plant-c7693135.html",
         "reason": "Industrial Bio-CNG SKU matched plant/equipment imagery, not the gas product."
+      },
+      {
+        "source_title": "High Performance Industrial Bio Cbg And Cng Plant at Best Price in ...",
+        "source_page_url": "https://www.tradeindia.com/products/industrial-bio-cbg-and-cng-plant-c9372321.html",
+        "reason": "Industrial Bio-CNG SKU matched an industrial plant/equipment listing and plant photograph, not the compressed Bio-CNG gas product."
       }
     ],
     "KBR-01-103": [
@@ -14995,6 +15029,11 @@
         "source_title": "Leek Powder Suppliers, Export Data & Price Trends | Global Market ...",
         "source_page_url": "https://www.tridge.com/market-overview/leek-powder",
         "reason": "Detergent powder SKU matched leek powder, an unrelated product."
+      },
+      {
+        "source_title": "unbranded 2 Pcs Dispenser Powder Boxes Samples Outdoor Container ...",
+        "source_page_url": "https://www.walmart.com/ip/unbranded-2-Pcs-Dispenser-Powder-Boxes-Samples-Outdoor-Container/15225366917",
+        "reason": "Detergent-powder SKU matched powder dispenser/storage boxes, not detergent powder."
       }
     ],
     "FRD-063": [
@@ -15033,6 +15072,11 @@
         "source_title": "Bio Medical Liquid Waste Treatment Plant at ₹ 435000 | Effluent Treatment Plant in New Delhi",
         "source_page_url": "https://www.indiamart.com/proddetail/bio-medical-liquid-waste-treatment-plant-2856318032455.html",
         "reason": "Waste Treatment Bio Solution SKU matched a treatment-plant/equipment image, not the specified bio-solution product."
+      },
+      {
+        "source_title": "BIO SOLUTION (POWDER)",
+        "source_page_url": "https://www.techman.co.th/product/38671-33444/bio-solution-powder",
+        "reason": "Source title identifies powder but the selected source image URL identifies BIO SOLUTION LIQUID; product-form evidence conflicts, so reject this exact image/source pending a consistent match."
       }
     ],
     "KBR-04-078": [
@@ -15130,6 +15174,11 @@
         "source_title": "Green Gram (Moong) – Khuvi Organics",
         "source_page_url": "https://khuvi.com/products/green-gram-moong",
         "reason": "Peanut-oil SKU matched green gram/moong; wrong product."
+      },
+      {
+        "source_title": "Whole Green Gram Moong Mung Small Beans 55 lb Microgreens Sprouting Sa – RawJoy",
+        "source_page_url": "https://www.rawjoy.us/products/whole-green-gram-moong-mung-small-beans-55-lb-microgreens-sprouting-salad-seeds",
+        "reason": "Peanut-oil SKU matched whole green gram/moong seeds, a different commodity."
       }
     ],
     "KBR-01-078": [
@@ -15402,6 +15451,13 @@
         "source_title": "Pulses - Chickpea",
         "source_page_url": "https://www.turkishexporter.net/en/pulses-chickpea-tr-425352",
         "reason": "Chana-dal SKU source title only establishes chickpea/pulses, not split chana dal product form. Hold this exact source pending exact split-dal evidence."
+      }
+    ],
+    "KBR-02-016": [
+      {
+        "source_title": "Aarambh® Cow Dung Ash (Bronze & Copper) – Aarambh Health",
+        "source_page_url": "https://aarambh.health/products/cow-dung-ash-bronze-copper",
+        "reason": "Cow-dung ash source is a named branded retail product listing; brand-free product-only source required."
       }
     ]
   },
