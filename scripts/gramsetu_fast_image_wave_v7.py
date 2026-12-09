@@ -232,6 +232,87 @@ def aliases_for(seed, name, category):
     if any(k in low for k in ("garlic powder","लहसुन पाउडर")):
         parts.append("dehydrated garlic powder spice")
     return " ".join(dict.fromkeys(parts))
+def commons_image_search(query,limit=30):
+    params={
+        "action":"query","generator":"search",
+        "gsrsearch":query+" filetype:bitmap",
+        "gsrnamespace":6,"gsrlimit":limit,
+        "prop":"imageinfo","iiprop":"url|extmetadata",
+        "iiurlwidth":1400,"format":"json"
+    }
+    for attempt in range(2):
+        try:
+            response=requests.get(
+                "https://commons.wikimedia.org/w/api.php",
+                params=params,
+                headers={"User-Agent":"Mozilla/5.0 (compatible; GramSetuImageBot/1.0)"},
+                timeout=(8,20)
+            )
+            response.raise_for_status()
+            pages=(response.json().get("query") or {}).get("pages") or {}
+            out=[]
+            for page in pages.values():
+                info=(page.get("imageinfo") or [{}])[0]
+                image_url=info.get("thumburl") or info.get("url")
+                title=str(page.get("title","")).removeprefix("File:")
+                if not image_url or not title:
+                    continue
+                ext=info.get("extmetadata") or {}
+                page_url="https://commons.wikimedia.org/wiki/"+quote(str(page.get("title","")).replace(" ","_"))
+                out.append({
+                    "image_url":image_url,"source_page_url":page_url,"title":title,
+                    "license_name":(ext.get("LicenseShortName") or {}).get("value",""),
+                    "license_url":(ext.get("LicenseUrl") or {}).get("value",""),
+                    "artist":(ext.get("Artist") or {}).get("value","")
+                })
+            return out
+        except Exception:
+            time.sleep(0.5*(attempt+1))
+    return []
+
+def passes_critical_identity_gate(name,title_tokens):
+    low_name=norm(name)
+    critical=[]
+        critical=[]
+        if "bagh" in low_name or "बघ" in name:
+            critical=[{"bagh"},{"print","printed","printing","block"}]
+        elif "maheshwari" in low_name or "महेश्वरी" in name:
+            critical=[{"maheshwari","maheshvari"}]
+        elif "chironji" in low_name or "chirounji" in low_name or "चिरौंजी" in name:
+            critical=[{"chironji","chirounji","charoli","buchanania"}]
+        elif "garlic powder" in low_name or ("garlic" in low_name and "powder" in low_name) or ("लहसुन" in name and "पाउडर" in name):
+            critical=[{"garlic"},{"powder"}]
+        elif "paneer" in low_name or "पनीर" in name:
+            critical=[{"paneer","chenna"}]
+        elif "mustard" in low_name and ("seed" in low_name or "seeds" in low_name):
+            critical=[{"mustard"},{"seed","seeds"}]
+        elif "onion flakes" in low_name:
+            critical=[{"onion"},{"flake","flakes"}]
+        elif "ricotta" in low_name:
+            critical=[{"ricotta"}]
+        elif "cow ghee" in low_name or ("ghee" in low_name and "cow" in low_name):
+            critical=[{"ghee"},{"cow"}]
+        elif "bell metal" in low_name or "bell-metal" in low_name or "धोकरा" in name:
+            critical=[{"bell","dhokra","dokra"},{"metal","bronze","brass"}]
+        elif "cultured curd" in low_name or "दही" in name:
+            critical=[{"curd","yogurt","yoghurt","dahi"}]
+        elif "full cream milk" in low_name or "फुल क्रीम दूध" in name:
+            critical=[{"milk"},{"full","cream","whole"}]
+        elif "coffee milk" in low_name or "कॉफी दूध" in name:
+            critical=[{"coffee"},{"milk"}]
+        elif "jaggery syrup" in low_name or "गुड़ सिरप" in name:
+            critical=[{"jaggery","gur"},{"syrup"}]
+        elif "onion powder" in low_name:
+            critical=[{"onion"},{"powder"}]
+        elif "millet flakes" in low_name:
+            critical=[{"millet"},{"flake","flakes"}]
+        elif "banana fibre" in low_name or "banana fiber" in low_name:
+            critical=[{"banana"},{"fibre","fiber"}]
+        elif "wooden idol" in low_name or "लकड़ी की मूर्ति" in name:
+            critical=[{"wood","wooden"},{"idol","statue","figurine","sculpture"}]
+        return not critical or all(title_tokens & group for group in critical)
+    
+
 def search_item(item):
     name=item["product_name"]
     query_name=english_seed(name)
@@ -280,49 +361,35 @@ def search_item(item):
             min_overlap=1
             if overlap<min_overlap: continue
             if not passes_product_form_gate(item,title,page_url): continue
-            # SKU-specific critical identity gates: broad category overlap is not enough.
-            low_name=norm(name)
-            critical=[]
-            if "bagh" in low_name or "बघ" in name:
-                critical=[{"bagh"},{"print","printed","printing","block"}]
-            elif "maheshwari" in low_name or "महेश्वरी" in name:
-                critical=[{"maheshwari","maheshvari"}]
-            elif "chironji" in low_name or "chirounji" in low_name or "चिरौंजी" in name:
-                critical=[{"chironji","chirounji","charoli","buchanania"}]
-            elif "garlic powder" in low_name or ("garlic" in low_name and "powder" in low_name) or ("लहसुन" in name and "पाउडर" in name):
-                critical=[{"garlic"},{"powder"}]
-            elif "paneer" in low_name or "पनीर" in name:
-                critical=[{"paneer","chenna"}]
-            elif "mustard" in low_name and ("seed" in low_name or "seeds" in low_name):
-                critical=[{"mustard"},{"seed","seeds"}]
-            elif "onion flakes" in low_name:
-                critical=[{"onion"},{"flake","flakes"}]
-            elif "ricotta" in low_name:
-                critical=[{"ricotta"}]
-            elif "cow ghee" in low_name or ("ghee" in low_name and "cow" in low_name):
-                critical=[{"ghee"},{"cow"}]
-            elif "bell metal" in low_name or "bell-metal" in low_name or "धोकरा" in name:
-                critical=[{"bell","dhokra","dokra"},{"metal","bronze","brass"}]
-            elif "cultured curd" in low_name or "दही" in name:
-                critical=[{"curd","yogurt","yoghurt","dahi"}]
-            elif "full cream milk" in low_name or "फुल क्रीम दूध" in name:
-                critical=[{"milk"},{"full","cream","whole"}]
-            elif "coffee milk" in low_name or "कॉफी दूध" in name:
-                critical=[{"coffee"},{"milk"}]
-            elif "jaggery syrup" in low_name or "गुड़ सिरप" in name:
-                critical=[{"jaggery","gur"},{"syrup"}]
-            elif "onion powder" in low_name:
-                critical=[{"onion"},{"powder"}]
-            elif "millet flakes" in low_name:
-                critical=[{"millet"},{"flake","flakes"}]
-            elif "banana fibre" in low_name or "banana fiber" in low_name:
-                critical=[{"banana"},{"fibre","fiber"}]
-            elif "wooden idol" in low_name or "लकड़ी की मूर्ति" in name:
-                critical=[{"wood","wooden"},{"idol","statue","figurine","sculpture"}]
-            if critical and not all(title_tokens & group for group in critical): continue
+                    if not passes_critical_identity_gate(name,title_tokens): continue
             results.append({"image_url":image_url,"source_page_url":page_url or image_url,"title":title,"query":q,"overlap":overlap})
         if len(results)>=8:
             break
+    # Free open-license repository fallback: Wikimedia Commons.
+    # Rights metadata is retained, but all such assets remain UNKNOWN until rights review.
+    if len(results)<8:
+        commons_queries=list(dict.fromkeys([query_name,f"{query_name} {aliases}"]))
+        for cq in commons_queries:
+            for x in commons_image_search(cq,limit=30):
+                image_url=x.get("image_url"); page_url=x.get("source_page_url"); title=x.get("title","")
+                if not image_url or image_url in seen: continue
+                seen.add(image_url)
+                if source_blocked(page_url,image_url): continue
+                if NON_PRODUCT_SOURCE.search(title) or BAD.search(title+" "+image_url): continue
+                if not has_material_evidence(item,title,page_url,image_url): continue
+                title_tokens=toks(title+" "+urlparse(image_url).path.replace("-"," "))
+                overlap=len(expected & title_tokens)
+                if overlap<1 or not passes_product_form_gate(item,title,page_url): continue
+                if not passes_critical_identity_gate(name,title_tokens): continue
+                results.append({
+                    "image_url":image_url,"source_page_url":page_url,"title":title,
+                    "query":"Wikimedia Commons: "+cq,"overlap":overlap,
+                    "license_name":x.get("license_name",""),
+                    "license_url":x.get("license_url",""),
+                    "artist":x.get("artist","")
+                })
+                if len(results)>=8: break
+            if len(results)>=8: break
     return item,results[:8]
 
 def process(payload):
@@ -352,7 +419,7 @@ def process(payload):
             b=io.BytesIO(); im.save(b,"WEBP",quality=88,method=6)
             webp=b.getvalue(); wsha=hashlib.sha256(webp).hexdigest()
             target=IMG/f"{sku}.webp"
-            return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"image_path":str(target),"image_bytes":webp,"source_page_url":cand["source_page_url"],"source_image_url":cand["image_url"],"source_title":cand["title"],"source_sha256":sha,"webp_sha256":wsha,"width":im.width,"height":im.height,"ocr_text":[],"candidates_checked":tried,"review_status":"UNVERIFIED_CANDIDATE_ONLY","human_approved":False,"production_eligible":False}
+            return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"image_path":str(target),"image_bytes":webp,"source_page_url":cand["source_page_url"],"source_image_url":cand["image_url"],"source_title":cand["title"],"source_sha256":sha,"webp_sha256":wsha,"width":im.width,"height":im.height,"ocr_text":[],"candidates_checked":tried,"license_name":cand.get("license_name",""),"license_url":cand.get("license_url",""),"artist":cand.get("artist",""),"review_status":"UNVERIFIED_CANDIDATE_ONLY","human_approved":False,"production_eligible":False}
         except Exception:
             continue
     return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"result":"NO_CLEAN_MATCH","candidates_checked":tried}
