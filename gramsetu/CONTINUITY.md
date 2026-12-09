@@ -4339,3 +4339,15 @@
 
 - Updated live checkpoint for run `48324177484`: Prepare SUCCESS; 19/20 discovery shards completed successfully; only `discover (14)` remains in the isolated V7 shard step; 0 queued and 0 failed.
 - Aggregate, Neon final sync, gallery publication and Pages deployment remain pending. The remaining shard has not failed; allow it to finish before evaluating aggregate output.
+
+
+## V7 Recovery Resume — Round 8 completed, Pages deployed, post-publication source audit reconciled — 2026-12-09 20:33 IST
+
+- Round 8 V7 run `48324177484` is COMPLETED: prepare SUCCESS, all 20/20 discovery shards SUCCESS, aggregate SUCCESS, final Neon sync SUCCESS, and gallery publication SUCCESS.
+- Aggregate raw result: 200 requested SKUs; 12 raw candidate files; 188 no-clean-match/pending; 12 rows upserted to Neon; production eligible 0.
+- Gallery publication commit: `843f5fbfa443714f7f072905c33d8723b94e9c9a`. GitHub Pages run `48325904427` built and deployed the exact commit; build, deploy and report jobs all SUCCESS.
+- Post-publication source audit rejected six exact sources and marked their Neon candidate rows and public snapshot entries REJECTED: KBR-04-008 (industrial plant/equipment image instead of Bio-CNG gas), CRAFT-0057 (generic architectural model listing does not establish Khajuraho temple miniature), FRD-043 (green gram/moong instead of peanut oil), KBR-02-016 (named branded cow-dung-ash retail listing), FRD-056 (powder dispenser boxes instead of detergent powder), KBR-04-063 (source title says powder but selected image is liquid bio-solution). Exact URLs/titles/reasons are stored in the existing manual source-reject registry; these SKUs remain retryable for alternate sources.
+- Audited gallery and results were reconciled to 12 raw / 6 retained provisional / 6 source-QA rejected; 188 no-clean-match. Raw rejected binaries remain in the run artifacts for audit, but are no longer displayed as retained candidates. The six retained candidates remain preview-only with visual brand/product-form PENDING and rights UNKNOWN; production eligible remains 0.
+- Existing `gramsetu/status.json`, `AUTO-RETRY-STATE.json`, main `index.html`, gallery `index.html` and `results.json` were updated. Neon candidate table and public dashboard snapshot now mark the six rejected rows as REJECTED. No new continuity files created.
+- Next action: trigger the bounded retry dispatcher for the next 200-SKU wave from latest main. Verify all six new exact source exclusions appear in its manifest; keep the rejected IDs eligible for alternate-source discovery. Continue through 20 shards, aggregate, Neon, gallery, Pages and live dashboard reconciliation.
+- Mission remains 1,000 unique real SKU-matched product images in the main GramSetu HTML catalogue. Do not count candidate files, raw binaries, dynamic preview cards or rights-unknown images as production-approved images.
