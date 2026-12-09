@@ -12,6 +12,7 @@ SOURCE_QA_REJECT = re.compile(
     r"wood spork|product certification services|embodied carbon|solar builder|"
     r"eco.friendly farming products canada|white bio.active pack|impact driver|unbranded skincare|"
     r"panchagavya diya|gomaya atari gama|charoli.*almond|pulses.*noana|"
+    r"sustainable wood sourcing|apricot chutney|banana fibre paper|dehydrated powder|"
     r"interior design ideas|name tags|badges in|fio papier|crochelicidade|"
     r"artificial plant|wheat stalks|broken heart images|dark red solid color|"
     r"dill pickle|life sciences|cold chain|milling products|green millet flour|"
@@ -102,7 +103,12 @@ def source_qa_reason(item):
       "KBR-05-072":"Panchagavya diya is not an eco-restoration pack",
       "KBR-06-100":"Gomaya Atari Gama fodder/food listing is not an ultimate master collection",
       "LOCAL-0043":"raw Chironji nuts are not Chironji barfi",
-      "LOCAL-0045":"generic pulses category is not Nimadi dal-bati"
+      "LOCAL-0045":"generic pulses category is not Nimadi dal-bati",
+      "MP-0070":"wood-sourcing editorial article is not an actual wood off-cut craft product",
+      "MP-0256":"Jamdani fabric source does not establish Sarangpur handloom identity",
+      "LOCAL-0077":"apricot chutney is not Nimadi sesame chutney",
+      "MP-0076":"banana-fibre paper is not the requested banana-fibre craft product",
+      "OPP-0048":"generic dehydrated powder page does not identify garlic powder"
     }
     return exact_bad.get(pid)
 
