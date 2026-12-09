@@ -4283,3 +4283,12 @@
 - `status.json` and `AUTO-RETRY-STATE.json` reconciled; retry trigger incremented to 23 for the next bounded 200-SKU Round 7. Preserve all prior source-reject URL/title filters. No destructive Neon status updates were made; no production approval was inferred.
 - Latest HTML file inspection: `gramsetu/index.html` has 156 `<img>` tags, 161 `.webp` references, 155 unique SKU filename IDs, and contains Round 6 run reference. These raw HTML tag/path counts are not the same as dynamic candidate-card or production-approved counts. Final live Pages verification remains pending after latest main commits.
 - Continue only GramSetu V7, verify dispatcher + Round 7, then aggregate/Neon/gallery/Pages and reconcile the live catalogue.
+
+
+## V7 Recovery Resume — Round 7 dispatched and 20 workers active — 2026-12-09 20:09 IST
+
+- Retry dispatcher run `48322198687` completed SUCCESS. It committed the bounded 200-SKU manifest and dispatched V7 run `48322243876`.
+- Round 7 manifest: `gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T141825Z.json`; exactly 200 SKU entries.
+- Manifest carries 39 exact rejected source URLs/titles across 34 SKUs, including the previous Round 6 false matches; source exclusions are injected into the worker inputs.
+- V7 prepare SUCCESS; all 20 discovery jobs are now IN_PROGRESS, none queued. No Round 7 yield is claimed yet. Wait for all shards, aggregate, Neon sync, gallery publication, and Pages deployment.
+- `AUTO-RETRY-STATE.json` and `status.json` now record Round 7 run `48322243876` as active. Production eligibility remains 0.
