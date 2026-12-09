@@ -1,6 +1,6 @@
 import hashlib, io, json, re, time, html, concurrent.futures, threading, os
 from pathlib import Path
-from urllib.parse import urlparse, quote
+from urllib.parse import urlparse, quote, unquote
 import requests
 from PIL import Image, ImageOps, ImageDraw
 import pytesseract
@@ -270,6 +270,47 @@ def commons_image_search(query,limit=30):
             time.sleep(0.5*(attempt+1))
     return []
 
+
+def commons_file_page_image(page_url):
+    """Resolve a curated Wikimedia Commons File page already present in the SKU master."""
+    try:
+        path=urlparse(page_url).path
+        if "commons.wikimedia.org" not in (urlparse(page_url).hostname or "") or "/wiki/File:" not in path:
+            return None
+        file_title=unquote(path.split("/wiki/",1)[1]).replace("_"," ")
+        if not file_title.startswith("File:"):
+            file_title="File:"+file_title
+        params={
+            "action":"query","titles":file_title,"prop":"imageinfo",
+            "iiprop":"url|extmetadata","iiurlwidth":1600,"format":"json"
+        }
+        response=requests.get(
+            "https://commons.wikimedia.org/w/api.php",
+            params=params,
+            headers={"User-Agent":"Mozilla/5.0 (compatible; GramSetuImageBot/1.0)"},
+            timeout=(8,20)
+        )
+        response.raise_for_status()
+        pages=(response.json().get("query") or {}).get("pages") or {}
+        for page in pages.values():
+            info=(page.get("imageinfo") or [{}])[0]
+            image_url=info.get("thumburl") or info.get("url")
+            if not image_url:
+                continue
+            ext=info.get("extmetadata") or {}
+            return {
+                "image_url":image_url,
+                "source_page_url":page_url,
+                "title":str(page.get("title","")).removeprefix("File:"),
+                "license_name":(ext.get("LicenseShortName") or {}).get("value",""),
+                "license_url":(ext.get("LicenseUrl") or {}).get("value",""),
+                "artist":(ext.get("Artist") or {}).get("value",""),
+                "provider":"Wikimedia Commons manifest reference"
+            }
+    except Exception:
+        return None
+    return None
+
 def openverse_image_search(query,limit=10):
     """Search openly licensed photographs; anonymous access is rate-limited."""
     params={
@@ -436,6 +477,27 @@ def search_item(item):
     ]
     queries=list(dict.fromkeys(q.strip() for q in query_specs if q.strip()))
     results=[]; seen=set()
+    # First resolve curated Commons source pages already stored in the canonical SKU master.
+    # This avoids losing known licensed product-type references by repeating generic search.
+    direct_url=str(item.get("source_page_url","") or "")
+    if direct_url and "commons.wikimedia.org/wiki/File:" in direct_url:
+        direct=commons_file_page_image(direct_url)
+        if direct:
+            direct_title=str(direct.get("title",""))
+            evidence_text=" ".join([direct_title,str(item.get("evidence_note",""))])
+            title_tokens=toks(evidence_text+" "+urlparse(direct["image_url"]).path.replace("-"," "))
+            overlap=len(expected & title_tokens)
+            if (overlap>=1 and has_material_evidence(item,evidence_text,direct_url,direct["image_url"])
+                and passes_product_form_gate(item,evidence_text,direct_url)
+                and passes_critical_identity_gate(name,title_tokens)):
+                results.append({
+                    "image_url":direct["image_url"],"source_page_url":direct_url,
+                    "title":direct_title,"query":"Manifest direct Wikimedia Commons source",
+                    "overlap":overlap,"license_name":direct.get("license_name",""),
+                    "license_url":direct.get("license_url",""),"artist":direct.get("artist",""),
+                    "provider":"Wikimedia Commons manifest reference"
+                })
+                seen.add(direct["image_url"])
     for q in queries:
         found=[]
         for attempt in range(3):
