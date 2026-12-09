@@ -35,6 +35,77 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
                   binary_sha256=EXCLUDED.binary_sha256, public_object_key=EXCLUDED.public_object_key,
                   updated_at=now()
             """,row)
+        # Reconcile the canonical candidate and media ledgers after every V7 sync.
+        cur.execute("""
+            SELECT COUNT(*),COUNT(DISTINCT product_id),
+                   COUNT(DISTINCT product_id) FILTER (WHERE asset_status='HTML_EMBEDDED'),
+                   COUNT(DISTINCT product_id) FILTER (WHERE asset_status='WEBP_READY'),
+                   COUNT(DISTINCT product_id) FILTER (WHERE asset_status='REJECTED' OR product_form_status='REJECT' OR visual_brand_status='REJECT')
+            FROM public.gramsetu_image_candidates
+        """)
+        cand_rows,cand_skus,cand_embedded,cand_webp,cand_rejected=cur.fetchone()
+        cur.execute("""
+            SELECT COUNT(*),COUNT(DISTINCT product_id),
+                   COUNT(*) FILTER (WHERE html_embedded=true),
+                   COUNT(DISTINCT product_id) FILTER (WHERE html_embedded=true),
+                   COUNT(DISTINCT product_id) FILTER (WHERE html_embedded=true AND product_match_status='PASS' AND brand_review_status='PASS'),
+                   COUNT(DISTINCT product_id) FILTER (WHERE html_embedded=true AND rights_status='PENDING_REVIEW'),
+                   COUNT(DISTINCT product_id) FILTER (WHERE html_embedded=true AND rights_status='PERMISSION_CONFIRMED')
+            FROM public.gramsetu_media_assets
+        """)
+        media_rows,media_skus,media_embedded_rows,media_embedded_skus,media_pass,media_rights_pending,media_rights_cleared=cur.fetchone()
+        cur.execute("""
+            SELECT DISTINCT ON (product_id)
+              product_id,product_name,category,image_url,source_page_url,source_title,
+              asset_status,visual_brand_status,product_form_status,rights_status,batch_id,public_object_key
+            FROM public.gramsetu_image_candidates
+            WHERE image_url IS NOT NULL
+            ORDER BY product_id,
+              CASE asset_status WHEN 'HTML_EMBEDDED' THEN 5 WHEN 'WEBP_READY' THEN 4
+                WHEN 'BINARY_DOWNLOADED' THEN 3 WHEN 'REMOTE_CANDIDATE' THEN 2
+                WHEN 'PENDING' THEN 1 ELSE 0 END DESC,
+              CASE product_form_status WHEN 'PASS' THEN 2 WHEN 'PENDING' THEN 1 ELSE 0 END DESC,
+              CASE visual_brand_status WHEN 'PASS' THEN 2 WHEN 'PENDING' THEN 1 ELSE 0 END DESC,
+              updated_at DESC
+        """)
+        visual_candidates=[]
+        for row in cur.fetchall():
+            (pid,pname,category,image_url,source_page_url,source_title,asset_status,
+             brand_status,form_status,rights_status,batch_id,object_key)=row
+            visual_candidates.append({
+                "product_id":pid,"product_name":pname,"category":category,
+                "image_url":image_url,"source_page_url":source_page_url,"source_title":source_title,
+                "asset_status":asset_status,"visual_brand_status":brand_status,
+                "brand_status":brand_status,"product_form_status":form_status,
+                "rights_status":rights_status,"batch_id":batch_id,"public_object_key":object_key
+            })
+        rejected_ids=set(str(x) for x in status.get("qa_rejected_product_ids",[]))
+        visible_count=sum(
+            1 for x in visual_candidates
+            if str(x.get("product_id","")) not in rejected_ids
+            and str(x.get("asset_status","")).upper()!="REJECTED"
+            and str(x.get("brand_status","")).upper()!="REJECT"
+            and str(x.get("product_form_status","")).upper()!="REJECT"
+        )
+        status["visual_candidates"]=visual_candidates
+        status["candidate_ledger"]={
+            "rows":cand_rows,"unique_skus":cand_skus,
+            "html_embedded_unique_skus":cand_embedded,
+            "webp_ready_unique_skus":cand_webp,"rejected_unique_skus":cand_rejected
+        }
+        status["media_assets_ledger"]={
+            "rows":media_rows,"unique_skus":media_skus,
+            "html_embedded_rows":media_embedded_rows,
+            "html_embedded_unique_skus":media_embedded_skus,
+            "product_brand_pass_unique_skus":media_pass,
+            "rights_pending_unique_skus":media_rights_pending,
+            "rights_cleared_unique_skus":media_rights_cleared
+        }
+        status["main_html_image_unique_skus"]=media_embedded_skus
+        status["preview_candidate_visible_unique_skus"]=visible_count
+        status["production_eligible"]=0
+        status["rights_status"]="UNKNOWN"
+
         cur.execute("""
             INSERT INTO public.gramsetu_media_batches
             (batch_id,source_release,expected_skus,candidates_found,binaries_uploaded,
