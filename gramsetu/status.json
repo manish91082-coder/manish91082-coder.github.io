@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T18:34:00+05:30",
+  "updated_at": "2026-12-09T18:38:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Recovery round 1 active: run 48308080935, 200 previously exhausted no-image SKUs reactivated after excluding 70 terminal source-QA holds, 83 with non-rejected Neon candidates and 300 with existing GitHub SKU WebP files. Expanded Hindi/category search, Openverse multi-query and Commons multi-query fallback; 20-way matrix, preflight PASS, incremental Neon sync enabled. Prior 3-attempt retry ceiling was the dispatch bottleneck. Current HTML: 81 embedded preview SKU, 564 visible candidate SKU; production eligible 0.",
+  "site_status": "Recovery round 1 run 48308080935: 19/20 shards completed successfully, 0 failed; Neon has 11 interim unique candidate rows from 8 shards with candidates. One shard still running; aggregate not started. Recovery pool 493; 200 selected. Main HTML currently exposes 564 visible candidate SKUs and 81 media-ledger HTML embeds; production eligible 0.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -13498,7 +13498,8 @@
     "active_manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T130313Z.json",
     "source_qa_hold_count": 70,
     "recovery_round": 1,
-    "recovery_search_strategy": "QUERY-EXPANSION-v2"
+    "recovery_search_strategy": "QUERY-EXPANSION-v2",
+    "recovery_candidate_pool": 493
   },
   "failed_v7_run": {
     "run_id": 48055972269,
@@ -13514,7 +13515,7 @@
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T130313Z.json",
     "requested_skus": 200,
     "shards_total": 20,
-    "shards_completed": 0,
+    "shards_completed": 19,
     "status": "RUNNING",
     "dispatcher_run_id": null,
     "policy_version": "BRAND-FREE-v2",
@@ -13523,7 +13524,10 @@
     "commons_fallback": "WIKIMEDIA-COMMONS-v1",
     "previous_wave_overlap": 0,
     "recovery_search_strategy": "QUERY-EXPANSION-v2",
-    "recovery_round": 1
+    "recovery_round": 1,
+    "interim_candidate_rows": 11,
+    "interim_candidate_unique_skus": 11,
+    "failed_shards": 0
   },
   "image_reconciliation": {
     "github_image_file_paths": 1238,
