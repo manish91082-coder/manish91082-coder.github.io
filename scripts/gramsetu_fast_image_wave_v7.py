@@ -482,6 +482,7 @@ def search_item(item):
     direct_url=str(item.get("source_page_url","") or "")
     if direct_url and "commons.wikimedia.org/wiki/File:" in direct_url:
         direct=commons_file_page_image(direct_url)
+        print(f"[{item.get('product_id')}] curated Commons source "+("resolved: "+str(direct.get("title","")) if direct else "API resolve failed: "+direct_url))
         if direct:
             direct_title=str(direct.get("title",""))
             evidence_text=" ".join([direct_title,str(item.get("evidence_note",""))])
