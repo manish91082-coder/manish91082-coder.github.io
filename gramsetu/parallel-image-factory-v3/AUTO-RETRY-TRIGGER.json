@@ -3,7 +3,7 @@
   "trigger": "start bounded retry controller",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-09T13:50:02.239Z",
-  "retry_attempt": 18,
-  "note": "RECOVERY ROUND 4: retry the 481 unresolved IDs with attempts recorded; prioritize curated source_page_url entries from MANIFEST-1110, resolve Commons File pages directly, then use DDG + Bing Images + Openverse + Commons. Preserve 70 terminal source-QA holds; manual candidate-level source rejects remain retryable until a different source passes. 200-SKU bounded wave, 20 workers, preview-only."
+  "created_at": "2026-12-09T13:50:38.799Z",
+  "retry_attempt": 19,
+  "note": "RETRY DISPATCH FIX: previous trigger failed because dispatcher referenced undefined STATUS; fixed to reuse already loaded dashboard snapshot. Start recovery round 4 from latest successful V7 run 48312803215. Prioritize curated Commons source URLs, direct Commons extraction and Bing Images fallback; preserve 70 terminal holds and retry manual candidate-level rejects until a different source passes."
 }
