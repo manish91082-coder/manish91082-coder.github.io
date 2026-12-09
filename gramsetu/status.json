@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T15:09:36.205921+00:00",
+  "updated_at": "2026-12-09T15:10:13.985Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next retry wave queued: 200 pending/no-clean-match SKUs from successful source run 48331578247; 20 workers; recovery backlog 459. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0.",
+  "site_status": "Round 10 V7 run 48332770489 launched from Round 9 source run 48331578247; prepare SUCCESS; 20 discovery shards starting; aggregate/Neon/gallery/Pages pending. Manifest 200 SKUs; 25 selected SKUs carry 33 exact rejected-source URL/title references. Round 8 and Round 9 rejected IDs remain retryable in backlog where not selected. Production eligible 0.",
   "deployment_commit": "8b3506a292f2c6343e49ea4c106ee8b1b843ddb9",
   "database_api": {
     "enabled": true,
@@ -14622,18 +14622,29 @@
     "requeue_resolved": true
   },
   "active_v7_wave": {
-    "run_id": null,
+    "run_id": "48332770489",
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T150936Z.json",
     "requested_skus": 200,
     "shards_total": 20,
     "shards_completed": 0,
-    "status": "QUEUED",
-    "dispatcher_run_id": null,
+    "status": "RUNNING",
+    "dispatcher_run_id": "48332715727",
     "policy_version": "BRAND-FREE-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "commons_fallback": "WIKIMEDIA-COMMONS-v1",
-    "previous_wave_overlap": 0
+    "previous_wave_overlap": 0,
+    "active_discovery_shards": 20,
+    "queued_discovery_shards": 0,
+    "source_reject_injection": {
+      "skus_with_rejected_sources": 25,
+      "urls_and_titles": 33
+    },
+    "production_eligible": 0,
+    "prepare_status": "SUCCESS",
+    "aggregate_status": "PENDING",
+    "neon_sync_status": "PENDING",
+    "gallery_published": false
   },
   "image_reconciliation": {
     "github_image_file_paths": 1321,
