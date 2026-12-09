@@ -2177,13 +2177,16 @@
     "OPP-0131"
   ],
   "dispatch_recovery": {
-    "status": "RECOVERY_ROUND_1_QUEUED",
+    "status": "RUNNING",
     "source_exhausted_ids": 493,
     "selected_limit": 200,
     "excluded_source_qa_holds": 70,
     "excluded_existing_github_sku_files": 300,
     "excluded_non_rejected_neon_candidates": 83,
-    "reason": "The 3-attempt ceiling exhausted early. Reopen only IDs with no usable Neon candidate and no GitHub SKU WebP file; preserve all terminal QA holds and usable alternatives."
+    "reason": "The 3-attempt ceiling exhausted early. Reopen only IDs with no usable Neon candidate and no GitHub SKU WebP file; preserve all terminal QA holds and usable alternatives.",
+    "run_id": "48308080935",
+    "dispatcher_run_id": 48308029401,
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T130313Z.json"
   },
   "source_qa_hold_ids": [
     "CRAFT-0003",
@@ -3032,6 +3035,9 @@
       "OPP-0112": 3
     },
     "search_strategy": "QUERY-EXPANSION-v2",
-    "status": "QUEUED"
+    "status": "RUNNING",
+    "run_id": "48308080935",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T130313Z.json",
+    "selected_attempt_count": 200
   }
 }
