@@ -113,6 +113,18 @@ def source_qa_reason(item):
     }
     source_text=(title+" "+page).lower().replace("_"," ").replace("-"," ")
     source_specific_bad={
+      "CRAFT-0057":(("working in miniature","contemporary architectural practice"),"Khajuraho miniature SKU matched an editorial article, not a specific Khajuraho model."),
+      "KBR-04-004":(("skyscrapercity.com",),"Biogas heat-energy SKU matched a general forum thread without exact product evidence."),
+      "KBR-04-005":(("commercial compressed biogas plant","biogas plant"),"Compressed biogas SKU matched a plant/equipment listing, not the compressed biogas product."),
+      "KBR-04-006":(("linkedin.com/pulse","revolutionizing the transport sector"),"Bio-CNG SKU matched an editorial article, not an exact product photograph."),
+      "FRD-056":(("leek powder","leek powder suppliers"),"Detergent powder SKU matched leek powder, a different commodity.")
+    }
+    if pid in source_specific_bad:
+        terms,reason=source_specific_bad[pid]
+        if any(term in source_text for term in terms):
+            return reason
+
+    source_specific_bad={
       "FRD-063":(("green gram","moong"),"Peanut SKU matched a Green Gram/Moong source page."),
       "KBR-01-047":(("lets talk liquid whey","let’s talk liquid whey"),"Liquid-whey SKU matched the audited editorial page, not a product listing."),
       "KBR-02-114":(("briquetting machine",),"Biomass-block SKU matched a briquetting-machine source page."),
