@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T13:13:23.789010+00:00",
+  "updated_at": "2026-12-09T18:48:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Recovery round 1 run 48308080935: 19/20 shards completed successfully, 0 failed; Neon has 11 interim unique candidate rows from 8 shards with candidates. One shard still running; aggregate not started. Recovery pool 493; 200 selected. Main HTML currently exposes 564 visible candidate SKUs and 81 media-ledger HTML embeds; production eligible 0.",
+  "site_status": "Recovery round 1 run 48308080935 COMPLETED: 20/20 shards, aggregate SUCCESS, Neon sync SUCCESS and GitHub gallery push SUCCESS. It produced 11 raw WebP candidate files; post-publication source-form audit rejected 3 known mismatches, leaving 8 candidate-only images. 189/200 SKUs remain no-clean-match or skipped. Dynamic dashboard candidate pool: 572 unique visible candidates after rejection filters; media-assets HTML-embedded ledger: 81 unique SKUs; production-approved: 0. Recovery round 2 has 293 unselected IDs queued.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -1598,13 +1598,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48308080935/gallery/images/FRD-063.webp",
       "source_page_url": "https://khuvi.com/products/green-gram-moong",
       "source_title": "Green Gram (Moong) – Khuvi Organics",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48308080935",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48308080935/gallery/images/FRD-063.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48308080935/gallery/images/FRD-063.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Peanut SKU was matched to Green Gram/Moong; wrong commodity identity."
     },
     {
       "product_id": "FRD-064",
@@ -2228,13 +2230,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48308080935/gallery/images/KBR-01-047.webp",
       "source_page_url": "https://blog.lafitness.com/2018/07/24/lets-talk-liquid-whey-protein/",
       "source_title": "Let’s Talk: Liquid Whey Protein - Living Healthy",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48308080935",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48308080935/gallery/images/KBR-01-047.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48308080935/gallery/images/KBR-01-047.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Liquid whey base SKU was matched to a whey-protein editorial blog; not an exact product-form source."
     },
     {
       "product_id": "KBR-01-049",
@@ -3893,13 +3897,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48308080935/gallery/images/KBR-02-114.webp",
       "source_page_url": "https://www.tradeindia.com/products/cow-dung-charcoal-biomass-carbon-briquetting-machine-10168454.html",
       "source_title": "Cow Dung Charcoal Biomass Carbon Briquetting Machine - Briquette Size ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48308080935",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48308080935/gallery/images/KBR-02-114.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48308080935/gallery/images/KBR-02-114.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Biomass block SKU was matched to a briquetting machine listing; wrong product form."
     },
     {
       "product_id": "KBR-02-116",
@@ -12527,11 +12533,15 @@
     "shards_completed": 20,
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
-    "pages_deployment": "PENDING",
+    "pages_deployment": "PENDING_VERIFICATION",
     "source_qa_rejected": 1,
     "duplicate_binary_rejected": 1,
     "commons_candidates": 0,
-    "commons_license_sample": ""
+    "commons_license_sample": "",
+    "usable_candidate_images_after_source_qa": 8,
+    "source_qa_rejected_after_audit": 3,
+    "neon_sync_status": "SUCCESS",
+    "github_push_commit": "27cab2c"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -13765,7 +13775,7 @@
   },
   "main_html_image_unique_skus": 81,
   "preview_html_embedded_unique_skus": 81,
-  "preview_candidate_visible_unique_skus": 574,
+  "preview_candidate_visible_unique_skus": 572,
   "production_embedded_images": 0,
   "production_eligible": 0,
   "qa_rejected_source_sku_ids": [
@@ -13950,5 +13960,19 @@
   "qa_rejected_skus_still_hidden": 50,
   "html_embedded_new": 0,
   "rights_status": "UNKNOWN",
-  "code_preflight_requested_at": "2026-12-09T06:10:00Z"
+  "code_preflight_requested_at": "2026-12-09T06:10:00Z",
+  "github_repo_webp_files_total": 1216,
+  "github_repo_unique_webp_sku_filenames": 625,
+  "github_repo_duplicate_webp_paths": 591,
+  "github_run_gallery_webp_files": 956,
+  "github_run_unique_webp_sku_filenames": 586,
+  "github_run_duplicate_sku_paths": 370,
+  "github_unregistered_webp_sku_ids": [
+    "CRAFT-0007",
+    "CRAFT-0009",
+    "MP-0123",
+    "MP-0245",
+    "OPP-0017",
+    "OPP-0075"
+  ]
 }
