@@ -4223,3 +4223,15 @@
 - Fixed retry dispatcher to retain manually source-QA-rejected candidates in the retry backlog rather than removing them as published. Retry status text now says pending/no-clean-match retry, not “untouched”.
 - Recovery state reconciled: 481 unresolved IDs remain in the bounded retry backlog; round 3's 200 selected IDs now have two attempts recorded. Round 4 is awaiting the scheduled dispatcher. Preserve terminal source-QA holds; no broadening into unrelated projects.
 - Current Pages deployment must be verified after the latest commits. Do not claim the 1,000-image target is complete: 578 dynamic candidate cards are currently visible, only 81 unique SKUs are in the HTML-embedded media-assets ledger, and 0 are production-approved.
+
+
+## V7 Recovery Resume — Round 4 started, 2026-12-09 19:22 IST
+
+- User resumed from GramSetu 21 screenshot showing ChatGPT Fetch Web Content connection interruption. This was not itself a GitHub Actions failure.
+- Canonical repo remains `manish91082-coder/manish91082-coder.github.io`, branch `main`; public HTML `gramsetu/index.html`.
+- Verified Pages deployment for commit `ffd9a996d1b02ff1e6d19e533b43f950eb795afe` succeeded (run `48315650435`).
+- Recovery round 4 has now actually started: GitHub Actions run `48316872177`, manifest `MANIFEST-AUTO-RETRY-20261209T135051Z.json`, exactly 200 SKUs, 20 shards. Prepare job SUCCESS; at the last check 12/21 jobs completed successfully and 9 were still running. Neon had interim candidate rows from 6 shards, 6 rows / 6 unique SKUs. Do not call these final until aggregation and audit.
+- The manifest includes curated source URLs; round 4 is running with the newer Bing fallback and direct Commons file-page resolver, plus source-specific QA rules. Master manifest remains 1,110 IDs.
+- Latest verified before round 4: 1,263 repository image paths / 638 unique SKU filename IDs; Neon 2,202 rows / 685 unique candidate SKUs; 578 dynamic candidate cards; 81 media-ledger HTML-embedded unique SKUs; 0 rights-cleared and 0 production-approved.
+- Public Pages HTML is still showing round 3 at this checkpoint; round 4 publication is not yet complete. The run must pass all shards, aggregate, Neon sync, gallery push, then Pages deployment and live-page verification.
+- Recovery state JSON updated to record round 4 run, manifest, 200 IDs, and interim Neon progress. Do not claim 1,000+ final images until 1,000 distinct SKU-matched cards are verified on the live main catalogue.
