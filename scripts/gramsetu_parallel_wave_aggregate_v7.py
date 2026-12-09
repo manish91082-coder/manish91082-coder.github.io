@@ -26,7 +26,7 @@ def source_qa_reason(item):
     title=str(item.get("source_title",""))
     page=str(item.get("source_page_url",""))
     pid=str(item.get("product_id",""))
-    # Source-level exclusions discovered during Wave 5 audit.
+    # Source-level exclusions discovered during Wave 5-12 audits; pinned by code preflight.
     if SOURCE_QA_REJECT.search(title):
         return "SOURCE_TITLE_NON_PRODUCT_OR_UNRELATED"
     exact_bad={
