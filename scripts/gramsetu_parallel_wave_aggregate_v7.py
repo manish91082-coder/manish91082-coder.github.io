@@ -22,10 +22,23 @@ SOURCE_QA_REJECT = re.compile(
     r"designer export series|green brand portfolio|products collection",
     re.I
 )
-def source_qa_reason(item):
+def source_qa_reason(item, manual_source_reject_sources=None):
     title=str(item.get("source_title",""))
     page=str(item.get("source_page_url",""))
     pid=str(item.get("product_id",""))
+    # Reject only the exact previously audited source for this SKU; different sources remain eligible.
+    def _source_key(value):
+        parsed=urlparse(str(value or ""))
+        return (parsed.netloc.lower()+parsed.path.rstrip("/")).strip()
+    def _title_key(value):
+        return re.sub(r"\\s+"," ",str(value or "").strip().casefold()).rstrip(" .…")
+    for rejected in (manual_source_reject_sources or {}).get(pid,[]):
+        old_url=_source_key(rejected.get("source_page_url",""))
+        old_title=_title_key(rejected.get("source_title",""))
+        if old_url and _source_key(page)==old_url:
+            return "MANUAL_SOURCE_URL_ALREADY_REJECTED"
+        if old_title and _title_key(title)==old_title:
+            return "MANUAL_SOURCE_TITLE_ALREADY_REJECTED"
     # Source-level exclusions discovered during Wave 5-12 audits; pinned by code preflight.
     if SOURCE_QA_REJECT.search(title):
         return "SOURCE_TITLE_NON_PRODUCT_OR_UNRELATED"
@@ -157,6 +170,9 @@ source_manifest=json.loads(Path(os.environ["GRAMSETU_SOURCE_MANIFEST"]).read_tex
 expected_ids={str(x["product_id"]) for x in source_manifest.get("items",[])}
 if not expected_ids:
     raise SystemExit("SOURCE_MANIFEST_EMPTY")
+status_path=Path("gramsetu/status.json")
+status_snapshot=json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists() else {}
+manual_source_reject_sources=status_snapshot.get("manual_source_reject_sources",{})
 for folder in sorted(artifact_root.glob("gramsetu-v7-*-shard-*")):
     report_path=folder/"results.json"
     if not report_path.exists():
@@ -165,7 +181,7 @@ for folder in sorted(artifact_root.glob("gramsetu-v7-*-shard-*")):
     reports.append(data)
     for item in data.get("published",[]):
         sku=item.get("product_id")
-        source_reason=source_qa_reason(item)
+        source_reason=source_qa_reason(item,manual_source_reject_sources)
         if source_reason:
             pending.append({"product_id":sku,"result":"REJECTED_SOURCE_QA","reason":source_reason})
             continue
