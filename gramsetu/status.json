@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next retry wave queued: 200 pending/no-clean-match SKUs from successful source run 48316872177; 20 workers; recovery backlog 474. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0.",
+  "site_status": "Recovery round 4 run 48316872177 completed: 20/20 shards, aggregate, Neon sync and gallery publication SUCCESS. Ten gallery candidates were published; eight were rejected in post-audit (five additional source-QA rejects were caught before final acceptance, including repeat sources and one branded Gomutra Ark listing). Two candidate-only images remain: KBR-02-064 cow-dung name plate and KBR-02-032 cow-dung planter. 190 SKUs remain pending/no-clean-match or source-QA hold. Across rounds 1–4: 35 gallery candidate files, 20 unique manual source-reject SKUs and 14 candidate-only retained images; production-approved 0. The next wave will carry rejected source URLs into worker manifests so the same bad pages are not selected again.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -4627,7 +4627,9 @@
       "product_form_status": "REJECT",
       "rights_status": "NOT_ASSESSED",
       "batch_id": "BATCH59",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Branded Gomutra Ark retail listing; alternative source remains eligible."
     },
     {
       "product_id": "KBR-03-087",
@@ -12878,8 +12880,8 @@
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
     "commons_license_sample": "",
-    "usable_candidate_images_after_source_qa": 5,
-    "source_qa_rejected_after_audit": 10,
+    "usable_candidate_images_after_source_qa": 2,
+    "source_qa_rejected_after_audit": 8,
     "neon_sync_status": "SUCCESS"
   },
   "response_by_response_html_rule": {
@@ -14083,10 +14085,8 @@
     "main_html_static_img_tags": 156,
     "main_html_estimated_img_tags": 736,
     "github_image_count_basis": "tracked Git tree plus current gallery images staged by this run; shard artifacts excluded",
-    "github_webp_file_paths": 1216,
-    "github_unique_webp_sku_ids": 625,
-    "workspace_shard_artifact_image_files_excluded": 14,
-    "workspace_shard_artifact_unique_sku_ids_excluded": 13,
+    "github_webp_file_paths": 1240,
+    "github_unique_webp_sku_ids": 646,
     "candidate_ledger_webp_ready_rows": 604,
     "candidate_ledger_remote_candidate_rows": 803,
     "candidate_ledger_rejected_rows": 629,
@@ -14352,7 +14352,8 @@
     "KBR-04-006",
     "KBR-04-008",
     "KBR-01-103",
-    "FRD-056"
+    "FRD-056",
+    "KBR-03-086"
   ],
   "manual_source_reject_reasons": {
     "FRD-063": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed.",
@@ -14374,7 +14375,8 @@
     "KBR-04-005": "Compressed biogas SKU matched a commercial biogas plant listing; plant/equipment is not the compressed biogas product itself.",
     "KBR-04-006": "Bio-CNG SKU matched a LinkedIn editorial article, not an exact product photograph.",
     "KBR-01-103": "Lactose image is a branded retail product/packaging image; brand-free loose powder photo required.",
-    "FRD-056": "Detergent powder SKU matched leek powder; wrong commodity."
+    "FRD-056": "Detergent powder SKU matched leek powder; wrong commodity.",
+    "KBR-03-086": "Gomutra ark source is a branded retail product listing; retry with a brand-free product-type source."
   },
   "manual_source_reject_sources": {
     "CRAFT-0057": [
@@ -14431,6 +14433,107 @@
         "source_title": "Leek Powder Suppliers, Export Data & Price Trends | Global Market ...",
         "source_page_url": "https://www.tridge.com/market-overview/leek-powder",
         "reason": "Detergent powder SKU matched leek powder, an unrelated product."
+      }
+    ],
+    "FRD-063": [
+      {
+        "source_title": "Green Gram (Moong) – Khuvi Organics",
+        "source_page_url": "https://khuvi.com/products/green-gram-moong",
+        "reason": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed."
+      },
+      {
+        "source_title": "Moong Dal - Green Gram Moong Manufacturer from Latur",
+        "source_page_url": "https://www.indiamart.com/shubham-agro-industries/moong-dal.html",
+        "reason": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed."
+      }
+    ],
+    "KBR-01-047": [
+      {
+        "source_title": "Let’s Talk: Liquid Whey Protein - Living Healthy",
+        "source_page_url": "https://blog.lafitness.com/2018/07/24/lets-talk-liquid-whey-protein/",
+        "reason": "Audited editorial page was not a product listing; alternative liquid-whey source still allowed."
+      }
+    ],
+    "KBR-02-114": [
+      {
+        "source_title": "Cow Dung Charcoal Biomass Carbon Briquetting Machine - Briquette Size ...",
+        "source_page_url": "https://www.tradeindia.com/products/cow-dung-charcoal-biomass-carbon-briquetting-machine-10168454.html",
+        "reason": "Briquetting-machine page was wrong product form; alternative biomass-block source still allowed."
+      }
+    ],
+    "KBR-04-063": [
+      {
+        "source_title": "Biological Treatments | Hunters Products",
+        "source_page_url": "https://www.huntersproducts.com.au/biological-treatments",
+        "reason": "Generic biological-treatment category page lacked exact SKU evidence; alternative source still allowed."
+      }
+    ],
+    "KBR-04-078": [
+      {
+        "source_title": "The ESG advantage in agriculture and food security - Businessday NG",
+        "source_page_url": "https://businessday.ng/pro/article/the-esg-advantage-in-agriculture-and-food-security/",
+        "reason": "ESG agriculture editorial article was not a physical product; alternative product source still allowed."
+      }
+    ],
+    "KBR-04-091": [
+      {
+        "source_title": "Top 10 Sustainable Packaging Trends for Food Brands | Pack’n Fresh",
+        "source_page_url": "https://packnfresh.com/the-10-most-innovative-sustainable-packaging-ideas-for-2025/",
+        "reason": "Packaging-trends editorial article was not a product pack; alternative source still allowed."
+      }
+    ],
+    "KBR-06-097": [
+      {
+        "source_title": "A2 Gir Cow Dung Cake Mega Pack | ksheerdham | Powered by MilkMaster",
+        "source_page_url": "https://ksheerdham.milkmaster.co/products/a2-gir-cow-dung-cake-mega-pack",
+        "reason": "Cow-dung-cake-only pack was not the full village-industry mega pack; alternative source still allowed."
+      }
+    ],
+    "MP-0029": [
+      {
+        "source_title": "Bhog Shringar Kachi Ghani Mustard Oil at ₹ 82/bottle | Morena | ID ...",
+        "source_page_url": "https://www.indiamart.com/proddetail/bhog-shringar-kachi-ghani-mustard-oil-27552416330.html",
+        "reason": "Mustard oil was not the Morena mustard commodity; alternative mustard-seed source still allowed."
+      }
+    ],
+    "MP-0176": [
+      {
+        "source_title": "Kodo Millet Flour-454g | Daraz.pk",
+        "source_page_url": "https://www.daraz.pk/products/kodo-millet-flour-454g-i429880879.html",
+        "reason": "Single-ingredient kodo flour was not the kodo-kutki blend; alternative source still allowed."
+      }
+    ],
+    "OPP-0012": [
+      {
+        "source_title": "Brown Organic Paddy Rice, Packaging Type: Loose, High Protein at ₹ 50 ...",
+        "source_page_url": "https://www.indiamart.com/proddetail/organic-paddy-rice-2850325908830.html",
+        "reason": "Raw paddy rice was not poha/flattened rice; alternative poha source still allowed."
+      }
+    ],
+    "OPP-0029": [
+      {
+        "source_title": "Moong Dal - Green Gram Moong Manufacturer from Latur",
+        "source_page_url": "https://www.indiamart.com/shubham-agro-industries/moong-dal.html",
+        "reason": "Loose moong dal was not moong badi/mangodi; alternative source still allowed."
+      }
+    ],
+    "OPP-0085": [
+      {
+        "source_title": "Indian Sweet Rasgulla Gift Pack 1 Kg at Best Price in Bhiwani | Ganpati ...",
+        "source_page_url": "https://www.tradeindia.com/products/rasgulla-gift-pack-with-9-months-of-shelf-life-8473228.html",
+        "reason": "Ready-made rasgulla gift pack was not chhena/rasgulla base; alternative source still allowed."
+      }
+    ],
+    "KBR-03-086": [
+      {
+        "source_title": "Indian Sarsaparilla / Sariva Extract",
+        "source_page_url": "https://www.hbiochemie.com/products/indian-sarsaparilla-sariva-hemidesmus-indicus",
+        "reason": "Gomutra ark source is a branded retail product listing; retry with a brand-free product-type source."
+      },
+      {
+        "source_title": "Vedalex Gomutra Ark Amritam Ayurvedic Distillate at ₹ 260/bottle ...",
+        "source_page_url": "https://www.indiamart.com/proddetail/vedalex-gomutra-ark-amritam-ayurvedic-distillate-2858760123062.html",
+        "reason": "Gomutra ark source is a branded retail product listing; retry with a brand-free product-type source."
       }
     ]
   }
