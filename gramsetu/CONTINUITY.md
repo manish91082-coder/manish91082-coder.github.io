@@ -4084,3 +4084,17 @@
 - Publication recovery: race-safe fetch/reset/re-aggregate/Neon-sync/push loop prevents concurrent main updates from losing the gallery.
 - Image policy: exact SKU/product form and brand-free screen; preview candidates are not production-approved. Human review and rights clearance remain separate production gates.
 - Next: verify GitHub Pages and HTML/Neon unique SKU reconciliation before dispatching the next bounded wave.
+
+
+## Wave 8 publication reconciliation and Wave 9 Commons fallback · 2026-12-09
+
+- Wave 8 run `48239387159` completed SUCCESS: 20/20 shards, aggregate SUCCESS, Neon sync SUCCESS, 19 unique WebP candidates, 181 pending. Gallery committed; Pages deployment for the preceding public status/dashboard commits succeeded.
+- Neon reconciliation after Wave 8: 1,930 candidate rows / 613 unique SKUs; 81 unique `HTML_EMBEDDED` preview SKUs; 403 unique `WEBP_READY` SKUs; 263 rejected unique SKUs. Status-specific unique SKU counts overlap and must not be summed.
+- Media ledger: 100 rows / 87 unique SKUs; 81 unique HTML-embedded preview SKUs; 75 passed product+brand review; all 81 remain rights pending; 0 production-bucket objects and 0 production-eligible images.
+- GitHub tree: 1,132 image-file paths / 273 unique SKU-named image IDs. 53 overlap with media-ledger HTML embeds; 220 GitHub SKU IDs are not marked embedded; 28 embedded media IDs have no same-SKU-named GitHub file. Treat these as reconciliation states, not final image counts.
+- Live HTML dashboard now distinguishes production embeds (0), preview HTML embeds (81 unique SKU), and visible candidate gallery (434 unique SKU). Candidate and media ledgers are surfaced separately; the main catalogue is not allowed to mislabel previews as production.
+- Candidate ledger backfill reconciled the 34 media-ledger SKUs absent from the old HTML_EMBEDDED candidate ledger. Duplicate shard binaries are now marked REJECTED during final Neon sync. Wave 8's 3 shard-only duplicate records were marked rejected; 4 duplicate-binary pending results are logged.
+- Wave 9 run `48240047371` dispatched: 200 untouched SKUs, 20 workers, prepare + four-script `py_compile` PASS, 0 failures at initial checkpoint. Retry backlog after Wave 8 reconciliation: 781.
+- Discovery expansion: four search threads per shard, 35 DDG results/query, Commons image-search fallback retaining license metadata; strict form/brand/source gates remain. Commons results remain rights UNKNOWN until reviewed.
+- Retry dispatcher now also listens for completion of the V7 workflow, so the next bounded wave can start immediately after a successful run instead of waiting for the 30-minute schedule.
+- Production eligible remains 0; human review and rights clearance remain separate gates.
