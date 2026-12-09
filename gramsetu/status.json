@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T17:46:47.643Z",
+  "updated_at": "2026-12-09T17:49:08.580Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Round 12 run 48360587546: 20/20 shards, aggregate and Neon sync succeeded. Manual audit quarantined 10 exact source mismatches; Neon reconciled exactly those 10 rows to REJECTED/REJECT and refreshed public snapshot. Seven candidates remain preview-only (rights UNKNOWN). Worker identity/product-form gates patched in cc35b206dcad0243c11074f57a1478a30caf30b7; code preflight and latest Pages deployment are being verified. Main catalogue HTML unchanged; production-approved 0.",
+  "site_status": "Round 12 run 48360587546: 17 candidates initially retained. Manual source and pixel audit rejected 13 exact assets; Neon records and public snapshot reconciled. Four visually plausible candidates remain preview-only, rights UNKNOWN. Worker exact-identity gates patched and code preflight passed; current Pages deployment is being verified. Main catalogue unchanged; human-approved 0, production-approved 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -13764,8 +13764,8 @@
     "raw_candidate_images": 18,
     "candidate_images": 17,
     "source_qa_rejected": 1,
-    "manual_source_qa_rejected_after_audit": 10,
-    "remaining_provisional_candidates": 7,
+    "manual_source_qa_rejected_after_audit": 13,
+    "remaining_provisional_candidates": 4,
     "pending_or_skipped": 183,
     "zero_download_candidate_skus": 70,
     "production_eligible": 0,
@@ -13778,8 +13778,8 @@
     "pages_deployment": "SUCCESS",
     "neon_reconciliation": {
       "status": "COMPLETED",
-      "exact_rows_rejected": 10,
-      "provisional_rows_remaining": 7,
+      "exact_rows_rejected": 13,
+      "provisional_rows_remaining": 4,
       "older_batches_touched": 0,
       "public_snapshot_refreshed": true
     },
@@ -13795,6 +13795,12 @@
     "latest_pages_deployment": {
       "run_id": 48365668026,
       "status": "QUEUED"
+    },
+    "pixel_audit": {
+      "status": "COMPLETED",
+      "reviewed": 7,
+      "rejected": 3,
+      "provisional_pass": 4
     }
   },
   "response_by_response_html_rule": {
@@ -15322,7 +15328,10 @@
     "MP-0251",
     "KBR-02-059",
     "OPP-0063",
-    "LOCAL-0067"
+    "LOCAL-0067",
+    "FRD-018",
+    "MP-0156",
+    "OPP-0010"
   ],
   "manual_source_reject_reasons": {
     "FRD-063": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed.",
@@ -15398,7 +15407,10 @@
     "MP-0251": "IKEA-branded category-page image is not an exact Gwalior handmade rug SKU/product image; brand/source identity fails policy.",
     "KBR-02-059": "Cow-dung news/article image is not evidence of a genuine animal-bedding product photograph; source is editorial.",
     "OPP-0063": "200 kg industrial orange-juice concentrate drum is packaging/bulk-container imagery, not a brand-free product-only juice/squash photo.",
-    "LOCAL-0067": "Microscope image of flattened rice is not a genuine poha-jalebi product photo and omits the jalebi component of the combo SKU."
+    "LOCAL-0067": "Microscope image of flattened rice is not a genuine poha-jalebi product photo and omits the jalebi component of the combo SKU.",
+    "FRD-018": "Full-resolution pixel audit shows visible OotyMart retailer watermark; asset rejected under brand-free policy.",
+    "MP-0156": "Full-resolution pixel audit shows only a labelled tomato-chutney retail pouch; user requires product-only imagery, not packaging.",
+    "OPP-0010": "Full-resolution pixel audit shows Amaro branded retail packet/logo; asset rejected under brand-free policy."
   },
   "manual_source_reject_sources": {
     "CRAFT-0057": [
@@ -16053,6 +16065,27 @@
         "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFlattened_rice_under_a_microscope_1.jpg",
         "reason": "Microscope image of flattened rice is not a genuine poha-jalebi product photo and omits the jalebi component of the combo SKU."
       }
+    ],
+    "FRD-018": [
+      {
+        "source_title": "Rava 500g Online Fresh Sooji Semolina Ooty Home Delivery - Ooty Mart",
+        "source_page_url": "https://ootymart.com/product/rava-500g-sooji-ooty-home-delivery/",
+        "reason": "Full-resolution pixel audit shows visible OotyMart retailer watermark; asset rejected under brand-free policy."
+      }
+    ],
+    "MP-0156": [
+      {
+        "source_title": "Red Original Taste Tomato Chutney For Eating at Best Price in Ulhasnagar | Mahavir Enterprises",
+        "source_page_url": "https://www.tradeindia.com/products/original-taste-tomato-chutney-for-eating-8364546.html",
+        "reason": "Full-resolution pixel audit shows only a labelled tomato-chutney retail pouch; user requires product-only imagery, not packaging."
+      }
+    ],
+    "OPP-0010": [
+      {
+        "source_title": "Foxtail Millet Kangni – Amaro Foods",
+        "source_page_url": "https://amarofoods.in/product/foxtail-millet-kangni-kang/",
+        "reason": "Full-resolution pixel audit shows Amaro branded retail packet/logo; asset rejected under brand-free policy."
+      }
     ]
   },
   "round6_audit": {
@@ -16113,8 +16146,8 @@
     "raw_candidate_images": 18,
     "candidate_images_retained": 17,
     "source_qa_rejected": 1,
-    "source_qa_rejected_after_manual_audit": 10,
-    "provisional_candidates_after_manual_audit": 7,
+    "source_qa_rejected_after_manual_audit": 13,
+    "provisional_candidates_after_manual_audit": 4,
     "pending_or_skipped": 183,
     "final_neon_candidate_rows_upserted": 17,
     "gallery_published": true,
@@ -16132,16 +16165,20 @@
       "FRD-024",
       "KBR-02-059",
       "OPP-0063",
-      "LOCAL-0067"
+      "LOCAL-0067",
+      "FRD-018",
+      "MP-0156",
+      "OPP-0010"
     ],
     "note": "Ten exact retained sources quarantined after manual source/product-form/brand/editorial audit. Seven candidates remain preview-only and require visual and rights QA; none are approved for production.",
     "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/",
-    "gallery_visible_preview_candidates": 7,
-    "gallery_quarantined_candidates": 10,
-    "neon_status": "17 Round 12 rows reconciled: 10 exact source mismatches REJECTED/REJECT; 7 remain WEBP_READY/PENDING/PENDING/UNKNOWN",
+    "gallery_visible_preview_candidates": 4,
+    "gallery_quarantined_candidates": 13,
+    "neon_status": "17 Round 12 rows reconciled: 13 rejected, 4 remain WEBP_READY/PENDING/PENDING/UNKNOWN",
     "neon_reconciled_at": "2026-12-09T17:46:47.643Z",
     "older_batches_touched": 0,
-    "worker_quality_patch_commit": "cc35b206dcad0243c11074f57a1478a30caf30b7"
+    "worker_quality_patch_commit": "cc35b206dcad0243c11074f57a1478a30caf30b7",
+    "pixel_audit_status": "7 reviewed; 3 rejected; 4 preview-only"
   },
   "catalogue_html_audit": {
     "file": "gramsetu/index.html",
@@ -16155,11 +16192,22 @@
   },
   "neon_reconciliation": {
     "run_id": "48360587546",
-    "exact_rejected_rows": 10,
-    "remaining_preview_only_rows": 7,
+    "exact_rejected_rows": 13,
+    "remaining_preview_only_rows": 4,
     "production_eligible": 0,
     "public_snapshot_refreshed": true,
     "older_batches_touched": 0,
-    "updated_at": "2026-12-09T17:46:47.643Z"
+    "updated_at": "2026-12-09T17:49:08.580Z",
+    "pixel_audit_reject_ids": [
+      "FRD-018",
+      "MP-0156",
+      "OPP-0010"
+    ],
+    "pixel_audit_pass_preview_ids": [
+      "FRD-016",
+      "FRD-035",
+      "MP-0267",
+      "OPP-0066"
+    ]
   }
 }

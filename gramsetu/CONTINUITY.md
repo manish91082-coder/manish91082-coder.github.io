@@ -4465,3 +4465,11 @@
 - Worker patch commit `54ed676cdc1c6d4e146bda3589db9431ef728eeb` tightened source rules; follow-up commit `cc35b206dcad0243c11074f57a1478a30caf30b7` added Hindi identity aliases for अरहर/तुअर, चना दाल, छेना and जलेबी. Product-form gates now cover toor dal, split chana dal, cow-dung acoustic panel, animal bedding, handmade carpet, poha-jalebi combo; brand/background/bulk-drum false positives are blocked.
 - First Pages deployment attempt for status commit `85d104375d5bc2d866dcec962bd03fad6481213f` failed only because GitHub Pages reported another deployment still in progress for commit `101bd71aeeff4d9c6f36617d9749955ed1f14d00`. The failed deploy job was retried; run `48363171878` was in progress at last check. New worker commit has preflight run `48365669279` in progress and Pages run `48365668026` queued. Verify final run outcomes and live gallery before claiming deployment.
 - Do not launch a full 200-SKU wave until the new worker preflight passes and a small controlled sample proves improved precision. Keep the seven preview candidates out of the main catalogue until visual/product-form/brand and rights checks pass. Production-approved remains 0.
+
+
+## Round 12 pixel audit extension — 2026-12-09T17:49:08.580Z
+
+- Downloaded and inspected the original WebP binaries from the Round 12 GitHub Actions shard artifacts, not merely their source-page titles. Seven remaining preview images were reviewed at pixel level.
+- Three additional assets failed the user’s no-brand/no-packaging requirement: `FRD-018` has a visible OotyMart watermark; `MP-0156` is only a labelled tomato-chutney pouch; `OPP-0010` is an Amaro branded packet. Their gallery cards are removed, exact source records are marked rejected in Neon, and exact sources are added to the retry hold registry. Product identity may be correct for some, but the image asset is not acceptable.
+- Four candidates remain visually plausible and preview-only: `FRD-016` (sattu), `FRD-035` (fenugreek seeds), `MP-0267` (mawa/khoya), `OPP-0066` (custard apple pulp). All rights remain UNKNOWN. Human approval 0; production approval 0.
+- Round 12 total now: 13 of 17 candidate assets quarantined/rejected; 4 preview-only. Public snapshot refreshed. The main product catalogue HTML remains unchanged.
