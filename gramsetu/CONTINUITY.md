@@ -4073,3 +4073,14 @@
 - Aggregator `scripts/gramsetu_parallel_wave_aggregate_v7.py` now applies `SOURCE_QA_REJECT-v1` before candidate gallery publication. Worker remains BRAND-FREE-v2 + SKU-FORM-GATES-v5.
 - Recovery-aware dispatcher `48075422465` SUCCESS. Wave 6 run `48075453135` active with 200 untouched IDs; manifest `MANIFEST-AUTO-RETRY-20261208T135524Z.json`; zero overlap; 20 workers dispatched; prepare and py_compile preflight PASS; 0 failures at initial check.
 - Remaining retry backlog is 852 IDs. Wave 6 is the current resume pointer. Do not count technical candidates as approved images; production eligible remains 0 and rights UNKNOWN.
+
+
+## V7 retry gallery recovery · 48075453135
+
+- Source execution: GitHub Actions run 48075453135; original shard artifacts recovered without rediscovery.
+- Reconciled request: 200 SKUs; 33 candidate images; 167 pending/skipped.
+- Aggregate: SUCCESS; gallery WebP files, index and results generated from original shard artifacts.
+- Neon: incremental shard sync plus final consolidated sync; candidate-only, rights UNKNOWN, production eligible 0.
+- Publication recovery: race-safe fetch/reset/re-aggregate/Neon-sync/push loop prevents concurrent main updates from losing the gallery.
+- Image policy: exact SKU/product form and brand-free screen; preview candidates are not production-approved. Human review and rights clearance remain separate production gates.
+- Next: verify GitHub Pages and HTML/Neon unique SKU reconciliation before dispatching the next bounded wave.
