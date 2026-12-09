@@ -4307,3 +4307,14 @@
 - Reconciled existing `gramsetu/status.json` and `gramsetu/parallel-image-factory-v3/AUTO-RETRY-STATE.json`; no new continuity files created. Round 7 state is COMPLETED, 20 shards completed, 0 active/queued, aggregate/Neon/gallery SUCCESS, Pages run `48322857539` SUCCESS.
 - Next action: bounded dispatcher must consume Round 7's 193 pending/no-clean-match SKUs plus the five source-rejected retryable SKUs, carry forward exact URL/title exclusions, and queue the next 20-worker wave. Verify the new manifest contains all five exact source exclusions before dispatch. Continue through Neon, gallery, and Pages reconciliation.
 - Mission remains unchanged: publish 1,000 unique, real, SKU-matched product images in the main GramSetu HTML catalogue; maintain separate candidate, preview, rights-cleared and production-approved counts. No fake images, no brand packaging/logo, no false completion claims.
+
+
+## V7 Recovery Resume — Round 8 dispatched and 20 workers active — 2026-12-09 20:28 IST
+
+- Round 7 was reconciled as COMPLETED; Pages run `48322857539` verified SUCCESS for commit `4cdde68c084144cb22ec99553f7c67ed7f9cfcc6`.
+- Added five retryable exact-source exclusions to the existing source-reject registry and verified the updated manifest generation. The new Round 8 manifest has 200 SKU entries and carries 50 rejected source URL/title references across 23 selected SKUs. The five newly audited IDs remain in the retry backlog until selected; they are not falsely marked production-approved.
+- Retry dispatcher run `48324134249` completed its queue-commit step successfully and dispatched V7 run `48324177484`.
+- Active manifest: `gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T142801Z.json`; `EXECUTE-V7.json` points to this exact manifest.
+- Round 8 Prepare SUCCESS; all 20/20 discovery workers are now IN_PROGRESS, 0 queued. No candidate yield is claimed yet.
+- Existing `gramsetu/status.json` and `gramsetu/parallel-image-factory-v3/AUTO-RETRY-STATE.json` updated with Round 8 run/manifest state. No new continuity files created.
+- Next checkpoint: wait for all 20 shards, then inspect candidate/source/form match, aggregate, Neon sync, gallery commit and Pages deployment. Production eligibility remains 0 until visual, brand, product-form and rights gates pass.
