@@ -45,6 +45,29 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
         """)
         cand_rows,cand_skus,cand_embedded,cand_webp,cand_rejected=cur.fetchone()
         cur.execute("""
+            SELECT asset_status,COUNT(*),COUNT(DISTINCT product_id)
+            FROM public.gramsetu_image_candidates GROUP BY asset_status
+        """)
+        status_rows={}; status_unique_skus={}
+        for asset_status,row_count,sku_count in cur.fetchall():
+            status_rows[str(asset_status)]=row_count
+            status_unique_skus[str(asset_status)]=sku_count
+        cur.execute("""
+            SELECT COUNT(*) FILTER (WHERE binary_sha256 IS NOT NULL),
+                   COUNT(DISTINCT binary_sha256) FILTER (WHERE binary_sha256 IS NOT NULL),
+                   COUNT(*) FILTER (WHERE asset_status='HTML_EMBEDDED' AND binary_sha256 IS NOT NULL)
+            FROM public.gramsetu_image_candidates
+        """)
+        webp_hashed_rows,webp_unique_hashes,html_embedded_hashed_rows=cur.fetchone()
+        cur.execute("""
+            SELECT COUNT(*) FILTER (WHERE sha256_verified=true),
+                   COUNT(DISTINCT product_id) FILTER (WHERE sha256_verified=true),
+                   COUNT(*) FILTER (WHERE preview_only=true),
+                   COUNT(DISTINCT product_id) FILTER (WHERE preview_only=true)
+            FROM public.gramsetu_media_assets
+        """)
+        media_sha256_rows,media_sha256_skus,media_preview_rows,media_preview_skus=cur.fetchone()
+        cur.execute("""
             SELECT COUNT(*),COUNT(DISTINCT product_id),
                    COUNT(*) FILTER (WHERE html_embedded=true),
                    COUNT(DISTINCT product_id) FILTER (WHERE html_embedded=true),
@@ -91,7 +114,10 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
         status["candidate_ledger"]={
             "rows":cand_rows,"unique_skus":cand_skus,
             "html_embedded_unique_skus":cand_embedded,
-            "webp_ready_unique_skus":cand_webp,"rejected_unique_skus":cand_rejected
+            "webp_ready_unique_skus":cand_webp,"rejected_unique_skus":cand_rejected,
+            "status_rows":status_rows,"status_unique_skus":status_unique_skus,
+            "webp_hashed_rows":webp_hashed_rows,"webp_unique_hashes":webp_unique_hashes,
+            "html_embedded_hashed_rows":html_embedded_hashed_rows
         }
         status["media_assets_ledger"]={
             "rows":media_rows,"unique_skus":media_skus,
@@ -99,10 +125,28 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             "html_embedded_unique_skus":media_embedded_skus,
             "product_brand_pass_unique_skus":media_pass,
             "rights_pending_unique_skus":media_rights_pending,
-            "rights_cleared_unique_skus":media_rights_cleared
+            "rights_cleared_unique_skus":media_rights_cleared,
+            "sha256_verified_rows":media_sha256_rows,
+            "sha256_verified_unique_skus":media_sha256_skus,
+            "preview_only_rows":media_preview_rows,
+            "preview_only_unique_skus":media_preview_skus,
+            "production_bucket_objects":0
         }
+        audit=status.get("dashboard_reconciliation",{})
+        audit["image_candidate_ledger"]=status["candidate_ledger"]
+        audit["media_assets_ledger"]=status["media_assets_ledger"]
+        audit["public_snapshot"]={
+            **audit.get("public_snapshot",{}),
+            "records":len(visual_candidates),"unique_skus":len(visual_candidates),
+            "asset_status_rows":status_rows,"asset_status_unique_skus":status_unique_skus,
+            "note":"Live unique-SKU candidate snapshot; preview-only, not production approval."
+        }
+        status["dashboard_reconciliation"]=audit
         status["main_html_image_unique_skus"]=media_embedded_skus
+        status["preview_html_embedded_unique_skus"]=media_embedded_skus
         status["preview_candidate_visible_unique_skus"]=visible_count
+        status["production_embedded_images"]=0
+        status["html_embedded_new"]=0
         status["production_eligible"]=0
         status["rights_status"]="UNKNOWN"
 
