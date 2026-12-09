@@ -1,5 +1,6 @@
 import hashlib, html, json, os, shutil, re
 from pathlib import Path
+from urllib.parse import urlparse
 
 SOURCE_QA_REJECT = re.compile(
     r"png image|transparent png|pngplay|free download|svg .*symbol|interdiction|marketing: definition|web.story|"
@@ -31,7 +32,7 @@ def source_qa_reason(item, manual_source_reject_sources=None):
         parsed=urlparse(str(value or ""))
         return (parsed.netloc.lower()+parsed.path.rstrip("/")).strip()
     def _title_key(value):
-        return re.sub(r"\\s+"," ",str(value or "").strip().casefold()).rstrip(" .…")
+        return re.sub(r"\s+"," ",str(value or "").strip().casefold()).rstrip(" .…")
     for rejected in (manual_source_reject_sources or {}).get(pid,[]):
         old_url=_source_key(rejected.get("source_page_url",""))
         old_title=_title_key(rejected.get("source_title",""))
