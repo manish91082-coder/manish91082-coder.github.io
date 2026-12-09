@@ -225,6 +225,10 @@ for field in ["new_webp_files","review_webp_files"]:
     status[field]=int(status.get(field,0))+len(added)
 # Keep embed counters tied to the independently reconciled media-assets ledger.
 # Never inflate HTML counters when only a standalone review gallery was created.
+manual_rejects={str(x) for x in status.get("manual_source_reject_ids",[])}
+newly_accepted_ids={str(x.get("product_id")) for x in candidates if x.get("product_id")}
+if manual_rejects & newly_accepted_ids:
+    status["manual_source_reject_ids"]=sorted(manual_rejects-newly_accepted_ids)
 status["latest_v7_run"]={
     "run_id":run_id,"requested_skus":requested,"candidate_images":len(candidates),
     "pending_or_skipped":len(pending),"dashboard_candidates_added":len(added),
