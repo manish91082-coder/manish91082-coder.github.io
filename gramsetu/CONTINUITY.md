@@ -4259,3 +4259,15 @@
 - Retry limit remains 6. Round 4 retry deadlock was fixed; source-specific rejects are requeued only to seek alternative sources, not to reuse rejected URLs.
 - Triggered next bounded retry wave by updating `AUTO-RETRY-TRIGGER.json` (retry_attempt 21). Verify dispatcher success, next manifest, V7 run ID, all 20 shards, aggregate, Neon sync, gallery, Pages deployment and live HTML.
 - Scope remains only GramSetu V7 and canonical repository `manish91082-coder/manish91082-coder.github.io`. No fabricated images; candidate preview remains distinct from product approval.
+
+
+## V7 Recovery Resume — Round 6 running, dispatcher push race fixed — 2026-12-09 19:43 IST
+
+- Round 5 verification complete: run `48318968270`, 20/20 shards, aggregate, Neon sync, gallery and Pages deployment success. Result: 14 raw candidates, 6 WEBP_READY candidate-only records, 8 source-QA rejects, 1 duplicate binary reject, 186 pending/no-clean-match. The six candidate-only records still have brand/form PENDING and rights UNKNOWN; production-approved remains 0.
+- Eight exact rejected source URLs/titles and reasons were retained in status. Worker already has `manual_rejected_source_urls` / `manual_rejected_source_titles` filtering; the next retry manifest confirms prior rejected-source counts are injected per SKU.
+- First Round 6 dispatcher run `48320583321` failed at Git push (fetch-first rejection) after preparing 200 SKUs. This was a concurrent-main race, not a discovery or Neon failure.
+- Fixed `.github/workflows/gramsetu-zero-cost-retry-dispatcher.yml`: commit step now refreshes origin/main, resets local checkout, recomputes the bounded manifest/state from latest canonical data, and retries push up to five times with backoff. Code preflight passed.
+- Retried controller run `48320755703` SUCCESS. It committed and dispatched Round 6 V7 run `48320802445`, manifest `MANIFEST-AUTO-RETRY-20261209T141112Z.json`, 200 SKUs. Manifest confirms prior rejected-source URLs/titles are included (1–2 rejected source references on sampled SKUs).
+- Round 6 V7 latest check: prepare SUCCESS, 18 discovery shards in progress, 2 queued; Neon has no interim batch rows yet. Do not infer failure or final yield before aggregation.
+- Round-six worker changes include exact rejected-source URL/title filtering, curated Commons original-upload URL priority, licensed-source ranking, and stronger editorial/forum URL rejection.
+- Continue only GramSetu V7. Await all 20 shards, aggregate, Neon sync, gallery, Pages deployment, and live HTML reconciliation. No production approval without rights/brand/product-form checks.
