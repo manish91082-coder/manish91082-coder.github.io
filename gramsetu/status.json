@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T14:05:25.329937+00:00",
+  "updated_at": "2026-12-09T14:08:10.045Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Recovery round 4 run 48316872177 completed: 20/20 shards, aggregate, Neon sync and gallery publication SUCCESS. Ten gallery candidates were published; eight were rejected in post-audit (five additional source-QA rejects were caught before final acceptance, including repeat sources and one branded Gomutra Ark listing). Two candidate-only images remain: KBR-02-064 cow-dung name plate and KBR-02-032 cow-dung planter. 190 SKUs remain pending/no-clean-match or source-QA hold. Across rounds 1–4: 35 gallery candidate files, 20 unique manual source-reject SKUs and 14 candidate-only retained images; production-approved 0. The next wave will carry rejected source URLs into worker manifests so the same bad pages are not selected again.",
+  "site_status": "Recovery round 5 run 48318968270 COMPLETED: 20/20 shards, aggregate, Neon sync and gallery publication SUCCESS. 14 candidates passed automated publication; 4 more were rejected by automated source QA and 1 duplicate was removed. Manual audit rejected 8 of the 14 published candidates; 6 remain candidate-only: FRD-015 besan (Public Domain), MP-0131 toor dal, KBR-02-056 cow-dung biofertilizer, MP-0150 Ratlami sev, LOCAL-0037 jalebi-rabri (CC BY 3.0), LOCAL-0038 Sulaimani tea (CC BY-SA 4.0). Across rounds 1–5: 49 gallery candidate files, 29 unique manual source-reject SKUs and 20 candidate-only retained images. Main HTML has 586 dynamic candidate cards and 81 media-ledger HTML-embedded unique SKUs; production-approved 0. Next wave will carry exact rejected source URLs into worker manifests and prioritize curated/licensed sources.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -1553,13 +1553,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/FRD-043.webp",
       "source_page_url": "https://khuvi.com/products/green-gram-moong",
       "source_title": "Green Gram (Moong) – Khuvi Organics",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48318968270",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/FRD-043.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/FRD-043.webp",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Peanut-oil SKU matched green gram/moong; wrong product."
     },
     {
       "product_id": "FRD-047",
@@ -2723,13 +2725,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/KBR-01-078.webp",
       "source_page_url": "https://www.indiamart.com/proddetail/doodh-pak-19191944897.html",
       "source_title": "Macwins food Doodh Pak, Packaging Size: 78g at ₹ 180/packet in Surat ...",
-      "asset_status": "WEBP_READY",
-      "visual_brand_status": "PENDING",
+      "asset_status": "REJECTED",
+      "visual_brand_status": "REJECT",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48318968270",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/KBR-01-078.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/KBR-01-078.webp",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Doodh Pak image is a branded packaged retail listing; loose product-only image required."
     },
     {
       "product_id": "KBR-01-079",
@@ -3038,13 +3042,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/KBR-01-100.webp",
       "source_page_url": "https://www.coracaoconfections.com/collections/hot-chocolate",
       "source_title": "Vegan Hot Chocolate: Dairy-Free, Organic Mixes | Coracao",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48318968270",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/KBR-01-100.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/KBR-01-100.webp",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Hot chocolate dairy-base SKU matched a vegan hot-chocolate collection; wrong product form."
     },
     {
       "product_id": "KBR-01-101",
@@ -7973,13 +7979,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/MP-0059.webp",
       "source_page_url": "https://www.daraz.pk/products/kodo-millet-flour-454g-i429880879.html",
       "source_title": "Kodo Millet Flour-454g | Daraz.pk",
-      "asset_status": "WEBP_READY",
-      "visual_brand_status": "PENDING",
+      "asset_status": "REJECTED",
+      "visual_brand_status": "REJECT",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48318968270",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/MP-0059.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/MP-0059.webp",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Kodo millet flour source is a branded/packaged retail listing; brand-free loose flour photo required."
     },
     {
       "product_id": "MP-0060",
@@ -8963,13 +8971,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/MP-0158.webp",
       "source_page_url": "https://cobetter.com/technical/high-performance-lifecube-ft-frozen-storage-container-validated-from-film-to-function.html",
       "source_title": "High-Performance Lifecube FT Frozen Storage Container--Validated from ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48318968270",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/MP-0158.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/MP-0158.webp",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Custard-apple pulp SKU matched a frozen-storage container article; wrong product."
     },
     {
       "product_id": "MP-0159",
@@ -9158,13 +9168,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/MP-0172.webp",
       "source_page_url": "https://www.contrado.co.uk/blog/bespoke-wedding-fabric-and-accessories-how-bridal-designers-use-contrado/",
       "source_title": "Bespoke Wedding Fabric & Accessories | Contrado",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48318968270",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/MP-0172.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/MP-0172.webp",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Fabric-accessories SKU matched a wedding-fabric editorial article, not a product photo."
     },
     {
       "product_id": "MP-0173",
@@ -9293,13 +9305,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/MP-0184.webp",
       "source_page_url": "https://dir.indiamart.com/impcat/mahua-flower.html",
       "source_title": "Mahua Flower - Wholesale Price & Mandi Rate for Mahua Flower",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48318968270",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/MP-0184.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/MP-0184.webp",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Mahua seed-oil soap SKU matched a Mahua flower listing; wrong product form."
     },
     {
       "product_id": "MP-0241",
@@ -10103,13 +10117,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/OPP-0085.webp",
       "source_page_url": "https://www.indiamart.com/chandigarh-sweets-limited-chandigarh/sweets.html",
       "source_title": "Sweets - Traditional Indian Sweets Manufacturer from Chandigarh",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48318968270",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/OPP-0085.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/OPP-0085.webp",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Chhena/rasgulla base SKU matched a generic sweets catalogue page, not the exact product."
     },
     {
       "product_id": "OPP-0086",
@@ -13042,8 +13058,9 @@
     "duplicate_binary_rejected": 1,
     "commons_candidates": 3,
     "commons_license_sample": "Public domain",
-    "usable_candidate_images_after_source_qa": 14,
-    "source_qa_rejected_after_audit": 4
+    "usable_candidate_images_after_source_qa": 6,
+    "source_qa_rejected_after_audit": 8,
+    "neon_sync_status": "SUCCESS"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -14233,9 +14250,9 @@
     "candidate_ledger_rows": 2251,
     "candidate_ledger_unique_skus": 704,
     "candidate_ledger_html_embedded_unique_skus": 81,
-    "candidate_ledger_webp_ready_unique_skus": 468,
-    "candidate_ledger_rejected_unique_skus": 324,
-    "candidate_visible_unique_skus": 594,
+    "candidate_ledger_webp_ready_unique_skus": 460,
+    "candidate_ledger_rejected_unique_skus": 330,
+    "candidate_visible_unique_skus": 586,
     "html_product_brand_pass_unique_skus": 75,
     "html_rights_pending_unique_skus": 81,
     "html_rights_cleared_unique_skus": 0,
@@ -14245,18 +14262,20 @@
     "qa_rejected_skus_with_alternative_candidates": 125,
     "qa_rejected_skus_still_hidden": 50,
     "main_html_static_sku_image_refs": 79,
-    "main_html_dynamic_candidate_cards": 594,
-    "main_html_unique_sku_images": 594,
+    "main_html_dynamic_candidate_cards": 586,
+    "main_html_unique_sku_images": 586,
     "main_html_static_img_tags": 156,
-    "main_html_estimated_img_tags": 750,
-    "github_image_count_basis": "tracked Git tree plus current gallery images staged by this run; shard artifacts excluded",
-    "github_webp_file_paths": 1240,
-    "github_unique_webp_sku_ids": 646,
-    "candidate_ledger_webp_ready_rows": 604,
-    "candidate_ledger_remote_candidate_rows": 803,
-    "candidate_ledger_rejected_rows": 629,
+    "main_html_estimated_img_tags": 742,
+    "github_image_count_basis": "Committed Git tree plus current run gallery images only; shard artifacts excluded.",
+    "github_webp_file_paths": 1254,
+    "github_unique_webp_sku_ids": 659,
+    "candidate_ledger_webp_ready_rows": 612,
+    "candidate_ledger_remote_candidate_rows": 811,
+    "candidate_ledger_rejected_rows": 662,
     "candidate_ledger_pending_rows": 32,
-    "candidate_ledger_html_embedded_rows": 134
+    "candidate_ledger_html_embedded_rows": 134,
+    "candidate_ledger_remote_candidate_unique_skus": 536,
+    "candidate_ledger_pending_unique_skus": 23
   },
   "candidate_ledger": {
     "rows": 2251,
@@ -14298,7 +14317,7 @@
   },
   "main_html_image_unique_skus": 81,
   "preview_html_embedded_unique_skus": 81,
-  "preview_candidate_visible_unique_skus": 594,
+  "preview_candidate_visible_unique_skus": 586,
   "production_embedded_images": 0,
   "production_eligible": 0,
   "qa_rejected_source_sku_ids": [
@@ -14517,7 +14536,15 @@
     "MP-0029",
     "MP-0176",
     "OPP-0012",
-    "OPP-0029"
+    "OPP-0029",
+    "MP-0184",
+    "FRD-043",
+    "KBR-01-078",
+    "KBR-01-100",
+    "MP-0059",
+    "OPP-0085",
+    "MP-0158",
+    "MP-0172"
   ],
   "manual_source_reject_reasons": {
     "FRD-063": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed.",
@@ -14528,7 +14555,7 @@
     "KBR-04-091": "Packaging-trends editorial article was not a product pack; alternative source still allowed.",
     "KBR-04-063": "Generic biological-treatment category page lacked exact SKU evidence; alternative source still allowed.",
     "OPP-0012": "Raw paddy rice was not poha/flattened rice; alternative poha source still allowed.",
-    "OPP-0085": "Ready-made rasgulla gift pack was not chhena/rasgulla base; alternative source still allowed.",
+    "OPP-0085": "Chhena/rasgulla base SKU matched a generic sweets catalogue page, not the exact product.",
     "OPP-0029": "Loose moong dal was not moong badi/mangodi; alternative source still allowed.",
     "MP-0176": "Single-ingredient kodo flour was not the kodo-kutki blend; alternative source still allowed.",
     "KBR-06-097": "Cow-dung-cake-only pack was not the full village-industry mega pack; alternative source still allowed.",
@@ -14540,7 +14567,14 @@
     "KBR-04-006": "Bio-CNG SKU matched a LinkedIn editorial article, not an exact product photograph.",
     "KBR-01-103": "Lactose image is a branded retail product/packaging image; brand-free loose powder photo required.",
     "FRD-056": "Detergent powder SKU matched leek powder; wrong commodity.",
-    "KBR-03-086": "Gomutra ark source is a branded retail product listing; retry with a brand-free product-type source."
+    "KBR-03-086": "Gomutra ark source is a branded retail product listing; retry with a brand-free product-type source.",
+    "MP-0184": "Mahua seed-oil soap SKU matched a Mahua flower listing; wrong product form.",
+    "FRD-043": "Peanut-oil SKU matched green gram/moong; wrong product.",
+    "KBR-01-078": "Doodh Pak image is a branded packaged retail listing; loose product-only image required.",
+    "KBR-01-100": "Hot chocolate dairy-base SKU matched a vegan hot-chocolate collection; wrong product form.",
+    "MP-0059": "Kodo millet flour source is a branded/packaged retail listing; brand-free loose flour photo required.",
+    "MP-0158": "Custard-apple pulp SKU matched a frozen-storage container article; wrong product.",
+    "MP-0172": "Fabric-accessories SKU matched a wedding-fabric editorial article, not a product photo."
   },
   "manual_source_reject_sources": {
     "CRAFT-0057": [
@@ -14686,6 +14720,11 @@
         "source_title": "Indian Sweet Rasgulla Gift Pack 1 Kg at Best Price in Bhiwani | Ganpati ...",
         "source_page_url": "https://www.tradeindia.com/products/rasgulla-gift-pack-with-9-months-of-shelf-life-8473228.html",
         "reason": "Ready-made rasgulla gift pack was not chhena/rasgulla base; alternative source still allowed."
+      },
+      {
+        "source_title": "Sweets - Traditional Indian Sweets Manufacturer from Chandigarh",
+        "source_page_url": "https://www.indiamart.com/chandigarh-sweets-limited-chandigarh/sweets.html",
+        "reason": "Chhena/rasgulla base SKU matched a generic sweets catalogue page, not the exact product."
       }
     ],
     "KBR-03-086": [
@@ -14698,6 +14737,55 @@
         "source_title": "Vedalex Gomutra Ark Amritam Ayurvedic Distillate at ₹ 260/bottle ...",
         "source_page_url": "https://www.indiamart.com/proddetail/vedalex-gomutra-ark-amritam-ayurvedic-distillate-2858760123062.html",
         "reason": "Gomutra ark source is a branded retail product listing; retry with a brand-free product-type source."
+      }
+    ],
+    "MP-0184": [
+      {
+        "source_title": "Mahua Flower - Wholesale Price & Mandi Rate for Mahua Flower",
+        "source_page_url": "https://dir.indiamart.com/impcat/mahua-flower.html",
+        "reason": "Mahua seed-oil soap SKU matched a Mahua flower listing; wrong product form."
+      }
+    ],
+    "FRD-043": [
+      {
+        "source_title": "Green Gram (Moong) – Khuvi Organics",
+        "source_page_url": "https://khuvi.com/products/green-gram-moong",
+        "reason": "Peanut-oil SKU matched green gram/moong; wrong product."
+      }
+    ],
+    "KBR-01-078": [
+      {
+        "source_title": "Macwins food Doodh Pak, Packaging Size: 78g at ₹ 180/packet in Surat",
+        "source_page_url": "https://www.indiamart.com/proddetail/doodh-pak-19191944897.html",
+        "reason": "Doodh Pak image is a branded packaged retail listing; loose product-only image required."
+      }
+    ],
+    "KBR-01-100": [
+      {
+        "source_title": "Vegan Hot Chocolate: Dairy-Free, Organic Mixes | Coracao",
+        "source_page_url": "https://www.coracaoconfections.com/collections/hot-chocolate",
+        "reason": "Hot chocolate dairy-base SKU matched a vegan hot-chocolate collection; wrong product form."
+      }
+    ],
+    "MP-0059": [
+      {
+        "source_title": "Kodo Millet Flour-454g | Daraz.pk",
+        "source_page_url": "https://www.daraz.pk/products/kodo-millet-flour-454g-i429880879.html",
+        "reason": "Kodo millet flour source is a branded/packaged retail listing; brand-free loose flour photo required."
+      }
+    ],
+    "MP-0158": [
+      {
+        "source_title": "High-Performance Lifecube FT Frozen Storage Container--Validated from Film to Function",
+        "source_page_url": "https://cobetter.com/technical/high-performance-lifecube-ft-frozen-storage-container-validated-from-film-to-function.html",
+        "reason": "Custard-apple pulp SKU matched a frozen-storage container article; wrong product."
+      }
+    ],
+    "MP-0172": [
+      {
+        "source_title": "Bespoke Wedding Fabric & Accessories | Contrado",
+        "source_page_url": "https://www.contrado.co.uk/blog/bespoke-wedding-fabric-and-accessories-how-bridal-designers-use-contrado/",
+        "reason": "Fabric-accessories SKU matched a wedding-fabric editorial article, not a product photo."
       }
     ]
   }
