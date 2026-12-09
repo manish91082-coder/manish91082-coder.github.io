@@ -1481,9 +1481,9 @@
     "OPP-0111",
     "OPP-0112"
   ],
-  "last_source_run": "48324177484",
-  "last_evaluated_at": "2026-12-09T15:03:57.638121+00:00",
-  "pending_ids_seen": 194,
+  "last_source_run": "48331578247",
+  "last_evaluated_at": "2026-12-09T15:08:16.227Z",
+  "pending_ids_seen": 196,
   "retry_ids_selected": 200,
   "retry_ids_remaining": 463,
   "retry_ids_exhausted": [
@@ -4212,7 +4212,7 @@
     ],
     "pages_deployment_latest": "Pending final check; newer main commits superseded several intermediate Pages runs."
   },
-  "updated_at": "2026-12-09T15:04:52.945Z",
+  "updated_at": "2026-12-09T15:08:16.227Z",
   "recovery_round_7": {
     "status": "COMPLETED",
     "run_id": "48322243876",
@@ -4287,7 +4287,7 @@
     "no_clean_match": 188
   },
   "recovery_round_9": {
-    "status": "RUNNING",
+    "status": "COMPLETED",
     "run_id": "48331578247",
     "dispatcher_run_id": "48331528561",
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T150357Z.json",
@@ -4299,13 +4299,21 @@
     "selected_skus_with_manual_rejected_sources": 16,
     "manual_rejected_source_urls_and_titles": 18,
     "prepare_status": "SUCCESS",
-    "completed_discovery_shards": 0,
-    "active_discovery_shards": 20,
+    "completed_discovery_shards": 20,
+    "active_discovery_shards": 0,
     "queued_discovery_shards": 0,
-    "aggregate_status": "PENDING",
-    "neon_sync_status": "PENDING",
-    "gallery_published": false,
+    "aggregate_status": "SUCCESS",
+    "neon_sync_status": "SUCCESS",
+    "gallery_published": true,
     "production_eligible": 0,
-    "note": "Round 9 started. Six exact source exclusions from Round 8 are preserved in the canonical reject registry; those six SKUs remain in retry backlog and were not selected in this wave. All manual source exclusions for the 16 selected SKUs are present in the manifest."
+    "note": "Round 9 completed 20/20 shards, aggregate, Neon sync, gallery publication and Pages deployment. Eight raw candidates; four exact sources rejected via manual source QA; four provisional candidates retained; 192 no-clean-match, with production eligible 0.",
+    "gallery_commit": "8b3506a292f2c6343e49ea4c106ee8b1b843ddb9",
+    "pages_deployment": "SUCCESS",
+    "pages_run_id": "48332154190",
+    "raw_candidate_images": 8,
+    "usable_candidate_images_after_source_qa": 4,
+    "source_qa_rejected_after_audit": 4,
+    "no_clean_match": 192,
+    "pending_or_skipped": 196
   }
 }
