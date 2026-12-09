@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next retry wave queued: 200 pending/no-clean-match SKUs from successful source run 48312803215; 20 workers; recovery backlog 481. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0.",
+  "site_status": "Recovery round 4 run 48316872177 COMPLETED: 20/20 shards and aggregate SUCCESS; 10 candidate images passed automated publication, 5 additional shard candidates were rejected by source QA, and 8 of the 10 published candidates were rejected in manual source/product-form/brand audit. Two candidate-only images remain (KBR-02-064 cow-dung name plate; KBR-02-032 cow-dung planter). 190 SKUs remain pending/no-clean-match or source-QA hold; production-approved 0. Across rounds 1–4: 35 gallery candidate files, 21 manual post-audit rejects, 14 candidate-only retained. Retry backlog and manual source rejects are being reconciled for round 5.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -788,13 +788,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/CRAFT-0057.webp",
       "source_page_url": "https://www.vam.ac.uk/blog/projects/working-in-miniature-the-use-of-models-in-contemporary-architectural-practice-some-examples",
       "source_title": "Working in miniature: the use of models in contemporary architectural practice, some examples ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48316872177",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/CRAFT-0057.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/CRAFT-0057.webp",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Khajuraho miniature SKU matched an unrelated architectural-practice editorial article."
     },
     {
       "product_id": "CRAFT-0058",
@@ -1568,13 +1570,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/FRD-048.webp",
       "source_page_url": "https://relishinc.co.za/products/ghee-clarified-butter",
       "source_title": "Ghee | Clarified Butter – RelishInc.co.za",
-      "asset_status": "WEBP_READY",
-      "visual_brand_status": "PENDING",
+      "asset_status": "REJECTED",
+      "visual_brand_status": "REJECT",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48316872177",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/FRD-048.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/FRD-048.webp",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Ghee source is a branded retail product/packaging image; brand-free loose product image required."
     },
     {
       "product_id": "FRD-049",
@@ -1613,13 +1617,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/FRD-056.webp",
       "source_page_url": "https://www.tridge.com/market-overview/leek-powder",
       "source_title": "Leek Powder Suppliers, Export Data & Price Trends | Global Market ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48316872177",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/FRD-056.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/FRD-056.webp",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Detergent powder SKU matched leek powder, an unrelated product."
     },
     {
       "product_id": "FRD-063",
@@ -3023,13 +3029,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-01-103.webp",
       "source_page_url": "https://modernistpantry.com/products/lactose-powder.html",
       "source_title": "Lactose Powder - Modernist Pantry, LLC",
-      "asset_status": "WEBP_READY",
-      "visual_brand_status": "PENDING",
+      "asset_status": "REJECTED",
+      "visual_brand_status": "REJECT",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48316872177",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-01-103.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-01-103.webp",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Lactose image is a branded retail product/packaging image; brand-free loose powder photo required."
     },
     {
       "product_id": "KBR-01-104",
@@ -4763,13 +4771,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-04-004.webp",
       "source_page_url": "https://www.skyscrapercity.com/threads/renewable-energy-for-india.868674/page-69",
       "source_title": "Renewable Energy For India | Page 69 | SkyscraperCity Forum",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48316872177",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-04-004.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-04-004.webp",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Biogas heat-energy SKU matched a generic forum/renewable-energy image, not an exact product."
     },
     {
       "product_id": "KBR-04-005",
@@ -4778,13 +4788,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-04-005.webp",
       "source_page_url": "https://www.indiamart.com/proddetail/commercial-compressed-biogas-plant-2854575059455.html",
       "source_title": "Commercial Compressed Biogas Plant at ₹ 350000000/plant | Biogas Plant ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48316872177",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-04-005.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-04-005.webp",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Compressed-biogas SKU matched plant/equipment imagery, not the gas product."
     },
     {
       "product_id": "KBR-04-006",
@@ -4793,13 +4805,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-04-006.webp",
       "source_page_url": "https://www.linkedin.com/pulse/how-bio-cng-revolutionizing-transport-sector-ftppc",
       "source_title": "How Bio-CNG is Revolutionizing the Transport Sector",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48316872177",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-04-006.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-04-006.webp",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Bio-CNG SKU matched an editorial article cover, not a product photograph."
     },
     {
       "product_id": "KBR-04-007",
@@ -4823,13 +4837,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-04-008.webp",
       "source_page_url": "https://www.tradeindia.com/products/bio-cng-gas-plant-c7693135.html",
       "source_title": "Industrial Bio Cng Gas Plant at 115000000.00 INR in Indore | Finsen ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48316872177",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-04-008.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-04-008.webp",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Industrial Bio-CNG SKU matched plant/equipment imagery, not the gas product."
     },
     {
       "product_id": "KBR-04-010",
@@ -12862,8 +12878,9 @@
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
     "commons_license_sample": "",
-    "usable_candidate_images_after_source_qa": 10,
-    "source_qa_rejected_after_audit": 5
+    "usable_candidate_images_after_source_qa": 2,
+    "source_qa_rejected_after_audit": 8,
+    "neon_sync_status": "SUCCESS"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -14050,7 +14067,7 @@
     "candidate_ledger_html_embedded_unique_skus": 81,
     "candidate_ledger_webp_ready_unique_skus": 462,
     "candidate_ledger_rejected_unique_skus": 319,
-    "candidate_visible_unique_skus": 587,
+    "candidate_visible_unique_skus": 580,
     "html_product_brand_pass_unique_skus": 75,
     "html_rights_pending_unique_skus": 81,
     "html_rights_cleared_unique_skus": 0,
@@ -14060,10 +14077,10 @@
     "qa_rejected_skus_with_alternative_candidates": 125,
     "qa_rejected_skus_still_hidden": 50,
     "main_html_static_sku_image_refs": 79,
-    "main_html_dynamic_candidate_cards": 587,
-    "main_html_unique_sku_images": 587,
+    "main_html_dynamic_candidate_cards": 580,
+    "main_html_unique_sku_images": 580,
     "main_html_static_img_tags": 156,
-    "main_html_estimated_img_tags": 743,
+    "main_html_estimated_img_tags": 736,
     "github_image_count_basis": "tracked Git tree plus current gallery images staged by this run; shard artifacts excluded",
     "github_webp_file_paths": 1216,
     "github_unique_webp_sku_ids": 625,
@@ -14115,7 +14132,7 @@
   },
   "main_html_image_unique_skus": 81,
   "preview_html_embedded_unique_skus": 81,
-  "preview_candidate_visible_unique_skus": 587,
+  "preview_candidate_visible_unique_skus": 580,
   "production_embedded_images": 0,
   "production_eligible": 0,
   "qa_rejected_source_sku_ids": [
@@ -14326,13 +14343,21 @@
     "MP-0176",
     "OPP-0012",
     "OPP-0029",
-    "OPP-0085"
+    "OPP-0085",
+    "CRAFT-0057",
+    "FRD-048",
+    "KBR-04-004",
+    "KBR-04-005",
+    "KBR-04-006",
+    "KBR-04-008",
+    "KBR-01-103",
+    "FRD-056"
   ],
   "manual_source_reject_reasons": {
     "FRD-063": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed.",
     "KBR-01-047": "Audited editorial page was not a product listing; alternative liquid-whey source still allowed.",
     "KBR-02-114": "Briquetting-machine page was wrong product form; alternative biomass-block source still allowed.",
-    "KBR-04-008": "Bio-ethanol plant was not Bio-CNG; alternative Bio-CNG source still allowed.",
+    "KBR-04-008": "Industrial Bio-CNG SKU matched plant/equipment imagery, not the gas product.",
     "KBR-04-078": "ESG agriculture editorial article was not a physical product; alternative product source still allowed.",
     "KBR-04-091": "Packaging-trends editorial article was not a product pack; alternative source still allowed.",
     "KBR-04-063": "Generic biological-treatment category page lacked exact SKU evidence; alternative source still allowed.",
@@ -14341,6 +14366,71 @@
     "OPP-0029": "Loose moong dal was not moong badi/mangodi; alternative source still allowed.",
     "MP-0176": "Single-ingredient kodo flour was not the kodo-kutki blend; alternative source still allowed.",
     "KBR-06-097": "Cow-dung-cake-only pack was not the full village-industry mega pack; alternative source still allowed.",
-    "MP-0029": "Mustard oil was not the Morena mustard commodity; alternative mustard-seed source still allowed."
+    "MP-0029": "Mustard oil was not the Morena mustard commodity; alternative mustard-seed source still allowed.",
+    "CRAFT-0057": "Khajuraho miniature SKU matched an unrelated architectural-practice editorial article.",
+    "FRD-048": "Ghee source is a branded retail product/packaging image; brand-free loose product image required.",
+    "KBR-04-004": "Biogas heat-energy SKU matched a generic forum/renewable-energy image, not an exact product.",
+    "KBR-04-005": "Compressed-biogas SKU matched plant/equipment imagery, not the gas product.",
+    "KBR-04-006": "Bio-CNG SKU matched an editorial article cover, not a product photograph.",
+    "KBR-01-103": "Lactose image is a branded retail product/packaging image; brand-free loose powder photo required.",
+    "FRD-056": "Detergent powder SKU matched leek powder, an unrelated product."
+  },
+  "manual_source_reject_sources": {
+    "CRAFT-0057": [
+      {
+        "source_title": "Working in miniature: the use of models in contemporary architectural practice, some examples ...",
+        "source_page_url": "https://www.vam.ac.uk/blog/projects/working-in-miniature-the-use-of-models-in-contemporary-architectural-practice-some-examples",
+        "reason": "Khajuraho miniature SKU matched an unrelated architectural-practice editorial article."
+      }
+    ],
+    "FRD-048": [
+      {
+        "source_title": "Ghee | Clarified Butter – RelishInc.co.za",
+        "source_page_url": "https://relishinc.co.za/products/ghee-clarified-butter",
+        "reason": "Ghee source is a branded retail product/packaging image; brand-free loose product image required."
+      }
+    ],
+    "KBR-04-004": [
+      {
+        "source_title": "Renewable Energy For India | Page 69 | SkyscraperCity Forum",
+        "source_page_url": "https://www.skyscrapercity.com/threads/renewable-energy-for-india.868674/page-69",
+        "reason": "Biogas heat-energy SKU matched a generic forum/renewable-energy image, not an exact product."
+      }
+    ],
+    "KBR-04-005": [
+      {
+        "source_title": "Commercial Compressed Biogas Plant at ₹ 350000000/plant | Biogas Plant ...",
+        "source_page_url": "https://www.indiamart.com/proddetail/commercial-compressed-biogas-plant-2854575059455.html",
+        "reason": "Compressed-biogas SKU matched plant/equipment imagery, not the gas product."
+      }
+    ],
+    "KBR-04-006": [
+      {
+        "source_title": "How Bio-CNG is Revolutionizing the Transport Sector",
+        "source_page_url": "https://www.linkedin.com/pulse/how-bio-cng-revolutionizing-transport-sector-ftppc",
+        "reason": "Bio-CNG SKU matched an editorial article cover, not a product photograph."
+      }
+    ],
+    "KBR-04-008": [
+      {
+        "source_title": "Industrial Bio Cng Gas Plant at 115000000.00 INR in Indore | Finsen ...",
+        "source_page_url": "https://www.tradeindia.com/products/bio-cng-gas-plant-c7693135.html",
+        "reason": "Industrial Bio-CNG SKU matched plant/equipment imagery, not the gas product."
+      }
+    ],
+    "KBR-01-103": [
+      {
+        "source_title": "Lactose Powder - Modernist Pantry, LLC",
+        "source_page_url": "https://modernistpantry.com/products/lactose-powder.html",
+        "reason": "Lactose image is a branded retail product/packaging image; brand-free loose powder photo required."
+      }
+    ],
+    "FRD-056": [
+      {
+        "source_title": "Leek Powder Suppliers, Export Data & Price Trends | Global Market ...",
+        "source_page_url": "https://www.tridge.com/market-overview/leek-powder",
+        "reason": "Detergent powder SKU matched leek powder, an unrelated product."
+      }
+    ]
   }
 }
