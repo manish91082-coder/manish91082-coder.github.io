@@ -2154,7 +2154,7 @@
     "OPP-0131"
   ],
   "dispatch_recovery": {
-    "status": "ROUND_6_COMPLETED_ROUND_7_TRIGGERED_NEXT",
+    "status": "ROUND_7_RUNNING",
     "source_exhausted_ids": 493,
     "selected_limit": 200,
     "excluded_source_qa_holds": 70,
@@ -2216,7 +2216,10 @@
     "round_6_dispatcher_run_id": "48320755703",
     "round_6_push_retry_fix": "SUCCESS",
     "last_completed_run_id": "48320802445",
-    "next_trigger_attempt": 23
+    "next_trigger_attempt": 23,
+    "round_7_run_id": "48322243876",
+    "round_7_manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T141825Z.json",
+    "round_7_dispatcher_run_id": "48322198687"
   },
   "source_qa_hold_ids": [
     "CRAFT-0003",
@@ -4216,5 +4219,29 @@
     ],
     "pages_deployment_latest": "Pending final check; newer main commits superseded several intermediate Pages runs."
   },
-  "updated_at": "2026-12-09T14:18:01.008Z"
+  "updated_at": "2026-12-09T14:19:08.376Z",
+  "recovery_round_7": {
+    "status": "RUNNING",
+    "run_id": "48322243876",
+    "dispatcher_run_id": "48322198687",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T141825Z.json",
+    "requested_skus": 200,
+    "parallel_workers": 20,
+    "attempt_limit": 6,
+    "source_run_id": "48320802445",
+    "manifest_items": 200,
+    "items_with_manual_rejected_sources": 34,
+    "manual_rejected_source_urls_injected": 39,
+    "prepare_status": "SUCCESS",
+    "completed_discovery_shards": 0,
+    "active_discovery_shards": 20,
+    "queued_discovery_shards": 0,
+    "worker_changes": [
+      "strict aggregator rejects for generic image-search pages, branded retail, combo/bundle packs, packaging and non-product pages",
+      "exact prior rejected URL/title filtering",
+      "curated source page first and Bing fallback",
+      "preserve terminal source QA holds"
+    ],
+    "production_eligible": 0
+  }
 }
