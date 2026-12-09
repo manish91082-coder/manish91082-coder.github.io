@@ -15309,7 +15309,14 @@
     "KBR-04-059",
     "KBR-05-018",
     "LOCAL-0007",
-    "KBR-05-084"
+    "KBR-05-084",
+    "FRD-062",
+    "KBR-02-046",
+    "OPP-0111",
+    "MP-0251",
+    "KBR-02-059",
+    "OPP-0063",
+    "LOCAL-0067"
   ],
   "manual_source_reject_reasons": {
     "FRD-063": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed.",
@@ -15320,7 +15327,7 @@
     "KBR-04-091": "Packaging-trends editorial article was not a product pack; alternative source still allowed.",
     "KBR-04-063": "Source title identifies powder but the selected source image URL identifies BIO SOLUTION LIQUID; product-form evidence conflicts, so reject this exact image/source pending a consistent match.",
     "OPP-0012": "Poha SKU matched raw paddy rice, not flattened rice; exact source excluded and SKU remains retryable for a true poha image.",
-    "OPP-0085": "Chhena/rasgulla base SKU matched prepared rasgulla balls in syrup, not the base ingredient/product form.",
+    "OPP-0085": "Finished rasgulla balls in syrup are not the chhena/rasgulla base ingredient; product-form mismatch.",
     "OPP-0029": "Moong badi/mangodi SKU matched whole green gram seeds; wrong product form.",
     "MP-0176": "Single-ingredient kodo flour was not the kodo-kutki blend; alternative source still allowed.",
     "KBR-06-097": "Cow-dung-cake-only pack was not the full village-industry mega pack; alternative source still allowed.",
@@ -15364,13 +15371,13 @@
     "MP-0245": "Maheshwari saree SKU matched blouse/drape-guide articles, not product photographs.",
     "OPP-0075": "Chironji kernels SKU matched a golden-wheat image; wrong product.",
     "MP-0123": "Millet-flakes SKU matched a generic manufacturer catalogue, not the exact product.",
-    "OPP-0017": "Toor-dal SKU matched generic pulses category pages, not exact toor dal.",
+    "OPP-0017": "Generic yellow-lentils/pulses category source does not establish Toor/Arhar dal identity; exact commodity match required.",
     "KBR-02-120": "Export Combo Pack SKU matched a branded dhoop-stick/cow-dung-cake combo retail listing; wrong product identity and branded retail source.",
     "KBR-04-071": "River Restoration Bio Solution SKU matched a branded supplier's generic biological-treatments category page; exact SKU product evidence absent.",
     "OPP-0053": "Peanut-oil SKU matched whole green gram/moong seeds; wrong product identity. Exclude this exact source and retry with peanut/groundnut oil product-only evidence.",
     "OPP-0112": "Home-care refill-pack SKU matched generic cosmetics stock imagery; no evidence of the requested refill/home-care product form.",
     "MP-0175": "Custom-size textile décor SKU matched a generic textile manufacturer/product catalogue, not an exact textile décor item.",
-    "FRD-024": "Chana-dal SKU source title only establishes chickpea/pulses, not split chana dal product form. Hold this exact source pending exact split-dal evidence.",
+    "FRD-024": "Generic lentils nutrition article/image does not establish split chana dal product form; exact SKU identity absent.",
     "KBR-02-016": "Cow-dung ash source is a named branded retail product listing; brand-free product-only source required.",
     "LOCAL-0061": "Culinary leafy-vegetable SKU matched a reference-only label product page, not the food item.",
     "MP-0038": "Rewa bamboo artisan collection matched a listing whose title identifies pine wood; material/product identity is not established as bamboo artisan work.",
@@ -15378,7 +15385,14 @@
     "KBR-04-059": "Organic export combo SKU matched a skincare retail combo, not the cow-based export product bundle.",
     "KBR-05-018": "Panchagavya bio-activator SKU matched an academic PDF/article, not a product image/source.",
     "LOCAL-0007": "Indori poha-jalebi combo SKU matched poha alone; jalebi component is absent from the source image/product.",
-    "KBR-05-084": "Premium Ayurveda collection SKU matched an informational blog article, not a physical product collection."
+    "KBR-05-084": "Premium Ayurveda collection SKU matched an informational blog article, not a physical product collection.",
+    "FRD-062": "Decorative honey-background PNG/illustration is not a genuine product photograph; image type and source unsuitable.",
+    "KBR-02-046": "Acoustic-guitar construction article/photo is unrelated to the cow-dung acoustic panel SKU; false semantic match.",
+    "OPP-0111": "Branded retail cleaner review image is not an acceptable brand-free product-only source; hold exact source.",
+    "MP-0251": "IKEA-branded category-page image is not an exact Gwalior handmade rug SKU/product image; brand/source identity fails policy.",
+    "KBR-02-059": "Cow-dung news/article image is not evidence of a genuine animal-bedding product photograph; source is editorial.",
+    "OPP-0063": "200 kg industrial orange-juice concentrate drum is packaging/bulk-container imagery, not a brand-free product-only juice/squash photo.",
+    "LOCAL-0067": "Microscope image of flattened rice is not a genuine poha-jalebi product photo and omits the jalebi component of the combo SKU."
   },
   "manual_source_reject_sources": {
     "CRAFT-0057": [
@@ -15594,6 +15608,11 @@
         "source_title": "Spusht: Rasgulla: Paneer Balls in Sugar Syrup | Indian Dessert",
         "source_page_url": "https://spusht.blogspot.com/2013/10/rasgulla-paneer-balls-in-sugar-syrup-indian-dessert.html",
         "reason": "Chhena/rasgulla base SKU matched prepared rasgulla balls in syrup, not the base ingredient/product form."
+      },
+      {
+        "source_title": "Indian Sweet Rasgulla at Rs 25/piece | Rasgulla in Bisalpur | ID: 16286266048",
+        "source_page_url": "https://www.indiamart.com/proddetail/indian-rasgulla-sweet-16286266048.html",
+        "reason": "Finished rasgulla balls in syrup are not the chhena/rasgulla base ingredient; product-form mismatch."
       }
     ],
     "KBR-03-086": [
@@ -15870,6 +15889,11 @@
         "source_title": "Pulses - KTC BV",
         "source_page_url": "https://www.ktcingredients.com/products/pulses/",
         "reason": "Toor-dal SKU matched generic pulses category pages, not exact toor dal."
+      },
+      {
+        "source_title": "Organic Pulses - Yellow Lentils Pulses Wholesale Sellers from Guntur",
+        "source_page_url": "https://www.indiamart.com/jms-slg-agro-company/organic-pulses.html",
+        "reason": "Generic yellow-lentils/pulses category source does not establish Toor/Arhar dal identity; exact commodity match required."
       }
     ],
     "KBR-02-120": [
@@ -15912,6 +15936,11 @@
         "source_title": "Pulses - Chickpea",
         "source_page_url": "https://www.turkishexporter.net/en/pulses-chickpea-tr-425352",
         "reason": "Chana-dal SKU source title only establishes chickpea/pulses, not split chana dal product form. Hold this exact source pending exact split-dal evidence."
+      },
+      {
+        "source_title": "Lentils - Nutrition Facts, Carbs, Protein & Calories - Health Benefits",
+        "source_page_url": "https://healthjade.com/lentils/",
+        "reason": "Generic lentils nutrition article/image does not establish split chana dal product form; exact SKU identity absent."
       }
     ],
     "KBR-02-016": [
@@ -15968,6 +15997,55 @@
         "source_title": "What Are Panchagavya Products? Benefits, Uses & Ingredients – Ayurveda Hub",
         "source_page_url": "https://ayurvedahub.in/blogs/ayurvedic-wellness/what-are-panchagavya-products-the-ancient-secret-you-need-to-know-🌟",
         "reason": "Premium Ayurveda collection SKU matched an informational blog article, not a physical product collection."
+      }
+    ],
+    "FRD-062": [
+      {
+        "source_title": "Honey Background, PNG, 1440x900px, Watercolor, Cuisine, Food, Fruit, Fruit Preserves Download Free",
+        "source_page_url": "https://favpng.com/png_view/sauces-cuisine-honey-background-png/rBhtPgch",
+        "reason": "Decorative honey-background PNG/illustration is not a genuine product photograph; image type and source unsuitable."
+      }
+    ],
+    "KBR-02-046": [
+      {
+        "source_title": "Building An Acoustic Guitar For The First Time - Part 1: Planning and Prepping — Coregeek",
+        "source_page_url": "http://www.coregeek.net/woodshopblog/acousticbuild1",
+        "reason": "Acoustic-guitar construction article/photo is unrelated to the cow-dung acoustic panel SKU; false semantic match."
+      }
+    ],
+    "OPP-0111": [
+      {
+        "source_title": "Aktivo All Purpose Cleaner review - CHOICE",
+        "source_page_url": "https://www.choice.com.au/products/home-and-living/laundry-and-cleaning/surface-cleaners/aktivo-all-purpose-cleaner",
+        "reason": "Branded retail cleaner review image is not an acceptable brand-free product-only source; hold exact source."
+      }
+    ],
+    "MP-0251": [
+      {
+        "source_title": "Buy Handmade Rugs at Best Prices in India| IKEA - IKEA",
+        "source_page_url": "https://www.ikea.com/in/en/cat/handmade-carpets-39267/",
+        "reason": "IKEA-branded category-page image is not an exact Gwalior handmade rug SKU/product image; brand/source identity fails policy."
+      }
+    ],
+    "KBR-02-059": [
+      {
+        "source_title": "Animal Husbandry: गोबर एक कमाई अनेक... कैसे बढ़ा सकते हैं पशु पालक अपनी आमदनी, जानें यहां ...",
+        "source_page_url": "https://livestockanimalnews.com/earn-more-money-from-cow-dung-animal-husbandry/",
+        "reason": "Cow-dung news/article image is not evidence of a genuine animal-bedding product photograph; source is editorial."
+      }
+    ],
+    "OPP-0063": [
+      {
+        "source_title": "200kg TCVN Drum Orange Juice Concentrate - Thanh Cong Vina",
+        "source_page_url": "https://thanhcongvina.com/product/200kg-tcvn-drum-orange-juice-concentrate/",
+        "reason": "200 kg industrial orange-juice concentrate drum is packaging/bulk-container imagery, not a brand-free product-only juice/squash photo."
+      }
+    ],
+    "LOCAL-0067": [
+      {
+        "source_title": "Flattened rice under a microscope 1.jpg",
+        "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFlattened_rice_under_a_microscope_1.jpg",
+        "reason": "Microscope image of flattened rice is not a genuine poha-jalebi product photo and omits the jalebi component of the combo SKU."
       }
     ]
   },
