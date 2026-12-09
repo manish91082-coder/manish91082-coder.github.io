@@ -89,7 +89,7 @@ jobs:
         env:
           GRAMSETU_MANIFEST: gramsetu/parallel-image-factory-v2/shards/shard-${{ matrix.shard }}.json
           GRAMSETU_OUTPUT_DIR: parallel-image-factory-v3/runs/${{ github.run_id }}/shards/shard-${{ matrix.shard }}
-          GRAMSETU_SEARCH_WORKERS: '3'
+          GRAMSETU_SEARCH_WORKERS: '4'
           GRAMSETU_DOWNLOAD_WORKERS: '8'
         run: python scripts/gramsetu_fast_image_wave_v7.py
       - name: Incrementally sync this shard to Neon and live dashboard
