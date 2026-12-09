@@ -113,9 +113,14 @@ async function getNeonSnapshot() {
       const merged = [...(fallback.visual_candidates || []), ...(live.visual_candidates || [])];
       const unique = new Map();
       const score = x => {
+        const status = String(x.asset_status || "").toUpperCase();
+        const brand = String(x.brand_status || x.visual_brand_status || "").toUpperCase();
+        const form = String(x.product_form_status || "").toUpperCase();
+        // A newest rejected source must never displace an older usable alternative.
+        if (status === "REJECTED" || brand === "REJECT" || form === "REJECT") return -100;
         const url = String(x.image_url || "");
         if (url.includes(".github.io/gramsetu/parallel-image-factory-v3/runs/")) return 3;
-        if (String(x.asset_status || "").toUpperCase() === "WEBP_READY" || String(x.asset_status || "").toUpperCase() === "HTML_EMBEDDED") return 2;
+        if (status === "WEBP_READY" || status === "HTML_EMBEDDED") return 2;
         return 1;
       };
       for (const x of merged) {
