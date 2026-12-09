@@ -10,6 +10,8 @@ SOURCE_QA_REJECT = re.compile(
     r"rajasthan innovation|can help you earn lakhs|here.s how|sustainable handcrafted cow dung products|"
     r"hard plastic.*farm animals|commercial cooking range|gomutra ark|climate.smart agriculture|"
     r"wood spork|product certification services|embodied carbon|solar builder|"
+    r"eco.friendly farming products canada|white bio.active pack|impact driver|unbranded skincare|"
+    r"panchagavya diya|gomaya atari gama|charoli.*almond|pulses.*noana|"
     r"interior design ideas|name tags|badges in|fio papier|crochelicidade|"
     r"artificial plant|wheat stalks|broken heart images|dark red solid color|"
     r"dill pickle|life sciences|cold chain|milling products|green millet flour|"
@@ -89,7 +91,18 @@ def source_qa_reason(item):
       "KBR-04-082":"climate-smart agriculture editorial article is not a bio-input product",
       "KBR-04-019":"wooden spork is unrelated to rural energy pack",
       "KBR-04-084":"certification service page is not a physical green-certification product",
-      "KBR-04-085":"embodied-carbon editorial article is not a carbon-credit agri kit"
+      "KBR-04-085":"embodied-carbon editorial article is not a carbon-credit agri kit",
+      "KBR-04-093":"generic Canadian farming category page does not identify a climate-resilient farming pack",
+      "KBR-04-096":"Phyts skincare bio-active pack is unrelated to nature-positive bio kit",
+      "KBR-06-012":"incense cones are not an incense holder",
+      "KBR-05-020":"panchagavya dhoop sticks are not a premium farm pack",
+      "KBR-05-046":"branded finished Oxygen Panchagavya Dhoop is not an unbranded dhoop base",
+      "KBR-04-099":"skincare combo is unrelated to a global organic combo SKU",
+      "KBR-04-100":"3D impact-driver model is unrelated to bio-slurry mega impact kit",
+      "KBR-05-072":"Panchagavya diya is not an eco-restoration pack",
+      "KBR-06-100":"Gomaya Atari Gama fodder/food listing is not an ultimate master collection",
+      "LOCAL-0043":"raw Chironji nuts are not Chironji barfi",
+      "LOCAL-0045":"generic pulses category is not Nimadi dal-bati"
     }
     return exact_bad.get(pid)
 
