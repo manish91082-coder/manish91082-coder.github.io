@@ -4217,7 +4217,7 @@
     ],
     "pages_deployment_latest": "Pending final check; newer main commits superseded several intermediate Pages runs."
   },
-  "updated_at": "2026-12-09T14:28:20Z",
+  "updated_at": "2026-12-09T14:30:30Z",
   "recovery_round_7": {
     "status": "COMPLETED",
     "run_id": "48322243876",
@@ -4275,10 +4275,13 @@
     "items_with_manual_rejected_sources": 23,
     "manual_rejected_source_urls_and_titles": 50,
     "prepare_status": "SUCCESS",
-    "completed_discovery_shards": 0,
-    "active_discovery_shards": 20,
+    "completed_discovery_shards": 18,
+    "active_discovery_shards": 2,
     "queued_discovery_shards": 0,
     "production_eligible": 0,
-    "note": "20/20 discovery workers are IN_PROGRESS; wait for shard outputs and aggregate before counting candidates."
+    "note": "20/20 discovery workers are IN_PROGRESS; wait for shard outputs and aggregate before counting candidates.",
+    "aggregate_status": "PENDING",
+    "neon_sync_status": "PENDING",
+    "gallery_published": false
   }
 }
