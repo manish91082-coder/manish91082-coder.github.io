@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T15:26:45.130Z",
+  "updated_at": "2026-12-09T15:27:18.344Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Round 11 V7 run 48335948499 launched from Round 10 source run 48332770489; prepare SUCCESS; 20 discovery workers started; aggregate/Neon/gallery/Pages pending. Manifest 200 SKUs; 25 selected SKUs carry 30 exact rejected-source URL/title references. Hindi query expansion and SKU-specific product-form gates are active. Production eligible 0. Round 11 interim source QA: five exact mismatches added before aggregate (KBR-04-059 skincare combo, KBR-04-078 ESG course, KBR-05-018 academic PDF, KBR-05-027 hair oil vs tonic, LOCAL-0007 poha-only vs poha-jalebi combo). These remain retryable with exact URL/title exclusions.",
+  "site_status": "Round 11 V7 run 48335948499 launched from Round 10 source run 48332770489; prepare SUCCESS; 20 discovery workers started; aggregate/Neon/gallery/Pages pending. Manifest 200 SKUs; 25 selected SKUs carry 30 exact rejected-source URL/title references. Hindi query expansion and SKU-specific product-form gates are active. Production eligible 0. Round 11 interim source QA: five exact mismatches added before aggregate (KBR-04-059 skincare combo, KBR-04-078 ESG course, KBR-05-018 academic PDF, KBR-05-027 hair oil vs tonic, LOCAL-0007 poha-only vs poha-jalebi combo). These remain retryable with exact URL/title exclusions. Round 11 interim source QA: KBR-05-025 face pack rejected for face cleanser SKU; KBR-05-084 informational Panchagavya article rejected for physical Ayurveda collection SKU.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -15052,7 +15052,8 @@
     "MP-0112",
     "KBR-04-059",
     "KBR-05-018",
-    "LOCAL-0007"
+    "LOCAL-0007",
+    "KBR-05-084"
   ],
   "manual_source_reject_reasons": {
     "FRD-063": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed.",
@@ -15100,7 +15101,7 @@
     "KBR-05-023": "Panchgavya shower-gel source is a branded Cowpathy retail listing; brand-free photo required.",
     "KBR-03-064": "Cow-based SKU matched an unrelated Flickr gallery; exact product form not verified.",
     "KBR-03-082": "Cow-based SKU matched a meme; unrelated content.",
-    "KBR-05-025": "Panchagavya Face Cleanser candidate came from a branded Hetha retail product listing; brand-free product-only image required.",
+    "KBR-05-025": "Panchagavya face-cleanser SKU matched a face-pack product page; product form is different.",
     "MP-0118": "Onion paste SKU matched a shelf-life validation service/course page, not onion paste.",
     "CRAFT-0007": "Bagh-print fabric SKU matched generic cotton-fabric listings, not the requested bagh print.",
     "CRAFT-0009": "Bagh-print table-runner SKU matched a furniture-design page, not the product.",
@@ -15120,7 +15121,8 @@
     "MP-0112": "Ready-to-cook meat SKU matched a cold-chain service/solution page, not the meat product.",
     "KBR-04-059": "Organic export combo SKU matched a skincare retail combo, not the cow-based export product bundle.",
     "KBR-05-018": "Panchagavya bio-activator SKU matched an academic PDF/article, not a product image/source.",
-    "LOCAL-0007": "Indori poha-jalebi combo SKU matched poha alone; jalebi component is absent from the source image/product."
+    "LOCAL-0007": "Indori poha-jalebi combo SKU matched poha alone; jalebi component is absent from the source image/product.",
+    "KBR-05-084": "Premium Ayurveda collection SKU matched an informational blog article, not a physical product collection."
   },
   "manual_source_reject_sources": {
     "CRAFT-0057": [
@@ -15538,6 +15540,11 @@
         "source_title": "Panchagavya Face Wash - Handcrafted Ayurvedic Cleanser",
         "source_page_url": "https://hetha.in/products/panchagavya-face-wash",
         "reason": "Panchagavya Face Cleanser candidate came from a branded Hetha retail product listing; brand-free product-only image required."
+      },
+      {
+        "source_title": "Panchagavya Face Pack – Natural Herbal Skin Care 150G – Govinda Gau Naturals",
+        "source_page_url": "https://govindagaunaturals.com/product/panchagavya-face-pack-natural-herbal-skin-care/",
+        "reason": "Panchagavya face-cleanser SKU matched a face-pack product page; product form is different."
       }
     ],
     "MP-0118": [
@@ -15698,6 +15705,13 @@
         "source_title": "Beaten Rice Poha at best price in Mumbai by Tasty Besties",
         "source_page_url": "https://www.indiamart.com/proddetail/beaten-rice-poha-2854752706473.html",
         "reason": "Indori poha-jalebi combo SKU matched poha alone; jalebi component is absent from the source image/product."
+      }
+    ],
+    "KBR-05-084": [
+      {
+        "source_title": "What Are Panchagavya Products? Benefits, Uses & Ingredients – Ayurveda Hub",
+        "source_page_url": "https://ayurvedahub.in/blogs/ayurvedic-wellness/what-are-panchagavya-products-the-ancient-secret-you-need-to-know-🌟",
+        "reason": "Premium Ayurveda collection SKU matched an informational blog article, not a physical product collection."
       }
     ]
   },
