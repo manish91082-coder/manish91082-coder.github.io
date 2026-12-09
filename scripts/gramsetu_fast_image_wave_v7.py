@@ -335,13 +335,13 @@ def bing_image_search(query,limit=30):
                 continue
             response.raise_for_status()
             out=[]
-            tags=re.findall(r'<a\\b[^>]*class=["\\'][^"\\']*\\biusc\\b[^"\\']*["\\'][^>]*>',response.text,flags=re.I)
+            tags=re.findall(r"""<a\b[^>]*class=["'][^"']*\biusc\b[^"']*["'][^>]*>""",response.text,flags=re.I)
             for tag in tags:
-                match=re.search(r'\\bm=["\\']([^"\\']+)["\\']',tag,flags=re.I)
+                match=re.search(r"""\bm=(["'])(.*?)\1""",tag,flags=re.I)
                 if not match:
                     continue
                 try:
-                    meta=json.loads(html.unescape(match.group(1)))
+                    meta=json.loads(html.unescape(match.group(2)))
                 except Exception:
                     continue
                 image_url=meta.get("murl") or meta.get("imgurl")
