@@ -4271,3 +4271,15 @@
 - Round 6 V7 latest check: prepare SUCCESS, 18 discovery shards in progress, 2 queued; Neon has no interim batch rows yet. Do not infer failure or final yield before aggregation.
 - Round-six worker changes include exact rejected-source URL/title filtering, curated Commons original-upload URL priority, licensed-source ranking, and stronger editorial/forum URL rejection.
 - Continue only GramSetu V7. Await all 20 shards, aggregate, Neon sync, gallery, Pages deployment, and live HTML reconciliation. No production approval without rights/brand/product-form checks.
+
+
+## V7 Recovery Resume — Round 6 completed, strict source audit reconciled, Round 7 triggered — 2026-12-09 20:05 IST
+
+- Re-queried Round 6 run `48320802445`: all 20 discovery shards SUCCESS; aggregate SUCCESS; Neon main batch has 8 unique SKUs in `WEBP_READY`; 192/200 had no clean match. The run is complete, correcting the stale `RUNNING` state.
+- `results.json` and Neon row-level source metadata were cross-checked. All eight records remain preview-only with rights UNKNOWN, product-form PENDING, visual-brand PENDING, and production eligibility 0.
+- Tightened aggregator code is now present at the latest fetched SHA and Code Preflight run `48321793214` passed. Its source-QA rules reject generic Pixabay image-search pages, branded retail sources, combo/bundle packs, packaging, biomedical waste-treatment plant pages, and the AgriERP ESG policy page.
+- Added six exact source rejects to the canonical `status.json` registry for retry exclusion: KBR-02-120 (branded dhoop/cow-dung combo instead of export combo pack), KBR-04-004 (generic Pixabay biomass-energy search page), KBR-04-063 (waste-treatment plant/equipment instead of bio-solution), KBR-04-071 (branded generic biological-treatment category page), KBR-04-078 (corporate ESG policy graphic instead of physical product), KBR-05-025 (branded Hetha face-cleanser retail source).
+- KBR-03-001 (raw cow-urine marketplace listing) and KBR-04-061 (liquid biofertilizer marketplace listing) remain unverified candidate-only, not approved. Do not promote either without exact-form, brand and rights checks.
+- `status.json` and `AUTO-RETRY-STATE.json` reconciled; retry trigger incremented to 23 for the next bounded 200-SKU Round 7. Preserve all prior source-reject URL/title filters. No destructive Neon status updates were made; no production approval was inferred.
+- Latest HTML file inspection: `gramsetu/index.html` has 156 `<img>` tags, 161 `.webp` references, 155 unique SKU filename IDs, and contains Round 6 run reference. These raw HTML tag/path counts are not the same as dynamic candidate-card or production-approved counts. Final live Pages verification remains pending after latest main commits.
+- Continue only GramSetu V7, verify dispatcher + Round 7, then aggregate/Neon/gallery/Pages and reconcile the live catalogue.
