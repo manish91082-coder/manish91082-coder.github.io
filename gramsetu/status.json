@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T15:10:13.985Z",
+  "updated_at": "2026-12-09T15:12:15.835Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Round 10 V7 run 48332770489 launched from Round 9 source run 48331578247; prepare SUCCESS; 20 discovery shards starting; aggregate/Neon/gallery/Pages pending. Manifest 200 SKUs; 25 selected SKUs carry 33 exact rejected-source URL/title references. Round 8 and Round 9 rejected IDs remain retryable in backlog where not selected. Production eligible 0.",
+  "site_status": "Round 10 V7 run 48332770489 launched from Round 9 source run 48331578247; prepare SUCCESS; 20 discovery shards starting; aggregate/Neon/gallery/Pages pending. Manifest 200 SKUs; 25 selected SKUs carry 33 exact rejected-source URL/title references. Round 8 and Round 9 rejected IDs remain retryable in backlog where not selected. Production eligible 0. Round 10 interim source QA: exact source rejects added before aggregate for FRD-056 (social-media powder post), OPP-0029 (whole moong seeds vs mangodi), OPP-0085 (prepared rasgulla vs base). These SKUs remain retryable; source exclusions must be enforced in final aggregate.",
   "deployment_commit": "8b3506a292f2c6343e49ea4c106ee8b1b843ddb9",
   "database_api": {
     "enabled": true,
@@ -14996,8 +14996,8 @@
     "KBR-04-091": "Packaging-trends editorial article was not a product pack; alternative source still allowed.",
     "KBR-04-063": "Source title identifies powder but the selected source image URL identifies BIO SOLUTION LIQUID; product-form evidence conflicts, so reject this exact image/source pending a consistent match.",
     "OPP-0012": "Raw paddy rice was not poha/flattened rice; alternative poha source still allowed.",
-    "OPP-0085": "Chhena/rasgulla-base SKU matched a general sweets/desserts editorial page and prepared rasgulla imagery; wrong product form for a base ingredient.",
-    "OPP-0029": "Loose moong dal was not moong badi/mangodi; alternative source still allowed.",
+    "OPP-0085": "Chhena/rasgulla base SKU matched prepared rasgulla balls in syrup, not the base ingredient/product form.",
+    "OPP-0029": "Moong badi/mangodi SKU matched whole green gram seeds; wrong product form.",
     "MP-0176": "Single-ingredient kodo flour was not the kodo-kutki blend; alternative source still allowed.",
     "KBR-06-097": "Cow-dung-cake-only pack was not the full village-industry mega pack; alternative source still allowed.",
     "MP-0029": "Mustard oil was not the Morena mustard commodity; alternative mustard-seed source still allowed.",
@@ -15007,7 +15007,7 @@
     "KBR-04-005": "Compressed biogas SKU matched a commercial biogas plant listing; plant/equipment is not the compressed biogas product itself.",
     "KBR-04-006": "Bio-CNG SKU matched a LinkedIn editorial article, not an exact product photograph.",
     "KBR-01-103": "Lactose image is a branded retail product/packaging image; brand-free loose powder photo required.",
-    "FRD-056": "Detergent-powder SKU matched powder dispenser/storage boxes, not detergent powder.",
+    "FRD-056": "Detergent powder SKU matched an unrelated social-media post containing the word powder, not a detergent product image.",
     "KBR-03-086": "Gomutra ark source is a branded retail product listing; retry with a brand-free product-type source.",
     "MP-0184": "Mahua seed-oil soap SKU matched a Mahua flower listing; wrong product form.",
     "FRD-043": "Peanut-oil SKU matched whole green gram/moong seeds, a different commodity.",
@@ -15127,6 +15127,11 @@
         "source_title": "unbranded 2 Pcs Dispenser Powder Boxes Samples Outdoor Container ...",
         "source_page_url": "https://www.walmart.com/ip/unbranded-2-Pcs-Dispenser-Powder-Boxes-Samples-Outdoor-Container/15225366917",
         "reason": "Detergent-powder SKU matched powder dispenser/storage boxes, not detergent powder."
+      },
+      {
+        "source_title": "Tonwen on X: \"@Rriggg Powder 😎\" / X",
+        "source_page_url": "https://x.com/arcanetie92/status/2130371494756676035",
+        "reason": "Detergent powder SKU matched an unrelated social-media post containing the word powder, not a detergent product image."
       }
     ],
     "FRD-063": [
@@ -15224,6 +15229,11 @@
         "source_title": "Moong Dal - Green Gram Moong Manufacturer from Latur",
         "source_page_url": "https://www.indiamart.com/shubham-agro-industries/moong-dal.html",
         "reason": "Loose moong dal was not moong badi/mangodi; alternative source still allowed."
+      },
+      {
+        "source_title": "Whole Green Gram Moong Mung Small Beans 55 lb Microgreens Sprouting Sa – RawJoy",
+        "source_page_url": "https://www.rawjoy.us/products/whole-green-gram-moong-mung-small-beans-55-lb-microgreens-sprouting-salad-seeds",
+        "reason": "Moong badi/mangodi SKU matched whole green gram seeds; wrong product form."
       }
     ],
     "OPP-0085": [
@@ -15241,6 +15251,11 @@
         "source_title": "Milk-Based Indian Sweets and Desserts",
         "source_page_url": "https://www.thespruceeats.com/milk-based-indian-sweets-and-desserts-1957852",
         "reason": "Chhena/rasgulla-base SKU matched a general sweets/desserts editorial page and prepared rasgulla imagery; wrong product form for a base ingredient."
+      },
+      {
+        "source_title": "Spusht: Rasgulla: Paneer Balls in Sugar Syrup | Indian Dessert",
+        "source_page_url": "https://spusht.blogspot.com/2013/10/rasgulla-paneer-balls-in-sugar-syrup-indian-dessert.html",
+        "reason": "Chhena/rasgulla base SKU matched prepared rasgulla balls in syrup, not the base ingredient/product form."
       }
     ],
     "KBR-03-086": [
