@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T14:14:08.444237+00:00",
+  "updated_at": "2026-12-09T14:18:01.005Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Rounds 1–5 completed; round 6 is running with 20 parallel shards. Main HTML currently has 586 dynamic candidate cards and 81 unique SKUs in the HTML-embedded media ledger; production-approved images remain 0. GitHub contains 1,287 image paths / 659 unique SKU IDs (1,254 WebP files). The 49 terminal QA holds remain protected. The retry registry contains 52 nonterminal manual source-reject SKUs plus one separately retained terminal source block; 25 legacy false-match/orphan SKUs are included in the current 200-SKU recovery wave.",
+  "site_status": "Round 6 completed (20/20 shards, aggregate and Neon sync SUCCESS). Eight WEBP_READY preview candidates were created; six source mismatches/branded/generic-page candidates have now been added to the exact-source rejection registry for the next run. Two remain unverified candidate-only. No production-approved images. Round 7 is queued after the rejection registry and continuity checkpoint are committed.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -13187,13 +13187,17 @@
     "shards_completed": 20,
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
-    "pages_deployment": "PENDING",
+    "pages_deployment": "SUPERSEDED_BY_LATER_MAIN_COMMITS_PENDING_FINAL_VERIFY",
     "source_qa_rejected": 1,
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
     "commons_license_sample": "",
     "usable_candidate_images_after_source_qa": 8,
-    "source_qa_rejected_after_audit": 1
+    "source_qa_rejected_after_audit": 6,
+    "neon_sync_status": "SUCCESS",
+    "usable_candidate_images_after_audit": 2,
+    "candidate_only": true,
+    "audit_note": "Six of eight WEBP_READY records are rejected by tightened source rules: KBR-02-120, KBR-04-004, KBR-04-063, KBR-04-071, KBR-04-078, KBR-05-025. KBR-03-001 and KBR-04-061 remain unverified candidate-only; no production credit."
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -14698,16 +14702,22 @@
     "OPP-0017",
     "OPP-0029",
     "OPP-0075",
-    "OPP-0085"
+    "OPP-0085",
+    "KBR-02-120",
+    "KBR-04-004",
+    "KBR-04-063",
+    "KBR-04-071",
+    "KBR-04-078",
+    "KBR-05-025"
   ],
   "manual_source_reject_reasons": {
     "FRD-063": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed.",
     "KBR-01-047": "Audited editorial page was not a product listing; alternative liquid-whey source still allowed.",
     "KBR-02-114": "Briquetting-machine page was wrong product form; alternative biomass-block source still allowed.",
     "KBR-04-008": "Industrial Bio-CNG SKU matched plant/equipment imagery, not the gas product.",
-    "KBR-04-078": "ESG agriculture editorial article was not a physical product; alternative product source still allowed.",
+    "KBR-04-078": "ESG Agriculture Package SKU matched a corporate ESG policy graphic, not a physical product image.",
     "KBR-04-091": "Packaging-trends editorial article was not a product pack; alternative source still allowed.",
-    "KBR-04-063": "Generic biological-treatment category page lacked exact SKU evidence; alternative source still allowed.",
+    "KBR-04-063": "Waste Treatment Bio Solution SKU matched a treatment-plant/equipment image, not the specified bio-solution product.",
     "OPP-0012": "Raw paddy rice was not poha/flattened rice; alternative poha source still allowed.",
     "OPP-0085": "Chhena/rasgulla base SKU matched a generic sweets catalogue page, not the exact product.",
     "OPP-0029": "Loose moong dal was not moong badi/mangodi; alternative source still allowed.",
@@ -14716,7 +14726,7 @@
     "MP-0029": "Mustard oil was not the Morena mustard commodity; alternative mustard-seed source still allowed.",
     "CRAFT-0057": "Khajuraho temple miniature SKU matched an editorial article about architectural models; no exact Khajuraho miniature product image.",
     "FRD-048": "Ghee source is a branded retail product/packaging image; brand-free loose product image required.",
-    "KBR-04-004": "Biogas heat-energy SKU matched a general forum thread, not a product/process image with exact evidence.",
+    "KBR-04-004": "Biogas Heat Energy SKU matched a generic Pixabay search-results page, not an exact product/process image.",
     "KBR-04-005": "Compressed biogas SKU matched a commercial biogas plant listing; plant/equipment is not the compressed biogas product itself.",
     "KBR-04-006": "Bio-CNG SKU matched a LinkedIn editorial article, not an exact product photograph.",
     "KBR-01-103": "Lactose image is a branded retail product/packaging image; brand-free loose powder photo required.",
@@ -14746,14 +14756,16 @@
     "KBR-05-023": "Panchgavya shower-gel source is a branded Cowpathy retail listing; brand-free photo required.",
     "KBR-03-064": "Cow-based SKU matched an unrelated Flickr gallery; exact product form not verified.",
     "KBR-03-082": "Cow-based SKU matched a meme; unrelated content.",
-    "KBR-05-025": "Cow-based SKU matched phonics education content; unrelated.",
+    "KBR-05-025": "Panchagavya Face Cleanser candidate came from a branded Hetha retail product listing; brand-free product-only image required.",
     "MP-0118": "Food SKU matched a shelf-life consultancy service page; not a product photo.",
     "CRAFT-0007": "Bagh-print fabric SKU matched generic cotton-fabric listings, not the requested bagh print.",
     "CRAFT-0009": "Bagh-print table-runner SKU matched a furniture-design page, not the product.",
     "MP-0245": "Maheshwari saree SKU matched blouse/drape-guide articles, not product photographs.",
     "OPP-0075": "Chironji kernels SKU matched a golden-wheat image; wrong product.",
     "MP-0123": "Millet-flakes SKU matched a generic manufacturer catalogue, not the exact product.",
-    "OPP-0017": "Toor-dal SKU matched generic pulses category pages, not exact toor dal."
+    "OPP-0017": "Toor-dal SKU matched generic pulses category pages, not exact toor dal.",
+    "KBR-02-120": "Export Combo Pack SKU matched a branded dhoop-stick/cow-dung-cake combo retail listing; wrong product identity and branded retail source.",
+    "KBR-04-071": "River Restoration Bio Solution SKU matched a branded supplier's generic biological-treatments category page; exact SKU product evidence absent."
   },
   "manual_source_reject_sources": {
     "CRAFT-0057": [
@@ -14775,6 +14787,11 @@
         "source_title": "Renewable Energy For India | Page 69 | SkyscraperCity Forum",
         "source_page_url": "https://www.skyscrapercity.com/threads/renewable-energy-for-india.868674/page-69",
         "reason": "Biogas heat-energy SKU matched a generic forum/renewable-energy image, not an exact product."
+      },
+      {
+        "source_title": "10,000+ Free Biomass Energy & Energy Images - Pixabay",
+        "source_page_url": "https://pixabay.com/images/search/biomass+energy/",
+        "reason": "Biogas Heat Energy SKU matched a generic Pixabay search-results page, not an exact product/process image."
       }
     ],
     "KBR-04-005": [
@@ -14843,6 +14860,11 @@
         "source_title": "Biological Treatments | Hunters Products",
         "source_page_url": "https://www.huntersproducts.com.au/biological-treatments",
         "reason": "Generic biological-treatment category page lacked exact SKU evidence; alternative source still allowed."
+      },
+      {
+        "source_title": "Bio Medical Liquid Waste Treatment Plant at ₹ 435000 | Effluent Treatment Plant in New Delhi",
+        "source_page_url": "https://www.indiamart.com/proddetail/bio-medical-liquid-waste-treatment-plant-2856318032455.html",
+        "reason": "Waste Treatment Bio Solution SKU matched a treatment-plant/equipment image, not the specified bio-solution product."
       }
     ],
     "KBR-04-078": [
@@ -14850,6 +14872,11 @@
         "source_title": "The ESG advantage in agriculture and food security - Businessday NG",
         "source_page_url": "https://businessday.ng/pro/article/the-esg-advantage-in-agriculture-and-food-security/",
         "reason": "ESG agriculture editorial article was not a physical product; alternative product source still allowed."
+      },
+      {
+        "source_title": "AgriERP ESG Policy for Sustainable Agriculture Software",
+        "source_page_url": "https://agrierp.com/company/esg/",
+        "reason": "ESG Agriculture Package SKU matched a corporate ESG policy graphic, not a physical product image."
       }
     ],
     "KBR-04-091": [
@@ -15091,6 +15118,11 @@
         "source_title": "Learn to Read with Interactive Decodable Words | Phonics for Kids 2-8 ... [candidate 1]",
         "source_page_url": "https://www.pinterest.com/pin/lotty-learns--681099143649289789/",
         "reason": "Cow-based SKU matched phonics education content; unrelated."
+      },
+      {
+        "source_title": "Panchagavya Face Wash - Handcrafted Ayurvedic Cleanser",
+        "source_page_url": "https://hetha.in/products/panchagavya-face-wash",
+        "reason": "Panchagavya Face Cleanser candidate came from a branded Hetha retail product listing; brand-free product-only image required."
       }
     ],
     "MP-0118": [
@@ -15156,6 +15188,67 @@
         "source_page_url": "https://www.ktcingredients.com/products/pulses/",
         "reason": "Toor-dal SKU matched generic pulses category pages, not exact toor dal."
       }
+    ],
+    "KBR-02-120": [
+      {
+        "source_title": "Shop - SDF INDIA",
+        "source_page_url": "https://sdfindia.co.in/product/combo-pack-of-4-natural-dhoop-sticks-for-prayer-guggal-sticks-loban-sticks-cowdung-cake-gobar-upla-55pack-of-2",
+        "reason": "Export Combo Pack SKU matched a branded dhoop-stick/cow-dung-cake combo retail listing; wrong product identity and branded retail source."
+      }
+    ],
+    "KBR-04-071": [
+      {
+        "source_title": "Biological Treatments | Hunters Products",
+        "source_page_url": "https://www.huntersproducts.com.au/biological-treatments",
+        "reason": "River Restoration Bio Solution SKU matched a branded supplier's generic biological-treatments category page; exact SKU product evidence absent."
+      }
     ]
+  },
+  "round6_audit": {
+    "run_id": "48320802445",
+    "requested_skus": 200,
+    "shards_completed": 20,
+    "candidate_files": 8,
+    "pending_or_skipped": 192,
+    "neon_main_batch_webp_ready": 8,
+    "source_rejects_added": 6,
+    "unverified_candidate_only": [
+      "KBR-03-001",
+      "KBR-04-061"
+    ],
+    "production_eligible": 0,
+    "source_rejects": {
+      "KBR-02-120": {
+        "source_title": "Shop - SDF INDIA",
+        "source_page_url": "https://sdfindia.co.in/product/combo-pack-of-4-natural-dhoop-sticks-for-prayer-guggal-sticks-loban-sticks-cowdung-cake-gobar-upla-55pack-of-2",
+        "reason": "Export Combo Pack SKU matched a branded dhoop-stick/cow-dung-cake combo retail listing; wrong product identity and branded retail source."
+      },
+      "KBR-04-004": {
+        "source_title": "10,000+ Free Biomass Energy & Energy Images - Pixabay",
+        "source_page_url": "https://pixabay.com/images/search/biomass+energy/",
+        "reason": "Biogas Heat Energy SKU matched a generic Pixabay search-results page, not an exact product/process image."
+      },
+      "KBR-04-063": {
+        "source_title": "Bio Medical Liquid Waste Treatment Plant at ₹ 435000 | Effluent Treatment Plant in New Delhi",
+        "source_page_url": "https://www.indiamart.com/proddetail/bio-medical-liquid-waste-treatment-plant-2856318032455.html",
+        "reason": "Waste Treatment Bio Solution SKU matched a treatment-plant/equipment image, not the specified bio-solution product."
+      },
+      "KBR-04-071": {
+        "source_title": "Biological Treatments | Hunters Products",
+        "source_page_url": "https://www.huntersproducts.com.au/biological-treatments",
+        "reason": "River Restoration Bio Solution SKU matched a branded supplier's generic biological-treatments category page; exact SKU product evidence absent."
+      },
+      "KBR-04-078": {
+        "source_title": "AgriERP ESG Policy for Sustainable Agriculture Software",
+        "source_page_url": "https://agrierp.com/company/esg/",
+        "reason": "ESG Agriculture Package SKU matched a corporate ESG policy graphic, not a physical product image."
+      },
+      "KBR-05-025": {
+        "source_title": "Panchagavya Face Wash - Handcrafted Ayurvedic Cleanser",
+        "source_page_url": "https://hetha.in/products/panchagavya-face-wash",
+        "reason": "Panchagavya Face Cleanser candidate came from a branded Hetha retail product listing; brand-free product-only image required."
+      }
+    },
+    "policy": "Preview-only; rights UNKNOWN and visual/product-form PENDING until verified."
   }
 }
