@@ -2100,5 +2100,67 @@
         "post_source_filter_candidates": 0
       }
     }
-  ]
+  ],
+  "manual_audit": {
+    "audited_at": "2026-12-09T17:55:04.441Z",
+    "quarantined_count": 4,
+    "quarantined_product_ids": [
+      "FRD-062",
+      "OPP-0063",
+      "OPP-0111",
+      "LOCAL-0067"
+    ],
+    "visible_preview_count": 2,
+    "production_eligible": 0,
+    "note": "Four of six retained assets were rejected after pixel/source audit; two remain preview-only and rights UNKNOWN."
+  },
+  "post_pixel_audit": {
+    "audited_at": "2026-12-09T17:55:04.441Z",
+    "reviewed_product_ids": [
+      "OPP-0017",
+      "LOCAL-0067",
+      "FRD-018",
+      "FRD-062",
+      "OPP-0063",
+      "OPP-0111"
+    ],
+    "rejected": [
+      {
+        "product_id": "FRD-062",
+        "source_title": "Natural Honey (unbranded) - Eston Foods",
+        "source_page_url": "https://estonfoods.com.ng/shop/pure-natural-honey/",
+        "reason": "Honey is shown only in retail bottles; user requires product-only, unpackaged imagery."
+      },
+      {
+        "product_id": "OPP-0063",
+        "source_title": "Orange Squash – Asia Farm",
+        "source_page_url": "https://asiafarm.com.sg/product/orange-squash/",
+        "reason": "Orange squash is shown in a branded Green Leaves retail bottle; brand and packaging disallowed."
+      },
+      {
+        "product_id": "OPP-0111",
+        "source_title": "All Purpose Cleaner | Natural and Safe | ECOTotal Australia",
+        "source_page_url": "https://www.ecototal.com.au/product/shop/all-purpose-cleaner/",
+        "reason": "All-purpose cleaner is shown in a branded ECOTotal retail spray bottle; brand and packaging disallowed."
+      },
+      {
+        "product_id": "LOCAL-0067",
+        "source_title": "7 Best Spots For Poha-Jalebi In Indore For An Authentic Breakfast ...",
+        "source_page_url": "https://curlytales.com/best-spots-for-poha-jalebi-in-indore-for-an-authentic-breakfast-experience/",
+        "reason": "Editorial source is about Indore poha-jalebi, not the Jabalpur-specific SKU; locality/source mismatch and rights unknown."
+      }
+    ],
+    "preview_only": [
+      {
+        "product_id": "OPP-0017",
+        "reason": "Loose split pigeon peas in a bowl; source title is exact Toor/Arhar Dal product. Product identity visually plausible; rights UNKNOWN."
+      },
+      {
+        "product_id": "FRD-018",
+        "reason": "Loose semolina in a bowl, no visible watermark or retail packaging; product identity visually plausible; rights UNKNOWN."
+      }
+    ],
+    "human_approved": 0,
+    "production_eligible": 0
+  }
 }

@@ -2187,7 +2187,11 @@
     "OPP-0093",
     "OPP-0094",
     "OPP-0101",
-    "OPP-0123"
+    "OPP-0123",
+    "FRD-062",
+    "OPP-0063",
+    "OPP-0111",
+    "LOCAL-0067"
   ],
   "source_qa_hold_reasons": {
     "OPP-0078": "skimmed milk powder is not fresh milk",
@@ -2260,7 +2264,11 @@
     "LOCAL-0077": "apricot chutney is not Nimadi sesame chutney",
     "MP-0076": "banana-fibre paper is not the requested banana-fibre craft product",
     "OPP-0048": "generic dehydrated powder page does not identify garlic powder",
-    "KBR-03-026": "SOURCE_TITLE_NON_PRODUCT_OR_UNRELATED"
+    "KBR-03-026": "SOURCE_TITLE_NON_PRODUCT_OR_UNRELATED",
+    "FRD-062": "Honey is shown only in retail bottles; user requires product-only, unpackaged imagery.",
+    "OPP-0063": "Orange squash is shown in a branded Green Leaves retail bottle; brand and packaging disallowed.",
+    "OPP-0111": "All-purpose cleaner is shown in a branded ECOTotal retail spray bottle; brand and packaging disallowed.",
+    "LOCAL-0067": "Editorial source is about Indore poha-jalebi, not the Jabalpur-specific SKU; locality/source mismatch and rights unknown."
   },
   "recovery_round_1": {
     "created_at": "2026-12-09T18:30:00+05:30",
@@ -4114,7 +4122,7 @@
     ],
     "pages_deployment_latest": "Pending final check; newer main commits superseded several intermediate Pages runs."
   },
-  "updated_at": "2026-12-09T17:50:37.726Z",
+  "updated_at": "2026-12-09T17:55:04.441Z",
   "recovery_round_7": {
     "status": "COMPLETED",
     "run_id": "48322243876",
@@ -4362,9 +4370,9 @@
       "OPP-0066"
     ]
   },
-  "source_qa_hold_count": 84,
+  "source_qa_hold_count": 75,
   "next_validation": {
-    "status": "DISPATCHED_BY_EXECUTE_V7_PUSH",
+    "status": "COMPLETED_CANDIDATE_ONLY_AUDIT_REQUIRED",
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V7-VALIDATION-20-20261209T1749Z.json",
     "requested_skus": 20,
     "sku_ids": [
@@ -4390,6 +4398,36 @@
       "KBR-05-009"
     ],
     "created_at": "2026-12-09T17:50:37.726Z",
-    "worker_commit": "cc35b206dcad0243c11074f57a1478a30caf30b7"
+    "worker_commit": "cc35b206dcad0243c11074f57a1478a30caf30b7",
+    "run_id": "48366648657",
+    "candidate_images": 6,
+    "manual_rejected_after_pixel_audit": 4,
+    "provisional_candidates_remaining": 2,
+    "updated_at": "2026-12-09T17:55:04.441Z"
+  },
+  "precision_validation_20": {
+    "run_id": "48366648657",
+    "status": "COMPLETED_CANDIDATE_ONLY",
+    "requested_skus": 20,
+    "shards_completed": 20,
+    "candidate_images": 6,
+    "pending_or_skipped": 14,
+    "manual_rejected_after_pixel_audit": 4,
+    "provisional_candidates_remaining": 2,
+    "preview_only_ids": [
+      "OPP-0017",
+      "FRD-018"
+    ],
+    "rejected_ids": [
+      "FRD-062",
+      "OPP-0063",
+      "OPP-0111",
+      "LOCAL-0067"
+    ],
+    "neon_rows_synced": 6,
+    "production_eligible": 0,
+    "human_approved": 0,
+    "worker_commit_used": "da348330f4218b8dc6b45a0f42629c26d4942fc0",
+    "updated_at": "2026-12-09T17:55:04.441Z"
   }
 }

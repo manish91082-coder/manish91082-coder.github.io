@@ -4487,3 +4487,12 @@
 - Resolved the earlier policy mismatch: the user requires actual product-only photographs and explicitly excludes all packaging/packing images, even when the package is unbranded. `status.json` now sets `plain_unbranded_packaging_allowed=false`, `packaging_images_allowed=false`, `product_only_image_required=true`.
 - V7 worker now rejects packaging/label OCR markers (MRP, FSSAI, batch, expiry, packed/manufactured, ingredients, barcode, pouch/packet/sachet/carton and retail-container cues) and source titles that indicate retail packaging. This is a conservative automated gate; pixel-level visual review remains necessary because OCR cannot detect every package reliably.
 - Current 20-SKU validation run `48366648657` started on the immediately previous worker commit; it tests Hindi identity and product-form gates, not yet this new packaging-marker patch. The next validation should explicitly measure packaging false-positive rejection.
+
+
+## 20-SKU precision validation results and manual pixel audit — 2026-12-09T17:55:04.441Z
+
+- V7 run `48366648657` completed successfully: 20/20 shards, aggregate SUCCESS, six candidate WebPs, 14 pending/skipped, six Neon candidate rows synced, zero production-eligible.
+- Pixel/source review rejected four assets: `FRD-062` honey shown only in retail bottles; `OPP-0063` branded Green Leaves orange-squash bottle; `OPP-0111` branded ECOTotal spray bottle; `LOCAL-0067` Indore editorial poha-jalebi image does not establish the Jabalpur-specific SKU. Exact sources added to hold/reject registry; matching Neon rows set REJECTED.
+- Two visually plausible preview candidates remain: `OPP-0017` Toor/Arhar Dal loose split pigeon peas in bowl; `FRD-018` loose semolina in bowl with no visible brand or packaging. Both remain rights UNKNOWN, visual/product-form PENDING in Neon, and are not production-approved.
+- Neon snapshot now reports run `48366648657`, four post-audit rejects, two preview-only, zero human approvals and zero production approvals. No images were inserted into the main product catalogue HTML.
+- The run used worker commit `da348330f4218b8dc6b45a0f42629c26d4942fc0`; the stricter no-packaging OCR/source-marker patch landed after the run at `2f8a4ed891d81b298331814b3c6787e232b4191c`. Validate that packaging patch separately before scaling beyond a small cohort.

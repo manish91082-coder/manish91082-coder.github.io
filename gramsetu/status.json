@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T17:53:45.944873+00:00",
+  "updated_at": "2026-12-09T17:55:04.441Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next retry wave queued: 200 pending/no-clean-match SKUs from successful source run 48366648657; 20 workers; recovery backlog 365. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0.",
+  "site_status": "Controlled V7 precision validation 48366648657 completed 20/20. Six candidate WebPs generated from 20 SKUs; four rejected after pixel/source audit (honey bottle packaging, branded orange squash bottle, branded cleaner bottle, Indore editorial photo for Jabalpur SKU). Two remain preview-only: OPP-0017 Toor Dal and FRD-018 Sooji; rights UNKNOWN. Neon and public snapshot reconciled; production approved 0. Product-only policy hardened in worker commit 2f8a4ed.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -15379,13 +15379,13 @@
     "KBR-05-018": "Panchagavya bio-activator SKU matched an academic PDF/article, not a product image/source.",
     "LOCAL-0007": "Indori poha-jalebi combo SKU matched poha alone; jalebi component is absent from the source image/product.",
     "KBR-05-084": "Premium Ayurveda collection SKU matched an informational blog article, not a physical product collection.",
-    "FRD-062": "Decorative honey-background PNG/illustration is not a genuine product photograph; image type and source unsuitable.",
+    "FRD-062": "Honey is shown only in retail bottles; user requires product-only, unpackaged imagery.",
     "KBR-02-046": "Acoustic-guitar construction article/photo is unrelated to the cow-dung acoustic panel SKU; false semantic match.",
-    "OPP-0111": "Branded retail cleaner review image is not an acceptable brand-free product-only source; hold exact source.",
+    "OPP-0111": "All-purpose cleaner is shown in a branded ECOTotal retail spray bottle; brand and packaging disallowed.",
     "MP-0251": "IKEA-branded category-page image is not an exact Gwalior handmade rug SKU/product image; brand/source identity fails policy.",
     "KBR-02-059": "Cow-dung news/article image is not evidence of a genuine animal-bedding product photograph; source is editorial.",
-    "OPP-0063": "200 kg industrial orange-juice concentrate drum is packaging/bulk-container imagery, not a brand-free product-only juice/squash photo.",
-    "LOCAL-0067": "Microscope image of flattened rice is not a genuine poha-jalebi product photo and omits the jalebi component of the combo SKU.",
+    "OPP-0063": "Orange squash is shown in a branded Green Leaves retail bottle; brand and packaging disallowed.",
+    "LOCAL-0067": "Editorial source is about Indore poha-jalebi, not the Jabalpur-specific SKU; locality/source mismatch and rights unknown.",
     "FRD-018": "Full-resolution pixel audit shows visible OotyMart retailer watermark; asset rejected under brand-free policy.",
     "MP-0156": "Full-resolution pixel audit shows only a labelled tomato-chutney retail pouch; user requires product-only imagery, not packaging.",
     "OPP-0010": "Full-resolution pixel audit shows Amaro branded retail packet/logo; asset rejected under brand-free policy."
@@ -16000,6 +16000,11 @@
         "source_title": "Honey Background, PNG, 1440x900px, Watercolor, Cuisine, Food, Fruit, Fruit Preserves Download Free",
         "source_page_url": "https://favpng.com/png_view/sauces-cuisine-honey-background-png/rBhtPgch",
         "reason": "Decorative honey-background PNG/illustration is not a genuine product photograph; image type and source unsuitable."
+      },
+      {
+        "source_title": "Natural Honey (unbranded) - Eston Foods",
+        "source_page_url": "https://estonfoods.com.ng/shop/pure-natural-honey/",
+        "reason": "Honey is shown only in retail bottles; user requires product-only, unpackaged imagery."
       }
     ],
     "KBR-02-046": [
@@ -16014,6 +16019,11 @@
         "source_title": "Aktivo All Purpose Cleaner review - CHOICE",
         "source_page_url": "https://www.choice.com.au/products/home-and-living/laundry-and-cleaning/surface-cleaners/aktivo-all-purpose-cleaner",
         "reason": "Branded retail cleaner review image is not an acceptable brand-free product-only source; hold exact source."
+      },
+      {
+        "source_title": "All Purpose Cleaner | Natural and Safe | ECOTotal Australia",
+        "source_page_url": "https://www.ecototal.com.au/product/shop/all-purpose-cleaner/",
+        "reason": "All-purpose cleaner is shown in a branded ECOTotal retail spray bottle; brand and packaging disallowed."
       }
     ],
     "MP-0251": [
@@ -16035,6 +16045,11 @@
         "source_title": "200kg TCVN Drum Orange Juice Concentrate - Thanh Cong Vina",
         "source_page_url": "https://thanhcongvina.com/product/200kg-tcvn-drum-orange-juice-concentrate/",
         "reason": "200 kg industrial orange-juice concentrate drum is packaging/bulk-container imagery, not a brand-free product-only juice/squash photo."
+      },
+      {
+        "source_title": "Orange Squash – Asia Farm",
+        "source_page_url": "https://asiafarm.com.sg/product/orange-squash/",
+        "reason": "Orange squash is shown in a branded Green Leaves retail bottle; brand and packaging disallowed."
       }
     ],
     "LOCAL-0067": [
@@ -16042,6 +16057,11 @@
         "source_title": "Flattened rice under a microscope 1.jpg",
         "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFlattened_rice_under_a_microscope_1.jpg",
         "reason": "Microscope image of flattened rice is not a genuine poha-jalebi product photo and omits the jalebi component of the combo SKU."
+      },
+      {
+        "source_title": "7 Best Spots For Poha-Jalebi In Indore For An Authentic Breakfast ...",
+        "source_page_url": "https://curlytales.com/best-spots-for-poha-jalebi-in-indore-for-an-authentic-breakfast-experience/",
+        "reason": "Editorial source is about Indore poha-jalebi, not the Jabalpur-specific SKU; locality/source mismatch and rights unknown."
       }
     ],
     "FRD-018": [
@@ -16189,7 +16209,7 @@
     ]
   },
   "next_validation": {
-    "status": "DISPATCHED_BY_EXECUTE_V7_PUSH",
+    "status": "COMPLETED_CANDIDATE_ONLY_AUDIT_REQUIRED",
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V7-VALIDATION-20-20261209T1749Z.json",
     "requested_skus": 20,
     "sku_ids": [
@@ -16217,6 +16237,44 @@
     "prior_rejected_source_exclusions": 19,
     "worker_commit": "cc35b206dcad0243c11074f57a1478a30caf30b7",
     "created_at": "2026-12-09T17:50:37.726Z",
-    "goal": "Measure source relevance and product-form precision before scaling."
+    "goal": "Measure source relevance and product-form precision before scaling.",
+    "run_id": "48366648657",
+    "workflow_status": "SUCCESS",
+    "aggregate_status": "SUCCESS",
+    "candidate_images": 6,
+    "manual_rejected_after_pixel_audit": 4,
+    "provisional_candidates_remaining": 2,
+    "production_eligible": 0,
+    "updated_at": "2026-12-09T17:55:04.441Z"
+  },
+  "latest_precision_validation": {
+    "run_id": "48366648657",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V7-VALIDATION-20-20261209T1749Z.json",
+    "requested_skus": 20,
+    "shards_completed": 20,
+    "workflow_status": "SUCCESS",
+    "aggregate_status": "SUCCESS",
+    "candidate_images": 6,
+    "pending_or_skipped": 14,
+    "manual_rejected_after_pixel_audit": 4,
+    "provisional_candidates_remaining": 2,
+    "preview_only_ids": [
+      "OPP-0017",
+      "FRD-018"
+    ],
+    "rejected_ids": [
+      "FRD-062",
+      "OPP-0063",
+      "OPP-0111",
+      "LOCAL-0067"
+    ],
+    "neon_rows_synced": 6,
+    "neon_manual_rejections": 4,
+    "public_snapshot_refreshed": true,
+    "production_eligible": 0,
+    "human_approved": 0,
+    "worker_commit_used": "da348330f4218b8dc6b45a0f42629c26d4942fc0",
+    "packaging_policy_commit_after_run": "2f8a4ed891d81b298331814b3c6787e232b4191c",
+    "updated_at": "2026-12-09T17:55:04.441Z"
   }
 }
