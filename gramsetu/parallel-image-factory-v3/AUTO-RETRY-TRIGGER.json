@@ -3,7 +3,7 @@
   "trigger": "start bounded retry controller",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-09T05:53:00Z",
-  "retry_attempt": 11,
-  "note": "Wave 7 run 48238718187 completed 20/20, aggregate and Neon sync SUCCESS with 19 candidate images and 181 pending. Reconcile results and dispatch next 200 untouched IDs using four search workers and SOURCE_QA_REJECT-v1."
+  "created_at": "2026-12-09T06:05:00Z",
+  "retry_attempt": 12,
+  "note": "Wave 9 run 48240047371 SUCCESS: 20/20 shards, 21 unique candidates, 179 pending, 9 source-QA rejects, one Wikimedia Commons candidate with CC BY-SA 4.0 metadata. Reconcile result and dispatch next 200 untouched IDs."
 }
