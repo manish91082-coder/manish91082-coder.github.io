@@ -354,7 +354,7 @@ def commons_image_search(query,limit=30):
                 "https://commons.wikimedia.org/w/api.php",
                 params=params,
                 headers={"User-Agent":"Mozilla/5.0 (compatible; GramSetuImageBot/1.0)"},
-                timeout=(8,20)
+                timeout=(6,12)
             )
             response.raise_for_status()
             pages=(response.json().get("query") or {}).get("pages") or {}
@@ -435,7 +435,7 @@ def openverse_image_search(query,limit=10):
                 "https://api.openverse.org/v1/images/",
                 params=params,
                 headers={"User-Agent":"GramSetuImageBot/1.0 (openverse public API)"},
-                timeout=(8,20)
+                timeout=(6,12)
             )
             if response.status_code==429:
                 time.sleep(1.5*(attempt+1))
@@ -477,7 +477,7 @@ def bing_image_search(query,limit=30):
         try:
             response=requests.get(
                 "https://www.bing.com/images/search",
-                params=params,headers=headers,timeout=(8,20)
+                params=params,headers=headers,timeout=(6,12)
             )
             if response.status_code in (403,429):
                 time.sleep(1.2*(attempt+1))
@@ -588,7 +588,7 @@ def search_item(item):
         f'"{name}" वास्तविक उत्पाद फोटो बिना लोगो'
     ]
     queries=list(dict.fromkeys(q.strip() for q in query_specs if q.strip()))
-    results=[]; seen=set()
+    results=[]; seen=set(); provider_counts={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}
     # First resolve curated Commons source pages already stored in the canonical SKU master.
     # This avoids losing known licensed product-type references by repeating generic search.
     direct_url=str(item.get("source_page_url","") or "")
@@ -613,15 +613,16 @@ def search_item(item):
                     "provider":"Wikimedia Commons manifest reference"
                 })
                 seen.add(direct["image_url"])
-    for q in queries:
+    for q in queries[:6]:
         found=[]
-        for attempt in range(3):
+        for attempt in range(2):
             try:
-                with DDGS(timeout=20) as ddgs:
-                    found=list(ddgs.images(q,max_results=50))
+                with DDGS(timeout=12) as ddgs:
+                    found=list(ddgs.images(q,max_results=30))
                 if found: break
             except Exception:
-                time.sleep(0.7*(attempt+1))
+                time.sleep(0.3*(attempt+1))
+        provider_counts["DDGS"]+=len(found)
         if not found:
             continue
         for x in found:
@@ -650,7 +651,9 @@ def search_item(item):
             f'{query_name} {aliases} actual object close-up photograph'
         ]))
         for bq in bing_queries:
-            for x in bing_image_search(bq,limit=30):
+            bing_found=bing_image_search(bq,limit=30)
+            provider_counts["Bing"]+=len(bing_found)
+            for x in bing_found:
                 image_url=x.get("image_url"); page_url=x.get("source_page_url"); title=x.get("title","")
                 if not image_url or image_url in seen: continue
                 seen.add(image_url)
@@ -677,7 +680,9 @@ def search_item(item):
             f"{name} {category_hint}".strip()[:200]
         ]))
         for ov_query in ov_queries:
-            for x in openverse_image_search(ov_query,limit=15):
+            ov_found=openverse_image_search(ov_query,limit=15)
+            provider_counts["Openverse"]+=len(ov_found)
+            for x in ov_found:
                 image_url=x.get("image_url"); page_url=x.get("source_page_url"); title=x.get("title","")
                 if not image_url or image_url in seen: continue
                 seen.add(image_url)
@@ -708,7 +713,9 @@ def search_item(item):
             f"{query_name} actual product photograph"
         ]))
         for cq in commons_queries:
-            for x in commons_image_search(cq,limit=30):
+            commons_found=commons_image_search(cq,limit=30)
+            provider_counts["Commons"]+=len(commons_found)
+            for x in commons_found:
                 image_url=x.get("image_url"); page_url=x.get("source_page_url"); title=x.get("title","")
                 if not image_url or image_url in seen: continue
                 seen.add(image_url)
@@ -756,6 +763,7 @@ def search_item(item):
         if any(x in url for x in ("/blog/","/article/","/forum/","linkedin.com","skyscrapercity.com")): score-=200
         return score
     filtered.sort(key=source_score,reverse=True)
+    print(f"[{item.get('product_id')}] search diagnostics: {provider_counts}; prefilter={len(results)}; retained={len(filtered)}")
     return item,filtered[:8]
 
 def process(payload):
