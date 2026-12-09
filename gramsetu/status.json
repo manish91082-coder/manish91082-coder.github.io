@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Recovery round 5 run 48318968270 COMPLETED: 20/20 shards, aggregate, Neon sync and gallery publication SUCCESS. 14 candidates passed automated publication; 4 more were rejected by automated source QA and 1 duplicate was removed. Manual audit rejected 8 of the 14 published candidates; 6 remain candidate-only: FRD-015 besan (Public Domain), MP-0131 toor dal, KBR-02-056 cow-dung biofertilizer, MP-0150 Ratlami sev, LOCAL-0037 jalebi-rabri (CC BY 3.0), LOCAL-0038 Sulaimani tea (CC BY-SA 4.0). Across rounds 1–5: 49 gallery candidate files, 29 unique manual source-reject SKUs and 20 candidate-only retained images. Main HTML has 586 dynamic candidate cards and 81 media-ledger HTML-embedded unique SKUs; production-approved 0. Next wave will carry exact rejected source URLs into worker manifests and prioritize curated/licensed sources.",
+  "site_status": "Recovery round 5 run 48318968270 completed: 20/20 shards, aggregate, Neon sync, GitHub gallery and Pages deployment SUCCESS. 14 raw gallery candidates; after source QA 6 WEBP_READY candidate-only images remain, 8 source mismatches quarantined and 1 duplicate binary rejected. 186 SKUs pending/no-clean-match. Six WEBP_READY items still require product-form, brand and rights checks; production-approved remains 0.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -13053,14 +13053,15 @@
     "shards_completed": 20,
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
-    "pages_deployment": "PENDING",
-    "source_qa_rejected": 4,
+    "pages_deployment": "SUCCESS",
+    "source_qa_rejected": 8,
     "duplicate_binary_rejected": 1,
     "commons_candidates": 3,
     "commons_license_sample": "Public domain",
     "usable_candidate_images_after_source_qa": 6,
     "source_qa_rejected_after_audit": 8,
-    "neon_sync_status": "SUCCESS"
+    "neon_sync_status": "SUCCESS",
+    "pages_deployment_run_id": "48319668708"
   },
   "response_by_response_html_rule": {
     "enabled": true,
