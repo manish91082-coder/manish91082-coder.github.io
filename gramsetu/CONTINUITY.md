@@ -4520,3 +4520,11 @@
 - Corrected the canonical `MANIFEST-1110.json` policy: `plain_unbranded_packaging_allowed=false`, `plain_unbranded_label_allowed=false`, `packaging_images_allowed=false`, `product_only_image_required=true`, `human_approval_required=true`, `production_eligible=false`. No packaging or label imagery is permitted, whether branded or unbranded.
 - Aligned autonomous dispatcher metadata to `SKU-FORM-GATES-v6`, `SOURCE_QA_REJECT-v2`, and `V7-FILTER-REASONS-v1`; new manifests will inherit the strict product-only policy and correct version labels.
 - Current wave `48369501049` was queued from manifest `MANIFEST-AUTO-RETRY-20261209T180504Z.json` (165 SKUs, 40 exact source exclusions). It was created immediately before this master-policy metadata correction; worker checkout includes the v6 code and product-only OCR/source gates. The next wave will inherit the fully aligned master policy.
+
+
+## 165-SKU retry wave 48369501049: pixel audit and alternate-source queue repair — 2026-12-09T18:11:31.785Z
+
+- V7 run `48369501049` completed 20/20 shards and aggregate SUCCESS for 165 SKUs. Ten candidate WebPs were produced; 155 SKUs had no clean match. Neon synced ten candidate rows.
+- Pixel/source audit rejected five assets: `OPP-0102` is a bag of cow-dung powder, not biogas; `MP-0265` is branded SATVAM chaas-masala packaging; `OPP-0066` carries SK Food Cold Storage watermark/packaging; `MP-0015` is raw bamboo sticks, not the Dewas Bamboo artisan collection; `OPP-0084` is a branded Khawa Preservatives khoya pouch. Exact source URLs added to the rejection registry and five Neon rows marked REJECTED.
+- Five remain preview-only: `MP-0267` khoya/mawa, `MP-0158` custard apple pulp, `OPP-0022` lobia, `LOCAL-0078` Nimadi bafla, `MP-0172` fabric accessory. Rights UNKNOWN; human approval 0; production approval 0. No image has been inserted into the main product catalogue.
+- Found a retry-budget flaw: 81 manually source-rejected SKUs had attempt count 6 and were exhausted. Manual source rejection must not terminate the SKU. Retry dispatcher now resets each manually rejected SKU's attempt budget once per new `product_id + source_page_url`, removes it from exhausted IDs, and restores it to the backlog while keeping exact old URLs/titles excluded. Current reset covers 85 manual source-rejected SKUs.

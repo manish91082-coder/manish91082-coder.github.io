@@ -72,10 +72,32 @@ pending_rows=[x for x in results.get("pending",[]) if x.get("product_id") and st
 # retry. Re-running the same SKU without a new source only burns worker capacity.
 terminal_qa_hold_ids={str(x) for x in dashboard.get("qa_rejected_product_ids",[])}
 manual_qa_rejected_ids={str(x) for x in dashboard.get("manual_source_reject_ids",[])} - terminal_qa_hold_ids
+# A manual source rejection is not a terminal SKU rejection. Reset its retry budget once per newly rejected source URL so an alternative source can be searched.
+manual_source_map=dashboard.get("manual_source_reject_sources",{})
+reset_keys=set(state.get("manual_source_retry_reset_sources",[]))
+new_manual_source_keys=set()
+for pid in manual_qa_rejected_ids:
+    srcs=manual_source_map.get(pid,[])
+    urls={str(x.get("source_page_url","")).strip() for x in srcs if x.get("source_page_url")}
+    if urls:
+        new_manual_source_keys.update(f"{pid}|{url}" for url in urls)
+    else:
+        new_manual_source_keys.add(f"{pid}|LEGACY")
+new_manual_source_keys -= reset_keys
+manual_retry_reset_ids={key.split("|",1)[0] for key in new_manual_source_keys}
+for pid in manual_retry_reset_ids:
+    if pid in master_by_id:
+        attempts[pid]=0
+        backlog.add(pid)
+state["manual_source_retry_reset_sources"]=sorted(reset_keys | new_manual_source_keys)
+state["manual_source_retry_reset_ids"]=sorted(set(state.get("manual_source_retry_reset_ids",[])) | manual_retry_reset_ids)
+state["manual_source_retry_reset_at"]=datetime.now(timezone.utc).isoformat() if manual_retry_reset_ids else state.get("manual_source_retry_reset_at")
+state["retry_ids_exhausted"]=[str(x) for x in state.get("retry_ids_exhausted",[]) if str(x) not in manual_retry_reset_ids]
 existing_source_qa_hold_ids={str(x) for x in state.get("source_qa_hold_ids",[])} - manual_qa_rejected_ids
 new_source_qa_hold_ids={str(x["product_id"]) for x in pending_rows if x.get("result")=="REJECTED_SOURCE_QA" and str(x["product_id"]) not in manual_qa_rejected_ids}
 source_qa_hold_ids=existing_source_qa_hold_ids | new_source_qa_hold_ids
 pending_ids={str(x["product_id"]) for x in pending_rows if x.get("result")!="REJECTED_SOURCE_QA"}
+backlog.update(manual_retry_reset_ids)
 backlog.update(manual_qa_rejected_ids.intersection({str(x["product_id"]) for x in pending_rows}))
 published_ids={str(x.get("product_id")) for x in results.get("published",[]) if x.get("product_id") and str(x.get("product_id")) not in manual_qa_rejected_ids}
 backlog.update(pending_ids)

@@ -13689,5 +13689,97 @@
       },
       "download_rejections": {}
     }
-  ]
+  ],
+  "manual_audit": {
+    "audited_at": "2026-12-09T18:11:31.785Z",
+    "quarantined_count": 5,
+    "quarantined_product_ids": [
+      "OPP-0102",
+      "MP-0265",
+      "OPP-0066",
+      "MP-0015",
+      "OPP-0084"
+    ],
+    "visible_preview_count": 5,
+    "preview_only_ids": [
+      "MP-0267",
+      "MP-0158",
+      "OPP-0022",
+      "LOCAL-0078",
+      "MP-0172"
+    ],
+    "production_eligible": 0,
+    "note": "Five assets failed pixel/source QA; five remain visually plausible preview-only candidates, with rights UNKNOWN."
+  },
+  "post_pixel_audit": {
+    "audited_at": "2026-12-09T18:11:31.785Z",
+    "reviewed_product_ids": [
+      "OPP-0102",
+      "MP-0265",
+      "OPP-0066",
+      "MP-0015",
+      "OPP-0084",
+      "MP-0267",
+      "MP-0158",
+      "OPP-0022",
+      "LOCAL-0078",
+      "MP-0172"
+    ],
+    "rejected": [
+      {
+        "product_id": "OPP-0102",
+        "source_title": "Cow Dung/ Gobar Powder 900gm | Revolusis Instore",
+        "source_page_url": "https://revolusisinstore.com/product/cow-dung-gobar-powder-900gm/",
+        "reason": "SKU is biogas; source image is a retail bag of cow-dung powder, not a biogas product image."
+      },
+      {
+        "product_id": "MP-0265",
+        "source_title": "Buy Best Chaas / Butter Milk Masala Powder Online",
+        "source_page_url": "https://shop.satvam.in/product/blended-spices/chhas-masala/",
+        "reason": "Image is a branded SATVAM chaas-masala retail box; packaging and brand prohibited."
+      },
+      {
+        "product_id": "OPP-0066",
+        "source_title": "Frozen Custard Apple Pulp at ₹ 220/kg | Sitafal Pulp in Pune | ID ...",
+        "source_page_url": "https://www.indiamart.com/proddetail/frozen-custard-apple-pulp-2858512645733.html",
+        "reason": "Image carries visible SK Food Cold Storage watermark and appears in clear packaging; watermark/packaging prohibited."
+      },
+      {
+        "product_id": "MP-0015",
+        "source_title": "8 Inch Bamboo Sticks at ₹ 115/piece in Dewas | ID: 2856628635491",
+        "source_page_url": "https://www.indiamart.com/proddetail/bamboo-sticks-2856628635491.html",
+        "reason": "Loose bamboo sticks are raw material, not the Dewas Bamboo artisan-collection product form."
+      },
+      {
+        "product_id": "OPP-0084",
+        "source_title": "Milk Khoya - Khoa Latest Price, Manufacturers & Suppliers",
+        "source_page_url": "https://dir.indiamart.com/impcat/milk-khoya.html",
+        "reason": "Image is a branded Khawa Preservatives retail pouch, not product-only khoya."
+      }
+    ],
+    "preview_only": [
+      {
+        "product_id": "MP-0267",
+        "reason": "Loose khoya/mawa in bowl; product-only appearance; rights UNKNOWN."
+      },
+      {
+        "product_id": "MP-0158",
+        "reason": "Custard-apple pulp in bowl with fruit; no visible brand or packaging; rights UNKNOWN."
+      },
+      {
+        "product_id": "OPP-0022",
+        "reason": "Loose lobia/black-eyed peas in bowl; exact product form; rights UNKNOWN."
+      },
+      {
+        "product_id": "LOCAL-0078",
+        "reason": "Nimadi bafla bread photo matches dish; editorial source, rights UNKNOWN."
+      },
+      {
+        "product_id": "MP-0172",
+        "reason": "Lace/fabric accessory photo with no visible brand or package; broad SKU identity remains pending; rights UNKNOWN."
+      }
+    ],
+    "human_approved": 0,
+    "production_eligible": 0
+  }
 }
