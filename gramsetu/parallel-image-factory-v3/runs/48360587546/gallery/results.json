@@ -12918,5 +12918,24 @@
         "post_source_filter_candidates": 1
       }
     }
-  ]
+  ],
+  "manual_audit": {
+    "audited_at": "2026-12-09T17:34:00Z",
+    "quarantined_count": 10,
+    "quarantined_product_ids": [
+      "OPP-0017",
+      "OPP-0085",
+      "FRD-062",
+      "KBR-02-046",
+      "OPP-0111",
+      "MP-0251",
+      "FRD-024",
+      "KBR-02-059",
+      "OPP-0063",
+      "LOCAL-0067"
+    ],
+    "visible_preview_count": 7,
+    "production_eligible": 0,
+    "note": "The original automated retained list is preserved for audit history. Ten exact source/product-form/editorial/brand mismatches are hidden from the gallery and registered for exact-source exclusion. Seven remaining cards are preview-only and still require visual/product-form/brand/rights review."
+  }
 }
