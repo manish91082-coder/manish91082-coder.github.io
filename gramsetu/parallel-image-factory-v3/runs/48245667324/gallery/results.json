@@ -3,8 +3,8 @@
   "run_id": "48245667324",
   "shards_completed": 20,
   "requested_skus": 200,
-  "candidate_images": 13,
-  "pending_or_skipped": 187,
+  "candidate_images": 2,
+  "pending_or_skipped": 198,
   "human_approval_required": true,
   "production_eligible": 0,
   "candidate_only": true,
@@ -2379,78 +2379,6 @@
   ],
   "published": [
     {
-      "product_id": "KBR-04-093",
-      "product_name": "जलवायु अनुकूल कृषि पैक (Climate Resilient Farming Pack)",
-      "category_group": "biogas",
-      "source_page_url": "https://greenstem.ca/eco-friendly-farming-products-canada-2/",
-      "source_image_url": "https://greenstem.ca/wp-content/uploads/2025/10/co-Friendly-Farming-Products-Canada.png",
-      "source_title": "Eco-Friendly Farming Products Canada | Sustainable Agriculture by GreenSTEM",
-      "source_sha256": "b9b5a98ec635e8dadd71fe6bcc51af1b11811b3d10dd6d959b7db19acbc50766",
-      "webp_sha256": "cbf9b1fce275aa6882a40f0aba42c6af4e9cc4897678765482fecb1b94959ae4",
-      "width": 1536,
-      "height": 1024,
-      "ocr_text": [],
-      "candidates_checked": 4,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-04-093.webp",
-      "public_image_url": "./images/KBR-04-093.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "KBR-04-096",
-      "product_name": "नेचर पॉजिटिव बायो किट (Nature Positive Bio Kit)",
-      "category_group": "biogas",
-      "source_page_url": "https://phyts.ca/en/white-bio-active-pack-126",
-      "source_image_url": "https://phytsca-1.azureedge.net/img/product/126~P1-B.JPG?fv=DD93624C34A11CACC1066F2ECF41A7C1-36971",
-      "source_title": "WHITE BIO-ACTIVE PACK",
-      "source_sha256": "014c22644710d2c7563937a66054be95e5b1882e088d1ece62f12b33d5edce85",
-      "webp_sha256": "beda9be644df6418a0e8c47b6b75855b5e8e89a8e8c0486bee5ed1705a9c76f3",
-      "width": 400,
-      "height": 400,
-      "ocr_text": [],
-      "candidates_checked": 5,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-04-096.webp",
-      "public_image_url": "./images/KBR-04-096.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "KBR-06-012",
-      "product_name": "गोमय धूप स्टैंड (Incense Holder)",
-      "category_group": "gobar",
-      "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-incense-cone-27014691697.html",
-      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2023/1/ZP/RQ/CK/136709190/cow-dung-incense-dhoop-1000x1000.jpg",
-      "source_title": "Cow Dung Incense Cone at ₹ 450/box | Handmade Incense Cones in Khanauri | ID: 27014691697",
-      "source_sha256": "63b82abf9b692309cd7c94d33c5e820fd20906ce638ca4228c08b54ca80d366a",
-      "webp_sha256": "8d91c3afc7cf9e7d01b16af6a28eeeeea50a32fdb7876e4c02a7b19702b5aba0",
-      "width": 1000,
-      "height": 585,
-      "ocr_text": [],
-      "candidates_checked": 1,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-06-012.webp",
-      "public_image_url": "./images/KBR-06-012.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
       "product_id": "KBR-05-067",
       "product_name": "कार्बन फार्मिंग पंचगव्य (Carbon Farming Panchgavya)",
       "category_group": "panchagavya",
@@ -2495,198 +2423,6 @@
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-06-015.webp",
       "public_image_url": "./images/KBR-06-015.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "KBR-05-020",
-      "product_name": "पंचगव्य प्रीमियम फार्म पैक (Premium Farm Pack)",
-      "category_group": "panchagavya",
-      "source_page_url": "https://www.indiamart.com/proddetail/navagraha-panchagavya-cow-dung-dhoop-stick-2855655015762.html",
-      "source_image_url": "https://5.imimg.com/data5/ANDROID/Default/2025/1/482295051/CS/ZW/VQ/85402321/product-jpeg-1000x1000.jpeg",
-      "source_title": "Navagraha Panchagavya Cow Dung Dhoop stick at ₹ 46/pack | Tarna | Varanasi | ID: 2855655015762",
-      "source_sha256": "93975a375a84edb2c9825134e020cf6718f55d150ef0068f2c588b559f7516a6",
-      "webp_sha256": "60e219624051ed9ada3542a4c6948250f70f40e3e4ec81547f963e527cea2e6a",
-      "width": 750,
-      "height": 1000,
-      "ocr_text": [],
-      "candidates_checked": 3,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-05-020.webp",
-      "public_image_url": "./images/KBR-05-020.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "KBR-05-046",
-      "product_name": "पंचगव्य धूप द्रव्य (Panchgavya Dhoop Base)",
-      "category_group": "panchagavya",
-      "source_page_url": "https://www.exportersindia.com/product-detail/brown-oxygen-panchagavya-dhoop-3749661.htm",
-      "source_image_url": "https://img1.exportersindia.com/product_images/bc-full/dir_185/5537653/oxygen-panchagavya-dhoop-02-1522142365_p_3749661_715758.jpeg",
-      "source_title": "Oxygen Panchagavya Dhoop, Color : Brown at Best Price in Pune - ID: 3749661",
-      "source_sha256": "fcc05de1c3191adbb47aeae8b477a8e8b53599e362bf58ca071cd98677059f0e",
-      "webp_sha256": "1c73423cf35f2721b71b59c9fbc8459fa4de27e09d61c182bc3a8d530ae999b3",
-      "width": 523,
-      "height": 599,
-      "ocr_text": [],
-      "candidates_checked": 2,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-05-046.webp",
-      "public_image_url": "./images/KBR-05-046.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "KBR-04-099",
-      "product_name": "ग्लोबल ऑर्गेनिक कॉम्बो (Global Organic Combo)",
-      "category_group": "biogas",
-      "source_page_url": "https://www.theorganicoclinique.store/product/unbranded-skincare-products-combo-glow-even-tone-range/",
-      "source_image_url": "https://www.theorganicoclinique.store/wp-content/uploads/2026/01/10496-scaled.jpg",
-      "source_title": "Unbranded Skincare Products Combo – Glow & Even-Tone Range – The ...",
-      "source_sha256": "4fdae6964e4e48e09a1cbc670a68db97a54300011e895d57c8c882f807f71b7a",
-      "webp_sha256": "6a097dd817ce91a473d0711975ce8b8b0b81f2b31e51ccb53b3f5607df7eef2d",
-      "width": 1200,
-      "height": 1600,
-      "ocr_text": [],
-      "candidates_checked": 1,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-04-099.webp",
-      "public_image_url": "./images/KBR-04-099.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "KBR-04-100",
-      "product_name": "बायो-स्लरी मेगा इम्पैक्ट किट (Bio-Slurry Mega Impact Kit)",
-      "category_group": "biogas",
-      "source_page_url": "https://www.meshy.ai/3d-models/Hyperrealistic-compact-cordless-impact-driver-inspired-by-modern-tealblack-pro-tools-unbranded-no-logos-Short-nose-chunky-gear-housing-ergonomic-pistol-grip-with-deep-rubber-overmold-texture-battery-slide-rails-Front-14-hex-collet-metal-nose-cone-bit-sleeve-worn-edges-Body-vent-slots-molded-seams-screws-ribs-lanyard-hole-belt-clip-forwardreverse-rocker-variable-trigger-mode-button-LED-indicators-worklight-lens-near-trigger-Battery-pack-attached-1820V-style-with-latch-buttons-vents-generic-label-sticker-placeholder-text-Materials-matte-teal-polymer-w-fine-grain-black-rubber-grip-satin-metal-nose-brushed-fasteners-Real-wear-microscratches-scuffs-dust-slight-grime-in-creases-PBRready-clean-UVs-hires-textures-accurate-roughnessmetalness-v2-019b58fd-b592-7fb4-b021-2ee8b34bbec1",
-      "source_image_url": "https://cdn.meshy.ai/uploads/prod/622a49def0f77d18813e22c3c75ee3e4cb540020c41267bcda29f9c98a85744b/publish/cover-square/019b5e12-01e3-7c98-a1b5-59855e870913.jpg",
-      "source_title": "\"Hyper-realistic compact cordless impact driver inspired by modern teal ...",
-      "source_sha256": "8855b9b56f6949fde9e2d9956d2e0dcef1d69ea7ff745aae54ccd1eee7161206",
-      "webp_sha256": "da55ca20f8a7612bd6523b93012d56d088a17e1c73ec61b9f32a3ac64a6fdb0c",
-      "width": 700,
-      "height": 700,
-      "ocr_text": [],
-      "candidates_checked": 2,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-04-100.webp",
-      "public_image_url": "./images/KBR-04-100.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "KBR-05-072",
-      "product_name": "पंचगव्य इको रिस्टोरेशन पैक (Eco Restoration Pack)",
-      "category_group": "panchagavya",
-      "source_page_url": "https://www.desertcart.in/products/386188871-9-dzine-panchagavya-diya-made-in-india-eco-friendly-cow-dung-gobar-diya-for-diwali-and-puja-pack-of-12-brown",
-      "source_image_url": "https://m.media-amazon.com/images/I/71jGWjGTQEL.jpg",
-      "source_title": "Buy 9Dzine Panchagavya Diya Made in India Eco-Friendly Cow Dung Gobar ...",
-      "source_sha256": "8c5be6fa9c3b1bbbdbf93ff19dba628843c80f1564fa1adeb8f692374673479f",
-      "webp_sha256": "bd83d3f72126f4c5b2f6d6c0c636af52f1ada6e852f4f06e44678158efde6ccc",
-      "width": 1200,
-      "height": 1200,
-      "ocr_text": [],
-      "candidates_checked": 5,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-05-072.webp",
-      "public_image_url": "./images/KBR-05-072.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "KBR-06-100",
-      "product_name": "गोमय अल्टीमेट मास्टर कलेक्शन (Gomaya Ultimate Master Collection)",
-      "category_group": "gobar",
-      "source_page_url": "https://www.hyperpure.com/in/gomaya-atari-gama-300-gm",
-      "source_image_url": "https://assets.hyperpure.com/data/images/products/7e0a0879985755f1644b9a334c3cb7a1.png",
-      "source_title": "Gomaya Atari Gama 300 gm Wholesalers with Mandi rates in India",
-      "source_sha256": "e0ec6ca2d49fd44764d7cc4d7f5283a73738cab2194db85fd4665ec26f62f302",
-      "webp_sha256": "775f912776067fa6f2963f48cfb7a8c98b70db07263bb90f1c2719da9c174a2e",
-      "width": 500,
-      "height": 500,
-      "ocr_text": [],
-      "candidates_checked": 2,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-06-100.webp",
-      "public_image_url": "./images/KBR-06-100.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "LOCAL-0043",
-      "product_name": "चिरौंजी की बर्फी",
-      "category_group": "local-food",
-      "source_page_url": "https://www.aranyapurefood.com/products/aranya-charoli-chironji-cuddapah-almond",
-      "source_image_url": "https://www.aranyapurefood.com/cdn/shop/files/IMG-20230630-WA0004.jpg?v=1688204549",
-      "source_title": "Charoli Chironji – Wild Cuddapah Almond (Sara Pappu) – Aranya India",
-      "source_sha256": "700061d063fff57c432517421412514cb4d4ffb2fe5a2f7582e683ea909e542e",
-      "webp_sha256": "2bfae5e98c8c86985a3085a1f8fbd222821696feb9525e1cd617ea460a155722",
-      "width": 1024,
-      "height": 768,
-      "ocr_text": [],
-      "candidates_checked": 4,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/LOCAL-0043.webp",
-      "public_image_url": "./images/LOCAL-0043.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "LOCAL-0045",
-      "product_name": "निमाड़ी दाल-बाती",
-      "category_group": "local-food",
-      "source_page_url": "https://noana.eu/products/pulses/",
-      "source_image_url": "https://noana.eu/wp-content/uploads/2021/08/PULSES-_-Red-Lentils-unpeeled-1024x767.jpg",
-      "source_title": "Pulses – Noana",
-      "source_sha256": "b291483ab0de27e68f293958e3912900e2457ad1bf4f69158edef752e451a2f1",
-      "webp_sha256": "a2e098c966e572824e58b7c2997c7d3647b2046d0e9c2cd357bb41c5c3eb3ffa",
-      "width": 1024,
-      "height": 767,
-      "ocr_text": [],
-      "candidates_checked": 2,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/LOCAL-0045.webp",
-      "public_image_url": "./images/LOCAL-0045.webp",
       "published": true,
       "human_approval_required": false
     }
@@ -3997,6 +3733,107 @@
       "category_group": "local-food",
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-093",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "generic Canadian farming category page does not identify a climate-resilient farming pack"
+    },
+    {
+      "product_id": "KBR-04-096",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "Phyts skincare bio-active pack is unrelated to nature-positive bio kit"
+    },
+    {
+      "product_id": "KBR-06-012",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "incense cones are not an incense holder"
+    },
+    {
+      "product_id": "KBR-05-020",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "panchagavya dhoop sticks are not a premium farm pack"
+    },
+    {
+      "product_id": "KBR-05-046",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "branded finished Oxygen Panchagavya Dhoop is not an unbranded dhoop base"
+    },
+    {
+      "product_id": "KBR-04-099",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "skincare combo is unrelated to a global organic combo SKU"
+    },
+    {
+      "product_id": "KBR-04-100",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "3D impact-driver model is unrelated to bio-slurry mega impact kit"
+    },
+    {
+      "product_id": "KBR-05-072",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "Panchagavya diya is not an eco-restoration pack"
+    },
+    {
+      "product_id": "KBR-06-100",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "Gomaya Atari Gama fodder/food listing is not an ultimate master collection"
+    },
+    {
+      "product_id": "LOCAL-0043",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "raw Chironji nuts are not Chironji barfi"
+    },
+    {
+      "product_id": "LOCAL-0045",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "generic pulses category is not Nimadi dal-bati"
+    }
+  ],
+  "source_qa_rejected": [
+    {
+      "product_id": "KBR-04-093",
+      "reason": "generic Canadian farming category page does not identify a climate-resilient farming pack"
+    },
+    {
+      "product_id": "KBR-04-096",
+      "reason": "Phyts skincare bio-active pack is unrelated to nature-positive bio kit"
+    },
+    {
+      "product_id": "KBR-06-012",
+      "reason": "incense cones are not an incense holder"
+    },
+    {
+      "product_id": "KBR-05-020",
+      "reason": "panchagavya dhoop sticks are not a premium farm pack"
+    },
+    {
+      "product_id": "KBR-05-046",
+      "reason": "branded finished Oxygen Panchagavya Dhoop is not an unbranded dhoop base"
+    },
+    {
+      "product_id": "KBR-04-099",
+      "reason": "skincare combo is unrelated to a global organic combo SKU"
+    },
+    {
+      "product_id": "KBR-04-100",
+      "reason": "3D impact-driver model is unrelated to bio-slurry mega impact kit"
+    },
+    {
+      "product_id": "KBR-05-072",
+      "reason": "Panchagavya diya is not an eco-restoration pack"
+    },
+    {
+      "product_id": "KBR-06-100",
+      "reason": "Gomaya Atari Gama fodder/food listing is not an ultimate master collection"
+    },
+    {
+      "product_id": "LOCAL-0043",
+      "reason": "raw Chironji nuts are not Chironji barfi"
+    },
+    {
+      "product_id": "LOCAL-0045",
+      "reason": "generic pulses category is not Nimadi dal-bati"
     }
   ]
 }
