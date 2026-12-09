@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T15:34:43.286869+00:00",
+  "updated_at": "2026-12-09T17:13:00Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Round 11 V7 run 48335948499 active: 19/20 discovery shards SUCCESS, only discover (03) remains in isolated V7 search; 0 failed, 0 queued. Interim Neon sync has 8 candidate rows from completed shards. Seven exact source mismatches have been added to the manual reject registry before aggregate; one provisional source remains for audit. Aggregate, final Neon sync, gallery and Pages pending. Production eligible 0.",
+  "site_status": "Round 11 V7 run 48335948499 COMPLETED: prepare + all 20/20 discovery shards + aggregate SUCCESS. Raw candidates 8; source-QA rejected 7; retained review-only candidate 1 (KBR-06-065); 199/200 requested SKUs pending/no-clean-match. Final Neon sync upserted 1 retained candidate row; gallery published in commit 58c4ae5af3d01f8598f79ee1ef592089630f81e5. GitHub Pages deployment 48338097263 SUCCESS. Production eligible/human approved 0. Root catalogue HTML audit: 156 img tags and 161 .webp references; these are literal current HTML counts, not the historical 785 embed ledger. Next: diagnose V7 search yield and run a controlled query/provider expansion before dispatching another 200-SKU wave.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -15820,5 +15820,34 @@
       }
     },
     "policy": "Preview-only; rights UNKNOWN and visual/product-form PENDING until verified."
+  },
+  "latest_verified_execution": {
+    "run_id": "48335948499",
+    "workflow": "GramSetu Targeted Image Factory V7",
+    "status": "completed",
+    "conclusion": "success",
+    "shards_completed": 20,
+    "shards_requested": 20,
+    "requested_skus": 200,
+    "raw_candidate_images": 8,
+    "candidate_images_retained": 1,
+    "source_qa_rejected": 7,
+    "pending_or_skipped": 199,
+    "retained_candidate_sku": "KBR-06-065",
+    "retained_candidate_status": "review-only; human approval and rights clearance required",
+    "final_neon_candidate_rows_upserted": 1,
+    "gallery_commit": "58c4ae5af3d01f8598f79ee1ef592089630f81e5",
+    "pages_deployment_run_id": "48338097263",
+    "pages_deployment_conclusion": "success",
+    "production_eligible": 0,
+    "human_approved": 0
+  },
+  "catalogue_html_audit": {
+    "file": "gramsetu/index.html",
+    "blob_sha": "dfd60eff65dde49cc6edc993e70f830cfa927a25",
+    "literal_img_tags": 156,
+    "literal_webp_references": 161,
+    "historical_new_html_embedded_ledger": 785,
+    "note": "Literal counts from current HTML source; historical ledger is not a live HTML-tag count and must not be conflated."
   }
 }
