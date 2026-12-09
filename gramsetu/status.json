@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T15:25:27.968Z",
+  "updated_at": "2026-12-09T15:26:45.130Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Round 11 V7 run 48335948499 launched from Round 10 source run 48332770489; prepare SUCCESS; 20 discovery workers started; aggregate/Neon/gallery/Pages pending. Manifest 200 SKUs; 25 selected SKUs carry 30 exact rejected-source URL/title references. Hindi query expansion and SKU-specific product-form gates are active. Production eligible 0.",
+  "site_status": "Round 11 V7 run 48335948499 launched from Round 10 source run 48332770489; prepare SUCCESS; 20 discovery workers started; aggregate/Neon/gallery/Pages pending. Manifest 200 SKUs; 25 selected SKUs carry 30 exact rejected-source URL/title references. Hindi query expansion and SKU-specific product-form gates are active. Production eligible 0. Round 11 interim source QA: five exact mismatches added before aggregate (KBR-04-059 skincare combo, KBR-04-078 ESG course, KBR-05-018 academic PDF, KBR-05-027 hair oil vs tonic, LOCAL-0007 poha-only vs poha-jalebi combo). These remain retryable with exact URL/title exclusions.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -15049,14 +15049,17 @@
     "KBR-02-016",
     "LOCAL-0061",
     "MP-0038",
-    "MP-0112"
+    "MP-0112",
+    "KBR-04-059",
+    "KBR-05-018",
+    "LOCAL-0007"
   ],
   "manual_source_reject_reasons": {
     "FRD-063": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed.",
     "KBR-01-047": "Audited editorial page was not a product listing; alternative liquid-whey source still allowed.",
     "KBR-02-114": "Briquetting-machine page was wrong product form; alternative biomass-block source still allowed.",
     "KBR-04-008": "Industrial Bio-CNG SKU matched an industrial plant/equipment listing and plant photograph, not the compressed Bio-CNG gas product.",
-    "KBR-04-078": "ESG Agriculture Package SKU matched a corporate ESG policy graphic, not a physical product image.",
+    "KBR-04-078": "Physical ESG agriculture package SKU matched a professional training course page, not a product.",
     "KBR-04-091": "Packaging-trends editorial article was not a product pack; alternative source still allowed.",
     "KBR-04-063": "Source title identifies powder but the selected source image URL identifies BIO SOLUTION LIQUID; product-form evidence conflicts, so reject this exact image/source pending a consistent match.",
     "OPP-0012": "Poha SKU matched raw paddy rice, not flattened rice; exact source excluded and SKU remains retryable for a true poha image.",
@@ -15084,7 +15087,7 @@
     "KBR-03-071": "Cow-based SKU matched a Coach perfume listing; unrelated product.",
     "KBR-03-078": "Cow-based SKU matched a Honda Civic listing; unrelated product.",
     "KBR-05-026": "Panchagavya shampoo source is a branded retail listing; brand-free product photo required.",
-    "KBR-05-027": "Cow-based SKU matched forklift equipment imagery; unrelated product.",
+    "KBR-05-027": "Panchagavya hair tonic SKU matched a hair-oil product page; product form does not match.",
     "KBR-05-029": "Panchagavya lotion source is a branded retail listing; brand-free product photo required.",
     "KBR-05-031": "Cow-based SKU matched a Hallmark movie article; unrelated content.",
     "KBR-06-004": "Cow-dung coaster SKU matched elephant-dung coasters; wrong material.",
@@ -15114,7 +15117,10 @@
     "KBR-02-016": "Cow-dung ash source is a named branded retail product listing; brand-free product-only source required.",
     "LOCAL-0061": "Culinary leafy-vegetable SKU matched a reference-only label product page, not the food item.",
     "MP-0038": "Rewa bamboo artisan collection matched a listing whose title identifies pine wood; material/product identity is not established as bamboo artisan work.",
-    "MP-0112": "Ready-to-cook meat SKU matched a cold-chain service/solution page, not the meat product."
+    "MP-0112": "Ready-to-cook meat SKU matched a cold-chain service/solution page, not the meat product.",
+    "KBR-04-059": "Organic export combo SKU matched a skincare retail combo, not the cow-based export product bundle.",
+    "KBR-05-018": "Panchagavya bio-activator SKU matched an academic PDF/article, not a product image/source.",
+    "LOCAL-0007": "Indori poha-jalebi combo SKU matched poha alone; jalebi component is absent from the source image/product."
   },
   "manual_source_reject_sources": {
     "CRAFT-0057": [
@@ -15251,6 +15257,11 @@
         "source_title": "AgriERP ESG Policy for Sustainable Agriculture Software",
         "source_page_url": "https://agrierp.com/company/esg/",
         "reason": "ESG Agriculture Package SKU matched a corporate ESG policy graphic, not a physical product image."
+      },
+      {
+        "source_title": "Professional ESG Agricultural Standards Course",
+        "source_page_url": "https://esgconsulting.sg/professional-esg-agricultural-standards-course/",
+        "reason": "Physical ESG agriculture package SKU matched a professional training course page, not a product."
       }
     ],
     "KBR-04-091": [
@@ -15426,6 +15437,11 @@
         "source_title": "Specialized Forklifts for Warehouses | Toyota Forklifts [candidate 3]",
         "source_page_url": "https://www.toyotaforklift.com/solutions/industry-solutions/general-warehouse",
         "reason": "Cow-based SKU matched forklift equipment imagery; unrelated product."
+      },
+      {
+        "source_title": "Organic Panchgavya Herbal Hair Oil | Herbal Hair Care",
+        "source_page_url": "https://www.kemfree.com/health/organic-ayurvedic/organic-cow-based-products/panchgavya-herbal-hair-oil",
+        "reason": "Panchagavya hair tonic SKU matched a hair-oil product page; product form does not match."
       }
     ],
     "KBR-05-029": [
@@ -15661,6 +15677,27 @@
         "source_title": "Cold Chain for Food - Tessol",
         "source_page_url": "https://tessol.in/cold-chain-for-food/",
         "reason": "Ready-to-cook meat SKU matched a cold-chain service/solution page, not the meat product."
+      }
+    ],
+    "KBR-04-059": [
+      {
+        "source_title": "Unbranded Skincare Products Combo – Glow & Even-Tone Range – The Organic Clinique",
+        "source_page_url": "https://www.theorganicoclinique.store/product/unbranded-skincare-products-combo-glow-even-tone-range/",
+        "reason": "Organic export combo SKU matched a skincare retail combo, not the cow-based export product bundle."
+      }
+    ],
+    "KBR-05-018": [
+      {
+        "source_title": "Panchagavya is a bio-fertilizer in organic farming (PDF)",
+        "source_page_url": "https://www.academia.edu/38404667/Panchagavya_is_a_bio_fertilizer_in_organic_farming",
+        "reason": "Panchagavya bio-activator SKU matched an academic PDF/article, not a product image/source."
+      }
+    ],
+    "LOCAL-0007": [
+      {
+        "source_title": "Beaten Rice Poha at best price in Mumbai by Tasty Besties",
+        "source_page_url": "https://www.indiamart.com/proddetail/beaten-rice-poha-2854752706473.html",
+        "reason": "Indori poha-jalebi combo SKU matched poha alone; jalebi component is absent from the source image/product."
       }
     ]
   },
