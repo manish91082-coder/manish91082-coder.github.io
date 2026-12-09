@@ -144,7 +144,8 @@ status["latest_v7_run"]={
 }
 active=status.get("active_v7_wave",{})
 active.update({
-    "run_id":run_id,"status":"COMPLETED","shards_completed":len(reports),
+    "run_id":run_id,"manifest_path":os.environ.get("GRAMSETU_SOURCE_MANIFEST",""),
+    "requested_skus":requested,"status":"COMPLETED","shards_completed":len(reports),
     "candidate_images":len(candidates),"pending_or_skipped":len(pending),
     "aggregate_status":"SUCCESS","gallery_published":True
 })
