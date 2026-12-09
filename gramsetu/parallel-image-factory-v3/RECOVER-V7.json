@@ -6,6 +6,6 @@
   "candidate_only": true,
   "production_eligible": 0,
   "purpose": "Recover the exact 20 successful Wave 6 shard artifacts; aggregate with corrected source QA helper, sync Neon, and publish gallery without rediscovery.",
-  "trigger_nonce": "recovery-v7-48075453135-source-qa-fix2-20261209",
-  "requested_at": "2026-12-09T11:17:00+05:30"
+  "trigger_nonce": "recovery-v7-48075453135-source-qa-fix3-20261209",
+  "requested_at": "2026-12-09T11:20:00+05:30"
 }
