@@ -4204,7 +4204,7 @@
     ],
     "pages_deployment_latest": "Pending final check; newer main commits superseded several intermediate Pages runs."
   },
-  "updated_at": "2026-12-09T15:24:10.167Z",
+  "updated_at": "2026-12-09T15:25:36.551Z",
   "recovery_round_7": {
     "status": "COMPLETED",
     "run_id": "48322243876",
@@ -4341,5 +4341,28 @@
     "pages_run_id": "48335554629",
     "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
     "search_yield_remediation": "56 Hindi product seed mappings + SKU-specific form gates for common Hindi staple/cleaner SKUs; code preflight 48335556343 SUCCESS; Pages 48335554629 SUCCESS."
+  },
+  "recovery_round_11": {
+    "status": "RUNNING",
+    "run_id": "48335948499",
+    "dispatcher_run_id": "48335895609",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T152440Z.json",
+    "requested_skus": 200,
+    "parallel_workers": 20,
+    "attempt_limit": 6,
+    "source_run_id": "48332770489",
+    "manifest_items": 200,
+    "selected_skus_with_manual_rejected_sources": 25,
+    "manual_rejected_source_urls_and_titles": 30,
+    "prepare_status": "SUCCESS",
+    "completed_discovery_shards": 0,
+    "active_discovery_shards": 20,
+    "queued_discovery_shards": 0,
+    "aggregate_status": "PENDING",
+    "neon_sync_status": "PENDING",
+    "gallery_published": false,
+    "production_eligible": 0,
+    "search_yield_patch": "56 Hindi seed mappings + SKU-specific form gates; compare to Round 10's 131 zero-candidate records.",
+    "note": "Round 11 started using updated Hindi/English query seeds and exact product-form gates. Manifest contains 30 rejected source URL/title exclusions across 25 selected SKUs; all verified."
   }
 }
