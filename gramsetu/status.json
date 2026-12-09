@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T15:15:25.633433+00:00",
+  "updated_at": "2026-12-09T15:16:15.734Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Round 10 V7 run 48332770489 launched from Round 9 source run 48331578247; prepare SUCCESS; 20 discovery shards starting; aggregate/Neon/gallery/Pages pending. Manifest 200 SKUs; 25 selected SKUs carry 33 exact rejected-source URL/title references. Round 8 and Round 9 rejected IDs remain retryable in backlog where not selected. Production eligible 0. Round 10 interim source QA: exact source rejects added before aggregate for FRD-056 (social-media powder post), OPP-0029 (whole moong seeds vs mangodi), OPP-0085 (prepared rasgulla vs base). These SKUs remain retryable; source exclusions must be enforced in final aggregate.",
+  "site_status": "Round 10 V7 run 48332770489 launched from Round 9 source run 48331578247; prepare SUCCESS; 20 discovery shards starting; aggregate/Neon/gallery/Pages pending. Manifest 200 SKUs; 25 selected SKUs carry 33 exact rejected-source URL/title references. Round 8 and Round 9 rejected IDs remain retryable in backlog where not selected. Production eligible 0. Round 10 interim source QA: exact source rejects added before aggregate for FRD-056 (social-media powder post), OPP-0029 (whole moong seeds vs mangodi), OPP-0085 (prepared rasgulla vs base). These SKUs remain retryable; source exclusions must be enforced in final aggregate. Round 10 source audit: OPP-0012 exact raw-paddy source excluded for poha SKU; retry with flattened-rice image.",
   "deployment_commit": "8b3506a292f2c6343e49ea4c106ee8b1b843ddb9",
   "database_api": {
     "enabled": true,
@@ -15052,7 +15052,7 @@
     "KBR-04-078": "ESG Agriculture Package SKU matched a corporate ESG policy graphic, not a physical product image.",
     "KBR-04-091": "Packaging-trends editorial article was not a product pack; alternative source still allowed.",
     "KBR-04-063": "Source title identifies powder but the selected source image URL identifies BIO SOLUTION LIQUID; product-form evidence conflicts, so reject this exact image/source pending a consistent match.",
-    "OPP-0012": "Raw paddy rice was not poha/flattened rice; alternative poha source still allowed.",
+    "OPP-0012": "Poha SKU matched raw paddy rice, not flattened rice; exact source excluded and SKU remains retryable for a true poha image.",
     "OPP-0085": "Chhena/rasgulla base SKU matched prepared rasgulla balls in syrup, not the base ingredient/product form.",
     "OPP-0029": "Moong badi/mangodi SKU matched whole green gram seeds; wrong product form.",
     "MP-0176": "Single-ingredient kodo flour was not the kodo-kutki blend; alternative source still allowed.",
@@ -15279,6 +15279,11 @@
         "source_title": "Brown Organic Paddy Rice, Packaging Type: Loose, High Protein at ₹ 50 ...",
         "source_page_url": "https://www.indiamart.com/proddetail/organic-paddy-rice-2850325908830.html",
         "reason": "Raw paddy rice was not poha/flattened rice; alternative poha source still allowed."
+      },
+      {
+        "source_title": "Highly Nutritious Chemical Free Organic Natural Raw Paddy Rice With ...",
+        "source_page_url": "https://www.tradeindia.com/products/organic-natural-raw-paddy-rice-enriched-with-high-proteins-vitamins-7736774.html",
+        "reason": "Poha SKU matched raw paddy rice, not flattened rice; exact source excluded and SKU remains retryable for a true poha image."
       }
     ],
     "OPP-0029": [
