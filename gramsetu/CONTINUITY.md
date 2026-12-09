@@ -4098,3 +4098,18 @@
 - Discovery expansion: four search threads per shard, 35 DDG results/query, Commons image-search fallback retaining license metadata; strict form/brand/source gates remain. Commons results remain rights UNKNOWN until reviewed.
 - Retry dispatcher now also listens for completion of the V7 workflow, so the next bounded wave can start immediately after a successful run instead of waiting for the 30-minute schedule.
 - Production eligible remains 0; human review and rights clearance remain separate gates.
+
+
+## Wave 9 completed, HTML static fallback corrected, and Wave 10 dispatch · 2026-12-09
+
+- Wave 9 run `48240047371` completed SUCCESS: 20/20 shards, prepare + four-script `py_compile` PASS, aggregate SUCCESS, Neon sync SUCCESS, 21 unique WebP candidates, 179 pending. Nine candidates were rejected by source QA before publication; zero duplicate binaries remained in the final gallery.
+- Wikimedia Commons fallback returned one candidate (`MP-0266`) with CC BY-SA 4.0 metadata. It remains rights UNKNOWN until license/attribution review; no automatic production promotion.
+- Wave 9 gallery is published at `runs/48240047371/gallery/`. Pages deployment for the current HTML status and gallery is being reconciled against the latest main commit.
+- Current Neon candidate ledger: 1,975 rows / 619 unique SKUs; 560 WEBP_READY rows / 417 unique SKUs; 134 HTML_EMBEDDED rows / 81 unique SKUs; 487 REJECTED rows / 263 unique SKUs; 762 REMOTE_CANDIDATE rows / 497 unique SKUs; 32 PENDING rows / 23 unique SKUs. Status-wise unique SKU counts overlap.
+- Current media-assets ledger: 100 rows / 87 unique SKUs; 87 HTML flags / 81 unique SKUs; 75 product+brand PASS; 81 rights pending; 0 rights-cleared; 0 production-bucket objects.
+- GitHub tree: 1,153 image-file paths / 280 unique SKU-named image IDs. 53 IDs overlap the 81 media HTML embeds; 227 GitHub SKU IDs are not marked HTML embedded; 28 media embedded IDs do not have a same-SKU-named GitHub file. These are separate ledger states, not a count to sum.
+- Dashboard after source reconciliation: 440 visible unique candidate SKUs; 81 preview HTML embedded SKUs; 0 production catalogue embeds; 0 production eligible.
+- Main HTML stale V16/8-Dec static narrative and fallback precedence fixed. Static counters now match the 9-Dec Neon reconciliation; Neon live dashboard metrics take precedence over stale fallback values. Preview and production counts are explicitly separated.
+- Sync script now reconciles duplicate/source-QA shard rows before counting, refreshes the candidate/media ledgers, recomputes GitHub image-path counts, writes the updated `status.json`, and then updates the Neon snapshot. This closes the earlier stale-status/Neon mismatch.
+- Retry dispatcher now checks every five minutes and has a completion trigger configured; manual trigger was also written after Wave 9. Wave 9 result is being applied to the 781-ID retry backlog before Wave 10 manifest selection.
+- Production eligible remains 0; human visual QA and rights clearance remain separate gates.
