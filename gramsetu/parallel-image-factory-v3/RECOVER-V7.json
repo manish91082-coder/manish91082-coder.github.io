@@ -1,14 +1,11 @@
 {
-  "request_id": "gramsetu-recover-v7-gallery-48051639120",
-  "source_run_id": 48051639120,
-  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261208T113758Z.json",
+  "request_id": "gramsetu-recover-v7-gallery-48075453135",
+  "source_run_id": 48075453135,
+  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261208T135524Z.json",
   "expected_shards": 20,
-  "expected_candidate_images": 59,
-  "expected_pending_no_clean_match": 141,
-  "source_neon_unique_skus": 59,
   "candidate_only": true,
   "production_eligible": 0,
-  "purpose": "Recover the exact 20 completed shard artifacts from V7 retry run 48051639120; aggregate the 59 unique candidate WebP files, reconcile current status, sync Neon, and publish the gallery without rediscovery. Use race-safe retry against latest main.",
-  "trigger_nonce": "recovery-v7-48051639120-race-safe-fix2-20261208",
-  "requested_at": "2026-12-08T17:24:00+05:30"
+  "purpose": "Recover the exact 20 successful Wave 6 shard artifacts; aggregate with corrected source QA helper, sync Neon, and publish gallery without rediscovery.",
+  "trigger_nonce": "recovery-v7-48075453135-source-qa-fix-20261209",
+  "requested_at": "2026-12-09T11:15:00+05:30"
 }
