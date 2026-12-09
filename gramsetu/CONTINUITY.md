@@ -4247,3 +4247,15 @@
 - Round-five manifest: `gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T140151Z.json`; EXECUTE-V7.json confirms 200 IDs, fast worker, Neon incremental sync, aggregate, final Neon sync, GitHub gallery and Pages publication path.
 - Current round-five run is in progress. Verify all 20 shards, aggregate, source QA, Neon sync, gallery, then Pages deployment and live HTML. Current 1,000+ target is not complete.
 - Exact scope remains GramSetu V7 and the canonical GitHub repo only. Preserve terminal holds; no fabricated images or false production approvals.
+
+
+## V7 Recovery Resume — Round 5 complete, Round 6 triggered — 2026-12-09 19:40 IST
+
+- Verified V7 run `48318968270`: prepare SUCCESS, all 20/20 discovery shards SUCCESS, aggregate SUCCESS, final Neon sync SUCCESS, gallery published. GitHub Pages deployment run `48319668708` completed SUCCESS.
+- Round 5 result: 200 requested; 14 raw gallery candidates; 6 WEBP_READY candidate-only records after source QA; 8 source-QA rejects; 1 duplicate binary rejected; 186 no-clean-match/pending. These are not production-approved images. The six WEBP_READY records still have product-form and visual-brand statuses PENDING and rights UNKNOWN.
+- The six candidate-only SKUs in Neon are FRD-015 (besan), KBR-02-056 (cow-dung biofertilizer granules), LOCAL-0037 (jalebi with rabri reference), LOCAL-0038 (Sulaimani tea reference), MP-0131 (toor dal), and MP-0150 (Ratlami sev namkeen). These remain preview candidates, not brand-free/licence-cleared approvals.
+- Eight source mismatches have been retained in `status.json` as manual source rejects with their exact URLs/titles and reasons: FRD-043 (green gram for peanut oil), KBR-01-078 (branded Doodh Pak retail pack), KBR-01-100 (vegan hot-chocolate collection for dairy base), MP-0059 (branded packaged kodo flour), MP-0158 (frozen-storage container for custard-apple pulp), MP-0172 (wedding-fabric editorial), MP-0184 (mahua flower listing for mahua-seed-oil soap), OPP-0085 (generic sweets category for chhena/rasgulla base). The dispatcher injects rejected URLs/titles into the next retry manifest; worker source selection skips those same sources.
+- Round-five dashboard reconciliation: 586 dynamic candidate SKU cards; 81 HTML_EMBEDDED media-ledger SKUs; 659 unique GitHub SKU image IDs; Neon 2,251 candidate rows / 704 unique SKUs, 460 WEBP_READY unique IDs, 330 rejected unique IDs; rights-cleared and production-approved remain 0. These metrics overlap and must not be added together.
+- Retry limit remains 6. Round 4 retry deadlock was fixed; source-specific rejects are requeued only to seek alternative sources, not to reuse rejected URLs.
+- Triggered next bounded retry wave by updating `AUTO-RETRY-TRIGGER.json` (retry_attempt 21). Verify dispatcher success, next manifest, V7 run ID, all 20 shards, aggregate, Neon sync, gallery, Pages deployment and live HTML.
+- Scope remains only GramSetu V7 and canonical repository `manish91082-coder/manish91082-coder.github.io`. No fabricated images; candidate preview remains distinct from product approval.
