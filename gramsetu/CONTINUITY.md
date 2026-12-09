@@ -4292,3 +4292,18 @@
 - Manifest carries 39 exact rejected source URLs/titles across 34 SKUs, including the previous Round 6 false matches; source exclusions are injected into the worker inputs.
 - V7 prepare SUCCESS; all 20 discovery jobs are now IN_PROGRESS, none queued. No Round 7 yield is claimed yet. Wait for all shards, aggregate, Neon sync, gallery publication, and Pages deployment.
 - `AUTO-RETRY-STATE.json` and `status.json` now record Round 7 run `48322243876` as active. Production eligibility remains 0.
+
+
+## V7 Recovery Resume — Round 7 completed, publication verified, post-publication source audit reconciled — 2026-12-09 20:22 IST
+
+- Canonical repository confirmed: `manish91082-coder/manish91082-coder.github.io`, branch `main`. This is the GramSetu Image Catalogue repo; do not switch to another project or repository.
+- Round 7 V7 run `48322243876` is now independently verified from GitHub Actions job records: prepare SUCCESS, all 20/20 discovery shards SUCCESS, aggregate SUCCESS.
+- Aggregate log: 200 requested SKUs; 7 candidate images; 193 pending/no-clean-match; 7 candidate rows upserted to Neon; production eligible 0.
+- Gallery publication commit: `4cdde68c084144cb22ec99553f7c67ed7f9cfcc6`. Seven image files were committed under `gramsetu/parallel-image-factory-v3/runs/48322243876/gallery/images/`; `gramsetu/index.html` and `gramsetu/status.json` were updated.
+- GitHub Pages workflow run `48322857539` built and deployed the exact gallery commit successfully. The workflow's build and deploy jobs both report SUCCESS. Independent browser/HTTP rendering verification remains separate and is not claimed.
+- Results JSON contains seven final top-level gallery candidates; the nested shard reports contain nine pre-aggregate published entries. Two were removed by aggregate source-QA. Use top-level `published` and actual gallery files, not nested shard totals, as the final gallery count.
+- Post-publication exact SKU/source audit added five exclusions to the existing `manual_source_reject_ids` and `manual_source_reject_sources` registries: OPP-0053 (peanut oil vs green gram), OPP-0085 (chhena base vs general sweets/rasgulla editorial image), OPP-0112 (home-care refill pack vs generic cosmetics stock image), MP-0175 (textile décor vs generic textile factory catalogue), FRD-024 (chana dal source does not establish split-dal form). These exact sources must not be reused; retry with alternate exact-form sources. These are retryable source exclusions, not terminal SKU holds.
+- Remaining two candidate cards are provisional only; visual/product-form and rights checks remain outstanding. No candidate is production-approved. Production eligible remains 0.
+- Reconciled existing `gramsetu/status.json` and `gramsetu/parallel-image-factory-v3/AUTO-RETRY-STATE.json`; no new continuity files created. Round 7 state is COMPLETED, 20 shards completed, 0 active/queued, aggregate/Neon/gallery SUCCESS, Pages run `48322857539` SUCCESS.
+- Next action: bounded dispatcher must consume Round 7's 193 pending/no-clean-match SKUs plus the five source-rejected retryable SKUs, carry forward exact URL/title exclusions, and queue the next 20-worker wave. Verify the new manifest contains all five exact source exclusions before dispatch. Continue through Neon, gallery, and Pages reconciliation.
+- Mission remains unchanged: publish 1,000 unique, real, SKU-matched product images in the main GramSetu HTML catalogue; maintain separate candidate, preview, rights-cleared and production-approved counts. No fake images, no brand packaging/logo, no false completion claims.
