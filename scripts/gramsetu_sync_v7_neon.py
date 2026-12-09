@@ -150,6 +150,34 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
         status["production_eligible"]=0
         status["rights_status"]="UNKNOWN"
 
+        # Incremental shard sync can contain binaries rejected by the final cross-shard deduper.
+        # Mark these explicitly so Neon never advertises them as live candidates.
+        duplicate_ids=[
+            str(x.get("product_id")) for x in results.get("pending",[])
+            if x.get("product_id") and x.get("result")=="DUPLICATE_BINARY"
+        ]
+        source_rejected_ids=[
+            str(x.get("product_id")) for x in results.get("pending",[])
+            if x.get("product_id") and x.get("result") in ("REJECTED_SOURCE_QA","SOURCE_QA_REJECTED")
+        ]
+        if duplicate_ids:
+            cur.execute("""
+                UPDATE public.gramsetu_image_candidates
+                SET asset_status='REJECTED',product_form_status='PENDING',
+                    visual_brand_status='PENDING',rights_status='UNKNOWN',
+                    edit_notes='Rejected by final cross-shard SHA256 deduplication; not eligible for gallery publication.',
+                    updated_at=now()
+                WHERE batch_id LIKE %s AND product_id = ANY(%s)
+            """,(f"GRAMSETU-V7-RUN-{run_id}-SHARD-%",duplicate_ids))
+        if source_rejected_ids:
+            cur.execute("""
+                UPDATE public.gramsetu_image_candidates
+                SET asset_status='REJECTED',product_form_status='REJECT',
+                    visual_brand_status='PENDING',rights_status='UNKNOWN',
+                    edit_notes='Rejected by final SOURCE_QA_REJECT-v1 before gallery publication.',
+                    updated_at=now()
+                WHERE batch_id LIKE %s AND product_id = ANY(%s)
+            """,(f"GRAMSETU-V7-RUN-{run_id}-SHARD-%",source_rejected_ids))
         cur.execute("""
             INSERT INTO public.gramsetu_media_batches
             (batch_id,source_release,expected_skus,candidates_found,binaries_uploaded,
