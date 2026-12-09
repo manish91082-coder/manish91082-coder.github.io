@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T14:21:28.964228+00:00",
+  "updated_at": "2026-12-09T14:22:41Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,8 +19,8 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Round 6 complete and audited. Round 7 V7 run 48322243876 is now RUNNING: 200 SKUs, prepare SUCCESS, 20/20 discovery workers active. Exact rejected sources from six Round 6 false matches are excluded. Candidate previews remain separate from production approvals.",
-  "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
+  "site_status": "Round 7 completed: 20/20 shards SUCCESS; aggregate SUCCESS; Neon sync SUCCESS (7 candidate rows); gallery commit 4cdde68 and GitHub Pages deployment run 48322857539 SUCCESS for that exact commit. Seven preview-only cards were published; five exact sources were flagged after post-publication SKU/form audit for exclusion and retry. Two remaining candidate cards are provisional only. 193/200 had no clean match. Production eligible 0; rights remain UNKNOWN.",
+  "deployment_commit": "4cdde68c084144cb22ec99553f7c67ed7f9cfcc6",
   "database_api": {
     "enabled": true,
     "auth_provider": "neon_auth",
@@ -10842,7 +10842,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Continue image-level QA and rights verification across existing candidate cards; do not dispatch another discovery wave until new verified pending SKUs appear.",
+  "next_resume_step": "Reconcile Round 7 completion into AUTO-RETRY-STATE and CONTINUITY; retain exact-source exclusions for five false/unverified SKU matches; let bounded dispatcher queue the next 200-SKU retry wave; verify next V7 run through 20 shards, aggregate, Neon, gallery and Pages.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -12011,7 +12011,7 @@
   "full_resolution_review_checked": 62,
   "brand_pixel_pass_mapping_hold": 6,
   "latest_source_commit": "d6452e087d0467a1d4ab1bed5605d8bf5f134190",
-  "github_pages_deployment_for_latest_commit": "REPOSITORY_COMMIT_SUCCESS; PAGES_HTTP_NOT_INDEPENDENTLY_VERIFIED",
+  "github_pages_deployment_for_latest_commit": "PAGES_BUILD_AND_DEPLOY_SUCCESS; LIVE_HTTP_NOT_INDEPENDENTLY_VERIFIED",
   "active_review_webp_files": 85,
   "active_review_sku_ids": 81,
   "full_resolution_active_checked": 40,
@@ -13262,13 +13262,17 @@
     "shards_completed": 20,
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
-    "pages_deployment": "PENDING",
+    "pages_deployment": "SUCCESS",
     "source_qa_rejected": 2,
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
     "commons_license_sample": "",
     "usable_candidate_images_after_source_qa": 7,
-    "source_qa_rejected_after_audit": 2
+    "source_qa_rejected_after_audit": 2,
+    "pages_deployment_run_id": "48322857539",
+    "pages_deployment_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48322857539",
+    "post_publication_manual_rejects": 5,
+    "post_audit_provisional_candidates": 2
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -13714,14 +13718,16 @@
     "rights_status": "UNKNOWN"
   },
   "pages_deployment_latest": {
-    "run_id": 47901860704,
-    "run_number": 698,
-    "source_commit": "1a8148c2e37a50a812c0452aaa984505aba792de",
+    "run_id": 48322857539,
+    "run_number": 1077,
+    "source_commit": "4cdde68c084144cb22ec99553f7c67ed7f9cfcc6",
     "status": "SUCCESS",
-    "note": "Last verified Pages deployment predates V16 gallery commit 4846eba. A newer Pages deployment for the V16 content commit has not been found; public master dashboard refresh remains unverified.",
-    "dashboard_reconciliation_required": true,
-    "latest_content_commit": "4846eba079f06d50cbec8772a0514f88d2fc6004",
-    "deployment_for_latest_content_verified": false
+    "build_status": "SUCCESS",
+    "deploy_status": "SUCCESS",
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48322857539",
+    "dashboard_reconciliation_required": false,
+    "live_http_independently_verified": false,
+    "note": "GitHub Pages build and deploy jobs both SUCCESS for the Round 7 gallery commit; independent HTTP/browser rendering check not yet completed."
   },
   "latest_resume_checkpoint": {
     "at": "2026-12-08T08:47:33.833Z",
@@ -14437,7 +14443,7 @@
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T141825Z.json",
     "parallel_workers": 20,
     "prepare_status": "SUCCESS",
-    "active_discovery_shards": 20,
+    "active_discovery_shards": 0,
     "queued_discovery_shards": 0,
     "source_reject_injection": {
       "skus_with_rejected_sources": 34,
@@ -14448,7 +14454,10 @@
     "candidate_images": 7,
     "pending_or_skipped": 193,
     "aggregate_status": "SUCCESS",
-    "gallery_published": true
+    "gallery_published": true,
+    "neon_sync_status": "SUCCESS",
+    "pages_deployment_run_id": "48322857539",
+    "pages_deployment_status": "SUCCESS"
   },
   "image_reconciliation": {
     "github_image_file_paths": 1302,
@@ -14730,6 +14739,7 @@
     "CRAFT-0007",
     "CRAFT-0009",
     "CRAFT-0057",
+    "FRD-024",
     "FRD-043",
     "FRD-048",
     "FRD-056",
@@ -14739,6 +14749,7 @@
     "KBR-01-100",
     "KBR-01-103",
     "KBR-02-114",
+    "KBR-02-120",
     "KBR-03-063",
     "KBR-03-064",
     "KBR-03-065",
@@ -14749,11 +14760,16 @@
     "KBR-03-080",
     "KBR-03-082",
     "KBR-03-086",
+    "KBR-04-004",
     "KBR-04-005",
     "KBR-04-006",
     "KBR-04-008",
+    "KBR-04-063",
+    "KBR-04-071",
+    "KBR-04-078",
     "KBR-04-091",
     "KBR-05-023",
+    "KBR-05-025",
     "KBR-05-026",
     "KBR-05-027",
     "KBR-05-029",
@@ -14768,20 +14784,17 @@
     "MP-0123",
     "MP-0158",
     "MP-0172",
+    "MP-0175",
     "MP-0176",
     "MP-0184",
     "MP-0245",
     "OPP-0012",
     "OPP-0017",
     "OPP-0029",
+    "OPP-0053",
     "OPP-0075",
     "OPP-0085",
-    "KBR-02-120",
-    "KBR-04-004",
-    "KBR-04-063",
-    "KBR-04-071",
-    "KBR-04-078",
-    "KBR-05-025"
+    "OPP-0112"
   ],
   "manual_source_reject_reasons": {
     "FRD-063": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed.",
@@ -14792,7 +14805,7 @@
     "KBR-04-091": "Packaging-trends editorial article was not a product pack; alternative source still allowed.",
     "KBR-04-063": "Waste Treatment Bio Solution SKU matched a treatment-plant/equipment image, not the specified bio-solution product.",
     "OPP-0012": "Raw paddy rice was not poha/flattened rice; alternative poha source still allowed.",
-    "OPP-0085": "Chhena/rasgulla base SKU matched a generic sweets catalogue page, not the exact product.",
+    "OPP-0085": "Chhena/rasgulla-base SKU matched a general sweets/desserts editorial page and prepared rasgulla imagery; wrong product form for a base ingredient.",
     "OPP-0029": "Loose moong dal was not moong badi/mangodi; alternative source still allowed.",
     "MP-0176": "Single-ingredient kodo flour was not the kodo-kutki blend; alternative source still allowed.",
     "KBR-06-097": "Cow-dung-cake-only pack was not the full village-industry mega pack; alternative source still allowed.",
@@ -14838,7 +14851,11 @@
     "MP-0123": "Millet-flakes SKU matched a generic manufacturer catalogue, not the exact product.",
     "OPP-0017": "Toor-dal SKU matched generic pulses category pages, not exact toor dal.",
     "KBR-02-120": "Export Combo Pack SKU matched a branded dhoop-stick/cow-dung-cake combo retail listing; wrong product identity and branded retail source.",
-    "KBR-04-071": "River Restoration Bio Solution SKU matched a branded supplier's generic biological-treatments category page; exact SKU product evidence absent."
+    "KBR-04-071": "River Restoration Bio Solution SKU matched a branded supplier's generic biological-treatments category page; exact SKU product evidence absent.",
+    "OPP-0053": "Peanut-oil SKU matched whole green gram/moong seeds; wrong product identity. Exclude this exact source and retry with peanut/groundnut oil product-only evidence.",
+    "OPP-0112": "Home-care refill-pack SKU matched generic cosmetics stock imagery; no evidence of the requested refill/home-care product form.",
+    "MP-0175": "Custom-size textile décor SKU matched a generic textile manufacturer/product catalogue, not an exact textile décor item.",
+    "FRD-024": "Chana-dal SKU source title only establishes chickpea/pulses, not split chana dal product form. Hold this exact source pending exact split-dal evidence."
   },
   "manual_source_reject_sources": {
     "CRAFT-0057": [
@@ -15004,6 +15021,11 @@
         "source_title": "Sweets - Traditional Indian Sweets Manufacturer from Chandigarh",
         "source_page_url": "https://www.indiamart.com/chandigarh-sweets-limited-chandigarh/sweets.html",
         "reason": "Chhena/rasgulla base SKU matched a generic sweets catalogue page, not the exact product."
+      },
+      {
+        "source_title": "Milk-Based Indian Sweets and Desserts",
+        "source_page_url": "https://www.thespruceeats.com/milk-based-indian-sweets-and-desserts-1957852",
+        "reason": "Chhena/rasgulla-base SKU matched a general sweets/desserts editorial page and prepared rasgulla imagery; wrong product form for a base ingredient."
       }
     ],
     "KBR-03-086": [
@@ -15274,6 +15296,34 @@
         "source_title": "Biological Treatments | Hunters Products",
         "source_page_url": "https://www.huntersproducts.com.au/biological-treatments",
         "reason": "River Restoration Bio Solution SKU matched a branded supplier's generic biological-treatments category page; exact SKU product evidence absent."
+      }
+    ],
+    "OPP-0053": [
+      {
+        "source_title": "Whole Green Gram Moong Mung Small Beans 55 lb Microgreens Sprouting Salad Seeds",
+        "source_page_url": "https://www.rawjoy.us/products/whole-green-gram-moong-mung-small-beans-55-lb-microgreens-sprouting-salad-seeds",
+        "reason": "Peanut-oil SKU matched whole green gram/moong seeds; wrong product identity. Exclude this exact source and retry with peanut/groundnut oil product-only evidence."
+      }
+    ],
+    "OPP-0112": [
+      {
+        "source_title": "Wellness Cosmetics",
+        "source_page_url": "https://stocksnap.io/photo/wellness-cosmetics-YVJPBQSRZT",
+        "reason": "Home-care refill-pack SKU matched generic cosmetics stock imagery; no evidence of the requested refill/home-care product form."
+      }
+    ],
+    "MP-0175": [
+      {
+        "source_title": "Custom Fabric | OEM/ODM Textile Manufacturer Factory",
+        "source_page_url": "https://starkefabric.com/product/",
+        "reason": "Custom-size textile décor SKU matched a generic textile manufacturer/product catalogue, not an exact textile décor item."
+      }
+    ],
+    "FRD-024": [
+      {
+        "source_title": "Pulses - Chickpea",
+        "source_page_url": "https://www.turkishexporter.net/en/pulses-chickpea-tr-425352",
+        "reason": "Chana-dal SKU source title only establishes chickpea/pulses, not split chana dal product form. Hold this exact source pending exact split-dal evidence."
       }
     ]
   },
