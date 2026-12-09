@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T14:08:10.045Z",
+  "updated_at": "2026-12-09T14:11:00.591Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Recovery round 5 run 48318968270 completed: 20/20 shards, aggregate, Neon sync, GitHub gallery and Pages deployment SUCCESS. 14 raw gallery candidates; after source QA 6 WEBP_READY candidate-only images remain, 8 source mismatches quarantined and 1 duplicate binary rejected. 186 SKUs pending/no-clean-match. Six WEBP_READY items still require product-form, brand and rights checks; production-approved remains 0.",
+  "site_status": "Rounds 1–5 completed. The public catalogue currently has 586 dynamic candidate cards; 81 unique SKUs are in the HTML-embedded media ledger; production-approved images remain 0. GitHub contains 1,287 image paths / 659 unique SKU IDs (1,254 WebP files). The 49 terminal QA holds remain protected. A further 25 legacy GitHub false-match/orphan SKUs have now been quarantined and added to alternative-source recovery; the manual source-reject registry now contains 53 unique SKU IDs. The next 200-SKU wave will skip all previously rejected source URLs and prioritize curated/licensed images.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -4337,10 +4337,12 @@
       "asset_status": "REJECTED",
       "visual_brand_status": "REJECT",
       "brand_status": "REJECT",
-      "product_form_status": "PASS",
+      "product_form_status": "REJECT",
       "rights_status": "NOT_ASSESSED",
       "batch_id": "BATCH59",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Cow-based broth SKU matched a branded RPI broth listing; exact product form not verified."
     },
     {
       "product_id": "KBR-03-064",
@@ -4355,7 +4357,9 @@
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH60",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Cow-based SKU matched an unrelated Flickr gallery; exact product form not verified."
     },
     {
       "product_id": "KBR-03-065",
@@ -4367,10 +4371,12 @@
       "asset_status": "REJECTED",
       "visual_brand_status": "REJECT",
       "brand_status": "REJECT",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "NOT_ASSESSED",
       "batch_id": "BATCH59",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Soil-booster SKU matched a branded Happy Soils product listing; brand-free photo required."
     },
     {
       "product_id": "KBR-03-066",
@@ -4415,7 +4421,9 @@
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH60",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Cow-based SKU matched a Caravaggio biography; unrelated content."
     },
     {
       "product_id": "KBR-03-069",
@@ -4460,7 +4468,9 @@
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH60",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Cow-based SKU matched a Coach perfume listing; unrelated product."
     },
     {
       "product_id": "KBR-03-072",
@@ -4505,7 +4515,9 @@
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH60",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Cow-based SKU matched a celebrity event photo; unrelated content."
     },
     {
       "product_id": "KBR-03-075",
@@ -4565,7 +4577,9 @@
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH60",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Cow-based SKU matched a Honda Civic listing; unrelated product."
     },
     {
       "product_id": "KBR-03-079",
@@ -4595,7 +4609,9 @@
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH60",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Cow-based SKU matched a urinary-sediment/crystal article; unrelated content."
     },
     {
       "product_id": "KBR-03-081",
@@ -4625,7 +4641,9 @@
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH60",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Cow-based SKU matched a meme; unrelated content."
     },
     {
       "product_id": "KBR-03-083",
@@ -6122,10 +6140,12 @@
       "asset_status": "REJECTED",
       "visual_brand_status": "REJECT",
       "brand_status": "REJECT",
-      "product_form_status": "PASS",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH59",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Panchgavya shower-gel source is a branded Cowpathy retail listing; brand-free photo required."
     },
     {
       "product_id": "KBR-05-024",
@@ -6155,7 +6175,9 @@
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH60",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Cow-based SKU matched phonics education content; unrelated."
     },
     {
       "product_id": "KBR-05-026",
@@ -6167,10 +6189,12 @@
       "asset_status": "REJECTED",
       "visual_brand_status": "REJECT",
       "brand_status": "REJECT",
-      "product_form_status": "PASS",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH59",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Panchagavya shampoo source is a branded retail listing; brand-free product photo required."
     },
     {
       "product_id": "KBR-05-027",
@@ -6185,7 +6209,9 @@
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH60",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Cow-based SKU matched forklift equipment imagery; unrelated product."
     },
     {
       "product_id": "KBR-05-028",
@@ -6212,10 +6238,12 @@
       "asset_status": "REJECTED",
       "visual_brand_status": "REJECT",
       "brand_status": "REJECT",
-      "product_form_status": "PASS",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH59",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Panchagavya lotion source is a branded retail listing; brand-free product photo required."
     },
     {
       "product_id": "KBR-05-030",
@@ -6245,7 +6273,9 @@
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH60",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Cow-based SKU matched a Hallmark movie article; unrelated content."
     },
     {
       "product_id": "KBR-05-032",
@@ -6710,7 +6740,9 @@
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH61",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Cow-dung coaster SKU matched elephant-dung coasters; wrong material."
     },
     {
       "product_id": "KBR-06-005",
@@ -7010,7 +7042,9 @@
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH60",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Cow-based SKU matched a British Empire map; unrelated content."
     },
     {
       "product_id": "KBR-06-025",
@@ -7025,7 +7059,9 @@
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH60",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Cow-based SKU matched a meme; unrelated content."
     },
     {
       "product_id": "KBR-06-026",
@@ -8572,7 +8608,9 @@
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-FULL-1110-V1-50-B42C",
-      "public_object_key": null
+      "public_object_key": null,
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Food SKU matched a shelf-life consultancy service page; not a product photo."
     },
     {
       "product_id": "MP-0119",
@@ -10621,6 +10659,150 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48075453135",
       "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48075453135/gallery/images/OPP-0136.webp"
+    },
+    {
+      "product_id": "MP-0245",
+      "product_name": "महेश्वरी saree / dupatta",
+      "image_url": "https://raw.githubusercontent.com/manish91082-coder/manish91082-coder.github.io/main/gramsetu/parallel-image-factory-v3/runs/47854536312/gallery/images/MP-0245.webp",
+      "source_page_url": "https://www.threndostyles.com/guides/saree-blouse-guide/",
+      "source_title": "Saree blouse guide: ready-made vs stitched, sizes and designs | Threndo Styles",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT",
+      "visual_brand_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "binary_sha256": "6ad5b8faa100c6fbd2c6f09305c9c469a30118caa71ecb7b87708bd83706b669",
+      "batch_id": "LEGACY-ORPHAN-RECONCILIATION-20261209",
+      "source_run_id": "47854536312",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Maheshwari saree SKU matched blouse/drape-guide articles, not product photographs."
+    },
+    {
+      "product_id": "CRAFT-0007",
+      "product_name": "बघ प्रिंट cotton fabric - metre cut",
+      "image_url": "https://raw.githubusercontent.com/manish91082-coder/manish91082-coder.github.io/main/gramsetu/parallel-image-factory-v3/runs/47854536312/gallery/images/CRAFT-0007.webp",
+      "source_page_url": "https://www.dunelm.com/product/cotton-sateen-fabric-1000041601",
+      "source_title": "Cotton Sateen Fabric | Dunelm",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT",
+      "visual_brand_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "binary_sha256": "ed79803738f0e560d3289cd6d3134dc923ff502ba19d2836f088ce914408dafb",
+      "batch_id": "LEGACY-ORPHAN-RECONCILIATION-20261209",
+      "source_run_id": "47854536312",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Bagh-print fabric SKU matched generic cotton-fabric listings, not the requested bagh print."
+    },
+    {
+      "product_id": "OPP-0075",
+      "product_name": "चिरौंजी kernels",
+      "image_url": "https://raw.githubusercontent.com/manish91082-coder/manish91082-coder.github.io/main/gramsetu/parallel-image-factory-v3/runs/47854536312/gallery/images/OPP-0075.webp",
+      "source_page_url": "https://stockcake.com/i/golden-wheat-closeup_4034436_1801893",
+      "source_title": "Free Golden Wheat Closeup Image - Wheat, Grain, Kernels | Download at ...",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT",
+      "visual_brand_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "binary_sha256": "3bcdedd276ab06166b9e763c624df5965ea809ad065b96c9c4275b2012f415b6",
+      "batch_id": "LEGACY-ORPHAN-RECONCILIATION-20261209",
+      "source_run_id": "47854536312",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Chironji kernels SKU matched a golden-wheat image; wrong product."
+    },
+    {
+      "product_id": "CRAFT-0009",
+      "product_name": "बघ प्रिंट table runner",
+      "image_url": "https://raw.githubusercontent.com/manish91082-coder/manish91082-coder.github.io/main/gramsetu/parallel-image-factory-v3/runs/47854536312/gallery/images/CRAFT-0009.webp",
+      "source_page_url": "https://storage.googleapis.com/xtepkvrijqgiragnbblog/modern-dining-table-design-wooden.html",
+      "source_title": "Modern Dining Table Design Wooden",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT",
+      "visual_brand_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "binary_sha256": "b37e5ea520b2db8fccab66b046389448fe29baf3f026e9c6528557dbf4be38e9",
+      "batch_id": "LEGACY-ORPHAN-RECONCILIATION-20261209",
+      "source_run_id": "47854536312",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Bagh-print table-runner SKU matched a furniture-design page, not the product."
+    },
+    {
+      "product_id": "MP-0245",
+      "product_name": "महेश्वरी saree / dupatta",
+      "image_url": "https://raw.githubusercontent.com/manish91082-coder/manish91082-coder.github.io/main/gramsetu/parallel-image-factory-v3/runs/47855800704/gallery/images/MP-0245.webp",
+      "source_page_url": "https://thesareeblog.com/unique-saree-drape-style-one-dupatta-5-stunning-styles/",
+      "source_title": "Unique Saree Drape Style: One Dupatta 5 Stunning Styles!",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT",
+      "visual_brand_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "binary_sha256": "e94dd04e1f8f4d5294a041edabd4bcbcf3a030fa23b83c2736b6dd24d34bf80b",
+      "batch_id": "LEGACY-ORPHAN-RECONCILIATION-20261209",
+      "source_run_id": "47855800704",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Maheshwari saree SKU matched blouse/drape-guide articles, not product photographs."
+    },
+    {
+      "product_id": "CRAFT-0007",
+      "product_name": "बघ प्रिंट cotton fabric - metre cut",
+      "image_url": "https://raw.githubusercontent.com/manish91082-coder/manish91082-coder.github.io/main/gramsetu/parallel-image-factory-v3/runs/47855800704/gallery/images/CRAFT-0007.webp",
+      "source_page_url": "https://eduraonline.co.za/products/115cm-100-cotton-fabric-per-meter-9",
+      "source_title": "115cm 100% Cotton Fabric (Per metre/ Rolls) | 8 – EDURA",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT",
+      "visual_brand_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "binary_sha256": "1355c37b6731f8bc2bae81cb6c92689d834fb273b44b9b41886fd4798de2066e",
+      "batch_id": "LEGACY-ORPHAN-RECONCILIATION-20261209",
+      "source_run_id": "47855800704",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Bagh-print fabric SKU matched generic cotton-fabric listings, not the requested bagh print."
+    },
+    {
+      "product_id": "OPP-0017",
+      "product_name": "अरहर / तुअर दाल",
+      "image_url": "https://raw.githubusercontent.com/manish91082-coder/manish91082-coder.github.io/main/gramsetu/parallel-image-factory-v3/runs/47855800704/gallery/images/OPP-0017.webp",
+      "source_page_url": "https://www.iralda.com/en/products/pulses/",
+      "source_title": "Pulses | lentils, chickpeas and peas | Industrias Ralda",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT",
+      "visual_brand_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "binary_sha256": "b7f5993ecc2ba7765860499792d5cdfe5392e366d6b1eac1612fe1f005ea669c",
+      "batch_id": "LEGACY-ORPHAN-RECONCILIATION-20261209",
+      "source_run_id": "47855800704",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Toor-dal SKU matched generic pulses category pages, not exact toor dal."
+    },
+    {
+      "product_id": "MP-0123",
+      "product_name": "millet flakes / breakfast mix",
+      "image_url": "https://raw.githubusercontent.com/manish91082-coder/manish91082-coder.github.io/main/gramsetu/parallel-image-factory-v3/runs/47855800704/gallery/images/MP-0123.webp",
+      "source_page_url": "https://www.christyfoods.in/products.php",
+      "source_title": "Christy Foods - Products",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT",
+      "visual_brand_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "binary_sha256": "c9a1c7ff286e949f8d8ef461a5420ae60e4eff4b6b6f05c462f00d802f0451b0",
+      "batch_id": "LEGACY-ORPHAN-RECONCILIATION-20261209",
+      "source_run_id": "47855800704",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Millet-flakes SKU matched a generic manufacturer catalogue, not the exact product."
+    },
+    {
+      "product_id": "OPP-0017",
+      "product_name": "अरहर / तुअर दाल",
+      "image_url": "https://raw.githubusercontent.com/manish91082-coder/manish91082-coder.github.io/main/gramsetu/parallel-image-factory-v3/runs/47875924970/gallery/images/OPP-0017.webp",
+      "source_page_url": "https://www.ktcingredients.com/products/pulses/",
+      "source_title": "Pulses - KTC BV",
+      "asset_status": "REJECTED",
+      "product_form_status": "REJECT",
+      "visual_brand_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "binary_sha256": "248141df6b6bc4be8b450360ecf5e021ee90b416717ca09238e9f12610797698",
+      "batch_id": "LEGACY-ORPHAN-RECONCILIATION-20261209",
+      "source_run_id": "47875924970",
+      "review_status": "MANUAL_SOURCE_QA_REJECTED",
+      "source_qa_reason": "Toor-dal SKU matched generic pulses category pages, not exact toor dal."
     }
   ],
   "reference_examples": [
@@ -14248,11 +14430,11 @@
     "media_assets_html_embedded_unique_skus": 81,
     "github_ids_overlapping_html_embedded": 79,
     "media_embedded_ids_not_found_as_github_sku_file": 2,
-    "candidate_ledger_rows": 2251,
-    "candidate_ledger_unique_skus": 704,
+    "candidate_ledger_rows": 2261,
+    "candidate_ledger_unique_skus": 710,
     "candidate_ledger_html_embedded_unique_skus": 81,
     "candidate_ledger_webp_ready_unique_skus": 460,
-    "candidate_ledger_rejected_unique_skus": 330,
+    "candidate_ledger_rejected_unique_skus": 336,
     "candidate_visible_unique_skus": 586,
     "html_product_brand_pass_unique_skus": 75,
     "html_rights_pending_unique_skus": 81,
@@ -14272,7 +14454,7 @@
     "github_unique_webp_sku_ids": 659,
     "candidate_ledger_webp_ready_rows": 612,
     "candidate_ledger_remote_candidate_rows": 811,
-    "candidate_ledger_rejected_rows": 662,
+    "candidate_ledger_rejected_rows": 672,
     "candidate_ledger_pending_rows": 32,
     "candidate_ledger_html_embedded_rows": 134,
     "candidate_ledger_remote_candidate_unique_skus": 536,
@@ -14545,7 +14727,32 @@
     "MP-0059",
     "OPP-0085",
     "MP-0158",
-    "MP-0172"
+    "MP-0172",
+    "KBR-03-063",
+    "KBR-03-071",
+    "KBR-03-078",
+    "KBR-05-026",
+    "KBR-05-027",
+    "KBR-05-029",
+    "KBR-05-031",
+    "KBR-06-004",
+    "KBR-06-024",
+    "KBR-06-025",
+    "KBR-03-065",
+    "KBR-03-080",
+    "KBR-03-068",
+    "KBR-03-074",
+    "KBR-05-023",
+    "KBR-03-064",
+    "KBR-03-082",
+    "KBR-05-025",
+    "MP-0118",
+    "CRAFT-0007",
+    "CRAFT-0009",
+    "MP-0245",
+    "OPP-0075",
+    "MP-0123",
+    "OPP-0017"
   ],
   "manual_source_reject_reasons": {
     "FRD-063": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed.",
@@ -14575,7 +14782,32 @@
     "KBR-01-100": "Hot chocolate dairy-base SKU matched a vegan hot-chocolate collection; wrong product form.",
     "MP-0059": "Kodo millet flour source is a branded/packaged retail listing; brand-free loose flour photo required.",
     "MP-0158": "Custard-apple pulp SKU matched a frozen-storage container article; wrong product.",
-    "MP-0172": "Fabric-accessories SKU matched a wedding-fabric editorial article, not a product photo."
+    "MP-0172": "Fabric-accessories SKU matched a wedding-fabric editorial article, not a product photo.",
+    "KBR-03-063": "Cow-based broth SKU matched a branded RPI broth listing; exact product form not verified.",
+    "KBR-03-071": "Cow-based SKU matched a Coach perfume listing; unrelated product.",
+    "KBR-03-078": "Cow-based SKU matched a Honda Civic listing; unrelated product.",
+    "KBR-05-026": "Panchagavya shampoo source is a branded retail listing; brand-free product photo required.",
+    "KBR-05-027": "Cow-based SKU matched forklift equipment imagery; unrelated product.",
+    "KBR-05-029": "Panchagavya lotion source is a branded retail listing; brand-free product photo required.",
+    "KBR-05-031": "Cow-based SKU matched a Hallmark movie article; unrelated content.",
+    "KBR-06-004": "Cow-dung coaster SKU matched elephant-dung coasters; wrong material.",
+    "KBR-06-024": "Cow-based SKU matched a British Empire map; unrelated content.",
+    "KBR-06-025": "Cow-based SKU matched a meme; unrelated content.",
+    "KBR-03-065": "Soil-booster SKU matched a branded Happy Soils product listing; brand-free photo required.",
+    "KBR-03-080": "Cow-based SKU matched a urinary-sediment/crystal article; unrelated content.",
+    "KBR-03-068": "Cow-based SKU matched a Caravaggio biography; unrelated content.",
+    "KBR-03-074": "Cow-based SKU matched a celebrity event photo; unrelated content.",
+    "KBR-05-023": "Panchgavya shower-gel source is a branded Cowpathy retail listing; brand-free photo required.",
+    "KBR-03-064": "Cow-based SKU matched an unrelated Flickr gallery; exact product form not verified.",
+    "KBR-03-082": "Cow-based SKU matched a meme; unrelated content.",
+    "KBR-05-025": "Cow-based SKU matched phonics education content; unrelated.",
+    "MP-0118": "Food SKU matched a shelf-life consultancy service page; not a product photo.",
+    "CRAFT-0007": "Bagh-print fabric SKU matched generic cotton-fabric listings, not the requested bagh print.",
+    "CRAFT-0009": "Bagh-print table-runner SKU matched a furniture-design page, not the product.",
+    "MP-0245": "Maheshwari saree SKU matched blouse/drape-guide articles, not product photographs.",
+    "OPP-0075": "Chironji kernels SKU matched a golden-wheat image; wrong product.",
+    "MP-0123": "Millet-flakes SKU matched a generic manufacturer catalogue, not the exact product.",
+    "OPP-0017": "Toor-dal SKU matched generic pulses category pages, not exact toor dal."
   },
   "manual_source_reject_sources": {
     "CRAFT-0057": [
@@ -14787,6 +15019,196 @@
         "source_title": "Bespoke Wedding Fabric & Accessories | Contrado",
         "source_page_url": "https://www.contrado.co.uk/blog/bespoke-wedding-fabric-and-accessories-how-bridal-designers-use-contrado/",
         "reason": "Fabric-accessories SKU matched a wedding-fabric editorial article, not a product photo."
+      }
+    ],
+    "KBR-03-063": [
+      {
+        "source_title": "RPI Terrific Broth Modified Powder",
+        "source_page_url": "https://www.rpicorp.com/products/growth-media/powder/terrific-broth-modified-powder-1-kg.html",
+        "reason": "Cow-based broth SKU matched a branded RPI broth listing; exact product form not verified."
+      }
+    ],
+    "KBR-03-071": [
+      {
+        "source_title": "Coach Floral Eau de Parfum [candidate 3]",
+        "source_page_url": "https://www.maisondebouchard.com/products/coach-floral-eau-de-parfum-spray-1-oz",
+        "reason": "Cow-based SKU matched a Coach perfume listing; unrelated product."
+      }
+    ],
+    "KBR-03-078": [
+      {
+        "source_title": "Honda Civic EG6 RLA v1.4 для BeamNG | GTMods.ru [candidate 3]",
+        "source_page_url": "https://gtmods.ru/beamng-drive-mods/beamng-drive-cars/30208-honda-civic-eg6-rla-v12.html",
+        "reason": "Cow-based SKU matched a Honda Civic listing; unrelated product."
+      }
+    ],
+    "KBR-05-026": [
+      {
+        "source_title": "Hetha Panchagavya Ayurvedic Shampoo",
+        "source_page_url": "https://hetha.in/products/panchagavya-shampoo",
+        "reason": "Panchagavya shampoo source is a branded retail listing; brand-free product photo required."
+      }
+    ],
+    "KBR-05-027": [
+      {
+        "source_title": "Specialized Forklifts for Warehouses | Toyota Forklifts [candidate 3]",
+        "source_page_url": "https://www.toyotaforklift.com/solutions/industry-solutions/general-warehouse",
+        "reason": "Cow-based SKU matched forklift equipment imagery; unrelated product."
+      }
+    ],
+    "KBR-05-029": [
+      {
+        "source_title": "Goseva Panchagavya Moisturising Lotion",
+        "source_page_url": "https://www.netmeds.com/product/goseva-panchgavya-moisturising-body-lotion-100-ml-m3px7g-8684025",
+        "reason": "Panchagavya lotion source is a branded retail listing; brand-free product photo required."
+      }
+    ],
+    "KBR-05-031": [
+      {
+        "source_title": "2022 Hallmark Movies 60 Photos - Moonagedaydream.film [candidate 3]",
+        "source_page_url": "https://moonagedaydream.film/movie/2022-hallmark-movies",
+        "reason": "Cow-based SKU matched a Hallmark movie article; unrelated content."
+      }
+    ],
+    "KBR-06-004": [
+      {
+        "source_title": "Elephant Dung Set of 5 Coasters",
+        "source_page_url": "https://www.thepalkhi.com/product-page/elephant-dung-set-of-coasters-4",
+        "reason": "Cow-dung coaster SKU matched elephant-dung coasters; wrong material."
+      }
+    ],
+    "KBR-06-024": [
+      {
+        "source_title": "Map of the Growth of the British Empire 1920 [candidate 3]",
+        "source_page_url": "https://uk.pinterest.com/pin/map-of-the-growth-of-the-british-empire-1920--433260426669782975/",
+        "reason": "Cow-based SKU matched a British Empire map; unrelated content."
+      }
+    ],
+    "KBR-06-025": [
+      {
+        "source_title": "It’s an *OKAY* meme template. | Trade Offer | Know Your Meme [candidate 3]",
+        "source_page_url": "https://knowyourmeme.com/photos/2072649-trade-offer",
+        "reason": "Cow-based SKU matched a meme; unrelated content."
+      }
+    ],
+    "KBR-03-065": [
+      {
+        "source_title": "Happy Soils Activate 1L Organic Soil Booster",
+        "source_page_url": "https://growkings.com.au/products/happy-soils-activate",
+        "reason": "Soil-booster SKU matched a branded Happy Soils product listing; brand-free photo required."
+      }
+    ],
+    "KBR-03-080": [
+      {
+        "source_title": "Identifying Crystals in the Urinary Sediment — @swissnephro [candidate 1]",
+        "source_page_url": "https://www.swissnephro.org/blog/2017/1/19/identifying-crystals-in-the-urinary-sediment",
+        "reason": "Cow-based SKU matched a urinary-sediment/crystal article; unrelated content."
+      }
+    ],
+    "KBR-03-068": [
+      {
+        "source_title": "Caravaggio | Biography, Paintings, Style, & Facts | Britannica [candidate 1]",
+        "source_page_url": "https://www.britannica.com/biography/Caravaggio",
+        "reason": "Cow-based SKU matched a Caravaggio biography; unrelated content."
+      }
+    ],
+    "KBR-03-074": [
+      {
+        "source_title": "BARRETT DOSS at Groundhog Day Broadway Opening Night in New York 04/17 ... [candidate 3]",
+        "source_page_url": "https://www.hawtcelebs.com/barrett-doss-groundhog-day-broadway-opening-night-new-york-04172017/",
+        "reason": "Cow-based SKU matched a celebrity event photo; unrelated content."
+      }
+    ],
+    "KBR-05-023": [
+      {
+        "source_title": "Cowpathy Panchgavya Himalayan Flowers Shower Gel",
+        "source_page_url": "https://www.refreshyourlife.in/categories/natural-body-wash",
+        "reason": "Panchgavya shower-gel source is a branded Cowpathy retail listing; brand-free photo required."
+      }
+    ],
+    "KBR-03-064": [
+      {
+        "source_title": "Maid Petra | Flickr [candidate 1]",
+        "source_page_url": "https://www.flickr.com/photos/118974341@N02/galleries/72157716160013681/",
+        "reason": "Cow-based SKU matched an unrelated Flickr gallery; exact product form not verified."
+      }
+    ],
+    "KBR-03-082": [
+      {
+        "source_title": "Debby Ryan Meme | Icons, Profile pictures, Profile pics [candidate 1]",
+        "source_page_url": "https://www.pinterest.com/pin/debby-ryan-meme--10485011622417796/",
+        "reason": "Cow-based SKU matched a meme; unrelated content."
+      }
+    ],
+    "KBR-05-025": [
+      {
+        "source_title": "Learn to Read with Interactive Decodable Words | Phonics for Kids 2-8 ... [candidate 1]",
+        "source_page_url": "https://www.pinterest.com/pin/lotty-learns--681099143649289789/",
+        "reason": "Cow-based SKU matched phonics education content; unrelated."
+      }
+    ],
+    "MP-0118": [
+      {
+        "source_title": "Shelf-life testing & product stability consultancy Singapore",
+        "source_page_url": "https://foodforward.sg/shelf-life-testing-product-stability/",
+        "reason": "Food SKU matched a shelf-life consultancy service page; not a product photo."
+      }
+    ],
+    "CRAFT-0007": [
+      {
+        "source_title": "Cotton Sateen Fabric | Dunelm",
+        "source_page_url": "https://www.dunelm.com/product/cotton-sateen-fabric-1000041601",
+        "reason": "Bagh-print fabric SKU matched generic cotton-fabric listings, not the requested bagh print."
+      },
+      {
+        "source_title": "115cm 100% Cotton Fabric (Per metre/ Rolls) | 8 – EDURA",
+        "source_page_url": "https://eduraonline.co.za/products/115cm-100-cotton-fabric-per-meter-9",
+        "reason": "Bagh-print fabric SKU matched generic cotton-fabric listings, not the requested bagh print."
+      }
+    ],
+    "CRAFT-0009": [
+      {
+        "source_title": "Modern Dining Table Design Wooden",
+        "source_page_url": "https://storage.googleapis.com/xtepkvrijqgiragnbblog/modern-dining-table-design-wooden.html",
+        "reason": "Bagh-print table-runner SKU matched a furniture-design page, not the product."
+      }
+    ],
+    "MP-0245": [
+      {
+        "source_title": "Saree blouse guide: ready-made vs stitched, sizes and designs | Threndo Styles",
+        "source_page_url": "https://www.threndostyles.com/guides/saree-blouse-guide/",
+        "reason": "Maheshwari saree SKU matched blouse/drape-guide articles, not product photographs."
+      },
+      {
+        "source_title": "Unique Saree Drape Style: One Dupatta 5 Stunning Styles!",
+        "source_page_url": "https://thesareeblog.com/unique-saree-drape-style-one-dupatta-5-stunning-styles/",
+        "reason": "Maheshwari saree SKU matched blouse/drape-guide articles, not product photographs."
+      }
+    ],
+    "OPP-0075": [
+      {
+        "source_title": "Free Golden Wheat Closeup Image - Wheat, Grain, Kernels | Download at ...",
+        "source_page_url": "https://stockcake.com/i/golden-wheat-closeup_4034436_1801893",
+        "reason": "Chironji kernels SKU matched a golden-wheat image; wrong product."
+      }
+    ],
+    "MP-0123": [
+      {
+        "source_title": "Christy Foods - Products",
+        "source_page_url": "https://www.christyfoods.in/products.php",
+        "reason": "Millet-flakes SKU matched a generic manufacturer catalogue, not the exact product."
+      }
+    ],
+    "OPP-0017": [
+      {
+        "source_title": "Pulses | lentils, chickpeas and peas | Industrias Ralda",
+        "source_page_url": "https://www.iralda.com/en/products/pulses/",
+        "reason": "Toor-dal SKU matched generic pulses category pages, not exact toor dal."
+      },
+      {
+        "source_title": "Pulses - KTC BV",
+        "source_page_url": "https://www.ktcingredients.com/products/pulses/",
+        "reason": "Toor-dal SKU matched generic pulses category pages, not exact toor dal."
       }
     ]
   }
