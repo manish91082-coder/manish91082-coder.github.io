@@ -1473,9 +1473,9 @@
     "OPP-0111",
     "OPP-0112"
   ],
-  "last_source_run": "48359831784",
-  "last_evaluated_at": "2026-12-09T17:21:16.171048+00:00",
-  "pending_ids_seen": 19,
+  "last_source_run": "48360587546",
+  "last_evaluated_at": "2026-12-09T17:30:00Z",
+  "pending_ids_seen": 183,
   "retry_ids_selected": 200,
   "retry_ids_remaining": 455,
   "retry_ids_exhausted": [
@@ -2277,7 +2277,17 @@
     "OPP-0093",
     "OPP-0094",
     "OPP-0101",
-    "OPP-0123"
+    "OPP-0123",
+    "OPP-0017",
+    "OPP-0085",
+    "FRD-062",
+    "KBR-02-046",
+    "OPP-0111",
+    "MP-0251",
+    "FRD-024",
+    "KBR-02-059",
+    "OPP-0063",
+    "LOCAL-0067"
   ],
   "source_qa_hold_reasons": {
     "OPP-0078": "skimmed milk powder is not fresh milk",
@@ -2350,7 +2360,17 @@
     "LOCAL-0077": "apricot chutney is not Nimadi sesame chutney",
     "MP-0076": "banana-fibre paper is not the requested banana-fibre craft product",
     "OPP-0048": "generic dehydrated powder page does not identify garlic powder",
-    "KBR-03-026": "SOURCE_TITLE_NON_PRODUCT_OR_UNRELATED"
+    "KBR-03-026": "SOURCE_TITLE_NON_PRODUCT_OR_UNRELATED",
+    "OPP-0017": "Generic yellow-lentils/pulses category source does not establish Toor/Arhar dal identity; exact commodity match required.",
+    "OPP-0085": "Finished rasgulla balls in syrup are not the chhena/rasgulla base ingredient; product-form mismatch.",
+    "FRD-062": "Decorative honey-background PNG/illustration is not a genuine product photograph; image type and source unsuitable.",
+    "KBR-02-046": "Acoustic-guitar construction article/photo is unrelated to the cow-dung acoustic panel SKU; false semantic match.",
+    "OPP-0111": "Branded retail cleaner review image is not an acceptable brand-free product-only source; hold exact source.",
+    "MP-0251": "IKEA-branded category-page image is not an exact Gwalior handmade rug SKU/product image; brand/source identity fails policy.",
+    "FRD-024": "Generic lentils nutrition article/image does not establish split chana dal product form; exact SKU identity absent.",
+    "KBR-02-059": "Cow-dung news/article image is not evidence of a genuine animal-bedding product photograph; source is editorial.",
+    "OPP-0063": "200 kg industrial orange-juice concentrate drum is packaging/bulk-container imagery, not a brand-free product-only juice/squash photo.",
+    "LOCAL-0067": "Microscope image of flattened rice is not a genuine poha-jalebi product photo and omits the jalebi component of the combo SKU."
   },
   "recovery_round_1": {
     "created_at": "2026-12-09T18:30:00+05:30",
@@ -4367,5 +4387,27 @@
     "interim_neon_candidate_rows": 8,
     "interim_neon_unique_skus": 8,
     "interim_manual_source_rejects_added": 7
+  },
+  "latest_audit": {
+    "run_id": "48360587546",
+    "diagnostic_run_id": "48359831784",
+    "audited_at": "2026-12-09T17:30:00Z",
+    "new_exact_source_qa_holds": [
+      "OPP-0017",
+      "OPP-0085",
+      "FRD-062",
+      "KBR-02-046",
+      "OPP-0111",
+      "MP-0251",
+      "FRD-024",
+      "KBR-02-059",
+      "OPP-0063",
+      "LOCAL-0067"
+    ],
+    "new_exact_source_qa_hold_count": 10,
+    "retained_candidates_total": 17,
+    "raw_candidates": 18,
+    "production_eligible": 0,
+    "note": "Ten retained candidates quarantined after source-title/product-form/brand/editorial audit. Their exact URLs/titles are excluded from future retry search. Other retained candidates remain preview-only pending visual and rights QA."
   }
 }
