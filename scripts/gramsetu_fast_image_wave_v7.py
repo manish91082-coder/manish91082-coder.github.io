@@ -21,6 +21,8 @@ BAD=re.compile(r"watermark|logo|banner|sprite|icon|avatar|infographic|collage|po
 DEFAULT_DENYLIST={"dreamstime.com","freepik.com","vecteezy.com","pikbest.com","istockphoto.com","rawpixel.com","ftcdn.net","depositphotos.com","pngtree.com","stock.adobe.com","shutterstock.com","gettyimages.com","123rf.com","alamy.com","canstockphoto.com","bigstockphoto.com","stockvault.net","picfair.com","turbosquid.com","nicepng.com","pinterest.com","youtube.com","youtu.be"}
 DENYLIST={x.strip().lower() for x in os.environ.get("GRAMSETU_SOURCE_DENYLIST",",".join(sorted(DEFAULT_DENYLIST))).split(",") if x.strip()}
 NON_PRODUCT_SOURCE = re.compile(r"\b(?:facts?\.net|news|association|initiative|high jump|supply chain|identification system|pics? in hd|images? png|3d model|blog|how to|tutorial|guide|article|spoiler|tonight|wwe|scheme|athletics)\b|similarpng|pngitem|pngall|free transparent backgrounds|business making|making best out of waste|pulses processing|product category|category page",re.I)
+NON_PRODUCT_SOURCE_EXTRA = re.compile(r"pixabay\.com/images/search|free (?:stock )?images?|stock photos?|stock images?|image search|search results|image gallery|combo pack|pack of [0-9]+|bundle pack|gift set|retail pack|packaging|biomedical.*waste|waste treatment plant|esg policy|agrierp\.com/company/esg",re.I)
+KNOWN_BRAND_SOURCE = re.compile(r"\b(?:patanjali|cowpathy|hetha|sdf india|sdfindia|macwins|relishinc|modernist pantry|happy soils|vedalex|coracao|daraz|khuvi organics|hunters products|agrierp)\b|hetha\.in|sdfindia\.co\.in",re.I)
 def source_blocked(page_url,image_url):
     for value in (page_url or "", image_url or ""):
         host=(urlparse(value).hostname or "").lower()
@@ -626,6 +628,10 @@ def search_item(item):
     rejected_titles={title_key(x) for x in item.get("manual_rejected_source_titles",[]) if x}
     filtered=[]
     for candidate in results:
+        candidate_text=str(candidate.get("title",""))+" "+str(candidate.get("source_page_url",""))
+        if NON_PRODUCT_SOURCE_EXTRA.search(candidate_text) or KNOWN_BRAND_SOURCE.search(candidate_text):
+            print(f"[{item.get('product_id')}] skipped non-product/brand/packaging source: {candidate.get('title','')}")
+            continue
         if source_key(candidate.get("source_page_url","")) in rejected_urls or title_key(candidate.get("title","")) in rejected_titles:
             print(f"[{item.get('product_id')}] skipped previously rejected source: {candidate.get('title','')}")
             continue
