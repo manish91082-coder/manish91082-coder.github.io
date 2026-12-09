@@ -257,7 +257,7 @@ HINDI_HINTS = {
     "चिक्की":"chikki brittle",
     "सूरजमुखी तेल":"sunflower oil",
     "पोहा":"poha flattened rice beaten rice",
-    "धान":"paddy rice
+    "धान":"paddy rice",
 ALIAS_RULES = [
     ("pani puri", "golgappa Indian street food hollow puri"),
     ("golgappa", "pani puri Indian snack"),
