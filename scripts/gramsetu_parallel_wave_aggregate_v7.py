@@ -1,4 +1,4 @@
-import hashlib, html, json, os, shutil
+import hashlib, html, json, os, shutil, re
 from pathlib import Path
 
 SOURCE_QA_REJECT = re.compile(
