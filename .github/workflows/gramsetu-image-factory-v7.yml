@@ -169,7 +169,7 @@ jobs:
             python scripts/gramsetu_parallel_wave_aggregate_v7.py
             python -m pip install --disable-pip-version-check "psycopg[binary]"
             python scripts/gramsetu_sync_v7_neon.py
-            git add "gramsetu/parallel-image-factory-v3/runs/$GRAMSETU_RUN_ID/gallery" gramsetu/status.json
+            git add "gramsetu/parallel-image-factory-v3/runs/$GRAMSETU_RUN_ID/gallery" gramsetu/status.json gramsetu/index.html
             if git diff --cached --quiet; then
               echo "Gallery and status are already current on main."
               exit 0
