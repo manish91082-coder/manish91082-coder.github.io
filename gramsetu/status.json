@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T14:30:30Z",
+  "updated_at": "2026-12-09T14:31:00Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Round 8 V7 run 48324177484: prepare SUCCESS; 18/20 discovery shards completed, 2 still executing, 0 queued, 0 failed. Aggregate, final Neon sync, gallery publication and Pages deployment remain pending. Production eligible 0.",
+  "site_status": "Round 8 V7 run 48324177484: prepare SUCCESS; 19/20 discovery shards completed successfully, only discover (14) remains active, 0 queued, 0 failed. Aggregate, final Neon sync, gallery publication and Pages deployment pending. Production eligible 0.",
   "deployment_commit": "4cdde68c084144cb22ec99553f7c67ed7f9cfcc6",
   "database_api": {
     "enabled": true,
@@ -14445,7 +14445,7 @@
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T142801Z.json",
     "requested_skus": 200,
     "shards_total": 20,
-    "shards_completed": 18,
+    "shards_completed": 19,
     "status": "RUNNING",
     "dispatcher_run_id": "48324134249",
     "policy_version": "BRAND-FREE-v2",
@@ -14454,7 +14454,7 @@
     "commons_fallback": "WIKIMEDIA-COMMONS-v1",
     "previous_wave_overlap": 0,
     "prepare_status": "SUCCESS",
-    "active_discovery_shards": 2,
+    "active_discovery_shards": 1,
     "queued_discovery_shards": 0,
     "source_reject_injection": {
       "skus_with_rejected_sources": 23,
