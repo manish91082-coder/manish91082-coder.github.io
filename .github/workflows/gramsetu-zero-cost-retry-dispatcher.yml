@@ -42,14 +42,35 @@ jobs:
           print("dispatch="+d.get("dispatch","UNKNOWN"))
           print("manifest="+d.get("manifest",""))
           PY
-      - name: Commit retry queue and execution pointer
+      - name: Commit retry queue with race-safe refresh and retry
         if: steps.queue.outputs.dispatch == 'READY'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
-          git add gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-*.json gramsetu/parallel-image-factory-v3/AUTO-RETRY-STATE.json gramsetu/parallel-image-factory-v3/EXECUTE-V7.json gramsetu/status.json
-          git commit -m "GramSetu: queue bounded zero-cost autonomous retry wave"
-          git push origin HEAD:main
+          for attempt in 1 2 3 4 5; do
+            echo "Retry queue commit attempt $attempt/5"
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/gramsetu_autonomous_retry_dispatch.py | tee /tmp/gramsetu-dispatch-retry.json
+            dispatch="$(python -c 'import json; print(json.load(open("/tmp/gramsetu-dispatch-retry.json")).get("dispatch","UNKNOWN"))')"
+            if [ "$dispatch" != "READY" ]; then
+              echo "Dispatcher returned $dispatch after refreshing main; no new wave will be committed."
+              exit 0
+            fi
+            git add gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-*.json gramsetu/parallel-image-factory-v3/AUTO-RETRY-STATE.json gramsetu/parallel-image-factory-v3/EXECUTE-V7.json gramsetu/status.json
+            git commit -m "GramSetu: queue bounded zero-cost autonomous retry wave" || true
+            if git push origin HEAD:main; then
+              echo "Retry manifest committed and pushed."
+              exit 0
+            fi
+            echo "Main advanced during push; refreshing and recomputing retry queue."
+            sleep $((attempt * 2))
+          done
+          echo "Unable to push retry queue after five fresh-main attempts."
+          exit 1
       - name: Dispatch the existing 20-worker V7 matrix
         if: steps.queue.outputs.dispatch == 'READY'
         env:
