@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Validate recovery aggregator syntax
+        run: python -m py_compile scripts/gramsetu_parallel_wave_aggregate_v7.py scripts/gramsetu_sync_v7_neon.py
       - name: Load recovery request
         id: config
         run: |
