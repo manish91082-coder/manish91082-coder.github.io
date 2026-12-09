@@ -9,7 +9,7 @@ ROOT=Path("gramsetu/parallel-image-factory-v3")
 MASTER=ROOT/"MANIFEST-1110.json"
 EXECUTE=ROOT/"EXECUTE-V7.json"
 STATE=ROOT/"AUTO-RETRY-STATE.json"
-MAX_RETRIES=3
+MAX_RETRIES=6
 MAX_WAVE=200
 
 def gh(*args):
