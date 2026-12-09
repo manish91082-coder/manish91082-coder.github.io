@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T14:28:20Z",
+  "updated_at": "2026-12-09T14:29:10Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -14425,7 +14425,11 @@
     "source_qa_hold_count": 71,
     "recovery_round": 1,
     "recovery_search_strategy": "QUERY-EXPANSION-v2",
-    "recovery_candidate_pool": 493
+    "recovery_candidate_pool": 493,
+    "manifest_cleanup_patch_commit": "becec95e960cf2e6d27daa85ed521808e6b65218",
+    "orphan_manifest_removed": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T142800Z.json",
+    "orphan_manifest_cleanup_commit": "6a8d8dd233dfc2bb84dcc6b619e078bb3f3a9084",
+    "note": "Dispatcher now removes only untracked AUTO-RETRY manifests from its initial preflight pass before recomputing against fresh main, preventing duplicate orphan manifests."
   },
   "failed_v7_run": {
     "run_id": 48055972269,
