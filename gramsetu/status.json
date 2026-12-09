@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T05:58:00.000Z",
+  "updated_at": "2026-12-09T05:59:00.000Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 728,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Wave 6 recovered and published: 33 candidate images / 167 pending. Wave 7 run 48238718187 completed 20/20; 19 candidate images / 181 pending; aggregate and Neon sync SUCCESS. Gallery files committed. HTML media ledger reconciled to 81 unique embedded SKUs; 75 passed product/brand checks, all 81 rights pending. 272 unique SKU image IDs exist in GitHub file paths, 219 not marked HTML embedded. Production eligible 0.",
+  "site_status": "Wave 8 completed SUCCESS: 20/20 shards, 19 candidates, 181 pending; gallery and Neon sync successful. Wave 9 run 48240047371 active: 200 untouched SKUs, 20 workers, prepare and four-script py_compile PASS, 0 failures at initial check. Commons fallback and 4 search workers enabled.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -13631,18 +13631,19 @@
   },
   "retry_dispatcher": {
     "recovery_aware": true,
-    "last_dispatcher_run_id": 48239364056,
+    "last_dispatcher_run_id": 48240025189,
     "latest_v7_run_id": "48239387159",
     "latest_v7_run_status": "SUCCESS",
-    "next_wave_policy": "BRAND-FREE-v2 + SKU-FORM-GATES-v5 + SOURCE_QA_REJECT-v1 + COMMONS-FALLBACK-v1",
+    "next_wave_policy": "BRAND-FREE-v2 + SKU-FORM-GATES-v5 + SOURCE_QA_REJECT-v1 + WIKIMEDIA-COMMONS-v1",
     "next_wave_limit": 200,
     "requeue_failed_run_id": 48055972269,
     "requeue_allowed": true,
     "last_successful_v7_run_id": 48055022579,
     "requeue_ids": 200,
     "requeue_reason": "Known worker syntax failure; attempts reset; use prior successful run only for backlog reconciliation.",
-    "active_v7_run_id": "48239387159",
-    "active_v7_run_status": "COMPLETED"
+    "active_v7_run_id": "48240047371",
+    "active_v7_run_status": "RUNNING",
+    "retry_backlog": 781
   },
   "failed_v7_run": {
     "run_id": 48055972269,
@@ -13654,21 +13655,18 @@
     "requeue_resolved": true
   },
   "active_v7_wave": {
-    "run_id": "48239387159",
-    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T055252Z.json",
+    "run_id": "48240047371",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T055813Z.json",
     "requested_skus": 200,
     "shards_total": 20,
-    "shards_completed": 20,
-    "status": "COMPLETED",
-    "dispatcher_run_id": 48239364056,
+    "shards_completed": 0,
+    "status": "RUNNING",
+    "dispatcher_run_id": 48240025189,
     "policy_version": "BRAND-FREE-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
-    "previous_wave_overlap": 0,
-    "candidate_images": 19,
-    "pending_or_skipped": 181,
-    "aggregate_status": "SUCCESS",
-    "gallery_published": true
+    "commons_fallback": "WIKIMEDIA-COMMONS-v1",
+    "previous_wave_overlap": 0
   },
   "image_reconciliation": {
     "github_image_file_paths": 1132,
