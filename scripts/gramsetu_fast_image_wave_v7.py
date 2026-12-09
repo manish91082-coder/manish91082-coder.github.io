@@ -316,6 +316,55 @@ def openverse_image_search(query,limit=10):
             time.sleep(0.5*(attempt+1))
     return []
 
+
+def bing_image_search(query,limit=30):
+    """Zero-cost Bing Images fallback; source and image metadata remain review-only."""
+    params={"q":query,"form":"HDRSC3","first":"1","tsc":"ImageHoverTitle"}
+    headers={
+        "User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
+        "Accept-Language":"en-US,en;q=0.9"
+    }
+    for attempt in range(2):
+        try:
+            response=requests.get(
+                "https://www.bing.com/images/search",
+                params=params,headers=headers,timeout=(8,20)
+            )
+            if response.status_code in (403,429):
+                time.sleep(1.2*(attempt+1))
+                continue
+            response.raise_for_status()
+            out=[]
+            tags=re.findall(r'<a\\b[^>]*class=["\\'][^"\\']*\\biusc\\b[^"\\']*["\\'][^>]*>',response.text,flags=re.I)
+            for tag in tags:
+                match=re.search(r'\\bm=["\\']([^"\\']+)["\\']',tag,flags=re.I)
+                if not match:
+                    continue
+                try:
+                    meta=json.loads(html.unescape(match.group(1)))
+                except Exception:
+                    continue
+                image_url=meta.get("murl") or meta.get("imgurl")
+                page_url=meta.get("purl") or image_url
+                title=meta.get("t") or meta.get("desc") or ""
+                if not image_url:
+                    continue
+                out.append({
+                    "image_url":image_url,
+                    "source_page_url":page_url or image_url,
+                    "title":title,
+                    "provider":"Bing Images",
+                    "license_name":"",
+                    "license_url":"",
+                    "artist":""
+                })
+                if len(out)>=int(limit):
+                    break
+            return out
+        except Exception:
+            time.sleep(0.5*(attempt+1))
+    return []
+
 def passes_critical_identity_gate(name,title_tokens):
     low_name=norm(name)
     critical=[]
@@ -416,6 +465,32 @@ def search_item(item):
             results.append({"image_url":image_url,"source_page_url":page_url or image_url,"title":title,"query":q,"overlap":overlap})
         if len(results)>=8:
             break
+    # Zero-cost image-search fallback: Bing Images, after DuckDuckGo and before open-license repositories.
+    # Apply the same source, product-form, material and critical-identity gates; rights remain UNKNOWN.
+    if len(results)<8:
+        bing_queries=list(dict.fromkeys([
+            f'"{query_name}" {category_hint} exact product photograph',
+            f'{query_name} {aliases} actual object close-up photograph'
+        ]))
+        for bq in bing_queries:
+            for x in bing_image_search(bq,limit=30):
+                image_url=x.get("image_url"); page_url=x.get("source_page_url"); title=x.get("title","")
+                if not image_url or image_url in seen: continue
+                seen.add(image_url)
+                if source_blocked(page_url,image_url): continue
+                if NON_PRODUCT_SOURCE.search(title) or BAD.search(title+" "+image_url): continue
+                if not has_material_evidence(item,title,page_url,image_url): continue
+                title_tokens=toks(title+" "+urlparse(image_url).path.replace("-"," "))
+                overlap=len(expected & title_tokens)
+                if overlap<min_overlap or not passes_product_form_gate(item,title,page_url): continue
+                if not passes_critical_identity_gate(name,title_tokens): continue
+                results.append({
+                    "image_url":image_url,"source_page_url":page_url,"title":title,
+                    "query":"Bing Images: "+bq,"overlap":overlap,
+                    "license_name":"","license_url":"","artist":"","provider":"Bing Images"
+                })
+                if len(results)>=8: break
+            if len(results)>=8: break
     # Free/open-license fallback 1: Openverse commercial-use photographs.
     # License metadata is retained; no candidate is production-cleared automatically.
     if len(results)<8:
