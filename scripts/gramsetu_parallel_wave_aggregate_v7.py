@@ -30,6 +30,9 @@ def source_qa_reason(item):
     if SOURCE_QA_REJECT.search(title):
         return "SOURCE_TITLE_NON_PRODUCT_OR_UNRELATED"
     exact_bad={
+      "FRD-063":"Peanut SKU was matched to Green Gram/Moong; wrong commodity identity.",
+      "KBR-01-047":"Liquid whey base SKU was matched to a whey-protein editorial blog; not an exact product-form source.",
+      "KBR-02-114":"Biomass block SKU was matched to a briquetting machine listing; wrong product form.",
       "MP-0053":"orange juice/squash matched a generic PNG image",
       "MP-0058":"mahua soap matched an unrelated SVG icon",
       "MP-0066":"branded Colombina ginger candy",
