@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T06:36:59.059888+00:00",
+  "updated_at": "2026-12-09T12:08:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Reconciled 2026-12-09: GitHub 1,156 WebP files / 592 unique SKU IDs. Neon 2,048 candidate rows / 633 unique SKUs; 425 WEBP_READY, 281 rejected, 81 HTML_EMBEDDED. Main dashboard renders 554 unique visible candidate SKUs after alternative restoration and rejected-source filtering; 81 are preview HTML embeds. Rights-cleared and production-approved remain 0. Wave 9 corrected to 10 retained / 190 pending; 29 source-QA rejects terminal-held. Wave 10 run 48244760084 is active with 200 SKUs / 20 workers.",
+  "site_status": "Wave 10 run 48244760084 completed SUCCESS: 20/20 shards, 14 raw candidates. Independent source QA rejected 11 wrong-form/editorial sources, retained 3 preview-only; 197 pending/rejected including 1 duplicate. 29 prior + 11 new source-QA rejects terminal-held. GitHub 1,156 WebP / 592 unique SKU IDs; Neon candidate ledger 2,075 rows / 642 unique SKUs; 81 preview HTML embeds; 0 rights-cleared/production approved.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -3458,13 +3458,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-02-055.webp",
       "source_page_url": "https://agamonibagansomadhan.com/product/gobor-shar-cow-dung-manure/",
       "source_title": "গোবর সার (Cow Dung) : ২ কেজি - আগমনী বাগান সমাধান",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48244760084",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-02-055.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-02-055.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "cow-dung manure source does not establish microbial compost form"
     },
     {
       "product_id": "KBR-02-061",
@@ -3608,13 +3610,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-02-077.webp",
       "source_page_url": "https://thebetterindia.com/162566/rajasthan-innovation-cow-dung-paper-news/",
       "source_title": "Rajasthan innovation can help you earn lakhs from cow dung. Here's how",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48244760084",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-02-077.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-02-077.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "editorial story about cow-dung paper is not a product-only handmade-paper source"
     },
     {
       "product_id": "KBR-02-080",
@@ -3698,13 +3702,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-02-100.webp",
       "source_page_url": "https://cowmade.com/",
       "source_title": "Cowmade - Sustainable Handcrafted Cow Dung Products",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48244760084",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-02-100.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-02-100.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "generic Cowmade home page does not identify an eco multipurpose block SKU"
     },
     {
       "product_id": "KBR-02-106",
@@ -3863,13 +3869,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-03-010.webp",
       "source_page_url": "https://www.gavayaamritam.com/product/panchgavya-pain-relief/",
       "source_title": "Panchgavya Pain Relief - Gavayaamritam",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48244760084",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-03-010.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-03-010.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Panchgavya pain-relief product is not a general Panchgavya solution"
     },
     {
       "product_id": "KBR-03-021",
@@ -3923,13 +3931,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-03-042.webp",
       "source_page_url": "https://www.netmeds.com/product/krishnas-herbal-ayurveda-gomutra-ark-tharparkar-cow-1000-ml-lui4h1-8309054",
       "source_title": "Buy Krishna's Herbal & Ayurveda Gomutra Ark (Tharparkar Cow) 1000 ml ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48244760084",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-03-042.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-03-042.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Gomutra Ark is unrelated to herbal hair-oil base"
     },
     {
       "product_id": "KBR-03-043",
@@ -4613,13 +4623,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-014.webp",
       "source_page_url": "https://www.indiamart.com/proddetail/continental-cooking-range-2850424883848.html",
       "source_title": "Unbranded 4 Continental Cooking Range, For Commercial at ₹ 97000 in Umargam",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48244760084",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-014.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-014.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "commercial cooking range is not a community cooking-gas service"
     },
     {
       "product_id": "KBR-04-015",
@@ -4673,13 +4685,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-019.webp",
       "source_page_url": "https://www.industrykitchens.com.au/biopak-hy-16c-2000-16cm-unbranded-wood-spork-bulk-pack",
       "source_title": "BioPak - Unbranded Wood Spork - Bulk Pack | Industry Kitchens",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48244760084",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-019.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-019.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "wooden spork is unrelated to rural energy pack"
     },
     {
       "product_id": "KBR-04-020",
@@ -5318,13 +5332,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-073.webp",
       "source_page_url": "https://www.ebay.com/itm/287524540750",
       "source_title": "VTG. UNBRANDED HARD PLASTIC BULL AND COW FARM ANIMALS REPLICA LOT OF 2 ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48244760084",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-073.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-073.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "plastic farm-animal replicas are unrelated to smart farm input"
     },
     {
       "product_id": "KBR-04-074",
@@ -5408,13 +5424,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-082.webp",
       "source_page_url": "https://www.asiapathways-adbi.org/2024/06/climate-smart-agriculture-for-a-sustainable-future/",
       "source_title": "Climate-Smart Agriculture for a Sustainable Future - Asia Pathways",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48244760084",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-082.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-082.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "climate-smart agriculture editorial article is not a bio-input product"
     },
     {
       "product_id": "KBR-04-083",
@@ -5438,13 +5456,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-084.webp",
       "source_page_url": "https://www.cdgregistrar.com/product-certification-services.html",
       "source_title": "Product Certification Services - Green Product Certification Services ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48244760084",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-084.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-084.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "certification service page is not a physical green-certification product"
     },
     {
       "product_id": "KBR-04-085",
@@ -5453,13 +5473,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-085.webp",
       "source_page_url": "https://solarbuildermag.com/news/consider-the-source-part-2-factoring-in-embodied-carbon/",
       "source_title": "Consider the Source part 2: Factoring in embodied carbon | Solar Builder",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48244760084",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-085.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-085.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "embodied-carbon editorial article is not a carbon-credit agri kit"
     },
     {
       "product_id": "KBR-04-087",
@@ -12096,11 +12118,11 @@
   "latest_v7_run": {
     "run_id": "48244760084",
     "requested_skus": 200,
-    "candidate_images": 14,
-    "pending_or_skipped": 186,
-    "dashboard_candidates_added": 14,
+    "candidate_images": 3,
+    "pending_or_skipped": 197,
+    "dashboard_candidates_added": 3,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED",
+    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED_SOURCE_QA_FILTERED",
     "workflow_status": "SUCCESS",
     "aggregate_status": "SUCCESS",
     "gallery_published": true,
@@ -12108,7 +12130,7 @@
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
     "pages_deployment": "PENDING",
-    "source_qa_rejected": 0,
+    "source_qa_rejected": 11,
     "duplicate_binary_rejected": 1,
     "commons_candidates": 0,
     "commons_license_sample": ""
@@ -12242,7 +12264,15 @@
     "OPP-0044",
     "OPP-0049",
     "OPP-0058",
-    "OPP-0110"
+    "OPP-0110",
+    "KBR-02-055",
+    "KBR-02-077",
+    "KBR-02-100",
+    "KBR-03-042",
+    "KBR-04-019",
+    "KBR-04-073",
+    "KBR-04-082",
+    "KBR-04-085"
   ],
   "qa_hold_candidates": [
     {
@@ -13239,17 +13269,18 @@
     "requested_skus": 200,
     "shards_total": 20,
     "shards_completed": 20,
-    "status": "COMPLETED",
+    "status": "COMPLETED_SOURCE_QA_FILTERED",
     "dispatcher_run_id": null,
     "policy_version": "BRAND-FREE-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "commons_fallback": "WIKIMEDIA-COMMONS-v1",
     "previous_wave_overlap": 0,
-    "candidate_images": 14,
-    "pending_or_skipped": 186,
+    "candidate_images": 3,
+    "pending_or_skipped": 197,
     "aggregate_status": "SUCCESS",
-    "gallery_published": true
+    "gallery_published": true,
+    "source_qa_rejected": 11
   },
   "image_reconciliation": {
     "github_image_file_paths": 1203,
@@ -13468,11 +13499,20 @@
     "OPP-0049",
     "OPP-0058",
     "OPP-0093",
-    "OPP-0101"
+    "OPP-0101",
+    "KBR-02-077",
+    "KBR-02-100",
+    "KBR-02-055",
+    "KBR-04-073",
+    "KBR-04-014",
+    "KBR-03-042",
+    "KBR-04-082",
+    "KBR-04-019",
+    "KBR-04-085"
   ],
-  "qa_rejected_source_skus_total": 152,
-  "qa_rejected_skus_with_alternative_candidates": 121,
-  "qa_rejected_skus_still_hidden": 31,
+  "qa_rejected_source_skus_total": 161,
+  "qa_rejected_skus_with_alternative_candidates": 122,
+  "qa_rejected_skus_still_hidden": 39,
   "html_embedded_new": 0,
   "rights_status": "UNKNOWN",
   "code_preflight_requested_at": "2026-12-09T06:10:00Z"
