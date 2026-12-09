@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T18:05:04.651584+00:00",
+  "updated_at": "2026-12-09T18:05:54.539Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next retry wave queued: 165 pending/no-clean-match SKUs from successful source run 48367206493; 20 workers; recovery backlog 165. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0.",
+  "site_status": "Active retry wave: 165 SKUs, 20-worker V7 matrix, 40 exact source exclusions. Strict product-only policy: no labels or packaging, branded or unbranded. SKU-FORM-GATES-v6 + SOURCE_QA_REJECT-v2 + V7-FILTER-REASONS-v1. Prior 200-SKU run 48367206493 yielded zero acceptable candidates after pixel audit; alternate-source retry continues.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -37,7 +37,7 @@
     "correct_product_form_required": true,
     "visible_company_brand_logo_name_allowed": false,
     "plain_unbranded_packaging_allowed": false,
-    "plain_unbranded_label_allowed": true,
+    "plain_unbranded_label_allowed": false,
     "ocr_generic_product_text_allowed": true,
     "visible_brand_like_text_reject": true,
     "photographer_watermark_reject": true,
@@ -46,7 +46,8 @@
     "production_eligible_requires_separate_rights_clearance": true,
     "packaging_images_allowed": false,
     "product_only_image_required": true,
-    "policy_note": "User requirement: no retail packaging/label/pouch/packet imagery, whether branded or unbranded; product-only image required."
+    "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, whether branded or unbranded. Human and rights approval required before production.",
+    "human_approval_required": true
   },
   "visual_candidates": [
     {
@@ -14983,7 +14984,7 @@
     "last_dispatcher_run_id": "48324134249",
     "latest_v7_run_id": "48240047371",
     "latest_v7_run_status": "SUCCESS",
-    "next_wave_policy": "BRAND-FREE-v2 + SKU-FORM-GATES-v5 + SOURCE_QA_REJECT-v1 + WIKIMEDIA-COMMONS-v1",
+    "next_wave_policy": "BRAND-FREE-v2 + PRODUCT-ONLY-v1 + SKU-FORM-GATES-v6 + SOURCE_QA_REJECT-v2 + WIKIMEDIA-COMMONS-v1 + V7-FILTER-REASONS-v1",
     "next_wave_limit": 200,
     "requeue_failed_run_id": 48055972269,
     "requeue_allowed": true,
@@ -15003,7 +15004,7 @@
     "manifest_cleanup_patch_commit": "becec95e960cf2e6d27daa85ed521808e6b65218",
     "orphan_manifest_removed": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T142800Z.json",
     "orphan_manifest_cleanup_commit": "6a8d8dd233dfc2bb84dcc6b619e078bb3f3a9084",
-    "note": "Latest 200-SKU wave 48367206493 completed; all six retained images failed pixel audit and exact source URLs are quarantined. New product-form gates and per-filter diagnostics landed; next bounded retry should use alternative sources only.",
+    "note": "Next wave 165 SKUs uses strict product-only policy, v6 product-form gates, v2 source QA and per-gate rejection diagnostics. Exact rejected sources are excluded. Candidate-only; no production promotion.",
     "last_source_run_id": "48360587546"
   },
   "failed_v7_run": {
@@ -15024,10 +15025,11 @@
     "status": "QUEUED",
     "dispatcher_run_id": null,
     "policy_version": "BRAND-FREE-v2",
-    "product_form_gate_version": "SKU-FORM-GATES-v5",
-    "source_qa_gate": "SOURCE_QA_REJECT-v1",
+    "product_form_gate_version": "SKU-FORM-GATES-v6",
+    "source_qa_gate": "SOURCE_QA_REJECT-v2",
     "commons_fallback": "WIKIMEDIA-COMMONS-v1",
-    "previous_wave_overlap": 0
+    "previous_wave_overlap": 0,
+    "filter_reasons_version": "V7-FILTER-REASONS-v1"
   },
   "image_reconciliation": {
     "github_image_file_paths": 1366,

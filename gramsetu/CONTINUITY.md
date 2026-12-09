@@ -4513,3 +4513,10 @@
 - Successful candidate records retain the actual OCR words and download-rejection counters for audit. This closes the previous observability gap where DDGS/Bing returned hundreds of raw hits but the logs only showed `prefilter_candidates=0` without identifying the failing gate.
 - Exact SKU-form guards added for regenerative farming kit, premium gift hamper, bath gel vs dishwashing soap, hair tonic vs hair oil, yagya platform, and village wellness kit. Packaging/source/brand terms expanded for bottles, jars, boxes, bags, containers, labels, and known source brands.
 - Preflight for product-form patch `e777428e4ddf5635f0cef909e33a77dda1859b62` passed. This new diagnostics patch will be preflighted separately before the next autonomous retry wave.
+
+
+## Canonical master policy and dispatcher version alignment — 2026-12-09T18:05:54.539Z
+
+- Corrected the canonical `MANIFEST-1110.json` policy: `plain_unbranded_packaging_allowed=false`, `plain_unbranded_label_allowed=false`, `packaging_images_allowed=false`, `product_only_image_required=true`, `human_approval_required=true`, `production_eligible=false`. No packaging or label imagery is permitted, whether branded or unbranded.
+- Aligned autonomous dispatcher metadata to `SKU-FORM-GATES-v6`, `SOURCE_QA_REJECT-v2`, and `V7-FILTER-REASONS-v1`; new manifests will inherit the strict product-only policy and correct version labels.
+- Current wave `48369501049` was queued from manifest `MANIFEST-AUTO-RETRY-20261209T180504Z.json` (165 SKUs, 40 exact source exclusions). It was created immediately before this master-policy metadata correction; worker checkout includes the v6 code and product-only OCR/source gates. The next wave will inherit the fully aligned master policy.
