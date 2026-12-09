@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T06:50:56.378849+00:00",
+  "updated_at": "2026-12-09T12:22:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next retry wave queued: 200 untouched SKUs, 20 workers; source run 48245667324; backlog 208. Preview-only, production eligible 0.",
+  "site_status": "Wave 12 run 48246516146 completed SUCCESS: 20/20 shards. 18 raw candidates independently audited; 5 additional wrong-product/regional/article matches rejected (19 total source QA rejects), 13 retained preview-only, 187 pending/rejected. 70 source-QA rejects across Waves 9-12 are terminal-held. 0 rights-cleared/production-approved.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -7148,13 +7148,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/LOCAL-0077.webp",
       "source_page_url": "https://naturessoulshop.com/products/chutney-mango-chutney-natural-no-artificial-colors-kumaoni-480gm-copy-1",
       "source_title": "Chutney | Apricot Chutney - Natural - No Artificial Colors - Kumaoni 2 ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48246516146",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/LOCAL-0077.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/LOCAL-0077.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "apricot chutney is not Nimadi sesame chutney"
     },
     {
       "product_id": "LOCAL-0099",
@@ -7598,13 +7600,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/MP-0070.webp",
       "source_page_url": "https://bamboowood.art/blog/responsible-sourcing-species-regions/",
       "source_title": "12 Proven Ways Sustainable Wood Sourcing Ensures Legal Wood",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48246516146",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/MP-0070.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/MP-0070.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "wood-sourcing editorial article is not an actual wood off-cut craft product"
     },
     {
       "product_id": "MP-0071",
@@ -7658,13 +7662,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/MP-0076.webp",
       "source_page_url": "https://www.tradeindia.com/products/banana-fibre-paper-5820221.html",
       "source_title": "Deckle Edged Banana Fibre Paper - Handmade, Acid-free | Supreme Quality ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48246516146",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/MP-0076.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/MP-0076.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "banana-fibre paper is not the requested banana-fibre craft product"
     },
     {
       "product_id": "MP-0077",
@@ -9233,13 +9239,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/OPP-0048.webp",
       "source_page_url": "https://morisoverseas.com/products/dehydrated-powder",
       "source_title": "Dehydrated Powder | Mori's Overseas",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48246516146",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/OPP-0048.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/OPP-0048.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "generic dehydrated powder page does not identify garlic powder"
     },
     {
       "product_id": "OPP-0049",
@@ -12336,11 +12344,11 @@
   "latest_v7_run": {
     "run_id": "48246516146",
     "requested_skus": 200,
-    "candidate_images": 18,
-    "pending_or_skipped": 182,
-    "dashboard_candidates_added": 18,
+    "candidate_images": 13,
+    "pending_or_skipped": 187,
+    "dashboard_candidates_added": 13,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED",
+    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED_SOURCE_QA_FILTERED",
     "workflow_status": "SUCCESS",
     "aggregate_status": "SUCCESS",
     "gallery_published": true,
@@ -12348,7 +12356,7 @@
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
     "pages_deployment": "PENDING",
-    "source_qa_rejected": 14,
+    "source_qa_rejected": 19,
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
     "commons_license_sample": ""
@@ -12498,7 +12506,10 @@
     "KBR-05-020",
     "KBR-05-072",
     "KBR-06-100",
-    "LOCAL-0043"
+    "LOCAL-0043",
+    "MP-0070",
+    "MP-0076",
+    "OPP-0048"
   ],
   "qa_hold_candidates": [
     {
@@ -13495,17 +13506,18 @@
     "requested_skus": 200,
     "shards_total": 20,
     "shards_completed": 20,
-    "status": "COMPLETED",
+    "status": "COMPLETED_SOURCE_QA_FILTERED",
     "dispatcher_run_id": null,
     "policy_version": "BRAND-FREE-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "commons_fallback": "WIKIMEDIA-COMMONS-v1",
     "previous_wave_overlap": 0,
-    "candidate_images": 18,
-    "pending_or_skipped": 182,
+    "candidate_images": 13,
+    "pending_or_skipped": 187,
     "aggregate_status": "SUCCESS",
-    "gallery_published": true
+    "gallery_published": true,
+    "source_qa_rejected": 19
   },
   "image_reconciliation": {
     "github_image_file_paths": 1234,
@@ -13743,11 +13755,15 @@
     "KBR-04-100",
     "KBR-05-072",
     "KBR-06-100",
-    "LOCAL-0043"
+    "LOCAL-0043",
+    "MP-0070",
+    "MP-0256",
+    "MP-0076",
+    "OPP-0048"
   ],
-  "qa_rejected_source_skus_total": 171,
-  "qa_rejected_skus_with_alternative_candidates": 124,
-  "qa_rejected_skus_still_hidden": 47,
+  "qa_rejected_source_skus_total": 175,
+  "qa_rejected_skus_with_alternative_candidates": 125,
+  "qa_rejected_skus_still_hidden": 50,
   "html_embedded_new": 0,
   "rights_status": "UNKNOWN",
   "code_preflight_requested_at": "2026-12-09T06:10:00Z"
