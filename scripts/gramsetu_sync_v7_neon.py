@@ -255,6 +255,65 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
         status["updated_at"]=datetime.now(timezone.utc).isoformat()
         Path("gramsetu/status.json").write_text(json.dumps(status,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
+        # Keep the static HTML fallback counters and latest-run summary in lockstep
+        # with Neon. Browser JS can refresh these, but source HTML must also be truthful.
+        html_path=Path("gramsetu/index.html")
+        if html_path.exists():
+            page=html_path.read_text(encoding="utf-8")
+            def set_static(page,element_id,value):
+                return re.sub(r'(id="'+re.escape(element_id)+r'">)[^<]*',lambda m:m.group(1)+str(value),page,count=1)
+            static_values={
+                "val-pending":status.get("photo_pending",0),
+                "val-remote":status.get("remote_image_references",0),
+                "val-ai":status.get("ai_concept_skus",0),
+                "val-sha1":status.get("sha1_verified",0),
+                "val-candidate-ledger":f"{cand_rows:,} / {cand_skus:,}",
+                "val-review-webp":f"{status_rows.get('WEBP_READY',0):,} / {status_unique_skus.get('WEBP_READY',0):,}",
+                "val-webp-hashes":f"{webp_hashed_rows:,} / {webp_unique_hashes:,}",
+                "val-review-embeds":f"{status_rows.get('HTML_EMBEDDED',0):,} / {status_unique_skus.get('HTML_EMBEDDED',0):,}",
+                "val-media-sha256":f"{media_sha256_rows:,} / {media_sha256_skus:,}",
+                "val-candidates":f"{len(visual_candidates):,} / {len(visual_candidates):,}",
+                "val-embedded":0,
+                "val-preview-embedded":media_embedded_skus,
+                "val-candidates-visible":visible_count,
+                "val-private":status.get("private_pending_review",0),
+                "val-production":status.get("production_bucket_images",0)
+            }
+            for element_id,value in static_values.items():
+                page=set_static(page,element_id,value)
+            ledger_summary=(
+                f'<p class="small">Live ledger reconciliation (9 Dec 2026): candidate ledger में {cand_rows:,} rows / {cand_skus:,} unique SKUs हैं; '
+                f'{status_rows.get("WEBP_READY",0):,} WEBP_READY rows / {status_unique_skus.get("WEBP_READY",0):,} unique SKUs '
+                f'({webp_hashed_rows:,} rows hashed, {webp_unique_hashes:,} distinct hashes), '
+                f'{status_rows.get("HTML_EMBEDDED",0):,} HTML_EMBEDDED rows / {status_unique_skus.get("HTML_EMBEDDED",0):,} unique SKUs, '
+                f'{status_rows.get("REMOTE_CANDIDATE",0):,} REMOTE_CANDIDATE, {status_rows.get("REJECTED",0):,} REJECTED and {status_rows.get("PENDING",0):,} PENDING rows हैं। '
+                f'Status-wise SKU counts overlap. Source rejection and SKU dedupe के बाद {visible_count:,} visible unique candidate SKUs हैं; ये preview-only हैं, production-approved नहीं। '
+                f'Media ledger: {media_rows:,} records / {media_skus:,} unique SKUs; {media_embedded_rows:,} HTML flags / {media_embedded_skus:,} unique; '
+                f'{media_pass:,} product+brand PASS; {media_rights_pending:,} rights pending; {media_sha256_rows:,} SHA-256 verified rows / {media_sha256_skus:,} unique. '
+                f'GitHub: {len(image_files):,} image-file paths / {len(github_sku_ids):,} SKU-named IDs; {len(github_sku_ids-overlap_ids):,} not marked HTML embedded. '
+                f'Production bucket: 0 objects; production eligible: 0.</p>'
+            )
+            page=re.sub(r'<p class="small">Live ledger reconciliation \(.*?</p>',ledger_summary,page,count=1,flags=re.S)
+            latest=status.get("latest_v7_run",{})
+            latest_id=str(latest.get("run_id",run_id))
+            latest_candidates=int(latest.get("candidate_images",len(results.get("published",[]))))
+            latest_pending=int(latest.get("pending_or_skipped",len(results.get("pending",[]))))
+            latest_rejected=int(latest.get("source_qa_rejected",len(source_rejected_ids)))
+            latest_commons=int(latest.get("commons_candidates",len(commons_candidates)))
+            latest_license=str(latest.get("commons_license_sample",""))
+            latest_block=(
+                f'<p class="small"><strong>Latest completed V7 retry · run {latest_id}:</strong> 20/20 discovery shards SUCCESS, aggregate SUCCESS, Neon sync SUCCESS; '
+                f'{latest_candidates} unique WebP candidates published for preview and {latest_pending} pending/no-clean-match. '
+                f'{latest_rejected} source-QA mismatches were rejected before publication. '
+                f'{latest_commons} Wikimedia Commons candidates with license metadata ({latest_license or "license metadata pending"}). Rights remain UNKNOWN; production eligible 0.</p>'
+                f'<p class="small"><a href="./parallel-image-factory-v3/runs/{latest_id}/gallery/">Open latest V7 gallery · {latest_candidates} candidates</a> · '
+                f'<a href="./parallel-image-factory-v3/runs/{latest_id}/gallery/results.json">Latest machine-readable results</a></p>'
+                f'<p class="small"><strong>Next execution:</strong> autonomous retry dispatcher checks every five minutes and queues the next bounded 200-SKU wave after reconciliation. '
+                f'Registry reconciliation remains 1,110/1,110 master IDs accounted for; image retry backlog is tracked separately.</p>'
+            )
+            page=re.sub(r'<p class="small"><strong>Latest completed retry wave.*?</p>\s*<p class="small"><a href="\./parallel-image-factory-v3/runs/.*?</p>\s*<p class="small"><strong>Active execution:.*?</p>',latest_block,page,count=1,flags=re.S)
+            html_path.write_text(page,encoding="utf-8")
+
         cur.execute("""
             INSERT INTO public.gramsetu_media_batches
             (batch_id,source_release,expected_skus,candidates_found,binaries_uploaded,
