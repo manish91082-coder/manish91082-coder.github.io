@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T17:32:00Z",
+  "updated_at": "2026-12-09T17:35:00Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Round 11 and controlled 20-SKU diagnostic completed; subsequent 200-SKU retry run 48360587546 completed 20/20, aggregate and Neon sync SUCCESS, 17 candidates retained. Manual audit quarantined 10 exact source mismatches; 7 remain preview-only. Pages deployment 48361792230 SUCCESS. Main catalogue HTML has 156 img tags, 161 .webp references; production approved 0. Next: validate remaining 7 candidates visually/rights, then inspect worker filter diagnostics and correct query-to-product matching before next wave.",
+  "site_status": "Round 12 retry run 48360587546 completed 20/20, aggregate and Neon sync SUCCESS, 17 candidates. Manual audit quarantined 10 exact mismatches and hid them from gallery; 7 provisional cards remain. Pages deployment of quarantine edits is in progress. Neon still has 17 WEBP_READY/PENDING/UNKNOWN rows and stale public snapshot; ten exact DB rows need scoped reconciliation. Production approved 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -11352,7 +11352,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Audit the seven remaining preview candidates in run 48360587546 at full image resolution and verify product identity, no packaging/brand, and reuse rights. Keep all ten quarantined sources excluded. Reconcile Neon/dashboard hidden state, then fix source relevance filtering using the 20-SKU provider diagnostics before dispatching another bounded wave. Do not claim candidate gallery files are main catalogue embeds.",
+  "next_resume_step": "Obtain explicit authorization for the narrowly scoped Neon update of the ten exact candidate rows and current public snapshot; then visually and rights-audit the seven remaining preview candidates. Fix provider-result-to-SKU relevance filtering before dispatching another 200-SKU wave.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -12528,9 +12528,9 @@
   "full_resolution_active_pending": 0,
   "full_resolution_qa_pixel_brand_pass": 40,
   "full_resolution_qa_rejected": 7,
-  "latest_continuity_commit": "ffc4e1c56c5c2a373a8a36fcb5d850f848820514",
-  "latest_status_commit": "e8f8c86055dd94534384790ec2d0d52d1c7fcb6d",
-  "latest_qa_report_commit": "e58c7f8c3e7eb9813c356123a41bd378b2f11457",
+  "latest_continuity_commit": "f2b07c52a6da070dfc33a3b94b62481fa69d06b5",
+  "latest_status_commit": "72266ef98e66fad12f414cf38e40791bc4528349",
+  "latest_qa_report_commit": "101bd71aeeff4d9c6f36617d9749955ed1f14d00",
   "latest_qa_pass_preview_manifest_commit": "e624aa0c0987c31f7a5a833ff4c2e83a2da1712d",
   "latest_qa_pass_preview_workflow_commit": "cab8fc3465003af51c7b60d1eedfcaade0ca7151",
   "latest_qa_pass_preview_publish_workflow_id": 47685335109,
@@ -16114,7 +16114,11 @@
       "OPP-0063",
       "LOCAL-0067"
     ],
-    "note": "Ten exact retained sources quarantined after manual source/product-form/brand/editorial audit. Seven candidates remain preview-only and require visual and rights QA; none are approved for production."
+    "note": "Ten exact retained sources quarantined after manual source/product-form/brand/editorial audit. Seven candidates remain preview-only and require visual and rights QA; none are approved for production.",
+    "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/",
+    "gallery_visible_preview_candidates": 7,
+    "gallery_quarantined_candidates": 10,
+    "neon_status": "17 WEBP_READY rows verified; 10 source rejects not yet applied to Neon"
   },
   "catalogue_html_audit": {
     "file": "gramsetu/index.html",
