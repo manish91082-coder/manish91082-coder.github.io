@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T15:16:15.734Z",
+  "updated_at": "2026-12-09T15:18:45.253Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Round 10 V7 run 48332770489 launched from Round 9 source run 48331578247; prepare SUCCESS; 20 discovery shards starting; aggregate/Neon/gallery/Pages pending. Manifest 200 SKUs; 25 selected SKUs carry 33 exact rejected-source URL/title references. Round 8 and Round 9 rejected IDs remain retryable in backlog where not selected. Production eligible 0. Round 10 interim source QA: exact source rejects added before aggregate for FRD-056 (social-media powder post), OPP-0029 (whole moong seeds vs mangodi), OPP-0085 (prepared rasgulla vs base). These SKUs remain retryable; source exclusions must be enforced in final aggregate. Round 10 source audit: OPP-0012 exact raw-paddy source excluded for poha SKU; retry with flattened-rice image.",
+  "site_status": "Round 10 V7 run 48332770489 COMPLETED SUCCESS on attempt 2: 20/20 discovery shards SUCCESS, aggregate SUCCESS, final Neon sync SUCCESS, gallery commit f4ccca0f848591873bb29480011a97245d4fb13d9; Pages deployment for latest dashboard commit pending. 9 raw candidate files; 4 exact source mismatches rejected; 5 provisional retained; 191 no-clean-match (195 pending/skipped including rejects); production eligible 0. Initial discover(02) apt package-index failure recovered by rerunning failed jobs; workflow now refreshes apt indexes before OCR install.",
   "deployment_commit": "8b3506a292f2c6343e49ea4c106ee8b1b843ddb9",
   "database_api": {
     "enabled": true,
@@ -13508,7 +13508,12 @@
     "commons_candidates": 0,
     "commons_license_sample": "",
     "usable_candidate_images_after_source_qa": 5,
-    "source_qa_rejected_after_audit": 4
+    "source_qa_rejected_after_audit": 4,
+    "raw_candidate_images": 9,
+    "no_clean_match": 191,
+    "pages_run_id": null,
+    "audit_status": "MANUAL_SOURCE_QA_AND_PRODUCT_FORM_RECONCILED",
+    "audit_updated_at": "2026-12-09T15:18:45.253Z"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -14689,7 +14694,7 @@
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "commons_fallback": "WIKIMEDIA-COMMONS-v1",
     "previous_wave_overlap": 0,
-    "active_discovery_shards": 20,
+    "active_discovery_shards": 0,
     "queued_discovery_shards": 0,
     "source_reject_injection": {
       "skus_with_rejected_sources": 25,
@@ -14698,10 +14703,15 @@
     "production_eligible": 0,
     "prepare_status": "SUCCESS",
     "aggregate_status": "SUCCESS",
-    "neon_sync_status": "PENDING",
+    "neon_sync_status": "SUCCESS",
     "gallery_published": true,
     "candidate_images": 5,
-    "pending_or_skipped": 195
+    "pending_or_skipped": 195,
+    "raw_candidate_images": 9,
+    "usable_candidate_images_after_source_qa": 5,
+    "source_qa_rejected_after_audit": 4,
+    "no_clean_match": 191,
+    "pages_deployment": "PENDING"
   },
   "image_reconciliation": {
     "github_image_file_paths": 1329,
