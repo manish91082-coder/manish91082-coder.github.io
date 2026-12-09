@@ -4160,3 +4160,15 @@
 - Fixed retry dispatcher: `REJECTED_SOURCE_QA` rows are recorded in `source_qa_hold_ids` and excluded from future retry backlog until a genuinely new source appears.
 - Wave 10 exact bad-source rules added to aggregator. Code preflight `48245387828` SUCCESS; pinned wave 9/10 regression assertions are being run under `48245569962`.
 - Next action: wait for preflight `48245569962` SUCCESS, then dispatch next 200 retryable untouched SKUs. Verify 20/20, candidate source audit, Neon, dashboard, Pages deployment before further dispatch.
+
+
+## Wave 11 source audit and compound-SKU matching gate · 2026-12-09
+
+- Wave 11 V7 run `48245667324`: 20/20 workers SUCCESS; aggregate SUCCESS; 13 raw candidates, 187 initial pending. Independent source audit rejected 11 wrong-form/unrelated sources; 2 retained preview-only; final pending/rejected 198 (includes 1 duplicate); production eligible 0.
+- Rejected IDs: `KBR-04-093`, `KBR-04-096`, `KBR-06-012`, `KBR-05-020`, `KBR-05-046`, `KBR-04-099`, `KBR-04-100`, `KBR-05-072`, `KBR-06-100`, `LOCAL-0043`, `LOCAL-0045`. Neon and current-run dashboard candidate records are marked REJECTED. Prior candidate alternatives are preserved for `KBR-05-046`, `KBR-06-012`, and `LOCAL-0045`.
+- Source-QA registry now has 171 source-rejected SKU IDs; 124 have a non-rejected alternative candidate, 47 remain hidden. Total terminal source-QA holds across Waves 9-11: 51.
+- Live Neon candidate ledger: 2,102 rows / 652 unique SKUs; 575 WEBP_READY rows / 429 unique SKUs; 586 REJECTED rows / 300 unique SKUs; 134 HTML_EMBEDDED rows / 81 unique SKUs; 775 REMOTE_CANDIDATE rows / 506 unique SKUs; 32 PENDING rows / 23 unique SKUs. Hashes: 1,990 rows / 1,095 distinct SHA256 values.
+- GitHub tree: 1,183 WebP files / 607 unique SKU IDs. Main dashboard after restoring alternatives and filtering rejected candidates: 559 unique visible candidates. Media asset ledger: 81 preview HTML embeds, 53 SHA256-verified unique SKUs, 0 rights-cleared, 0 production approved.
+- Worker search now requires at least two independent identity tokens for compound SKU names; one-token staples retain a one-token threshold. This prevents a broad material/category overlap (e.g. "cow dung" or "herbal") from satisfying a multiword SKU such as a specific kit, solution, service or product form.
+- Code preflight `48246064655` SUCCESS after the compound-SKU threshold and regression assertions. Aggregator exact source rejection rules now cover Wave 11 failures.
+- Next action: run the next 200 retryable SKUs with the updated compound identity gate; exclude all 51 terminal source-QA holds; reconcile every batch to Neon + live dashboard + GitHub Pages before dispatching the next wave.
