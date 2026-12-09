@@ -1,4 +1,4 @@
-import json, os, re
+import json, os, re, subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 import psycopg
@@ -179,12 +179,23 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
         status["html_embedded_new"]=0
         status["production_eligible"]=0
         status["rights_status"]="UNKNOWN"
-        # Recompute GitHub file-path and SKU filename counts from this checkout,
-        # including the current run's local gallery before the race-safe commit.
-        image_files=[
-            p for p in Path("gramsetu").rglob("*")
-            if p.is_file() and p.suffix.lower() in {".webp",".png",".jpg",".jpeg"}
-        ]
+        # Count only files already tracked by Git plus the current run's gallery
+        # images that the same publication transaction stages. Exclude shard artifacts.
+        tracked_paths=subprocess.run(
+            ["git","ls-tree","-r","--name-only","HEAD"],
+            check=True,capture_output=True,text=True
+        ).stdout.splitlines()
+        published_image_paths={
+            p for p in tracked_paths
+            if Path(p).suffix.lower() in {".webp",".png",".jpg",".jpeg"}
+        }
+        current_gallery=Path("gramsetu/parallel-image-factory-v3/runs")/run_id/"gallery"/"images"
+        if current_gallery.exists():
+            published_image_paths.update(
+                p.as_posix() for p in current_gallery.rglob("*")
+                if p.is_file() and p.suffix.lower() in {".webp",".png",".jpg",".jpeg"}
+            )
+        image_files=[Path(p) for p in sorted(published_image_paths)]
         sku_file_re=re.compile(r"^((?:CRAFT|FRD|KBR|LOCAL|MP|OPP)-\d+(?:-\d+)*)\.(?:webp|png|jpe?g)$",re.I)
         github_sku_ids=set()
         for image_path in image_files:
@@ -197,6 +208,7 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
         image_reconciliation=status.get("image_reconciliation",{})
         image_reconciliation.update({
             "github_image_file_paths":len(image_files),
+            "github_image_count_basis":"tracked Git tree plus current gallery images staged by this run; shard artifacts excluded",
             "github_unique_sku_image_ids":len(github_sku_ids),
             "github_unique_ids_not_marked_html_embedded":len(github_sku_ids-overlap_ids),
             "media_assets_html_embedded_unique_skus":len(media_html_ids),
