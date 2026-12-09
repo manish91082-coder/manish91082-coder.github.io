@@ -27,10 +27,12 @@ jobs:
           import json
           from pathlib import Path
           cfg=json.loads(Path("gramsetu/parallel-image-factory-v3/RECOVER-V7.json").read_text(encoding="utf-8"))
-          if cfg.get("source_run_id") != 48051639120:
-              raise SystemExit("Unexpected source run; this recovery is pinned to the verified V7 retry run.")
+          if not isinstance(cfg.get("source_run_id"), int) or cfg["source_run_id"] <= 0:
+              raise SystemExit("RECOVERY_SOURCE_RUN_ID_INVALID")
           if cfg.get("expected_shards") != 20:
               raise SystemExit("Expected exactly 20 source shard artifacts.")
+          if not Path(cfg["manifest_path"]).is_file():
+              raise SystemExit("RECOVERY_SOURCE_MANIFEST_NOT_FOUND")
           print("source_run_id="+str(cfg["source_run_id"]))
           print("manifest_path="+str(cfg["manifest_path"]))
           PY
@@ -110,19 +112,21 @@ jobs:
           run_id=os.environ["SOURCE_RUN_ID"]
           p=Path("gramsetu/CONTINUITY.md")
           text=p.read_text(encoding="utf-8") if p.exists() else "# GramSetu Continuity"
+          report=Path("gramsetu/parallel-image-factory-v3/runs")/run_id/"gallery"/"results.json"
+          data=json.loads(report.read_text(encoding="utf-8"))
           marker=f"## V7 retry gallery recovery · {run_id}"
           if marker not in text:
               section=f"""
           
           {marker}
           
-          - Source execution: GitHub Actions run {run_id}; all 20/20 discovery shards completed successfully.
-          - Reconciled request: 200 SKUs; 59 unique image candidates; 141 pending/no-clean-match.
-          - Aggregate: SUCCESS; 59 candidate WebP files and gallery index/results generated from original shard artifacts, with no rediscovery.
-          - Neon: incremental and final candidate sync; candidate-only, rights UNKNOWN, production eligible 0.
-          - Publication recovery: use race-safe fetch/reset/re-aggregate/Neon-sync/push loop to prevent concurrent workflow pushes from losing this gallery.
-          - Image policy: correct SKU/product form and no visible company brand/logo/name; generic product text and plain unbranded packaging allowed. Candidate status remains preview-only until SKU-level semantic/brand QA; rights review is separate and does not block preview.
-          - Next: verify gallery files on main, main catalogue rendering, Neon snapshot counts, and GitHub Pages deployment; then reconcile pending SKUs before next bounded retry wave.
+          - Source execution: GitHub Actions run {run_id}; original shard artifacts recovered without rediscovery.
+          - Reconciled request: {data.get('requested_skus',0)} SKUs; {data.get('candidate_images',0)} candidate images; {data.get('pending_or_skipped',0)} pending/skipped.
+          - Aggregate: SUCCESS; gallery WebP files, index and results generated from original shard artifacts.
+          - Neon: incremental shard sync plus final consolidated sync; candidate-only, rights UNKNOWN, production eligible 0.
+          - Publication recovery: race-safe fetch/reset/re-aggregate/Neon-sync/push loop prevents concurrent main updates from losing the gallery.
+          - Image policy: exact SKU/product form and brand-free screen; preview candidates are not production-approved. Human review and rights clearance remain separate production gates.
+          - Next: verify GitHub Pages and HTML/Neon unique SKU reconciliation before dispatching the next bounded wave.
           """
               p.write_text(text.rstrip()+"\n"+section,encoding="utf-8")
           PY
