@@ -4318,3 +4318,11 @@
 - Round 8 Prepare SUCCESS; all 20/20 discovery workers are now IN_PROGRESS, 0 queued. No candidate yield is claimed yet.
 - Existing `gramsetu/status.json` and `gramsetu/parallel-image-factory-v3/AUTO-RETRY-STATE.json` updated with Round 8 run/manifest state. No new continuity files created.
 - Next checkpoint: wait for all 20 shards, then inspect candidate/source/form match, aggregate, Neon sync, gallery commit and Pages deployment. Production eligibility remains 0 until visual, brand, product-form and rights gates pass.
+
+
+## V7 Engineering Hygiene — dispatcher manifest cleanup — 2026-12-09 20:29 IST
+
+- Round 8 run `48324177484` is active with 20/20 discovery workers IN_PROGRESS and 0 queued; its manifest remains `MANIFEST-AUTO-RETRY-20261209T142801Z.json`.
+- The retry dispatcher had committed an unreferenced first-pass manifest (`142800Z`) alongside the active manifest because `git reset --hard` does not remove untracked files. The active `EXECUTE-V7.json` pointer was correct (`142801Z`); no worker used the orphan.
+- Patched `.github/workflows/gramsetu-zero-cost-retry-dispatcher.yml` at commit `becec95e960cf2e6d27daa85ed521808e6b65218` to clean only untracked AUTO-RETRY manifest files after fresh-main reset and before recomputation. Removed the one already committed orphan manifest in commit `6a8d8dd233dfc2bb84dcc6b619e078bb3f3a9084`.
+- This is a dispatch hygiene fix only; Round 8 active manifest, 200-SKU scope, worker execution and Neon pipeline are unchanged.
