@@ -326,6 +326,7 @@ def search_item(item):
         # Last resort: retain literal name to allow Unicode-capable search engines to try it.
         query_name=name
         expected=toks(name)
+        min_overlap=2 if len(expected)>=2 else 1
     query_specs=[
         f'"{query_name}" exact product photo unbranded no logo',
         f'"{query_name}" exact form close up plain white background no watermark',
