@@ -43,5 +43,7 @@ jobs:
           assert "SOURCE_QA_REJECT" in aggregate
           assert '"human_approval_required":True' in aggregate or '"human_approval_required": True' in aggregate
           assert 'rights_blocks_production' in dispatcher
-          print("V7 syntax, source QA, Commons fallback and production approval gates: PASS")
+          assert 'REJECTED_SOURCE_QA' in dispatcher
+          assert 'source_qa_hold_ids' in dispatcher
+          print("V7 syntax, source QA, terminal-reject retry exclusion, Commons fallback and production approval gates: PASS")
           PY
