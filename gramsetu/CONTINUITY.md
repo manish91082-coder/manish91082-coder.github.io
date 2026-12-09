@@ -4326,3 +4326,10 @@
 - The retry dispatcher had committed an unreferenced first-pass manifest (`142800Z`) alongside the active manifest because `git reset --hard` does not remove untracked files. The active `EXECUTE-V7.json` pointer was correct (`142801Z`); no worker used the orphan.
 - Patched `.github/workflows/gramsetu-zero-cost-retry-dispatcher.yml` at commit `becec95e960cf2e6d27daa85ed521808e6b65218` to clean only untracked AUTO-RETRY manifest files after fresh-main reset and before recomputation. Removed the one already committed orphan manifest in commit `6a8d8dd233dfc2bb84dcc6b619e078bb3f3a9084`.
 - This is a dispatch hygiene fix only; Round 8 active manifest, 200-SKU scope, worker execution and Neon pipeline are unchanged.
+
+
+## V7 Recovery Resume — Round 8 discovery progress — 2026-12-09 20:30 IST
+
+- Round 8 run `48324177484` remains active. Prepare SUCCESS; 18/20 discovery jobs completed successfully; 2 jobs (`discover (03)`, `discover (14)`) are still executing; 0 queued and 0 failed at this checkpoint.
+- The remaining two jobs are still in the isolated V7 shard step. Do not infer failure or final candidate yield until they complete or hit their workflow timeout.
+- Existing status and retry-state files updated to reflect 18 completed / 2 active. Aggregate, Neon final sync, gallery publication and Pages deployment are still pending.
