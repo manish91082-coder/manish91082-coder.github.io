@@ -32,6 +32,9 @@ def source_qa_reason(item):
     exact_bad={
       "FRD-063":"Peanut SKU was matched to Green Gram/Moong; wrong commodity identity.",
       "KBR-04-008":"Industrial Bio-CNG SKU matched a bio-ethanol plant listing; different gas/fuel product.",
+      "KBR-04-078":"ESG agriculture package SKU matched an editorial article about ESG in agriculture; no physical SKU image.",
+      "KBR-04-091":"Sustainable agriculture pack SKU matched a packaging-trends editorial article; no exact product image.",
+      "KBR-04-063":"Waste-treatment bio solution SKU matched a generic biological-treatment category page; no exact SKU/product evidence.",
       "OPP-0012":"Poha/flattened rice SKU matched raw paddy rice; wrong processing form.",
       "OPP-0085":"Chhena/rasgulla base SKU matched a ready-made rasgulla gift pack; wrong product form.",
       "OPP-0029":"Moong badi/mangodi SKU matched loose moong dal; wrong processed product form.",
