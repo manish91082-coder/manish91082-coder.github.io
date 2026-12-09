@@ -4208,7 +4208,7 @@
     ],
     "pages_deployment_latest": "Pending final check; newer main commits superseded several intermediate Pages runs."
   },
-  "updated_at": "2026-12-09T15:18:53.891Z",
+  "updated_at": "2026-12-09T15:24:10.167Z",
   "recovery_round_7": {
     "status": "COMPLETED",
     "run_id": "48322243876",
@@ -4334,13 +4334,16 @@
     "production_eligible": 0,
     "note": "Round 10 completed successfully on attempt 2: 20/20 shards, aggregate and Neon sync success. Nine raw candidates; four source/product-form mismatches rejected; five provisional retained; 191 no-clean-match; production eligible 0.",
     "gallery_commit": "f4ccca0f848591873bb29480011a97245d4fb13d9",
-    "pages_deployment": "PENDING",
+    "pages_deployment": "SUCCESS",
     "raw_candidate_images": 9,
     "usable_candidate_images_after_source_qa": 5,
     "source_qa_rejected_after_audit": 4,
     "no_clean_match": 191,
     "pending_or_skipped": 195,
     "run_attempt": 2,
-    "dependency_failure": "discover (02) apt-get could not locate tesseract-ocr on attempt 1; failed-job rerun succeeded. Workflow patched to refresh apt indexes with retries."
+    "dependency_failure": "discover (02) apt-get could not locate tesseract-ocr on attempt 1; failed-job rerun succeeded. Workflow patched to refresh apt indexes with retries.",
+    "pages_run_id": "48335554629",
+    "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
+    "search_yield_remediation": "56 Hindi product seed mappings + SKU-specific form gates for common Hindi staple/cleaner SKUs; code preflight 48335556343 SUCCESS; Pages 48335554629 SUCCESS."
   }
 }
