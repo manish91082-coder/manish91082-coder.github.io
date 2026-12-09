@@ -2,12 +2,18 @@ import hashlib, html, json, os, shutil, re
 from pathlib import Path
 
 SOURCE_QA_REJECT = re.compile(
-    r"png image|free download|svg .*symbol|interdiction|marketing: definition|web.story|"
+    r"png image|transparent png|pngplay|free download|svg .*symbol|interdiction|marketing: definition|web.story|"
+    r"valentine.*cheesecake|list of dairy products|around the world|lactaid pills|nars cosmetics|setting powder|"
+    r"anti moisture powder|mustard flower|dairy and egg free|dairy free foods|homework help|skating buffalo|"
+    r"pakistan atlas|clay crafts pottery projects|press release|news article|postmodernism|chromed brass|"
+    r"frozen yogurt|gobar kande|cow dung manure.*dried powder|curd powder|detergent powder|"
     r"interior design ideas|name tags|badges in|fio papier|crochelicidade|"
     r"artificial plant|wheat stalks|broken heart images|dark red solid color|"
     r"dill pickle|life sciences|cold chain|milling products|green millet flour|"
-    r"ai generated textile|free photo|facts?\.net|news article|3d model|"
-    r"product category|category page|how to|tutorial|blog post|eco-friendly cow dung products|sustainable sacred handcrafted|global lifestyle collection|international home collection|designer export series|green brand portfolio|products collection",
+    r"ai generated textile|free photo|facts?\\.net|3d model|"
+    r"product category|category page|how to|tutorial|blog post|eco-friendly cow dung products|"
+    r"sustainable sacred handcrafted|global lifestyle collection|international home collection|"
+    r"designer export series|green brand portfolio|products collection",
     re.I
 )
 def source_qa_reason(item):
@@ -43,7 +49,33 @@ def source_qa_reason(item):
       "OPP-0060":"dill pickle bucket is not requested Indian pickle/chutney",
       "OPP-0077":"generic dried leaves are not the specified leaves",
       "OPP-0078":"skimmed milk powder is not fresh milk",
-      "OPP-0110":"generic AI textile image is not laundry bar"
+      "OPP-0110":"generic AI textile image is not laundry bar",
+      "CRAFT-0003":"DPLA ebonyte serving tray is not Gond-painted serving tray",
+      "CRAFT-0004":"Almeida Junior painting is unrelated to Pithora/Bhil folk art",
+      "CRAFT-0033":"German chromed brass postmodern figurine is not Dokra craft",
+      "CRAFT-0056":"generic pottery tutorial is not a Sanchi stupa miniature",
+      "CRAFT-0088":"Florida press release/article is not Jhabua lacquerware product",
+      "FRD-001":"Britannica homework article is not a product-only wheat image source",
+      "KBR-01-013":"dairy-product list article is not buttermilk product image",
+      "KBR-01-035":"frozen yogurt is not drinking yogurt",
+      "KBR-01-044":"transparent PNG asset is not an authentic cheese-slice product photo",
+      "KBR-01-055":"generic dairy manufacturer category page does not identify dairy whitener SKU",
+      "KBR-01-072":"Shreeji-branded Rasmalai source is not brand-free",
+      "KBR-01-076":"Amul-branded Rabri source is not brand-free",
+      "KBR-01-080":"Pakistan Atlas editorial page is not a product-only Phirni source",
+      "KBR-01-088":"Skating Buffalo milk article is unrelated to milk cake",
+      "KBR-01-095":"dairy-free foods page does not match dairy dessert",
+      "KBR-01-097":"cheesecake inspiration article is not cheesecake filling product",
+      "KBR-01-107":"Lactaid pills are unrelated to dairy beverage base",
+      "KBR-02-023":"guggal dhoop product source does not establish dhoop powder form",
+      "OPP-0044":"industrial anti-moisture powder is not coriander",
+      "OPP-0047":"mustard flower is not mustard seed",
+      "OPP-0049":"NARS cosmetic setting powder is not ginger powder",
+      "OPP-0058":"detergent powder is not jaggery",
+      "OPP-0079":"curd powder is not fresh curd",
+      "OPP-0093":"gobar kande fuel cakes are not gobar pots",
+      "OPP-0101":"dried cow-dung manure powder is not bio-slurry",
+      "OPP-0123":"generic metal bell is not Dhokra bell-metal craft"
     }
     return exact_bad.get(pid)
 
@@ -132,8 +164,12 @@ for x in candidates:
 visual.extend(added)
 status["visual_candidates"]=visual
 status["updated_at"]=__import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()
-for field in ["new_webp_files","new_html_embedded","review_webp_files","review_html_embedded","total_html_image_tags","visual_brand_screen_candidates"]:
+# A V7 gallery candidate is not a main-catalogue HTML embed, pixel-brand pass,
+# rights clearance, or human approval. Count only files actually published here.
+for field in ["new_webp_files","review_webp_files"]:
     status[field]=int(status.get(field,0))+len(added)
+# Keep embed counters tied to the independently reconciled media-assets ledger.
+# Never inflate HTML counters when only a standalone review gallery was created.
 status["latest_v7_run"]={
     "run_id":run_id,"requested_skus":requested,"candidate_images":len(candidates),
     "pending_or_skipped":len(pending),"dashboard_candidates_added":len(added),
