@@ -66,10 +66,17 @@ results=json.loads(result_path.read_text(encoding="utf-8"))
 state=json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {"schema_version":1,"attempts":{},"backlog":[]}
 attempts=state.setdefault("attempts",{})
 backlog=set(str(x) for x in state.get("backlog",[]) if str(x) in master_by_id)
-pending_ids={str(x.get("product_id")) for x in results.get("pending",[]) if x.get("product_id") and str(x.get("product_id")) in master_by_id}
+pending_rows=[x for x in results.get("pending",[]) if x.get("product_id") and str(x.get("product_id")) in master_by_id]
+# A source-QA rejection is a terminal hold for this candidate, not a no-match
+# retry. Re-running the same SKU without a new source only burns worker capacity.
+source_qa_hold_ids={str(x["product_id"]) for x in pending_rows if x.get("result")=="REJECTED_SOURCE_QA"}
+pending_ids={str(x["product_id"]) for x in pending_rows if x.get("result")!="REJECTED_SOURCE_QA"}
 published_ids={str(x.get("product_id")) for x in results.get("published",[]) if x.get("product_id")}
 backlog.update(pending_ids)
 backlog.difference_update(published_ids)
+backlog.difference_update(source_qa_hold_ids)
+state["source_qa_hold_ids"]=sorted(set(state.get("source_qa_hold_ids",[])) | source_qa_hold_ids)
+state["source_qa_hold_reasons"]={**state.get("source_qa_hold_reasons",{}),**{str(x["product_id"]):str(x.get("reason","REJECTED_SOURCE_QA")) for x in pending_rows if x.get("result")=="REJECTED_SOURCE_QA"}}
 
 eligible=[]
 exhausted=[]
@@ -134,8 +141,8 @@ execute={
 EXECUTE.write_text(json.dumps(execute,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 dashboard["active_v7_wave"]={"run_id":None,"manifest_path":str(manifest_path),"requested_skus":len(items),"shards_total":20,"shards_completed":0,"status":"QUEUED","dispatcher_run_id":None,"policy_version":"BRAND-FREE-v2","product_form_gate_version":"SKU-FORM-GATES-v5","source_qa_gate":"SOURCE_QA_REJECT-v1","commons_fallback":"WIKIMEDIA-COMMONS-v1","previous_wave_overlap":0}
-dashboard["retry_dispatcher"]={**dashboard.get("retry_dispatcher",{}),"last_dispatcher_source_run_id":run_id,"active_v7_run_status":"QUEUED","active_manifest_path":str(manifest_path),"next_wave_limit":MAX_WAVE,"retry_backlog":len(backlog),"next_wave_policy":"BRAND-FREE-v2 + SKU-FORM-GATES-v5 + SOURCE_QA_REJECT-v1 + WIKIMEDIA-COMMONS-v1"}
+dashboard["retry_dispatcher"]={**dashboard.get("retry_dispatcher",{}),"last_dispatcher_source_run_id":run_id,"active_v7_run_status":"QUEUED","active_manifest_path":str(manifest_path),"next_wave_limit":MAX_WAVE,"retry_backlog":len(backlog),"source_qa_hold_count":len(state.get("source_qa_hold_ids",[])),"next_wave_policy":"BRAND-FREE-v2 + SKU-FORM-GATES-v5 + SOURCE_QA_REJECT-v1 + WIKIMEDIA-COMMONS-v1"}
 dashboard["site_status"]=f"Next retry wave queued: {len(items)} untouched SKUs, 20 workers; source run {run_id}; backlog {len(backlog)}. Preview-only, production eligible 0."
 dashboard["updated_at"]=datetime.now(timezone.utc).isoformat()
 Path("gramsetu/status.json").write_text(json.dumps(dashboard,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-print(json.dumps({"dispatch":"READY","source_run":run_id,"pending_ids":len(pending_ids),"selected":len(items),"backlog_remaining":len(backlog),"exhausted":len(exhausted),"manifest":str(manifest_path),"wave":wave}))
+print(json.dumps({"dispatch":"READY","source_run":run_id,"pending_ids":len(pending_ids),"selected":len(items),"backlog_remaining":len(backlog),"exhausted":len(exhausted),"source_qa_hold":len(source_qa_hold_ids),"manifest":str(manifest_path),"wave":wave}))
