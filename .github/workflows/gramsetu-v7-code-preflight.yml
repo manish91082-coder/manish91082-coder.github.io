@@ -41,6 +41,7 @@ jobs:
           dashboard=Path("gramsetu/index.html").read_text()
           assert "passes_critical_identity_gate" in worker
           assert "commons_image_search" in worker
+          assert "min_overlap=2 if len(expected)>=2 else 1" in worker
           assert "SOURCE_QA_REJECT" in aggregate
           assert '"KBR-01-107"' in aggregate
           assert '"KBR-04-073"' in aggregate
