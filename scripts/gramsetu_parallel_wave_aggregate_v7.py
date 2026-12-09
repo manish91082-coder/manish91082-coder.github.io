@@ -1,45 +1,6 @@
 import hashlib, html, json, os, shutil
 from pathlib import Path
 
-run_id=os.environ["GRAMSETU_RUN_ID"]
-artifact_root=Path(os.environ["GRAMSETU_ARTIFACT_ROOT"])
-out=Path("gramsetu/parallel-image-factory-v3/runs")/run_id/"gallery"
-images=out/"images"
-images.mkdir(parents=True,exist_ok=True)
-reports=[]; candidates=[]; pending=[]; seen_skus=set(); seen_hashes=set()
-source_manifest=json.loads(Path(os.environ["GRAMSETU_SOURCE_MANIFEST"]).read_text(encoding="utf-8"))
-expected_ids={str(x["product_id"]) for x in source_manifest.get("items",[])}
-if not expected_ids:
-    raise SystemExit("SOURCE_MANIFEST_EMPTY")
-for folder in sorted(artifact_root.glob("gramsetu-v7-*-shard-*")):
-    report_path=folder/"results.json"
-    if not report_path.exists():
-        continue
-    data=json.loads(report_path.read_text(encoding="utf-8"))
-    reports.append(data)
-    for item in data.get("published",[]):
-        sku=item.get("product_id")
-        source_reason=source_qa_reason(item)
-        if source_reason:
-            pending.append({"product_id":sku,"result":"REJECTED_SOURCE_QA","reason":source_reason})
-            continue
-        src=folder/"images"/(str(sku)+".webp")
-        if not sku or sku in seen_skus or not src.exists():
-            pending.append({"product_id":sku,"result":"MISSING_OR_DUPLICATE_SKU_BINARY"})
-            continue
-        digest=hashlib.sha256(src.read_bytes()).hexdigest()
-        if digest in seen_hashes:
-            pending.append({"product_id":sku,"result":"DUPLICATE_BINARY"})
-            continue
-        seen_skus.add(sku); seen_hashes.add(digest)
-        dst=images/(str(sku)+".webp"); shutil.copy2(src,dst)
-        item["image_path"]=str(dst)
-        item["public_image_url"]="./images/"+dst.name
-        item["review_status"]="UNVERIFIED_CANDIDATE_ONLY"
-        item["human_approval_required"]=False
-        item["production_eligible"]=False
-        candidates.append(item)
-    pending.extend(data.get("pending",[]))
 SOURCE_QA_REJECT = re.compile(
     r"png image|free download|svg .*symbol|interdiction|marketing: definition|web.story|"
     r"interior design ideas|name tags|badges in|fio papier|crochelicidade|"
@@ -85,6 +46,47 @@ def source_qa_reason(item):
       "OPP-0110":"generic AI textile image is not laundry bar"
     }
     return exact_bad.get(pid)
+
+
+run_id=os.environ["GRAMSETU_RUN_ID"]
+artifact_root=Path(os.environ["GRAMSETU_ARTIFACT_ROOT"])
+out=Path("gramsetu/parallel-image-factory-v3/runs")/run_id/"gallery"
+images=out/"images"
+images.mkdir(parents=True,exist_ok=True)
+reports=[]; candidates=[]; pending=[]; seen_skus=set(); seen_hashes=set()
+source_manifest=json.loads(Path(os.environ["GRAMSETU_SOURCE_MANIFEST"]).read_text(encoding="utf-8"))
+expected_ids={str(x["product_id"]) for x in source_manifest.get("items",[])}
+if not expected_ids:
+    raise SystemExit("SOURCE_MANIFEST_EMPTY")
+for folder in sorted(artifact_root.glob("gramsetu-v7-*-shard-*")):
+    report_path=folder/"results.json"
+    if not report_path.exists():
+        continue
+    data=json.loads(report_path.read_text(encoding="utf-8"))
+    reports.append(data)
+    for item in data.get("published",[]):
+        sku=item.get("product_id")
+        source_reason=source_qa_reason(item)
+        if source_reason:
+            pending.append({"product_id":sku,"result":"REJECTED_SOURCE_QA","reason":source_reason})
+            continue
+        src=folder/"images"/(str(sku)+".webp")
+        if not sku or sku in seen_skus or not src.exists():
+            pending.append({"product_id":sku,"result":"MISSING_OR_DUPLICATE_SKU_BINARY"})
+            continue
+        digest=hashlib.sha256(src.read_bytes()).hexdigest()
+        if digest in seen_hashes:
+            pending.append({"product_id":sku,"result":"DUPLICATE_BINARY"})
+            continue
+        seen_skus.add(sku); seen_hashes.add(digest)
+        dst=images/(str(sku)+".webp"); shutil.copy2(src,dst)
+        item["image_path"]=str(dst)
+        item["public_image_url"]="./images/"+dst.name
+        item["review_status"]="UNVERIFIED_CANDIDATE_ONLY"
+        item["human_approval_required"]=False
+        item["production_eligible"]=False
+        candidates.append(item)
+    pending.extend(data.get("pending",[]))
 cards=[]
 for x in candidates:
     cards.append('<article><img loading="lazy" src="'+html.escape(x["public_image_url"])+'" alt="'+html.escape(x.get("product_name",""))+'"><div><b>'+html.escape(x["product_id"])+'</b><p>'+html.escape(x.get("product_name",""))+'</p><small>Automated OCR/technical screen only · not production-approved</small><p><a href="'+html.escape(x.get("source_page_url",""),quote=True)+'" target="_blank" rel="noopener">Source page</a></p></div></article>')
@@ -97,7 +99,7 @@ unexpected_ids=reported_ids - expected_ids
 overlap_ids=candidate_ids & pending_ids
 if len(reports)!=20 or requested!=len(expected_ids) or missing_ids or unexpected_ids or overlap_ids:
     raise SystemExit(json.dumps({"AGGREGATE_RECONCILIATION_FAILED":True,"reports":len(reports),"expected_shards":20,"requested":requested,"expected_skus":len(expected_ids),"missing":sorted(missing_ids)[:30],"unexpected":sorted(unexpected_ids)[:30],"candidate_pending_overlap":sorted(overlap_ids)[:30]}))
-summary={"batch":"GRAMSETU-TARGETED-IMAGE-FACTORY-V7","run_id":run_id,"shards_completed":len(reports),"requested_skus":requested,"candidate_images":len(candidates),"pending_or_skipped":len(pending),"human_approval_required":False,"production_eligible":0,"candidate_only":True,"reports":reports,"published":candidates,"pending":pending}
+summary={"batch":"GRAMSETU-TARGETED-IMAGE-FACTORY-V7","run_id":run_id,"shards_completed":len(reports),"requested_skus":requested,"candidate_images":len(candidates),"pending_or_skipped":len(pending),"human_approval_required":True,"production_eligible":0,"candidate_only":True,"reports":reports,"published":candidates,"pending":pending}
 page='<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GramSetu V3 Candidate Gallery</title><style>body{font-family:system-ui;margin:0;background:#f3f6f5;color:#19333b}header{background:#153747;color:white;padding:22px}main{max-width:1200px;margin:auto;padding:18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}article{background:white;border:1px solid #dce5e3;border-radius:12px;overflow:hidden}img{width:100%;height:210px;object-fit:contain;background:white}article div{padding:12px}small{color:#8a4d17}</style><header><h1>GramSetu · Targeted Image Factory V7</h1><p>Run '+run_id+' · '+str(len(reports))+' shard reports · '+str(requested)+' SKU requested</p><b>'+str(len(candidates))+' candidate files · '+str(len(pending))+' pending/skipped</b><p>Automatic candidate publication; no per-image human approval. OCR/technical screening is not semantic or rights clearance.</p></header><main><div class="grid">'+''.join(cards)+'</div></main></html>'
 (out/"index.html").write_text(page,encoding="utf-8")
 (out/"results.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding="utf-8")
