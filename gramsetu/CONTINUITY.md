@@ -4390,3 +4390,12 @@
 - Gallery commit `f4ccca0f848591873bb29480011a97245d4fb13d9`; final Neon sync SUCCESS. Latest Pages deployment is pending after the current dashboard/continuity commits; verify the final Pages run before closing the publication checkpoint.
 - Existing `status.json`, `AUTO-RETRY-STATE.json`, main `index.html`, gallery `index.html`, and V7 count-reporting scripts were updated. The aggregator and Neon sync now distinguish raw candidates, retained candidates, rejected sources and no-clean-match IDs. No new continuity files created.
 - Next action: dispatch the next bounded 200-SKU retry wave only after Round 10 Pages verification; preserve all exact source URL/title rejects. Production approval remains 0.
+
+
+## V7 Search Yield Remediation — Hindi query expansion and SKU form gates — 2026-12-09 20:45 IST
+
+- Round 10 final Pages deployment `48335554629` completed SUCCESS for commit `434f1eea2a8a036f099483f7b2f77695ea445a66`; Round 10 publication checkpoint is now fully deployed.
+- Search-yield audit of Round 10 results: 131/191 NO_CLEAN_MATCH records had `candidates_checked=0`; 39 had 8 candidates checked, with the remainder 1–6. This indicates retrieval/seed coverage is a larger bottleneck than image download throughput for this batch.
+- Added 56 Hindi-to-English product seed mappings in `scripts/gramsetu_fast_image_wave_v7.py` for barnyard/foxtail millet, sattu, chaas, daliya, puffed rice, khoya, semolina, maida, jaggery, cowpea, vermicompost, fenugreek, moth beans, spices, papad/badi, amla, orange, guava, sitaphal, cleaning liquids and edible oils. Hindi-only product names now use a one-token search overlap only while all source, material, product-form, OCR and critical-identity gates remain active.
+- Added SKU-form-specific checks for these staples, cleaners and oils to avoid converting higher retrieval recall into wrong product-form matches. V7 code preflight `48335556343` SUCCESS; latest Pages run `48335554629` SUCCESS. Two intermediate syntax-preflight failures from an incomplete dictionary close were corrected before the successful preflight; no failed code version is used for Round 11.
+- Next bounded retry wave should use the updated worker, query seeds and form gates. Compare candidate retrieval rate against Round 10 baseline: 9 raw candidates / 200 requested, with 131 zero-candidate SKUs. Keep the strict brand-free and product-form gates; production eligible remains 0.
