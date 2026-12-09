@@ -203,7 +203,7 @@ async function refreshStatus() {
   setText("val-sha1", p.binary_sha1_verified);
   setText("val-sha256", p.binary_sha256_verified);
   setText("val-brand", p.brand_review_pass);
-  setText("val-embedded", p.production_embedded_images ?? p.html_embedded_new ?? 0);
+  setText("val-embedded", p.production_embedded_images ?? p.production_bucket_images ?? 0);
   setText("val-preview-embedded", media.html_embedded_unique_skus ?? p.image_reconciliation?.media_assets_html_embedded_unique_skus ?? 0);
   setText("val-candidates-visible", p.preview_candidate_visible_unique_skus ?? p.image_reconciliation?.candidate_visible_unique_skus ?? 0);
   setLabel("val-candidate-ledger", `${ledger.rows ?? 0} / ${ledger.unique_skus ?? 0}`);
