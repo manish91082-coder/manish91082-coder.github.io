@@ -3,8 +3,8 @@
   "run_id": "48244760084",
   "shards_completed": 20,
   "requested_skus": 200,
-  "candidate_images": 14,
-  "pending_or_skipped": 186,
+  "candidate_images": 3,
+  "pending_or_skipped": 197,
   "human_approval_required": true,
   "production_eligible": 0,
   "candidate_only": true,
@@ -2421,246 +2421,6 @@
       "human_approval_required": false
     },
     {
-      "product_id": "KBR-02-077",
-      "product_name": "गोबर हैंडमेड पेपर (Handmade Paper)",
-      "category_group": "gobar",
-      "source_page_url": "https://thebetterindia.com/162566/rajasthan-innovation-cow-dung-paper-news/",
-      "source_image_url": "https://en-media.thebetterindia.com/uploads/2018/10/cow-dung-paper.jpg",
-      "source_title": "Rajasthan innovation can help you earn lakhs from cow dung. Here's how",
-      "source_sha256": "9c60e5df710001b5c30f5a1cfe85afed0bb71352780836e946b925bcc23fc2a5",
-      "webp_sha256": "fda618e5c9b85b52a0c04c23f2eb36af581feb4f935abe46fe07fc6baabb11e6",
-      "width": 1200,
-      "height": 628,
-      "ocr_text": [],
-      "candidates_checked": 4,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-02-077.webp",
-      "public_image_url": "./images/KBR-02-077.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "KBR-02-100",
-      "product_name": "गोबर ईको मल्टीपरपज़ ब्लॉक (Eco Multipurpose Block)",
-      "category_group": "gobar",
-      "source_page_url": "https://cowmade.com/",
-      "source_image_url": "https://cowmade.com/cdn/shop/files/eco-friendly-recycling-concept.jpg?v=1714542658&width=1750",
-      "source_title": "Cowmade - Sustainable Handcrafted Cow Dung Products",
-      "source_sha256": "0e4771a18b8086d88495c05a6ce7d26dde5a1b83c07204cf20fab02ea481bd8d",
-      "webp_sha256": "71ad3d293932435b57f47b03df7d1fc55ec5fee2ffe219de6419da17a0c27448",
-      "width": 1600,
-      "height": 1600,
-      "ocr_text": [],
-      "candidates_checked": 6,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-02-100.webp",
-      "public_image_url": "./images/KBR-02-100.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "KBR-03-010",
-      "product_name": "पंचगव्य घोल (Panchgavya Solution)",
-      "category_group": "gomutra",
-      "source_page_url": "https://www.gavayaamritam.com/product/panchgavya-pain-relief/",
-      "source_image_url": "https://www.gavayaamritam.com/wp-content/uploads/2022/11/pain-relife-oil.jpeg",
-      "source_title": "Panchgavya Pain Relief - Gavayaamritam",
-      "source_sha256": "67f19d05c40e3daec092193da71f04c8e4cfcf4093ece8b7186e873c983cf1ee",
-      "webp_sha256": "ed0b96f06e687502e1c02cdacea97af6bdb5f0884f96b21510c8b77f0adaa68c",
-      "width": 532,
-      "height": 1152,
-      "ocr_text": [],
-      "candidates_checked": 1,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-03-010.webp",
-      "public_image_url": "./images/KBR-03-010.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "KBR-02-055",
-      "product_name": "गोबर माइक्रोबियल कम्पोस्ट (Microbial Compost)",
-      "category_group": "gobar",
-      "source_page_url": "https://agamonibagansomadhan.com/product/gobor-shar-cow-dung-manure/",
-      "source_image_url": "https://agamonibagansomadhan.com/storage/2025/06/Gobor-Sar-Organic-Compost.jpg",
-      "source_title": "গোবর সার (Cow Dung) : ২ কেজি - আগমনী বাগান সমাধান",
-      "source_sha256": "56f1d9a90e33abf615eab5c42be1ba27261d84f536d198440b80d088129ca5dd",
-      "webp_sha256": "db62681ba5cd92e810e3f30d7b48f9a6074ecae873600bcc6e950d66dc0bfa04",
-      "width": 801,
-      "height": 801,
-      "ocr_text": [],
-      "candidates_checked": 8,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-02-055.webp",
-      "public_image_url": "./images/KBR-02-055.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "KBR-04-073",
-      "product_name": "स्मार्ट फार्म इनपुट (Smart Farm Input)",
-      "category_group": "biogas",
-      "source_page_url": "https://www.ebay.com/itm/287524540750",
-      "source_image_url": "https://i.ebayimg.com/images/g/HJcAAOSwOftk4S~e/s-l1600.jpg",
-      "source_title": "VTG. UNBRANDED HARD PLASTIC BULL AND COW FARM ANIMALS REPLICA LOT OF 2 ...",
-      "source_sha256": "e3a1cfcaa80e803367d56bbaf08a85009b8d887f7b6e7344e250a446242e401f",
-      "webp_sha256": "8ed7e8aaba8add8cf4c6d4e6e5b84807a5235aaf6f02d00836bc3f3a60610a40",
-      "width": 1600,
-      "height": 1200,
-      "ocr_text": [],
-      "candidates_checked": 4,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-073.webp",
-      "public_image_url": "./images/KBR-04-073.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "KBR-04-014",
-      "product_name": "समुदाय रसोई गैस सेवा (Community Cooking Gas)",
-      "category_group": "biogas",
-      "source_page_url": "https://www.indiamart.com/proddetail/continental-cooking-range-2850424883848.html",
-      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2023/3/VM/JG/YW/76874137/continental-gas-range-with-oven-500x500.jpg",
-      "source_title": "Unbranded 4 Continental Cooking Range, For Commercial at ₹ 97000 in Umargam",
-      "source_sha256": "0257dadef2472de4c6b96d4f6327f153eec98f03eb31eb41eb8204798657855e",
-      "webp_sha256": "cc255d91f3b4596c74501482f8d15c5c1a45942eadee148c0412fd15e503882f",
-      "width": 500,
-      "height": 483,
-      "ocr_text": [],
-      "candidates_checked": 8,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-014.webp",
-      "public_image_url": "./images/KBR-04-014.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "KBR-03-042",
-      "product_name": "हर्बल हेयर ऑयल बेस (Herbal Hair Oil Base)",
-      "category_group": "gomutra",
-      "source_page_url": "https://www.netmeds.com/product/krishnas-herbal-ayurveda-gomutra-ark-tharparkar-cow-1000-ml-lui4h1-8309054",
-      "source_image_url": "https://cdn.nmz5.de/v2/plain-cake-860195/netmed/wrkr/products/assets/item/free/resize-w:400/GuAH5ofwKp-krishnas_herbal_ayurveda_gomutra_ark_tharparkar_cow_1000_ml_204659_3_4.jpg",
-      "source_title": "Buy Krishna's Herbal & Ayurveda Gomutra Ark (Tharparkar Cow) 1000 ml ...",
-      "source_sha256": "b495bffa1bece4b8aa247dac35fe6786bb1b21583745617db276ebff39f0805f",
-      "webp_sha256": "7c6c21bcfa79e3341d2b619ed82b3aec1c783ce59ea2195e6b0b3c6e555416a5",
-      "width": 400,
-      "height": 400,
-      "ocr_text": [],
-      "candidates_checked": 4,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-03-042.webp",
-      "public_image_url": "./images/KBR-03-042.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "KBR-04-082",
-      "product_name": "क्लाइमेट स्मार्ट बायो इनपुट (Climate Smart Bio Input)",
-      "category_group": "biogas",
-      "source_page_url": "https://www.asiapathways-adbi.org/2024/06/climate-smart-agriculture-for-a-sustainable-future/",
-      "source_image_url": "https://www.asiapathways-adbi.org/wp-content/uploads/2024/06/Climate-Smart-Agriculture-for-a-Sustainable-Future-1024x631.png",
-      "source_title": "Climate-Smart Agriculture for a Sustainable Future - Asia Pathways",
-      "source_sha256": "d821a4154c6a88fc59a345514e7cd5778c79729bccb0f7cc5f091a3e7c99acf3",
-      "webp_sha256": "9c1f146b5878411add0dd3c214c749dbb1fce2128ef3aeaad609c02cc1a2ab58",
-      "width": 1024,
-      "height": 631,
-      "ocr_text": [],
-      "candidates_checked": 5,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-082.webp",
-      "public_image_url": "./images/KBR-04-082.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "KBR-04-019",
-      "product_name": "ग्रामीण ऊर्जा पैक (Rural Energy Pack)",
-      "category_group": "biogas",
-      "source_page_url": "https://www.industrykitchens.com.au/biopak-hy-16c-2000-16cm-unbranded-wood-spork-bulk-pack",
-      "source_image_url": "https://cfrouting.zoeysite.com/cdn-cgi/image/format=auto,fit=scale-down,quality=70/https://s3.amazonaws.com/zcom-media/sites/a0i0L00000VH4TSQA1/media/catalog/product/h/y/hy-16c-2000_1.png",
-      "source_title": "BioPak - Unbranded Wood Spork - Bulk Pack | Industry Kitchens",
-      "source_sha256": "a6967f8ed4df9477e1ae594a911b2395b0da7c5011dd666790e0113544d5ea14",
-      "webp_sha256": "a89a03bead2e99564b3e1f20b0ca998f154ca19fd7daf96c926016b41f02cddb",
-      "width": 600,
-      "height": 600,
-      "ocr_text": [],
-      "candidates_checked": 6,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-019.webp",
-      "public_image_url": "./images/KBR-04-019.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "KBR-04-084",
-      "product_name": "ग्रीन सर्टिफिकेशन पैकेज (Green Certification Package)",
-      "category_group": "biogas",
-      "source_page_url": "https://www.cdgregistrar.com/product-certification-services.html",
-      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2023/4/297963899/XN/PV/UY/4174076/green-product-certification-in-india-500x500.jpg",
-      "source_title": "Product Certification Services - Green Product Certification Services ...",
-      "source_sha256": "586187e86af1a0b85034fb142eb42af31b95516943e5ba94446fb1c4e1db93e4",
-      "webp_sha256": "546166f84d8e01fa8de3a6fb0a82467262d2c2900a5f655eb964ce88cda345f0",
-      "width": 478,
-      "height": 500,
-      "ocr_text": [],
-      "candidates_checked": 6,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-084.webp",
-      "public_image_url": "./images/KBR-04-084.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
       "product_id": "KBR-02-068",
       "product_name": "गोबर वॉल हैंगिंग (Wall Hanging)",
       "category_group": "gobar",
@@ -2681,30 +2441,6 @@
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-02-068.webp",
       "public_image_url": "./images/KBR-02-068.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "KBR-04-085",
-      "product_name": "कार्बन क्रेडिट एग्री किट (Carbon Credit Agri Kit)",
-      "category_group": "biogas",
-      "source_page_url": "https://solarbuildermag.com/news/consider-the-source-part-2-factoring-in-embodied-carbon/",
-      "source_image_url": "https://solarbuildermag.com/wp-content/uploads/2021/08/coal.jpg",
-      "source_title": "Consider the Source part 2: Factoring in embodied carbon | Solar Builder",
-      "source_sha256": "663398e34b7ef30814a4fdce054f587da8bd18bc9bfd1bea0315bc2dbaa0953e",
-      "webp_sha256": "a79a4e6953d30d9b95f48961a1ccbb3845fbb80cd76834f33fd2bf3746a30776",
-      "width": 800,
-      "height": 572,
-      "ocr_text": [],
-      "candidates_checked": 4,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-085.webp",
-      "public_image_url": "./images/KBR-04-085.webp",
       "published": true,
       "human_approval_required": false
     },
@@ -4032,6 +3768,107 @@
       "category_group": "biogas",
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-02-077",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "editorial story about cow-dung paper is not a product-only handmade-paper source"
+    },
+    {
+      "product_id": "KBR-02-100",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "generic Cowmade home page does not identify an eco multipurpose block SKU"
+    },
+    {
+      "product_id": "KBR-03-010",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "Panchgavya pain-relief product is not a general Panchgavya solution"
+    },
+    {
+      "product_id": "KBR-02-055",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "cow-dung manure source does not establish microbial compost form"
+    },
+    {
+      "product_id": "KBR-04-073",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "plastic farm-animal replicas are unrelated to smart farm input"
+    },
+    {
+      "product_id": "KBR-04-014",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "commercial cooking range is not a community cooking-gas service"
+    },
+    {
+      "product_id": "KBR-03-042",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "Gomutra Ark is unrelated to herbal hair-oil base"
+    },
+    {
+      "product_id": "KBR-04-082",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "climate-smart agriculture editorial article is not a bio-input product"
+    },
+    {
+      "product_id": "KBR-04-019",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "wooden spork is unrelated to rural energy pack"
+    },
+    {
+      "product_id": "KBR-04-084",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "certification service page is not a physical green-certification product"
+    },
+    {
+      "product_id": "KBR-04-085",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "embodied-carbon editorial article is not a carbon-credit agri kit"
+    }
+  ],
+  "source_qa_rejected": [
+    {
+      "product_id": "KBR-02-077",
+      "reason": "editorial story about cow-dung paper is not a product-only handmade-paper source"
+    },
+    {
+      "product_id": "KBR-02-100",
+      "reason": "generic Cowmade home page does not identify an eco multipurpose block SKU"
+    },
+    {
+      "product_id": "KBR-03-010",
+      "reason": "Panchgavya pain-relief product is not a general Panchgavya solution"
+    },
+    {
+      "product_id": "KBR-02-055",
+      "reason": "cow-dung manure source does not establish microbial compost form"
+    },
+    {
+      "product_id": "KBR-04-073",
+      "reason": "plastic farm-animal replicas are unrelated to smart farm input"
+    },
+    {
+      "product_id": "KBR-04-014",
+      "reason": "commercial cooking range is not a community cooking-gas service"
+    },
+    {
+      "product_id": "KBR-03-042",
+      "reason": "Gomutra Ark is unrelated to herbal hair-oil base"
+    },
+    {
+      "product_id": "KBR-04-082",
+      "reason": "climate-smart agriculture editorial article is not a bio-input product"
+    },
+    {
+      "product_id": "KBR-04-019",
+      "reason": "wooden spork is unrelated to rural energy pack"
+    },
+    {
+      "product_id": "KBR-04-084",
+      "reason": "certification service page is not a physical green-certification product"
+    },
+    {
+      "product_id": "KBR-04-085",
+      "reason": "embodied-carbon editorial article is not a carbon-credit agri kit"
     }
   ]
 }
