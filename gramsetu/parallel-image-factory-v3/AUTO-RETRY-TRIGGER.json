@@ -3,7 +3,7 @@
   "trigger": "start bounded retry controller",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-09T13:50:38.799Z",
-  "retry_attempt": 19,
-  "note": "RETRY DISPATCH FIX: previous trigger failed because dispatcher referenced undefined STATUS; fixed to reuse already loaded dashboard snapshot. Start recovery round 4 from latest successful V7 run 48312803215. Prioritize curated Commons source URLs, direct Commons extraction and Bing Images fallback; preserve 70 terminal holds and retry manual candidate-level rejects until a different source passes."
+  "created_at": "2026-12-09T14:02:45Z",
+  "retry_attempt": 20,
+  "note": "RECOVERY ROUND 4 COMPLETED: run 48316872177 had 200 SKUs, 20/20 shards, aggregate, GitHub gallery and Neon sync SUCCESS. 10 raw candidates; post-audit retained 2 WEBP_READY SKU candidates and quarantined 5 additional source mismatches (plus 5 original source-QA rejects); 190 no-clean-match/rejected. Retry ceiling extended from 3 to 6 to prevent premature exhaustion. Curated Wikimedia Commons file references are now prioritized using product-form gate; Bing fallback retained. Dispatch next 200 pending IDs, preserve terminal holds, and requeue source-specific rejects for alternative sources. Candidate-only preview, production approval remains zero."
 }
