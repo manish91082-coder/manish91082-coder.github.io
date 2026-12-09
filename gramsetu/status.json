@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T05:55:10.691566+00:00",
+  "updated_at": "2026-12-09T05:58:00.000Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -12437,7 +12437,8 @@
     "shards_completed": 20,
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
-    "pages_deployment": "PENDING"
+    "pages_deployment": "PENDING",
+    "duplicate_binary_rejected": 4
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -13196,8 +13197,8 @@
     "source_audit_method": "Source-page product identity and SKU semantic check. Pixel-level visual inspection is not claimed."
   },
   "dashboard_reconciliation": {
-    "as_of": "2026-12-08T08:26:51.222Z",
-    "source_of_truth": "Neon live SQL reconciliation; counts are explicitly separated by ledger and must not be added across ledgers.",
+    "as_of": "2026-12-09T05:58:00Z",
+    "source_of_truth": "Neon live SQL reconciliation; media, candidate, and production ledgers are separate and never summed.",
     "master_catalogue": {
       "total_skus": 1203,
       "eligible_refresh_queue": 1110,
@@ -13210,34 +13211,38 @@
       "unique_skus": 87,
       "html_embedded_rows": 87,
       "html_embedded_unique_skus": 81,
+      "product_brand_pass_unique_skus": 75,
+      "rights_pending_unique_skus": 81,
+      "rights_cleared_unique_skus": 0,
       "sha256_verified_rows": 66,
       "sha256_verified_unique_skus": 53,
       "preview_only_rows": 100,
-      "rights_pending_rows": 100,
+      "preview_only_unique_skus": 87,
       "production_bucket_objects": 0
     },
     "image_candidate_ledger": {
-      "rows": 1153,
-      "unique_skus": 461,
-      "unique_binary_hashes": 735,
+      "rows": 1930,
+      "unique_skus": 613,
+      "html_embedded_unique_skus": 81,
+      "webp_ready_unique_skus": 403,
+      "rejected_unique_skus": 263,
       "status_rows": {
-        "WEBP_READY": 210,
-        "HTML_EMBEDDED": 47,
-        "REMOTE_CANDIDATE": 433,
-        "REJECTED": 431,
-        "PENDING": 32
+        "HTML_EMBEDDED": 134,
+        "PENDING": 32,
+        "REJECTED": 483,
+        "REMOTE_CANDIDATE": 742,
+        "WEBP_READY": 539
       },
       "status_unique_skus": {
-        "WEBP_READY": 166,
-        "HTML_EMBEDDED": 47,
-        "REMOTE_CANDIDATE": 316,
-        "REJECTED": 242,
-        "PENDING": 23
+        "HTML_EMBEDDED": 81,
+        "PENDING": 23,
+        "REJECTED": 263,
+        "REMOTE_CANDIDATE": 487,
+        "WEBP_READY": 403
       },
-      "webp_hashed_rows": 207,
-      "webp_unique_hashes": 172,
-      "html_embedded_hashed_rows": 41,
-      "warning": "Rows and per-status unique SKU counts overlap across attempts. Do not sum status-specific unique counts. WEBP_READY is not visual QA PASS or production approval."
+      "webp_hashed_rows": 1818,
+      "webp_unique_hashes": 1027,
+      "html_embedded_hashed_rows": 128
     },
     "selected_200_scope": {
       "total_skus": 200,
@@ -13246,24 +13251,16 @@
       "pending_discovery_skus": 121
     },
     "latest_run": {
-      "run_id": "48017988778",
-      "run_number": 19,
-      "batch": "GRAMSETU-V16-FINAL-1-SKU",
-      "conclusion": "SUCCESS",
-      "requested_skus": 1,
+      "run_id": "48239387159",
+      "requested_skus": 200,
       "shards_completed": 20,
-      "candidate_webp_files": 1,
-      "pending_or_skipped": 0,
-      "source_qa": {
-        "rejected": 0,
-        "hold": 1,
-        "pixel_level_visual_qa_pass": 0,
-        "pixel_level_visual_qa_pending": 1
-      },
+      "candidate_webp_files": 19,
+      "pending_or_skipped": 181,
+      "source_qa_rejected": 0,
+      "duplicate_binary_rejected": 4,
       "rights_status": "UNKNOWN",
       "production_eligible": 0,
-      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/",
-      "results_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/results.json"
+      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/"
     },
     "latest_candidate_grid": {
       "snapshot_records": 269,
@@ -13311,17 +13308,21 @@
       "conclusion": "204 is stale. Current Neon candidate ledger contains 210 WEBP_READY rows across 166 unique SKUs (207 hashed rows, 172 distinct hashes). Keep media_assets and candidate-ledger counts separate."
     },
     "public_snapshot": {
-      "records": 269,
-      "unique_skus": 259,
+      "records": 613,
+      "unique_skus": 613,
       "asset_status_rows": {
-        "WEBP_READY": 205,
-        "HTML_EMBEDDED": 10,
-        "REJECTED": 54
+        "HTML_EMBEDDED": 134,
+        "PENDING": 32,
+        "REJECTED": 483,
+        "REMOTE_CANDIDATE": 742,
+        "WEBP_READY": 539
       },
       "asset_status_unique_skus": {
-        "WEBP_READY": 204,
-        "HTML_EMBEDDED": 10,
-        "REJECTED": 53
+        "HTML_EMBEDDED": 81,
+        "PENDING": 23,
+        "REJECTED": 263,
+        "REMOTE_CANDIDATE": 487,
+        "WEBP_READY": 403
       },
       "review_status_rows": {
         "VISUAL_QA_PASS": 24,
@@ -13331,7 +13332,7 @@
         "UNCLASSIFIED": 46
       },
       "qa_rejected_product_ids": 117,
-      "note": "Snapshot cards are review previews. The 24 VISUAL_QA_PASS entries still have rights UNKNOWN and are not production approved."
+      "note": "One selected candidate per SKU; preview-only, not production approval."
     }
   },
   "targeted_discovery_v11": {
@@ -13630,17 +13631,17 @@
   },
   "retry_dispatcher": {
     "recovery_aware": true,
-    "last_dispatcher_run_id": 48238694570,
-    "latest_v7_run_id": "48238718187",
+    "last_dispatcher_run_id": 48239364056,
+    "latest_v7_run_id": "48239387159",
     "latest_v7_run_status": "SUCCESS",
-    "next_wave_policy": "BRAND-FREE-v2 + SKU-FORM-GATES-v5 + SOURCE_QA_REJECT-v1",
+    "next_wave_policy": "BRAND-FREE-v2 + SKU-FORM-GATES-v5 + SOURCE_QA_REJECT-v1 + COMMONS-FALLBACK-v1",
     "next_wave_limit": 200,
     "requeue_failed_run_id": 48055972269,
     "requeue_allowed": true,
     "last_successful_v7_run_id": 48055022579,
     "requeue_ids": 200,
     "requeue_reason": "Known worker syntax failure; attempts reset; use prior successful run only for backlog reconciliation.",
-    "active_v7_run_id": "48238718187",
+    "active_v7_run_id": "48239387159",
     "active_v7_run_status": "COMPLETED"
   },
   "failed_v7_run": {
@@ -13659,7 +13660,7 @@
     "shards_total": 20,
     "shards_completed": 20,
     "status": "COMPLETED",
-    "dispatcher_run_id": 48238694570,
+    "dispatcher_run_id": 48239364056,
     "policy_version": "BRAND-FREE-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
@@ -13670,21 +13671,65 @@
     "gallery_published": true
   },
   "image_reconciliation": {
-    "github_image_file_paths": 1113,
-    "github_unique_sku_image_ids": 272,
-    "github_unique_ids_not_marked_html_embedded": 219,
+    "github_image_file_paths": 1132,
+    "github_unique_sku_image_ids": 273,
+    "github_unique_ids_not_marked_html_embedded": 220,
     "media_assets_html_embedded_unique_skus": 81,
     "github_ids_overlapping_html_embedded": 53,
     "media_embedded_ids_not_found_as_github_sku_file": 28,
-    "candidate_ledger_rows": 1891,
-    "candidate_ledger_unique_skus": 599,
+    "candidate_ledger_rows": 1930,
+    "candidate_ledger_unique_skus": 613,
     "candidate_ledger_html_embedded_unique_skus": 81,
-    "candidate_ledger_webp_ready_unique_skus": 386,
-    "candidate_ledger_rejected_unique_skus": 260,
+    "candidate_ledger_webp_ready_unique_skus": 403,
+    "candidate_ledger_rejected_unique_skus": 263,
+    "candidate_visible_unique_skus": 434,
     "html_product_brand_pass_unique_skus": 75,
     "html_rights_pending_unique_skus": 81,
     "html_rights_cleared_unique_skus": 0,
     "production_eligible": 0,
     "as_of": "2026-12-09"
-  }
+  },
+  "candidate_ledger": {
+    "rows": 1930,
+    "unique_skus": 613,
+    "html_embedded_unique_skus": 81,
+    "webp_ready_unique_skus": 403,
+    "rejected_unique_skus": 263,
+    "status_rows": {
+      "HTML_EMBEDDED": 134,
+      "PENDING": 32,
+      "REJECTED": 483,
+      "REMOTE_CANDIDATE": 742,
+      "WEBP_READY": 539
+    },
+    "status_unique_skus": {
+      "HTML_EMBEDDED": 81,
+      "PENDING": 23,
+      "REJECTED": 263,
+      "REMOTE_CANDIDATE": 487,
+      "WEBP_READY": 403
+    },
+    "webp_hashed_rows": 1818,
+    "webp_unique_hashes": 1027,
+    "html_embedded_hashed_rows": 128
+  },
+  "media_assets_ledger": {
+    "rows": 100,
+    "unique_skus": 87,
+    "html_embedded_rows": 87,
+    "html_embedded_unique_skus": 81,
+    "product_brand_pass_unique_skus": 75,
+    "rights_pending_unique_skus": 81,
+    "rights_cleared_unique_skus": 0,
+    "sha256_verified_rows": 66,
+    "sha256_verified_unique_skus": 53,
+    "preview_only_rows": 100,
+    "preview_only_unique_skus": 87,
+    "production_bucket_objects": 0
+  },
+  "main_html_image_unique_skus": 81,
+  "preview_html_embedded_unique_skus": 81,
+  "preview_candidate_visible_unique_skus": 434,
+  "production_embedded_images": 0,
+  "production_eligible": 0
 }
