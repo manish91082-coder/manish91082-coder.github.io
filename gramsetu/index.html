@@ -69,6 +69,8 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 <div class="row"><span>Public preview snapshot records / unique SKUs</span><strong id="val-candidates">269 / 259</strong></div>
 <div class="row"><span>Snapshot QA: visual pass / hold / unverified / rejected</span><strong>24 / 20 / 115 / 54</strong></div>
 <div class="row"><span>Production catalogue embeds</span><strong id="val-embedded">0</strong></div>
+<div class="row"><span>Preview HTML embeds · unique SKU (rights pending)</span><strong id="val-preview-embedded">81</strong></div>
+<div class="row"><span>Live candidate gallery · visible unique SKU</span><strong id="val-candidates-visible">421</strong></div>
 <div class="row"><span>Private pending review</span><strong id="val-private">7</strong></div>
 <div class="row"><span>Production bucket images</span><strong id="val-production">0</strong></div>
 <p class="small" id="db-sync-status">Connecting to Neon live status…</p><p class="small" id="db-sync-time"></p>
@@ -185,8 +187,8 @@ async function refreshStatus() {
   setText("kpi-queue", p.eligible_refresh_queue);
   setText("kpi-selected", p.selected_unique_skus);
   const audit = p.dashboard_reconciliation || {};
-  const media = audit.media_assets_ledger || {};
-  const ledger = audit.image_candidate_ledger || {};
+  const media = p.media_assets_ledger || audit.media_assets_ledger || {};
+  const ledger = p.candidate_ledger || audit.image_candidate_ledger || {};
   const snapshot = audit.public_snapshot || {};
   const selected = audit.selected_200_scope || {};
   setText("kpi-review-ready", selected.preview_published_skus ?? p.selected_200_scope?.webp_review_assets_ready ?? 0);
@@ -198,7 +200,9 @@ async function refreshStatus() {
   setText("val-sha1", p.binary_sha1_verified);
   setText("val-sha256", p.binary_sha256_verified);
   setText("val-brand", p.brand_review_pass);
-  setText("val-embedded", p.html_embedded_new);
+  setText("val-embedded", p.production_embedded_images ?? p.html_embedded_new ?? 0);
+  setText("val-preview-embedded", media.html_embedded_unique_skus ?? p.image_reconciliation?.media_assets_html_embedded_unique_skus ?? 0);
+  setText("val-candidates-visible", p.preview_candidate_visible_unique_skus ?? p.image_reconciliation?.candidate_visible_unique_skus ?? 0);
   setLabel("val-candidate-ledger", `${ledger.rows ?? 0} / ${ledger.unique_skus ?? 0}`);
   setLabel("val-review-webp", `${ledger.status_rows?.WEBP_READY ?? 0} / ${ledger.status_unique_skus?.WEBP_READY ?? 0}`);
   setLabel("val-webp-hashes", `${ledger.webp_hashed_rows ?? 0} / ${ledger.webp_unique_hashes ?? 0}`);
