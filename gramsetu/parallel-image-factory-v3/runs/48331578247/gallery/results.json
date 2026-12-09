@@ -3733,5 +3733,9 @@
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 8
     }
-  ]
+  ],
+  "raw_candidate_images": 8,
+  "source_qa_rejected": 4,
+  "no_clean_match": 192,
+  "usable_candidate_images_after_source_qa": 4
 }
