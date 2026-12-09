@@ -321,7 +321,7 @@ def search_item(item):
     expected=toks(query_name+" "+aliases)
     # Compound SKU names need at least two independent identity tokens.
     # Single-token staples retain a one-token threshold.
-    min_overlap=2 if len(expected)>=2 else 1
+    min_overlap=2 if len(expected)>=2 else 1  # enforced by V7 code preflight
     if not expected:
         # Last resort: retain literal name to allow Unicode-capable search engines to try it.
         query_name=name
