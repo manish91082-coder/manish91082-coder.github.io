@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T06:44:21.700405+00:00",
+  "updated_at": "2026-12-09T12:14:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next retry wave queued: 200 untouched SKUs, 20 workers; source run 48244760084; backlog 408. Preview-only, production eligible 0.",
+  "site_status": "Wave 11 run 48245667324 completed SUCCESS: 20/20 shards. 13 raw candidates audited; 11 unrelated/wrong-form matches rejected; 2 retained preview-only; 198 pending/rejected including 1 duplicate. 51 source-QA rejects across Waves 9-11 are terminal-held. Production eligible 0; rights clearance 0.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -5528,13 +5528,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-04-093.webp",
       "source_page_url": "https://greenstem.ca/eco-friendly-farming-products-canada-2/",
       "source_title": "Eco-Friendly Farming Products Canada | Sustainable Agriculture by GreenSTEM",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48245667324",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-04-093.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-04-093.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "generic Canadian farming category page does not identify a climate-resilient farming pack"
     },
     {
       "product_id": "KBR-04-094",
@@ -5573,13 +5575,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-04-096.webp",
       "source_page_url": "https://phyts.ca/en/white-bio-active-pack-126",
       "source_title": "WHITE BIO-ACTIVE PACK",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48245667324",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-04-096.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-04-096.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Phyts skincare bio-active pack is unrelated to nature-positive bio kit"
     },
     {
       "product_id": "KBR-04-099",
@@ -5588,13 +5592,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-04-099.webp",
       "source_page_url": "https://www.theorganicoclinique.store/product/unbranded-skincare-products-combo-glow-even-tone-range/",
       "source_title": "Unbranded Skincare Products Combo – Glow & Even-Tone Range – The ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48245667324",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-04-099.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-04-099.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "skincare combo is unrelated to a global organic combo SKU"
     },
     {
       "product_id": "KBR-04-100",
@@ -5603,13 +5609,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-04-100.webp",
       "source_page_url": "https://www.meshy.ai/3d-models/Hyperrealistic-compact-cordless-impact-driver-inspired-by-modern-tealblack-pro-tools-unbranded-no-logos-Short-nose-chunky-gear-housing-ergonomic-pistol-grip-with-deep-rubber-overmold-texture-battery-slide-rails-Front-14-hex-collet-metal-nose-cone-bit-sleeve-worn-edges-Body-vent-slots-molded-seams-screws-ribs-lanyard-hole-belt-clip-forwardreverse-rocker-variable-trigger-mode-button-LED-indicators-worklight-lens-near-trigger-Battery-pack-attached-1820V-style-with-latch-buttons-vents-generic-label-sticker-placeholder-text-Materials-matte-teal-polymer-w-fine-grain-black-rubber-grip-satin-metal-nose-brushed-fasteners-Real-wear-microscratches-scuffs-dust-slight-grime-in-creases-PBRready-clean-UVs-hires-textures-accurate-roughnessmetalness-v2-019b58fd-b592-7fb4-b021-2ee8b34bbec1",
       "source_title": "\"Hyper-realistic compact cordless impact driver inspired by modern teal ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48245667324",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-04-100.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-04-100.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "3D impact-driver model is unrelated to bio-slurry mega impact kit"
     },
     {
       "product_id": "KBR-05-002",
@@ -5678,13 +5686,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-05-020.webp",
       "source_page_url": "https://www.indiamart.com/proddetail/navagraha-panchagavya-cow-dung-dhoop-stick-2855655015762.html",
       "source_title": "Navagraha Panchagavya Cow Dung Dhoop stick at ₹ 46/pack | Tarna | Varanasi | ID: 2855655015762",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48245667324",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-05-020.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-05-020.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "panchagavya dhoop sticks are not a premium farm pack"
     },
     {
       "product_id": "KBR-05-021",
@@ -6218,13 +6228,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-05-072.webp",
       "source_page_url": "https://www.desertcart.in/products/386188871-9-dzine-panchagavya-diya-made-in-india-eco-friendly-cow-dung-gobar-diya-for-diwali-and-puja-pack-of-12-brown",
       "source_title": "Buy 9Dzine Panchagavya Diya Made in India Eco-Friendly Cow Dung Gobar ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48245667324",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-05-072.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-05-072.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Panchagavya diya is not an eco-restoration pack"
     },
     {
       "product_id": "KBR-05-085",
@@ -6953,13 +6965,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-06-100.webp",
       "source_page_url": "https://www.hyperpure.com/in/gomaya-atari-gama-300-gm",
       "source_title": "Gomaya Atari Gama 300 gm Wholesalers with Mandi rates in India",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48245667324",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-06-100.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-06-100.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Gomaya Atari Gama fodder/food listing is not an ultimate master collection"
     },
     {
       "product_id": "LOCAL-0002",
@@ -7088,13 +7102,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/LOCAL-0043.webp",
       "source_page_url": "https://www.aranyapurefood.com/products/aranya-charoli-chironji-cuddapah-almond",
       "source_title": "Charoli Chironji – Wild Cuddapah Almond (Sara Pappu) – Aranya India",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48245667324",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/LOCAL-0043.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/LOCAL-0043.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "raw Chironji nuts are not Chironji barfi"
     },
     {
       "product_id": "LOCAL-0045",
@@ -7103,13 +7119,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/LOCAL-0045.webp",
       "source_page_url": "https://noana.eu/products/pulses/",
       "source_title": "Pulses – Noana",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48245667324",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/LOCAL-0045.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/LOCAL-0045.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "generic pulses category is not Nimadi dal-bati"
     },
     {
       "product_id": "LOCAL-0049",
@@ -12246,11 +12264,11 @@
   "latest_v7_run": {
     "run_id": "48245667324",
     "requested_skus": 200,
-    "candidate_images": 13,
-    "pending_or_skipped": 187,
-    "dashboard_candidates_added": 13,
+    "candidate_images": 2,
+    "pending_or_skipped": 198,
+    "dashboard_candidates_added": 2,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED",
+    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED_SOURCE_QA_FILTERED",
     "workflow_status": "SUCCESS",
     "aggregate_status": "SUCCESS",
     "gallery_published": true,
@@ -12258,7 +12276,7 @@
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
     "pages_deployment": "PENDING",
-    "source_qa_rejected": 0,
+    "source_qa_rejected": 11,
     "duplicate_binary_rejected": 1,
     "commons_candidates": 0,
     "commons_license_sample": ""
@@ -12400,7 +12418,15 @@
     "KBR-04-019",
     "KBR-04-073",
     "KBR-04-082",
-    "KBR-04-085"
+    "KBR-04-085",
+    "KBR-04-093",
+    "KBR-04-096",
+    "KBR-04-099",
+    "KBR-04-100",
+    "KBR-05-020",
+    "KBR-05-072",
+    "KBR-06-100",
+    "LOCAL-0043"
   ],
   "qa_hold_candidates": [
     {
@@ -13397,17 +13423,18 @@
     "requested_skus": 200,
     "shards_total": 20,
     "shards_completed": 20,
-    "status": "COMPLETED",
+    "status": "COMPLETED_SOURCE_QA_FILTERED",
     "dispatcher_run_id": null,
     "policy_version": "BRAND-FREE-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "commons_fallback": "WIKIMEDIA-COMMONS-v1",
     "previous_wave_overlap": 0,
-    "candidate_images": 13,
-    "pending_or_skipped": 187,
+    "candidate_images": 2,
+    "pending_or_skipped": 198,
     "aggregate_status": "SUCCESS",
-    "gallery_published": true
+    "gallery_published": true,
+    "source_qa_rejected": 11
   },
   "image_reconciliation": {
     "github_image_file_paths": 1216,
@@ -13635,11 +13662,21 @@
     "KBR-03-042",
     "KBR-04-082",
     "KBR-04-019",
-    "KBR-04-085"
+    "KBR-04-085",
+    "KBR-04-093",
+    "KBR-04-096",
+    "KBR-06-012",
+    "KBR-05-020",
+    "KBR-05-046",
+    "KBR-04-099",
+    "KBR-04-100",
+    "KBR-05-072",
+    "KBR-06-100",
+    "LOCAL-0043"
   ],
-  "qa_rejected_source_skus_total": 161,
-  "qa_rejected_skus_with_alternative_candidates": 122,
-  "qa_rejected_skus_still_hidden": 39,
+  "qa_rejected_source_skus_total": 171,
+  "qa_rejected_skus_with_alternative_candidates": 124,
+  "qa_rejected_skus_still_hidden": 47,
   "html_embedded_new": 0,
   "rights_status": "UNKNOWN",
   "code_preflight_requested_at": "2026-12-09T06:10:00Z"
