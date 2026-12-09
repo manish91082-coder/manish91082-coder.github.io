@@ -3,7 +3,7 @@
   "trigger": "start bounded retry controller",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-09T14:12:00Z",
-  "retry_attempt": 22,
-  "note": "ROUND 6 DISPATCH RECOVERY: Round 5 run 48318968270 completed and audited. First retry-dispatcher attempt 48320583321 built a 200-SKU manifest but failed to push due concurrent main advancement (fetch-first rejection). Workflow commit step fixed with fresh-main reset, recompute, and up to five push retries. Trigger controller again to queue the same bounded backlog from latest main. Source-specific rejected URLs remain excluded. Keep 20-worker V7 matrix, 6-attempt ceiling, Neon sync, gallery, Pages; no production promotion."
+  "created_at": "2026-12-09T14:18:01.008Z",
+  "retry_attempt": 23,
+  "note": "ROUND 7: Round 6 run 48320802445 verified 20/20 shards, aggregate SUCCESS, Neon sync SUCCESS, 8 raw WEBP_READY candidates and 192 pending. Audit added six exact source rejects (KBR-02-120, KBR-04-004, KBR-04-063, KBR-04-071, KBR-04-078, KBR-05-025); two records (KBR-03-001, KBR-04-061) remain candidate-only/unverified. Aggregator strict source rejection patch passed Code Preflight run 48321793214. Dispatch next bounded 200-SKU wave from latest main; rejected URLs/titles must be excluded; keep rights/brand/form gates and production_eligible=0."
 }
