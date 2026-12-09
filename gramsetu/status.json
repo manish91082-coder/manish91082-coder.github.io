@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T15:04:45.894Z",
+  "updated_at": "2026-12-09T15:06:16.996Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Round 9 V7 run 48331578247 dispatched from Round 8 source run 48324177484; prepare SUCCESS; 20 discovery workers launched; aggregate/Neon/gallery/Pages pending. Manifest 200 SKUs; 16 selected SKUs carry 18 exact rejected-source URL/title references. Six Round 8 post-publication rejected IDs remain in retry backlog and were not selected in this wave. Production eligible 0.",
+  "site_status": "Round 9 V7 run 48331578247 dispatched from Round 8 source run 48324177484; prepare SUCCESS; 20 discovery workers launched; aggregate/Neon/gallery/Pages pending. Manifest 200 SKUs; 16 selected SKUs carry 18 exact rejected-source URL/title references. Six Round 8 post-publication rejected IDs remain in retry backlog and were not selected in this wave. Production eligible 0. Round 9 interim source QA: four exact mismatched sources (LOCAL-0061, MP-0038, MP-0112, MP-0118) added to the reject registry before aggregate; retryable with alternate sources. Production eligible 0.",
   "deployment_commit": "843f5fbfa443714f7f072905c33d8723b94e9c9a",
   "database_api": {
     "enabled": true,
@@ -14889,7 +14889,10 @@
     "OPP-0075",
     "OPP-0085",
     "OPP-0112",
-    "KBR-02-016"
+    "KBR-02-016",
+    "LOCAL-0061",
+    "MP-0038",
+    "MP-0112"
   ],
   "manual_source_reject_reasons": {
     "FRD-063": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed.",
@@ -14938,7 +14941,7 @@
     "KBR-03-064": "Cow-based SKU matched an unrelated Flickr gallery; exact product form not verified.",
     "KBR-03-082": "Cow-based SKU matched a meme; unrelated content.",
     "KBR-05-025": "Panchagavya Face Cleanser candidate came from a branded Hetha retail product listing; brand-free product-only image required.",
-    "MP-0118": "Food SKU matched a shelf-life consultancy service page; not a product photo.",
+    "MP-0118": "Onion paste SKU matched a shelf-life validation service/course page, not onion paste.",
     "CRAFT-0007": "Bagh-print fabric SKU matched generic cotton-fabric listings, not the requested bagh print.",
     "CRAFT-0009": "Bagh-print table-runner SKU matched a furniture-design page, not the product.",
     "MP-0245": "Maheshwari saree SKU matched blouse/drape-guide articles, not product photographs.",
@@ -14951,7 +14954,10 @@
     "OPP-0112": "Home-care refill-pack SKU matched generic cosmetics stock imagery; no evidence of the requested refill/home-care product form.",
     "MP-0175": "Custom-size textile décor SKU matched a generic textile manufacturer/product catalogue, not an exact textile décor item.",
     "FRD-024": "Chana-dal SKU source title only establishes chickpea/pulses, not split chana dal product form. Hold this exact source pending exact split-dal evidence.",
-    "KBR-02-016": "Cow-dung ash source is a named branded retail product listing; brand-free product-only source required."
+    "KBR-02-016": "Cow-dung ash source is a named branded retail product listing; brand-free product-only source required.",
+    "LOCAL-0061": "Culinary leafy-vegetable SKU matched a reference-only label product page, not the food item.",
+    "MP-0038": "Rewa bamboo artisan collection matched a listing whose title identifies pine wood; material/product identity is not established as bamboo artisan work.",
+    "MP-0112": "Ready-to-cook meat SKU matched a cold-chain service/solution page, not the meat product."
   },
   "manual_source_reject_sources": {
     "CRAFT-0057": [
@@ -15346,6 +15352,11 @@
         "source_title": "Shelf-life testing & product stability consultancy Singapore",
         "source_page_url": "https://foodforward.sg/shelf-life-testing-product-stability/",
         "reason": "Food SKU matched a shelf-life consultancy service page; not a product photo."
+      },
+      {
+        "source_title": "ONLINE SHELF LIFE VALIDATION – Intertek Academy",
+        "source_page_url": "https://academyonline.intertek.com/products/online-shelf-life-validation",
+        "reason": "Onion paste SKU matched a shelf-life validation service/course page, not onion paste."
       }
     ],
     "CRAFT-0007": [
@@ -15452,6 +15463,27 @@
         "source_title": "Aarambh® Cow Dung Ash (Bronze & Copper) – Aarambh Health",
         "source_page_url": "https://aarambh.health/products/cow-dung-ash-bronze-copper",
         "reason": "Cow-dung ash source is a named branded retail product listing; brand-free product-only source required."
+      }
+    ],
+    "LOCAL-0061": [
+      {
+        "source_title": "For Reference Only Labels, Custom Special Condition Labels",
+        "source_page_url": "https://www.qclabels.com/reference-only-labels",
+        "reason": "Culinary leafy-vegetable SKU matched a reference-only label product page, not the food item."
+      }
+    ],
+    "MP-0038": [
+      {
+        "source_title": "Pine Wood Long Green Bamboo at best price in Rewa | ID: 2854512392030",
+        "source_page_url": "https://www.indiamart.com/proddetail/long-green-bamboo-2854512392030.html",
+        "reason": "Rewa bamboo artisan collection matched a listing whose title identifies pine wood; material/product identity is not established as bamboo artisan work."
+      }
+    ],
+    "MP-0112": [
+      {
+        "source_title": "Cold Chain for Food - Tessol",
+        "source_page_url": "https://tessol.in/cold-chain-for-food/",
+        "reason": "Ready-to-cook meat SKU matched a cold-chain service/solution page, not the meat product."
       }
     ]
   },
