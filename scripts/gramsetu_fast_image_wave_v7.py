@@ -191,7 +191,7 @@ HINDI_HINTS = {
     "दीया":"diya lamp", "दीपक":"diya lamp", "दही":"curd yogurt", "मक्खन":"butter",
     "घी":"ghee clarified butter", "दूध":"milk", "पनीर":"paneer cheese",
     "आटा":"flour", "गेहूँ":"wheat", "चावल":"rice", "धान":"paddy rice",
-    "दाल":"lentils pulses", "चना":"chickpea gram", "मक्का":"maize corn", "ज्वार":"jowar sorghum", "मूंग":"moong mung green gram", "मूँग":"moong mung green gram", "लाल":"red", "पाउडर":"powder", "पिठी":"pithi", "बाफला":"bafla", "पानिये":"paniye",
+    "दाल":"lentils pulses", "चना":"chickpea gram", "चना दाल":"chana dal split chickpea split bengal gram", "अरहर":"arhar toor dal pigeon pea", "तुअर":"toor arhar dal pigeon pea", "छेना":"chhena chenna paneer curd cheese", "जलेबी":"jalebi Indian sweet", "मक्का":"maize corn", "ज्वार":"jowar sorghum", "मूंग":"moong mung green gram", "मूँग":"moong mung green gram", "लाल":"red", "पाउडर":"powder", "पिठी":"pithi", "बाफला":"bafla", "पानिये":"paniye",
     "कोदो":"kodo millet", "कुटकी":"kutki little millet", "महुआ":"mahua flower",
     "हल्दी":"turmeric", "अदरक":"ginger", "लहसुन":"garlic", "प्याज":"onion",
     "सरसों":"mustard", "राई":"mustard seed", "धनिया":"coriander",
