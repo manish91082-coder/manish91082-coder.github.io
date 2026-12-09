@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T15:06:38.018322+00:00",
+  "updated_at": "2026-12-09T15:08:08.643Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,8 +19,8 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Round 9 V7 run 48331578247 dispatched from Round 8 source run 48324177484; prepare SUCCESS; 20 discovery workers launched; aggregate/Neon/gallery/Pages pending. Manifest 200 SKUs; 16 selected SKUs carry 18 exact rejected-source URL/title references. Six Round 8 post-publication rejected IDs remain in retry backlog and were not selected in this wave. Production eligible 0. Round 9 interim source QA: four exact mismatched sources (LOCAL-0061, MP-0038, MP-0112, MP-0118) added to the reject registry before aggregate; retryable with alternate sources. Production eligible 0.",
-  "deployment_commit": "843f5fbfa443714f7f072905c33d8723b94e9c9a",
+  "site_status": "Round 9 V7 run 48331578247 COMPLETED: 20/20 discovery shards SUCCESS, aggregate SUCCESS, final Neon sync SUCCESS, gallery commit 8b3506a292f2c6343e49ea4c106ee8b1b843ddb9, GitHub Pages run 48332154190 SUCCESS. 8 raw candidate files; 4 exact source mismatches rejected by manual source QA; 4 provisional retained; 192 no-clean-match (196 pending/skipped including rejects); production eligible 0.",
+  "deployment_commit": "8b3506a292f2c6343e49ea4c106ee8b1b843ddb9",
   "database_api": {
     "enabled": true,
     "auth_provider": "neon_auth",
@@ -13442,13 +13442,18 @@
     "shards_completed": 20,
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
-    "pages_deployment": "PENDING",
+    "pages_deployment": "SUCCESS",
     "source_qa_rejected": 4,
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
     "commons_license_sample": "",
     "usable_candidate_images_after_source_qa": 4,
-    "source_qa_rejected_after_audit": 4
+    "source_qa_rejected_after_audit": 4,
+    "raw_candidate_images": 8,
+    "no_clean_match": 192,
+    "pages_run_id": "48332154190",
+    "audit_status": "MANUAL_SOURCE_QA_BEFORE_FINAL_PUBLICATION",
+    "audit_updated_at": "2026-12-09T15:08:08.643Z"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -14629,7 +14634,7 @@
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "commons_fallback": "WIKIMEDIA-COMMONS-v1",
     "previous_wave_overlap": 0,
-    "active_discovery_shards": 20,
+    "active_discovery_shards": 0,
     "queued_discovery_shards": 0,
     "source_reject_injection": {
       "skus_with_rejected_sources": 16,
@@ -14638,10 +14643,16 @@
     "production_eligible": 0,
     "prepare_status": "SUCCESS",
     "aggregate_status": "SUCCESS",
-    "neon_sync_status": "PENDING",
+    "neon_sync_status": "SUCCESS",
     "gallery_published": true,
     "candidate_images": 4,
-    "pending_or_skipped": 196
+    "pending_or_skipped": 196,
+    "raw_candidate_images": 8,
+    "usable_candidate_images_after_source_qa": 4,
+    "source_qa_rejected_after_audit": 4,
+    "no_clean_match": 192,
+    "pages_deployment": "SUCCESS",
+    "pages_run_id": "48332154190"
   },
   "image_reconciliation": {
     "github_image_file_paths": 1321,
