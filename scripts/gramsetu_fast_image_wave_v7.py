@@ -579,7 +579,7 @@ def search_item(item):
                 if not passes_critical_identity_gate(name,title_tokens): continue
                 results.append({
                     "image_url":image_url,"source_page_url":page_url,"title":title,
-                    "query":"Openverse: "+ov_query,"overlap":overlap,
+                    "query":"Openverse: "+ov_query,"overlap":overlap,"provider":"Openverse",
                     "license_name":x.get("license_name",""),
                     "license_url":x.get("license_url",""),
                     "artist":x.get("artist","")
@@ -609,14 +609,38 @@ def search_item(item):
                 if not passes_critical_identity_gate(name,title_tokens): continue
                 results.append({
                     "image_url":image_url,"source_page_url":page_url,"title":title,
-                    "query":"Wikimedia Commons: "+cq,"overlap":overlap,
+                    "query":"Wikimedia Commons: "+cq,"overlap":overlap,"provider":"Wikimedia Commons",
                     "license_name":x.get("license_name",""),
                     "license_url":x.get("license_url",""),
                     "artist":x.get("artist","")
                 })
                 if len(results)>=8: break
             if len(results)>=8: break
-    return item,results[:8]
+    # Skip exact sources previously rejected by manual product/brand QA.
+    def source_key(value):
+        parsed=urlparse(str(value or ""))
+        return (parsed.netloc.lower()+parsed.path.rstrip("/")).strip()
+    def title_key(value):
+        return re.sub(r"\s+"," ",str(value or "").strip().casefold()).rstrip(" .")
+    rejected_urls={source_key(x) for x in item.get("manual_rejected_source_urls",[]) if x}
+    rejected_titles={title_key(x) for x in item.get("manual_rejected_source_titles",[]) if x}
+    filtered=[]
+    for candidate in results:
+        if source_key(candidate.get("source_page_url","")) in rejected_urls or title_key(candidate.get("title","")) in rejected_titles:
+            print(f"[{item.get('product_id')}] skipped previously rejected source: {candidate.get('title','')}")
+            continue
+        filtered.append(candidate)
+    def source_score(candidate):
+        provider=str(candidate.get("provider","")).lower()
+        score=1000 if "manifest reference" in provider else 100 if "openverse" in provider else 90 if "wikimedia" in provider else 60 if "bing" in provider else 40
+        score+=int(candidate.get("overlap",0))*3
+        if candidate.get("license_name"): score+=20
+        url=str(candidate.get("source_page_url","")).lower()
+        if any(x in url for x in ("/product/","/products/","/proddetail/")): score+=10
+        if any(x in url for x in ("/blog/","/article/","/forum/","linkedin.com","skyscrapercity.com")): score-=200
+        return score
+    filtered.sort(key=source_score,reverse=True)
+    return item,filtered[:8]
 
 def process(payload):
     item, candidates=payload
