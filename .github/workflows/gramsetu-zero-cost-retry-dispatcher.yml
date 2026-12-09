@@ -7,6 +7,10 @@ on:
     paths:
       - 'gramsetu/parallel-image-factory-v3/AUTO-RETRY-TRIGGER.json'
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - "GramSetu Targeted Image Factory V7"
+    types: [completed]
 permissions:
   contents: write
   actions: write
