@@ -4370,3 +4370,11 @@
 - Gallery commit `8b3506a292f2c6343e49ea4c106ee8b1b843ddb9`; Pages run `48332154190` build/deploy SUCCESS for that commit.
 - Existing `status.json`, `AUTO-RETRY-STATE.json`, `index.html`, gallery `index.html` and `results.json` reconciled. No new continuity files created. V7 aggregate metadata now explicitly distinguishes raw candidate count from retained count and sets human approval required.
 - Next action: bounded dispatcher may consume the 196 pending/skipped IDs plus source-rejected retryable IDs; preserve all 63 exact source reject IDs/URL/title entries. Continue 20-worker wave, then aggregate, Neon, gallery, Pages and source QA. Mission remains 1,000 unique SKU-matched product images in the main GramSetu catalogue; rights-unknown preview candidates are not approved.
+
+
+## V7 Recovery Resume — Round 10 dispatched, 20-worker discovery active — 2026-12-09 20:39 IST
+
+- Round 9 closure is recorded above: run `48331578247`, 20/20 shards, aggregate, Neon sync, gallery and Pages deployment all SUCCESS; 8 raw, 4 retained, 4 exact source rejects, 192 no-clean-match.
+- Retry dispatcher run `48332715727` completed queue commit and dispatched Round 10 V7 run `48332770489`. Prepare SUCCESS; 20 discovery shards have started; aggregate, final Neon sync, gallery and Pages are pending.
+- Active manifest: `gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T150936Z.json`, exactly 200 SKUs. It carries 33 exact rejected-source URL/title references across 25 selected SKUs; all 33 URL/title pairs were verified against the canonical source-reject registry. Four Round 8 reject IDs are selected in this wave (CRAFT-0057, FRD-043, KBR-02-016, FRD-056); the other two Round 8 rejects and all four Round 9 rejects remain in the retry backlog for later selection.
+- Recovery backlog after dispatch: 459 IDs. Production eligibility remains 0. Continue only GramSetu V7; verify all 20 shards, source QA, aggregate, Neon, gallery and Pages before starting another wave.
