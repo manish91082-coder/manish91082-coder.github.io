@@ -3,7 +3,7 @@
   "trigger": "start bounded retry controller",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-09T06:05:00Z",
-  "retry_attempt": 12,
-  "note": "Wave 9 run 48240047371 SUCCESS: 20/20 shards, 21 unique candidates, 179 pending, 9 source-QA rejects, one Wikimedia Commons candidate with CC BY-SA 4.0 metadata. Reconcile result and dispatch next 200 untouched IDs."
+  "created_at": "2026-12-09T12:03:00+05:30",
+  "retry_attempt": 13,
+  "note": "Wave 9 run 48240924444 SUCCESS 20/20. Independent source QA retained 10 preview candidates, rejected 26 bad sources (29 total including initial rejects), and moved them to terminal source-QA hold. Code preflight 48244629128 PASS. Dispatch next 200 retryable untouched IDs only; dispatcher must exclude REJECTED_SOURCE_QA IDs from backlog. Keep all candidates preview-only; production eligible 0."
 }
