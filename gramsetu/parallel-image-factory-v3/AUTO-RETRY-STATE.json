@@ -4212,7 +4212,7 @@
     ],
     "pages_deployment_latest": "Pending final check; newer main commits superseded several intermediate Pages runs."
   },
-  "updated_at": "2026-12-09T15:03:06.547Z",
+  "updated_at": "2026-12-09T15:04:52.945Z",
   "recovery_round_7": {
     "status": "COMPLETED",
     "run_id": "48322243876",
@@ -4285,5 +4285,27 @@
     "usable_candidate_images_after_source_qa": 6,
     "source_qa_rejected_after_audit": 6,
     "no_clean_match": 188
+  },
+  "recovery_round_9": {
+    "status": "RUNNING",
+    "run_id": "48331578247",
+    "dispatcher_run_id": "48331528561",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T150357Z.json",
+    "requested_skus": 200,
+    "parallel_workers": 20,
+    "attempt_limit": 6,
+    "source_run_id": "48324177484",
+    "manifest_items": 200,
+    "selected_skus_with_manual_rejected_sources": 16,
+    "manual_rejected_source_urls_and_titles": 18,
+    "prepare_status": "SUCCESS",
+    "completed_discovery_shards": 0,
+    "active_discovery_shards": 20,
+    "queued_discovery_shards": 0,
+    "aggregate_status": "PENDING",
+    "neon_sync_status": "PENDING",
+    "gallery_published": false,
+    "production_eligible": 0,
+    "note": "Round 9 started. Six exact source exclusions from Round 8 are preserved in the canonical reject registry; those six SKUs remain in retry backlog and were not selected in this wave. All manual source exclusions for the 16 selected SKUs are present in the manifest."
   }
 }
