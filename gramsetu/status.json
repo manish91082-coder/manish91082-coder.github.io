@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T14:28:02.001956+00:00",
+  "updated_at": "2026-12-09T14:28:20Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next retry wave queued: 200 pending/no-clean-match SKUs from successful source run 48322243876; 20 workers; recovery backlog 468. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0.",
+  "site_status": "Round 7 completed and Pages deployment SUCCESS. Round 8 V7 run 48324177484 dispatched by retry controller 48324134249; prepare SUCCESS, 20/20 discovery workers IN_PROGRESS, 0 queued. Manifest 142801 carries 50 prior rejected source URL/title references across 23 selected SKUs. Round 8 yield, Neon sync, gallery and Pages publication are pending. Production eligible 0.",
   "deployment_commit": "4cdde68c084144cb22ec99553f7c67ed7f9cfcc6",
   "database_api": {
     "enabled": true,
@@ -10842,7 +10842,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Reconcile Round 7 completion into AUTO-RETRY-STATE and CONTINUITY; retain exact-source exclusions for five false/unverified SKU matches; let bounded dispatcher queue the next 200-SKU retry wave; verify next V7 run through 20 shards, aggregate, Neon, gallery and Pages.",
+  "next_resume_step": "Monitor Round 8 run 48324177484 through 20 shard completions, aggregate, Neon sync, gallery commit and Pages deployment. Audit every candidate against exact SKU/product form and carry forward source exclusions.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -14406,7 +14406,7 @@
   },
   "retry_dispatcher": {
     "recovery_aware": true,
-    "last_dispatcher_run_id": 48308029401,
+    "last_dispatcher_run_id": "48324134249",
     "latest_v7_run_id": "48240047371",
     "latest_v7_run_status": "SUCCESS",
     "next_wave_policy": "BRAND-FREE-v2 + SKU-FORM-GATES-v5 + SOURCE_QA_REJECT-v1 + WIKIMEDIA-COMMONS-v1",
@@ -14416,8 +14416,8 @@
     "last_successful_v7_run_id": 48055022579,
     "requeue_ids": 200,
     "requeue_reason": "Known worker syntax failure; attempts reset; use prior successful run only for backlog reconciliation.",
-    "active_v7_run_id": 48308080935,
-    "active_v7_run_status": "QUEUED",
+    "active_v7_run_id": "48324177484",
+    "active_v7_run_status": "RUNNING",
     "retry_backlog": 468,
     "retry_backlog_before_next_dispatch": 781,
     "last_dispatcher_source_run_id": "48322243876",
@@ -14437,18 +14437,26 @@
     "requeue_resolved": true
   },
   "active_v7_wave": {
-    "run_id": null,
+    "run_id": "48324177484",
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T142801Z.json",
     "requested_skus": 200,
     "shards_total": 20,
     "shards_completed": 0,
-    "status": "QUEUED",
-    "dispatcher_run_id": null,
+    "status": "RUNNING",
+    "dispatcher_run_id": "48324134249",
     "policy_version": "BRAND-FREE-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "commons_fallback": "WIKIMEDIA-COMMONS-v1",
-    "previous_wave_overlap": 0
+    "previous_wave_overlap": 0,
+    "prepare_status": "SUCCESS",
+    "active_discovery_shards": 20,
+    "queued_discovery_shards": 0,
+    "source_reject_injection": {
+      "skus_with_rejected_sources": 23,
+      "urls_and_titles": 50
+    },
+    "production_eligible": 0
   },
   "image_reconciliation": {
     "github_image_file_paths": 1302,
