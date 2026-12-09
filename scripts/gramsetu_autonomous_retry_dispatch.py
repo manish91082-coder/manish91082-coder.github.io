@@ -73,7 +73,7 @@ pending_rows=[x for x in results.get("pending",[]) if x.get("product_id") and st
 source_qa_hold_ids={str(x["product_id"]) for x in pending_rows if x.get("result")=="REJECTED_SOURCE_QA"}
 pending_ids={str(x["product_id"]) for x in pending_rows if x.get("result")!="REJECTED_SOURCE_QA"}
 dashboard=json.loads(STATUS.read_text(encoding="utf-8")) if STATUS.exists() else {}
-manual_qa_rejected_ids={str(x) for x in dashboard.get("qa_rejected_product_ids",[])}
+manual_qa_rejected_ids={str(x) for x in dashboard.get("manual_source_reject_ids",[])}
 published_ids={str(x.get("product_id")) for x in results.get("published",[]) if x.get("product_id") and str(x.get("product_id")) not in manual_qa_rejected_ids}
 backlog.update(pending_ids)
 backlog.difference_update(published_ids)
