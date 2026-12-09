@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T14:11:12.825541+00:00",
+  "updated_at": "2026-12-09T14:12:48.753Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Round 5 run 48318968270 fully completed and deployed. Round 6 run 48320802445 is now running with 20 discovery workers; prepare SUCCESS, 18 shards active and 2 queued at latest check. Retry queue push race fixed with fresh-main recompute and five push attempts. Do not count round-six candidates until aggregate and Neon sync finish.",
+  "site_status": "Rounds 1–5 completed; round 6 is running with 20 parallel shards. Main HTML currently has 586 dynamic candidate cards and 81 unique SKUs in the HTML-embedded media ledger; production-approved images remain 0. GitHub contains 1,287 image paths / 659 unique SKU IDs (1,254 WebP files). The 49 terminal QA holds remain protected. The retry registry contains 52 nonterminal manual source-reject SKUs plus one separately retained terminal source block; 25 legacy false-match/orphan SKUs are included in the current 200-SKU recovery wave.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -14704,7 +14704,6 @@
     "KBR-01-103",
     "KBR-02-114",
     "KBR-03-086",
-    "KBR-04-004",
     "KBR-04-005",
     "KBR-04-006",
     "KBR-04-008",
