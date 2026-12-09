@@ -380,7 +380,10 @@ def search_item(item):
         f'{query_name} {category_hint} exact object photograph no logo',
         f'"{name}" product image actual object no label no logo',
         f'{query_name} {aliases} unbranded isolated product close-up photograph',
-        f'"{query_name}" product photograph site:commons.wikimedia.org'
+        f'"{query_name}" product photograph site:commons.wikimedia.org',
+        f'{name} {category_hint} actual ingredient or object close-up photograph',
+        f'{query_name} {category} raw material product form photograph',
+        f'"{name}" वास्तविक उत्पाद फोटो बिना लोगो'
     ]
     queries=list(dict.fromkeys(q.strip() for q in query_specs if q.strip()))
     results=[]; seen=set()
@@ -389,7 +392,7 @@ def search_item(item):
         for attempt in range(3):
             try:
                 with DDGS(timeout=20) as ddgs:
-                    found=list(ddgs.images(q,max_results=35))
+                    found=list(ddgs.images(q,max_results=50))
                 if found: break
             except Exception:
                 time.sleep(0.7*(attempt+1))
@@ -416,30 +419,42 @@ def search_item(item):
     # Free/open-license fallback 1: Openverse commercial-use photographs.
     # License metadata is retained; no candidate is production-cleared automatically.
     if len(results)<8:
-        ov_query=f"{query_name} {aliases}".strip()[:200]
-        for x in openverse_image_search(ov_query,limit=10):
-            image_url=x.get("image_url"); page_url=x.get("source_page_url"); title=x.get("title","")
-            if not image_url or image_url in seen: continue
-            seen.add(image_url)
-            if source_blocked(page_url,image_url): continue
-            if NON_PRODUCT_SOURCE.search(title) or BAD.search(title+" "+image_url): continue
-            if not has_material_evidence(item,title+" "+x.get("tags",""),page_url,image_url): continue
-            title_tokens=toks(title+" "+x.get("tags","")+" "+urlparse(image_url).path.replace("-"," "))
-            overlap=len(expected & title_tokens)
-            if overlap<min_overlap or not passes_product_form_gate(item,title,page_url): continue
-            if not passes_critical_identity_gate(name,title_tokens): continue
-            results.append({
-                "image_url":image_url,"source_page_url":page_url,"title":title,
-                "query":"Openverse: "+ov_query,"overlap":overlap,
-                "license_name":x.get("license_name",""),
-                "license_url":x.get("license_url",""),
-                "artist":x.get("artist","")
-            })
+        ov_queries=list(dict.fromkeys([
+            f"{query_name} {aliases}".strip()[:200],
+            query_name[:200],
+            f"{name} {category_hint}".strip()[:200]
+        ]))
+        for ov_query in ov_queries:
+            for x in openverse_image_search(ov_query,limit=15):
+                image_url=x.get("image_url"); page_url=x.get("source_page_url"); title=x.get("title","")
+                if not image_url or image_url in seen: continue
+                seen.add(image_url)
+                if source_blocked(page_url,image_url): continue
+                if NON_PRODUCT_SOURCE.search(title) or BAD.search(title+" "+image_url): continue
+                evidence=title+" "+x.get("tags","")
+                if not has_material_evidence(item,evidence,page_url,image_url): continue
+                title_tokens=toks(evidence+" "+urlparse(image_url).path.replace("-"," "))
+                overlap=len(expected & title_tokens)
+                if overlap<min_overlap or not passes_product_form_gate(item,title+" "+x.get("tags",""),page_url): continue
+                if not passes_critical_identity_gate(name,title_tokens): continue
+                results.append({
+                    "image_url":image_url,"source_page_url":page_url,"title":title,
+                    "query":"Openverse: "+ov_query,"overlap":overlap,
+                    "license_name":x.get("license_name",""),
+                    "license_url":x.get("license_url",""),
+                    "artist":x.get("artist","")
+                })
+                if len(results)>=8: break
             if len(results)>=8: break
     # Free open-license repository fallback 2: Wikimedia Commons.
     # Rights metadata is retained, but all such assets remain UNKNOWN until rights review.
     if len(results)<8:
-        commons_queries=list(dict.fromkeys([query_name,f"{query_name} {aliases}"]))
+        commons_queries=list(dict.fromkeys([
+            query_name,
+            f"{query_name} {aliases}",
+            f"{name} {category_hint}",
+            f"{query_name} actual product photograph"
+        ]))
         for cq in commons_queries:
             for x in commons_image_search(cq,limit=30):
                 image_url=x.get("image_url"); page_url=x.get("source_page_url"); title=x.get("title","")
