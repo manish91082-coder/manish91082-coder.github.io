@@ -3,7 +3,7 @@
   "trigger": "start bounded retry controller",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-09T12:03:00+05:30",
-  "retry_attempt": 13,
-  "note": "Wave 9 run 48240924444 SUCCESS 20/20. Independent source QA retained 10 preview candidates, rejected 26 bad sources (29 total including initial rejects), and moved them to terminal source-QA hold. Code preflight 48244629128 PASS. Dispatch next 200 retryable untouched IDs only; dispatcher must exclude REJECTED_SOURCE_QA IDs from backlog. Keep all candidates preview-only; production eligible 0."
+  "created_at": "2026-12-09T12:12:00+05:30",
+  "retry_attempt": 14,
+  "note": "Wave 10 run 48244760084 SUCCESS 20/20; 14 raw candidates independently audited, 3 retained preview-only, 11 source/form mismatches terminal-held, 197 pending. Code preflight 48245569962 PASS including pinned wave 9/10 reject regressions, dashboard alternative preference and truthful HTML counters. Dispatch next 200 retryable IDs only; exclude all 40 terminal source-QA holds."
 }
