@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T12:05:00+05:30",
+  "updated_at": "2026-12-09T12:06:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Reconciled 2026-12-09: 1,156 GitHub WebP files / 592 unique SKU IDs; Neon candidate ledger 2,048 rows / 633 unique SKUs; 425 WEBP_READY, 281 rejected, 81 HTML_EMBEDDED. Dashboard currently 511 unique visible candidates; 81 preview embeds; 0 rights-cleared / production approved. Wave 9 source QA filtered 36 raw candidates to 10 preview-only and 190 pending/rejected. 29 source-QA rejects are terminal-held by dispatcher, not requeued. Wave 10 run 48244760084 dispatched 200 SKUs to 20 workers.",
+  "site_status": "Reconciled 2026-12-09: GitHub 1,156 WebP files / 592 unique SKU IDs. Neon 2,048 candidate rows / 633 unique SKUs; 425 WEBP_READY, 281 rejected, 81 HTML_EMBEDDED. Main dashboard renders 554 unique visible candidate SKUs after alternative restoration and rejected-source filtering; 81 are preview HTML embeds. Rights-cleared and production-approved remain 0. Wave 9 corrected to 10 retained / 190 pending; 29 source-QA rejects terminal-held. Wave 10 run 48244760084 is active with 200 SKUs / 20 workers.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -13168,12 +13168,12 @@
     "candidate_ledger_html_embedded_unique_skus": 81,
     "candidate_ledger_webp_ready_unique_skus": 425,
     "candidate_ledger_rejected_unique_skus": 281,
-    "candidate_visible_unique_skus": 511,
+    "candidate_visible_unique_skus": 554,
     "html_product_brand_pass_unique_skus": 75,
     "html_rights_pending_unique_skus": 81,
     "html_rights_cleared_unique_skus": 0,
     "production_eligible": 0,
-    "as_of": "2026-12-09T12:00:00+05:30",
+    "as_of": "2026-12-09T12:06:00+05:30",
     "qa_rejected_source_skus_total": 152,
     "qa_rejected_skus_with_alternative_candidates": 121,
     "qa_rejected_skus_still_hidden": 31
@@ -13218,7 +13218,7 @@
   },
   "main_html_image_unique_skus": 81,
   "preview_html_embedded_unique_skus": 81,
-  "preview_candidate_visible_unique_skus": 511,
+  "preview_candidate_visible_unique_skus": 554,
   "production_embedded_images": 0,
   "production_eligible": 0,
   "qa_rejected_source_sku_ids": [
