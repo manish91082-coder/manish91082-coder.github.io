@@ -12876,7 +12876,6 @@
     "KBR-02-023",
     "KBR-03-010",
     "KBR-04-004",
-    "KBR-04-008",
     "MP-0039",
     "MP-0058",
     "MP-0066",
@@ -12915,16 +12914,7 @@
     "LOCAL-0043",
     "MP-0070",
     "MP-0076",
-    "OPP-0048",
-    "OPP-0012",
-    "OPP-0085",
-    "OPP-0029",
-    "MP-0176",
-    "KBR-06-097",
-    "MP-0029",
-    "KBR-04-078",
-    "KBR-04-091",
-    "KBR-04-063"
+    "OPP-0048"
   ],
   "qa_hold_candidates": [
     {
@@ -13968,9 +13958,9 @@
     "html_rights_cleared_unique_skus": 0,
     "production_eligible": 0,
     "as_of": "2026-12-09",
-    "qa_rejected_source_skus_total": 185,
+    "qa_rejected_source_skus_total": 175,
     "qa_rejected_skus_with_alternative_candidates": 125,
-    "qa_rejected_skus_still_hidden": 60,
+    "qa_rejected_skus_still_hidden": 50,
     "main_html_static_sku_image_refs": 79,
     "main_html_dynamic_candidate_cards": 578,
     "main_html_unique_sku_images": 578,
@@ -14076,7 +14066,6 @@
     "KBR-02-085",
     "KBR-03-010",
     "KBR-04-004",
-    "KBR-04-008",
     "KBR-04-010",
     "KBR-04-015",
     "KBR-04-018",
@@ -14195,16 +14184,7 @@
     "MP-0070",
     "MP-0256",
     "MP-0076",
-    "OPP-0048",
-    "OPP-0012",
-    "OPP-0085",
-    "OPP-0029",
-    "MP-0176",
-    "KBR-06-097",
-    "MP-0029",
-    "KBR-04-078",
-    "KBR-04-091",
-    "KBR-04-063"
+    "OPP-0048"
   ],
   "qa_rejected_source_skus_total": 175,
   "qa_rejected_skus_with_alternative_candidates": 125,
@@ -14225,5 +14205,35 @@
     "MP-0245",
     "OPP-0017",
     "OPP-0075"
-  ]
+  ],
+  "manual_source_reject_ids": [
+    "FRD-063",
+    "KBR-01-047",
+    "KBR-02-114",
+    "KBR-04-008",
+    "OPP-0012",
+    "OPP-0085",
+    "OPP-0029",
+    "MP-0176",
+    "KBR-06-097",
+    "MP-0029",
+    "KBR-04-078",
+    "KBR-04-091",
+    "KBR-04-063"
+  ],
+  "manual_source_reject_reasons": {
+    "FRD-063": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed.",
+    "KBR-01-047": "Audited editorial page was not a product listing; alternative liquid-whey source still allowed.",
+    "KBR-02-114": "Briquetting-machine page was wrong product form; alternative biomass-block source still allowed.",
+    "KBR-04-008": "Bio-ethanol plant was not Bio-CNG; alternative Bio-CNG source still allowed.",
+    "KBR-04-078": "ESG agriculture editorial article was not a physical product; alternative product source still allowed.",
+    "KBR-04-091": "Packaging-trends editorial article was not a product pack; alternative source still allowed.",
+    "KBR-04-063": "Generic biological-treatment category page lacked exact SKU evidence; alternative source still allowed.",
+    "OPP-0012": "Raw paddy rice was not poha/flattened rice; alternative poha source still allowed.",
+    "OPP-0085": "Ready-made rasgulla gift pack was not chhena/rasgulla base; alternative source still allowed.",
+    "OPP-0029": "Loose moong dal was not moong badi/mangodi; alternative source still allowed.",
+    "MP-0176": "Single-ingredient kodo flour was not the kodo-kutki blend; alternative source still allowed.",
+    "KBR-06-097": "Cow-dung-cake-only pack was not the full village-industry mega pack; alternative source still allowed.",
+    "MP-0029": "Mustard oil was not the Morena mustard commodity; alternative mustard-seed source still allowed."
+  }
 }
