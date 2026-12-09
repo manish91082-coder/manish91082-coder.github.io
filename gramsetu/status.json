@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next retry wave queued: 200 untouched SKUs, 20 workers; source run 48312026378; backlog 482. Preview-only, production eligible 0.",
+  "site_status": "Recovery round 2 run 48312026378 COMPLETED: 20/20 shards and aggregate SUCCESS; Neon sync and GitHub gallery publication SUCCESS. 11 raw candidates were found; post-publication source/product-form audit rejected 7 mismatches, leaving 4 candidate-only images. 282/293 SKUs were no-clean-match or duplicate. Automatic dispatcher queued round 3 run 48312803215 for 200 pending IDs; 20 shards are running. Dynamic candidate pool after source-QA filters: 577 unique candidates; media-assets HTML embeds: 81 unique SKUs; production approved: 0.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -4718,13 +4718,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/KBR-04-008.webp",
       "source_page_url": "https://www.renatohitech.in/",
       "source_title": "Bio Ethanol Plant Manufacturer, Chemical Processing Plant at Best Price ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48312026378",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/KBR-04-008.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/KBR-04-008.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Industrial Bio-CNG SKU matched a bio-ethanol plant listing; different gas/fuel product."
     },
     {
       "product_id": "KBR-04-010",
@@ -7118,13 +7120,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/KBR-06-097.webp",
       "source_page_url": "https://ksheerdham.milkmaster.co/products/a2-gir-cow-dung-cake-mega-pack",
       "source_title": "A2 Gir Cow Dung Cake Mega Pack | ksheerdham | Powered by MilkMaster",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48312026378",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/KBR-06-097.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/KBR-06-097.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Village-industry mega pack SKU matched a cow-dung-cake-only mega pack; incomplete pack identity."
     },
     {
       "product_id": "KBR-06-100",
@@ -7508,13 +7512,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/MP-0029.webp",
       "source_page_url": "https://www.indiamart.com/proddetail/bhog-shringar-kachi-ghani-mustard-oil-27552416330.html",
       "source_title": "Bhog Shringar Kachi Ghani Mustard Oil at ₹ 82/bottle | Morena | ID ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48312026378",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/MP-0029.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/MP-0029.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Morena mustard SKU matched mustard oil; wrong commodity/product form."
     },
     {
       "product_id": "MP-0033",
@@ -8858,13 +8864,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/MP-0176.webp",
       "source_page_url": "https://www.daraz.pk/products/kodo-millet-flour-454g-i429880879.html",
       "source_title": "Kodo Millet Flour-454g | Daraz.pk",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48312026378",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/MP-0176.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/MP-0176.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Kodo-kutki flour blend SKU matched single-ingredient kodo millet flour; incomplete product identity."
     },
     {
       "product_id": "MP-0177",
@@ -9308,13 +9316,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/OPP-0012.webp",
       "source_page_url": "https://www.indiamart.com/proddetail/organic-paddy-rice-2850325908830.html",
       "source_title": "Brown Organic Paddy Rice, Packaging Type: Loose, High Protein at ₹ 50 ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48312026378",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/OPP-0012.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/OPP-0012.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Poha/flattened rice SKU matched raw paddy rice; wrong processing form."
     },
     {
       "product_id": "OPP-0014",
@@ -9398,13 +9408,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/OPP-0029.webp",
       "source_page_url": "https://www.indiamart.com/shubham-agro-industries/moong-dal.html",
       "source_title": "Moong Dal - Green Gram Moong Manufacturer from Latur",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48312026378",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/OPP-0029.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/OPP-0029.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Moong badi/mangodi SKU matched loose moong dal; wrong processed product form."
     },
     {
       "product_id": "OPP-0037",
@@ -9758,13 +9770,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/OPP-0085.webp",
       "source_page_url": "https://www.tradeindia.com/products/rasgulla-gift-pack-with-9-months-of-shelf-life-8473228.html",
       "source_title": "Indian Sweet Rasgulla Gift Pack 1 Kg at Best Price in Bhiwani | Ganpati ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48312026378",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/OPP-0085.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/OPP-0085.webp",
+      "review_status": "SOURCE_QA_REJECTED",
+      "source_qa_reason": "Chhena/rasgulla base SKU matched a ready-made rasgulla gift pack; wrong product form."
     },
     {
       "product_id": "OPP-0086",
@@ -12696,7 +12710,10 @@
     "source_qa_rejected": 0,
     "duplicate_binary_rejected": 1,
     "commons_candidates": 0,
-    "commons_license_sample": ""
+    "commons_license_sample": "",
+    "usable_candidate_images_after_source_qa": 4,
+    "source_qa_rejected_after_audit": 7,
+    "neon_sync_status": "SUCCESS"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -12846,7 +12863,13 @@
     "LOCAL-0043",
     "MP-0070",
     "MP-0076",
-    "OPP-0048"
+    "OPP-0048",
+    "OPP-0012",
+    "OPP-0085",
+    "OPP-0029",
+    "MP-0176",
+    "KBR-06-097",
+    "MP-0029"
   ],
   "qa_hold_candidates": [
     {
@@ -13806,7 +13829,16 @@
     "total_shards": 20,
     "workflow_status": "IN_PROGRESS",
     "policy": "BRAND-FREE-v2",
-    "production_eligible": 0
+    "production_eligible": 0,
+    "round_2_run_id": "48312026378",
+    "round_2_requested_skus": 293,
+    "round_2_raw_candidates": 11,
+    "round_2_source_qa_rejected": 7,
+    "round_2_usable_candidates": 4,
+    "round_2_pending": 282,
+    "round_3_run_id": "48312803215",
+    "round_3_requested_skus": 200,
+    "round_3_status": "RUNNING"
   },
   "retry_dispatcher": {
     "recovery_aware": true,
@@ -13921,7 +13953,7 @@
   },
   "main_html_image_unique_skus": 81,
   "preview_html_embedded_unique_skus": 81,
-  "preview_candidate_visible_unique_skus": 584,
+  "preview_candidate_visible_unique_skus": 577,
   "production_embedded_images": 0,
   "production_eligible": 0,
   "qa_rejected_source_sku_ids": [
@@ -14099,7 +14131,13 @@
     "MP-0070",
     "MP-0256",
     "MP-0076",
-    "OPP-0048"
+    "OPP-0048",
+    "OPP-0012",
+    "OPP-0085",
+    "OPP-0029",
+    "MP-0176",
+    "KBR-06-097",
+    "MP-0029"
   ],
   "qa_rejected_source_skus_total": 175,
   "qa_rejected_skus_with_alternative_candidates": 125,
