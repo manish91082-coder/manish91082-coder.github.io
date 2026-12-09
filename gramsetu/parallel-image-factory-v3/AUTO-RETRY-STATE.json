@@ -4224,7 +4224,7 @@
     ],
     "pages_deployment_latest": "Pending final check; newer main commits superseded several intermediate Pages runs."
   },
-  "updated_at": "2026-12-09T15:32:23.776Z",
+  "updated_at": "2026-12-09T17:32:00Z",
   "recovery_round_7": {
     "status": "COMPLETED",
     "run_id": "48322243876",
@@ -4409,5 +4409,40 @@
     "raw_candidates": 18,
     "production_eligible": 0,
     "note": "Ten retained candidates quarantined after source-title/product-form/brand/editorial audit. Their exact URLs/titles are excluded from future retry search. Other retained candidates remain preview-only pending visual and rights QA."
+  },
+  "recovery_round_12": {
+    "status": "COMPLETED_CANDIDATE_ONLY_AUDIT_REQUIRED",
+    "run_id": "48360587546",
+    "diagnostic_run_id": "48359831784",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T172116Z.json",
+    "requested_skus": 200,
+    "parallel_workers": 20,
+    "completed_discovery_shards": 20,
+    "aggregate_status": "SUCCESS",
+    "neon_sync_status": "SUCCESS",
+    "neon_rows_verified": 17,
+    "raw_candidate_images": 18,
+    "retained_before_manual_audit": 17,
+    "source_qa_rejected_workflow": 1,
+    "source_qa_rejected_after_manual_audit": 10,
+    "provisional_candidates_after_manual_audit": 7,
+    "pending_or_skipped": 183,
+    "zero_download_candidate_skus": 70,
+    "gallery_published": true,
+    "pages_deployment_run_id": "48361792230",
+    "pages_deployment_status": "SUCCESS",
+    "manual_source_reject_ids": [
+      "OPP-0017",
+      "OPP-0085",
+      "FRD-062",
+      "KBR-02-046",
+      "OPP-0111",
+      "MP-0251",
+      "FRD-024",
+      "KBR-02-059",
+      "OPP-0063",
+      "LOCAL-0067"
+    ],
+    "note": "20-SKU provider diagnostic showed 4559 DDGS, 793 Bing, 1 Openverse and 266 Commons raw results; 17/20 SKUs had no candidate download attempt. Ten of 17 retained candidates were quarantined by exact source/product-form/editorial/brand audit. Remaining seven are preview-only and rights UNKNOWN. No production approval."
   }
 }
