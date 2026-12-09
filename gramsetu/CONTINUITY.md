@@ -4399,3 +4399,12 @@
 - Added 56 Hindi-to-English product seed mappings in `scripts/gramsetu_fast_image_wave_v7.py` for barnyard/foxtail millet, sattu, chaas, daliya, puffed rice, khoya, semolina, maida, jaggery, cowpea, vermicompost, fenugreek, moth beans, spices, papad/badi, amla, orange, guava, sitaphal, cleaning liquids and edible oils. Hindi-only product names now use a one-token search overlap only while all source, material, product-form, OCR and critical-identity gates remain active.
 - Added SKU-form-specific checks for these staples, cleaners and oils to avoid converting higher retrieval recall into wrong product-form matches. V7 code preflight `48335556343` SUCCESS; latest Pages run `48335554629` SUCCESS. Two intermediate syntax-preflight failures from an incomplete dictionary close were corrected before the successful preflight; no failed code version is used for Round 11.
 - Next bounded retry wave should use the updated worker, query seeds and form gates. Compare candidate retrieval rate against Round 10 baseline: 9 raw candidates / 200 requested, with 131 zero-candidate SKUs. Keep the strict brand-free and product-form gates; production eligible remains 0.
+
+
+## V7 Recovery Resume — Round 11 dispatched with improved Hindi search seeds — 2026-12-09 20:47 IST
+
+- Round 10 publication and Pages deployment completed successfully; final audited metrics and search-yield remediation are recorded above.
+- Retry dispatcher run `48335895609` committed and dispatched Round 11 V7 run `48335948499`. Prepare SUCCESS; 20 discovery shards have started; aggregate, Neon, gallery and Pages are pending.
+- Active manifest: `gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T152440Z.json`, exactly 200 SKUs. It carries 30 exact rejected-source URL/title references across 25 selected SKUs; all 30 URL/title pairs were checked against the current canonical source-reject registry. Round 8 reject IDs KBR-04-008 and KBR-04-063 are selected; the remaining prior Round 8, Round 9 and Round 10 rejected IDs remain in backlog where not selected.
+- Round 11 is the first wave using 56 Hindi-to-English seed mappings, Hindi-only one-token retrieval threshold, and 43 SKU-specific product-form gates for staple, dairy, oil and cleaning SKUs. Compare retrieval yield with Round 10 baseline (131 zero-candidate SKUs); do not relax OCR, source, brand or exact-form checks.
+- Recovery backlog after dispatch: 455 IDs. Production eligibility remains 0. Continue only GramSetu V7; verify all 20 shards, aggregate, Neon, gallery, Pages and post-publication source QA.
