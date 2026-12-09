@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T17:52:11.362Z",
+  "updated_at": "2026-12-09T17:53:13.507831+00:00",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -15,7 +15,7 @@
   "visual_brand_screen_pass": 64,
   "full_resolution_review_pass": 62,
   "human_approved": 0,
-  "new_webp_files": 938,
+  "new_webp_files": 944,
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
@@ -128,9 +128,9 @@
       "product_id": "CRAFT-0006",
       "product_name": "कस्टम नाम / घर / संस्था commissioned folk painting",
       "category": "crafts",
-      "image_url": "https://cdn.mos.cms.futurecdn.net/xZ8Xf5xhzvroWRrAv4EfLi.jpg",
-      "source_page_url": "https://www.inkl.com/news/amazon-has-a-new-logo-but-you-probably-didn-t-notice",
-      "source_title": "Amazon has a new logo (but you probably didn’t notice) [candidate 2]",
+      "image_url": "https://www.gonukkad.com/wp-content/themes/gonukkadv2/assets/images/logo/amazon-logo.png",
+      "source_page_url": "https://www.gonukkad.com/blog/amazon-great-indian-festival-sale",
+      "source_title": "Amazon Great Indian Festival Sale 2026: Optimizing Inventory for Small ... [candidate 1]",
       "asset_status": "REMOTE_CANDIDATE",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
@@ -248,9 +248,9 @@
       "product_id": "CRAFT-0015",
       "product_name": "हैंड ब्लॉक प्रिंट home décor fabric",
       "category": "textiles",
-      "image_url": "https://www.warrenphotographic.co.uk/photography/bigs/00097-Hen-and-chicks-in-motion.jpg",
-      "source_page_url": "https://www.warrenphotographic.co.uk/00097-hen-and-chicks-in-motion",
-      "source_title": "Hen and chicks in motion photo WP00097 [candidate 3]",
+      "image_url": "https://thumbs.dreamstime.com/b/hen-her-chicks-mother-35957274.jpg",
+      "source_page_url": "https://www.dreamstime.com/stock-images-hen-her-chicks-mother-image35957274",
+      "source_title": "Hen and her chicks stock photo. Image of beautiful, food - 35957274 [candidate 1]",
       "asset_status": "REMOTE_CANDIDATE",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
@@ -1403,7 +1403,7 @@
       "product_id": "FRD-011",
       "product_name": "मक्का आटा",
       "category": "flours",
-      "image_url": "https://staticcookist.akamaized.net/wp-content/uploads/sites/22/2022/12/iStock-1066358590.jpg",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/FRD-011.webp",
       "source_page_url": "https://healtheh.com/blog/cornstarch-vs-corn-flour/",
       "source_title": "Cornstarch Vs Corn Flour: Key Differences",
       "asset_status": "WEBP_READY",
@@ -1411,8 +1411,8 @@
       "brand_status": "PASS",
       "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269-SHARD-14",
-      "public_object_key": "source:https://staticcookist.akamaized.net/wp-content/uploads/sites/22/2022/12/iStock-1066358590.jpg"
+      "batch_id": "GRAMSETU-V7-RUN-48008559269",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/FRD-011.webp"
     },
     {
       "product_id": "FRD-012",
@@ -1493,16 +1493,16 @@
       "product_id": "FRD-018",
       "product_name": "सूजी",
       "category": "flours",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/FRD-018.webp",
-      "source_page_url": "https://ootymart.com/product/rava-500g-sooji-ooty-home-delivery/",
-      "source_title": "Rava 500g Online Fresh Sooji Semolina Ooty Home Delivery - Ooty Mart",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/FRD-018.webp",
+      "source_page_url": "https://www.indiamart.com/proddetail/semolina-suji-rava-23392387233.html",
+      "source_title": "Semolina Suji Rava, 1Kg at Rs 40/kg in Gangawati | ID: 23392387233",
       "asset_status": "WEBP_READY",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48360587546",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/FRD-018.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48366648657",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/FRD-018.webp"
     },
     {
       "product_id": "FRD-021",
@@ -1538,16 +1538,16 @@
       "product_id": "FRD-024",
       "product_name": "चना दाल",
       "category": "pulses",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/FRD-024.webp",
-      "source_page_url": "https://healthjade.com/lentils/",
-      "source_title": "Lentils - Nutrition Facts, Carbs, Protein & Calories - Health Benefits",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48322243876/gallery/images/FRD-024.webp",
+      "source_page_url": "https://www.turkishexporter.net/en/pulses-chickpea-tr-425352",
+      "source_title": "Pulses - Chickpea",
       "asset_status": "WEBP_READY",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48360587546",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/FRD-024.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48322243876",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48322243876/gallery/images/FRD-024.webp"
     },
     {
       "product_id": "FRD-029",
@@ -1763,16 +1763,16 @@
       "product_id": "FRD-062",
       "product_name": "शहद",
       "category": "pantry",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/FRD-062.webp",
-      "source_page_url": "https://favpng.com/png_view/sauces-cuisine-honey-background-png/rBhtPgch",
-      "source_title": "Honey Background, PNG, 1440x900px, Watercolor, Cuisine, Food, Fruit, Fruit Preserves Download Free",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/FRD-062.webp",
+      "source_page_url": "https://estonfoods.com.ng/shop/pure-natural-honey/",
+      "source_title": "Natural Honey (unbranded) - Eston Foods",
       "asset_status": "WEBP_READY",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48360587546",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/FRD-062.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48366648657",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/FRD-062.webp"
     },
     {
       "product_id": "FRD-063",
@@ -1973,7 +1973,7 @@
       "product_id": "KBR-01-013",
       "product_name": "छाछ (Buttermilk)",
       "category": "dairy",
-      "image_url": "https://img.drz.lazcdn.com/static/pk/p/99bacd6ce4ad4594a33daecbbc00cc53.jpg_720x720q80.jpg",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/KBR-01-013.webp",
       "source_page_url": "https://www.daraz.pk/products/fresh-buttermakhan-1kg-100-pure-i472945992.html",
       "source_title": "Fresh Butter(Makhan) 1kg 100% Pure | Daraz.pk",
       "asset_status": "REJECTED",
@@ -1981,8 +1981,8 @@
       "brand_status": "PASS",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48006382243-SHARD-09",
-      "public_object_key": "source:https://img.drz.lazcdn.com/static/pk/p/99bacd6ce4ad4594a33daecbbc00cc53.jpg_720x720q80.jpg"
+      "batch_id": "GRAMSETU-V7-RUN-48006382243",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/KBR-01-013.webp"
     },
     {
       "product_id": "KBR-01-016",
@@ -2003,7 +2003,7 @@
       "product_id": "KBR-01-017",
       "product_name": "लो-फैट पनीर (Low Fat Paneer)",
       "category": "dairy",
-      "image_url": "https://prod-spinneys-cdn-new.azureedge.net/media/cache/ea/be/eabe0e86e5f9ef1b4cc0c010d1759932.jpg",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/KBR-01-017.webp",
       "source_page_url": "https://www.spinneys.com/en-ae/catalogue/chicken-tikka-masala_32834/",
       "source_title": "Fresh Paneer Cheese KG - Spinneys United Arab Emirates",
       "asset_status": "REJECTED",
@@ -2011,8 +2011,8 @@
       "brand_status": "PASS",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48006382243-SHARD-12",
-      "public_object_key": "source:https://prod-spinneys-cdn-new.azureedge.net/media/cache/ea/be/eabe0e86e5f9ef1b4cc0c010d1759932.jpg"
+      "batch_id": "GRAMSETU-V7-RUN-48006382243",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/KBR-01-017.webp"
     },
     {
       "product_id": "KBR-01-018",
@@ -2198,7 +2198,7 @@
       "product_id": "KBR-01-033",
       "product_name": "आम श्रीखंड (Mango Shrikhand)",
       "category": "dairy",
-      "image_url": "https://myfoodstory.com/wp-content/uploads/2022/05/Mango-Shrikhand-1-1024x1536.jpg",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-01-033.webp",
       "source_page_url": "https://myfoodstory.com/mango-shrikhand/",
       "source_title": "Mango Shrikhand - My Food Story",
       "asset_status": "WEBP_READY",
@@ -2206,8 +2206,8 @@
       "brand_status": "PASS",
       "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269-SHARD-19",
-      "public_object_key": "source:https://myfoodstory.com/wp-content/uploads/2022/05/Mango-Shrikhand-1-1024x1536.jpg"
+      "batch_id": "GRAMSETU-V7-RUN-48008559269",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-01-033.webp"
     },
     {
       "product_id": "KBR-01-034",
@@ -2243,7 +2243,7 @@
       "product_id": "KBR-01-036",
       "product_name": "मिल्क शेक (Milk Shake)",
       "category": "dairy",
-      "image_url": "https://images.milkandmore.co.uk/image/upload/w_iw/f_auto,q_auto:eco/d_back_up_image.jpg,w_1200,c_scale/v1/products/75103_2.jpg",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-01-036.webp",
       "source_page_url": "https://www.milkandmore.co.uk/Fresh-Milk-Delivery/Milkshakes-Delivery/Strawberry-Milk-Delivery/Derby-Hill-Dairy-Strawberry-Milkshake-in-Glass,-568ml,-1pt/p/75103",
       "source_title": "Derby Hill Dairy Strawberry Milkshake in Glass | Milk & More",
       "asset_status": "WEBP_READY",
@@ -2251,14 +2251,14 @@
       "brand_status": "PASS",
       "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269-SHARD-01",
-      "public_object_key": "source:https://images.milkandmore.co.uk/image/upload/w_iw/f_auto,q_auto:eco/d_back_up_image.jpg,w_1200,c_scale/v1/products/75103_2.jpg"
+      "batch_id": "GRAMSETU-V7-RUN-48008559269",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-01-036.webp"
     },
     {
       "product_id": "KBR-01-037",
       "product_name": "फ्लेवर मिल्क (Flavoured Milk)",
       "category": "dairy",
-      "image_url": "https://actnss.org/wordpress/wp-content/uploads/2022/08/milk-splashing-strawberry-chocolate.jpg",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-01-037.webp",
       "source_page_url": "https://actnss.org/resources/is-flavoured-milk-good-for-kids/",
       "source_title": "Is flavoured milk good for kids? | ACT Nutrition Support Service",
       "asset_status": "WEBP_READY",
@@ -2266,8 +2266,8 @@
       "brand_status": "PASS",
       "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269-SHARD-02",
-      "public_object_key": "source:https://actnss.org/wordpress/wp-content/uploads/2022/08/milk-splashing-strawberry-chocolate.jpg"
+      "batch_id": "GRAMSETU-V7-RUN-48008559269",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-01-037.webp"
     },
     {
       "product_id": "KBR-01-038",
@@ -2513,7 +2513,7 @@
       "product_id": "KBR-01-055",
       "product_name": "डेयरी व्हाइटनर (Dairy Whitener)*",
       "category": "dairy",
-      "image_url": "https://steragro.com/wp-content/uploads/2025/08/Dairy-Whitener.png",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-055.webp",
       "source_page_url": "https://steragro.com/our-products/",
       "source_title": "Premium Dairy Products Manufacturer & Suppliers | Nova Dairy India",
       "asset_status": "REJECTED",
@@ -2521,8 +2521,8 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48240924444-SHARD-06",
-      "public_object_key": "source:https://steragro.com/wp-content/uploads/2025/08/Dairy-Whitener.png"
+      "batch_id": "GRAMSETU-V7-RUN-48240924444",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-01-055.webp"
     },
     {
       "product_id": "KBR-01-056",
@@ -3533,7 +3533,7 @@
       "product_id": "KBR-02-018",
       "product_name": "गोबर ग्रैन्यूल (Cow Dung Granules)",
       "category": "gobar",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-02-018.webp",
+      "image_url": "https://www.biofertilizermachine.com/wp-content/uploads/2019/01/Organic-fertilizer-granules-2-2.jpg",
       "source_page_url": "https://www.biofertilizermachine.com/cow-dung-organic-fertilizer-production-line/",
       "source_title": "Cow Dung Organic Fertilizer Production Line - bio pellet fertilizer ...",
       "asset_status": "WEBP_READY",
@@ -3541,8 +3541,8 @@
       "brand_status": "PASS",
       "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-02-018.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48008559269-SHARD-02",
+      "public_object_key": "source:https://www.biofertilizermachine.com/wp-content/uploads/2019/01/Organic-fertilizer-granules-2-2.jpg"
     },
     {
       "product_id": "KBR-02-021",
@@ -3578,7 +3578,7 @@
       "product_id": "KBR-02-023",
       "product_name": "पूजा धूप पाउडर (Dhoop Powder)",
       "category": "gobar",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-02-023.webp",
+      "image_url": "https://5.imimg.com/data5/SELLER/Default/2025/11/562814388/OK/EH/UE/234587151/cow-dung-dhoop-handmade-herbal-dhoop-with-gomay-guggal-loban-ghee-camphor-pack-of-30-1000x1000.jpg",
       "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-handmade-guggal-dhoop-2858001551373.html",
       "source_title": "Cow Dung Handmade Guggal Dhoop at ₹ 190/pack | Guggal Dhoop Original in ...",
       "asset_status": "REJECTED",
@@ -3586,8 +3586,8 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48240924444",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/KBR-02-023.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48240924444-SHARD-09",
+      "public_object_key": "source:https://5.imimg.com/data5/SELLER/Default/2025/11/562814388/OK/EH/UE/234587151/cow-dung-dhoop-handmade-herbal-dhoop-with-gomay-guggal-loban-ghee-camphor-pack-of-30-1000x1000.jpg"
     },
     {
       "product_id": "KBR-02-024",
@@ -3623,7 +3623,7 @@
       "product_id": "KBR-02-026",
       "product_name": "गोबर गणेश प्रतिमा (Cow Dung Ganesh Idol)",
       "category": "gobar",
-      "image_url": "https://st1.photogallery.ind.sh/wp-content/uploads/indiacom/ganeshs-idol-made-of-cow-dung-201609-1473665637.jpg?impolicy=Medium_Widthonly&w=700",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-02-026.webp",
       "source_page_url": "https://www.india.com/photos/mix-bag/9-innovative-ways-of-celebrating-this-ganesh-chaturthi-in-eco-friendly-manner-80503/ganeshs-idol-made-of-cow-dung-80513/",
       "source_title": "Ganesh’s idol made of cow dung",
       "asset_status": "WEBP_READY",
@@ -3631,14 +3631,14 @@
       "brand_status": "PASS",
       "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269-SHARD-09",
-      "public_object_key": "source:https://st1.photogallery.ind.sh/wp-content/uploads/indiacom/ganeshs-idol-made-of-cow-dung-201609-1473665637.jpg?impolicy=Medium_Widthonly&w=700"
+      "batch_id": "GRAMSETU-V7-RUN-48008559269",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-02-026.webp"
     },
     {
       "product_id": "KBR-02-027",
       "product_name": "गोबर लक्ष्मी प्रतिमा (Cow Dung Lakshmi Idol)",
       "category": "gobar",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-02-027.webp",
+      "image_url": "https://www.gaonkihaat.com/wp-content/uploads/2022/09/DSC_8745-1024x683.jpg",
       "source_page_url": "https://www.gaonkihaat.com/product/lakhsmi-ji-idol-made-with-desi-cow-dung/",
       "source_title": "Lakhsmi Ji Idol Made with Desi Cow Dung – Gaon Ki Haat",
       "asset_status": "WEBP_READY",
@@ -3646,8 +3646,8 @@
       "brand_status": "PASS",
       "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-02-027.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48008559269-SHARD-10",
+      "public_object_key": "source:https://www.gaonkihaat.com/wp-content/uploads/2022/09/DSC_8745-1024x683.jpg"
     },
     {
       "product_id": "KBR-02-028",
@@ -3818,16 +3818,16 @@
       "product_id": "KBR-02-046",
       "product_name": "गोबर ध्वनि रोधक पैनल (Acoustic Panel)",
       "category": "gobar",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/KBR-02-046.webp",
+      "image_url": "https://images.squarespace-cdn.com/content/v1/53d29022e4b052a8d0309722/1728932410930-DV6FN8K9IXOZW6JG8WMQ/GoBar.jpg",
       "source_page_url": "http://www.coregeek.net/woodshopblog/acousticbuild1",
       "source_title": "Building An Acoustic Guitar For The First Time - Part 1: Planning and Prepping — Coregeek",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REMOTE_CANDIDATE",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48360587546",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/KBR-02-046.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48360587546-SHARD-03",
+      "public_object_key": "source:https://images.squarespace-cdn.com/content/v1/53d29022e4b052a8d0309722/1728932410930-DV6FN8K9IXOZW6JG8WMQ/GoBar.jpg"
     },
     {
       "product_id": "KBR-02-047",
@@ -3893,7 +3893,7 @@
       "product_id": "KBR-02-055",
       "product_name": "गोबर माइक्रोबियल कम्पोस्ट (Microbial Compost)",
       "category": "gobar",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-02-055.webp",
+      "image_url": "https://agamonibagansomadhan.com/storage/2025/06/Gobor-Sar-Organic-Compost.jpg",
       "source_page_url": "https://agamonibagansomadhan.com/product/gobor-shar-cow-dung-manure/",
       "source_title": "গোবর সার (Cow Dung) : ২ কেজি - আগমনী বাগান সমাধান",
       "asset_status": "REJECTED",
@@ -3901,8 +3901,8 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48244760084",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-02-055.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48244760084-SHARD-05",
+      "public_object_key": "source:https://agamonibagansomadhan.com/storage/2025/06/Gobor-Sar-Organic-Compost.jpg"
     },
     {
       "product_id": "KBR-02-056",
@@ -3923,16 +3923,16 @@
       "product_id": "KBR-02-059",
       "product_name": "गोबर पशु बिछावन (Animal Bedding)",
       "category": "gobar",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/KBR-02-059.webp",
+      "image_url": "https://livestockanimalnews.com/wp-content/uploads/2024/03/dowdunk.png",
       "source_page_url": "https://livestockanimalnews.com/earn-more-money-from-cow-dung-animal-husbandry/",
       "source_title": "Animal Husbandry: गोबर एक कमाई अनेक... कैसे बढ़ा सकते हैं पशु पालक अपनी आमदनी, जानें यहां ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REMOTE_CANDIDATE",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48360587546",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/KBR-02-059.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48360587546-SHARD-10",
+      "public_object_key": "source:https://livestockanimalnews.com/wp-content/uploads/2024/03/dowdunk.png"
     },
     {
       "product_id": "KBR-02-061",
@@ -4178,7 +4178,7 @@
       "product_id": "KBR-02-100",
       "product_name": "गोबर ईको मल्टीपरपज़ ब्लॉक (Eco Multipurpose Block)",
       "category": "gobar",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-02-100.webp",
+      "image_url": "https://cowmade.com/cdn/shop/files/eco-friendly-recycling-concept.jpg?v=1714542658&width=1750",
       "source_page_url": "https://cowmade.com/",
       "source_title": "Cowmade - Sustainable Handcrafted Cow Dung Products",
       "asset_status": "REJECTED",
@@ -4186,8 +4186,8 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48244760084",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-02-100.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48244760084-SHARD-01",
+      "public_object_key": "source:https://cowmade.com/cdn/shop/files/eco-friendly-recycling-concept.jpg?v=1714542658&width=1750"
     },
     {
       "product_id": "KBR-02-106",
@@ -4493,7 +4493,7 @@
       "product_id": "KBR-03-042",
       "product_name": "हर्बल हेयर ऑयल बेस (Herbal Hair Oil Base)",
       "category": "gomutra",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-03-042.webp",
+      "image_url": "https://cdn.nmz5.de/v2/plain-cake-860195/netmed/wrkr/products/assets/item/free/resize-w:400/GuAH5ofwKp-krishnas_herbal_ayurveda_gomutra_ark_tharparkar_cow_1000_ml_204659_3_4.jpg",
       "source_page_url": "https://www.netmeds.com/product/krishnas-herbal-ayurveda-gomutra-ark-tharparkar-cow-1000-ml-lui4h1-8309054",
       "source_title": "Buy Krishna's Herbal & Ayurveda Gomutra Ark (Tharparkar Cow) 1000 ml ...",
       "asset_status": "REJECTED",
@@ -4501,8 +4501,8 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48244760084",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-03-042.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48244760084-SHARD-12",
+      "public_object_key": "source:https://cdn.nmz5.de/v2/plain-cake-860195/netmed/wrkr/products/assets/item/free/resize-w:400/GuAH5ofwKp-krishnas_herbal_ayurveda_gomutra_ark_tharparkar_cow_1000_ml_204659_3_4.jpg"
     },
     {
       "product_id": "KBR-03-043",
@@ -5123,7 +5123,7 @@
       "product_id": "KBR-04-005",
       "product_name": "संपीड़ित बायोगैस (Compressed Biogas)",
       "category": "biogas",
-      "image_url": "https://5.imimg.com/data5/SELLER/Default/2024/8/439671293/DM/JW/KP/867078/commercial-compressed-biogas-plant-1000x1000.jpg",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-04-005.webp",
       "source_page_url": "https://www.indiamart.com/proddetail/commercial-compressed-biogas-plant-2854575059455.html",
       "source_title": "Commercial Compressed Biogas Plant at ₹ 350000000/plant | Biogas Plant ...",
       "asset_status": "REJECTED",
@@ -5131,14 +5131,14 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48316872177-SHARD-14",
-      "public_object_key": "source:https://5.imimg.com/data5/SELLER/Default/2024/8/439671293/DM/JW/KP/867078/commercial-compressed-biogas-plant-1000x1000.jpg"
+      "batch_id": "GRAMSETU-V7-RUN-48316872177",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-04-005.webp"
     },
     {
       "product_id": "KBR-04-006",
       "product_name": "बायो-CNG (Bio-CNG)",
       "category": "biogas",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-04-006.webp",
+      "image_url": "https://media.licdn.com/dms/image/v2/D5612AQG11y-t63ygBQ/article-cover_image-shrink_720_1280/B56ZT.1JVVHEAY-/0/1739442136767?e=2147483647&v=beta&t=pGzlmb3oqTac67BQgr4QNb0gl0pQQi8utv3lI_463-I",
       "source_page_url": "https://www.linkedin.com/pulse/how-bio-cng-revolutionizing-transport-sector-ftppc",
       "source_title": "How Bio-CNG is Revolutionizing the Transport Sector",
       "asset_status": "REJECTED",
@@ -5146,8 +5146,8 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48316872177",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48316872177/gallery/images/KBR-04-006.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48316872177-SHARD-15",
+      "public_object_key": "source:https://media.licdn.com/dms/image/v2/D5612AQG11y-t63ygBQ/article-cover_image-shrink_720_1280/B56ZT.1JVVHEAY-/0/1739442136767?e=2147483647&v=beta&t=pGzlmb3oqTac67BQgr4QNb0gl0pQQi8utv3lI_463-I"
     },
     {
       "product_id": "KBR-04-007",
@@ -5288,7 +5288,7 @@
       "product_id": "KBR-04-019",
       "product_name": "ग्रामीण ऊर्जा पैक (Rural Energy Pack)",
       "category": "biogas",
-      "image_url": "https://cfrouting.zoeysite.com/cdn-cgi/image/format=auto,fit=scale-down,quality=70/https://s3.amazonaws.com/zcom-media/sites/a0i0L00000VH4TSQA1/media/catalog/product/h/y/hy-16c-2000_1.png",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-019.webp",
       "source_page_url": "https://www.industrykitchens.com.au/biopak-hy-16c-2000-16cm-unbranded-wood-spork-bulk-pack",
       "source_title": "BioPak - Unbranded Wood Spork - Bulk Pack | Industry Kitchens",
       "asset_status": "REJECTED",
@@ -5296,8 +5296,8 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48244760084-SHARD-15",
-      "public_object_key": "source:https://cfrouting.zoeysite.com/cdn-cgi/image/format=auto,fit=scale-down,quality=70/https://s3.amazonaws.com/zcom-media/sites/a0i0L00000VH4TSQA1/media/catalog/product/h/y/hy-16c-2000_1.png"
+      "batch_id": "GRAMSETU-V7-RUN-48244760084",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48244760084/gallery/images/KBR-04-019.webp"
     },
     {
       "product_id": "KBR-04-020",
@@ -6203,7 +6203,7 @@
       "product_id": "KBR-04-091",
       "product_name": "सस्टेनेबल एग्री पैक (Sustainable Agriculture Pack)",
       "category": "biogas",
-      "image_url": "https://packnfresh.com/wp-content/uploads/2025/07/Sustainable-Packaging-Ideas-1000x1000.jpg",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48312803215/gallery/images/KBR-04-091.webp",
       "source_page_url": "https://packnfresh.com/the-10-most-innovative-sustainable-packaging-ideas-for-2025/",
       "source_title": "Top 10 Sustainable Packaging Trends for Food Brands | Pack’n Fresh",
       "asset_status": "REJECTED",
@@ -6211,8 +6211,8 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48312803215-SHARD-05",
-      "public_object_key": "source:https://packnfresh.com/wp-content/uploads/2025/07/Sustainable-Packaging-Ideas-1000x1000.jpg"
+      "batch_id": "GRAMSETU-V7-RUN-48312803215",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312803215/gallery/images/KBR-04-091.webp"
     },
     {
       "product_id": "KBR-04-092",
@@ -6758,9 +6758,9 @@
       "product_id": "KBR-05-044",
       "product_name": "पंचगव्य डेयरी शेड क्लीनर (Dairy Shed Cleaner)",
       "category": "panchagavya",
-      "image_url": "https://image1.slideserve.com/2076748/temperature-senses-l.jpg",
-      "source_page_url": "https://www.slideserve.com/lacey/chapter-10-the-senses",
-      "source_title": "PPT - Chapter 10 The Senses PowerPoint Presentation, free download - ID ... [candidate 2]",
+      "image_url": "https://image1.slideserve.com/2242907/ix-temperature-senses-l.jpg",
+      "source_page_url": "https://www.slideserve.com/ikia/general-somatic-and-special-senses",
+      "source_title": "PPT - General (Somatic) and Special Senses PowerPoint Presentation ... [candidate 3]",
       "asset_status": "REMOTE_CANDIDATE",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
@@ -6848,9 +6848,9 @@
       "product_id": "KBR-05-050",
       "product_name": "पंचगव्य मंदिर उपयोग पैक (Temple Utility Pack)",
       "category": "panchagavya",
-      "image_url": "https://www.usmagazine.com/wp-content/uploads/2018/06/duff-pigtails.jpg?w=1200&quality=55&strip=all",
-      "source_page_url": "https://www.usmagazine.com/celebrity-moms/pictures/hilary-duff-child-star-to-future-mommy-2011279/",
-      "source_title": "Hilary Duff Through the Years: Photos | Us Weekly [candidate 1]",
+      "image_url": "https://media.gettyimages.com/id/84783653/photo/hilary-duff-winner-of-the-movieline-young-hollywood-todays-superstar-award.jpg?s=612x612&w=gi&k=20&c=IiBxsFY_7FHl0NYYTX5MtHAiXBwKLslmuZBfKF19ooA=",
+      "source_page_url": "https://www.gettyimages.co.uk/photos/hillary-duff-young",
+      "source_title": "1,320 Hillary Duff Young Stock Photos, High-Res Pictures, and Images ... [candidate 2]",
       "asset_status": "REMOTE_CANDIDATE",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
@@ -6938,7 +6938,7 @@
       "product_id": "KBR-05-072",
       "product_name": "पंचगव्य इको रिस्टोरेशन पैक (Eco Restoration Pack)",
       "category": "panchagavya",
-      "image_url": "https://m.media-amazon.com/images/I/71jGWjGTQEL.jpg",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-05-072.webp",
       "source_page_url": "https://www.desertcart.in/products/386188871-9-dzine-panchagavya-diya-made-in-india-eco-friendly-cow-dung-gobar-diya-for-diwali-and-puja-pack-of-12-brown",
       "source_title": "Buy 9Dzine Panchagavya Diya Made in India Eco-Friendly Cow Dung Gobar ...",
       "asset_status": "REJECTED",
@@ -6946,8 +6946,8 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48245667324-SHARD-07",
-      "public_object_key": "source:https://m.media-amazon.com/images/I/71jGWjGTQEL.jpg"
+      "batch_id": "GRAMSETU-V7-RUN-48245667324",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-05-072.webp"
     },
     {
       "product_id": "KBR-05-084",
@@ -7388,9 +7388,9 @@
       "product_id": "KBR-06-027",
       "product_name": "गोमय नोटबुक कवर (Notebook Cover)",
       "category": "gobar",
-      "image_url": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1558865027i/46017160.jpg",
-      "source_page_url": "https://www.goodreads.com/book/show/46017160",
-      "source_title": "Pàtria by Fernando Aramburu | Goodreads [candidate 2]",
+      "image_url": "https://pictures.abebooks.com/isbn/9782330135720-us.jpg",
+      "source_page_url": "https://www.abebooks.com/Patria-Fernando-Aramburu-Claude-Bleton-Actes/32426354928/bd",
+      "source_title": "Patria by Fernando Aramburu et Claude Bleton: Très bon Softcover (2020 ... [candidate 1]",
       "asset_status": "REMOTE_CANDIDATE",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
@@ -7733,7 +7733,7 @@
       "product_id": "KBR-06-100",
       "product_name": "गोमय अल्टीमेट मास्टर कलेक्शन (Gomaya Ultimate Master Collection)",
       "category": "gobar",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-06-100.webp",
+      "image_url": "https://assets.hyperpure.com/data/images/products/7e0a0879985755f1644b9a334c3cb7a1.png",
       "source_page_url": "https://www.hyperpure.com/in/gomaya-atari-gama-300-gm",
       "source_title": "Gomaya Atari Gama 300 gm Wholesalers with Mandi rates in India",
       "asset_status": "REJECTED",
@@ -7741,8 +7741,8 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48245667324",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/KBR-06-100.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48245667324-SHARD-13",
+      "public_object_key": "source:https://assets.hyperpure.com/data/images/products/7e0a0879985755f1644b9a334c3cb7a1.png"
     },
     {
       "product_id": "LOCAL-0002",
@@ -7913,7 +7913,7 @@
       "product_id": "LOCAL-0043",
       "product_name": "चिरौंजी की बर्फी",
       "category": "local-food",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/LOCAL-0043.webp",
+      "image_url": "https://www.aranyapurefood.com/cdn/shop/files/IMG-20230630-WA0004.jpg?v=1688204549",
       "source_page_url": "https://www.aranyapurefood.com/products/aranya-charoli-chironji-cuddapah-almond",
       "source_title": "Charoli Chironji – Wild Cuddapah Almond (Sara Pappu) – Aranya India",
       "asset_status": "REJECTED",
@@ -7921,8 +7921,8 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48245667324",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48245667324/gallery/images/LOCAL-0043.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48245667324-SHARD-13",
+      "public_object_key": "source:https://www.aranyapurefood.com/cdn/shop/files/IMG-20230630-WA0004.jpg?v=1688204549"
     },
     {
       "product_id": "LOCAL-0045",
@@ -7988,16 +7988,16 @@
       "product_id": "LOCAL-0067",
       "product_name": "जबलपुर पोहा-जलेबी",
       "category": "local-food",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/LOCAL-0067.webp",
-      "source_page_url": "https://commons.wikimedia.org/wiki/File%3AFlattened_rice_under_a_microscope_1.jpg",
-      "source_title": "Flattened rice under a microscope 1.jpg",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/LOCAL-0067.webp",
+      "source_page_url": "https://curlytales.com/best-spots-for-poha-jalebi-in-indore-for-an-authentic-breakfast-experience/",
+      "source_title": "7 Best Spots For Poha-Jalebi In Indore For An Authentic Breakfast ...",
       "asset_status": "WEBP_READY",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48360587546",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/LOCAL-0067.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48366648657",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/LOCAL-0067.webp"
     },
     {
       "product_id": "LOCAL-0077",
@@ -8183,7 +8183,7 @@
       "product_id": "MP-0029",
       "product_name": "Morena Mustard",
       "category": "pantry",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/MP-0029.webp",
+      "image_url": "https://5.imimg.com/data5/SELLER/Default/2022/11/EJ/KQ/IF/139121594/bhog-shringar-kachi-ghani-1000x1000.jpg",
       "source_page_url": "https://www.indiamart.com/proddetail/bhog-shringar-kachi-ghani-mustard-oil-27552416330.html",
       "source_title": "Bhog Shringar Kachi Ghani Mustard Oil at ₹ 82/bottle | Morena | ID ...",
       "asset_status": "REJECTED",
@@ -8191,14 +8191,14 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48312026378",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48312026378/gallery/images/MP-0029.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48312026378-SHARD-14",
+      "public_object_key": "source:https://5.imimg.com/data5/SELLER/Default/2022/11/EJ/KQ/IF/139121594/bhog-shringar-kachi-ghani-1000x1000.jpg"
     },
     {
       "product_id": "MP-0033",
       "product_name": "Niwari Ginger",
       "category": "spices",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0033.webp",
+      "image_url": "https://supermarket.nop-templates.com/images/thumbs/0000282_ginger_510.png",
       "source_page_url": "https://supermarket.nop-templates.com/ginger",
       "source_title": "Nop Emporium Supermarket Theme. Ginger",
       "asset_status": "WEBP_READY",
@@ -8206,8 +8206,8 @@
       "brand_status": "PASS",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48006382243",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0033.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48006382243-SHARD-12",
+      "public_object_key": "source:https://supermarket.nop-templates.com/images/thumbs/0000282_ginger_510.png"
     },
     {
       "product_id": "MP-0035",
@@ -8573,7 +8573,7 @@
       "product_id": "MP-0071",
       "product_name": "cold-pressed mustard oil",
       "category": "spices",
-      "image_url": "https://royaldelight.in/wp-content/uploads/2026/04/MRD-Mustard-Oil.png",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0071.webp",
       "source_page_url": "https://royaldelight.in/product/cold-pressed-mustard-oil/",
       "source_title": "Buy Cold Pressed Mustard Oil Online | Pure Kachi Ghani Sarso Oil",
       "asset_status": "REJECTED",
@@ -8581,14 +8581,14 @@
       "brand_status": "REJECT",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48007233730-SHARD-16",
-      "public_object_key": "source:https://royaldelight.in/wp-content/uploads/2026/04/MRD-Mustard-Oil.png"
+      "batch_id": "GRAMSETU-V7-RUN-48007233730",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0071.webp"
     },
     {
       "product_id": "MP-0072",
       "product_name": "mustard seed / spice packs",
       "category": "spices",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0072.webp",
+      "image_url": "https://familymartstores.com/wp-content/uploads/2026/04/sarson.png",
       "source_page_url": "https://familymartstores.com/product/mustard-seeds-sarson-100g/",
       "source_title": "Mustard Seeds Sarson 100g | Premium Whole Rai Seeds Online",
       "asset_status": "WEBP_READY",
@@ -8596,14 +8596,14 @@
       "brand_status": "PASS",
       "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48007233730",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0072.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48007233730-SHARD-17",
+      "public_object_key": "source:https://familymartstores.com/wp-content/uploads/2026/04/sarson.png"
     },
     {
       "product_id": "MP-0073",
       "product_name": "mustard oil cake (feed-use classification)",
       "category": "spices",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48057134372/gallery/images/MP-0073.webp",
+      "image_url": "https://www.doofinder.com/main-files/uploads/2023/04/Copy-of-blue-yellow-blue.png",
       "source_page_url": "https://www.doofinder.com/en/blog/product-classification",
       "source_title": "Product Classification for Marketing: Definition & Types",
       "asset_status": "REJECTED",
@@ -8611,14 +8611,14 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48057134372",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48057134372/gallery/images/MP-0073.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48057134372-SHARD-16",
+      "public_object_key": "source:https://www.doofinder.com/main-files/uploads/2023/04/Copy-of-blue-yellow-blue.png"
     },
     {
       "product_id": "MP-0076",
       "product_name": "banana fibre craft",
       "category": "crafts",
-      "image_url": "https://tiimg.tistatic.com/fp/1/005/820/banana-fibre-paper-221.jpg",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/MP-0076.webp",
       "source_page_url": "https://www.tradeindia.com/products/banana-fibre-paper-5820221.html",
       "source_title": "Deckle Edged Banana Fibre Paper - Handmade, Acid-free | Supreme Quality ...",
       "asset_status": "REJECTED",
@@ -8626,8 +8626,8 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48246516146-SHARD-04",
-      "public_object_key": "source:https://tiimg.tistatic.com/fp/1/005/820/banana-fibre-paper-221.jpg"
+      "batch_id": "GRAMSETU-V7-RUN-48246516146",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/MP-0076.webp"
     },
     {
       "product_id": "MP-0077",
@@ -8678,7 +8678,7 @@
       "product_id": "MP-0086",
       "product_name": "bamboo baskets / trays",
       "category": "crafts",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0086.webp",
+      "image_url": "https://1stopretroshop.com/item-photos/vintage-herb-drying-baskets-round-flat-woven-bamboo-trays-in-graduated-sizes-1stopretroshop-m32074-8.jpg",
       "source_page_url": "https://1stopretroshop.com/item-pages/vintage-herb-drying-baskets-round-flat-woven-bamboo-trays-in-graduated-sizes-1stopretroshop-m32074.htm",
       "source_title": "vintage herb drying baskets, round flat woven bamboo trays in graduated ...",
       "asset_status": "WEBP_READY",
@@ -8686,8 +8686,8 @@
       "brand_status": "PASS",
       "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48006382243",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0086.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48006382243-SHARD-09",
+      "public_object_key": "source:https://1stopretroshop.com/item-photos/vintage-herb-drying-baskets-round-flat-woven-bamboo-trays-in-graduated-sizes-1stopretroshop-m32074-8.jpg"
     },
     {
       "product_id": "MP-0087",
@@ -8873,7 +8873,7 @@
       "product_id": "MP-0103",
       "product_name": "bamboo storage products",
       "category": "crafts",
-      "image_url": "https://mediahub.debenhams.com/m5018705336749_natural_xl.jpeg",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/MP-0103.webp",
       "source_page_url": "https://www.debenhams.com/product/premier-housewares-set-of-two-kankyo-bamboo-storage-boxes_p-4916b5a4-38ea-4bfb-8d18-396667cf96d0",
       "source_title": "Storage | Set Of Two Kankyo Bamboo Storage Boxes | Premier Housewares",
       "asset_status": "WEBP_READY",
@@ -8881,8 +8881,8 @@
       "brand_status": "PASS",
       "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269-SHARD-15",
-      "public_object_key": "source:https://mediahub.debenhams.com/m5018705336749_natural_xl.jpeg"
+      "batch_id": "GRAMSETU-V7-RUN-48008559269",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/MP-0103.webp"
     },
     {
       "product_id": "MP-0104",
@@ -8918,7 +8918,7 @@
       "product_id": "MP-0107",
       "product_name": "graded green peas",
       "category": "grains",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48057134372/gallery/images/MP-0107.webp",
+      "image_url": "https://5.imimg.com/data5/SELLER/Default/2024/12/471803617/QH/FI/YV/205694377/green-millet-flour-500x500.jpg",
       "source_page_url": "https://www.indiamart.com/proddetail/fresh-bajra-atta-2855428519488.html",
       "source_title": "Green Millet Flour, Gluten Free at ₹ 40/kg in Gandhinagar | ID: 2855428519488",
       "asset_status": "REJECTED",
@@ -8926,8 +8926,8 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48057134372",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48057134372/gallery/images/MP-0107.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48057134372-SHARD-17",
+      "public_object_key": "source:https://5.imimg.com/data5/SELLER/Default/2024/12/471803617/QH/FI/YV/205694377/green-millet-flour-500x500.jpg"
     },
     {
       "product_id": "MP-0108",
@@ -9261,33 +9261,33 @@
     },
     {
       "product_id": "MP-0137",
-      "product_name": "Dried ginger slices",
+      "product_name": "dry ginger slices / powder",
       "category": "spices",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/qa-pass-images/MP-0137.webp",
-      "source_page_url": "https://www.natureenrich.com/product/dried-ginger",
-      "source_title": "Dried Ginger Slices",
+      "image_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH48/MP-0137/staged-original.webp",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Dried_ginger_slices.jpg",
+      "source_title": "Dried ginger slices.jpg",
       "asset_status": "HTML_EMBEDDED",
       "visual_brand_status": "PASS",
       "brand_status": "PASS",
       "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH48",
-      "public_object_key": "gramsetu/qa-pass-images/MP-0137.webp"
+      "public_object_key": "gramsetu/BATCH48/MP-0137/staged-original.webp"
     },
     {
       "product_id": "MP-0138",
-      "product_name": "ginger candy",
+      "product_name": "Ginger candy / crystallised ginger",
       "category": "spices",
-      "image_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH48/MP-0138/staged-original.webp",
-      "source_page_url": "https://commons.wikimedia.org/wiki/File:Crystallized_ginger_-_Massachusetts.jpg",
-      "source_title": "Crystallized ginger - Massachusetts.jpg",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/qa-pass-images/MP-0138.webp",
+      "source_page_url": "https://www.etsy.com/listing/1640881254/dried-crystallized-ginger-slices-sugar",
+      "source_title": "Dried Crystallized Ginger Slices",
       "asset_status": "HTML_EMBEDDED",
       "visual_brand_status": "PASS",
       "brand_status": "PASS",
       "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH48",
-      "public_object_key": "gramsetu/BATCH48/MP-0138/staged-original.webp"
+      "public_object_key": "gramsetu/qa-pass-images/MP-0138.webp"
     },
     {
       "product_id": "MP-0139",
@@ -9323,7 +9323,7 @@
       "product_id": "MP-0141",
       "product_name": "aonla powder",
       "category": "produce",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/MP-0141.webp",
+      "image_url": "https://www.hennacanada.ca/cdn/shop/products/etsyamla.jpg?v=1619897479&width=1946",
       "source_page_url": "https://www.hennacanada.ca/products/organic-amla-powder",
       "source_title": "Organic Amla Powder, 100g – Henna Canada",
       "asset_status": "WEBP_READY",
@@ -9331,8 +9331,8 @@
       "brand_status": "PASS",
       "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/MP-0141.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48008559269-SHARD-17",
+      "public_object_key": "source:https://www.hennacanada.ca/cdn/shop/products/etsyamla.jpg?v=1619897479&width=1946"
     },
     {
       "product_id": "MP-0142",
@@ -9473,16 +9473,16 @@
       "product_id": "MP-0156",
       "product_name": "tomato sauce / chutney",
       "category": "produce",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/MP-0156.webp",
+      "image_url": "https://tiimg.tistatic.com/fp/1/008/364/original-taste-tomato-chutney-for-eating--546.jpg",
       "source_page_url": "https://www.tradeindia.com/products/original-taste-tomato-chutney-for-eating-8364546.html",
       "source_title": "Red Original Taste Tomato Chutney For Eating at Best Price in Ulhasnagar | Mahavir Enterprises",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REMOTE_CANDIDATE",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48360587546",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/MP-0156.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48360587546-SHARD-01",
+      "public_object_key": "source:https://tiimg.tistatic.com/fp/1/008/364/original-taste-tomato-chutney-for-eating--546.jpg"
     },
     {
       "product_id": "MP-0157",
@@ -9503,7 +9503,7 @@
       "product_id": "MP-0158",
       "product_name": "custard apple pulp (frozen / validated)",
       "category": "produce",
-      "image_url": "https://oss.cobetter.com.cn/uploads/20250913/ad37b10fce783f52df9f679a6ced566f.png",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/MP-0158.webp",
       "source_page_url": "https://cobetter.com/technical/high-performance-lifecube-ft-frozen-storage-container-validated-from-film-to-function.html",
       "source_title": "High-Performance Lifecube FT Frozen Storage Container--Validated from ...",
       "asset_status": "REJECTED",
@@ -9511,8 +9511,8 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48318968270-SHARD-14",
-      "public_object_key": "source:https://oss.cobetter.com.cn/uploads/20250913/ad37b10fce783f52df9f679a6ced566f.png"
+      "batch_id": "GRAMSETU-V7-RUN-48318968270",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48318968270/gallery/images/MP-0158.webp"
     },
     {
       "product_id": "MP-0159",
@@ -9771,18 +9771,18 @@
     },
     {
       "product_id": "MP-0177",
-      "product_name": "Millet flakes / breakfast mix",
+      "product_name": "millet flakes / breakfast mix",
       "category": "grains",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/qa-pass-images/MP-0177.webp",
-      "source_page_url": "https://www.bodenaturkost.de/lang/en-GB/Organic-millet-flakes/20506",
-      "source_title": "Organic Millet Flakes in a Bowl",
+      "image_url": "https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-review-previews/gramsetu/BATCH48/MP-0177/staged-original.webp",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Millet_flakes.jpg",
+      "source_title": "Millet flakes.jpg",
       "asset_status": "HTML_EMBEDDED",
       "visual_brand_status": "PASS",
       "brand_status": "PASS",
       "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH48",
-      "public_object_key": "gramsetu/qa-pass-images/MP-0177.webp"
+      "public_object_key": "gramsetu/BATCH48/MP-0177/staged-original.webp"
     },
     {
       "product_id": "MP-0178",
@@ -9938,7 +9938,7 @@
       "product_id": "MP-0248",
       "product_name": "डिंडोरी wrought-iron wall art",
       "category": "crafts",
-      "image_url": "https://www.bernardbeneito.com/wp-content/uploads/2018/09/current-wrought-iron-wall-art-intended-for-wall-art-luxury-wood-and-iron-wall-art-wood-and-iron-wall-art.jpg",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/MP-0248.webp",
       "source_page_url": "https://www.bernardbeneito.com/decors/wall-art/62281-wrought-iron-wall-art.html",
       "source_title": "The Enduring Charm of Wrought Iron Wall Decor",
       "asset_status": "WEBP_READY",
@@ -9946,8 +9946,8 @@
       "brand_status": "PASS",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48008559269-SHARD-02",
-      "public_object_key": "source:https://www.bernardbeneito.com/wp-content/uploads/2018/09/current-wrought-iron-wall-art-intended-for-wall-art-luxury-wood-and-iron-wall-art-wood-and-iron-wall-art.jpg"
+      "batch_id": "GRAMSETU-V7-RUN-48008559269",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/MP-0248.webp"
     },
     {
       "product_id": "MP-0249",
@@ -9983,16 +9983,16 @@
       "product_id": "MP-0251",
       "product_name": "ग्वालियर handmade carpet / rugs",
       "category": "textiles",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/MP-0251.webp",
+      "image_url": "https://www.ikea.com/global/assets/range-categorisation/images/handmade-rugs-39267.jpeg",
       "source_page_url": "https://www.ikea.com/in/en/cat/handmade-carpets-39267/",
       "source_title": "Buy Handmade Rugs at Best Prices in India| IKEA - IKEA",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REMOTE_CANDIDATE",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48360587546",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/MP-0251.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48360587546-SHARD-10",
+      "public_object_key": "source:https://www.ikea.com/global/assets/range-categorisation/images/handmade-rugs-39267.jpeg"
     },
     {
       "product_id": "MP-0252",
@@ -10223,7 +10223,7 @@
       "product_id": "MP-0270",
       "product_name": "घी residue आधारित खाद्य उपयोग",
       "category": "dairy",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0270.webp",
+      "image_url": "https://food.fnr.sndimg.com/content/dam/images/food/fullset/2021/09/08/clarified-butter-locking-jar-wooden-spoon-linen-grey-surface.jpg.rend.hgtvcom.616.462.suffix/1631125917625.jpeg",
       "source_page_url": "https://www.foodnetwork.com/how-to/packages/food-network-essentials/what-is-clarified-butter",
       "source_title": "What Is Clarified Butter? | Cooking School | Food Network",
       "asset_status": "WEBP_READY",
@@ -10231,8 +10231,8 @@
       "brand_status": "PASS",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48007233730",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0270.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48007233730-SHARD-03",
+      "public_object_key": "source:https://food.fnr.sndimg.com/content/dam/images/food/fullset/2021/09/08/clarified-butter-locking-jar-wooden-spoon-linen-grey-surface.jpg.rend.hgtvcom.616.462.suffix/1631125917625.jpeg"
     },
     {
       "product_id": "OPP-0001",
@@ -10283,16 +10283,16 @@
       "product_id": "OPP-0010",
       "product_name": "कंगनी / काकुन",
       "category": "grains",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/OPP-0010.webp",
+      "image_url": "https://amarofoods.in/wp-content/uploads/2023/05/Healthy-Grains_Foxtail-Millet-Front-800x800-1.jpg",
       "source_page_url": "https://amarofoods.in/product/foxtail-millet-kangni-kang/",
       "source_title": "Foxtail Millet Kangni – Amaro Foods",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REMOTE_CANDIDATE",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48360587546",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/OPP-0010.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48360587546-SHARD-18",
+      "public_object_key": "source:https://amarofoods.in/wp-content/uploads/2023/05/Healthy-Grains_Foxtail-Millet-Front-800x800-1.jpg"
     },
     {
       "product_id": "OPP-0012",
@@ -10343,16 +10343,16 @@
       "product_id": "OPP-0017",
       "product_name": "अरहर / तुअर दाल",
       "category": "pulses",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/OPP-0017.webp",
-      "source_page_url": "https://www.indiamart.com/jms-slg-agro-company/organic-pulses.html",
-      "source_title": "Organic Pulses - Yellow Lentils Pulses Wholesale Sellers from Guntur",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/OPP-0017.webp",
+      "source_page_url": "https://samruddhiorganic.com/product/toor-dal-arhar-dal-split-pigeon-pea-unpolished/",
+      "source_title": "Toor Dal/Arhar Dal/Split Pigeon Pea (Unpolished) – Samruddhi Organic",
       "asset_status": "WEBP_READY",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48360587546",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/OPP-0017.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48366648657",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/OPP-0017.webp"
     },
     {
       "product_id": "OPP-0021",
@@ -10463,7 +10463,7 @@
       "product_id": "OPP-0041",
       "product_name": "दलिया / broken wheat",
       "category": "flours",
-      "image_url": "https://photosfile.com/wp-content/uploads/2022/04/Broken-Heart-5.jpeg",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48057134372/gallery/images/OPP-0041.webp",
       "source_page_url": "https://tnhelearning.edu.vn/top-999-broken-heart-images-for-whatsapp-amazing-collection-broken-heart-images-for-whatsapp-full-4k/",
       "source_title": "Top 999+ broken heart images for whatsapp – Amazing Collection broken ...",
       "asset_status": "REJECTED",
@@ -10471,8 +10471,8 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48057134372-SHARD-10",
-      "public_object_key": "source:https://photosfile.com/wp-content/uploads/2022/04/Broken-Heart-5.jpeg"
+      "batch_id": "GRAMSETU-V7-RUN-48057134372",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48057134372/gallery/images/OPP-0041.webp"
     },
     {
       "product_id": "OPP-0042",
@@ -10583,7 +10583,7 @@
       "product_id": "OPP-0058",
       "product_name": "गुड़ के टुकड़े / पाउडर",
       "category": "pantry",
-      "image_url": "https://a2z2golive-media.s3.ap-southeast-1.amazonaws.com/catalog/product/cache/c68e9bbb2d73eded5f4972f8e568886c/v/i/viber_image_2025-01-13_08-31-53-175.jpg",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0058.webp",
       "source_page_url": "https://a2z2go.com/unbranded-all-purpose-detergent-powder-1kg-x30.html",
       "source_title": "Unbranded All Purpose Detergent Powder 1kg x30",
       "asset_status": "REJECTED",
@@ -10591,8 +10591,8 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48240924444-SHARD-18",
-      "public_object_key": "source:https://a2z2golive-media.s3.ap-southeast-1.amazonaws.com/catalog/product/cache/c68e9bbb2d73eded5f4972f8e568886c/v/i/viber_image_2025-01-13_08-31-53-175.jpg"
+      "batch_id": "GRAMSETU-V7-RUN-48240924444",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48240924444/gallery/images/OPP-0058.webp"
     },
     {
       "product_id": "OPP-0060",
@@ -10613,16 +10613,16 @@
       "product_id": "OPP-0063",
       "product_name": "संतरा जूस / स्क्वैश",
       "category": "produce",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/OPP-0063.webp",
-      "source_page_url": "https://thanhcongvina.com/product/200kg-tcvn-drum-orange-juice-concentrate/",
-      "source_title": "200kg TCVN Drum Orange Juice Concentrate - Thanh Cong Vina",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/OPP-0063.webp",
+      "source_page_url": "https://asiafarm.com.sg/product/orange-squash/",
+      "source_title": "Orange Squash – Asia Farm",
       "asset_status": "WEBP_READY",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48360587546",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/OPP-0063.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48366648657",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/OPP-0063.webp"
     },
     {
       "product_id": "OPP-0064",
@@ -10808,16 +10808,16 @@
       "product_id": "OPP-0085",
       "product_name": "छेना / रसगुल्ला base",
       "category": "dairy",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/OPP-0085.webp",
-      "source_page_url": "https://www.indiamart.com/proddetail/indian-sweet-rasgulla-16286266048.html",
-      "source_title": "Indian Sweet Rasgulla at Rs 25/piece | Rasgulla in Bisalpur | ID: 16286266048",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48322243876/gallery/images/OPP-0085.webp",
+      "source_page_url": "https://www.thespruceeats.com/milk-based-indian-sweets-and-desserts-1957852",
+      "source_title": "Milk-Based Indian Sweets and Desserts",
       "asset_status": "WEBP_READY",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48360587546",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/OPP-0085.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48322243876",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48322243876/gallery/images/OPP-0085.webp"
     },
     {
       "product_id": "OPP-0086",
@@ -11003,7 +11003,7 @@
       "product_id": "OPP-0110",
       "product_name": "कपड़ा धुलाई बार",
       "category": "homecare",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48057134372/gallery/images/OPP-0110.webp",
+      "image_url": "https://cdn.pixabay.com/photo/2024/02/08/10/48/ai-generated-8560805_1280.jpg",
       "source_page_url": "https://pixabay.com/photos/ai-generated-fabric-textile-8560805/",
       "source_title": "Ai Generated Fabric Textile - Free photo on Pixabay",
       "asset_status": "REJECTED",
@@ -11011,23 +11011,23 @@
       "brand_status": "PENDING",
       "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48057134372",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48057134372/gallery/images/OPP-0110.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48057134372-SHARD-18",
+      "public_object_key": "source:https://cdn.pixabay.com/photo/2024/02/08/10/48/ai-generated-8560805_1280.jpg"
     },
     {
       "product_id": "OPP-0111",
       "product_name": "मल्टीपर्पज क्लीनर",
       "category": "homecare",
-      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/OPP-0111.webp",
-      "source_page_url": "https://www.choice.com.au/products/home-and-living/laundry-and-cleaning/surface-cleaners/aktivo-all-purpose-cleaner",
-      "source_title": "Aktivo All Purpose Cleaner review - CHOICE",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/OPP-0111.webp",
+      "source_page_url": "https://www.ecototal.com.au/product/shop/all-purpose-cleaner/",
+      "source_title": "All Purpose Cleaner | Natural and Safe | ECOTotal Australia",
       "asset_status": "WEBP_READY",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
-      "batch_id": "GRAMSETU-V7-RUN-48360587546",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/images/OPP-0111.webp"
+      "batch_id": "GRAMSETU-V7-RUN-48366648657",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/OPP-0111.webp"
     },
     {
       "product_id": "OPP-0112",
@@ -11371,7 +11371,7 @@
     "note": "Batch-01 HTML review board contains ten separate product img tags. Image bytes are remote URLs, not packaged binaries.",
     "new_webp_files": 0
   },
-  "review_webp_files": 884,
+  "review_webp_files": 890,
   "review_html_embedded": 616,
   "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/batch-02-review.html",
   "batch48": {
@@ -13762,49 +13762,28 @@
     }
   },
   "latest_v7_run": {
-    "run_id": "48360587546",
-    "requested_skus": 200,
-    "raw_candidate_images": 18,
-    "candidate_images": 17,
-    "source_qa_rejected": 1,
-    "manual_source_qa_rejected_after_audit": 13,
-    "remaining_provisional_candidates": 4,
-    "pending_or_skipped": 183,
-    "zero_download_candidate_skus": 70,
+    "run_id": "48366648657",
+    "requested_skus": 20,
+    "raw_candidate_images": 6,
+    "candidate_images": 6,
+    "usable_candidate_images_after_source_qa": 6,
+    "source_qa_rejected": 0,
+    "source_qa_rejected_after_audit": 0,
+    "no_clean_match": 14,
+    "pending_or_skipped": 14,
+    "dashboard_candidates_added": 6,
     "production_eligible": 0,
-    "status": "SUCCESS_CANDIDATE_ONLY_REVIEW_REQUIRED",
+    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED",
     "workflow_status": "SUCCESS",
     "aggregate_status": "SUCCESS",
     "gallery_published": true,
     "shards_completed": 20,
-    "pages_deployment_run_id": "48361792230",
-    "pages_deployment": "SUCCESS",
-    "neon_reconciliation": {
-      "status": "COMPLETED",
-      "exact_rows_rejected": 13,
-      "provisional_rows_remaining": 4,
-      "older_batches_touched": 0,
-      "public_snapshot_refreshed": true
-    },
-    "worker_quality_patch": {
-      "commit": "cc35b206dcad0243c11074f57a1478a30caf30b7",
-      "status": "PREFLIGHT_RUNNING",
-      "changes": [
-        "Hindi SKU aliases for arhar/toor dal, chana dal, chhena, jalebi",
-        "exact product-form gates for toor dal, chana dal, cow-dung acoustic panel, animal bedding and handmade carpet",
-        "reject Aktivo/IKEA brand matches, honey background graphics and industrial 200kg drum imagery"
-      ]
-    },
-    "latest_pages_deployment": {
-      "run_id": 48365668026,
-      "status": "QUEUED"
-    },
-    "pixel_audit": {
-      "status": "COMPLETED",
-      "reviewed": 7,
-      "rejected": 3,
-      "provisional_pass": 4
-    }
+    "source_qa_gate": "SOURCE_QA_REJECT-v1",
+    "product_form_gate_version": "SKU-FORM-GATES-v5",
+    "pages_deployment": "PENDING",
+    "duplicate_binary_rejected": 0,
+    "commons_candidates": 0,
+    "commons_license_sample": ""
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -14502,27 +14481,27 @@
       "production_bucket_objects": 0
     },
     "image_candidate_ledger": {
-      "rows": 2392,
+      "rows": 2404,
       "unique_skus": 753,
       "html_embedded_unique_skus": 81,
-      "webp_ready_unique_skus": 510,
-      "rejected_unique_skus": 345,
+      "webp_ready_unique_skus": 505,
+      "rejected_unique_skus": 356,
       "status_rows": {
         "HTML_EMBEDDED": 134,
         "PENDING": 32,
-        "REJECTED": 697,
-        "REMOTE_CANDIDATE": 865,
-        "WEBP_READY": 664
+        "REJECTED": 710,
+        "REMOTE_CANDIDATE": 871,
+        "WEBP_READY": 657
       },
       "status_unique_skus": {
         "HTML_EMBEDDED": 81,
         "PENDING": 23,
-        "REJECTED": 345,
+        "REJECTED": 356,
         "REMOTE_CANDIDATE": 587,
-        "WEBP_READY": 510
+        "WEBP_READY": 505
       },
-      "webp_hashed_rows": 2280,
-      "webp_unique_hashes": 1228,
+      "webp_hashed_rows": 2292,
+      "webp_unique_hashes": 1233,
       "html_embedded_hashed_rows": 128
     },
     "selected_200_scope": {
@@ -14532,18 +14511,18 @@
       "pending_discovery_skus": 121
     },
     "latest_run": {
-      "run_id": "48360587546",
-      "requested_skus": 200,
+      "run_id": "48366648657",
+      "requested_skus": 20,
       "shards_completed": 20,
-      "candidate_webp_files": 17,
-      "pending_or_skipped": 183,
-      "source_qa_rejected": 1,
+      "candidate_webp_files": 6,
+      "pending_or_skipped": 14,
+      "source_qa_rejected": 0,
       "duplicate_binary_rejected": 0,
-      "commons_candidates": 1,
-      "commons_license_sample": "CC0",
+      "commons_candidates": 0,
+      "commons_license_sample": "",
       "rights_status": "UNKNOWN",
       "production_eligible": 0,
-      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/"
+      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/"
     },
     "latest_candidate_grid": {
       "snapshot_records": 269,
@@ -14596,16 +14575,16 @@
       "asset_status_rows": {
         "HTML_EMBEDDED": 134,
         "PENDING": 32,
-        "REJECTED": 697,
-        "REMOTE_CANDIDATE": 865,
-        "WEBP_READY": 664
+        "REJECTED": 710,
+        "REMOTE_CANDIDATE": 871,
+        "WEBP_READY": 657
       },
       "asset_status_unique_skus": {
         "HTML_EMBEDDED": 81,
         "PENDING": 23,
-        "REJECTED": 345,
+        "REJECTED": 356,
         "REMOTE_CANDIDATE": 587,
-        "WEBP_READY": 510
+        "WEBP_READY": 505
       },
       "review_status_rows": {
         "VISUAL_QA_PASS": 24,
@@ -14964,9 +14943,9 @@
     "requeue_resolved": true
   },
   "active_v7_wave": {
-    "run_id": "48360587546",
-    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T172116Z.json",
-    "requested_skus": 200,
+    "run_id": "48366648657",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-V7-VALIDATION-20-20261209T1749Z.json",
+    "requested_skus": 20,
     "shards_total": 20,
     "shards_completed": 20,
     "status": "COMPLETED",
@@ -14976,23 +14955,23 @@
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "commons_fallback": "WIKIMEDIA-COMMONS-v1",
     "previous_wave_overlap": 0,
-    "candidate_images": 17,
-    "pending_or_skipped": 183,
+    "candidate_images": 6,
+    "pending_or_skipped": 14,
     "aggregate_status": "SUCCESS",
     "gallery_published": true
   },
   "image_reconciliation": {
-    "github_image_file_paths": 1354,
+    "github_image_file_paths": 1360,
     "github_unique_sku_image_ids": 703,
     "github_unique_ids_not_marked_html_embedded": 624,
     "media_assets_html_embedded_unique_skus": 81,
     "github_ids_overlapping_html_embedded": 79,
     "media_embedded_ids_not_found_as_github_sku_file": 2,
-    "candidate_ledger_rows": 2392,
+    "candidate_ledger_rows": 2404,
     "candidate_ledger_unique_skus": 753,
     "candidate_ledger_html_embedded_unique_skus": 81,
-    "candidate_ledger_webp_ready_unique_skus": 510,
-    "candidate_ledger_rejected_unique_skus": 345,
+    "candidate_ledger_webp_ready_unique_skus": 505,
+    "candidate_ledger_rejected_unique_skus": 356,
     "candidate_visible_unique_skus": 640,
     "html_product_brand_pass_unique_skus": 75,
     "html_rights_pending_unique_skus": 81,
@@ -15019,27 +14998,27 @@
     "candidate_ledger_pending_unique_skus": 23
   },
   "candidate_ledger": {
-    "rows": 2392,
+    "rows": 2404,
     "unique_skus": 753,
     "html_embedded_unique_skus": 81,
-    "webp_ready_unique_skus": 510,
-    "rejected_unique_skus": 345,
+    "webp_ready_unique_skus": 505,
+    "rejected_unique_skus": 356,
     "status_rows": {
       "HTML_EMBEDDED": 134,
       "PENDING": 32,
-      "REJECTED": 697,
-      "REMOTE_CANDIDATE": 865,
-      "WEBP_READY": 664
+      "REJECTED": 710,
+      "REMOTE_CANDIDATE": 871,
+      "WEBP_READY": 657
     },
     "status_unique_skus": {
       "HTML_EMBEDDED": 81,
       "PENDING": 23,
-      "REJECTED": 345,
+      "REJECTED": 356,
       "REMOTE_CANDIDATE": 587,
-      "WEBP_READY": 510
+      "WEBP_READY": 505
     },
-    "webp_hashed_rows": 2280,
-    "webp_unique_hashes": 1228,
+    "webp_hashed_rows": 2292,
+    "webp_unique_hashes": 1233,
     "html_embedded_hashed_rows": 128
   },
   "media_assets_ledger": {
@@ -15056,7 +15035,7 @@
     "preview_only_unique_skus": 87,
     "production_bucket_objects": 0
   },
-  "main_html_image_unique_skus": 155,
+  "main_html_image_unique_skus": 81,
   "preview_html_embedded_unique_skus": 81,
   "preview_candidate_visible_unique_skus": 640,
   "production_embedded_images": 0,

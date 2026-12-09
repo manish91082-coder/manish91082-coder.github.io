@@ -1,0 +1,2104 @@
+{
+  "batch": "GRAMSETU-TARGETED-IMAGE-FACTORY-V7",
+  "run_id": "48366648657",
+  "shards_completed": 20,
+  "requested_skus": 20,
+  "raw_candidate_images": 6,
+  "candidate_images": 6,
+  "source_qa_rejected": 0,
+  "no_clean_match": 14,
+  "pending_or_skipped": 14,
+  "human_approval_required": true,
+  "production_eligible": 0,
+  "candidate_only": true,
+  "reports": [
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-00",
+      "requested_skus": 1,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 0,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "OPP-0017",
+          "product_name": "अरहर / तुअर दाल",
+          "category_group": "pulses",
+          "source_page_url": "https://samruddhiorganic.com/product/toor-dal-arhar-dal-split-pigeon-pea-unpolished/",
+          "source_image_url": "https://samruddhiorganic.com/wp-content/uploads/2019/02/organic-toor-dal-arhar-dal-organic-dals-pulses-samruddhi-organic-organic-food-7.jpg",
+          "source_title": "Toor Dal/Arhar Dal/Split Pigeon Pea (Unpolished) – Samruddhi Organic",
+          "source_sha256": "bf7c08a428dac7bf112902c61d7682419811eaac7675eac831a52a05c1e8a0ee",
+          "webp_sha256": "d6dce55c0e877d44a64db7f57f0e5171a9e8be4ef42fcf78635b785ed55985cf",
+          "width": 1140,
+          "height": 760,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 90,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 3,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 22,
+            "post_source_filter_candidates": 22
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/OPP-0017.webp",
+          "public_image_url": "./images/OPP-0017.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": []
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-01",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "FRD-024",
+          "product_name": "चना दाल",
+          "category_group": "pulses",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 271,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-02",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "OPP-0085",
+          "product_name": "छेना / रसगुल्ला base",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 271,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 0
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-03",
+      "requested_skus": 1,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 0,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "LOCAL-0067",
+          "product_name": "जबलपुर पोहा-जलेबी",
+          "category_group": "local-food",
+          "source_page_url": "https://curlytales.com/best-spots-for-poha-jalebi-in-indore-for-an-authentic-breakfast-experience/",
+          "source_image_url": "https://curlytales.com/wp-content/uploads/2025/06/Poha-Jalebi-2.jpg",
+          "source_title": "7 Best Spots For Poha-Jalebi In Indore For An Authentic Breakfast ...",
+          "source_sha256": "8d3bfda0fe2572e7ef427797e74319018e490af493855e655a0fddedb6c3d494",
+          "webp_sha256": "514ea0e4ea9f659a4c72e276f8a3dc8946c9e7aecab65295b243facb9622ed70",
+          "width": 770,
+          "height": 515,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 240,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 8,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 12,
+            "post_source_filter_candidates": 12
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/LOCAL-0067.webp",
+          "public_image_url": "./images/LOCAL-0067.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": []
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-04",
+      "requested_skus": 1,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 0,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "FRD-018",
+          "product_name": "सूजी",
+          "category_group": "flours",
+          "source_page_url": "https://www.indiamart.com/proddetail/semolina-suji-rava-23392387233.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2022/9/BU/BS/PC/13640528/premium-bombay-sooji-500x500.jpg",
+          "source_title": "Semolina Suji Rava, 1Kg at Rs 40/kg in Gangawati | ID: 23392387233",
+          "source_sha256": "832dd5f89ae837cde2b74c2c52c55b57af5b643f0c295992be1b205e391e3e72",
+          "webp_sha256": "903a482bc37af4fd06ed64cae7d07faf46a47073795e17c6faa5c80b7683d83c",
+          "width": 500,
+          "height": 500,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 28,
+            "post_source_filter_candidates": 27
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/FRD-018.webp",
+          "public_image_url": "./images/FRD-018.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": []
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-05",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0156",
+          "product_name": "tomato sauce / chutney",
+          "category_group": "produce",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 20,
+            "post_source_filter_candidates": 19
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-06",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "OPP-0010",
+          "product_name": "कंगनी / काकुन",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 166,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-07",
+      "requested_skus": 1,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 0,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "FRD-062",
+          "product_name": "शहद",
+          "category_group": "pantry",
+          "source_page_url": "https://estonfoods.com.ng/shop/pure-natural-honey/",
+          "source_image_url": "https://estonfoods.com.ng/wp-content/uploads/2026/04/IMG_1168.jpg",
+          "source_title": "Natural Honey (unbranded) - Eston Foods",
+          "source_sha256": "0bc42d9042a6bff97517d8b99b131a6a17dd1d889c702dd95e0fe10aa1704341",
+          "webp_sha256": "1cc19b8f276adf80e86ac934bcd0d65bbb33b2733f134750d9a79451fdb17873",
+          "width": 1290,
+          "height": 1385,
+          "ocr_text": [],
+          "candidates_checked": 7,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 13,
+            "post_source_filter_candidates": 11
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/FRD-062.webp",
+          "public_image_url": "./images/FRD-062.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": []
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-08",
+      "requested_skus": 1,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 0,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "OPP-0063",
+          "product_name": "संतरा जूस / स्क्वैश",
+          "category_group": "produce",
+          "source_page_url": "https://asiafarm.com.sg/product/orange-squash/",
+          "source_image_url": "https://asiafarm.com.sg/wp-content/uploads/2024/09/1L-Orange.png",
+          "source_title": "Orange Squash – Asia Farm",
+          "source_sha256": "8ddd2a52edb875cb0e159fbf9ddf62151cab408ce65b745183d1cabee36e2313",
+          "webp_sha256": "a6f3f4bc90ebc8f7a39de6102c7f1b55fb13051bb0896d10ea625eb8251ab7cd",
+          "width": 733,
+          "height": 1040,
+          "ocr_text": [],
+          "candidates_checked": 6,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 22,
+            "post_source_filter_candidates": 21
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/OPP-0063.webp",
+          "public_image_url": "./images/OPP-0063.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": []
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-09",
+      "requested_skus": 1,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 0,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "OPP-0111",
+          "product_name": "मल्टीपर्पज क्लीनर",
+          "category_group": "homecare",
+          "source_page_url": "https://www.ecototal.com.au/product/shop/all-purpose-cleaner/",
+          "source_image_url": "https://www.ecototal.com.au/storage/2018/11/ECOTotal750mlShopALLPURPOSE.png",
+          "source_title": "All Purpose Cleaner | Natural and Safe | ECOTotal Australia",
+          "source_sha256": "ef9d2e886686aa01473936e917bd8065e65b1b59f4fe8a24681ad2eddfedf285",
+          "webp_sha256": "f11f395cb0c628543ff0eb0883bebcd989208ec264ce7ac870da7ad2c6d5f169",
+          "width": 992,
+          "height": 992,
+          "ocr_text": [],
+          "candidates_checked": 7,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 18,
+            "post_source_filter_candidates": 17
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/OPP-0111.webp",
+          "public_image_url": "./images/OPP-0111.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": []
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-10",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-02-046",
+          "product_name": "गोबर ध्वनि रोधक पैनल (Acoustic Panel)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 242,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-11",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-02-059",
+          "product_name": "गोबर पशु बिछावन (Animal Bedding)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 270,
+              "Bing": 60,
+              "Openverse": 15,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 2,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-12",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-039",
+          "product_name": "बायो कल्चर प्रमोटर (Bio Culture Promoter)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 277,
+              "Bing": 13,
+              "Openverse": 0,
+              "Commons": 4
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-13",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-040",
+          "product_name": "ऑर्गेनिक इनपुट कॉन्सन्ट्रेट (Organic Input Concentrate)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 271,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-14",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-041",
+          "product_name": "हर्बल शैम्पू बेस (Herbal Shampoo Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 294,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-15",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-044",
+          "product_name": "हर्बल फेस वॉश बेस (Herbal Face Wash Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 245,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 2
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-16",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-04-009",
+          "product_name": "बॉटल्ड Bio-CNG (Bottled Bio-CNG)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 114,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 4,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 16,
+            "post_source_filter_candidates": 16
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-17",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-04-070",
+          "product_name": "झील पुनर्जीवन जैव घोल (Lake Restoration Bio Solution)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 168,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 8,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 8,
+            "post_source_filter_candidates": 8
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-18",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-05-008",
+          "product_name": "पंचगव्य जड़ विकास घोल (Root Development Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 272,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V7-VALIDATION-20-20261209T1749Z-SHARD-19",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-05-009",
+          "product_name": "पंचगव्य माइक्रो न्यूट्रिएंट (Micro Nutrient Mix)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 273,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 4
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          }
+        }
+      ]
+    }
+  ],
+  "published": [
+    {
+      "product_id": "OPP-0017",
+      "product_name": "अरहर / तुअर दाल",
+      "category_group": "pulses",
+      "source_page_url": "https://samruddhiorganic.com/product/toor-dal-arhar-dal-split-pigeon-pea-unpolished/",
+      "source_image_url": "https://samruddhiorganic.com/wp-content/uploads/2019/02/organic-toor-dal-arhar-dal-organic-dals-pulses-samruddhi-organic-organic-food-7.jpg",
+      "source_title": "Toor Dal/Arhar Dal/Split Pigeon Pea (Unpolished) – Samruddhi Organic",
+      "source_sha256": "bf7c08a428dac7bf112902c61d7682419811eaac7675eac831a52a05c1e8a0ee",
+      "webp_sha256": "d6dce55c0e877d44a64db7f57f0e5171a9e8be4ef42fcf78635b785ed55985cf",
+      "width": 1140,
+      "height": 760,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 90,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 3,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 22,
+        "post_source_filter_candidates": 22
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/OPP-0017.webp",
+      "public_image_url": "./images/OPP-0017.webp",
+      "published": true,
+      "human_approval_required": true
+    },
+    {
+      "product_id": "LOCAL-0067",
+      "product_name": "जबलपुर पोहा-जलेबी",
+      "category_group": "local-food",
+      "source_page_url": "https://curlytales.com/best-spots-for-poha-jalebi-in-indore-for-an-authentic-breakfast-experience/",
+      "source_image_url": "https://curlytales.com/wp-content/uploads/2025/06/Poha-Jalebi-2.jpg",
+      "source_title": "7 Best Spots For Poha-Jalebi In Indore For An Authentic Breakfast ...",
+      "source_sha256": "8d3bfda0fe2572e7ef427797e74319018e490af493855e655a0fddedb6c3d494",
+      "webp_sha256": "514ea0e4ea9f659a4c72e276f8a3dc8946c9e7aecab65295b243facb9622ed70",
+      "width": 770,
+      "height": 515,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 240,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 8,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 12,
+        "post_source_filter_candidates": 12
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/LOCAL-0067.webp",
+      "public_image_url": "./images/LOCAL-0067.webp",
+      "published": true,
+      "human_approval_required": true
+    },
+    {
+      "product_id": "FRD-018",
+      "product_name": "सूजी",
+      "category_group": "flours",
+      "source_page_url": "https://www.indiamart.com/proddetail/semolina-suji-rava-23392387233.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2022/9/BU/BS/PC/13640528/premium-bombay-sooji-500x500.jpg",
+      "source_title": "Semolina Suji Rava, 1Kg at Rs 40/kg in Gangawati | ID: 23392387233",
+      "source_sha256": "832dd5f89ae837cde2b74c2c52c55b57af5b643f0c295992be1b205e391e3e72",
+      "webp_sha256": "903a482bc37af4fd06ed64cae7d07faf46a47073795e17c6faa5c80b7683d83c",
+      "width": 500,
+      "height": 500,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 28,
+        "post_source_filter_candidates": 27
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/FRD-018.webp",
+      "public_image_url": "./images/FRD-018.webp",
+      "published": true,
+      "human_approval_required": true
+    },
+    {
+      "product_id": "FRD-062",
+      "product_name": "शहद",
+      "category_group": "pantry",
+      "source_page_url": "https://estonfoods.com.ng/shop/pure-natural-honey/",
+      "source_image_url": "https://estonfoods.com.ng/wp-content/uploads/2026/04/IMG_1168.jpg",
+      "source_title": "Natural Honey (unbranded) - Eston Foods",
+      "source_sha256": "0bc42d9042a6bff97517d8b99b131a6a17dd1d889c702dd95e0fe10aa1704341",
+      "webp_sha256": "1cc19b8f276adf80e86ac934bcd0d65bbb33b2733f134750d9a79451fdb17873",
+      "width": 1290,
+      "height": 1385,
+      "ocr_text": [],
+      "candidates_checked": 7,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 13,
+        "post_source_filter_candidates": 11
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/FRD-062.webp",
+      "public_image_url": "./images/FRD-062.webp",
+      "published": true,
+      "human_approval_required": true
+    },
+    {
+      "product_id": "OPP-0063",
+      "product_name": "संतरा जूस / स्क्वैश",
+      "category_group": "produce",
+      "source_page_url": "https://asiafarm.com.sg/product/orange-squash/",
+      "source_image_url": "https://asiafarm.com.sg/wp-content/uploads/2024/09/1L-Orange.png",
+      "source_title": "Orange Squash – Asia Farm",
+      "source_sha256": "8ddd2a52edb875cb0e159fbf9ddf62151cab408ce65b745183d1cabee36e2313",
+      "webp_sha256": "a6f3f4bc90ebc8f7a39de6102c7f1b55fb13051bb0896d10ea625eb8251ab7cd",
+      "width": 733,
+      "height": 1040,
+      "ocr_text": [],
+      "candidates_checked": 6,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 22,
+        "post_source_filter_candidates": 21
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/OPP-0063.webp",
+      "public_image_url": "./images/OPP-0063.webp",
+      "published": true,
+      "human_approval_required": true
+    },
+    {
+      "product_id": "OPP-0111",
+      "product_name": "मल्टीपर्पज क्लीनर",
+      "category_group": "homecare",
+      "source_page_url": "https://www.ecototal.com.au/product/shop/all-purpose-cleaner/",
+      "source_image_url": "https://www.ecototal.com.au/storage/2018/11/ECOTotal750mlShopALLPURPOSE.png",
+      "source_title": "All Purpose Cleaner | Natural and Safe | ECOTotal Australia",
+      "source_sha256": "ef9d2e886686aa01473936e917bd8065e65b1b59f4fe8a24681ad2eddfedf285",
+      "webp_sha256": "f11f395cb0c628543ff0eb0883bebcd989208ec264ce7ac870da7ad2c6d5f169",
+      "width": 992,
+      "height": 992,
+      "ocr_text": [],
+      "candidates_checked": 7,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 18,
+        "post_source_filter_candidates": 17
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48366648657/gallery/images/OPP-0111.webp",
+      "public_image_url": "./images/OPP-0111.webp",
+      "published": true,
+      "human_approval_required": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "FRD-024",
+      "product_name": "चना दाल",
+      "category_group": "pulses",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 271,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 1
+      }
+    },
+    {
+      "product_id": "OPP-0085",
+      "product_name": "छेना / रसगुल्ला base",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 271,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 0
+      }
+    },
+    {
+      "product_id": "MP-0156",
+      "product_name": "tomato sauce / chutney",
+      "category_group": "produce",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 20,
+        "post_source_filter_candidates": 19
+      }
+    },
+    {
+      "product_id": "OPP-0010",
+      "product_name": "कंगनी / काकुन",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 166,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      }
+    },
+    {
+      "product_id": "KBR-02-046",
+      "product_name": "गोबर ध्वनि रोधक पैनल (Acoustic Panel)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 242,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      }
+    },
+    {
+      "product_id": "KBR-02-059",
+      "product_name": "गोबर पशु बिछावन (Animal Bedding)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 270,
+          "Bing": 60,
+          "Openverse": 15,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 2,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      }
+    },
+    {
+      "product_id": "KBR-03-039",
+      "product_name": "बायो कल्चर प्रमोटर (Bio Culture Promoter)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 277,
+          "Bing": 13,
+          "Openverse": 0,
+          "Commons": 4
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      }
+    },
+    {
+      "product_id": "KBR-03-040",
+      "product_name": "ऑर्गेनिक इनपुट कॉन्सन्ट्रेट (Organic Input Concentrate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 271,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      }
+    },
+    {
+      "product_id": "KBR-03-041",
+      "product_name": "हर्बल शैम्पू बेस (Herbal Shampoo Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 294,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      }
+    },
+    {
+      "product_id": "KBR-03-044",
+      "product_name": "हर्बल फेस वॉश बेस (Herbal Face Wash Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 245,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 2
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      }
+    },
+    {
+      "product_id": "KBR-04-009",
+      "product_name": "बॉटल्ड Bio-CNG (Bottled Bio-CNG)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 114,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 4,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 16,
+        "post_source_filter_candidates": 16
+      }
+    },
+    {
+      "product_id": "KBR-04-070",
+      "product_name": "झील पुनर्जीवन जैव घोल (Lake Restoration Bio Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 168,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 8,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 8,
+        "post_source_filter_candidates": 8
+      }
+    },
+    {
+      "product_id": "KBR-05-008",
+      "product_name": "पंचगव्य जड़ विकास घोल (Root Development Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 272,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      }
+    },
+    {
+      "product_id": "KBR-05-009",
+      "product_name": "पंचगव्य माइक्रो न्यूट्रिएंट (Micro Nutrient Mix)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 273,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 4
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      }
+    }
+  ]
+}
