@@ -31,6 +31,14 @@ def source_qa_reason(item):
         return "SOURCE_TITLE_NON_PRODUCT_OR_UNRELATED"
     exact_bad={
       "FRD-063":"Peanut SKU was matched to Green Gram/Moong; wrong commodity identity.",
+      "KBR-04-008":"Industrial Bio-CNG SKU matched a bio-ethanol plant listing; different gas/fuel product.",
+      "OPP-0012":"Poha/flattened rice SKU matched raw paddy rice; wrong processing form.",
+      "OPP-0085":"Chhena/rasgulla base SKU matched a ready-made rasgulla gift pack; wrong product form.",
+      "OPP-0029":"Moong badi/mangodi SKU matched loose moong dal; wrong processed product form.",
+      "MP-0176":"Kodo-kutki flour blend SKU matched single-ingredient kodo millet flour; incomplete product identity.",
+      "KBR-06-097":"Village-industry mega pack SKU matched a cow-dung-cake-only mega pack; incomplete pack identity.",
+      "MP-0029":"Morena mustard SKU matched mustard oil; wrong commodity/product form.",
+
       "KBR-01-047":"Liquid whey base SKU was matched to a whey-protein editorial blog; not an exact product-form source.",
       "KBR-02-114":"Biomass block SKU was matched to a briquetting machine listing; wrong product form.",
       "MP-0053":"orange juice/squash matched a generic PNG image",
