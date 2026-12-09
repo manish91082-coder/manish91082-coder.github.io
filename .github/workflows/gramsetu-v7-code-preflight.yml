@@ -8,6 +8,7 @@ on:
       - 'scripts/gramsetu_sync_v7_neon.py'
       - 'scripts/gramsetu_sync_v7_shard_neon.py'
       - 'scripts/gramsetu_autonomous_retry_dispatch.py'
+      - 'gramsetu/status.json'
       - '.github/workflows/gramsetu-image-factory-v7.yml'
       - '.github/workflows/gramsetu-zero-cost-retry-dispatcher.yml'
   workflow_dispatch:
