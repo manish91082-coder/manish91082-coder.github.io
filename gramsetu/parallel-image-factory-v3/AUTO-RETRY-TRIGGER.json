@@ -3,7 +3,7 @@
   "trigger": "start bounded retry controller",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-09T15:09:18.891Z",
-  "retry_attempt": 26,
-  "note": "ROUND 10 REQUEST: Round 9 V7 run 48331578247 completed 20/20 shards, aggregate SUCCESS, Neon final sync SUCCESS, gallery commit 8b3506a292f2c6343e49ea4c106ee8b1b843ddb9 and GitHub Pages run 48332154190 SUCCESS. Audited results: 8 raw candidates, 4 retained provisional, 4 exact source mismatches rejected (LOCAL-0061, MP-0038, MP-0112, MP-0118), 192 no-clean-match (196 pending/skipped). Preserve all exact source reject IDs/URL/title entries from status.json. Round 8 rejects KBR-04-008, CRAFT-0057, FRD-043, KBR-02-016, FRD-056, KBR-04-063 and Round 9 rejects LOCAL-0061, MP-0038, MP-0112, MP-0118 remain retryable in backlog; verify any selected SKU's exact excluded sources are injected in manifest. Dispatch next bounded 200-SKU wave, 20 workers. Candidate-only, human approval required, rights UNKNOWN, production_eligible=0."
+  "created_at": "2026-12-09T15:24:24.669Z",
+  "retry_attempt": 27,
+  "note": "ROUND 11 REQUEST: Round 10 run 48332770489 completed 20/20 shards, aggregate and final Neon sync SUCCESS on attempt 2; Pages run 48335554629 SUCCESS. Audited result: 9 raw candidates, 5 provisional retained, 4 source/product-form rejected (FRD-056, OPP-0012, OPP-0029, OPP-0085), 191 no-clean-match (195 pending/skipped). Preserve all exact source reject IDs/URL/title entries in status.json. Worker now includes 56 Hindi-to-English query seed mappings and SKU-specific product-form gates for Hindi staples/cleaners/oils; compare retrieval yield to Round 10 baseline (131 zero-candidate SKUs). Dispatch next bounded 200-SKU wave with 20 workers. Candidate-only, human approval required, rights UNKNOWN, production_eligible=0."
 }
