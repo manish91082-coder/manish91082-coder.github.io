@@ -3,7 +3,7 @@
   "trigger": "start bounded retry controller",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-09T15:24:24.669Z",
-  "retry_attempt": 27,
-  "note": "ROUND 11 REQUEST: Round 10 run 48332770489 completed 20/20 shards, aggregate and final Neon sync SUCCESS on attempt 2; Pages run 48335554629 SUCCESS. Audited result: 9 raw candidates, 5 provisional retained, 4 source/product-form rejected (FRD-056, OPP-0012, OPP-0029, OPP-0085), 191 no-clean-match (195 pending/skipped). Preserve all exact source reject IDs/URL/title entries in status.json. Worker now includes 56 Hindi-to-English query seed mappings and SKU-specific product-form gates for Hindi staples/cleaners/oils; compare retrieval yield to Round 10 baseline (131 zero-candidate SKUs). Dispatch next bounded 200-SKU wave with 20 workers. Candidate-only, human approval required, rights UNKNOWN, production_eligible=0."
+  "created_at": "2026-12-09T18:04:47.214Z",
+  "retry_attempt": 28,
+  "note": "ROUND 13 REQUEST: V7 run 48367206493 completed 20/20 shards and aggregate SUCCESS for 200 SKUs. Six retained images were all rejected by pixel audit; exact source URLs/titles are now quarantined in status.json and AUTO-RETRY-STATE.json. Dispatch the next bounded 200-SKU wave using worker SKU-FORM-GATES-v6 + V7-FILTER-REASONS-v1, preserving exact manual rejected source exclusions. Measure filter_rejects and download_rejections per SKU. Candidate-only; product-only photos only; no brand, packaging, generic or wrong-form images; human approval required; rights UNKNOWN; production_eligible=0."
 }
