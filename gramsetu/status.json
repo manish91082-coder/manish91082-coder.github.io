@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T12:08:00+05:30",
+  "updated_at": "2026-12-09T12:10:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Wave 10 run 48244760084 completed SUCCESS: 20/20 shards, 14 raw candidates. Independent source QA rejected 11 wrong-form/editorial sources, retained 3 preview-only; 197 pending/rejected including 1 duplicate. 29 prior + 11 new source-QA rejects terminal-held. GitHub 1,156 WebP / 592 unique SKU IDs; Neon candidate ledger 2,075 rows / 642 unique SKUs; 81 preview HTML embeds; 0 rights-cleared/production approved.",
+  "site_status": "Wave 10 run 48244760084 completed SUCCESS: 20/20 shards. 14 raw candidates audited; 11 wrong-form/editorial matches rejected; 3 retained preview-only; 197 pending/rejected including 1 duplicate. Neon candidate ledger 2,075 rows / 642 unique SKUs; 428 WEBP_READY, 290 rejected, 81 HTML_EMBEDDED. Main dashboard 557 unique visible candidates; 81 preview embeds. Rights-cleared and production-approved remain 0. 40 source-QA rejects across Waves 9-10 are terminal-held.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -13283,46 +13283,46 @@
     "source_qa_rejected": 11
   },
   "image_reconciliation": {
-    "github_image_file_paths": 1203,
-    "github_unique_sku_image_ids": 290,
-    "github_unique_ids_not_marked_html_embedded": 237,
+    "github_image_file_paths": 1156,
+    "github_unique_sku_image_ids": 592,
+    "github_unique_ids_not_marked_html_embedded": 513,
     "media_assets_html_embedded_unique_skus": 81,
-    "github_ids_overlapping_html_embedded": 53,
-    "media_embedded_ids_not_found_as_github_sku_file": 28,
+    "github_ids_overlapping_html_embedded": 79,
+    "media_embedded_ids_not_found_as_github_sku_file": 2,
     "candidate_ledger_rows": 2075,
     "candidate_ledger_unique_skus": 642,
     "candidate_ledger_html_embedded_unique_skus": 81,
-    "candidate_ledger_webp_ready_unique_skus": 439,
-    "candidate_ledger_rejected_unique_skus": 282,
-    "candidate_visible_unique_skus": 567,
+    "candidate_ledger_webp_ready_unique_skus": 428,
+    "candidate_ledger_rejected_unique_skus": 290,
+    "candidate_visible_unique_skus": 557,
     "html_product_brand_pass_unique_skus": 75,
     "html_rights_pending_unique_skus": 81,
     "html_rights_cleared_unique_skus": 0,
     "production_eligible": 0,
-    "as_of": "2026-12-09",
-    "qa_rejected_source_skus_total": 152,
-    "qa_rejected_skus_with_alternative_candidates": 121,
-    "qa_rejected_skus_still_hidden": 31
+    "as_of": "2026-12-09T12:10:00+05:30",
+    "qa_rejected_source_skus_total": 161,
+    "qa_rejected_skus_with_alternative_candidates": 122,
+    "qa_rejected_skus_still_hidden": 39
   },
   "candidate_ledger": {
     "rows": 2075,
     "unique_skus": 642,
     "html_embedded_unique_skus": 81,
-    "webp_ready_unique_skus": 439,
-    "rejected_unique_skus": 282,
+    "webp_ready_unique_skus": 428,
+    "rejected_unique_skus": 290,
     "status_rows": {
       "HTML_EMBEDDED": 134,
       "PENDING": 32,
-      "REJECTED": 542,
-      "REMOTE_CANDIDATE": 783,
-      "WEBP_READY": 584
+      "REJECTED": 563,
+      "REMOTE_CANDIDATE": 773,
+      "WEBP_READY": 573
     },
     "status_unique_skus": {
       "HTML_EMBEDDED": 81,
       "PENDING": 23,
-      "REJECTED": 282,
-      "REMOTE_CANDIDATE": 512,
-      "WEBP_READY": 439
+      "REJECTED": 290,
+      "REMOTE_CANDIDATE": 504,
+      "WEBP_READY": 428
     },
     "webp_hashed_rows": 1963,
     "webp_unique_hashes": 1085,
@@ -13344,7 +13344,7 @@
   },
   "main_html_image_unique_skus": 81,
   "preview_html_embedded_unique_skus": 81,
-  "preview_candidate_visible_unique_skus": 567,
+  "preview_candidate_visible_unique_skus": 557,
   "production_embedded_images": 0,
   "production_eligible": 0,
   "qa_rejected_source_sku_ids": [
