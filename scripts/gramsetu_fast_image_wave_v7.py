@@ -273,45 +273,44 @@ def commons_image_search(query,limit=30):
 def passes_critical_identity_gate(name,title_tokens):
     low_name=norm(name)
     critical=[]
-        critical=[]
-        if "bagh" in low_name or "बघ" in name:
-            critical=[{"bagh"},{"print","printed","printing","block"}]
-        elif "maheshwari" in low_name or "महेश्वरी" in name:
-            critical=[{"maheshwari","maheshvari"}]
-        elif "chironji" in low_name or "chirounji" in low_name or "चिरौंजी" in name:
-            critical=[{"chironji","chirounji","charoli","buchanania"}]
-        elif "garlic powder" in low_name or ("garlic" in low_name and "powder" in low_name) or ("लहसुन" in name and "पाउडर" in name):
-            critical=[{"garlic"},{"powder"}]
-        elif "paneer" in low_name or "पनीर" in name:
-            critical=[{"paneer","chenna"}]
-        elif "mustard" in low_name and ("seed" in low_name or "seeds" in low_name):
-            critical=[{"mustard"},{"seed","seeds"}]
-        elif "onion flakes" in low_name:
-            critical=[{"onion"},{"flake","flakes"}]
-        elif "ricotta" in low_name:
-            critical=[{"ricotta"}]
-        elif "cow ghee" in low_name or ("ghee" in low_name and "cow" in low_name):
-            critical=[{"ghee"},{"cow"}]
-        elif "bell metal" in low_name or "bell-metal" in low_name or "धोकरा" in name:
-            critical=[{"bell","dhokra","dokra"},{"metal","bronze","brass"}]
-        elif "cultured curd" in low_name or "दही" in name:
-            critical=[{"curd","yogurt","yoghurt","dahi"}]
-        elif "full cream milk" in low_name or "फुल क्रीम दूध" in name:
-            critical=[{"milk"},{"full","cream","whole"}]
-        elif "coffee milk" in low_name or "कॉफी दूध" in name:
-            critical=[{"coffee"},{"milk"}]
-        elif "jaggery syrup" in low_name or "गुड़ सिरप" in name:
-            critical=[{"jaggery","gur"},{"syrup"}]
-        elif "onion powder" in low_name:
-            critical=[{"onion"},{"powder"}]
-        elif "millet flakes" in low_name:
-            critical=[{"millet"},{"flake","flakes"}]
-        elif "banana fibre" in low_name or "banana fiber" in low_name:
-            critical=[{"banana"},{"fibre","fiber"}]
-        elif "wooden idol" in low_name or "लकड़ी की मूर्ति" in name:
-            critical=[{"wood","wooden"},{"idol","statue","figurine","sculpture"}]
-        return not critical or all(title_tokens & group for group in critical)
-    
+    if "bagh" in low_name or "बघ" in name:
+        critical=[{"bagh"},{"print","printed","printing","block"}]
+    elif "maheshwari" in low_name or "महेश्वरी" in name:
+        critical=[{"maheshwari","maheshvari"}]
+    elif "chironji" in low_name or "chirounji" in low_name or "चिरौंजी" in name:
+        critical=[{"chironji","chirounji","charoli","buchanania"}]
+    elif "garlic powder" in low_name or ("garlic" in low_name and "powder" in low_name) or ("लहसुन" in name and "पाउडर" in name):
+        critical=[{"garlic"},{"powder"}]
+    elif "paneer" in low_name or "पनीर" in name:
+        critical=[{"paneer","chenna"}]
+    elif "mustard" in low_name and ("seed" in low_name or "seeds" in low_name):
+        critical=[{"mustard"},{"seed","seeds"}]
+    elif "onion flakes" in low_name:
+        critical=[{"onion"},{"flake","flakes"}]
+    elif "ricotta" in low_name:
+        critical=[{"ricotta"}]
+    elif "cow ghee" in low_name or ("ghee" in low_name and "cow" in low_name):
+        critical=[{"ghee"},{"cow"}]
+    elif "bell metal" in low_name or "bell-metal" in low_name or "धोकरा" in name:
+        critical=[{"bell","dhokra","dokra"},{"metal","bronze","brass"}]
+    elif "cultured curd" in low_name or "दही" in name:
+        critical=[{"curd","yogurt","yoghurt","dahi"}]
+    elif "full cream milk" in low_name or "फुल क्रीम दूध" in name:
+        critical=[{"milk"},{"full","cream","whole"}]
+    elif "coffee milk" in low_name or "कॉफी दूध" in name:
+        critical=[{"coffee"},{"milk"}]
+    elif "jaggery syrup" in low_name or "गुड़ सिरप" in name:
+        critical=[{"jaggery","gur"},{"syrup"}]
+    elif "onion powder" in low_name:
+        critical=[{"onion"},{"powder"}]
+    elif "millet flakes" in low_name:
+        critical=[{"millet"},{"flake","flakes"}]
+    elif "banana fibre" in low_name or "banana fiber" in low_name:
+        critical=[{"banana"},{"fibre","fiber"}]
+    elif "wooden idol" in low_name or "लकड़ी की मूर्ति" in name:
+        critical=[{"wood","wooden"},{"idol","statue","figurine","sculpture"}]
+    return not critical or all(title_tokens & group for group in critical)
+
 
 def search_item(item):
     name=item["product_name"]
