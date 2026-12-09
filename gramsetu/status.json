@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T15:18:45.253Z",
+  "updated_at": "2026-12-09T15:24:02.111Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,8 +19,8 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Round 10 V7 run 48332770489 COMPLETED SUCCESS on attempt 2: 20/20 discovery shards SUCCESS, aggregate SUCCESS, final Neon sync SUCCESS, gallery commit f4ccca0f848591873bb29480011a97245d4fb13d9; Pages deployment for latest dashboard commit pending. 9 raw candidate files; 4 exact source mismatches rejected; 5 provisional retained; 191 no-clean-match (195 pending/skipped including rejects); production eligible 0. Initial discover(02) apt package-index failure recovered by rerunning failed jobs; workflow now refreshes apt indexes before OCR install.",
-  "deployment_commit": "8b3506a292f2c6343e49ea4c106ee8b1b843ddb9",
+  "site_status": "Round 10 V7 run 48332770489 COMPLETED SUCCESS on attempt 2: 20/20 shards, aggregate, final Neon sync and gallery publication SUCCESS. GitHub Pages deployment 48335554629 SUCCESS for the updated main catalogue and Hindi query-seed/product-form code. 9 raw candidate files; 4 source mismatches rejected; 5 provisional retained; 191 no-clean-match (195 pending/skipped including rejects); production eligible 0. Search yield remediation (56 Hindi seed terms + SKU-specific product-form gates) passed V7 code preflight.",
+  "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
     "auth_provider": "neon_auth",
@@ -13502,7 +13502,7 @@
     "shards_completed": 20,
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
-    "pages_deployment": "PENDING",
+    "pages_deployment": "SUCCESS",
     "source_qa_rejected": 4,
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
@@ -13511,9 +13511,12 @@
     "source_qa_rejected_after_audit": 4,
     "raw_candidate_images": 9,
     "no_clean_match": 191,
-    "pages_run_id": null,
+    "pages_run_id": "48335554629",
     "audit_status": "MANUAL_SOURCE_QA_AND_PRODUCT_FORM_RECONCILED",
-    "audit_updated_at": "2026-12-09T15:18:45.253Z"
+    "audit_updated_at": "2026-12-09T15:18:45.253Z",
+    "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
+    "search_yield_patch": "HINDI-SEED-56+SKU-FORM-GATES",
+    "code_preflight": "SUCCESS"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -14711,7 +14714,8 @@
     "usable_candidate_images_after_source_qa": 5,
     "source_qa_rejected_after_audit": 4,
     "no_clean_match": 191,
-    "pages_deployment": "PENDING"
+    "pages_deployment": "SUCCESS",
+    "pages_run_id": "48335554629"
   },
   "image_reconciliation": {
     "github_image_file_paths": 1329,
