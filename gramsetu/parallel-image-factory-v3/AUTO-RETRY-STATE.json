@@ -1477,9 +1477,9 @@
     "OPP-0111",
     "OPP-0112"
   ],
-  "last_source_run": "48331578247",
-  "last_evaluated_at": "2026-12-09T15:09:36.201791+00:00",
-  "pending_ids_seen": 192,
+  "last_source_run": "48332770489",
+  "last_evaluated_at": "2026-12-09T15:18:53.891Z",
+  "pending_ids_seen": 195,
   "retry_ids_selected": 200,
   "retry_ids_remaining": 459,
   "retry_ids_exhausted": [
@@ -4208,7 +4208,7 @@
     ],
     "pages_deployment_latest": "Pending final check; newer main commits superseded several intermediate Pages runs."
   },
-  "updated_at": "2026-12-09T15:10:21.465Z",
+  "updated_at": "2026-12-09T15:18:53.891Z",
   "recovery_round_7": {
     "status": "COMPLETED",
     "run_id": "48322243876",
@@ -4313,7 +4313,7 @@
     "pending_or_skipped": 196
   },
   "recovery_round_10": {
-    "status": "RUNNING",
+    "status": "COMPLETED",
     "run_id": "48332770489",
     "dispatcher_run_id": "48332715727",
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261209T150936Z.json",
@@ -4325,13 +4325,22 @@
     "selected_skus_with_manual_rejected_sources": 25,
     "manual_rejected_source_urls_and_titles": 33,
     "prepare_status": "SUCCESS",
-    "completed_discovery_shards": 0,
-    "active_discovery_shards": 20,
+    "completed_discovery_shards": 20,
+    "active_discovery_shards": 0,
     "queued_discovery_shards": 0,
-    "aggregate_status": "PENDING",
-    "neon_sync_status": "PENDING",
-    "gallery_published": false,
+    "aggregate_status": "SUCCESS",
+    "neon_sync_status": "SUCCESS",
+    "gallery_published": true,
     "production_eligible": 0,
-    "note": "Round 10 started. The 200-SKU manifest carries 33 exact rejected URL/title exclusions across 25 selected SKUs. Round 8 and Round 9 post-publication source rejects remain in the retry backlog and will be retried when selected."
+    "note": "Round 10 completed successfully on attempt 2: 20/20 shards, aggregate and Neon sync success. Nine raw candidates; four source/product-form mismatches rejected; five provisional retained; 191 no-clean-match; production eligible 0.",
+    "gallery_commit": "f4ccca0f848591873bb29480011a97245d4fb13d9",
+    "pages_deployment": "PENDING",
+    "raw_candidate_images": 9,
+    "usable_candidate_images_after_source_qa": 5,
+    "source_qa_rejected_after_audit": 4,
+    "no_clean_match": 191,
+    "pending_or_skipped": 195,
+    "run_attempt": 2,
+    "dependency_failure": "discover (02) apt-get could not locate tesseract-ocr on attempt 1; failed-job rerun succeeded. Workflow patched to refresh apt indexes with retries."
   }
 }
