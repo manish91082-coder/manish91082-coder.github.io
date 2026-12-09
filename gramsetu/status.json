@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T17:50:37.726Z",
+  "updated_at": "2026-12-09T17:52:11.362Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Round 12 run 48360587546: 17 candidates initially retained. Manual source and pixel audit rejected 13 exact assets; Neon records and public snapshot reconciled. Four visually plausible candidates remain preview-only, rights UNKNOWN. Worker exact-identity gates patched and code preflight passed; current Pages deployment is being verified. Main catalogue unchanged; human-approved 0, production-approved 0.",
+  "site_status": "Round 12 run 48360587546: 17 candidates initially retained. Manual source and pixel audit rejected 13 exact assets; Neon records and public snapshot reconciled. Four visually plausible candidates remain preview-only, rights UNKNOWN. Worker exact-identity gates patched and code preflight passed; current Pages deployment is being verified. Main catalogue unchanged; human-approved 0, production-approved 0. Image policy tightened: all packaging/label/pouch/packet photos disallowed, even if unbranded; OCR packaging-marker gate added.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -36,14 +36,17 @@
     "version": "BRAND-FREE-v2",
     "correct_product_form_required": true,
     "visible_company_brand_logo_name_allowed": false,
-    "plain_unbranded_packaging_allowed": true,
+    "plain_unbranded_packaging_allowed": false,
     "plain_unbranded_label_allowed": true,
     "ocr_generic_product_text_allowed": true,
     "visible_brand_like_text_reject": true,
     "photographer_watermark_reject": true,
     "rights_check_blocks_preview": false,
     "rights_status": "UNKNOWN_PREVIEW_ONLY",
-    "production_eligible_requires_separate_rights_clearance": true
+    "production_eligible_requires_separate_rights_clearance": true,
+    "packaging_images_allowed": false,
+    "product_only_image_required": true,
+    "policy_note": "User requirement: no retail packaging/label/pouch/packet imagery, whether branded or unbranded; product-only image required."
   },
   "visual_candidates": [
     {

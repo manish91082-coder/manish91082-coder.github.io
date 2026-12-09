@@ -4480,3 +4480,10 @@
 - Added a bounded validation manifest `gramsetu/parallel-image-factory-v3/MANIFEST-V7-VALIDATION-20-20261209T1749Z.json` with 20 SKUs: four product-form false-match cases (toor dal, chana dal, chhena base, poha-jalebi), six brand/packaging/editorial cases, two cow-material cases, and eight provider-diagnostic controls.
 - Injected all exact previously rejected source URLs and titles for these SKUs into `manual_rejected_source_urls` / `manual_rejected_source_titles` so the patched worker must seek alternatives and cannot recycle the quarantined source.
 - Updated the existing `EXECUTE-V7.json` pointer to dispatch this 20-SKU test through the repository's push trigger. This is a controlled validation, not another 200-SKU wave. Main catalogue production promotion remains blocked pending visual and rights QA.
+
+
+## Product-only image policy hardening — 2026-12-09T17:52:11.362Z
+
+- Resolved the earlier policy mismatch: the user requires actual product-only photographs and explicitly excludes all packaging/packing images, even when the package is unbranded. `status.json` now sets `plain_unbranded_packaging_allowed=false`, `packaging_images_allowed=false`, `product_only_image_required=true`.
+- V7 worker now rejects packaging/label OCR markers (MRP, FSSAI, batch, expiry, packed/manufactured, ingredients, barcode, pouch/packet/sachet/carton and retail-container cues) and source titles that indicate retail packaging. This is a conservative automated gate; pixel-level visual review remains necessary because OCR cannot detect every package reliably.
+- Current 20-SKU validation run `48366648657` started on the immediately previous worker commit; it tests Hindi identity and product-form gates, not yet this new packaging-marker patch. The next validation should explicitly measure packaging false-positive rejection.
