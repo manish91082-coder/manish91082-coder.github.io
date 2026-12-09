@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next retry wave queued: 200 pending/no-clean-match SKUs from successful source run 48318968270; 20 workers; recovery backlog 475. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0.",
+  "site_status": "Round 5 run 48318968270 fully completed and deployed. Round 6 run 48320802445 is now running with 20 discovery workers; prepare SUCCESS, 18 shards active and 2 queued at latest check. Retry queue push race fixed with fresh-main recompute and five push attempts. Do not count round-six candidates until aggregate and Neon sync finish.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
