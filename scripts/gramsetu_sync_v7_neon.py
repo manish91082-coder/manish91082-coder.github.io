@@ -213,6 +213,14 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             "html_rights_cleared_unique_skus":media_rights_cleared,
             "production_eligible":0,"as_of":datetime.now(timezone.utc).date().isoformat()
         })
+        html_source=Path("gramsetu/index.html").read_text(encoding="utf-8") if Path("gramsetu/index.html").exists() else ""
+        static_img_tags=len(re.findall(r"<img\\b",html_source,flags=re.I))
+        image_reconciliation.update({
+            "main_html_dynamic_candidate_cards":visible_count,
+            "main_html_unique_sku_images":visible_count,
+            "main_html_static_img_tags":static_img_tags,
+            "main_html_estimated_img_tags":static_img_tags+visible_count
+        })
         status["image_reconciliation"]=image_reconciliation
         latest=status.get("latest_v7_run",{})
         commons_candidates=[
@@ -228,7 +236,9 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             "commons_candidates":len(commons_candidates),
             "commons_license_sample":(commons_candidates[0].get("license_name","") if commons_candidates else ""),
             "workflow_status":"SUCCESS","aggregate_status":"SUCCESS",
-            "gallery_published":True,"production_eligible":0,"pages_deployment":"PENDING"
+            "gallery_published":True,"production_eligible":0,"pages_deployment":"PENDING",
+            "usable_candidate_images_after_source_qa":len(results.get("published",[])),
+            "source_qa_rejected_after_audit":len(source_rejected_ids)
         })
         status["latest_v7_run"]=latest
         audit=status.get("dashboard_reconciliation",{})
@@ -296,22 +306,22 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             page=re.sub(r'<p class="small">Live ledger reconciliation \(.*?</p>',ledger_summary,page,count=1,flags=re.S)
             latest=status.get("latest_v7_run",{})
             latest_id=str(latest.get("run_id",run_id))
-            latest_candidates=int(latest.get("candidate_images",len(results.get("published",[]))))
+            latest_raw_candidates=int(latest.get("candidate_images",len(results.get("published",[]))))
+            latest_candidates=int(latest.get("usable_candidate_images_after_source_qa",latest_raw_candidates))
             latest_pending=int(latest.get("pending_or_skipped",len(results.get("pending",[]))))
-            latest_rejected=int(latest.get("source_qa_rejected",len(source_rejected_ids)))
+            latest_rejected=int(latest.get("source_qa_rejected_after_audit",latest.get("source_qa_rejected",len(source_rejected_ids))))
             latest_commons=int(latest.get("commons_candidates",len(commons_candidates)))
             latest_license=str(latest.get("commons_license_sample",""))
             latest_block=(
-                f'<p class="small"><strong>Latest completed V7 retry · run {latest_id}:</strong> 20/20 discovery shards SUCCESS, aggregate SUCCESS, Neon sync SUCCESS; '
-                f'{latest_candidates} unique WebP candidates published for preview and {latest_pending} pending/no-clean-match. '
-                f'{latest_rejected} source-QA mismatches were rejected before publication. '
-                f'{latest_commons} Wikimedia Commons candidates with license metadata ({latest_license or "license metadata pending"}). Rights remain UNKNOWN; production eligible 0.</p>'
-                f'<p class="small"><a href="./parallel-image-factory-v3/runs/{latest_id}/gallery/">Open latest V7 gallery · {latest_candidates} candidates</a> · '
+                f'<p class="small"><strong>Latest completed V7 recovery · run {latest_id}:</strong> 20/20 discovery shards SUCCESS, aggregate SUCCESS, Neon sync SUCCESS; '
+                f'{latest_raw_candidates} raw WebP candidate files; {latest_candidates} remain after source-QA audit; {latest_rejected} source/product-form mismatches rejected; '
+                f'{latest_pending} SKUs remain no-clean-match or duplicate. Candidates are preview-only; rights and production approval remain pending.</p>'
+                f'<p class="small"><a href="./parallel-image-factory-v3/runs/{latest_id}/gallery/">Open latest V7 gallery · {latest_raw_candidates} raw / {latest_candidates} retained</a> · '
                 f'<a href="./parallel-image-factory-v3/runs/{latest_id}/gallery/results.json">Latest machine-readable results</a></p>'
-                f'<p class="small"><strong>Next execution:</strong> autonomous retry dispatcher checks every five minutes and queues the next bounded 200-SKU wave after reconciliation. '
-                f'Registry reconciliation remains 1,110/1,110 master IDs accounted for; image retry backlog is tracked separately.</p>'
+                f'<p class="small"><strong>Next execution:</strong> bounded retry dispatcher continues up to 200 pending/no-clean-match SKUs per wave, records retry attempts and preserves terminal source-QA holds. '
+                f'Registry reconciliation 1,110/1,110 is ID accounting, not image-catalogue completion.</p>'
             )
-            page=re.sub(r'<p class="small"><strong>Latest completed retry wave.*?</p>\s*<p class="small"><a href="\./parallel-image-factory-v3/runs/.*?</p>\s*<p class="small"><strong>Active execution:.*?</p>',latest_block,page,count=1,flags=re.S)
+            page=re.sub(r'<p class="small"><strong>Latest completed (?:V7 retry|V7 recovery|retry wave).*?</p>\s*<p class="small"><a href="\./parallel-image-factory-v3/runs/.*?</p>\s*<p class="small"><strong>(?:Next execution|Active execution):.*?</p>',latest_block,page,count=1,flags=re.S)
             html_path.write_text(page,encoding="utf-8")
 
         cur.execute("""
