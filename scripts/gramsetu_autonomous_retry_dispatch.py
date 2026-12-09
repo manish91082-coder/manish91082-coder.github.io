@@ -89,7 +89,7 @@ for pid in sorted(backlog):
     else:
         eligible.append(pid)
 
-eligible.sort(key=lambda pid: (int(attempts.get(pid,0)), pid))
+eligible.sort(key=lambda pid: (int(attempts.get(pid,0)), 0 if master_by_id[pid].get("source_page_url") else 1, pid))
 selected_ids=eligible[:MAX_WAVE]
 for pid in selected_ids:
     attempts[pid]=int(attempts.get(pid,0))+1
@@ -111,7 +111,7 @@ if not selected_ids:
 
 wave=f"AUTO-RETRY-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
 manifest_path=ROOT/f"MANIFEST-{wave}.json"
-items=[master_by_id[pid] | {"selection_reason":f"no clean match in prior run {run_id}; autonomous retry {attempts[pid]}/{MAX_RETRIES}"} for pid in selected_ids]
+items=[master_by_id[pid] | {"selection_reason":f"no clean match in prior run {run_id}; autonomous retry {attempts[pid]}/{MAX_RETRIES}; curated source-page first when present; Bing Images fallback enabled"} for pid in selected_ids]
 manifest={
  "batch":f"GRAMSETU-{wave}",
  "created_at":datetime.now(timezone.utc).isoformat(),
