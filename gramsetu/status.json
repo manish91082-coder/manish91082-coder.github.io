@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Recovery round 4 run 48316872177 COMPLETED: 20/20 shards and aggregate SUCCESS; 10 candidate images passed automated publication, 5 additional shard candidates were rejected by source QA, and 8 of the 10 published candidates were rejected in manual source/product-form/brand audit. Two candidate-only images remain (KBR-02-064 cow-dung name plate; KBR-02-032 cow-dung planter). 190 SKUs remain pending/no-clean-match or source-QA hold; production-approved 0. Across rounds 1–4: 35 gallery candidate files, 21 manual post-audit rejects, 14 candidate-only retained. Retry backlog and manual source rejects are being reconciled for round 5.",
+  "site_status": "Recovery round 4 run 48316872177 completed: 20/20 discovery shards, aggregate, GitHub gallery commit, Neon sync SUCCESS. 10 raw candidate files; 5 further mismatches quarantined by post-aggregate source QA, leaving 5 candidate-only images. 190 no-clean-match/rejected. Candidate-only, not production approved.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -12878,8 +12878,8 @@
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
     "commons_license_sample": "",
-    "usable_candidate_images_after_source_qa": 2,
-    "source_qa_rejected_after_audit": 8,
+    "usable_candidate_images_after_source_qa": 5,
+    "source_qa_rejected_after_audit": 10,
     "neon_sync_status": "SUCCESS"
   },
   "response_by_response_html_rule": {
@@ -14003,7 +14003,12 @@
     "round_3_source_qa_rejected": 3,
     "round_3_usable_candidates": 0,
     "round_3_pending": 197,
-    "round_4_status": "AWAITING_DISPATCH"
+    "round_4_status": "AWAITING_DISPATCH",
+    "round_4_run_id": "48316872177",
+    "round_4_raw_candidates": 10,
+    "round_4_post_audit_rejected": 5,
+    "round_4_usable_candidates": 5,
+    "round_4_pending": 190
   },
   "retry_dispatcher": {
     "recovery_aware": true,
@@ -14367,13 +14372,13 @@
     "MP-0176": "Single-ingredient kodo flour was not the kodo-kutki blend; alternative source still allowed.",
     "KBR-06-097": "Cow-dung-cake-only pack was not the full village-industry mega pack; alternative source still allowed.",
     "MP-0029": "Mustard oil was not the Morena mustard commodity; alternative mustard-seed source still allowed.",
-    "CRAFT-0057": "Khajuraho miniature SKU matched an unrelated architectural-practice editorial article.",
+    "CRAFT-0057": "Khajuraho temple miniature SKU matched an editorial article about architectural models; no exact Khajuraho miniature product image.",
     "FRD-048": "Ghee source is a branded retail product/packaging image; brand-free loose product image required.",
-    "KBR-04-004": "Biogas heat-energy SKU matched a generic forum/renewable-energy image, not an exact product.",
-    "KBR-04-005": "Compressed-biogas SKU matched plant/equipment imagery, not the gas product.",
-    "KBR-04-006": "Bio-CNG SKU matched an editorial article cover, not a product photograph.",
+    "KBR-04-004": "Biogas heat-energy SKU matched a general forum thread, not a product/process image with exact evidence.",
+    "KBR-04-005": "Compressed biogas SKU matched a commercial biogas plant listing; plant/equipment is not the compressed biogas product itself.",
+    "KBR-04-006": "Bio-CNG SKU matched a LinkedIn editorial article, not an exact product photograph.",
     "KBR-01-103": "Lactose image is a branded retail product/packaging image; brand-free loose powder photo required.",
-    "FRD-056": "Detergent powder SKU matched leek powder, an unrelated product."
+    "FRD-056": "Detergent powder SKU matched leek powder; wrong commodity."
   },
   "manual_source_reject_sources": {
     "CRAFT-0057": [
