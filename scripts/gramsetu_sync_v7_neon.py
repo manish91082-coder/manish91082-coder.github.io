@@ -185,7 +185,7 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             p for p in Path("gramsetu").rglob("*")
             if p.is_file() and p.suffix.lower() in {".webp",".png",".jpg",".jpeg"}
         ]
-        sku_file_re=re.compile(r"^((?:CRAFT|FRD|KBR|LOCAL|MP|OPP)-\d+)\.(?:webp|png|jpe?g)$",re.I)
+        sku_file_re=re.compile(r"^((?:CRAFT|FRD|KBR|LOCAL|MP|OPP)-\d+(?:-\d+)*)\.(?:webp|png|jpe?g)$",re.I)
         github_sku_ids=set()
         for image_path in image_files:
             match=sku_file_re.match(image_path.name)
