@@ -270,6 +270,52 @@ def commons_image_search(query,limit=30):
             time.sleep(0.5*(attempt+1))
     return []
 
+def openverse_image_search(query,limit=10):
+    """Search openly licensed photographs; anonymous access is rate-limited."""
+    params={
+        "q":query,
+        "page_size":min(int(limit),20),
+        "license_type":"commercial",
+        "category":"photograph",
+        "size":"large",
+        "filter_dead":"true"
+    }
+    for attempt in range(2):
+        try:
+            response=requests.get(
+                "https://api.openverse.org/v1/images/",
+                params=params,
+                headers={"User-Agent":"GramSetuImageBot/1.0 (openverse public API)"},
+                timeout=(8,20)
+            )
+            if response.status_code==429:
+                time.sleep(1.5*(attempt+1))
+                continue
+            response.raise_for_status()
+            out=[]
+            for item in (response.json().get("results") or []):
+                image_url=item.get("url")
+                page_url=item.get("foreign_landing_url")
+                title=item.get("title") or ""
+                if not image_url or not page_url:
+                    continue
+                tags=item.get("tags") or []
+                tag_text=" ".join(str(t.get("name","")) if isinstance(t,dict) else str(t) for t in tags)
+                out.append({
+                    "image_url":image_url,
+                    "source_page_url":page_url,
+                    "title":title,
+                    "tags":tag_text,
+                    "license_name":item.get("license",""),
+                    "license_url":item.get("license_url",""),
+                    "artist":item.get("creator",""),
+                    "provider":item.get("provider","Openverse")
+                })
+            return out
+        except Exception:
+            time.sleep(0.5*(attempt+1))
+    return []
+
 def passes_critical_identity_gate(name,title_tokens):
     low_name=norm(name)
     critical=[]
@@ -367,7 +413,30 @@ def search_item(item):
             results.append({"image_url":image_url,"source_page_url":page_url or image_url,"title":title,"query":q,"overlap":overlap})
         if len(results)>=8:
             break
-    # Free open-license repository fallback: Wikimedia Commons.
+    # Free/open-license fallback 1: Openverse commercial-use photographs.
+    # License metadata is retained; no candidate is production-cleared automatically.
+    if len(results)<8:
+        ov_query=f"{query_name} {aliases}".strip()[:200]
+        for x in openverse_image_search(ov_query,limit=10):
+            image_url=x.get("image_url"); page_url=x.get("source_page_url"); title=x.get("title","")
+            if not image_url or image_url in seen: continue
+            seen.add(image_url)
+            if source_blocked(page_url,image_url): continue
+            if NON_PRODUCT_SOURCE.search(title) or BAD.search(title+" "+image_url): continue
+            if not has_material_evidence(item,title+" "+x.get("tags",""),page_url,image_url): continue
+            title_tokens=toks(title+" "+x.get("tags","")+" "+urlparse(image_url).path.replace("-"," "))
+            overlap=len(expected & title_tokens)
+            if overlap<min_overlap or not passes_product_form_gate(item,title,page_url): continue
+            if not passes_critical_identity_gate(name,title_tokens): continue
+            results.append({
+                "image_url":image_url,"source_page_url":page_url,"title":title,
+                "query":"Openverse: "+ov_query,"overlap":overlap,
+                "license_name":x.get("license_name",""),
+                "license_url":x.get("license_url",""),
+                "artist":x.get("artist","")
+            })
+            if len(results)>=8: break
+    # Free open-license repository fallback 2: Wikimedia Commons.
     # Rights metadata is retained, but all such assets remain UNKNOWN until rights review.
     if len(results)<8:
         commons_queries=list(dict.fromkeys([query_name,f"{query_name} {aliases}"]))
