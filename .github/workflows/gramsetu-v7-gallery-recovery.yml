@@ -109,7 +109,7 @@ jobs:
             git reset --hard origin/main
             python scripts/gramsetu_parallel_wave_aggregate_v7.py
             python - <<'PY'
-          import os
+          import os, json
           from pathlib import Path
           run_id=os.environ["SOURCE_RUN_ID"]
           p=Path("gramsetu/CONTINUITY.md")
