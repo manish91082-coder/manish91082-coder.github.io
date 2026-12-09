@@ -3,8 +3,8 @@
   "run_id": "48246516146",
   "shards_completed": 20,
   "requested_skus": 200,
-  "candidate_images": 18,
-  "pending_or_skipped": 182,
+  "candidate_images": 13,
+  "pending_or_skipped": 187,
   "human_approval_required": true,
   "production_eligible": 0,
   "candidate_only": true,
@@ -2678,78 +2678,6 @@
   ],
   "published": [
     {
-      "product_id": "MP-0070",
-      "product_name": "wood off-cut craft (legal sourcing check)",
-      "category_group": "crafts",
-      "source_page_url": "https://bamboowood.art/blog/responsible-sourcing-species-regions/",
-      "source_image_url": "https://bamboowood.art/wp-content/uploads/2025/11/reclaimed-wood-inspection-1024x683.webp",
-      "source_title": "12 Proven Ways Sustainable Wood Sourcing Ensures Legal Wood",
-      "source_sha256": "26a646cf3b9edaf440061e5338b3fe752b79f41f3049603eb3c76db457c04203",
-      "webp_sha256": "4b215a835f8845290022222a16c3b9bc2f3c21f38a5daa4e0499489a11c90c8c",
-      "width": 1024,
-      "height": 683,
-      "ocr_text": [],
-      "candidates_checked": 1,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/MP-0070.webp",
-      "public_image_url": "./images/MP-0070.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "MP-0256",
-      "product_name": "सारंगपुर handloom fabric",
-      "category_group": "textiles",
-      "source_page_url": "https://itokri.com/products/handspun-handloom-natural-dyed-cotton-jamdani-fabric-26-2024-1614-1-26",
-      "source_image_url": "https://itokri.com/cdn/shop/files/green-handspun-handloom-natural-dyed-cotton-jamdani-fabric-26-fabrics-111.jpg?crop=center&height=2000&v=1765956136&width=2000",
-      "source_title": "Green Handspun Handloom Natural Dyed Cotton Jamdani Fabric",
-      "source_sha256": "d9b3ba072f2941e08011a063849393071b222109b51ddbe715e97e08f124aec5",
-      "webp_sha256": "28ef133f755fd0f43bb407736c1d9e56dacf33efd0865c6d46a7226c0d333d29",
-      "width": 1600,
-      "height": 1600,
-      "ocr_text": [],
-      "candidates_checked": 2,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/MP-0256.webp",
-      "public_image_url": "./images/MP-0256.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "LOCAL-0077",
-      "product_name": "निमाड़ी तिल की चटनी",
-      "category_group": "local-food",
-      "source_page_url": "https://naturessoulshop.com/products/chutney-mango-chutney-natural-no-artificial-colors-kumaoni-480gm-copy-1",
-      "source_image_url": "https://naturessoulshop.com/cdn/shop/files/ChutneyApricotChutney-Natural-NoArtificialColors-Nature_sSoul_2.png?v=1768896865&width=3840",
-      "source_title": "Chutney | Apricot Chutney - Natural - No Artificial Colors - Kumaoni 2 ...",
-      "source_sha256": "7b29feff7bf4fd1c2312e05fd06c3534a9370cf7693b57a19ca70e781da38cb0",
-      "webp_sha256": "271b223400695fcbfeb807582b37e108c777c5a15ed45123550e4be6aeb47806",
-      "width": 768,
-      "height": 738,
-      "ocr_text": [],
-      "candidates_checked": 4,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/LOCAL-0077.webp",
-      "public_image_url": "./images/LOCAL-0077.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
       "product_id": "MP-0110",
       "product_name": "chilled / frozen Kadaknath meat",
       "category_group": "rural-enterprise",
@@ -2842,30 +2770,6 @@
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/MP-0260.webp",
       "public_image_url": "./images/MP-0260.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "MP-0076",
-      "product_name": "banana fibre craft",
-      "category_group": "crafts",
-      "source_page_url": "https://www.tradeindia.com/products/banana-fibre-paper-5820221.html",
-      "source_image_url": "https://tiimg.tistatic.com/fp/1/005/820/banana-fibre-paper-221.jpg",
-      "source_title": "Deckle Edged Banana Fibre Paper - Handmade, Acid-free | Supreme Quality ...",
-      "source_sha256": "c20b9771f7380e5160a3f5c4afd74adc7a7e5ce537f4ebe14e70a852f90b17d8",
-      "webp_sha256": "a4a3b1974318f619feb61e1f4a0159dc1ab3b21cbac642319c3228f2eb570030",
-      "width": 450,
-      "height": 450,
-      "ocr_text": [],
-      "candidates_checked": 3,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/MP-0076.webp",
-      "public_image_url": "./images/MP-0076.webp",
       "published": true,
       "human_approval_required": false
     },
@@ -2986,30 +2890,6 @@
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/MP-0241.webp",
       "public_image_url": "./images/MP-0241.webp",
-      "published": true,
-      "human_approval_required": false
-    },
-    {
-      "product_id": "OPP-0048",
-      "product_name": "लहसुन पाउडर",
-      "category_group": "pantry",
-      "source_page_url": "https://morisoverseas.com/products/dehydrated-powder",
-      "source_image_url": "https://morisoverseas.com/upload/product/garlic-powder-1724685652.png",
-      "source_title": "Dehydrated Powder | Mori's Overseas",
-      "source_sha256": "8a140f95ea78dd04eeb1394c3422369359aa6e774f01919e4a3f7b379e794d71",
-      "webp_sha256": "2af5c2bf7027d393b51577453c5e59278b842c9d5c5f1c82160098d1aff268af",
-      "width": 750,
-      "height": 750,
-      "ocr_text": [],
-      "candidates_checked": 4,
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48246516146/gallery/images/OPP-0048.webp",
-      "public_image_url": "./images/OPP-0048.webp",
       "published": true,
       "human_approval_required": false
     },
@@ -4356,6 +4236,53 @@
       "category_group": "homecare",
       "result": "NO_CLEAN_MATCH",
       "candidates_checked": 8
+    },
+    {
+      "product_id": "MP-0070",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "wood-sourcing editorial article is not an actual wood off-cut craft product"
+    },
+    {
+      "product_id": "MP-0256",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "Jamdani fabric source does not establish Sarangpur handloom identity"
+    },
+    {
+      "product_id": "LOCAL-0077",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "apricot chutney is not Nimadi sesame chutney"
+    },
+    {
+      "product_id": "MP-0076",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "banana-fibre paper is not the requested banana-fibre craft product"
+    },
+    {
+      "product_id": "OPP-0048",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "generic dehydrated powder page does not identify garlic powder"
+    }
+  ],
+  "source_qa_rejected": [
+    {
+      "product_id": "MP-0070",
+      "reason": "wood-sourcing editorial article is not an actual wood off-cut craft product"
+    },
+    {
+      "product_id": "MP-0256",
+      "reason": "Jamdani fabric source does not establish Sarangpur handloom identity"
+    },
+    {
+      "product_id": "LOCAL-0077",
+      "reason": "apricot chutney is not Nimadi sesame chutney"
+    },
+    {
+      "product_id": "MP-0076",
+      "reason": "banana-fibre paper is not the requested banana-fibre craft product"
+    },
+    {
+      "product_id": "OPP-0048",
+      "reason": "generic dehydrated powder page does not identify garlic powder"
     }
   ]
 }
