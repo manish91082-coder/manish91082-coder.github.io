@@ -50,30 +50,30 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 <div class="rule"><strong><span class="pill warning">DO NOT</span> Watermark हटाना</strong><div class="small">Photographer/copyright watermark न हटाएँ। ऐसी image reject करके clean alternative खोजें।</div></div>
 </div></section>
 <section class="panel"><h2>Neon WebP Review · Product Candidates</h2>
-<p class="small"><strong>Latest completed V7 recovery · run 48316872177:</strong> 20/20 discovery shards SUCCESS, aggregate SUCCESS, Neon sync SUCCESS; 10 raw WebP candidate files; 10 remain after source-QA audit; 5 source/product-form mismatches rejected; 190 SKUs remain no-clean-match or duplicate. Candidates are preview-only; rights and production approval remain pending.</p><p class="small"><a href="./parallel-image-factory-v3/runs/48316872177/gallery/">Open latest V7 gallery · 10 raw / 10 retained</a> · <a href="./parallel-image-factory-v3/runs/48316872177/gallery/results.json">Latest machine-readable results</a></p><p class="small"><strong>Next execution:</strong> bounded retry dispatcher continues up to 200 pending/no-clean-match SKUs per wave, records retry attempts and preserves terminal source-QA holds. Registry reconciliation 1,110/1,110 is ID accounting, not image-catalogue completion.</p><div id="candidate-grid" class="candidate-grid"><p class="small">Neon database से candidates load हो रहे हैं…</p></div>
+<p class="small"><strong>Latest completed V7 recovery · run 48318968270:</strong> 20/20 discovery shards SUCCESS, aggregate SUCCESS, Neon sync SUCCESS; 14 raw WebP candidate files; 14 remain after source-QA audit; 4 source/product-form mismatches rejected; 186 SKUs remain no-clean-match or duplicate. Candidates are preview-only; rights and production approval remain pending.</p><p class="small"><a href="./parallel-image-factory-v3/runs/48318968270/gallery/">Open latest V7 gallery · 14 raw / 14 retained</a> · <a href="./parallel-image-factory-v3/runs/48318968270/gallery/results.json">Latest machine-readable results</a></p><p class="small"><strong>Next execution:</strong> bounded retry dispatcher continues up to 200 pending/no-clean-match SKUs per wave, records retry attempts and preserves terminal source-QA holds. Registry reconciliation 1,110/1,110 is ID accounting, not image-catalogue completion.</p><div id="candidate-grid" class="candidate-grid"><p class="small">Neon database से candidates load हो रहे हैं…</p></div>
 <div id="pani-puri-example" class="small" style="margin-top:16px"></div>
 <p class="small" id="candidate-sync-note">Candidate image URLs central Neon database से पढ़े जाते हैं; source host बदलने पर preview टूट सकता है।</p></section>
 <section class="panel"><h2>Current Cloud & HTML Status</h2>
 <div class="row"><span>Cloud originals staged</span><strong>7</strong></div>
 <div class="row"><span>Cloud originals SHA-1 verified</span><strong><span id="val-sha1">7</span> / 7</strong></div>
 <div class="row"><span>Cloud originals SHA-256 verified</span><strong>7 / 7</strong></div>
-<div class="row"><span>Neon candidate ledger rows / unique SKUs</span><strong id="val-candidate-ledger">2,223 / 692</strong></div>
-<div class="row"><span>WebP-ready candidate rows / unique SKUs</span><strong id="val-review-webp">614 / 462</strong></div>
-<div class="row"><span>WebP rows with SHA-256 / distinct hashes</span><strong id="val-webp-hashes">2,111 / 1,147</strong></div>
+<div class="row"><span>Neon candidate ledger rows / unique SKUs</span><strong id="val-candidate-ledger">2,251 / 704</strong></div>
+<div class="row"><span>WebP-ready candidate rows / unique SKUs</span><strong id="val-review-webp">620 / 468</strong></div>
+<div class="row"><span>WebP rows with SHA-256 / distinct hashes</span><strong id="val-webp-hashes">2,139 / 1,159</strong></div>
 <div class="row"><span>Candidate HTML_EMBEDDED rows / unique SKUs</span><strong id="val-review-embeds">134 / 81</strong></div>
 <div class="row"><span>Media asset ledger SHA-256 verified / unique SKUs</span><strong id="val-media-sha256">66 / 53</strong></div>
 <div class="row"><span>Media asset records / unique SKUs</span><strong>100 / 87</strong></div>
 <div class="row"><span>Media asset HTML flags / unique SKUs</span><strong>87 / 81</strong></div>
-<div class="row"><span>Public preview snapshot records / unique SKUs</span><strong id="val-candidates">692 / 692</strong></div>
+<div class="row"><span>Public preview snapshot records / unique SKUs</span><strong id="val-candidates">704 / 704</strong></div>
 <div class="row"><span>Snapshot QA: visual pass / hold / unverified / rejected</span><strong>Review labels incomplete · preview-only · 0 production approved</strong></div>
 <div class="row"><span>Production catalogue embeds</span><strong id="val-embedded">0</strong></div>
 <div class="row"><span>Preview HTML embeds · unique SKU (rights pending)</span><strong id="val-preview-embedded">81</strong></div>
-<div class="row"><span>Live candidate gallery · visible unique SKU</span><strong id="val-candidates-visible">587</strong></div>
+<div class="row"><span>Live candidate gallery · visible unique SKU</span><strong id="val-candidates-visible">594</strong></div>
 <div class="row"><span>Private pending review</span><strong id="val-private">0</strong></div>
 <div class="row"><span>Production bucket images</span><strong id="val-production">0</strong></div>
 <p class="small" id="db-sync-status">Connecting to Neon live status…</p><p class="small" id="db-sync-time"></p>
 <div class="row"><span>Website image bucket (production)</span><strong>0 objects</strong></div>
-<p class="small">Live ledger reconciliation (9 Dec 2026): candidate ledger में 2,223 rows / 692 unique SKUs हैं; 614 WEBP_READY rows / 462 unique SKUs (2,111 rows hashed, 1,147 distinct hashes), 134 HTML_EMBEDDED rows / 81 unique SKUs, 812 REMOTE_CANDIDATE, 631 REJECTED and 32 PENDING rows हैं। Status-wise SKU counts overlap. Source rejection and SKU dedupe के बाद 587 visible unique candidate SKUs हैं; ये preview-only हैं, production-approved नहीं। Media ledger: 100 records / 87 unique SKUs; 87 HTML flags / 81 unique; 75 product+brand PASS; 81 rights pending; 66 SHA-256 verified rows / 53 unique. GitHub: 1,273 image-file paths / 646 SKU-named IDs; 567 not marked HTML embedded. Production bucket: 0 objects; production eligible: 0.</p>
+<p class="small">Live ledger reconciliation (9 Dec 2026): candidate ledger में 2,251 rows / 704 unique SKUs हैं; 620 WEBP_READY rows / 468 unique SKUs (2,139 rows hashed, 1,159 distinct hashes), 134 HTML_EMBEDDED rows / 81 unique SKUs, 818 REMOTE_CANDIDATE, 647 REJECTED and 32 PENDING rows हैं। Status-wise SKU counts overlap. Source rejection and SKU dedupe के बाद 594 visible unique candidate SKUs हैं; ये preview-only हैं, production-approved नहीं। Media ledger: 100 records / 87 unique SKUs; 87 HTML flags / 81 unique; 75 product+brand PASS; 81 rights pending; 66 SHA-256 verified rows / 53 unique. GitHub: 1,287 image-file paths / 659 SKU-named IDs; 580 not marked HTML embedded. Production bucket: 0 objects; production eligible: 0.</p>
 </section>
 <section class="panel"><h2>Selected 200 SKU · Category Slices</h2>
 <div class="row"><span>Gobar</span><strong>32</strong></div>
