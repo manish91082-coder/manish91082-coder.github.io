@@ -42,6 +42,8 @@ jobs:
           assert "passes_critical_identity_gate" in worker
           assert "commons_image_search" in worker
           assert "SOURCE_QA_REJECT" in aggregate
+          assert '"KBR-01-107"' in aggregate
+          assert '"KBR-04-073"' in aggregate
           assert '"human_approval_required":True' in aggregate or '"human_approval_required": True' in aggregate
           assert 'rights_blocks_production' in dispatcher
           assert 'REJECTED_SOURCE_QA' in dispatcher
