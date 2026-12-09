@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T17:35:00Z",
+  "updated_at": "2026-12-09T17:46:47.643Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Round 12 retry run 48360587546 completed 20/20, aggregate and Neon sync SUCCESS, 17 candidates. Manual audit quarantined 10 exact mismatches and hid them from gallery; 7 provisional cards remain. Pages deployment of quarantine edits is in progress. Neon still has 17 WEBP_READY/PENDING/UNKNOWN rows and stale public snapshot; ten exact DB rows need scoped reconciliation. Production approved 0.",
+  "site_status": "Round 12 run 48360587546: 20/20 shards, aggregate and Neon sync succeeded. Manual audit quarantined 10 exact source mismatches; Neon reconciled exactly those 10 rows to REJECTED/REJECT and refreshed public snapshot. Seven candidates remain preview-only (rights UNKNOWN). Worker identity/product-form gates patched in cc35b206dcad0243c11074f57a1478a30caf30b7; code preflight and latest Pages deployment are being verified. Main catalogue HTML unchanged; production-approved 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -13775,7 +13775,27 @@
     "gallery_published": true,
     "shards_completed": 20,
     "pages_deployment_run_id": "48361792230",
-    "pages_deployment": "SUCCESS"
+    "pages_deployment": "SUCCESS",
+    "neon_reconciliation": {
+      "status": "COMPLETED",
+      "exact_rows_rejected": 10,
+      "provisional_rows_remaining": 7,
+      "older_batches_touched": 0,
+      "public_snapshot_refreshed": true
+    },
+    "worker_quality_patch": {
+      "commit": "cc35b206dcad0243c11074f57a1478a30caf30b7",
+      "status": "PREFLIGHT_RUNNING",
+      "changes": [
+        "Hindi SKU aliases for arhar/toor dal, chana dal, chhena, jalebi",
+        "exact product-form gates for toor dal, chana dal, cow-dung acoustic panel, animal bedding and handmade carpet",
+        "reject Aktivo/IKEA brand matches, honey background graphics and industrial 200kg drum imagery"
+      ]
+    },
+    "latest_pages_deployment": {
+      "run_id": 48365668026,
+      "status": "QUEUED"
+    }
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -16118,7 +16138,10 @@
     "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48360587546/gallery/",
     "gallery_visible_preview_candidates": 7,
     "gallery_quarantined_candidates": 10,
-    "neon_status": "17 WEBP_READY rows verified; 10 source rejects not yet applied to Neon"
+    "neon_status": "17 Round 12 rows reconciled: 10 exact source mismatches REJECTED/REJECT; 7 remain WEBP_READY/PENDING/PENDING/UNKNOWN",
+    "neon_reconciled_at": "2026-12-09T17:46:47.643Z",
+    "older_batches_touched": 0,
+    "worker_quality_patch_commit": "cc35b206dcad0243c11074f57a1478a30caf30b7"
   },
   "catalogue_html_audit": {
     "file": "gramsetu/index.html",
@@ -16129,5 +16152,14 @@
     "repository_gramsetu_webp_files": 1321,
     "historical_new_html_embedded_ledger": 785,
     "note": "Candidate galleries and retry assets are not production catalogue embeds. Do not equate repository WebP file count or historical ledger with unique SKU-matched main HTML images."
+  },
+  "neon_reconciliation": {
+    "run_id": "48360587546",
+    "exact_rejected_rows": 10,
+    "remaining_preview_only_rows": 7,
+    "production_eligible": 0,
+    "public_snapshot_refreshed": true,
+    "older_batches_touched": 0,
+    "updated_at": "2026-12-09T17:46:47.643Z"
   }
 }
