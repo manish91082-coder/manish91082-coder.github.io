@@ -1,0 +1,4122 @@
+{
+  "batch": "GRAMSETU-TARGETED-IMAGE-FACTORY-V7",
+  "run_id": "48239387159",
+  "shards_completed": 20,
+  "requested_skus": 200,
+  "candidate_images": 19,
+  "pending_or_skipped": 181,
+  "human_approval_required": true,
+  "production_eligible": 0,
+  "candidate_only": true,
+  "reports": [
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-00",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-04-092",
+          "product_name": "जैव विविधता संवर्धन पैक (Biodiversity Enhancement Pack)",
+          "category_group": "biogas",
+          "source_page_url": "https://www.brisbanecupsupplies.com.au/products/16cm-unbranded-wooden-spoon-fsc™-certified-birchwood-bulk-pack-of-2000",
+          "source_image_url": "https://www.brisbanecupsupplies.com.au/cdn/shop/files/HY-16S-2000.jpg?v=1773890318&width=1445",
+          "source_title": "16cm Unbranded Wooden Spoon – FSC™ Certified Birchwood (Bulk Pack of 2 ...",
+          "source_sha256": "a157207b44b159b469c50404579e7ef8e22811da361a6019758e56f6f553fb2c",
+          "webp_sha256": "7b40f21342ca9711da01399b2c0fc1cba05b7695abed3ca804763f2f5a26f8f2",
+          "width": 800,
+          "height": 800,
+          "ocr_text": [],
+          "candidates_checked": 8,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-04-092.webp",
+          "public_image_url": "./images/KBR-04-092.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-013",
+          "product_name": "पंचगव्य सब्जी पोषण घोल (Vegetable Nutrition Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "KBR-05-037",
+          "product_name": "पंचगव्य फ्लोर क्लीनर (Natural Floor Cleaner)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        },
+        {
+          "product_id": "KBR-05-057",
+          "product_name": "पंचगव्य प्राकृतिक जीवनशैली पैक (Natural Lifestyle Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-077",
+          "product_name": "ग्रीन इम्पैक्ट पैकेज (Green Impact Package)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-098",
+          "product_name": "इंस्टीट्यूशनल मेगा सप्लाई पैक (Institutional Mega Supply Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-024",
+          "product_name": "गोमय स्टेशनरी बॉक्स (Stationery Organizer Box)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-045",
+          "product_name": "गोमय वॉल क्लॉक फ्रेम (Eco Wall Clock Frame)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-067",
+          "product_name": "गोमय रिसॉर्ट प्रीमियम डेकोर (Premium Resort Décor)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-088",
+          "product_name": "गोमय ग्लोबल लाइफस्टाइल कलेक्शन (Global Lifestyle Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-01",
+      "requested_skus": 10,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 10,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-04-093",
+          "product_name": "जलवायु अनुकूल कृषि पैक (Climate Resilient Farming Pack)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-014",
+          "product_name": "पंचगव्य फूल पोषण घोल (Flower Nutrition Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-038",
+          "product_name": "पंचगव्य मल्टीपर्पज़ क्लीनर (Multipurpose Cleaner)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-058",
+          "product_name": "पंचगव्य इको विलेज पैक (Eco Village Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-078",
+          "product_name": "सर्कुलर बायोइकोनॉमी पैक (Circular Bioeconomy Pack)",
+          "category_group": "",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-099",
+          "product_name": "पंचगव्य ग्लोबल इम्पैक्ट कॉम्बो (Global Impact Combo)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-025",
+          "product_name": "गोमय डॉक्यूमेंट होल्डर (Document Holder)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-046",
+          "product_name": "गोमय बुक स्टैंड (Book Stand)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-069",
+          "product_name": "गोमय इंटरनेशनल होम कलेक्शन (International Home Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-090",
+          "product_name": "गोमय डिज़ाइनर एक्सपोर्ट सीरीज़ (Designer Export Series)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-02",
+      "requested_skus": 10,
+      "candidate_images": 2,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 8,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-04-094",
+          "product_name": "कार्बन न्यूट्रल फार्म पैकेज (Carbon Neutral Farm Package)",
+          "category_group": "biogas",
+          "source_page_url": "https://martecgroup.com/carbon-neutral-packaging/",
+          "source_image_url": "https://martecgroup.com/wp-content/uploads/2021/11/carbon-neutral-packaging-CO2-neutral-container.jpg",
+          "source_title": "Carbon Neutral Packaging: Producer & Consumer Insights - Martec",
+          "source_sha256": "b0975fcec8d2adf14a6124765c4a39f38a1806c9a9eff98147fe974bc01d61e5",
+          "webp_sha256": "c7a32658c7e2cb688baebcdc4f7f3d044b15668b8f2b736d42e01ad3d0f02cee",
+          "width": 1200,
+          "height": 627,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-04-094.webp",
+          "public_image_url": "./images/KBR-04-094.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-06-026",
+          "product_name": "गोमय फाइल फोल्डर (Eco File Folder)",
+          "category_group": "gobar",
+          "source_page_url": "https://upharkaro.com/collections/eco-friendly-cow-dung-products-sustainable-sacred-handcrafted",
+          "source_image_url": "https://upharkaro.com/cdn/shop/files/Eco-Friendly-Gobar-Diya-Box-_-Cow-Dung-Diya-for-Pooja_-Meditation-_-Decoration-_-Handmade-Gobar-Deepak-for-Festivals-_-Spiritual-Use_-Upharkaro-Upharkaro-305904057.jpg?v=1773309484&width=533",
+          "source_title": "Eco-Friendly Cow Dung Products – Sustainable, Sacred & Handcrafted ...",
+          "source_sha256": "c4979bd988d38e22a41b683ccff0f16ffe0f8c40b8bd12c2b7211dd068a6d59f",
+          "webp_sha256": "d981c6725b4173dec96cb411d4356ee42eea37ea3e65ed90938bc9ea253c8f27",
+          "width": 533,
+          "height": 799,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-026.webp",
+          "public_image_url": "./images/KBR-06-026.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-015",
+          "product_name": "पंचगव्य नर्सरी टॉनिक (Nursery Tonic)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        },
+        {
+          "product_id": "KBR-05-039",
+          "product_name": "पंचगव्य एयर फ्रेशनर (Natural Air Freshener)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-059",
+          "product_name": "पंचगव्य प्रीमियम कॉम्बो (Premium Panchgavya Combo)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-079",
+          "product_name": "ग्लोबल सस्टेनेबिलिटी किट (Global Sustainability Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-001",
+          "product_name": "गोमय सजावटी दीवार पैनल (Decorative Wall Panel)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-047",
+          "product_name": "गोमय पुस्तक चिन्ह (Eco Bookmark Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-06-070",
+          "product_name": "गोमय डिज़ाइनर गिफ्ट हैम्पर (Designer Gift Hamper)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-091",
+          "product_name": "गोमय ग्रीन ब्रांड पोर्टफोलियो (Green Brand Portfolio)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-03",
+      "requested_skus": 10,
+      "candidate_images": 2,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 8,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-04-095",
+          "product_name": "ग्रीन इकोनॉमी इनपुट (Green Economy Input)",
+          "category_group": "biogas",
+          "source_page_url": "https://creativebooster.net/blogs/colors/shades-of-green-color-names-hex-rgb-codes",
+          "source_image_url": "https://cdn.shopify.com/s/files/1/1038/1798/files/emerald-green-color-dark-shades_600x600.png?v=1681381843",
+          "source_title": "237+ Shades of Green Color (Names, HEX, RGB, & CMYK Codes) – CreativeBooster",
+          "source_sha256": "c6febba675a3ccd77de9c67f39c94ce497025cae88da05b1d33cbf7efad13464",
+          "webp_sha256": "4cde80549b9d69c2930171e72fb382d175a573f6079586620c51cc3772c7ec73",
+          "width": 600,
+          "height": 400,
+          "ocr_text": [],
+          "candidates_checked": 8,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-04-095.webp",
+          "public_image_url": "./images/KBR-04-095.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-06-071",
+          "product_name": "गोमय स्मार्ट इको डेस्क सेट (Smart Eco Desk Set)",
+          "category_group": "gobar",
+          "source_page_url": "https://upharkaro.com/collections/eco-friendly-cow-dung-products-sustainable-sacred-handcrafted",
+          "source_image_url": "https://upharkaro.com/cdn/shop/files/Eco-Friendly-Gobar-Diya-Box-_-Cow-Dung-Diya-for-Pooja_-Meditation-_-Decoration-_-Handmade-Gobar-Deepak-for-Festivals-_-Spiritual-Use_-Upharkaro-Upharkaro-305904057.jpg?v=1773309484&width=533",
+          "source_title": "Eco-Friendly Cow Dung Products – Sustainable, Sacred & Handcrafted–Upharkaro",
+          "source_sha256": "c4979bd988d38e22a41b683ccff0f16ffe0f8c40b8bd12c2b7211dd068a6d59f",
+          "webp_sha256": "d981c6725b4173dec96cb411d4356ee42eea37ea3e65ed90938bc9ea253c8f27",
+          "width": 533,
+          "height": 799,
+          "ocr_text": [],
+          "candidates_checked": 6,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/shards/shard-03/images/KBR-06-071.webp",
+          "public_image_url": "./parallel-image-factory-v3/runs/48239387159/shards/shard-03/images/KBR-06-071.webp",
+          "published": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-016",
+          "product_name": "पंचगव्य मिट्टी सुधारक (Soil Conditioner)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-040",
+          "product_name": "पंचगव्य प्रीमियम वेलनेस किट (Premium Wellness Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-060",
+          "product_name": "पंचगव्य मेगा वैल्यू किट (Panchgavya Mega Value Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-080",
+          "product_name": "पंचगव्य प्रीमियम रिसर्च एवं एक्सपोर्ट किट (Premium Research & Export Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-003",
+          "product_name": "गोमय फोटो फ्रेम (Photo Frame)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-027",
+          "product_name": "गोमय नोटबुक कवर (Notebook Cover)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-06-048",
+          "product_name": "गोमय शैक्षणिक किट (Educational Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-092",
+          "product_name": "गोमय ESG ग्लोबल किट (ESG Global Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-04",
+      "requested_skus": 10,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 10,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-04-096",
+          "product_name": "नेचर पॉजिटिव बायो किट (Nature Positive Bio Kit)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-017",
+          "product_name": "पंचगव्य ड्रिप न्यूट्रिएंट (Drip Fertigation Input)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-041",
+          "product_name": "पंचगव्य पशु त्वचा स्प्रे (Veterinary Skin Spray)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-061",
+          "product_name": "निर्यात गुणवत्ता पंचगव्य (Export Grade Panchgavya)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-081",
+          "product_name": "अल्ट्रा प्रीमियम पंचगव्य एलिक्सिर (Ultra Premium Panchgavya Elixir)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-06-004",
+          "product_name": "गोमय कोस्टर सेट (Coaster Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-028",
+          "product_name": "गोमय विज़िटिंग कार्ड केस (Business Card Case)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-049",
+          "product_name": "गोमय पर्यावरण जागरूकता किट (Environmental Awareness Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-072",
+          "product_name": "गोमय प्रीमियम ऑफिस कलेक्शन (Premium Office Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-093",
+          "product_name": "गोमय कार्बन पॉजिटिव कलेक्शन (Carbon Positive Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-05",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-06-073",
+          "product_name": "गोमय सस्टेनेबल डिज़ाइन किट (Sustainable Design Kit)",
+          "category_group": "gobar",
+          "source_page_url": "https://cowmade.com/",
+          "source_image_url": "https://cowmade.com/cdn/shop/files/eco-friendly-recycling-concept.jpg?v=1714542658&width=1750",
+          "source_title": "Cowmade - Sustainable Handcrafted Cow Dung Products",
+          "source_sha256": "0e4771a18b8086d88495c05a6ce7d26dde5a1b83c07204cf20fab02ea481bd8d",
+          "webp_sha256": "71ad3d293932435b57f47b03df7d1fc55ec5fee2ffe219de6419da17a0c27448",
+          "width": 1600,
+          "height": 1600,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-073.webp",
+          "public_image_url": "./images/KBR-06-073.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-04-097",
+          "product_name": "सर्कुलर बायोइकोनॉमी पैक (Circular Bioeconomy Pack)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-018",
+          "product_name": "पंचगव्य जैव सक्रियक (Bio Activator)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-042",
+          "product_name": "पंचगव्य खुर देखभाल घोल (Hoof Care Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-062",
+          "product_name": "पंचगव्य रिसर्च ग्रेड बेस (Research Grade Base)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-082",
+          "product_name": "ग्लोबल ऑर्गेनिक सिग्नेचर पैक (Global Organic Signature Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-006",
+          "product_name": "गोमय डेस्क ऑर्गेनाइज़र (Desk Organizer)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3
+        },
+        {
+          "product_id": "KBR-06-029",
+          "product_name": "गोमय कॉर्पोरेट गिफ्ट सेट (Corporate Gift Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-050",
+          "product_name": "गोमय स्कूल एक्टिविटी किट (School Activity Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-094",
+          "product_name": "गोमय सर्कुलर बायोइकोनॉमी मास्टर पैक (Circular Bioeconomy Master Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-06",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-05-063",
+          "product_name": "प्रयोगशाला मानक पंचगव्य (Laboratory Standard Panchgavya)",
+          "category_group": "panchagavya",
+          "source_page_url": "https://www.kisanshop.in/product/panchgavya-liquid-organic-fertilizers",
+          "source_image_url": "https://kisanshop.in/uploads/panchgavya-liquid-organic-fertilizers-5-ml.webp",
+          "source_title": "Buy Panchgavya Liquid – Natural Organic Farming Input (5ml, Dlog Tech...",
+          "source_sha256": "39ecdb26b1c39c59c135417f7fa7f14a838f0874bf58c13eef899ce59fee0a5c",
+          "webp_sha256": "079e23eebe94bcb79055354d4f3f32ca3df4cdff6610df67e50dcabdb294999f",
+          "width": 720,
+          "height": 720,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-05-063.webp",
+          "public_image_url": "./images/KBR-05-063.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-04-098",
+          "product_name": "इकोसिस्टम रिस्टोरेशन पैक (Ecosystem Restoration Pack)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-019",
+          "product_name": "पंचगव्य ऑर्गेनिक इनपुट (Organic Farming Input)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-043",
+          "product_name": "पंचगव्य पशु स्वच्छता घोल (Animal Hygiene Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-083",
+          "product_name": "पंचगव्य लग्ज़री वेलनेस किट (Luxury Wellness Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-007",
+          "product_name": "गोमय मोबाइल स्टैंड (Mobile Stand)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-030",
+          "product_name": "गोमय एग्जीक्यूटिव डेस्क किट (Executive Desk Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-051",
+          "product_name": "गोमय संग्रहालय स्मृति चिन्ह (Museum Souvenir)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-074",
+          "product_name": "गोमय इंटरनेशनल गिफ्ट कलेक्शन (International Gift Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-095",
+          "product_name": "गोमय ग्लोबल हेरिटेज मास्टर किट (Global Heritage Master Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-07",
+      "requested_skus": 10,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 10,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-04-099",
+          "product_name": "ग्लोबल ऑर्गेनिक कॉम्बो (Global Organic Combo)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-020",
+          "product_name": "पंचगव्य प्रीमियम फार्म पैक (Premium Farm Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "KBR-05-044",
+          "product_name": "पंचगव्य डेयरी शेड क्लीनर (Dairy Shed Cleaner)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "KBR-05-064",
+          "product_name": "माइक्रोबियल रिसर्च किट (Microbial Research Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-084",
+          "product_name": "प्रीमियम आयुर्वेद कलेक्शन (Premium Ayurveda Collection)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 7
+        },
+        {
+          "product_id": "KBR-06-008",
+          "product_name": "गोमय की-होल्डर (Key Holder)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-031",
+          "product_name": "गोमय पर्यटन स्मृति चिन्ह (Tourism Souvenir)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-052",
+          "product_name": "गोमय सांस्कृतिक विरासत किट (Cultural Heritage Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-075",
+          "product_name": "गोमय ग्रीन लिविंग पैक (Green Living Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-096",
+          "product_name": "गोमय ग्रामीण उद्यमिता स्टार्टर किट (Rural Enterprise Starter Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-08",
+      "requested_skus": 10,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 10,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-04-100",
+          "product_name": "बायो-स्लरी मेगा इम्पैक्ट किट (Bio-Slurry Mega Impact Kit)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-021",
+          "product_name": "पंचगव्य हर्बल हैंडवॉश (Panchgavya Herbal Hand Wash)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-045",
+          "product_name": "पंचगव्य जैविक कीट प्रतिरोधक (Natural Insect Repellent)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-065",
+          "product_name": "ऑर्गेनिक रिसर्च पैक (Organic Research Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-086",
+          "product_name": "ग्लोबल सस्टेनेबिलिटी पैक (Global Sustainability Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-009",
+          "product_name": "गोमय मोमबत्ती स्टैंड (Candle Holder)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-032",
+          "product_name": "गोमय तीर्थ स्मृति किट (Pilgrimage Souvenir Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-053",
+          "product_name": "गोमय होटल वेलकम किट (Hotel Welcome Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-076",
+          "product_name": "गोमय कार्बन न्यूट्रल लाइफस्टाइल किट (Carbon Neutral Lifestyle Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-097",
+          "product_name": "गोमय ग्रामोद्योग मेगा पैक (Village Industry Mega Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-09",
+      "requested_skus": 10,
+      "candidate_images": 3,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 7,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-05-066",
+          "product_name": "ESG कृषि पैकेज (ESG Agriculture Package)",
+          "category_group": "",
+          "source_page_url": "https://stoppingsocialism.com/2022/09/esg-negative-effects-on-food-supply-and-agriculture/",
+          "source_image_url": "https://stoppingsocialism.com/wp-content/uploads/2022/09/esg-food-crop.jpg",
+          "source_title": "ESG: Negative Effects on Food Supply and Agriculture – Stopping Socialism",
+          "source_sha256": "86b6e00981b4af370ddc659cc15e730141ca1213e0a4e4e6f47da43ae9ae5685",
+          "webp_sha256": "7116e833e4a437f7d410153fb0646dfbd12dc033ccea060bc2bb7632e3e0ec03",
+          "width": 1280,
+          "height": 720,
+          "ocr_text": [],
+          "candidates_checked": 8,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-05-066.webp",
+          "public_image_url": "./images/KBR-05-066.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-06-011",
+          "product_name": "गोमय पूजा थाली (Pooja Plate)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/hand-made-desi-cow-dung-panchagavya-gobar-diya-vilakku-for-diwali-and-pooja-24-pcs-2849008878197.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2022/12/OI/MO/UZ/25501738/hand-made-desi-cow-dung-panchagavya-gobar-diya-vilakku-for-diwali-and-pooja-24-pcs-1000x1000.jpg",
+          "source_title": "Hand Made Desi Cow Dung Panchagavya Gobar Diya Vilakku for Diwali and Pooja 24 pcs at ₹ 500 ...",
+          "source_sha256": "949c2358652aaebeb8d879afa7eb6983e133c8bbe29b260733c07c4169661d1c",
+          "webp_sha256": "4af507d41d8e5e2c787bc91749bddaa1e1bf83236fbd228545edd8b41985c319",
+          "width": 997,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-011.webp",
+          "public_image_url": "./images/KBR-06-011.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-06-055",
+          "product_name": "गोमय होमस्टे गिफ्ट पैक (Homestay Gift Pack)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-gobar-kanday-2858074004733.html",
+          "source_image_url": "https://5.imimg.com/data5/ANDROID/Default/2025/12/564716316/NJ/AZ/CQ/162378694/product-jpeg-1000x1000.jpg",
+          "source_title": "Cow Dung Gobar Kanday (5 kg Pack) at ₹ 6.00/piece in Udaipur | ID: 2858074004733",
+          "source_sha256": "c81407a5ff25777aafb9f4983bbb516f9d58e664950cc78c651840ebed99e548",
+          "webp_sha256": "30e2b1db42457791a6f1d786a20c61208c4454b83f97e24cbfa5deee1298ba2a",
+          "width": 1000,
+          "height": 579,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-055.webp",
+          "public_image_url": "./images/KBR-06-055.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-001",
+          "product_name": "पंचगव्य मूल घोल (Traditional Panchgavya Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-023",
+          "product_name": "पंचगव्य स्नान जेल (Bath Gel)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        },
+        {
+          "product_id": "KBR-05-046",
+          "product_name": "पंचगव्य धूप द्रव्य (Panchgavya Dhoop Base)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-087",
+          "product_name": "पंचगव्य कार्बन स्मार्ट किट (Carbon Smart Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-033",
+          "product_name": "गोमय महाकाल स्मारिका (Mahakal Eco Souvenir)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-06-077",
+          "product_name": "गोमय सर्कुलर इकोनॉमी स्टार्टर पैक (Circular Economy Starter Pack)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-098",
+          "product_name": "गोमय फ्रेंचाइज़ लॉन्च किट (Franchise Launch Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-10",
+      "requested_skus": 10,
+      "candidate_images": 3,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 7,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-05-002",
+          "product_name": "सघन पंचगव्य (Concentrated Panchgavya)",
+          "category_group": "panchagavya",
+          "source_page_url": "https://www.kisanshop.in/product/panchgavya-liquid-organic-fertilizers",
+          "source_image_url": "https://kisanshop.in/uploads/panchgavya-liquid-organic-fertilizers-5-ml.webp",
+          "source_title": "Buy Panchgavya Liquid – Natural Organic Farming Input (5ml, Dlog Tech...",
+          "source_sha256": "39ecdb26b1c39c59c135417f7fa7f14a838f0874bf58c13eef899ce59fee0a5c",
+          "webp_sha256": "079e23eebe94bcb79055354d4f3f32ca3df4cdff6610df67e50dcabdb294999f",
+          "width": 720,
+          "height": 720,
+          "ocr_text": [],
+          "candidates_checked": 7,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/shards/shard-10/images/KBR-05-002.webp",
+          "public_image_url": "./parallel-image-factory-v3/runs/48239387159/shards/shard-10/images/KBR-05-002.webp",
+          "published": true
+        },
+        {
+          "product_id": "KBR-05-024",
+          "product_name": "पंचगव्य फेस वॉश (Face Wash)",
+          "category_group": "panchagavya",
+          "source_page_url": "https://hetha.in/products/panchagavya-face-wash",
+          "source_image_url": "https://hetha.in/cdn/shop/files/Face_wash_1024x1024@2x.png?v=1773222752",
+          "source_title": "Panchagavya Face Wash - Handcrafted Ayurvedic Cleanser",
+          "source_sha256": "50dc16692a75f6c88e7f970cd226452fb199c2bc2fd9c23ae4897e1e12794c73",
+          "webp_sha256": "21b2d4d7fe264919e6dff871497116220e71db6a4b28bcd31b5bd6413ae74b0c",
+          "width": 1024,
+          "height": 1536,
+          "ocr_text": [],
+          "candidates_checked": 7,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-05-024.webp",
+          "public_image_url": "./images/KBR-05-024.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-06-035",
+          "product_name": "गोमय आध्यात्मिक उपहार संग्रह (Spiritual Gift Collection)",
+          "category_group": "gobar",
+          "source_page_url": "https://upharkaro.com/products/cow-dung-gobar-diya-box",
+          "source_image_url": "https://upharkaro.com/cdn/shop/files/Eco-Friendly-Gobar-Diya-Box-_-Cow-Dung-Diya-for-Pooja_-Meditation-_-Decoration-_-Handmade-Gobar-Deepak-for-Festivals-_-Spiritual-Use_-Upharkaro-Upharkaro-305904281.jpg?v=1773309487&width=1946",
+          "source_title": "Cow Dung/Gobar Diya Box - Upharkaro",
+          "source_sha256": "e02c4c0853064c91ee0be8fa5ba912712e6ffd95af02d121855f77a97b37f22c",
+          "webp_sha256": "3805407cc58960fa63193d91bd8f32c56129f264b57fa1825d21eb452383330a",
+          "width": 1500,
+          "height": 1500,
+          "ocr_text": [],
+          "candidates_checked": 5,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-035.webp",
+          "public_image_url": "./images/KBR-06-035.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-047",
+          "product_name": "पंचगव्य हवन सामग्री (Panchgavya Havan Mix)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3
+        },
+        {
+          "product_id": "KBR-05-067",
+          "product_name": "कार्बन फार्मिंग पंचगव्य (Carbon Farming Panchgavya)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-088",
+          "product_name": "क्लाइमेट पॉजिटिव एग्री पैकेज (Climate Positive Agriculture Package)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "KBR-06-012",
+          "product_name": "गोमय धूप स्टैंड (Incense Holder)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        },
+        {
+          "product_id": "KBR-06-056",
+          "product_name": "गोमय संस्थागत डेकोर कलेक्शन (Institutional Décor Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-078",
+          "product_name": "गोमय ग्लोबल आर्टिजन सीरीज़ (Global Artisan Series)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-099",
+          "product_name": "गोमय ग्लोबल सिग्नेचर पोर्टफोलियो (Global Signature Portfolio)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-11",
+      "requested_skus": 10,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 10,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-05-003",
+          "product_name": "पंचगव्य कृषि टॉनिक (Panchgavya Crop Tonic)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-025",
+          "product_name": "पंचगव्य फेस क्लेंज़र (Face Cleanser)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-048",
+          "product_name": "पंचगव्य पूजा किट (Panchgavya Pooja Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 7
+        },
+        {
+          "product_id": "KBR-05-068",
+          "product_name": "जलवायु स्मार्ट कृषि घोल (Climate Smart Farming Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-089",
+          "product_name": "रीजनरेटिव फार्मिंग मास्टर किट (Regenerative Farming Master Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-015",
+          "product_name": "गोमय वॉल हैंगिंग (Wall Hanging)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-036",
+          "product_name": "गोमय निर्यात सजावटी सेट (Export Decorative Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-057",
+          "product_name": "गोमय विश्वविद्यालय प्रदर्शनी किट (University Exhibition Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-079",
+          "product_name": "गोमय ESG ब्रांड कलेक्शन (ESG Brand Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-100",
+          "product_name": "गोमय अल्टीमेट मास्टर कलेक्शन (Gomaya Ultimate Master Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-12",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "LOCAL-0002",
+          "product_name": "कड़ाही वाला दूध",
+          "category_group": "local-food",
+          "source_page_url": "https://skatingbuffalo.blogspot.com/2013/04/m-is-for-milk.html",
+          "source_image_url": "https://1.bp.blogspot.com/-KoehwbWf2a8/UTFLiQYT18I/AAAAAAAACuY/_yKbVJhAiAo/s1600/milk+1.jpg",
+          "source_title": "Skating Buffalo: M is for Milk",
+          "source_sha256": "be93b80ed3b7aabe06958c091afd550dc7fae6719261353383cd6f1fcf6b8833",
+          "webp_sha256": "e95eacc8239f87cee9c18252e4cb6c8adc88f5963c5c1082fc2a93a12074b77d",
+          "width": 1200,
+          "height": 798,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/LOCAL-0002.webp",
+          "public_image_url": "./images/LOCAL-0002.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-004",
+          "product_name": "पंचगव्य जैव उर्वरक (Panchgavya Bio Fertilizer)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-026",
+          "product_name": "पंचगव्य हर्बल शैम्पू (Herbal Shampoo)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-049",
+          "product_name": "पंचगव्य अभिषेक द्रव्य (Abhishek Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-069",
+          "product_name": "रीजनरेटिव एग्रीकल्चर पैक (Regenerative Agriculture Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-090",
+          "product_name": "इंटरनेशनल रिसर्च कॉम्बो (International Research Combo)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-016",
+          "product_name": "गोमय सजावटी मूर्ति (Decorative Figurine)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-037",
+          "product_name": "गोमय लक्ज़री गिफ्ट हैम्पर (Luxury Gift Hamper)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-059",
+          "product_name": "गोमय ग्रीन बिल्डिंग डिस्प्ले किट (Green Building Display Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-080",
+          "product_name": "गोमय प्रीमियम ग्लोबल एक्सपोर्ट किट (Premium Global Export Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-13",
+      "requested_skus": 10,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 10,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-05-006",
+          "product_name": "पंचगव्य बीज उपचार घोल (Seed Treatment Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-027",
+          "product_name": "पंचगव्य हेयर टॉनिक (Hair Tonic)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5
+        },
+        {
+          "product_id": "KBR-05-050",
+          "product_name": "पंचगव्य मंदिर उपयोग पैक (Temple Utility Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-070",
+          "product_name": "ग्रीन फार्म सर्टिफिकेशन किट (Green Farm Certification Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-091",
+          "product_name": "ESG मास्टर पैकेज (ESG Master Package)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-017",
+          "product_name": "गोमय त्योहार सजावट किट (Festival Decoration Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-038",
+          "product_name": "गोमय प्रीमियम आर्टिजन कलेक्शन (Premium Artisan Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-060",
+          "product_name": "गोमय प्रीमियम इंस्टीट्यूशनल कलेक्शन (Premium Institutional Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-081",
+          "product_name": "गोमय हेरिटेज सिग्नेचर कलेक्शन (Heritage Signature Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0007",
+          "product_name": "इंदौरी पोहा-जलेबी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-14",
+      "requested_skus": 10,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 10,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-05-007",
+          "product_name": "पंचगव्य पर्ण स्प्रे (Foliar Spray)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-029",
+          "product_name": "पंचगव्य बॉडी लोशन (Body Lotion)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-051",
+          "product_name": "पंचगव्य ग्राम स्वास्थ्य किट (Village Wellness Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-071",
+          "product_name": "सस्टेनेबल फार्मिंग कॉम्बो (Sustainable Farming Combo)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-092",
+          "product_name": "सर्कुलर बायोइकोनॉमी मास्टर किट (Circular Bioeconomy Master Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-018",
+          "product_name": "गोमय होम डेकोर कलेक्शन (Home Décor Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-039",
+          "product_name": "गोमय ग्लोबल ब्रांड किट (Global Brand Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-061",
+          "product_name": "गोमय डिज़ाइनर वॉल आर्ट (Designer Wall Art)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-082",
+          "product_name": "गोमय लक्ज़री आर्ट किट (Luxury Art Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "LOCAL-0008",
+          "product_name": "शाही शिकंजी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-15",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-06-019",
+          "product_name": "गोमय इको गिफ्ट हैम्पर (Eco Gift Hamper)",
+          "category_group": "gobar",
+          "source_page_url": "https://swadeshimandir.net/products/Gift-Box-Made-from-Cow-Dung-Gobar-p223657024",
+          "source_image_url": "https://d2j6dbq0eux0bg.cloudfront.net/images/26760098/1569539070.jpg",
+          "source_title": "Gift Box Made from Cow Dung/Gobar",
+          "source_sha256": "3f2796da9b01b6a910f1b63ac31f2d3269aa49554567b8c0d063edf777b08595",
+          "webp_sha256": "fded6477657c7be31daa3db3e108d7b98d8266d97f939c0d18f8c7e361a4f3dc",
+          "width": 500,
+          "height": 500,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-019.webp",
+          "public_image_url": "./images/KBR-06-019.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-008",
+          "product_name": "पंचगव्य जड़ विकास घोल (Root Development Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-030",
+          "product_name": "पंचगव्य स्किन क्रीम (Skin Cream)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-052",
+          "product_name": "पंचगव्य किसान सेवा किट (Farmer Service Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-072",
+          "product_name": "पंचगव्य इको रिस्टोरेशन पैक (Eco Restoration Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-093",
+          "product_name": "ग्रीन इनोवेशन कलेक्शन (Green Innovation Collection)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-040",
+          "product_name": "गोमय सिग्नेचर एक्सपोर्ट कलेक्शन (Signature Export Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-06-062",
+          "product_name": "गोमय लक्ज़री सेंटरपीस (Luxury Centerpiece)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-083",
+          "product_name": "गोमय इंटरनेशनल डिज़ाइन सीरीज़ (International Design Series)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0011",
+          "product_name": "इंदौरी दाल-बाफला",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-16",
+      "requested_skus": 10,
+      "candidate_images": 2,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 8,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-06-041",
+          "product_name": "गोमय टेबल मैट (Eco Table Mat)",
+          "category_group": "gobar",
+          "source_page_url": "https://garudalife.in/table-top-stationary-made-from-cow-dung-gobar",
+          "source_image_url": "https://garudalife.in/cache/large/product/96988/SDMGXJVUJWGE.webp",
+          "source_title": "Table Top Stationary Made from Cow Dung/gobar | Garuda Life",
+          "source_sha256": "81e5cd3d04d77d20d96833dce6db04837d2dc77819a1432ecbef0de09ee3d68a",
+          "webp_sha256": "873144cc09e6bfc6c4df094977058842b2f3d923d4e965f7e36bd946ccfce462",
+          "width": 480,
+          "height": 480,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-041.webp",
+          "public_image_url": "./images/KBR-06-041.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-06-084",
+          "product_name": "गोमय प्रीमियम हेरिटेज गिफ्ट बॉक्स (Premium Heritage Gift Box)",
+          "category_group": "gobar",
+          "source_page_url": "https://swadeshimandir.net/products/SUPRISE-BOX-MADE-FROM-COW-DUNG-GOBAR-p223263056",
+          "source_image_url": "https://d2j6dbq0eux0bg.cloudfront.net/images/26760098/1565647558.jpg",
+          "source_title": "SUPRISE BOX MADE FROM COW DUNG/ GOBAR",
+          "source_sha256": "2a1dfcff9201a66d133306f3307e5824bee07d52848a037def531a595092d6f7",
+          "webp_sha256": "eb53d102136484f7c5769b37c4ad6a32a9f24507711835945d18334e9b621177",
+          "width": 800,
+          "height": 800,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-084.webp",
+          "public_image_url": "./images/KBR-06-084.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-009",
+          "product_name": "पंचगव्य माइक्रो न्यूट्रिएंट (Micro Nutrient Mix)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-031",
+          "product_name": "पंचगव्य मॉइस्चराइज़र (Moisturizer)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-053",
+          "product_name": "पंचगव्य ऑर्गेनिक स्टार्टर किट (Organic Starter Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-073",
+          "product_name": "बायोडायवर्सिटी सपोर्ट पैक (Biodiversity Support Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3
+        },
+        {
+          "product_id": "KBR-05-094",
+          "product_name": "बायो हेरिटेज एक्सपोर्ट पैक (Bio Heritage Export Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-06-020",
+          "product_name": "गोमय प्रीमियम लाइफस्टाइल किट (Premium Lifestyle Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-063",
+          "product_name": "गोमय प्रीमियम इंटीरियर पैनल (Premium Interior Panel)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0015",
+          "product_name": "उज्जैन कचोरी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-17",
+      "requested_skus": 10,
+      "candidate_images": 2,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 8,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-05-010",
+          "product_name": "पंचगव्य ऑर्गेनिक स्प्रे (Organic Farm Spray)",
+          "category_group": "panchagavya",
+          "source_page_url": "https://www.indiamart.com/proddetail/panchagavya-a2-desi-cow-direct-from-farm-पंचगव्य-2849103070248.html",
+          "source_image_url": "https://5.imimg.com/data5/ECOM/Default/2023/3/292933267/EA/IS/UZ/133331885/panchagavya500ml-500x500.jpg",
+          "source_title": "Panchagavya: A2 Desi Cow - Direct From Farm पंचगव्य at ₹ 140.00 ...",
+          "source_sha256": "601b90353e6e94f46c80b3c9d2fa35393d87c84df69de9a53091a528959480c7",
+          "webp_sha256": "a809eddb9be352e7817d255515cb9dd22f71e5397d0cde0c7d8bcd8f64aad883",
+          "width": 500,
+          "height": 500,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-05-010.webp",
+          "public_image_url": "./images/KBR-05-010.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-05-034",
+          "product_name": "पंचगव्य लिप बाम (Lip Balm)",
+          "category_group": "panchagavya",
+          "source_page_url": "https://ishivara.com/product/panchagavya-lip-balm/",
+          "source_image_url": "https://ishivara.com/wp-content/uploads/2024/09/12-scaled.jpg",
+          "source_title": "Panchagavya Lip Balm – ISHIVARA",
+          "source_sha256": "7dc1305b30413e77ffcccf6c81103a0251154426d5734e9d2341716a6cc8a8ff",
+          "webp_sha256": "611986634b9acef41b3e3a104a84182886992da8a9eb459b8554d85178873035",
+          "width": 1067,
+          "height": 1600,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-05-034.webp",
+          "public_image_url": "./images/KBR-05-034.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-054",
+          "product_name": "पंचगव्य कृषि प्रशिक्षण किट (Agriculture Training Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2
+        },
+        {
+          "product_id": "KBR-05-074",
+          "product_name": "ग्लोबल ऑर्गेनिक इनपुट (Global Organic Input)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-095",
+          "product_name": "इको विलेज डेवलपमेंट किट (Eco Village Development Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        },
+        {
+          "product_id": "KBR-06-021",
+          "product_name": "गोमय इको पैकेजिंग ट्रे (Eco Packaging Tray)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-042",
+          "product_name": "गोमय कोस्टर प्रीमियम सेट (Premium Coaster Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-064",
+          "product_name": "गोमय आर्ट गैलरी कलेक्शन (Art Gallery Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-085",
+          "product_name": "गोमय संग्रहालय प्रदर्शनी किट (Museum Exhibition Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0017",
+          "product_name": "उज्जैन गुलाब जामुन",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-18",
+      "requested_skus": 10,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 9,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-06-065",
+          "product_name": "गोमय बुटीक गिफ्ट सेट (Boutique Gift Set)",
+          "category_group": "gobar",
+          "source_page_url": "https://swadeshimandir.net/products/Gift-Box-Made-from-Cow-Dung-Gobar-p223657024",
+          "source_image_url": "https://d2j6dbq0eux0bg.cloudfront.net/images/26760098/1569539070.jpg",
+          "source_title": "Gift Box Made from Cow Dung/Gobar",
+          "source_sha256": "3f2796da9b01b6a910f1b63ac31f2d3269aa49554567b8c0d063edf777b08595",
+          "webp_sha256": "fded6477657c7be31daa3db3e108d7b98d8266d97f939c0d18f8c7e361a4f3dc",
+          "width": 500,
+          "height": 500,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/shards/shard-18/images/KBR-06-065.webp",
+          "public_image_url": "./parallel-image-factory-v3/runs/48239387159/shards/shard-18/images/KBR-06-065.webp",
+          "published": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-011",
+          "product_name": "पंचगव्य बागवानी घोल (Horticulture Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-035",
+          "product_name": "पंचगव्य हर्बल साबुन (Herbal Soap)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8
+        },
+        {
+          "product_id": "KBR-05-055",
+          "product_name": "पंचगव्य संस्थागत पैक (Institutional Supply Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3
+        },
+        {
+          "product_id": "KBR-05-075",
+          "product_name": "इंटरनेशनल एक्सपोर्ट कॉम्बो (International Export Combo)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 4
+        },
+        {
+          "product_id": "KBR-05-096",
+          "product_name": "नेचर पॉजिटिव सॉल्यूशन पैक (Nature Positive Solution Pack)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6
+        },
+        {
+          "product_id": "KBR-06-022",
+          "product_name": "गोमय गिफ्ट पैकेजिंग बॉक्स (Gift Packaging Box)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-043",
+          "product_name": "गोमय लैम्प शेड (Eco Lamp Shade)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-086",
+          "product_name": "गोमय अंतरराष्ट्रीय सांस्कृतिक संग्रह (International Cultural Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0018",
+          "product_name": "उज्जैन दाल-बाफला",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261209T055252Z-SHARD-19",
+      "requested_skus": 10,
+      "candidate_images": 3,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 7,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": false,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": true,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v5",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true
+      },
+      "published": [
+        {
+          "product_id": "KBR-06-023",
+          "product_name": "गोमय ज्वेलरी बॉक्स (Jewellery Box)",
+          "category_group": "gobar",
+          "source_page_url": "https://upharkaro.com/collections/eco-friendly-cow-dung-products-sustainable-sacred-handcrafted",
+          "source_image_url": "https://upharkaro.com/cdn/shop/files/Eco-Friendly-Gobar-Diya-Box-_-Cow-Dung-Diya-for-Pooja_-Meditation-_-Decoration-_-Handmade-Gobar-Deepak-for-Festivals-_-Spiritual-Use_-Upharkaro-Upharkaro-305904057.jpg?v=1773309484&width=533",
+          "source_title": "Eco-Friendly Cow Dung Products – Sustainable, Sacred & Handcrafted–Upharkaro",
+          "source_sha256": "c4979bd988d38e22a41b683ccff0f16ffe0f8c40b8bd12c2b7211dd068a6d59f",
+          "webp_sha256": "d981c6725b4173dec96cb411d4356ee42eea37ea3e65ed90938bc9ea253c8f27",
+          "width": 533,
+          "height": 799,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/shards/shard-19/images/KBR-06-023.webp",
+          "public_image_url": "./parallel-image-factory-v3/runs/48239387159/shards/shard-19/images/KBR-06-023.webp",
+          "published": true
+        },
+        {
+          "product_id": "KBR-06-044",
+          "product_name": "गोमय टेबल ऑर्गेनाइज़र (Premium Table Organizer)",
+          "category_group": "gobar",
+          "source_page_url": "https://swadeshimandir.net/products/Table-Top-Stationary-Made-from-Cow-Dung-gobar-p223258260",
+          "source_image_url": "https://d2j6dbq0eux0bg.cloudfront.net/images/26760098/1565643583.jpg",
+          "source_title": "Table Top Stationary Made from Cow Dung/gobar",
+          "source_sha256": "d4e959477f0bf25405d9149eb6da0146a5b6042c4a0421b0fac91cf97e597a21",
+          "webp_sha256": "f06d7bd2dd5e7f39a1ff550ee71993cb0d54f2e93dabaabb13b6fb5c1e3bdd36",
+          "width": 800,
+          "height": 800,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-044.webp",
+          "public_image_url": "./images/KBR-06-044.webp",
+          "published": true,
+          "human_approval_required": false
+        },
+        {
+          "product_id": "KBR-06-087",
+          "product_name": "गोमय लक्ज़री होम ब्रांड पैक (Luxury Home Brand Pack)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/gobar-dhoop-batti-2856518542112.html",
+          "source_image_url": "https://5.imimg.com/data5/ANDROID/Default/2025/5/510853250/KN/GV/TR/159474386/product-jpeg-1000x1000.jpg",
+          "source_title": "Cow Dung Gobar Dhoop Batti, Fragrance: Mogra at ₹ 20/pack in Meliaputti | ID: 2856518542112",
+          "source_sha256": "8f672d8fbe628715ed3d44502beb1bb472616c63703a68870735e5838aa57373",
+          "webp_sha256": "2dbc953d1588406386cc7e9568e04c07fec96bef1dc401e4087a311c7b0efa4b",
+          "width": 739,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-087.webp",
+          "public_image_url": "./images/KBR-06-087.webp",
+          "published": true,
+          "human_approval_required": false
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-012",
+          "product_name": "पंचगव्य फल पोषण घोल (Fruit Nutrition Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-036",
+          "product_name": "पंचगव्य सैनिटाइज़र (Natural Sanitizer)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-056",
+          "product_name": "पंचगव्य CSR किट (CSR Demonstration Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-05-076",
+          "product_name": "पंचगव्य प्रीमियम हेरिटेज किट (Premium Heritage Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1
+        },
+        {
+          "product_id": "KBR-05-097",
+          "product_name": "ग्लोबल प्रीमियम ब्रांड कलेक्शन (Global Premium Brand Collection)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "KBR-06-066",
+          "product_name": "गोमय लक्ज़री होटल कलेक्शन (Luxury Hotel Collection)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        },
+        {
+          "product_id": "LOCAL-0019",
+          "product_name": "आलू बड़ा",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0
+        }
+      ]
+    }
+  ],
+  "published": [
+    {
+      "product_id": "KBR-04-092",
+      "product_name": "जैव विविधता संवर्धन पैक (Biodiversity Enhancement Pack)",
+      "category_group": "biogas",
+      "source_page_url": "https://www.brisbanecupsupplies.com.au/products/16cm-unbranded-wooden-spoon-fsc™-certified-birchwood-bulk-pack-of-2000",
+      "source_image_url": "https://www.brisbanecupsupplies.com.au/cdn/shop/files/HY-16S-2000.jpg?v=1773890318&width=1445",
+      "source_title": "16cm Unbranded Wooden Spoon – FSC™ Certified Birchwood (Bulk Pack of 2 ...",
+      "source_sha256": "a157207b44b159b469c50404579e7ef8e22811da361a6019758e56f6f553fb2c",
+      "webp_sha256": "7b40f21342ca9711da01399b2c0fc1cba05b7695abed3ca804763f2f5a26f8f2",
+      "width": 800,
+      "height": 800,
+      "ocr_text": [],
+      "candidates_checked": 8,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-04-092.webp",
+      "public_image_url": "./images/KBR-04-092.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-04-094",
+      "product_name": "कार्बन न्यूट्रल फार्म पैकेज (Carbon Neutral Farm Package)",
+      "category_group": "biogas",
+      "source_page_url": "https://martecgroup.com/carbon-neutral-packaging/",
+      "source_image_url": "https://martecgroup.com/wp-content/uploads/2021/11/carbon-neutral-packaging-CO2-neutral-container.jpg",
+      "source_title": "Carbon Neutral Packaging: Producer & Consumer Insights - Martec",
+      "source_sha256": "b0975fcec8d2adf14a6124765c4a39f38a1806c9a9eff98147fe974bc01d61e5",
+      "webp_sha256": "c7a32658c7e2cb688baebcdc4f7f3d044b15668b8f2b736d42e01ad3d0f02cee",
+      "width": 1200,
+      "height": 627,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-04-094.webp",
+      "public_image_url": "./images/KBR-04-094.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-026",
+      "product_name": "गोमय फाइल फोल्डर (Eco File Folder)",
+      "category_group": "gobar",
+      "source_page_url": "https://upharkaro.com/collections/eco-friendly-cow-dung-products-sustainable-sacred-handcrafted",
+      "source_image_url": "https://upharkaro.com/cdn/shop/files/Eco-Friendly-Gobar-Diya-Box-_-Cow-Dung-Diya-for-Pooja_-Meditation-_-Decoration-_-Handmade-Gobar-Deepak-for-Festivals-_-Spiritual-Use_-Upharkaro-Upharkaro-305904057.jpg?v=1773309484&width=533",
+      "source_title": "Eco-Friendly Cow Dung Products – Sustainable, Sacred & Handcrafted ...",
+      "source_sha256": "c4979bd988d38e22a41b683ccff0f16ffe0f8c40b8bd12c2b7211dd068a6d59f",
+      "webp_sha256": "d981c6725b4173dec96cb411d4356ee42eea37ea3e65ed90938bc9ea253c8f27",
+      "width": 533,
+      "height": 799,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-026.webp",
+      "public_image_url": "./images/KBR-06-026.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-04-095",
+      "product_name": "ग्रीन इकोनॉमी इनपुट (Green Economy Input)",
+      "category_group": "biogas",
+      "source_page_url": "https://creativebooster.net/blogs/colors/shades-of-green-color-names-hex-rgb-codes",
+      "source_image_url": "https://cdn.shopify.com/s/files/1/1038/1798/files/emerald-green-color-dark-shades_600x600.png?v=1681381843",
+      "source_title": "237+ Shades of Green Color (Names, HEX, RGB, & CMYK Codes) – CreativeBooster",
+      "source_sha256": "c6febba675a3ccd77de9c67f39c94ce497025cae88da05b1d33cbf7efad13464",
+      "webp_sha256": "4cde80549b9d69c2930171e72fb382d175a573f6079586620c51cc3772c7ec73",
+      "width": 600,
+      "height": 400,
+      "ocr_text": [],
+      "candidates_checked": 8,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-04-095.webp",
+      "public_image_url": "./images/KBR-04-095.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-073",
+      "product_name": "गोमय सस्टेनेबल डिज़ाइन किट (Sustainable Design Kit)",
+      "category_group": "gobar",
+      "source_page_url": "https://cowmade.com/",
+      "source_image_url": "https://cowmade.com/cdn/shop/files/eco-friendly-recycling-concept.jpg?v=1714542658&width=1750",
+      "source_title": "Cowmade - Sustainable Handcrafted Cow Dung Products",
+      "source_sha256": "0e4771a18b8086d88495c05a6ce7d26dde5a1b83c07204cf20fab02ea481bd8d",
+      "webp_sha256": "71ad3d293932435b57f47b03df7d1fc55ec5fee2ffe219de6419da17a0c27448",
+      "width": 1600,
+      "height": 1600,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-073.webp",
+      "public_image_url": "./images/KBR-06-073.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-05-063",
+      "product_name": "प्रयोगशाला मानक पंचगव्य (Laboratory Standard Panchgavya)",
+      "category_group": "panchagavya",
+      "source_page_url": "https://www.kisanshop.in/product/panchgavya-liquid-organic-fertilizers",
+      "source_image_url": "https://kisanshop.in/uploads/panchgavya-liquid-organic-fertilizers-5-ml.webp",
+      "source_title": "Buy Panchgavya Liquid – Natural Organic Farming Input (5ml, Dlog Tech...",
+      "source_sha256": "39ecdb26b1c39c59c135417f7fa7f14a838f0874bf58c13eef899ce59fee0a5c",
+      "webp_sha256": "079e23eebe94bcb79055354d4f3f32ca3df4cdff6610df67e50dcabdb294999f",
+      "width": 720,
+      "height": 720,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-05-063.webp",
+      "public_image_url": "./images/KBR-05-063.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-05-066",
+      "product_name": "ESG कृषि पैकेज (ESG Agriculture Package)",
+      "category_group": "",
+      "source_page_url": "https://stoppingsocialism.com/2022/09/esg-negative-effects-on-food-supply-and-agriculture/",
+      "source_image_url": "https://stoppingsocialism.com/wp-content/uploads/2022/09/esg-food-crop.jpg",
+      "source_title": "ESG: Negative Effects on Food Supply and Agriculture – Stopping Socialism",
+      "source_sha256": "86b6e00981b4af370ddc659cc15e730141ca1213e0a4e4e6f47da43ae9ae5685",
+      "webp_sha256": "7116e833e4a437f7d410153fb0646dfbd12dc033ccea060bc2bb7632e3e0ec03",
+      "width": 1280,
+      "height": 720,
+      "ocr_text": [],
+      "candidates_checked": 8,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-05-066.webp",
+      "public_image_url": "./images/KBR-05-066.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-011",
+      "product_name": "गोमय पूजा थाली (Pooja Plate)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/hand-made-desi-cow-dung-panchagavya-gobar-diya-vilakku-for-diwali-and-pooja-24-pcs-2849008878197.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2022/12/OI/MO/UZ/25501738/hand-made-desi-cow-dung-panchagavya-gobar-diya-vilakku-for-diwali-and-pooja-24-pcs-1000x1000.jpg",
+      "source_title": "Hand Made Desi Cow Dung Panchagavya Gobar Diya Vilakku for Diwali and Pooja 24 pcs at ₹ 500 ...",
+      "source_sha256": "949c2358652aaebeb8d879afa7eb6983e133c8bbe29b260733c07c4169661d1c",
+      "webp_sha256": "4af507d41d8e5e2c787bc91749bddaa1e1bf83236fbd228545edd8b41985c319",
+      "width": 997,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-011.webp",
+      "public_image_url": "./images/KBR-06-011.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-055",
+      "product_name": "गोमय होमस्टे गिफ्ट पैक (Homestay Gift Pack)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-gobar-kanday-2858074004733.html",
+      "source_image_url": "https://5.imimg.com/data5/ANDROID/Default/2025/12/564716316/NJ/AZ/CQ/162378694/product-jpeg-1000x1000.jpg",
+      "source_title": "Cow Dung Gobar Kanday (5 kg Pack) at ₹ 6.00/piece in Udaipur | ID: 2858074004733",
+      "source_sha256": "c81407a5ff25777aafb9f4983bbb516f9d58e664950cc78c651840ebed99e548",
+      "webp_sha256": "30e2b1db42457791a6f1d786a20c61208c4454b83f97e24cbfa5deee1298ba2a",
+      "width": 1000,
+      "height": 579,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-055.webp",
+      "public_image_url": "./images/KBR-06-055.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-05-024",
+      "product_name": "पंचगव्य फेस वॉश (Face Wash)",
+      "category_group": "panchagavya",
+      "source_page_url": "https://hetha.in/products/panchagavya-face-wash",
+      "source_image_url": "https://hetha.in/cdn/shop/files/Face_wash_1024x1024@2x.png?v=1773222752",
+      "source_title": "Panchagavya Face Wash - Handcrafted Ayurvedic Cleanser",
+      "source_sha256": "50dc16692a75f6c88e7f970cd226452fb199c2bc2fd9c23ae4897e1e12794c73",
+      "webp_sha256": "21b2d4d7fe264919e6dff871497116220e71db6a4b28bcd31b5bd6413ae74b0c",
+      "width": 1024,
+      "height": 1536,
+      "ocr_text": [],
+      "candidates_checked": 7,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-05-024.webp",
+      "public_image_url": "./images/KBR-05-024.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-035",
+      "product_name": "गोमय आध्यात्मिक उपहार संग्रह (Spiritual Gift Collection)",
+      "category_group": "gobar",
+      "source_page_url": "https://upharkaro.com/products/cow-dung-gobar-diya-box",
+      "source_image_url": "https://upharkaro.com/cdn/shop/files/Eco-Friendly-Gobar-Diya-Box-_-Cow-Dung-Diya-for-Pooja_-Meditation-_-Decoration-_-Handmade-Gobar-Deepak-for-Festivals-_-Spiritual-Use_-Upharkaro-Upharkaro-305904281.jpg?v=1773309487&width=1946",
+      "source_title": "Cow Dung/Gobar Diya Box - Upharkaro",
+      "source_sha256": "e02c4c0853064c91ee0be8fa5ba912712e6ffd95af02d121855f77a97b37f22c",
+      "webp_sha256": "3805407cc58960fa63193d91bd8f32c56129f264b57fa1825d21eb452383330a",
+      "width": 1500,
+      "height": 1500,
+      "ocr_text": [],
+      "candidates_checked": 5,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-035.webp",
+      "public_image_url": "./images/KBR-06-035.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "LOCAL-0002",
+      "product_name": "कड़ाही वाला दूध",
+      "category_group": "local-food",
+      "source_page_url": "https://skatingbuffalo.blogspot.com/2013/04/m-is-for-milk.html",
+      "source_image_url": "https://1.bp.blogspot.com/-KoehwbWf2a8/UTFLiQYT18I/AAAAAAAACuY/_yKbVJhAiAo/s1600/milk+1.jpg",
+      "source_title": "Skating Buffalo: M is for Milk",
+      "source_sha256": "be93b80ed3b7aabe06958c091afd550dc7fae6719261353383cd6f1fcf6b8833",
+      "webp_sha256": "e95eacc8239f87cee9c18252e4cb6c8adc88f5963c5c1082fc2a93a12074b77d",
+      "width": 1200,
+      "height": 798,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/LOCAL-0002.webp",
+      "public_image_url": "./images/LOCAL-0002.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-019",
+      "product_name": "गोमय इको गिफ्ट हैम्पर (Eco Gift Hamper)",
+      "category_group": "gobar",
+      "source_page_url": "https://swadeshimandir.net/products/Gift-Box-Made-from-Cow-Dung-Gobar-p223657024",
+      "source_image_url": "https://d2j6dbq0eux0bg.cloudfront.net/images/26760098/1569539070.jpg",
+      "source_title": "Gift Box Made from Cow Dung/Gobar",
+      "source_sha256": "3f2796da9b01b6a910f1b63ac31f2d3269aa49554567b8c0d063edf777b08595",
+      "webp_sha256": "fded6477657c7be31daa3db3e108d7b98d8266d97f939c0d18f8c7e361a4f3dc",
+      "width": 500,
+      "height": 500,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-019.webp",
+      "public_image_url": "./images/KBR-06-019.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-041",
+      "product_name": "गोमय टेबल मैट (Eco Table Mat)",
+      "category_group": "gobar",
+      "source_page_url": "https://garudalife.in/table-top-stationary-made-from-cow-dung-gobar",
+      "source_image_url": "https://garudalife.in/cache/large/product/96988/SDMGXJVUJWGE.webp",
+      "source_title": "Table Top Stationary Made from Cow Dung/gobar | Garuda Life",
+      "source_sha256": "81e5cd3d04d77d20d96833dce6db04837d2dc77819a1432ecbef0de09ee3d68a",
+      "webp_sha256": "873144cc09e6bfc6c4df094977058842b2f3d923d4e965f7e36bd946ccfce462",
+      "width": 480,
+      "height": 480,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-041.webp",
+      "public_image_url": "./images/KBR-06-041.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-084",
+      "product_name": "गोमय प्रीमियम हेरिटेज गिफ्ट बॉक्स (Premium Heritage Gift Box)",
+      "category_group": "gobar",
+      "source_page_url": "https://swadeshimandir.net/products/SUPRISE-BOX-MADE-FROM-COW-DUNG-GOBAR-p223263056",
+      "source_image_url": "https://d2j6dbq0eux0bg.cloudfront.net/images/26760098/1565647558.jpg",
+      "source_title": "SUPRISE BOX MADE FROM COW DUNG/ GOBAR",
+      "source_sha256": "2a1dfcff9201a66d133306f3307e5824bee07d52848a037def531a595092d6f7",
+      "webp_sha256": "eb53d102136484f7c5769b37c4ad6a32a9f24507711835945d18334e9b621177",
+      "width": 800,
+      "height": 800,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-084.webp",
+      "public_image_url": "./images/KBR-06-084.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-05-010",
+      "product_name": "पंचगव्य ऑर्गेनिक स्प्रे (Organic Farm Spray)",
+      "category_group": "panchagavya",
+      "source_page_url": "https://www.indiamart.com/proddetail/panchagavya-a2-desi-cow-direct-from-farm-पंचगव्य-2849103070248.html",
+      "source_image_url": "https://5.imimg.com/data5/ECOM/Default/2023/3/292933267/EA/IS/UZ/133331885/panchagavya500ml-500x500.jpg",
+      "source_title": "Panchagavya: A2 Desi Cow - Direct From Farm पंचगव्य at ₹ 140.00 ...",
+      "source_sha256": "601b90353e6e94f46c80b3c9d2fa35393d87c84df69de9a53091a528959480c7",
+      "webp_sha256": "a809eddb9be352e7817d255515cb9dd22f71e5397d0cde0c7d8bcd8f64aad883",
+      "width": 500,
+      "height": 500,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-05-010.webp",
+      "public_image_url": "./images/KBR-05-010.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-05-034",
+      "product_name": "पंचगव्य लिप बाम (Lip Balm)",
+      "category_group": "panchagavya",
+      "source_page_url": "https://ishivara.com/product/panchagavya-lip-balm/",
+      "source_image_url": "https://ishivara.com/wp-content/uploads/2024/09/12-scaled.jpg",
+      "source_title": "Panchagavya Lip Balm – ISHIVARA",
+      "source_sha256": "7dc1305b30413e77ffcccf6c81103a0251154426d5734e9d2341716a6cc8a8ff",
+      "webp_sha256": "611986634b9acef41b3e3a104a84182886992da8a9eb459b8554d85178873035",
+      "width": 1067,
+      "height": 1600,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-05-034.webp",
+      "public_image_url": "./images/KBR-05-034.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-044",
+      "product_name": "गोमय टेबल ऑर्गेनाइज़र (Premium Table Organizer)",
+      "category_group": "gobar",
+      "source_page_url": "https://swadeshimandir.net/products/Table-Top-Stationary-Made-from-Cow-Dung-gobar-p223258260",
+      "source_image_url": "https://d2j6dbq0eux0bg.cloudfront.net/images/26760098/1565643583.jpg",
+      "source_title": "Table Top Stationary Made from Cow Dung/gobar",
+      "source_sha256": "d4e959477f0bf25405d9149eb6da0146a5b6042c4a0421b0fac91cf97e597a21",
+      "webp_sha256": "f06d7bd2dd5e7f39a1ff550ee71993cb0d54f2e93dabaabb13b6fb5c1e3bdd36",
+      "width": 800,
+      "height": 800,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-044.webp",
+      "public_image_url": "./images/KBR-06-044.webp",
+      "published": true,
+      "human_approval_required": false
+    },
+    {
+      "product_id": "KBR-06-087",
+      "product_name": "गोमय लक्ज़री होम ब्रांड पैक (Luxury Home Brand Pack)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/gobar-dhoop-batti-2856518542112.html",
+      "source_image_url": "https://5.imimg.com/data5/ANDROID/Default/2025/5/510853250/KN/GV/TR/159474386/product-jpeg-1000x1000.jpg",
+      "source_title": "Cow Dung Gobar Dhoop Batti, Fragrance: Mogra at ₹ 20/pack in Meliaputti | ID: 2856518542112",
+      "source_sha256": "8f672d8fbe628715ed3d44502beb1bb472616c63703a68870735e5838aa57373",
+      "webp_sha256": "2dbc953d1588406386cc7e9568e04c07fec96bef1dc401e4087a311c7b0efa4b",
+      "width": 739,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48239387159/gallery/images/KBR-06-087.webp",
+      "public_image_url": "./images/KBR-06-087.webp",
+      "published": true,
+      "human_approval_required": false
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-05-013",
+      "product_name": "पंचगव्य सब्जी पोषण घोल (Vegetable Nutrition Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-05-037",
+      "product_name": "पंचगव्य फ्लोर क्लीनर (Natural Floor Cleaner)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-05-057",
+      "product_name": "पंचगव्य प्राकृतिक जीवनशैली पैक (Natural Lifestyle Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-077",
+      "product_name": "ग्रीन इम्पैक्ट पैकेज (Green Impact Package)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-098",
+      "product_name": "इंस्टीट्यूशनल मेगा सप्लाई पैक (Institutional Mega Supply Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-024",
+      "product_name": "गोमय स्टेशनरी बॉक्स (Stationery Organizer Box)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-045",
+      "product_name": "गोमय वॉल क्लॉक फ्रेम (Eco Wall Clock Frame)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-067",
+      "product_name": "गोमय रिसॉर्ट प्रीमियम डेकोर (Premium Resort Décor)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-088",
+      "product_name": "गोमय ग्लोबल लाइफस्टाइल कलेक्शन (Global Lifestyle Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-093",
+      "product_name": "जलवायु अनुकूल कृषि पैक (Climate Resilient Farming Pack)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-014",
+      "product_name": "पंचगव्य फूल पोषण घोल (Flower Nutrition Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-038",
+      "product_name": "पंचगव्य मल्टीपर्पज़ क्लीनर (Multipurpose Cleaner)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-058",
+      "product_name": "पंचगव्य इको विलेज पैक (Eco Village Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-078",
+      "product_name": "सर्कुलर बायोइकोनॉमी पैक (Circular Bioeconomy Pack)",
+      "category_group": "",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-099",
+      "product_name": "पंचगव्य ग्लोबल इम्पैक्ट कॉम्बो (Global Impact Combo)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-025",
+      "product_name": "गोमय डॉक्यूमेंट होल्डर (Document Holder)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-046",
+      "product_name": "गोमय बुक स्टैंड (Book Stand)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-069",
+      "product_name": "गोमय इंटरनेशनल होम कलेक्शन (International Home Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-090",
+      "product_name": "गोमय डिज़ाइनर एक्सपोर्ट सीरीज़ (Designer Export Series)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-015",
+      "product_name": "पंचगव्य नर्सरी टॉनिक (Nursery Tonic)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "KBR-05-039",
+      "product_name": "पंचगव्य एयर फ्रेशनर (Natural Air Freshener)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-059",
+      "product_name": "पंचगव्य प्रीमियम कॉम्बो (Premium Panchgavya Combo)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-079",
+      "product_name": "ग्लोबल सस्टेनेबिलिटी किट (Global Sustainability Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-001",
+      "product_name": "गोमय सजावटी दीवार पैनल (Decorative Wall Panel)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-047",
+      "product_name": "गोमय पुस्तक चिन्ह (Eco Bookmark Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-06-070",
+      "product_name": "गोमय डिज़ाइनर गिफ्ट हैम्पर (Designer Gift Hamper)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-091",
+      "product_name": "गोमय ग्रीन ब्रांड पोर्टफोलियो (Green Brand Portfolio)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-071",
+      "result": "DUPLICATE_BINARY"
+    },
+    {
+      "product_id": "KBR-05-016",
+      "product_name": "पंचगव्य मिट्टी सुधारक (Soil Conditioner)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-040",
+      "product_name": "पंचगव्य प्रीमियम वेलनेस किट (Premium Wellness Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-060",
+      "product_name": "पंचगव्य मेगा वैल्यू किट (Panchgavya Mega Value Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-080",
+      "product_name": "पंचगव्य प्रीमियम रिसर्च एवं एक्सपोर्ट किट (Premium Research & Export Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-003",
+      "product_name": "गोमय फोटो फ्रेम (Photo Frame)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-027",
+      "product_name": "गोमय नोटबुक कवर (Notebook Cover)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-06-048",
+      "product_name": "गोमय शैक्षणिक किट (Educational Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-092",
+      "product_name": "गोमय ESG ग्लोबल किट (ESG Global Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-096",
+      "product_name": "नेचर पॉजिटिव बायो किट (Nature Positive Bio Kit)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-017",
+      "product_name": "पंचगव्य ड्रिप न्यूट्रिएंट (Drip Fertigation Input)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-041",
+      "product_name": "पंचगव्य पशु त्वचा स्प्रे (Veterinary Skin Spray)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-061",
+      "product_name": "निर्यात गुणवत्ता पंचगव्य (Export Grade Panchgavya)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-081",
+      "product_name": "अल्ट्रा प्रीमियम पंचगव्य एलिक्सिर (Ultra Premium Panchgavya Elixir)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-06-004",
+      "product_name": "गोमय कोस्टर सेट (Coaster Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-028",
+      "product_name": "गोमय विज़िटिंग कार्ड केस (Business Card Case)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-049",
+      "product_name": "गोमय पर्यावरण जागरूकता किट (Environmental Awareness Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-072",
+      "product_name": "गोमय प्रीमियम ऑफिस कलेक्शन (Premium Office Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-093",
+      "product_name": "गोमय कार्बन पॉजिटिव कलेक्शन (Carbon Positive Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-097",
+      "product_name": "सर्कुलर बायोइकोनॉमी पैक (Circular Bioeconomy Pack)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-018",
+      "product_name": "पंचगव्य जैव सक्रियक (Bio Activator)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-042",
+      "product_name": "पंचगव्य खुर देखभाल घोल (Hoof Care Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-062",
+      "product_name": "पंचगव्य रिसर्च ग्रेड बेस (Research Grade Base)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-082",
+      "product_name": "ग्लोबल ऑर्गेनिक सिग्नेचर पैक (Global Organic Signature Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-006",
+      "product_name": "गोमय डेस्क ऑर्गेनाइज़र (Desk Organizer)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    },
+    {
+      "product_id": "KBR-06-029",
+      "product_name": "गोमय कॉर्पोरेट गिफ्ट सेट (Corporate Gift Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-050",
+      "product_name": "गोमय स्कूल एक्टिविटी किट (School Activity Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-094",
+      "product_name": "गोमय सर्कुलर बायोइकोनॉमी मास्टर पैक (Circular Bioeconomy Master Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-098",
+      "product_name": "इकोसिस्टम रिस्टोरेशन पैक (Ecosystem Restoration Pack)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-019",
+      "product_name": "पंचगव्य ऑर्गेनिक इनपुट (Organic Farming Input)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-043",
+      "product_name": "पंचगव्य पशु स्वच्छता घोल (Animal Hygiene Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-083",
+      "product_name": "पंचगव्य लग्ज़री वेलनेस किट (Luxury Wellness Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-007",
+      "product_name": "गोमय मोबाइल स्टैंड (Mobile Stand)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-030",
+      "product_name": "गोमय एग्जीक्यूटिव डेस्क किट (Executive Desk Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-051",
+      "product_name": "गोमय संग्रहालय स्मृति चिन्ह (Museum Souvenir)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-074",
+      "product_name": "गोमय इंटरनेशनल गिफ्ट कलेक्शन (International Gift Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-095",
+      "product_name": "गोमय ग्लोबल हेरिटेज मास्टर किट (Global Heritage Master Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-099",
+      "product_name": "ग्लोबल ऑर्गेनिक कॉम्बो (Global Organic Combo)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-020",
+      "product_name": "पंचगव्य प्रीमियम फार्म पैक (Premium Farm Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-05-044",
+      "product_name": "पंचगव्य डेयरी शेड क्लीनर (Dairy Shed Cleaner)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-05-064",
+      "product_name": "माइक्रोबियल रिसर्च किट (Microbial Research Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-084",
+      "product_name": "प्रीमियम आयुर्वेद कलेक्शन (Premium Ayurveda Collection)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 7
+    },
+    {
+      "product_id": "KBR-06-008",
+      "product_name": "गोमय की-होल्डर (Key Holder)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-031",
+      "product_name": "गोमय पर्यटन स्मृति चिन्ह (Tourism Souvenir)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-052",
+      "product_name": "गोमय सांस्कृतिक विरासत किट (Cultural Heritage Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-075",
+      "product_name": "गोमय ग्रीन लिविंग पैक (Green Living Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-096",
+      "product_name": "गोमय ग्रामीण उद्यमिता स्टार्टर किट (Rural Enterprise Starter Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-04-100",
+      "product_name": "बायो-स्लरी मेगा इम्पैक्ट किट (Bio-Slurry Mega Impact Kit)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-021",
+      "product_name": "पंचगव्य हर्बल हैंडवॉश (Panchgavya Herbal Hand Wash)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-045",
+      "product_name": "पंचगव्य जैविक कीट प्रतिरोधक (Natural Insect Repellent)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-065",
+      "product_name": "ऑर्गेनिक रिसर्च पैक (Organic Research Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-086",
+      "product_name": "ग्लोबल सस्टेनेबिलिटी पैक (Global Sustainability Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-009",
+      "product_name": "गोमय मोमबत्ती स्टैंड (Candle Holder)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-032",
+      "product_name": "गोमय तीर्थ स्मृति किट (Pilgrimage Souvenir Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-053",
+      "product_name": "गोमय होटल वेलकम किट (Hotel Welcome Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-076",
+      "product_name": "गोमय कार्बन न्यूट्रल लाइफस्टाइल किट (Carbon Neutral Lifestyle Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-097",
+      "product_name": "गोमय ग्रामोद्योग मेगा पैक (Village Industry Mega Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-001",
+      "product_name": "पंचगव्य मूल घोल (Traditional Panchgavya Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-023",
+      "product_name": "पंचगव्य स्नान जेल (Bath Gel)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "KBR-05-046",
+      "product_name": "पंचगव्य धूप द्रव्य (Panchgavya Dhoop Base)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-087",
+      "product_name": "पंचगव्य कार्बन स्मार्ट किट (Carbon Smart Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-033",
+      "product_name": "गोमय महाकाल स्मारिका (Mahakal Eco Souvenir)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-06-077",
+      "product_name": "गोमय सर्कुलर इकोनॉमी स्टार्टर पैक (Circular Economy Starter Pack)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-098",
+      "product_name": "गोमय फ्रेंचाइज़ लॉन्च किट (Franchise Launch Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-002",
+      "result": "DUPLICATE_BINARY"
+    },
+    {
+      "product_id": "KBR-05-047",
+      "product_name": "पंचगव्य हवन सामग्री (Panchgavya Havan Mix)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    },
+    {
+      "product_id": "KBR-05-067",
+      "product_name": "कार्बन फार्मिंग पंचगव्य (Carbon Farming Panchgavya)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-088",
+      "product_name": "क्लाइमेट पॉजिटिव एग्री पैकेज (Climate Positive Agriculture Package)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-06-012",
+      "product_name": "गोमय धूप स्टैंड (Incense Holder)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "KBR-06-056",
+      "product_name": "गोमय संस्थागत डेकोर कलेक्शन (Institutional Décor Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-078",
+      "product_name": "गोमय ग्लोबल आर्टिजन सीरीज़ (Global Artisan Series)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-099",
+      "product_name": "गोमय ग्लोबल सिग्नेचर पोर्टफोलियो (Global Signature Portfolio)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-003",
+      "product_name": "पंचगव्य कृषि टॉनिक (Panchgavya Crop Tonic)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-025",
+      "product_name": "पंचगव्य फेस क्लेंज़र (Face Cleanser)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-048",
+      "product_name": "पंचगव्य पूजा किट (Panchgavya Pooja Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 7
+    },
+    {
+      "product_id": "KBR-05-068",
+      "product_name": "जलवायु स्मार्ट कृषि घोल (Climate Smart Farming Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-089",
+      "product_name": "रीजनरेटिव फार्मिंग मास्टर किट (Regenerative Farming Master Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-015",
+      "product_name": "गोमय वॉल हैंगिंग (Wall Hanging)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-036",
+      "product_name": "गोमय निर्यात सजावटी सेट (Export Decorative Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-057",
+      "product_name": "गोमय विश्वविद्यालय प्रदर्शनी किट (University Exhibition Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-079",
+      "product_name": "गोमय ESG ब्रांड कलेक्शन (ESG Brand Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-100",
+      "product_name": "गोमय अल्टीमेट मास्टर कलेक्शन (Gomaya Ultimate Master Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-004",
+      "product_name": "पंचगव्य जैव उर्वरक (Panchgavya Bio Fertilizer)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-026",
+      "product_name": "पंचगव्य हर्बल शैम्पू (Herbal Shampoo)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-049",
+      "product_name": "पंचगव्य अभिषेक द्रव्य (Abhishek Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-069",
+      "product_name": "रीजनरेटिव एग्रीकल्चर पैक (Regenerative Agriculture Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-090",
+      "product_name": "इंटरनेशनल रिसर्च कॉम्बो (International Research Combo)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-016",
+      "product_name": "गोमय सजावटी मूर्ति (Decorative Figurine)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-037",
+      "product_name": "गोमय लक्ज़री गिफ्ट हैम्पर (Luxury Gift Hamper)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-059",
+      "product_name": "गोमय ग्रीन बिल्डिंग डिस्प्ले किट (Green Building Display Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-080",
+      "product_name": "गोमय प्रीमियम ग्लोबल एक्सपोर्ट किट (Premium Global Export Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-006",
+      "product_name": "पंचगव्य बीज उपचार घोल (Seed Treatment Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-027",
+      "product_name": "पंचगव्य हेयर टॉनिक (Hair Tonic)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5
+    },
+    {
+      "product_id": "KBR-05-050",
+      "product_name": "पंचगव्य मंदिर उपयोग पैक (Temple Utility Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-070",
+      "product_name": "ग्रीन फार्म सर्टिफिकेशन किट (Green Farm Certification Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-091",
+      "product_name": "ESG मास्टर पैकेज (ESG Master Package)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-017",
+      "product_name": "गोमय त्योहार सजावट किट (Festival Decoration Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-038",
+      "product_name": "गोमय प्रीमियम आर्टिजन कलेक्शन (Premium Artisan Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-060",
+      "product_name": "गोमय प्रीमियम इंस्टीट्यूशनल कलेक्शन (Premium Institutional Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-081",
+      "product_name": "गोमय हेरिटेज सिग्नेचर कलेक्शन (Heritage Signature Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0007",
+      "product_name": "इंदौरी पोहा-जलेबी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-007",
+      "product_name": "पंचगव्य पर्ण स्प्रे (Foliar Spray)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-029",
+      "product_name": "पंचगव्य बॉडी लोशन (Body Lotion)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-051",
+      "product_name": "पंचगव्य ग्राम स्वास्थ्य किट (Village Wellness Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-071",
+      "product_name": "सस्टेनेबल फार्मिंग कॉम्बो (Sustainable Farming Combo)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-092",
+      "product_name": "सर्कुलर बायोइकोनॉमी मास्टर किट (Circular Bioeconomy Master Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-018",
+      "product_name": "गोमय होम डेकोर कलेक्शन (Home Décor Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-039",
+      "product_name": "गोमय ग्लोबल ब्रांड किट (Global Brand Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-061",
+      "product_name": "गोमय डिज़ाइनर वॉल आर्ट (Designer Wall Art)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-082",
+      "product_name": "गोमय लक्ज़री आर्ट किट (Luxury Art Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "LOCAL-0008",
+      "product_name": "शाही शिकंजी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-008",
+      "product_name": "पंचगव्य जड़ विकास घोल (Root Development Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-030",
+      "product_name": "पंचगव्य स्किन क्रीम (Skin Cream)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-052",
+      "product_name": "पंचगव्य किसान सेवा किट (Farmer Service Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-072",
+      "product_name": "पंचगव्य इको रिस्टोरेशन पैक (Eco Restoration Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-093",
+      "product_name": "ग्रीन इनोवेशन कलेक्शन (Green Innovation Collection)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-040",
+      "product_name": "गोमय सिग्नेचर एक्सपोर्ट कलेक्शन (Signature Export Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-06-062",
+      "product_name": "गोमय लक्ज़री सेंटरपीस (Luxury Centerpiece)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-083",
+      "product_name": "गोमय इंटरनेशनल डिज़ाइन सीरीज़ (International Design Series)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0011",
+      "product_name": "इंदौरी दाल-बाफला",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-009",
+      "product_name": "पंचगव्य माइक्रो न्यूट्रिएंट (Micro Nutrient Mix)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-031",
+      "product_name": "पंचगव्य मॉइस्चराइज़र (Moisturizer)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-053",
+      "product_name": "पंचगव्य ऑर्गेनिक स्टार्टर किट (Organic Starter Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-073",
+      "product_name": "बायोडायवर्सिटी सपोर्ट पैक (Biodiversity Support Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    },
+    {
+      "product_id": "KBR-05-094",
+      "product_name": "बायो हेरिटेज एक्सपोर्ट पैक (Bio Heritage Export Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-06-020",
+      "product_name": "गोमय प्रीमियम लाइफस्टाइल किट (Premium Lifestyle Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-063",
+      "product_name": "गोमय प्रीमियम इंटीरियर पैनल (Premium Interior Panel)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0015",
+      "product_name": "उज्जैन कचोरी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-054",
+      "product_name": "पंचगव्य कृषि प्रशिक्षण किट (Agriculture Training Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2
+    },
+    {
+      "product_id": "KBR-05-074",
+      "product_name": "ग्लोबल ऑर्गेनिक इनपुट (Global Organic Input)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-095",
+      "product_name": "इको विलेज डेवलपमेंट किट (Eco Village Development Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-06-021",
+      "product_name": "गोमय इको पैकेजिंग ट्रे (Eco Packaging Tray)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-042",
+      "product_name": "गोमय कोस्टर प्रीमियम सेट (Premium Coaster Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-064",
+      "product_name": "गोमय आर्ट गैलरी कलेक्शन (Art Gallery Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-085",
+      "product_name": "गोमय संग्रहालय प्रदर्शनी किट (Museum Exhibition Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0017",
+      "product_name": "उज्जैन गुलाब जामुन",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-065",
+      "result": "DUPLICATE_BINARY"
+    },
+    {
+      "product_id": "KBR-05-011",
+      "product_name": "पंचगव्य बागवानी घोल (Horticulture Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-035",
+      "product_name": "पंचगव्य हर्बल साबुन (Herbal Soap)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8
+    },
+    {
+      "product_id": "KBR-05-055",
+      "product_name": "पंचगव्य संस्थागत पैक (Institutional Supply Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3
+    },
+    {
+      "product_id": "KBR-05-075",
+      "product_name": "इंटरनेशनल एक्सपोर्ट कॉम्बो (International Export Combo)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 4
+    },
+    {
+      "product_id": "KBR-05-096",
+      "product_name": "नेचर पॉजिटिव सॉल्यूशन पैक (Nature Positive Solution Pack)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6
+    },
+    {
+      "product_id": "KBR-06-022",
+      "product_name": "गोमय गिफ्ट पैकेजिंग बॉक्स (Gift Packaging Box)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-043",
+      "product_name": "गोमय लैम्प शेड (Eco Lamp Shade)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-086",
+      "product_name": "गोमय अंतरराष्ट्रीय सांस्कृतिक संग्रह (International Cultural Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0018",
+      "product_name": "उज्जैन दाल-बाफला",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-023",
+      "result": "DUPLICATE_BINARY"
+    },
+    {
+      "product_id": "KBR-05-012",
+      "product_name": "पंचगव्य फल पोषण घोल (Fruit Nutrition Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-036",
+      "product_name": "पंचगव्य सैनिटाइज़र (Natural Sanitizer)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-056",
+      "product_name": "पंचगव्य CSR किट (CSR Demonstration Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-05-076",
+      "product_name": "पंचगव्य प्रीमियम हेरिटेज किट (Premium Heritage Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1
+    },
+    {
+      "product_id": "KBR-05-097",
+      "product_name": "ग्लोबल प्रीमियम ब्रांड कलेक्शन (Global Premium Brand Collection)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "KBR-06-066",
+      "product_name": "गोमय लक्ज़री होटल कलेक्शन (Luxury Hotel Collection)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    },
+    {
+      "product_id": "LOCAL-0019",
+      "product_name": "आलू बड़ा",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0
+    }
+  ]
+}
