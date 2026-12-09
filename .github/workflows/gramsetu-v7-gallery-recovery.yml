@@ -110,6 +110,7 @@ jobs:
             python scripts/gramsetu_parallel_wave_aggregate_v7.py
             python - <<'PY'
           import os, json
+          from datetime import datetime, timezone
           from pathlib import Path
           run_id=os.environ["SOURCE_RUN_ID"]
           p=Path("gramsetu/CONTINUITY.md")
@@ -131,10 +132,16 @@ jobs:
           - Next: verify GitHub Pages and HTML/Neon unique SKU reconciliation before dispatching the next bounded wave.
           """
               p.write_text(text.rstrip()+"\n"+section,encoding="utf-8")
+          trigger_path=Path("gramsetu/parallel-image-factory-v3/AUTO-RETRY-TRIGGER.json")
+          trigger=json.loads(trigger_path.read_text(encoding="utf-8")) if trigger_path.exists() else {}
+          trigger["retry_attempt"]=int(trigger.get("retry_attempt",0))+1
+          trigger["created_at"]=datetime.now(timezone.utc).isoformat()
+          trigger["note"]=f"Gallery recovery {run_id} committed; dispatch next bounded 200-SKU wave using source QA and form gates."
+          trigger_path.write_text(json.dumps(trigger,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           PY
             python -m pip install --disable-pip-version-check "psycopg[binary]"
             python scripts/gramsetu_sync_v7_neon.py
-            git add "gramsetu/parallel-image-factory-v3/runs/$SOURCE_RUN_ID/gallery" gramsetu/status.json gramsetu/CONTINUITY.md
+            git add "gramsetu/parallel-image-factory-v3/runs/$SOURCE_RUN_ID/gallery" gramsetu/status.json gramsetu/CONTINUITY.md gramsetu/parallel-image-factory-v3/AUTO-RETRY-TRIGGER.json
             if git diff --cached --quiet; then
               echo "Recovered gallery and continuity are already present on main."
               exit 0
