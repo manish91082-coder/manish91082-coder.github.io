@@ -18,10 +18,20 @@ permissions:
   contents: read
 jobs:
   syntax-and-policy:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - name: Install and verify mandatory OCR runtime
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y software-properties-common
+          sudo add-apt-repository -y universe
+          sudo apt-get update -y
+          sudo apt-get install -y tesseract-ocr
+          command -v tesseract
+          tesseract --version
+          tesseract --list-langs | grep -qx eng
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -45,6 +55,7 @@ jobs:
           dashboard=Path("gramsetu/index.html").read_text()
           retry_state=Path("gramsetu/parallel-image-factory-v3/AUTO-RETRY-STATE.json").read_text()
           factory=Path(".github/workflows/gramsetu-image-factory-v7.yml").read_text()
+          preflight_workflow=Path(".github/workflows/gramsetu-v7-code-preflight.yml").read_text()
           assert "passes_critical_identity_gate" in worker
           assert "commons_image_search" in worker
           assert "openverse_image_search" in worker
@@ -82,6 +93,13 @@ jobs:
           assert "strategy_v2_canary_dispatched" in dispatcher
           assert "BLOCKED_PREPARE_GATE_RETRYABLE" in dispatcher
           assert "worker_discovery_started" in dispatcher
+          assert "AUTO-RETRY-TRIGGER.json" in dispatcher
+          assert "strategy_canaries" in dispatcher
+          assert 'startswith("OPENVERSE-COMMONS-V2")' in worker
+          assert "runs-on: ubuntu-24.04" in factory
+          assert "tesseract-ocr" in factory and "tesseract --list-langs" in factory
+          assert "runs-on: ubuntu-24.04" in preflight_workflow
+          assert "tesseract-ocr" in preflight_workflow
           assert "MANIFEST-STRATEGY-V2-CANARY-" in factory
           assert "if: needs.prepare.result == 'success'" in factory
           print("V7 syntax, retry-state accounting, strategy-versioned canary, manifest routing, prepare-gated aggregation, provider diagnostics and publication semantics: PASS")

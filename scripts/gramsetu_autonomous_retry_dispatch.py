@@ -77,6 +77,10 @@ master=json.loads(MASTER.read_text(encoding="utf-8"))
 master_by_id={str(x["product_id"]):x for x in master.get("items",[])}
 results=json.loads(result_path.read_text(encoding="utf-8"))
 state=json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {"schema_version":1,"attempts":{},"backlog":[]}
+trigger_path=ROOT/"AUTO-RETRY-TRIGGER.json"
+trigger_config=json.loads(trigger_path.read_text(encoding="utf-8")) if trigger_path.exists() else {}
+strategy_version=str(trigger_config.get("strategy_version") or "OPENVERSE-COMMONS-V2")
+strategy_canary_state=state.setdefault("strategy_canaries",{}).setdefault(strategy_version,{})
 attempts=state.setdefault("attempts",{})
 backlog=set(str(x) for x in state.get("backlog",[]) if str(x) in master_by_id)
 pending_rows=[x for x in results.get("pending",[]) if x.get("product_id") and str(x.get("product_id")) in master_by_id]
@@ -239,11 +243,10 @@ state["retry_ids_remaining"]=len(backlog)
 state["retry_ids_exhausted"]=sorted(set(state.get("retry_ids_exhausted",[])) | set(exhausted))
 
 strategy_v2_active=False
-strategy_version="OPENVERSE-COMMONS-V2"
 if not selected_ids:
-    if state.get("strategy_v2_canary_dispatched") is True:
+    if strategy_canary_state.get("dispatched") is True:
         STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-        print(json.dumps({"dispatch":"NO_STRATEGY_V2_CANARY_ALREADY_DISPATCHED","source_run":run_id}))
+        print(json.dumps({"dispatch":"NO_STRATEGY_CANARY_ALREADY_DISPATCHED","strategy_version":strategy_version,"source_run":run_id}))
         sys.exit(0)
     strategy_attempts=state.setdefault("strategy_attempts",{}).setdefault(strategy_version,{})
     candidates=[]
@@ -277,10 +280,12 @@ if not selected_ids:
         sys.exit(0)
     for pid in selected_ids:
         strategy_attempts[pid]=1
+    dispatched_at=datetime.now(timezone.utc).isoformat()
+    strategy_canary_state.update({"dispatched":True,"status":"QUEUED","selected_ids":selected_ids,"dispatched_at":dispatched_at,"source_run":run_id})
     state["strategy_v2_canary_dispatched"]=True
     state["strategy_v2_canary_status"]="QUEUED"
     state["strategy_v2_canary_selected_ids"]=selected_ids
-    state["strategy_v2_canary_dispatched_at"]=datetime.now(timezone.utc).isoformat()
+    state["strategy_v2_canary_dispatched_at"]=dispatched_at
     state["strategy_v2_canary_source_run"]=run_id
     strategy_v2_active=True
 

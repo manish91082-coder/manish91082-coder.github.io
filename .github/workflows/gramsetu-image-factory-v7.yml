@@ -80,11 +80,11 @@ jobs:
           path: gramsetu/parallel-image-factory-v2/shards/
           retention-days: 1
   discover:
-    # A failed shard is represented as retryable missing SKU rows by the aggregator.
-    # Successful shards must still publish; one worker cannot cancel the batch.
+    # Pin OCR workers to a stable Ubuntu image with standard Ubuntu repositories.
+    # Missing OCR must fail before discovery, never silently degrade the QA gate.
     continue-on-error: true
     needs: prepare
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
       fail-fast: false
@@ -103,32 +103,14 @@ jobs:
       - name: Install worker dependencies
         run: |
           set -euo pipefail
-          if ! command -v tesseract >/dev/null 2>&1; then
-            # Tesseract is in Ubuntu Universe; some hosted runner images expose only Main.
-            if ! command -v add-apt-repository >/dev/null 2>&1; then
-              sudo apt-get install -y software-properties-common || true
-            fi
-            if command -v add-apt-repository >/dev/null 2>&1; then
-              sudo add-apt-repository -y universe || true
-            elif [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then
-              sudo sed -i 's/Components: main restricted/Components: main restricted universe multiverse/' /etc/apt/sources.list.d/ubuntu.sources
-            fi
-            for attempt in 1 2 3; do
-              if sudo apt-get update -y; then
-                break
-              fi
-              echo "APT index refresh failed (attempt $attempt/3); retrying."
-              sleep $((attempt * 3))
-            done
-            if ! sudo apt-get install -y tesseract-ocr; then
-              echo "::warning::Tesseract unavailable on this runner. OCR-dependent image candidates will fail closed; shard will continue."
-            fi
-          fi
-          if command -v tesseract >/dev/null 2>&1; then
-            tesseract --version | head -n 1
-          else
-            echo "OCR binary unavailable; candidate acceptance is fail-closed."
-          fi
+          sudo apt-get update -y
+          sudo apt-get install -y software-properties-common
+          sudo add-apt-repository -y universe
+          sudo apt-get update -y
+          sudo apt-get install -y tesseract-ocr
+          command -v tesseract
+          tesseract --version | head -n 1
+          tesseract --list-langs | grep -qx eng
           python -m pip install --disable-pip-version-check --cache-dir ~/.cache/pip -r requirements-gramsetu.txt
       - uses: actions/download-artifact@v4
         with:

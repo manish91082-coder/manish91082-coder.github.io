@@ -597,7 +597,7 @@ def search_item(item):
         filter_rejects[reason]=filter_rejects.get(reason,0)+1
     results=[]; seen=set(); provider_counts={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}; query_counts={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}; provider_errors={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}
     provider_error_samples={}
-    strategy_v2=item.get("search_strategy_version")=="OPENVERSE-COMMONS-V2"
+    strategy_v2=str(item.get("search_strategy_version","")).startswith("OPENVERSE-COMMONS-V2")
     # Hydrate an existing Neon remote-source candidate before spending another
     # discovery pass. The same source, product-form, material and identity gates
     # apply; it is still review-only and rights are never auto-cleared.
