@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T08:40:03.679423+00:00",
+  "updated_at": "2026-12-10T08:40:39.705Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next retry wave queued: 85 pending/no-clean-match SKUs from successful source run 48505589289; 20 workers; recovery backlog 85. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0.",
+  "site_status": "Next exact-manifest V7 run 48506777593 is running from committed manifest MANIFEST-AUTO-RETRY-20261210T084003Z.json. Prepare SUCCESS; 14/20 workers running, 6 queued, 0 failed. Previous run 48505589289: 7 retained preview candidates, 6 source-QA rejects, 72 no-clean-match. Main HTML has 155 verified static image references; production eligible 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -14416,15 +14416,15 @@
     "rights_status": "UNKNOWN"
   },
   "pages_deployment_latest": {
-    "run_id": 48506436698,
-    "run_number": 1223,
-    "source_commit": "f54a51e37f5136986b8a41be4ca13b71effa7b5a",
+    "run_id": 48506601798,
+    "run_number": 1225,
+    "source_commit": "a22141daa68c3bd7a3846d47ad7b90386ced39f2",
     "status": "SUCCESS",
     "build_status": "SUCCESS",
     "deploy_status": "SUCCESS",
-    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48506436698",
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48506601798",
     "live_http_independently_verified": false,
-    "note": "Pages build and deployment succeeded for the corrected 7-candidate gallery and post-audit status commit."
+    "note": "Pages deployment succeeded for the corrected 7-candidate gallery/status commit."
   },
   "latest_resume_checkpoint": {
     "at": "2026-12-08T08:47:33.833Z",
@@ -15102,7 +15102,7 @@
   },
   "retry_dispatcher": {
     "recovery_aware": true,
-    "last_dispatcher_run_id": 48505550427,
+    "last_dispatcher_run_id": 48506735444,
     "latest_v7_run_id": "48240047371",
     "latest_v7_run_status": "SUCCESS",
     "next_wave_policy": "BRAND-FREE-v2 + PRODUCT-ONLY-v1 + SKU-FORM-GATES-v6 + SOURCE_QA_REJECT-v2 + WIKIMEDIA-COMMONS-v1 + V7-FILTER-REASONS-v1",
@@ -15112,8 +15112,8 @@
     "last_successful_v7_run_id": 48505589289,
     "requeue_ids": 200,
     "requeue_reason": "Known worker syntax failure; attempts reset; use prior successful run only for backlog reconciliation.",
-    "active_v7_run_id": 48505589289,
-    "active_v7_run_status": "QUEUED",
+    "active_v7_run_id": 48506777593,
+    "active_v7_run_status": "IN_PROGRESS",
     "retry_backlog": 85,
     "retry_backlog_before_next_dispatch": 781,
     "last_dispatcher_source_run_id": "48505589289",
@@ -15139,19 +15139,30 @@
     "requeue_resolved": true
   },
   "active_v7_wave": {
-    "run_id": null,
+    "run_id": 48506777593,
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261210T084003Z.json",
     "requested_skus": 85,
     "shards_total": 20,
     "shards_completed": 0,
-    "status": "QUEUED",
-    "dispatcher_run_id": null,
+    "status": "RUNNING",
+    "dispatcher_run_id": 48506735444,
     "policy_version": "BRAND-FREE-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v6",
     "source_qa_gate": "SOURCE_QA_REJECT-v2",
     "commons_fallback": "WIKIMEDIA-COMMONS-v1",
     "filter_reasons_version": "V7-FILTER-REASONS-v1",
-    "previous_wave_overlap": 0
+    "previous_wave_overlap": 0,
+    "active_shards": 14,
+    "queued_shards": 6,
+    "failed_shards": 0,
+    "aggregate_status": "PENDING",
+    "gallery_published": false,
+    "candidate_images": null,
+    "source_qa_rejected": null,
+    "no_clean_match": null,
+    "pending_or_skipped": null,
+    "production_eligible": 0,
+    "source_run_id": "48505589289"
   },
   "image_reconciliation": {
     "github_image_file_paths": 1429,
