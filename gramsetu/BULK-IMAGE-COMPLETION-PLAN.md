@@ -156,4 +156,13 @@ At this checkpoint, 561/657 visible candidate SKUs have GitHub-hosted WebP previ
 - The screenshot's connection timeout did not stop GitHub Actions. It interrupted ChatGPT response delivery; GitHub run history continued independently.
 
 ### Next controlled execution gate
-Preflight is now green, but no new image wave is authorized yet. First reconcile retry-state explicit IDs (attempt histogram has 500 at 6/6 while status reports 563 exhausted), refresh the stale Neon snapshot with a common Git SHA/run watermark, and verify the latest Pages deployment. Then use a separate strategy-version counter for a genuinely different category-specific Openverse/Commons canary. Never reset historical attempts or re-dispatch the same 57 exhausted IDs. If no eligible strategy-v2 IDs can be selected, stop and report NO_SAFE_IDS rather than counting a dispatcher success as an image run.
+Preflight is now green, but no new image wave is authorized yet. First reconcile retry-state explicit IDs (attempt histogram has 500 at 6/6; exhausted set has 563 IDs, with 121 exhausted-below-6 and 58 attempt-6-not-exhausted), refresh the stale Neon snapshot with a common Git SHA/run watermark, and verify the latest Pages deployment. Then use a separate strategy-version counter for a genuinely different category-specific Openverse/Commons canary. Never reset historical attempts or re-dispatch the same 57 exhausted IDs. If no eligible strategy-v2 IDs can be selected, stop and report NO_SAFE_IDS rather than counting a dispatcher success as an image run.
+
+
+### Retry-ID set audit detail — 10 December 2026
+- Retry state: 1,110 attempt records; attempt histogram 1:259, 2:124, 3:211, 4:12, 5:4, 6:500.
+- `retry_ids_exhausted`: 563 IDs; `backlog`: 57 IDs; all 57 backlog IDs are at attempt 6.
+- Explicit membership: 442 IDs are both attempt-6 and exhausted; 121 exhausted IDs are below attempt 6; 58 attempt-6 IDs are not in exhausted set. Symmetric difference = 179 IDs. This is not a simple 63-counter discrepancy.
+- Source QA holds: 82 IDs. Some overlap with exhausted/attempt-6 sets; do not blindly union or reset.
+- There are 409 IDs below attempt 6, not in exhausted set and not in source-QA holds, but this alone does not authorize retry: dispatcher eligibility also considers pending state, existing hosted preview and run history. These IDs need reason-coded reconciliation before canary selection.
+- The latest Pages build for commit 84ee6d43b213e794b5230ac76afa3ba7735dd9cb succeeded (run 48551731729). A newer dashboard HTML correction commit 855c05403bcc7679cdff0d91b7bef6a4e07a48c6 is building in run 48551931724 at audit time.
