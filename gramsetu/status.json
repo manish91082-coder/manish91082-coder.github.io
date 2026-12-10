@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next retry wave queued: 44 pending/no-clean-match SKUs from successful source run 48515252536; 20 workers; recovery backlog 44. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0.",
+  "site_status": "Latest completed V7 run 48516477040: 44 SKUs, 20/20 shards, aggregate and Neon sync SUCCESS; 13 raw candidates, 12 retained after source QA, 1 rejected, 31 no-clean-match. Current visible grid: 657 unique SKUs, 527 GitHub-hosted WebP previews, 130 external source-only references. Production-approved 0. Next bounded retry wave continues only safe pending/no-clean-match SKUs.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -14640,7 +14640,7 @@
     "source_audit_method": "Source-page product identity and SKU semantic check. Pixel-level visual inspection is not claimed."
   },
   "dashboard_reconciliation": {
-    "as_of": "2026-12-09T06:03:00Z",
+    "as_of": "2026-12-10T09:41:02.159Z",
     "source_of_truth": "Neon live SQL reconciliation; media, candidate, and production ledgers are separate and never summed.",
     "master_catalogue": {
       "total_skus": 1203,
@@ -14743,14 +14743,15 @@
       "v16_pass": 0
     },
     "screenshot_counter_audit": {
-      "reported_review_only_webp_count": 204,
-      "current_webp_ready_candidate_rows": 210,
-      "current_webp_ready_unique_skus": 166,
-      "current_webp_hashed_rows": 207,
-      "current_webp_unique_hashes": 172,
+      "reported_review_only_webp_count": 777,
+      "current_webp_ready_candidate_rows": 777,
+      "current_webp_ready_unique_skus": 518,
+      "current_webp_hashed_rows": 2568,
+      "current_webp_unique_hashes": 1347,
       "media_assets_rows": 100,
       "media_assets_unique_skus": 87,
-      "conclusion": "204 is stale. Current Neon candidate ledger contains 210 WEBP_READY rows across 166 unique SKUs (207 hashed rows, 172 distinct hashes). Keep media_assets and candidate-ledger counts separate."
+      "source_table": "gramsetu_image_candidates",
+      "conclusion": "Legacy screenshot counter 204/210/166 retired. Current Neon candidate ledger has 777 WEBP_READY rows across 518 unique SKUs; media_assets remains a separate ledger with 100 rows / 87 unique SKUs."
     },
     "public_snapshot": {
       "records": 765,
@@ -15192,12 +15193,12 @@
     "github_image_count_basis": "tracked Git tree plus current gallery images staged by this run; shard artifacts excluded",
     "github_webp_file_paths": 1474,
     "github_unique_webp_sku_ids": 714,
-    "candidate_ledger_webp_ready_rows": 612,
-    "candidate_ledger_remote_candidate_rows": 811,
-    "candidate_ledger_rejected_rows": 672,
+    "candidate_ledger_webp_ready_rows": 777,
+    "candidate_ledger_remote_candidate_rows": 977,
+    "candidate_ledger_rejected_rows": 760,
     "candidate_ledger_pending_rows": 32,
     "candidate_ledger_html_embedded_rows": 134,
-    "candidate_ledger_remote_candidate_unique_skus": 536,
+    "candidate_ledger_remote_candidate_unique_skus": 612,
     "candidate_ledger_pending_unique_skus": 23,
     "candidate_grid_hosted_webp_unique_skus": 527,
     "candidate_grid_external_source_only_unique_skus": 130,
@@ -16760,7 +16761,7 @@
     "duplicate_or_retry_file_paths": 760,
     "note": "Generated files, unique SKU images, hosted preview candidates, external source references, and production-approved images are separate counts. Only selected candidate URLs resolving to tracked GitHub WebP files count as hosted previews."
   },
-  "count_reconciliation_updated_at": "2026-12-10T09:26:19.509Z",
+  "count_reconciliation_updated_at": "2026-12-10T09:41:02.159Z",
   "legacy_metric_semantics": {
     "new_webp_files": "Historical cumulative generated-output counter; includes retries and duplicate SKU paths. Not a unique-SKU or live-gallery count.",
     "new_html_embedded": "Legacy cumulative counter; not the current production-approved image count. Use image_reconciliation and publication_count_semantics."
