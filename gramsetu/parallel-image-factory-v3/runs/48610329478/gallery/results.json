@@ -695,163 +695,163 @@
               "ocr_tokens": [
                 {
                   "text": "AGRI",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "PRODUCTS",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "Plate",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Imperial",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Gazetteer",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Atlas",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "100",
-                  "confidence": 87.0
+                  "confidence": 87
                 },
                 {
                   "text": "100",
-                  "confidence": 74.0
+                  "confidence": 74
                 },
                 {
                   "text": "Bombay",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Bombay",
-                  "confidence": 94.0
+                  "confidence": 94
                 },
                 {
                   "text": "RICE",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "CROPPED",
-                  "confidence": 85.0
+                  "confidence": 85
                 },
                 {
                   "text": "AREA",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "1105",
-                  "confidence": 86.0
+                  "confidence": 86
                 },
                 {
                   "text": "BARLEY",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Madras",
-                  "confidence": 67.0
+                  "confidence": 67
                 },
                 {
                   "text": "RER",
-                  "confidence": 66.0
+                  "confidence": 66
                 },
                 {
                   "text": "CROPPED",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "AREA",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "1708",
-                  "confidence": 66.0
+                  "confidence": 66
                 },
                 {
                   "text": "100",
-                  "confidence": 87.0
+                  "confidence": 87
                 },
                 {
                   "text": "Bombay",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "WHEAT",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "RETURNS",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "JOWAR",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "RETURNS",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "Madras",
-                  "confidence": 82.0
+                  "confidence": 82
                 },
                 {
                   "text": "PER",
-                  "confidence": 82.0
+                  "confidence": 82
                 },
                 {
                   "text": "CROPPED",
-                  "confidence": 94.0
+                  "confidence": 94
                 },
                 {
                   "text": "AREA",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "PER",
-                  "confidence": 84.0
+                  "confidence": 84
                 },
                 {
                   "text": "CROPPED",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "AREA",
-                  "confidence": 94.0
+                  "confidence": 94
                 },
                 {
                   "text": "1105",
-                  "confidence": 80.0
+                  "confidence": 80
                 },
                 {
                   "text": "1020",
-                  "confidence": 65.0
+                  "confidence": 65
                 },
                 {
                   "text": "Plateau",
-                  "confidence": 85.0
+                  "confidence": 85
                 },
                 {
                   "text": "Area",
-                  "confidence": 82.0
+                  "confidence": 82
                 },
                 {
                   "text": "above",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "3000",
-                  "confidence": 85.0
+                  "confidence": 85
                 },
                 {
                   "text": "shownby",
-                  "confidence": 80.0
+                  "confidence": 80
                 }
               ],
               "brand_like_tokens": [
@@ -1189,51 +1189,51 @@
               "ocr_tokens": [
                 {
                   "text": "What",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Circular",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Bioeconomy",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "bioeconomy",
-                  "confidence": 81.0
+                  "confidence": 81
                 },
                 {
                   "text": "can",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "transform",
-                  "confidence": 87.0
+                  "confidence": 87
                 },
                 {
                   "text": "society",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "help",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "mitigate",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "climate",
-                  "confidence": 75.0
+                  "confidence": 75
                 },
                 {
                   "text": "change",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "reverse",
-                  "confidence": 90.0
+                  "confidence": 90
                 }
               ],
               "brand_like_tokens": [
@@ -1301,151 +1301,151 @@
               "ocr_tokens": [
                 {
                   "text": "CIRCULAR",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "BIOECONOMY",
-                  "confidence": 90.0
+                  "confidence": 90
                 },
                 {
                   "text": "RAW",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "MATERIAL",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "PRODUCTS",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "Renewable",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Sources",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "fuel",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Aviation",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "fuel",
-                  "confidence": 94.0
+                  "confidence": 94
                 },
                 {
                   "text": "RESILIENT",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Diesel",
-                  "confidence": 71.0
+                  "confidence": 71
                 },
                 {
                   "text": "Electricity",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Renewable",
-                  "confidence": 94.0
+                  "confidence": 94
                 },
                 {
                   "text": "natural",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "gas",
-                  "confidence": 68.0
+                  "confidence": 68
                 },
                 {
                   "text": "engine",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "fuel",
-                  "confidence": 87.0
+                  "confidence": 87
                 },
                 {
                   "text": "Organic",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "Waste",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "Materials",
-                  "confidence": 90.0
+                  "confidence": 90
                 },
                 {
                   "text": "Fibers",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "Resins",
-                  "confidence": 89.0
+                  "confidence": 89
                 },
                 {
                   "text": "Polymers",
-                  "confidence": 81.0
+                  "confidence": 81
                 },
                 {
                   "text": "Protective",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "gear",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "Gaseous",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Waste",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Chemicals",
-                  "confidence": 83.0
+                  "confidence": 83
                 },
                 {
                   "text": "Diagnostics",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Lubricants",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "Plastics",
-                  "confidence": 83.0
+                  "confidence": 83
                 },
                 {
                   "text": "Carbon",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Capture",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "Reagents",
-                  "confidence": 83.0
+                  "confidence": 83
                 },
                 {
                   "text": "Biochar",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "Storage",
-                  "confidence": 96.0
+                  "confidence": 96
                 }
               ],
               "brand_like_tokens": [
@@ -1514,123 +1514,123 @@
               "ocr_tokens": [
                 {
                   "text": "CIRCULAR",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "BIOECONOMY",
-                  "confidence": 89.0
+                  "confidence": 89
                 },
                 {
                   "text": "Overarching",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "CBE",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "principles",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "Optimizing",
-                  "confidence": 89.0
+                  "confidence": 89
                 },
                 {
                   "text": "value",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "biomass",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "over",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Circular",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "durable",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "product",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "production",
-                  "confidence": 94.0
+                  "confidence": 94
                 },
                 {
                   "text": "chains",
-                  "confidence": 89.0
+                  "confidence": 89
                 },
                 {
                   "text": "design",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Sustainable",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Bioenergy",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "Biomass",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Sourcing",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Biofuels",
-                  "confidence": 94.0
+                  "confidence": 94
                 },
                 {
                   "text": "Recycling",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "cascading",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "food",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "feed",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Energy",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "recovery",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "Prolonged",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "shared",
-                  "confidence": 73.0
+                  "confidence": 73
                 },
                 {
                   "text": "use",
-                  "confidence": 90.0
+                  "confidence": 90
                 },
                 {
                   "text": "Biofuels",
-                  "confidence": 87.0
+                  "confidence": 87
                 }
               ],
               "brand_like_tokens": [
@@ -1673,19 +1673,19 @@
               "ocr_tokens": [
                 {
                   "text": "Circular",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Your",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "Company",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Name",
-                  "confidence": 95.0
+                  "confidence": 95
                 }
               ],
               "brand_like_tokens": [
@@ -1766,163 +1766,163 @@
               "ocr_tokens": [
                 {
                   "text": "Circular",
-                  "confidence": 90.0
+                  "confidence": 90
                 },
                 {
                   "text": "bioeconomy",
-                  "confidence": 84.0
+                  "confidence": 84
                 },
                 {
                   "text": "elements",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "sustainable",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "resource",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "management",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "show",
-                  "confidence": 94.0
+                  "confidence": 94
                 },
                 {
                   "text": "how",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "circular",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "use",
-                  "confidence": 90.0
+                  "confidence": 90
                 },
                 {
                   "text": "minimizing",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "promoting",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "through",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "renev",
-                  "confidence": 67.0
+                  "confidence": 67
                 },
                 {
                   "text": "cles",
-                  "confidence": 78.0
+                  "confidence": 78
                 },
                 {
                   "text": "helpsin",
-                  "confidence": 82.0
+                  "confidence": 82
                 },
                 {
                   "text": "cing",
-                  "confidence": 80.0
+                  "confidence": 80
                 },
                 {
                   "text": "onmental",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "resource",
-                  "confidence": 84.0
+                  "confidence": 84
                 },
                 {
                   "text": "efficiency",
-                  "confidence": 83.0
+                  "confidence": 83
                 },
                 {
                   "text": "Application",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "Helps",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "circular",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "product",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "development",
-                  "confidence": 94.0
+                  "confidence": 94
                 },
                 {
                   "text": "Application",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "Optimize",
-                  "confidence": 87.0
+                  "confidence": 87
                 },
                 {
                   "text": "output",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "production",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "chains",
-                  "confidence": 71.0
+                  "confidence": 71
                 },
                 {
                   "text": "Associated",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "principles",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Renewable",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "energy",
-                  "confidence": 79.0
+                  "confidence": 79
                 },
                 {
                   "text": "Sustainable",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "biofuels",
-                  "confidence": 68.0
+                  "confidence": 68
                 },
                 {
                   "text": "biomass",
-                  "confidence": 85.0
+                  "confidence": 85
                 },
                 {
                   "text": "sourcing",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "Biological",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "products",
-                  "confidence": 93.0
+                  "confidence": 93
                 }
               ],
               "brand_like_tokens": [
@@ -2098,87 +2098,87 @@
               "ocr_tokens": [
                 {
                   "text": "WHAT",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Panchgavya",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "traditional",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "organic",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "plant",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "nutrient",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "made",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Natural",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Ingredients",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "Cow",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Dung",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Cow",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Urine",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Milk",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "Curd",
-                  "confidence": 84.0
+                  "confidence": 84
                 },
                 {
                   "text": "Cow",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "Ghee",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Ripe",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "Tender",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Coconut",
-                  "confidence": 94.0
+                  "confidence": 94
                 },
                 {
                   "text": "Water",
-                  "confidence": 87.0
+                  "confidence": 87
                 }
               ],
               "packaging_markers": [
@@ -2199,15 +2199,15 @@
               "ocr_tokens": [
                 {
                   "text": "Net",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "Date",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "att",
-                  "confidence": 90.0
+                  "confidence": 90
                 }
               ],
               "brand_like_tokens": [
@@ -2277,163 +2277,163 @@
               "ocr_tokens": [
                 {
                   "text": "voice",
-                  "confidence": 89.0
+                  "confidence": 89
                 },
                 {
                   "text": "Volume",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "AGRIANS",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "November",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "ter",
-                  "confidence": 86.0
+                  "confidence": 86
                 },
                 {
                   "text": "Soil",
-                  "confidence": 94.0
+                  "confidence": 94
                 },
                 {
                   "text": "Plant",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Muhilan",
-                  "confidence": 85.0
+                  "confidence": 85
                 },
                 {
                   "text": "Bagavathi",
-                  "confidence": 89.0
+                  "confidence": 89
                 },
                 {
                   "text": "Ammal",
-                  "confidence": 90.0
+                  "confidence": 90
                 },
                 {
                   "text": "Department",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Soil",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Science",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "Agricultural",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Agricultural",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "College",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "Research",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "641",
-                  "confidence": 94.0
+                  "confidence": 94
                 },
                 {
                   "text": "Department",
-                  "confidence": 75.0
+                  "confidence": 75
                 },
                 {
                   "text": "Soil",
-                  "confidence": 90.0
+                  "confidence": 90
                 },
                 {
                   "text": "Science",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "Agricultural",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Pandit",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Jawaharlal",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "Nehru",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "College",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Agriculture",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Research",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Nedungadu",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "Karaikal",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "609",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Introduction",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "Materials",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "needed",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "prepare",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "panchagavya",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "India",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "land",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "bowl",
-                  "confidence": 76.0
+                  "confidence": 76
                 },
                 {
                   "text": "traditional",
-                  "confidence": 67.0
+                  "confidence": 67
                 }
               ],
               "brand_like_tokens": [
@@ -2768,7 +2768,7 @@
               "ocr_tokens": [
                 {
                   "text": "wey",
-                  "confidence": 75.0
+                  "confidence": 75
                 }
               ],
               "brand_like_tokens": [
@@ -3255,39 +3255,39 @@
               "ocr_tokens": [
                 {
                   "text": "Renewable",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Energy",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "Solar",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "Power",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "ABS",
-                  "confidence": 86.0
+                  "confidence": 86
                 },
                 {
                   "text": "Learn",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "more",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "apply",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "now",
-                  "confidence": 96.0
+                  "confidence": 96
                 }
               ],
               "brand_like_tokens": [
@@ -3328,55 +3328,55 @@
               "ocr_tokens": [
                 {
                   "text": "CERTIFICATE",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "SUSTAINABILITY",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "PROUDLY",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "PRESENTED",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "MWh",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "RENEWABLE",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "ENERGY",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "CREDIT",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "PACKAGE",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "powered",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "CERTIFICATE",
-                  "confidence": 94.0
+                  "confidence": 94
                 },
                 {
                   "text": "NUMBER",
-                  "confidence": 94.0
+                  "confidence": 94
                 },
                 {
                   "text": "DATE",
-                  "confidence": 96.0
+                  "confidence": 96
                 }
               ],
               "brand_like_tokens": [
@@ -3435,75 +3435,75 @@
               "ocr_tokens": [
                 {
                   "text": "Global",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "RENEWABLE",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "ENERGY",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "CERTIFICATES",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Market",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "OPPORTUNITIES",
-                  "confidence": 85.0
+                  "confidence": 85
                 },
                 {
                   "text": "Global",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Renewable",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Energy",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Certificates",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Market",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "expected",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "reach",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Billion",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "2030",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Growing",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "ata",
-                  "confidence": 79.0
+                  "confidence": 79
                 },
                 {
                   "text": "CAGR",
-                  "confidence": 91.0
+                  "confidence": 91
                 }
               ],
               "brand_like_tokens": [
@@ -3562,95 +3562,95 @@
               "ocr_tokens": [
                 {
                   "text": "ENERGY",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "EDUCATION",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "CONNECTED",
-                  "confidence": 72.0
+                  "confidence": 72
                 },
                 {
                   "text": "Renewable",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Our",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "business",
-                  "confidence": 90.0
+                  "confidence": 90
                 },
                 {
                   "text": "backed",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "electricity",
-                  "confidence": 84.0
+                  "confidence": 84
                 },
                 {
                   "text": "generated",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "renewable",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "Bath",
-                  "confidence": 87.0
+                  "confidence": 87
                 },
                 {
                   "text": "backed",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "Renewable",
-                  "confidence": 77.0
+                  "confidence": 77
                 },
                 {
                   "text": "has",
-                  "confidence": 82.0
+                  "confidence": 82
                 },
                 {
                   "text": "ofits",
-                  "confidence": 78.0
+                  "confidence": 78
                 },
                 {
                   "text": "supply",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "EDF",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Energy",
-                  "confidence": 85.0
+                  "confidence": 85
                 },
                 {
                   "text": "Rich",
-                  "confidence": 85.0
+                  "confidence": 85
                 },
                 {
                   "text": "Hughes",
-                  "confidence": 89.0
+                  "confidence": 89
                 },
                 {
                   "text": "Director",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "Sales",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "Marketing",
-                  "confidence": 96.0
+                  "confidence": 96
                 }
               ],
               "brand_like_tokens": [
@@ -3714,103 +3714,103 @@
               "ocr_tokens": [
                 {
                   "text": "RENEWABLE",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "ENERGY",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "CERTIFICATE",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "BENEFICIARY",
-                  "confidence": 88.0
+                  "confidence": 88
                 },
                 {
                   "text": "Your",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "Company",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Your",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Address",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "ORIGINATOR",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "TNBX",
-                  "confidence": 92.0
+                  "confidence": 92
                 },
                 {
                   "text": "Sdn",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "Bhd",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "Tenaga",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Nasional",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "Berhad",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "ENERGY",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "MWh",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "vintage",
-                  "confidence": 89.0
+                  "confidence": 89
                 },
                 {
                   "text": "Year",
-                  "confidence": 79.0
+                  "confidence": 79
                 },
                 {
                   "text": "Country",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "Malaysia",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "Approximate",
-                  "confidence": 94.0
+                  "confidence": 94
                 },
                 {
                   "text": "Reduction",
-                  "confidence": 91.0
+                  "confidence": 91
                 },
                 {
                   "text": "mGATS",
-                  "confidence": 74.0
+                  "confidence": 74
                 },
                 {
                   "text": "TNBX",
-                  "confidence": 89.0
+                  "confidence": 89
                 }
               ],
               "packaging_markers": [
@@ -3877,163 +3877,163 @@
               "ocr_tokens": [
                 {
                   "text": "INTERNATIONAL",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "REC",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "STANDARD",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Redemption",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Statement",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "has",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "been",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "produced",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "GMS",
-                  "confidence": 94.0
+                  "confidence": 94
                 },
                 {
                   "text": "SOLAR",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "COMPANY",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "LIMITED",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "confirming",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Redemption",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "representing",
-                  "confidence": 86.0
+                  "confidence": 86
                 },
                 {
                   "text": "MWh",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "electricity",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "generated",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "renewable",
-                  "confidence": 94.0
+                  "confidence": 94
                 },
                 {
                   "text": "sources",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Statement",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "relates",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "electricity",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "consumption",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "located",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "respect",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "reporting",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "period",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "stated",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "Redemption",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Purpose",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Scope",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "Reporting",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "ams",
-                  "confidence": 65.0
+                  "confidence": 65
                 },
                 {
                   "text": "Tha",
-                  "confidence": 95.0
+                  "confidence": 95
                 },
                 {
                   "text": "GMS",
-                  "confidence": 93.0
+                  "confidence": 93
                 },
                 {
                   "text": "Solar",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Code",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Verification",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Verify",
-                  "confidence": 96.0
+                  "confidence": 96
                 }
               ],
               "brand_like_tokens": [
@@ -4830,163 +4830,163 @@
           "ocr_tokens": [
             {
               "text": "AGRI",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "PRODUCTS",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "Plate",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Imperial",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Gazetteer",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Atlas",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "100",
-              "confidence": 87.0
+              "confidence": 87
             },
             {
               "text": "100",
-              "confidence": 74.0
+              "confidence": 74
             },
             {
               "text": "Bombay",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Bombay",
-              "confidence": 94.0
+              "confidence": 94
             },
             {
               "text": "RICE",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "CROPPED",
-              "confidence": 85.0
+              "confidence": 85
             },
             {
               "text": "AREA",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "1105",
-              "confidence": 86.0
+              "confidence": 86
             },
             {
               "text": "BARLEY",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Madras",
-              "confidence": 67.0
+              "confidence": 67
             },
             {
               "text": "RER",
-              "confidence": 66.0
+              "confidence": 66
             },
             {
               "text": "CROPPED",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "AREA",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "1708",
-              "confidence": 66.0
+              "confidence": 66
             },
             {
               "text": "100",
-              "confidence": 87.0
+              "confidence": 87
             },
             {
               "text": "Bombay",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "WHEAT",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "RETURNS",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "JOWAR",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "RETURNS",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "Madras",
-              "confidence": 82.0
+              "confidence": 82
             },
             {
               "text": "PER",
-              "confidence": 82.0
+              "confidence": 82
             },
             {
               "text": "CROPPED",
-              "confidence": 94.0
+              "confidence": 94
             },
             {
               "text": "AREA",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "PER",
-              "confidence": 84.0
+              "confidence": 84
             },
             {
               "text": "CROPPED",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "AREA",
-              "confidence": 94.0
+              "confidence": 94
             },
             {
               "text": "1105",
-              "confidence": 80.0
+              "confidence": 80
             },
             {
               "text": "1020",
-              "confidence": 65.0
+              "confidence": 65
             },
             {
               "text": "Plateau",
-              "confidence": 85.0
+              "confidence": 85
             },
             {
               "text": "Area",
-              "confidence": 82.0
+              "confidence": 82
             },
             {
               "text": "above",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "3000",
-              "confidence": 85.0
+              "confidence": 85
             },
             {
               "text": "shownby",
-              "confidence": 80.0
+              "confidence": 80
             }
           ],
           "brand_like_tokens": [
@@ -5082,51 +5082,51 @@
           "ocr_tokens": [
             {
               "text": "What",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Circular",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Bioeconomy",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "bioeconomy",
-              "confidence": 81.0
+              "confidence": 81
             },
             {
               "text": "can",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "transform",
-              "confidence": 87.0
+              "confidence": 87
             },
             {
               "text": "society",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "help",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "mitigate",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "climate",
-              "confidence": 75.0
+              "confidence": 75
             },
             {
               "text": "change",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "reverse",
-              "confidence": 90.0
+              "confidence": 90
             }
           ],
           "brand_like_tokens": [
@@ -5194,151 +5194,151 @@
           "ocr_tokens": [
             {
               "text": "CIRCULAR",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "BIOECONOMY",
-              "confidence": 90.0
+              "confidence": 90
             },
             {
               "text": "RAW",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "MATERIAL",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "PRODUCTS",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "Renewable",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Sources",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "fuel",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Aviation",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "fuel",
-              "confidence": 94.0
+              "confidence": 94
             },
             {
               "text": "RESILIENT",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Diesel",
-              "confidence": 71.0
+              "confidence": 71
             },
             {
               "text": "Electricity",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Renewable",
-              "confidence": 94.0
+              "confidence": 94
             },
             {
               "text": "natural",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "gas",
-              "confidence": 68.0
+              "confidence": 68
             },
             {
               "text": "engine",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "fuel",
-              "confidence": 87.0
+              "confidence": 87
             },
             {
               "text": "Organic",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "Waste",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "Materials",
-              "confidence": 90.0
+              "confidence": 90
             },
             {
               "text": "Fibers",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "Resins",
-              "confidence": 89.0
+              "confidence": 89
             },
             {
               "text": "Polymers",
-              "confidence": 81.0
+              "confidence": 81
             },
             {
               "text": "Protective",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "gear",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "Gaseous",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Waste",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Chemicals",
-              "confidence": 83.0
+              "confidence": 83
             },
             {
               "text": "Diagnostics",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Lubricants",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "Plastics",
-              "confidence": 83.0
+              "confidence": 83
             },
             {
               "text": "Carbon",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Capture",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "Reagents",
-              "confidence": 83.0
+              "confidence": 83
             },
             {
               "text": "Biochar",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "Storage",
-              "confidence": 96.0
+              "confidence": 96
             }
           ],
           "brand_like_tokens": [
@@ -5407,123 +5407,123 @@
           "ocr_tokens": [
             {
               "text": "CIRCULAR",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "BIOECONOMY",
-              "confidence": 89.0
+              "confidence": 89
             },
             {
               "text": "Overarching",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "CBE",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "principles",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "Optimizing",
-              "confidence": 89.0
+              "confidence": 89
             },
             {
               "text": "value",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "biomass",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "over",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Circular",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "durable",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "product",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "production",
-              "confidence": 94.0
+              "confidence": 94
             },
             {
               "text": "chains",
-              "confidence": 89.0
+              "confidence": 89
             },
             {
               "text": "design",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Sustainable",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Bioenergy",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "Biomass",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Sourcing",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Biofuels",
-              "confidence": 94.0
+              "confidence": 94
             },
             {
               "text": "Recycling",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "cascading",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "food",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "feed",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Energy",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "recovery",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "Prolonged",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "shared",
-              "confidence": 73.0
+              "confidence": 73
             },
             {
               "text": "use",
-              "confidence": 90.0
+              "confidence": 90
             },
             {
               "text": "Biofuels",
-              "confidence": 87.0
+              "confidence": 87
             }
           ],
           "brand_like_tokens": [
@@ -5566,19 +5566,19 @@
           "ocr_tokens": [
             {
               "text": "Circular",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Your",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "Company",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Name",
-              "confidence": 95.0
+              "confidence": 95
             }
           ],
           "brand_like_tokens": [
@@ -5659,163 +5659,163 @@
           "ocr_tokens": [
             {
               "text": "Circular",
-              "confidence": 90.0
+              "confidence": 90
             },
             {
               "text": "bioeconomy",
-              "confidence": 84.0
+              "confidence": 84
             },
             {
               "text": "elements",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "sustainable",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "resource",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "management",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "show",
-              "confidence": 94.0
+              "confidence": 94
             },
             {
               "text": "how",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "circular",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "use",
-              "confidence": 90.0
+              "confidence": 90
             },
             {
               "text": "minimizing",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "promoting",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "through",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "renev",
-              "confidence": 67.0
+              "confidence": 67
             },
             {
               "text": "cles",
-              "confidence": 78.0
+              "confidence": 78
             },
             {
               "text": "helpsin",
-              "confidence": 82.0
+              "confidence": 82
             },
             {
               "text": "cing",
-              "confidence": 80.0
+              "confidence": 80
             },
             {
               "text": "onmental",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "resource",
-              "confidence": 84.0
+              "confidence": 84
             },
             {
               "text": "efficiency",
-              "confidence": 83.0
+              "confidence": 83
             },
             {
               "text": "Application",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "Helps",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "circular",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "product",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "development",
-              "confidence": 94.0
+              "confidence": 94
             },
             {
               "text": "Application",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "Optimize",
-              "confidence": 87.0
+              "confidence": 87
             },
             {
               "text": "output",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "production",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "chains",
-              "confidence": 71.0
+              "confidence": 71
             },
             {
               "text": "Associated",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "principles",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Renewable",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "energy",
-              "confidence": 79.0
+              "confidence": 79
             },
             {
               "text": "Sustainable",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "biofuels",
-              "confidence": 68.0
+              "confidence": 68
             },
             {
               "text": "biomass",
-              "confidence": 85.0
+              "confidence": 85
             },
             {
               "text": "sourcing",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "Biological",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "products",
-              "confidence": 93.0
+              "confidence": 93
             }
           ],
           "brand_like_tokens": [
@@ -5949,87 +5949,87 @@
           "ocr_tokens": [
             {
               "text": "WHAT",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Panchgavya",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "traditional",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "organic",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "plant",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "nutrient",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "made",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Natural",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Ingredients",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "Cow",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Dung",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Cow",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Urine",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Milk",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "Curd",
-              "confidence": 84.0
+              "confidence": 84
             },
             {
               "text": "Cow",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "Ghee",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Ripe",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "Tender",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Coconut",
-              "confidence": 94.0
+              "confidence": 94
             },
             {
               "text": "Water",
-              "confidence": 87.0
+              "confidence": 87
             }
           ],
           "packaging_markers": [
@@ -6050,15 +6050,15 @@
           "ocr_tokens": [
             {
               "text": "Net",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "Date",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "att",
-              "confidence": 90.0
+              "confidence": 90
             }
           ],
           "brand_like_tokens": [
@@ -6128,163 +6128,163 @@
           "ocr_tokens": [
             {
               "text": "voice",
-              "confidence": 89.0
+              "confidence": 89
             },
             {
               "text": "Volume",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "AGRIANS",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "November",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "ter",
-              "confidence": 86.0
+              "confidence": 86
             },
             {
               "text": "Soil",
-              "confidence": 94.0
+              "confidence": 94
             },
             {
               "text": "Plant",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Muhilan",
-              "confidence": 85.0
+              "confidence": 85
             },
             {
               "text": "Bagavathi",
-              "confidence": 89.0
+              "confidence": 89
             },
             {
               "text": "Ammal",
-              "confidence": 90.0
+              "confidence": 90
             },
             {
               "text": "Department",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Soil",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Science",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "Agricultural",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Agricultural",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "College",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "Research",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "641",
-              "confidence": 94.0
+              "confidence": 94
             },
             {
               "text": "Department",
-              "confidence": 75.0
+              "confidence": 75
             },
             {
               "text": "Soil",
-              "confidence": 90.0
+              "confidence": 90
             },
             {
               "text": "Science",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "Agricultural",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Pandit",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Jawaharlal",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "Nehru",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "College",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Agriculture",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Research",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Nedungadu",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "Karaikal",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "609",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Introduction",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "Materials",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "needed",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "prepare",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "panchagavya",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "India",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "land",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "bowl",
-              "confidence": 76.0
+              "confidence": 76
             },
             {
               "text": "traditional",
-              "confidence": 67.0
+              "confidence": 67
             }
           ],
           "brand_like_tokens": [
@@ -6382,7 +6382,7 @@
           "ocr_tokens": [
             {
               "text": "wey",
-              "confidence": 75.0
+              "confidence": 75
             }
           ],
           "brand_like_tokens": [
@@ -6541,39 +6541,39 @@
           "ocr_tokens": [
             {
               "text": "Renewable",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Energy",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "Solar",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "Power",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "ABS",
-              "confidence": 86.0
+              "confidence": 86
             },
             {
               "text": "Learn",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "more",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "apply",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "now",
-              "confidence": 96.0
+              "confidence": 96
             }
           ],
           "brand_like_tokens": [
@@ -6614,55 +6614,55 @@
           "ocr_tokens": [
             {
               "text": "CERTIFICATE",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "SUSTAINABILITY",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "PROUDLY",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "PRESENTED",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "MWh",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "RENEWABLE",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "ENERGY",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "CREDIT",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "PACKAGE",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "powered",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "CERTIFICATE",
-              "confidence": 94.0
+              "confidence": 94
             },
             {
               "text": "NUMBER",
-              "confidence": 94.0
+              "confidence": 94
             },
             {
               "text": "DATE",
-              "confidence": 96.0
+              "confidence": 96
             }
           ],
           "brand_like_tokens": [
@@ -6721,75 +6721,75 @@
           "ocr_tokens": [
             {
               "text": "Global",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "RENEWABLE",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "ENERGY",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "CERTIFICATES",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Market",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "OPPORTUNITIES",
-              "confidence": 85.0
+              "confidence": 85
             },
             {
               "text": "Global",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Renewable",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Energy",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Certificates",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Market",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "expected",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "reach",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Billion",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "2030",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Growing",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "ata",
-              "confidence": 79.0
+              "confidence": 79
             },
             {
               "text": "CAGR",
-              "confidence": 91.0
+              "confidence": 91
             }
           ],
           "brand_like_tokens": [
@@ -6848,95 +6848,95 @@
           "ocr_tokens": [
             {
               "text": "ENERGY",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "EDUCATION",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "CONNECTED",
-              "confidence": 72.0
+              "confidence": 72
             },
             {
               "text": "Renewable",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Our",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "business",
-              "confidence": 90.0
+              "confidence": 90
             },
             {
               "text": "backed",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "electricity",
-              "confidence": 84.0
+              "confidence": 84
             },
             {
               "text": "generated",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "renewable",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "Bath",
-              "confidence": 87.0
+              "confidence": 87
             },
             {
               "text": "backed",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "Renewable",
-              "confidence": 77.0
+              "confidence": 77
             },
             {
               "text": "has",
-              "confidence": 82.0
+              "confidence": 82
             },
             {
               "text": "ofits",
-              "confidence": 78.0
+              "confidence": 78
             },
             {
               "text": "supply",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "EDF",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Energy",
-              "confidence": 85.0
+              "confidence": 85
             },
             {
               "text": "Rich",
-              "confidence": 85.0
+              "confidence": 85
             },
             {
               "text": "Hughes",
-              "confidence": 89.0
+              "confidence": 89
             },
             {
               "text": "Director",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "Sales",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "Marketing",
-              "confidence": 96.0
+              "confidence": 96
             }
           ],
           "brand_like_tokens": [
@@ -7000,103 +7000,103 @@
           "ocr_tokens": [
             {
               "text": "RENEWABLE",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "ENERGY",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "CERTIFICATE",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "BENEFICIARY",
-              "confidence": 88.0
+              "confidence": 88
             },
             {
               "text": "Your",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "Company",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Your",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Address",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "ORIGINATOR",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "TNBX",
-              "confidence": 92.0
+              "confidence": 92
             },
             {
               "text": "Sdn",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "Bhd",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "Tenaga",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Nasional",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "Berhad",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "ENERGY",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "MWh",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "vintage",
-              "confidence": 89.0
+              "confidence": 89
             },
             {
               "text": "Year",
-              "confidence": 79.0
+              "confidence": 79
             },
             {
               "text": "Country",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "Malaysia",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "Approximate",
-              "confidence": 94.0
+              "confidence": 94
             },
             {
               "text": "Reduction",
-              "confidence": 91.0
+              "confidence": 91
             },
             {
               "text": "mGATS",
-              "confidence": 74.0
+              "confidence": 74
             },
             {
               "text": "TNBX",
-              "confidence": 89.0
+              "confidence": 89
             }
           ],
           "packaging_markers": [
@@ -7163,163 +7163,163 @@
           "ocr_tokens": [
             {
               "text": "INTERNATIONAL",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "REC",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "STANDARD",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Redemption",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Statement",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "has",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "been",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "produced",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "GMS",
-              "confidence": 94.0
+              "confidence": 94
             },
             {
               "text": "SOLAR",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "COMPANY",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "LIMITED",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "confirming",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Redemption",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "representing",
-              "confidence": 86.0
+              "confidence": 86
             },
             {
               "text": "MWh",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "electricity",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "generated",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "renewable",
-              "confidence": 94.0
+              "confidence": 94
             },
             {
               "text": "sources",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Statement",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "relates",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "electricity",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "consumption",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "located",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "respect",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "reporting",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "period",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "stated",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "Redemption",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Purpose",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Scope",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "Reporting",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "ams",
-              "confidence": 65.0
+              "confidence": 65
             },
             {
               "text": "Tha",
-              "confidence": 95.0
+              "confidence": 95
             },
             {
               "text": "GMS",
-              "confidence": 93.0
+              "confidence": 93
             },
             {
               "text": "Solar",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Code",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Verification",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Verify",
-              "confidence": 96.0
+              "confidence": 96
             }
           ],
           "brand_like_tokens": [
@@ -7392,5 +7392,40 @@
       "download_rejections": {},
       "download_rejection_samples": []
     }
-  ]
+  ],
+  "manual_visual_qa": {
+    "reviewed_at": "2026-12-10T18:11:36.979Z",
+    "reviewed_by": "Assistant visual inspection of the eight rendered WebP files",
+    "passed_ids": [
+      "CRAFT-0066",
+      "FRD-033",
+      "FRD-044",
+      "LOCAL-0015",
+      "MP-0008",
+      "MP-0090"
+    ],
+    "rejected_ids": [
+      "FRD-051",
+      "KBR-04-009"
+    ],
+    "passed_count": 6,
+    "rejected_count": 2,
+    "rejected": [
+      {
+        "product_id": "FRD-051",
+        "source_title": "Floor Cleaner 500mL – clean and simple",
+        "source_page_url": "https://cleansimple.ph/products/floor-cleaner-500ml",
+        "reason": "Visible clean+ simple brand name/logo and labelled floor-cleaner bottle. Exact source rejected under BRAND-FREE-v2; SKU remains retryable for an unbranded alternative."
+      },
+      {
+        "product_id": "KBR-04-009",
+        "source_title": "10TPD Commercial Bio CNG Plant / BioCBG PLANT Manufacturer & Seller in ...",
+        "source_page_url": "https://www.aajjo.com/product/10tpd-commercial-bio-cng-plant-biocbg-plant-in-surat-biofics-private-limited-2",
+        "reason": "Image depicts a commercial Bio-CNG plant/equipment rather than bottled Bio-CNG and shows BioCNG marks on tanks. Wrong product form and visible brand mark; exact source rejected."
+      }
+    ],
+    "rights_clearance_count": 0,
+    "production_approved_count": 0,
+    "note": "Six retained candidates passed visible brand/product-form screening only. Rights status remains UNKNOWN and they are preview-only."
+  }
 }

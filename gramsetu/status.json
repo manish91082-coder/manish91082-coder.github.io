@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T18:00:52.916247+00:00",
+  "updated_at": "2026-12-10T18:11:36.979Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Strategy V2 canary queued: 20 category-diversified SKUs; independent strategy counter; legacy attempts unchanged; Openverse broad licensed query + Wikimedia Commons simplified search; 20 workers; preview-only; production eligible 0.",
+  "site_status": "V2.3 run 48610329478 completed 20/20 shards, aggregate SUCCESS, Neon SUCCESS and Pages deployment 48611099277 SUCCESS. Nine raw WebP candidates: eight passed automated source-QA, one source-QA reject. Assistant visual review inspected all eight: six passed visible brand/product-form screen, two rejected (FRD-051 visible clean+ simple label; KBR-04-009 plant/equipment instead of bottled Bio-CNG plus visible BioCNG marks). Current catalogue: 663 visible SKUs, 568 hosted WebP, 95 external-only, 432 more hosted previews to reach 1,000. Rights-cleared 0; production-approved 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -958,12 +958,15 @@
       "source_page_url": "https://www.indiamart.com/proddetail/zari-embellished-potli-bags-2850430695148.html",
       "source_title": "Handled Various Zari Embellished Potli Bags at Rs 350/piece in New ...",
       "asset_status": "WEBP_READY",
-      "visual_brand_status": "PENDING",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "visual_brand_status": "PASS",
+      "brand_status": "PASS",
+      "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48610329478",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/CRAFT-0066.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/CRAFT-0066.webp",
+      "manual_visual_qa_status": "PASS",
+      "manual_visual_qa_at": "2026-12-10T18:11:36.979Z",
+      "manual_visual_qa_note": "Rendered WebP inspected: product form matches SKU and no visible brand/logo/watermark found. Rights remain UNKNOWN; preview only."
     },
     {
       "product_id": "CRAFT-0067",
@@ -1633,12 +1636,15 @@
       "source_page_url": "https://commons.wikimedia.org/wiki/File:Whole_Cumin_Seeds.jpg",
       "source_title": "Whole Cumin Seeds.jpg",
       "asset_status": "WEBP_READY",
-      "visual_brand_status": "PENDING",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "visual_brand_status": "PASS",
+      "brand_status": "PASS",
+      "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48610329478",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-033.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-033.webp",
+      "manual_visual_qa_status": "PASS",
+      "manual_visual_qa_at": "2026-12-10T18:11:36.979Z",
+      "manual_visual_qa_note": "Rendered WebP inspected: product form matches SKU and no visible brand/logo/watermark found. Rights remain UNKNOWN; preview only."
     },
     {
       "product_id": "FRD-034",
@@ -1723,12 +1729,15 @@
       "source_page_url": "https://commons.wikimedia.org/wiki/File:Sesame_oil_photo.jpg",
       "source_title": "Sesame oil photo.jpg",
       "asset_status": "WEBP_READY",
-      "visual_brand_status": "PENDING",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "visual_brand_status": "PASS",
+      "brand_status": "PASS",
+      "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48610329478",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
+      "manual_visual_qa_status": "PASS",
+      "manual_visual_qa_at": "2026-12-10T18:11:36.979Z",
+      "manual_visual_qa_note": "Rendered WebP inspected: product form matches SKU and no visible brand/logo/watermark found. Rights remain UNKNOWN; preview only. Master category is currently dairy although the SKU is sesame oil; taxonomy correction is required."
     },
     {
       "product_id": "FRD-047",
@@ -1797,13 +1806,16 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-051.webp",
       "source_page_url": "https://cleansimple.ph/products/floor-cleaner-500ml",
       "source_title": "Floor Cleaner 500mL – clean and simple",
-      "asset_status": "WEBP_READY",
-      "visual_brand_status": "PENDING",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "asset_status": "REJECTED",
+      "visual_brand_status": "REJECT",
+      "brand_status": "REJECT",
+      "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48610329478",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-051.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-051.webp",
+      "manual_visual_qa_status": "REJECT",
+      "manual_visual_qa_at": "2026-12-10T18:11:36.979Z",
+      "manual_visual_qa_note": "Visible clean+ simple brand name/logo and labelled floor-cleaner bottle. Exact source rejected under BRAND-FREE-v2; SKU remains retryable for an unbranded alternative."
     },
     {
       "product_id": "FRD-056",
@@ -5277,13 +5289,16 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/KBR-04-009.webp",
       "source_page_url": "https://www.aajjo.com/product/10tpd-commercial-bio-cng-plant-biocbg-plant-in-surat-biofics-private-limited-2",
       "source_title": "10TPD Commercial Bio CNG Plant / BioCBG PLANT Manufacturer & Seller in ...",
-      "asset_status": "WEBP_READY",
-      "visual_brand_status": "PENDING",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "asset_status": "REJECTED",
+      "visual_brand_status": "REJECT",
+      "brand_status": "REJECT",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48610329478",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/KBR-04-009.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/KBR-04-009.webp",
+      "manual_visual_qa_status": "REJECT",
+      "manual_visual_qa_at": "2026-12-10T18:11:36.979Z",
+      "manual_visual_qa_note": "Image depicts a commercial Bio-CNG plant/equipment rather than bottled Bio-CNG and shows BioCNG marks on tanks. Wrong product form and visible brand mark; exact source rejected."
     },
     {
       "product_id": "KBR-04-010",
@@ -7978,12 +7993,15 @@
       "source_page_url": "https://commons.wikimedia.org/wiki/File:Kachori_MA23.jpg",
       "source_title": "Kachori MA23.jpg",
       "asset_status": "WEBP_READY",
-      "visual_brand_status": "PENDING",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "visual_brand_status": "PASS",
+      "brand_status": "PASS",
+      "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48610329478",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/LOCAL-0015.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/LOCAL-0015.webp",
+      "manual_visual_qa_status": "PASS",
+      "manual_visual_qa_at": "2026-12-10T18:11:36.979Z",
+      "manual_visual_qa_note": "Rendered WebP inspected: product form matches SKU and no visible brand/logo/watermark found. Rights remain UNKNOWN; preview only."
     },
     {
       "product_id": "LOCAL-0018",
@@ -8263,12 +8281,15 @@
       "source_page_url": "https://commons.wikimedia.org/wiki/File:Mustard_Seeds.JPG",
       "source_title": "Mustard Seeds.JPG",
       "asset_status": "WEBP_READY",
-      "visual_brand_status": "PENDING",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "visual_brand_status": "PASS",
+      "brand_status": "PASS",
+      "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48610329478",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/MP-0008.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/MP-0008.webp",
+      "manual_visual_qa_status": "PASS",
+      "manual_visual_qa_at": "2026-12-10T18:11:36.979Z",
+      "manual_visual_qa_note": "Rendered WebP inspected: product form matches SKU and no visible brand/logo/watermark found. Rights remain UNKNOWN; preview only."
     },
     {
       "product_id": "MP-0009",
@@ -8938,12 +8959,15 @@
       "source_page_url": "https://itokri.com/products/natural-dyed-pure-cotton-hand-block-bagh-print-fabric-12-2025-1669-2-12",
       "source_title": "Brown Natural Dyed Pure Cotton Hand Block Bagh Print Fabric",
       "asset_status": "WEBP_READY",
-      "visual_brand_status": "PENDING",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "visual_brand_status": "PASS",
+      "brand_status": "PASS",
+      "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48610329478",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/MP-0090.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/MP-0090.webp",
+      "manual_visual_qa_status": "PASS",
+      "manual_visual_qa_at": "2026-12-10T18:11:36.979Z",
+      "manual_visual_qa_note": "Rendered WebP inspected: product form matches SKU and no visible brand/logo/watermark found. Rights remain UNKNOWN; preview only."
     },
     {
       "product_id": "MP-0091",
@@ -13926,7 +13950,7 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-10T17:56:17.042Z",
+    "at": "2026-12-10T18:11:36.979Z",
     "completed_batch": "V16 final OPP-0096 one-SKU",
     "workflow_run_id": "48017988778",
     "workflow_run_number": 19,
@@ -13961,7 +13985,7 @@
     "historical_count_delta": 45,
     "unmatched_master_skus": 0,
     "registry_coverage": "1110/1110",
-    "latest_completed_v7_run": "48608750607",
+    "latest_completed_v7_run": "48610329478",
     "latest_dispatcher_run": "48550575747",
     "latest_green_preflight": "48552066621",
     "strategy_v2_canary": {
@@ -13972,8 +13996,8 @@
       "no_clean_match": 19,
       "production_eligible": 0
     },
-    "latest_pages_deployment": "48608749705",
-    "next_step": "Wait for V2.3 code preflight 48609992826. If green, update AUTO-RETRY-TRIGGER.json to OPENVERSE-COMMONS-V2.3-PROVIDER-OCR and launch one 20-SKU canary. Review confidence-bearing OCR samples, provider counts and exact product identity before any scale-up."
+    "latest_pages_deployment": "48611099277",
+    "next_step": "Static candidate gallery and current HTML status are being reconciled to 663 visible / 568 hosted / 95 external. Six new images passed visible brand/product-form screening; two were manually rejected and source-retry recorded. Rights remain UNKNOWN. Next, expand dispatcher safely to a fresh 50-SKU V2.3 scale wave only after gallery/status/Neon snapshot reconciliation passes."
   },
   "visual_brand_screen_candidates": 697,
   "v7_2_benchmark": {
@@ -14089,7 +14113,7 @@
     "pending_or_skipped": 12,
     "dashboard_candidates_added": 8,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED",
+    "status": "CANDIDATE_ONLY_MANUAL_VISUAL_QA_6_PASS_2_REJECT",
     "workflow_status": "SUCCESS",
     "aggregate_status": "SUCCESS",
     "gallery_published": true,
@@ -14098,10 +14122,28 @@
     "shards_failed": 0,
     "source_qa_gate": "SOURCE_QA_REJECT-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v6",
-    "pages_deployment": "PENDING",
+    "pages_deployment": "SUCCESS",
     "duplicate_binary_rejected": 0,
     "commons_candidates": 4,
-    "commons_license_sample": "CC BY-SA 4.0"
+    "commons_license_sample": "CC BY-SA 4.0",
+    "manual_visual_qa_passed": 6,
+    "manual_visual_qa_rejected": 2,
+    "manual_visual_qa_passed_ids": [
+      "CRAFT-0066",
+      "FRD-033",
+      "FRD-044",
+      "LOCAL-0015",
+      "MP-0008",
+      "MP-0090"
+    ],
+    "manual_visual_qa_rejected_ids": [
+      "FRD-051",
+      "KBR-04-009"
+    ],
+    "current_run_hosted_visible_after_manual_qa": 6,
+    "pages_deployment_run_id": "48611099277",
+    "neon_sync": "SUCCESS",
+    "rights_cleared": 0
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -15308,42 +15350,42 @@
     "candidate_ledger_rows": 2768,
     "candidate_ledger_unique_skus": 773,
     "candidate_ledger_html_embedded_unique_skus": 81,
-    "candidate_ledger_webp_ready_unique_skus": 561,
-    "candidate_ledger_rejected_unique_skus": 370,
-    "candidate_visible_unique_skus": 665,
+    "candidate_ledger_webp_ready_unique_skus": 559,
+    "candidate_ledger_rejected_unique_skus": 372,
+    "candidate_visible_unique_skus": 663,
     "html_product_brand_pass_unique_skus": 75,
     "html_rights_pending_unique_skus": 81,
     "html_rights_cleared_unique_skus": 0,
     "production_eligible": 0,
     "as_of": "2026-12-10",
-    "qa_rejected_source_skus_total": 175,
+    "qa_rejected_source_skus_total": 177,
     "qa_rejected_skus_with_alternative_candidates": 125,
-    "qa_rejected_skus_still_hidden": 50,
+    "qa_rejected_skus_still_hidden": 52,
     "main_html_static_sku_image_refs": 79,
-    "main_html_dynamic_candidate_cards": 665,
-    "main_html_unique_sku_images": 665,
+    "main_html_dynamic_candidate_cards": 663,
+    "main_html_unique_sku_images": 663,
     "main_html_static_img_tags": 156,
-    "main_html_estimated_img_tags": 821,
+    "main_html_estimated_img_tags": 819,
     "github_image_count_basis": "tracked Git tree plus current gallery images staged by this run; shard artifacts excluded",
     "github_webp_file_paths": 1528,
     "github_unique_webp_sku_ids": 728,
-    "candidate_ledger_webp_ready_rows": 831,
+    "candidate_ledger_webp_ready_rows": 829,
     "candidate_ledger_remote_candidate_rows": 1006,
-    "candidate_ledger_rejected_rows": 765,
+    "candidate_ledger_rejected_rows": 767,
     "candidate_ledger_pending_rows": 32,
     "candidate_ledger_html_embedded_rows": 134,
     "candidate_ledger_remote_candidate_unique_skus": 620,
     "candidate_ledger_pending_unique_skus": 23,
-    "candidate_grid_hosted_webp_unique_skus": 570,
+    "candidate_grid_hosted_webp_unique_skus": 568,
     "candidate_grid_external_source_only_unique_skus": 95,
-    "candidate_grid_hosted_webp_paths_verified": 570,
+    "candidate_grid_hosted_webp_paths_verified": 568,
     "github_repo_webp_file_paths": 1528,
     "github_repo_unique_webp_sku_ids": 728,
     "github_repo_duplicate_or_retry_webp_paths": 800,
-    "github_repo_file_ids_also_in_visible_candidates": 632,
-    "github_repo_file_ids_hidden_by_qa": 82,
+    "github_repo_file_ids_also_in_visible_candidates": 630,
+    "github_repo_file_ids_hidden_by_qa": 84,
     "visible_skus_with_older_local_file_but_remote_current_source": 118,
-    "main_html_hosted_webp_unique_skus": 570,
+    "main_html_hosted_webp_unique_skus": 568,
     "main_html_external_source_only_unique_skus": 95,
     "human_approved": 0,
     "reconciliation_basis": "Current GitHub recursive tree (all gramsetu .webp paths) + canonical status.json candidate set + live page rendering. Only currently selected candidate URLs that resolve to tracked GitHub WebP files count as hosted previews. Older files for 118 visible SKUs are not auto-selected because their prior QA/source provenance is not guaranteed."
@@ -15352,21 +15394,21 @@
     "rows": 2768,
     "unique_skus": 773,
     "html_embedded_unique_skus": 81,
-    "webp_ready_unique_skus": 561,
-    "rejected_unique_skus": 370,
+    "webp_ready_unique_skus": 559,
+    "rejected_unique_skus": 372,
     "status_rows": {
       "HTML_EMBEDDED": 134,
       "PENDING": 32,
-      "REJECTED": 765,
+      "REJECTED": 767,
       "REMOTE_CANDIDATE": 1006,
-      "WEBP_READY": 831
+      "WEBP_READY": 829
     },
     "status_unique_skus": {
       "HTML_EMBEDDED": 81,
       "PENDING": 23,
-      "REJECTED": 370,
+      "REJECTED": 372,
       "REMOTE_CANDIDATE": 620,
-      "WEBP_READY": 561
+      "WEBP_READY": 559
     },
     "webp_hashed_rows": 2658,
     "webp_unique_hashes": 1379,
@@ -15567,9 +15609,9 @@
     "MP-0076",
     "OPP-0048"
   ],
-  "qa_rejected_source_skus_total": 175,
+  "qa_rejected_source_skus_total": 177,
   "qa_rejected_skus_with_alternative_candidates": 125,
-  "qa_rejected_skus_still_hidden": 50,
+  "qa_rejected_skus_still_hidden": 52,
   "html_embedded_new": 0,
   "rights_status": "UNKNOWN",
   "code_preflight_requested_at": "2026-12-09T06:10:00Z",
@@ -15673,7 +15715,9 @@
     "MP-0265",
     "OPP-0066",
     "MP-0015",
-    "OPP-0084"
+    "OPP-0084",
+    "FRD-051",
+    "KBR-04-009"
   ],
   "manual_source_reject_reasons": {
     "FRD-063": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed.",
@@ -16650,6 +16694,20 @@
         "source_page_url": "https://dir.indiamart.com/impcat/milk-khoya.html",
         "reason": "Image is a branded Khawa Preservatives retail pouch, not product-only khoya."
       }
+    ],
+    "FRD-051": [
+      {
+        "source_title": "Floor Cleaner 500mL – clean and simple",
+        "source_page_url": "https://cleansimple.ph/products/floor-cleaner-500ml",
+        "reason": "Visible clean+ simple brand name/logo and labelled floor-cleaner bottle. Exact source rejected under BRAND-FREE-v2; SKU remains retryable for an unbranded alternative."
+      }
+    ],
+    "KBR-04-009": [
+      {
+        "source_title": "10TPD Commercial Bio CNG Plant / BioCBG PLANT Manufacturer & Seller in ...",
+        "source_page_url": "https://www.aajjo.com/product/10tpd-commercial-bio-cng-plant-biocbg-plant-in-surat-biofics-private-limited-2",
+        "reason": "Image depicts a commercial Bio-CNG plant/equipment rather than bottled Bio-CNG and shows BioCNG marks on tanks. Wrong product form and visible brand mark; exact source rejected."
+      }
     ]
   },
   "round6_audit": {
@@ -17559,5 +17617,27 @@
     "hosted_binaries": 0,
     "legacy_retry_history_preserved": true,
     "automatic_scale_up": false
+  },
+  "manual_visual_qa": {
+    "run_id": "48610329478",
+    "reviewed_at": "2026-12-10T18:11:36.979Z",
+    "reviewed_candidate_count": 8,
+    "passed_ids": [
+      "CRAFT-0066",
+      "FRD-033",
+      "FRD-044",
+      "LOCAL-0015",
+      "MP-0008",
+      "MP-0090"
+    ],
+    "rejected_ids": [
+      "FRD-051",
+      "KBR-04-009"
+    ],
+    "passed_count": 6,
+    "rejected_count": 2,
+    "rights_clearance_count": 0,
+    "production_approved_count": 0,
+    "policy": "BRAND-FREE-v2; visible logos/brands and product-form mismatch rejected; rights status is independent."
   }
 }

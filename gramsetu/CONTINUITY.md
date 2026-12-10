@@ -4370,3 +4370,14 @@
 - Product identity gate gap: CRAFT-0088 (Jhabua lacquerware) accepted a brass vajra title based on broad ritual/object token overlap before Source-QA rejected it. V2.3 adds an explicit lacquerware form gate requiring lacquerware/lacquered-wood evidence and rejecting brass/vajra/metal/bronze matches.
 - V2.3 code commit: 6ec91e80b90774a4f709498aa14809ff9ae2453a. Preflight run 48609992826 is pending; do not dispatch V2.3 until green.
 - Current catalogue baseline remains 657 visible candidate SKUs, 562 hosted GitHub WebP previews, 95 external-only, 438 more hosted unique previews required, and 0 production-approved.
+
+
+## V2.3 visual audit and current catalogue reconciliation — 10 December 2026
+- V2.3 run 48610329478 completed 20/20 shards, aggregate SUCCESS, Neon sync SUCCESS and Pages deployment 48611099277 SUCCESS. It produced 9 raw WebP files; 8 passed automated source-QA and 1 source-QA reject. Eight binaries were uploaded and embedded by the aggregate.
+- I visually inspected all eight rendered WebP files. Six passed visible brand/product-form screening: CRAFT-0066 (Zari potli bag), FRD-033 (cumin), FRD-044 (sesame oil), LOCAL-0015 (Ujjain kachori), MP-0008 (mustard seeds), MP-0090 (Bagh-print fabric). Their rights remain UNKNOWN; they are preview-only and not production-approved.
+- Two exact sources were manually rejected and recorded in Neon: FRD-051 shows a visible “clean+ simple” brand/logo on the floor-cleaner bottle; KBR-04-009 depicts a Bio-CNG plant/equipment rather than bottled Bio-CNG and shows BioCNG marks. Both SKUs remain retryable for alternative sources; rejected binaries remain only in the run archive, excluded from the current catalogue.
+- FRD-044 category mismatch: product is sesame oil but master category is “dairy”; taxonomy correction is required separately from image QA.
+- Current reconciled catalogue after manual QA: 663 visible unique candidates, 568 GitHub-hosted WebP previews, 95 external-only, 432 more hosted unique previews required to reach 1,000. Production-approved 0; rights-cleared 0.
+- Candidate preview gallery regenerated from canonical status.json to exactly 568 unique hosted SKU cards. Run gallery now shows six retained preview candidates and a separate audit section for the two rejected sources. Current Cloud & HTML panel's stale static snapshot was removed in index.html; dynamic figures are sourced from canonical status.json and Neon snapshot.
+- Neon candidate records updated: six manual visual brand/form PASS with rights UNKNOWN; two manual source rejects with visual_brand_status REJECT and asset_status REJECTED. Source retry metadata was added for both rejected SKUs.
+- Next: update the public Neon snapshot to the same status, verify Pages deployment, then expand the V2.3 dispatcher to a fresh 50-SKU wave. Keep rights UNKNOWN distinct from visual brand/form PASS and production approval.

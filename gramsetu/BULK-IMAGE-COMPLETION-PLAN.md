@@ -237,3 +237,12 @@ Preflight is now green, but no new image wave is authorized yet. First reconcile
 - V2.3 fixes: always run Bing/Openverse/Commons in V2 strategy with per-provider caps; confidence-aware OCR; percent-encoded Unicode-safe Referer; explicit lacquerware-vs-brass/vajra product-form rule.
 - Commit 6ec91e80b90774a4f709498aa14809ff9ae2453a. Preflight 48609992826 is the gate. If green, run one 20-SKU OPENVERSE-COMMONS-V2.3-PROVIDER-OCR canary with independent strategy attempts; no scale-up until results and audit samples justify it.
 - Baseline: 657 visible unique candidates, 562 hosted GitHub WebP previews, 95 external-only, 438 more hosted previews required, 0 production-approved.
+
+
+## 7.24 V2.3 visual QA and 50-SKU scale gate — 10 December 2026
+- V2.3 run 48610329478 completed 20/20 shards, aggregate SUCCESS, Neon SUCCESS and Pages deployment 48611099277 SUCCESS. Nine raw WebP candidates, eight automated source-QA retained, one source-QA rejected; eight binaries uploaded and embedded.
+- Visual review: six passed visible brand/product-form screening (CRAFT-0066, FRD-033, FRD-044, LOCAL-0015, MP-0008, MP-0090); two rejected (FRD-051 branded cleaner label; KBR-04-009 plant/equipment instead of bottled Bio-CNG with visible BioCNG marks). Both rejects were recorded in Neon and source retry map. Six retained remain rights UNKNOWN and preview-only.
+- FRD-044 taxonomy issue: sesame oil is currently categorized as dairy; fix the SKU master category separately after verifying canonical manifest and downstream category consumers.
+- Reconciled current totals: 663 visible candidates, 568 hosted GitHub WebP previews, 95 external-only, 432 additional hosted unique previews required. Production-approved 0; rights-cleared 0.
+- The static candidate gallery is regenerated from canonical status.json to 568 unique hosted cards; rejected sources are excluded from current grid. Main dashboard's stale hardcoded snapshot paragraph is removed and regression-guarded by code preflight. Neon public snapshot must be updated to match current status before declaring full reconciliation.
+- Next scale gate: expand dispatcher from 20 to 50 fresh eligible SKUs using the V2.3 provider-diverse/OCR-confidence code. Exclude already attempted canary SKUs across prior V2 versions, except manual source-rejected SKUs which should be re-queued for alternative source discovery. Preserve immutable attempt history and no automatic scale-up beyond 50. Keep visual brand/form PASS, rights clearance and production approval as separate states.

@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "run_id": "48610329478",
+  "reviewed_at": "2026-12-10T18:11:36.979Z",
+  "review_type": "assistant visual inspection of rendered WebP assets",
+  "policy": "BRAND-FREE-v2",
+  "reviewed_count": 8,
+  "passed_count": 6,
+  "rejected_count": 2,
+  "passed_ids": [
+    "CRAFT-0066",
+    "FRD-033",
+    "FRD-044",
+    "LOCAL-0015",
+    "MP-0008",
+    "MP-0090"
+  ],
+  "rejected": [
+    {
+      "product_id": "FRD-051",
+      "source_title": "Floor Cleaner 500mL – clean and simple",
+      "source_page_url": "https://cleansimple.ph/products/floor-cleaner-500ml",
+      "reason": "Visible clean+ simple brand name/logo and labelled floor-cleaner bottle. Exact source rejected under BRAND-FREE-v2; SKU remains retryable for an unbranded alternative."
+    },
+    {
+      "product_id": "KBR-04-009",
+      "source_title": "10TPD Commercial Bio CNG Plant / BioCBG PLANT Manufacturer & Seller in ...",
+      "source_page_url": "https://www.aajjo.com/product/10tpd-commercial-bio-cng-plant-biocbg-plant-in-surat-biofics-private-limited-2",
+      "reason": "Image depicts a commercial Bio-CNG plant/equipment rather than bottled Bio-CNG and shows BioCNG marks on tanks. Wrong product form and visible brand mark; exact source rejected."
+    }
+  ],
+  "rights_clearance_count": 0,
+  "production_approved_count": 0,
+  "retained_preview_only": true
+}
