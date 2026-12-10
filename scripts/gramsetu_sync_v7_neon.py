@@ -457,7 +457,7 @@ h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}.sub{color:#63757b;line-height:
             gallery_html=(gallery_html
                 .replace("__HOSTED__",f"{hosted_webp_count:,}")
                 .replace("__EXTERNAL__",f"{external_source_only_count:,}")
-                .replace("__QA__",f"{int(status.get('full_resolution_review_pass',0)):,}")
+                .replace("__QA__",f"{int(status.get('visual_qa_pass',{}).get('unique_skus',status.get('full_resolution_review_pass',0))):,}")
                 .replace("__PROD__",f"{int(status.get('production_bucket_images',0)):,}")
                 .replace("__CARDS__","".join(gallery_cards)))
             Path("gramsetu/candidate-preview-catalogue.html").write_text(gallery_html,encoding="utf-8")
