@@ -214,16 +214,25 @@ for folder in sorted(artifact_root.glob("gramsetu-v7-*-shard-*")):
 cards=[]
 for x in candidates:
     cards.append('<article><img loading="lazy" src="'+html.escape(x["public_image_url"])+'" alt="'+html.escape(x.get("product_name",""))+'"><div><b>'+html.escape(x["product_id"])+'</b><p>'+html.escape(x.get("product_name",""))+'</p><small>Automated OCR/technical screen only · not production-approved</small><p><a href="'+html.escape(x.get("source_page_url",""),quote=True)+'" target="_blank" rel="noopener">Source page</a></p></div></article>')
-requested=sum(int(x.get("requested_skus",0)) for x in reports)
+requested_reported=sum(int(x.get("requested_skus",0)) for x in reports)
 candidate_ids={str(x.get("product_id")) for x in candidates}
 pending_ids={str(x.get("product_id")) for x in pending if x.get("product_id") is not None}
 reported_ids=candidate_ids | pending_ids
 missing_ids=expected_ids - reported_ids
 unexpected_ids=reported_ids - expected_ids
 overlap_ids=candidate_ids & pending_ids
-if len(reports)!=20 or requested!=len(expected_ids) or missing_ids or unexpected_ids or overlap_ids:
-    raise SystemExit(json.dumps({"AGGREGATE_RECONCILIATION_FAILED":True,"reports":len(reports),"expected_shards":20,"requested":requested,"expected_skus":len(expected_ids),"missing":sorted(missing_ids)[:30],"unexpected":sorted(unexpected_ids)[:30],"candidate_pending_overlap":sorted(overlap_ids)[:30]}))
-summary={"batch":"GRAMSETU-TARGETED-IMAGE-FACTORY-V7","run_id":run_id,"shards_completed":len(reports),"requested_skus":requested,"raw_candidate_images":sum(len(x.get("published",[])) for x in reports),"candidate_images":len(candidates),"source_qa_rejected":sum(1 for x in pending if x.get("result")=="REJECTED_SOURCE_QA"),"no_clean_match":sum(1 for x in pending if x.get("result")!="REJECTED_SOURCE_QA"),"pending_or_skipped":len(pending),"human_approval_required":True,"production_eligible":0,"candidate_only":True,"reports":reports,"published":candidates,"pending":pending}
+expected_shards=20
+failed_shards=max(0,expected_shards-len(reports))
+# A failed worker must not erase the successful shards. Missing SKU IDs are
+# explicitly recorded as retryable WORKER_SHARD_FAILED rows and never counted
+# as candidates. Publish partial output only when the manifest accounting is
+# otherwise exact and no candidate/pending overlap or unexpected SKU exists.
+if not reports or len(reports)>expected_shards or requested_reported>len(expected_ids) or unexpected_ids or overlap_ids or requested_reported+len(missing_ids)!=len(expected_ids):
+    raise SystemExit(json.dumps({"AGGREGATE_RECONCILIATION_FAILED":True,"reports":len(reports),"expected_shards":expected_shards,"requested_reported":requested_reported,"expected_skus":len(expected_ids),"missing":sorted(missing_ids)[:30],"unexpected":sorted(unexpected_ids)[:30],"candidate_pending_overlap":sorted(overlap_ids)[:30]}))
+for sku in sorted(missing_ids):
+    pending.append({"product_id":sku,"result":"WORKER_SHARD_FAILED","reason":"SHARD_REPORT_MISSING_AFTER_WORKER_FAILURE","retryable":True})
+requested=len(expected_ids)
+summary={"batch":"GRAMSETU-TARGETED-IMAGE-FACTORY-V7","run_id":run_id,"shards_completed":len(reports),"expected_shards":expected_shards,"shards_failed":failed_shards,"missing_shard_skus":len(missing_ids),"requested_skus":requested,"reported_requested_skus":requested_reported,"raw_candidate_images":sum(len(x.get("published",[])) for x in reports),"candidate_images":len(candidates),"source_qa_rejected":sum(1 for x in pending if x.get("result")=="REJECTED_SOURCE_QA"),"worker_shard_failed":sum(1 for x in pending if x.get("result")=="WORKER_SHARD_FAILED"),"no_clean_match":sum(1 for x in pending if x.get("result") not in ("REJECTED_SOURCE_QA","WORKER_SHARD_FAILED")),"pending_or_skipped":len(pending),"human_approval_required":True,"production_eligible":0,"candidate_only":True,"reports":reports,"published":candidates,"pending":pending}
 page='<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GramSetu V3 Candidate Gallery</title><style>body{font-family:system-ui;margin:0;background:#f3f6f5;color:#19333b}header{background:#153747;color:white;padding:22px}main{max-width:1200px;margin:auto;padding:18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}article{background:white;border:1px solid #dce5e3;border-radius:12px;overflow:hidden}img{width:100%;height:210px;object-fit:contain;background:white}article div{padding:12px}small{color:#8a4d17}</style><header><h1>GramSetu · Targeted Image Factory V7</h1><p>Run '+run_id+' · '+str(len(reports))+' shard reports · '+str(requested)+' SKU requested</p><b>'+str(summary["raw_candidate_images"])+' raw candidates · '+str(len(candidates))+' retained · '+str(summary["source_qa_rejected"])+' source-QA rejected · '+str(len(pending))+' pending/skipped</b><p>Preview-only candidates; human approval, product-form/brand verification and rights clearance are required before production use.</p></header><main><div class="grid">'+''.join(cards)+'</div></main></html>'
 (out/"index.html").write_text(page,encoding="utf-8")
 (out/"results.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding="utf-8")
@@ -263,25 +272,33 @@ for field in ["new_webp_files","review_webp_files"]:
 # Keep embed counters tied to the independently reconciled media-assets ledger.
 # Never inflate HTML counters when only a standalone review gallery was created.
 # Manual source rejects remain retryable until an explicit post-publication QA pass clears them.
+partial=failed_shards>0
+workflow_checkpoint="SUCCESS_PARTIAL" if partial else "SUCCESS"
+aggregate_checkpoint="SUCCESS_WITH_MISSING_SHARDS" if partial else "SUCCESS"
 status["latest_v7_run"]={
     "run_id":run_id,"requested_skus":requested,
     "raw_candidate_images":summary["raw_candidate_images"],
     "candidate_images":len(candidates),"usable_candidate_images_after_source_qa":len(candidates),
     "source_qa_rejected":summary["source_qa_rejected"],
     "source_qa_rejected_after_audit":summary["source_qa_rejected"],
+    "worker_shard_failed":summary["worker_shard_failed"],
+    "missing_shard_skus":len(missing_ids),
     "no_clean_match":summary["no_clean_match"],
     "pending_or_skipped":len(pending),"dashboard_candidates_added":len(added),
     "production_eligible":0,"status":"CANDIDATE_ONLY_REVIEW_REQUIRED",
-    "workflow_status":"SUCCESS","aggregate_status":"SUCCESS","gallery_published":True,
-    "shards_completed":len(reports),"source_qa_gate":"SOURCE_QA_REJECT-v1",
-    "product_form_gate_version":"SKU-FORM-GATES-v5","pages_deployment":"PENDING"
+    "workflow_status":workflow_checkpoint,"aggregate_status":aggregate_checkpoint,"gallery_published":True,
+    "shards_completed":len(reports),"shards_total":expected_shards,"shards_failed":failed_shards,
+    "source_qa_gate":"SOURCE_QA_REJECT-v2",
+    "product_form_gate_version":"SKU-FORM-GATES-v6","pages_deployment":"PENDING"
 }
 active=status.get("active_v7_wave",{})
 active.update({
     "run_id":run_id,"manifest_path":os.environ.get("GRAMSETU_SOURCE_MANIFEST",""),
-    "requested_skus":requested,"status":"COMPLETED","shards_completed":len(reports),
+    "requested_skus":requested,"status":"COMPLETED_PARTIAL" if partial else "COMPLETED",
+    "shards_completed":len(reports),"shards_total":expected_shards,"shards_failed":failed_shards,
+    "missing_shard_skus":len(missing_ids),
     "candidate_images":len(candidates),"pending_or_skipped":len(pending),
-    "aggregate_status":"SUCCESS","gallery_published":True
+    "aggregate_status":aggregate_checkpoint,"gallery_published":True
 })
 status["active_v7_wave"]=active
 status_path.write_text(json.dumps(status,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
