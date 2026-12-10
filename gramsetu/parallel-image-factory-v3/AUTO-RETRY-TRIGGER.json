@@ -1,11 +1,11 @@
 {
   "project": "GramSetu",
-  "trigger": "reconcile V7 run 48517198797 and dispatch only SKUs without an existing hosted WebP",
+  "trigger": "hydrate existing external source-only candidate images through V7 QA pipeline",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-10T09:45:27.072Z",
-  "retry_attempt": 36,
-  "note": "ROUND 21: source run 48517198797 completed 20/20 shards, 6 retained candidates, 25 no-clean-match. Audit found 22/25 pending SKUs already had a valid hosted WebP and all 6 newly published candidate files reused existing SKU filenames. Dispatcher now excludes any SKU whose selected non-rejected candidate image_url resolves to an existing GitHub WebP in the checkout, in addition to terminal QA rejects and exhausted attempts. Dispatch only truly missing-image SKUs.",
+  "created_at": "2026-12-10T09:48:44.047Z",
+  "retry_attempt": 37,
+  "note": "ROUND 22: normal retry dispatcher correctly found NO_RETRY_IDS after excluding already-hosted SKUs: 3 remaining missing IDs were at the six-attempt cap; 22/25 pending were already hosted. Start one-time NEON-REMOTE-CANDIDATE-HYDRATE-v1 wave for external image URLs already discovered in Neon. These are not automatically accepted: run source, product-form, material, identity, OCR/brand, duplicate and rights checks; candidate-only, production_eligible=false. Do not include existing hosted SKUs or terminal QA rejects.",
   "source_run_id": "48517198797",
-  "next_step": "Run updated dispatcher; verify already_hosted_preview_ids_skipped count and selected missing-only manifest. Then dispatch 20-worker V7 only for remaining SKUs without hosted images."
+  "next_step": "Build one-time preseed-hydration manifest from direct external image URLs for master SKUs without a valid hosted WebP; attach source URL/page/title/license metadata; process with V7 worker's same QA gates and 20 shards; reconcile new unique SKU image IDs, not physical retry files."
 }
