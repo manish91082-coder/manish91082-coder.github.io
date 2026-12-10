@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T08:29:47.168Z",
+  "updated_at": "2026-12-10T08:30:57.861Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V7 run 48504247627 completed successfully: 20/20 shards, aggregate SUCCESS, 12 raw candidates, 6 retained preview candidates, 6 source-QA rejected, 73 no-clean-match; Neon final sync SUCCESS and gallery commit 33cd409 published. GitHub Pages deployment SUCCESS via run 48504929350. Production eligible 0; candidate images remain review-only pending rights, visual and human approval.",
+  "site_status": "V7 run 48504247627 SUCCESS: 20/20 shards, aggregate and Neon final sync SUCCESS; 6 preview candidates retained, 6 source-QA rejected, 73 no-clean-match. Gallery deployed through Pages run 48504929350. Main index.html has 155 static image src paths; all 155 files exist in GitHub tree; Neon HTML_EMBEDDED ledger records 81 unique SKUs. Production eligible 0; all new candidates remain preview-only pending rights, visual and human approval.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -13959,8 +13959,8 @@
     "aggregate_status": "SUCCESS",
     "gallery_published": true,
     "shards_completed": 20,
-    "source_qa_gate": "SOURCE_QA_REJECT-v1",
-    "product_form_gate_version": "SKU-FORM-GATES-v5",
+    "source_qa_gate": "SOURCE_QA_REJECT-v2",
+    "product_form_gate_version": "SKU-FORM-GATES-v6",
     "pages_deployment": "SUCCESS",
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
@@ -14419,7 +14419,7 @@
     "deploy_status": "SUCCESS",
     "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48504929350",
     "live_http_independently_verified": false,
-    "note": "Pages build and deployment succeeded after the V7 gallery and status reconciliation commit."
+    "note": "GitHub Pages deployment succeeded after V7 gallery commit 33cd409 and final status reconciliation."
   },
   "latest_resume_checkpoint": {
     "at": "2026-12-08T08:47:33.833Z",
@@ -16563,13 +16563,20 @@
   },
   "catalogue_html_audit": {
     "file": "gramsetu/index.html",
-    "blob_sha": "bf71c5193354a6ab6ed71040e64a5b85199866e2",
+    "blob_sha": "4a74fc823850cf34ac06c87c94042dda9c263aad",
     "literal_img_tags": 156,
     "literal_webp_references": 161,
     "unique_sku_filename_references": 155,
-    "repository_gramsetu_webp_files": 1321,
+    "repository_gramsetu_webp_files": 1386,
     "historical_new_html_embedded_ledger": 785,
-    "note": "Candidate galleries and retry assets are not production catalogue embeds. Do not equate repository WebP file count or historical ledger with unique SKU-matched main HTML images."
+    "note": "Candidate galleries and retry assets are not production catalogue embeds. Do not equate repository WebP file count or historical ledger with unique SKU-matched main HTML images.",
+    "main_html_static_image_src_paths": 155,
+    "main_html_src_paths_verified_in_git_tree": 155,
+    "main_html_src_paths_missing": 0,
+    "html_embedded_unique_skus": 81,
+    "production_eligible_images": 0,
+    "verified_against_tree_commit": "5f363fe69c6d15f9ac340d1ca4c7259e840f6409",
+    "verification_note": "All 155 static image src paths in gramsetu/index.html resolve to existing WebP files in the canonical GitHub tree. 156 img tags includes one dynamic template. These paths include review/history gallery assets and are not equivalent to production-approved catalogue images."
   },
   "neon_reconciliation": {
     "run_id": "48360587546",
