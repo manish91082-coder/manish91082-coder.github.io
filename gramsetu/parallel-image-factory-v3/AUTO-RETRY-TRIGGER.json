@@ -1,11 +1,11 @@
 {
   "project": "GramSetu",
-  "trigger": "next bounded recovery after successful 59-SKU run 48546861041; switch from repeated generic search to source-pool escalation for exhausted/no-clean-match SKUs",
-  "max_wave": 200,
+  "trigger": "category-diversified Openverse and Commons canary after confirmed 6/6 retry exhaustion on prior generic search",
+  "max_wave": 20,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-10T12:41:08.950Z",
-  "retry_attempt": 43,
-  "note": "ROUND 28: corrected dispatcher run 48546815657 SUCCESS; V7 48546861041 SUCCESS, 59/59 SKUs, 20/20 shards, 2 candidates retained, 57 no-clean-match. Previous generic search round has low yield. Preserve exact source-QA rejects; prioritize no-clean-match SKUs with attempt budget remaining and max-retry SKUs only via distinct new source-pool/hydration mode, not repeated identical search. The preflight now guards dispatcher hosted-preview ordering and count-semantics. Production promotion remains blocked pending rights and QA.",
-  "source_run_id": "48546861041",
-  "next_step": "Dispatch safe pending IDs from latest results, and stage a separate diversified source recovery wave using Neon preseed image URLs, Wikimedia Commons/Openverse candidate APIs with commercial-licence requirement, and curated manufacturer/marketplace product pages; maintain one candidate per SKU and exact source provenance."
+  "created_at": "2026-12-10T12:54:54.064Z",
+  "retry_attempt": 44,
+  "note": "ROUND 29: prior 57-SKU retry wave 48548207138 completed 20/20, 1 candidate, 56 no-clean-match. Manifest shows all 57 SKUs were already at attempt 6/6, so they are now exhausted and must not be re-dispatched. Run a fresh strategy canary only from eligible IDs not max-retry, with category-diversified Openverse/Commons worker code. Do not change attempt counters or exact rejected source exclusions; candidate-only, no production promotion.",
+  "source_run_id": "48548207138",
+  "next_step": "Select up to 20 remaining backlog SKUs with attempt_count < 6 and not source_qa_hold. If none, return NO_SAFE_IDS and do not manufacture new retries. Dispatch exact manifest using current worker with category-specific Openverse/Commons queries, then inspect raw provider counts and source QA. Record strategy version in retry state before future waves."
 }
