@@ -415,6 +415,12 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
                 f'{hosted_webp_count:,} GitHub-hosted WebP previews · {external_source_only_count:,} external source-only candidates (not hosted as WebP) · production-approved: 0.</p>'
             )
             page=re.sub(r'<p class="small" id="candidate-grid-stats">.*?</p>',candidate_grid_stats,page,count=1,flags=re.S)
+            gallery_link=(
+                f'<p class="small" id="candidate-gallery-link"><a href="./candidate-preview-catalogue.html">Open static hosted-WebP candidate gallery</a> '
+                f'({hosted_webp_count:,} unique SKU previews; review-only) · <a href="./qa-pass-image-catalogue.html">Visual QA-pass catalogue</a> '
+                f'({int(status.get("visual_qa_pass",{}).get("unique_skus",0)):,} SKUs; rights pending).</p>'
+            )
+            page=re.sub(r'<p class="small" id="candidate-gallery-link">.*?</p>',gallery_link,page,count=1,flags=re.S)
             html_path.write_text(page,encoding="utf-8")
             gallery_cards=[]
             for candidate in sorted(hosted_gallery_items,key=lambda x:str(x.get("product_id",""))):
