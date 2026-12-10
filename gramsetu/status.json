@@ -15198,7 +15198,20 @@
     "candidate_ledger_pending_rows": 32,
     "candidate_ledger_html_embedded_rows": 134,
     "candidate_ledger_remote_candidate_unique_skus": 536,
-    "candidate_ledger_pending_unique_skus": 23
+    "candidate_ledger_pending_unique_skus": 23,
+    "candidate_grid_hosted_webp_unique_skus": 514,
+    "candidate_grid_external_source_only_unique_skus": 143,
+    "candidate_grid_hosted_webp_paths_verified": 514,
+    "github_repo_webp_file_paths": 1406,
+    "github_repo_unique_webp_sku_ids": 714,
+    "github_repo_duplicate_or_retry_webp_paths": 692,
+    "github_repo_file_ids_also_in_visible_candidates": 632,
+    "github_repo_file_ids_hidden_by_qa": 82,
+    "visible_skus_with_older_local_file_but_remote_current_source": 118,
+    "main_html_hosted_webp_unique_skus": 514,
+    "main_html_external_source_only_unique_skus": 143,
+    "human_approved": 0,
+    "reconciliation_basis": "Current GitHub recursive tree (all gramsetu .webp paths) + canonical status.json candidate set + live page rendering. Only currently selected candidate URLs that resolve to tracked GitHub WebP files count as hosted previews. Older files for 118 visible SKUs are not auto-selected because their prior QA/source provenance is not guaranteed."
   },
   "candidate_ledger": {
     "rows": 2551,
@@ -16734,5 +16747,18 @@
     ],
     "quarantined_count": 6,
     "reason": "Manual source QA mismatches from the prior wave; alternative-source retry remains allowed."
-  }
+  },
+  "candidate_grid_hosted_webp_unique_skus": 514,
+  "candidate_grid_external_source_only_unique_skus": 143,
+  "publication_count_semantics": {
+    "visible_candidate_skus": 657,
+    "hosted_github_webp_preview_skus": 514,
+    "external_source_only_candidate_skus": 143,
+    "production_approved_skus": 0,
+    "repo_webp_file_paths": 1406,
+    "repo_unique_sku_filenames": 714,
+    "duplicate_or_retry_file_paths": 692,
+    "note": "Generated files, unique SKU images, hosted preview candidates, external source references, and production-approved images are separate counts. Do not report them as one publication total."
+  },
+  "count_reconciliation_updated_at": "2026-12-10T09:26:19.509Z"
 }
