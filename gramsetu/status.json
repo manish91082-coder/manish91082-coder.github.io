@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T10:05:10.637730+00:00",
+  "updated_at": "2026-12-10T10:06:46.261Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next retry wave queued: 66 pending/no-clean-match SKUs from successful source run 48520299452; 20 workers; recovery backlog 66. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0.",
+  "site_status": "Latest completed V7 run 48520839006: 66 SKUs, 20/20 shards, 6 raw candidates, 6 retained after source QA, 0 rejected, 60 no-clean-match. Neon sync and GitHub gallery publication succeeded. Current candidate grid: 657 visible unique SKUs, 558 GitHub-hosted WebP previews, 99 external source-only references. GitHub tree: 1,515 WebP paths / 719 unique SKU filenames. Visual QA-pass catalogue: 63 SKUs; rights pending for all; production-approved 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -14640,7 +14640,7 @@
     "source_audit_method": "Source-page product identity and SKU semantic check. Pixel-level visual inspection is not claimed."
   },
   "dashboard_reconciliation": {
-    "as_of": "2026-12-10T10:05:10.385562+00:00",
+    "as_of": "2026-12-10T10:06:46.261Z",
     "source_of_truth": "Neon live SQL reconciliation; media, candidate, and production ledgers are separate and never summed.",
     "master_catalogue": {
       "total_skus": 1203,
@@ -16759,7 +16759,7 @@
     "repo_webp_file_paths": 1515,
     "repo_unique_sku_filenames": 719,
     "duplicate_or_retry_file_paths": 796,
-    "note": "Generated files, unique SKU images, hosted preview candidates, external source references, and production-approved images are separate counts. Only selected candidate URLs resolving to tracked GitHub WebP files count as hosted previews."
+    "note": "Generated files, unique SKU images, hosted preview candidates, external source references, visual QA-pass images, and production-approved images are separate counts."
   },
   "count_reconciliation_updated_at": "2026-12-10T09:41:02.159Z",
   "legacy_metric_semantics": {
@@ -16784,8 +16784,8 @@
   },
   "candidate_preview_catalogue": {
     "html_path": "gramsetu/candidate-preview-catalogue.html",
-    "unique_hosted_sku_previews": 550,
-    "external_source_only_skus": 107,
+    "unique_hosted_sku_previews": 558,
+    "external_source_only_skus": 99,
     "production_approved_skus": 0
   }
 }
