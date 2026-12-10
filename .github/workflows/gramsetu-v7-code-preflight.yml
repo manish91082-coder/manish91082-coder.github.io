@@ -11,6 +11,7 @@ on:
       - 'gramsetu/status.json'
       - '.github/workflows/gramsetu-image-factory-v7.yml'
       - '.github/workflows/gramsetu-zero-cost-retry-dispatcher.yml'
+      - '.github/workflows/gramsetu-v7-code-preflight.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,7 +40,9 @@ jobs:
           aggregate=Path("scripts/gramsetu_parallel_wave_aggregate_v7.py").read_text()
           dispatcher=Path("scripts/gramsetu_autonomous_retry_dispatch.py").read_text()
           sync=Path("scripts/gramsetu_sync_v7_neon.py").read_text()
+          sync=Path("scripts/gramsetu_sync_v7_neon.py").read_text()
           dashboard=Path("gramsetu/index.html").read_text()
+          retry_state=Path("gramsetu/parallel-image-factory-v3/AUTO-RETRY-STATE.json").read_text()
           assert "passes_critical_identity_gate" in worker
           assert "commons_image_search" in worker
           assert "openverse_image_search" in worker
@@ -61,11 +64,12 @@ jobs:
           assert "candidate_grid_hosted_webp_unique_skus" in sync
           assert "candidate_grid_external_source_only_unique_skus" in sync
           assert "publication_count_semantics" in sync
+          assert '"attempts"' in retry_state
           assert "new_html_embedded" not in aggregate
           assert "candidate-grid-stats" in dashboard
           assert "GitHub-hosted WebP · preview only" in dashboard
           assert "External source · WebP not hosted" in dashboard
           assert "provider_terms={" in worker
           assert "unbranded close-up photograph" in worker
-          print("V7 syntax, retry ordering, category-diversified source search, candidate selection, count separation, QA gates and publication semantics: PASS")
+          print("V7 syntax, retry-state accounting, category-diversified source search, candidate selection, count separation, QA gates and publication semantics: PASS")
           PY
