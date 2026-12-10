@@ -1,13 +1,13 @@
 {
   "project": "GramSetu",
-  "trigger": "RETRY V2 CANARY AFTER DISPATCHER PREPARE-RECOVERY FIX",
-  "strategy_version": "OPENVERSE-COMMONS-V2",
+  "trigger": "OPENVERSE-COMMONS-V2 OCR-READY CANARY",
+  "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
   "max_wave": 20,
   "one_canary_only": true,
   "legacy_retry_history": "IMMUTABLE",
   "source_run_id": "48548207138",
-  "retry_attempt": 47,
-  "created_at": "2026-12-10T15:58:27.507Z",
-  "note": "Preflight 48586725096 passed. The dispatcher now recognizes a known prepare-only failure (48585720253) with zero discovery workers, reuses the prior successful V7 source run, and preserves legacy attempts. Rebuild the same category-diversified 20-SKU V2 canary exactly once. No automatic scale-up.",
+  "retry_attempt": 48,
+  "created_at": "2026-12-10T16:12:41.003Z",
+  "note": "Preflight 48589606007 succeeded on Ubuntu 24.04 and verified Tesseract 5.3.4 plus English language pack. Run one category-diversified 20-SKU canary under a new strategy-version counter; previous V2 and legacy attempt history remain unchanged. Existing hosted SKU FRD-002 must be skipped. Do not scale automatically; all outputs remain review-only.",
   "next_step": "Dispatch one V2 manifest now that the V7 validator accepts STRATEGY-V2-CANARY manifests and aggregate is gated on prepare success."
 }
