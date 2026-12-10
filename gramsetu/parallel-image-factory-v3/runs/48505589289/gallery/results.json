@@ -4,11 +4,11 @@
   "shards_completed": 20,
   "requested_skus": 85,
   "raw_candidate_images": 13,
-  "candidate_images": 10,
-  "source_qa_rejected": 3,
+  "candidate_images": 7,
+  "source_qa_rejected": 6,
   "no_clean_match": 72,
-  "pending_or_skipped": 75,
-  "human_approval_required": true,
+  "pending_or_skipped": 78,
+  "human_approval_required": 7,
   "production_eligible": 0,
   "candidate_only": true,
   "reports": [
@@ -251,7 +251,7 @@
     {
       "batch": "GRAMSETU-AUTO-RETRY-20261210T083232Z-SHARD-01",
       "requested_skus": 5,
-      "candidate_images": 4,
+      "candidate_images": 2,
       "human_approved": 0,
       "production_eligible": 0,
       "skus_without_clean_match": 1,
@@ -339,121 +339,6 @@
           "image_path": "gramsetu/parallel-image-factory-v3/runs/48505589289/shards/shard-01/images/KBR-02-016.webp",
           "public_image_url": "./parallel-image-factory-v3/runs/48505589289/shards/shard-01/images/KBR-02-016.webp",
           "published": true
-        },
-        {
-          "product_id": "KBR-04-059",
-          "product_name": "ऑर्गेनिक एक्सपोर्ट कॉम्बो (Organic Export Combo)",
-          "category_group": "biogas",
-          "source_page_url": "https://organic-export.tumblr.com/",
-          "source_image_url": "https://static.tumblr.com/0ac11887a9fc757a882c5102e4d1ea30/xkegmn3/KDUmoci3r/tumblr_static_organic_export_img.png",
-          "source_title": "Organic Export",
-          "source_sha256": "52b062e00dc7160d39d3f3b25ff536ace138770b7efe0bb821585594ddecf53c",
-          "webp_sha256": "b571fcd084d640c71a08baef5bd043035788da71ac5da36382b10c7284d27668",
-          "width": 695,
-          "height": 695,
-          "ocr_text": [
-            "ORGANIC"
-          ],
-          "candidates_checked": 4,
-          "search_diagnostics": {
-            "provider_raw_results": {
-              "DDGS": 261,
-              "Bing": 0,
-              "Openverse": 0,
-              "Commons": 0
-            },
-            "query_attempts": {
-              "DDGS": 10,
-              "Bing": 0,
-              "Openverse": 0,
-              "Commons": 0
-            },
-            "provider_errors": {
-              "DDGS": 0,
-              "Bing": 0,
-              "Openverse": 0,
-              "Commons": 0
-            },
-            "filter_rejects": {
-              "identity_overlap": 130,
-              "non_product_source": 29,
-              "bad_image_url": 19,
-              "source_blocked": 70
-            },
-            "prefilter_candidates": 13,
-            "post_source_filter_candidates": 12
-          },
-          "download_rejections": {
-            "download_or_decode_error": 3
-          },
-          "license_name": "",
-          "license_url": "",
-          "artist": "",
-          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-          "human_approved": false,
-          "production_eligible": false,
-          "image_path": "gramsetu/parallel-image-factory-v3/runs/48505589289/gallery/images/KBR-04-059.webp",
-          "public_image_url": "./images/KBR-04-059.webp",
-          "published": true,
-          "human_approval_required": true
-        },
-        {
-          "product_id": "MP-0015",
-          "product_name": "Dewas Bamboo - artisan collection",
-          "category_group": "crafts",
-          "source_page_url": "https://www.indiamart.com/proddetail/bamboo-spares-and-crafting-kit-2853057499212.html",
-          "source_image_url": "https://5.imimg.com/data5/ANDROID/Default/2025/4/500292454/WE/LM/OI/10765090/product-jpeg-1000x1000.jpg",
-          "source_title": "Bamboo spares and crafting kit at ₹ 21500/piece | Craft Kit in Dewas | ID: 2853057499212",
-          "source_sha256": "7ddc00331387a4e6097acc4f0be92c50ef18548a27d30bd148bc5e5f4fe81b66",
-          "webp_sha256": "5e56aaa11d614c1a6ad2e9bb6bca874faa104c40034eff8a91dde99edb8cdeab",
-          "width": 1000,
-          "height": 750,
-          "ocr_text": [],
-          "candidates_checked": 5,
-          "search_diagnostics": {
-            "provider_raw_results": {
-              "DDGS": 241,
-              "Bing": 0,
-              "Openverse": 0,
-              "Commons": 0
-            },
-            "query_attempts": {
-              "DDGS": 9,
-              "Bing": 0,
-              "Openverse": 0,
-              "Commons": 0
-            },
-            "provider_errors": {
-              "DDGS": 0,
-              "Bing": 0,
-              "Openverse": 0,
-              "Commons": 0
-            },
-            "filter_rejects": {
-              "source_blocked": 86,
-              "identity_overlap": 101,
-              "non_product_source": 13,
-              "bad_image_url": 26,
-              "duplicate_image_url": 3
-            },
-            "prefilter_candidates": 12,
-            "post_source_filter_candidates": 11
-          },
-          "download_rejections": {
-            "download_or_decode_error": 1,
-            "low_resolution": 1,
-            "brand_or_non_generic_ocr_text": 2
-          },
-          "license_name": "",
-          "license_url": "",
-          "artist": "",
-          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-          "human_approved": false,
-          "production_eligible": false,
-          "image_path": "gramsetu/parallel-image-factory-v3/runs/48505589289/gallery/images/MP-0015.webp",
-          "public_image_url": "./images/MP-0015.webp",
-          "published": true,
-          "human_approval_required": true
         },
         {
           "product_id": "OPP-0084",
@@ -549,6 +434,16 @@
             "low_resolution": 2,
             "brand_or_non_generic_ocr_text": 2
           }
+        },
+        {
+          "product_id": "KBR-04-059",
+          "result": "REJECTED_SOURCE_QA",
+          "reason": "MANUAL_SOURCE_URL_ALREADY_REJECTED"
+        },
+        {
+          "product_id": "MP-0015",
+          "result": "REJECTED_SOURCE_QA",
+          "reason": "MANUAL_SOURCE_URL_ALREADY_REJECTED"
         }
       ]
     },
@@ -1665,7 +1560,7 @@
     {
       "batch": "GRAMSETU-AUTO-RETRY-20261210T083232Z-SHARD-07",
       "requested_skus": 4,
-      "candidate_images": 1,
+      "candidate_images": 0,
       "human_approved": 0,
       "production_eligible": 0,
       "skus_without_clean_match": 3,
@@ -1700,63 +1595,7 @@
         "filter_reasons_version": "V7-FILTER-REASONS-v1",
         "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
       },
-      "published": [
-        {
-          "product_id": "FRD-062",
-          "product_name": "शहद",
-          "category_group": "pantry",
-          "source_page_url": "https://www.walmart.com/ip/unbranded-Honey-Dispenser-Rabbit-Milk-Jug-Creamer-Coffee-Pot-Cream-Coffee-Cup-Ceramics-White-95X4-5CM-2-Pcs/11255856076",
-          "source_image_url": "https://i5.walmartimages.com/seo/unbranded-Honey-Dispenser-Rabbit-Milk-Jug-Creamer-Coffee-Pot-Cream-Coffee-Cup-Ceramics-White-95X4-5CM-2-Pcs_cbdeb030-f1be-48fa-94cf-fac3aef5806b.c19c9982a42de35903bb8c90d90468ac.jpeg?odnHeight=640&odnWidth=640&odnBg=FFFFFF",
-          "source_title": "unbranded Honey Dispenser Rabbit Milk Jug Creamer Coffee Pot Cream Coffee Cup Ceramics White ...",
-          "source_sha256": "3b964d88212293351bf4eae9b79aa7dab32c9e3c19b604a970c7df2720f26891",
-          "webp_sha256": "df51ad768ad0758d1c9d2628547508b1ff16471b255fa1fa4376e842d3eb55db",
-          "width": 640,
-          "height": 640,
-          "ocr_text": [],
-          "candidates_checked": 3,
-          "search_diagnostics": {
-            "provider_raw_results": {
-              "DDGS": 30,
-              "Bing": 0,
-              "Openverse": 0,
-              "Commons": 0
-            },
-            "query_attempts": {
-              "DDGS": 1,
-              "Bing": 0,
-              "Openverse": 0,
-              "Commons": 0
-            },
-            "provider_errors": {
-              "DDGS": 0,
-              "Bing": 0,
-              "Openverse": 0,
-              "Commons": 0
-            },
-            "filter_rejects": {
-              "source_blocked": 9,
-              "non_product_source": 1,
-              "bad_image_url": 6,
-              "identity_overlap": 5
-            },
-            "prefilter_candidates": 9,
-            "post_source_filter_candidates": 8
-          },
-          "download_rejections": {
-            "download_or_decode_error": 2
-          },
-          "license_name": "",
-          "license_url": "",
-          "artist": "",
-          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-          "human_approved": false,
-          "production_eligible": false,
-          "image_path": "gramsetu/parallel-image-factory-v3/runs/48505589289/gallery/images/FRD-062.webp",
-          "public_image_url": "./images/FRD-062.webp",
-          "published": true,
-          "human_approval_required": true
-        }
-      ],
+      "published": [],
       "pending": [
         {
           "product_id": "KBR-02-117",
@@ -1875,6 +1714,11 @@
             "brand_or_non_generic_ocr_text": 6,
             "packaging_marker": 1
           }
+        },
+        {
+          "product_id": "FRD-062",
+          "result": "REJECTED_SOURCE_QA",
+          "reason": "MANUAL_SOURCE_URL_ALREADY_REJECTED"
         }
       ]
     },
@@ -4365,121 +4209,6 @@
   ],
   "published": [
     {
-      "product_id": "KBR-04-059",
-      "product_name": "ऑर्गेनिक एक्सपोर्ट कॉम्बो (Organic Export Combo)",
-      "category_group": "biogas",
-      "source_page_url": "https://organic-export.tumblr.com/",
-      "source_image_url": "https://static.tumblr.com/0ac11887a9fc757a882c5102e4d1ea30/xkegmn3/KDUmoci3r/tumblr_static_organic_export_img.png",
-      "source_title": "Organic Export",
-      "source_sha256": "52b062e00dc7160d39d3f3b25ff536ace138770b7efe0bb821585594ddecf53c",
-      "webp_sha256": "b571fcd084d640c71a08baef5bd043035788da71ac5da36382b10c7284d27668",
-      "width": 695,
-      "height": 695,
-      "ocr_text": [
-        "ORGANIC"
-      ],
-      "candidates_checked": 4,
-      "search_diagnostics": {
-        "provider_raw_results": {
-          "DDGS": 261,
-          "Bing": 0,
-          "Openverse": 0,
-          "Commons": 0
-        },
-        "query_attempts": {
-          "DDGS": 10,
-          "Bing": 0,
-          "Openverse": 0,
-          "Commons": 0
-        },
-        "provider_errors": {
-          "DDGS": 0,
-          "Bing": 0,
-          "Openverse": 0,
-          "Commons": 0
-        },
-        "filter_rejects": {
-          "identity_overlap": 130,
-          "non_product_source": 29,
-          "bad_image_url": 19,
-          "source_blocked": 70
-        },
-        "prefilter_candidates": 13,
-        "post_source_filter_candidates": 12
-      },
-      "download_rejections": {
-        "download_or_decode_error": 3
-      },
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48505589289/gallery/images/KBR-04-059.webp",
-      "public_image_url": "./images/KBR-04-059.webp",
-      "published": true,
-      "human_approval_required": true
-    },
-    {
-      "product_id": "MP-0015",
-      "product_name": "Dewas Bamboo - artisan collection",
-      "category_group": "crafts",
-      "source_page_url": "https://www.indiamart.com/proddetail/bamboo-spares-and-crafting-kit-2853057499212.html",
-      "source_image_url": "https://5.imimg.com/data5/ANDROID/Default/2025/4/500292454/WE/LM/OI/10765090/product-jpeg-1000x1000.jpg",
-      "source_title": "Bamboo spares and crafting kit at ₹ 21500/piece | Craft Kit in Dewas | ID: 2853057499212",
-      "source_sha256": "7ddc00331387a4e6097acc4f0be92c50ef18548a27d30bd148bc5e5f4fe81b66",
-      "webp_sha256": "5e56aaa11d614c1a6ad2e9bb6bca874faa104c40034eff8a91dde99edb8cdeab",
-      "width": 1000,
-      "height": 750,
-      "ocr_text": [],
-      "candidates_checked": 5,
-      "search_diagnostics": {
-        "provider_raw_results": {
-          "DDGS": 241,
-          "Bing": 0,
-          "Openverse": 0,
-          "Commons": 0
-        },
-        "query_attempts": {
-          "DDGS": 9,
-          "Bing": 0,
-          "Openverse": 0,
-          "Commons": 0
-        },
-        "provider_errors": {
-          "DDGS": 0,
-          "Bing": 0,
-          "Openverse": 0,
-          "Commons": 0
-        },
-        "filter_rejects": {
-          "source_blocked": 86,
-          "identity_overlap": 101,
-          "non_product_source": 13,
-          "bad_image_url": 26,
-          "duplicate_image_url": 3
-        },
-        "prefilter_candidates": 12,
-        "post_source_filter_candidates": 11
-      },
-      "download_rejections": {
-        "download_or_decode_error": 1,
-        "low_resolution": 1,
-        "brand_or_non_generic_ocr_text": 2
-      },
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48505589289/gallery/images/MP-0015.webp",
-      "public_image_url": "./images/MP-0015.webp",
-      "published": true,
-      "human_approval_required": true
-    },
-    {
       "product_id": "OPP-0084",
       "product_name": "खोया / मावा",
       "category_group": "dairy",
@@ -4529,61 +4258,6 @@
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/48505589289/gallery/images/OPP-0084.webp",
       "public_image_url": "./images/OPP-0084.webp",
-      "published": true,
-      "human_approval_required": true
-    },
-    {
-      "product_id": "FRD-062",
-      "product_name": "शहद",
-      "category_group": "pantry",
-      "source_page_url": "https://www.walmart.com/ip/unbranded-Honey-Dispenser-Rabbit-Milk-Jug-Creamer-Coffee-Pot-Cream-Coffee-Cup-Ceramics-White-95X4-5CM-2-Pcs/11255856076",
-      "source_image_url": "https://i5.walmartimages.com/seo/unbranded-Honey-Dispenser-Rabbit-Milk-Jug-Creamer-Coffee-Pot-Cream-Coffee-Cup-Ceramics-White-95X4-5CM-2-Pcs_cbdeb030-f1be-48fa-94cf-fac3aef5806b.c19c9982a42de35903bb8c90d90468ac.jpeg?odnHeight=640&odnWidth=640&odnBg=FFFFFF",
-      "source_title": "unbranded Honey Dispenser Rabbit Milk Jug Creamer Coffee Pot Cream Coffee Cup Ceramics White ...",
-      "source_sha256": "3b964d88212293351bf4eae9b79aa7dab32c9e3c19b604a970c7df2720f26891",
-      "webp_sha256": "df51ad768ad0758d1c9d2628547508b1ff16471b255fa1fa4376e842d3eb55db",
-      "width": 640,
-      "height": 640,
-      "ocr_text": [],
-      "candidates_checked": 3,
-      "search_diagnostics": {
-        "provider_raw_results": {
-          "DDGS": 30,
-          "Bing": 0,
-          "Openverse": 0,
-          "Commons": 0
-        },
-        "query_attempts": {
-          "DDGS": 1,
-          "Bing": 0,
-          "Openverse": 0,
-          "Commons": 0
-        },
-        "provider_errors": {
-          "DDGS": 0,
-          "Bing": 0,
-          "Openverse": 0,
-          "Commons": 0
-        },
-        "filter_rejects": {
-          "source_blocked": 9,
-          "non_product_source": 1,
-          "bad_image_url": 6,
-          "identity_overlap": 5
-        },
-        "prefilter_candidates": 9,
-        "post_source_filter_candidates": 8
-      },
-      "download_rejections": {
-        "download_or_decode_error": 2
-      },
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/48505589289/gallery/images/FRD-062.webp",
-      "public_image_url": "./images/FRD-062.webp",
       "published": true,
       "human_approval_required": true
     },
@@ -7721,6 +7395,32 @@
         "post_source_filter_candidates": 0
       },
       "download_rejections": {}
+    },
+    {
+      "product_id": "FRD-062",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "MANUAL_SOURCE_URL_ALREADY_REJECTED"
+    },
+    {
+      "product_id": "KBR-04-059",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "MANUAL_SOURCE_URL_ALREADY_REJECTED"
+    },
+    {
+      "product_id": "MP-0015",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "MANUAL_SOURCE_URL_ALREADY_REJECTED"
     }
-  ]
+  ],
+  "manual_source_audit": {
+    "completed_at": "2026-12-10T08:37:26.883Z",
+    "rejected_after_aggregate": [
+      "FRD-062",
+      "KBR-04-059",
+      "MP-0015"
+    ],
+    "retained_candidate_images": 7,
+    "total_source_qa_rejected": 6,
+    "reason": "Post-aggregate audit: FRD-062 honey dispenser is not honey; KBR-04-059 generic Tumblr page does not evidence organic export combo; MP-0015 bamboo spares/crafting kit is not finished artisan collection."
+  }
 }
