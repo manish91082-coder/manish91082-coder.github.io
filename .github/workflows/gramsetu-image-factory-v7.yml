@@ -76,6 +76,9 @@ jobs:
           path: gramsetu/parallel-image-factory-v2/shards/
           retention-days: 1
   discover:
+    # A failed shard is represented as retryable missing SKU rows by the aggregator.
+    # Successful shards must still publish; one worker cannot cancel the batch.
+    continue-on-error: true
     needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 40
