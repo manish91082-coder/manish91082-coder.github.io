@@ -1,14 +1,14 @@
 {
-  "request_id": "gramsetu-auto-retry-20261210t100729z",
-  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261210T100729Z.json",
-  "requested_skus": 60,
+  "request_id": "gramsetu-auto-retry-20261210t123340z",
+  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261210T123340Z.json",
+  "requested_skus": 59,
   "worker": "scripts/gramsetu_fast_image_wave_v7.py",
   "aggregator": "scripts/gramsetu_parallel_wave_aggregate_v7.py",
   "incremental_shard_sync": "scripts/gramsetu_sync_v7_shard_neon.py",
   "final_neon_sync": "scripts/gramsetu_sync_v7_neon.py",
   "dashboard": "gramsetu/index.html",
-  "source_scope": "60 retryable pending, no-clean-match and worker-shard recovery SKUs from prior reconciled run 48520839006; retry wave AUTO-RETRY-20261210T100729Z.",
+  "source_scope": "59 retryable pending, no-clean-match and worker-shard recovery SKUs from prior reconciled run 48521703855; retry wave AUTO-RETRY-20261210T123340Z.",
   "purpose": "Zero-cost bounded autonomous retry; incremental Neon sync, consolidated Neon sync, GitHub gallery and Pages publication. No fake images or production promotion.",
   "dispatch_mode": "workflow_dispatch_from_scheduled_retry_controller",
-  "updated_at": "2026-12-10T10:07:29.410336+00:00"
+  "updated_at": "2026-12-10T12:33:40.248686+00:00"
 }
