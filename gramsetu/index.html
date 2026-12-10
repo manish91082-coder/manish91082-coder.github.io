@@ -162,7 +162,7 @@ function renderCandidates(items, examples=[], rejectedIds=[]) {
   );
   const isHostedWebp = x => {
     const url = String(x.image_url || "");
-    return url.startsWith("https://manish91082-coder.github.io/gramsetu/") && /\\.webp(?:$|[?#])/i.test(url);
+    return url.startsWith("https://manish91082-coder.github.io/gramsetu/") && /\.webp(?:$|[?#])/i.test(url);
   };
   const hostedItems = visibleItems.filter(isHostedWebp);
   const sourceOnlyItems = visibleItems.filter(x => !isHostedWebp(x));
@@ -170,7 +170,7 @@ function renderCandidates(items, examples=[], rejectedIds=[]) {
   if (stats) {
     stats.textContent = `${visibleItems.length.toLocaleString("en-IN")} unique visible candidate SKUs · ${hostedItems.length.toLocaleString("en-IN")} GitHub-hosted WebP previews · ${sourceOnlyItems.length.toLocaleString("en-IN")} external source-only candidates (not hosted as WebP) · production-approved: 0.`;
   }
-  const runNumber = x => Number((String(x.image_url || "").match(/runs\\/(\\d+)\\//) || [])[1] || 0);
+  const runNumber = x => Number((String(x.image_url || "").match(/runs\/(\d+)\//) || [])[1] || 0);
   visibleItems.sort((a, b) => runNumber(b) - runNumber(a));
   const grid = document.getElementById("candidate-grid");
   if (grid) {
