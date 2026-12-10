@@ -80,6 +80,9 @@ jobs:
           assert '"attempts"' in retry_state
           assert "new_html_embedded" not in aggregate
           assert "candidate-grid-stats" in dashboard
+          assert "Canonical GitHub status.json (13:03:17Z)" not in dashboard
+          assert "Current visible grid: 657 unique candidate SKUs, 561 hosted GitHub WebP previews, 96 external-only references." not in dashboard
+          assert "Historical snapshots are retained for audit only" in dashboard
           assert "GitHub-hosted WebP · preview only" in dashboard
           assert "External source · WebP not hosted" in dashboard
           assert "provider_terms={" in worker
