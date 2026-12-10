@@ -1,11 +1,11 @@
 {
   "project": "GramSetu",
-  "trigger": "hydrate existing external source-only candidate images through V7 QA pipeline",
+  "trigger": "continue non-hosted no-clean-match recovery after 100-SKU external hydration",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-10T09:48:44.047Z",
-  "retry_attempt": 37,
-  "note": "ROUND 22: normal retry dispatcher correctly found NO_RETRY_IDS after excluding already-hosted SKUs: 3 remaining missing IDs were at the six-attempt cap; 22/25 pending were already hosted. Start one-time NEON-REMOTE-CANDIDATE-HYDRATE-v1 wave for external image URLs already discovered in Neon. These are not automatically accepted: run source, product-form, material, identity, OCR/brand, duplicate and rights checks; candidate-only, production_eligible=false. Do not include existing hosted SKUs or terminal QA rejects.",
-  "source_run_id": "48517198797",
-  "next_step": "Build one-time preseed-hydration manifest from direct external image URLs for master SKUs without a valid hosted WebP; attach source URL/page/title/license metadata; process with V7 worker's same QA gates and 20 shards; reconcile new unique SKU image IDs, not physical retry files."
+  "created_at": "2026-12-10T09:59:22.134Z",
+  "retry_attempt": 38,
+  "note": "ROUND 23: hydration run 48518471019 completed 100 SKUs, 20/20 shards, 31 raw candidates, 26 retained, 4 source-QA rejected, 70 no-clean-match. 23 new unique SKU image files were added; hosted preview count increased to 550 and external-only reduced to 107. The 70 unresolved IDs are not hosted and remain eligible for a normal alternate-query retry; do not repeat the same preseed URL hydration. Existing hosted SKUs and terminal QA rejects remain excluded.",
+  "source_run_id": "48518471019",
+  "next_step": "Dispatch only non-hosted pending SKUs using new V7 search variants, then reconcile unique SKU file growth, Neon, candidate gallery and QA-pass catalogue."
 }
