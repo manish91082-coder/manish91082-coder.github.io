@@ -4573,7 +4573,7 @@
     }
   },
   "strategy_v2_canary_dispatched": true,
-  "strategy_v2_canary_status": "QUEUED",
+  "strategy_v2_canary_status": "COMPLETED_CANDIDATE_ONLY_REVIEW_REQUIRED",
   "strategy_v2_canary_selected_ids": [
     "KBR-04-009",
     "CRAFT-0066",
@@ -4629,8 +4629,120 @@
       "strategy_attempts_reverted": true,
       "legacy_attempts_changed": false,
       "recorded_at": "2026-12-10T15:55:30.697Z"
+    },
+    {
+      "run_id": "48586887678",
+      "strategy_version": "OPENVERSE-COMMONS-V2",
+      "selected_ids": [
+        "KBR-04-009",
+        "CRAFT-0066",
+        "FRD-044",
+        "FRD-017",
+        "KBR-02-019",
+        "KBR-03-005",
+        "FRD-002",
+        "FRD-051",
+        "LOCAL-0015",
+        "KBR-05-078",
+        "KBR-05-001",
+        "MP-0008",
+        "MP-0053",
+        "FRD-026",
+        "FRD-061",
+        "MP-0030",
+        "FRD-033",
+        "MP-0090",
+        "KBR-04-012",
+        "CRAFT-0088"
+      ],
+      "requested_skus": 20,
+      "shards_completed": 20,
+      "candidate_images": 1,
+      "no_clean_match": 19,
+      "production_eligible": 0,
+      "pages_deployment_run_id": "48587250689",
+      "result": "COMPLETED_CANDIDATE_ONLY_REVIEW_REQUIRED",
+      "recorded_at": "2026-12-10T16:11:09.320Z"
     }
   ],
   "strategy_v2_canary_blocked_run_id": "48585720253",
-  "strategy_v2_canary_recovery_reason": "Prepare gate rejected V2 manifest path before worker discovery; same 20 SKUs remain eligible because no image attempt occurred."
+  "strategy_v2_canary_recovery_reason": "Prepare gate rejected V2 manifest path before worker discovery; same 20 SKUs remain eligible because no image attempt occurred.",
+  "strategy_v2_canary_run_id": "48586887678",
+  "strategy_v2_canary_results": {
+    "requested_skus": 20,
+    "shards_completed": 20,
+    "candidate_images": 1,
+    "no_clean_match": 19,
+    "production_eligible": 0,
+    "provider_raw_results": {
+      "DDGS": 3239,
+      "Bing": 550,
+      "Openverse": 95,
+      "Commons": 360
+    },
+    "download_rejections": {
+      "brand_or_non_generic_ocr_text": 57,
+      "download_or_decode_error": 12,
+      "low_resolution": 6,
+      "packaging_marker": 2
+    },
+    "new_candidate_ids": [
+      "FRD-002"
+    ],
+    "pages_deployment_run_id": "48587250689",
+    "legacy_attempt_counters_preserved": true
+  },
+  "strategy_canaries": {
+    "OPENVERSE-COMMONS-V2": {
+      "dispatched": true,
+      "status": "COMPLETED_CANDIDATE_ONLY_REVIEW_REQUIRED",
+      "run_id": "48586887678",
+      "selected_ids": [
+        "KBR-04-009",
+        "CRAFT-0066",
+        "FRD-044",
+        "FRD-017",
+        "KBR-02-019",
+        "KBR-03-005",
+        "FRD-002",
+        "FRD-051",
+        "LOCAL-0015",
+        "KBR-05-078",
+        "KBR-05-001",
+        "MP-0008",
+        "MP-0053",
+        "FRD-026",
+        "FRD-061",
+        "MP-0030",
+        "FRD-033",
+        "MP-0090",
+        "KBR-04-012",
+        "CRAFT-0088"
+      ],
+      "results": {
+        "requested_skus": 20,
+        "shards_completed": 20,
+        "candidate_images": 1,
+        "no_clean_match": 19,
+        "production_eligible": 0,
+        "provider_raw_results": {
+          "DDGS": 3239,
+          "Bing": 550,
+          "Openverse": 95,
+          "Commons": 360
+        },
+        "download_rejections": {
+          "brand_or_non_generic_ocr_text": 57,
+          "download_or_decode_error": 12,
+          "low_resolution": 6,
+          "packaging_marker": 2
+        },
+        "new_candidate_ids": [
+          "FRD-002"
+        ],
+        "pages_deployment_run_id": "48587250689",
+        "legacy_attempt_counters_preserved": true
+      }
+    }
+  }
 }

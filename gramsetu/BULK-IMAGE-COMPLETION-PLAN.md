@@ -207,3 +207,13 @@ Preflight is now green, but no new image wave is authorized yet. First reconcile
 - Added a narrow recovery condition: when `status.strategy_v2_canary.blocked_run_id` matches the latest V7 run, status is `BLOCKED_PREPARE_GATE_RETRYABLE`, and `worker_discovery_started=false`, the controller reuses the last successful V7 result set for queue reconciliation.
 - This is not a generic failed-run bypass. It only applies to a known prepare-only manifest validation failure with zero discovery workers and zero artifacts. The 20 V2 strategy counters remain unused; legacy attempt history is immutable.
 - Preflight now asserts the prepare-recovery branch. Re-trigger only after preflight succeeds.
+
+
+## 7.21 Strategy V2 canary results and OCR runtime hardening — 10 December 2026
+- Run 48586887678 completed 20/20 shards, aggregate SUCCESS, Neon sync SUCCESS and gallery publication SUCCESS. Pages deployment 48587250689 completed successfully.
+- Yield: 1 new hosted review-only candidate from 20 SKUs (5%); 19 no-clean-match; 0 production-approved. Provider raw results: DDGS 3,239; Bing 550; Openverse 95; Wikimedia Commons 360. The V2 broad search fixed the earlier Openverse/Commons zero-result bottleneck, but final image QA remains the yield bottleneck.
+- Candidate FRD-002 (मक्का) uses a Wikimedia Commons CC0 1.0 photo titled "Corn kernels in bowl - Massachusetts.jpg". Its candidate record is WEBP_READY, but brand review and product-form review are PENDING and rights_status remains UNKNOWN. It is not approved for production.
+- Download rejection totals: 57 brand/non-generic OCR text, 12 download/decode errors, 6 low-resolution, 2 packaging markers. These totals describe image attempts, not unique SKUs.
+- Several Ubuntu 26.04 worker logs reported no Tesseract binary because the runner's configured apt sources exposed only Microsoft packages. This creates inconsistent OCR verification. Pin discovery/preflight runners to Ubuntu 24.04, install Tesseract from standard Ubuntu repositories, and fail-fast if `tesseract --version` or the English language pack is unavailable.
+- Do not scale to 50 yet. First run a separate 20-SKU `OPENVERSE-COMMONS-V2-OCRFIX` canary with its own per-version attempt map, then compare yield and QA precision. Legacy attempts and V2 attempts remain immutable.
+- Current HTML target: 657 unique visible SKU images / 562 hosted WebP / 95 external-only; 438 additional hosted unique previews required. Production-approved remains 0.

@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T16:00:26.799914+00:00",
+  "updated_at": "2026-12-10T16:11:09.320Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Strategy V2 canary queued: 20 category-diversified SKUs; independent strategy counter; legacy attempts unchanged; Openverse broad licensed query + Wikimedia Commons simplified search; 20 workers; preview-only; production eligible 0.",
+  "site_status": "Strategy V2 canary 48586887678 completed: 20/20 shards, 1 new review-only candidate (FRD-002, मक्का, Commons CC0), 19 no-clean-match, 0 production-approved. Gallery and Neon sync succeeded; Pages deployment 48587250689 succeeded. HTML baseline: 657 unique visible SKU images, 562 hosted WebP, 95 external-only; 438 additional hosted unique previews needed. Worker logs showed OCR runtime unavailable on Ubuntu 26.04 runners; pinning workers and preflight to Ubuntu 24.04 with fail-fast Tesseract verification before the next 20-SKU OCR-ready canary. No scale-up to 50.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -11536,7 +11536,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Run green preflight, trigger the retry controller, and verify the same 20-SKU V2 manifest reaches prepare and starts 20 discovery shards. No automatic scale-up.",
+  "next_resume_step": "Complete Ubuntu 24.04 Tesseract preflight, then dispatch one new 20-SKU OPENVERSE-COMMONS-V2-OCRFIX canary using a separate strategy counter. Re-evaluate candidate yield and OCR QA; only scale after evidence. Do not mark FRD-002 production-approved until brand, form and rights review pass.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -13806,7 +13806,7 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-10T15:57:39.494Z",
+    "at": "2026-12-10T16:11:09.320Z",
     "completed_batch": "V16 final OPP-0096 one-SKU",
     "workflow_run_id": "48017988778",
     "workflow_run_number": 19,
@@ -13841,15 +13841,18 @@
     "historical_count_delta": 45,
     "unmatched_master_skus": 0,
     "registry_coverage": "1110/1110",
-    "latest_completed_v7_run": "48548207138",
+    "latest_completed_v7_run": "48586887678",
     "latest_dispatcher_run": "48550575747",
     "latest_green_preflight": "48552066621",
     "strategy_v2_canary": {
       "strategy_version": "OPENVERSE-COMMONS-V2",
-      "status": "BLOCKED_PREPARE_GATE_RETRYABLE",
-      "blocked_run_id": "48585720253",
-      "worker_discovery_started": false
-    }
+      "status": "COMPLETED_CANDIDATE_ONLY_REVIEW_REQUIRED",
+      "requested_skus": 20,
+      "candidate_images": 1,
+      "no_clean_match": 19,
+      "production_eligible": 0
+    },
+    "latest_pages_deployment": "48587250689"
   },
   "visual_brand_screen_candidates": 697,
   "v7_2_benchmark": {
@@ -13974,10 +13977,11 @@
     "shards_failed": 0,
     "source_qa_gate": "SOURCE_QA_REJECT-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v6",
-    "pages_deployment": "PENDING",
+    "pages_deployment": "SUCCESS",
     "duplicate_binary_rejected": 0,
     "commons_candidates": 1,
-    "commons_license_sample": "CC0"
+    "commons_license_sample": "CC0",
+    "pages_deployment_run_id": "48587250689"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -17231,7 +17235,7 @@
     }
   },
   "engineering_blocker_audit": {
-    "updated_at": "2026-12-10T15:57:39.494Z",
+    "updated_at": "2026-12-10T16:11:09.320Z",
     "plan": "gramsetu/BULK-IMAGE-COMPLETION-PLAN.md",
     "blockers": {
       "A": "PARTIAL: candidate/hosted/external/production counts separated",
@@ -17254,19 +17258,22 @@
       "R": "OPEN: Live dashboard showed stale Neon metrics overriding newer GitHub status; HTML now chooses newest timestamp and merges candidate records.",
       "S": "OPEN: V7 run 48548207138 had Openverse=0 and mostly Commons=0; API exceptions were swallowed, so provider error observability and broad query coverage required.",
       "T": "OPEN: 159 unique GitHub WebP SKU files are not selected in visible hosted grid: 80 rejected, 65 remote candidate, 10 pending, 3 WEBP_READY and 1 HTML_EMBEDDED; do not auto-publish without source/QA reconciliation.",
-      "U": "FIX_PENDING: V7 prepare validator hardcoded MANIFEST-AUTO-RETRY prefix and rejected the strategy V2 manifest before worker discovery.",
-      "V": "FIX_PENDING: aggregate job used if: always() and ran with no prepared manifest after prepare failure; gate it on needs.prepare.result == success.",
-      "W": "FIX_PENDING: retry dispatcher must explicitly recognize a prepare-only V2 manifest validation failure and reuse the prior successful V7 result set without treating it as a worker attempt."
+      "U": "RESOLVED: V7 prepare accepts both AUTO-RETRY and STRATEGY-V2-CANARY manifest prefixes.",
+      "V": "RESOLVED: aggregate now runs only when prepare succeeds; no empty-manifest aggregate failure.",
+      "W": "OPEN: Ubuntu 26.04 runner image exposed only Microsoft apt repositories; Tesseract install failed and worker logs reported OCR binary unavailable. Pin OCR workers/preflight to Ubuntu 24.04 and fail-fast on Tesseract verification.",
+      "X": "OPEN: V2 canary yield was 1/20 (5%); 19 SKUs had no clean match. No scale-up until OCR runtime is consistent and a second 20-SKU OCR-ready canary demonstrates materially better yield."
     },
     "current_counts": {
       "visible_candidates": 657,
-      "hosted_webp_preview_skus": 561,
-      "external_only_skus": 96,
+      "hosted_webp_preview_skus": 562,
+      "external_only_skus": 95,
       "production_approved": 0,
       "github_webp_paths": 1519,
       "unique_sku_filenames": 720,
-      "duplicate_retry_paths": 799,
-      "unselected_existing_sku_files": 159
+      "duplicate_retry_paths": 800,
+      "unselected_existing_sku_files": 159,
+      "remaining_hosted_to_1000": 438,
+      "github_unique_sku_filenames": 720
     }
   },
   "preflight_validation": {
@@ -17304,31 +17311,25 @@
     "note": "These 409 are not automatically eligible; pending state, hosted-preview coverage, active-run and strategy-version checks still apply."
   },
   "strategy_v2_canary": {
-    "status": "QUEUED",
     "strategy_version": "OPENVERSE-COMMONS-V2",
+    "status": "COMPLETED_CANDIDATE_ONLY_REVIEW_REQUIRED",
+    "run_id": "48586887678",
     "requested_skus": 20,
-    "selected_ids": [
-      "KBR-04-009",
-      "CRAFT-0066",
-      "FRD-044",
-      "FRD-017",
-      "KBR-02-019",
-      "KBR-03-005",
-      "FRD-002",
-      "FRD-051",
-      "LOCAL-0015",
-      "KBR-05-078",
-      "KBR-05-001",
-      "MP-0008",
-      "MP-0053",
-      "FRD-026",
-      "FRD-061",
-      "MP-0030",
-      "FRD-033",
-      "MP-0090",
-      "KBR-04-012",
-      "CRAFT-0088"
+    "shards_completed": 20,
+    "candidate_images": 1,
+    "no_clean_match": 19,
+    "production_eligible": 0,
+    "candidate_ids": [
+      "FRD-002"
     ],
+    "candidate_license": "CC0 1.0",
+    "candidate_rights_status": "UNKNOWN",
+    "candidate_brand_status": "PENDING",
+    "candidate_product_form_status": "PENDING",
+    "gallery_published": true,
+    "neon_sync": "SUCCESS",
+    "pages_deployment_run_id": "48587250689",
+    "pages_deployment": "SUCCESS",
     "legacy_attempt_counters_preserved": true,
     "automatic_scale_up": false
   }

@@ -4336,3 +4336,12 @@
 - After workflow validator repair, the retry controller still returned SKIPPED_LATEST_RUN_NOT_SUCCESSFUL because it treated V7 run 48585720253's prepare-only rejection as an unrecoverable latest failure.
 - Added a narrowly scoped recovery branch: only when status.json records the exact failed run as BLOCKED_PREPARE_GATE_RETRYABLE and worker_discovery_started=false, reuse the most recent successful V7 result set for queue reconciliation. This does not reset legacy attempts and does not claim the failed run was an image attempt.
 - The V2 strategy counter for the 20 selected IDs remains unused until discovery actually starts. Preflight now asserts this recovery branch.
+
+
+## V2 canary result and OCR runtime correction — 10 December 2026
+- Strategy V2 run 48586887678 completed all 20/20 shards. It produced one new review-only WebP candidate (FRD-002, मक्का) and 19 no-clean-match results. Provider raw totals: DDGS 3,239; Bing 550; Openverse 95; Wikimedia Commons 360. Provider errors were not the dominant failure in this run.
+- FRD-002 came from Wikimedia Commons, source title "Corn kernels in bowl - Massachusetts.jpg", CC0 1.0. It is hosted and visible in the HTML candidate grid. Current record remains WEBP_READY with visual_brand_status=PENDING, product_form_status=PENDING and rights_status=UNKNOWN. It is not production-approved.
+- Aggregate and Neon sync succeeded. Pages deployment 48587250689 completed successfully. Main HTML now reconciles to 657 unique visible SKU images: 562 hosted GitHub WebP previews and 95 external-only; 438 more hosted unique previews are needed to reach 1,000. Production-approved = 0.
+- Download QA rejections across the 19 pending SKUs: 57 brand/non-generic OCR text, 12 download/decode errors, 6 low-resolution and 2 packaging markers. These are rejected source-image attempts, not missing workers.
+- Several Ubuntu 26.04 runner logs reported that Tesseract could not be installed because only Microsoft apt repositories were configured. The OCR runtime was therefore not consistently verified. The next workflow revision pins discovery and preflight to Ubuntu 24.04, installs Tesseract from standard Ubuntu repositories, and fails before discovery if the binary is missing.
+- The 5% SKU yield is not sufficient for a 50-SKU scale-up. A separate OPENVERSE-COMMONS-V2-OCRFIX 20-SKU canary will be used after OCR preflight; it has its own strategy counter and will not reset legacy or V2 attempts. No automatic scale-up.
