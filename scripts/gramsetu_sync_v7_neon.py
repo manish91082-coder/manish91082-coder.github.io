@@ -407,6 +407,11 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
                 f'Registry 1,110/1,110 is SKU-ID accounting, not image-catalogue completion.</p>'
             )
             page=re.sub(r'<p class="small" id="project-continuity-status">.*?</p>',continuity_block,page,count=1,flags=re.S)
+            candidate_grid_stats=(
+                f'<p class="small" id="candidate-grid-stats">{visible_count:,} unique visible candidate SKUs · '
+                f'{hosted_webp_count:,} GitHub-hosted WebP previews · {external_source_only_count:,} external source-only candidates (not hosted as WebP) · production-approved: 0.</p>'
+            )
+            page=re.sub(r'<p class="small" id="candidate-grid-stats">.*?</p>',candidate_grid_stats,page,count=1,flags=re.S)
             html_path.write_text(page,encoding="utf-8")
 
         cur.execute("""
