@@ -104,6 +104,14 @@ state["retry_ids_exhausted"]=[str(x) for x in state.get("retry_ids_exhausted",[]
 existing_source_qa_hold_ids={str(x) for x in state.get("source_qa_hold_ids",[])} - manual_qa_rejected_ids
 new_source_qa_hold_ids={str(x["product_id"]) for x in pending_rows if x.get("result")=="REJECTED_SOURCE_QA" and str(x["product_id"]) not in manual_qa_rejected_ids}
 source_qa_hold_ids=existing_source_qa_hold_ids | new_source_qa_hold_ids
+# Do not strand master SKUs that have never entered the attempt ledger.
+# The retry-only queue previously considered only the latest run pending IDs and
+# persisted backlog; this omitted untouched IDs from the canonical 1,110-SKU manifest.
+fresh_unattempted_ids=set(master_by_id) - set(attempts) - terminal_qa_hold_ids - source_qa_hold_ids
+backlog.update(fresh_unattempted_ids)
+state["fresh_unattempted_ids_seen"]=len(fresh_unattempted_ids)
+state["fresh_unattempted_ids_added"]=sorted(fresh_unattempted_ids)
+state["fresh_queue_source"]="canonical MANIFEST-1110 IDs absent from retry attempt ledger"
 pending_ids={str(x["product_id"]) for x in pending_rows if x.get("result")!="REJECTED_SOURCE_QA"}
 backlog.update(manual_retry_reset_ids)
 backlog.update(manual_qa_rejected_ids.intersection({str(x["product_id"]) for x in pending_rows}))
@@ -192,4 +200,4 @@ dashboard["retry_dispatcher"]={**dashboard.get("retry_dispatcher",{}),"last_disp
 dashboard["site_status"]=f"Next retry wave queued: {len(items)} pending/no-clean-match SKUs from successful source run {run_id}; 20 workers; recovery backlog {len(backlog)}. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0."
 dashboard["updated_at"]=datetime.now(timezone.utc).isoformat()
 Path("gramsetu/status.json").write_text(json.dumps(dashboard,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-print(json.dumps({"dispatch":"READY","source_run":run_id,"pending_ids":len(pending_ids),"selected":len(items),"backlog_remaining":len(backlog),"exhausted":len(exhausted),"source_qa_hold":len(source_qa_hold_ids),"worker_failure_retry_reset":len(worker_failed_ids),"manifest":str(manifest_path),"wave":wave}))
+print(json.dumps({"dispatch":"READY","source_run":run_id,"pending_ids":len(pending_ids),"fresh_unattempted_ids_added":len(fresh_unattempted_ids),"selected":len(items),"backlog_remaining":len(backlog),"exhausted":len(exhausted),"source_qa_hold":len(source_qa_hold_ids),"worker_failure_retry_reset":len(worker_failed_ids),"manifest":str(manifest_path),"wave":wave}))
