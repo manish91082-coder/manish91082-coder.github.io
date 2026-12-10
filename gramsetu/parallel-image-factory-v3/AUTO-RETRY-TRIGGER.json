@@ -1,11 +1,11 @@
 {
   "project": "GramSetu",
-  "trigger": "continue bounded retry after 106-SKU V7 run 48515252536",
+  "trigger": "continue bounded retry after V7 run 48516477040",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-10T09:37:17.775Z",
-  "retry_attempt": 34,
-  "note": "ROUND 19: V7 run 48515252536 completed 20/20 shards, aggregate and Neon sync SUCCESS. 106 requested, 57 raw WebP files, 53 retained after source QA, 4 source-QA rejected, 49 no-clean-match, 0 worker failures. Continue only safe pending/no-clean-match SKUs; terminal QA holds remain excluded. Latest sync code now prioritizes non-rejected QA gates and, when gates tie, tracked GitHub-hosted WebP paths over external source URLs. Candidate-only; production approval remains separate.",
-  "source_run_id": "48515252536",
-  "next_step": "Build bounded retry manifest from safe pending backlog and retry-state, exclude terminal source-QA rejects and exhausted attempts, dispatch exact committed 20-worker manifest, then reconcile GitHub tree + Neon + public dashboard."
+  "created_at": "2026-12-10T09:41:23.607Z",
+  "retry_attempt": 35,
+  "note": "ROUND 20: V7 run 48516477040 completed 20/20 shards, aggregate and Neon sync SUCCESS. 44 requested, 13 raw candidates, 12 retained after source QA, 1 rejected, 31 no-clean-match, 0 worker failures. Continue safe pending/no-clean-match SKUs only; preserve terminal QA exclusions and retry attempt caps. Dashboard count now 527 GitHub-hosted WebP previews / 130 external source-only candidates across 657 visible unique SKUs. Updated Neon sync prioritizes non-rejected product/brand gates and tracked local WebP paths. Candidate-only; production approval remains separate.",
+  "source_run_id": "48516477040",
+  "next_step": "Build next bounded retry manifest from safe backlog and attempt state; dispatch exact committed 20-worker V7 manifest and sync GitHub, Neon, HTML, and continuity."
 }
