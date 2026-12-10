@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T08:26:04.393Z",
+  "updated_at": "2026-12-10T08:27:47.290Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Pages build/deploy SUCCESS for commit 7a6c78 (run 48504246133). New exact-manifest V7 run 48504247627 is processing 85 retry SKUs: 17/20 discovery shards completed, 3 active, 0 failed. Prior run 485017 manual source audit quarantined four mismatches; four provisional candidates remain, rights and human review pending. Production eligible 0.",
+  "site_status": "Active run 48504247627: 19/20 shards completed, one discover shard still running, zero failed. Six interim source mismatches from completed shards were added to the exact-source exclusion registry and quarantined; source retry remains allowed. Prior run 485017: four provisional candidates remain after four additional manual rejects. Production eligible 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -15523,7 +15523,7 @@
   ],
   "manual_source_reject_reasons": {
     "FRD-063": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed.",
-    "KBR-01-047": "Audited editorial page was not a product listing; alternative liquid-whey source still allowed.",
+    "KBR-01-047": "Audited editorial page was not a product listing; alternative liquid-whey source still allowed. Additional V7 interim source exclusion: Editorial blog article about whey science is not a product listing or product-only liquid-whey source.",
     "KBR-02-114": "Briquetting-machine page was wrong product form; alternative biomass-block source still allowed.",
     "KBR-04-008": "Industrial Bio-CNG SKU matched an industrial plant/equipment listing and plant photograph, not the compressed Bio-CNG gas product.",
     "KBR-04-078": "Physical ESG agriculture package SKU matched a professional training course page, not a product.",
@@ -15538,7 +15538,7 @@
     "CRAFT-0057": "Khajuraho temple miniature SKU matched a generic architectural model-making listing; no evidence the pictured model is Khajuraho temple architecture. Additional V7 audit: Generic 3D-printed building model does not establish a Khajuraho temple miniature or its architectural identity.",
     "FRD-048": "Ghee source is a branded retail product/packaging image; brand-free loose product image required.",
     "KBR-04-004": "Biogas Heat Energy SKU matched a generic Pixabay search-results page, not an exact product/process image.",
-    "KBR-04-005": "Compressed biogas SKU matched a commercial biogas plant listing; plant/equipment is not the compressed biogas product itself.",
+    "KBR-04-005": "Compressed biogas SKU matched a commercial biogas plant listing; plant/equipment is not the compressed biogas product itself. Additional V7 interim source exclusion: Compressed-biogas plant/equipment listing is not a product-only image of compressed biogas itself.",
     "KBR-04-006": "Bio-CNG SKU matched a LinkedIn editorial article, not an exact product photograph.",
     "KBR-01-103": "Lactose image is a branded retail product/packaging image; brand-free loose powder photo required. Additional Round 12 source exclusion: Branded retail product listing/packaging, not a brand-free loose lactose-powder product image.",
     "FRD-056": "Detergent powder SKU matched an unrelated social-media post containing the word powder, not a detergent product image.",
@@ -15549,7 +15549,7 @@
     "KBR-01-100": "Hot chocolate dairy-base SKU matched a vegan hot-chocolate collection; wrong product form.",
     "MP-0059": "Kodo millet flour source is a branded/packaged retail listing; brand-free loose flour photo required.",
     "MP-0158": "Custard-apple pulp SKU matched a frozen-storage container article; wrong product.",
-    "MP-0172": "Fabric-accessories SKU matched a wedding-fabric editorial article, not a product photo. Additional Round 12 source exclusion: Generic fabric-gift category page does not prove the exact fabric-accessories SKU or a product-only image. Additional V7 audit: Raw poly patch twill fabric roll does not establish the requested fabric-accessories SKU.",
+    "MP-0172": "Fabric-accessories SKU matched a wedding-fabric editorial article, not a product photo. Additional Round 12 source exclusion: Generic fabric-gift category page does not prove the exact fabric-accessories SKU or a product-only image. Additional V7 audit: Raw poly patch twill fabric roll does not establish the requested fabric-accessories SKU. Additional V7 interim source exclusion: Generic outdoor-fabric category page is not an exact fabric-accessories product source.",
     "KBR-03-063": "Cow-based broth SKU matched a branded RPI broth listing; exact product form not verified.",
     "KBR-03-071": "Cow-based SKU matched a Coach perfume listing; unrelated product.",
     "KBR-03-078": "Cow-based SKU matched a Honda Civic listing; unrelated product.",
@@ -15581,7 +15581,7 @@
     "OPP-0112": "Home-care refill-pack SKU matched generic cosmetics stock imagery; no evidence of the requested refill/home-care product form.",
     "MP-0175": "Custom-size textile décor SKU matched a generic textile manufacturer/product catalogue, not an exact textile décor item. Additional Round 12 source exclusion: Source is branded workwear/clothing, not the requested custom-size textile décor product. Additional V7 audit: Raw polyester textile material is not evidence of the requested finished custom-size textile décor product.",
     "FRD-024": "Generic lentils nutrition article/image does not establish split chana dal product form; exact SKU identity absent.",
-    "KBR-02-016": "Cow-dung ash source is a named branded retail product listing; brand-free product-only source required.",
+    "KBR-02-016": "Cow-dung ash source is a named branded retail product listing; brand-free product-only source required. Additional V7 interim source exclusion: Cow-dung pot/gamla source is a different product form from cow-dung ash.",
     "LOCAL-0061": "Culinary leafy-vegetable SKU matched a reference-only label product page, not the food item. Additional Round 12 source exclusion: Calibration label is unrelated to the culinary leafy-vegetable SKU.",
     "MP-0038": "Rewa bamboo artisan collection matched a listing whose title identifies pine wood; material/product identity is not established as bamboo artisan work. Additional Round 12 source exclusion: Raw bamboo-stick listing is not the requested Rewa bamboo artisan collection or finished craft product.",
     "MP-0112": "Ready-to-cook meat SKU matched a cold-chain service/solution page, not the meat product.",
@@ -15592,10 +15592,10 @@
     "FRD-062": "Honey is shown only in retail bottles; user requires product-only, unpackaged imagery. Additional Round 12 source exclusion: Editorial health article is not a product source and does not establish a genuine product-only honey photograph. Additional V7 audit: Editorial honey-benefits article is not an exact product listing or source evidence for a product-only honey image.",
     "KBR-02-046": "Acoustic-guitar construction article/photo is unrelated to the cow-dung acoustic panel SKU; false semantic match.",
     "OPP-0111": "All-purpose cleaner is shown in a branded ECOTotal retail spray bottle; brand and packaging disallowed. Additional Round 12 source exclusion: Source title identifies Dr Clean branded retail product; violates brand-free product-only image policy.",
-    "MP-0251": "IKEA-branded category-page image is not an exact Gwalior handmade rug SKU/product image; brand/source identity fails policy.",
+    "MP-0251": "IKEA-branded category-page image is not an exact Gwalior handmade rug SKU/product image; brand/source identity fails policy. Additional V7 interim source exclusion: Antique British Axminster rug listing does not establish the requested Gwalior handmade carpet/rug SKU or regional identity.",
     "KBR-02-059": "Cow-dung news/article image is not evidence of a genuine animal-bedding product photograph; source is editorial.",
     "OPP-0063": "Orange squash is shown in a branded Green Leaves retail bottle; brand and packaging disallowed.",
-    "LOCAL-0067": "Editorial source is about Indore poha-jalebi, not the Jabalpur-specific SKU; locality/source mismatch and rights unknown.",
+    "LOCAL-0067": "Editorial source is about Indore poha-jalebi, not the Jabalpur-specific SKU; locality/source mismatch and rights unknown. Additional V7 interim source exclusion: Plain white poha source does not establish the combined Jabalpur poha-jalebi SKU or its local identity.",
     "FRD-018": "Full-resolution pixel audit shows visible OotyMart retailer watermark; asset rejected under brand-free policy.",
     "MP-0156": "Full-resolution pixel audit shows only a labelled tomato-chutney retail pouch; user requires product-only imagery, not packaging.",
     "OPP-0010": "Full-resolution pixel audit shows Amaro branded retail packet/logo; asset rejected under brand-free policy.",
@@ -15651,6 +15651,11 @@
         "source_title": "Commercial Compressed Biogas Plant at ₹ 350000000/plant | Biogas Plant ...",
         "source_page_url": "https://www.indiamart.com/proddetail/commercial-compressed-biogas-plant-2854575059455.html",
         "reason": "Compressed-biogas SKU matched plant/equipment imagery, not the gas product."
+      },
+      {
+        "source_title": "Compressed Biogas Plant - Feature: High Performance",
+        "source_page_url": "https://www.tradeindia.com/products/compressed-biogas-plant-c13104633.html",
+        "reason": "Compressed-biogas plant/equipment listing is not a product-only image of compressed biogas itself."
       }
     ],
     "KBR-04-006": [
@@ -15718,6 +15723,11 @@
         "source_title": "Let’s Talk: Liquid Whey Protein - Living Healthy",
         "source_page_url": "https://blog.lafitness.com/2018/07/24/lets-talk-liquid-whey-protein/",
         "reason": "Audited editorial page was not a product listing; alternative liquid-whey source still allowed."
+      },
+      {
+        "source_title": "The Curious Columnist : Finding a Whey: How Science Changed the Whey",
+        "source_page_url": "https://curiouscolumnist.blogspot.com/2016/10/finding-whey-how-science-changed-whey.html",
+        "reason": "Editorial blog article about whey science is not a product listing or product-only liquid-whey source."
       }
     ],
     "KBR-02-114": [
@@ -15919,6 +15929,11 @@
         "source_title": "Poly Patch Twill Fabric 18″ x 10 yd Rolls Black | Fabric Accessories",
         "source_page_url": "https://www.fabricxedge.com/product/poly-patch-twill-fabric-18-x-10-yd-rolls-black/",
         "reason": "Raw poly patch twill fabric roll does not establish the requested fabric-accessories SKU."
+      },
+      {
+        "source_title": "Outdoor Fabric - The Canvas Company",
+        "source_page_url": "https://www.canvascompany.co.nz/product-category/outdoor-fabric-accessories/outdoor-fabric/",
+        "reason": "Generic outdoor-fabric category page is not an exact fabric-accessories product source."
       }
     ],
     "KBR-03-063": [
@@ -16208,6 +16223,11 @@
         "source_title": "Aarambh® Cow Dung Ash (Bronze & Copper) – Aarambh Health",
         "source_page_url": "https://aarambh.health/products/cow-dung-ash-bronze-copper",
         "reason": "Cow-dung ash source is a named branded retail product listing; brand-free product-only source required."
+      },
+      {
+        "source_title": "Cow Dung Pot Gobar Gamla at Rs 50/piece | Cow Dung Log Making Machine",
+        "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-pot-gobar-gamla-2849324898391.html",
+        "reason": "Cow-dung pot/gamla source is a different product form from cow-dung ash."
       }
     ],
     "LOCAL-0061": [
@@ -16320,6 +16340,11 @@
         "source_title": "Buy Handmade Rugs at Best Prices in India| IKEA - IKEA",
         "source_page_url": "https://www.ikea.com/in/en/cat/handmade-carpets-39267/",
         "reason": "IKEA-branded category-page image is not an exact Gwalior handmade rug SKU/product image; brand/source identity fails policy."
+      },
+      {
+        "source_title": "Handmade Carpet Rugs, Exceptional Antique British Axminster, Art Deco",
+        "source_page_url": "https://www.1stdibs.com/furniture/rugs-carpets/western-european-rugs/handmade-carpet-rugs-exceptional-antique-british-axminster-art-deco-rugs/id-f_7701973/",
+        "reason": "Antique British Axminster rug listing does not establish the requested Gwalior handmade carpet/rug SKU or regional identity."
       }
     ],
     "KBR-02-059": [
@@ -16351,6 +16376,11 @@
         "source_title": "7 Best Spots For Poha-Jalebi In Indore For An Authentic Breakfast ...",
         "source_page_url": "https://curlytales.com/best-spots-for-poha-jalebi-in-indore-for-an-authentic-breakfast-experience/",
         "reason": "Editorial source is about Indore poha-jalebi, not the Jabalpur-specific SKU; locality/source mismatch and rights unknown."
+      },
+      {
+        "source_title": "White Poha - 100% Pure Dried Flattened Rice | Preservative-free",
+        "source_page_url": "https://www.tradeindia.com/products/flattened-rice-8620104.html",
+        "reason": "Plain white poha source does not establish the combined Jabalpur poha-jalebi SKU or its local identity."
       }
     ],
     "FRD-018": [
@@ -16634,5 +16664,19 @@
     "source_commit": "7a6c78aa128c9f6f57485b2a090b5e53bef39af1",
     "status": "SUCCESS",
     "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48504246133"
+  },
+  "active_wave_interim_quarantine": {
+    "run_id": 48504247627,
+    "source_qa_gate": "SOURCE_QA_REJECT-v2",
+    "quarantined_skus": [
+      "KBR-01-047",
+      "KBR-02-016",
+      "KBR-04-005",
+      "LOCAL-0067",
+      "MP-0172",
+      "MP-0251"
+    ],
+    "quarantined_count": 6,
+    "reason": "Exact source mismatch, editorial/category page, or wrong product form; alternative-source retry remains allowed."
   }
 }
