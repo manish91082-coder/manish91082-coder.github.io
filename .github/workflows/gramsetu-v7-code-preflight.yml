@@ -90,6 +90,14 @@ jobs:
           assert "ov_queries=list(dict.fromkeys([" in worker
           assert "download_rejection_samples" in worker
           assert "brand_like_tokens" in worker
+          assert "ocr_tokens_with_conf" in worker
+          assert "conf<65" in worker
+          assert 'if strategy_v2 or len(results)<8:' in worker
+          assert 'r.get("provider")=="Openverse"' in worker
+          assert 'r.get("provider")=="Wikimedia Commons"' in worker
+          assert 'r.get("provider")=="Bing Images"' in worker
+          assert "lacquerware" in worker
+          assert "requests.utils.requote_uri" in worker
           assert "non_image_response" in worker
           assert "unbranded close-up photograph" in worker
           assert "search_strategy_version" in worker

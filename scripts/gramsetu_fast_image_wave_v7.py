@@ -170,6 +170,9 @@ def passes_product_form_gate(item,title,page_url):
       (("basmati rice",),("basmati rice","basmati"),("send sweets","sweet delivery","sweets to usa")),
       (("vehicle grade bio cng",),("vehicle grade bio cng","bio cng","compressed biogas"),("scheme","university","buses","news")),
     ]
+    if "lacquerware" in n or "lacquer ware" in n:
+        return (any(x in t for x in ("lacquerware","lacquer ware","lacquered wood","lacquer craft","lacquered craft"))
+                and not any(x in t for x in ("brass","vajra","metal","bronze")))
     if "poha jalebi" in n or "jalebi poha" in n:
         return (any(x in t for x in ("poha","flattened rice","beaten rice")) and any(x in t for x in ("jalebi","imarti")) and not any(x in t for x in ("microscope","scientific image")))
     if "chhena" in n or "rasgulla base" in n:
@@ -182,16 +185,29 @@ def passes_product_form_gate(item,title,page_url):
     return True
 
 def toks(s): return {x for x in norm(s).split() if len(x)>2 and x not in STOP}
-def ocr_text(im):
-    # Upscale small text and inspect all regions; generic product, ingredient and quantity text is allowed, unknown brand-like text is held.
+def ocr_tokens_with_conf(im):
+    # Use word-level confidence so texture/noise hallucinations are not treated as brands.
     probe=im.copy()
     probe.thumbnail((1800,1800))
     if probe.width<900:
         scale=min(3,900/max(1,probe.width))
         probe=probe.resize((int(probe.width*scale),int(probe.height*scale)))
-    text=pytesseract.image_to_string(probe,config="--oem 3 --psm 11",timeout=8)
-    words=re.findall(r"[A-Za-z]{3,}|[0-9]{3,}",text)
-    return [w for w in words if w.lower() not in {"the","and","for","with","from","this","that"}]
+    data=pytesseract.image_to_data(probe,config="--oem 3 --psm 11",
+        output_type=pytesseract.Output.DICT,timeout=8)
+    tokens=[]
+    for raw,confidence in zip(data.get("text",[]),data.get("conf",[])):
+        token=str(raw or "").strip()
+        try: conf=float(confidence)
+        except (TypeError,ValueError): continue
+        if conf<65 or not re.fullmatch(r"[A-Za-z]{3,}|[0-9]{3,}",token):
+            continue
+        if token.lower() in {"the","and","for","with","from","this","that"}:
+            continue
+        tokens.append({"text":token,"confidence":round(conf,1)})
+    return tokens
+
+def ocr_text(im):
+    return [x["text"] for x in ocr_tokens_with_conf(im)]
 HINDI_HINTS = {
     "गोबर":"cow dung gobar", "गोमूत्र":"cow urine gomutra", "पंचगव्य":"panchagavya",
     "दीया":"diya lamp", "दीपक":"diya lamp", "दही":"curd yogurt", "मक्खन":"butter",
@@ -694,12 +710,13 @@ def search_item(item):
                 reject("product_form_gate"); continue
             if not passes_critical_identity_gate(name,title_tokens):
                 reject("critical_identity_gate"); continue
-            results.append({"image_url":image_url,"source_page_url":page_url or image_url,"title":title,"query":q,"overlap":overlap})
+            results.append({"image_url":image_url,"source_page_url":page_url or image_url,"title":title,"query":q,"overlap":overlap,"provider":"DuckDuckGo Images"})
         if len(results)>=8:
             break
-    # Zero-cost image-search fallback: Bing Images, after DuckDuckGo and before open-license repositories.
-    # Apply the same source, product-form, material and critical-identity gates; rights remain UNKNOWN.
-    if len(results)<8:
+    # V2 strategy runs each provider even when DDGS already found candidates.
+    # Per-provider caps preserve diversity while keeping the download set bounded.
+    # Rights remain UNKNOWN for Bing results.
+    if strategy_v2 or len(results)<8:
         bing_queries=list(dict.fromkeys([
             f'"{query_name}" {category_hint} exact product photograph',
             f'{query_name} {aliases} actual object close-up photograph'
@@ -730,8 +747,8 @@ def search_item(item):
                     "query":"Bing Images: "+bq,"overlap":overlap,
                     "license_name":"","license_url":"","artist":"","provider":"Bing Images"
                 })
-                if len(results)>=8: break
-            if len(results)>=8: break
+                if (sum(1 for r in results if r.get("provider")=="Bing Images")>=8 if strategy_v2 else len(results)>=8): break
+            if (sum(1 for r in results if r.get("provider")=="Bing Images")>=8 if strategy_v2 else len(results)>=8): break
     # Free/open-license fallback 1: Openverse commercial-use photographs.
     # License metadata is retained; no candidate is production-cleared automatically.
     if strategy_v2 or len(results)<8:
@@ -807,11 +824,11 @@ def search_item(item):
                     "license_url":x.get("license_url",""),
                     "artist":x.get("artist","")
                 })
-                if len(results)>=8: break
-            if len(results)>=8: break
+                if (sum(1 for r in results if r.get("provider")=="Openverse")>=8 if strategy_v2 else len(results)>=8): break
+            if (sum(1 for r in results if r.get("provider")=="Openverse")>=8 if strategy_v2 else len(results)>=8): break
     # Free open-license repository fallback 2: Wikimedia Commons.
     # Rights metadata is retained, but all such assets remain UNKNOWN until rights review.
-    if len(results)<8:
+    if strategy_v2 or len(results)<8:
         if strategy_v2:
             commons_queries=list(dict.fromkeys([
                 f"{query_name} {aliases} {category_query}".strip(),
@@ -852,8 +869,8 @@ def search_item(item):
                     "license_url":x.get("license_url",""),
                     "artist":x.get("artist","")
                 })
-                if len(results)>=8: break
-            if len(results)>=8: break
+                if (sum(1 for r in results if r.get("provider")=="Wikimedia Commons")>=8 if strategy_v2 else len(results)>=8): break
+            if (sum(1 for r in results if r.get("provider")=="Wikimedia Commons")>=8 if strategy_v2 else len(results)>=8): break
     # Skip exact sources previously rejected by manual product/brand QA.
     def source_key(value):
         parsed=urlparse(str(value or ""))
@@ -903,7 +920,8 @@ def process(payload):
         try:
             headers={"User-Agent":"Mozilla/5.0 (compatible; GramSetuImageBot/1.0)",
                      "Accept":"image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"}
-            if cand.get("source_page_url"): headers["Referer"]=cand["source_page_url"]
+            if cand.get("source_page_url"):
+                headers["Referer"]=requests.utils.requote_uri(str(cand["source_page_url"]))
             r=requests.get(cand["image_url"],headers=headers,timeout=(12,30))
             r.raise_for_status()
             raw=r.content
@@ -917,18 +935,19 @@ def process(payload):
             if im.width<400 or im.height<400:
                 reject_download("low_resolution",cand,{"width":im.width,"height":im.height}); continue
             im=ImageOps.exif_transpose(im).convert("RGB")
-            words=ocr_text(im)
+            ocr_evidence=ocr_tokens_with_conf(im)
+            words=[x["text"] for x in ocr_evidence]
             # GramSetu policy: product-only photos; reject retail/label/packaging markers even when the package is unbranded.
             packaging_markers={"mrp","fssai","batch","expiry","mfg","manufactured","packed","packaging","pouch","packet","sachet","carton","bottle","jar","box","bag","container","label","gift","retail","barcode","ingredients","customer","website","contact","address","weight","before","patanjali","krishna","wow","nandi","bodhishop","pakronics","greenstem","swadeshimandir"}
             packaging_words=[w for w in words if w.lower().strip(".,:;()[]{}") in packaging_markers]
             if packaging_words:
-                reject_download("packaging_marker",cand,{"ocr_words":words[:40],"packaging_markers":packaging_words[:20]}); continue
+                reject_download("packaging_marker",cand,{"ocr_words":words[:40],"ocr_tokens":ocr_evidence[:40],"packaging_markers":packaging_words[:20]}); continue
             # Reject legible brand-like text,
             # not generic product descriptors or quantity/ingredient information.
             generic_ocr=set("""gramsetu product products organic natural pure fresh premium milk paneer cheese curd yogurt yoghurt butter ghee flour wheat rice atta dal pulse lentil chana gram maize corn millet spice spices turmeric ginger garlic onion mustard oil salt sugar jaggery gur honey pickle chutney juice squash water phenyl cleaner cleaning liquid powder soap detergent dishwash floor cow dung gobar gomay gomutra panchagavya diya lamp candle holder stand tray basket handmade india net wt weight kg g gm gram grams ml millilitre milliliter litre liter ltr l pcs piece pieces pack packet pouch jar bottle carton container bag box sachet quantity volume count servings serving size per pack ingredients ingredient nutrition facts nutrition carbohydrate protein fat fibre fiber calories sodium sugar added preservative preservatives artificial colour color flavour flavor contains may contain allergen allergens gluten free vegan vegetarian nonveg veg whole ground crushed dried dehydrated sliced flakes granules seed seeds grain grains pulses beans chickpea lentil urad moong masoor toor arhar chana rajma peanut groundnut sesame til coconut almond cashew walnut raisin dates cardamom elaichi clove laung cinnamon dalchini cumin jeera coriander dhania pepper kali mirch fennel saunf fenugreek methi ajwain carom asafoetida hing chilli chili red green black white mustard rai sunflower safflower soybean sesame castor coconut refined unrefined filtered cold pressed edible cooking refined oil desi cow buffalo goat handmade artisan traditional village made in madhya pradesh mp fssai agmark isi iso mfg manufactured packed packer marketer batch lot expiry use before best before net wt net weight mrp mrp rs rupees customer care contact toll free address phone email website""".split())
             brand_like=[x for x in words if x.lower() not in generic_ocr and not re.fullmatch(r"[0-9]+([.,][0-9]+)?",x)]
             if brand_like:
-                reject_download("brand_or_non_generic_ocr_text",cand,{"ocr_words":words[:40],"brand_like_tokens":brand_like[:20],"width":im.width,"height":im.height}); continue
+                reject_download("brand_or_non_generic_ocr_text",cand,{"ocr_words":words[:40],"ocr_tokens":ocr_evidence[:40],"brand_like_tokens":brand_like[:20],"width":im.width,"height":im.height}); continue
             # Only simple product shots: avoid extreme panoramas and tiny thumbnails.
             ratio=im.width/max(1,im.height)
             if ratio>2.2 or ratio<0.42:
