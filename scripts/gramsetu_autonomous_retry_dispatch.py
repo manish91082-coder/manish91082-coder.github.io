@@ -114,6 +114,8 @@ repo_existing_skip_ids=repo_existing_webp_ids - manual_retry_reset_ids
 state["repo_existing_webp_sku_ids_observed"]=len(repo_existing_webp_ids)
 state["repo_existing_webp_sku_ids_not_selected"]=len(repo_existing_webp_ids - hosted_preview_ids)
 state["repo_existing_webp_sku_ids_sample"]=sorted(repo_existing_webp_ids - hosted_preview_ids)[:50]
+repo_existing_webp_ids={p.stem for p in Path("gramsetu").rglob("*.webp") if p.is_file() and p.stem in master_by_id}
+repo_existing_skip_ids=repo_existing_webp_ids - manual_retry_reset_ids
 # Do not spend discovery attempts on SKUs whose selected candidate already points
 # to an existing, non-rejected GitHub-hosted WebP in the checked-out repository.
 github_pages_prefix="https://manish91082-coder.github.io/"
@@ -132,6 +134,15 @@ for candidate in dashboard.get("visual_candidates",[]):
     relative_path=image_url[len(github_pages_prefix):].split("?",1)[0]
     if relative_path.lower().endswith(".webp") and Path(relative_path).is_file():
         hosted_preview_ids.add(pid)
+# Existing but unselected files may be poor matches; keep them eligible for
+# replacement and record these metrics only after hosted_preview_ids is built.
+state["repo_existing_webp_sku_ids_observed"]=len(repo_existing_webp_ids)
+state["repo_existing_webp_sku_ids_not_selected"]=len(repo_existing_webp_ids - hosted_preview_ids)
+state["repo_existing_webp_sku_ids_sample"]=sorted(repo_existing_webp_ids - hosted_preview_ids)[:50]
+# One-time hydration wave: reprocess external image URLs already discovered in Neon,
+# using the existing V7 download/OCR/product-form/brand/source QA pipeline. This is
+# a different operation from repeating the same web-search retry.
+
 backlog.difference_update(hosted_preview_ids)
 state["already_hosted_preview_ids_skipped"]=len(hosted_preview_ids)
 state["already_hosted_preview_ids_sample"]=sorted(hosted_preview_ids)[:50]
