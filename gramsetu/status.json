@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T08:22:50.321Z",
+  "updated_at": "2026-12-10T08:23:38.341Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -15199,21 +15199,21 @@
     "rows": 2502,
     "unique_skus": 765,
     "html_embedded_unique_skus": 81,
-    "webp_ready_unique_skus": 517,
-    "rejected_unique_skus": 367,
+    "webp_ready_unique_skus": 516,
+    "rejected_unique_skus": 368,
     "status_rows": {
-      "HTML_EMBEDDED": 134,
       "PENDING": 32,
-      "REJECTED": 732,
-      "REMOTE_CANDIDATE": 914,
-      "WEBP_READY": 690
+      "REJECTED": 740,
+      "WEBP_READY": 686,
+      "HTML_EMBEDDED": 134,
+      "REMOTE_CANDIDATE": 910
     },
     "status_unique_skus": {
-      "HTML_EMBEDDED": 81,
       "PENDING": 23,
-      "REJECTED": 367,
-      "REMOTE_CANDIDATE": 606,
-      "WEBP_READY": 517
+      "REJECTED": 368,
+      "WEBP_READY": 516,
+      "HTML_EMBEDDED": 81,
+      "REMOTE_CANDIDATE": 606
     },
     "webp_hashed_rows": 2390,
     "webp_unique_hashes": 1272,
