@@ -125,6 +125,48 @@ for candidate in dashboard.get("visual_candidates",[]):
 backlog.difference_update(hosted_preview_ids)
 state["already_hosted_preview_ids_skipped"]=len(hosted_preview_ids)
 state["already_hosted_preview_ids_sample"]=sorted(hosted_preview_ids)[:50]
+# One-time hydration wave: reprocess external image URLs already discovered in Neon,
+# using the existing V7 download/OCR/product-form/brand/source QA pipeline. This is
+# a different operation from repeating the same web-search retry.
+PRESEED_HYDRATION_VERSION="NEON-REMOTE-CANDIDATE-HYDRATE-v1"
+preseed_candidates_by_id={}
+if state.get("preseed_hydration_version") != PRESEED_HYDRATION_VERSION:
+    for candidate in dashboard.get("visual_candidates",[]):
+        pid=str(candidate.get("product_id","")).strip()
+        image_url=str(candidate.get("image_url","")).strip()
+        if not pid or pid not in master_by_id or pid in hosted_preview_ids:
+            continue
+        if str(candidate.get("asset_status","")).upper()=="REJECTED":
+            continue
+        if str(candidate.get("brand_status",candidate.get("visual_brand_status",""))).upper()=="REJECT":
+            continue
+        if str(candidate.get("product_form_status","")).upper()=="REJECT":
+            continue
+        path_only=image_url.split("?",1)[0].lower()
+        if not path_only.endswith((".jpg",".jpeg",".png",".webp",".avif")):
+            continue
+        if not candidate.get("source_page_url") or not candidate.get("source_title"):
+            continue
+        preseed_candidates_by_id[pid]={
+            "image_url":image_url,
+            "source_page_url":str(candidate.get("source_page_url","")),
+            "title":str(candidate.get("source_title","")),
+            "license_name":str(candidate.get("license_name","")),
+            "license_url":str(candidate.get("license_url","")),
+            "artist":str(candidate.get("artist","")),
+            "provider":"Neon preseed candidate"
+        }
+    preseed_hydration_ids=set(preseed_candidates_by_id)
+    preseed_hydration_ids -= terminal_qa_hold_ids | source_qa_hold_ids
+    for pid in preseed_hydration_ids:
+        attempts[pid]=0
+        backlog.add(pid)
+    state["retry_ids_exhausted"]=[str(x) for x in state.get("retry_ids_exhausted",[]) if str(x) not in preseed_hydration_ids]
+    state["preseed_hydration_version"]=PRESEED_HYDRATION_VERSION
+    state["preseed_hydration_ids"]=sorted(preseed_hydration_ids)
+    state["preseed_hydration_ids_added"]=len(preseed_hydration_ids)
+else:
+    preseed_hydration_ids=set()
 # Do not strand master SKUs that have never entered the attempt ledger.
 # The retry-only queue previously considered only the latest run pending IDs and
 # persisted backlog; this omitted untouched IDs from the canonical 1,110-SKU manifest.
@@ -182,6 +224,9 @@ items=[]
 for pid in selected_ids:
     item=dict(master_by_id[pid])
     rejected_sources=dashboard.get("manual_source_reject_sources",{}).get(pid,[])
+    if pid in preseed_candidates_by_id:
+        item["preseed_candidates"]=[preseed_candidates_by_id[pid]]
+        item["preseed_hydration"]=True
     item["manual_rejected_source_urls"]=[str(x.get("source_page_url","")) for x in rejected_sources if x.get("source_page_url")]
     item["manual_rejected_source_titles"]=[str(x.get("source_title","")) for x in rejected_sources if x.get("source_title")]
     item["selection_reason"]=f"pending or worker-shard recovery from prior run {run_id}; autonomous retry {attempts[pid]}/{MAX_RETRIES}; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
@@ -222,4 +267,4 @@ dashboard["retry_dispatcher"]={**dashboard.get("retry_dispatcher",{}),"last_disp
 dashboard["site_status"]=f"Next retry wave queued: {len(items)} pending/no-clean-match SKUs from successful source run {run_id}; 20 workers; recovery backlog {len(backlog)}. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0."
 dashboard["updated_at"]=datetime.now(timezone.utc).isoformat()
 Path("gramsetu/status.json").write_text(json.dumps(dashboard,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-print(json.dumps({"dispatch":"READY","source_run":run_id,"pending_ids":len(pending_ids),"fresh_unattempted_ids_added":len(fresh_unattempted_ids),"already_hosted_preview_ids_skipped":len(hosted_preview_ids),"selected":len(items),"backlog_remaining":len(backlog),"exhausted":len(exhausted),"source_qa_hold":len(source_qa_hold_ids),"worker_failure_retry_reset":len(worker_failed_ids),"manifest":str(manifest_path),"wave":wave}))
+print(json.dumps({"dispatch":"READY","source_run":run_id,"pending_ids":len(pending_ids),"fresh_unattempted_ids_added":len(fresh_unattempted_ids),"already_hosted_preview_ids_skipped":len(hosted_preview_ids),"preseed_hydration_ids_added":len(preseed_hydration_ids),"selected":len(items),"backlog_remaining":len(backlog),"exhausted":len(exhausted),"source_qa_hold":len(source_qa_hold_ids),"worker_failure_retry_reset":len(worker_failed_ids),"manifest":str(manifest_path),"wave":wave}))
