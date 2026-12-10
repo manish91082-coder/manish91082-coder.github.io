@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T12:37:19.742Z",
+  "updated_at": "2026-12-10T12:39:30.349Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "10 Dec 2026 re-audit: ABC-I blockers registered. Corrected dispatcher runtime passed and 59-SKU V7 run 48546861041 completed 20/20 shards; 2 review candidates retained, 57 no-clean-match, zero failures/rejections, Neon aggregate sync succeeded. Current grid: 657 visible / 560 hosted / 97 external. Repo 1,518 WebP paths / 720 unique filenames / 798 retries. 0 production-approved. Current Pages deploy 48547296172 pending; Continuity snapshot is stale relative to status.json and must be republished. See audit_plan.recent_execution.",
+  "site_status": "10 Dec 2026 checkpoint: ABC-I blockers audited. Corrected dispatcher runtime SUCCESS; V7 run 48546861041 SUCCESS, 59 SKUs, 20/20 shards, 2 candidate WebPs retained, 57 no-clean-match, Neon aggregate sync SUCCESS. Pages deployment for current status+continuity commit fc664af... SUCCESS (run 48547509975). Current candidate grid 657 visible / 560 GitHub-hosted /97 external; repo 1,518 WebP paths /720 unique SKU filenames /798 retry duplicates; production-approved 0. Connected browser tab confirms Neon live snapshot + GitHub reconciliation, while static extraction only shows initial loading placeholder. Remaining: verify public snapshot generation parity and representative live image renders; solve source discovery for no-match/max-retry SKUs.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -16789,7 +16789,7 @@
     "production_approved_skus": 0
   },
   "audit_plan": {
-    "as_of": "2026-12-10T12:37:19.742Z",
+    "as_of": "2026-12-10T12:39:30.349Z",
     "evidence_basis": "Fresh GitHub main-branch files, recursive Git tree, Neon SQL rows and GitHub Actions run/job logs. Counts in this audit are kept separate by lifecycle.",
     "blockers": {
       "A": {
@@ -16845,7 +16845,7 @@
         "remaining": "No canonical latest-image pointer/immutable object policy or cleanup/retention policy; historical duplicate paths remain. Dispatcher skips selected hosted previews but keeps unselected old files retryable."
       },
       "D": {
-        "status": "CONFIRMED; PARTIALLY MITIGATED",
+        "status": "PARTIALLY VERIFIED; status.json + Continuity refreshed together and Neon candidate ledger totals current, but public snapshot freshness watermark needs same-generation verification",
         "title": "Neon candidate ledger and public dashboard snapshot are asynchronous / stale views",
         "evidence": {
           "candidate_rows": 2746,
@@ -16856,7 +16856,7 @@
           "media_html_flag_unique_skus": 81,
           "dashboard_snapshot_rows": 1
         },
-        "remaining": "Latest status.json is 12:36:08 UTC but Continuity snapshot remains 12:32:42 UTC and Neon counts differ from its previous snapshot. Need publish matching dashboard reconciliation with current run_id and source_generation."
+        "remaining": "Latest status.json and continuity were updated at 12:37:19Z and deployed successfully. Neon public snapshot must be queried for updated_at + payload latest_run run_id 48546861041 and same candidate counts before marking fully closed."
       },
       "E": {
         "status": "CONFIRMED; CODE FIXED IN SELECTOR; NOT LIVE VERIFIED",
@@ -16869,15 +16869,16 @@
         "remaining": "SQL and browser selector policies are not identical; browser merge combines status.json + Neon with score preference to V7 run-gallery URL only. Must unify selector and test exact URLs."
       },
       "F": {
-        "status": "CONFIRMED; OPEN",
+        "status": "PARTIALLY VERIFIED; NEW PAGE DEPLOYMENT SUCCESS, NEON CARD HYDRATION VISUALLY OCCURS IN CONNECTED BROWSER TAB; STATIC TEXT EXTRACTOR DOES NOT EXECUTE MODULE JS",
         "title": "Public Pages deployment success does not prove dynamic Neon/API fetch success",
         "evidence": {
-          "pages_last_success_run": 48522412610,
-          "pages_commit": "1b3d875f179c312cd5d4bbdee7dd5f36a575c2c4",
-          "database_api_browser_test": "not independently confirmed; fallback enabled",
-          "latest_pages_run": "48546858872"
+          "pages_deployment_run": "48547509975",
+          "source_commit": "fc664afbd5c6000c5947ff9d8e401c415b01a008",
+          "public_page_fetch": "content and counts current",
+          "connected_browser_tab": "Neon live snapshot + canonical GitHub reconciliation; last synced 10/12/2026 6:06:06 pm Asia/Kolkata",
+          "static_extractor": "still sees initial loading placeholder; not representative of browser JS runtime"
         },
-        "remaining": "Newer Pages deployment 48547296172 is pending. After it succeeds, perform browser-rendered page test and direct candidate-image request checks. status.json API-read fallback still must be independently tested."
+        "remaining": "The connected browser tab does show 'Live status source: Neon live snapshot + canonical GitHub reconciliation' and a sync timestamp, so dynamic API connection works in that session. The static HTML extractor still sees the initial loading placeholder. Need fresh public browser reload and repeat, then verify a representative set of image URLs render without broken requests."
       },
       "G": {
         "status": "CONFIRMED; PARTIALLY MITIGATED",
@@ -16893,16 +16894,16 @@
         "remaining": "59 SKU run returned 2 candidates and 57 no-clean-match. 443 SKUs are already at six attempts; use staged hydration/fallback strategy with distinct source types rather than another identical search retry."
       },
       "H": {
-        "status": "CONFIRMED; OPEN",
+        "status": "PARTIALLY VERIFIED; 59-SKU generation completed and matching Pages deployment success",
         "title": "V7 aggregate success does not mean workers, Neon and Pages use the same freshness watermark",
         "evidence": {
-          "last_success_run": 48546861041,
-          "worker_count": 20,
+          "v7_run": "48546861041",
           "aggregate": "SUCCESS",
-          "pages_latest_success": 48522412610,
-          "pages_run": "48546858872"
+          "neon_candidate_sync": "SUCCESS",
+          "pages_run": "48547509975",
+          "pages_commit": "fc664afbd5c6000c5947ff9d8e401c415b01a008"
         },
-        "remaining": "Introduce strict publication transaction contract with run_id and content_commit SHA propagated to status, Neon, gallery and Pages deployment; reject mixed-generation data."
+        "remaining": "Neon public snapshot payload generation stamp has not yet been compared to GitHub status.json after the last update. Image content release and QA/rights are still separate gates."
       },
       "I": {
         "status": "CONFIRMED; OPEN",
@@ -16955,7 +16956,12 @@
       "neon_batch_candidates": 2,
       "production_approved": 0,
       "gallery": "gramsetu/parallel-image-factory-v3/runs/48546861041/gallery/",
-      "updated_at": "2026-12-10T12:36:08.847678+00:00"
+      "updated_at": "2026-12-10T12:36:08.847678+00:00",
+      "pages_for_status_continuity_commit": {
+        "run_id": "48547509975",
+        "status": "SUCCESS",
+        "source_commit": "fc664afbd5c6000c5947ff9d8e401c415b01a008"
+      }
     }
   },
   "project_action_plan": [
@@ -17022,7 +17028,7 @@
       "remaining": "No canonical latest-image pointer/immutable object policy or cleanup/retention policy; historical duplicate paths remain. Dispatcher skips selected hosted previews but keeps unselected old files retryable."
     },
     "D": {
-      "status": "CONFIRMED; PARTIALLY MITIGATED",
+      "status": "PARTIALLY VERIFIED; status.json + Continuity refreshed together and Neon candidate ledger totals current, but public snapshot freshness watermark needs same-generation verification",
       "title": "Neon candidate ledger and public dashboard snapshot are asynchronous / stale views",
       "evidence": {
         "candidate_rows": 2746,
@@ -17033,7 +17039,7 @@
         "media_html_flag_unique_skus": 81,
         "dashboard_snapshot_rows": 1
       },
-      "remaining": "Latest status.json is 12:36:08 UTC but Continuity snapshot remains 12:32:42 UTC and Neon counts differ from its previous snapshot. Need publish matching dashboard reconciliation with current run_id and source_generation."
+      "remaining": "Latest status.json and continuity were updated at 12:37:19Z and deployed successfully. Neon public snapshot must be queried for updated_at + payload latest_run run_id 48546861041 and same candidate counts before marking fully closed."
     },
     "E": {
       "status": "CONFIRMED; CODE FIXED IN SELECTOR; NOT LIVE VERIFIED",
@@ -17046,15 +17052,16 @@
       "remaining": "SQL and browser selector policies are not identical; browser merge combines status.json + Neon with score preference to V7 run-gallery URL only. Must unify selector and test exact URLs."
     },
     "F": {
-      "status": "CONFIRMED; OPEN",
+      "status": "PARTIALLY VERIFIED; NEW PAGE DEPLOYMENT SUCCESS, NEON CARD HYDRATION VISUALLY OCCURS IN CONNECTED BROWSER TAB; STATIC TEXT EXTRACTOR DOES NOT EXECUTE MODULE JS",
       "title": "Public Pages deployment success does not prove dynamic Neon/API fetch success",
       "evidence": {
-        "pages_last_success_run": 48522412610,
-        "pages_commit": "1b3d875f179c312cd5d4bbdee7dd5f36a575c2c4",
-        "database_api_browser_test": "not independently confirmed; fallback enabled",
-        "latest_pages_run": "48546858872"
+        "pages_deployment_run": "48547509975",
+        "source_commit": "fc664afbd5c6000c5947ff9d8e401c415b01a008",
+        "public_page_fetch": "content and counts current",
+        "connected_browser_tab": "Neon live snapshot + canonical GitHub reconciliation; last synced 10/12/2026 6:06:06 pm Asia/Kolkata",
+        "static_extractor": "still sees initial loading placeholder; not representative of browser JS runtime"
       },
-      "remaining": "Newer Pages deployment 48547296172 is pending. After it succeeds, perform browser-rendered page test and direct candidate-image request checks. status.json API-read fallback still must be independently tested."
+      "remaining": "The connected browser tab does show 'Live status source: Neon live snapshot + canonical GitHub reconciliation' and a sync timestamp, so dynamic API connection works in that session. The static HTML extractor still sees the initial loading placeholder. Need fresh public browser reload and repeat, then verify a representative set of image URLs render without broken requests."
     },
     "G": {
       "status": "CONFIRMED; PARTIALLY MITIGATED",
@@ -17070,16 +17077,16 @@
       "remaining": "59 SKU run returned 2 candidates and 57 no-clean-match. 443 SKUs are already at six attempts; use staged hydration/fallback strategy with distinct source types rather than another identical search retry."
     },
     "H": {
-      "status": "CONFIRMED; OPEN",
+      "status": "PARTIALLY VERIFIED; 59-SKU generation completed and matching Pages deployment success",
       "title": "V7 aggregate success does not mean workers, Neon and Pages use the same freshness watermark",
       "evidence": {
-        "last_success_run": 48546861041,
-        "worker_count": 20,
+        "v7_run": "48546861041",
         "aggregate": "SUCCESS",
-        "pages_latest_success": 48522412610,
-        "pages_run": "48546858872"
+        "neon_candidate_sync": "SUCCESS",
+        "pages_run": "48547509975",
+        "pages_commit": "fc664afbd5c6000c5947ff9d8e401c415b01a008"
       },
-      "remaining": "Introduce strict publication transaction contract with run_id and content_commit SHA propagated to status, Neon, gallery and Pages deployment; reject mixed-generation data."
+      "remaining": "Neon public snapshot payload generation stamp has not yet been compared to GitHub status.json after the last update. Image content release and QA/rights are still separate gates."
     },
     "I": {
       "status": "CONFIRMED; OPEN",
