@@ -95,14 +95,33 @@ jobs:
           cache-dependency-path: requirements-gramsetu.txt
       - name: Install worker dependencies
         run: |
-          for attempt in 1 2 3; do
-            if sudo apt-get update -qq; then
-              break
+          set -euo pipefail
+          if ! command -v tesseract >/dev/null 2>&1; then
+            # Tesseract is in Ubuntu Universe; some hosted runner images expose only Main.
+            if ! command -v add-apt-repository >/dev/null 2>&1; then
+              sudo apt-get install -y software-properties-common || true
             fi
-            echo "APT index refresh failed (attempt $attempt/3); retrying."
-            sleep $((attempt * 3))
-          done
-          sudo apt-get install -y -qq tesseract-ocr
+            if command -v add-apt-repository >/dev/null 2>&1; then
+              sudo add-apt-repository -y universe || true
+            elif [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then
+              sudo sed -i 's/Components: main restricted/Components: main restricted universe multiverse/' /etc/apt/sources.list.d/ubuntu.sources
+            fi
+            for attempt in 1 2 3; do
+              if sudo apt-get update -y; then
+                break
+              fi
+              echo "APT index refresh failed (attempt $attempt/3); retrying."
+              sleep $((attempt * 3))
+            done
+            if ! sudo apt-get install -y tesseract-ocr; then
+              echo "::warning::Tesseract unavailable on this runner. OCR-dependent image candidates will fail closed; shard will continue."
+            fi
+          fi
+          if command -v tesseract >/dev/null 2>&1; then
+            tesseract --version | head -n 1
+          else
+            echo "OCR binary unavailable; candidate acceptance is fail-closed."
+          fi
           python -m pip install --disable-pip-version-check --cache-dir ~/.cache/pip -r requirements-gramsetu.txt
       - uses: actions/download-artifact@v4
         with:
