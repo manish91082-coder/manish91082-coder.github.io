@@ -416,6 +416,51 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             )
             page=re.sub(r'<p class="small" id="candidate-grid-stats">.*?</p>',candidate_grid_stats,page,count=1,flags=re.S)
             html_path.write_text(page,encoding="utf-8")
+            gallery_cards=[]
+            for candidate in sorted(hosted_gallery_items,key=lambda x:str(x.get("product_id",""))):
+                image_url=str(candidate.get("image_url",""))
+                relative_path=image_url[len(github_pages_prefix):].split("?",1)[0]
+                if not relative_path.startswith("gramsetu/"):
+                    continue
+                image_src="./"+relative_path[len("gramsetu/"):]
+                sku=html_lib.escape(str(candidate.get("product_id","")),quote=True)
+                name=html_lib.escape(str(candidate.get("product_name","")),quote=True)
+                category=html_lib.escape(str(candidate.get("category","")),quote=True)
+                alt=html_lib.escape(str(candidate.get("product_name") or candidate.get("product_id") or "Product image"),quote=True)
+                brand=html_lib.escape(str(candidate.get("brand_status",candidate.get("visual_brand_status","PENDING"))),quote=True)
+                form=html_lib.escape(str(candidate.get("product_form_status","PENDING")),quote=True)
+                rights=html_lib.escape(str(candidate.get("rights_status","PENDING_REVIEW")),quote=True)
+                source_url=html_lib.escape(str(candidate.get("source_page_url","")),quote=True)
+                source_title=html_lib.escape(str(candidate.get("source_title","Source reference")),quote=True)
+                gallery_cards.append(
+                    f'<article class="card" data-sku="{sku}"><img loading="lazy" decoding="async" src="{image_src}" alt="{alt}">'
+                    f'<div class="meta"><h2>{name}</h2><strong>{sku}</strong><p>{category}</p>'
+                    f'<p>Brand QA: {brand} · Product form: {form}</p><p>Rights: {rights} · PREVIEW ONLY</p>'
+                    f'<a href="{source_url}" target="_blank" rel="noopener noreferrer">{source_title}</a></div></article>'
+                )
+            gallery_html="""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GramSetu Hosted WebP Candidate Gallery</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#17313b;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid #dce6e4;padding:22px}main{max-width:1500px;margin:24px auto;padding:0 18px}
+h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}.sub{color:#63757b;line-height:1.55}
+.notice{background:#fff7e9;border:1px solid #f0d6a9;border-radius:14px;padding:14px;margin:18px 0;color:#6f4b19;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #dce6e4;border-radius:14px;overflow:hidden}
+.card img{width:100%;height:210px;object-fit:contain;background:#fff;padding:10px}
+.meta{padding:12px;font-size:12px;color:#52666d;overflow-wrap:anywhere}h2{font-size:15px;line-height:1.4;margin:0 0 6px;color:#17313b}
+.meta strong{font-family:ui-monospace,monospace}a{color:#176b9c}
+</style></head><body><header><main style="margin:0 auto;padding:0"><div class="sub">GRAMSETU · IMAGE OPERATIONS</div>
+<h1>Hosted WebP Candidate Gallery</h1><div class="sub">__HOSTED__ unique SKU previews · __EXTERNAL__ external source-only candidates · __QA__ full-resolution QA-pass · __PROD__ production-approved</div></main></header>
+<main><a href="./index.html">← Operations dashboard</a> · <a href="./qa-pass-image-catalogue.html">QA-pass catalogue</a>
+<div class="notice"><b>Review-only gallery.</b> These are hosted candidate previews, not production-approved product images. Brand/product-form labels reflect the current candidate ledger; licensing and rights remain separate gates. Do not use commercially until rights and final QA are cleared.</div>
+<section class="grid">__CARDS__</section></main></body></html>"""
+            gallery_html=(gallery_html
+                .replace("__HOSTED__",f"{hosted_webp_count:,}")
+                .replace("__EXTERNAL__",f"{external_source_only_count:,}")
+                .replace("__QA__",f"{int(status.get('full_resolution_review_pass',0)):,}")
+                .replace("__PROD__",f"{int(status.get('production_bucket_images',0)):,}")
+                .replace("__CARDS__","".join(gallery_cards)))
+            Path("gramsetu/candidate-preview-catalogue.html").write_text(gallery_html,encoding="utf-8")
 
         cur.execute("""
             INSERT INTO public.gramsetu_media_batches
