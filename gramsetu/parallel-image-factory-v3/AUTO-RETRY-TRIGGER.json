@@ -1,13 +1,13 @@
 {
   "project": "GramSetu",
-  "trigger": "OPENVERSE-COMMONS-V2.2 CATEGORY-AUDIT CANARY",
-  "strategy_version": "OPENVERSE-COMMONS-V2.2-CATEGORY-AUDIT",
+  "trigger": "OPENVERSE-COMMONS-V2.3 PROVIDER-OCR CANARY",
+  "strategy_version": "OPENVERSE-COMMONS-V2.3-PROVIDER-OCR",
   "max_wave": 20,
   "one_canary_only": true,
   "legacy_retry_history": "IMMUTABLE",
   "source_run_id": "48548207138",
-  "retry_attempt": 49,
-  "created_at": "2026-12-10T17:48:47.352Z",
-  "note": "V2.1 completed 20/20 workers but yielded 0 accepted images. V2.2 adds canonical category aliases, three category-aware Openverse queries and expanded Commons queries; it also records bounded source/OCR/download rejection evidence. Code commit 4901c20037c51edca3c8237b528e4223d485c53a passed preflight 48608330502. Run one fresh 20-SKU canary under this independent strategy-version counter. Preserve all legacy/V2/V2.1 attempt history. Do not scale automatically; do not relax OCR, brand, product-form or license gates. All candidates remain review-only.",
+  "retry_attempt": 50,
+  "created_at": "2026-12-10T17:56:46.406Z",
+  "note": "V2.2 completed 20/20 shards but produced 0 usable/hosted images; one wrong-product CRAFT-0088 source was rejected. V2.3 code commit 6ec91e80b90774a4f709498aa14809ff9ae2453a passed preflight 48609992826. V2.3 runs Bing/Openverse/Commons regardless of DDGS yield with independent provider caps, uses Tesseract word-confidence >=65 for OCR brand evidence, percent-encodes Unicode Referer URLs, and enforces lacquerware product form against brass/vajra false matches. Run one fresh 20-SKU canary under an independent strategy counter. Preserve all legacy/V2/V2.1/V2.2 history. Do not relax OCR/brand/product-form/license gates or scale automatically. Candidates remain review-only.",
   "next_step": "Dispatch one V2 manifest now that the V7 validator accepts STRATEGY-V2-CANARY manifests and aggregate is gated on prepare success."
 }
