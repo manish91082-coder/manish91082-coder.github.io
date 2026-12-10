@@ -1113,9 +1113,9 @@
     "OPP-0135": 1
   },
   "backlog": [],
-  "last_source_run": "48589939102",
-  "last_evaluated_at": "2026-12-10T17:49:04.875976+00:00",
-  "pending_ids_seen": 20,
+  "last_source_run": "48608750607",
+  "last_evaluated_at": "2026-12-10T17:57:01.578346+00:00",
+  "pending_ids_seen": 19,
   "retry_ids_selected": 0,
   "retry_ids_remaining": 0,
   "retry_ids_exhausted": [
@@ -4614,6 +4614,28 @@
       "MP-0090": 1,
       "KBR-04-012": 1,
       "CRAFT-0088": 1
+    },
+    "OPENVERSE-COMMONS-V2.3-PROVIDER-OCR": {
+      "KBR-04-009": 1,
+      "CRAFT-0066": 1,
+      "FRD-044": 1,
+      "FRD-017": 1,
+      "KBR-02-019": 1,
+      "KBR-03-005": 1,
+      "FRD-003": 1,
+      "FRD-051": 1,
+      "LOCAL-0015": 1,
+      "KBR-05-078": 1,
+      "KBR-05-001": 1,
+      "MP-0008": 1,
+      "MP-0053": 1,
+      "FRD-026": 1,
+      "FRD-061": 1,
+      "MP-0030": 1,
+      "FRD-033": 1,
+      "MP-0090": 1,
+      "KBR-04-012": 1,
+      "CRAFT-0088": 1
     }
   },
   "strategy_v2_canary_dispatched": true,
@@ -4640,8 +4662,8 @@
     "KBR-04-012",
     "CRAFT-0088"
   ],
-  "strategy_v2_canary_dispatched_at": "2026-12-10T17:49:04.876535+00:00",
-  "strategy_v2_canary_source_run": "48589939102",
+  "strategy_v2_canary_dispatched_at": "2026-12-10T17:57:01.579008+00:00",
+  "strategy_v2_canary_source_run": "48608750607",
   "strategy_v2_canary_history": [
     {
       "blocked_run_id": "48585720253",
@@ -4843,6 +4865,34 @@
       ],
       "dispatched_at": "2026-12-10T17:49:04.876535+00:00",
       "source_run": "48589939102"
+    },
+    "OPENVERSE-COMMONS-V2.3-PROVIDER-OCR": {
+      "dispatched": true,
+      "status": "QUEUED",
+      "selected_ids": [
+        "KBR-04-009",
+        "CRAFT-0066",
+        "FRD-044",
+        "FRD-017",
+        "KBR-02-019",
+        "KBR-03-005",
+        "FRD-003",
+        "FRD-051",
+        "LOCAL-0015",
+        "KBR-05-078",
+        "KBR-05-001",
+        "MP-0008",
+        "MP-0053",
+        "FRD-026",
+        "FRD-061",
+        "MP-0030",
+        "FRD-033",
+        "MP-0090",
+        "KBR-04-012",
+        "CRAFT-0088"
+      ],
+      "dispatched_at": "2026-12-10T17:57:01.579008+00:00",
+      "source_run": "48608750607"
     }
   }
 }

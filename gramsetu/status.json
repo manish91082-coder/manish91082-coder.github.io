@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T17:56:17.042Z",
+  "updated_at": "2026-12-10T17:57:01.582002+00:00",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V2.2 run 48608750607 completed successfully: 20/20 shards, Neon sync and Pages deployment 48608749705 succeeded. Discovery produced one raw remote candidate but 0 usable/hosted candidates; CRAFT-0088 was rejected by Source-QA as wrong product identity. 20 SKUs no-clean-match; 0 production-approved. V2.2 diagnostics: DDGS 3,243; Bing 586; Openverse 0; Commons 148; 55 bounded rejection samples. V2.3 remediation committed: provider-diverse execution regardless of DDGS count, confidence-aware OCR, Unicode-safe Referer, and lacquerware product-form gate. Preflight 48609992826 pending.",
+  "site_status": "Strategy V2 canary queued: 20 category-diversified SKUs; independent strategy counter; legacy attempts unchanged; Openverse broad licensed query + Wikimedia Commons simplified search; 20 workers; preview-only; production eligible 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -15118,7 +15118,7 @@
     "last_dispatcher_run_id": 48507969413,
     "latest_v7_run_id": "48240047371",
     "latest_v7_run_status": "SUCCESS",
-    "next_wave_policy": "OPENVERSE-COMMONS-V2.2-CATEGORY-AUDIT + BRAND-FREE-v2 + COMMERCIAL-CC-PUBLIC-DOMAIN + SOURCE-QA-v2",
+    "next_wave_policy": "OPENVERSE-COMMONS-V2.3-PROVIDER-OCR + BRAND-FREE-v2 + COMMERCIAL-CC-PUBLIC-DOMAIN + SOURCE-QA-v2",
     "next_wave_limit": 200,
     "requeue_failed_run_id": 48506777593,
     "requeue_allowed": true,
@@ -15129,8 +15129,8 @@
     "active_v7_run_status": "QUEUED",
     "retry_backlog": 0,
     "retry_backlog_before_next_dispatch": 781,
-    "last_dispatcher_source_run_id": "48589939102",
-    "active_manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-20261210T174904Z.json",
+    "last_dispatcher_source_run_id": "48608750607",
+    "active_manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-20261210T175701Z.json",
     "source_qa_hold_count": 82,
     "recovery_round": 12,
     "recovery_search_strategy": "V7_PROVIDER_DIAGNOSTICS + SOURCE_QA_REJECT-v2",
@@ -15159,26 +15159,20 @@
     "requeue_resolved": true
   },
   "active_v7_wave": {
-    "run_id": "48608750607",
-    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-20261210T174904Z.json",
+    "run_id": null,
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-20261210T175701Z.json",
     "requested_skus": 20,
     "shards_total": 20,
-    "shards_completed": 20,
-    "status": "COMPLETED",
+    "shards_completed": 0,
+    "status": "QUEUED",
     "dispatcher_run_id": null,
     "policy_version": "BRAND-FREE-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v6",
     "source_qa_gate": "SOURCE_QA_REJECT-v2",
     "commons_fallback": "WIKIMEDIA-COMMONS-v2",
     "filter_reasons_version": "V7-FILTER-REASONS-v1",
-    "strategy_version": "OPENVERSE-COMMONS-V2.2-CATEGORY-AUDIT",
-    "previous_wave_overlap": 0,
-    "shards_failed": 0,
-    "missing_shard_skus": 0,
-    "candidate_images": 0,
-    "pending_or_skipped": 20,
-    "aggregate_status": "SUCCESS",
-    "gallery_published": true
+    "strategy_version": "OPENVERSE-COMMONS-V2.3-PROVIDER-OCR",
+    "previous_wave_overlap": 0
   },
   "image_reconciliation": {
     "github_image_file_paths": 1553,
@@ -17314,7 +17308,7 @@
   },
   "strategy_v2_canary": {
     "status": "QUEUED",
-    "strategy_version": "OPENVERSE-COMMONS-V2.2-CATEGORY-AUDIT",
+    "strategy_version": "OPENVERSE-COMMONS-V2.3-PROVIDER-OCR",
     "requested_skus": 20,
     "selected_ids": [
       "KBR-04-009",
