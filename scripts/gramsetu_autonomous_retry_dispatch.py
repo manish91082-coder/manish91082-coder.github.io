@@ -131,7 +131,6 @@ for candidate in dashboard.get("visual_candidates",[]):
 # replacement and record these metrics only after hosted_preview_ids is built.
 state["repo_existing_webp_sku_ids_observed"]=len(repo_existing_webp_ids)
 state["repo_existing_webp_sku_ids_not_selected"]=len(repo_existing_webp_ids - hosted_preview_ids)
-state["repo_existing_webp_sku_ids_sample"]=sorted(repo_existing_webp_ids - hosted_preview_ids)[:50]
 # One-time hydration wave: reprocess external image URLs already discovered in Neon,
 # using the existing V7 download/OCR/product-form/brand/source QA pipeline. This is
 # a different operation from repeating the same web-search retry.
