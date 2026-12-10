@@ -38,6 +38,7 @@ jobs:
           worker=Path("scripts/gramsetu_fast_image_wave_v7.py").read_text()
           aggregate=Path("scripts/gramsetu_parallel_wave_aggregate_v7.py").read_text()
           dispatcher=Path("scripts/gramsetu_autonomous_retry_dispatch.py").read_text()
+          sync=Path("scripts/gramsetu_sync_v7_neon.py").read_text()
           dashboard=Path("gramsetu/index.html").read_text()
           assert "passes_critical_identity_gate" in worker
           assert "commons_image_search" in worker
