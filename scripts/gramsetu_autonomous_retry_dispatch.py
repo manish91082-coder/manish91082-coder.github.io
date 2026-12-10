@@ -105,15 +105,8 @@ existing_source_qa_hold_ids={str(x) for x in state.get("source_qa_hold_ids",[])}
 new_source_qa_hold_ids={str(x["product_id"]) for x in pending_rows if x.get("result")=="REJECTED_SOURCE_QA" and str(x["product_id"]) not in manual_qa_rejected_ids}
 source_qa_hold_ids=existing_source_qa_hold_ids | new_source_qa_hold_ids
 # Unique-SKU growth takes priority over creating more files for the same SKU.
-# Exclude every master SKU with any tracked WebP file, even when that older file
-# is not the currently selected Neon preview. Explicit manual retry resets override.
-repo_existing_webp_ids={p.stem for p in Path("gramsetu").rglob("*.webp") if p.is_file() and p.stem in master_by_id}
-repo_existing_skip_ids=repo_existing_webp_ids - manual_retry_reset_ids
-# Existing but unselected files may be poor matches; keep them eligible for a
-# replacement candidate. Only selected, non-rejected hosted previews are skipped.
-state["repo_existing_webp_sku_ids_observed"]=len(repo_existing_webp_ids)
-state["repo_existing_webp_sku_ids_not_selected"]=len(repo_existing_webp_ids - hosted_preview_ids)
-state["repo_existing_webp_sku_ids_sample"]=sorted(repo_existing_webp_ids - hosted_preview_ids)[:50]
+# Existing files are never enough to count as hosted previews; only the selected,
+# QA-non-rejected URL resolving to a tracked WebP path is a preview already served.
 repo_existing_webp_ids={p.stem for p in Path("gramsetu").rglob("*.webp") if p.is_file() and p.stem in master_by_id}
 repo_existing_skip_ids=repo_existing_webp_ids - manual_retry_reset_ids
 # Do not spend discovery attempts on SKUs whose selected candidate already points
