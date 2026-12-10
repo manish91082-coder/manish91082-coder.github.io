@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T17:49:04.879239+00:00",
+  "updated_at": "2026-12-10T17:53:00.897973+00:00",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -6879,9 +6879,9 @@
       "product_id": "KBR-05-049",
       "product_name": "पंचगव्य अभिषेक द्रव्य (Abhishek Solution)",
       "category": "panchagavya",
-      "image_url": "https://i.pinimg.com/originals/be/3c/f5/be3cf5d11088565d3e212610f19cd72e.jpg",
-      "source_page_url": "https://www.pinterest.com/pin/395190936023487445/",
-      "source_title": "Be more Rudolph | Rudolph quote, Rudolph, Christmas quotes [candidate 1]",
+      "image_url": "https://imgproxy.amodays.com/rnfnzDZH0HfD3cgLk4tDQrUzFCoPEva8wPQkIs7rb3c/rs:fill:1200:0:1/g:no/aHR0cHM6Ly9jZG4uYW1vbWFtYS5jb20vY2FkNzhkODRlODViNjJjN2Y2MDYxM2YyNTE0NDY4NmNlYmYzYjExZjUyOWQ5YzY4ZmE5NGIwZmQ3NjMxYmExOC5qcGc.jpg",
+      "source_page_url": "https://amodays.com/405949-25-rudolph-the-red-nosed-reindeer.html",
+      "source_title": "25 'Rudolph the Red Nosed Reindeer' Quotes Spanning Three Decades [candidate 3]",
       "asset_status": "REMOTE_CANDIDATE",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
@@ -6894,9 +6894,9 @@
       "product_id": "KBR-05-050",
       "product_name": "पंचगव्य मंदिर उपयोग पैक (Temple Utility Pack)",
       "category": "panchagavya",
-      "image_url": "https://www.usmagazine.com/wp-content/uploads/2018/06/duff-pigtails.jpg?w=1200&quality=55&strip=all",
-      "source_page_url": "https://www.usmagazine.com/celebrity-moms/pictures/hilary-duff-child-star-to-future-mommy-2011279/",
-      "source_title": "Hilary Duff Through the Years: Photos | Us Weekly [candidate 1]",
+      "image_url": "https://media.gettyimages.com/id/84783653/photo/hilary-duff-winner-of-the-movieline-young-hollywood-todays-superstar-award.jpg?s=612x612&w=gi&k=20&c=IiBxsFY_7FHl0NYYTX5MtHAiXBwKLslmuZBfKF19ooA=",
+      "source_page_url": "https://www.gettyimages.co.uk/photos/hillary-duff-young",
+      "source_title": "1,320 Hillary Duff Young Stock Photos, High-Res Pictures, and Images ... [candidate 2]",
       "asset_status": "REMOTE_CANDIDATE",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
@@ -13956,20 +13956,20 @@
     }
   },
   "latest_v7_run": {
-    "run_id": "48589939102",
+    "run_id": "48608750607",
     "requested_skus": 20,
-    "raw_candidate_images": 0,
+    "raw_candidate_images": 1,
     "candidate_images": 0,
     "usable_candidate_images_after_source_qa": 0,
-    "source_qa_rejected": 0,
-    "source_qa_rejected_after_audit": 0,
+    "source_qa_rejected": 1,
+    "source_qa_rejected_after_audit": 1,
     "worker_shard_failed": 0,
     "missing_shard_skus": 0,
-    "no_clean_match": 20,
+    "no_clean_match": 19,
     "pending_or_skipped": 20,
     "dashboard_candidates_added": 0,
     "production_eligible": 0,
-    "status": "NO_CLEAN_MATCH_AFTER_DISCOVERY",
+    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED",
     "workflow_status": "SUCCESS",
     "aggregate_status": "SUCCESS",
     "gallery_published": true,
@@ -13978,13 +13978,10 @@
     "shards_failed": 0,
     "source_qa_gate": "SOURCE_QA_REJECT-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v6",
-    "pages_deployment": "SUCCESS",
+    "pages_deployment": "PENDING",
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
-    "commons_license_sample": "",
-    "pages_deployment_run_id": "48589936171",
-    "ocr_runtime": "Tesseract 5.3.4 + eng verified",
-    "neon_sync": "SUCCESS"
+    "commons_license_sample": ""
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -14656,7 +14653,7 @@
     "source_audit_method": "Source-page product identity and SKU semantic check. Pixel-level visual inspection is not claimed."
   },
   "dashboard_reconciliation": {
-    "as_of": "2026-12-10T16:15:31.922209+00:00",
+    "as_of": "2026-12-10T17:53:00.649177+00:00",
     "source_of_truth": "Neon live SQL reconciliation; media, candidate, and production ledgers are separate and never summed.",
     "master_catalogue": {
       "total_skus": 1203,
@@ -14680,7 +14677,7 @@
       "production_bucket_objects": 0
     },
     "image_candidate_ledger": {
-      "rows": 2750,
+      "rows": 2751,
       "unique_skus": 765,
       "html_embedded_unique_skus": 81,
       "webp_ready_unique_skus": 553,
@@ -14688,7 +14685,7 @@
       "status_rows": {
         "HTML_EMBEDDED": 134,
         "PENDING": 32,
-        "REJECTED": 763,
+        "REJECTED": 764,
         "REMOTE_CANDIDATE": 998,
         "WEBP_READY": 823
       },
@@ -14699,8 +14696,8 @@
         "REMOTE_CANDIDATE": 612,
         "WEBP_READY": 553
       },
-      "webp_hashed_rows": 2640,
-      "webp_unique_hashes": 1369,
+      "webp_hashed_rows": 2641,
+      "webp_unique_hashes": 1370,
       "html_embedded_hashed_rows": 128
     },
     "selected_200_scope": {
@@ -14710,18 +14707,18 @@
       "pending_discovery_skus": 121
     },
     "latest_run": {
-      "run_id": "48589939102",
+      "run_id": "48608750607",
       "requested_skus": 20,
       "shards_completed": 20,
       "candidate_webp_files": 0,
       "pending_or_skipped": 20,
-      "source_qa_rejected": 0,
+      "source_qa_rejected": 1,
       "duplicate_binary_rejected": 0,
       "commons_candidates": 0,
       "commons_license_sample": "",
       "rights_status": "UNKNOWN",
       "production_eligible": 0,
-      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48589939102/gallery/"
+      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48608750607/gallery/"
     },
     "latest_candidate_grid": {
       "snapshot_records": 269,
@@ -14775,7 +14772,7 @@
       "asset_status_rows": {
         "HTML_EMBEDDED": 134,
         "PENDING": 32,
-        "REJECTED": 763,
+        "REJECTED": 764,
         "REMOTE_CANDIDATE": 998,
         "WEBP_READY": 823
       },
@@ -15160,12 +15157,12 @@
     "requeue_resolved": true
   },
   "active_v7_wave": {
-    "run_id": null,
+    "run_id": "48608750607",
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-20261210T174904Z.json",
     "requested_skus": 20,
     "shards_total": 20,
-    "shards_completed": 0,
-    "status": "QUEUED",
+    "shards_completed": 20,
+    "status": "COMPLETED",
     "dispatcher_run_id": null,
     "policy_version": "BRAND-FREE-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v6",
@@ -15173,7 +15170,13 @@
     "commons_fallback": "WIKIMEDIA-COMMONS-v2",
     "filter_reasons_version": "V7-FILTER-REASONS-v1",
     "strategy_version": "OPENVERSE-COMMONS-V2.2-CATEGORY-AUDIT",
-    "previous_wave_overlap": 0
+    "previous_wave_overlap": 0,
+    "shards_failed": 0,
+    "missing_shard_skus": 0,
+    "candidate_images": 0,
+    "pending_or_skipped": 20,
+    "aggregate_status": "SUCCESS",
+    "gallery_published": true
   },
   "image_reconciliation": {
     "github_image_file_paths": 1553,
@@ -15182,7 +15185,7 @@
     "media_assets_html_embedded_unique_skus": 81,
     "github_ids_overlapping_html_embedded": 79,
     "media_embedded_ids_not_found_as_github_sku_file": 2,
-    "candidate_ledger_rows": 2750,
+    "candidate_ledger_rows": 2751,
     "candidate_ledger_unique_skus": 765,
     "candidate_ledger_html_embedded_unique_skus": 81,
     "candidate_ledger_webp_ready_unique_skus": 553,
@@ -15206,7 +15209,7 @@
     "github_unique_webp_sku_ids": 720,
     "candidate_ledger_webp_ready_rows": 823,
     "candidate_ledger_remote_candidate_rows": 998,
-    "candidate_ledger_rejected_rows": 763,
+    "candidate_ledger_rejected_rows": 764,
     "candidate_ledger_pending_rows": 32,
     "candidate_ledger_html_embedded_rows": 134,
     "candidate_ledger_remote_candidate_unique_skus": 612,
@@ -15226,7 +15229,7 @@
     "reconciliation_basis": "Current GitHub recursive tree (all gramsetu .webp paths) + canonical status.json candidate set + live page rendering. Only currently selected candidate URLs that resolve to tracked GitHub WebP files count as hosted previews. Older files for 118 visible SKUs are not auto-selected because their prior QA/source provenance is not guaranteed."
   },
   "candidate_ledger": {
-    "rows": 2750,
+    "rows": 2751,
     "unique_skus": 765,
     "html_embedded_unique_skus": 81,
     "webp_ready_unique_skus": 553,
@@ -15234,7 +15237,7 @@
     "status_rows": {
       "HTML_EMBEDDED": 134,
       "PENDING": 32,
-      "REJECTED": 763,
+      "REJECTED": 764,
       "REMOTE_CANDIDATE": 998,
       "WEBP_READY": 823
     },
@@ -15245,8 +15248,8 @@
       "REMOTE_CANDIDATE": 612,
       "WEBP_READY": 553
     },
-    "webp_hashed_rows": 2640,
-    "webp_unique_hashes": 1369,
+    "webp_hashed_rows": 2641,
+    "webp_unique_hashes": 1370,
     "html_embedded_hashed_rows": 128
   },
   "media_assets_ledger": {
