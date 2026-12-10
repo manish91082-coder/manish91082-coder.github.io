@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T08:28:21.143Z",
+  "updated_at": "2026-12-10T08:29:47.168Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Active V7 run 48504247627: 19/20 discovery shards completed, one active, zero failed. Six interim source mismatches were quarantined in GitHub registry, Neon candidate ledger and public snapshot; alternative-source retries remain allowed. Pages deployment for the previous gallery and exact-manifest commit succeeded. Production eligible 0.",
+  "site_status": "V7 run 48504247627 completed successfully: 20/20 shards, aggregate SUCCESS, 12 raw candidates, 6 retained preview candidates, 6 source-QA rejected, 73 no-clean-match; Neon final sync SUCCESS and gallery commit 33cd409 published. GitHub Pages deployment SUCCESS via run 48504929350. Production eligible 0; candidate images remain review-only pending rights, visual and human approval.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -13961,10 +13961,11 @@
     "shards_completed": 20,
     "source_qa_gate": "SOURCE_QA_REJECT-v1",
     "product_form_gate_version": "SKU-FORM-GATES-v5",
-    "pages_deployment": "PENDING",
+    "pages_deployment": "SUCCESS",
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
-    "commons_license_sample": ""
+    "commons_license_sample": "",
+    "pages_deployment_run_id": 48504929350
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -14410,15 +14411,15 @@
     "rights_status": "UNKNOWN"
   },
   "pages_deployment_latest": {
-    "run_id": 48504246133,
-    "run_number": 1206,
-    "source_commit": "7a6c78aa128c9f6f57485b2a090b5e53bef39af1",
+    "run_id": 48504929350,
+    "run_number": 1211,
+    "source_commit": "1c013568fc956be03d9ace2d1f00d30e01c9cbc1",
     "status": "SUCCESS",
     "build_status": "SUCCESS",
     "deploy_status": "SUCCESS",
-    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48504246133",
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48504929350",
     "live_http_independently_verified": false,
-    "note": "GitHub Pages build and deployment succeeded for the exact-manifest retry dispatcher commit 7a6c78."
+    "note": "Pages build and deployment succeeded after the V7 gallery and status reconciliation commit."
   },
   "latest_resume_checkpoint": {
     "at": "2026-12-08T08:47:33.833Z",
@@ -15103,11 +15104,11 @@
     "next_wave_limit": 200,
     "requeue_failed_run_id": 48055972269,
     "requeue_allowed": true,
-    "last_successful_v7_run_id": 48055022579,
+    "last_successful_v7_run_id": 48504247627,
     "requeue_ids": 200,
     "requeue_reason": "Known worker syntax failure; attempts reset; use prior successful run only for backlog reconciliation.",
     "active_v7_run_id": 48504247627,
-    "active_v7_run_status": "IN_PROGRESS",
+    "active_v7_run_status": "COMPLETED_SUCCESS",
     "retry_backlog": 85,
     "retry_backlog_before_next_dispatch": 781,
     "last_dispatcher_source_run_id": "48501743809",
@@ -15137,8 +15138,8 @@
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261210T082402Z.json",
     "requested_skus": 85,
     "shards_total": 20,
-    "shards_completed": 19,
-    "status": "RUNNING",
+    "shards_completed": 20,
+    "status": "COMPLETED_SUCCESS",
     "dispatcher_run_id": 48504214509,
     "policy_version": "BRAND-FREE-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v6",
@@ -15147,12 +15148,15 @@
     "filter_reasons_version": "V7-FILTER-REASONS-v1",
     "previous_wave_overlap": 0,
     "source_run_id": "48501743809",
-    "active_shards": 1,
+    "active_shards": 0,
     "failed_shards": 0,
     "candidate_images": 6,
     "pending_or_skipped": 79,
     "aggregate_status": "SUCCESS",
-    "gallery_published": true
+    "gallery_published": true,
+    "source_qa_rejected": 6,
+    "no_clean_match": 73,
+    "production_eligible": 0
   },
   "image_reconciliation": {
     "github_image_file_paths": 1419,
@@ -16657,10 +16661,10 @@
     "updated_at": "2026-12-09T17:55:04.441Z"
   },
   "pages_deployment_in_progress": {
-    "run_id": 48504246133,
-    "source_commit": "7a6c78aa128c9f6f57485b2a090b5e53bef39af1",
+    "run_id": 48504929350,
+    "source_commit": "1c013568fc956be03d9ace2d1f00d30e01c9cbc1",
     "status": "SUCCESS",
-    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48504246133"
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48504929350"
   },
   "active_wave_interim_quarantine": {
     "run_id": 48504247627,
