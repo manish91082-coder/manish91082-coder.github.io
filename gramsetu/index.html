@@ -32,7 +32,7 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 <div class="card"><div class="num" id="kpi-queue">1,110</div><div class="label">Image refresh queue</div></div>
 <div class="card"><div class="num" id="kpi-selected">200</div><div class="label">Selected unique SKU scope</div></div>
 <div class="card"><div class="num" id="kpi-review-ready">73</div><div class="label">Selected SKUs with preview WebP / 200</div></div>
-<div class="card"><div class="num" id="kpi-review-total">210</div><div class="label">WebP-ready candidate records · 166 unique SKUs</div></div>
+<div class="card"><div class="num" id="kpi-review-total">210</div><div class="label" id="kpi-review-total-label">WEBP_READY candidate rows · unique SKUs</div></div>
 <div class="card"><div class="num" id="kpi-staged">7</div><div class="label">Cloud originals hash-verified</div></div>
 </div>
 <section class="panel"><h2>Master Catalogue Progress</h2>
@@ -49,8 +49,9 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 <div class="rule"><strong><span class="pill">CROP / RETOUCH</span> Removable branding</strong><div class="small">Brand केवल wrapper/label या किनारे पर हो तो product को बदले बिना crop/retouch करें और edit note दर्ज करें।</div></div>
 <div class="rule"><strong><span class="pill warning">DO NOT</span> Watermark हटाना</strong><div class="small">Photographer/copyright watermark न हटाएँ। ऐसी image reject करके clean alternative खोजें।</div></div>
 </div></section>
-<section class="panel"><h2>Neon WebP Review · Product Candidates</h2>
-<p class="small"><strong>Latest completed V7 recovery · run 48511476985:</strong> 20/20 discovery shards SUCCESS, aggregate SUCCESS, Neon sync SUCCESS; 5 raw WebP candidate files; 3 remain after source-QA audit; 2 source/product-form mismatches rejected; 11 SKUs remain no-clean-match or duplicate. Candidates are preview-only; rights and production approval remain pending.</p><p class="small"><a href="./parallel-image-factory-v3/runs/48511476985/gallery/">Open latest V7 gallery · 5 raw / 3 retained</a> · <a href="./parallel-image-factory-v3/runs/48511476985/gallery/results.json">Latest machine-readable results</a></p><p class="small"><strong>Next execution:</strong> bounded retry dispatcher continues up to 200 pending/no-clean-match SKUs per wave, records retry attempts and preserves terminal source-QA holds. Registry reconciliation 1,110/1,110 is ID accounting, not image-catalogue completion.</p><div id="candidate-grid" class="candidate-grid"><p class="small">Neon database से candidates load हो रहे हैं…</p></div>
+<section class="panel"><h2>Candidate Image Review · Hosted WebP & External Sources</h2>
+<p class="small"><strong>Latest completed V7 recovery · run 48511476985:</strong> 20/20 discovery shards SUCCESS, aggregate SUCCESS, Neon sync SUCCESS; 5 raw WebP candidate files; 3 remain after source-QA audit; 2 source/product-form mismatches rejected; 11 SKUs remain no-clean-match or duplicate. Candidates are preview-only; rights and production approval remain pending.</p><p class="small"><a href="./parallel-image-factory-v3/runs/48511476985/gallery/">Open latest V7 gallery · 5 raw / 3 retained</a> · <a href="./parallel-image-factory-v3/runs/48511476985/gallery/results.json">Latest machine-readable results</a></p><p class="small"><strong>Next execution:</strong> bounded retry dispatcher continues up to 200 pending/no-clean-match SKUs per wave, records retry attempts and preserves terminal source-QA holds. Registry reconciliation 1,110/1,110 is ID accounting, not image-catalogue completion.</p><p class="small" id="candidate-grid-stats">Candidate image counts are loading from the reconciled GitHub and Neon ledgers…</p>
+<div id="candidate-grid" class="candidate-grid"><p class="small">Neon database से candidates load हो रहे हैं…</p></div>
 <div id="pani-puri-example" class="small" style="margin-top:16px"></div>
 <p class="small" id="candidate-sync-note">Candidate image URLs central Neon database से पढ़े जाते हैं; source host बदलने पर preview टूट सकता है।</p></section>
 <section class="panel"><h2>Current Cloud & HTML Status</h2>
@@ -58,9 +59,11 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 <div class="row"><span>Cloud originals SHA-1 verified</span><strong><span id="val-sha1">7</span> / 7</strong></div>
 <div class="row"><span>Cloud originals SHA-256 verified</span><strong>7 / 7</strong></div>
 <div class="row"><span>Neon candidate ledger rows / unique SKUs</span><strong id="val-candidate-ledger">2,551 / 765</strong></div>
-<div class="row"><span>WebP-ready candidate rows / unique SKUs</span><strong id="val-review-webp">709 / 518</strong></div>
+<div class="row"><span>Neon WEBP_READY candidate rows / unique SKUs</span><strong id="val-review-webp">709 / 518</strong></div>
+<div class="row"><span>GitHub-hosted WebP previews in visible grid</span><strong id="val-hosted-webp">514</strong></div>
+<div class="row"><span>External source-only candidates, not hosted as WebP</span><strong id="val-remote-source">143</strong></div>
 <div class="row"><span>WebP rows with SHA-256 / distinct hashes</span><strong id="val-webp-hashes">2,439 / 1,293</strong></div>
-<div class="row"><span>Candidate HTML_EMBEDDED rows / unique SKUs</span><strong id="val-review-embeds">134 / 81</strong></div>
+<div class="row"><span>Candidate-ledger HTML_EMBEDDED rows / unique SKUs</span><strong id="val-review-embeds">134 / 81</strong></div>
 <div class="row"><span>Media asset ledger SHA-256 verified / unique SKUs</span><strong id="val-media-sha256">66 / 53</strong></div>
 <div class="row"><span>Media asset records / unique SKUs</span><strong>100 / 87</strong></div>
 <div class="row"><span>Media asset HTML flags / unique SKUs</span><strong>87 / 81</strong></div>
@@ -157,24 +160,39 @@ function renderCandidates(items, examples=[], rejectedIds=[]) {
     String(x.brand_status || x.visual_brand_status || "").toUpperCase() !== "REJECT" &&
     String(x.product_form_status || "").toUpperCase() !== "REJECT"
   );
-  // Newest discovery runs first so freshly synced SKU images surface immediately.
-  const runNumber = x => Number((String(x.image_url || "").match(/runs\/(\d+)\//) || [])[1] || 0);
+  const isHostedWebp = x => {
+    const url = String(x.image_url || "");
+    return url.startsWith("https://manish91082-coder.github.io/gramsetu/") && /\\.webp(?:$|[?#])/i.test(url);
+  };
+  const hostedItems = visibleItems.filter(isHostedWebp);
+  const sourceOnlyItems = visibleItems.filter(x => !isHostedWebp(x));
+  const stats = document.getElementById("candidate-grid-stats");
+  if (stats) {
+    stats.textContent = `${visibleItems.length.toLocaleString("en-IN")} unique visible candidate SKUs · ${hostedItems.length.toLocaleString("en-IN")} GitHub-hosted WebP previews · ${sourceOnlyItems.length.toLocaleString("en-IN")} external source-only candidates (not hosted as WebP) · production-approved: 0.`;
+  }
+  const runNumber = x => Number((String(x.image_url || "").match(/runs\\/(\\d+)\\//) || [])[1] || 0);
   visibleItems.sort((a, b) => runNumber(b) - runNumber(a));
   const grid = document.getElementById("candidate-grid");
   if (grid) {
     if (!visibleItems.length) {
       grid.innerHTML = '<p class="small">अभी कोई candidate image दर्ज नहीं है।</p>';
     } else {
-      grid.innerHTML = visibleItems.map(x => `
+      grid.innerHTML = visibleItems.map(x => {
+        const provenance = isHostedWebp(x) ? "GitHub-hosted WebP · preview only" : "External source · WebP not hosted";
+        const review = x.review_status === "VISUAL_QA_PASS" ? "automated visual QA pass · rights pending" :
+          (x.review_status === "VISUAL_QA_HOLD" || x.review_status === "SOURCE_QA_HOLD_PIXEL_QA_PENDING" ? "source QA hold · pixel/branding/rights QA pending" :
+          (((x.brand_status || x.visual_brand_status) === "PASS" && x.product_form_status === "PASS") ? "thumbnail screen pass · full-size QA pending" : "unverified candidate · pixel/form QA pending"));
+        return `
         <article class="candidate">
           <img loading="lazy" decoding="async" src="${String(x.image_url||"")}" alt="${String(x.product_name||x.product_id||"Product image").replace(/[&<>"']/g,"")}" referrerpolicy="no-referrer">
           <div class="meta">
             <strong>${String(x.product_name||"").replace(/[&<>"']/g,"")}</strong>
             <div class="small">${String(x.product_id||"")} · ${String(x.category||"")}</div>
-            <span class="status">${x.review_status === "VISUAL_QA_PASS" ? "AUTONOMOUS VISUAL QA PASS · rights pending" : (x.review_status === "VISUAL_QA_HOLD" || x.review_status === "SOURCE_QA_HOLD_PIXEL_QA_PENDING" ? "SOURCE QA HOLD · pixel/branding/rights QA pending" : (((x.brand_status || x.visual_brand_status) === "PASS" && x.product_form_status === "PASS") ? "Thumbnail screen PASS · full-size QA pending" : "Unverified candidate · pixel/form QA pending"))}</span>
+            <span class="status">${provenance} · ${review}</span>
             <div class="small"><a href="${String(x.source_page_url||"#")}" target="_blank" rel="noopener noreferrer">Source page</a></div>
           </div>
-        </article>`).join("");
+        </article>`;
+      }).join("");
     }
   }
   const e=document.getElementById("pani-puri-example");
@@ -196,6 +214,7 @@ async function refreshStatus() {
   const selected = audit.selected_200_scope || {};
   setText("kpi-review-ready", selected.preview_published_skus ?? p.selected_200_scope?.webp_review_assets_ready ?? 0);
   setText("kpi-review-total", ledger.status_rows?.WEBP_READY ?? p.review_webp_files ?? 0);
+  setLabel("kpi-review-total-label", `WEBP_READY candidate rows · ${Number(ledger.status_unique_skus?.WEBP_READY ?? 0).toLocaleString("en-IN")} unique SKUs`);
   setText("kpi-staged", p.cloud_staged_originals);
   setText("val-pending", p.photo_pending);
   setText("val-remote", p.remote_image_references);
@@ -206,6 +225,8 @@ async function refreshStatus() {
   setText("val-embedded", p.production_embedded_images ?? p.production_bucket_images ?? 0);
   setText("val-preview-embedded", media.html_embedded_unique_skus ?? p.image_reconciliation?.media_assets_html_embedded_unique_skus ?? 0);
   setText("val-candidates-visible", p.preview_candidate_visible_unique_skus ?? p.image_reconciliation?.candidate_visible_unique_skus ?? 0);
+  setText("val-hosted-webp", p.image_reconciliation?.candidate_grid_hosted_webp_unique_skus ?? 0);
+  setText("val-remote-source", p.image_reconciliation?.candidate_grid_external_source_only_unique_skus ?? 0);
   setLabel("val-candidate-ledger", `${ledger.rows ?? 0} / ${ledger.unique_skus ?? 0}`);
   setLabel("val-review-webp", `${ledger.status_rows?.WEBP_READY ?? 0} / ${ledger.status_unique_skus?.WEBP_READY ?? 0}`);
   setLabel("val-webp-hashes", `${ledger.webp_hashed_rows ?? 0} / ${ledger.webp_unique_hashes ?? 0}`);
