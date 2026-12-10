@@ -56,5 +56,17 @@ jobs:
           assert 'source_qa_hold_ids' in dispatcher
           assert 'if (status === "REJECTED" || brand === "REJECT" || form === "REJECT") return -100;' in dashboard
           assert 'for field in ["new_webp_files","review_webp_files"]' in aggregate
-          print("V7 syntax, source QA, terminal-reject retry exclusion, SKU alternative preference, truthful HTML counters and production approval gates: PASS")
+          # Dashboard selection and hydration contract: local GitHub WebP paths must
+          # outrank external sources when QA gates tie; rejected sources never win.
+          assert "github_pages_prefix" in dispatcher
+          assert "hosted_preview_ids=set()" in dispatcher
+          assert dispatcher.index("hosted_preview_ids=set()") < dispatcher.index("hosted_preview_ids.add(pid)") < dispatcher.index("len(repo_existing_webp_ids - hosted_preview_ids)")
+          assert "candidate_grid_hosted_webp_unique_skus" in sync
+          assert "candidate_grid_external_source_only_unique_skus" in sync
+          assert "publication_count_semantics" in sync
+          assert "new_html_embedded" not in aggregate
+          assert "candidate-grid-stats" in dashboard
+          assert "GitHub-hosted WebP · preview only" in dashboard
+          assert "External source · WebP not hosted" in dashboard
+          print("V7 syntax, retry ordering, candidate selection, hosted/source count separation, QA gates and publication semantics: PASS")
           PY
