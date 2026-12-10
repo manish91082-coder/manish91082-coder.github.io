@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T08:10:30.609657+00:00",
+  "updated_at": "2026-12-10T08:22:50.321Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next retry wave queued: 85 pending/no-clean-match SKUs from successful source run 48401293746; 20 workers; recovery backlog 85. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0.",
+  "site_status": "V7 run 48501743809 completed 20/20 shards; 12 raw candidates, 8 provisional after automated source QA. Manual source audit rejected four additional mismatched/editorial candidates (CRAFT-0057, FRD-062, MP-0172, MP-0175); four provisional candidates remain preview-only. 73 SKUs had no clean match. Neon quarantine and snapshot reconciliation are being applied. Production eligible 0; main HTML unchanged.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -822,13 +822,14 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48501743809/gallery/images/CRAFT-0057.webp",
       "source_page_url": "https://makerworld.com/en/models/427754-miniature-building-model",
       "source_title": "Miniature building model - Free 3D Print Model - MakerWorld",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48501743809",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48501743809/gallery/images/CRAFT-0057.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48501743809/gallery/images/CRAFT-0057.webp",
+      "source_qa_reason": "Generic 3D-printed building model does not establish a Khajuraho temple miniature or its architectural identity."
     },
     {
       "product_id": "CRAFT-0058",
@@ -1767,13 +1768,14 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48501743809/gallery/images/FRD-062.webp",
       "source_page_url": "https://swanvalleyhoney.com.au/amazing-facts-of-organic-raw-honey/",
       "source_title": "Organic Raw Honey | 11 Amazing Facts & Benefits",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48501743809",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48501743809/gallery/images/FRD-062.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48501743809/gallery/images/FRD-062.webp",
+      "source_qa_reason": "Editorial honey-benefits article is not an exact product listing or source evidence for a product-only honey image."
     },
     {
       "product_id": "FRD-063",
@@ -9807,13 +9809,14 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48501743809/gallery/images/MP-0172.webp",
       "source_page_url": "https://www.fabricxedge.com/product/poly-patch-twill-fabric-18-x-10-yd-rolls-black/",
       "source_title": "Poly Patch Twill Fabric 18″ x 10 yd Rolls Black | Fabric Accessories",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48501743809",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48501743809/gallery/images/MP-0172.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48501743809/gallery/images/MP-0172.webp",
+      "source_qa_reason": "Raw poly patch twill fabric roll does not establish the requested fabric-accessories SKU."
     },
     {
       "product_id": "MP-0173",
@@ -9852,13 +9855,14 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48501743809/gallery/images/MP-0175.webp",
       "source_page_url": "https://newbeihai.en.made-in-china.com/product/ctTUpnlYWQVg/China-Custom-Super-Soft-Fabric-Textile-Raw-Material-100-Polyester-Double-Sided.html",
       "source_title": "Custom Super Soft Fabric Textile Raw Material 100 Polyester Double ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48501743809",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48501743809/gallery/images/MP-0175.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48501743809/gallery/images/MP-0175.webp",
+      "source_qa_reason": "Raw polyester textile material is not evidence of the requested finished custom-size textile décor product."
     },
     {
       "product_id": "MP-0176",
@@ -13947,14 +13951,14 @@
     "requested_skus": 85,
     "raw_candidate_images": 12,
     "candidate_images": 8,
-    "usable_candidate_images_after_source_qa": 8,
+    "usable_candidate_images_after_source_qa": 4,
     "source_qa_rejected": 4,
-    "source_qa_rejected_after_audit": 4,
+    "source_qa_rejected_after_audit": 8,
     "no_clean_match": 73,
     "pending_or_skipped": 77,
-    "dashboard_candidates_added": 8,
+    "dashboard_candidates_added": 4,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED",
+    "status": "CANDIDATE_ONLY_MANUAL_SOURCE_AUDIT_COMPLETE",
     "workflow_status": "SUCCESS",
     "aggregate_status": "SUCCESS",
     "gallery_published": true,
@@ -13964,7 +13968,9 @@
     "pages_deployment": "PENDING",
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
-    "commons_license_sample": ""
+    "commons_license_sample": "",
+    "manual_source_rejected_after_audit": 4,
+    "provisional_candidates_after_manual_audit": 4
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -15530,7 +15536,7 @@
     "MP-0176": "Single-ingredient kodo flour was not the kodo-kutki blend; alternative source still allowed.",
     "KBR-06-097": "Cow-dung-cake-only pack was not the full village-industry mega pack; alternative source still allowed.",
     "MP-0029": "Mustard oil was not the Morena mustard commodity; alternative mustard-seed source still allowed.",
-    "CRAFT-0057": "Khajuraho temple miniature SKU matched a generic architectural model-making listing; no evidence the pictured model is Khajuraho temple architecture.",
+    "CRAFT-0057": "Khajuraho temple miniature SKU matched a generic architectural model-making listing; no evidence the pictured model is Khajuraho temple architecture. Additional V7 audit: Generic 3D-printed building model does not establish a Khajuraho temple miniature or its architectural identity.",
     "FRD-048": "Ghee source is a branded retail product/packaging image; brand-free loose product image required.",
     "KBR-04-004": "Biogas Heat Energy SKU matched a generic Pixabay search-results page, not an exact product/process image.",
     "KBR-04-005": "Compressed biogas SKU matched a commercial biogas plant listing; plant/equipment is not the compressed biogas product itself.",
@@ -15544,7 +15550,7 @@
     "KBR-01-100": "Hot chocolate dairy-base SKU matched a vegan hot-chocolate collection; wrong product form.",
     "MP-0059": "Kodo millet flour source is a branded/packaged retail listing; brand-free loose flour photo required.",
     "MP-0158": "Custard-apple pulp SKU matched a frozen-storage container article; wrong product.",
-    "MP-0172": "Fabric-accessories SKU matched a wedding-fabric editorial article, not a product photo. Additional Round 12 source exclusion: Generic fabric-gift category page does not prove the exact fabric-accessories SKU or a product-only image.",
+    "MP-0172": "Fabric-accessories SKU matched a wedding-fabric editorial article, not a product photo. Additional Round 12 source exclusion: Generic fabric-gift category page does not prove the exact fabric-accessories SKU or a product-only image. Additional V7 audit: Raw poly patch twill fabric roll does not establish the requested fabric-accessories SKU.",
     "KBR-03-063": "Cow-based broth SKU matched a branded RPI broth listing; exact product form not verified.",
     "KBR-03-071": "Cow-based SKU matched a Coach perfume listing; unrelated product.",
     "KBR-03-078": "Cow-based SKU matched a Honda Civic listing; unrelated product.",
@@ -15574,7 +15580,7 @@
     "KBR-04-071": "River Restoration Bio Solution SKU matched a branded supplier's generic biological-treatments category page; exact SKU product evidence absent.",
     "OPP-0053": "Peanut-oil SKU matched whole green gram/moong seeds; wrong product identity. Exclude this exact source and retry with peanut/groundnut oil product-only evidence.",
     "OPP-0112": "Home-care refill-pack SKU matched generic cosmetics stock imagery; no evidence of the requested refill/home-care product form.",
-    "MP-0175": "Custom-size textile décor SKU matched a generic textile manufacturer/product catalogue, not an exact textile décor item. Additional Round 12 source exclusion: Source is branded workwear/clothing, not the requested custom-size textile décor product.",
+    "MP-0175": "Custom-size textile décor SKU matched a generic textile manufacturer/product catalogue, not an exact textile décor item. Additional Round 12 source exclusion: Source is branded workwear/clothing, not the requested custom-size textile décor product. Additional V7 audit: Raw polyester textile material is not evidence of the requested finished custom-size textile décor product.",
     "FRD-024": "Generic lentils nutrition article/image does not establish split chana dal product form; exact SKU identity absent.",
     "KBR-02-016": "Cow-dung ash source is a named branded retail product listing; brand-free product-only source required.",
     "LOCAL-0061": "Culinary leafy-vegetable SKU matched a reference-only label product page, not the food item. Additional Round 12 source exclusion: Calibration label is unrelated to the culinary leafy-vegetable SKU.",
@@ -15584,7 +15590,7 @@
     "KBR-05-018": "Panchagavya bio-activator SKU matched an academic PDF/article, not a product image/source.",
     "LOCAL-0007": "Indori poha-jalebi combo SKU matched poha alone; jalebi component is absent from the source image/product.",
     "KBR-05-084": "Premium Ayurveda collection SKU matched an informational blog article, not a physical product collection.",
-    "FRD-062": "Honey is shown only in retail bottles; user requires product-only, unpackaged imagery. Additional Round 12 source exclusion: Editorial health article is not a product source and does not establish a genuine product-only honey photograph.",
+    "FRD-062": "Honey is shown only in retail bottles; user requires product-only, unpackaged imagery. Additional Round 12 source exclusion: Editorial health article is not a product source and does not establish a genuine product-only honey photograph. Additional V7 audit: Editorial honey-benefits article is not an exact product listing or source evidence for a product-only honey image.",
     "KBR-02-046": "Acoustic-guitar construction article/photo is unrelated to the cow-dung acoustic panel SKU; false semantic match.",
     "OPP-0111": "All-purpose cleaner is shown in a branded ECOTotal retail spray bottle; brand and packaging disallowed. Additional Round 12 source exclusion: Source title identifies Dr Clean branded retail product; violates brand-free product-only image policy.",
     "MP-0251": "IKEA-branded category-page image is not an exact Gwalior handmade rug SKU/product image; brand/source identity fails policy.",
@@ -15615,6 +15621,11 @@
         "source_title": "Miniature Architectural Model Making (JW-62) - 2026 Architectural Model Building, Commercial ...",
         "source_page_url": "https://juweimodel.en.made-in-china.com/product/UXuELorjYAWV/China-Miniature-Architectural-Model-Making-JW-62-.html",
         "reason": "Khajuraho temple miniature SKU matched a generic architectural model-making listing; no evidence the pictured model is Khajuraho temple architecture."
+      },
+      {
+        "source_title": "Miniature building model - Free 3D Print Model - MakerWorld",
+        "source_page_url": "https://makerworld.com/en/models/427754-miniature-building-model",
+        "reason": "Generic 3D-printed building model does not establish a Khajuraho temple miniature or its architectural identity."
       }
     ],
     "FRD-048": [
@@ -15904,6 +15915,11 @@
         "source_title": "Fabric Gift Items | SRG Creations",
         "source_page_url": "https://srgcreations.com.au/product/fabric-gift-items/",
         "reason": "Generic fabric-gift category page does not prove the exact fabric-accessories SKU or a product-only image."
+      },
+      {
+        "source_title": "Poly Patch Twill Fabric 18″ x 10 yd Rolls Black | Fabric Accessories",
+        "source_page_url": "https://www.fabricxedge.com/product/poly-patch-twill-fabric-18-x-10-yd-rolls-black/",
+        "reason": "Raw poly patch twill fabric roll does not establish the requested fabric-accessories SKU."
       }
     ],
     "KBR-03-063": [
@@ -16169,6 +16185,11 @@
         "source_title": "Custom Workwear & Branded Clothing | Textile Print",
         "source_page_url": "https://textileprint.ie/",
         "reason": "Source is branded workwear/clothing, not the requested custom-size textile décor product."
+      },
+      {
+        "source_title": "Custom Super Soft Fabric Textile Raw Material 100 Polyester Double Sided",
+        "source_page_url": "https://newbeihai.en.made-in-china.com/product/ctTUpnlYWQVg/China-Custom-Super-Soft-Fabric-Textile-Raw-Material-100-Polyester-Double-Sided.html",
+        "reason": "Raw polyester textile material is not evidence of the requested finished custom-size textile décor product."
       }
     ],
     "FRD-024": [
@@ -16264,6 +16285,11 @@
         "source_title": "Health Benefits of Honey - Is Manuka Honey Better?",
         "source_page_url": "https://healthjade.com/health-benefits-honey/",
         "reason": "Editorial health article is not a product source and does not establish a genuine product-only honey photograph."
+      },
+      {
+        "source_title": "Organic Raw Honey | 11 Amazing Facts & Benefits",
+        "source_page_url": "https://swanvalleyhoney.com.au/amazing-facts-of-organic-raw-honey/",
+        "reason": "Editorial honey-benefits article is not an exact product listing or source evidence for a product-only honey image."
       }
     ],
     "KBR-02-046": [
