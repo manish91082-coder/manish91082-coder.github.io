@@ -108,3 +108,42 @@ Also tightened `scripts/gramsetu_text_image_discovery.py`: blocks common unrelat
 - Manifest: `gramsetu/parallel-image-factory-v3/MANIFEST-V8-PENDING-100.json`. Existing V7 workflow is reused; 20 parallel shards; no new infrastructure.
 - No user-side approval step. Candidate images auto-publish to review gallery only after technical gates. Rights/semantic checks remain distinct from visual QA; production is not auto-enabled.
 - Do not rerun the completed 1,110-SKU manifest.
+
+
+## 7.16 ABC-I re-audit and additional coordination blockers — 10 December 2026
+
+### Current verified baseline (GitHub status.json + retry state + Neon)
+- Visible candidate SKUs: 657.
+- Currently selected URLs resolving to tracked GitHub-hosted WebP previews: 561.
+- External source-only candidate SKUs: 96.
+- Production-approved / rights-cleared: 0.
+- GitHub tree: 1,519 WebP paths, 720 unique SKU filename IDs, 799 duplicate/retry paths.
+- Master eligible queue: 1,110 unique SKUs; retry state contains 1,110 attempt entries. Attempt histogram: 259 at attempt 1, 124 at attempt 2, 211 at attempt 3, 12 at attempt 4, 4 at attempt 5, 500 at attempt 6.
+- Latest completed V7 run: 48548207138; 57 requested, 20/20 shards, 1 candidate, 56 no-clean-match, aggregate/gallery/Neon success. It is candidate-only, not a 57-image completion.
+- Latest dispatcher: 48550575747 completed with NO_RETRY_IDS for the 57 IDs in its selected latest backlog; it did not launch a new V7 run.
+- Pages deployment run 48551058942 succeeded. A later deployment for the latest commit is currently being built separately.
+- Neon public snapshot last updated 12:43:37Z, while canonical GitHub status.json was updated 12:56:36Z. The snapshot is stale by ~13 minutes and its embedded legacy sub-ledgers disagree with the newer status reconciliation. Do not use the snapshot's embedded 259/269/777 counters as current totals.
+
+### Additional blockers beyond A-I
+J. **Preflight regression harness failure (confirmed root cause).** Runs 48548815828, 48549230464 and 48550885904 failed at the policy-test step with `NameError: name 'sync' is not defined`. Python compilation passed; the inline test referenced `sync` without defining it in the workflow revision used by those runs. The workflow was patched at commit 79b230b41e708513cb22aa7776e7c8545acfde5b to load the sync script and retry-state file, and to trigger on its own workflow file. Run 48551422426 is the fresh validation of that patch; do not declare J closed until it finishes green.
+K. **Neon snapshot freshness / generation watermark.** The public snapshot lags status.json and retains older reconciliation structures. Add one run/commit watermark and generated_at to status, snapshot and page; publish snapshot only after GitHub aggregate commit, then deploy Pages; page must display the same watermark or explicitly show stale state.
+L. **Retry exhaustion and accounting mismatch.** All 1,110 IDs have attempt entries; 500 are exactly at attempt 6 in AUTO-RETRY-STATE, while status currently reports 563 exhausted. The 63-ID difference must be reconciled from explicit exhausted-ID sets, not inferred from counters. Latest selected 57-ID backlog was reported as 6/6 and dispatcher returned NO_RETRY_IDS. Never silently reset or inflate attempt counters. Category-specific Openverse/Commons queries are committed, but no positive candidate-yield proof yet; use a separate strategy-version attempt ledger (e.g. category-open-license-v2) so a materially different search method can be measured without erasing historical retry history.
+M. **Production rights/approval boundary.** 561 hosted images are review previews only. Rights cleared=0 and human approved=0. Production target cannot be claimed complete until rights and human approval are separately recorded. Keep review-preview completion separate from production completion.
+N. **Preflight-to-dispatch coordination gap.** The dispatcher can report success while selecting zero safe IDs. A successful dispatcher run is not a successful image wave. The orchestrator must gate V7 dispatch on: fresh preflight green, manifest >0, unique IDs, per-SKU strategy attempt available, no active run, and exact manifest commit hash. Record explicit NO_SAFE_IDS as a terminal control-plane result, not as a successful discovery wave.
+O. **Candidate and image ledgers are not transactionally aligned.** Candidate ledger (2,748 rows / 765 unique SKUs) and media_assets (100 rows / 87 unique SKUs in last Neon snapshot) are different ledgers. Do not equate HTML_EMBEDDED in either table with the 561 currently hosted previews. Reconciliation must join by SKU + canonical path + SHA-256 + run watermark.
+P. **HTML/static catalogue and dynamic candidate grid are different surfaces.** status reconciliation reports 79 static SKU image references and 657 dynamic candidate cards. The page must not label dynamic candidates as static product catalogue images or imply all are approved. Verify actual image network loads and unique SKU render count after each Pages deployment.
+Q. **Legacy baseline and current status drift.** CONTINUITY.md had stale baseline values (brand/form pass 63/61, older BRAND-FREE-v1 policy) while status.json is newer (64/62 and BRAND-FREE-v2). Canonical status.json plus live Neon SQL is the source of truth; continuity must be regenerated from those sources after each run.
+
+### Updated execution plan (dependency ordered)
+1. Close J: wait for run 48551422426 and inspect the actual test-step log. If green, record the commit SHA and pin it as the current preflight revision. If red, fix only the exact failed assertion and rerun preflight.
+2. Close K/O/P: introduce a single reconciliation watermark (source V7 run ID + Git commit SHA + generated_at). Refresh Neon snapshot from canonical status after aggregate commit; publish Pages only after snapshot sync. On the page show hosted-preview, external-source-only, unique repository files, duplicate paths and production-approved as distinct metrics.
+3. Close L/N: reconcile explicit attempt-6 IDs against exhausted IDs and the 57 latest-manifest IDs. Keep historical attempts immutable. Add strategy-version-scoped attempts for a materially new category-specific Openverse/Commons method. Select a 20-SKU canary only from IDs not terminally held and with a new strategy-version allowance. If no IDs qualify, do not dispatch.
+4. Execute canary only after steps 1–3. Capture provider query counts, raw candidate counts, exact-form QA pass/reject, distinct SHA-256, hosted WebP count, Neon rows and page render. Scale to 50, then 100, then larger batches only if candidate yield and QA precision are demonstrated.
+5. Continue preview coverage toward 1,000 unique SKUs; do not use duplicate files or external URLs to inflate progress. Then run rights clearance and human approval as a separate production phase.
+
+### Stop/go criteria
+- GO: green preflight; zero active V7 run; exact manifest committed; unique SKU IDs; strategy version recorded; QA/source/brand/product-form gates green; aggregate + Neon + Pages watermarks agree.
+- STOP: no eligible strategy-version IDs, stale Neon snapshot, missing manifest/run provenance, duplicate SKU/hash, failed preflight, or any attempt to promote UNKNOWN rights into production.
+
+### Honest completion statement
+At this checkpoint, 561/657 visible candidate SKUs have GitHub-hosted WebP previews; 96 are external-only; production-approved remains 0. The 1,110 eligible queue has attempt history for all IDs, but it is not image-complete. The immediate goal is to prove a higher-yield, category-specific search strategy and synchronize all three surfaces before scaling.
