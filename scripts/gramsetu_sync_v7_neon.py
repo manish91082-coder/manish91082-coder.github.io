@@ -168,6 +168,7 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             "production_bucket_objects":0
         }
         audit=status.get("dashboard_reconciliation",{})
+        audit["as_of"]=datetime.now(timezone.utc).isoformat()
         audit["image_candidate_ledger"]=status["candidate_ledger"]
         audit["media_assets_ledger"]=status["media_assets_ledger"]
         audit["public_snapshot"]={
@@ -265,7 +266,14 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             "media_embedded_ids_not_found_as_github_sku_file":len(media_html_ids-overlap_ids),
             "candidate_ledger_rows":cand_rows,
             "candidate_ledger_unique_skus":cand_skus,
-            "candidate_ledger_html_embedded_unique_skus":cand_embedded,
+            "candidate_ledger_webp_ready_rows":status_rows.get("WEBP_READY",0),
+            "candidate_ledger_remote_candidate_rows":status_rows.get("REMOTE_CANDIDATE",0),
+            "candidate_ledger_rejected_rows":status_rows.get("REJECTED",0),
+            "candidate_ledger_pending_rows":status_rows.get("PENDING",0),
+            "candidate_ledger_html_embedded_rows":status_rows.get("HTML_EMBEDDED",0),
+            "candidate_ledger_remote_candidate_unique_skus":status_unique_skus.get("REMOTE_CANDIDATE",0),
+            "candidate_ledger_pending_unique_skus":status_unique_skus.get("PENDING",0),
+            "candidate_ledger_html_embedded_unique_skus":status_unique_skus.get("HTML_EMBEDDED",0),
             "candidate_ledger_webp_ready_unique_skus":cand_webp,
             "candidate_ledger_rejected_unique_skus":cand_rejected,
             "candidate_visible_unique_skus":visible_count,
@@ -390,6 +398,15 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
                 f'Registry reconciliation 1,110/1,110 is ID accounting, not image-catalogue completion.</p>'
             )
             page=re.sub(r'<p class="small"><strong>Latest completed (?:V7 retry|V7 recovery|retry wave).*?</p>\s*<p class="small"><a href="\./parallel-image-factory-v3/runs/.*?</p>\s*<p class="small"><strong>(?:Next execution|Active execution):.*?</p>',latest_block,page,count=1,flags=re.S)
+            continuity_block=(
+                f'<p class="small" id="project-continuity-status">Canonical checkpoint updated {datetime.now(timezone.utc).date().isoformat()}: latest completed V7 run {latest_id}; '
+                f'{latest_candidates} source-QA-retained review candidates from {latest_raw_candidates} raw files; {latest_rejected} source-QA rejects; '
+                f'{latest_pending} no-clean-match or duplicate SKUs. Current candidate grid: {visible_count} visible unique SKUs, '
+                f'{hosted_webp_count} GitHub-hosted WebP previews and {external_source_only_count} external source-only references. '
+                f'Production-approved: 0. Historical run galleries are archive records and must not be added to current counts. '
+                f'Registry 1,110/1,110 is SKU-ID accounting, not image-catalogue completion.</p>'
+            )
+            page=re.sub(r'<p class="small" id="project-continuity-status">.*?</p>',continuity_block,page,count=1,flags=re.S)
             html_path.write_text(page,encoding="utf-8")
 
         cur.execute("""
