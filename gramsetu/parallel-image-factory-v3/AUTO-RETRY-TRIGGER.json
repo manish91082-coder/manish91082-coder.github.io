@@ -1,11 +1,11 @@
 {
   "project": "GramSetu",
-  "trigger": "continue non-hosted no-clean-match recovery after 100-SKU external hydration",
+  "trigger": "continue safe no-clean-match recovery after V7 run 48520299452",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-10T09:59:22.134Z",
-  "retry_attempt": 38,
-  "note": "ROUND 23: hydration run 48518471019 completed 100 SKUs, 20/20 shards, 31 raw candidates, 26 retained, 4 source-QA rejected, 70 no-clean-match. 23 new unique SKU image files were added; hosted preview count increased to 550 and external-only reduced to 107. The 70 unresolved IDs are not hosted and remain eligible for a normal alternate-query retry; do not repeat the same preseed URL hydration. Existing hosted SKUs and terminal QA rejects remain excluded.",
-  "source_run_id": "48518471019",
-  "next_step": "Dispatch only non-hosted pending SKUs using new V7 search variants, then reconcile unique SKU file growth, Neon, candidate gallery and QA-pass catalogue."
+  "created_at": "2026-12-10T10:02:20.783Z",
+  "retry_attempt": 39,
+  "note": "ROUND 24: V7 run 48520299452 completed 70 SKUs across 20/20 shards; 4 raw candidates, 3 retained, 1 source-QA rejected, 66 no-clean-match, 0 worker failures. Hosted preview count now 552, external-only 105, unique GitHub SKU filenames 718. Continue only non-hosted safe pending SKUs; skip all existing hosted WebP IDs and terminal source-QA rejects. Do not repeat the one-time preseed hydration version.",
+  "source_run_id": "48520299452",
+  "next_step": "Dispatch the remaining safe no-clean-match SKUs with next V7 search attempt; preserve all QA gates and reconcile only unique SKU growth."
 }
