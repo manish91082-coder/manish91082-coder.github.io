@@ -848,7 +848,12 @@ def process(payload):
             webp=b.getvalue(); wsha=hashlib.sha256(webp).hexdigest()
             target=IMG/f"{sku}.webp"
             return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"image_path":str(target),"image_bytes":webp,"source_page_url":cand["source_page_url"],"source_image_url":cand["image_url"],"source_title":cand["title"],"source_sha256":sha,"webp_sha256":wsha,"width":im.width,"height":im.height,"ocr_text":words,"candidates_checked":tried,"search_diagnostics":item.get("_search_diagnostics",{}),"download_rejections":download_rejections,"license_name":cand.get("license_name",""),"license_url":cand.get("license_url",""),"artist":cand.get("artist",""),"review_status":"UNVERIFIED_CANDIDATE_ONLY","human_approved":False,"production_eligible":False}
-        except Exception:
+        except Exception as exc:
+            # Missing Tesseract is an infrastructure limitation, not a worker crash.
+            # Fail closed: never accept an image without the mandatory OCR/brand screen.
+            if type(exc).__name__ == "TesseractNotFoundError" or "tesseract is not installed" in str(exc).lower():
+                reject_download("ocr_unavailable")
+                break
             reject_download("download_or_decode_error"); continue
     return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"result":"NO_CLEAN_MATCH","candidates_checked":tried,"search_diagnostics":item.get("_search_diagnostics",{}),"download_rejections":download_rejections}
 items=manifest["items"]
