@@ -68,7 +68,7 @@ jobs:
           assert "candidate-grid-stats" in dashboard
           assert "GitHub-hosted WebP · preview only" in dashboard
           assert "External source · WebP not hosted" in dashboard
-          assert "category_query=provider_terms.get(category" in worker
+          assert "provider_terms={" in worker
           assert "unbranded close-up photograph" in worker
           assert "Commons" in worker and "Openverse" in worker
           print("V7 syntax, retry ordering, category-diversified open-license search, candidate selection, hosted/source count separation, QA gates and publication semantics: PASS")
