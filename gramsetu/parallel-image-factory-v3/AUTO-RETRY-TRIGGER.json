@@ -1,11 +1,11 @@
 {
   "project": "GramSetu",
-  "trigger": "run runtime-validated retry dispatcher after ABC-I blocker audit",
+  "trigger": "next bounded recovery after successful 59-SKU run 48546861041; switch from repeated generic search to source-pool escalation for exhausted/no-clean-match SKUs",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-10T12:33:24.153Z",
-  "retry_attempt": 42,
-  "note": "ROUND 27: dispatcher use-before-definition was fixed; GitHub preflight run 48546704020 passed Python compilation and policy checks. Last successful source V7 48521703855 processed 60 SKUs (1 retained, 59 no-clean-match). Persistent retry backlog is 60. Re-run bounded dispatcher now; only proceed to next V7 run after dispatcher queue build, commit, and main manifest visibility succeeds. Do not report publication goal complete until all exit criteria pass.",
-  "source_run_id": "48521703855",
-  "next_step": "Execute corrected dispatcher. Confirm READY with manifest path and selected <=200 IDs; ensure unique IDs; commit state/manifest/status; dispatch exact committed 20-worker manifest; then reconcile Neon + GitHub + Pages."
+  "created_at": "2026-12-10T12:41:08.950Z",
+  "retry_attempt": 43,
+  "note": "ROUND 28: corrected dispatcher run 48546815657 SUCCESS; V7 48546861041 SUCCESS, 59/59 SKUs, 20/20 shards, 2 candidates retained, 57 no-clean-match. Previous generic search round has low yield. Preserve exact source-QA rejects; prioritize no-clean-match SKUs with attempt budget remaining and max-retry SKUs only via distinct new source-pool/hydration mode, not repeated identical search. The preflight now guards dispatcher hosted-preview ordering and count-semantics. Production promotion remains blocked pending rights and QA.",
+  "source_run_id": "48546861041",
+  "next_step": "Dispatch safe pending IDs from latest results, and stage a separate diversified source recovery wave using Neon preseed image URLs, Wikimedia Commons/Openverse candidate APIs with commercial-licence requirement, and curated manufacturer/marketplace product pages; maintain one candidate per SKU and exact source provenance."
 }
