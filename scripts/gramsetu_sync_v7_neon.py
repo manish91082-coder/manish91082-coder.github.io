@@ -114,13 +114,18 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             FROM public.gramsetu_image_candidates
             WHERE image_url IS NOT NULL
             ORDER BY product_id,
+              CASE WHEN asset_status='REJECTED' OR product_form_status='REJECT'
+                     OR visual_brand_status='REJECT' THEN 0 ELSE 1 END DESC,
+              CASE product_form_status WHEN 'PASS' THEN 2 WHEN 'PENDING' THEN 1 ELSE 0 END DESC,
+              CASE visual_brand_status WHEN 'PASS' THEN 2 WHEN 'PENDING' THEN 1 ELSE 0 END DESC,
+              CASE WHEN image_url LIKE 'https://manish91082-coder.github.io/gramsetu/%.webp'
+                     AND public_object_key LIKE 'gramsetu/%' THEN 1 ELSE 0 END DESC,
               CASE asset_status WHEN 'HTML_EMBEDDED' THEN 5 WHEN 'WEBP_READY' THEN 4
                 WHEN 'BINARY_DOWNLOADED' THEN 3 WHEN 'REMOTE_CANDIDATE' THEN 2
                 WHEN 'PENDING' THEN 1 ELSE 0 END DESC,
-              CASE product_form_status WHEN 'PASS' THEN 2 WHEN 'PENDING' THEN 1 ELSE 0 END DESC,
-              CASE visual_brand_status WHEN 'PASS' THEN 2 WHEN 'PENDING' THEN 1 ELSE 0 END DESC,
               updated_at DESC
         """)
+        # Prefer non-rejected candidates with stronger product/brand gates; when gates tie, prefer an existing GitHub-hosted WebP over an external source URL. This prevents a newer remote reference from shadowing an already-published local image.
         visual_candidates=[]
         for row in cur.fetchall():
             (pid,pname,category,image_url,source_page_url,source_title,asset_status,
