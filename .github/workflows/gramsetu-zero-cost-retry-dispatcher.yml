@@ -40,12 +40,13 @@ jobs:
           import json
           d=json.load(open('/tmp/gramsetu-dispatch.json'))
           print("dispatch="+d.get("dispatch","UNKNOWN"))
-          print("manifest="+d.get("manifest",""))
           PY
       - name: Commit retry queue with race-safe refresh and retry
+        id: commit
         if: steps.queue.outputs.dispatch == 'READY'
         env:
           GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -54,8 +55,6 @@ jobs:
             echo "Retry queue commit attempt $attempt/5"
             git fetch origin main
             git reset --hard origin/main
-            # The preflight queue pass leaves an untracked manifest in the checkout.
-            # Remove only untracked AUTO-RETRY manifests before recomputing from fresh main.
             git clean -f -- 'gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-*.json'
             python scripts/gramsetu_autonomous_retry_dispatch.py | tee /tmp/gramsetu-dispatch-retry.json
             dispatch="$(python -c 'import json; print(json.load(open("/tmp/gramsetu-dispatch-retry.json")).get("dispatch","UNKNOWN"))')"
@@ -63,19 +62,37 @@ jobs:
               echo "Dispatcher returned $dispatch after refreshing main; no new wave will be committed."
               exit 0
             fi
-            git add gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-*.json gramsetu/parallel-image-factory-v3/AUTO-RETRY-STATE.json gramsetu/parallel-image-factory-v3/EXECUTE-V7.json gramsetu/status.json
-            git commit -m "GramSetu: queue bounded zero-cost autonomous retry wave" || true
+            manifest="$(python -c 'import json; print(json.load(open("/tmp/gramsetu-dispatch-retry.json")).get("manifest",""))')"
+            test -n "$manifest"
+            git add "$manifest" gramsetu/parallel-image-factory-v3/AUTO-RETRY-STATE.json gramsetu/parallel-image-factory-v3/EXECUTE-V7.json gramsetu/status.json
+            git commit -m "GramSetu: queue bounded zero-cost autonomous retry wave"
             if git push origin HEAD:main; then
-              echo "Retry manifest committed and pushed."
-              exit 0
+              echo "Retry manifest committed and pushed: $manifest"
+              for verify_attempt in 1 2 3 4 5 6 7 8 9 10; do
+                remote_manifest="$(gh api "repos/$GITHUB_REPOSITORY/contents/gramsetu/parallel-image-factory-v3/EXECUTE-V7.json?ref=main" --jq .content | tr -d '\n' | base64 --decode | python -c 'import json,sys; print(json.load(sys.stdin)["manifest_path"])' || true)"
+                if [ "$remote_manifest" = "$manifest" ]; then
+                  gh api "repos/$GITHUB_REPOSITORY/contents/$manifest?ref=main" >/dev/null
+                  echo "Verified main EXECUTE-V7 manifest is visible: $manifest"
+                  echo "manifest=$manifest" >> "$GITHUB_OUTPUT"
+                  exit 0
+                fi
+                echo "Waiting for main manifest visibility (attempt $verify_attempt/10); remote=$remote_manifest"
+                sleep 2
+              done
+              echo "::error::Pushed manifest is not visible in main; refusing to dispatch a stale run."
+              exit 1
             fi
             echo "Main advanced during push; refreshing and recomputing retry queue."
             sleep $((attempt * 2))
           done
           echo "Unable to push retry queue after five fresh-main attempts."
           exit 1
-      - name: Dispatch the existing 20-worker V7 matrix
-        if: steps.queue.outputs.dispatch == 'READY'
+      - name: Dispatch the exact committed 20-worker V7 manifest
+        if: steps.queue.outputs.dispatch == 'READY' && steps.commit.outputs.manifest != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run gramsetu-image-factory-v7.yml --ref main
+          MANIFEST_PATH: ${{ steps.commit.outputs.manifest }}
+        run: |
+          set -euo pipefail
+          test -n "$MANIFEST_PATH"
+          gh workflow run gramsetu-image-factory-v7.yml --ref main -f manifest_path="$MANIFEST_PATH"
