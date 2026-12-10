@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T09:51:24.260713+00:00",
+  "updated_at": "2026-12-10T09:57:00.441Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next retry wave queued: 100 pending/no-clean-match SKUs from successful source run 48517198797; 20 workers; recovery backlog 100. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0.",
+  "site_status": "Latest completed V7 run 48518471019: 100 external candidate-hydration SKUs processed across 20/20 shards; 31 raw candidates, 26 retained after source QA, 4 rejected, 70 no-clean-match. Neon sync and GitHub gallery publication succeeded. 23 new unique SKU image files were added (714 to 717). Current candidate grid: 657 visible unique SKUs, 550 GitHub-hosted WebP previews, 107 external source-only references. Visual QA-pass catalogue: 63 SKUs, 34 with recorded dimensions >=400x400px; rights pending for all 63. Production-approved 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -14640,7 +14640,7 @@
     "source_audit_method": "Source-page product identity and SKU semantic check. Pixel-level visual inspection is not claimed."
   },
   "dashboard_reconciliation": {
-    "as_of": "2026-12-10T09:51:24.068239+00:00",
+    "as_of": "2026-12-10T09:57:00.441Z",
     "source_of_truth": "Neon live SQL reconciliation; media, candidate, and production ledgers are separate and never summed.",
     "master_catalogue": {
       "total_skus": 1203,
@@ -16759,11 +16759,33 @@
     "repo_webp_file_paths": 1506,
     "repo_unique_sku_filenames": 717,
     "duplicate_or_retry_file_paths": 789,
-    "note": "Generated files, unique SKU images, hosted preview candidates, external source references, and production-approved images are separate counts. Only selected candidate URLs resolving to tracked GitHub WebP files count as hosted previews."
+    "note": "Generated files, unique SKU images, hosted preview candidates, external source references, visual QA-pass images, and production-approved images are separate counts."
   },
   "count_reconciliation_updated_at": "2026-12-10T09:41:02.159Z",
   "legacy_metric_semantics": {
     "new_webp_files": "Historical cumulative generated-output counter; includes retries and duplicate SKU paths. Not a unique-SKU or live-gallery count.",
     "new_html_embedded": "Legacy cumulative counter; not the current production-approved image count. Use image_reconciliation and publication_count_semantics."
+  },
+  "visual_qa_pass": {
+    "media_asset_rows": 69,
+    "unique_skus": 63,
+    "dimension_verified_skus": 34,
+    "rights_pending_skus": 63,
+    "production_approved_skus": 0,
+    "source_table": "gramsetu_media_assets",
+    "gate": "pixel_review_status=PASS AND product_match_status=PASS AND brand_review_status=PASS"
+  },
+  "qa_pass_catalogue": {
+    "html_path": "gramsetu/qa-pass-image-catalogue.html",
+    "unique_skus": 63,
+    "dimension_verified_skus": 34,
+    "rights_pending_skus": 63,
+    "production_approved_skus": 0
+  },
+  "candidate_preview_catalogue": {
+    "html_path": "gramsetu/candidate-preview-catalogue.html",
+    "unique_hosted_sku_previews": 550,
+    "external_source_only_skus": 107,
+    "production_approved_skus": 0
   }
 }
