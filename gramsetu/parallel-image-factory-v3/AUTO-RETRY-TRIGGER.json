@@ -1,13 +1,13 @@
 {
   "project": "GramSetu",
-  "trigger": "RETRY SAME OPENVERSE-COMMONS-V2 CANARY AFTER PREPARE-GATE FIX",
+  "trigger": "RETRY V2 CANARY AFTER DISPATCHER PREPARE-RECOVERY FIX",
   "strategy_version": "OPENVERSE-COMMONS-V2",
   "max_wave": 20,
   "one_canary_only": true,
   "legacy_retry_history": "IMMUTABLE",
   "source_run_id": "48548207138",
-  "retry_attempt": 46,
-  "created_at": "2026-12-10T15:56:20.082Z",
-  "note": "Previous run 48585720253 failed before discovery because V7 prepare accepted only AUTO-RETRY manifest names. No workers ran. The 20 V2 strategy counters were reverted as no attempt occurred. Re-select the same category-diversified 20 IDs with the independent V2 counter; do not reset legacy attempts, do not auto-scale, and keep outputs review-only.",
+  "retry_attempt": 47,
+  "created_at": "2026-12-10T15:58:27.507Z",
+  "note": "Preflight 48586725096 passed. The dispatcher now recognizes a known prepare-only failure (48585720253) with zero discovery workers, reuses the prior successful V7 source run, and preserves legacy attempts. Rebuild the same category-diversified 20-SKU V2 canary exactly once. No automatic scale-up.",
   "next_step": "Dispatch one V2 manifest now that the V7 validator accepts STRATEGY-V2-CANARY manifests and aggregate is gated on prepare success."
 }
