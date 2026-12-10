@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T08:25:29.209Z",
+  "updated_at": "2026-12-10T08:26:04.393Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Pages deployment SUCCESS for V7 gallery run 48501743809 (Pages run 48502144253). Retry dispatcher repaired: new V7 run 48504247627 is processing the exact committed manifest MANIFEST-AUTO-RETRY-20261210T082402Z.json; prepare SUCCESS, 20/20 discovery jobs started. Four mismatched candidates quarantined; four provisional remain from prior run. Production eligible 0.",
+  "site_status": "Pages build/deploy SUCCESS for commit 7a6c78 (run 48504246133). New exact-manifest V7 run 48504247627 is processing 85 retry SKUs: 17/20 discovery shards completed, 3 active, 0 failed. Prior run 485017 manual source audit quarantined four mismatches; four provisional candidates remain, rights and human review pending. Production eligible 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -14417,14 +14417,15 @@
     "rights_status": "UNKNOWN"
   },
   "pages_deployment_latest": {
-    "run_id": 48502144253,
-    "source_commit": "15df0db93da0646bc720ee4c47c82a24064b9889",
+    "run_id": 48504246133,
+    "run_number": 1206,
+    "source_commit": "7a6c78aa128c9f6f57485b2a090b5e53bef39af1",
     "status": "SUCCESS",
     "build_status": "SUCCESS",
     "deploy_status": "SUCCESS",
-    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48502144253",
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48504246133",
     "live_http_independently_verified": false,
-    "note": "Pages build and deployment succeeded for V7 gallery commit 15df0db. New retry manifest commit 7a6c78 is being deployed separately."
+    "note": "GitHub Pages build and deployment succeeded for the exact-manifest retry dispatcher commit 7a6c78."
   },
   "latest_resume_checkpoint": {
     "at": "2026-12-08T08:47:33.833Z",
@@ -15143,7 +15144,7 @@
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261210T082402Z.json",
     "requested_skus": 85,
     "shards_total": 20,
-    "shards_completed": 0,
+    "shards_completed": 17,
     "status": "RUNNING",
     "dispatcher_run_id": 48504214509,
     "policy_version": "BRAND-FREE-v2",
@@ -15152,7 +15153,9 @@
     "commons_fallback": "WIKIMEDIA-COMMONS-v1",
     "filter_reasons_version": "V7-FILTER-REASONS-v1",
     "previous_wave_overlap": 0,
-    "source_run_id": "48501743809"
+    "source_run_id": "48501743809",
+    "active_shards": 3,
+    "failed_shards": 0
   },
   "image_reconciliation": {
     "github_image_file_paths": 1408,
@@ -16629,7 +16632,7 @@
   "pages_deployment_in_progress": {
     "run_id": 48504246133,
     "source_commit": "7a6c78aa128c9f6f57485b2a090b5e53bef39af1",
-    "status": "IN_PROGRESS",
+    "status": "SUCCESS",
     "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48504246133"
   }
 }
