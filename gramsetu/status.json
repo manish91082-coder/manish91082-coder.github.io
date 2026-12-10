@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T15:57:39.494Z",
+  "updated_at": "2026-12-10T15:58:45.246052+00:00",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Strategy V2 canary is retryable after prepare-only gate failure 48585720253. No discovery workers ran; strategy attempt counters were reverted. The dispatcher now explicitly recognizes this blocked-before-discovery state and will reuse the last successful V7 source run to rebuild the same 20-SKU canary. Legacy attempts remain immutable.",
+  "site_status": "Strategy V2 canary queued: 20 category-diversified SKUs; independent strategy counter; legacy attempts unchanged; Openverse broad licensed query + Wikimedia Commons simplified search; 20 workers; preview-only; production eligible 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -15124,7 +15124,7 @@
     "retry_backlog": 0,
     "retry_backlog_before_next_dispatch": 781,
     "last_dispatcher_source_run_id": "48548207138",
-    "active_manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-20261210T155308Z.json",
+    "active_manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-20261210T155845Z.json",
     "source_qa_hold_count": 82,
     "recovery_round": 12,
     "recovery_search_strategy": "V7_PROVIDER_DIAGNOSTICS + SOURCE_QA_REJECT-v2",
@@ -15154,7 +15154,7 @@
   },
   "active_v7_wave": {
     "run_id": null,
-    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-20261210T155308Z.json",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-20261210T155845Z.json",
     "requested_skus": 20,
     "shards_total": 20,
     "shards_completed": 0,
@@ -17298,7 +17298,7 @@
     "note": "These 409 are not automatically eligible; pending state, hosted-preview coverage, active-run and strategy-version checks still apply."
   },
   "strategy_v2_canary": {
-    "status": "BLOCKED_PREPARE_GATE_RETRYABLE",
+    "status": "QUEUED",
     "strategy_version": "OPENVERSE-COMMONS-V2",
     "requested_skus": 20,
     "selected_ids": [
@@ -17324,9 +17324,6 @@
       "CRAFT-0088"
     ],
     "legacy_attempt_counters_preserved": true,
-    "automatic_scale_up": false,
-    "blocked_run_id": "48585720253",
-    "worker_discovery_started": false,
-    "strategy_attempts_reverted": true
+    "automatic_scale_up": false
   }
 }
