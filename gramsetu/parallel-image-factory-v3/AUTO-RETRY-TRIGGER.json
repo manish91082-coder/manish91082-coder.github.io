@@ -1,13 +1,13 @@
 {
   "project": "GramSetu",
-  "trigger": "OPENVERSE-COMMONS-V2 category-diversified single canary after legacy retry exhaustion",
+  "trigger": "RETRY SAME OPENVERSE-COMMONS-V2 CANARY AFTER PREPARE-GATE FIX",
   "strategy_version": "OPENVERSE-COMMONS-V2",
   "max_wave": 20,
   "one_canary_only": true,
   "legacy_retry_history": "IMMUTABLE",
   "source_run_id": "48548207138",
-  "retry_attempt": 45,
-  "created_at": "2026-12-10T15:52:41.790Z",
-  "note": "Dispatch exactly one 20-SKU canary from unique non-hosted, non-terminally-rejected master IDs using an independent strategy_attempts counter. Do not reset legacy attempts, do not auto-scale, keep all outputs review-only, and retain rights/human approval gates.",
-  "next_step": "Use broader Openverse licensed search and simplified Wikimedia Commons search; record provider errors, raw results, QA rejections, unique WebP yield, Neon sync and HTML rendering."
+  "retry_attempt": 46,
+  "created_at": "2026-12-10T15:56:20.082Z",
+  "note": "Previous run 48585720253 failed before discovery because V7 prepare accepted only AUTO-RETRY manifest names. No workers ran. The 20 V2 strategy counters were reverted as no attempt occurred. Re-select the same category-diversified 20 IDs with the independent V2 counter; do not reset legacy attempts, do not auto-scale, and keep outputs review-only.",
+  "next_step": "Dispatch one V2 manifest now that the V7 validator accepts STRATEGY-V2-CANARY manifests and aggregate is gated on prepare success."
 }
