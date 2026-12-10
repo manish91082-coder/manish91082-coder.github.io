@@ -1,4 +1,5 @@
 name: GramSetu V7 Code Preflight
+# Explicitly validate the isolated OPENVERSE-COMMONS-V2 canary before dispatch.
 on:
   push:
     branches: [main]
