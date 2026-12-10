@@ -462,7 +462,7 @@ h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}.sub{color:#63757b;line-height:
                 .replace("__CARDS__","".join(gallery_cards)))
             Path("gramsetu/candidate-preview-catalogue.html").write_text(gallery_html,encoding="utf-8")
             cur.execute("""
-                SELECT DISTINCT ON (product_id)
+                SELECT
                   product_id,product_name,category,batch_id,public_object_key,source_page_url,
                   source_title,creator,license_name,license_url,rights_status,
                   width_px,height_px,updated_at
