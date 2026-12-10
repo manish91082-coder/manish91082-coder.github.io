@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T08:28:12.848737+00:00",
+  "updated_at": "2026-12-10T08:28:21.143Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Active run 48504247627: 19/20 shards completed, one discover shard still running, zero failed. Six interim source mismatches from completed shards were added to the exact-source exclusion registry and quarantined; source retry remains allowed. Prior run 485017: four provisional candidates remain after four additional manual rejects. Production eligible 0.",
+  "site_status": "Active V7 run 48504247627: 19/20 discovery shards completed, one active, zero failed. Six interim source mismatches were quarantined in GitHub registry, Neon candidate ledger and public snapshot; alternative-source retries remain allowed. Pages deployment for the previous gallery and exact-manifest commit succeeded. Production eligible 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -15133,12 +15133,12 @@
     "requeue_resolved": true
   },
   "active_v7_wave": {
-    "run_id": "48504247627",
+    "run_id": 48504247627,
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261210T082402Z.json",
     "requested_skus": 85,
     "shards_total": 20,
-    "shards_completed": 20,
-    "status": "COMPLETED",
+    "shards_completed": 19,
+    "status": "RUNNING",
     "dispatcher_run_id": 48504214509,
     "policy_version": "BRAND-FREE-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v6",
@@ -15147,7 +15147,7 @@
     "filter_reasons_version": "V7-FILTER-REASONS-v1",
     "previous_wave_overlap": 0,
     "source_run_id": "48501743809",
-    "active_shards": 3,
+    "active_shards": 1,
     "failed_shards": 0,
     "candidate_images": 6,
     "pending_or_skipped": 79,
@@ -15198,18 +15198,18 @@
     "webp_ready_unique_skus": 517,
     "rejected_unique_skus": 368,
     "status_rows": {
-      "HTML_EMBEDDED": 134,
       "PENDING": 32,
       "REJECTED": 746,
-      "REMOTE_CANDIDATE": 913,
-      "WEBP_READY": 692
+      "WEBP_READY": 692,
+      "HTML_EMBEDDED": 134,
+      "REMOTE_CANDIDATE": 913
     },
     "status_unique_skus": {
-      "HTML_EMBEDDED": 81,
       "PENDING": 23,
       "REJECTED": 368,
-      "REMOTE_CANDIDATE": 607,
-      "WEBP_READY": 517
+      "WEBP_READY": 517,
+      "HTML_EMBEDDED": 81,
+      "REMOTE_CANDIDATE": 607
     },
     "webp_hashed_rows": 2405,
     "webp_unique_hashes": 1281,
