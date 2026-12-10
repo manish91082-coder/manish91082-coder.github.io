@@ -1,13 +1,13 @@
 {
   "project": "GramSetu",
-  "trigger": "OPENVERSE-COMMONS-V2 OCR-READY CANARY",
-  "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+  "trigger": "OPENVERSE-COMMONS-V2.2 CATEGORY-AUDIT CANARY",
+  "strategy_version": "OPENVERSE-COMMONS-V2.2-CATEGORY-AUDIT",
   "max_wave": 20,
   "one_canary_only": true,
   "legacy_retry_history": "IMMUTABLE",
   "source_run_id": "48548207138",
-  "retry_attempt": 48,
-  "created_at": "2026-12-10T16:12:41.003Z",
-  "note": "Preflight 48589606007 succeeded on Ubuntu 24.04 and verified Tesseract 5.3.4 plus English language pack. Run one category-diversified 20-SKU canary under a new strategy-version counter; previous V2 and legacy attempt history remain unchanged. Existing hosted SKU FRD-002 must be skipped. Do not scale automatically; all outputs remain review-only.",
+  "retry_attempt": 49,
+  "created_at": "2026-12-10T17:48:47.352Z",
+  "note": "V2.1 completed 20/20 workers but yielded 0 accepted images. V2.2 adds canonical category aliases, three category-aware Openverse queries and expanded Commons queries; it also records bounded source/OCR/download rejection evidence. Code commit 4901c20037c51edca3c8237b528e4223d485c53a passed preflight 48608330502. Run one fresh 20-SKU canary under this independent strategy-version counter. Preserve all legacy/V2/V2.1 attempt history. Do not scale automatically; do not relax OCR, brand, product-form or license gates. All candidates remain review-only.",
   "next_step": "Dispatch one V2 manifest now that the V7 validator accepts STRATEGY-V2-CANARY manifests and aggregate is gated on prepare success."
 }
