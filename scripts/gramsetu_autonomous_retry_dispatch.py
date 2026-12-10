@@ -68,6 +68,14 @@ state=json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {"sch
 attempts=state.setdefault("attempts",{})
 backlog=set(str(x) for x in state.get("backlog",[]) if str(x) in master_by_id)
 pending_rows=[x for x in results.get("pending",[]) if x.get("product_id") and str(x.get("product_id")) in master_by_id]
+# Worker-shard failures are not exhausted search attempts: those SKUs were never
+# processed, so reset their retry budget and keep them in the backlog.
+worker_failed_ids={str(x["product_id"]) for x in pending_rows if x.get("result")=="WORKER_SHARD_FAILED"}
+for pid in worker_failed_ids:
+    attempts[pid]=0
+    backlog.add(pid)
+state["worker_failure_retry_reset_ids"]=sorted(set(state.get("worker_failure_retry_reset_ids",[])) | worker_failed_ids)
+state["worker_failure_retry_reset_at"]=datetime.now(timezone.utc).isoformat() if worker_failed_ids else state.get("worker_failure_retry_reset_at")
 # A source-QA rejection is a terminal hold for this candidate, not a no-match
 # retry. Re-running the same SKU without a new source only burns worker capacity.
 terminal_qa_hold_ids={str(x) for x in dashboard.get("qa_rejected_product_ids",[])}
@@ -92,7 +100,7 @@ for pid in manual_retry_reset_ids:
 state["manual_source_retry_reset_sources"]=sorted(reset_keys | new_manual_source_keys)
 state["manual_source_retry_reset_ids"]=sorted(set(state.get("manual_source_retry_reset_ids",[])) | manual_retry_reset_ids)
 state["manual_source_retry_reset_at"]=datetime.now(timezone.utc).isoformat() if manual_retry_reset_ids else state.get("manual_source_retry_reset_at")
-state["retry_ids_exhausted"]=[str(x) for x in state.get("retry_ids_exhausted",[]) if str(x) not in manual_retry_reset_ids]
+state["retry_ids_exhausted"]=[str(x) for x in state.get("retry_ids_exhausted",[]) if str(x) not in (manual_retry_reset_ids | worker_failed_ids)]
 existing_source_qa_hold_ids={str(x) for x in state.get("source_qa_hold_ids",[])} - manual_qa_rejected_ids
 new_source_qa_hold_ids={str(x["product_id"]) for x in pending_rows if x.get("result")=="REJECTED_SOURCE_QA" and str(x["product_id"]) not in manual_qa_rejected_ids}
 source_qa_hold_ids=existing_source_qa_hold_ids | new_source_qa_hold_ids
@@ -146,7 +154,7 @@ for pid in selected_ids:
     rejected_sources=dashboard.get("manual_source_reject_sources",{}).get(pid,[])
     item["manual_rejected_source_urls"]=[str(x.get("source_page_url","")) for x in rejected_sources if x.get("source_page_url")]
     item["manual_rejected_source_titles"]=[str(x.get("source_title","")) for x in rejected_sources if x.get("source_title")]
-    item["selection_reason"]=f"no clean match in prior run {run_id}; autonomous retry {attempts[pid]}/{MAX_RETRIES}; curated source-page first when present; Bing Images fallback enabled"
+    item["selection_reason"]=f"pending or worker-shard recovery from prior run {run_id}; autonomous retry {attempts[pid]}/{MAX_RETRIES}; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
     items.append(item)
 manifest={
  "batch":f"GRAMSETU-{wave}",
@@ -172,7 +180,7 @@ execute={
  "incremental_shard_sync":"scripts/gramsetu_sync_v7_shard_neon.py",
  "final_neon_sync":"scripts/gramsetu_sync_v7_neon.py",
  "dashboard":"gramsetu/index.html",
- "source_scope":f"{len(items)} no-clean-match SKUs from prior successful run {run_id}; retry wave {wave}.",
+ "source_scope":f"{len(items)} retryable pending, no-clean-match and worker-shard recovery SKUs from prior reconciled run {run_id}; retry wave {wave}.",
  "purpose":"Zero-cost bounded autonomous retry; incremental Neon sync, consolidated Neon sync, GitHub gallery and Pages publication. No fake images or production promotion.",
  "dispatch_mode":"workflow_dispatch_from_scheduled_retry_controller",
  "updated_at":datetime.now(timezone.utc).isoformat()
@@ -184,4 +192,4 @@ dashboard["retry_dispatcher"]={**dashboard.get("retry_dispatcher",{}),"last_disp
 dashboard["site_status"]=f"Next retry wave queued: {len(items)} pending/no-clean-match SKUs from successful source run {run_id}; 20 workers; recovery backlog {len(backlog)}. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0."
 dashboard["updated_at"]=datetime.now(timezone.utc).isoformat()
 Path("gramsetu/status.json").write_text(json.dumps(dashboard,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-print(json.dumps({"dispatch":"READY","source_run":run_id,"pending_ids":len(pending_ids),"selected":len(items),"backlog_remaining":len(backlog),"exhausted":len(exhausted),"source_qa_hold":len(source_qa_hold_ids),"manifest":str(manifest_path),"wave":wave}))
+print(json.dumps({"dispatch":"READY","source_run":run_id,"pending_ids":len(pending_ids),"selected":len(items),"backlog_remaining":len(backlog),"exhausted":len(exhausted),"source_qa_hold":len(source_qa_hold_ids),"worker_failure_retry_reset":len(worker_failed_ids),"manifest":str(manifest_path),"wave":wave}))
