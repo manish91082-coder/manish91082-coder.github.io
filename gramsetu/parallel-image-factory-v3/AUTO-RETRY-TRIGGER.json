@@ -1,11 +1,11 @@
 {
   "project": "GramSetu",
-  "trigger": "continue safe non-hosted retry after V7 run 48520839006",
+  "trigger": "continue safe missing-or-unselected image replacement after V7 run 48521703855",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-10T10:07:01.804Z",
-  "retry_attempt": 40,
-  "note": "ROUND 25: V7 run 48520839006 completed 66 SKUs across 20/20 shards; 6 retained candidates, 0 source-QA rejects, 60 no-clean-match, 0 worker failures. Current hosted preview count 558, external-only 99, unique GitHub SKU filenames 719. Continue only non-hosted safe pending SKUs; exclude existing hosted previews and terminal QA rejects. Static candidate and QA-pass HTML outputs are now included in V7 publication staging.",
-  "source_run_id": "48520839006",
-  "next_step": "Dispatch the remaining safe no-clean-match SKUs with next V7 search attempt, then reconcile unique SKU growth and static HTML galleries."
+  "created_at": "2026-12-10T10:11:32.553Z",
+  "retry_attempt": 41,
+  "note": "ROUND 26: V7 run 48521703855 completed 60 SKUs, 20/20 shards; 1 candidate retained, 0 rejected, 59 no-clean-match. Hosted previews now 559, external-only 98, unique repo SKU filenames 720. Keep selected valid hosted previews out of discovery; unselected/possibly incorrect repo files remain eligible for replacement. Exact rejected source URLs remain excluded.",
+  "source_run_id": "48521703855",
+  "next_step": "Dispatch remaining safe pending/unselected SKUs with next V7 search attempt; regenerate and commit candidate and QA-pass HTML galleries through updated workflow staging."
 }
