@@ -1,4 +1,5 @@
 import json, os, re, subprocess
+import html as html_lib
 from datetime import datetime, timezone
 from pathlib import Path
 import psycopg
@@ -222,6 +223,7 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
         ]
         github_pages_prefix=f"https://{owner}.github.io/"
         hosted_webp_ids=set()
+        hosted_gallery_items=[]
         for candidate in visible_candidate_items:
             image_url=str(candidate.get("image_url",""))
             if not image_url.startswith(github_pages_prefix):
@@ -229,6 +231,7 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             relative_path=image_url[len(github_pages_prefix):].split("?",1)[0]
             if relative_path.lower().endswith(".webp") and relative_path in published_image_paths:
                 hosted_webp_ids.add(str(candidate.get("product_id","")))
+                hosted_gallery_items.append(candidate)
         hosted_webp_count=len(hosted_webp_ids)
         external_source_only_count=max(0,visible_count-hosted_webp_count)
         status["candidate_grid_hosted_webp_unique_skus"]=hosted_webp_count
