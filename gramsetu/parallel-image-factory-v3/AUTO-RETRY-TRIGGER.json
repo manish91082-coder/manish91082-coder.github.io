@@ -1,11 +1,11 @@
 {
   "project": "GramSetu",
-  "trigger": "continue bounded retry after V7 run 48516477040",
+  "trigger": "reconcile V7 run 48517198797 and dispatch only SKUs without an existing hosted WebP",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-10T09:41:23.607Z",
-  "retry_attempt": 35,
-  "note": "ROUND 20: V7 run 48516477040 completed 20/20 shards, aggregate and Neon sync SUCCESS. 44 requested, 13 raw candidates, 12 retained after source QA, 1 rejected, 31 no-clean-match, 0 worker failures. Continue safe pending/no-clean-match SKUs only; preserve terminal QA exclusions and retry attempt caps. Dashboard count now 527 GitHub-hosted WebP previews / 130 external source-only candidates across 657 visible unique SKUs. Updated Neon sync prioritizes non-rejected product/brand gates and tracked local WebP paths. Candidate-only; production approval remains separate.",
-  "source_run_id": "48516477040",
-  "next_step": "Build next bounded retry manifest from safe backlog and attempt state; dispatch exact committed 20-worker V7 manifest and sync GitHub, Neon, HTML, and continuity."
+  "created_at": "2026-12-10T09:45:27.072Z",
+  "retry_attempt": 36,
+  "note": "ROUND 21: source run 48517198797 completed 20/20 shards, 6 retained candidates, 25 no-clean-match. Audit found 22/25 pending SKUs already had a valid hosted WebP and all 6 newly published candidate files reused existing SKU filenames. Dispatcher now excludes any SKU whose selected non-rejected candidate image_url resolves to an existing GitHub WebP in the checkout, in addition to terminal QA rejects and exhausted attempts. Dispatch only truly missing-image SKUs.",
+  "source_run_id": "48517198797",
+  "next_step": "Run updated dispatcher; verify already_hosted_preview_ids_skipped count and selected missing-only manifest. Then dispatch 20-worker V7 only for remaining SKUs without hosted images."
 }
