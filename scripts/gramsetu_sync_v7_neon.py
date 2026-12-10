@@ -461,6 +461,72 @@ h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}.sub{color:#63757b;line-height:
                 .replace("__PROD__",f"{int(status.get('production_bucket_images',0)):,}")
                 .replace("__CARDS__","".join(gallery_cards)))
             Path("gramsetu/candidate-preview-catalogue.html").write_text(gallery_html,encoding="utf-8")
+            cur.execute("""
+                SELECT DISTINCT ON (product_id)
+                  product_id,product_name,category,batch_id,public_object_key,source_page_url,
+                  source_title,creator,license_name,license_url,rights_status,
+                  width_px,height_px,updated_at
+                FROM public.gramsetu_media_assets
+                WHERE pixel_review_status='PASS'
+                  AND product_match_status='PASS'
+                  AND brand_review_status='PASS'
+                  AND public_object_key IS NOT NULL
+                ORDER BY product_id,
+                  CASE WHEN public_object_key LIKE 'gramsetu/qa-pass-images/%' THEN 3
+                       WHEN public_object_key LIKE 'gramsetu/batch60-review-images/%' THEN 2
+                       ELSE 1 END DESC,
+                  updated_at DESC
+            """)
+            qa_rows=cur.fetchall()
+            qa_cards=[]
+            qa_seen=set()
+            qa_dimension_verified=0
+            for q in qa_rows:
+                qid=str(q[0])
+                qpath=str(q[4] or "")
+                if qid in qa_seen or qpath not in published_image_paths or not qpath.startswith("gramsetu/"):
+                    continue
+                qa_seen.add(qid)
+                if q[11] and q[12] and int(q[11])>=400 and int(q[12])>=400:
+                    qa_dimension_verified+=1
+                qsrc="./"+qpath[len("gramsetu/"):]
+                qname=html_lib.escape(str(q[1] or qid),quote=True)
+                qcat=html_lib.escape(str(q[2] or ""),quote=True)
+                qbatch=html_lib.escape(str(q[3] or ""),quote=True)
+                qsku=html_lib.escape(qid,quote=True)
+                qsource=html_lib.escape(str(q[5] or ""),quote=True)
+                qtitle=html_lib.escape(str(q[6] or "Source reference"),quote=True)
+                qcreator=html_lib.escape(str(q[7] or "not recorded"),quote=True)
+                qlicense=html_lib.escape(str(q[8] or "not verified"),quote=True)
+                qrights=html_lib.escape(str(q[10] or "PENDING_REVIEW"),quote=True)
+                qdims=f"{q[11]}×{q[12]}px" if q[11] and q[12] else "not recorded"
+                qa_cards.append(
+                    f'<article class="card"><div class="image"><img loading="lazy" decoding="async" src="{qsrc}" alt="{qname}"></div>'
+                    f'<div class="body"><div class="meta">{qcat} · {qbatch}</div><h2>{qname}</h2><div class="sku">{qsku}</div>'
+                    f'<div class="status">Pixel QA PASS · Product match PASS · Brand QA PASS</div>'
+                    f'<div class="meta">Dimensions: {qdims} · Rights: {qrights}</div><div class="meta">Creator: {qcreator} · License: {qlicense}</div>'
+                    f'<a href="{qsource}" target="_blank" rel="noopener noreferrer">{qtitle}</a></div></article>'
+                )
+            qa_html="""<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GramSetu | AI Visual QA-pass Image Preview</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#17313b;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid #e2e9e9;padding:22px}main{max-width:1400px;margin:26px auto;padding:0 18px}
+h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}.sub{color:#65757c;line-height:1.55}
+.notice{background:#fff7e9;border:1px solid #f0d6a9;border-radius:14px;padding:14px;margin:18px 0;color:#6f4b19;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:#fff;border:1px solid #e2e9e9;border-radius:16px;overflow:hidden}
+.image{background:#fff;display:grid;place-items:center;min-height:220px;padding:12px}.image img{max-width:100%;width:100%;height:220px;object-fit:contain}
+.body{padding:14px}.meta,.sku{font-size:12px;color:#65757c}.sku{font-family:ui-monospace,monospace;margin:5px 0 9px}
+.status{font-size:11px;font-weight:700;color:#176e50;background:#edf7f1;border-radius:20px;padding:6px 9px;display:inline-block;margin:5px 0 10px}
+a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}.back{display:inline-block;margin:0 0 18px}
+</style></head><body><header><main style="margin:0 auto;padding:0"><div class="sub">GRAMSETU · IMAGE OPERATIONS</div>
+<h1>AI Visual QA-pass Product Images</h1><div class="sub">__COUNT__ distinct SKU images · pixel, product-match and brand QA PASS · __DIM__ images with dimensions ≥400×400 px · rights pending review</div></main></header>
+<main><a class="back" href="./index.html">← Operations dashboard</a> · <a class="back" href="./candidate-preview-catalogue.html">Hosted candidate gallery</a>
+<div class="notice"><b>Preview status:</b> These images passed pixel, product-match and brand QA in Neon. Source-use rights remain PENDING_REVIEW unless explicitly stated otherwise. The production bucket remains separate. This page is a visual QA preview, not a final commercial production release.</div>
+<section class="grid">__CARDS__</section></main></body></html>"""
+            qa_html=(qa_html.replace("__COUNT__",f"{len(qa_cards):,}")
+                     .replace("__DIM__",f"{qa_dimension_verified:,}")
+                     .replace("__CARDS__","".join(qa_cards)))
+            Path("gramsetu/qa-pass-image-catalogue.html").write_text(qa_html,encoding="utf-8")
 
         cur.execute("""
             INSERT INTO public.gramsetu_media_batches
