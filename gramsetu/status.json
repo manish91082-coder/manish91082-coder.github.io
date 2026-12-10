@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T08:47:36.034843+00:00",
+  "updated_at": "2026-12-10T08:49:01.071Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next retry wave queued: 17 pending/no-clean-match SKUs from successful source run 48506777593; 20 workers; recovery backlog 17. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0.",
+  "site_status": "V7 run 48508006855 is running from exact committed 17-SKU manifest. 17/20 discovery shards completed, 3 active, 0 failed. Four unprocessed SKUs from the previous failed shard were reset to attempt 0 and remain in the next retry backlog; current 17-SKU wave does not lose them. Previous run 48506777593 was partially recovered and published four preview candidates; five missing SKUs are explicit retryable failures. Production eligible 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -15100,7 +15100,7 @@
   },
   "retry_dispatcher": {
     "recovery_aware": true,
-    "last_dispatcher_run_id": 48506735444,
+    "last_dispatcher_run_id": 48507969413,
     "latest_v7_run_id": "48240047371",
     "latest_v7_run_status": "SUCCESS",
     "next_wave_policy": "BRAND-FREE-v2 + PRODUCT-ONLY-v1 + SKU-FORM-GATES-v6 + SOURCE_QA_REJECT-v2 + WIKIMEDIA-COMMONS-v1 + V7-FILTER-REASONS-v1",
@@ -15110,9 +15110,9 @@
     "last_successful_v7_run_id": 48505589289,
     "requeue_ids": 200,
     "requeue_reason": "Partial aggregate published 19/20 shard reports; five missing shard SKUs explicitly recorded as WORKER_SHARD_FAILED and retained for retry.",
-    "active_v7_run_id": 48506777593,
-    "active_v7_run_status": "QUEUED",
-    "retry_backlog": 17,
+    "active_v7_run_id": 48508006855,
+    "active_v7_run_status": "IN_PROGRESS",
+    "retry_backlog": 21,
     "retry_backlog_before_next_dispatch": 781,
     "last_dispatcher_source_run_id": "48506777593",
     "active_manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261210T084736Z.json",
@@ -15126,7 +15126,13 @@
     "note": "165-SKU wave completed: 10 candidates, 5 rejected after pixel audit, 5 preview-only with rights UNKNOWN, 155 pending. Manual source rejects are non-terminal and will be requeued for alternative-source retries.",
     "last_source_run_id": "48360587546",
     "manual_source_retry_reset_ids": 85,
-    "last_reconciled_v7_run_id": 48506777593
+    "last_reconciled_v7_run_id": 48506777593,
+    "worker_failure_retry_reset_ids": [
+      "CRAFT-0009",
+      "KBR-03-082",
+      "KBR-06-025",
+      "OPP-0075"
+    ]
   },
   "failed_v7_run": {
     "run_id": 48055972269,
@@ -15138,19 +15144,30 @@
     "requeue_resolved": true
   },
   "active_v7_wave": {
-    "run_id": null,
+    "run_id": 48508006855,
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261210T084736Z.json",
     "requested_skus": 17,
     "shards_total": 20,
-    "shards_completed": 0,
-    "status": "QUEUED",
-    "dispatcher_run_id": null,
+    "shards_completed": 17,
+    "status": "RUNNING",
+    "dispatcher_run_id": 48507969413,
     "policy_version": "BRAND-FREE-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v6",
     "source_qa_gate": "SOURCE_QA_REJECT-v2",
     "commons_fallback": "WIKIMEDIA-COMMONS-v1",
     "filter_reasons_version": "V7-FILTER-REASONS-v1",
-    "previous_wave_overlap": 0
+    "previous_wave_overlap": 0,
+    "active_shards": 3,
+    "queued_shards": 0,
+    "failed_shards": 0,
+    "aggregate_status": "PENDING",
+    "gallery_published": false,
+    "candidate_images": null,
+    "source_qa_rejected": null,
+    "no_clean_match": null,
+    "pending_or_skipped": null,
+    "production_eligible": 0,
+    "source_run_id": "48506777593"
   },
   "image_reconciliation": {
     "github_image_file_paths": 1433,
