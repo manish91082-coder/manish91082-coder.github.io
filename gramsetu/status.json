@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T13:03:17.937Z",
+  "updated_at": "2026-12-10T15:51:05.338Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "10 Dec 2026: ABC-I re-audit complete; additional blockers J-Q recorded in BULK-IMAGE-COMPLETION-PLAN.md. Current candidates 657 visible / 561 GitHub-hosted WebP previews / 96 external-only; 0 production-approved. GitHub tree 1,519 WebP paths / 720 unique SKU filenames / 799 duplicate-retry paths. Last completed V7 run 48548207138: 57 requested, 1 candidate, 56 no-clean-match, 20/20 shards, aggregate/gallery/Neon success. Dispatcher 48550575747 returned NO_RETRY_IDS, no new V7 wave. Preflight bug fixed at 79b230b41e708513cb22aa7776e7c8545acfde5b; fresh preflight run 48551422426 SUCCESS. Pages commit 84ee6d43b213e794b5230ac76afa3ba7735dd9cb deployed successfully in run 48551731729; corrected dashboard HTML commit 855c05403bcc7679cdff0d91b7bef6a4e07a48c is being deployed separately. Neon public snapshot remains stale (12:43:37Z vs canonical status 12:56:36Z at audit); snapshot watermark reconciliation remains open. Retry ledger: 1,110 IDs, attempts histogram 1:259, 2:124, 3:211, 4:12, 5:4, 6:500; exhausted-ID set has 563 IDs; set audit: 442 overlap with 500 attempt-6 IDs, 121 exhausted-below-6 and 58 attempt-6-not-exhausted (179-ID symmetric difference). Next: reconcile retry IDs and Neon snapshot watermark, then strategy-versioned 20-SKU Openverse/Commons canary; do not reset historical counters or claim preview candidates as production images.",
+  "site_status": "10 Dec 2026: Strategy V2 canary prepared. Browser audit showed Neon snapshot stale at 12:43:37Z while canonical GitHub status was 13:03:17Z; dashboard merge now selects the newer timestamp and still merges candidate records. Current reconciled target metrics remain 657 visible unique candidate SKUs / 561 hosted GitHub WebP previews / 96 external-only; GitHub tree 1,519 WebP paths / 720 unique SKU filenames / 799 duplicate/retry paths. Last V7 run 48548207138 produced 1 candidate from 57 SKUs; dispatcher 48550575747 returned NO_RETRY_IDS because 56 pending IDs were at 6/6. Strategy V2 uses a separate one-attempt-per-SKU counter and a single 20-SKU category-diversified canary; no automatic scale-up. Production-approved remains 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -11536,7 +11536,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Obtain explicit authorization for the narrowly scoped Neon update of the ten exact candidate rows and current public snapshot; then visually and rights-audit the seven remaining preview candidates. Fix provider-result-to-SKU relevance filtering before dispatching another 200-SKU wave.",
+  "next_resume_step": "Run green preflight, trigger exactly one 20-SKU OPENVERSE-COMMONS-V2 canary, inspect provider errors/raw yield/source-QA precision, reconcile GitHub/Neon/HTML watermarks, then decide whether to scale to 50. Never reset legacy attempts or promote UNKNOWN rights.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -13806,7 +13806,7 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-08T08:47:33.833Z",
+    "at": "2026-12-10T15:51:05.338Z",
     "completed_batch": "V16 final OPP-0096 one-SKU",
     "workflow_run_id": "48017988778",
     "workflow_run_number": 19,
@@ -13840,7 +13840,16 @@
     "visual_qa_report": "gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/PIXEL-QA-REPORT.json",
     "historical_count_delta": 45,
     "unmatched_master_skus": 0,
-    "registry_coverage": "1110/1110"
+    "registry_coverage": "1110/1110",
+    "latest_completed_v7_run": "48548207138",
+    "latest_dispatcher_run": "48550575747",
+    "latest_green_preflight": "48552066621",
+    "strategy_v2_canary": {
+      "strategy_version": "OPENVERSE-COMMONS-V2",
+      "status": "CODE_PREPARED_AWAITING_PREFLIGHT",
+      "requested_skus": 20,
+      "automatic_scale_up": false
+    }
   },
   "visual_brand_screen_candidates": 697,
   "v7_2_benchmark": {
@@ -17221,7 +17230,7 @@
     }
   },
   "engineering_blocker_audit": {
-    "updated_at": "2026-12-10T13:03:17.937Z",
+    "updated_at": "2026-12-10T15:51:05.338Z",
     "plan": "gramsetu/BULK-IMAGE-COMPLETION-PLAN.md",
     "blockers": {
       "A": "PARTIAL: candidate/hosted/external/production counts separated",
@@ -17240,7 +17249,10 @@
       "N": "OPEN: successful dispatcher with NO_RETRY_IDS must not be interpreted as image wave",
       "O": "OPEN: candidate and media_assets ledgers require SKU/path/hash/run-watermark join",
       "P": "OPEN: static and dynamic catalogue render counts require live browser/network validation",
-      "Q": "OPEN: CONTINUITY.md and status.json had baseline/policy drift; canonical status must regenerate continuity"
+      "Q": "OPEN: CONTINUITY.md and status.json had baseline/policy drift; canonical status must regenerate continuity",
+      "R": "OPEN: Live dashboard showed stale Neon metrics overriding newer GitHub status; HTML now chooses newest timestamp and merges candidate records.",
+      "S": "OPEN: V7 run 48548207138 had Openverse=0 and mostly Commons=0; API exceptions were swallowed, so provider error observability and broad query coverage required.",
+      "T": "OPEN: 159 unique GitHub WebP SKU files are not selected in visible hosted grid: 80 rejected, 65 remote candidate, 10 pending, 3 WEBP_READY and 1 HTML_EMBEDDED; do not auto-publish without source/QA reconciliation."
     },
     "current_counts": {
       "visible_candidates": 657,
@@ -17249,7 +17261,8 @@
       "production_approved": 0,
       "github_webp_paths": 1519,
       "unique_sku_filenames": 720,
-      "duplicate_retry_paths": 799
+      "duplicate_retry_paths": 799,
+      "unselected_existing_sku_files": 159
     }
   },
   "preflight_validation": {
@@ -17285,5 +17298,14 @@
     "source_qa_hold_ids": 82,
     "less_than_6_not_exhausted_not_hold": 409,
     "note": "These 409 are not automatically eligible; pending state, hosted-preview coverage, active-run and strategy-version checks still apply."
+  },
+  "strategy_v2_canary": {
+    "strategy_version": "OPENVERSE-COMMONS-V2",
+    "status": "CODE_PREPARED_AWAITING_PREFLIGHT",
+    "requested_skus": 20,
+    "one_attempt_per_sku": true,
+    "legacy_attempt_counters_preserved": true,
+    "automatic_scale_up": false,
+    "production_eligible": 0
   }
 }

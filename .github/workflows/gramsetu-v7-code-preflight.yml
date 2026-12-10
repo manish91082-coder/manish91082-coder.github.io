@@ -71,5 +71,12 @@ jobs:
           assert "External source · WebP not hosted" in dashboard
           assert "provider_terms={" in worker
           assert "unbranded close-up photograph" in worker
-          print("V7 syntax, retry-state accounting, category-diversified source search, candidate selection, count separation, QA gates and publication semantics: PASS")
+          assert "search_strategy_version" in worker
+          assert "commercial_license_eligible" in worker
+          assert "provider_error_samples" in worker
+          assert '"gsrsearch":query' in worker
+          assert "strategy_attempts" in dispatcher
+          assert "OPENVERSE-COMMONS-V2" in dispatcher
+          assert "strategy_v2_canary_dispatched" in dispatcher
+          print("V7 syntax, retry-state accounting, strategy-versioned canary, provider diagnostics, candidate selection, count separation, QA gates and publication semantics: PASS")
           PY

@@ -226,12 +226,55 @@ state["retry_ids_selected"]=len(selected_ids)
 state["retry_ids_remaining"]=len(backlog)
 state["retry_ids_exhausted"]=sorted(set(state.get("retry_ids_exhausted",[])) | set(exhausted))
 
+strategy_v2_active=False
+strategy_version="OPENVERSE-COMMONS-V2"
 if not selected_ids:
-    STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({"dispatch":"NO_RETRY_IDS","source_run":run_id,"pending":len(pending_ids),"backlog":len(backlog),"exhausted":len(exhausted)}))
-    sys.exit(0)
+    if state.get("strategy_v2_canary_dispatched") is True:
+        STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        print(json.dumps({"dispatch":"NO_STRATEGY_V2_CANARY_ALREADY_DISPATCHED","source_run":run_id}))
+        sys.exit(0)
+    strategy_attempts=state.setdefault("strategy_attempts",{}).setdefault(strategy_version,{})
+    candidates=[]
+    for pid,item in master_by_id.items():
+        if pid in hosted_preview_ids or pid in terminal_qa_hold_ids or pid in manual_qa_rejected_ids:
+            continue
+        if int(strategy_attempts.get(pid,0))>=1:
+            continue
+        candidates.append(pid)
+    groups={}
+    for pid in candidates:
+        cat=str(master_by_id[pid].get("category_group","other") or "other")
+        groups.setdefault(cat,[]).append(pid)
+    for cat in groups:
+        groups[cat].sort(key=lambda pid: (
+            0 if str(master_by_id[pid].get("priority","P3")).upper()=="P1" else
+            1 if str(master_by_id[pid].get("priority","P3")).upper()=="P2" else 2,
+            0 if master_by_id[pid].get("source_page_url") else 1,
+            pid
+        ))
+    selected_ids=[]
+    while groups and len(selected_ids)<20:
+        for cat in sorted(list(groups)):
+            if groups[cat] and len(selected_ids)<20:
+                selected_ids.append(groups[cat].pop(0))
+            if not groups[cat]:
+                groups.pop(cat,None)
+    if not selected_ids:
+        STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        print(json.dumps({"dispatch":"NO_STRATEGY_V2_SAFE_IDS","source_run":run_id,"hosted_preview_ids":len(hosted_preview_ids),"terminal_qa_holds":len(terminal_qa_hold_ids),"manual_qa_rejected":len(manual_qa_rejected_ids)}))
+        sys.exit(0)
+    for pid in selected_ids:
+        strategy_attempts[pid]=1
+    state["strategy_v2_canary_dispatched"]=True
+    state["strategy_v2_canary_status"]="QUEUED"
+    state["strategy_v2_canary_selected_ids"]=selected_ids
+    state["strategy_v2_canary_dispatched_at"]=datetime.now(timezone.utc).isoformat()
+    state["strategy_v2_canary_source_run"]=run_id
+    strategy_v2_active=True
 
-wave=f"AUTO-RETRY-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
+wave=(f"STRATEGY-V2-CANARY-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
+      if strategy_v2_active else
+      f"AUTO-RETRY-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}")
 manifest_path=ROOT/f"MANIFEST-{wave}.json"
 items=[]
 for pid in selected_ids:
@@ -242,19 +285,25 @@ for pid in selected_ids:
         item["preseed_hydration"]=True
     item["manual_rejected_source_urls"]=[str(x.get("source_page_url","")) for x in rejected_sources if x.get("source_page_url")]
     item["manual_rejected_source_titles"]=[str(x.get("source_title","")) for x in rejected_sources if x.get("source_title")]
-    item["selection_reason"]=f"pending or worker-shard recovery from prior run {run_id}; autonomous retry {attempts[pid]}/{MAX_RETRIES}; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    if strategy_v2_active:
+        item["search_strategy_version"]=strategy_version
+        item["selection_reason"]=f"new strategy-version canary {strategy_version}; legacy retry counters preserved; exact manually rejected source URLs excluded; Openverse broad licensed search + Wikimedia Commons simplified search; preview-only"
+    else:
+        item["selection_reason"]=f"pending or worker-shard recovery from prior run {run_id}; autonomous retry {attempts[pid]}/{MAX_RETRIES}; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
     items.append(item)
 manifest={
  "batch":f"GRAMSETU-{wave}",
  "created_at":datetime.now(timezone.utc).isoformat(),
- "source":f"Autonomous retry queue from successful V7 run {run_id}; bounded backlog from canonical 1,110-SKU master.",
+ "source":(f"Strategy V2 category-diversified canary from successful V7 run {run_id}; separate strategy counter; legacy retry history preserved." if strategy_v2_active else f"Autonomous retry queue from successful V7 run {run_id}; bounded backlog from canonical 1,110-SKU master."),
  "baseline_release":master.get("baseline_release"),
  "baseline_total_skus":master.get("baseline_total_skus",1203),
  "eligible_refresh_queue":1110,
  "source_queue_size":len(items),
  "requested_skus":len(items),
- "retry_attempt_limit":MAX_RETRIES,
+ "retry_attempt_limit":1 if strategy_v2_active else MAX_RETRIES,
  "retry_wave":wave,
+ "strategy_version":strategy_version if strategy_v2_active else "LEGACY-RETRY",
+ "search_strategy_version":strategy_version if strategy_v2_active else "V7-LEGACY",
  "policy":{**master.get("policy",{}),"human_approval_required":True,"candidate_gallery_auto_publish":True,"review_only":True,"production_eligible":False,"rights_blocks_production":True,"rights_blocks_preview":False},
  "items":items
 }
@@ -268,16 +317,17 @@ execute={
  "incremental_shard_sync":"scripts/gramsetu_sync_v7_shard_neon.py",
  "final_neon_sync":"scripts/gramsetu_sync_v7_neon.py",
  "dashboard":"gramsetu/index.html",
- "source_scope":f"{len(items)} retryable pending, no-clean-match and worker-shard recovery SKUs from prior reconciled run {run_id}; retry wave {wave}.",
+ "source_scope":(f"{len(items)} category-diversified SKUs with an isolated strategy-version counter; legacy six-attempt history untouched; source run {run_id}; canary only." if strategy_v2_active else f"{len(items)} retryable pending, no-clean-match and worker-shard recovery SKUs from prior reconciled run {run_id}; retry wave {wave}."),
  "purpose":"Zero-cost bounded autonomous retry; incremental Neon sync, consolidated Neon sync, GitHub gallery and Pages publication. No fake images or production promotion.",
  "dispatch_mode":"workflow_dispatch_from_scheduled_retry_controller",
  "updated_at":datetime.now(timezone.utc).isoformat()
 }
 EXECUTE.write_text(json.dumps(execute,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-dashboard["active_v7_wave"]={"run_id":None,"manifest_path":str(manifest_path),"requested_skus":len(items),"shards_total":20,"shards_completed":0,"status":"QUEUED","dispatcher_run_id":None,"policy_version":"BRAND-FREE-v2","product_form_gate_version":"SKU-FORM-GATES-v6","source_qa_gate":"SOURCE_QA_REJECT-v2","commons_fallback":"WIKIMEDIA-COMMONS-v1","filter_reasons_version":"V7-FILTER-REASONS-v1","previous_wave_overlap":0}
-dashboard["retry_dispatcher"]={**dashboard.get("retry_dispatcher",{}),"last_dispatcher_source_run_id":run_id,"active_v7_run_status":"QUEUED","active_manifest_path":str(manifest_path),"next_wave_limit":MAX_WAVE,"retry_backlog":len(backlog),"source_qa_hold_count":len(state.get("source_qa_hold_ids",[])),"next_wave_policy":"BRAND-FREE-v2 + PRODUCT-ONLY-v1 + SKU-FORM-GATES-v6 + SOURCE_QA_REJECT-v2 + WIKIMEDIA-COMMONS-v1 + V7-FILTER-REASONS-v1"}
-dashboard["site_status"]=f"Next retry wave queued: {len(items)} pending/no-clean-match SKUs from successful source run {run_id}; 20 workers; recovery backlog {len(backlog)}. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0."
+dashboard["active_v7_wave"]={"run_id":None,"manifest_path":str(manifest_path),"requested_skus":len(items),"shards_total":20,"shards_completed":0,"status":"QUEUED","dispatcher_run_id":None,"policy_version":"BRAND-FREE-v2","product_form_gate_version":"SKU-FORM-GATES-v6","source_qa_gate":"SOURCE_QA_REJECT-v2","commons_fallback":"WIKIMEDIA-COMMONS-v2","filter_reasons_version":"V7-FILTER-REASONS-v1","strategy_version":strategy_version if strategy_v2_active else "LEGACY-RETRY","previous_wave_overlap":0}
+dashboard["retry_dispatcher"]={**dashboard.get("retry_dispatcher",{}),"last_dispatcher_source_run_id":run_id,"active_v7_run_status":"QUEUED","active_manifest_path":str(manifest_path),"next_wave_limit":MAX_WAVE,"retry_backlog":len(backlog),"source_qa_hold_count":len(state.get("source_qa_hold_ids",[])),"next_wave_policy":(strategy_version+" + BRAND-FREE-v2 + COMMERCIAL-CC-PUBLIC-DOMAIN + SOURCE-QA-v2" if strategy_v2_active else "BRAND-FREE-v2 + PRODUCT-ONLY-v1 + SKU-FORM-GATES-v6 + SOURCE_QA_REJECT-v2 + WIKIMEDIA-COMMONS-v1 + V7-FILTER-REASONS-v1")}
+dashboard["strategy_v2_canary"]={"status":"QUEUED","strategy_version":strategy_version,"requested_skus":len(items),"selected_ids":selected_ids,"legacy_attempt_counters_preserved":True,"automatic_scale_up":False} if strategy_v2_active else dashboard.get("strategy_v2_canary",{})
+dashboard["site_status"]=(f"Strategy V2 canary queued: {len(items)} category-diversified SKUs; independent strategy counter; legacy attempts unchanged; Openverse broad licensed query + Wikimedia Commons simplified search; 20 workers; preview-only; production eligible 0." if strategy_v2_active else f"Next retry wave queued: {len(items)} pending/no-clean-match SKUs from successful source run {run_id}; 20 workers; recovery backlog {len(backlog)}. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0.")
 dashboard["updated_at"]=datetime.now(timezone.utc).isoformat()
 Path("gramsetu/status.json").write_text(json.dumps(dashboard,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-print(json.dumps({"dispatch":"READY","source_run":run_id,"pending_ids":len(pending_ids),"fresh_unattempted_ids_added":len(fresh_unattempted_ids),"already_hosted_preview_ids_skipped":len(hosted_preview_ids),"repo_existing_webp_sku_ids_observed":len(repo_existing_webp_ids),"preseed_hydration_ids_added":len(preseed_hydration_ids),"selected":len(items),"backlog_remaining":len(backlog),"exhausted":len(exhausted),"source_qa_hold":len(source_qa_hold_ids),"worker_failure_retry_reset":len(worker_failed_ids),"manifest":str(manifest_path),"wave":wave}))
+print(json.dumps({"dispatch":"READY","source_run":run_id,"strategy_version":strategy_version if strategy_v2_active else "LEGACY-RETRY","strategy_v2_canary":strategy_v2_active,"pending_ids":len(pending_ids),"fresh_unattempted_ids_added":len(fresh_unattempted_ids),"already_hosted_preview_ids_skipped":len(hosted_preview_ids),"repo_existing_webp_sku_ids_observed":len(repo_existing_webp_ids),"preseed_hydration_ids_added":len(preseed_hydration_ids),"selected":len(items),"backlog_remaining":len(backlog),"exhausted":len(exhausted),"source_qa_hold":len(source_qa_hold_ids),"worker_failure_retry_reset":len(worker_failed_ids),"manifest":str(manifest_path),"wave":wave}))

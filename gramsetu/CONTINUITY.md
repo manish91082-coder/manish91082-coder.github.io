@@ -4312,3 +4312,13 @@
     "note": "These 409 are not automatically eligible; pending state, hosted-preview coverage, active-run and strategy-version checks still apply."
   }
 }
+
+
+## Strategy V2 canary handoff — 10 December 2026
+- Canonical status.json updated at 2026-12-10T15:51:05.338Z. Latest completed V7 image run remains 48548207138: 57 requested, 1 retained candidate, 56 no-clean-match, all 20 shards and aggregate/Neon sync successful. Dispatcher run 48550575747 returned NO_RETRY_IDS; its log confirms 56 pending IDs were all at legacy attempt 6/6. No new image wave was dispatched by that run.
+- Current GitHub reconciliation: 657 visible unique candidate SKUs, 561 GitHub-hosted WebP previews, 96 external-only; GitHub tree 1,519 WebP paths / 720 unique SKU filenames / 799 duplicate/retry paths. Production approved = 0.
+- 159 unique WebP SKU files exist in GitHub but are not in the visible hosted grid: 80 rejected, 65 remote candidate, 10 pending, 3 WEBP_READY and 1 HTML_EMBEDDED. Do not bulk-promote these files without SKU/source/QA reconciliation.
+- Live browser tab showed stale dashboard metrics (822 WEBP_READY rows / 166 unique SKUs and old V7 run 48511476985). Neon snapshot was last updated 12:43:37Z, while canonical GitHub status was 13:03:17Z. index.html now selects metrics from the newer timestamp and merges candidate records without allowing stale Neon metrics to override newer GitHub status.
+- V7 provider logs for 48548207138 showed Openverse 0 raw results and Commons usually 0; provider helper exceptions were swallowed, masking API failures. Strategy V2 changes Commons query syntax, broadens Openverse search by removing photograph/large-only filters, filters for commercial-compatible CC/public-domain license classes, and records provider exception samples. Exact product-form, identity, source and OCR gates remain in force.
+- Strategy V2 has a separate one-attempt-per-SKU counter; legacy retry counters are not reset. Exactly one category-diversified 20-SKU canary is permitted. Automatic scale-up is disabled pending measured yield and QA precision. All images remain review-only; rights/human approval remain separate.
+- Next: green preflight -> trigger the one V2 canary -> inspect provider counts, error samples, unique WebP yield and Source-QA rejection -> reconcile GitHub/Neon/HTML watermarks -> decide 50-SKU scale-up only if evidence supports it.

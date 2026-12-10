@@ -77,7 +77,7 @@ a{color:#176b9c;text-decoration:none}a:hover{text-decoration:underline}
 <div class="row"><span>Production bucket images</span><strong id="val-production">0</strong></div>
 <p class="small" id="db-sync-status">Connecting to Neon live status…</p><p class="small" id="db-sync-time"></p>
 <div class="row"><span>Website image bucket (production)</span><strong>0 objects</strong></div>
-<p class="small">Canonical GitHub status.json (13:00:57Z): candidate ledger 2,748 rows / 765 unique SKUs; WEBP_READY 822 rows / 552 unique SKUs; HTML_EMBEDDED 134 rows / 81 unique; REMOTE_CANDIDATE 997; REJECTED 763; PENDING 32. These status rows overlap by SKU and must not be summed. Current visible grid: 657 unique candidate SKUs, 561 hosted GitHub WebP previews, 96 external-only references. Media ledger is separate: 100 rows / 87 unique SKUs; 81 HTML-embedded unique SKUs; 75 product+brand PASS; 81 rights pending; 66 SHA-256 verified rows / 53 unique. GitHub tree: 1,519 WebP paths / 720 unique SKU filenames / 799 duplicate-retry paths (1,552 total image-file paths). Neon public snapshot last updated 12:43:37Z, older than canonical status; snapshot-specific ledger counts are stale and are not the current source of truth. Production bucket: 0 objects; production eligible: 0.</p>
+<p class="small">Canonical GitHub status.json (13:03:17Z): candidate ledger 2,748 rows / 765 unique SKUs; WEBP_READY 822 rows / 552 unique SKUs; HTML_EMBEDDED 134 rows / 81 unique; REMOTE_CANDIDATE 997; REJECTED 763; PENDING 32. These status rows overlap by SKU and must not be summed. Current visible grid: 657 unique candidate SKUs, 561 hosted GitHub WebP previews, 96 external-only references. Media ledger is separate: 100 rows / 87 unique SKUs; 81 HTML-embedded unique SKUs; 75 product+brand PASS; 81 rights pending; 66 SHA-256 verified rows / 53 unique. GitHub tree: 1,519 WebP paths / 720 unique SKU filenames / 799 duplicate-retry paths (1,552 total image-file paths). Neon public snapshot last updated 12:43:37Z, older than canonical status; snapshot-specific ledger counts are stale and are not the current source of truth. Production bucket: 0 objects; production eligible: 0.</p>
 </section>
 <section class="panel"><h2>Selected 200 SKU · Category Slices</h2>
 <div class="row"><span>Gobar</span><strong>32</strong></div>
@@ -131,13 +131,20 @@ async function getNeonSnapshot() {
         const prev = unique.get(key);
         if (!prev || score(x) >= score(prev)) unique.set(key, x);
       }
+      const fallbackUpdated = Date.parse(fallback.updated_at || fallback.updated_at_ist || "") || 0;
+      const neonUpdated = Date.parse(data[0].updated_at || "") || 0;
+      const neonIsNewer = neonUpdated >= fallbackUpdated;
+      const latest = neonIsNewer ? live : fallback;
+      const older = neonIsNewer ? fallback : live;
       return {
-        ...fallback, ...live,
+        ...older, ...latest,
         visual_candidates: [...unique.values()],
-        dashboard_reconciliation: live.dashboard_reconciliation || fallback.dashboard_reconciliation || {},
-        qa_rejected_product_ids: live.qa_rejected_product_ids || fallback.qa_rejected_product_ids || [],
-        synced_at: data[0].updated_at,
-        source: "Neon live snapshot + canonical GitHub reconciliation"
+        dashboard_reconciliation: latest.dashboard_reconciliation || older.dashboard_reconciliation || {},
+        qa_rejected_product_ids: latest.qa_rejected_product_ids || older.qa_rejected_product_ids || [],
+        synced_at: neonIsNewer ? data[0].updated_at : (fallback.updated_at || data[0].updated_at),
+        source: neonIsNewer
+          ? "Neon snapshot (newer) + canonical GitHub candidates"
+          : "Canonical GitHub status (newer than Neon snapshot) + merged Neon candidates"
       };
     }
   } catch (e) {

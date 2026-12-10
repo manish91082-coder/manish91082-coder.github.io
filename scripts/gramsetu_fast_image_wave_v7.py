@@ -355,22 +355,14 @@ def aliases_for(seed, name, category):
     if any(k in low for k in ("garlic powder","लहसुन पाउडर")):
         parts.append("dehydrated garlic powder spice")
     return " ".join(dict.fromkeys(parts))
-def commons_image_search(query,limit=30):
-    params={
-        "action":"query","generator":"search",
-        "gsrsearch":query+" filetype:bitmap",
-        "gsrnamespace":6,"gsrlimit":limit,
-        "prop":"imageinfo","iiprop":"url|extmetadata",
-        "iiurlwidth":1400,"format":"json"
-    }
+def commons_image_search(query,limit=30,diagnostics=None):
+    params={"action":"query","generator":"search","gsrsearch":query,"gsrnamespace":6,
+            "gsrlimit":limit,"prop":"imageinfo","iiprop":"url|extmetadata",
+            "iiurlwidth":1400,"format":"json"}
     for attempt in range(2):
         try:
-            response=requests.get(
-                "https://commons.wikimedia.org/w/api.php",
-                params=params,
-                headers={"User-Agent":"Mozilla/5.0 (compatible; GramSetuImageBot/1.0)"},
-                timeout=(6,12)
-            )
+            response=requests.get("https://commons.wikimedia.org/w/api.php",params=params,
+                headers={"User-Agent":"Mozilla/5.0 (compatible; GramSetuImageBot/1.0)"},timeout=(6,12))
             response.raise_for_status()
             pages=(response.json().get("query") or {}).get("pages") or {}
             out=[]
@@ -378,21 +370,19 @@ def commons_image_search(query,limit=30):
                 info=(page.get("imageinfo") or [{}])[0]
                 image_url=info.get("url") or info.get("thumburl")
                 title=str(page.get("title","")).removeprefix("File:")
-                if not image_url or not title:
-                    continue
+                if not image_url or not title: continue
                 ext=info.get("extmetadata") or {}
                 page_url="https://commons.wikimedia.org/wiki/"+quote(str(page.get("title","")).replace(" ","_"))
-                out.append({
-                    "image_url":image_url,"source_page_url":page_url,"title":title,
+                out.append({"image_url":image_url,"source_page_url":page_url,"title":title,
                     "license_name":(ext.get("LicenseShortName") or {}).get("value",""),
                     "license_url":(ext.get("LicenseUrl") or {}).get("value",""),
-                    "artist":(ext.get("Artist") or {}).get("value","")
-                })
+                    "artist":(ext.get("Artist") or {}).get("value","")})
             return out
-        except Exception:
+        except Exception as exc:
+            if diagnostics is not None:
+                diagnostics.setdefault("Commons",[]).append(f"{type(exc).__name__}: {str(exc)[:180]}")
             time.sleep(0.5*(attempt+1))
     return []
-
 
 def commons_file_page_image(page_url):
     """Resolve a curated Wikimedia Commons File page already present in the SKU master."""
@@ -434,52 +424,51 @@ def commons_file_page_image(page_url):
         return None
     return None
 
-def openverse_image_search(query,limit=10):
-    """Search openly licensed photographs; anonymous access is rate-limited."""
-    params={
-        "q":query,
-        "page_size":min(int(limit),20),
-        "license_type":"commercial",
-        "category":"photograph",
-        "size":"large",
-        "filter_dead":"true"
-    }
+def openverse_image_search(query,limit=10,diagnostics=None,broad=False):
+    """Openverse search; V2 broadens query filters and records provider failures."""
+    params={"q":query[:200],"page_size":min(int(limit),20),
+            "license_type":"all" if broad else "commercial","filter_dead":"true"}
+    if not broad:
+        params["category"]="photograph"
+        params["size"]="large"
     for attempt in range(2):
         try:
-            response=requests.get(
-                "https://api.openverse.org/v1/images/",
-                params=params,
-                headers={"User-Agent":"GramSetuImageBot/1.0 (openverse public API)"},
-                timeout=(6,12)
-            )
+            response=requests.get("https://api.openverse.org/v1/images/",params=params,
+                headers={"User-Agent":"GramSetuImageBot/1.0 (openverse public API)"},timeout=(6,12))
             if response.status_code==429:
-                time.sleep(1.5*(attempt+1))
-                continue
+                if diagnostics is not None:
+                    diagnostics.setdefault("Openverse",[]).append("HTTP 429 rate limited")
+                time.sleep(1.5*(attempt+1)); continue
             response.raise_for_status()
             out=[]
             for item in (response.json().get("results") or []):
-                image_url=item.get("url")
-                page_url=item.get("foreign_landing_url")
+                image_url=item.get("url"); page_url=item.get("foreign_landing_url")
                 title=item.get("title") or ""
-                if not image_url or not page_url:
-                    continue
+                if not image_url or not page_url: continue
                 tags=item.get("tags") or []
                 tag_text=" ".join(str(t.get("name","")) if isinstance(t,dict) else str(t) for t in tags)
-                out.append({
-                    "image_url":image_url,
-                    "source_page_url":page_url,
-                    "title":title,
-                    "tags":tag_text,
-                    "license_name":item.get("license",""),
-                    "license_url":item.get("license_url",""),
-                    "artist":item.get("creator",""),
-                    "provider":item.get("provider","Openverse")
-                })
+                out.append({"image_url":image_url,"source_page_url":page_url,"title":title,
+                    "tags":tag_text,"license_name":item.get("license",""),
+                    "license_url":item.get("license_url",""),"artist":item.get("creator",""),
+                    "provider":item.get("provider","Openverse")})
             return out
-        except Exception:
+        except Exception as exc:
+            if diagnostics is not None:
+                diagnostics.setdefault("Openverse",[]).append(f"{type(exc).__name__}: {str(exc)[:180]}")
             time.sleep(0.5*(attempt+1))
     return []
 
+
+def commercial_license_eligible(value):
+    """Allow known commercial-compatible CC/public-domain licenses for V2 preview sourcing."""
+    v=norm(str(value or "")).replace(" ","").replace("-","").replace("_","")
+    if any(x in v for x in ("noncommercial","noderivatives","samplingplus","nc","nd")):
+        return False
+    if v in {"pdm","publicdomain","publicdomainmark","by","bysa","ccby","ccbysa"}:
+        return True
+    return bool(re.fullmatch(r"(?:cc)?by(?:sa)?[0-9.]*",v) or
+                re.fullmatch(r"cc0[0-9.]*",v) or
+                re.fullmatch(r"publicdomainmark[0-9.]*",v))
 
 def bing_image_search(query,limit=30):
     """Zero-cost Bing Images fallback; source and image metadata remain review-only."""
@@ -607,6 +596,8 @@ def search_item(item):
     def reject(reason):
         filter_rejects[reason]=filter_rejects.get(reason,0)+1
     results=[]; seen=set(); provider_counts={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}; query_counts={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}; provider_errors={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}
+    provider_error_samples={}
+    strategy_v2=item.get("search_strategy_version")=="OPENVERSE-COMMONS-V2"
     # Hydrate an existing Neon remote-source candidate before spending another
     # discovery pass. The same source, product-form, material and identity gates
     # apply; it is still review-only and rights are never auto-cleared.
@@ -743,7 +734,7 @@ def search_item(item):
             if len(results)>=8: break
     # Free/open-license fallback 1: Openverse commercial-use photographs.
     # License metadata is retained; no candidate is production-cleared automatically.
-    if len(results)<8:
+    if strategy_v2 or len(results)<8:
         # Retry alternate provider queries with category-specific terms. The
         # previous wave used the same three generic phrases for every product,
         # which returned zero Openverse/Commons matches for most SKUs.
@@ -759,20 +750,26 @@ def search_item(item):
             "spice":"single spice powder whole spice raw ingredient bowl photograph",
         }
         category_query=provider_terms.get(category,"plain unbranded physical product raw material close-up photograph")
-        ov_queries=list(dict.fromkeys([
-            f"{query_name} {aliases} {category_query}".strip()[:200],
-            f"{query_name} {category_query}".strip()[:200],
-            f"{name} {category_hint} {category_query}".strip()[:200],
-            f"{aliases} {category_query} unbranded close-up photograph".strip()[:200]
-        ]))
+        if strategy_v2:
+            ov_queries=[f"{query_name} {aliases}".strip()[:200]]
+        else:
+            ov_queries=list(dict.fromkeys([
+                f"{query_name} {aliases} {category_query}".strip()[:200],
+                f"{query_name} {category_query}".strip()[:200],
+                f"{name} {category_hint} {category_query}".strip()[:200],
+                f"{aliases} {category_query} unbranded close-up photograph".strip()[:200]
+            ]))
         for ov_query in ov_queries:
             query_counts["Openverse"]+=1
-            ov_found=openverse_image_search(ov_query,limit=15)
+            ov_found=openverse_image_search(ov_query,limit=15,diagnostics=provider_error_samples,broad=strategy_v2)
             provider_counts["Openverse"]+=len(ov_found)
+            provider_errors["Openverse"]=len(provider_error_samples.get("Openverse",[]))
             for x in ov_found:
                 image_url=x.get("image_url"); page_url=x.get("source_page_url"); title=x.get("title","")
                 if not image_url or image_url in seen: continue
                 seen.add(image_url)
+                if strategy_v2 and not commercial_license_eligible(x.get("license_name","")):
+                    reject("openverse_license_not_commercial_compatible"); continue
                 if source_blocked(page_url,image_url): continue
                 if NON_PRODUCT_SOURCE.search(title) or BAD.search(title+" "+image_url): continue
                 evidence=title+" "+x.get("tags","")
@@ -797,21 +794,31 @@ def search_item(item):
     # Free open-license repository fallback 2: Wikimedia Commons.
     # Rights metadata is retained, but all such assets remain UNKNOWN until rights review.
     if len(results)<8:
-        commons_queries=list(dict.fromkeys([
-            f"{query_name} {category_query}".strip(),
-            f"{query_name} {aliases} {category_query}".strip(),
-            f"{name} {category_hint} {category_query}".strip(),
-            f"{aliases} {category_query} material close-up photograph".strip(),
-            f"{query_name} actual product photograph"
-        ]))
+        if strategy_v2:
+            commons_queries=list(dict.fromkeys([
+                f"{query_name} {aliases}".strip(),
+                f"{query_name} {category}".strip(),
+                f"{query_name} actual product photograph"
+            ]))
+        else:
+            commons_queries=list(dict.fromkeys([
+                f"{query_name} {category_query}".strip(),
+                f"{query_name} {aliases} {category_query}".strip(),
+                f"{name} {category_hint} {category_query}".strip(),
+                f"{aliases} {category_query} material close-up photograph".strip(),
+                f"{query_name} actual product photograph"
+            ]))
         for cq in commons_queries:
             query_counts["Commons"]+=1
-            commons_found=commons_image_search(cq,limit=30)
+            commons_found=commons_image_search(cq,limit=30,diagnostics=provider_error_samples)
             provider_counts["Commons"]+=len(commons_found)
+            provider_errors["Commons"]=len(provider_error_samples.get("Commons",[]))
             for x in commons_found:
                 image_url=x.get("image_url"); page_url=x.get("source_page_url"); title=x.get("title","")
                 if not image_url or image_url in seen: continue
                 seen.add(image_url)
+                if strategy_v2 and not commercial_license_eligible(x.get("license_name","")):
+                    reject("commons_license_not_commercial_compatible"); continue
                 if source_blocked(page_url,image_url): continue
                 if NON_PRODUCT_SOURCE.search(title) or BAD.search(title+" "+image_url): continue
                 if not has_material_evidence(item,title,page_url,image_url): continue
@@ -856,7 +863,7 @@ def search_item(item):
         if any(x in url for x in ("/blog/","/article/","/forum/","linkedin.com","skyscrapercity.com")): score-=200
         return score
     filtered.sort(key=source_score,reverse=True)
-    item["_search_diagnostics"]={"provider_raw_results":provider_counts,"query_attempts":query_counts,"provider_errors":provider_errors,"filter_rejects":filter_rejects,"preseed_candidates_checked":preseed_checked,"prefilter_candidates":len(results),"post_source_filter_candidates":len(filtered)}
+    item["_search_diagnostics"]={"provider_raw_results":provider_counts,"query_attempts":query_counts,"provider_errors":provider_errors,"provider_error_samples":provider_error_samples,"strategy_version":item.get("search_strategy_version","V7-LEGACY"),"filter_rejects":filter_rejects,"preseed_candidates_checked":preseed_checked,"prefilter_candidates":len(results),"post_source_filter_candidates":len(filtered)}
     print(f"[{item.get('product_id')}] search diagnostics: {json.dumps(item['_search_diagnostics'],ensure_ascii=False)}",flush=True)
     return item,filtered[:8]
 

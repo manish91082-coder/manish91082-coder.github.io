@@ -166,3 +166,29 @@ Preflight is now green, but no new image wave is authorized yet. First reconcile
 - Source QA holds: 82 IDs. Some overlap with exhausted/attempt-6 sets; do not blindly union or reset.
 - There are 409 IDs below attempt 6, not in exhausted set and not in source-QA holds, but this alone does not authorize retry: dispatcher eligibility also considers pending state, existing hosted preview and run history. These IDs need reason-coded reconciliation before canary selection.
 - The latest Pages build for commit 84ee6d43b213e794b5230ac76afa3ba7735dd9cb succeeded (run 48551731729). A newer dashboard HTML correction commit 855c05403bcc7679cdff0d91b7bef6a4e07a48c6 is building in run 48551931724 at audit time.
+
+
+## 7.18 Live-page freshness and strategy-versioned canary — 10 December 2026
+### Fresh browser and database audit
+- The connected browser tab for the public catalogue rendered stale dashboard values: latest V7 recovery 48511476985 and 822 WEBP_READY rows / 166 unique SKUs. The canonical GitHub status.json is newer (13:03:17Z) than the Neon public snapshot (12:43:37Z); candidate ledger's latest update is also 12:43:37Z and media-assets ledger latest update is 7 December.
+- Root cause: index.html merged `{...fallback, ...live}`, allowing the older Neon payload to overwrite newer GitHub counters. The page now compares timestamps and uses the newer metrics source while still merging/deduplicating candidate records.
+- Current reconciled candidate-grid counts remain 657 visible unique SKUs, 561 hosted GitHub WebP previews and 96 external-only. Production-approved remains 0.
+- GitHub contains 1,519 WebP paths / 720 unique SKU filenames / 799 duplicate or retry paths. 159 unique SKU image files are not safe to bulk-publish: 80 rejected, 65 remote-candidate, 10 pending, 3 WEBP_READY and 1 HTML_EMBEDDED; source, image and SKU matching need reconciliation.
+- Neon candidate ledger: 2,748 rows / 765 unique SKUs; WEBP_READY 822 rows / 552 unique; HTML_EMBEDDED 134 rows / 81 unique. Neon media-assets ledger: 100 rows / 87 unique, 81 HTML-embedded unique; rights PASS 0.
+
+### Provider root cause from run 48548207138
+- The 57-SKU wave completed 20/20 shards and aggregate/Neon sync successfully, but retained only 1 candidate and left 56 no-clean-match.
+- Worker logs repeatedly showed Openverse raw results = 0 and Commons raw results usually = 0. Provider error counters were 0 because the Commons/Openverse helpers swallowed exceptions without exposing their error messages.
+- DDGS returned hundreds of raw image results per SKU, but high rejection categories included material evidence missing, blocked source, identity overlap, bad image URL and product-form mismatch. The bottleneck is source relevance and provider observability, not worker parallelism.
+- Strategy V2 broadens Openverse search by removing photograph/large-only filters, keeps a commercial-compatible CC/public-domain license gate, removes the brittle `filetype:bitmap` token from Commons search, and records provider exception samples. Existing identity, product-form, source, OCR and manual-rejection gates remain mandatory.
+
+### Strategy V2 canary policy
+1. Legacy retry attempts remain immutable. A new `strategy_attempts["OPENVERSE-COMMONS-V2"]` namespace grants one attempt per SKU.
+2. Select exactly 20 unique non-hosted, non-terminally-rejected SKUs, category round-robin and priority-aware.
+3. Run only one canary. Automatic follow-on waves are disabled.
+4. Record raw provider yield, provider errors, source-QA rejects, exact-form passes, unique WebP hashes, GitHub-hosted unique SKUs, Neon rows and HTML-rendered unique SKUs.
+5. GO to 50 only if the canary demonstrates useful yield and acceptable QA precision. STOP if providers fail, licensing is unknown/unsupported, duplicates occur or any cross-system watermark diverges.
+6. Review-only candidates do not become production approved. Rights clearance and human approval remain independent gates.
+
+### Current honest baseline
+657 visible candidate SKUs / 561 hosted previews / 96 external-only; 439 additional hosted unique SKU previews are required to reach 1,000. Production-approved: 0.
