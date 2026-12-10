@@ -744,10 +744,26 @@ def search_item(item):
     # Free/open-license fallback 1: Openverse commercial-use photographs.
     # License metadata is retained; no candidate is production-cleared automatically.
     if len(results)<8:
+        # Retry alternate provider queries with category-specific terms. The
+        # previous wave used the same three generic phrases for every product,
+        # which returned zero Openverse/Commons matches for most SKUs.
+        provider_terms={
+            "produce":"raw ingredient harvest grain seed pulse fruit vegetable isolated photograph",
+            "food":"plain prepared food ingredient bowl no packaging photograph",
+            "gobar":"cow dung manure natural agricultural raw material texture product photograph",
+            "gomutra":"cow urine agricultural bio input liquid raw material sample photograph",
+            "panchagavya":"panchagavya natural ingredients herbs cow products raw materials photograph",
+            "biogas":"organic compost bio slurry biofertilizer soil amendment raw material photograph",
+            "craft":"handcrafted object bamboo wood terracotta textile folk craft product photograph",
+            "textile":"handloom fabric woven textile unbranded material close up photograph",
+            "spice":"single spice powder whole spice raw ingredient bowl photograph",
+        }
+        category_query=provider_terms.get(category,"plain unbranded physical product raw material close-up photograph")
         ov_queries=list(dict.fromkeys([
-            f"{query_name} {aliases}".strip()[:200],
-            query_name[:200],
-            f"{name} {category_hint}".strip()[:200]
+            f"{query_name} {aliases} {category_query}".strip()[:200],
+            f"{query_name} {category_query}".strip()[:200],
+            f"{name} {category_hint} {category_query}".strip()[:200],
+            f"{aliases} {category_query} unbranded close-up photograph".strip()[:200]
         ]))
         for ov_query in ov_queries:
             query_counts["Openverse"]+=1
@@ -782,9 +798,10 @@ def search_item(item):
     # Rights metadata is retained, but all such assets remain UNKNOWN until rights review.
     if len(results)<8:
         commons_queries=list(dict.fromkeys([
-            query_name,
-            f"{query_name} {aliases}",
-            f"{name} {category_hint}",
+            f"{query_name} {category_query}".strip(),
+            f"{query_name} {aliases} {category_query}".strip(),
+            f"{name} {category_hint} {category_query}".strip(),
+            f"{aliases} {category_query} material close-up photograph".strip(),
             f"{query_name} actual product photograph"
         ]))
         for cq in commons_queries:
