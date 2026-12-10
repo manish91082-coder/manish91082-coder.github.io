@@ -607,6 +607,39 @@ def search_item(item):
     def reject(reason):
         filter_rejects[reason]=filter_rejects.get(reason,0)+1
     results=[]; seen=set(); provider_counts={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}; query_counts={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}; provider_errors={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}
+    # Hydrate an existing Neon remote-source candidate before spending another
+    # discovery pass. The same source, product-form, material and identity gates
+    # apply; it is still review-only and rights are never auto-cleared.
+    preseed_checked=0
+    for candidate in item.get("preseed_candidates",[]):
+        image_url=str(candidate.get("image_url","")).strip()
+        page_url=str(candidate.get("source_page_url","")).strip()
+        title=str(candidate.get("title","")).strip()
+        if not image_url or image_url in seen:
+            reject("preseed_missing_or_duplicate_url"); continue
+        seen.add(image_url); preseed_checked+=1
+        if source_blocked(page_url,image_url):
+            reject("preseed_source_blocked"); continue
+        if NON_PRODUCT_SOURCE.search(title+" "+page_url) or BAD.search(title+" "+image_url):
+            reject("preseed_non_product_or_bad_url"); continue
+        if not has_material_evidence(item,title,page_url,image_url):
+            reject("preseed_material_evidence_missing"); continue
+        title_tokens=toks(title+" "+urlparse(image_url).path.replace("-"," "))
+        overlap=len(expected & title_tokens)
+        if overlap<min_overlap:
+            reject("preseed_identity_overlap"); continue
+        if not passes_product_form_gate(item,title,page_url):
+            reject("preseed_product_form_gate"); continue
+        if not passes_critical_identity_gate(name,title_tokens):
+            reject("preseed_critical_identity_gate"); continue
+        results.append({
+            "image_url":image_url,"source_page_url":page_url or image_url,"title":title,
+            "query":"Neon existing remote-candidate hydration","overlap":overlap,
+            "license_name":candidate.get("license_name",""),
+            "license_url":candidate.get("license_url",""),
+            "artist":candidate.get("artist",""),
+            "provider":"Neon preseed candidate"
+        })
     # First resolve curated Commons source pages already stored in the canonical SKU master.
     # This avoids losing known licensed product-type references by repeating generic search.
     direct_url=str(item.get("source_page_url","") or "")
@@ -798,7 +831,7 @@ def search_item(item):
         filtered.append(candidate)
     def source_score(candidate):
         provider=str(candidate.get("provider","")).lower()
-        score=1000 if "manifest reference" in provider else 100 if "openverse" in provider else 90 if "wikimedia" in provider else 60 if "bing" in provider else 40
+        score=1000 if "manifest reference" in provider else 130 if "preseed" in provider else 100 if "openverse" in provider else 90 if "wikimedia" in provider else 60 if "bing" in provider else 40
         score+=int(candidate.get("overlap",0))*3
         if candidate.get("license_name"): score+=20
         url=str(candidate.get("source_page_url","")).lower()
@@ -806,7 +839,7 @@ def search_item(item):
         if any(x in url for x in ("/blog/","/article/","/forum/","linkedin.com","skyscrapercity.com")): score-=200
         return score
     filtered.sort(key=source_score,reverse=True)
-    item["_search_diagnostics"]={"provider_raw_results":provider_counts,"query_attempts":query_counts,"provider_errors":provider_errors,"filter_rejects":filter_rejects,"prefilter_candidates":len(results),"post_source_filter_candidates":len(filtered)}
+    item["_search_diagnostics"]={"provider_raw_results":provider_counts,"query_attempts":query_counts,"provider_errors":provider_errors,"filter_rejects":filter_rejects,"preseed_candidates_checked":preseed_checked,"prefilter_candidates":len(results),"post_source_filter_candidates":len(filtered)}
     print(f"[{item.get('product_id')}] search diagnostics: {json.dumps(item['_search_diagnostics'],ensure_ascii=False)}",flush=True)
     return item,filtered[:8]
 
