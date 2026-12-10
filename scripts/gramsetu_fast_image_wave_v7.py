@@ -748,10 +748,28 @@ def search_item(item):
             "craft":"handcrafted object bamboo wood terracotta textile folk craft product photograph",
             "textile":"handloom fabric woven textile unbranded material close up photograph",
             "spice":"single spice powder whole spice raw ingredient bowl photograph",
+            "flour":"plain flour powder grain milling ingredient bowl close-up photograph",
+            "pulse":"raw dried pulses beans lentils seeds in bowl isolated product photograph",
+            "homecare":"unbranded household cleaning liquid clear liquid surface product photograph no bottle no label",
+            "pantry":"raw pantry ingredient edible seed grain oil sugar spice product photograph",
+            "service":"authentic destination landscape cultural activity rural experience photograph",
         }
-        category_query=provider_terms.get(category,"plain unbranded physical product raw material close-up photograph")
+        category_aliases={
+            "crafts":"craft","handicrafts":"craft","textiles":"textile","spices":"spice",
+            "grains":"produce","grain":"produce","flours":"flour","dairy":"food",
+            "pulses":"pulse","pulse":"pulse","local-food":"food","homecare":"homecare",
+            "pantry":"pantry","rural-enterprise":"pantry","services":"service",
+            "produce":"produce","food":"food","gobar":"gobar","gomutra":"gomutra",
+            "panchagavya":"panchagavya","biogas":"biogas"
+        }
+        category_key=category_aliases.get(str(category).strip().lower(),str(category).strip().lower())
+        category_query=provider_terms.get(category_key,"plain unbranded physical product raw material close-up photograph")
         if strategy_v2:
-            ov_queries=[f"{query_name} {aliases}".strip()[:200]]
+            ov_queries=list(dict.fromkeys([
+                f"{query_name} {aliases} {category_query}".strip()[:200],
+                f"{query_name} {category_query}".strip()[:200],
+                f"{name} {category_hint} {category_query}".strip()[:200]
+            ]))
         else:
             ov_queries=list(dict.fromkeys([
                 f"{query_name} {aliases} {category_query}".strip()[:200],
@@ -796,9 +814,10 @@ def search_item(item):
     if len(results)<8:
         if strategy_v2:
             commons_queries=list(dict.fromkeys([
-                f"{query_name} {aliases}".strip(),
-                f"{query_name} {category}".strip(),
-                f"{query_name} actual product photograph"
+                f"{query_name} {aliases} {category_query}".strip(),
+                f"{query_name} {category_query}".strip(),
+                f"{query_name} actual product photograph",
+                f"{name} {category_hint} {category_query}".strip()
             ]))
         else:
             commons_queries=list(dict.fromkeys([
@@ -869,33 +888,47 @@ def search_item(item):
 
 def process(payload):
     item, candidates=payload
-    sku=item["product_id"]; tried=0; download_rejections={}
-    def reject_download(reason):
+    sku=item["product_id"]; tried=0; download_rejections={}; rejection_samples=[]
+    def reject_download(reason,cand=None,details=None):
         download_rejections[reason]=download_rejections.get(reason,0)+1
+        if cand is not None and len(rejection_samples)<12:
+            sample={"reason":reason,"source_title":str(cand.get("title",""))[:240],
+                    "source_page_url":str(cand.get("source_page_url",""))[:500],
+                    "source_image_url":str(cand.get("image_url",""))[:500],
+                    "provider":str(cand.get("provider",""))[:80]}
+            if details: sample.update(details)
+            rejection_samples.append(sample)
     for cand in candidates:
         tried+=1
         try:
-            r=requests.get(cand["image_url"],headers={"User-Agent":"Mozilla/5.0 (compatible; GramSetuImageBot/1.0)"},timeout=(12,30))
+            headers={"User-Agent":"Mozilla/5.0 (compatible; GramSetuImageBot/1.0)",
+                     "Accept":"image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"}
+            if cand.get("source_page_url"): headers["Referer"]=cand["source_page_url"]
+            r=requests.get(cand["image_url"],headers=headers,timeout=(12,30))
             r.raise_for_status()
             raw=r.content
+            content_type=str(r.headers.get("Content-Type","")).lower()
+            if content_type and not (content_type.startswith("image/") or "octet-stream" in content_type):
+                reject_download("non_image_response",cand,{"content_type":content_type,"http_status":r.status_code}); continue
             if not raw or len(raw)>15*1024*1024:
-                reject_download("empty_or_oversized"); continue
+                reject_download("empty_or_oversized",cand,{"content_type":content_type,"byte_size":len(raw)}); continue
             sha=hashlib.sha256(raw).hexdigest()
             im=Image.open(io.BytesIO(raw)); im.load()
             if im.width<400 or im.height<400:
-                reject_download("low_resolution"); continue
+                reject_download("low_resolution",cand,{"width":im.width,"height":im.height}); continue
             im=ImageOps.exif_transpose(im).convert("RGB")
             words=ocr_text(im)
             # GramSetu policy: product-only photos; reject retail/label/packaging markers even when the package is unbranded.
             packaging_markers={"mrp","fssai","batch","expiry","mfg","manufactured","packed","packaging","pouch","packet","sachet","carton","bottle","jar","box","bag","container","label","gift","retail","barcode","ingredients","customer","website","contact","address","weight","before","patanjali","krishna","wow","nandi","bodhishop","pakronics","greenstem","swadeshimandir"}
-            if any(w.lower().strip(".,:;()[]{}") in packaging_markers for w in words):
-                reject_download("packaging_marker"); continue
+            packaging_words=[w for w in words if w.lower().strip(".,:;()[]{}") in packaging_markers]
+            if packaging_words:
+                reject_download("packaging_marker",cand,{"ocr_words":words[:40],"packaging_markers":packaging_words[:20]}); continue
             # Reject legible brand-like text,
             # not generic product descriptors or quantity/ingredient information.
             generic_ocr=set("""gramsetu product products organic natural pure fresh premium milk paneer cheese curd yogurt yoghurt butter ghee flour wheat rice atta dal pulse lentil chana gram maize corn millet spice spices turmeric ginger garlic onion mustard oil salt sugar jaggery gur honey pickle chutney juice squash water phenyl cleaner cleaning liquid powder soap detergent dishwash floor cow dung gobar gomay gomutra panchagavya diya lamp candle holder stand tray basket handmade india net wt weight kg g gm gram grams ml millilitre milliliter litre liter ltr l pcs piece pieces pack packet pouch jar bottle carton container bag box sachet quantity volume count servings serving size per pack ingredients ingredient nutrition facts nutrition carbohydrate protein fat fibre fiber calories sodium sugar added preservative preservatives artificial colour color flavour flavor contains may contain allergen allergens gluten free vegan vegetarian nonveg veg whole ground crushed dried dehydrated sliced flakes granules seed seeds grain grains pulses beans chickpea lentil urad moong masoor toor arhar chana rajma peanut groundnut sesame til coconut almond cashew walnut raisin dates cardamom elaichi clove laung cinnamon dalchini cumin jeera coriander dhania pepper kali mirch fennel saunf fenugreek methi ajwain carom asafoetida hing chilli chili red green black white mustard rai sunflower safflower soybean sesame castor coconut refined unrefined filtered cold pressed edible cooking refined oil desi cow buffalo goat handmade artisan traditional village made in madhya pradesh mp fssai agmark isi iso mfg manufactured packed packer marketer batch lot expiry use before best before net wt net weight mrp mrp rs rupees customer care contact toll free address phone email website""".split())
             brand_like=[x for x in words if x.lower() not in generic_ocr and not re.fullmatch(r"[0-9]+([.,][0-9]+)?",x)]
             if brand_like:
-                reject_download("brand_or_non_generic_ocr_text"); continue
+                reject_download("brand_or_non_generic_ocr_text",cand,{"ocr_words":words[:40],"brand_like_tokens":brand_like[:20],"width":im.width,"height":im.height}); continue
             # Only simple product shots: avoid extreme panoramas and tiny thumbnails.
             ratio=im.width/max(1,im.height)
             if ratio>2.2 or ratio<0.42:
@@ -908,11 +941,16 @@ def process(payload):
         except Exception as exc:
             # Missing Tesseract is an infrastructure limitation, not a worker crash.
             # Fail closed: never accept an image without the mandatory OCR/brand screen.
+            details={"exception_type":type(exc).__name__,"exception":str(exc)[:240]}
             if type(exc).__name__ == "TesseractNotFoundError" or "tesseract is not installed" in str(exc).lower():
-                reject_download("ocr_unavailable")
+                reject_download("ocr_unavailable",cand,details)
                 break
-            reject_download("download_or_decode_error"); continue
-    return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"result":"NO_CLEAN_MATCH","candidates_checked":tried,"search_diagnostics":item.get("_search_diagnostics",{}),"download_rejections":download_rejections}
+            if "Tesseract" in type(exc).__name__ or "timeout" in str(exc).lower():
+                reject_download("ocr_or_download_timeout",cand,details)
+            else:
+                reject_download("download_or_decode_error",cand,details)
+            continue
+    return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"result":"NO_CLEAN_MATCH","candidates_checked":tried,"search_diagnostics":item.get("_search_diagnostics",{}),"download_rejections":download_rejections,"download_rejection_samples":rejection_samples}
 items=manifest["items"]
 with concurrent.futures.ThreadPoolExecutor(max_workers=int(os.environ.get("GRAMSETU_SEARCH_WORKERS","8"))) as ex:
     search_payload=list(ex.map(search_item,items))
