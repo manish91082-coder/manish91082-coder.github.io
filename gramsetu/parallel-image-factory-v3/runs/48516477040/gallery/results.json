@@ -1,0 +1,4618 @@
+{
+  "batch": "GRAMSETU-TARGETED-IMAGE-FACTORY-V7",
+  "run_id": "48516477040",
+  "shards_completed": 20,
+  "expected_shards": 20,
+  "shards_failed": 0,
+  "missing_shard_skus": 0,
+  "requested_skus": 44,
+  "reported_requested_skus": 44,
+  "raw_candidate_images": 13,
+  "candidate_images": 12,
+  "source_qa_rejected": 1,
+  "worker_shard_failed": 0,
+  "no_clean_match": 31,
+  "pending_or_skipped": 32,
+  "human_approval_required": true,
+  "production_eligible": 0,
+  "candidate_only": true,
+  "reports": [
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-00",
+      "requested_skus": 3,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [
+        {
+          "product_id": "CRAFT-0001",
+          "product_name": "मौलिक गोंड चित्रकला - कैनवास पेंटिंग",
+          "category_group": "crafts",
+          "source_page_url": "http://www.myaustinelite.com/simple-canvas-painting-ideas/1095/",
+          "source_image_url": "http://www.myaustinelite.com/wp-content/uploads/2015/01/simple-painting-ideas-canvas-park-lane.jpg?x34469",
+          "source_title": "20 Simple Canvas Painting Ideas You Can Do on Your Own",
+          "source_sha256": "28dda2d42dcecc90c3da9b0ea83d4aadcbaec52e4067cd34bfdb26d7b2d2a2d5",
+          "webp_sha256": "394667a096bc015565bfdedb78d8f81060ebf1dc4a0b0027bd6eb9154937f23c",
+          "width": 1024,
+          "height": 772,
+          "ocr_text": [],
+          "candidates_checked": 6,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "non_product_source": 8,
+              "bad_image_url": 3,
+              "identity_overlap": 4,
+              "source_blocked": 5
+            },
+            "prefilter_candidates": 11,
+            "post_source_filter_candidates": 9
+          },
+          "download_rejections": {
+            "download_or_decode_error": 4,
+            "brand_or_non_generic_ocr_text": 1
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/CRAFT-0001.webp",
+          "public_image_url": "./images/CRAFT-0001.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-012",
+          "product_name": "पूजन कंडे (Pooja Cow Dung Cakes)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 266,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 20,
+              "non_product_source": 16,
+              "material_evidence_missing": 48,
+              "bad_image_url": 3,
+              "duplicate_image_url": 180,
+              "non_product_or_bad_image_url": 2
+            },
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {
+            "download_or_decode_error": 1
+          }
+        },
+        {
+          "product_id": "CRAFT-0009",
+          "product_name": "बघ प्रिंट table runner",
+          "category_group": "textiles",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 180,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 6,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 27,
+              "critical_identity_gate": 112,
+              "non_product_source": 2,
+              "identity_overlap": 13,
+              "bad_image_url": 12,
+              "duplicate_image_url": 6
+            },
+            "prefilter_candidates": 8,
+            "post_source_filter_candidates": 8
+          },
+          "download_rejections": {
+            "download_or_decode_error": 4,
+            "brand_or_non_generic_ocr_text": 2,
+            "low_resolution": 2
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-01",
+      "requested_skus": 3,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [
+        {
+          "product_id": "KBR-01-010",
+          "product_name": "लस्सी (Lassi)",
+          "category_group": "dairy",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Plain_Lassi_in_a_glass.jpg",
+          "source_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Plain_Lassi_in_a_glass.jpg/1920px-Plain_Lassi_in_a_glass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_title": "Plain Lassi in a glass.jpg",
+          "source_sha256": "b681eb0e4914c61ec7c8f1727d501b53bffb6dbb1f32d863f97e14a32dcfc7aa",
+          "webp_sha256": "fa498ad48aafbc39ca9e149d77e8a1c7b4f8c4d102c10b761fc886968018d599",
+          "width": 1200,
+          "height": 1600,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 86,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 3,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 49,
+              "source_blocked": 5,
+              "non_product_source": 4,
+              "bad_image_url": 8
+            },
+            "prefilter_candidates": 21,
+            "post_source_filter_candidates": 19
+          },
+          "download_rejections": {},
+          "license_name": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Kyu3a\" title=\"User:Kyu3a\">Kyu3a</a>",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/KBR-01-010.webp",
+          "public_image_url": "./images/KBR-01-010.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-015",
+          "product_name": "बीज कप (Seedling Cups)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 253,
+              "Bing": 26,
+              "Openverse": 0,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 164,
+              "bad_image_url": 32,
+              "non_product_source": 10,
+              "source_blocked": 68,
+              "duplicate_image_url": 1,
+              "non_product_or_bad_image_url": 2
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "KBR-03-082",
+          "product_name": "नैनो बायो एक्टिवेटर (Nano Bio Activator)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 233,
+              "Bing": 13,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "bad_image_url": 23,
+              "material_evidence_missing": 134,
+              "non_product_source": 49,
+              "source_blocked": 35,
+              "non_product_or_bad_image_url": 5
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-02",
+      "requested_skus": 3,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [
+        {
+          "product_id": "KBR-02-030",
+          "product_name": "गोबर पूजा प्लेट (Cow Dung Pooja Plate)",
+          "category_group": "gobar",
+          "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-deepak-27171448662.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2022/10/LS/RM/WU/28329159/cow-dung-deepak-1000x1000.jpg",
+          "source_title": "Cow Dung Deepak at ₹ 4/piece | Bharatpur | ID: 27171448662",
+          "source_sha256": "80b891e30247d995c3887f21ec55bf461a4b60e04641971cf2c09bb4ca9b34e9",
+          "webp_sha256": "0bc18634e98e51538b14a8f32329feb6741fa8e614e4852be653336d0cc391b8",
+          "width": 583,
+          "height": 583,
+          "ocr_text": [],
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 7
+            },
+            "prefilter_candidates": 23,
+            "post_source_filter_candidates": 18
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 6,
+            "low_resolution": 1
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/KBR-02-030.webp",
+          "public_image_url": "./images/KBR-02-030.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-03-077",
+          "product_name": "निर्यात गुणवत्ता गोमूत्र अर्क (Export Grade Gomutra Ark)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "bad_image_url": 3,
+              "material_evidence_missing": 3,
+              "identity_overlap": 1
+            },
+            "prefilter_candidates": 24,
+            "post_source_filter_candidates": 15
+          },
+          "download_rejections": {
+            "download_or_decode_error": 1,
+            "brand_or_non_generic_ocr_text": 6,
+            "packaging_marker": 1
+          }
+        },
+        {
+          "product_id": "KBR-06-025",
+          "product_name": "गोमय डॉक्यूमेंट होल्डर (Document Holder)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 90
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 185,
+              "bad_image_url": 12,
+              "source_blocked": 49,
+              "duplicate_image_url": 44,
+              "non_product_source": 10
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-03",
+      "requested_skus": 3,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [
+        {
+          "product_id": "KBR-04-038",
+          "product_name": "वर्मी कम्पोस्ट बेस (Vermicompost Base)",
+          "category_group": "biogas",
+          "source_page_url": "https://www.indiamart.com/proddetail/powder-bio-organic-vermicompost-27591271762.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2022/11/NH/NK/QV/47402019/powder-bio-organic-vermicompost-500x500.jpg",
+          "source_title": "Powder Bio Organic Vermicompost at ₹ 12/kg | Ludhiana | ID: 27591271762",
+          "source_sha256": "83b6e224998be665c09011a60daa37df97e4d1c4c790e1510a30dd0617a3a2cb",
+          "webp_sha256": "315e3dfe1675c88b347a6390ff2a4863b9efa97d96e2015bbc938455bbde133d",
+          "width": 500,
+          "height": 434,
+          "ocr_text": [],
+          "candidates_checked": 6,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "bad_image_url": 2
+            },
+            "prefilter_candidates": 29,
+            "post_source_filter_candidates": 22
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 2,
+            "download_or_decode_error": 3
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/KBR-04-038.webp",
+          "public_image_url": "./images/KBR-04-038.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-03-004",
+          "product_name": "प्रीमियम गोमूत्र अर्क (Premium Ark)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 120,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 4,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 32,
+              "source_blocked": 39,
+              "bad_image_url": 16,
+              "duplicate_image_url": 2,
+              "non_product_source": 1
+            },
+            "prefilter_candidates": 30,
+            "post_source_filter_candidates": 19
+          },
+          "download_rejections": {
+            "low_resolution": 3,
+            "download_or_decode_error": 2,
+            "brand_or_non_generic_ocr_text": 3
+          }
+        },
+        {
+          "product_id": "OPP-0075",
+          "product_name": "चिरौंजी kernels",
+          "category_group": "produce",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 90,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 3,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "critical_identity_gate": 12,
+              "source_blocked": 50,
+              "identity_overlap": 7,
+              "non_product_source": 2,
+              "bad_image_url": 2
+            },
+            "prefilter_candidates": 17,
+            "post_source_filter_candidates": 16
+          },
+          "download_rejections": {
+            "download_or_decode_error": 4,
+            "brand_or_non_generic_ocr_text": 4
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-04",
+      "requested_skus": 2,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [
+        {
+          "product_id": "MP-0168",
+          "product_name": "guava leather / fruit bar",
+          "category_group": "produce",
+          "source_page_url": "https://www.crystalvalleyfoods.com/product/thai-guava/",
+          "source_image_url": "https://www.crystalvalleyfoods.com/wp-content/uploads/2025/02/Cut-Thai-Guava-Fruit-scaled-e1740674216536.jpeg",
+          "source_title": "Thai Guava - Crystal Valley Foods",
+          "source_sha256": "7face965400b1ee96a211bbbd05b582e6f88c3d1325b2f66f126112988a65dd0",
+          "webp_sha256": "8c5a95322b305b89d79e7bc8dac02aa8f00c3ac42658b5a584264420261e4787",
+          "width": 1600,
+          "height": 1133,
+          "ocr_text": [],
+          "candidates_checked": 2,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 7,
+              "source_blocked": 9,
+              "non_product_source": 4
+            },
+            "prefilter_candidates": 11,
+            "post_source_filter_candidates": 11
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 1
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/MP-0168.webp",
+          "public_image_url": "./images/MP-0168.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-03-081",
+          "product_name": "प्रीमियम गोमूत्र कॉन्सन्ट्रेट (Premium Gomutra Concentrate)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 98,
+              "Bing": 8,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 45,
+              "duplicate_image_url": 24,
+              "non_product_source": 5,
+              "bad_image_url": 3,
+              "source_blocked": 21
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-05",
+      "requested_skus": 2,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "OPP-0016",
+          "product_name": "काबुली चना",
+          "category_group": "pulses",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 22,
+              "identity_overlap": 1
+            },
+            "prefilter_candidates": 8,
+            "post_source_filter_candidates": 8
+          },
+          "download_rejections": {
+            "download_or_decode_error": 3,
+            "low_resolution": 2,
+            "brand_or_non_generic_ocr_text": 3
+          }
+        },
+        {
+          "product_id": "KBR-04-074",
+          "product_name": "प्रिसिजन फार्मिंग बायो पैक (Precision Farming Bio Pack)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 8,
+              "non_product_source": 3,
+              "source_blocked": 2,
+              "bad_image_url": 5
+            },
+            "prefilter_candidates": 12,
+            "post_source_filter_candidates": 12
+          },
+          "download_rejections": {
+            "download_or_decode_error": 6,
+            "brand_or_non_generic_ocr_text": 2
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-06",
+      "requested_skus": 2,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [
+        {
+          "product_id": "CRAFT-0032",
+          "product_name": "लकड़ी का puzzle / educational toy",
+          "category_group": "crafts",
+          "source_page_url": "https://generaluniontoys.en.made-in-china.com/product/iOHfdewGrZUx/China-Wooden-Educational-Puzzle-Toys-Matching-Block-Puzzles-Toy.html",
+          "source_image_url": "https://image.made-in-china.com/2f0j00LTJkDQsdfVzw/Wooden-Educational-Puzzle-Toys-Matching-Block-Puzzles-Toy.jpg",
+          "source_title": "Wooden Educational Puzzle Toys Matching Block Puzzles Toy - Wooden Toy and Building Blocks price",
+          "source_sha256": "06349f565adda15f8b9f6fde86f1f140acd31db123427115d9a1b955f41550f8",
+          "webp_sha256": "cd5bd8a026ef2799fed52e19dad085a2848714775668d8f8ab52d5d4585d3922",
+          "width": 800,
+          "height": 800,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 2
+            },
+            "prefilter_candidates": 28,
+            "post_source_filter_candidates": 26
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 1,
+            "download_or_decode_error": 1
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/CRAFT-0032.webp",
+          "public_image_url": "./images/CRAFT-0032.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-05-033",
+          "product_name": "पंचगव्य उबटन (Herbal Ubtan)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 120,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 4,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 72,
+              "duplicate_image_url": 14,
+              "source_blocked": 6,
+              "bad_image_url": 2,
+              "non_product_source": 3,
+              "identity_overlap": 13
+            },
+            "prefilter_candidates": 10,
+            "post_source_filter_candidates": 9
+          },
+          "download_rejections": {
+            "low_resolution": 1,
+            "brand_or_non_generic_ocr_text": 6,
+            "packaging_marker": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-07",
+      "requested_skus": 2,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [
+        {
+          "product_id": "CRAFT-0048",
+          "product_name": "बाँस की serving tray / tableware",
+          "category_group": "crafts",
+          "source_page_url": "https://www.squarebamboo.com/products/bamboo-serving-tray",
+          "source_image_url": "https://ueeshop.ly200-cdn.com/u_file/UPBA/UPBA634/2312/05/products/28fbc6b73e.jpg?x-oss-process=image/quality,q_100/resize,m_lfit,h_640,w_640",
+          "source_title": "Bamboo Serving Tray",
+          "source_sha256": "079c74d2106fb45b53cde5289a93d70ec5c178555149b38633f18d6596f50917",
+          "webp_sha256": "e03756384eaaf43746b22f268fe640982e74dd9306778c3597b9776233b2b9d7",
+          "width": 640,
+          "height": 640,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {},
+            "prefilter_candidates": 30,
+            "post_source_filter_candidates": 30
+          },
+          "download_rejections": {},
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/CRAFT-0048.webp",
+          "public_image_url": "./images/CRAFT-0048.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "LOCAL-0040",
+          "product_name": "भोपाली कबाब एवं करी assortment",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 270,
+              "Bing": 54,
+              "Openverse": 15,
+              "Commons": 30
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 1
+            },
+            "provider_errors": {
+              "DDGS": 2,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 112,
+              "identity_overlap": 144,
+              "non_product_source": 32,
+              "bad_image_url": 10,
+              "duplicate_image_url": 6,
+              "non_product_or_bad_image_url": 7
+            },
+            "prefilter_candidates": 8,
+            "post_source_filter_candidates": 8
+          },
+          "download_rejections": {
+            "download_or_decode_error": 4,
+            "brand_or_non_generic_ocr_text": 4
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-08",
+      "requested_skus": 2,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [
+        {
+          "product_id": "CRAFT-0067",
+          "product_name": "Zari-Zardozi dupatta / apparel embellishment",
+          "category_group": "crafts",
+          "source_page_url": "https://thecraftsbanaras.com/products/pure-georgette-banarasi-dupatta-gold-zari-3",
+          "source_image_url": "https://thecraftsbanaras.com/cdn/shop/products/image_301af6fb-b3fd-46fe-ba4b-ceea4028810d.jpg?v=1673025447",
+          "source_title": "Pure Georgette Banarasi Dupatta - gold zari – The Crafts Banaras",
+          "source_sha256": "8f46140aae4e72880c5186a4e80e90647d19a1ff646a5b9aadf759ef507c2d80",
+          "webp_sha256": "48869e5c5cf6bd205850fc69edcbe8c57593756d61c5fcf013fe817718fee998",
+          "width": 900,
+          "height": 1600,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 6
+            },
+            "prefilter_candidates": 24,
+            "post_source_filter_candidates": 24
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 2,
+            "download_or_decode_error": 1
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/CRAFT-0067.webp",
+          "public_image_url": "./images/CRAFT-0067.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "MP-0060",
+          "product_name": "millet flakes / breakfast mix",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 1
+            },
+            "prefilter_candidates": 29,
+            "post_source_filter_candidates": 26
+          },
+          "download_rejections": {
+            "download_or_decode_error": 2,
+            "brand_or_non_generic_ocr_text": 4,
+            "packaging_marker": 2
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-09",
+      "requested_skus": 2,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [
+        {
+          "product_id": "MP-0068",
+          "product_name": "teak wood furniture",
+          "category_group": "crafts",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASegur_Solid_Wood_Queen_Size_Bed_In_Provincial_Teak_%28264058903%29.jpeg",
+          "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Segur_Solid_Wood_Queen_Size_Bed_In_Provincial_Teak_%28264058903%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "source_title": "Segur Solid Wood Queen Size Bed In Provincial Teak (264058903).jpeg",
+          "source_sha256": "62fc136d16560dc869046c2eab86b35fc4ed156594179809e3562cae8f346fbb",
+          "webp_sha256": "f6c20a4d29458bc24582005839ddddc57ba0df75b0c5ef98c8ddee748f2be314",
+          "width": 494,
+          "height": 544,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 185,
+              "Bing": 1,
+              "Openverse": 3,
+              "Commons": 31
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "bad_image_url": 29,
+              "identity_overlap": 118,
+              "non_product_source": 26,
+              "source_blocked": 13
+            },
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {},
+          "license_name": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "artist": "<div class=\"fn value\">\n<a rel=\"nofollow\" class=\"external text\" href=\"https://500px.com/Pepperfrycx\">Pepperfry Cx</a></div>",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/MP-0068.webp",
+          "public_image_url": "./images/MP-0068.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "CRAFT-0068",
+          "product_name": "हाथ से बने bead jewellery earrings / necklace",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 140,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 27,
+              "identity_overlap": 97,
+              "bad_image_url": 7,
+              "non_product_source": 26,
+              "non_product_or_bad_image_url": 10
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-10",
+      "requested_skus": 2,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "CRAFT-0079",
+          "product_name": "handmade basket / planter / storage set",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 190,
+              "Bing": 55,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 121,
+              "non_product_source": 28,
+              "source_blocked": 45,
+              "bad_image_url": 26,
+              "non_product_or_bad_image_url": 3
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "MP-0077",
+          "product_name": "orange juice / squash",
+          "category_group": "produce",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 6
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 17,
+              "bad_image_url": 5,
+              "source_blocked": 10,
+              "duplicate_image_url": 267,
+              "non_product_source": 1
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-11",
+      "requested_skus": 2,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "CRAFT-0081",
+          "product_name": "handmade gift hamper - MP crafts assortment",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 19,
+              "source_blocked": 10,
+              "non_product_source": 5,
+              "duplicate_image_url": 268
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "MP-0091",
+          "product_name": "Bagh-print cushion covers",
+          "category_group": "textiles",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 211,
+              "Bing": 13,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 129,
+              "source_blocked": 48,
+              "non_product_source": 32,
+              "bad_image_url": 11,
+              "non_product_or_bad_image_url": 4
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-12",
+      "requested_skus": 2,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "CRAFT-0082",
+          "product_name": "मंडला terracotta folk toy / decorative idol",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 237,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "non_product_source": 5,
+              "identity_overlap": 24,
+              "product_form_gate": 4,
+              "source_blocked": 26,
+              "bad_image_url": 1,
+              "duplicate_image_url": 179
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "MP-0093",
+          "product_name": "millet flakes / breakfast mix",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "non_product_source": 1,
+              "bad_image_url": 2,
+              "critical_identity_gate": 1
+            },
+            "prefilter_candidates": 26,
+            "post_source_filter_candidates": 23
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 3,
+            "download_or_decode_error": 5
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-13",
+      "requested_skus": 2,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "CRAFT-0083",
+          "product_name": "बैतूल handmade terracotta décor",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 90,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 3,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 16,
+              "source_blocked": 19,
+              "non_product_source": 11,
+              "duplicate_image_url": 30
+            },
+            "prefilter_candidates": 14,
+            "post_source_filter_candidates": 13
+          },
+          "download_rejections": {
+            "download_or_decode_error": 1,
+            "brand_or_non_generic_ocr_text": 6,
+            "low_resolution": 1
+          }
+        },
+        {
+          "product_id": "MP-0113",
+          "product_name": "stone tiles / slabs",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 60,
+              "Openverse": 1,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 6,
+              "bad_image_url": 6,
+              "non_product_source": 9,
+              "source_blocked": 13,
+              "duplicate_image_url": 266,
+              "non_product_or_bad_image_url": 1
+            },
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {
+            "download_or_decode_error": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-14",
+      "requested_skus": 2,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [
+        {
+          "product_id": "KBR-01-039",
+          "product_name": "कॉफी मिल्क (Coffee Milk)",
+          "category_group": "dairy",
+          "source_page_url": "https://pixabay.com/photos/coffee-milk-coffee-beans-563800/",
+          "source_image_url": "https://cdn.pixabay.com/photo/2014/12/11/02/57/coffee-563800_1280.jpg",
+          "source_title": "Coffee Milk Beans Cup Of - Free photo on Pixabay",
+          "source_sha256": "674132195ddcbbc2abd20ae1fa43480866410581632c7fa72e0bfcc89b720e41",
+          "webp_sha256": "8230ad2c22bf5f0e28b16558aba4a25f0f1f9eb5020fc9b0c6923c6ad3ae25cd",
+          "width": 853,
+          "height": 1280,
+          "ocr_text": [],
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 90,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 3,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 68,
+              "non_product_source": 4,
+              "critical_identity_gate": 2,
+              "bad_image_url": 2,
+              "duplicate_image_url": 5
+            },
+            "prefilter_candidates": 9,
+            "post_source_filter_candidates": 8
+          },
+          "download_rejections": {
+            "low_resolution": 2,
+            "download_or_decode_error": 2,
+            "brand_or_non_generic_ocr_text": 3
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/shards/shard-14/images/KBR-01-039.webp",
+          "public_image_url": "./parallel-image-factory-v3/runs/48516477040/shards/shard-14/images/KBR-01-039.webp",
+          "published": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "MP-0147",
+          "product_name": "orange marmalade / preserve",
+          "category_group": "produce",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 8,
+              "identity_overlap": 1
+            },
+            "prefilter_candidates": 21,
+            "post_source_filter_candidates": 20
+          },
+          "download_rejections": {
+            "download_or_decode_error": 3,
+            "brand_or_non_generic_ocr_text": 5
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-15",
+      "requested_skus": 2,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-01-042",
+          "product_name": "चेडर चीज़ (Cheddar Cheese)",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 207,
+              "Bing": 60,
+              "Openverse": 4,
+              "Commons": 30
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 1
+            },
+            "provider_errors": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "bad_image_url": 36,
+              "source_blocked": 34,
+              "identity_overlap": 158,
+              "non_product_source": 15,
+              "non_product_or_bad_image_url": 16
+            },
+            "prefilter_candidates": 8,
+            "post_source_filter_candidates": 8
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 1,
+            "download_or_decode_error": 7
+          }
+        },
+        {
+          "product_id": "MP-0152",
+          "product_name": "bamboo baskets / trays",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 20
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "bad_image_url": 16,
+              "identity_overlap": 12,
+              "source_blocked": 3,
+              "non_product_source": 2,
+              "duplicate_image_url": 267
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-16",
+      "requested_skus": 2,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-01-057",
+          "product_name": "वनीला आइसक्रीम (Vanilla Ice Cream)",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 90,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 3,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 14,
+              "source_blocked": 43,
+              "bad_image_url": 3,
+              "non_product_source": 4
+            },
+            "prefilter_candidates": 26,
+            "post_source_filter_candidates": 26
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 5,
+            "download_or_decode_error": 3
+          }
+        },
+        {
+          "product_id": "OPP-0003",
+          "product_name": "मक्का दाना",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "non_product_source": 3,
+              "source_blocked": 9,
+              "bad_image_url": 1
+            },
+            "prefilter_candidates": 17,
+            "post_source_filter_candidates": 12
+          },
+          "download_rejections": {
+            "download_or_decode_error": 1,
+            "brand_or_non_generic_ocr_text": 7
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-17",
+      "requested_skus": 2,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [
+        {
+          "product_id": "KBR-01-060",
+          "product_name": "आम आइसक्रीम (Mango Ice Cream)",
+          "category_group": "dairy",
+          "source_page_url": "https://www.mummy-time.com/mango-ice-cream/",
+          "source_image_url": "https://www.mummy-time.com/wp-content/uploads/2026/05/tmp4fj9x97f-735x1103.jpeg",
+          "source_title": "Mango Ice Cream | Mummy Time",
+          "source_sha256": "beb0e65e45acbddf52c4cc05e497059fd06ec9a491b0d6f6058d6384555b653f",
+          "webp_sha256": "f9900cfa5882cd67bc6fb34502320ca5801a05e8fd112cb54944943b159c1a3c",
+          "width": 735,
+          "height": 1103,
+          "ocr_text": [],
+          "candidates_checked": 6,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 150,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 5,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 109,
+              "duplicate_image_url": 13,
+              "non_product_source": 2,
+              "identity_overlap": 12,
+              "bad_image_url": 6
+            },
+            "prefilter_candidates": 8,
+            "post_source_filter_candidates": 8
+          },
+          "download_rejections": {
+            "download_or_decode_error": 3,
+            "brand_or_non_generic_ocr_text": 1,
+            "low_resolution": 1
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/KBR-01-060.webp",
+          "public_image_url": "./images/KBR-01-060.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "OPP-0064",
+          "product_name": "संतरा मुरब्बा / peel candy",
+          "category_group": "produce",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "product_form_gate": 1,
+              "bad_image_url": 1,
+              "non_product_source": 1
+            },
+            "prefilter_candidates": 27,
+            "post_source_filter_candidates": 24
+          },
+          "download_rejections": {
+            "download_or_decode_error": 1,
+            "brand_or_non_generic_ocr_text": 7
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-18",
+      "requested_skus": 2,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [
+        {
+          "product_id": "KBR-01-084",
+          "product_name": "राजभोग (Rajbhog)",
+          "category_group": "dairy",
+          "source_page_url": "https://nootybites.com/our-products/",
+          "source_image_url": "https://nootybites.com/wp-content/uploads/2024/06/Traditional-Rajbhog.jpg",
+          "source_title": "Our Products – NOOTYBITES",
+          "source_sha256": "234e3d38e751a71b98f062b4453c6b9c2175d6902a01efa9cb85bef67426963c",
+          "webp_sha256": "926d54bc4a53e0dd2e2210dbd675d0f223256e52d2ea1593d2623b4a70a1c9ad",
+          "width": 566,
+          "height": 566,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 5,
+              "bad_image_url": 3,
+              "identity_overlap": 11
+            },
+            "prefilter_candidates": 11,
+            "post_source_filter_candidates": 6
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 1,
+            "low_resolution": 1,
+            "download_or_decode_error": 1
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/KBR-01-084.webp",
+          "public_image_url": "./images/KBR-01-084.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "OPP-0114",
+          "product_name": "नीम आधारित household cleaner",
+          "category_group": "homecare",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 253,
+              "Bing": 55,
+              "Openverse": 0,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 136,
+              "non_product_source": 29,
+              "source_blocked": 61,
+              "bad_image_url": 30,
+              "non_product_or_bad_image_url": 27
+            },
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {
+            "download_or_decode_error": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T093734Z-SHARD-19",
+      "requested_skus": 2,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [
+        {
+          "product_id": "KBR-01-104",
+          "product_name": "केसीन बेस (Casein Base)",
+          "category_group": "dairy",
+          "source_page_url": "https://www.theaustralianproducts.com/product/pure-product-australia-casein-custard-1kg-chocolate-no-shaker-glass/",
+          "source_image_url": "https://www.theaustralianproducts.com/wp-content/uploads/2023/09/1074432619.jpg",
+          "source_title": "Pure Product Australia CASEIN CUSTARD 1kg Chocolate No Shaker Glass ...",
+          "source_sha256": "cdc0861f64453f5ef1aa115bad63f14e2e22052f695c5111e8ad7297f73109bd",
+          "webp_sha256": "3e3be013e0705312eba8ff6d0577ff4cc3d581c00148c43f967eb2b538940b38",
+          "width": 1200,
+          "height": 1200,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 67,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 3,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "bad_image_url": 4,
+              "source_blocked": 9,
+              "identity_overlap": 20,
+              "non_product_source": 9
+            },
+            "prefilter_candidates": 25,
+            "post_source_filter_candidates": 25
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 1,
+            "packaging_marker": 1
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/KBR-01-104.webp",
+          "public_image_url": "./images/KBR-01-104.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "OPP-0134",
+          "product_name": "पेपर माशे décor",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 271,
+              "Bing": 60,
+              "Openverse": 1,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 42,
+              "non_product_source": 17,
+              "identity_overlap": 47,
+              "bad_image_url": 20,
+              "duplicate_image_url": 145
+            },
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    }
+  ],
+  "published": [
+    {
+      "product_id": "CRAFT-0001",
+      "product_name": "मौलिक गोंड चित्रकला - कैनवास पेंटिंग",
+      "category_group": "crafts",
+      "source_page_url": "http://www.myaustinelite.com/simple-canvas-painting-ideas/1095/",
+      "source_image_url": "http://www.myaustinelite.com/wp-content/uploads/2015/01/simple-painting-ideas-canvas-park-lane.jpg?x34469",
+      "source_title": "20 Simple Canvas Painting Ideas You Can Do on Your Own",
+      "source_sha256": "28dda2d42dcecc90c3da9b0ea83d4aadcbaec52e4067cd34bfdb26d7b2d2a2d5",
+      "webp_sha256": "394667a096bc015565bfdedb78d8f81060ebf1dc4a0b0027bd6eb9154937f23c",
+      "width": 1024,
+      "height": 772,
+      "ocr_text": [],
+      "candidates_checked": 6,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "non_product_source": 8,
+          "bad_image_url": 3,
+          "identity_overlap": 4,
+          "source_blocked": 5
+        },
+        "prefilter_candidates": 11,
+        "post_source_filter_candidates": 9
+      },
+      "download_rejections": {
+        "download_or_decode_error": 4,
+        "brand_or_non_generic_ocr_text": 1
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/CRAFT-0001.webp",
+      "public_image_url": "./images/CRAFT-0001.webp",
+      "published": true,
+      "human_approval_required": true
+    },
+    {
+      "product_id": "KBR-01-010",
+      "product_name": "लस्सी (Lassi)",
+      "category_group": "dairy",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Plain_Lassi_in_a_glass.jpg",
+      "source_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Plain_Lassi_in_a_glass.jpg/1920px-Plain_Lassi_in_a_glass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_title": "Plain Lassi in a glass.jpg",
+      "source_sha256": "b681eb0e4914c61ec7c8f1727d501b53bffb6dbb1f32d863f97e14a32dcfc7aa",
+      "webp_sha256": "fa498ad48aafbc39ca9e149d77e8a1c7b4f8c4d102c10b761fc886968018d599",
+      "width": 1200,
+      "height": 1600,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 86,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 3,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 49,
+          "source_blocked": 5,
+          "non_product_source": 4,
+          "bad_image_url": 8
+        },
+        "prefilter_candidates": 21,
+        "post_source_filter_candidates": 19
+      },
+      "download_rejections": {},
+      "license_name": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Kyu3a\" title=\"User:Kyu3a\">Kyu3a</a>",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/KBR-01-010.webp",
+      "public_image_url": "./images/KBR-01-010.webp",
+      "published": true,
+      "human_approval_required": true
+    },
+    {
+      "product_id": "KBR-02-030",
+      "product_name": "गोबर पूजा प्लेट (Cow Dung Pooja Plate)",
+      "category_group": "gobar",
+      "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-deepak-27171448662.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2022/10/LS/RM/WU/28329159/cow-dung-deepak-1000x1000.jpg",
+      "source_title": "Cow Dung Deepak at ₹ 4/piece | Bharatpur | ID: 27171448662",
+      "source_sha256": "80b891e30247d995c3887f21ec55bf461a4b60e04641971cf2c09bb4ca9b34e9",
+      "webp_sha256": "0bc18634e98e51538b14a8f32329feb6741fa8e614e4852be653336d0cc391b8",
+      "width": 583,
+      "height": 583,
+      "ocr_text": [],
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 7
+        },
+        "prefilter_candidates": 23,
+        "post_source_filter_candidates": 18
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 6,
+        "low_resolution": 1
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/KBR-02-030.webp",
+      "public_image_url": "./images/KBR-02-030.webp",
+      "published": true,
+      "human_approval_required": true
+    },
+    {
+      "product_id": "KBR-04-038",
+      "product_name": "वर्मी कम्पोस्ट बेस (Vermicompost Base)",
+      "category_group": "biogas",
+      "source_page_url": "https://www.indiamart.com/proddetail/powder-bio-organic-vermicompost-27591271762.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2022/11/NH/NK/QV/47402019/powder-bio-organic-vermicompost-500x500.jpg",
+      "source_title": "Powder Bio Organic Vermicompost at ₹ 12/kg | Ludhiana | ID: 27591271762",
+      "source_sha256": "83b6e224998be665c09011a60daa37df97e4d1c4c790e1510a30dd0617a3a2cb",
+      "webp_sha256": "315e3dfe1675c88b347a6390ff2a4863b9efa97d96e2015bbc938455bbde133d",
+      "width": 500,
+      "height": 434,
+      "ocr_text": [],
+      "candidates_checked": 6,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "bad_image_url": 2
+        },
+        "prefilter_candidates": 29,
+        "post_source_filter_candidates": 22
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 2,
+        "download_or_decode_error": 3
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/KBR-04-038.webp",
+      "public_image_url": "./images/KBR-04-038.webp",
+      "published": true,
+      "human_approval_required": true
+    },
+    {
+      "product_id": "MP-0168",
+      "product_name": "guava leather / fruit bar",
+      "category_group": "produce",
+      "source_page_url": "https://www.crystalvalleyfoods.com/product/thai-guava/",
+      "source_image_url": "https://www.crystalvalleyfoods.com/wp-content/uploads/2025/02/Cut-Thai-Guava-Fruit-scaled-e1740674216536.jpeg",
+      "source_title": "Thai Guava - Crystal Valley Foods",
+      "source_sha256": "7face965400b1ee96a211bbbd05b582e6f88c3d1325b2f66f126112988a65dd0",
+      "webp_sha256": "8c5a95322b305b89d79e7bc8dac02aa8f00c3ac42658b5a584264420261e4787",
+      "width": 1600,
+      "height": 1133,
+      "ocr_text": [],
+      "candidates_checked": 2,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 7,
+          "source_blocked": 9,
+          "non_product_source": 4
+        },
+        "prefilter_candidates": 11,
+        "post_source_filter_candidates": 11
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 1
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/MP-0168.webp",
+      "public_image_url": "./images/MP-0168.webp",
+      "published": true,
+      "human_approval_required": true
+    },
+    {
+      "product_id": "CRAFT-0032",
+      "product_name": "लकड़ी का puzzle / educational toy",
+      "category_group": "crafts",
+      "source_page_url": "https://generaluniontoys.en.made-in-china.com/product/iOHfdewGrZUx/China-Wooden-Educational-Puzzle-Toys-Matching-Block-Puzzles-Toy.html",
+      "source_image_url": "https://image.made-in-china.com/2f0j00LTJkDQsdfVzw/Wooden-Educational-Puzzle-Toys-Matching-Block-Puzzles-Toy.jpg",
+      "source_title": "Wooden Educational Puzzle Toys Matching Block Puzzles Toy - Wooden Toy and Building Blocks price",
+      "source_sha256": "06349f565adda15f8b9f6fde86f1f140acd31db123427115d9a1b955f41550f8",
+      "webp_sha256": "cd5bd8a026ef2799fed52e19dad085a2848714775668d8f8ab52d5d4585d3922",
+      "width": 800,
+      "height": 800,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 2
+        },
+        "prefilter_candidates": 28,
+        "post_source_filter_candidates": 26
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 1,
+        "download_or_decode_error": 1
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/CRAFT-0032.webp",
+      "public_image_url": "./images/CRAFT-0032.webp",
+      "published": true,
+      "human_approval_required": true
+    },
+    {
+      "product_id": "CRAFT-0048",
+      "product_name": "बाँस की serving tray / tableware",
+      "category_group": "crafts",
+      "source_page_url": "https://www.squarebamboo.com/products/bamboo-serving-tray",
+      "source_image_url": "https://ueeshop.ly200-cdn.com/u_file/UPBA/UPBA634/2312/05/products/28fbc6b73e.jpg?x-oss-process=image/quality,q_100/resize,m_lfit,h_640,w_640",
+      "source_title": "Bamboo Serving Tray",
+      "source_sha256": "079c74d2106fb45b53cde5289a93d70ec5c178555149b38633f18d6596f50917",
+      "webp_sha256": "e03756384eaaf43746b22f268fe640982e74dd9306778c3597b9776233b2b9d7",
+      "width": 640,
+      "height": 640,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {},
+        "prefilter_candidates": 30,
+        "post_source_filter_candidates": 30
+      },
+      "download_rejections": {},
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/CRAFT-0048.webp",
+      "public_image_url": "./images/CRAFT-0048.webp",
+      "published": true,
+      "human_approval_required": true
+    },
+    {
+      "product_id": "CRAFT-0067",
+      "product_name": "Zari-Zardozi dupatta / apparel embellishment",
+      "category_group": "crafts",
+      "source_page_url": "https://thecraftsbanaras.com/products/pure-georgette-banarasi-dupatta-gold-zari-3",
+      "source_image_url": "https://thecraftsbanaras.com/cdn/shop/products/image_301af6fb-b3fd-46fe-ba4b-ceea4028810d.jpg?v=1673025447",
+      "source_title": "Pure Georgette Banarasi Dupatta - gold zari – The Crafts Banaras",
+      "source_sha256": "8f46140aae4e72880c5186a4e80e90647d19a1ff646a5b9aadf759ef507c2d80",
+      "webp_sha256": "48869e5c5cf6bd205850fc69edcbe8c57593756d61c5fcf013fe817718fee998",
+      "width": 900,
+      "height": 1600,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 6
+        },
+        "prefilter_candidates": 24,
+        "post_source_filter_candidates": 24
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 2,
+        "download_or_decode_error": 1
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/CRAFT-0067.webp",
+      "public_image_url": "./images/CRAFT-0067.webp",
+      "published": true,
+      "human_approval_required": true
+    },
+    {
+      "product_id": "MP-0068",
+      "product_name": "teak wood furniture",
+      "category_group": "crafts",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASegur_Solid_Wood_Queen_Size_Bed_In_Provincial_Teak_%28264058903%29.jpeg",
+      "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Segur_Solid_Wood_Queen_Size_Bed_In_Provincial_Teak_%28264058903%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "source_title": "Segur Solid Wood Queen Size Bed In Provincial Teak (264058903).jpeg",
+      "source_sha256": "62fc136d16560dc869046c2eab86b35fc4ed156594179809e3562cae8f346fbb",
+      "webp_sha256": "f6c20a4d29458bc24582005839ddddc57ba0df75b0c5ef98c8ddee748f2be314",
+      "width": 494,
+      "height": 544,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 185,
+          "Bing": 1,
+          "Openverse": 3,
+          "Commons": 31
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "bad_image_url": 29,
+          "identity_overlap": 118,
+          "non_product_source": 26,
+          "source_blocked": 13
+        },
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {},
+      "license_name": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "<div class=\"fn value\">\n<a rel=\"nofollow\" class=\"external text\" href=\"https://500px.com/Pepperfrycx\">Pepperfry Cx</a></div>",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/MP-0068.webp",
+      "public_image_url": "./images/MP-0068.webp",
+      "published": true,
+      "human_approval_required": true
+    },
+    {
+      "product_id": "KBR-01-060",
+      "product_name": "आम आइसक्रीम (Mango Ice Cream)",
+      "category_group": "dairy",
+      "source_page_url": "https://www.mummy-time.com/mango-ice-cream/",
+      "source_image_url": "https://www.mummy-time.com/wp-content/uploads/2026/05/tmp4fj9x97f-735x1103.jpeg",
+      "source_title": "Mango Ice Cream | Mummy Time",
+      "source_sha256": "beb0e65e45acbddf52c4cc05e497059fd06ec9a491b0d6f6058d6384555b653f",
+      "webp_sha256": "f9900cfa5882cd67bc6fb34502320ca5801a05e8fd112cb54944943b159c1a3c",
+      "width": 735,
+      "height": 1103,
+      "ocr_text": [],
+      "candidates_checked": 6,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 150,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 5,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 109,
+          "duplicate_image_url": 13,
+          "non_product_source": 2,
+          "identity_overlap": 12,
+          "bad_image_url": 6
+        },
+        "prefilter_candidates": 8,
+        "post_source_filter_candidates": 8
+      },
+      "download_rejections": {
+        "download_or_decode_error": 3,
+        "brand_or_non_generic_ocr_text": 1,
+        "low_resolution": 1
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/KBR-01-060.webp",
+      "public_image_url": "./images/KBR-01-060.webp",
+      "published": true,
+      "human_approval_required": true
+    },
+    {
+      "product_id": "KBR-01-084",
+      "product_name": "राजभोग (Rajbhog)",
+      "category_group": "dairy",
+      "source_page_url": "https://nootybites.com/our-products/",
+      "source_image_url": "https://nootybites.com/wp-content/uploads/2024/06/Traditional-Rajbhog.jpg",
+      "source_title": "Our Products – NOOTYBITES",
+      "source_sha256": "234e3d38e751a71b98f062b4453c6b9c2175d6902a01efa9cb85bef67426963c",
+      "webp_sha256": "926d54bc4a53e0dd2e2210dbd675d0f223256e52d2ea1593d2623b4a70a1c9ad",
+      "width": 566,
+      "height": 566,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 5,
+          "bad_image_url": 3,
+          "identity_overlap": 11
+        },
+        "prefilter_candidates": 11,
+        "post_source_filter_candidates": 6
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 1,
+        "low_resolution": 1,
+        "download_or_decode_error": 1
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/KBR-01-084.webp",
+      "public_image_url": "./images/KBR-01-084.webp",
+      "published": true,
+      "human_approval_required": true
+    },
+    {
+      "product_id": "KBR-01-104",
+      "product_name": "केसीन बेस (Casein Base)",
+      "category_group": "dairy",
+      "source_page_url": "https://www.theaustralianproducts.com/product/pure-product-australia-casein-custard-1kg-chocolate-no-shaker-glass/",
+      "source_image_url": "https://www.theaustralianproducts.com/wp-content/uploads/2023/09/1074432619.jpg",
+      "source_title": "Pure Product Australia CASEIN CUSTARD 1kg Chocolate No Shaker Glass ...",
+      "source_sha256": "cdc0861f64453f5ef1aa115bad63f14e2e22052f695c5111e8ad7297f73109bd",
+      "webp_sha256": "3e3be013e0705312eba8ff6d0577ff4cc3d581c00148c43f967eb2b538940b38",
+      "width": 1200,
+      "height": 1200,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 67,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 3,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "bad_image_url": 4,
+          "source_blocked": 9,
+          "identity_overlap": 20,
+          "non_product_source": 9
+        },
+        "prefilter_candidates": 25,
+        "post_source_filter_candidates": 25
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 1,
+        "packaging_marker": 1
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48516477040/gallery/images/KBR-01-104.webp",
+      "public_image_url": "./images/KBR-01-104.webp",
+      "published": true,
+      "human_approval_required": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-02-012",
+      "product_name": "पूजन कंडे (Pooja Cow Dung Cakes)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 266,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 20,
+          "non_product_source": 16,
+          "material_evidence_missing": 48,
+          "bad_image_url": 3,
+          "duplicate_image_url": 180,
+          "non_product_or_bad_image_url": 2
+        },
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {
+        "download_or_decode_error": 1
+      }
+    },
+    {
+      "product_id": "CRAFT-0009",
+      "product_name": "बघ प्रिंट table runner",
+      "category_group": "textiles",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 180,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 6,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 27,
+          "critical_identity_gate": 112,
+          "non_product_source": 2,
+          "identity_overlap": 13,
+          "bad_image_url": 12,
+          "duplicate_image_url": 6
+        },
+        "prefilter_candidates": 8,
+        "post_source_filter_candidates": 8
+      },
+      "download_rejections": {
+        "download_or_decode_error": 4,
+        "brand_or_non_generic_ocr_text": 2,
+        "low_resolution": 2
+      }
+    },
+    {
+      "product_id": "KBR-02-015",
+      "product_name": "बीज कप (Seedling Cups)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 253,
+          "Bing": 26,
+          "Openverse": 0,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 164,
+          "bad_image_url": 32,
+          "non_product_source": 10,
+          "source_blocked": 68,
+          "duplicate_image_url": 1,
+          "non_product_or_bad_image_url": 2
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-03-082",
+      "product_name": "नैनो बायो एक्टिवेटर (Nano Bio Activator)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 233,
+          "Bing": 13,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "bad_image_url": 23,
+          "material_evidence_missing": 134,
+          "non_product_source": 49,
+          "source_blocked": 35,
+          "non_product_or_bad_image_url": 5
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-03-077",
+      "product_name": "निर्यात गुणवत्ता गोमूत्र अर्क (Export Grade Gomutra Ark)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "bad_image_url": 3,
+          "material_evidence_missing": 3,
+          "identity_overlap": 1
+        },
+        "prefilter_candidates": 24,
+        "post_source_filter_candidates": 15
+      },
+      "download_rejections": {
+        "download_or_decode_error": 1,
+        "brand_or_non_generic_ocr_text": 6,
+        "packaging_marker": 1
+      }
+    },
+    {
+      "product_id": "KBR-06-025",
+      "product_name": "गोमय डॉक्यूमेंट होल्डर (Document Holder)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 90
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 185,
+          "bad_image_url": 12,
+          "source_blocked": 49,
+          "duplicate_image_url": 44,
+          "non_product_source": 10
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-03-004",
+      "product_name": "प्रीमियम गोमूत्र अर्क (Premium Ark)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 120,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 4,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 32,
+          "source_blocked": 39,
+          "bad_image_url": 16,
+          "duplicate_image_url": 2,
+          "non_product_source": 1
+        },
+        "prefilter_candidates": 30,
+        "post_source_filter_candidates": 19
+      },
+      "download_rejections": {
+        "low_resolution": 3,
+        "download_or_decode_error": 2,
+        "brand_or_non_generic_ocr_text": 3
+      }
+    },
+    {
+      "product_id": "OPP-0075",
+      "product_name": "चिरौंजी kernels",
+      "category_group": "produce",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 90,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 3,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "critical_identity_gate": 12,
+          "source_blocked": 50,
+          "identity_overlap": 7,
+          "non_product_source": 2,
+          "bad_image_url": 2
+        },
+        "prefilter_candidates": 17,
+        "post_source_filter_candidates": 16
+      },
+      "download_rejections": {
+        "download_or_decode_error": 4,
+        "brand_or_non_generic_ocr_text": 4
+      }
+    },
+    {
+      "product_id": "KBR-03-081",
+      "product_name": "प्रीमियम गोमूत्र कॉन्सन्ट्रेट (Premium Gomutra Concentrate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 98,
+          "Bing": 8,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 45,
+          "duplicate_image_url": 24,
+          "non_product_source": 5,
+          "bad_image_url": 3,
+          "source_blocked": 21
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "OPP-0016",
+      "product_name": "काबुली चना",
+      "category_group": "pulses",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 22,
+          "identity_overlap": 1
+        },
+        "prefilter_candidates": 8,
+        "post_source_filter_candidates": 8
+      },
+      "download_rejections": {
+        "download_or_decode_error": 3,
+        "low_resolution": 2,
+        "brand_or_non_generic_ocr_text": 3
+      }
+    },
+    {
+      "product_id": "KBR-04-074",
+      "product_name": "प्रिसिजन फार्मिंग बायो पैक (Precision Farming Bio Pack)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 8,
+          "non_product_source": 3,
+          "source_blocked": 2,
+          "bad_image_url": 5
+        },
+        "prefilter_candidates": 12,
+        "post_source_filter_candidates": 12
+      },
+      "download_rejections": {
+        "download_or_decode_error": 6,
+        "brand_or_non_generic_ocr_text": 2
+      }
+    },
+    {
+      "product_id": "KBR-05-033",
+      "product_name": "पंचगव्य उबटन (Herbal Ubtan)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 120,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 4,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 72,
+          "duplicate_image_url": 14,
+          "source_blocked": 6,
+          "bad_image_url": 2,
+          "non_product_source": 3,
+          "identity_overlap": 13
+        },
+        "prefilter_candidates": 10,
+        "post_source_filter_candidates": 9
+      },
+      "download_rejections": {
+        "low_resolution": 1,
+        "brand_or_non_generic_ocr_text": 6,
+        "packaging_marker": 1
+      }
+    },
+    {
+      "product_id": "LOCAL-0040",
+      "product_name": "भोपाली कबाब एवं करी assortment",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 270,
+          "Bing": 54,
+          "Openverse": 15,
+          "Commons": 30
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 1
+        },
+        "provider_errors": {
+          "DDGS": 2,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 112,
+          "identity_overlap": 144,
+          "non_product_source": 32,
+          "bad_image_url": 10,
+          "duplicate_image_url": 6,
+          "non_product_or_bad_image_url": 7
+        },
+        "prefilter_candidates": 8,
+        "post_source_filter_candidates": 8
+      },
+      "download_rejections": {
+        "download_or_decode_error": 4,
+        "brand_or_non_generic_ocr_text": 4
+      }
+    },
+    {
+      "product_id": "MP-0060",
+      "product_name": "millet flakes / breakfast mix",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 1
+        },
+        "prefilter_candidates": 29,
+        "post_source_filter_candidates": 26
+      },
+      "download_rejections": {
+        "download_or_decode_error": 2,
+        "brand_or_non_generic_ocr_text": 4,
+        "packaging_marker": 2
+      }
+    },
+    {
+      "product_id": "CRAFT-0068",
+      "product_name": "हाथ से बने bead jewellery earrings / necklace",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 140,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 27,
+          "identity_overlap": 97,
+          "bad_image_url": 7,
+          "non_product_source": 26,
+          "non_product_or_bad_image_url": 10
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "CRAFT-0079",
+      "product_name": "handmade basket / planter / storage set",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 190,
+          "Bing": 55,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 121,
+          "non_product_source": 28,
+          "source_blocked": 45,
+          "bad_image_url": 26,
+          "non_product_or_bad_image_url": 3
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "MP-0077",
+      "product_name": "orange juice / squash",
+      "category_group": "produce",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 6
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 17,
+          "bad_image_url": 5,
+          "source_blocked": 10,
+          "duplicate_image_url": 267,
+          "non_product_source": 1
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "CRAFT-0081",
+      "product_name": "handmade gift hamper - MP crafts assortment",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 19,
+          "source_blocked": 10,
+          "non_product_source": 5,
+          "duplicate_image_url": 268
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "MP-0091",
+      "product_name": "Bagh-print cushion covers",
+      "category_group": "textiles",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 211,
+          "Bing": 13,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 129,
+          "source_blocked": 48,
+          "non_product_source": 32,
+          "bad_image_url": 11,
+          "non_product_or_bad_image_url": 4
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "CRAFT-0082",
+      "product_name": "मंडला terracotta folk toy / decorative idol",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 237,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "non_product_source": 5,
+          "identity_overlap": 24,
+          "product_form_gate": 4,
+          "source_blocked": 26,
+          "bad_image_url": 1,
+          "duplicate_image_url": 179
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "MP-0093",
+      "product_name": "millet flakes / breakfast mix",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "non_product_source": 1,
+          "bad_image_url": 2,
+          "critical_identity_gate": 1
+        },
+        "prefilter_candidates": 26,
+        "post_source_filter_candidates": 23
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 3,
+        "download_or_decode_error": 5
+      }
+    },
+    {
+      "product_id": "CRAFT-0083",
+      "product_name": "बैतूल handmade terracotta décor",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 90,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 3,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 16,
+          "source_blocked": 19,
+          "non_product_source": 11,
+          "duplicate_image_url": 30
+        },
+        "prefilter_candidates": 14,
+        "post_source_filter_candidates": 13
+      },
+      "download_rejections": {
+        "download_or_decode_error": 1,
+        "brand_or_non_generic_ocr_text": 6,
+        "low_resolution": 1
+      }
+    },
+    {
+      "product_id": "MP-0113",
+      "product_name": "stone tiles / slabs",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 60,
+          "Openverse": 1,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 6,
+          "bad_image_url": 6,
+          "non_product_source": 9,
+          "source_blocked": 13,
+          "duplicate_image_url": 266,
+          "non_product_or_bad_image_url": 1
+        },
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {
+        "download_or_decode_error": 1
+      }
+    },
+    {
+      "product_id": "KBR-01-039",
+      "result": "REJECTED_SOURCE_QA",
+      "reason": "SOURCE_TITLE_NON_PRODUCT_OR_UNRELATED"
+    },
+    {
+      "product_id": "MP-0147",
+      "product_name": "orange marmalade / preserve",
+      "category_group": "produce",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 8,
+          "identity_overlap": 1
+        },
+        "prefilter_candidates": 21,
+        "post_source_filter_candidates": 20
+      },
+      "download_rejections": {
+        "download_or_decode_error": 3,
+        "brand_or_non_generic_ocr_text": 5
+      }
+    },
+    {
+      "product_id": "KBR-01-042",
+      "product_name": "चेडर चीज़ (Cheddar Cheese)",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 207,
+          "Bing": 60,
+          "Openverse": 4,
+          "Commons": 30
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 1
+        },
+        "provider_errors": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "bad_image_url": 36,
+          "source_blocked": 34,
+          "identity_overlap": 158,
+          "non_product_source": 15,
+          "non_product_or_bad_image_url": 16
+        },
+        "prefilter_candidates": 8,
+        "post_source_filter_candidates": 8
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 1,
+        "download_or_decode_error": 7
+      }
+    },
+    {
+      "product_id": "MP-0152",
+      "product_name": "bamboo baskets / trays",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 20
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "bad_image_url": 16,
+          "identity_overlap": 12,
+          "source_blocked": 3,
+          "non_product_source": 2,
+          "duplicate_image_url": 267
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-01-057",
+      "product_name": "वनीला आइसक्रीम (Vanilla Ice Cream)",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 90,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 3,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 14,
+          "source_blocked": 43,
+          "bad_image_url": 3,
+          "non_product_source": 4
+        },
+        "prefilter_candidates": 26,
+        "post_source_filter_candidates": 26
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 5,
+        "download_or_decode_error": 3
+      }
+    },
+    {
+      "product_id": "OPP-0003",
+      "product_name": "मक्का दाना",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "non_product_source": 3,
+          "source_blocked": 9,
+          "bad_image_url": 1
+        },
+        "prefilter_candidates": 17,
+        "post_source_filter_candidates": 12
+      },
+      "download_rejections": {
+        "download_or_decode_error": 1,
+        "brand_or_non_generic_ocr_text": 7
+      }
+    },
+    {
+      "product_id": "OPP-0064",
+      "product_name": "संतरा मुरब्बा / peel candy",
+      "category_group": "produce",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "product_form_gate": 1,
+          "bad_image_url": 1,
+          "non_product_source": 1
+        },
+        "prefilter_candidates": 27,
+        "post_source_filter_candidates": 24
+      },
+      "download_rejections": {
+        "download_or_decode_error": 1,
+        "brand_or_non_generic_ocr_text": 7
+      }
+    },
+    {
+      "product_id": "OPP-0114",
+      "product_name": "नीम आधारित household cleaner",
+      "category_group": "homecare",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 253,
+          "Bing": 55,
+          "Openverse": 0,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 136,
+          "non_product_source": 29,
+          "source_blocked": 61,
+          "bad_image_url": 30,
+          "non_product_or_bad_image_url": 27
+        },
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {
+        "download_or_decode_error": 1
+      }
+    },
+    {
+      "product_id": "OPP-0134",
+      "product_name": "पेपर माशे décor",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 271,
+          "Bing": 60,
+          "Openverse": 1,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 42,
+          "non_product_source": 17,
+          "identity_overlap": 47,
+          "bad_image_url": 20,
+          "duplicate_image_url": 145
+        },
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    }
+  ]
+}
