@@ -1,11 +1,11 @@
 {
   "project": "GramSetu",
-  "trigger": "continue retry backlog after successful exact-manifest run 48504247627",
+  "trigger": "continue bounded retry backlog after post-audit success of run 48505589289",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-10T08:32:16.673Z",
+  "created_at": "2026-12-10T08:39:46.012Z",
   "retry_attempt": 30,
   "note": "ROUND 15 CONTINUATION: source run 48401293746 completed 20/20 shards and aggregate SUCCESS for 85 SKUs. Eleven raw candidates were published to review gallery; eight exact source/title mismatches were appended to manual_source_reject_sources in gramsetu/status.json (MP-0172, MP-0175, FRD-062, OPP-0111, KBR-01-103, LOCAL-0061, MP-0038, KBR-01-078). Retry only eligible backlog IDs with exact rejected URLs excluded; preserve product-only, brand-free, source-QA and rights gates. Candidate-only; no production promotion.",
-  "source_run_id": "48504247627",
-  "next_step": "Process only the remaining 79 pending/no-clean-match or source-rejected SKUs; preserve all exact source exclusions; dispatch exact committed manifest and verify before starting workers."
+  "source_run_id": "48505589289",
+  "next_step": "Use post-audit results.json (7 retained, 6 source rejects, 72 no-clean-match); exclude every exact source URL in manual_source_reject_sources; dispatch next exact committed manifest only after main visibility verification."
 }
