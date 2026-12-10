@@ -202,6 +202,26 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             match=sku_file_re.match(image_path.name)
             if match:
                 github_sku_ids.add(match.group(1))
+        visible_candidate_items=[
+            x for x in visual_candidates
+            if str(x.get("product_id","")) not in rejected_ids
+            and str(x.get("asset_status","")).upper()!="REJECTED"
+            and str(x.get("brand_status","")).upper()!="REJECT"
+            and str(x.get("product_form_status","")).upper()!="REJECT"
+        ]
+        github_pages_prefix=f"https://{owner}.github.io/"
+        hosted_webp_ids=set()
+        for candidate in visible_candidate_items:
+            image_url=str(candidate.get("image_url",""))
+            if not image_url.startswith(github_pages_prefix):
+                continue
+            relative_path=image_url[len(github_pages_prefix):].split("?",1)[0]
+            if relative_path.lower().endswith(".webp") and relative_path in published_image_paths:
+                hosted_webp_ids.add(str(candidate.get("product_id","")))
+        hosted_webp_count=len(hosted_webp_ids)
+        external_source_only_count=max(0,visible_count-hosted_webp_count)
+        status["candidate_grid_hosted_webp_unique_skus"]=hosted_webp_count
+        status["candidate_grid_external_source_only_unique_skus"]=external_source_only_count
         cur.execute("SELECT DISTINCT product_id FROM public.gramsetu_media_assets WHERE html_embedded=true")
         media_html_ids={str(r[0]) for r in cur.fetchall()}
         overlap_ids=github_sku_ids & media_html_ids
@@ -220,6 +240,9 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             "candidate_ledger_webp_ready_unique_skus":cand_webp,
             "candidate_ledger_rejected_unique_skus":cand_rejected,
             "candidate_visible_unique_skus":visible_count,
+            "candidate_grid_hosted_webp_unique_skus":hosted_webp_count,
+            "candidate_grid_external_source_only_unique_skus":external_source_only_count,
+            "candidate_grid_hosted_webp_paths_verified":hosted_webp_count,
             "html_product_brand_pass_unique_skus":media_pass,
             "html_rights_pending_unique_skus":media_rights_pending,
             "html_rights_cleared_unique_skus":media_rights_cleared,
@@ -230,6 +253,8 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
         image_reconciliation.update({
             "main_html_dynamic_candidate_cards":visible_count,
             "main_html_unique_sku_images":visible_count,
+            "main_html_hosted_webp_unique_skus":hosted_webp_count,
+            "main_html_external_source_only_unique_skus":external_source_only_count,
             "main_html_static_img_tags":static_img_tags,
             "main_html_estimated_img_tags":static_img_tags+visible_count
         })
@@ -298,18 +323,20 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
                 "val-embedded":0,
                 "val-preview-embedded":media_embedded_skus,
                 "val-candidates-visible":visible_count,
+                "val-hosted-webp":hosted_webp_count,
+                "val-remote-source":external_source_only_count,
                 "val-private":status.get("private_pending_review",0),
                 "val-production":status.get("production_bucket_images",0)
             }
             for element_id,value in static_values.items():
                 page=set_static(page,element_id,value)
             ledger_summary=(
-                f'<p class="small">Live ledger reconciliation (9 Dec 2026): candidate ledger में {cand_rows:,} rows / {cand_skus:,} unique SKUs हैं; '
+                f'<p class="small">Live ledger reconciliation (10 Dec 2026): candidate ledger में {cand_rows:,} rows / {cand_skus:,} unique SKUs हैं; '
                 f'{status_rows.get("WEBP_READY",0):,} WEBP_READY rows / {status_unique_skus.get("WEBP_READY",0):,} unique SKUs '
                 f'({webp_hashed_rows:,} rows hashed, {webp_unique_hashes:,} distinct hashes), '
                 f'{status_rows.get("HTML_EMBEDDED",0):,} HTML_EMBEDDED rows / {status_unique_skus.get("HTML_EMBEDDED",0):,} unique SKUs, '
                 f'{status_rows.get("REMOTE_CANDIDATE",0):,} REMOTE_CANDIDATE, {status_rows.get("REJECTED",0):,} REJECTED and {status_rows.get("PENDING",0):,} PENDING rows हैं। '
-                f'Status-wise SKU counts overlap. Source rejection and SKU dedupe के बाद {visible_count:,} visible unique candidate SKUs हैं; ये preview-only हैं, production-approved नहीं। '
+                f'Status-wise SKU counts overlap. Source rejection and SKU dedupe के बाद {visible_count:,} visible unique candidate SKUs हैं; इनमें {hosted_webp_count:,} GitHub-hosted WebP previews और {external_source_only_count:,} external source-only references हैं; ये preview-only हैं, production-approved नहीं। '
                 f'Media ledger: {media_rows:,} records / {media_skus:,} unique SKUs; {media_embedded_rows:,} HTML flags / {media_embedded_skus:,} unique; '
                 f'{media_pass:,} product+brand PASS; {media_rights_pending:,} rights pending; {media_sha256_rows:,} SHA-256 verified rows / {media_sha256_skus:,} unique. '
                 f'GitHub: {len(image_files):,} image-file paths / {len(github_sku_ids):,} SKU-named IDs; {len(github_sku_ids-overlap_ids):,} not marked HTML embedded. '
