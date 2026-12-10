@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T16:13:06.423195+00:00",
+  "updated_at": "2026-12-10T16:15:32.134865+00:00",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -13955,18 +13955,18 @@
     }
   },
   "latest_v7_run": {
-    "run_id": "48586887678",
+    "run_id": "48589939102",
     "requested_skus": 20,
-    "raw_candidate_images": 1,
-    "candidate_images": 1,
-    "usable_candidate_images_after_source_qa": 1,
+    "raw_candidate_images": 0,
+    "candidate_images": 0,
+    "usable_candidate_images_after_source_qa": 0,
     "source_qa_rejected": 0,
     "source_qa_rejected_after_audit": 0,
     "worker_shard_failed": 0,
     "missing_shard_skus": 0,
-    "no_clean_match": 19,
-    "pending_or_skipped": 19,
-    "dashboard_candidates_added": 1,
+    "no_clean_match": 20,
+    "pending_or_skipped": 20,
+    "dashboard_candidates_added": 0,
     "production_eligible": 0,
     "status": "CANDIDATE_ONLY_REVIEW_REQUIRED",
     "workflow_status": "SUCCESS",
@@ -13977,11 +13977,10 @@
     "shards_failed": 0,
     "source_qa_gate": "SOURCE_QA_REJECT-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v6",
-    "pages_deployment": "SUCCESS",
+    "pages_deployment": "PENDING",
     "duplicate_binary_rejected": 0,
-    "commons_candidates": 1,
-    "commons_license_sample": "CC0",
-    "pages_deployment_run_id": "48587250689"
+    "commons_candidates": 0,
+    "commons_license_sample": ""
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -14653,7 +14652,7 @@
     "source_audit_method": "Source-page product identity and SKU semantic check. Pixel-level visual inspection is not claimed."
   },
   "dashboard_reconciliation": {
-    "as_of": "2026-12-10T16:00:26.589764+00:00",
+    "as_of": "2026-12-10T16:15:31.922209+00:00",
     "source_of_truth": "Neon live SQL reconciliation; media, candidate, and production ledgers are separate and never summed.",
     "master_catalogue": {
       "total_skus": 1203,
@@ -14707,18 +14706,18 @@
       "pending_discovery_skus": 121
     },
     "latest_run": {
-      "run_id": "48586887678",
+      "run_id": "48589939102",
       "requested_skus": 20,
       "shards_completed": 20,
-      "candidate_webp_files": 1,
-      "pending_or_skipped": 19,
+      "candidate_webp_files": 0,
+      "pending_or_skipped": 20,
       "source_qa_rejected": 0,
       "duplicate_binary_rejected": 0,
-      "commons_candidates": 1,
-      "commons_license_sample": "CC0",
+      "commons_candidates": 0,
+      "commons_license_sample": "",
       "rights_status": "UNKNOWN",
       "production_eligible": 0,
-      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48586887678/gallery/"
+      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48589939102/gallery/"
     },
     "latest_candidate_grid": {
       "snapshot_records": 269,
@@ -15157,12 +15156,12 @@
     "requeue_resolved": true
   },
   "active_v7_wave": {
-    "run_id": null,
+    "run_id": "48589939102",
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-20261210T161306Z.json",
     "requested_skus": 20,
     "shards_total": 20,
-    "shards_completed": 0,
-    "status": "QUEUED",
+    "shards_completed": 20,
+    "status": "COMPLETED",
     "dispatcher_run_id": null,
     "policy_version": "BRAND-FREE-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v6",
@@ -15170,7 +15169,13 @@
     "commons_fallback": "WIKIMEDIA-COMMONS-v2",
     "filter_reasons_version": "V7-FILTER-REASONS-v1",
     "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
-    "previous_wave_overlap": 0
+    "previous_wave_overlap": 0,
+    "shards_failed": 0,
+    "missing_shard_skus": 0,
+    "candidate_images": 0,
+    "pending_or_skipped": 20,
+    "aggregate_status": "SUCCESS",
+    "gallery_published": true
   },
   "image_reconciliation": {
     "github_image_file_paths": 1553,

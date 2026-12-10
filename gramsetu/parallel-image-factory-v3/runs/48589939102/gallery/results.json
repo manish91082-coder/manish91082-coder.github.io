@@ -1,0 +1,2534 @@
+{
+  "batch": "GRAMSETU-TARGETED-IMAGE-FACTORY-V7",
+  "run_id": "48589939102",
+  "shards_completed": 20,
+  "expected_shards": 20,
+  "shards_failed": 0,
+  "missing_shard_skus": 0,
+  "requested_skus": 20,
+  "reported_requested_skus": 20,
+  "raw_candidate_images": 0,
+  "candidate_images": 0,
+  "source_qa_rejected": 0,
+  "worker_shard_failed": 0,
+  "no_clean_match": 20,
+  "pending_or_skipped": 20,
+  "human_approval_required": true,
+  "production_eligible": 0,
+  "candidate_only": true,
+  "reports": [
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-00",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-04-009",
+          "product_name": "बॉटल्ड Bio-CNG (Bottled Bio-CNG)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 90,
+              "Bing": 0,
+              "Openverse": 1,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 3,
+              "Bing": 0,
+              "Openverse": 1,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "source_blocked": 49,
+              "identity_overlap": 13,
+              "non_product_source": 3,
+              "duplicate_image_url": 4,
+              "openverse_license_not_commercial_compatible": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 21,
+            "post_source_filter_candidates": 21
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 7,
+            "low_resolution": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-01",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "CRAFT-0066",
+          "product_name": "भोपाली Zari-Zardozi potli bag",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 1,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "source_blocked": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 29,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-02",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "FRD-044",
+          "product_name": "तिल तेल",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 15,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 1,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "source_blocked": 7,
+              "identity_overlap": 3
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 25,
+            "post_source_filter_candidates": 25
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 5,
+            "download_or_decode_error": 2,
+            "low_resolution": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-03",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "FRD-017",
+          "product_name": "दलिया",
+          "category_group": "flours",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 176,
+              "Bing": 26,
+              "Openverse": 0,
+              "Commons": 2
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 1,
+              "Commons": 3
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "bad_image_url": 9,
+              "source_blocked": 44,
+              "identity_overlap": 132,
+              "non_product_source": 13,
+              "non_product_or_bad_image_url": 4
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 2,
+            "post_source_filter_candidates": 2
+          },
+          "download_rejections": {
+            "download_or_decode_error": 2
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-04",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-02-019",
+          "product_name": "ऑर्गेनिक पॉटिंग मिक्स (Organic Potting Mix)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 281,
+              "Bing": 31,
+              "Openverse": 15,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 1,
+              "Commons": 3
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "material_evidence_missing": 159,
+              "bad_image_url": 11,
+              "duplicate_image_url": 42,
+              "source_blocked": 41,
+              "non_product_source": 18,
+              "identity_overlap": 32,
+              "non_product_or_bad_image_url": 8,
+              "openverse_license_not_commercial_compatible": 10,
+              "commons_license_not_commercial_compatible": 4
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-05",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-005",
+          "product_name": "जैविक कीटनाशक (Bio Pesticide)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 231,
+              "Bing": 31,
+              "Openverse": 15,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 1,
+              "Commons": 3
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "material_evidence_missing": 149,
+              "non_product_source": 36,
+              "bad_image_url": 12,
+              "source_blocked": 65,
+              "openverse_license_not_commercial_compatible": 12,
+              "commons_license_not_commercial_compatible": 6
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-06",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "FRD-003",
+          "product_name": "ज्वार",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 13,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 1,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {},
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 31,
+            "post_source_filter_candidates": 30
+          },
+          "download_rejections": {
+            "download_or_decode_error": 1,
+            "brand_or_non_generic_ocr_text": 7
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-07",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "FRD-051",
+          "product_name": "फ्लोर क्लीनर",
+          "category_group": "homecare",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 15,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 1,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "product_form_gate": 3,
+              "source_blocked": 3,
+              "non_product_source": 1,
+              "openverse_license_not_commercial_compatible": 2
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 24,
+            "post_source_filter_candidates": 19
+          },
+          "download_rejections": {
+            "download_or_decode_error": 2,
+            "brand_or_non_generic_ocr_text": 5,
+            "packaging_marker": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-08",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0015",
+          "product_name": "उज्जैन कचोरी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 242,
+              "Bing": 42,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 1,
+              "Commons": 3
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "source_blocked": 78,
+              "bad_image_url": 17,
+              "identity_overlap": 146,
+              "non_product_source": 8,
+              "duplicate_image_url": 9,
+              "non_product_or_bad_image_url": 22
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-09",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-05-078",
+          "product_name": "सर्कुलर बायोइकोनॉमी पैक (Circular Bioeconomy Pack)",
+          "category_group": "",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 242,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 1,
+              "Commons": 2
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "identity_overlap": 29,
+              "bad_image_url": 3,
+              "non_product_source": 28,
+              "source_blocked": 2,
+              "duplicate_image_url": 180,
+              "non_product_or_bad_image_url": 2
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-10",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-05-001",
+          "product_name": "पंचगव्य मूल घोल (Traditional Panchgavya Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 151,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 6,
+              "Bing": 0,
+              "Openverse": 1,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "identity_overlap": 79,
+              "non_product_source": 3,
+              "bad_image_url": 12,
+              "source_blocked": 15,
+              "material_evidence_missing": 6,
+              "duplicate_image_url": 25
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 11,
+            "post_source_filter_candidates": 11
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 4,
+            "download_or_decode_error": 3,
+            "packaging_marker": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-11",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0008",
+          "product_name": "Bhind Mustard",
+          "category_group": "pantry",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 219,
+              "Bing": 55,
+              "Openverse": 0,
+              "Commons": 3
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 1,
+              "Commons": 3
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "source_blocked": 38,
+              "bad_image_url": 12,
+              "identity_overlap": 172,
+              "non_product_source": 36,
+              "non_product_or_bad_image_url": 16
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-12",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0053",
+          "product_name": "orange juice / squash",
+          "category_group": "produce",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 60,
+              "Openverse": 15,
+              "Commons": 90
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 1,
+              "Commons": 3
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "identity_overlap": 12,
+              "source_blocked": 16,
+              "bad_image_url": 5,
+              "duplicate_image_url": 269,
+              "openverse_license_not_commercial_compatible": 9,
+              "product_form_gate": 4,
+              "commons_license_not_commercial_compatible": 4
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 2,
+            "post_source_filter_candidates": 2
+          },
+          "download_rejections": {
+            "download_or_decode_error": 2
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-13",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "FRD-026",
+          "product_name": "उड़द साबुत",
+          "category_group": "pulses",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 1,
+              "Commons": 3
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "identity_overlap": 164,
+              "source_blocked": 112,
+              "bad_image_url": 27,
+              "non_product_source": 15,
+              "duplicate_image_url": 2,
+              "non_product_or_bad_image_url": 7
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-14",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "FRD-061",
+          "product_name": "शक्कर / खांड",
+          "category_group": "rural-enterprise",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 278,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 32
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 1,
+              "Commons": 3
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "source_blocked": 81,
+              "product_form_gate": 80,
+              "non_product_source": 12,
+              "bad_image_url": 10,
+              "duplicate_image_url": 63,
+              "identity_overlap": 34
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-15",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0030",
+          "product_name": "नर्मदापुरम स्थानीय प्रकृति एवं ग्रामीण अनुभव",
+          "category_group": "services",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 271,
+              "Bing": 13,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 1,
+              "Commons": 3
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "identity_overlap": 137,
+              "source_blocked": 33,
+              "non_product_source": 44,
+              "bad_image_url": 6,
+              "duplicate_image_url": 59
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-16",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "FRD-033",
+          "product_name": "जीरा",
+          "category_group": "spices",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 184,
+              "Bing": 37,
+              "Openverse": 4,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 1,
+              "Commons": 3
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "identity_overlap": 135,
+              "source_blocked": 55,
+              "bad_image_url": 13,
+              "non_product_source": 17,
+              "non_product_or_bad_image_url": 4
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-17",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0090",
+          "product_name": "Bagh-print apparel fabrics",
+          "category_group": "textiles",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 1,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "critical_identity_gate": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 30,
+            "post_source_filter_candidates": 30
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 6,
+            "download_or_decode_error": 2
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-18",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-04-012",
+          "product_name": "नवीकरणीय ऊर्जा प्रमाणपत्र (Renewable Energy Certificate)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 195,
+              "Bing": 42,
+              "Openverse": 15,
+              "Commons": 58
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 1,
+              "Commons": 3
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "identity_overlap": 137,
+              "source_blocked": 65,
+              "non_product_source": 14,
+              "bad_image_url": 26,
+              "non_product_or_bad_image_url": 2,
+              "openverse_license_not_commercial_compatible": 3,
+              "commons_license_not_commercial_compatible": 9
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {
+            "download_or_decode_error": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261210T161306Z-SHARD-19",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "CRAFT-0088",
+          "product_name": "झाबुआ lacquerware / ritual décor object",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 86,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 4,
+              "Bing": 0,
+              "Openverse": 1,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+            "filter_rejects": {
+              "non_product_source": 8,
+              "identity_overlap": 13,
+              "source_blocked": 21,
+              "bad_image_url": 28,
+              "duplicate_image_url": 3
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 13,
+            "post_source_filter_candidates": 13
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 8
+          }
+        }
+      ]
+    }
+  ],
+  "published": [],
+  "pending": [
+    {
+      "product_id": "KBR-04-009",
+      "product_name": "बॉटल्ड Bio-CNG (Bottled Bio-CNG)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 90,
+          "Bing": 0,
+          "Openverse": 1,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 3,
+          "Bing": 0,
+          "Openverse": 1,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "source_blocked": 49,
+          "identity_overlap": 13,
+          "non_product_source": 3,
+          "duplicate_image_url": 4,
+          "openverse_license_not_commercial_compatible": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 21,
+        "post_source_filter_candidates": 21
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 7,
+        "low_resolution": 1
+      }
+    },
+    {
+      "product_id": "CRAFT-0066",
+      "product_name": "भोपाली Zari-Zardozi potli bag",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 1,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "source_blocked": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 29,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "FRD-044",
+      "product_name": "तिल तेल",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 15,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 1,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "source_blocked": 7,
+          "identity_overlap": 3
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 25,
+        "post_source_filter_candidates": 25
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 5,
+        "download_or_decode_error": 2,
+        "low_resolution": 1
+      }
+    },
+    {
+      "product_id": "FRD-017",
+      "product_name": "दलिया",
+      "category_group": "flours",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 176,
+          "Bing": 26,
+          "Openverse": 0,
+          "Commons": 2
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 1,
+          "Commons": 3
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "bad_image_url": 9,
+          "source_blocked": 44,
+          "identity_overlap": 132,
+          "non_product_source": 13,
+          "non_product_or_bad_image_url": 4
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 2,
+        "post_source_filter_candidates": 2
+      },
+      "download_rejections": {
+        "download_or_decode_error": 2
+      }
+    },
+    {
+      "product_id": "KBR-02-019",
+      "product_name": "ऑर्गेनिक पॉटिंग मिक्स (Organic Potting Mix)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 281,
+          "Bing": 31,
+          "Openverse": 15,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 1,
+          "Commons": 3
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "material_evidence_missing": 159,
+          "bad_image_url": 11,
+          "duplicate_image_url": 42,
+          "source_blocked": 41,
+          "non_product_source": 18,
+          "identity_overlap": 32,
+          "non_product_or_bad_image_url": 8,
+          "openverse_license_not_commercial_compatible": 10,
+          "commons_license_not_commercial_compatible": 4
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 1
+      }
+    },
+    {
+      "product_id": "KBR-03-005",
+      "product_name": "जैविक कीटनाशक (Bio Pesticide)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 231,
+          "Bing": 31,
+          "Openverse": 15,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 1,
+          "Commons": 3
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "material_evidence_missing": 149,
+          "non_product_source": 36,
+          "bad_image_url": 12,
+          "source_blocked": 65,
+          "openverse_license_not_commercial_compatible": 12,
+          "commons_license_not_commercial_compatible": 6
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "FRD-003",
+      "product_name": "ज्वार",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 13,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 1,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {},
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 31,
+        "post_source_filter_candidates": 30
+      },
+      "download_rejections": {
+        "download_or_decode_error": 1,
+        "brand_or_non_generic_ocr_text": 7
+      }
+    },
+    {
+      "product_id": "FRD-051",
+      "product_name": "फ्लोर क्लीनर",
+      "category_group": "homecare",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 15,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 1,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "product_form_gate": 3,
+          "source_blocked": 3,
+          "non_product_source": 1,
+          "openverse_license_not_commercial_compatible": 2
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 24,
+        "post_source_filter_candidates": 19
+      },
+      "download_rejections": {
+        "download_or_decode_error": 2,
+        "brand_or_non_generic_ocr_text": 5,
+        "packaging_marker": 1
+      }
+    },
+    {
+      "product_id": "LOCAL-0015",
+      "product_name": "उज्जैन कचोरी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 242,
+          "Bing": 42,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 1,
+          "Commons": 3
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "source_blocked": 78,
+          "bad_image_url": 17,
+          "identity_overlap": 146,
+          "non_product_source": 8,
+          "duplicate_image_url": 9,
+          "non_product_or_bad_image_url": 22
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 1
+      }
+    },
+    {
+      "product_id": "KBR-05-078",
+      "product_name": "सर्कुलर बायोइकोनॉमी पैक (Circular Bioeconomy Pack)",
+      "category_group": "",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 242,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 1,
+          "Commons": 2
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "identity_overlap": 29,
+          "bad_image_url": 3,
+          "non_product_source": 28,
+          "source_blocked": 2,
+          "duplicate_image_url": 180,
+          "non_product_or_bad_image_url": 2
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-05-001",
+      "product_name": "पंचगव्य मूल घोल (Traditional Panchgavya Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 151,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 6,
+          "Bing": 0,
+          "Openverse": 1,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "identity_overlap": 79,
+          "non_product_source": 3,
+          "bad_image_url": 12,
+          "source_blocked": 15,
+          "material_evidence_missing": 6,
+          "duplicate_image_url": 25
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 11,
+        "post_source_filter_candidates": 11
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 4,
+        "download_or_decode_error": 3,
+        "packaging_marker": 1
+      }
+    },
+    {
+      "product_id": "MP-0008",
+      "product_name": "Bhind Mustard",
+      "category_group": "pantry",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 219,
+          "Bing": 55,
+          "Openverse": 0,
+          "Commons": 3
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 1,
+          "Commons": 3
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "source_blocked": 38,
+          "bad_image_url": 12,
+          "identity_overlap": 172,
+          "non_product_source": 36,
+          "non_product_or_bad_image_url": 16
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 1
+      }
+    },
+    {
+      "product_id": "MP-0053",
+      "product_name": "orange juice / squash",
+      "category_group": "produce",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 60,
+          "Openverse": 15,
+          "Commons": 90
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 1,
+          "Commons": 3
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "identity_overlap": 12,
+          "source_blocked": 16,
+          "bad_image_url": 5,
+          "duplicate_image_url": 269,
+          "openverse_license_not_commercial_compatible": 9,
+          "product_form_gate": 4,
+          "commons_license_not_commercial_compatible": 4
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 2,
+        "post_source_filter_candidates": 2
+      },
+      "download_rejections": {
+        "download_or_decode_error": 2
+      }
+    },
+    {
+      "product_id": "FRD-026",
+      "product_name": "उड़द साबुत",
+      "category_group": "pulses",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 1,
+          "Commons": 3
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "identity_overlap": 164,
+          "source_blocked": 112,
+          "bad_image_url": 27,
+          "non_product_source": 15,
+          "duplicate_image_url": 2,
+          "non_product_or_bad_image_url": 7
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 1
+      }
+    },
+    {
+      "product_id": "FRD-061",
+      "product_name": "शक्कर / खांड",
+      "category_group": "rural-enterprise",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 278,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 32
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 1,
+          "Commons": 3
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "source_blocked": 81,
+          "product_form_gate": 80,
+          "non_product_source": 12,
+          "bad_image_url": 10,
+          "duplicate_image_url": 63,
+          "identity_overlap": 34
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "MP-0030",
+      "product_name": "नर्मदापुरम स्थानीय प्रकृति एवं ग्रामीण अनुभव",
+      "category_group": "services",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 271,
+          "Bing": 13,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 1,
+          "Commons": 3
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "identity_overlap": 137,
+          "source_blocked": 33,
+          "non_product_source": 44,
+          "bad_image_url": 6,
+          "duplicate_image_url": 59
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "FRD-033",
+      "product_name": "जीरा",
+      "category_group": "spices",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 184,
+          "Bing": 37,
+          "Openverse": 4,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 1,
+          "Commons": 3
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "identity_overlap": 135,
+          "source_blocked": 55,
+          "bad_image_url": 13,
+          "non_product_source": 17,
+          "non_product_or_bad_image_url": 4
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 1
+      }
+    },
+    {
+      "product_id": "MP-0090",
+      "product_name": "Bagh-print apparel fabrics",
+      "category_group": "textiles",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 1,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "critical_identity_gate": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 30,
+        "post_source_filter_candidates": 30
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 6,
+        "download_or_decode_error": 2
+      }
+    },
+    {
+      "product_id": "KBR-04-012",
+      "product_name": "नवीकरणीय ऊर्जा प्रमाणपत्र (Renewable Energy Certificate)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 195,
+          "Bing": 42,
+          "Openverse": 15,
+          "Commons": 58
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 1,
+          "Commons": 3
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "identity_overlap": 137,
+          "source_blocked": 65,
+          "non_product_source": 14,
+          "bad_image_url": 26,
+          "non_product_or_bad_image_url": 2,
+          "openverse_license_not_commercial_compatible": 3,
+          "commons_license_not_commercial_compatible": 9
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {
+        "download_or_decode_error": 1
+      }
+    },
+    {
+      "product_id": "CRAFT-0088",
+      "product_name": "झाबुआ lacquerware / ritual décor object",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 86,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 4,
+          "Bing": 0,
+          "Openverse": 1,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+        "filter_rejects": {
+          "non_product_source": 8,
+          "identity_overlap": 13,
+          "source_blocked": 21,
+          "bad_image_url": 28,
+          "duplicate_image_url": 3
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 13,
+        "post_source_filter_candidates": 13
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 8
+      }
+    }
+  ]
+}
