@@ -1,0 +1,1041 @@
+{
+  "batch": "GRAMSETU-AUTO-RETRY-20261210T095937Z",
+  "created_at": "2026-12-10T09:59:37.826385+00:00",
+  "source": "Autonomous retry queue from successful V7 run 48518471019; bounded backlog from canonical 1,110-SKU master.",
+  "baseline_release": "v1.50 Batch42C",
+  "baseline_total_skus": 1203,
+  "eligible_refresh_queue": 1110,
+  "source_queue_size": 70,
+  "requested_skus": 70,
+  "retry_attempt_limit": 6,
+  "retry_wave": "AUTO-RETRY-20261210T095937Z",
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "review_only": true,
+    "human_approval_required": true,
+    "production_eligible": false,
+    "candidate_gallery_auto_publish": true,
+    "production_rights_and_semantic_qa_required": true,
+    "generic_product_text_allowed": true,
+    "plain_unbranded_packaging_allowed": false,
+    "brand_like_ocr_reject": true,
+    "rights_blocks_preview": false,
+    "rights_blocks_production": true,
+    "version": "BRAND-FREE-v2",
+    "product_form_gate_version": "SKU-FORM-GATES-v6",
+    "strict_source_title_product_form_match": true,
+    "hindi_name_alias_expansion": true,
+    "non_product_source_pages_reject": true,
+    "local_food_exact_dish_match": true,
+    "artisan_material_and_object_form_match": true,
+    "packaging_and_kit_completeness_match": true,
+    "plain_unbranded_label_allowed": false,
+    "packaging_images_allowed": false,
+    "product_only_image_required": true,
+    "source_qa_gate": "SOURCE_QA_REJECT-v2",
+    "filter_reasons_version": "V7-FILTER-REASONS-v1",
+    "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+  },
+  "items": [
+    {
+      "product_id": "FRD-063",
+      "product_name": "मूँगफली",
+      "category_group": "produce",
+      "priority": "P1",
+      "baseline_image_status": "CC_LICENSED_PRODUCT_TYPE_PHOTO",
+      "visual_kind": "CC_LICENSED_PRODUCT_TYPE_REFERENCE_REMOTE",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Peanuts_raw.jpg",
+      "evidence_note": "Raw peanuts; generic peanut product-type reference only. It does not establish MP/Ujjain origin, variety, grade, seller or lot.",
+      "manual_rejected_source_urls": [
+        "https://khuvi.com/products/green-gram-moong",
+        "https://www.indiamart.com/shubham-agro-industries/moong-dal.html"
+      ],
+      "manual_rejected_source_titles": [
+        "Green Gram (Moong) – Khuvi Organics",
+        "Moong Dal - Green Gram Moong Manufacturer from Latur"
+      ],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-01-008",
+      "product_name": "मिष्ठी दही (Mishti Doi)",
+      "category_group": "dairy",
+      "priority": "P1",
+      "baseline_image_status": "CC_LICENSED_PRODUCT_TYPE_PHOTO",
+      "visual_kind": "CC_LICENSED_PRODUCT_TYPE_REFERENCE_REMOTE",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Mishti_doi.jpg",
+      "evidence_note": "Mishti doi in traditional small earthen pots; exact mishti-doi product-type reference only. GramSetu maker, recipe, seller and lot are not proven.",
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-04-023",
+      "product_name": "सूखी बायो-स्लरी खाद (Dry Bio-Slurry Manure)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "COMMONS_CANDIDATE_OR_HOLD_REMOTE",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Anaerobic_digestate.JPG",
+      "evidence_note": "Acidogenic anaerobic digestate process/residual image, not a verified dried bio-slurry finished product; low pixel dimensions. Keep as process context only.",
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-04-024",
+      "product_name": "ऑर्गेनिक कम्पोस्ट (Organic Compost)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "COMMONS_CANDIDATE_OR_HOLD_REMOTE",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Organic_Compost.jpg",
+      "evidence_note": "Exact organic-compost material subject. Source page describes compost material for fertilizer production; original download, SHA-1/SHA-256, full pixel review and exact GramSetu SKU form still pending.",
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "MP-0179",
+      "product_name": "dry ginger slices / powder",
+      "category_group": "spices",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "BINARY_STAGED_PRIVATE_REVIEW_ONLY",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Ginger_powder_(1).jpg",
+      "evidence_note": "Ginger powder reference; Commons GPS context China; not MP or seller proof.",
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "CRAFT-0006",
+      "product_name": "कस्टम नाम / घर / संस्था commissioned folk painting",
+      "category_group": "crafts",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "CRAFT-0015",
+      "product_name": "हैंड ब्लॉक प्रिंट home décor fabric",
+      "category_group": "textiles",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "CRAFT-0023",
+      "product_name": "स्थानीय handloom gamcha / अंगोछा",
+      "category_group": "textiles",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "CRAFT-0050",
+      "product_name": "बाँस का miniature Sanchi Stupa",
+      "category_group": "crafts",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "CRAFT-0076",
+      "product_name": "हाथ से बना bamboo / jute wall hanging",
+      "category_group": "crafts",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "FRD-013",
+      "product_name": "बाजरा आटा",
+      "category_group": "flours",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-01-108",
+      "product_name": "प्रोटीन शेक बेस (Protein Shake Base)",
+      "category_group": "dairy",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-02-016",
+      "product_name": "गोबर राख (Cow Dung Ash)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://aarambh.health/products/cow-dung-ash-bronze-copper",
+        "https://www.indiamart.com/proddetail/cow-dung-pot-gobar-gamla-2849324898391.html",
+        "https://www.indiamart.com/proddetail/cow-dung-gobar-kande-2850624518773.html"
+      ],
+      "manual_rejected_source_titles": [
+        "Aarambh® Cow Dung Ash (Bronze & Copper) – Aarambh Health",
+        "Cow Dung Pot Gobar Gamla at Rs 50/piece | Cow Dung Log Making Machine",
+        "Cow Dung gobar kande at Rs 2.5/piece | Cow waste in Akalkot"
+      ],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-02-046",
+      "product_name": "गोबर ध्वनि रोधक पैनल (Acoustic Panel)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "http://www.coregeek.net/woodshopblog/acousticbuild1"
+      ],
+      "manual_rejected_source_titles": [
+        "Building An Acoustic Guitar For The First Time - Part 1: Planning and Prepping — Coregeek"
+      ],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-02-059",
+      "product_name": "गोबर पशु बिछावन (Animal Bedding)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://livestockanimalnews.com/earn-more-money-from-cow-dung-animal-husbandry/"
+      ],
+      "manual_rejected_source_titles": [
+        "Animal Husbandry: गोबर एक कमाई अनेक... कैसे बढ़ा सकते हैं पशु पालक अपनी आमदनी, जानें यहां ..."
+      ],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-02-091",
+      "product_name": "गोबर यज्ञ वेदी (Yagya Platform)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://yagyadarshan.com/product.php"
+      ],
+      "manual_rejected_source_titles": [
+        "yagya darshan"
+      ],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-02-114",
+      "product_name": "गोबर कार्बन क्रेडिट बायोमास ब्लॉक (Carbon Credit Biomass Block)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.tradeindia.com/products/cow-dung-charcoal-biomass-carbon-briquetting-machine-10168454.html"
+      ],
+      "manual_rejected_source_titles": [
+        "Cow Dung Charcoal Biomass Carbon Briquetting Machine - Briquette Size ..."
+      ],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-02-117",
+      "product_name": "गोबर प्रीमियम गिफ्ट हैम्पर (Premium Gift Hamper)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://swadeshimandir.net/products/Gift-Box-Made-from-Cow-Dung-Gobar-p223657024"
+      ],
+      "manual_rejected_source_titles": [
+        "Gift Box Made from Cow Dung/Gobar"
+      ],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-02-118",
+      "product_name": "गोबर होटल वेलकम किट (Eco Hotel Welcome Kit)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-03-022",
+      "product_name": "आयुर्वेदिक गोमूत्र अर्क (Ayurvedic Gomutra Ark)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-03-043",
+      "product_name": "हर्बल हेयर टॉनिक (Herbal Hair Tonic)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-03-058",
+      "product_name": "हर्बल रूम स्प्रे (Herbal Room Spray)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-03-059",
+      "product_name": "प्राकृतिक डियो स्प्रे (Natural Deo Spray)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-03-061",
+      "product_name": "औद्योगिक बायो-एंजाइम (Industrial Bio-Enzyme)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-03-062",
+      "product_name": "बायो-सर्फैक्टेंट बेस (Bio-Surfactant Base)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-03-066",
+      "product_name": "औद्योगिक डिसइन्फेक्टेंट बेस (Industrial Disinfectant Base)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-03-075",
+      "product_name": "अनुसंधान ग्रेड गोमूत्र अर्क (Research Grade Distillate)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-03-076",
+      "product_name": "प्रयोगशाला अभिकर्मक बेस (Laboratory Reagent Base)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-03-087",
+      "product_name": "हर्बल न्यूट्रास्यूटिकल बेस (Herbal Nutraceutical Base)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-03-091",
+      "product_name": "मेडिकल रिसर्च ग्रेड अर्क (Medical Research Grade Distillate)",
+      "category_group": "gomutra",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-04-008",
+      "product_name": "औद्योगिक Bio-CNG (Industrial Bio-CNG)",
+      "category_group": "biogas",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.tradeindia.com/products/bio-cng-gas-plant-c7693135.html",
+        "https://www.tradeindia.com/products/industrial-bio-cbg-and-cng-plant-c9372321.html"
+      ],
+      "manual_rejected_source_titles": [
+        "Industrial Bio Cng Gas Plant at 115000000.00 INR in Indore | Finsen ...",
+        "High Performance Industrial Bio Cbg And Cng Plant at Best Price in ..."
+      ],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-04-022",
+      "product_name": "गाढ़ा जैविक खाद (Concentrated Organic Fertilizer)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-04-028",
+      "product_name": "मिट्टी सुधारक (Soil Conditioner)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-04-030",
+      "product_name": "माइक्रोबियल खाद (Microbial Compost)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-04-034",
+      "product_name": "जैविक पर्ण स्प्रे (Organic Foliar Spray)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-04-043",
+      "product_name": "प्रीमियम माइक्रोबियल कल्चर (Premium Microbial Culture)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-04-044",
+      "product_name": "जैविक फल पोषण घोल (Organic Fruit Nutrition Solution)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-04-050",
+      "product_name": "बायो स्टिमुलेंट (Bio Stimulant)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-04-055",
+      "product_name": "ऑर्गेनिक सर्टिफिकेशन पैक (Organic Certification Pack)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-04-083",
+      "product_name": "ESG प्रमाणित जैव उर्वरक (ESG Certified Bio Fertilizer)",
+      "category_group": "biogas",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-04-086",
+      "product_name": "रीजनरेटिव फार्मिंग किट (Regenerative Farming Kit)",
+      "category_group": "biogas",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.pakronics.com.au/products/smart-farming-kit-with-microbit-v2-pakr-k1233"
+      ],
+      "manual_rejected_source_titles": [
+        "Buy Smart Farming Kit with Microbit v2 PAKR-K1233 Pakronics Bundle"
+      ],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-05-023",
+      "product_name": "पंचगव्य स्नान जेल (Bath Gel)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.refreshyourlife.in/categories/natural-body-wash",
+        "https://bodhishop.in/collections/panchagavya-cleaning-products"
+      ],
+      "manual_rejected_source_titles": [
+        "Cowpathy Panchgavya Himalayan Flowers Shower Gel",
+        "Panchagavya Dish Washing Soap – Bodhishop.in"
+      ],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-05-027",
+      "product_name": "पंचगव्य हेयर टॉनिक (Hair Tonic)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.toyotaforklift.com/solutions/industry-solutions/general-warehouse",
+        "https://www.kemfree.com/health/organic-ayurvedic/organic-cow-based-products/panchgavya-herbal-hair-oil",
+        "https://www.indiamart.com/proddetail/panchagavya-herbal-hair-oil-2850664068033.html"
+      ],
+      "manual_rejected_source_titles": [
+        "Specialized Forklifts for Warehouses | Toyota Forklifts [candidate 3]",
+        "Organic Panchgavya Herbal Hair Oil | Herbal Hair Care",
+        "Panchagavya Herbal Hair Oil at ₹ 120/bottle | हर्बल केश तेल in Mumbai ..."
+      ],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-05-036",
+      "product_name": "पंचगव्य सैनिटाइज़र (Natural Sanitizer)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-05-037",
+      "product_name": "पंचगव्य फ्लोर क्लीनर (Natural Floor Cleaner)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-05-038",
+      "product_name": "पंचगव्य मल्टीपर्पज़ क्लीनर (Multipurpose Cleaner)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-05-039",
+      "product_name": "पंचगव्य एयर फ्रेशनर (Natural Air Freshener)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-05-040",
+      "product_name": "पंचगव्य प्रीमियम वेलनेस किट (Premium Wellness Kit)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-05-041",
+      "product_name": "पंचगव्य पशु त्वचा स्प्रे (Veterinary Skin Spray)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-05-042",
+      "product_name": "पंचगव्य खुर देखभाल घोल (Hoof Care Solution)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-05-044",
+      "product_name": "पंचगव्य डेयरी शेड क्लीनर (Dairy Shed Cleaner)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-05-045",
+      "product_name": "पंचगव्य जैविक कीट प्रतिरोधक (Natural Insect Repellent)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-05-047",
+      "product_name": "पंचगव्य हवन सामग्री (Panchgavya Havan Mix)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-05-048",
+      "product_name": "पंचगव्य पूजा किट (Panchgavya Pooja Kit)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-05-049",
+      "product_name": "पंचगव्य अभिषेक द्रव्य (Abhishek Solution)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-05-051",
+      "product_name": "पंचगव्य ग्राम स्वास्थ्य किट (Village Wellness Kit)",
+      "category_group": "panchagavya",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.wownandi.com/"
+      ],
+      "manual_rejected_source_titles": [
+        "WoW Nandi: Pure Panchgavya Products for Natural & Sustainable Wellness ..."
+      ],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-06-023",
+      "product_name": "गोमय ज्वेलरी बॉक्स (Jewellery Box)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-06-027",
+      "product_name": "गोमय नोटबुक कवर (Notebook Cover)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-06-028",
+      "product_name": "गोमय विज़िटिंग कार्ड केस (Business Card Case)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-06-029",
+      "product_name": "गोमय कॉर्पोरेट गिफ्ट सेट (Corporate Gift Set)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-06-030",
+      "product_name": "गोमय एग्जीक्यूटिव डेस्क किट (Executive Desk Kit)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-06-032",
+      "product_name": "गोमय तीर्थ स्मृति किट (Pilgrimage Souvenir Kit)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "LOCAL-0101",
+      "product_name": "निमाड़ी दाल पिठी",
+      "category_group": "local-food",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "MP-0136",
+      "product_name": "coriander spice blends",
+      "category_group": "spices",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "MP-0153",
+      "product_name": "bamboo lamps / home décor",
+      "category_group": "crafts",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "MP-0156",
+      "product_name": "tomato sauce / chutney",
+      "category_group": "produce",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.tradeindia.com/products/original-taste-tomato-chutney-for-eating-8364546.html"
+      ],
+      "manual_rejected_source_titles": [
+        "Red Original Taste Tomato Chutney For Eating at Best Price in Ulhasnagar | Mahavir Enterprises"
+      ],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "MP-0251",
+      "product_name": "ग्वालियर handmade carpet / rugs",
+      "category_group": "textiles",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.ikea.com/in/en/cat/handmade-carpets-39267/",
+        "https://www.1stdibs.com/furniture/rugs-carpets/western-european-rugs/handmade-carpet-rugs-exceptional-antique-british-axminster-art-deco-rugs/id-f_7701973/"
+      ],
+      "manual_rejected_source_titles": [
+        "Buy Handmade Rugs at Best Prices in India| IKEA - IKEA",
+        "Handmade Carpet Rugs, Exceptional Antique British Axminster, Art Deco"
+      ],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "MP-0265",
+      "product_name": "छाछ / मसाला छाछ",
+      "category_group": "dairy",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://shop.satvam.in/product/blended-spices/chhas-masala/"
+      ],
+      "manual_rejected_source_titles": [
+        "Buy Best Chaas / Butter Milk Masala Powder Online"
+      ],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "OPP-0010",
+      "product_name": "कंगनी / काकुन",
+      "category_group": "grains",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://amarofoods.in/product/foxtail-millet-kangni-kang/"
+      ],
+      "manual_rejected_source_titles": [
+        "Foxtail Millet Kangni – Amaro Foods"
+      ],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "OPP-0063",
+      "product_name": "संतरा जूस / स्क्वैश",
+      "category_group": "produce",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://thanhcongvina.com/product/200kg-tcvn-drum-orange-juice-concentrate/",
+        "https://asiafarm.com.sg/product/orange-squash/"
+      ],
+      "manual_rejected_source_titles": [
+        "200kg TCVN Drum Orange Juice Concentrate - Thanh Cong Vina",
+        "Orange Squash – Asia Farm"
+      ],
+      "selection_reason": "pending or worker-shard recovery from prior run 48518471019; autonomous retry 2/6; exact rejected source URLs excluded; curated source-page first when present; Bing Images fallback enabled"
+    }
+  ]
+}
