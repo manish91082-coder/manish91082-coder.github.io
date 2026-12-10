@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T13:01:14.484Z",
+  "updated_at": "2026-12-10T13:03:30.297Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "10 Dec 2026: ABC-I re-audit complete; additional blockers J-Q recorded in BULK-IMAGE-COMPLETION-PLAN.md. Current candidates 657 visible / 561 GitHub-hosted WebP previews / 96 external-only; 0 production-approved. GitHub tree 1,519 WebP paths / 720 unique SKU filenames / 799 duplicate-retry paths. Last completed V7 run 48548207138: 57 requested, 1 candidate, 56 no-clean-match, 20/20 shards, aggregate/gallery/Neon success. Dispatcher 48550575747 returned NO_RETRY_IDS, no new V7 wave. Preflight bug fixed at 79b230b41e708513cb22aa7776e7c8545acfde5b; fresh preflight run 48551422426 SUCCESS. Pages latest commit deployment still requires verification. Neon public snapshot remains stale (12:43:37Z vs canonical status 12:56:36Z at audit); snapshot watermark reconciliation remains open. Retry ledger: 1,110 IDs, attempts histogram 1:259, 2:124, 3:211, 4:12, 5:4, 6:500; status exhausted counter 563 differs by 63 and needs explicit-ID reconciliation. Next: reconcile retry IDs and Neon snapshot watermark, then strategy-versioned 20-SKU Openverse/Commons canary; do not reset historical counters or claim preview candidates as production images.",
+  "site_status": "10 Dec 2026: ABC-I re-audit complete; additional blockers J-Q recorded in BULK-IMAGE-COMPLETION-PLAN.md. Current candidates 657 visible / 561 GitHub-hosted WebP previews / 96 external-only; 0 production-approved. GitHub tree 1,519 WebP paths / 720 unique SKU filenames / 799 duplicate-retry paths. Last completed V7 run 48548207138: 57 requested, 1 candidate, 56 no-clean-match, 20/20 shards, aggregate/gallery/Neon success. Dispatcher 48550575747 returned NO_RETRY_IDS, no new V7 wave. Preflight bug fixed at 79b230b41e708513cb22aa7776e7c8545acfde5b; fresh preflight run 48551422426 SUCCESS. Pages commit 84ee6d43b213e794b5230ac76afa3ba7735dd9cb deployed successfully in run 48551731729; corrected dashboard HTML commit 855c05403bcc7679cdff0d91b7bef6a4e07a48c is being deployed separately. Neon public snapshot remains stale (12:43:37Z vs canonical status 12:56:36Z at audit); snapshot watermark reconciliation remains open. Retry ledger: 1,110 IDs, attempts histogram 1:259, 2:124, 3:211, 4:12, 5:4, 6:500; exhausted-ID set has 563 IDs; set audit: 442 overlap with 500 attempt-6 IDs, 121 exhausted-below-6 and 58 attempt-6-not-exhausted (179-ID symmetric difference). Next: reconcile retry IDs and Neon snapshot watermark, then strategy-versioned 20-SKU Openverse/Commons canary; do not reset historical counters or claim preview candidates as production images.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -4233,7 +4233,7 @@
     ]
   },
   "engineering_blocker_audit": {
-    "updated_at": "2026-12-10T13:00:57.752Z",
+    "updated_at": "2026-12-10T13:03:17.937Z",
     "plan": "gramsetu/BULK-IMAGE-COMPLETION-PLAN.md",
     "blockers": {
       "A": "PARTIAL: candidate/hosted/external/production counts separated",
@@ -4242,12 +4242,12 @@
       "D": "PARTIAL: GitHub and Neon sync works per run; global snapshot watermark stale",
       "E": "PARTIAL: QA-first candidate selection implemented; parity still requires verification",
       "F": "OPEN: live browser/network render verification incomplete",
-      "G": "OPEN: retry exhaustion/accounting discrepancy; 500 attempt-6 vs 563 exhausted counter",
+      "G": "OPEN: retry ID membership mismatch; 500 attempt-6 IDs, 563 exhausted IDs, 121 exhausted below attempt 6 and 58 attempt-6 not exhausted",
       "H": "OPEN: no shared commit/run watermark across GitHub, Neon and Pages",
       "I": "OPEN: static 79 SKU image refs vs dynamic 657 candidate cards; surfaces need clear labels",
       "J": "FIXED_AND_VERIFIED: NameError sync preflight regression; run 48551422426 SUCCESS",
       "K": "OPEN: Neon snapshot updated 12:43:37Z, canonical status 12:56:36Z at audit",
-      "L": "OPEN: retry strategy saturation and 63-ID exhausted counter mismatch",
+      "L": "OPEN: 1,110 attempt records; 442 overlap between attempt-6 and exhausted sets; 121 exhausted-below-6; 58 attempt-6-not-exhausted; 179-ID symmetric difference. Latest backlog 57 IDs all at attempt 6.",
       "M": "OPEN: 0 rights-cleared and 0 human-approved production assets",
       "N": "OPEN: successful dispatcher with NO_RETRY_IDS must not be interpreted as image wave",
       "O": "OPEN: candidate and media_assets ledgers require SKU/path/hash/run-watermark join",
@@ -4279,15 +4279,36 @@
   },
   "next_execution": {
     "order": [
-      "verify latest Pages deployment for the current status/continuity commit",
-      "reconcile attempt-6 IDs against retry_ids_exhausted (resolve 63 discrepancy)",
-      "refresh Neon public snapshot with Git commit + V7 run watermark",
-      "run 20-SKU strategy-versioned category-specific Openverse/Commons canary only if eligible IDs exist",
-      "scale only after positive candidate yield and QA precision"
+      "verify deployment of current status + continuity commits",
+      "refresh Neon snapshot after GitHub commit and stamp run_id/commit_sha/generated_at",
+      "reconcile 179-ID retry set symmetric difference and classify 409 potentially eligible IDs by pending/hosted/hold/strategy state",
+      "run a 20-SKU strategy-versioned Openverse/Commons canary only from proven safe IDs",
+      "scale to 50/100 only after positive yield and QA precision"
     ],
-    "no_reset_historical_attempts": true,
-    "current_v7_run": "48548207138",
+    "no_historical_attempt_reset": true,
+    "latest_completed_v7_run": "48548207138",
     "latest_dispatcher_run": "48550575747",
-    "latest_preflight_run": "48551422426"
+    "latest_green_preflight": "48551422426"
+  },
+  "retry_state_audit": {
+    "total_attempt_records": 1110,
+    "attempt_histogram": {
+      "1": 259,
+      "2": 124,
+      "3": 211,
+      "4": 12,
+      "5": 4,
+      "6": 500
+    },
+    "exhausted_ids": 563,
+    "backlog_ids": 57,
+    "backlog_all_attempt6": true,
+    "attempt6_and_exhausted_overlap": 442,
+    "exhausted_below_attempt6": 121,
+    "attempt6_not_exhausted": 58,
+    "symmetric_difference": 179,
+    "source_qa_hold_ids": 82,
+    "less_than_6_not_exhausted_not_hold": 409,
+    "note": "These 409 are not automatically eligible; pending state, hosted-preview coverage, active-run and strategy-version checks still apply."
   }
 }
