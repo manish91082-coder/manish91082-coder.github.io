@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T12:47:11.213Z",
+  "updated_at": "2026-12-10T12:56:36.580Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 111,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "10 Dec 2026 checkpoint: ABC-I audit persisted. Corrected dispatcher runs 48546815657 and 48548156443 succeeded; V7 runs 48546861041 (59 SKU, 2 candidates) and 48548207138 (57 SKU, 1 candidate) succeeded 20/20 shards with Neon/gallery sync, production approval 0. Current candidate counts 657 visible /561 hosted/96 external; WebP paths 1,519 /720 unique /799 duplicate retries. 500 SKUs now at six tries, 563 exhausted, 82 QA holds; one-time preseed hydration added 100 IDs. Category-specific Openverse/Commons fallback code committed; preflight assertion corrected but needs a fresh successful rerun. Dashboard dynamic Neon connection observed in connected browser. Neon public snapshot updated_at still predates the latest status.json generation. See audit plan for source-diversified canary and publication generation checks.",
+  "site_status": "10 Dec 2026 engineering checkpoint: ABC-I blocker register maintained. Current 657 visible candidate SKUs, 561 hosted WebP previews, 96 external-only candidates; GitHub tree 1,519 WebP paths / 720 SKU filename IDs / 799 retry duplicates. 0 production-approved. Master 1,110/1,110 attempted; 500 at attempt 6, exhausted state 563, source QA holds 82, current backlog 57. Last completed V7 48548207138: 57 requested, 1 candidate, 56 no-clean-match, 20/20 shards, Neon/gallery success. Latest dispatcher 48550575747 returned NO_RETRY_IDS because all 57 latest-manifest IDs were attempt 6/6; no new run dispatched. Category-specific Openverse/Commons queries committed, but preflight has no fresh green run; two previous failures 48548815828 and 48549230464. Pages last deployed successfully via 48550086836. Next execution: fresh passing preflight, distinct strategy-version 20-SKU category canary, then scale only on evidence.",
   "deployment_commit": "f2934f41c2c53d0d96ebe04b7888c8044733cbb0",
   "database_api": {
     "enabled": true,
@@ -3677,7 +3677,7 @@
   },
   "project_plan": {
     "audit_plan": {
-      "as_of": "2026-12-10T12:47:11.213Z",
+      "as_of": "2026-12-10T12:56:36.580Z",
       "evidence_basis": "Fresh GitHub main-branch files, recursive Git tree, Neon SQL rows and GitHub Actions run/job logs. Counts in this audit are kept separate by lifecycle.",
       "blockers": {
         "A": {
@@ -3685,18 +3685,18 @@
           "title": "Candidate/source/hosted-preview/production counts conflated",
           "evidence": {
             "visible_candidate_skus": 657,
-            "hosted_selected_webp_skus": 560,
-            "external_source_only_skus": 97,
-            "repo_webp_file_paths": 1518,
+            "hosted_selected_webp_skus": 561,
+            "external_source_only_skus": 96,
+            "repo_webp_file_paths": 1519,
             "repo_unique_sku_filenames": 720,
-            "duplicate_or_retry_paths": 798,
+            "duplicate_or_retry_paths": 799,
             "production_approved_skus": 0,
             "human_approved": 0
           },
           "remaining": "Published dashboard must refresh both status.json fallback and Neon public snapshot, and dynamic card image selector still privileges only V7 run-gallery URLs rather than all valid GitHub-hosted WebPs."
         },
         "B": {
-          "status": "DISPATCHER RUNTIME FIX VERIFIED; NEW DISPATCH COMPLETED",
+          "status": "DISPATCHER QUEUE FIX VERIFIED; MAX-RETRY GUARD VERIFIED; 57-SKU REPLAY CORRECTLY STOPPED",
           "title": "Retry dispatcher dropped untouched IDs and then failed",
           "evidence": {
             "master_eligible": 1110,
@@ -3715,25 +3715,32 @@
             "failed_step": "Check prior run and build bounded retry manifest",
             "root_cause": "NameError: hosted_preview_ids referenced before it was initialized",
             "fix_commit": "79ab106cd856f8238b855dbf5ffa5d2e9a0bb48d",
-            "corrected_dispatch_run": 48546815657,
+            "corrected_dispatch_run": "48546815657",
             "corrected_v7_run": 48546861041,
             "corrected_manifest_skus": 59,
-            "new_unattempted_skus": 0
+            "new_unattempted_skus": 0,
+            "second_dispatch_run": "48548156443",
+            "no_retry_guard_run": "48550575747",
+            "master_skus": 1110,
+            "attempted_skus": 1110,
+            "unattempted": 0,
+            "latest_backlog": 57,
+            "all_57_latest_manifest_attempts": 6
           },
-          "remaining": "A newer dispatcher run must pass full queue build and exact committed manifest visibility before next V7 dispatch."
+          "remaining": "B is closed for the current queue code. Create a distinct strategy-version queue for genuine new source pools; do not override the 6-attempt ceiling or repeat the same generic search."
         },
         "C": {
           "status": "CONFIRMED; PARTIALLY MITIGATED",
           "title": "Retry outputs create duplicate files and repeated SKU paths",
           "evidence": {
-            "webp_paths": 1518,
+            "webp_paths": 1519,
             "unique_webp_sku_filenames": 720,
-            "duplicate_or_retry_paths": 798
+            "duplicate_or_retry_paths": 799
           },
           "remaining": "No canonical latest-image pointer/immutable object policy or cleanup/retention policy; historical duplicate paths remain. Dispatcher skips selected hosted previews but keeps unselected old files retryable."
         },
         "D": {
-          "status": "PARTIALLY VERIFIED; status.json + Continuity refreshed together and Neon candidate ledger totals current, but public snapshot freshness watermark needs same-generation verification",
+          "status": "PARTIALLY VERIFIED; NEON PUBLIC SNAPSHOT AND STATUS.JSON COUNTS AGREE, SNAPSHOT UPDATED_AT LAGS",
           "title": "Neon candidate ledger and public dashboard snapshot are asynchronous / stale views",
           "evidence": {
             "candidate_rows": 2746,
@@ -3742,9 +3749,15 @@
             "media_assets_unique_skus": 87,
             "media_html_flag_rows": 87,
             "media_html_flag_unique_skus": 81,
-            "dashboard_snapshot_rows": 1
+            "dashboard_snapshot_rows": 1,
+            "neon_latest_snapshot_updated_at": "2026-12-10T12:43:37.771Z",
+            "neon_latest_run_id": "48548207138",
+            "neon_hosted": 561,
+            "neon_external": 96,
+            "neon_visible": 657,
+            "github_status_updated_at": "2026-12-10T12:47:11.213Z"
           },
-          "remaining": "Latest status.json and continuity were updated at 12:37:19Z and deployed successfully. Neon public snapshot must be queried for updated_at + payload latest_run run_id 48546861041 and same candidate counts before marking fully closed."
+          "remaining": "Neon snapshot payload run_id and counts match current GitHub status, but updated_at is earlier than status.json; update only through canonical sync on a new source run and record a shared generation checksum."
         },
         "E": {
           "status": "CONFIRMED; CODE FIXED IN SELECTOR; NOT LIVE VERIFIED",
@@ -3757,17 +3770,20 @@
           "remaining": "SQL and browser selector policies are not identical; browser merge combines status.json + Neon with score preference to V7 run-gallery URL only. Must unify selector and test exact URLs."
         },
         "F": {
-          "status": "PARTIALLY VERIFIED; PAGES DEPLOYMENTS SUCCESSFUL; CONNECTED BROWSER SHOWS NEON LIVE SOURCE AND SYNC TIMESTAMP",
+          "status": "PARTIALLY VERIFIED; PAGES SUCCESS AND CONNECTED BROWSER NEON SOURCE OBSERVED",
           "title": "Public Pages deployment success does not prove dynamic Neon/API fetch success",
           "evidence": {
             "latestPage": "48548974066 SUCCESS for commit 0470355cbf64137794a29dff183320d619b8003c",
             "browserObserved": "Live status source: Neon live snapshot + canonical GitHub reconciliation; last synced 10/12/2026 6:06:06 pm IST",
-            "staticExtractor": "Only initial HTML placeholder; not a browser-JS runtime"
+            "staticExtractor": "Only initial HTML placeholder; not a browser-JS runtime",
+            "latest_pages_commit": "23542891a63a16c2dde4a9bd482b2cfb42190e96",
+            "latest_pages_deploy": "48550086836",
+            "pages_conclusion": "success"
           },
           "remaining": "Connected browser tab shows Neon live snapshot, while public static HTML fetch sees initial module-loading placeholders. Need actual browser reload and verify a sample of candidate image requests, not only displayed counts."
         },
         "G": {
-          "status": "CONFIRMED; ONE-TIME PRESEED HYDRATION COMPLETED, CATEGORY-DIVERSIFIED OPEN-LICENSE SEARCH IMPLEMENTED; RUNTIME VALIDATION PENDING",
+          "status": "CONFIRMED; PRESEED EXHAUSTED; RETRY BUDGET EXHAUSTED FOR CURRENT 57-ID WAVE; CATEGORY-SEARCH CODE COMMITTED, PREFLIGHT VALIDATION OPEN",
           "title": "Retry budget/exhaustion and no-clean-match strategy may strand viable products",
           "evidence": {
             "master_skus": 1110,
@@ -3787,9 +3803,18 @@
               "failures": 0
             },
             "category_search_commit": "3bca3cdb30628c876d03a1b1ef36edf89d763fb3",
-            "preflight_correction_commit": "0470355cbf64137794a29dff183320d619b8003c"
+            "preflight_correction_commit": "0470355cbf64137794a29dff183320d619b8003c",
+            "backlog": 57,
+            "latest_dispatcher_run": "48550575747",
+            "latest_dispatcher_result": "NO_RETRY_IDS",
+            "latest_manifest_ids_at_attempt_6": 57,
+            "preflight_last_failures": [
+              "48548815828",
+              "48549230464"
+            ],
+            "preflight_fix_commit": "764bfa81893d4613a28b7155c4471ea01819f4d7"
           },
-          "remaining": "One-time Neon preseed hydration is exhausted; 500 SKU attempt counters are now at 6 and 563 are recorded exhausted. Category-specific Openverse/Commons search code has been added but its preflight failed once due an assertion wording mismatch; assertion corrected, latest preflight not yet observed. Need source-specific runtime run and measure provider yield per category before deciding further broad waves."
+          "remaining": "The current retry system has no remaining safe IDs in the latest 57-SKU queue. The category-specific Openverse/Commons worker changes are committed but have not passed a fresh preflight. Do not dispatch another broad wave until the preflight is green and a distinct source-strategy canary is created from eligible SKUs, with provenance and rights safeguards."
         },
         "H": {
           "status": "PARTIALLY VERIFIED; 59-SKU generation completed and matching Pages deployment success",
@@ -3815,14 +3840,14 @@
         }
       },
       "action_plan": [
-        "P0: Complete preflight for category-diversified Openverse/Commons query strategy; test one tiny category-balanced 20-SKU canary, inspect raw provider counts, candidate quality, and source licences before scaling.",
-        "P0: Prevent dispatcher from re-running the same 57 no-match IDs with identical search mode; distinguish retry mode/version and persist it per SKU in attempt ledger.",
-        "P0: Verify dashboard snapshot run_id/freshness parity; Neon public snapshot currently remains at 12:36:06Z while GitHub status.json/continuity later advanced. Update snapshot through the canonical sync process or mark status fallback as source.",
-        "P0: Fix candidate HTML dynamic selection policy to prefer any tracked GitHub WebP on equivalent QA gates, not only /runs/ WebP; ensure published gallery cards link to one selected asset per SKU.",
-        "P1: Build an explicit source-pool ladder by category: existing Neon preseed, manufacturer/marketplace, Openverse commercial-only, Commons licence metadata; don't auto-clear rights or bypass product-form/brand/material checks.",
-        "P1: Reduce duplicate path growth: canonical `current/<SKU>.webp` or stable SKU path, maintain archived raw-run directories separately and de-duplicate by hash/SKU before publish.",
-        "P1: Establish generation watermark in `status.json`, Neon public snapshot, HTML and Pages deployment with run_id, commit SHA, updated_at, candidate counts and reconciliation checksum.",
-        "P1: After candidate source pool improves, fill missing SKUs in bounded waves, then image-by-image pixel/form/brand/rights QA; production approval stays separate."
+        "P0: Make the current preflight green. Inspect the exact failed Python assertion log, keep the commercial licence filter strict, and create a push to the preflight path only after correcting the assertion. Do not launch V7 while preflight is red.",
+        "P0: Create a separate source-strategy queue/version in retry-state, not another retry of the exhausted 57 SKUs. Only use new candidates from a distinct source provider/search mode or a curated seed; preserve 6-attempt limit and exact URL/title rejection exclusions.",
+        "P0: Run a category-balanced 20-SKU canary with category-specific Openverse queries and Wikimedia Commons metadata; capture provider raw result counts, candidate counts, licence name/URL, dimension, identity/form QA, and rejection reason by category.",
+        "P0: Do not dispatch the next bulk wave unless the 20-SKU canary yields credible SKU-level candidates and preflight succeeds.",
+        "P0: Refresh the canonical dashboard reconciliation on the next real V7 run. Current Neon snapshot updated_at is behind status.json but payload run_id/counts match; propagate one generation ID and checksum.",
+        "P1: Unify candidate selection across SQL and browser: one canonical record per SKU, reject gates first, then PASS gates, then hosted GitHub WebP only when it belongs to the same selected candidate.",
+        "P1: Add idempotent canonical asset pointer per SKU; raw retry paths remain immutable archive but do not inflate product totals.",
+        "P1: After discovery gains yield, run source/pixel/product-form/brand/rights QA per SKU. Keep preview publication and production eligibility separate."
       ],
       "exit_criteria": {
         "unique_visible_product_skus": 1110,
@@ -3874,6 +3899,42 @@
           "worker_commit": "3bca3cdb30628c876d03a1b1ef36edf89d763fb3",
           "preflight_assertion_fix_commit": "0470355cbf64137794a29dff183320d619b8003c",
           "status": "CODE COMMITTED; PREFLIGHT RERUN NOT YET VERIFIED"
+        },
+        "latest_dispatcher_decision": {
+          "dispatcher_run": "48550575747",
+          "dispatcher_status": "SUCCESS_NO_RETRY_IDS",
+          "next_v7_dispatched": false,
+          "source_run": "48548207138",
+          "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261210T124126Z.json",
+          "requested_skus": 57,
+          "attempt_range": [
+            6
+          ],
+          "all_manifest_skus_at_max_retry": true,
+          "reason": "All 57 manifest SKUs were already at attempt 6/6; dispatcher returned no retry IDs, skipped commit and V7 dispatch. This is correct retry-budget behavior, not a worker failure.",
+          "previous_result": {
+            "raw": 1,
+            "retained": 1,
+            "source_qa_rejected": 0,
+            "no_clean_match": 56,
+            "shards_completed": 20,
+            "shards_failed": 0,
+            "neon_sync": "SUCCESS",
+            "gallery_published": true
+          },
+          "category_search_patch_commit": "3bca3cdb30628c876d03a1b1ef36edf89d763fb3",
+          "preflight_fix_commit": "764bfa81893d4613a28b7155c4471ea01819f4d7",
+          "preflight_success_for_patch": false,
+          "runtime_validation": "BLOCKED: preflight source-assertion still has not produced a fresh passing workflow run; latest run list has two failed earlier runs and no run on current fix commit."
+        },
+        "latest_counts": {
+          "visible": 657,
+          "hosted_webp": 561,
+          "external_source_only": 96,
+          "repo_webp_paths": 1519,
+          "unique_webp_skus": 720,
+          "duplicate_retry_paths": 799,
+          "production_approved": 0
         }
       }
     },
@@ -3883,18 +3944,18 @@
         "title": "Candidate/source/hosted-preview/production counts conflated",
         "evidence": {
           "visible_candidate_skus": 657,
-          "hosted_selected_webp_skus": 560,
-          "external_source_only_skus": 97,
-          "repo_webp_file_paths": 1518,
+          "hosted_selected_webp_skus": 561,
+          "external_source_only_skus": 96,
+          "repo_webp_file_paths": 1519,
           "repo_unique_sku_filenames": 720,
-          "duplicate_or_retry_paths": 798,
+          "duplicate_or_retry_paths": 799,
           "production_approved_skus": 0,
           "human_approved": 0
         },
         "remaining": "Published dashboard must refresh both status.json fallback and Neon public snapshot, and dynamic card image selector still privileges only V7 run-gallery URLs rather than all valid GitHub-hosted WebPs."
       },
       "B": {
-        "status": "DISPATCHER RUNTIME FIX VERIFIED; NEW DISPATCH COMPLETED",
+        "status": "DISPATCHER QUEUE FIX VERIFIED; MAX-RETRY GUARD VERIFIED; 57-SKU REPLAY CORRECTLY STOPPED",
         "title": "Retry dispatcher dropped untouched IDs and then failed",
         "evidence": {
           "master_eligible": 1110,
@@ -3913,25 +3974,32 @@
           "failed_step": "Check prior run and build bounded retry manifest",
           "root_cause": "NameError: hosted_preview_ids referenced before it was initialized",
           "fix_commit": "79ab106cd856f8238b855dbf5ffa5d2e9a0bb48d",
-          "corrected_dispatch_run": 48546815657,
+          "corrected_dispatch_run": "48546815657",
           "corrected_v7_run": 48546861041,
           "corrected_manifest_skus": 59,
-          "new_unattempted_skus": 0
+          "new_unattempted_skus": 0,
+          "second_dispatch_run": "48548156443",
+          "no_retry_guard_run": "48550575747",
+          "master_skus": 1110,
+          "attempted_skus": 1110,
+          "unattempted": 0,
+          "latest_backlog": 57,
+          "all_57_latest_manifest_attempts": 6
         },
-        "remaining": "A newer dispatcher run must pass full queue build and exact committed manifest visibility before next V7 dispatch."
+        "remaining": "B is closed for the current queue code. Create a distinct strategy-version queue for genuine new source pools; do not override the 6-attempt ceiling or repeat the same generic search."
       },
       "C": {
         "status": "CONFIRMED; PARTIALLY MITIGATED",
         "title": "Retry outputs create duplicate files and repeated SKU paths",
         "evidence": {
-          "webp_paths": 1518,
+          "webp_paths": 1519,
           "unique_webp_sku_filenames": 720,
-          "duplicate_or_retry_paths": 798
+          "duplicate_or_retry_paths": 799
         },
         "remaining": "No canonical latest-image pointer/immutable object policy or cleanup/retention policy; historical duplicate paths remain. Dispatcher skips selected hosted previews but keeps unselected old files retryable."
       },
       "D": {
-        "status": "PARTIALLY VERIFIED; status.json + Continuity refreshed together and Neon candidate ledger totals current, but public snapshot freshness watermark needs same-generation verification",
+        "status": "PARTIALLY VERIFIED; NEON PUBLIC SNAPSHOT AND STATUS.JSON COUNTS AGREE, SNAPSHOT UPDATED_AT LAGS",
         "title": "Neon candidate ledger and public dashboard snapshot are asynchronous / stale views",
         "evidence": {
           "candidate_rows": 2746,
@@ -3940,9 +4008,15 @@
           "media_assets_unique_skus": 87,
           "media_html_flag_rows": 87,
           "media_html_flag_unique_skus": 81,
-          "dashboard_snapshot_rows": 1
+          "dashboard_snapshot_rows": 1,
+          "neon_latest_snapshot_updated_at": "2026-12-10T12:43:37.771Z",
+          "neon_latest_run_id": "48548207138",
+          "neon_hosted": 561,
+          "neon_external": 96,
+          "neon_visible": 657,
+          "github_status_updated_at": "2026-12-10T12:47:11.213Z"
         },
-        "remaining": "Latest status.json and continuity were updated at 12:37:19Z and deployed successfully. Neon public snapshot must be queried for updated_at + payload latest_run run_id 48546861041 and same candidate counts before marking fully closed."
+        "remaining": "Neon snapshot payload run_id and counts match current GitHub status, but updated_at is earlier than status.json; update only through canonical sync on a new source run and record a shared generation checksum."
       },
       "E": {
         "status": "CONFIRMED; CODE FIXED IN SELECTOR; NOT LIVE VERIFIED",
@@ -3955,17 +4029,20 @@
         "remaining": "SQL and browser selector policies are not identical; browser merge combines status.json + Neon with score preference to V7 run-gallery URL only. Must unify selector and test exact URLs."
       },
       "F": {
-        "status": "PARTIALLY VERIFIED; PAGES DEPLOYMENTS SUCCESSFUL; CONNECTED BROWSER SHOWS NEON LIVE SOURCE AND SYNC TIMESTAMP",
+        "status": "PARTIALLY VERIFIED; PAGES SUCCESS AND CONNECTED BROWSER NEON SOURCE OBSERVED",
         "title": "Public Pages deployment success does not prove dynamic Neon/API fetch success",
         "evidence": {
           "latestPage": "48548974066 SUCCESS for commit 0470355cbf64137794a29dff183320d619b8003c",
           "browserObserved": "Live status source: Neon live snapshot + canonical GitHub reconciliation; last synced 10/12/2026 6:06:06 pm IST",
-          "staticExtractor": "Only initial HTML placeholder; not a browser-JS runtime"
+          "staticExtractor": "Only initial HTML placeholder; not a browser-JS runtime",
+          "latest_pages_commit": "23542891a63a16c2dde4a9bd482b2cfb42190e96",
+          "latest_pages_deploy": "48550086836",
+          "pages_conclusion": "success"
         },
         "remaining": "Connected browser tab shows Neon live snapshot, while public static HTML fetch sees initial module-loading placeholders. Need actual browser reload and verify a sample of candidate image requests, not only displayed counts."
       },
       "G": {
-        "status": "CONFIRMED; ONE-TIME PRESEED HYDRATION COMPLETED, CATEGORY-DIVERSIFIED OPEN-LICENSE SEARCH IMPLEMENTED; RUNTIME VALIDATION PENDING",
+        "status": "CONFIRMED; PRESEED EXHAUSTED; RETRY BUDGET EXHAUSTED FOR CURRENT 57-ID WAVE; CATEGORY-SEARCH CODE COMMITTED, PREFLIGHT VALIDATION OPEN",
         "title": "Retry budget/exhaustion and no-clean-match strategy may strand viable products",
         "evidence": {
           "master_skus": 1110,
@@ -3985,9 +4062,18 @@
             "failures": 0
           },
           "category_search_commit": "3bca3cdb30628c876d03a1b1ef36edf89d763fb3",
-          "preflight_correction_commit": "0470355cbf64137794a29dff183320d619b8003c"
+          "preflight_correction_commit": "0470355cbf64137794a29dff183320d619b8003c",
+          "backlog": 57,
+          "latest_dispatcher_run": "48550575747",
+          "latest_dispatcher_result": "NO_RETRY_IDS",
+          "latest_manifest_ids_at_attempt_6": 57,
+          "preflight_last_failures": [
+            "48548815828",
+            "48549230464"
+          ],
+          "preflight_fix_commit": "764bfa81893d4613a28b7155c4471ea01819f4d7"
         },
-        "remaining": "One-time Neon preseed hydration is exhausted; 500 SKU attempt counters are now at 6 and 563 are recorded exhausted. Category-specific Openverse/Commons search code has been added but its preflight failed once due an assertion wording mismatch; assertion corrected, latest preflight not yet observed. Need source-specific runtime run and measure provider yield per category before deciding further broad waves."
+        "remaining": "The current retry system has no remaining safe IDs in the latest 57-SKU queue. The category-specific Openverse/Commons worker changes are committed but have not passed a fresh preflight. Do not dispatch another broad wave until the preflight is green and a distinct source-strategy canary is created from eligible SKUs, with provenance and rights safeguards."
       },
       "H": {
         "status": "PARTIALLY VERIFIED; 59-SKU generation completed and matching Pages deployment success",
@@ -4013,17 +4099,17 @@
       }
     },
     "project_action_plan": [
-      "P0: Complete preflight for category-diversified Openverse/Commons query strategy; test one tiny category-balanced 20-SKU canary, inspect raw provider counts, candidate quality, and source licences before scaling.",
-      "P0: Prevent dispatcher from re-running the same 57 no-match IDs with identical search mode; distinguish retry mode/version and persist it per SKU in attempt ledger.",
-      "P0: Verify dashboard snapshot run_id/freshness parity; Neon public snapshot currently remains at 12:36:06Z while GitHub status.json/continuity later advanced. Update snapshot through the canonical sync process or mark status fallback as source.",
-      "P0: Fix candidate HTML dynamic selection policy to prefer any tracked GitHub WebP on equivalent QA gates, not only /runs/ WebP; ensure published gallery cards link to one selected asset per SKU.",
-      "P1: Build an explicit source-pool ladder by category: existing Neon preseed, manufacturer/marketplace, Openverse commercial-only, Commons licence metadata; don't auto-clear rights or bypass product-form/brand/material checks.",
-      "P1: Reduce duplicate path growth: canonical `current/<SKU>.webp` or stable SKU path, maintain archived raw-run directories separately and de-duplicate by hash/SKU before publish.",
-      "P1: Establish generation watermark in `status.json`, Neon public snapshot, HTML and Pages deployment with run_id, commit SHA, updated_at, candidate counts and reconciliation checksum.",
-      "P1: After candidate source pool improves, fill missing SKUs in bounded waves, then image-by-image pixel/form/brand/rights QA; production approval stays separate."
+      "P0: Make the current preflight green. Inspect the exact failed Python assertion log, keep the commercial licence filter strict, and create a push to the preflight path only after correcting the assertion. Do not launch V7 while preflight is red.",
+      "P0: Create a separate source-strategy queue/version in retry-state, not another retry of the exhausted 57 SKUs. Only use new candidates from a distinct source provider/search mode or a curated seed; preserve 6-attempt limit and exact URL/title rejection exclusions.",
+      "P0: Run a category-balanced 20-SKU canary with category-specific Openverse queries and Wikimedia Commons metadata; capture provider raw result counts, candidate counts, licence name/URL, dimension, identity/form QA, and rejection reason by category.",
+      "P0: Do not dispatch the next bulk wave unless the 20-SKU canary yields credible SKU-level candidates and preflight succeeds.",
+      "P0: Refresh the canonical dashboard reconciliation on the next real V7 run. Current Neon snapshot updated_at is behind status.json but payload run_id/counts match; propagate one generation ID and checksum.",
+      "P1: Unify candidate selection across SQL and browser: one canonical record per SKU, reject gates first, then PASS gates, then hosted GitHub WebP only when it belongs to the same selected candidate.",
+      "P1: Add idempotent canonical asset pointer per SKU; raw retry paths remain immutable archive but do not inflate product totals.",
+      "P1: After discovery gains yield, run source/pixel/product-form/brand/rights QA per SKU. Keep preview publication and production eligibility separate."
     ],
-    "updated_at": "2026-12-10T12:47:11.213Z",
-    "site_status": "10 Dec 2026 checkpoint: ABC-I audit persisted. Corrected dispatcher runs 48546815657 and 48548156443 succeeded; V7 runs 48546861041 (59 SKU, 2 candidates) and 48548207138 (57 SKU, 1 candidate) succeeded 20/20 shards with Neon/gallery sync, production approval 0. Current candidate counts 657 visible /561 hosted/96 external; WebP paths 1,519 /720 unique /799 duplicate retries. 500 SKUs now at six tries, 563 exhausted, 82 QA holds; one-time preseed hydration added 100 IDs. Category-specific Openverse/Commons fallback code committed; preflight assertion corrected but needs a fresh successful rerun. Dashboard dynamic Neon connection observed in connected browser. Neon public snapshot updated_at still predates the latest status.json generation. See audit plan for source-diversified canary and publication generation checks.",
+    "updated_at": "2026-12-10T12:56:36.580Z",
+    "site_status": "10 Dec 2026 engineering checkpoint: ABC-I blocker register maintained. Current 657 visible candidate SKUs, 561 hosted WebP previews, 96 external-only candidates; GitHub tree 1,519 WebP paths / 720 SKU filename IDs / 799 retry duplicates. 0 production-approved. Master 1,110/1,110 attempted; 500 at attempt 6, exhausted state 563, source QA holds 82, current backlog 57. Last completed V7 48548207138: 57 requested, 1 candidate, 56 no-clean-match, 20/20 shards, Neon/gallery success. Latest dispatcher 48550575747 returned NO_RETRY_IDS because all 57 latest-manifest IDs were attempt 6/6; no new run dispatched. Category-specific Openverse/Commons queries committed, but preflight has no fresh green run; two previous failures 48548815828 and 48549230464. Pages last deployed successfully via 48550086836. Next execution: fresh passing preflight, distinct strategy-version 20-SKU category canary, then scale only on evidence.",
     "recent_execution": {
       "dispatcher_run": "48546815657",
       "dispatcher_status": "SUCCESS",
@@ -4063,6 +4149,42 @@
         "worker_commit": "3bca3cdb30628c876d03a1b1ef36edf89d763fb3",
         "preflight_assertion_fix_commit": "0470355cbf64137794a29dff183320d619b8003c",
         "status": "CODE COMMITTED; PREFLIGHT RERUN NOT YET VERIFIED"
+      },
+      "latest_dispatcher_decision": {
+        "dispatcher_run": "48550575747",
+        "dispatcher_status": "SUCCESS_NO_RETRY_IDS",
+        "next_v7_dispatched": false,
+        "source_run": "48548207138",
+        "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261210T124126Z.json",
+        "requested_skus": 57,
+        "attempt_range": [
+          6
+        ],
+        "all_manifest_skus_at_max_retry": true,
+        "reason": "All 57 manifest SKUs were already at attempt 6/6; dispatcher returned no retry IDs, skipped commit and V7 dispatch. This is correct retry-budget behavior, not a worker failure.",
+        "previous_result": {
+          "raw": 1,
+          "retained": 1,
+          "source_qa_rejected": 0,
+          "no_clean_match": 56,
+          "shards_completed": 20,
+          "shards_failed": 0,
+          "neon_sync": "SUCCESS",
+          "gallery_published": true
+        },
+        "category_search_patch_commit": "3bca3cdb30628c876d03a1b1ef36edf89d763fb3",
+        "preflight_fix_commit": "764bfa81893d4613a28b7155c4471ea01819f4d7",
+        "preflight_success_for_patch": false,
+        "runtime_validation": "BLOCKED: preflight source-assertion still has not produced a fresh passing workflow run; latest run list has two failed earlier runs and no run on current fix commit."
+      },
+      "latest_counts": {
+        "visible": 657,
+        "hosted_webp": 561,
+        "external_source_only": 96,
+        "repo_webp_paths": 1519,
+        "unique_webp_skus": 720,
+        "duplicate_retry_paths": 799,
+        "production_approved": 0
       }
     }
   }
