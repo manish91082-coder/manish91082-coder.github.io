@@ -1,0 +1,5647 @@
+{
+  "batch": "GRAMSETU-TARGETED-IMAGE-FACTORY-V7",
+  "run_id": "48546861041",
+  "shards_completed": 20,
+  "expected_shards": 20,
+  "shards_failed": 0,
+  "missing_shard_skus": 0,
+  "requested_skus": 59,
+  "reported_requested_skus": 59,
+  "raw_candidate_images": 2,
+  "candidate_images": 2,
+  "source_qa_rejected": 0,
+  "worker_shard_failed": 0,
+  "no_clean_match": 57,
+  "pending_or_skipped": 57,
+  "human_approval_required": true,
+  "production_eligible": 0,
+  "candidate_only": true,
+  "reports": [
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-00",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "FRD-063",
+          "product_name": "मूँगफली",
+          "category_group": "produce",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 1,
+              "bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 28,
+            "post_source_filter_candidates": 23
+          },
+          "download_rejections": {
+            "download_or_decode_error": 2,
+            "brand_or_non_generic_ocr_text": 6
+          }
+        },
+        {
+          "product_id": "KBR-03-087",
+          "product_name": "हर्बल न्यूट्रास्यूटिकल बेस (Herbal Nutraceutical Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 295,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 70,
+              "source_blocked": 45,
+              "bad_image_url": 23,
+              "non_product_source": 14,
+              "duplicate_image_url": 92,
+              "identity_overlap": 54
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "KBR-05-045",
+          "product_name": "पंचगव्य जैविक कीट प्रतिरोधक (Natural Insect Repellent)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 274,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 38
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 150,
+              "source_blocked": 27,
+              "bad_image_url": 5,
+              "duplicate_image_url": 49,
+              "non_product_source": 12,
+              "identity_overlap": 55,
+              "non_product_or_bad_image_url": 4
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 2,
+            "post_source_filter_candidates": 2
+          },
+          "download_rejections": {
+            "packaging_marker": 1,
+            "brand_or_non_generic_ocr_text": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-01",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-04-023",
+          "product_name": "सूखी बायो-स्लरी खाद (Dry Bio-Slurry Manure)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 4
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 27,
+            "post_source_filter_candidates": 22
+          },
+          "download_rejections": {
+            "download_or_decode_error": 4,
+            "brand_or_non_generic_ocr_text": 4
+          }
+        },
+        {
+          "product_id": "KBR-03-091",
+          "product_name": "मेडिकल रिसर्च ग्रेड अर्क (Medical Research Grade Distillate)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 274,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "bad_image_url": 7,
+              "material_evidence_missing": 117,
+              "source_blocked": 63,
+              "non_product_source": 9,
+              "duplicate_image_url": 20,
+              "identity_overlap": 73,
+              "non_product_or_bad_image_url": 12
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "KBR-05-047",
+          "product_name": "पंचगव्य हवन सामग्री (Panchgavya Havan Mix)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "product_form_gate": 34,
+              "material_evidence_missing": 111,
+              "identity_overlap": 84,
+              "non_product_source": 15,
+              "bad_image_url": 5,
+              "duplicate_image_url": 49,
+              "source_blocked": 24,
+              "non_product_or_bad_image_url": 5
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 3,
+            "post_source_filter_candidates": 3
+          },
+          "download_rejections": {
+            "packaging_marker": 1,
+            "download_or_decode_error": 1,
+            "brand_or_non_generic_ocr_text": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-02",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-04-024",
+          "product_name": "ऑर्गेनिक कम्पोस्ट (Organic Compost)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 30,
+            "post_source_filter_candidates": 26
+          },
+          "download_rejections": {
+            "download_or_decode_error": 3,
+            "brand_or_non_generic_ocr_text": 3,
+            "low_resolution": 1,
+            "packaging_marker": 1
+          }
+        },
+        {
+          "product_id": "KBR-04-008",
+          "product_name": "औद्योगिक Bio-CNG (Industrial Bio-CNG)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 5,
+              "non_product_source": 2,
+              "identity_overlap": 1,
+              "bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 21,
+            "post_source_filter_candidates": 20
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 3,
+            "download_or_decode_error": 5
+          }
+        },
+        {
+          "product_id": "KBR-05-048",
+          "product_name": "पंचगव्य पूजा किट (Panchgavya Pooja Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 6,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 90,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 3,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "product_form_gate": 17,
+              "material_evidence_missing": 35,
+              "non_product_source": 1,
+              "source_blocked": 12,
+              "duplicate_image_url": 16
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 9,
+            "post_source_filter_candidates": 6
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 3,
+            "download_or_decode_error": 2,
+            "low_resolution": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-03",
+      "requested_skus": 3,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [
+        {
+          "product_id": "MP-0179",
+          "product_name": "dry ginger slices / powder",
+          "category_group": "spices",
+          "source_page_url": "https://www.indiamart.com/proddetail/dry-ginger-powder-27377133662.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2022/11/DN/KD/KS/30614721/dry-ginger-powder-1000x1000.jpg",
+          "source_title": "Dry Ginger Powder, Loose at ₹ 250/kg in Agra | ID: 27377133662",
+          "source_sha256": "1e99cd21cf5be04460a46d1934871740a60affc556e938deed44cd7aefcb4fbb",
+          "webp_sha256": "b5987d2a6b1db94fbe075fd3abe5f71d6dbd40c7e775a509e599f6edc90c9466",
+          "width": 1000,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 7,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 120,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 4,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 16,
+              "bad_image_url": 14,
+              "identity_overlap": 51,
+              "non_product_source": 17
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 23,
+            "post_source_filter_candidates": 19
+          },
+          "download_rejections": {
+            "download_or_decode_error": 2,
+            "brand_or_non_generic_ocr_text": 2,
+            "low_resolution": 1,
+            "packaging_marker": 1
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48546861041/gallery/images/MP-0179.webp",
+          "public_image_url": "./images/MP-0179.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-04-028",
+          "product_name": "मिट्टी सुधारक (Soil Conditioner)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 3,
+              "non_product_source": 1,
+              "bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 25,
+            "post_source_filter_candidates": 25
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 6,
+            "download_or_decode_error": 1,
+            "packaging_marker": 1
+          }
+        },
+        {
+          "product_id": "KBR-05-049",
+          "product_name": "पंचगव्य अभिषेक द्रव्य (Abhishek Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 248,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 4
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 159,
+              "bad_image_url": 30,
+              "non_product_source": 22,
+              "source_blocked": 39,
+              "identity_overlap": 16,
+              "duplicate_image_url": 7,
+              "non_product_or_bad_image_url": 3
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {
+            "low_resolution": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-04",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "CRAFT-0006",
+          "product_name": "कस्टम नाम / घर / संस्था commissioned folk painting",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 290,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 42,
+              "non_product_source": 26,
+              "bad_image_url": 12,
+              "duplicate_image_url": 177,
+              "source_blocked": 34
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "KBR-04-030",
+          "product_name": "माइक्रोबियल खाद (Microbial Compost)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 141,
+              "Bing": 25,
+              "Openverse": 0,
+              "Commons": 4
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "bad_image_url": 5,
+              "source_blocked": 40,
+              "non_product_source": 27,
+              "identity_overlap": 83,
+              "non_product_or_bad_image_url": 8
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {
+            "download_or_decode_error": 1
+          }
+        },
+        {
+          "product_id": "KBR-05-051",
+          "product_name": "पंचगव्य ग्राम स्वास्थ्य किट (Village Wellness Kit)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 160,
+              "Bing": 55,
+              "Openverse": 0,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 118,
+              "non_product_source": 18,
+              "source_blocked": 26,
+              "bad_image_url": 34
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-05",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "CRAFT-0050",
+          "product_name": "बाँस का miniature Sanchi Stupa",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 1,
+              "source_blocked": 1,
+              "bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 27,
+            "post_source_filter_candidates": 27
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 5,
+            "download_or_decode_error": 3
+          }
+        },
+        {
+          "product_id": "KBR-04-034",
+          "product_name": "जैविक पर्ण स्प्रे (Organic Foliar Spray)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "non_product_source": 1,
+              "identity_overlap": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 28,
+            "post_source_filter_candidates": 28
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 5,
+            "download_or_decode_error": 3
+          }
+        },
+        {
+          "product_id": "KBR-06-023",
+          "product_name": "गोमय ज्वेलरी बॉक्स (Jewellery Box)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 270,
+              "Bing": 31,
+              "Openverse": 1,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 2,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "bad_image_url": 14,
+              "material_evidence_missing": 193,
+              "source_blocked": 56,
+              "duplicate_image_url": 28,
+              "non_product_source": 3,
+              "identity_overlap": 2,
+              "non_product_or_bad_image_url": 2
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-06",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-02-046",
+          "product_name": "गोबर ध्वनि रोधक पैनल (Acoustic Panel)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 261,
+              "Bing": 25,
+              "Openverse": 0,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 198,
+              "source_blocked": 24,
+              "bad_image_url": 4,
+              "non_product_source": 13,
+              "duplicate_image_url": 2,
+              "identity_overlap": 30,
+              "non_product_or_bad_image_url": 3
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "KBR-04-043",
+          "product_name": "प्रीमियम माइक्रोबियल कल्चर (Premium Microbial Culture)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 150,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 5,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 73,
+              "bad_image_url": 10,
+              "duplicate_image_url": 14,
+              "identity_overlap": 17,
+              "non_product_source": 2
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 34,
+            "post_source_filter_candidates": 33
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 5,
+            "low_resolution": 2,
+            "packaging_marker": 1
+          }
+        },
+        {
+          "product_id": "KBR-06-027",
+          "product_name": "गोमय नोटबुक कवर (Notebook Cover)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 271,
+              "Bing": 60,
+              "Openverse": 15,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "non_product_source": 10,
+              "source_blocked": 33,
+              "material_evidence_missing": 71,
+              "duplicate_image_url": 149,
+              "bad_image_url": 5,
+              "identity_overlap": 11,
+              "non_product_or_bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-07",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-02-059",
+          "product_name": "गोबर पशु बिछावन (Animal Bedding)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 60,
+              "Openverse": 15,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 142,
+              "non_product_source": 15,
+              "source_blocked": 50,
+              "bad_image_url": 11,
+              "identity_overlap": 22,
+              "duplicate_image_url": 71,
+              "product_form_gate": 3,
+              "non_product_or_bad_image_url": 2
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "KBR-04-044",
+          "product_name": "जैविक फल पोषण घोल (Organic Fruit Nutrition Solution)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 55,
+              "Openverse": 0,
+              "Commons": 2
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 162,
+              "source_blocked": 81,
+              "non_product_source": 31,
+              "bad_image_url": 21,
+              "duplicate_image_url": 18,
+              "non_product_or_bad_image_url": 6
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 5,
+            "post_source_filter_candidates": 5
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 4,
+            "download_or_decode_error": 1
+          }
+        },
+        {
+          "product_id": "KBR-06-028",
+          "product_name": "गोमय विज़िटिंग कार्ड केस (Business Card Case)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 282,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "bad_image_url": 14,
+              "material_evidence_missing": 64,
+              "non_product_source": 21,
+              "source_blocked": 5,
+              "duplicate_image_url": 179,
+              "non_product_or_bad_image_url": 2
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-08",
+      "requested_skus": 3,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [
+        {
+          "product_id": "KBR-04-050",
+          "product_name": "बायो स्टिमुलेंट (Bio Stimulant)",
+          "category_group": "biogas",
+          "source_page_url": "https://www.indiamart.com/proddetail/bio-stimulant-1343610488.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2021/6/PY/YJ/PW/130293462/magic-plus-bio-stimulant-500x500.jpg",
+          "source_title": "Bio Stimulant Liquid (100ml) at best price in Dakor | ID: 1343610488",
+          "source_sha256": "bfa8198712ca3b1ba5133e5291c223cdb546bd251979cef65c227882dfbb0e1d",
+          "webp_sha256": "8f00f0379e55c9e181ef6aeb681d22e61d3a3317dc0aa978ff12398a8cf8ff2b",
+          "width": 500,
+          "height": 500,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "bad_image_url": 4,
+              "identity_overlap": 10,
+              "non_product_source": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 15,
+            "post_source_filter_candidates": 11
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 3
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48546861041/gallery/images/KBR-04-050.webp",
+          "public_image_url": "./images/KBR-04-050.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": [
+        {
+          "product_id": "KBR-02-091",
+          "product_name": "गोबर यज्ञ वेदी (Yagya Platform)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 278,
+              "Bing": 26,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 96,
+              "non_product_source": 26,
+              "bad_image_url": 10,
+              "source_blocked": 62,
+              "duplicate_image_url": 30,
+              "identity_overlap": 40,
+              "product_form_gate": 16,
+              "non_product_or_bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "KBR-06-029",
+          "product_name": "गोमय कॉर्पोरेट गिफ्ट सेट (Corporate Gift Set)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 34
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 165,
+              "source_blocked": 33,
+              "non_product_source": 12,
+              "bad_image_url": 18,
+              "duplicate_image_url": 33,
+              "identity_overlap": 39
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 3,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {
+            "download_or_decode_error": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-09",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-02-114",
+          "product_name": "गोबर कार्बन क्रेडिट बायोमास ब्लॉक (Carbon Credit Biomass Block)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 274,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 4
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 97,
+              "source_blocked": 86,
+              "non_product_source": 22,
+              "bad_image_url": 10,
+              "duplicate_image_url": 33,
+              "identity_overlap": 36,
+              "non_product_or_bad_image_url": 4
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 2,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {
+            "download_or_decode_error": 1
+          }
+        },
+        {
+          "product_id": "KBR-04-055",
+          "product_name": "ऑर्गेनिक सर्टिफिकेशन पैक (Organic Certification Pack)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 7,
+              "non_product_source": 6,
+              "bad_image_url": 4,
+              "identity_overlap": 4
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 9,
+            "post_source_filter_candidates": 8
+          },
+          "download_rejections": {
+            "download_or_decode_error": 2,
+            "brand_or_non_generic_ocr_text": 3,
+            "packaging_marker": 2,
+            "low_resolution": 1
+          }
+        },
+        {
+          "product_id": "KBR-06-030",
+          "product_name": "गोमय एग्जीक्यूटिव डेस्क किट (Executive Desk Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 278,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "bad_image_url": 7,
+              "non_product_source": 11,
+              "material_evidence_missing": 196,
+              "source_blocked": 27,
+              "duplicate_image_url": 32,
+              "identity_overlap": 32,
+              "non_product_or_bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {
+            "download_or_decode_error": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-10",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-02-117",
+          "product_name": "गोबर प्रीमियम गिफ्ट हैम्पर (Premium Gift Hamper)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 274,
+              "Bing": 8,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 170,
+              "bad_image_url": 11,
+              "non_product_source": 7,
+              "source_blocked": 29,
+              "duplicate_image_url": 37,
+              "identity_overlap": 20
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "KBR-04-086",
+          "product_name": "रीजनरेटिव फार्मिंग किट (Regenerative Farming Kit)",
+          "category_group": "biogas",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 10,
+              "product_form_gate": 2,
+              "non_product_source": 3,
+              "source_blocked": 4,
+              "bad_image_url": 2
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 9,
+            "post_source_filter_candidates": 9
+          },
+          "download_rejections": {
+            "ocr_unavailable": 1
+          }
+        },
+        {
+          "product_id": "KBR-06-032",
+          "product_name": "गोमय तीर्थ स्मृति किट (Pilgrimage Souvenir Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 232,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 200,
+              "bad_image_url": 13,
+              "non_product_source": 38,
+              "source_blocked": 22,
+              "non_product_or_bad_image_url": 13
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-11",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-02-118",
+          "product_name": "गोबर होटल वेलकम किट (Eco Hotel Welcome Kit)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 248,
+              "Bing": 13,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 141,
+              "source_blocked": 42,
+              "non_product_source": 25,
+              "bad_image_url": 6,
+              "identity_overlap": 36,
+              "duplicate_image_url": 8,
+              "non_product_or_bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "KBR-05-023",
+          "product_name": "पंचगव्य स्नान जेल (Bath Gel)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 282,
+              "Bing": 2,
+              "Openverse": 0,
+              "Commons": 20
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 100,
+              "bad_image_url": 17,
+              "material_evidence_missing": 97,
+              "duplicate_image_url": 25,
+              "identity_overlap": 12,
+              "product_form_gate": 19,
+              "non_product_source": 7
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 6,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 1
+          }
+        },
+        {
+          "product_id": "LOCAL-0101",
+          "product_name": "निमाड़ी दाल पिठी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "product_form_gate": 44,
+              "source_blocked": 92,
+              "identity_overlap": 56,
+              "bad_image_url": 14,
+              "non_product_source": 35,
+              "duplicate_image_url": 59
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-12",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-043",
+          "product_name": "हर्बल हेयर टॉनिक (Herbal Hair Tonic)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 271,
+              "Bing": 37,
+              "Openverse": 0,
+              "Commons": 12
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 173,
+              "source_blocked": 5,
+              "duplicate_image_url": 66,
+              "non_product_source": 10,
+              "identity_overlap": 43,
+              "bad_image_url": 2,
+              "non_product_or_bad_image_url": 8
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "KBR-05-027",
+          "product_name": "पंचगव्य हेयर टॉनिक (Hair Tonic)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 2,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 60,
+              "Openverse": 2,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 154,
+              "non_product_source": 13,
+              "duplicate_image_url": 38,
+              "source_blocked": 46,
+              "identity_overlap": 12,
+              "product_form_gate": 16,
+              "bad_image_url": 19,
+              "non_product_or_bad_image_url": 2
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 2,
+            "post_source_filter_candidates": 2
+          },
+          "download_rejections": {
+            "low_resolution": 2
+          }
+        },
+        {
+          "product_id": "MP-0136",
+          "product_name": "coriander spice blends",
+          "category_group": "spices",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "identity_overlap": 11,
+              "source_blocked": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 18,
+            "post_source_filter_candidates": 16
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 6,
+            "download_or_decode_error": 2
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-13",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-058",
+          "product_name": "हर्बल रूम स्प्रे (Herbal Room Spray)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 271,
+              "Bing": 55,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 22,
+              "bad_image_url": 13,
+              "material_evidence_missing": 149,
+              "duplicate_image_url": 54,
+              "identity_overlap": 56,
+              "non_product_source": 6,
+              "non_product_or_bad_image_url": 10
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "KBR-05-036",
+          "product_name": "पंचगव्य सैनिटाइज़र (Natural Sanitizer)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 270,
+              "Bing": 2,
+              "Openverse": 0,
+              "Commons": 60
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 2,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 72,
+              "material_evidence_missing": 92,
+              "non_product_source": 15,
+              "identity_overlap": 71,
+              "bad_image_url": 4,
+              "duplicate_image_url": 17
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "MP-0153",
+          "product_name": "bamboo lamps / home décor",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 8,
+              "identity_overlap": 7,
+              "non_product_source": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 14,
+            "post_source_filter_candidates": 14
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 7,
+            "packaging_marker": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-14",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-059",
+          "product_name": "प्राकृतिक डियो स्प्रे (Natural Deo Spray)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 272,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 143,
+              "bad_image_url": 5,
+              "source_blocked": 18,
+              "duplicate_image_url": 57,
+              "non_product_source": 4,
+              "identity_overlap": 74,
+              "non_product_or_bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "KBR-05-037",
+          "product_name": "पंचगव्य फ्लोर क्लीनर (Natural Floor Cleaner)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 271,
+              "Bing": 2,
+              "Openverse": 0,
+              "Commons": 20
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 139,
+              "non_product_source": 10,
+              "duplicate_image_url": 65,
+              "source_blocked": 7,
+              "identity_overlap": 40,
+              "product_form_gate": 3,
+              "bad_image_url": 2
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 6,
+            "post_source_filter_candidates": 3
+          },
+          "download_rejections": {
+            "download_or_decode_error": 1,
+            "brand_or_non_generic_ocr_text": 2
+          }
+        },
+        {
+          "product_id": "MP-0156",
+          "product_name": "tomato sauce / chutney",
+          "category_group": "produce",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 29,
+            "post_source_filter_candidates": 27
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 8
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-15",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-061",
+          "product_name": "औद्योगिक बायो-एंजाइम (Industrial Bio-Enzyme)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 271,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 6
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 85,
+              "bad_image_url": 10,
+              "source_blocked": 38,
+              "non_product_source": 11,
+              "duplicate_image_url": 77,
+              "identity_overlap": 54,
+              "non_product_or_bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "KBR-05-038",
+          "product_name": "पंचगव्य मल्टीपर्पज़ क्लीनर (Multipurpose Cleaner)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 203,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 156,
+              "non_product_source": 11,
+              "bad_image_url": 34,
+              "source_blocked": 31,
+              "non_product_or_bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "MP-0251",
+          "product_name": "ग्वालियर handmade carpet / rugs",
+          "category_group": "textiles",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 90,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 3,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "product_form_gate": 33,
+              "identity_overlap": 13,
+              "source_blocked": 14,
+              "non_product_source": 3,
+              "duplicate_image_url": 13,
+              "bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 13,
+            "post_source_filter_candidates": 12
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 7,
+            "download_or_decode_error": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-16",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-062",
+          "product_name": "बायो-सर्फैक्टेंट बेस (Bio-Surfactant Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 295,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 102,
+              "non_product_source": 29,
+              "duplicate_image_url": 152,
+              "source_blocked": 5,
+              "bad_image_url": 10
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "KBR-05-039",
+          "product_name": "पंचगव्य एयर फ्रेशनर (Natural Air Freshener)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 228,
+              "Bing": 24,
+              "Openverse": 0,
+              "Commons": 10
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "bad_image_url": 26,
+              "material_evidence_missing": 110,
+              "source_blocked": 23,
+              "duplicate_image_url": 45,
+              "non_product_source": 21,
+              "identity_overlap": 2
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {
+            "download_or_decode_error": 1
+          }
+        },
+        {
+          "product_id": "MP-0265",
+          "product_name": "छाछ / मसाला छाछ",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 240,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 8,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "non_product_source": 20,
+              "bad_image_url": 28,
+              "product_form_gate": 10,
+              "source_blocked": 40,
+              "duplicate_image_url": 116,
+              "identity_overlap": 14
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 12,
+            "post_source_filter_candidates": 11
+          },
+          "download_rejections": {
+            "download_or_decode_error": 2,
+            "low_resolution": 2,
+            "brand_or_non_generic_ocr_text": 4
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-17",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-066",
+          "product_name": "औद्योगिक डिसइन्फेक्टेंट बेस (Industrial Disinfectant Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 253,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "source_blocked": 9,
+              "non_product_source": 9,
+              "bad_image_url": 6,
+              "material_evidence_missing": 53,
+              "duplicate_image_url": 178
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "KBR-05-041",
+          "product_name": "पंचगव्य पशु त्वचा स्प्रे (Veterinary Skin Spray)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 215,
+              "Bing": 50,
+              "Openverse": 0,
+              "Commons": 6
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 143,
+              "source_blocked": 4,
+              "bad_image_url": 10,
+              "non_product_source": 9,
+              "duplicate_image_url": 49
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "OPP-0010",
+          "product_name": "कंगनी / काकुन",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "product_form_gate": 2,
+              "bad_image_url": 2
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 26,
+            "post_source_filter_candidates": 23
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 8
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-18",
+      "requested_skus": 3,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 3,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-075",
+          "product_name": "अनुसंधान ग्रेड गोमूत्र अर्क (Research Grade Distillate)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 2
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "bad_image_url": 35,
+              "material_evidence_missing": 104,
+              "source_blocked": 41,
+              "non_product_source": 23,
+              "identity_overlap": 38,
+              "duplicate_image_url": 60
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "KBR-05-042",
+          "product_name": "पंचगव्य खुर देखभाल घोल (Hoof Care Solution)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 2
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 144,
+              "non_product_source": 21,
+              "source_blocked": 49,
+              "duplicate_image_url": 40,
+              "bad_image_url": 34,
+              "identity_overlap": 13,
+              "non_product_or_bad_image_url": 6
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "OPP-0063",
+          "product_name": "संतरा जूस / स्क्वैश",
+          "category_group": "produce",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "product_form_gate": 10
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 20,
+            "post_source_filter_candidates": 17
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 6,
+            "download_or_decode_error": 2
+          }
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-AUTO-RETRY-20261210T123340Z-SHARD-19",
+      "requested_skus": 2,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 2,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v6",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-03-076",
+          "product_name": "प्रयोगशाला अभिकर्मक बेस (Laboratory Reagent Base)",
+          "category_group": "gomutra",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 34
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "non_product_source": 21,
+              "material_evidence_missing": 147,
+              "source_blocked": 67,
+              "bad_image_url": 7,
+              "duplicate_image_url": 21,
+              "identity_overlap": 49,
+              "non_product_or_bad_image_url": 19
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        },
+        {
+          "product_id": "KBR-05-044",
+          "product_name": "पंचगव्य डेयरी शेड क्लीनर (Dairy Shed Cleaner)",
+          "category_group": "panchagavya",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 295,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 2,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "filter_rejects": {
+              "material_evidence_missing": 135,
+              "non_product_source": 23,
+              "bad_image_url": 45,
+              "source_blocked": 69,
+              "duplicate_image_url": 13,
+              "identity_overlap": 29,
+              "non_product_or_bad_image_url": 4
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {}
+        }
+      ]
+    }
+  ],
+  "published": [
+    {
+      "product_id": "MP-0179",
+      "product_name": "dry ginger slices / powder",
+      "category_group": "spices",
+      "source_page_url": "https://www.indiamart.com/proddetail/dry-ginger-powder-27377133662.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2022/11/DN/KD/KS/30614721/dry-ginger-powder-1000x1000.jpg",
+      "source_title": "Dry Ginger Powder, Loose at ₹ 250/kg in Agra | ID: 27377133662",
+      "source_sha256": "1e99cd21cf5be04460a46d1934871740a60affc556e938deed44cd7aefcb4fbb",
+      "webp_sha256": "b5987d2a6b1db94fbe075fd3abe5f71d6dbd40c7e775a509e599f6edc90c9466",
+      "width": 1000,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 7,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 120,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 4,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 16,
+          "bad_image_url": 14,
+          "identity_overlap": 51,
+          "non_product_source": 17
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 23,
+        "post_source_filter_candidates": 19
+      },
+      "download_rejections": {
+        "download_or_decode_error": 2,
+        "brand_or_non_generic_ocr_text": 2,
+        "low_resolution": 1,
+        "packaging_marker": 1
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48546861041/gallery/images/MP-0179.webp",
+      "public_image_url": "./images/MP-0179.webp",
+      "published": true,
+      "human_approval_required": true
+    },
+    {
+      "product_id": "KBR-04-050",
+      "product_name": "बायो स्टिमुलेंट (Bio Stimulant)",
+      "category_group": "biogas",
+      "source_page_url": "https://www.indiamart.com/proddetail/bio-stimulant-1343610488.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2021/6/PY/YJ/PW/130293462/magic-plus-bio-stimulant-500x500.jpg",
+      "source_title": "Bio Stimulant Liquid (100ml) at best price in Dakor | ID: 1343610488",
+      "source_sha256": "bfa8198712ca3b1ba5133e5291c223cdb546bd251979cef65c227882dfbb0e1d",
+      "webp_sha256": "8f00f0379e55c9e181ef6aeb681d22e61d3a3317dc0aa978ff12398a8cf8ff2b",
+      "width": 500,
+      "height": 500,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "bad_image_url": 4,
+          "identity_overlap": 10,
+          "non_product_source": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 15,
+        "post_source_filter_candidates": 11
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 3
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48546861041/gallery/images/KBR-04-050.webp",
+      "public_image_url": "./images/KBR-04-050.webp",
+      "published": true,
+      "human_approval_required": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "FRD-063",
+      "product_name": "मूँगफली",
+      "category_group": "produce",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 1,
+          "bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 28,
+        "post_source_filter_candidates": 23
+      },
+      "download_rejections": {
+        "download_or_decode_error": 2,
+        "brand_or_non_generic_ocr_text": 6
+      }
+    },
+    {
+      "product_id": "KBR-03-087",
+      "product_name": "हर्बल न्यूट्रास्यूटिकल बेस (Herbal Nutraceutical Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 295,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 70,
+          "source_blocked": 45,
+          "bad_image_url": 23,
+          "non_product_source": 14,
+          "duplicate_image_url": 92,
+          "identity_overlap": 54
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-05-045",
+      "product_name": "पंचगव्य जैविक कीट प्रतिरोधक (Natural Insect Repellent)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 274,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 38
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 150,
+          "source_blocked": 27,
+          "bad_image_url": 5,
+          "duplicate_image_url": 49,
+          "non_product_source": 12,
+          "identity_overlap": 55,
+          "non_product_or_bad_image_url": 4
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 2,
+        "post_source_filter_candidates": 2
+      },
+      "download_rejections": {
+        "packaging_marker": 1,
+        "brand_or_non_generic_ocr_text": 1
+      }
+    },
+    {
+      "product_id": "KBR-04-023",
+      "product_name": "सूखी बायो-स्लरी खाद (Dry Bio-Slurry Manure)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 4
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 27,
+        "post_source_filter_candidates": 22
+      },
+      "download_rejections": {
+        "download_or_decode_error": 4,
+        "brand_or_non_generic_ocr_text": 4
+      }
+    },
+    {
+      "product_id": "KBR-03-091",
+      "product_name": "मेडिकल रिसर्च ग्रेड अर्क (Medical Research Grade Distillate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 274,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "bad_image_url": 7,
+          "material_evidence_missing": 117,
+          "source_blocked": 63,
+          "non_product_source": 9,
+          "duplicate_image_url": 20,
+          "identity_overlap": 73,
+          "non_product_or_bad_image_url": 12
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-05-047",
+      "product_name": "पंचगव्य हवन सामग्री (Panchgavya Havan Mix)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "product_form_gate": 34,
+          "material_evidence_missing": 111,
+          "identity_overlap": 84,
+          "non_product_source": 15,
+          "bad_image_url": 5,
+          "duplicate_image_url": 49,
+          "source_blocked": 24,
+          "non_product_or_bad_image_url": 5
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 3,
+        "post_source_filter_candidates": 3
+      },
+      "download_rejections": {
+        "packaging_marker": 1,
+        "download_or_decode_error": 1,
+        "brand_or_non_generic_ocr_text": 1
+      }
+    },
+    {
+      "product_id": "KBR-04-024",
+      "product_name": "ऑर्गेनिक कम्पोस्ट (Organic Compost)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 30,
+        "post_source_filter_candidates": 26
+      },
+      "download_rejections": {
+        "download_or_decode_error": 3,
+        "brand_or_non_generic_ocr_text": 3,
+        "low_resolution": 1,
+        "packaging_marker": 1
+      }
+    },
+    {
+      "product_id": "KBR-04-008",
+      "product_name": "औद्योगिक Bio-CNG (Industrial Bio-CNG)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 5,
+          "non_product_source": 2,
+          "identity_overlap": 1,
+          "bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 21,
+        "post_source_filter_candidates": 20
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 3,
+        "download_or_decode_error": 5
+      }
+    },
+    {
+      "product_id": "KBR-05-048",
+      "product_name": "पंचगव्य पूजा किट (Panchgavya Pooja Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 6,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 90,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 3,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "product_form_gate": 17,
+          "material_evidence_missing": 35,
+          "non_product_source": 1,
+          "source_blocked": 12,
+          "duplicate_image_url": 16
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 9,
+        "post_source_filter_candidates": 6
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 3,
+        "download_or_decode_error": 2,
+        "low_resolution": 1
+      }
+    },
+    {
+      "product_id": "KBR-04-028",
+      "product_name": "मिट्टी सुधारक (Soil Conditioner)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 3,
+          "non_product_source": 1,
+          "bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 25,
+        "post_source_filter_candidates": 25
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 6,
+        "download_or_decode_error": 1,
+        "packaging_marker": 1
+      }
+    },
+    {
+      "product_id": "KBR-05-049",
+      "product_name": "पंचगव्य अभिषेक द्रव्य (Abhishek Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 248,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 4
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 159,
+          "bad_image_url": 30,
+          "non_product_source": 22,
+          "source_blocked": 39,
+          "identity_overlap": 16,
+          "duplicate_image_url": 7,
+          "non_product_or_bad_image_url": 3
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {
+        "low_resolution": 1
+      }
+    },
+    {
+      "product_id": "CRAFT-0006",
+      "product_name": "कस्टम नाम / घर / संस्था commissioned folk painting",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 290,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 42,
+          "non_product_source": 26,
+          "bad_image_url": 12,
+          "duplicate_image_url": 177,
+          "source_blocked": 34
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-04-030",
+      "product_name": "माइक्रोबियल खाद (Microbial Compost)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 141,
+          "Bing": 25,
+          "Openverse": 0,
+          "Commons": 4
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "bad_image_url": 5,
+          "source_blocked": 40,
+          "non_product_source": 27,
+          "identity_overlap": 83,
+          "non_product_or_bad_image_url": 8
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {
+        "download_or_decode_error": 1
+      }
+    },
+    {
+      "product_id": "KBR-05-051",
+      "product_name": "पंचगव्य ग्राम स्वास्थ्य किट (Village Wellness Kit)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 160,
+          "Bing": 55,
+          "Openverse": 0,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 118,
+          "non_product_source": 18,
+          "source_blocked": 26,
+          "bad_image_url": 34
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "CRAFT-0050",
+      "product_name": "बाँस का miniature Sanchi Stupa",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 1,
+          "source_blocked": 1,
+          "bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 27,
+        "post_source_filter_candidates": 27
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 5,
+        "download_or_decode_error": 3
+      }
+    },
+    {
+      "product_id": "KBR-04-034",
+      "product_name": "जैविक पर्ण स्प्रे (Organic Foliar Spray)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "non_product_source": 1,
+          "identity_overlap": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 28,
+        "post_source_filter_candidates": 28
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 5,
+        "download_or_decode_error": 3
+      }
+    },
+    {
+      "product_id": "KBR-06-023",
+      "product_name": "गोमय ज्वेलरी बॉक्स (Jewellery Box)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 270,
+          "Bing": 31,
+          "Openverse": 1,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 2,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "bad_image_url": 14,
+          "material_evidence_missing": 193,
+          "source_blocked": 56,
+          "duplicate_image_url": 28,
+          "non_product_source": 3,
+          "identity_overlap": 2,
+          "non_product_or_bad_image_url": 2
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-02-046",
+      "product_name": "गोबर ध्वनि रोधक पैनल (Acoustic Panel)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 261,
+          "Bing": 25,
+          "Openverse": 0,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 198,
+          "source_blocked": 24,
+          "bad_image_url": 4,
+          "non_product_source": 13,
+          "duplicate_image_url": 2,
+          "identity_overlap": 30,
+          "non_product_or_bad_image_url": 3
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-04-043",
+      "product_name": "प्रीमियम माइक्रोबियल कल्चर (Premium Microbial Culture)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 150,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 5,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 73,
+          "bad_image_url": 10,
+          "duplicate_image_url": 14,
+          "identity_overlap": 17,
+          "non_product_source": 2
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 34,
+        "post_source_filter_candidates": 33
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 5,
+        "low_resolution": 2,
+        "packaging_marker": 1
+      }
+    },
+    {
+      "product_id": "KBR-06-027",
+      "product_name": "गोमय नोटबुक कवर (Notebook Cover)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 271,
+          "Bing": 60,
+          "Openverse": 15,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "non_product_source": 10,
+          "source_blocked": 33,
+          "material_evidence_missing": 71,
+          "duplicate_image_url": 149,
+          "bad_image_url": 5,
+          "identity_overlap": 11,
+          "non_product_or_bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-02-059",
+      "product_name": "गोबर पशु बिछावन (Animal Bedding)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 60,
+          "Openverse": 15,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 142,
+          "non_product_source": 15,
+          "source_blocked": 50,
+          "bad_image_url": 11,
+          "identity_overlap": 22,
+          "duplicate_image_url": 71,
+          "product_form_gate": 3,
+          "non_product_or_bad_image_url": 2
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-04-044",
+      "product_name": "जैविक फल पोषण घोल (Organic Fruit Nutrition Solution)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 55,
+          "Openverse": 0,
+          "Commons": 2
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 162,
+          "source_blocked": 81,
+          "non_product_source": 31,
+          "bad_image_url": 21,
+          "duplicate_image_url": 18,
+          "non_product_or_bad_image_url": 6
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 5,
+        "post_source_filter_candidates": 5
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 4,
+        "download_or_decode_error": 1
+      }
+    },
+    {
+      "product_id": "KBR-06-028",
+      "product_name": "गोमय विज़िटिंग कार्ड केस (Business Card Case)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 282,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "bad_image_url": 14,
+          "material_evidence_missing": 64,
+          "non_product_source": 21,
+          "source_blocked": 5,
+          "duplicate_image_url": 179,
+          "non_product_or_bad_image_url": 2
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-02-091",
+      "product_name": "गोबर यज्ञ वेदी (Yagya Platform)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 278,
+          "Bing": 26,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 96,
+          "non_product_source": 26,
+          "bad_image_url": 10,
+          "source_blocked": 62,
+          "duplicate_image_url": 30,
+          "identity_overlap": 40,
+          "product_form_gate": 16,
+          "non_product_or_bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-06-029",
+      "product_name": "गोमय कॉर्पोरेट गिफ्ट सेट (Corporate Gift Set)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 34
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 165,
+          "source_blocked": 33,
+          "non_product_source": 12,
+          "bad_image_url": 18,
+          "duplicate_image_url": 33,
+          "identity_overlap": 39
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 3,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {
+        "download_or_decode_error": 1
+      }
+    },
+    {
+      "product_id": "KBR-02-114",
+      "product_name": "गोबर कार्बन क्रेडिट बायोमास ब्लॉक (Carbon Credit Biomass Block)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 274,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 4
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 97,
+          "source_blocked": 86,
+          "non_product_source": 22,
+          "bad_image_url": 10,
+          "duplicate_image_url": 33,
+          "identity_overlap": 36,
+          "non_product_or_bad_image_url": 4
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 2,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {
+        "download_or_decode_error": 1
+      }
+    },
+    {
+      "product_id": "KBR-04-055",
+      "product_name": "ऑर्गेनिक सर्टिफिकेशन पैक (Organic Certification Pack)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 7,
+          "non_product_source": 6,
+          "bad_image_url": 4,
+          "identity_overlap": 4
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 9,
+        "post_source_filter_candidates": 8
+      },
+      "download_rejections": {
+        "download_or_decode_error": 2,
+        "brand_or_non_generic_ocr_text": 3,
+        "packaging_marker": 2,
+        "low_resolution": 1
+      }
+    },
+    {
+      "product_id": "KBR-06-030",
+      "product_name": "गोमय एग्जीक्यूटिव डेस्क किट (Executive Desk Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 278,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "bad_image_url": 7,
+          "non_product_source": 11,
+          "material_evidence_missing": 196,
+          "source_blocked": 27,
+          "duplicate_image_url": 32,
+          "identity_overlap": 32,
+          "non_product_or_bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {
+        "download_or_decode_error": 1
+      }
+    },
+    {
+      "product_id": "KBR-02-117",
+      "product_name": "गोबर प्रीमियम गिफ्ट हैम्पर (Premium Gift Hamper)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 274,
+          "Bing": 8,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 170,
+          "bad_image_url": 11,
+          "non_product_source": 7,
+          "source_blocked": 29,
+          "duplicate_image_url": 37,
+          "identity_overlap": 20
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-04-086",
+      "product_name": "रीजनरेटिव फार्मिंग किट (Regenerative Farming Kit)",
+      "category_group": "biogas",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 10,
+          "product_form_gate": 2,
+          "non_product_source": 3,
+          "source_blocked": 4,
+          "bad_image_url": 2
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 9,
+        "post_source_filter_candidates": 9
+      },
+      "download_rejections": {
+        "ocr_unavailable": 1
+      }
+    },
+    {
+      "product_id": "KBR-06-032",
+      "product_name": "गोमय तीर्थ स्मृति किट (Pilgrimage Souvenir Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 232,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 200,
+          "bad_image_url": 13,
+          "non_product_source": 38,
+          "source_blocked": 22,
+          "non_product_or_bad_image_url": 13
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-02-118",
+      "product_name": "गोबर होटल वेलकम किट (Eco Hotel Welcome Kit)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 248,
+          "Bing": 13,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 141,
+          "source_blocked": 42,
+          "non_product_source": 25,
+          "bad_image_url": 6,
+          "identity_overlap": 36,
+          "duplicate_image_url": 8,
+          "non_product_or_bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-05-023",
+      "product_name": "पंचगव्य स्नान जेल (Bath Gel)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 282,
+          "Bing": 2,
+          "Openverse": 0,
+          "Commons": 20
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 100,
+          "bad_image_url": 17,
+          "material_evidence_missing": 97,
+          "duplicate_image_url": 25,
+          "identity_overlap": 12,
+          "product_form_gate": 19,
+          "non_product_source": 7
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 6,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 1
+      }
+    },
+    {
+      "product_id": "LOCAL-0101",
+      "product_name": "निमाड़ी दाल पिठी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "product_form_gate": 44,
+          "source_blocked": 92,
+          "identity_overlap": 56,
+          "bad_image_url": 14,
+          "non_product_source": 35,
+          "duplicate_image_url": 59
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-03-043",
+      "product_name": "हर्बल हेयर टॉनिक (Herbal Hair Tonic)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 271,
+          "Bing": 37,
+          "Openverse": 0,
+          "Commons": 12
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 173,
+          "source_blocked": 5,
+          "duplicate_image_url": 66,
+          "non_product_source": 10,
+          "identity_overlap": 43,
+          "bad_image_url": 2,
+          "non_product_or_bad_image_url": 8
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-05-027",
+      "product_name": "पंचगव्य हेयर टॉनिक (Hair Tonic)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 2,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 60,
+          "Openverse": 2,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 154,
+          "non_product_source": 13,
+          "duplicate_image_url": 38,
+          "source_blocked": 46,
+          "identity_overlap": 12,
+          "product_form_gate": 16,
+          "bad_image_url": 19,
+          "non_product_or_bad_image_url": 2
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 2,
+        "post_source_filter_candidates": 2
+      },
+      "download_rejections": {
+        "low_resolution": 2
+      }
+    },
+    {
+      "product_id": "MP-0136",
+      "product_name": "coriander spice blends",
+      "category_group": "spices",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "identity_overlap": 11,
+          "source_blocked": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 18,
+        "post_source_filter_candidates": 16
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 6,
+        "download_or_decode_error": 2
+      }
+    },
+    {
+      "product_id": "KBR-03-058",
+      "product_name": "हर्बल रूम स्प्रे (Herbal Room Spray)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 271,
+          "Bing": 55,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 22,
+          "bad_image_url": 13,
+          "material_evidence_missing": 149,
+          "duplicate_image_url": 54,
+          "identity_overlap": 56,
+          "non_product_source": 6,
+          "non_product_or_bad_image_url": 10
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-05-036",
+      "product_name": "पंचगव्य सैनिटाइज़र (Natural Sanitizer)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 270,
+          "Bing": 2,
+          "Openverse": 0,
+          "Commons": 60
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 2,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 72,
+          "material_evidence_missing": 92,
+          "non_product_source": 15,
+          "identity_overlap": 71,
+          "bad_image_url": 4,
+          "duplicate_image_url": 17
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "MP-0153",
+      "product_name": "bamboo lamps / home décor",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 8,
+          "identity_overlap": 7,
+          "non_product_source": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 14,
+        "post_source_filter_candidates": 14
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 7,
+        "packaging_marker": 1
+      }
+    },
+    {
+      "product_id": "KBR-03-059",
+      "product_name": "प्राकृतिक डियो स्प्रे (Natural Deo Spray)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 272,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 143,
+          "bad_image_url": 5,
+          "source_blocked": 18,
+          "duplicate_image_url": 57,
+          "non_product_source": 4,
+          "identity_overlap": 74,
+          "non_product_or_bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-05-037",
+      "product_name": "पंचगव्य फ्लोर क्लीनर (Natural Floor Cleaner)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 271,
+          "Bing": 2,
+          "Openverse": 0,
+          "Commons": 20
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 139,
+          "non_product_source": 10,
+          "duplicate_image_url": 65,
+          "source_blocked": 7,
+          "identity_overlap": 40,
+          "product_form_gate": 3,
+          "bad_image_url": 2
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 6,
+        "post_source_filter_candidates": 3
+      },
+      "download_rejections": {
+        "download_or_decode_error": 1,
+        "brand_or_non_generic_ocr_text": 2
+      }
+    },
+    {
+      "product_id": "MP-0156",
+      "product_name": "tomato sauce / chutney",
+      "category_group": "produce",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 29,
+        "post_source_filter_candidates": 27
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 8
+      }
+    },
+    {
+      "product_id": "KBR-03-061",
+      "product_name": "औद्योगिक बायो-एंजाइम (Industrial Bio-Enzyme)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 271,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 6
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 85,
+          "bad_image_url": 10,
+          "source_blocked": 38,
+          "non_product_source": 11,
+          "duplicate_image_url": 77,
+          "identity_overlap": 54,
+          "non_product_or_bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-05-038",
+      "product_name": "पंचगव्य मल्टीपर्पज़ क्लीनर (Multipurpose Cleaner)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 203,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 156,
+          "non_product_source": 11,
+          "bad_image_url": 34,
+          "source_blocked": 31,
+          "non_product_or_bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "MP-0251",
+      "product_name": "ग्वालियर handmade carpet / rugs",
+      "category_group": "textiles",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 90,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 3,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "product_form_gate": 33,
+          "identity_overlap": 13,
+          "source_blocked": 14,
+          "non_product_source": 3,
+          "duplicate_image_url": 13,
+          "bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 13,
+        "post_source_filter_candidates": 12
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 7,
+        "download_or_decode_error": 1
+      }
+    },
+    {
+      "product_id": "KBR-03-062",
+      "product_name": "बायो-सर्फैक्टेंट बेस (Bio-Surfactant Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 295,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 102,
+          "non_product_source": 29,
+          "duplicate_image_url": 152,
+          "source_blocked": 5,
+          "bad_image_url": 10
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-05-039",
+      "product_name": "पंचगव्य एयर फ्रेशनर (Natural Air Freshener)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 228,
+          "Bing": 24,
+          "Openverse": 0,
+          "Commons": 10
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "bad_image_url": 26,
+          "material_evidence_missing": 110,
+          "source_blocked": 23,
+          "duplicate_image_url": 45,
+          "non_product_source": 21,
+          "identity_overlap": 2
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {
+        "download_or_decode_error": 1
+      }
+    },
+    {
+      "product_id": "MP-0265",
+      "product_name": "छाछ / मसाला छाछ",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 240,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 8,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "non_product_source": 20,
+          "bad_image_url": 28,
+          "product_form_gate": 10,
+          "source_blocked": 40,
+          "duplicate_image_url": 116,
+          "identity_overlap": 14
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 12,
+        "post_source_filter_candidates": 11
+      },
+      "download_rejections": {
+        "download_or_decode_error": 2,
+        "low_resolution": 2,
+        "brand_or_non_generic_ocr_text": 4
+      }
+    },
+    {
+      "product_id": "KBR-03-066",
+      "product_name": "औद्योगिक डिसइन्फेक्टेंट बेस (Industrial Disinfectant Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 253,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "source_blocked": 9,
+          "non_product_source": 9,
+          "bad_image_url": 6,
+          "material_evidence_missing": 53,
+          "duplicate_image_url": 178
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-05-041",
+      "product_name": "पंचगव्य पशु त्वचा स्प्रे (Veterinary Skin Spray)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 215,
+          "Bing": 50,
+          "Openverse": 0,
+          "Commons": 6
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 143,
+          "source_blocked": 4,
+          "bad_image_url": 10,
+          "non_product_source": 9,
+          "duplicate_image_url": 49
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "OPP-0010",
+      "product_name": "कंगनी / काकुन",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "product_form_gate": 2,
+          "bad_image_url": 2
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 26,
+        "post_source_filter_candidates": 23
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 8
+      }
+    },
+    {
+      "product_id": "KBR-03-075",
+      "product_name": "अनुसंधान ग्रेड गोमूत्र अर्क (Research Grade Distillate)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 2
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "bad_image_url": 35,
+          "material_evidence_missing": 104,
+          "source_blocked": 41,
+          "non_product_source": 23,
+          "identity_overlap": 38,
+          "duplicate_image_url": 60
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-05-042",
+      "product_name": "पंचगव्य खुर देखभाल घोल (Hoof Care Solution)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 2
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 144,
+          "non_product_source": 21,
+          "source_blocked": 49,
+          "duplicate_image_url": 40,
+          "bad_image_url": 34,
+          "identity_overlap": 13,
+          "non_product_or_bad_image_url": 6
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "OPP-0063",
+      "product_name": "संतरा जूस / स्क्वैश",
+      "category_group": "produce",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "product_form_gate": 10
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 20,
+        "post_source_filter_candidates": 17
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 6,
+        "download_or_decode_error": 2
+      }
+    },
+    {
+      "product_id": "KBR-03-076",
+      "product_name": "प्रयोगशाला अभिकर्मक बेस (Laboratory Reagent Base)",
+      "category_group": "gomutra",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 34
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "non_product_source": 21,
+          "material_evidence_missing": 147,
+          "source_blocked": 67,
+          "bad_image_url": 7,
+          "duplicate_image_url": 21,
+          "identity_overlap": 49,
+          "non_product_or_bad_image_url": 19
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    },
+    {
+      "product_id": "KBR-05-044",
+      "product_name": "पंचगव्य डेयरी शेड क्लीनर (Dairy Shed Cleaner)",
+      "category_group": "panchagavya",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 295,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 2,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "filter_rejects": {
+          "material_evidence_missing": 135,
+          "non_product_source": 23,
+          "bad_image_url": 45,
+          "source_blocked": 69,
+          "duplicate_image_url": 13,
+          "identity_overlap": 29,
+          "non_product_or_bad_image_url": 4
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {}
+    }
+  ]
+}
