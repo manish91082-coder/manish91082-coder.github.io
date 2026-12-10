@@ -1,11 +1,11 @@
 {
   "project": "GramSetu",
-  "trigger": "continue bounded retry after V7 run 48514721448; seed untouched MANIFEST-1110 SKUs",
+  "trigger": "continue bounded retry after 106-SKU V7 run 48515252536",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-10T09:30:15.216Z",
-  "retry_attempt": 33,
-  "note": "ROUND 18: source run 48514721448 completed 20/20 shards, aggregate SUCCESS, 15 requested, 3 candidate WebPs retained, 12 no-clean-match, 0 source-QA rejects, 0 worker failures. New dispatcher code now adds never-attempted IDs from canonical MANIFEST-1110 to backlog; do not strand unattempted SKUs. Prioritize fresh zero-attempt IDs, then safe pending retries. Exclude terminal QA holds and exhausted retry attempts. Preview-only; production approval remains separate.",
-  "source_run_id": "48514721448",
-  "next_step": "Run updated autonomous dispatcher; add untouched master IDs absent from attempts ledger, combine with safe pending backlog, select up to 200, commit exact manifest and dispatch 20-worker V7."
+  "created_at": "2026-12-10T09:37:17.775Z",
+  "retry_attempt": 34,
+  "note": "ROUND 19: V7 run 48515252536 completed 20/20 shards, aggregate and Neon sync SUCCESS. 106 requested, 57 raw WebP files, 53 retained after source QA, 4 source-QA rejected, 49 no-clean-match, 0 worker failures. Continue only safe pending/no-clean-match SKUs; terminal QA holds remain excluded. Latest sync code now prioritizes non-rejected QA gates and, when gates tie, tracked GitHub-hosted WebP paths over external source URLs. Candidate-only; production approval remains separate.",
+  "source_run_id": "48515252536",
+  "next_step": "Build bounded retry manifest from safe pending backlog and retry-state, exclude terminal source-QA rejects and exhausted attempts, dispatch exact committed 20-worker manifest, then reconcile GitHub tree + Neon + public dashboard."
 }
