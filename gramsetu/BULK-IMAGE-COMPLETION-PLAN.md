@@ -147,3 +147,13 @@ Q. **Legacy baseline and current status drift.** CONTINUITY.md had stale baselin
 
 ### Honest completion statement
 At this checkpoint, 561/657 visible candidate SKUs have GitHub-hosted WebP previews; 96 are external-only; production-approved remains 0. The 1,110 eligible queue has attempt history for all IDs, but it is not image-complete. The immediate goal is to prove a higher-yield, category-specific search strategy and synchronize all three surfaces before scaling.
+
+
+## 7.17 Preflight repair verified — 10 December 2026
+- Root cause of preflight failures 48548815828, 48549230464 and 48550885904 was a missing `sync=Path("scripts/gramsetu_sync_v7_neon.py").read_text()` binding in the inline regression test at the commit those runs checked out. The test then referenced `sync`, producing `NameError: name 'sync' is not defined`.
+- Patched `.github/workflows/gramsetu-v7-code-preflight.yml` at commit `79b230b41e708513cb22aa7776e7c8545acfde5b`: explicitly load sync and AUTO-RETRY-STATE, assert retry-state structure, and include the preflight workflow itself in push path filters.
+- Fresh run `48551422426` completed SUCCESS on the patched commit. Blocker J is CLOSED and regression harness is now green.
+- The screenshot's connection timeout did not stop GitHub Actions. It interrupted ChatGPT response delivery; GitHub run history continued independently.
+
+### Next controlled execution gate
+Preflight is now green, but no new image wave is authorized yet. First reconcile retry-state explicit IDs (attempt histogram has 500 at 6/6 while status reports 563 exhausted), refresh the stale Neon snapshot with a common Git SHA/run watermark, and verify the latest Pages deployment. Then use a separate strategy-version counter for a genuinely different category-specific Openverse/Commons canary. Never reset historical attempts or re-dispatch the same 57 exhausted IDs. If no eligible strategy-v2 IDs can be selected, stop and report NO_SAFE_IDS rather than counting a dispatcher success as an image run.
