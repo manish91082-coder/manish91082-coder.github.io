@@ -1113,9 +1113,9 @@
     "OPP-0135": 1
   },
   "backlog": [],
-  "last_source_run": "48548207138",
-  "last_evaluated_at": "2026-12-10T15:58:45.242302+00:00",
-  "pending_ids_seen": 56,
+  "last_source_run": "48586887678",
+  "last_evaluated_at": "2026-12-10T16:13:06.420445+00:00",
+  "pending_ids_seen": 19,
   "retry_ids_selected": 0,
   "retry_ids_remaining": 0,
   "retry_ids_exhausted": [
@@ -4389,7 +4389,7 @@
   "fresh_unattempted_ids_seen": 0,
   "fresh_unattempted_ids_added": [],
   "fresh_queue_source": "canonical MANIFEST-1110 IDs absent from retry attempt ledger",
-  "already_hosted_preview_ids_skipped": 563,
+  "already_hosted_preview_ids_skipped": 564,
   "already_hosted_preview_ids_sample": [
     "CRAFT-0001",
     "CRAFT-0002",
@@ -4547,7 +4547,7 @@
   ],
   "preseed_hydration_ids_added": 100,
   "repo_existing_webp_sku_ids_observed": 720,
-  "repo_existing_webp_sku_ids_not_selected": 157,
+  "repo_existing_webp_sku_ids_not_selected": 156,
   "strategy_attempts": {
     "OPENVERSE-COMMONS-V2": {
       "KBR-04-009": 1,
@@ -4570,10 +4570,32 @@
       "MP-0090": 1,
       "KBR-04-012": 1,
       "CRAFT-0088": 1
+    },
+    "OPENVERSE-COMMONS-V2-OCRFIX": {
+      "KBR-04-009": 1,
+      "CRAFT-0066": 1,
+      "FRD-044": 1,
+      "FRD-017": 1,
+      "KBR-02-019": 1,
+      "KBR-03-005": 1,
+      "FRD-003": 1,
+      "FRD-051": 1,
+      "LOCAL-0015": 1,
+      "KBR-05-078": 1,
+      "KBR-05-001": 1,
+      "MP-0008": 1,
+      "MP-0053": 1,
+      "FRD-026": 1,
+      "FRD-061": 1,
+      "MP-0030": 1,
+      "FRD-033": 1,
+      "MP-0090": 1,
+      "KBR-04-012": 1,
+      "CRAFT-0088": 1
     }
   },
   "strategy_v2_canary_dispatched": true,
-  "strategy_v2_canary_status": "COMPLETED_CANDIDATE_ONLY_REVIEW_REQUIRED",
+  "strategy_v2_canary_status": "QUEUED",
   "strategy_v2_canary_selected_ids": [
     "KBR-04-009",
     "CRAFT-0066",
@@ -4581,7 +4603,7 @@
     "FRD-017",
     "KBR-02-019",
     "KBR-03-005",
-    "FRD-002",
+    "FRD-003",
     "FRD-051",
     "LOCAL-0015",
     "KBR-05-078",
@@ -4596,8 +4618,8 @@
     "KBR-04-012",
     "CRAFT-0088"
   ],
-  "strategy_v2_canary_dispatched_at": "2026-12-10T15:58:45.242956+00:00",
-  "strategy_v2_canary_source_run": "48548207138",
+  "strategy_v2_canary_dispatched_at": "2026-12-10T16:13:06.420923+00:00",
+  "strategy_v2_canary_source_run": "48586887678",
   "strategy_v2_canary_history": [
     {
       "blocked_run_id": "48585720253",
@@ -4743,6 +4765,34 @@
         "pages_deployment_run_id": "48587250689",
         "legacy_attempt_counters_preserved": true
       }
+    },
+    "OPENVERSE-COMMONS-V2-OCRFIX": {
+      "dispatched": true,
+      "status": "QUEUED",
+      "selected_ids": [
+        "KBR-04-009",
+        "CRAFT-0066",
+        "FRD-044",
+        "FRD-017",
+        "KBR-02-019",
+        "KBR-03-005",
+        "FRD-003",
+        "FRD-051",
+        "LOCAL-0015",
+        "KBR-05-078",
+        "KBR-05-001",
+        "MP-0008",
+        "MP-0053",
+        "FRD-026",
+        "FRD-061",
+        "MP-0030",
+        "FRD-033",
+        "MP-0090",
+        "KBR-04-012",
+        "CRAFT-0088"
+      ],
+      "dispatched_at": "2026-12-10T16:13:06.420923+00:00",
+      "source_run": "48586887678"
     }
   }
 }
