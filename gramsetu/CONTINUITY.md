@@ -4322,3 +4322,11 @@
 - V7 provider logs for 48548207138 showed Openverse 0 raw results and Commons usually 0; provider helper exceptions were swallowed, masking API failures. Strategy V2 changes Commons query syntax, broadens Openverse search by removing photograph/large-only filters, filters for commercial-compatible CC/public-domain license classes, and records provider exception samples. Exact product-form, identity, source and OCR gates remain in force.
 - Strategy V2 has a separate one-attempt-per-SKU counter; legacy retry counters are not reset. Exactly one category-diversified 20-SKU canary is permitted. Automatic scale-up is disabled pending measured yield and QA precision. All images remain review-only; rights/human approval remain separate.
 - Next: green preflight -> trigger the one V2 canary -> inspect provider counts, error samples, unique WebP yield and Source-QA rejection -> reconcile GitHub/Neon/HTML watermarks -> decide 50-SKU scale-up only if evidence supports it.
+
+
+## Strategy V2 prepare-gate recovery — 10 December 2026
+- V7 run 48585720253 was dispatched with a valid, committed 20-SKU V2 manifest, but prepare rejected its prefix because the workflow accepted only MANIFEST-AUTO-RETRY-*.
+- Prepare failed at the exact manifest-path validation step. No discovery shard jobs ran and no artifacts were uploaded. The aggregate job then ran because it used `if: always()`, and failed a second time because GRAMSETU_SOURCE_MANIFEST was empty.
+- This was a control-plane validation failure, not an image-source failure. The 20 selected IDs were not processed. Their OPENVERSE-COMMONS-V2 strategy counters have been reverted to unused, with the blocked run recorded in strategy_v2_canary_history. Legacy six-attempt counters remain untouched.
+- Corrective change: allow both AUTO-RETRY and STRATEGY-V2-CANARY manifest prefixes; gate aggregate on successful prepare; add preflight assertions for both invariants.
+- Next: green preflight, then dispatch the same 20 IDs as one canary. No second canary or scale-up until actual shard discovery and QA results exist.

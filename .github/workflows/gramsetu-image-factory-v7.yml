@@ -41,7 +41,11 @@ jobs:
           canonical=str(cfg["manifest_path"])
           if not requested or requested != canonical:
               raise SystemExit(f"V7_MANIFEST_CONFIG_MISMATCH: input={requested!r} canonical={canonical!r}")
-          if not requested.startswith("gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-") or not requested.endswith(".json") or ".." in requested:
+          allowed_prefixes=(
+              "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-",
+              "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-",
+          )
+          if not any(requested.startswith(prefix) for prefix in allowed_prefixes) or not requested.endswith(".json") or ".." in requested:
               raise SystemExit(f"V7_MANIFEST_PATH_INVALID: {requested}")
           if not Path(requested).is_file():
               raise SystemExit(f"V7_MANIFEST_NOT_FOUND: {requested}")
@@ -155,7 +159,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
   aggregate:
-    if: always()
+    if: needs.prepare.result == 'success'
     needs: [prepare, discover]
     runs-on: ubuntu-latest
     steps:

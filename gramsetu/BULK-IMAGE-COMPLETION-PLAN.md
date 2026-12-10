@@ -192,3 +192,11 @@ Preflight is now green, but no new image wave is authorized yet. First reconcile
 
 ### Current honest baseline
 657 visible candidate SKUs / 561 hosted previews / 96 external-only; 439 additional hosted unique SKU previews are required to reach 1,000. Production-approved: 0.
+
+
+## 7.19 V2 manifest routing failure and recovery — 10 December 2026
+- Run 48585720253 reached V7 prepare, compiled all scripts, then failed the exact manifest validation because the workflow only accepted the `MANIFEST-AUTO-RETRY-` prefix. The committed V2 manifest was `MANIFEST-STRATEGY-V2-CANARY-20261210T155308Z.json`.
+- No discovery shards ran and no shard artifacts were produced. This run contributes zero images and zero strategy attempts.
+- The aggregate job was incorrectly configured with `if: always()`, so it ran after prepare failed and then failed on an empty `GRAMSETU_SOURCE_MANIFEST`. This is a secondary orchestration defect, not a worker failure.
+- Fixes: permit both approved manifest prefixes; aggregate only when `needs.prepare.result == 'success'`; add preflight assertions for both. The exact 20 V2 strategy counters were reverted because no worker attempt occurred. Legacy six-attempt counters were not modified.
+- Re-dispatch only after green preflight. Reuse the same 20 IDs. The canary remains single-run, review-only, no automatic scale-up.
