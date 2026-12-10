@@ -53,6 +53,18 @@ elif (
         print(json.dumps({"dispatch":"SKIPPED_NO_PRIOR_SUCCESS_FOR_REQUEUE","latest":latest}))
         sys.exit(0)
     run_id=str(prior_success["databaseId"])
+elif (
+    str(dashboard.get("strategy_v2_canary",{}).get("blocked_run_id",""))==latest_run_id
+    and dashboard.get("strategy_v2_canary",{}).get("status")=="BLOCKED_PREPARE_GATE_RETRYABLE"
+    and dashboard.get("strategy_v2_canary",{}).get("worker_discovery_started") is False
+):
+    # A prepare-only validation failure is not an image attempt. Reuse the last
+    # successful source run so the isolated strategy canary can be rebuilt.
+    prior_success=next((r for r in runs if r.get("status")=="completed" and r.get("conclusion")=="success"),None)
+    if not prior_success:
+        print(json.dumps({"dispatch":"SKIPPED_NO_PRIOR_SUCCESS_FOR_PREPARE_RECOVERY","latest":latest}))
+        sys.exit(0)
+    run_id=str(prior_success["databaseId"])
 else:
     print(json.dumps({"dispatch":"SKIPPED_LATEST_RUN_NOT_SUCCESSFUL","latest":latest,"recovery_checkpoint":recovered}))
     sys.exit(0)

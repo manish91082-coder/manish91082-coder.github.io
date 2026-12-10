@@ -200,3 +200,10 @@ Preflight is now green, but no new image wave is authorized yet. First reconcile
 - The aggregate job was incorrectly configured with `if: always()`, so it ran after prepare failed and then failed on an empty `GRAMSETU_SOURCE_MANIFEST`. This is a secondary orchestration defect, not a worker failure.
 - Fixes: permit both approved manifest prefixes; aggregate only when `needs.prepare.result == 'success'`; add preflight assertions for both. The exact 20 V2 strategy counters were reverted because no worker attempt occurred. Legacy six-attempt counters were not modified.
 - Re-dispatch only after green preflight. Reuse the same 20 IDs. The canary remains single-run, review-only, no automatic scale-up.
+
+
+## 7.20 Dispatcher recovery for prepare-only V2 failures — 10 December 2026
+- After the manifest-prefix and aggregate guards were fixed, dispatcher run 48586390983 correctly refused to proceed because the latest V7 run 48585720253 was marked failure. The controller had no special path for a failure before any discovery shard began.
+- Added a narrow recovery condition: when `status.strategy_v2_canary.blocked_run_id` matches the latest V7 run, status is `BLOCKED_PREPARE_GATE_RETRYABLE`, and `worker_discovery_started=false`, the controller reuses the last successful V7 result set for queue reconciliation.
+- This is not a generic failed-run bypass. It only applies to a known prepare-only manifest validation failure with zero discovery workers and zero artifacts. The 20 V2 strategy counters remain unused; legacy attempt history is immutable.
+- Preflight now asserts the prepare-recovery branch. Re-trigger only after preflight succeeds.

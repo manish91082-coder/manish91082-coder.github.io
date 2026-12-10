@@ -4330,3 +4330,9 @@
 - This was a control-plane validation failure, not an image-source failure. The 20 selected IDs were not processed. Their OPENVERSE-COMMONS-V2 strategy counters have been reverted to unused, with the blocked run recorded in strategy_v2_canary_history. Legacy six-attempt counters remain untouched.
 - Corrective change: allow both AUTO-RETRY and STRATEGY-V2-CANARY manifest prefixes; gate aggregate on successful prepare; add preflight assertions for both invariants.
 - Next: green preflight, then dispatch the same 20 IDs as one canary. No second canary or scale-up until actual shard discovery and QA results exist.
+
+
+## Dispatcher prepare-only recovery — 10 December 2026
+- After workflow validator repair, the retry controller still returned SKIPPED_LATEST_RUN_NOT_SUCCESSFUL because it treated V7 run 48585720253's prepare-only rejection as an unrecoverable latest failure.
+- Added a narrowly scoped recovery branch: only when status.json records the exact failed run as BLOCKED_PREPARE_GATE_RETRYABLE and worker_discovery_started=false, reuse the most recent successful V7 result set for queue reconciliation. This does not reset legacy attempts and does not claim the failed run was an image attempt.
+- The V2 strategy counter for the 20 selected IDs remains unused until discovery actually starts. Preflight now asserts this recovery branch.

@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T15:55:30.701Z",
+  "updated_at": "2026-12-10T15:57:39.494Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "10 Dec 2026: Strategy V2 canary run 48585720253 was blocked before discovery by a hardcoded manifest-path validator. No image workers started and no shard artifacts were produced. The 20 strategy-v2 counters were reverted because no attempt occurred; legacy retry counters remain unchanged. Workflow validator and aggregate failure guard are being corrected before re-dispatching the same 20-SKU canary. Candidate baseline remains 657 visible / 561 hosted / 96 external-only; production approved 0.",
+  "site_status": "Strategy V2 canary is retryable after prepare-only gate failure 48585720253. No discovery workers ran; strategy attempt counters were reverted. The dispatcher now explicitly recognizes this blocked-before-discovery state and will reuse the last successful V7 source run to rebuild the same 20-SKU canary. Legacy attempts remain immutable.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -11536,7 +11536,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "After the V7 workflow manifest validator accepts MANIFEST-STRATEGY-V2-CANARY and aggregate is gated on prepare success, run preflight, then trigger the same 20-SKU strategy V2 canary. No legacy attempts changed.",
+  "next_resume_step": "Run green preflight, trigger the retry controller, and verify the same 20-SKU V2 manifest reaches prepare and starts 20 discovery shards. No automatic scale-up.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -13806,7 +13806,7 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-10T15:55:30.701Z",
+    "at": "2026-12-10T15:57:39.494Z",
     "completed_batch": "V16 final OPP-0096 one-SKU",
     "workflow_run_id": "48017988778",
     "workflow_run_number": 19,
@@ -13848,8 +13848,7 @@
       "strategy_version": "OPENVERSE-COMMONS-V2",
       "status": "BLOCKED_PREPARE_GATE_RETRYABLE",
       "blocked_run_id": "48585720253",
-      "worker_discovery_started": false,
-      "requested_skus": 20
+      "worker_discovery_started": false
     }
   },
   "visual_brand_screen_candidates": 697,
@@ -17226,7 +17225,7 @@
     }
   },
   "engineering_blocker_audit": {
-    "updated_at": "2026-12-10T15:55:30.701Z",
+    "updated_at": "2026-12-10T15:57:39.494Z",
     "plan": "gramsetu/BULK-IMAGE-COMPLETION-PLAN.md",
     "blockers": {
       "A": "PARTIAL: candidate/hosted/external/production counts separated",
@@ -17250,7 +17249,8 @@
       "S": "OPEN: V7 run 48548207138 had Openverse=0 and mostly Commons=0; API exceptions were swallowed, so provider error observability and broad query coverage required.",
       "T": "OPEN: 159 unique GitHub WebP SKU files are not selected in visible hosted grid: 80 rejected, 65 remote candidate, 10 pending, 3 WEBP_READY and 1 HTML_EMBEDDED; do not auto-publish without source/QA reconciliation.",
       "U": "FIX_PENDING: V7 prepare validator hardcoded MANIFEST-AUTO-RETRY prefix and rejected the strategy V2 manifest before worker discovery.",
-      "V": "FIX_PENDING: aggregate job used if: always() and ran with no prepared manifest after prepare failure; gate it on needs.prepare.result == success."
+      "V": "FIX_PENDING: aggregate job used if: always() and ran with no prepared manifest after prepare failure; gate it on needs.prepare.result == success.",
+      "W": "FIX_PENDING: retry dispatcher must explicitly recognize a prepare-only V2 manifest validation failure and reuse the prior successful V7 result set without treating it as a worker attempt."
     },
     "current_counts": {
       "visible_candidates": 657,

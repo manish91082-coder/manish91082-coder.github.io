@@ -80,6 +80,8 @@ jobs:
           assert "strategy_attempts" in dispatcher
           assert "OPENVERSE-COMMONS-V2" in dispatcher
           assert "strategy_v2_canary_dispatched" in dispatcher
+          assert "BLOCKED_PREPARE_GATE_RETRYABLE" in dispatcher
+          assert "worker_discovery_started" in dispatcher
           assert "MANIFEST-STRATEGY-V2-CANARY-" in factory
           assert "if: needs.prepare.result == 'success'" in factory
           print("V7 syntax, retry-state accounting, strategy-versioned canary, manifest routing, prepare-gated aggregation, provider diagnostics and publication semantics: PASS")
