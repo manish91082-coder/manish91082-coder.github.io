@@ -217,3 +217,14 @@ Preflight is now green, but no new image wave is authorized yet. First reconcile
 - Several Ubuntu 26.04 worker logs reported no Tesseract binary because the runner's configured apt sources exposed only Microsoft packages. This creates inconsistent OCR verification. Pin discovery/preflight runners to Ubuntu 24.04, install Tesseract from standard Ubuntu repositories, and fail-fast if `tesseract --version` or the English language pack is unavailable.
 - Do not scale to 50 yet. First run a separate 20-SKU `OPENVERSE-COMMONS-V2-OCRFIX` canary with its own per-version attempt map, then compare yield and QA precision. Legacy attempts and V2 attempts remain immutable.
 - Current HTML target: 657 unique visible SKU images / 562 hosted WebP / 95 external-only; 438 additional hosted unique previews required. Production-approved remains 0.
+
+
+## 7.22 V2.1 zero-yield audit and V2.2 category-query remediation — 10 December 2026
+- V2.1 run 48589939102: 20/20 shards, aggregate SUCCESS, Neon SUCCESS, Pages deployment 48589936171 SUCCESS, but 0 candidates and 20 no-clean-match.
+- Tesseract 5.3.4 and English language pack were verified on every sampled worker log; OCR installation is no longer the cause.
+- 66 downloads were attempted: 47 OCR brand-like text rejects, 15 download/decode errors, 2 low-resolution and 2 packaging markers. Search filters generated high identity-overlap, source-block, duplicate-URL and material-evidence rejection counts. Do not infer those counts are unique images.
+- V2.1 root cause: provider category keys did not match canonical plural categories, and Openverse was queried only once per SKU without category-specific terms. V2.2 normalizes category labels and expands Openverse/Commons query variants.
+- V2.2 also persists bounded rejection evidence for source title/URL/provider, OCR tokens, packaging markers, dimensions and exception details. Do not relax the strict brand/OCR, product-form, source, or commercial-license checks to inflate preview counts.
+- Code commit 4901c20037c51edca3c8237b528e4223d485c53a. Preflight run 48608330502 is the gate. Wait for green before changing the strategy trigger.
+- If green, run one new 20-SKU OPENVERSE-COMMONS-V2.2-CATEGORY-AUDIT canary with its own versioned attempt map. Keep legacy and V2/V2.1 history immutable. No automatic 50-SKU scale-up.
+- Baseline: 657 visible candidate SKUs, 562 hosted GitHub WebP previews, 95 external-only, 438 more hosted unique previews required, 0 production-approved.

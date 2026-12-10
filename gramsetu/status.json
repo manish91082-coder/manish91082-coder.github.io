@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T16:15:32.134865+00:00",
+  "updated_at": "2026-12-10T17:48:11.398Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Strategy V2 canary queued: 20 category-diversified SKUs; independent strategy counter; legacy attempts unchanged; Openverse broad licensed query + Wikimedia Commons simplified search; 20 workers; preview-only; production eligible 0.",
+  "site_status": "V2.1 run 48589939102 completed successfully: 20/20 shards and Neon sync, but 0 accepted images; 20 no-clean-match. Tesseract 5.3.4 and English pack verified on Ubuntu 24.04. 66 candidate downloads were attempted: 47 OCR brand-like text rejects, 15 download/decode errors, 2 low-resolution, 2 packaging-marker. Current HTML baseline remains 657 visible unique candidate SKUs, 562 hosted GitHub WebP previews, 95 external-only, 438 additional hosted previews needed. Production approved 0. V2.2 worker changes committed; preflight 48608330502 pending.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -13806,7 +13806,7 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-10T16:11:09.320Z",
+    "at": "2026-12-10T17:48:11.398Z",
     "completed_batch": "V16 final OPP-0096 one-SKU",
     "workflow_run_id": "48017988778",
     "workflow_run_number": 19,
@@ -13841,7 +13841,7 @@
     "historical_count_delta": 45,
     "unmatched_master_skus": 0,
     "registry_coverage": "1110/1110",
-    "latest_completed_v7_run": "48586887678",
+    "latest_completed_v7_run": "48589939102",
     "latest_dispatcher_run": "48550575747",
     "latest_green_preflight": "48552066621",
     "strategy_v2_canary": {
@@ -13852,7 +13852,8 @@
       "no_clean_match": 19,
       "production_eligible": 0
     },
-    "latest_pages_deployment": "48587250689"
+    "latest_pages_deployment": "48589936171",
+    "next_step": "Wait for V2.2 code preflight 48608330502. If green, update AUTO-RETRY-TRIGGER.json to OPENVERSE-COMMONS-V2.2-CATEGORY-AUDIT and allow the existing dispatcher to launch one new 20-SKU canary. No scale-up until results and rejection samples are reviewed."
   },
   "visual_brand_screen_candidates": 697,
   "v7_2_benchmark": {
@@ -13968,7 +13969,7 @@
     "pending_or_skipped": 20,
     "dashboard_candidates_added": 0,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED",
+    "status": "NO_CLEAN_MATCH_AFTER_DISCOVERY",
     "workflow_status": "SUCCESS",
     "aggregate_status": "SUCCESS",
     "gallery_published": true,
@@ -13977,10 +13978,13 @@
     "shards_failed": 0,
     "source_qa_gate": "SOURCE_QA_REJECT-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v6",
-    "pages_deployment": "PENDING",
+    "pages_deployment": "SUCCESS",
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
-    "commons_license_sample": ""
+    "commons_license_sample": "",
+    "pages_deployment_run_id": "48589936171",
+    "ocr_runtime": "Tesseract 5.3.4 + eng verified",
+    "neon_sync": "SUCCESS"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -17234,7 +17238,7 @@
     }
   },
   "engineering_blocker_audit": {
-    "updated_at": "2026-12-10T16:11:09.320Z",
+    "updated_at": "2026-12-10T17:48:11.398Z",
     "plan": "gramsetu/BULK-IMAGE-COMPLETION-PLAN.md",
     "blockers": {
       "A": "PARTIAL: candidate/hosted/external/production counts separated",
@@ -17254,8 +17258,8 @@
       "O": "OPEN: candidate and media_assets ledgers require SKU/path/hash/run-watermark join",
       "P": "OPEN: static and dynamic catalogue render counts require live browser/network validation",
       "Q": "OPEN: CONTINUITY.md and status.json had baseline/policy drift; canonical status must regenerate continuity",
-      "R": "OPEN: Live dashboard showed stale Neon metrics overriding newer GitHub status; HTML now chooses newest timestamp and merges candidate records.",
-      "S": "OPEN: V7 run 48548207138 had Openverse=0 and mostly Commons=0; API exceptions were swallowed, so provider error observability and broad query coverage required.",
+      "R": "OPEN / REMEDIATION COMMITTED: V2.1 produced 0/20 accepted images despite 20/20 successful shards. Exact root causes include category label mismatches against provider_terms (crafts/textiles/spices/grains/flours/pulses/homecare) and V2 Openverse using only one non-category query. V2.2 adds normalized category aliases and three category-aware Openverse queries plus a fourth Commons query; awaiting preflight.",
+      "S": "REMEDIATION COMMITTED / PREFLIGHT PENDING: V2.1 retained aggregate rejection counts but not per-image evidence. V2.2 now records bounded source URL/title/provider, OCR tokens, packaging markers, dimensions and download exception samples without relaxing brand/product/rights gates.",
       "T": "OPEN: 159 unique GitHub WebP SKU files are not selected in visible hosted grid: 80 rejected, 65 remote candidate, 10 pending, 3 WEBP_READY and 1 HTML_EMBEDDED; do not auto-publish without source/QA reconciliation.",
       "U": "RESOLVED: V7 prepare accepts both AUTO-RETRY and STRATEGY-V2-CANARY manifest prefixes.",
       "V": "RESOLVED: aggregate now runs only when prepare succeeds; no empty-manifest aggregate failure.",
@@ -17336,6 +17340,51 @@
       "CRAFT-0088"
     ],
     "legacy_attempt_counters_preserved": true,
+    "automatic_scale_up": false
+  },
+  "strategy_v2_1_canary": {
+    "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
+    "run_id": "48589939102",
+    "requested_skus": 20,
+    "shards_completed": 20,
+    "candidate_images": 0,
+    "no_clean_match": 20,
+    "production_eligible": 0,
+    "provider_raw_results": {
+      "DDGS": 3396,
+      "Bing": 488,
+      "Openverse": 108,
+      "Commons": 365
+    },
+    "provider_errors": {
+      "DDGS": 0,
+      "Bing": 0,
+      "Openverse": 0,
+      "Commons": 0
+    },
+    "download_attempts": 66,
+    "download_rejections": {
+      "brand_or_non_generic_ocr_text": 47,
+      "download_or_decode_error": 15,
+      "low_resolution": 2,
+      "packaging_marker": 2
+    },
+    "search_filter_rejects": {
+      "source_blocked": 726,
+      "identity_overlap": 1238,
+      "non_product_source": 256,
+      "duplicate_image_url": 656,
+      "openverse_license_not_commercial_compatible": 37,
+      "bad_image_url": 191,
+      "non_product_or_bad_image_url": 65,
+      "material_evidence_missing": 314,
+      "commons_license_not_commercial_compatible": 23,
+      "product_form_gate": 87,
+      "critical_identity_gate": 1
+    },
+    "neon_sync": "SUCCESS",
+    "pages_deployment": "SUCCESS",
+    "legacy_retry_history_preserved": true,
     "automatic_scale_up": false
   }
 }
