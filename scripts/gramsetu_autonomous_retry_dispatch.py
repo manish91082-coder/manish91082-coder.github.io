@@ -38,7 +38,7 @@ if latest.get("status")=="completed" and latest.get("conclusion")=="success":
     run_id=latest_run_id
 elif (
     str(recovered.get("run_id",""))==latest_run_id
-    and recovered.get("workflow_status")=="SUCCESS"
+    and recovered.get("workflow_status") in ("SUCCESS","SUCCESS_PARTIAL")
     and recovered.get("gallery_published") is True
 ):
     run_id=latest_run_id
