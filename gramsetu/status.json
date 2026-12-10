@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-09T20:49:28.920282+00:00",
+  "updated_at": "2026-12-10T08:03:00.000Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next retry wave queued: 85 pending/no-clean-match SKUs from successful source run 48371127147; 20 workers; recovery backlog 85. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0.",
+  "site_status": "Run 48401293746 completed 20/20 shards and aggregate SUCCESS. Eight new exact source/title exclusions from this run were appended to the existing manual-source retry registry; no rejected source is credited as a verified product image. Bounded retry controller wake requested. Preview-only; production eligible 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -15535,16 +15535,16 @@
     "KBR-04-004": "Biogas Heat Energy SKU matched a generic Pixabay search-results page, not an exact product/process image.",
     "KBR-04-005": "Compressed biogas SKU matched a commercial biogas plant listing; plant/equipment is not the compressed biogas product itself.",
     "KBR-04-006": "Bio-CNG SKU matched a LinkedIn editorial article, not an exact product photograph.",
-    "KBR-01-103": "Lactose image is a branded retail product/packaging image; brand-free loose powder photo required.",
+    "KBR-01-103": "Lactose image is a branded retail product/packaging image; brand-free loose powder photo required. Additional Round 12 source exclusion: Branded retail product listing/packaging, not a brand-free loose lactose-powder product image.",
     "FRD-056": "Detergent powder SKU matched an unrelated social-media post containing the word powder, not a detergent product image.",
     "KBR-03-086": "Gomutra ark source is a branded retail product listing; retry with a brand-free product-type source.",
     "MP-0184": "Mahua seed-oil soap SKU matched a Mahua flower listing; wrong product form.",
     "FRD-043": "Peanut-oil SKU matched whole green gram/moong seeds, a different commodity.",
-    "KBR-01-078": "Doodh Pak image is a branded packaged retail listing; loose product-only image required.",
+    "KBR-01-078": "Doodh Pak image is a branded packaged retail listing; loose product-only image required. Additional Round 12 source exclusion: Recipe/editorial page is not a verified product source; retain only as a food-type reference if visual review confirms exact dish.",
     "KBR-01-100": "Hot chocolate dairy-base SKU matched a vegan hot-chocolate collection; wrong product form.",
     "MP-0059": "Kodo millet flour source is a branded/packaged retail listing; brand-free loose flour photo required.",
     "MP-0158": "Custard-apple pulp SKU matched a frozen-storage container article; wrong product.",
-    "MP-0172": "Fabric-accessories SKU matched a wedding-fabric editorial article, not a product photo.",
+    "MP-0172": "Fabric-accessories SKU matched a wedding-fabric editorial article, not a product photo. Additional Round 12 source exclusion: Generic fabric-gift category page does not prove the exact fabric-accessories SKU or a product-only image.",
     "KBR-03-063": "Cow-based broth SKU matched a branded RPI broth listing; exact product form not verified.",
     "KBR-03-071": "Cow-based SKU matched a Coach perfume listing; unrelated product.",
     "KBR-03-078": "Cow-based SKU matched a Honda Civic listing; unrelated product.",
@@ -15574,19 +15574,19 @@
     "KBR-04-071": "River Restoration Bio Solution SKU matched a branded supplier's generic biological-treatments category page; exact SKU product evidence absent.",
     "OPP-0053": "Peanut-oil SKU matched whole green gram/moong seeds; wrong product identity. Exclude this exact source and retry with peanut/groundnut oil product-only evidence.",
     "OPP-0112": "Home-care refill-pack SKU matched generic cosmetics stock imagery; no evidence of the requested refill/home-care product form.",
-    "MP-0175": "Custom-size textile décor SKU matched a generic textile manufacturer/product catalogue, not an exact textile décor item.",
+    "MP-0175": "Custom-size textile décor SKU matched a generic textile manufacturer/product catalogue, not an exact textile décor item. Additional Round 12 source exclusion: Source is branded workwear/clothing, not the requested custom-size textile décor product.",
     "FRD-024": "Generic lentils nutrition article/image does not establish split chana dal product form; exact SKU identity absent.",
     "KBR-02-016": "Cow-dung ash source is a named branded retail product listing; brand-free product-only source required.",
-    "LOCAL-0061": "Culinary leafy-vegetable SKU matched a reference-only label product page, not the food item.",
-    "MP-0038": "Rewa bamboo artisan collection matched a listing whose title identifies pine wood; material/product identity is not established as bamboo artisan work.",
+    "LOCAL-0061": "Culinary leafy-vegetable SKU matched a reference-only label product page, not the food item. Additional Round 12 source exclusion: Calibration label is unrelated to the culinary leafy-vegetable SKU.",
+    "MP-0038": "Rewa bamboo artisan collection matched a listing whose title identifies pine wood; material/product identity is not established as bamboo artisan work. Additional Round 12 source exclusion: Raw bamboo-stick listing is not the requested Rewa bamboo artisan collection or finished craft product.",
     "MP-0112": "Ready-to-cook meat SKU matched a cold-chain service/solution page, not the meat product.",
     "KBR-04-059": "Organic export combo SKU matched a skincare retail combo, not the cow-based export product bundle.",
     "KBR-05-018": "Panchagavya bio-activator SKU matched an academic PDF/article, not a product image/source.",
     "LOCAL-0007": "Indori poha-jalebi combo SKU matched poha alone; jalebi component is absent from the source image/product.",
     "KBR-05-084": "Premium Ayurveda collection SKU matched an informational blog article, not a physical product collection.",
-    "FRD-062": "Honey is shown only in retail bottles; user requires product-only, unpackaged imagery.",
+    "FRD-062": "Honey is shown only in retail bottles; user requires product-only, unpackaged imagery. Additional Round 12 source exclusion: Editorial health article is not a product source and does not establish a genuine product-only honey photograph.",
     "KBR-02-046": "Acoustic-guitar construction article/photo is unrelated to the cow-dung acoustic panel SKU; false semantic match.",
-    "OPP-0111": "All-purpose cleaner is shown in a branded ECOTotal retail spray bottle; brand and packaging disallowed.",
+    "OPP-0111": "All-purpose cleaner is shown in a branded ECOTotal retail spray bottle; brand and packaging disallowed. Additional Round 12 source exclusion: Source title identifies Dr Clean branded retail product; violates brand-free product-only image policy.",
     "MP-0251": "IKEA-branded category-page image is not an exact Gwalior handmade rug SKU/product image; brand/source identity fails policy.",
     "KBR-02-059": "Cow-dung news/article image is not evidence of a genuine animal-bedding product photograph; source is editorial.",
     "OPP-0063": "Orange squash is shown in a branded Green Leaves retail bottle; brand and packaging disallowed.",
@@ -15667,6 +15667,11 @@
         "source_title": "Lactose Powder - Modernist Pantry, LLC",
         "source_page_url": "https://modernistpantry.com/products/lactose-powder.html",
         "reason": "Lactose image is a branded retail product/packaging image; brand-free loose powder photo required."
+      },
+      {
+        "source_title": "Now Real Food Lactose Powder 1 Pound - 6940 - 3",
+        "source_page_url": "https://theoasisofhealth.com/products/now-real-food-lactose-powder-1-pound-6940-3-pack",
+        "reason": "Branded retail product listing/packaging, not a brand-free loose lactose-powder product image."
       }
     ],
     "FRD-056": [
@@ -15861,6 +15866,11 @@
         "source_title": "Macwins food Doodh Pak, Packaging Size: 78g at ₹ 180/packet in Surat",
         "source_page_url": "https://www.indiamart.com/proddetail/doodh-pak-19191944897.html",
         "reason": "Doodh Pak image is a branded packaged retail listing; loose product-only image required."
+      },
+      {
+        "source_title": "Doodh Pak is a classic Gujarati sweet dish",
+        "source_page_url": "https://www.funfoodfrolic.com/?m=0",
+        "reason": "Recipe/editorial page is not a verified product source; retain only as a food-type reference if visual review confirms exact dish."
       }
     ],
     "KBR-01-100": [
@@ -15889,6 +15899,11 @@
         "source_title": "Bespoke Wedding Fabric & Accessories | Contrado",
         "source_page_url": "https://www.contrado.co.uk/blog/bespoke-wedding-fabric-and-accessories-how-bridal-designers-use-contrado/",
         "reason": "Fabric-accessories SKU matched a wedding-fabric editorial article, not a product photo."
+      },
+      {
+        "source_title": "Fabric Gift Items | SRG Creations",
+        "source_page_url": "https://srgcreations.com.au/product/fabric-gift-items/",
+        "reason": "Generic fabric-gift category page does not prove the exact fabric-accessories SKU or a product-only image."
       }
     ],
     "KBR-03-063": [
@@ -16149,6 +16164,11 @@
         "source_title": "Custom Fabric | OEM/ODM Textile Manufacturer Factory",
         "source_page_url": "https://starkefabric.com/product/",
         "reason": "Custom-size textile décor SKU matched a generic textile manufacturer/product catalogue, not an exact textile décor item."
+      },
+      {
+        "source_title": "Custom Workwear & Branded Clothing | Textile Print",
+        "source_page_url": "https://textileprint.ie/",
+        "reason": "Source is branded workwear/clothing, not the requested custom-size textile décor product."
       }
     ],
     "FRD-024": [
@@ -16175,6 +16195,11 @@
         "source_title": "For Reference Only Labels, Custom Special Condition Labels",
         "source_page_url": "https://www.qclabels.com/reference-only-labels",
         "reason": "Culinary leafy-vegetable SKU matched a reference-only label product page, not the food item."
+      },
+      {
+        "source_title": "For Reference Only Calibration Labels, Red On White, SKU - QC-171-WO200",
+        "source_page_url": "https://www.qclabels.com/Calibration-Status-Labels/For-Reference-Only/SKU-QC-171-WO200",
+        "reason": "Calibration label is unrelated to the culinary leafy-vegetable SKU."
       }
     ],
     "MP-0038": [
@@ -16182,6 +16207,11 @@
         "source_title": "Pine Wood Long Green Bamboo at best price in Rewa | ID: 2854512392030",
         "source_page_url": "https://www.indiamart.com/proddetail/long-green-bamboo-2854512392030.html",
         "reason": "Rewa bamboo artisan collection matched a listing whose title identifies pine wood; material/product identity is not established as bamboo artisan work."
+      },
+      {
+        "source_title": "8inch Bamboo Stick Price & Specifications | Vrinda Industries – Rewa",
+        "source_page_url": "https://www.aajjo.com/product/8inch-bamboo-stick-in-rewa-vrinda-industries",
+        "reason": "Raw bamboo-stick listing is not the requested Rewa bamboo artisan collection or finished craft product."
       }
     ],
     "MP-0112": [
@@ -16229,6 +16259,11 @@
         "source_title": "Natural Honey (unbranded) - Eston Foods",
         "source_page_url": "https://estonfoods.com.ng/shop/pure-natural-honey/",
         "reason": "Honey is shown only in retail bottles; user requires product-only, unpackaged imagery."
+      },
+      {
+        "source_title": "Health Benefits of Honey - Is Manuka Honey Better?",
+        "source_page_url": "https://healthjade.com/health-benefits-honey/",
+        "reason": "Editorial health article is not a product source and does not establish a genuine product-only honey photograph."
       }
     ],
     "KBR-02-046": [
@@ -16248,6 +16283,11 @@
         "source_title": "All Purpose Cleaner | Natural and Safe | ECOTotal Australia",
         "source_page_url": "https://www.ecototal.com.au/product/shop/all-purpose-cleaner/",
         "reason": "All-purpose cleaner is shown in a branded ECOTotal retail spray bottle; brand and packaging disallowed."
+      },
+      {
+        "source_title": "Multipurpose Cleaner at Best Price in Coimbatore, Tamil Nadu | Dr Clean",
+        "source_page_url": "https://www.tradeindia.com/products/multipurpose-cleaner-9556978.html",
+        "reason": "Source title identifies Dr Clean branded retail product; violates brand-free product-only image policy."
       }
     ],
     "MP-0251": [
