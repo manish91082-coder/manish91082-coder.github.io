@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T17:57:01.582002+00:00",
+  "updated_at": "2026-12-10T18:00:52.916247+00:00",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -15,7 +15,7 @@
   "visual_brand_screen_pass": 64,
   "full_resolution_review_pass": 62,
   "human_approved": 0,
-  "new_webp_files": 1132,
+  "new_webp_files": 1140,
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
@@ -129,9 +129,9 @@
       "product_id": "CRAFT-0006",
       "product_name": "कस्टम नाम / घर / संस्था commissioned folk painting",
       "category": "crafts",
-      "image_url": "https://www.gonukkad.com/wp-content/themes/gonukkadv2/assets/images/logo/amazon-logo.png",
-      "source_page_url": "https://www.gonukkad.com/blog/amazon-great-indian-festival-sale",
-      "source_title": "Amazon Great Indian Festival Sale 2026: Optimizing Inventory for Small ... [candidate 1]",
+      "image_url": "https://content-technology.com/wp-content/uploads/2026/04/Amazon.jpg",
+      "source_page_url": "https://content-technology.com/media-business/amazon-announces-offering-of-13b-convertible-senior-notes/",
+      "source_title": "Amazon Announces Offering of $13B Convertible Senior Notes - Content ... [candidate 3]",
       "asset_status": "REMOTE_CANDIDATE",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
@@ -951,6 +951,21 @@
       "public_object_key": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0065.webp"
     },
     {
+      "product_id": "CRAFT-0066",
+      "product_name": "भोपाली Zari-Zardozi potli bag",
+      "category": "crafts",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/CRAFT-0066.webp",
+      "source_page_url": "https://www.indiamart.com/proddetail/zari-embellished-potli-bags-2850430695148.html",
+      "source_title": "Handled Various Zari Embellished Potli Bags at Rs 350/piece in New ...",
+      "asset_status": "WEBP_READY",
+      "visual_brand_status": "PENDING",
+      "brand_status": "PENDING",
+      "product_form_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "batch_id": "GRAMSETU-V7-RUN-48610329478",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/CRAFT-0066.webp"
+    },
+    {
       "product_id": "CRAFT-0067",
       "product_name": "Zari-Zardozi dupatta / apparel embellishment",
       "category": "crafts",
@@ -1611,6 +1626,21 @@
       "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48009452706/gallery/images/FRD-032.webp"
     },
     {
+      "product_id": "FRD-033",
+      "product_name": "जीरा",
+      "category": "spices",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-033.webp",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Whole_Cumin_Seeds.jpg",
+      "source_title": "Whole Cumin Seeds.jpg",
+      "asset_status": "WEBP_READY",
+      "visual_brand_status": "PENDING",
+      "brand_status": "PENDING",
+      "product_form_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "batch_id": "GRAMSETU-V7-RUN-48610329478",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-033.webp"
+    },
+    {
       "product_id": "FRD-034",
       "product_name": "राई / सरसों",
       "category": "spices",
@@ -1686,6 +1716,21 @@
       "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48371127147/gallery/images/FRD-043.webp"
     },
     {
+      "product_id": "FRD-044",
+      "product_name": "तिल तेल",
+      "category": "dairy",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Sesame_oil_photo.jpg",
+      "source_title": "Sesame oil photo.jpg",
+      "asset_status": "WEBP_READY",
+      "visual_brand_status": "PENDING",
+      "brand_status": "PENDING",
+      "product_form_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "batch_id": "GRAMSETU-V7-RUN-48610329478",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp"
+    },
+    {
       "product_id": "FRD-047",
       "product_name": "देसी घी",
       "category": "dairy",
@@ -1744,6 +1789,21 @@
       "rights_status": "UNKNOWN",
       "batch_id": "BATCH48",
       "public_object_key": "gramsetu/qa-pass-images/FRD-050.webp"
+    },
+    {
+      "product_id": "FRD-051",
+      "product_name": "फ्लोर क्लीनर",
+      "category": "homecare",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-051.webp",
+      "source_page_url": "https://cleansimple.ph/products/floor-cleaner-500ml",
+      "source_title": "Floor Cleaner 500mL – clean and simple",
+      "asset_status": "WEBP_READY",
+      "visual_brand_status": "PENDING",
+      "brand_status": "PENDING",
+      "product_form_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "batch_id": "GRAMSETU-V7-RUN-48610329478",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-051.webp"
     },
     {
       "product_id": "FRD-056",
@@ -5211,6 +5271,21 @@
       "public_object_key": "source:https://cpimg.tistatic.com/09372321/b/4/Industrial-Bio-CBG-CNG-Plant.jpg"
     },
     {
+      "product_id": "KBR-04-009",
+      "product_name": "बॉटल्ड Bio-CNG (Bottled Bio-CNG)",
+      "category": "biogas",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/KBR-04-009.webp",
+      "source_page_url": "https://www.aajjo.com/product/10tpd-commercial-bio-cng-plant-biocbg-plant-in-surat-biofics-private-limited-2",
+      "source_title": "10TPD Commercial Bio CNG Plant / BioCBG PLANT Manufacturer & Seller in ...",
+      "asset_status": "WEBP_READY",
+      "visual_brand_status": "PENDING",
+      "brand_status": "PENDING",
+      "product_form_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "batch_id": "GRAMSETU-V7-RUN-48610329478",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/KBR-04-009.webp"
+    },
+    {
       "product_id": "KBR-04-010",
       "product_name": "ग्रीन गैस पैक (Green Gas Pack)",
       "category": "biogas",
@@ -6879,9 +6954,9 @@
       "product_id": "KBR-05-049",
       "product_name": "पंचगव्य अभिषेक द्रव्य (Abhishek Solution)",
       "category": "panchagavya",
-      "image_url": "https://imgproxy.amodays.com/rnfnzDZH0HfD3cgLk4tDQrUzFCoPEva8wPQkIs7rb3c/rs:fill:1200:0:1/g:no/aHR0cHM6Ly9jZG4uYW1vbWFtYS5jb20vY2FkNzhkODRlODViNjJjN2Y2MDYxM2YyNTE0NDY4NmNlYmYzYjExZjUyOWQ5YzY4ZmE5NGIwZmQ3NjMxYmExOC5qcGc.jpg",
-      "source_page_url": "https://amodays.com/405949-25-rudolph-the-red-nosed-reindeer.html",
-      "source_title": "25 'Rudolph the Red Nosed Reindeer' Quotes Spanning Three Decades [candidate 3]",
+      "image_url": "https://www.trvst.world/wp-content/uploads/2023/01/reindeer-quotes-johnny-marks-rudolph-the-3857.png",
+      "source_page_url": "https://www.trvst.world/biodiversity/reindeer-quotes/",
+      "source_title": "18 Reindeer Quotes about the Hooved Creatures of the North [candidate 2]",
       "asset_status": "REMOTE_CANDIDATE",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
@@ -7896,6 +7971,21 @@
       "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48056447633/gallery/images/LOCAL-0012.webp"
     },
     {
+      "product_id": "LOCAL-0015",
+      "product_name": "उज्जैन कचोरी",
+      "category": "local-food",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/LOCAL-0015.webp",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Kachori_MA23.jpg",
+      "source_title": "Kachori MA23.jpg",
+      "asset_status": "WEBP_READY",
+      "visual_brand_status": "PENDING",
+      "brand_status": "PENDING",
+      "product_form_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "batch_id": "GRAMSETU-V7-RUN-48610329478",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/LOCAL-0015.webp"
+    },
+    {
       "product_id": "LOCAL-0018",
       "product_name": "उज्जैन दाल-बाफला",
       "category": "local-food",
@@ -8164,6 +8254,21 @@
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48518471019",
       "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48518471019/gallery/images/MP-0007.webp"
+    },
+    {
+      "product_id": "MP-0008",
+      "product_name": "Bhind Mustard",
+      "category": "pantry",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/MP-0008.webp",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Mustard_Seeds.JPG",
+      "source_title": "Mustard Seeds.JPG",
+      "asset_status": "WEBP_READY",
+      "visual_brand_status": "PENDING",
+      "brand_status": "PENDING",
+      "product_form_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "batch_id": "GRAMSETU-V7-RUN-48610329478",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/MP-0008.webp"
     },
     {
       "product_id": "MP-0009",
@@ -8826,6 +8931,21 @@
       "public_object_key": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0088.webp"
     },
     {
+      "product_id": "MP-0090",
+      "product_name": "Bagh-print apparel fabrics",
+      "category": "textiles",
+      "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/MP-0090.webp",
+      "source_page_url": "https://itokri.com/products/natural-dyed-pure-cotton-hand-block-bagh-print-fabric-12-2025-1669-2-12",
+      "source_title": "Brown Natural Dyed Pure Cotton Hand Block Bagh Print Fabric",
+      "asset_status": "WEBP_READY",
+      "visual_brand_status": "PENDING",
+      "brand_status": "PENDING",
+      "product_form_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "batch_id": "GRAMSETU-V7-RUN-48610329478",
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/MP-0090.webp"
+    },
+    {
       "product_id": "MP-0091",
       "product_name": "Bagh-print cushion covers",
       "category": "textiles",
@@ -9234,7 +9354,7 @@
       "product_id": "MP-0123",
       "product_name": "millet flakes / breakfast mix",
       "category": "",
-      "image_url": "https://raw.githubusercontent.com/manish91082-coder/manish91082-coder.github.io/main/gramsetu/parallel-image-factory-v3/runs/47875924970/gallery/images/MP-0123.webp",
+      "image_url": "https://raw.githubusercontent.com/manish91082-coder/manish91082-coder.github.io/main/gramsetu/parallel-image-factory-v3/runs/47855800704/gallery/images/MP-0123.webp",
       "source_page_url": "https://www.christyfoods.in/products.php",
       "source_title": "Christy Foods - Products",
       "asset_status": "REJECTED",
@@ -11552,7 +11672,7 @@
     "note": "Batch-01 HTML review board contains ten separate product img tags. Image bytes are remote URLs, not packaged binaries.",
     "new_webp_files": 0
   },
-  "review_webp_files": 1078,
+  "review_webp_files": 1086,
   "review_html_embedded": 616,
   "review_gallery_url": "https://manish91082-coder.github.io/gramsetu/batch-02-review.html",
   "batch48": {
@@ -13956,20 +14076,20 @@
     }
   },
   "latest_v7_run": {
-    "run_id": "48608750607",
+    "run_id": "48610329478",
     "requested_skus": 20,
-    "raw_candidate_images": 1,
-    "candidate_images": 0,
-    "usable_candidate_images_after_source_qa": 0,
+    "raw_candidate_images": 9,
+    "candidate_images": 8,
+    "usable_candidate_images_after_source_qa": 8,
     "source_qa_rejected": 1,
     "source_qa_rejected_after_audit": 1,
     "worker_shard_failed": 0,
     "missing_shard_skus": 0,
-    "no_clean_match": 20,
-    "pending_or_skipped": 20,
-    "dashboard_candidates_added": 0,
+    "no_clean_match": 11,
+    "pending_or_skipped": 12,
+    "dashboard_candidates_added": 8,
     "production_eligible": 0,
-    "status": "CANDIDATE_REJECTED_SOURCE_QA_ZERO_HOSTED_YIELD",
+    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED",
     "workflow_status": "SUCCESS",
     "aggregate_status": "SUCCESS",
     "gallery_published": true,
@@ -13978,12 +14098,10 @@
     "shards_failed": 0,
     "source_qa_gate": "SOURCE_QA_REJECT-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v6",
-    "pages_deployment": "SUCCESS",
+    "pages_deployment": "PENDING",
     "duplicate_binary_rejected": 0,
-    "commons_candidates": 0,
-    "commons_license_sample": "",
-    "pages_deployment_run_id": "48608749705",
-    "neon_sync": "SUCCESS"
+    "commons_candidates": 4,
+    "commons_license_sample": "CC BY-SA 4.0"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -14655,7 +14773,7 @@
     "source_audit_method": "Source-page product identity and SKU semantic check. Pixel-level visual inspection is not claimed."
   },
   "dashboard_reconciliation": {
-    "as_of": "2026-12-10T17:53:00.649177+00:00",
+    "as_of": "2026-12-10T18:00:52.732773+00:00",
     "source_of_truth": "Neon live SQL reconciliation; media, candidate, and production ledgers are separate and never summed.",
     "master_catalogue": {
       "total_skus": 1203,
@@ -14679,27 +14797,27 @@
       "production_bucket_objects": 0
     },
     "image_candidate_ledger": {
-      "rows": 2751,
-      "unique_skus": 765,
+      "rows": 2768,
+      "unique_skus": 773,
       "html_embedded_unique_skus": 81,
-      "webp_ready_unique_skus": 553,
+      "webp_ready_unique_skus": 561,
       "rejected_unique_skus": 370,
       "status_rows": {
         "HTML_EMBEDDED": 134,
         "PENDING": 32,
-        "REJECTED": 764,
-        "REMOTE_CANDIDATE": 998,
-        "WEBP_READY": 823
+        "REJECTED": 765,
+        "REMOTE_CANDIDATE": 1006,
+        "WEBP_READY": 831
       },
       "status_unique_skus": {
         "HTML_EMBEDDED": 81,
         "PENDING": 23,
         "REJECTED": 370,
-        "REMOTE_CANDIDATE": 612,
-        "WEBP_READY": 553
+        "REMOTE_CANDIDATE": 620,
+        "WEBP_READY": 561
       },
-      "webp_hashed_rows": 2641,
-      "webp_unique_hashes": 1370,
+      "webp_hashed_rows": 2658,
+      "webp_unique_hashes": 1379,
       "html_embedded_hashed_rows": 128
     },
     "selected_200_scope": {
@@ -14709,18 +14827,18 @@
       "pending_discovery_skus": 121
     },
     "latest_run": {
-      "run_id": "48608750607",
+      "run_id": "48610329478",
       "requested_skus": 20,
       "shards_completed": 20,
-      "candidate_webp_files": 0,
-      "pending_or_skipped": 20,
+      "candidate_webp_files": 8,
+      "pending_or_skipped": 12,
       "source_qa_rejected": 1,
       "duplicate_binary_rejected": 0,
-      "commons_candidates": 0,
-      "commons_license_sample": "",
+      "commons_candidates": 4,
+      "commons_license_sample": "CC BY-SA 4.0",
       "rights_status": "UNKNOWN",
       "production_eligible": 0,
-      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48608750607/gallery/"
+      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/"
     },
     "latest_candidate_grid": {
       "snapshot_records": 269,
@@ -14769,21 +14887,21 @@
       "conclusion": "Legacy screenshot counter 204/210/166 retired. Current Neon candidate ledger has 777 WEBP_READY rows across 518 unique SKUs; media_assets remains a separate ledger with 100 rows / 87 unique SKUs."
     },
     "public_snapshot": {
-      "records": 765,
-      "unique_skus": 765,
+      "records": 773,
+      "unique_skus": 773,
       "asset_status_rows": {
         "HTML_EMBEDDED": 134,
         "PENDING": 32,
-        "REJECTED": 764,
-        "REMOTE_CANDIDATE": 998,
-        "WEBP_READY": 823
+        "REJECTED": 765,
+        "REMOTE_CANDIDATE": 1006,
+        "WEBP_READY": 831
       },
       "asset_status_unique_skus": {
         "HTML_EMBEDDED": 81,
         "PENDING": 23,
         "REJECTED": 370,
-        "REMOTE_CANDIDATE": 612,
-        "WEBP_READY": 553
+        "REMOTE_CANDIDATE": 620,
+        "WEBP_READY": 561
       },
       "review_status_rows": {
         "VISUAL_QA_PASS": 24,
@@ -15159,12 +15277,12 @@
     "requeue_resolved": true
   },
   "active_v7_wave": {
-    "run_id": null,
+    "run_id": "48610329478",
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-20261210T175701Z.json",
     "requested_skus": 20,
     "shards_total": 20,
-    "shards_completed": 0,
-    "status": "QUEUED",
+    "shards_completed": 20,
+    "status": "COMPLETED",
     "dispatcher_run_id": null,
     "policy_version": "BRAND-FREE-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v6",
@@ -15172,21 +15290,27 @@
     "commons_fallback": "WIKIMEDIA-COMMONS-v2",
     "filter_reasons_version": "V7-FILTER-REASONS-v1",
     "strategy_version": "OPENVERSE-COMMONS-V2.3-PROVIDER-OCR",
-    "previous_wave_overlap": 0
+    "previous_wave_overlap": 0,
+    "shards_failed": 0,
+    "missing_shard_skus": 0,
+    "candidate_images": 8,
+    "pending_or_skipped": 12,
+    "aggregate_status": "SUCCESS",
+    "gallery_published": true
   },
   "image_reconciliation": {
-    "github_image_file_paths": 1553,
-    "github_unique_sku_image_ids": 720,
-    "github_unique_ids_not_marked_html_embedded": 641,
+    "github_image_file_paths": 1561,
+    "github_unique_sku_image_ids": 728,
+    "github_unique_ids_not_marked_html_embedded": 649,
     "media_assets_html_embedded_unique_skus": 81,
     "github_ids_overlapping_html_embedded": 79,
     "media_embedded_ids_not_found_as_github_sku_file": 2,
-    "candidate_ledger_rows": 2751,
-    "candidate_ledger_unique_skus": 765,
+    "candidate_ledger_rows": 2768,
+    "candidate_ledger_unique_skus": 773,
     "candidate_ledger_html_embedded_unique_skus": 81,
-    "candidate_ledger_webp_ready_unique_skus": 553,
+    "candidate_ledger_webp_ready_unique_skus": 561,
     "candidate_ledger_rejected_unique_skus": 370,
-    "candidate_visible_unique_skus": 657,
+    "candidate_visible_unique_skus": 665,
     "html_product_brand_pass_unique_skus": 75,
     "html_rights_pending_unique_skus": 81,
     "html_rights_cleared_unique_skus": 0,
@@ -15196,56 +15320,56 @@
     "qa_rejected_skus_with_alternative_candidates": 125,
     "qa_rejected_skus_still_hidden": 50,
     "main_html_static_sku_image_refs": 79,
-    "main_html_dynamic_candidate_cards": 657,
-    "main_html_unique_sku_images": 657,
+    "main_html_dynamic_candidate_cards": 665,
+    "main_html_unique_sku_images": 665,
     "main_html_static_img_tags": 156,
-    "main_html_estimated_img_tags": 813,
+    "main_html_estimated_img_tags": 821,
     "github_image_count_basis": "tracked Git tree plus current gallery images staged by this run; shard artifacts excluded",
-    "github_webp_file_paths": 1520,
-    "github_unique_webp_sku_ids": 720,
-    "candidate_ledger_webp_ready_rows": 823,
-    "candidate_ledger_remote_candidate_rows": 998,
-    "candidate_ledger_rejected_rows": 764,
+    "github_webp_file_paths": 1528,
+    "github_unique_webp_sku_ids": 728,
+    "candidate_ledger_webp_ready_rows": 831,
+    "candidate_ledger_remote_candidate_rows": 1006,
+    "candidate_ledger_rejected_rows": 765,
     "candidate_ledger_pending_rows": 32,
     "candidate_ledger_html_embedded_rows": 134,
-    "candidate_ledger_remote_candidate_unique_skus": 612,
+    "candidate_ledger_remote_candidate_unique_skus": 620,
     "candidate_ledger_pending_unique_skus": 23,
-    "candidate_grid_hosted_webp_unique_skus": 562,
+    "candidate_grid_hosted_webp_unique_skus": 570,
     "candidate_grid_external_source_only_unique_skus": 95,
-    "candidate_grid_hosted_webp_paths_verified": 562,
-    "github_repo_webp_file_paths": 1520,
-    "github_repo_unique_webp_sku_ids": 720,
+    "candidate_grid_hosted_webp_paths_verified": 570,
+    "github_repo_webp_file_paths": 1528,
+    "github_repo_unique_webp_sku_ids": 728,
     "github_repo_duplicate_or_retry_webp_paths": 800,
     "github_repo_file_ids_also_in_visible_candidates": 632,
     "github_repo_file_ids_hidden_by_qa": 82,
     "visible_skus_with_older_local_file_but_remote_current_source": 118,
-    "main_html_hosted_webp_unique_skus": 562,
+    "main_html_hosted_webp_unique_skus": 570,
     "main_html_external_source_only_unique_skus": 95,
     "human_approved": 0,
     "reconciliation_basis": "Current GitHub recursive tree (all gramsetu .webp paths) + canonical status.json candidate set + live page rendering. Only currently selected candidate URLs that resolve to tracked GitHub WebP files count as hosted previews. Older files for 118 visible SKUs are not auto-selected because their prior QA/source provenance is not guaranteed."
   },
   "candidate_ledger": {
-    "rows": 2751,
-    "unique_skus": 765,
+    "rows": 2768,
+    "unique_skus": 773,
     "html_embedded_unique_skus": 81,
-    "webp_ready_unique_skus": 553,
+    "webp_ready_unique_skus": 561,
     "rejected_unique_skus": 370,
     "status_rows": {
       "HTML_EMBEDDED": 134,
       "PENDING": 32,
-      "REJECTED": 764,
-      "REMOTE_CANDIDATE": 998,
-      "WEBP_READY": 823
+      "REJECTED": 765,
+      "REMOTE_CANDIDATE": 1006,
+      "WEBP_READY": 831
     },
     "status_unique_skus": {
       "HTML_EMBEDDED": 81,
       "PENDING": 23,
       "REJECTED": 370,
-      "REMOTE_CANDIDATE": 612,
-      "WEBP_READY": 553
+      "REMOTE_CANDIDATE": 620,
+      "WEBP_READY": 561
     },
-    "webp_hashed_rows": 2641,
-    "webp_unique_hashes": 1370,
+    "webp_hashed_rows": 2658,
+    "webp_unique_hashes": 1379,
     "html_embedded_hashed_rows": 128
   },
   "media_assets_ledger": {
@@ -15264,7 +15388,7 @@
   },
   "main_html_image_unique_skus": 81,
   "preview_html_embedded_unique_skus": 81,
-  "preview_candidate_visible_unique_skus": 657,
+  "preview_candidate_visible_unique_skus": 665,
   "production_embedded_images": 0,
   "production_eligible": 0,
   "qa_rejected_source_sku_ids": [
@@ -16759,15 +16883,15 @@
     "quarantined_count": 6,
     "reason": "Manual source QA mismatches from the prior wave; alternative-source retry remains allowed."
   },
-  "candidate_grid_hosted_webp_unique_skus": 562,
+  "candidate_grid_hosted_webp_unique_skus": 570,
   "candidate_grid_external_source_only_unique_skus": 95,
   "publication_count_semantics": {
-    "visible_candidate_skus": 657,
-    "hosted_github_webp_preview_skus": 562,
+    "visible_candidate_skus": 665,
+    "hosted_github_webp_preview_skus": 570,
     "external_source_only_candidate_skus": 95,
     "production_approved_skus": 0,
-    "repo_webp_file_paths": 1520,
-    "repo_unique_sku_filenames": 720,
+    "repo_webp_file_paths": 1528,
+    "repo_unique_sku_filenames": 728,
     "duplicate_or_retry_file_paths": 800,
     "note": "Generated files, unique SKU images, hosted preview candidates, external source references, and production-approved images are separate counts. Only selected candidate URLs resolving to tracked GitHub WebP files count as hosted previews."
   },
