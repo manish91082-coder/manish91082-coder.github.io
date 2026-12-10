@@ -1,11 +1,13 @@
 {
   "project": "GramSetu",
-  "trigger": "category-diversified Openverse and Commons canary after confirmed 6/6 retry exhaustion on prior generic search",
+  "trigger": "OPENVERSE-COMMONS-V2 category-diversified single canary after legacy retry exhaustion",
+  "strategy_version": "OPENVERSE-COMMONS-V2",
   "max_wave": 20,
-  "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-10T12:54:54.064Z",
-  "retry_attempt": 44,
-  "note": "ROUND 29: prior 57-SKU retry wave 48548207138 completed 20/20, 1 candidate, 56 no-clean-match. Manifest shows all 57 SKUs were already at attempt 6/6, so they are now exhausted and must not be re-dispatched. Run a fresh strategy canary only from eligible IDs not max-retry, with category-diversified Openverse/Commons worker code. Do not change attempt counters or exact rejected source exclusions; candidate-only, no production promotion.",
+  "one_canary_only": true,
+  "legacy_retry_history": "IMMUTABLE",
   "source_run_id": "48548207138",
-  "next_step": "Select up to 20 remaining backlog SKUs with attempt_count < 6 and not source_qa_hold. If none, return NO_SAFE_IDS and do not manufacture new retries. Dispatch exact manifest using current worker with category-specific Openverse/Commons queries, then inspect raw provider counts and source QA. Record strategy version in retry state before future waves."
+  "retry_attempt": 45,
+  "created_at": "2026-12-10T15:52:41.790Z",
+  "note": "Dispatch exactly one 20-SKU canary from unique non-hosted, non-terminally-rejected master IDs using an independent strategy_attempts counter. Do not reset legacy attempts, do not auto-scale, keep all outputs review-only, and retain rights/human approval gates.",
+  "next_step": "Use broader Openverse licensed search and simplified Wikimedia Commons search; record provider errors, raw results, QA rejections, unique WebP yield, Neon sync and HTML rendering."
 }
