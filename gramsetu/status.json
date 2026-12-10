@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T08:33:27.556Z",
+  "updated_at": "2026-12-10T08:34:18.100Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Exact-manifest V7 run 48505589289 is running: prepare validated the committed 85-SKU manifest and all 20 discovery workers have started. Prior run 48504247627 completed 20/20 with 6 preview candidates and 6 source-QA rejects. Main HTML has 155 verified static image references; production eligible 0.",
+  "site_status": "Active V7 run 48505589289: 20 discovery shards started; interim source audit quarantined two more mismatches (OPP-0053 peanut oil matched green moong; MP-0175 generic textile-printing homepage). Exact source URLs added to retry exclusion registry; alternative-source retry remains allowed. Previous run 48504247627 completed 20/20 with 6 review candidates.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -15578,9 +15578,9 @@
     "OPP-0017": "Generic yellow-lentils/pulses category source does not establish Toor/Arhar dal identity; exact commodity match required.",
     "KBR-02-120": "Export Combo Pack SKU matched a branded dhoop-stick/cow-dung-cake combo retail listing; wrong product identity and branded retail source.",
     "KBR-04-071": "River Restoration Bio Solution SKU matched a branded supplier's generic biological-treatments category page; exact SKU product evidence absent.",
-    "OPP-0053": "Peanut-oil SKU matched whole green gram/moong seeds; wrong product identity. Exclude this exact source and retry with peanut/groundnut oil product-only evidence.",
+    "OPP-0053": "Peanut-oil SKU matched whole green gram/moong seeds; wrong product identity. Exclude this exact source and retry with peanut/groundnut oil product-only evidence. Additional active V7 source exclusion: Peanut-oil SKU matched green moong dhal; wrong commodity and product identity.",
     "OPP-0112": "Home-care refill-pack SKU matched generic cosmetics stock imagery; no evidence of the requested refill/home-care product form.",
-    "MP-0175": "Custom-size textile décor SKU matched a generic textile manufacturer/product catalogue, not an exact textile décor item. Additional Round 12 source exclusion: Source is branded workwear/clothing, not the requested custom-size textile décor product. Additional V7 audit: Raw polyester textile material is not evidence of the requested finished custom-size textile décor product.",
+    "MP-0175": "Custom-size textile décor SKU matched a generic textile manufacturer/product catalogue, not an exact textile décor item. Additional Round 12 source exclusion: Source is branded workwear/clothing, not the requested custom-size textile décor product. Additional V7 audit: Raw polyester textile material is not evidence of the requested finished custom-size textile décor product. Additional active V7 source exclusion: Generic textile-printing homepage does not identify or evidence the requested custom-size textile décor product.",
     "FRD-024": "Generic lentils nutrition article/image does not establish split chana dal product form; exact SKU identity absent.",
     "KBR-02-016": "Cow-dung ash source is a named branded retail product listing; brand-free product-only source required. Additional V7 interim source exclusion: Cow-dung pot/gamla source is a different product form from cow-dung ash.",
     "LOCAL-0061": "Culinary leafy-vegetable SKU matched a reference-only label product page, not the food item. Additional Round 12 source exclusion: Calibration label is unrelated to the culinary leafy-vegetable SKU.",
@@ -16181,6 +16181,11 @@
         "source_title": "Whole Green Gram Moong Mung Small Beans 55 lb Microgreens Sprouting Salad Seeds",
         "source_page_url": "https://www.rawjoy.us/products/whole-green-gram-moong-mung-small-beans-55-lb-microgreens-sprouting-salad-seeds",
         "reason": "Peanut-oil SKU matched whole green gram/moong seeds; wrong product identity. Exclude this exact source and retry with peanut/groundnut oil product-only evidence."
+      },
+      {
+        "source_title": "Green Moong Dhal at ₹ 88/kg | Green Mung Bean in Chennai | ID ...",
+        "source_page_url": "https://www.indiamart.com/proddetail/green-moong-dhal-2854548801073.html",
+        "reason": "Peanut-oil SKU matched green moong dhal; wrong commodity and product identity."
       }
     ],
     "OPP-0112": [
@@ -16205,6 +16210,11 @@
         "source_title": "Custom Super Soft Fabric Textile Raw Material 100 Polyester Double Sided",
         "source_page_url": "https://newbeihai.en.made-in-china.com/product/ctTUpnlYWQVg/China-Custom-Super-Soft-Fabric-Textile-Raw-Material-100-Polyester-Double-Sided.html",
         "reason": "Raw polyester textile material is not evidence of the requested finished custom-size textile décor product."
+      },
+      {
+        "source_title": "Custom Fabric Printing | Textile Printing - YIMAGE",
+        "source_page_url": "https://yimage.squarespace.com/",
+        "reason": "Generic textile-printing homepage does not identify or evidence the requested custom-size textile décor product."
       }
     ],
     "FRD-024": [
@@ -16674,7 +16684,7 @@
     "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48504929350"
   },
   "active_wave_interim_quarantine": {
-    "run_id": 48504247627,
+    "run_id": 48505589289,
     "source_qa_gate": "SOURCE_QA_REJECT-v2",
     "quarantined_skus": [
       "KBR-01-047",
@@ -16682,9 +16692,11 @@
       "KBR-04-005",
       "LOCAL-0067",
       "MP-0172",
-      "MP-0251"
+      "MP-0251",
+      "OPP-0053",
+      "MP-0175"
     ],
-    "quarantined_count": 6,
-    "reason": "Exact source mismatch, editorial/category page, or wrong product form; alternative-source retry remains allowed."
+    "quarantined_count": 8,
+    "reason": "Exact source mismatch or non-product homepage; alternative-source retry remains allowed."
   }
 }
