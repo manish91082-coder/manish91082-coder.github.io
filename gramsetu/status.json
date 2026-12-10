@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T08:35:12.737607+00:00",
+  "updated_at": "2026-12-10T08:35:40.432Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Active V7 run 48505589289: 20 discovery shards started; interim source audit quarantined two more mismatches (OPP-0053 peanut oil matched green moong; MP-0175 generic textile-printing homepage). Exact source URLs added to retry exclusion registry; alternative-source retry remains allowed. Previous run 48504247627 completed 20/20 with 6 review candidates.",
+  "site_status": "Active V7 run 48505589289: 20 discovery shards have completed; aggregate is reconciling. Six interim source mismatches have been quarantined (OPP-0053, MP-0175, FRD-062, KBR-04-059, MP-0015, KBR-02-016); exact URLs are in the retry exclusion registry. Alternative-source retries remain allowed. Production eligible 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -1767,13 +1767,14 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48505589289/gallery/images/FRD-062.webp",
       "source_page_url": "https://www.walmart.com/ip/unbranded-Honey-Dispenser-Rabbit-Milk-Jug-Creamer-Coffee-Pot-Cream-Coffee-Cup-Ceramics-White-95X4-5CM-2-Pcs/11255856076",
       "source_title": "unbranded Honey Dispenser Rabbit Milk Jug Creamer Coffee Pot Cream Coffee Cup Ceramics White ...",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48505589289",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48505589289/gallery/images/FRD-062.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48505589289/gallery/images/FRD-062.webp",
+      "source_qa_reason": "Honey SKU matched a ceramic honey dispenser/creamer, not honey itself; wrong product form."
     },
     {
       "product_id": "FRD-063",
@@ -5907,13 +5908,14 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48505589289/gallery/images/KBR-04-059.webp",
       "source_page_url": "https://organic-export.tumblr.com/",
       "source_title": "Organic Export",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48505589289",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48505589289/gallery/images/KBR-04-059.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48505589289/gallery/images/KBR-04-059.webp",
+      "source_qa_reason": "Generic Tumblr page does not identify or evidence the requested organic export combo product."
     },
     {
       "product_id": "KBR-04-061",
@@ -8217,13 +8219,14 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48505589289/gallery/images/MP-0015.webp",
       "source_page_url": "https://www.indiamart.com/proddetail/bamboo-spares-and-crafting-kit-2853057499212.html",
       "source_title": "Bamboo spares and crafting kit at ₹ 21500/piece | Craft Kit in Dewas | ID: 2853057499212",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48505589289",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48505589289/gallery/images/MP-0015.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48505589289/gallery/images/MP-0015.webp",
+      "source_qa_reason": "Bamboo spares/crafting kit listing does not establish a finished Dewas artisan-collection product."
     },
     {
       "product_id": "MP-0019",
@@ -15581,15 +15584,15 @@
     "OPP-0112": "Home-care refill-pack SKU matched generic cosmetics stock imagery; no evidence of the requested refill/home-care product form.",
     "MP-0175": "Custom-size textile décor SKU matched a generic textile manufacturer/product catalogue, not an exact textile décor item. Additional Round 12 source exclusion: Source is branded workwear/clothing, not the requested custom-size textile décor product. Additional V7 audit: Raw polyester textile material is not evidence of the requested finished custom-size textile décor product. Additional active V7 source exclusion: Generic textile-printing homepage does not identify or evidence the requested custom-size textile décor product.",
     "FRD-024": "Generic lentils nutrition article/image does not establish split chana dal product form; exact SKU identity absent.",
-    "KBR-02-016": "Cow-dung ash source is a named branded retail product listing; brand-free product-only source required. Additional V7 interim source exclusion: Cow-dung pot/gamla source is a different product form from cow-dung ash.",
+    "KBR-02-016": "Cow-dung ash source is a named branded retail product listing; brand-free product-only source required. Additional V7 interim source exclusion: Cow-dung pot/gamla source is a different product form from cow-dung ash. Additional active V7 source exclusion: Cow-dung fuel cakes are a different product form from cow-dung ash.",
     "LOCAL-0061": "Culinary leafy-vegetable SKU matched a reference-only label product page, not the food item. Additional Round 12 source exclusion: Calibration label is unrelated to the culinary leafy-vegetable SKU.",
     "MP-0038": "Rewa bamboo artisan collection matched a listing whose title identifies pine wood; material/product identity is not established as bamboo artisan work. Additional Round 12 source exclusion: Raw bamboo-stick listing is not the requested Rewa bamboo artisan collection or finished craft product.",
     "MP-0112": "Ready-to-cook meat SKU matched a cold-chain service/solution page, not the meat product.",
-    "KBR-04-059": "Organic export combo SKU matched a skincare retail combo, not the cow-based export product bundle.",
+    "KBR-04-059": "Organic export combo SKU matched a skincare retail combo, not the cow-based export product bundle. Additional active V7 source exclusion: Generic Tumblr page does not identify or evidence the requested organic export combo product.",
     "KBR-05-018": "Panchagavya bio-activator SKU matched an academic PDF/article, not a product image/source.",
     "LOCAL-0007": "Indori poha-jalebi combo SKU matched poha alone; jalebi component is absent from the source image/product.",
     "KBR-05-084": "Premium Ayurveda collection SKU matched an informational blog article, not a physical product collection.",
-    "FRD-062": "Honey is shown only in retail bottles; user requires product-only, unpackaged imagery. Additional Round 12 source exclusion: Editorial health article is not a product source and does not establish a genuine product-only honey photograph. Additional V7 audit: Editorial honey-benefits article is not an exact product listing or source evidence for a product-only honey image.",
+    "FRD-062": "Honey is shown only in retail bottles; user requires product-only, unpackaged imagery. Additional Round 12 source exclusion: Editorial health article is not a product source and does not establish a genuine product-only honey photograph. Additional V7 audit: Editorial honey-benefits article is not an exact product listing or source evidence for a product-only honey image. Additional active V7 source exclusion: Honey SKU matched a ceramic honey dispenser/creamer, not honey itself; wrong product form.",
     "KBR-02-046": "Acoustic-guitar construction article/photo is unrelated to the cow-dung acoustic panel SKU; false semantic match.",
     "OPP-0111": "All-purpose cleaner is shown in a branded ECOTotal retail spray bottle; brand and packaging disallowed. Additional Round 12 source exclusion: Source title identifies Dr Clean branded retail product; violates brand-free product-only image policy.",
     "MP-0251": "IKEA-branded category-page image is not an exact Gwalior handmade rug SKU/product image; brand/source identity fails policy. Additional V7 interim source exclusion: Antique British Axminster rug listing does not establish the requested Gwalior handmade carpet/rug SKU or regional identity.",
@@ -15606,7 +15609,7 @@
     "OPP-0102": "SKU is biogas; source image is a retail bag of cow-dung powder, not a biogas product image.",
     "MP-0265": "Image is a branded SATVAM chaas-masala retail box; packaging and brand prohibited.",
     "OPP-0066": "Image carries visible SK Food Cold Storage watermark and appears in clear packaging; watermark/packaging prohibited.",
-    "MP-0015": "Loose bamboo sticks are raw material, not the Dewas Bamboo artisan-collection product form.",
+    "MP-0015": "Loose bamboo sticks are raw material, not the Dewas Bamboo artisan-collection product form. Additional active V7 source exclusion: Bamboo spares/crafting kit listing does not establish a finished Dewas artisan-collection product.",
     "OPP-0084": "Image is a branded Khawa Preservatives retail pouch, not product-only khoya."
   },
   "manual_source_reject_sources": {
@@ -16238,6 +16241,11 @@
         "source_title": "Cow Dung Pot Gobar Gamla at Rs 50/piece | Cow Dung Log Making Machine",
         "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-pot-gobar-gamla-2849324898391.html",
         "reason": "Cow-dung pot/gamla source is a different product form from cow-dung ash."
+      },
+      {
+        "source_title": "Cow Dung gobar kande at Rs 2.5/piece | Cow waste in Akalkot",
+        "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-gobar-kande-2850624518773.html",
+        "reason": "Cow-dung fuel cakes are a different product form from cow-dung ash."
       }
     ],
     "LOCAL-0061": [
@@ -16276,6 +16284,11 @@
         "source_title": "Unbranded Skincare Products Combo – Glow & Even-Tone Range – The Organic Clinique",
         "source_page_url": "https://www.theorganicoclinique.store/product/unbranded-skincare-products-combo-glow-even-tone-range/",
         "reason": "Organic export combo SKU matched a skincare retail combo, not the cow-based export product bundle."
+      },
+      {
+        "source_title": "Organic Export",
+        "source_page_url": "https://organic-export.tumblr.com/",
+        "reason": "Generic Tumblr page does not identify or evidence the requested organic export combo product."
       }
     ],
     "KBR-05-018": [
@@ -16319,6 +16332,11 @@
         "source_title": "Organic Raw Honey | 11 Amazing Facts & Benefits",
         "source_page_url": "https://swanvalleyhoney.com.au/amazing-facts-of-organic-raw-honey/",
         "reason": "Editorial honey-benefits article is not an exact product listing or source evidence for a product-only honey image."
+      },
+      {
+        "source_title": "unbranded Honey Dispenser Rabbit Milk Jug Creamer Coffee Pot Cream Coffee Cup Ceramics White",
+        "source_page_url": "https://www.walmart.com/ip/unbranded-Honey-Dispenser-Rabbit-Milk-Jug-Creamer-Coffee-Pot-Cream-Coffee-Cup-Ceramics-White-95X4-5CM-2-Pcs/11255856076",
+        "reason": "Honey SKU matched a ceramic honey dispenser/creamer, not honey itself; wrong product form."
       }
     ],
     "KBR-02-046": [
@@ -16468,6 +16486,11 @@
         "source_title": "8 Inch Bamboo Sticks at ₹ 115/piece in Dewas | ID: 2856628635491",
         "source_page_url": "https://www.indiamart.com/proddetail/bamboo-sticks-2856628635491.html",
         "reason": "Loose bamboo sticks are raw material, not the Dewas Bamboo artisan-collection product form."
+      },
+      {
+        "source_title": "Bamboo spares and crafting kit at ₹ 21500/piece | Craft Kit in Dewas",
+        "source_page_url": "https://www.indiamart.com/proddetail/bamboo-spares-and-crafting-kit-2853057499212.html",
+        "reason": "Bamboo spares/crafting kit listing does not establish a finished Dewas artisan-collection product."
       }
     ],
     "OPP-0084": [
@@ -16686,16 +16709,27 @@
     "run_id": 48505589289,
     "source_qa_gate": "SOURCE_QA_REJECT-v2",
     "quarantined_skus": [
+      "OPP-0053",
+      "MP-0175",
+      "FRD-062",
+      "KBR-04-059",
+      "MP-0015",
+      "KBR-02-016"
+    ],
+    "quarantined_count": 6,
+    "reason": "Exact source mismatch, wrong product form, or non-product homepage; alternative-source retry remains allowed."
+  },
+  "previous_wave_interim_quarantine": {
+    "run_id": 48504247627,
+    "quarantined_skus": [
       "KBR-01-047",
       "KBR-02-016",
       "KBR-04-005",
       "LOCAL-0067",
       "MP-0172",
-      "MP-0251",
-      "OPP-0053",
-      "MP-0175"
+      "MP-0251"
     ],
-    "quarantined_count": 8,
-    "reason": "Exact source mismatch or non-product homepage; alternative-source retry remains allowed."
+    "quarantined_count": 6,
+    "reason": "Manual source QA mismatches from the prior wave; alternative-source retry remains allowed."
   }
 }
