@@ -198,10 +198,15 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
         image_files=[Path(p) for p in sorted(published_image_paths)]
         sku_file_re=re.compile(r"^((?:CRAFT|FRD|KBR|LOCAL|MP|OPP)-\d+(?:-\d+)*)\.(?:webp|png|jpe?g)$",re.I)
         github_sku_ids=set()
+        github_webp_sku_ids=set()
+        github_webp_file_paths=0
         for image_path in image_files:
             match=sku_file_re.match(image_path.name)
             if match:
                 github_sku_ids.add(match.group(1))
+                if image_path.suffix.lower()==".webp":
+                    github_webp_sku_ids.add(match.group(1))
+                    github_webp_file_paths+=1
         visible_candidate_items=[
             x for x in visual_candidates
             if str(x.get("product_id","")) not in rejected_ids
@@ -222,6 +227,20 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
         external_source_only_count=max(0,visible_count-hosted_webp_count)
         status["candidate_grid_hosted_webp_unique_skus"]=hosted_webp_count
         status["candidate_grid_external_source_only_unique_skus"]=external_source_only_count
+        status["publication_count_semantics"]={
+            "visible_candidate_skus":visible_count,
+            "hosted_github_webp_preview_skus":hosted_webp_count,
+            "external_source_only_candidate_skus":external_source_only_count,
+            "production_approved_skus":int(status.get("production_bucket_images",0)),
+            "repo_webp_file_paths":github_webp_file_paths,
+            "repo_unique_sku_filenames":len(github_webp_sku_ids),
+            "duplicate_or_retry_file_paths":max(0,github_webp_file_paths-len(github_webp_sku_ids)),
+            "note":"Generated files, unique SKU images, hosted preview candidates, external source references, and production-approved images are separate counts. Only selected candidate URLs resolving to tracked GitHub WebP files count as hosted previews."
+        }
+        status["legacy_metric_semantics"]={
+            "new_webp_files":"Historical cumulative generated-output counter; includes retries and duplicate SKU paths. Not a unique-SKU or live-gallery count.",
+            "new_html_embedded":"Legacy cumulative counter; not the current production-approved image count. Use image_reconciliation and publication_count_semantics."
+        }
         cur.execute("SELECT DISTINCT product_id FROM public.gramsetu_media_assets WHERE html_embedded=true")
         media_html_ids={str(r[0]) for r in cur.fetchall()}
         overlap_ids=github_sku_ids & media_html_ids
