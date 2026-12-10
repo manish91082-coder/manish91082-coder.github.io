@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T08:45:27.392558+00:00",
+  "updated_at": "2026-12-10T08:46:54.522Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next exact-manifest V7 run 48506777593 is running from committed manifest MANIFEST-AUTO-RETRY-20261210T084003Z.json. Prepare SUCCESS; 14/20 workers running, 6 queued, 0 failed. Previous run 48505589289: 7 retained preview candidates, 6 source-QA rejects, 72 no-clean-match. Main HTML has 155 verified static image references; production eligible 0.",
+  "site_status": "V7 run 48506777593 recovered with partial publication: 19/20 shard reports, one failed worker, five SKUs explicitly WORKER_SHARD_FAILED, four retained preview candidates, one source-QA rejected, 75 no-clean-match. Gallery and Neon sync SUCCESS; Pages deployed via run 48507656302. The failed shard SKUs remain in retry backlog. Production eligible 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -13956,19 +13956,20 @@
     "pending_or_skipped": 81,
     "dashboard_candidates_added": 4,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED",
-    "workflow_status": "SUCCESS",
-    "aggregate_status": "SUCCESS",
+    "status": "CANDIDATE_ONLY_PARTIAL_REVIEW_REQUIRED",
+    "workflow_status": "SUCCESS_PARTIAL",
+    "aggregate_status": "SUCCESS_WITH_MISSING_SHARDS",
     "gallery_published": true,
     "shards_completed": 19,
     "shards_total": 20,
     "shards_failed": 1,
     "source_qa_gate": "SOURCE_QA_REJECT-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v6",
-    "pages_deployment": "PENDING",
+    "pages_deployment": "SUCCESS",
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
-    "commons_license_sample": ""
+    "commons_license_sample": "",
+    "pages_deployment_run_id": 48507656302
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -14414,15 +14415,14 @@
     "rights_status": "UNKNOWN"
   },
   "pages_deployment_latest": {
-    "run_id": 48506601798,
-    "run_number": 1225,
-    "source_commit": "a22141daa68c3bd7a3846d47ad7b90386ced39f2",
+    "run_id": 48507656302,
+    "source_commit": "80dd1da7aaa40b36ca592eae6576eeaa5c11f1ed",
     "status": "SUCCESS",
     "build_status": "SUCCESS",
     "deploy_status": "SUCCESS",
-    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48506601798",
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48507656302",
     "live_http_independently_verified": false,
-    "note": "Pages deployment succeeded for the corrected 7-candidate gallery/status commit."
+    "note": "Pages deployed the partial V7 gallery with four retained preview candidates and five missing-shard SKUs held for retry."
   },
   "latest_resume_checkpoint": {
     "at": "2026-12-08T08:47:33.833Z",
@@ -15105,13 +15105,13 @@
     "latest_v7_run_status": "SUCCESS",
     "next_wave_policy": "BRAND-FREE-v2 + PRODUCT-ONLY-v1 + SKU-FORM-GATES-v6 + SOURCE_QA_REJECT-v2 + WIKIMEDIA-COMMONS-v1 + V7-FILTER-REASONS-v1",
     "next_wave_limit": 200,
-    "requeue_failed_run_id": 48055972269,
+    "requeue_failed_run_id": 48506777593,
     "requeue_allowed": true,
     "last_successful_v7_run_id": 48505589289,
     "requeue_ids": 200,
-    "requeue_reason": "Known worker syntax failure; attempts reset; use prior successful run only for backlog reconciliation.",
+    "requeue_reason": "Partial aggregate published 19/20 shard reports; five missing shard SKUs explicitly recorded as WORKER_SHARD_FAILED and retained for retry.",
     "active_v7_run_id": 48506777593,
-    "active_v7_run_status": "IN_PROGRESS",
+    "active_v7_run_status": "COMPLETED_PARTIAL",
     "retry_backlog": 85,
     "retry_backlog_before_next_dispatch": 781,
     "last_dispatcher_source_run_id": "48505589289",
@@ -15125,7 +15125,8 @@
     "orphan_manifest_cleanup_commit": "6a8d8dd233dfc2bb84dcc6b619e078bb3f3a9084",
     "note": "165-SKU wave completed: 10 candidates, 5 rejected after pixel audit, 5 preview-only with rights UNKNOWN, 155 pending. Manual source rejects are non-terminal and will be requeued for alternative-source retries.",
     "last_source_run_id": "48360587546",
-    "manual_source_retry_reset_ids": 85
+    "manual_source_retry_reset_ids": 85,
+    "last_reconciled_v7_run_id": 48506777593
   },
   "failed_v7_run": {
     "run_id": 48055972269,
@@ -15137,7 +15138,7 @@
     "requeue_resolved": true
   },
   "active_v7_wave": {
-    "run_id": "48506777593",
+    "run_id": 48506777593,
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261210T084003Z.json",
     "requested_skus": 85,
     "shards_total": 20,
@@ -15150,19 +15151,20 @@
     "commons_fallback": "WIKIMEDIA-COMMONS-v1",
     "filter_reasons_version": "V7-FILTER-REASONS-v1",
     "previous_wave_overlap": 0,
-    "active_shards": 14,
-    "queued_shards": 6,
-    "failed_shards": 0,
+    "active_shards": 0,
+    "queued_shards": 0,
+    "failed_shards": 1,
     "aggregate_status": "SUCCESS_WITH_MISSING_SHARDS",
     "gallery_published": true,
     "candidate_images": 4,
-    "source_qa_rejected": null,
-    "no_clean_match": null,
+    "source_qa_rejected": 1,
+    "no_clean_match": 75,
     "pending_or_skipped": 81,
     "production_eligible": 0,
     "source_run_id": "48505589289",
     "shards_failed": 1,
-    "missing_shard_skus": 5
+    "missing_shard_skus": 5,
+    "worker_shard_failed": 5
   },
   "image_reconciliation": {
     "github_image_file_paths": 1433,
