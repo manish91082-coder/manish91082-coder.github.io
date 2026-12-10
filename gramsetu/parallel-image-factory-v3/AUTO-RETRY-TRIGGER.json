@@ -1,11 +1,11 @@
 {
   "project": "GramSetu",
-  "trigger": "continue safe missing-or-unselected image replacement after V7 run 48521703855",
+  "trigger": "run runtime-validated retry dispatcher after ABC-I blocker audit",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-10T10:11:32.553Z",
-  "retry_attempt": 41,
-  "note": "ROUND 26: V7 run 48521703855 completed 60 SKUs, 20/20 shards; 1 candidate retained, 0 rejected, 59 no-clean-match. Hosted previews now 559, external-only 98, unique repo SKU filenames 720. Keep selected valid hosted previews out of discovery; unselected/possibly incorrect repo files remain eligible for replacement. Exact rejected source URLs remain excluded.",
+  "created_at": "2026-12-10T12:33:24.153Z",
+  "retry_attempt": 42,
+  "note": "ROUND 27: dispatcher use-before-definition was fixed; GitHub preflight run 48546704020 passed Python compilation and policy checks. Last successful source V7 48521703855 processed 60 SKUs (1 retained, 59 no-clean-match). Persistent retry backlog is 60. Re-run bounded dispatcher now; only proceed to next V7 run after dispatcher queue build, commit, and main manifest visibility succeeds. Do not report publication goal complete until all exit criteria pass.",
   "source_run_id": "48521703855",
-  "next_step": "Dispatch remaining safe pending/unselected SKUs with next V7 search attempt; regenerate and commit candidate and QA-pass HTML galleries through updated workflow staging."
+  "next_step": "Execute corrected dispatcher. Confirm READY with manifest path and selected <=200 IDs; ensure unique IDs; commit state/manifest/status; dispatch exact committed 20-worker manifest; then reconcile Neon + GitHub + Pages."
 }
