@@ -1,0 +1,390 @@
+{
+  "batch": "GRAMSETU-AUTO-RETRY-20261210T084736Z",
+  "created_at": "2026-12-10T08:47:36.033077+00:00",
+  "source": "Autonomous retry queue from successful V7 run 48506777593; bounded backlog from canonical 1,110-SKU master.",
+  "baseline_release": "v1.50 Batch42C",
+  "baseline_total_skus": 1203,
+  "eligible_refresh_queue": 1110,
+  "source_queue_size": 17,
+  "requested_skus": 17,
+  "retry_attempt_limit": 6,
+  "retry_wave": "AUTO-RETRY-20261210T084736Z",
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "review_only": true,
+    "human_approval_required": true,
+    "production_eligible": false,
+    "candidate_gallery_auto_publish": true,
+    "production_rights_and_semantic_qa_required": true,
+    "generic_product_text_allowed": true,
+    "plain_unbranded_packaging_allowed": false,
+    "brand_like_ocr_reject": true,
+    "rights_blocks_preview": false,
+    "rights_blocks_production": true,
+    "version": "BRAND-FREE-v2",
+    "product_form_gate_version": "SKU-FORM-GATES-v6",
+    "strict_source_title_product_form_match": true,
+    "hindi_name_alias_expansion": true,
+    "non_product_source_pages_reject": true,
+    "local_food_exact_dish_match": true,
+    "artisan_material_and_object_form_match": true,
+    "packaging_and_kit_completeness_match": true,
+    "plain_unbranded_label_allowed": false,
+    "packaging_images_allowed": false,
+    "product_only_image_required": true,
+    "source_qa_gate": "SOURCE_QA_REJECT-v2",
+    "filter_reasons_version": "V7-FILTER-REASONS-v1",
+    "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+  },
+  "items": [
+    {
+      "product_id": "FRD-062",
+      "product_name": "शहद",
+      "category_group": "pantry",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://favpng.com/png_view/sauces-cuisine-honey-background-png/rBhtPgch",
+        "https://estonfoods.com.ng/shop/pure-natural-honey/",
+        "https://healthjade.com/health-benefits-honey/",
+        "https://swanvalleyhoney.com.au/amazing-facts-of-organic-raw-honey/",
+        "https://www.walmart.com/ip/unbranded-Honey-Dispenser-Rabbit-Milk-Jug-Creamer-Coffee-Pot-Cream-Coffee-Cup-Ceramics-White-95X4-5CM-2-Pcs/11255856076"
+      ],
+      "manual_rejected_source_titles": [
+        "Honey Background, PNG, 1440x900px, Watercolor, Cuisine, Food, Fruit, Fruit Preserves Download Free",
+        "Natural Honey (unbranded) - Eston Foods",
+        "Health Benefits of Honey - Is Manuka Honey Better?",
+        "Organic Raw Honey | 11 Amazing Facts & Benefits",
+        "unbranded Honey Dispenser Rabbit Milk Jug Creamer Coffee Pot Cream Coffee Cup Ceramics White"
+      ],
+      "selection_reason": "no clean match in prior run 48506777593; autonomous retry 2/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-02-016",
+      "product_name": "गोबर राख (Cow Dung Ash)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://aarambh.health/products/cow-dung-ash-bronze-copper",
+        "https://www.indiamart.com/proddetail/cow-dung-pot-gobar-gamla-2849324898391.html",
+        "https://www.indiamart.com/proddetail/cow-dung-gobar-kande-2850624518773.html"
+      ],
+      "manual_rejected_source_titles": [
+        "Aarambh® Cow Dung Ash (Bronze & Copper) – Aarambh Health",
+        "Cow Dung Pot Gobar Gamla at Rs 50/piece | Cow Dung Log Making Machine",
+        "Cow Dung gobar kande at Rs 2.5/piece | Cow waste in Akalkot"
+      ],
+      "selection_reason": "no clean match in prior run 48506777593; autonomous retry 2/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-04-059",
+      "product_name": "ऑर्गेनिक एक्सपोर्ट कॉम्बो (Organic Export Combo)",
+      "category_group": "biogas",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.theorganicoclinique.store/product/unbranded-skincare-products-combo-glow-even-tone-range/",
+        "https://organic-export.tumblr.com/"
+      ],
+      "manual_rejected_source_titles": [
+        "Unbranded Skincare Products Combo – Glow & Even-Tone Range – The Organic Clinique",
+        "Organic Export"
+      ],
+      "selection_reason": "no clean match in prior run 48506777593; autonomous retry 2/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "MP-0015",
+      "product_name": "Dewas Bamboo - artisan collection",
+      "category_group": "crafts",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.indiamart.com/proddetail/bamboo-sticks-2856628635491.html",
+        "https://www.indiamart.com/proddetail/bamboo-spares-and-crafting-kit-2853057499212.html"
+      ],
+      "manual_rejected_source_titles": [
+        "8 Inch Bamboo Sticks at ₹ 115/piece in Dewas | ID: 2856628635491",
+        "Bamboo spares and crafting kit at ₹ 21500/piece | Craft Kit in Dewas"
+      ],
+      "selection_reason": "no clean match in prior run 48506777593; autonomous retry 2/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "MP-0175",
+      "product_name": "custom size textile décor",
+      "category_group": "textiles",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://starkefabric.com/product/",
+        "https://textileprint.ie/",
+        "https://newbeihai.en.made-in-china.com/product/ctTUpnlYWQVg/China-Custom-Super-Soft-Fabric-Textile-Raw-Material-100-Polyester-Double-Sided.html",
+        "https://yimage.squarespace.com/"
+      ],
+      "manual_rejected_source_titles": [
+        "Custom Fabric | OEM/ODM Textile Manufacturer Factory",
+        "Custom Workwear & Branded Clothing | Textile Print",
+        "Custom Super Soft Fabric Textile Raw Material 100 Polyester Double Sided",
+        "Custom Fabric Printing | Textile Printing - YIMAGE"
+      ],
+      "selection_reason": "no clean match in prior run 48506777593; autonomous retry 2/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "OPP-0053",
+      "product_name": "मूंगफली तेल",
+      "category_group": "pantry",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.rawjoy.us/products/whole-green-gram-moong-mung-small-beans-55-lb-microgreens-sprouting-salad-seeds",
+        "https://www.indiamart.com/proddetail/green-moong-dhal-2854548801073.html"
+      ],
+      "manual_rejected_source_titles": [
+        "Whole Green Gram Moong Mung Small Beans 55 lb Microgreens Sprouting Salad Seeds",
+        "Green Moong Dhal at ₹ 88/kg | Green Mung Bean in Chennai | ID ..."
+      ],
+      "selection_reason": "no clean match in prior run 48506777593; autonomous retry 2/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-01-047",
+      "product_name": "व्हे प्रोटीन बेस (Liquid Whey)",
+      "category_group": "dairy",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://blog.lafitness.com/2018/07/24/lets-talk-liquid-whey-protein/",
+        "https://curiouscolumnist.blogspot.com/2016/10/finding-whey-how-science-changed-whey.html"
+      ],
+      "manual_rejected_source_titles": [
+        "Let’s Talk: Liquid Whey Protein - Living Healthy",
+        "The Curious Columnist : Finding a Whey: How Science Changed the Whey"
+      ],
+      "selection_reason": "no clean match in prior run 48506777593; autonomous retry 3/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-04-005",
+      "product_name": "संपीड़ित बायोगैस (Compressed Biogas)",
+      "category_group": "biogas",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.indiamart.com/proddetail/commercial-compressed-biogas-plant-2854575059455.html",
+        "https://www.tradeindia.com/products/compressed-biogas-plant-c13104633.html"
+      ],
+      "manual_rejected_source_titles": [
+        "Commercial Compressed Biogas Plant at ₹ 350000000/plant | Biogas Plant ...",
+        "Compressed Biogas Plant - Feature: High Performance"
+      ],
+      "selection_reason": "no clean match in prior run 48506777593; autonomous retry 3/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "LOCAL-0067",
+      "product_name": "जबलपुर पोहा-जलेबी",
+      "category_group": "local-food",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://commons.wikimedia.org/wiki/File%3AFlattened_rice_under_a_microscope_1.jpg",
+        "https://curlytales.com/best-spots-for-poha-jalebi-in-indore-for-an-authentic-breakfast-experience/",
+        "https://www.tradeindia.com/products/flattened-rice-8620104.html"
+      ],
+      "manual_rejected_source_titles": [
+        "Flattened rice under a microscope 1.jpg",
+        "7 Best Spots For Poha-Jalebi In Indore For An Authentic Breakfast ...",
+        "White Poha - 100% Pure Dried Flattened Rice | Preservative-free"
+      ],
+      "selection_reason": "no clean match in prior run 48506777593; autonomous retry 3/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "MP-0172",
+      "product_name": "fabric accessories",
+      "category_group": "crafts",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.contrado.co.uk/blog/bespoke-wedding-fabric-and-accessories-how-bridal-designers-use-contrado/",
+        "https://srgcreations.com.au/product/fabric-gift-items/",
+        "https://www.fabricxedge.com/product/poly-patch-twill-fabric-18-x-10-yd-rolls-black/",
+        "https://www.canvascompany.co.nz/product-category/outdoor-fabric-accessories/outdoor-fabric/"
+      ],
+      "manual_rejected_source_titles": [
+        "Bespoke Wedding Fabric & Accessories | Contrado",
+        "Fabric Gift Items | SRG Creations",
+        "Poly Patch Twill Fabric 18″ x 10 yd Rolls Black | Fabric Accessories",
+        "Outdoor Fabric - The Canvas Company"
+      ],
+      "selection_reason": "no clean match in prior run 48506777593; autonomous retry 3/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "MP-0251",
+      "product_name": "ग्वालियर handmade carpet / rugs",
+      "category_group": "textiles",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.ikea.com/in/en/cat/handmade-carpets-39267/",
+        "https://www.1stdibs.com/furniture/rugs-carpets/western-european-rugs/handmade-carpet-rugs-exceptional-antique-british-axminster-art-deco-rugs/id-f_7701973/"
+      ],
+      "manual_rejected_source_titles": [
+        "Buy Handmade Rugs at Best Prices in India| IKEA - IKEA",
+        "Handmade Carpet Rugs, Exceptional Antique British Axminster, Art Deco"
+      ],
+      "selection_reason": "no clean match in prior run 48506777593; autonomous retry 3/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "CRAFT-0057",
+      "product_name": "खजुराहो मंदिर miniature / architectural model",
+      "category_group": "crafts",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.vam.ac.uk/blog/projects/working-in-miniature-the-use-of-models-in-contemporary-architectural-practice-some-examples",
+        "https://juweimodel.en.made-in-china.com/product/UXuELorjYAWV/China-Miniature-Architectural-Model-Making-JW-62-.html",
+        "https://makerworld.com/en/models/427754-miniature-building-model"
+      ],
+      "manual_rejected_source_titles": [
+        "Working in miniature: the use of models in contemporary architectural practice, some examples ...",
+        "Miniature Architectural Model Making (JW-62) - 2026 Architectural Model Building, Commercial ...",
+        "Miniature building model - Free 3D Print Model - MakerWorld"
+      ],
+      "selection_reason": "no clean match in prior run 48506777593; autonomous retry 4/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-01-078",
+      "product_name": "दूध पाक (Doodh Pak)",
+      "category_group": "dairy",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.indiamart.com/proddetail/doodh-pak-19191944897.html",
+        "https://www.funfoodfrolic.com/?m=0"
+      ],
+      "manual_rejected_source_titles": [
+        "Macwins food Doodh Pak, Packaging Size: 78g at ₹ 180/packet in Surat",
+        "Doodh Pak is a classic Gujarati sweet dish"
+      ],
+      "selection_reason": "no clean match in prior run 48506777593; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "KBR-01-103",
+      "product_name": "लैक्टोज पाउडर (Lactose Powder)",
+      "category_group": "dairy",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://modernistpantry.com/products/lactose-powder.html",
+        "https://theoasisofhealth.com/products/now-real-food-lactose-powder-1-pound-6940-3-pack"
+      ],
+      "manual_rejected_source_titles": [
+        "Lactose Powder - Modernist Pantry, LLC",
+        "Now Real Food Lactose Powder 1 Pound - 6940 - 3"
+      ],
+      "selection_reason": "no clean match in prior run 48506777593; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "LOCAL-0061",
+      "product_name": "नीमच हरी अफीम पत्ती भाजी (culinary reference only)",
+      "category_group": "local-food",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.qclabels.com/reference-only-labels",
+        "https://www.qclabels.com/Calibration-Status-Labels/For-Reference-Only/SKU-QC-171-WO200"
+      ],
+      "manual_rejected_source_titles": [
+        "For Reference Only Labels, Custom Special Condition Labels",
+        "For Reference Only Calibration Labels, Red On White, SKU - QC-171-WO200"
+      ],
+      "selection_reason": "no clean match in prior run 48506777593; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "MP-0038",
+      "product_name": "Rewa Bamboo - artisan collection",
+      "category_group": "crafts",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.indiamart.com/proddetail/long-green-bamboo-2854512392030.html",
+        "https://www.aajjo.com/product/8inch-bamboo-stick-in-rewa-vrinda-industries"
+      ],
+      "manual_rejected_source_titles": [
+        "Pine Wood Long Green Bamboo at best price in Rewa | ID: 2854512392030",
+        "8inch Bamboo Stick Price & Specifications | Vrinda Industries – Rewa"
+      ],
+      "selection_reason": "no clean match in prior run 48506777593; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    },
+    {
+      "product_id": "OPP-0111",
+      "product_name": "मल्टीपर्पज क्लीनर",
+      "category_group": "homecare",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.choice.com.au/products/home-and-living/laundry-and-cleaning/surface-cleaners/aktivo-all-purpose-cleaner",
+        "https://www.ecototal.com.au/product/shop/all-purpose-cleaner/",
+        "https://www.tradeindia.com/products/multipurpose-cleaner-9556978.html"
+      ],
+      "manual_rejected_source_titles": [
+        "Aktivo All Purpose Cleaner review - CHOICE",
+        "All Purpose Cleaner | Natural and Safe | ECOTotal Australia",
+        "Multipurpose Cleaner at Best Price in Coimbatore, Tamil Nadu | Dr Clean"
+      ],
+      "selection_reason": "no clean match in prior run 48506777593; autonomous retry 5/6; curated source-page first when present; Bing Images fallback enabled"
+    }
+  ]
+}
