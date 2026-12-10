@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T12:56:36.580Z",
+  "updated_at": "2026-12-10T13:00:57.752Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "10 Dec 2026 engineering checkpoint: ABC-I blocker register maintained. Current 657 visible candidate SKUs, 561 hosted WebP previews, 96 external-only candidates; GitHub tree 1,519 WebP paths / 720 SKU filename IDs / 799 retry duplicates. 0 production-approved. Master 1,110/1,110 attempted; 500 at attempt 6, exhausted state 563, source QA holds 82, current backlog 57. Last completed V7 48548207138: 57 requested, 1 candidate, 56 no-clean-match, 20/20 shards, Neon/gallery success. Latest dispatcher 48550575747 returned NO_RETRY_IDS because all 57 latest-manifest IDs were attempt 6/6; no new run dispatched. Category-specific Openverse/Commons queries committed, but preflight has no fresh green run; two previous failures 48548815828 and 48549230464. Pages last deployed successfully via 48550086836. Next execution: fresh passing preflight, distinct strategy-version 20-SKU category canary, then scale only on evidence.",
+  "site_status": "10 Dec 2026: ABC-I re-audit complete; additional blockers J-Q recorded in BULK-IMAGE-COMPLETION-PLAN.md. Current candidates 657 visible / 561 GitHub-hosted WebP previews / 96 external-only; 0 production-approved. GitHub tree 1,519 WebP paths / 720 unique SKU filenames / 799 duplicate-retry paths. Last completed V7 run 48548207138: 57 requested, 1 candidate, 56 no-clean-match, 20/20 shards, aggregate/gallery/Neon success. Dispatcher 48550575747 returned NO_RETRY_IDS, no new V7 wave. Preflight bug fixed at 79b230b41e708513cb22aa7776e7c8545acfde5b; fresh preflight run 48551422426 SUCCESS. Pages latest commit deployment still requires verification. Neon public snapshot remains stale (12:43:37Z vs canonical status 12:56:36Z at audit); snapshot watermark reconciliation remains open. Retry ledger: 1,110 IDs, attempts histogram 1:259, 2:124, 3:211, 4:12, 5:4, 6:500; status exhausted counter 563 differs by 63 and needs explicit-ID reconciliation. Next: reconcile retry IDs and Neon snapshot watermark, then strategy-versioned 20-SKU Openverse/Commons canary; do not reset historical counters or claim preview candidates as production images.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -17219,5 +17219,50 @@
       },
       "remaining": "Separate historical gallery from live catalogue, and stamp each panel with generated_at/source_generation."
     }
+  },
+  "engineering_blocker_audit": {
+    "updated_at": "2026-12-10T13:00:57.752Z",
+    "plan": "gramsetu/BULK-IMAGE-COMPLETION-PLAN.md",
+    "blockers": {
+      "A": "PARTIAL: candidate/hosted/external/production counts separated",
+      "B": "VERIFIED: dispatcher fresh-unattempted logic previously fixed; latest dispatcher now correctly returns NO_RETRY_IDS",
+      "C": "OPEN: 1,519 WebP paths vs 720 unique SKU filenames; 799 retry duplicates",
+      "D": "PARTIAL: GitHub and Neon sync works per run; global snapshot watermark stale",
+      "E": "PARTIAL: QA-first candidate selection implemented; parity still requires verification",
+      "F": "OPEN: live browser/network render verification incomplete",
+      "G": "OPEN: retry exhaustion/accounting discrepancy; 500 attempt-6 vs 563 exhausted counter",
+      "H": "OPEN: no shared commit/run watermark across GitHub, Neon and Pages",
+      "I": "OPEN: static 79 SKU image refs vs dynamic 657 candidate cards; surfaces need clear labels",
+      "J": "FIXED_AND_VERIFIED: NameError sync preflight regression; run 48551422426 SUCCESS",
+      "K": "OPEN: Neon snapshot updated 12:43:37Z, canonical status 12:56:36Z at audit",
+      "L": "OPEN: retry strategy saturation and 63-ID exhausted counter mismatch",
+      "M": "OPEN: 0 rights-cleared and 0 human-approved production assets",
+      "N": "OPEN: successful dispatcher with NO_RETRY_IDS must not be interpreted as image wave",
+      "O": "OPEN: candidate and media_assets ledgers require SKU/path/hash/run-watermark join",
+      "P": "OPEN: static and dynamic catalogue render counts require live browser/network validation",
+      "Q": "OPEN: CONTINUITY.md and status.json had baseline/policy drift; canonical status must regenerate continuity"
+    },
+    "current_counts": {
+      "visible_candidates": 657,
+      "hosted_webp_preview_skus": 561,
+      "external_only_skus": 96,
+      "production_approved": 0,
+      "github_webp_paths": 1519,
+      "unique_sku_filenames": 720,
+      "duplicate_retry_paths": 799
+    }
+  },
+  "preflight_validation": {
+    "run_id": "48551422426",
+    "status": "SUCCESS",
+    "commit": "79b230b41e708513cb22aa7776e7c8545acfde5b",
+    "verified_at": "2026-12-10T13:00:57.752Z",
+    "root_cause": "NameError: sync not defined in older workflow run revisions; explicit sync and retry_state loads added."
+  },
+  "latest_pages_deployment": {
+    "run_id": "48551058942",
+    "status": "SUCCESS",
+    "commit": "c0484e65c65e39cbfdf1bdb358ce069e0ec5d56e",
+    "note": "This deployment predates the current preflight/workflow and status/continuity audit commits; verify latest Pages run separately."
   }
 }
