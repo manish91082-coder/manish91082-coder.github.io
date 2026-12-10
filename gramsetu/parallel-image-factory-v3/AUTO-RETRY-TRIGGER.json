@@ -1,11 +1,11 @@
 {
   "project": "GramSetu",
-  "trigger": "continue bounded retry after partial-success run 48506777593",
+  "trigger": "continue bounded retry after successful V7 run 48510865795",
   "max_wave": 200,
   "policy": "BRAND-FREE-v2",
-  "created_at": "2026-12-10T08:47:20.982Z",
-  "retry_attempt": 30,
-  "note": "ROUND 15 CONTINUATION: source run 48401293746 completed 20/20 shards and aggregate SUCCESS for 85 SKUs. Eleven raw candidates were published to review gallery; eight exact source/title mismatches were appended to manual_source_reject_sources in gramsetu/status.json (MP-0172, MP-0175, FRD-062, OPP-0111, KBR-01-103, LOCAL-0061, MP-0038, KBR-01-078). Retry only eligible backlog IDs with exact rejected URLs excluded; preserve product-only, brand-free, source-QA and rights gates. Candidate-only; no production promotion.",
-  "source_run_id": "48506777593",
-  "next_step": "Use recovered partial results: retry five WORKER_SHARD_FAILED SKUs and remaining pending/no-clean-match IDs; exact manual source exclusions remain active; dispatch exact manifest after main visibility check."
+  "created_at": "2026-12-10T09:06:35Z",
+  "retry_attempt": 31,
+  "note": "ROUND 16 CONTINUATION: V7 run 48510865795 completed 20/20 shards with aggregate SUCCESS for 21 retry SKUs. Two candidate-only images were published to the review gallery (MP-0172, CRAFT-0057); 19 SKUs remain NO_CLEAN_MATCH. Retry only pending/no-clean-match IDs from this exact successful run; preserve exact rejected-source exclusions, product-only form, brand-free OCR, source-QA and rights gates. Candidate-only; no production promotion.",
+  "source_run_id": "48510865795",
+  "next_step": "Consume gramsetu/parallel-image-factory-v3/runs/48510865795/gallery/results.json, retain the two review-only candidates, retry only the 19 pending/no-clean-match SKUs with exact rejected source URLs excluded, and dispatch the exact committed manifest after main visibility verification."
 }
