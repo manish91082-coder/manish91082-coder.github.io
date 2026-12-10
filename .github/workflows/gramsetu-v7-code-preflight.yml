@@ -42,7 +42,7 @@ jobs:
           assert "passes_critical_identity_gate" in worker
           assert "commons_image_search" in worker
           assert "openverse_image_search" in worker
-          assert '"license_type":"commercial"' in worker or '"license_type=\\"commercial\\"' in worker
+          assert '"license_type":"commercial"' in worker or '"license_type=\\\"commercial\\\"' in worker
           assert "min_overlap=2 if len(expected)>=2 else 1" in worker
           assert "SOURCE_QA_REJECT" in aggregate
           assert '"KBR-01-107"' in aggregate
