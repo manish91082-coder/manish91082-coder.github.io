@@ -1,10 +1,11 @@
 name: GramSetu Targeted Image Factory V7
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'gramsetu/parallel-image-factory-v3/EXECUTE-V7.json'
+    inputs:
+      manifest_path:
+        description: Exact committed V7 retry manifest path
+        required: true
+        type: string
 permissions:
   contents: write
   actions: read
@@ -19,6 +20,8 @@ jobs:
       manifest_path: ${{ steps.config.outputs.manifest_path }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -26,17 +29,28 @@ jobs:
         run: |
           python -m py_compile scripts/gramsetu_fast_image_wave_v7.py scripts/gramsetu_parallel_wave_aggregate_v7.py scripts/gramsetu_sync_v7_neon.py scripts/gramsetu_sync_v7_shard_neon.py
       - id: config
-        name: Load exact V7 request manifest
+        name: Validate exact committed V7 request manifest
+        env:
+          GRAMSETU_REQUEST_MANIFEST: ${{ inputs.manifest_path }}
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
-          import json
+          import json, os
           from pathlib import Path
           cfg=json.loads(Path("gramsetu/parallel-image-factory-v3/EXECUTE-V7.json").read_text(encoding="utf-8"))
-          path=cfg["manifest_path"]
-          if not Path(path).is_file():
-              raise SystemExit(f"V7_MANIFEST_NOT_FOUND: {path}")
-          print("manifest_path="+path)
+          requested=os.environ["GRAMSETU_REQUEST_MANIFEST"].strip()
+          canonical=str(cfg["manifest_path"])
+          if not requested or requested != canonical:
+              raise SystemExit(f"V7_MANIFEST_CONFIG_MISMATCH: input={requested!r} canonical={canonical!r}")
+          if not requested.startswith("gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-") or not requested.endswith(".json") or ".." in requested:
+              raise SystemExit(f"V7_MANIFEST_PATH_INVALID: {requested}")
+          if not Path(requested).is_file():
+              raise SystemExit(f"V7_MANIFEST_NOT_FOUND: {requested}")
+          manifest=json.loads(Path(requested).read_text(encoding="utf-8"))
+          if int(manifest.get("requested_skus",0)) != len(manifest.get("items",[])):
+              raise SystemExit("V7_MANIFEST_SKU_COUNT_MISMATCH")
+          print("manifest_path="+requested)
           print("request_id="+str(cfg.get("request_id","GRAMSETU-V7")))
+          print("manifest_skus="+str(len(manifest["items"])))
           PY
       - name: Validate incremental Neon sync credentials
         env:
@@ -72,6 +86,8 @@ jobs:
         shard: ${{ fromJson(needs.prepare.outputs.shards) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -122,6 +138,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/download-artifact@v4
         with:
           pattern: gramsetu-v7-${{ github.run_id }}-shard-*
@@ -138,8 +156,6 @@ jobs:
         run: echo "NEON_DATABASE_URL secret is not configured; GitHub status.json is updated, Neon sync skipped."
       - name: Rebase before merging run status
         run: |
-          # The aggregator edits status.json against the checkout snapshot.
-          # Discard only that local status edit before rebasing; the gallery remains.
           git checkout -- gramsetu/status.json
           git fetch origin main
           git rebase origin/main
