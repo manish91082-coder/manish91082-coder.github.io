@@ -228,3 +228,12 @@ Preflight is now green, but no new image wave is authorized yet. First reconcile
 - Code commit 4901c20037c51edca3c8237b528e4223d485c53a. Preflight run 48608330502 is the gate. Wait for green before changing the strategy trigger.
 - If green, run one new 20-SKU OPENVERSE-COMMONS-V2.2-CATEGORY-AUDIT canary with its own versioned attempt map. Keep legacy and V2/V2.1 history immutable. No automatic 50-SKU scale-up.
 - Baseline: 657 visible candidate SKUs, 562 hosted GitHub WebP previews, 95 external-only, 438 more hosted unique previews required, 0 production-approved.
+
+
+## 7.23 V2.2 provider/OCR audit and V2.3 correction — 10 December 2026
+- Run 48608750607 completed SUCCESS, 20/20 shards, Neon sync SUCCESS, Pages deployment 48608749705 SUCCESS. It produced one raw remote candidate but zero usable or hosted images; CRAFT-0088 (brass vajra) was rejected as the wrong Jhabua lacquerware product identity. No net hosted-preview gain.
+- Provider totals: DDGS 3,243; Bing 586; Openverse 0; Commons 148. Query attempts: DDGS 132, Bing 24, Openverse 43, Commons 48; provider errors 0. The V2 global results cap still short-circuited later providers on high-DDGS shards.
+- Download rejection totals: 42 OCR brand-like text, 5 low-resolution, 7 download/decode errors, 1 packaging marker; 55 source/OCR rejection samples retained. Short low-confidence OCR fragments may be texture noise, so V2.3 uses Tesseract word confidence >=65. The gate remains fail-closed for high-confidence unknown text and packaging markers.
+- V2.3 fixes: always run Bing/Openverse/Commons in V2 strategy with per-provider caps; confidence-aware OCR; percent-encoded Unicode-safe Referer; explicit lacquerware-vs-brass/vajra product-form rule.
+- Commit 6ec91e80b90774a4f709498aa14809ff9ae2453a. Preflight 48609992826 is the gate. If green, run one 20-SKU OPENVERSE-COMMONS-V2.3-PROVIDER-OCR canary with independent strategy attempts; no scale-up until results and audit samples justify it.
+- Baseline: 657 visible unique candidates, 562 hosted GitHub WebP previews, 95 external-only, 438 more hosted previews required, 0 production-approved.

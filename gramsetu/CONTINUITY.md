@@ -4358,3 +4358,15 @@
 - V2.2 code commit: 4901c20037c51edca3c8237b528e4223d485c53a. Preflight run 48608330502 was queued/in progress at checkpoint; do not dispatch V2.2 until it passes.
 - Current HTML baseline remains 657 visible unique candidate SKUs, 562 hosted GitHub WebP previews, 95 external-only, 438 additional hosted unique previews required. Production-approved remains 0. The 1,000-hosted-preview target and rights-cleared production approval remain separate.
 - Next: verify preflight 48608330502. If green, dispatch exactly one 20-SKU V2.2 canary using its own strategy counter. Review the new per-image rejection samples and actual candidate yield before any 50-SKU scale-up.
+
+
+## Strategy V2.2 canary result and V2.3 provider/OCR correction — 10 December 2026
+- Run 48608750607 completed SUCCESS: prepare passed, 20/20 shards passed, aggregate passed, Neon sync passed and Pages deployment 48608749705 succeeded.
+- Yield: 1 raw remote candidate, 0 usable candidates, 1 source-QA rejection, 20 no-clean-match, 0 hosted binaries and 0 production-approved. CRAFT-0088 returned an Etsy brass vajra handheld ritual object, not Jhabua lacquerware; Source-QA rejected it. It is not counted as an image.
+- Provider totals: DDGS 3,243; Bing 586; Openverse 0; Wikimedia Commons 148. Query attempts: DDGS 132, Bing 24, Openverse 43, Commons 48. Provider errors were zero. V2.2 did not unlock enough usable provider results.
+- Download rejections: 42 brand/non-generic OCR text, 5 low-resolution, 7 download/decode errors, 1 packaging marker. There are 55 bounded rejection samples. The OCR output contains many short, likely noise tokens (e.g. 3-letter fragments) on natural ingredient and textile images. V2.3 now uses Tesseract word confidence >=65 before treating OCR text as brand evidence and retains confidence-bearing audit samples. Brand/packaging gates remain active.
+- A second control-flow defect was confirmed: the global results>=8 break condition could stop Openverse after one query and skip Commons when DDGS had already found enough candidates. V2.3 runs Bing, Openverse and Commons in V2 mode regardless of DDGS result count, with independent provider caps.
+- A UnicodeEncodeError occurred in V2.1 when a non-ASCII source URL was used as the HTTP Referer. V2.3 uses requests.utils.requote_uri for a safe Referer.
+- Product identity gate gap: CRAFT-0088 (Jhabua lacquerware) accepted a brass vajra title based on broad ritual/object token overlap before Source-QA rejected it. V2.3 adds an explicit lacquerware form gate requiring lacquerware/lacquered-wood evidence and rejecting brass/vajra/metal/bronze matches.
+- V2.3 code commit: 6ec91e80b90774a4f709498aa14809ff9ae2453a. Preflight run 48609992826 is pending; do not dispatch V2.3 until green.
+- Current catalogue baseline remains 657 visible candidate SKUs, 562 hosted GitHub WebP previews, 95 external-only, 438 more hosted unique previews required, and 0 production-approved.

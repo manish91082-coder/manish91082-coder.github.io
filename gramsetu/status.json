@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-10T17:53:00.897973+00:00",
+  "updated_at": "2026-12-10T17:56:17.042Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Strategy V2 canary queued: 20 category-diversified SKUs; independent strategy counter; legacy attempts unchanged; Openverse broad licensed query + Wikimedia Commons simplified search; 20 workers; preview-only; production eligible 0.",
+  "site_status": "V2.2 run 48608750607 completed successfully: 20/20 shards, Neon sync and Pages deployment 48608749705 succeeded. Discovery produced one raw remote candidate but 0 usable/hosted candidates; CRAFT-0088 was rejected by Source-QA as wrong product identity. 20 SKUs no-clean-match; 0 production-approved. V2.2 diagnostics: DDGS 3,243; Bing 586; Openverse 0; Commons 148; 55 bounded rejection samples. V2.3 remediation committed: provider-diverse execution regardless of DDGS count, confidence-aware OCR, Unicode-safe Referer, and lacquerware product-form gate. Preflight 48609992826 pending.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -13806,7 +13806,7 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-10T17:48:11.398Z",
+    "at": "2026-12-10T17:56:17.042Z",
     "completed_batch": "V16 final OPP-0096 one-SKU",
     "workflow_run_id": "48017988778",
     "workflow_run_number": 19,
@@ -13841,7 +13841,7 @@
     "historical_count_delta": 45,
     "unmatched_master_skus": 0,
     "registry_coverage": "1110/1110",
-    "latest_completed_v7_run": "48589939102",
+    "latest_completed_v7_run": "48608750607",
     "latest_dispatcher_run": "48550575747",
     "latest_green_preflight": "48552066621",
     "strategy_v2_canary": {
@@ -13852,8 +13852,8 @@
       "no_clean_match": 19,
       "production_eligible": 0
     },
-    "latest_pages_deployment": "48589936171",
-    "next_step": "Wait for V2.2 code preflight 48608330502. If green, update AUTO-RETRY-TRIGGER.json to OPENVERSE-COMMONS-V2.2-CATEGORY-AUDIT and allow the existing dispatcher to launch one new 20-SKU canary. No scale-up until results and rejection samples are reviewed."
+    "latest_pages_deployment": "48608749705",
+    "next_step": "Wait for V2.3 code preflight 48609992826. If green, update AUTO-RETRY-TRIGGER.json to OPENVERSE-COMMONS-V2.3-PROVIDER-OCR and launch one 20-SKU canary. Review confidence-bearing OCR samples, provider counts and exact product identity before any scale-up."
   },
   "visual_brand_screen_candidates": 697,
   "v7_2_benchmark": {
@@ -13965,11 +13965,11 @@
     "source_qa_rejected_after_audit": 1,
     "worker_shard_failed": 0,
     "missing_shard_skus": 0,
-    "no_clean_match": 19,
+    "no_clean_match": 20,
     "pending_or_skipped": 20,
     "dashboard_candidates_added": 0,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED",
+    "status": "CANDIDATE_REJECTED_SOURCE_QA_ZERO_HOSTED_YIELD",
     "workflow_status": "SUCCESS",
     "aggregate_status": "SUCCESS",
     "gallery_published": true,
@@ -13978,10 +13978,12 @@
     "shards_failed": 0,
     "source_qa_gate": "SOURCE_QA_REJECT-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v6",
-    "pages_deployment": "PENDING",
+    "pages_deployment": "SUCCESS",
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
-    "commons_license_sample": ""
+    "commons_license_sample": "",
+    "pages_deployment_run_id": "48608749705",
+    "neon_sync": "SUCCESS"
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -17235,7 +17237,7 @@
     }
   },
   "engineering_blocker_audit": {
-    "updated_at": "2026-12-10T17:48:11.398Z",
+    "updated_at": "2026-12-10T17:56:17.042Z",
     "plan": "gramsetu/BULK-IMAGE-COMPLETION-PLAN.md",
     "blockers": {
       "A": "PARTIAL: candidate/hosted/external/production counts separated",
@@ -17255,9 +17257,9 @@
       "O": "OPEN: candidate and media_assets ledgers require SKU/path/hash/run-watermark join",
       "P": "OPEN: static and dynamic catalogue render counts require live browser/network validation",
       "Q": "OPEN: CONTINUITY.md and status.json had baseline/policy drift; canonical status must regenerate continuity",
-      "R": "OPEN / REMEDIATION COMMITTED: V2.1 produced 0/20 accepted images despite 20/20 successful shards. Exact root causes include category label mismatches against provider_terms (crafts/textiles/spices/grains/flours/pulses/homecare) and V2 Openverse using only one non-category query. V2.2 adds normalized category aliases and three category-aware Openverse queries plus a fourth Commons query; awaiting preflight.",
-      "S": "REMEDIATION COMMITTED / PREFLIGHT PENDING: V2.1 retained aggregate rejection counts but not per-image evidence. V2.2 now records bounded source URL/title/provider, OCR tokens, packaging markers, dimensions and download exception samples without relaxing brand/product/rights gates.",
-      "T": "OPEN: 159 unique GitHub WebP SKU files are not selected in visible hosted grid: 80 rejected, 65 remote candidate, 10 pending, 3 WEBP_READY and 1 HTML_EMBEDDED; do not auto-publish without source/QA reconciliation.",
+      "R": "PARTIALLY REMEDIATED: category aliases and multi-query Openverse/Commons are present, but V2.2 logs prove provider early-exit still starves Openverse/Commons when DDGS reaches the global 8-result cap. V2.3 now runs Bing/Openverse/Commons for the V2 strategy with per-provider caps.",
+      "S": "REMEDIATION COMMITTED: V2.3 adds Tesseract word-confidence threshold (>=65) and confidence-bearing rejection samples; V2.2's 42 OCR text rejects included many short OCR-noise tokens, which need confidence-aware classification. No OCR/brand gate is removed.",
+      "T": "REMEDIATION COMMITTED: V2.1 surfaced UnicodeEncodeError when non-ASCII source-page URLs were used as Referer headers; V2.3 percent-encodes Referer URLs. CRAFT-0088 was a brass vajra, not Jhabua lacquerware; V2.3 adds a specific lacquerware form gate.",
       "U": "RESOLVED: V7 prepare accepts both AUTO-RETRY and STRATEGY-V2-CANARY manifest prefixes.",
       "V": "RESOLVED: aggregate now runs only when prepare succeeds; no empty-manifest aggregate failure.",
       "W": "OPEN: Ubuntu 26.04 runner image exposed only Microsoft apt repositories; Tesseract install failed and worker logs reported OCR binary unavailable. Pin OCR workers/preflight to Ubuntu 24.04 and fail-fast on Tesseract verification.",
@@ -17381,6 +17383,62 @@
     },
     "neon_sync": "SUCCESS",
     "pages_deployment": "SUCCESS",
+    "legacy_retry_history_preserved": true,
+    "automatic_scale_up": false
+  },
+  "strategy_v2_2_canary": {
+    "strategy_version": "OPENVERSE-COMMONS-V2.2-CATEGORY-AUDIT",
+    "run_id": "48608750607",
+    "requested_skus": 20,
+    "shards_completed": 20,
+    "raw_candidate_images": 1,
+    "usable_candidate_images": 0,
+    "source_qa_rejected": 1,
+    "no_clean_match": 20,
+    "production_eligible": 0,
+    "provider_raw_results": {
+      "DDGS": 3243,
+      "Bing": 586,
+      "Openverse": 0,
+      "Commons": 148
+    },
+    "provider_query_attempts": {
+      "DDGS": 132,
+      "Bing": 24,
+      "Openverse": 43,
+      "Commons": 48
+    },
+    "provider_errors": {
+      "DDGS": 0,
+      "Bing": 0,
+      "Openverse": 0,
+      "Commons": 0
+    },
+    "download_rejections": {
+      "brand_or_non_generic_ocr_text": 42,
+      "low_resolution": 5,
+      "download_or_decode_error": 7,
+      "packaging_marker": 1
+    },
+    "download_rejection_samples": 55,
+    "filter_rejects": {
+      "identity_overlap": 1249,
+      "non_product_source": 243,
+      "bad_image_url": 244,
+      "source_blocked": 676,
+      "material_evidence_missing": 440,
+      "duplicate_image_url": 449,
+      "non_product_or_bad_image_url": 98,
+      "commons_license_not_commercial_compatible": 16,
+      "product_form_gate": 97,
+      "critical_identity_gate": 3
+    },
+    "neon_sync": "SUCCESS",
+    "pages_deployment": "SUCCESS",
+    "candidate_id": "CRAFT-0088",
+    "candidate_source": "Etsy brass vajra handheld ritual object",
+    "candidate_decision": "REJECTED_SOURCE_QA_WRONG_PRODUCT_IDENTITY",
+    "hosted_binaries": 0,
     "legacy_retry_history_preserved": true,
     "automatic_scale_up": false
   }
