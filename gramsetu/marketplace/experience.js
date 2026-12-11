@@ -305,6 +305,10 @@ import "./app.js";
     var modalRoot = document.getElementById("modal-root") || document.body;
     modalRoot.innerHTML = '<div class="gs-modal-backdrop" data-gs-close><section class="gs-modal" role="dialog" aria-modal="true" aria-label="Image review details"><div class="gs-modal-head"><div><p class="gs-kicker">VISUAL QA PREVIEW ONLY</p><h3>' + esc(asset.name) + '</h3></div><button class="gs-action" type="button" data-gs-close>बंद करें ×</button></div><img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + '"><div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Batch</small><b>' + esc(asset.batch) + '</b></div><div><small>Resolution</small><b>' + esc(asset.width) + ' × ' + esc(asset.height) + '</b></div><div><small>Rights</small><b style="color:#98601a">PENDING_REVIEW</b></div></div><p class="gs-form-note" style="margin-top:12px">यह image visual / brand / product-form preview है। Source licence और rights clearance अलग से pending है। Human approval के बिना इसे consumer listing या advertisement में उपयोग नहीं किया जाएगा।</p><small class="gs-muted">SHA-256: ' + esc(asset.sha256) + '</small></section></div>';
   }
+  function titleMapFallback(role, sub) {
+    var names = {customer:"ग्राहक कार्यक्षेत्र",producer:"उत्पादक कार्यक्षेत्र",seller:"विक्रेता संचालन",partner:"स्थानीय सेवा केंद्र",franchise:"क्षेत्रीय संचालन",ops:"केंद्रीय संचालन"};
+    return (names[role] || "GramSetu") + " / " + sub;
+  }
   function renderWorkspace() {
     if (!state.catalogue) return;
     var path = hashPath();
@@ -320,7 +324,16 @@ import "./app.js";
     });
     var host = document.createElement("div");
     host.id = "gs-workspace-experience";
-    host.innerHTML = rolePage(role, sub);
+    try {
+      host.innerHTML = rolePage(role, sub);
+    } catch (error) {
+      window.__gsExperienceRenderErrors = window.__gsExperienceRenderErrors || [];
+      window.__gsExperienceRenderErrors.push({ role: role, sub: sub, message: String(error && error.message || error) });
+      console.error("GramSetu workspace render failed:", role, sub, error);
+      host.innerHTML = pageHead("WORKSPACE / " + role, titleMapFallback(role, sub), "इस demo page को तैयार करते समय एक UI error आया। इस पृष्ठ का error log सुरक्षित किया गया है।") +
+        '<div class="gs-image-warning gs-render-error" data-gs-render-error="' + esc(role + "/" + sub) + '"><b>इस पृष्ठ का UI अभी तैयार नहीं हुआ।</b><p>' + esc(String(error && error.message || error)) + '</p><small>इस error को QA में पकड़कर ठीक करना बाकी है। कोई backend request या transaction नहीं हुआ।</small></div>' +
+        '<div class="gs-action-row"><a class="gs-action" href="#/workspace/ops/overview">Operations overview पर लौटें</a><a class="gs-action" href="#/help">सहायता</a></div>';
+    }
     content.appendChild(host);
   }
   function decorateHeader() {
