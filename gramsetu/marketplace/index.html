@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173F6B">
+  <meta name="description" content="GramSetu: मध्य प्रदेश के स्थानीय उत्पाद, विशेष खाद्य स्वाद, कला, हस्तशिल्प और उत्पादकों का भरोसेमंद बाज़ार।">
+  <meta name="color-scheme" content="light">
+  <title>GramSetu | मध्य प्रदेश का अपना बाज़ार</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app-main">मुख्य सामग्री पर जाएँ</a>
+  <div class="preview-banner" role="status">
+    <span class="pulse-dot"></span>
+    <span><strong>GramSetu अनुभव संस्करण</strong> · अभी उत्पाद खोजें, पेज और डैशबोर्ड देखें · असली ऑर्डर/भुगतान सक्रिय नहीं</span>
+    <button class="banner-close" type="button" data-action="dismiss-banner" aria-label="सूचना छिपाएँ">×</button>
+  </div>
+  <div id="app-root">
+    <div class="boot-screen">
+      <div class="boot-mark">ग</div>
+      <div class="boot-title">GramSetu</div>
+      <p>मध्य प्रदेश का अपना बाज़ार खुल रहा है…</p>
+      <div class="boot-line"><i></i></div>
+    </div>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div id="modal-root"></div>
+  <script type="module" src="./app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
