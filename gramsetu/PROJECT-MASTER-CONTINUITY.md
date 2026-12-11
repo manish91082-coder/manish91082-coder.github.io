@@ -1,7 +1,7 @@
 # GramSetu — Project Master Continuity & Delivery Constitution
 
 **Project:** GramSetu  
-**Product scope:** Madhya Pradesh village-origin B2C commerce + producer network + territorial franchise/last-mile ecosystem  
+**Product scope:** Madhya Pradesh 3-division B2C commerce (Village-Origin, MP Local Special Foods, MP Arts/Crafts/Handloom) + producer network + territorial franchise/last-mile ecosystem + AI-assisted operations  
 **Owner:** Project owner  
 **Delivery lead:** ChatGPT project execution lead  
 **Status date:** 11 December 2026  
@@ -346,3 +346,38 @@ GramSetu has two separate engineering streams inside the same GitHub repository.
 3. While the image workers execute, continue marketplace preview/security work only on \`gramsetu-marketplace-foundation\` and the isolated Neon branch.
 4. After each lane has its own verified evidence, reconcile the shared SKU crosswalk and approved media hand-off.
 5. Merge/deploy only after a controlled integration and release review.
+
+
+---
+
+## 12. Owner-approved product scope expansion — GRAMSETU Product Architecture v1.0 (11 December 2026)
+
+The detailed authoritative product contract is now:
+**gramsetu/GRAMSETU-PRODUCT-ARCHITECTURE-AND-EXECUTION-PLAN-v1.0.md**
+
+This owner-approved clarification supersedes any earlier narrow interpretation of GramSetu as only a village-origin product storefront. The full product has **three distinct consumer-facing product divisions**:
+
+1. **Village-Origin Products:** agricultural and non-agricultural products genuinely grown, made, manufactured, processed, assembled or packed in a Madhya Pradesh village by an eligible individual or organisation, including farmers, FPOs, SHGs, cooperatives, home enterprises and small manufacturers.
+2. **MP Local Special Foods:** locality-specific famous foods/beverages from villages, towns and cities across Madhya Pradesh. Rural origin is not compulsory; the exact locality and speciality claim must be evidenced. Owner-provided examples include Ratlami Sev, Indore Namkeen, Ujjain local foods and Sagar/Damoh local specialities.
+3. **MP Arts, Crafts & Handloom:** arts, craft forms, handicrafts, handloom and artisan-made goods from anywhere in Madhya Pradesh, whether village, town or city. Village origin is not compulsory.
+
+These are separate discovery/shop sections but share one canonical product identity, seller, SKU, listing, inventory, order and settlement engine. A product may have multiple discovery channels without duplicate stock or duplicate sellable listings.
+
+### Mandatory Day-Zero data principle
+Seed district/category/locality and public source-reference data separately from candidate businesses, consented profiles, verified sellers, verified origin/speciality/craft claims, exact SKUs and active listings. A public directory/reference is not a current seller, stock or orderable offer. Do not expose a candidate individual/business as an active GramSetu seller without consent and the required verification. No guessed prices, stock, reviews, images, serviceability or delivery promises.
+
+### Home/local delivery
+Support local delivery, direct home delivery, seller dispatch, franchise/store dispatch, collection/pickup, courier and scheduled/made-to-order flows. Only offer a method when current pincode/locality serviceability, stock, product handling and partner capacity are confirmed.
+
+### Producer/franchise/operations/AI scope
+Any eligible individual or organisation may apply to register products or businesses; application is not automatic approval. Preserve the proposed six-level operating territory model (state, region/division, district, tehsil/block, village/ward/store, delivery/collection associate). Each role needs real service responsibilities, a defined non-overlapping territory, permitted actions, capacity, agreement and audit. Commercial fees/commissions/exclusivity remain OWNER INPUT PENDING. No recruitment/downline commission model.
+
+The complete platform includes seller/producer onboarding, evidence and moderation, catalogue, inventory, pricing, cart/checkout, billing/invoices, payments/COD, refunds/settlement, transport/last-mile fulfilment, email/SMS/WhatsApp/consented calls, franchise applications/agreements, customer support/grievances, central operations and bounded AI/automation.
+
+### Architecture and delivery policy
+Use the v1.0 document's modular-monolith-first, PostgreSQL-backed, server-side API, PWA, event/outbox, provider-adapter and human-approval design. Prefer existing zero-cost/open-source infrastructure for controlled development and staging; do not promise permanent free production operations. The owner will choose production deployment destination after real-human usability, browser, security and transaction tests. Do not accept real money from the present prototype.
+
+### Product division and data implementation must not be confused with completion
+The current 1,197 v0.5 records remain seller-unverified/quote-pending seed data; the image pipeline's 1,203 IDs remain a separate identity domain. A controlled exact-ID crosswalk and media rights/approval gate are mandatory. Product division taxonomy, source registry, consented seller claim, transactional workflows, real integrations and production certification are still to be built.
+
+**Version rule:** v1.0.0 is the current product scope baseline. Any future owner-approved scope change requires a versioned amendment and a status/continuity checkpoint.
