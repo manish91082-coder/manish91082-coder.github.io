@@ -72,10 +72,21 @@ Experience v2 adds:
 - Expanded Playwright desktop/mobile coverage for every dashboard tab and the image review gallery.
 - All real transaction endpoints remain disabled.
 
+## Latest verified checkpoint — 11 December 2026
+
+- Branch HEAD: `fb8a8f02c1f7ceb10abf18b24eabc781845a17fc`.
+- Browser run: [48817888788](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48817888788), result **22/22 passed** (Desktop Chromium + Mobile Chromium emulation).
+- Evidence artifact: [gramsetu-marketplace-browser-qa, ID 16540417985](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48817888788/artifacts/16540417985), expires 25 December 2026.
+- Added role-specific tabs, default-selected dropdowns, mobile-visible workspace navigation, Operations catalogue table, and 28-image rights-pending review gallery.
+- Operations Catalogue table mismatch fixed; render-error diagnostics and no-error test assertion remain in place.
+- 28/28 visual QA WebPs load, but every item is rights-pending; human-approved 0 and production-eligible 0.
+- Branch tests use a local Pages mirror of the checked-out feature branch; public URL still points to main until merge/deployment.
+
 ## Immediate next execution sequence
 
-1. Verify branch HEAD and current run for the experience branch. Resolve every test failure from job logs. Do not hide or weaken real assertions merely to turn the suite green.
-2. The browser suite must pass on desktop and mobile Chromium for:
+1. Read the latest main HEAD and exact branch HEAD. Compare the complete PR diff. Only after the green run above, open a PR to main and verify no edits to the image pipeline or `gramsetu/index.html`.
+2. Require the PR/main browser workflow to pass; resolve every failure from job logs. Do not hide or weaken real assertions merely to turn the suite green.
+3. The browser suite must pass on desktop and mobile Chromium for:
    - public app shell and all static assets;
    - three divisions and 55 district routes;
    - every subpage/tab in all six workspaces;
@@ -84,9 +95,9 @@ Experience v2 adds:
    - mobile overflow, desktop keyboard shortcut and automated Axe evidence.
 3. Add any missing navigation destinations or meaningful screens discovered by the matrix. Every visible action must have a working demo behaviour or be visibly disabled with a reason.
 4. Update `QA-REPORT.md`, `EXPERIENCE-V2-RELEASE-PLAN.md` and this prompt with the exact run ID, test counts, artifact ID and commit SHA.
-5. Open a pull request from `gramsetu-marketplace-experience-v2` to `main`. Confirm the diff does not touch the image workstream or the legacy dashboard. Merge only after passing branch tests and release review.
+5. Open a pull request from `gramsetu-marketplace-experience-v2` to `main`. Confirm the diff does not touch the image workstream or the legacy dashboard. Merge only after PR/main workflow acceptance and release review.
 6. After merge, verify GitHub Pages public URL and deployment status. Run a public URL smoke test on the exact new main commit.
-7. Update project master continuity/status with the new exact commit and next execution point. Keep `production_ready=false`.
+7. Update project master continuity/status and QA report with the exact merge SHA, run ID and next execution point. Keep `production_ready=false`.
 
 ## Canonical links
 
