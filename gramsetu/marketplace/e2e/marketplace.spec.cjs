@@ -332,7 +332,9 @@ test("legacy 584-image Operations library searches, paginates and preserves unma
     return { portalParent: portal.parentElement.tagName, topmostIsButton: top === button || button.contains(top) };
   });
   expect(hitTest).toEqual({ portalParent: "HTML", topmostIsButton: true });
-  await more.click();
+  const tapBox = await more.boundingBox();
+  expect(tapBox).not.toBeNull();
+  await page.mouse.click(tapBox.x + tapBox.width / 2, tapBox.y + tapBox.height / 2);
   await expect(screen.locator("[data-gs-legacy-image-card]")).toHaveCount(96);
 
   await screen.locator("[data-gs-legacy-search]").fill("KBR-01-073");
