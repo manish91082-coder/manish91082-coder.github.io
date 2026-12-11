@@ -87,7 +87,7 @@ jobs:
           assert "rights_blocks_production" in dispatcher
           assert "REJECTED_SOURCE_QA" in dispatcher
           assert "source_qa_hold_ids" in dispatcher
-          assert 'if (status === "REJECTED" || brand === "REJECT" || form === "REJECT") return -100;' in dashboard
+          assert "if (isHardRejected(x)) return -1000;" in dashboard
           for field in ["new_webp_files","review_webp_files"]:
               assert field in aggregate
           assert "github_pages_prefix" in dispatcher
