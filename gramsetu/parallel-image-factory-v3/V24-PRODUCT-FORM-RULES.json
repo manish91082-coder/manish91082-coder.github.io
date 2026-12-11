@@ -1,0 +1,231 @@
+{
+  "schema_version": "gramsetu-product-form-rules-v2.4",
+  "version": "SKU-FORM-GATES-v7",
+  "fail_closed": true,
+  "source_run_id": 48708943255,
+  "rules": [
+    {
+      "product_id": "MP-0153",
+      "triggers": [
+        "bamboo lamp",
+        "bamboo lighting",
+        "bamboo pendant lamp",
+        "bamboo table lamp"
+      ],
+      "forbidden": [
+        "table runner",
+        "runner",
+        "placemat",
+        "table mat",
+        "matchstick"
+      ]
+    },
+    {
+      "product_id": "KBR-02-037",
+      "triggers": [
+        "gobar fuel block",
+        "cow dung fuel block",
+        "cow dung briquette",
+        "gobar briquette"
+      ],
+      "forbidden": [
+        "biogas market",
+        "biogas article",
+        "editorial",
+        "news",
+        "market report"
+      ]
+    },
+    {
+      "product_id": "FRD-036",
+      "triggers": [
+        "hing mixture",
+        "asafoetida blend",
+        "hing spice blend",
+        "asafoetida mixture"
+      ],
+      "forbidden": [
+        "asafoetida powder",
+        "pure hing powder",
+        "powder 95g"
+      ]
+    },
+    {
+      "product_id": "KBR-02-035",
+      "triggers": [
+        "seedling tray",
+        "nursery tray",
+        "plant propagation tray"
+      ],
+      "forbidden": [
+        "seedling pot",
+        "nursery pot",
+        "grow pot",
+        "planter"
+      ]
+    },
+    {
+      "product_id": "KBR-04-058",
+      "triggers": [
+        "horticulture pack",
+        "nursery input pack",
+        "garden input pack"
+      ],
+      "forbidden": [
+        "horticulture film",
+        "agricultural film",
+        "mulch film"
+      ]
+    },
+    {
+      "product_id": "KBR-04-060",
+      "triggers": [
+        "bio slurry mega value kit",
+        "bioslurry kit",
+        "bio slurry kit"
+      ],
+      "forbidden": [
+        "floor coating",
+        "resin coating",
+        "biocem"
+      ]
+    },
+    {
+      "product_id": "OPP-0035",
+      "triggers": [
+        "kodo kutki flour",
+        "kodo millet flour",
+        "little millet flour"
+      ],
+      "forbidden": [
+        "generic flour png",
+        "flour transparent images",
+        "generic flour"
+      ]
+    },
+    {
+      "product_id": "MP-0261",
+      "triggers": [
+        "bell metal decor",
+        "bell metal craft",
+        "brass decor"
+      ],
+      "forbidden": [
+        "brass diya",
+        "single diya",
+        "hanging bell diya"
+      ]
+    },
+    {
+      "product_id": "MP-0242",
+      "triggers": [
+        "gond painting",
+        "gond art",
+        "tribal painting",
+        "folk painting"
+      ],
+      "forbidden": [
+        "generic paintings for sale",
+        "painting catalogue"
+      ]
+    },
+    {
+      "product_id": "KBR-01-008",
+      "triggers": [
+        "mishti doi"
+      ],
+      "forbidden": [
+        "probiotic article",
+        "health lifestyle article"
+      ]
+    },
+    {
+      "product_id": "FRD-009",
+      "triggers": [
+        "chakki fresh wheat flour",
+        "freshly milled wheat flour",
+        "wheat atta"
+      ],
+      "forbidden": [
+        "substituting white flour article",
+        "flour substitution"
+      ]
+    },
+    {
+      "product_id": "FRD-006",
+      "triggers": [
+        "barley grain",
+        "barley kernels",
+        "whole barley"
+      ],
+      "forbidden": [
+        "health article",
+        "grain of the month"
+      ]
+    },
+    {
+      "product_id": "MP-0179",
+      "triggers": [
+        "dry ginger powder",
+        "dried ginger slices"
+      ],
+      "forbidden": [
+        "generic ingredient guide"
+      ]
+    },
+    {
+      "product_id": "MP-0258",
+      "triggers": [
+        "handmade carpet",
+        "handwoven dhurrie",
+        "gwalior rug"
+      ],
+      "forbidden": [
+        "generic category listing"
+      ]
+    },
+    {
+      "product_id": "FRD-060",
+      "triggers": [
+        "jaggery",
+        "gur",
+        "unrefined cane sugar"
+      ],
+      "forbidden": [
+        "trading company listing"
+      ]
+    },
+    {
+      "product_id": "OPP-0056",
+      "triggers": [
+        "flaxseed oil",
+        "linseed oil"
+      ],
+      "forbidden": [
+        "usefulness and safety",
+        "health information"
+      ]
+    },
+    {
+      "product_id": "OPP-0024",
+      "triggers": [
+        "moth beans",
+        "matki"
+      ],
+      "forbidden": [
+        "category best quality listing"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0006",
+      "triggers": [
+        "commissioned folk painting",
+        "custom name painting",
+        "customized gond painting"
+      ],
+      "forbidden": [
+        "parvati roop form"
+      ]
+    }
+  ]
+}
