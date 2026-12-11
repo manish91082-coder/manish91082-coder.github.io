@@ -1,0 +1,2 @@
+INSERT INTO marketplace.schema_migrations(version,description,repository_path,git_blob_sha)
+VALUES ('0003','Create migration ledger and record core migrations','gramsetu/marketplace/db/migrations/0003_migration_ledger.sql','766585bbd9a7262bb6cba114ef51c2d584189a0f');
