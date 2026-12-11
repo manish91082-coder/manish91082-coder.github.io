@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.2.0",
+  "status_version": "0.3.0",
   "status_date": "2026-12-11",
   "overall_status": "P1_MARKETPLACE_DISCOVERY_SLICE_QA_PASSED",
   "production_ready": false,
@@ -14,7 +14,8 @@
     "existing_image_operations_dashboard": "gramsetu/index.html",
     "baseline_main_sha_before_master_status_commit": "6b11ad5df6093ca0ebd1f6adb9819074ce96dc8d",
     "existing_public_url": "https://manish91082-coder.github.io/gramsetu/",
-    "latest_main_sha_before_platform_audit_update": "b658f52dcc2ef40f2c168cd14b81d298dfbb679a"
+    "latest_main_sha_before_platform_audit_update": "b658f52dcc2ef40f2c168cd14b81d298dfbb679a",
+    "latest_master_continuity_commit": "f052bcac16b136aa1be79afd4ea578b7b2ec32b4"
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -113,9 +114,9 @@
     {
       "id": "WS-PRODUCT",
       "name": "Consumer marketplace and product experience",
-      "status": "V0_5_SOURCE_RECOVERED; FULL_1197_SEED_IMPORTED; DISCOVERY_UI_QA_PASSED_ON_FEATURE_BRANCH",
+      "status": "DISCOVERY_UI_AND_SEED_PRESENT_ON_FEATURE_BRANCH; PREVIEW_HTTP_429_BLOCKED; CENTRAL_TAKEOVER",
       "current_phase": "P1",
-      "next_action": "Obtain isolated browser preview and real-device E2E; then integrate seller/catalogue API using the isolated Neon development branch."
+      "next_action": "Retry isolated preview after rate-limit recovery; run real-browser E2E and behavioural RLS/API tests."
     },
     {
       "id": "WS-PLATFORM",
@@ -141,9 +142,9 @@
     {
       "id": "WS-IMAGE",
       "name": "Brand-free hosted product-image catalogue",
-      "status": "ACTIVE_SEPARATE_PIPELINE; NOT_PRODUCTION_APPROVED",
-      "current_phase": "V2.4/V2.5_RECOVERY_AND_RECONCILIATION",
-      "next_action": "Follow NEXT-EXECUTION-1000-IMAGE-PLAN.md; stale auto-retry remains paused."
+      "status": "V2.6_FROZEN_NOT_DISPATCHED; CENTRAL_TAKEOVER; NO_LEGACY_AUTO_RETRY",
+      "current_phase": "V2.6",
+      "next_action": "Run exact-main V7 Code Preflight for the current main SHA; verify no active V7 run; dispatch only the frozen V2.6 manifest if all gates pass."
     },
     {
       "id": "WS-AI",
@@ -231,7 +232,8 @@
     "Update this file after each meaningful milestone with evidence, exact commit SHA, tests and next action.",
     "No execution should be marked complete without observing the corresponding artifact or test result.",
     "11 Dec 2026 Neon audit: project main was read-only inspected; marketplace-foundation-dev no-compute branch created. No schema/config/data changes made to Neon main.",
-    "11 Dec 2026: complete v0.5 1,197-record seed imported to marketplace feature branch; initial responsive discovery UI implemented; source-level and mocked-DOM interaction QA passed; no production transaction path exists."
+    "11 Dec 2026: complete v0.5 1,197-record seed imported to marketplace feature branch; initial responsive discovery UI implemented; source-level and mocked-DOM interaction QA passed; no production transaction path exists.",
+    "11 Dec 2026: explicit two-stream governance established. WS-IMAGE remains main-only; WS-MARKETPLACE remains gramsetu-marketplace-foundation-only. Central takeover assigned to this chat; previous image chat should be paused to prevent concurrent writes."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
@@ -427,5 +429,80 @@
       "load_test": "NOT_RUN"
     },
     "conclusion": "DISCOVERY_PROTOTYPE_QA_PASS_ONLY; NOT_PRODUCTION_READY"
+  },
+  "workstream_governance": {
+    "model": "ONE_CENTRAL_DELIVERY_LEAD_TWO_ISOLATED_EXECUTION_STREAMS",
+    "central_coordinator": "This central GramSetu chat",
+    "previous_image_chat": "PAUSE_REFERENCE_ONLY_NO_CONCURRENT_WRITES",
+    "stream_A": {
+      "id": "WS-IMAGE",
+      "name": "Existing image catalogue / HTML image gallery / V7 image pipeline",
+      "source_of_truth": "main",
+      "owned_paths": [
+        "gramsetu/CONTINUITY.md",
+        "gramsetu/status.json",
+        "gramsetu/NEXT-EXECUTION-1000-IMAGE-PLAN.md",
+        "gramsetu/BULK-IMAGE-COMPLETION-PLAN.md",
+        "gramsetu/index.html",
+        "gramsetu/parallel-image-factory-v3/",
+        " .github/workflows/gramsetu-image-factory-v7.yml"
+      ],
+      "current_state": "V2.6_FROZEN_NOT_DISPATCHED",
+      "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V26-20261211T120500Z.json",
+      "cohort": {
+        "requested": 50,
+        "unique": 50,
+        "sku_form_rule_coverage": "50/50",
+        "rejected_source_urls_preserved": 144,
+        "rejected_source_titles_preserved": 75,
+        "preseed_candidates_after_exclusion": 98
+      },
+      "baseline": {
+        "master_skus": 1203,
+        "eligible_queue": 1110,
+        "active_visible_unique": 676,
+        "active_hosted_unique_webp": 584,
+        "external_only": 92,
+        "remaining_to_1000": 416,
+        "rights_cleared": 0,
+        "human_approved": 0,
+        "production_eligible": 0
+      },
+      "next_gate": "Green V7 exact-main code preflight for current main SHA; confirm no active/conflicting V7 run; then guarded V2.6 dispatch. No legacy auto-retry; no scale-up without evidence."
+    },
+    "stream_B": {
+      "id": "WS-MARKETPLACE",
+      "name": "New consumer B2C marketplace, producer/seller, franchise and AI platform",
+      "source_of_truth": "gramsetu-marketplace-foundation",
+      "workspace": "gramsetu/marketplace/",
+      "neon_project_id": "wild-glitter-21378769",
+      "neon_branch_id": "br-fancy-credit-bitdm3xt",
+      "current_state": "FOUNDATION_CREATED; PREVIEW_BLOCKED_HTTP_429; NOT_MERGED; NOT_PRODUCTION_READY",
+      "seed": {
+        "records": 1197,
+        "categories": 16,
+        "districts": 55,
+        "seller_verified": 0,
+        "live_prices": 0
+      },
+      "database": {
+        "tables": 49,
+        "rls_enabled": 49,
+        "policies": 43,
+        "indexes": 95,
+        "views": 1,
+        "public_catalogue_rows": 0
+      },
+      "next_gate": "Isolated preview deployment, mobile/desktop browser E2E, behavioural RLS tests and constrained server-side seller/listing APIs."
+    },
+    "integration_rules": [
+      "Do not overwrite the image dashboard HTML from the marketplace stream.",
+      "Do not assume the 1,197 marketplace seed records map one-to-one to the 1,203 image-pipeline IDs; require an explicit exact-ID crosswalk.",
+      "Only exact-SKU, provenance-checked, rights-cleared and human-approved images may move from image stream into live product listings.",
+      "Review-only, rights-unknown, external-only, rejected or ambiguous images stay out of live listings.",
+      "Do not merge marketplace feature branch during active image publication on main; merge only after diff and cross-stream acceptance review."
+    ],
+    "previous_chat_paused_by_user": "PENDING_USER_ACTION",
+    "last_updated": "2026-12-11"
   }
 }
