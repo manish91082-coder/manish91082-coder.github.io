@@ -60,3 +60,13 @@ STOP expansion beyond the next controlled V2.4 precision canary until B1-B8 are 
 - Added `gramsetu/parallel-image-factory-v3/V24-REGRESSION-CASES.json` (commit `8b11a318bcbaabd97a53d594db9a567f3cd06603`): all 21 V2.3 gallery cases preserved; 10 are explicit known-wrong source-title rejection cases and the rest remain review-required. No candidate is auto-promoted.
 - Worker `passes_product_form_gate()` now fails closed for unsupported SKUs, but currently the worker does not yet load/consume the new JSON rule file. That integration and automated unit test execution are still required before a V2.4 image wave.
 - Current preflight run `48733914285` was queued/in progress at the previous poll; prior failures were preflight assertion/test plumbing, not proof that the worker code itself was invalid. Verify final outcome.
+
+## V2.4 rule integration status
+- Explicit `SKU-FORM-GATES-v7` allowlist is now consumed directly by worker `passes_product_form_gate()`; worker commit `b630024f51260a360eaffaefba8ce5bc480d7a1c`.
+- Rule file currently has 18 SKU-specific rules; V2.3 regression file contains all 21 published candidates. 18/21 are mapped to an explicit rule; unmapped items remain fail-closed and review-required.
+- The new gate checks rule-file presence/version, exact product_id mapping, forbidden title/path aliases and positive SKU-form aliases. Missing/corrupt rule file or unknown SKU returns False.
+- Preflight run `48734110135` was started for worker/rule integration; final result must be inspected before any V2.4 dispatch.
+- The regression JSON is preserved as review data; it is not yet executable unit tests. A dedicated runner/assertions and false-positive rule review are still required.
+
+## Counts caveat
+- Canonical GitHub `status.json` timestamp remains `2026-12-11T04:53:22.948Z`. Current unique active grid = 681 visible / 587 hosted / 94 external-only; production approval = 0. Do not derive progress from 1,583 total image paths or 746 unique filenames because they include old attempts.
