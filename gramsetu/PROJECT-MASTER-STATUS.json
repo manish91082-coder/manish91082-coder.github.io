@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.1.0",
+  "status_version": "0.2.0",
   "status_date": "2026-12-11",
-  "overall_status": "P0_SOURCE_RECOVERY_AND_COMMERCE_FOUNDATION",
+  "overall_status": "P0_MARKETPLACE_FOUNDATION_PREVIEW_BLOCKED_BY_RATE_LIMIT",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -14,7 +14,9 @@
     "existing_image_operations_dashboard": "gramsetu/index.html",
     "baseline_main_sha_before_master_status_commit": "6b11ad5df6093ca0ebd1f6adb9819074ce96dc8d",
     "existing_public_url": "https://manish91082-coder.github.io/gramsetu/",
-    "latest_main_sha_before_platform_audit_update": "b658f52dcc2ef40f2c168cd14b81d298dfbb679a"
+    "latest_main_sha_before_platform_audit_update": "b658f52dcc2ef40f2c168cd14b81d298dfbb679a",
+    "development_branch": "gramsetu-marketplace-foundation",
+    "latest_development_commit": "f1d9db74884cc5c74a22886bef4855ef141922c7"
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -113,16 +115,16 @@
     {
       "id": "WS-PRODUCT",
       "name": "Consumer marketplace and product experience",
-      "status": "BASELINE_RECOVERED; SOURCE_RECOVERY_REQUIRED",
+      "status": "DEDICATED_WORKSPACE_PRESENT; PREVIEW_DEPLOYMENT_BLOCKED_BY_VERCEL_GITHUB_RATE_LIMIT",
       "current_phase": "P0",
-      "next_action": "Recover v0.4 source/assets or rebuild the consumer storefront in a separate gramsetu/marketplace/ workspace."
+      "next_action": "Retry isolated Vercel preview for exact feature-branch commit after rate-limit recovery; then run browser E2E."
     },
     {
       "id": "WS-PLATFORM",
       "name": "Backend, identity, database and security",
-      "status": "READ_ONLY_AUDIT_COMPLETE; ISOLATED_DEV_BRANCH_CREATED",
+      "status": "DEVELOPMENT_SCHEMA_CREATED; RLS_AND_PRIVILEGES_AUDITED; POLICY_TESTS_PENDING",
       "current_phase": "P0",
-      "next_action": "Create reviewed commerce data dictionary and tenant/RLS policies on marketplace-foundation-dev; do not alter Neon main."
+      "next_action": "Run role-based RLS policy tests and reconcile applied migration ledger checksums."
     },
     {
       "id": "WS-PRODUCER",
@@ -178,23 +180,23 @@
     "Seller identity, village origin, product specifications, prices, pack sizes, stock, shelf-life and licences need real verification.",
     "Payments, refunds, tax invoices, courier dispatch, notifications and live customer support are not production-enabled.",
     "Franchise territories, service definitions, contracts, fees and unit economics are not approved.",
-    "Image-preview progress is not production asset approval; current rights-cleared and human-approved image counts are zero."
+    "Image-preview progress is not production asset approval; current rights-cleared and human-approved image counts are zero.",
+    "Vercel preview deployment request for feature branch returned HTTP 429 because connected GitHub API rate limit was exceeded; no preview URL/build success confirmed."
   ],
   "next_execution": {
-    "step_id": "P0-003",
-    "title": "Recover or reconstruct the v0.4 storefront and define commerce data model",
+    "step_id": "P0-004",
+    "title": "Deploy isolated marketplace preview and validate role policies",
     "actions": [
-      "Search project files and source history for the v0.4 marketplace app, assets and MP catalogue data; if unavailable, rebuild from PROJECT-CONTINUITY v0.4.",
-      "Create a separate gramsetu/marketplace/ application workspace; preserve gramsetu/index.html image-operations dashboard.",
-      "Define seller, producer-origin evidence, sellable product, variants, price book, inventory, serviceability, cart, order, fulfilment, payment, refund, partner territory and audit entities.",
-      "Design tenant and role authorization with deny-by-default RLS; separate public product projection from private operational data.",
-      "Prototype and test schema only on marketplace-foundation-dev; do not apply schema to Neon main."
+      "Retry Vercel preview for gramsetu-marketplace-foundation commit 2db7c414a46fea550671dae520216af7157e889d with root directory gramsetu/marketplace after rate-limit recovery.",
+      "Inspect deployment state and build logs; do not promote to production.",
+      "Run SQL policy tests for anonymous, customer, seller, partner, support and admin roles including cross-tenant denial.",
+      "Correct migration ledger in a forward-only migration and record checksums."
     ],
     "done_when": [
-      "Source recovery is evidenced or reconstruction scope is explicit.",
-      "Commerce entity dictionary and lifecycle state transitions are reviewed.",
-      "RLS policy matrix covers consumer, seller, partner, support and admin data access.",
-      "No migration affects the existing image pipeline or main branch."
+      "A READY preview URL is verified against the exact feature-branch commit.",
+      "Preview browser smoke tests pass on mobile and desktop.",
+      "RLS matrix tests prove allowed and denied access for each role.",
+      "Migration ledger matches all applied migration versions and repository checksums."
     ]
   },
   "decisions": [
@@ -221,6 +223,12 @@
       "date": "2026-12-11",
       "decision": "Treat 1,000 hosted previews separately from rights-cleared production images and marketplace release readiness.",
       "reason": "The image pipeline has separate visual, provenance, rights and human-review gates."
+    },
+    {
+      "id": "D-005",
+      "date": "2026-12-11",
+      "decision": "Build commerce schema only on isolated Neon development branch and keep public dashboard/image pipeline on main untouched.",
+      "reason": "Protect the live image-operations system while commerce capabilities are developed and tested independently."
     }
   ],
   "recent_governance_commit": "6b11ad5df6093ca0ebd1f6adb9819074ce96dc8d",
@@ -228,7 +236,8 @@
     "This status file is the project-wide executive state. status.json remains the image-pipeline machine status.",
     "Update this file after each meaningful milestone with evidence, exact commit SHA, tests and next action.",
     "No execution should be marked complete without observing the corresponding artifact or test result.",
-    "11 Dec 2026 Neon audit: project main was read-only inspected; marketplace-foundation-dev no-compute branch created. No schema/config/data changes made to Neon main."
+    "11 Dec 2026 Neon audit: project main was read-only inspected; marketplace-foundation-dev no-compute branch created. No schema/config/data changes made to Neon main.",
+    "11 Dec 2026 marketplace checkpoint: feature branch has dedicated marketplace workspace and isolated Neon development schema. 49/49 tables RLS-enabled, 43 policies, 95 indexes, 1 view, 0 public catalogue rows. Vercel preview API request returned HTTP 429 due connected GitHub rate limit; no deployment success claimed."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
@@ -294,6 +303,33 @@
       "customer_data": false,
       "purpose": "isolated future commerce schema and policy development"
     },
-    "production_assessment": "NOT_READY: no commerce tables, no order/payment/fulfilment flow; auth verification and tenant policies require design and testing before production."
+    "production_assessment": "NOT_READY: no commerce tables, no order/payment/fulfilment flow; auth verification and tenant policies require design and testing before production.",
+    "marketplace_development": {
+      "branch_name": "gramsetu-marketplace-foundation",
+      "branch_id": "br-fancy-credit-bitdm3xt",
+      "project_id": "wild-glitter-21378769",
+      "schema": "marketplace",
+      "tables": 49,
+      "rls_enabled_tables": 49,
+      "rls_disabled_tables": 0,
+      "views": 1,
+      "policies": 43,
+      "indexes": 95,
+      "migration_ledger_entries": 2,
+      "public_catalogue_rows": 0,
+      "anonymous_public_catalogue_select": true,
+      "anonymous_orders_select": false,
+      "authenticated_direct_order_insert": false,
+      "authenticated_direct_order_update": false,
+      "authenticated_direct_order_delete": false,
+      "data_api_enabled": true,
+      "openapi_mode": "disabled",
+      "cors_origin": "https://manish91082-coder.github.io",
+      "auth_provider": "better_auth",
+      "email_password_signup": true,
+      "email_verification_required": true,
+      "preview_deployment": "BLOCKED_HTTP_429_GITHUB_API_RATE_LIMIT",
+      "production_assessment": "NOT_READY"
+    }
   }
 }
