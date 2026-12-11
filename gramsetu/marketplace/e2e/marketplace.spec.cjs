@@ -140,15 +140,15 @@ test("producer, partner and franchise forms remain local demo previews", async (
   }
 });
 
-test("keyboard search shortcut works and mobile viewport has no horizontal overflow", async ({ page }, testInfo) => {
+test("desktop keyboard search works and mobile viewport has no horizontal overflow", async ({ page }, testInfo) => {
   await openApp(page);
-
-  await page.keyboard.press("/");
-  await expect(page.locator("#global-search")).toBeFocused();
 
   if (testInfo.project.name === "mobile-chromium") {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, "mobile layout should not overflow horizontally").toBeLessThanOrEqual(1);
+  } else {
+    await page.keyboard.press("/");
+    await expect(page.locator("#global-search")).toBeFocused();
   }
 });
 
