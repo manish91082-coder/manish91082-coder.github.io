@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.1",
+  "status_version": "0.5.2",
   "status_date": "2026-12-11",
-  "overall_status": "FRONTEND_V1_PUBLIC_HTTP_AND_CHROMIUM_DESKTOP_MOBILE_ACCEPTANCE_PASS; PRODUCTION_READINESS_BLOCKED",
+  "overall_status": "EXPERIENCE_V2_MERGED_MAIN_PAGES_DEPLOYED_MAIN_CHROMIUM_DESKTOP_MOBILE_ACCEPTANCE_22_OF_22_PASS; PRODUCTION_READINESS_BLOCKED",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -15,13 +15,13 @@
     "baseline_main_sha_before_master_status_commit": "6b11ad5df6093ca0ebd1f6adb9819074ce96dc8d",
     "existing_public_url": "https://manish91082-coder.github.io/gramsetu/",
     "latest_main_sha_before_platform_audit_update": "b658f52dcc2ef40f2c168cd14b81d298dfbb679a",
-    "latest_master_continuity_commit": "c51689f962e9cbec69a0d7bb85686a21e40452c5",
+    "latest_master_continuity_commit": "5b266313b53f3527836dbaec02216ecf0a6cb1ea",
     "frontend_preview": {
       "path": "gramsetu/marketplace/",
       "expected_url": "https://manish91082-coder.github.io/gramsetu/marketplace/",
       "source_branch": "main",
-      "source_commit": "cbddba490d4f23e68fa41b4acf0b4038671ef74f",
-      "release_type": "STATIC_FRONTEND_PREVIEW_ONLY",
+      "source_commit": "2b10aafef54e438c663d466d459cbc8bd654de33",
+      "release_type": "EXPERIENCE_V2_FRONTEND_SIMULATION_DEPLOYED; NOT_LIVE_COMMERCE",
       "static_files": [
         "index.html",
         "styles.css",
@@ -36,7 +36,7 @@
         "gramsetu/marketplace/QA-REPORT.md",
         "gramsetu/marketplace/FRONTEND-IMPLEMENTATION-REPORT-v1.0.md"
       ],
-      "public_http_status": "PASS_HTTP_200_FOR_SEVEN_ASSETS_IN_PUBLIC_CHROMIUM_RUN_48813077713",
+      "public_http_status": "GITHUB_PAGES_DEPLOYMENT_SUCCESS_48818584412; PUBLIC_FETCH_CONFIRMED_FOR_EXPERIENCE_CSS_JS_AND_IMAGE_REVIEW_MANIFEST_AFTER_DEPLOY",
       "published_to_main": true,
       "checkout_enabled": false,
       "auth_enabled": false,
@@ -44,11 +44,11 @@
       "real_ai_provider_connected": false,
       "payments_enabled": false,
       "courier_enabled": false,
-      "production_state": "STATIC_DEMO_ONLY_NOT_PRODUCTION_READY"
+      "production_state": "FRONTEND_SIMULATION_ONLY_NOT_PRODUCTION_READY"
     },
-    "latest_main_sha_after_frontend_preview": "fd5a050267876799e50604aaceb270dde90f7f35",
+    "latest_main_sha_after_frontend_preview": "2b10aafef54e438c663d466d459cbc8bd654de33",
     "existing_image_operations_dashboard_blob_sha": "41821316795ecbf3a7d82af4286c28c212b26043",
-    "latest_main_sha_before_this_status_update": "c51689f962e9cbec69a0d7bb85686a21e40452c5"
+    "latest_main_sha_before_this_status_update": "2b10aafef54e438c663d466d459cbc8bd654de33"
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -147,9 +147,9 @@
     {
       "id": "WS-PRODUCT",
       "name": "Consumer marketplace and product experience",
-      "status": "FRONTEND_V1_PUBLIC_PREVIEW_HTTP_VERIFIED; CHROMIUM_DESKTOP_MOBILE_E2E_14_OF_14_PASS; BACKEND_NOT_CONNECTED; NOT_PRODUCTION_READY",
+      "status": "EXPERIENCE_V2_MERGED_MAIN_AND_PAGES_DEPLOYED; MAIN_CHROMIUM_DESKTOP_MOBILE_22_OF_22_PASS; FRONTEND_SIMULATION_ONLY; BACKEND_NOT_CONNECTED",
       "current_phase": "P2",
-      "next_action": "P2-004: review Axe scan findings and manual accessibility, collect owner visual feedback, verify physical Android/iOS and WebKit, then refine v1.1 before backend integration."
+      "next_action": "P2-004: manual Axe/accessibility review, owner UX acceptance and physical Android/iOS plus WebKit validation; then isolated taxonomy/source registry and consent-gated producer onboarding."
     },
     {
       "id": "WS-PLATFORM",
@@ -189,9 +189,9 @@
     {
       "id": "WS-RELEASE",
       "name": "Security, QA, pilot and production deployment",
-      "status": "PUBLIC_STATIC_PREVIEW_HTTP_VERIFIED; CHROMIUM_DESKTOP_MOBILE_E2E_PASS; MANUAL_ACCESSIBILITY_SECURITY_DEVICE_AND_PRODUCTION_GATES_OPEN",
+      "status": "EXPERIENCE_V2_DEPLOYED; MAIN_BROWSER_ACCEPTANCE_22_OF_22_PASS; MANUAL_ACCESSIBILITY_PHYSICAL_DEVICE_SECURITY_AND_PRODUCTION_GATES_OPEN",
       "current_phase": "P8_P9_PLANNED",
-      "next_action": "P2-004: manual accessibility and owner visual review; physical-device/WebKit validation; then security, performance and controlled demo gates."
+      "next_action": "P2-004: review Axe evidence, manual accessibility, owner visual feedback and device/WebKit compatibility; then proceed to controlled backend and security validation."
     },
     {
       "id": "WS-DATA",
@@ -217,28 +217,34 @@
     "Franchise levels are a proposed operational design only; no public fees, ROI or earnings claims are approved.",
     "AI recommendations and automations are architecture requirements only; no production AI runtime is connected.",
     "Frontend forms, role dashboards, voice/AI centre are interface demonstrations only; authentication, server submissions, live AI, checkout, payment, notification and delivery APIs are not connected.",
-    "Chromium desktop and mobile emulation passed 14/14; physical Android/iOS devices and WebKit/Safari remain untested.",
     "Axe automated accessibility scans ran on Home, producer application and customer workspace; manual review of scan findings, screen-reader names, keyboard focus order, colour contrast, reduced motion, Devanagari rendering and touch targets remains open.",
     "No production authentication, API, seller KYC/origin evidence workflow, behavioural RBAC/RLS or private seller document flow is implemented.",
-    "No security/penetration, load, backup/restore or end-to-end business transaction test has passed."
+    "No security/penetration, load, backup/restore or end-to-end business transaction test has passed.",
+    "Experience v2 is deployed and main Chromium desktop/mobile acceptance passed 22/22, but physical Android/iOS devices and WebKit/Safari remain untested.",
+    "Axe automated scans executed on Home, producer application and customer workspace; manual review of screen-reader labels, keyboard focus, contrast, Devanagari, reduced motion and touch targets remains open.",
+    "The 28 SKU-matched image candidates are Operations preview-only; all rights remain PENDING_REVIEW, human-approved 0, production-eligible 0. No consumer listing/advertisement use is permitted.",
+    "No production authentication, server-side applications, seller KYC/origin evidence, behavioural RBAC/RLS or private seller document flow is implemented.",
+    "No live seller-authorized price, inventory, serviceability, cart, checkout, payment/COD, order, courier, return, refund, settlement or customer-support operations.",
+    "No production AI runtime is connected; frontend AI screens remain interface demonstrations.",
+    "No production security/penetration, load, backup/restore or end-to-end live business transaction test has passed."
   ],
   "next_execution": {
     "step_id": "P2-004",
-    "title": "Manual accessibility, owner UX acceptance and device validation",
+    "title": "Manual accessibility, owner UX acceptance and physical-device validation",
     "actions": [
-      "Review the Axe automated scan findings for Home, producer application and customer workspace; record each accepted fix or documented exception.",
-      "Run manual accessibility acceptance for screen-reader names, keyboard focus order, colour contrast, Devanagari rendering, reduced motion and mobile touch targets.",
-      "Collect owner feedback on desktop/mobile visual hierarchy, division naming and Hindi labels; record approved v1.1 refinements.",
-      "Validate on physical Android, physical iOS where available, and WebKit/Safari; keep Chromium emulation as already-passed evidence.",
-      "After UX acceptance, resume the isolated marketplace backend/data workstream: canonical taxonomy, locality/source registry and consent-gated producer onboarding.",
-      "Keep real accounts, server-side application submissions, live listings, cart, checkout, payment and courier disabled until their own security/legal/operational gates pass."
+      "Review the Axe automated scan findings from Home, producer application and customer workspace; record each fix or justified exception.",
+      "Run manual screen-reader-name, keyboard focus-order, colour-contrast, Devanagari-rendering, reduced-motion and mobile touch-target checks.",
+      "Collect owner feedback on the deployed desktop/mobile visual hierarchy, Hindi labels, division naming, localized district themes and dashboard information architecture; record accepted/deferred v1.1 changes.",
+      "Validate on physical Android and iOS devices where available and on WebKit/Safari. Keep Chromium emulation evidence distinct from physical-device certification.",
+      "After UX acceptance, resume isolated backend/data implementation: canonical taxonomy, locality/source registry, consent-gated producer onboarding and behavioural RBAC/RLS.",
+      "Keep production login, real applications, seller activation, live stock/price, checkout, payment, courier and AI services disabled until separate gates pass."
     ],
     "done_when": [
-      "Axe findings are reviewed and high-impact accessibility issues are fixed or explicitly tracked.",
-      "Manual keyboard, screen-reader, contrast, reduced-motion and mobile touch-target review is recorded.",
-      "Owner-approved or owner-deferred v1.1 visual feedback is recorded.",
-      "Physical device/WebKit test coverage is recorded or explicitly left as a release limitation.",
-      "No production transaction action is enabled before backend, privacy, legal, security, payment and fulfilment gates pass."
+      "Automated Axe findings are reviewed and high-impact issues fixed or explicitly tracked.",
+      "Manual keyboard, screen-reader, contrast, reduced-motion, Devanagari and mobile touch-target review is recorded.",
+      "Owner UX feedback and all accepted/deferred v1.1 changes are recorded.",
+      "Physical Android/iOS and WebKit/Safari coverage is executed or explicitly listed as an unresolved limitation.",
+      "Production security, privacy, legal, RBAC/RLS, payment and fulfilment gates remain separate and unpassed until independently evidenced."
     ]
   },
   "decisions": [
@@ -292,7 +298,12 @@
     "11 Dec 2026: frontend v1.0 static assets committed to main at gramsetu/marketplace/. Existing gramsetu/index.html image dashboard blob unchanged. Static/route QA passed; external public URL verification and full browser/device E2E remain pending.",
     "11 Dec 2026 P2-003: public GitHub Pages marketplace URL verified in Chromium; seven static assets returned HTTP 200, catalogue integrity 1,197/1,197 IDs, PWA service-worker scope confirmed.",
     "11 Dec 2026 P2-003: GitHub Actions run 48813077713 passed 14/14 tests on desktop Chromium and mobile Chromium emulation, including 58 routes, six role dashboards, three local-only form previews, desktop keyboard shortcut, mobile overflow and Axe scan execution on three screens. Report commit a650cc975b68368b09c1874ab938905b8d74a154; continuity commit c51689f962e9cbec69a0d7bb85686a21e40452c5.",
-    "11 Dec 2026: marketplace browser QA workflow uses the pinned Playwright 1.56.1 Noble container and zero-cost GitHub Actions runner. Existing image operations dashboard and image-pipeline status.json were not modified."
+    "11 Dec 2026: marketplace browser QA workflow uses the pinned Playwright 1.56.1 Noble container and zero-cost GitHub Actions runner. Existing image operations dashboard and image-pipeline status.json were not modified.",
+    "11 Dec 2026: GramSetu Experience v2 PR #2 merged to main at 2b10aafef54e438c663d466d459cbc8bd654de33. GitHub Pages deployment run 48818584412 succeeded.",
+    "11 Dec 2026: main browser QA run 48818586853 passed 22/22 across Desktop Chromium and Mobile Chromium emulation. Artifact ID 16539597322 (expires 25 Dec 2026). Coverage includes all 58 route matrix, six role workspaces/every tab, defaults/forms, and 28/28 Operations preview images.",
+    "11 Dec 2026: public fetch after Pages deploy succeeded for marketplace Experience v2 CSS/JS and image-review manifest. Main browser QA uses checked-out main via local Pages mirror; Pages workflow independently confirms deployment.",
+    "11 Dec 2026: 28 visual QA image candidates remain PENDING_REVIEW for rights, human-approved 0, production-eligible 0; Operations preview only.",
+    "11 Dec 2026: legacy image-operations dashboard SHA 41821316795ecbf3a7d82af4286c28c212b26043 unchanged; image pipeline workstream remains isolated and unmodified."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
@@ -464,7 +475,7 @@
   "latest_qa": {
     "date": "2026-12-11",
     "report_path": "gramsetu/marketplace/QA-REPORT.md",
-    "report_commit": "a650cc975b68368b09c1874ab938905b8d74a154",
+    "report_commit": "6b368dbf5c30a3a514af01a15253953e779c4ae4",
     "test_types": {
       "javascript_syntax": "PASS",
       "css_brace_balance": "PASS",
@@ -481,17 +492,20 @@
         "product_details_and_source_link": "PASS",
         "women_shg_tile_to_producer_section": "PASS"
       },
-      "real_chromium_or_webkit_e2e": "PASS_CHROMIUM_DESKTOP_MOBILE_14_OF_14; WEBKIT_AND_PHYSICAL_DEVICE_TESTS_PENDING",
+      "real_chromium_or_webkit_e2e": "MAIN_EXPERIENCE_V2_CHROMIUM_DESKTOP_MOBILE_22_OF_22_PASS; WEBKIT_AND_PHYSICAL_DEVICE_TESTS_PENDING",
       "backend_integration": "NOT_RUN",
       "security_penetration": "NOT_RUN",
       "accessibility_audit": "AXE_AUTOMATED_SCAN_EXECUTED_ON_3_SCREENS; MANUAL_SCREEN_READER_CONTRAST_AND_DEVICE_REVIEW_PENDING",
       "load_test": "NOT_RUN",
-      "public_http_smoke": "PASS_HTTP_200_FOR_SEVEN_STATIC_ASSETS_AND_SERVICE_WORKER_SCOPE"
+      "public_http_smoke": "GITHUB_PAGES_DEPLOYMENT_SUCCESS; PUBLIC_EXPERIENCE_ASSETS_FETCHED_AFTER_DEPLOY"
     },
-    "conclusion": "PUBLIC_STATIC_PREVIEW_AND_CHROMIUM_DESKTOP_MOBILE_ACCEPTANCE_PASS; NOT_PRODUCTION_READY",
-    "browser_run_id": 48813077713,
-    "browser_test_commit": "fd5a050267876799e50604aaceb270dde90f7f35",
-    "browser_result": "14_PASSED_0_FAILED"
+    "conclusion": "EXPERIENCE_V2_MERGED_MAIN_PAGES_DEPLOYED_MAIN_CHROMIUM_ACCEPTANCE_PASS; NOT_PRODUCTION_READY",
+    "browser_run_id": 48818586853,
+    "browser_test_commit": "2b10aafef54e438c663d466d459cbc8bd654de33",
+    "browser_result": "22_PASSED_0_FAILED",
+    "browser_artifact_id": 16539597322,
+    "deployment_run_id": 48818584412,
+    "deployment_result": "SUCCESS"
   },
   "workstream_governance": {
     "model": "ONE_CENTRAL_DELIVERY_LEAD_TWO_ISOLATED_ENGINEERING_STREAMS_WITH_DATA_INTAKE_FEEDER",
@@ -540,7 +554,7 @@
       "workspace": "gramsetu/marketplace/",
       "neon_project_id": "wild-glitter-21378769",
       "neon_branch_id": "br-fancy-credit-bitdm3xt",
-      "current_state": "FOUNDATION_CREATED; STATIC_MARKETPLACE_PREVIEW_PUBLISHED_ON_MAIN; PUBLIC_HTTP_AND_CHROMIUM_DESKTOP_MOBILE_ACCEPTANCE_PASS; BACKEND_AND_PRODUCTION_GATES_OPEN",
+      "current_state": "EXPERIENCE_V2_MERGED_MAIN_AND_PAGES_DEPLOYED; MAIN_CHROMIUM_DESKTOP_MOBILE_22_OF_22_PASS; MANUAL_ACCESSIBILITY_AND_PHYSICAL_DEVICE_GATES_OPEN; BACKEND_NOT_CONNECTED",
       "seed": {
         "records": 1197,
         "categories": 16,
@@ -556,7 +570,7 @@
         "views": 1,
         "public_catalogue_rows": 0
       },
-      "next_gate": "P2-004 manual accessibility, owner UX review and physical-device/WebKit validation; then isolated taxonomy/source registry and consent-gated producer onboarding. No live checkout.",
+      "next_gate": "P2-004 manual accessibility, owner UX review, physical-device/WebKit validation; then continue isolated taxonomy/source registry and consent-gated producer onboarding. No live checkout.",
       "data_intake_lane": {
         "purpose": "Acquire permitted public/official product and business reference data; preserve sources/licences; build candidate records; obtain consent and verification before public activation.",
         "output_artifacts": [
@@ -668,7 +682,7 @@
   "frontend_implementation": {
     "version": "1.0.0",
     "branch": "main",
-    "latest_commit": "cbddba490d4f23e68fa41b4acf0b4038671ef74f",
+    "latest_commit": "2b10aafef54e438c663d466d459cbc8bd654de33",
     "report_path": "gramsetu/marketplace/FRONTEND-IMPLEMENTATION-REPORT-v1.0.md",
     "qa_path": "gramsetu/marketplace/QA-REPORT.md",
     "stack": [
@@ -752,9 +766,9 @@
       "manifest_json": "PASS",
       "service_worker_registration": "PRESENT"
     },
-    "browser_e2e": "PASS_14_OF_14_DESKTOP_AND_MOBILE_CHROMIUM",
+    "browser_e2e": "PASS_22_OF_22_MAIN_DESKTOP_AND_MOBILE_CHROMIUM",
     "accessibility_audit": "AXE_AUTOMATED_SCAN_EXECUTED_ON_HOME_PRODUCER_APPLICATION_AND_CUSTOMER_WORKSPACE; MANUAL_REVIEW_PENDING",
-    "public_http_smoke": "PASS_HTTP_200_FOR_HTML_CSS_JS_CATALOGUE_MANIFEST_ICON_AND_SERVICE_WORKER; MARKETPLACE_SCOPE_CONFIRMED",
+    "public_http_smoke": "GITHUB_PAGES_DEPLOYMENT_SUCCESS; PUBLIC_EXPERIENCE_CSS_JS_AND_IMAGE_MANIFEST_FETCHED_AFTER_DEPLOY",
     "browser_qa": {
       "workflow_path": ".github/workflows/gramsetu-marketplace-browser-e2e.yml",
       "test_path": "gramsetu/marketplace/e2e/",
@@ -822,6 +836,60 @@
       "artifact_name": "gramsetu-marketplace-browser-qa",
       "artifact_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48813077713/artifacts/16536609120",
       "artifact_expires": "2026-12-25"
+    },
+    "experience_layer_version": "2.0.0",
+    "experience_v2": {
+      "pull_request": 2,
+      "pull_request_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/2",
+      "merged": true,
+      "merge_commit": "2b10aafef54e438c663d466d459cbc8bd654de33",
+      "deployment_run_id": 48818584412,
+      "deployment_status": "SUCCESS",
+      "browser_run_id": 48818586853,
+      "browser_run_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48818586853",
+      "browser_result": "22_PASSED_0_FAILED",
+      "browser_artifact_id": 16539597322,
+      "browser_artifact_name": "gramsetu-marketplace-browser-qa",
+      "browser_artifact_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48818586853/artifacts/16539597322",
+      "artifact_expires": "2026-12-25",
+      "workspace_roles": [
+        "customer",
+        "producer",
+        "seller",
+        "partner",
+        "franchise",
+        "ops"
+      ],
+      "role_tabs_browser_tested": true,
+      "route_matrix": {
+        "total": 58,
+        "divisions": 3,
+        "district_detail_routes": 55,
+        "result": "PASS"
+      },
+      "image_preview": {
+        "sku_matched_assets": 28,
+        "loaded_on_desktop_and_mobile": true,
+        "rights_status": "PENDING_REVIEW",
+        "human_approved": 0,
+        "production_eligible": 0,
+        "publishing_policy": "OPERATIONS_PREVIEW_ONLY_NOT_CONSUMER_LISTINGS_OR_ADS"
+      },
+      "defaults": {
+        "district": "Ujjain",
+        "dropdowns": "USABLE_DEFAULT_SELECTION"
+      },
+      "forms": "LOCAL_PREVIEW_ONLY_NO_SERVER_SUBMISSION",
+      "accessibility": {
+        "axe_scan_executed_on": [
+          "home",
+          "producer-application",
+          "customer-workspace"
+        ],
+        "manual_review": "PENDING"
+      },
+      "physical_devices_and_webkit": "PENDING",
+      "backend": "NOT_CONNECTED"
     }
   },
   "last_updated": "2026-12-11"
