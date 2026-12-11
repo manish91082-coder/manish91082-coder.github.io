@@ -4496,3 +4496,33 @@ Latest published main observed before this checkpoint append: `72fc58b327a72c4c9
 - The canonical plan was refreshed in commit `259ebf1c65a96410443140c9304e7f37c55161c7`; this continuity append and the following blocker/status updates will advance main again and are expected to trigger preflight.
 - After the final project-file commit, verify the newest `GramSetu V7 Code Preflight` has `head_sha` exactly equal to current main. Do not start another wave before that.
 - Next: complete source/pixel review of the four V2.5 candidates; resolve the V2.4 aggregate-rebase defect in the run history without altering the failed outcome; refresh the lagging media-assets ledger only through the supported workflow; then prepare a fresh 50-SKU cohort with explicit per-SKU rules and no exhausted/rejected-source retries. Do not fire the stale V2.3 scale-50 trigger. Keep all new assets preview-only until rights and human approval are evidenced.
+
+
+## 11 December 2026 - V2.5 manual pixel/source QA and media-ledger update
+
+Audit baseline main SHA: `ff672467093044b9925f65e47ffda2c48db82fd8`; image run `48759269059`.
+Canonical audit: `gramsetu/parallel-image-factory-v3/runs/48759269059/gallery/MANUAL-PIXEL-SOURCE-QA-AUDIT.json`.
+
+### Actual image audit
+- KBR-01-007, artifact 16509585498, 500×500, SHA-256 `5d29db8bcb7910e826b10ee7359fd6f3686e876ec779a715a3145d4441a69246`: REJECT. Heritage logo/brand and retail curd tub/package visible.
+- KBR-01-014, artifact 16509680499, 600×800, SHA-256 `f6aa7d9b096c97220fb6e2af5242095563af5f6a0dbfd6a62c6f0a93d6548ac2`: retain preview-only. Two coriander-buttermilk glasses, no visible brand. Lifestyle/decor props and missing licence evidence keep product-only suitability and rights pending.
+- LOCAL-0032, artifact 16510975487, 1200×1600, SHA-256 `c1c76cd9361affc71545b34ec14f3ce62df69993c4ba1eb99787d47380d02bcf`: retain as unbranded banana-chip product-type reference. Commons identifies creator Barthateslisa and CC BY-SA 4.0. Attribution and ShareAlike obligations must be preserved; Burhanpur provenance is not evidenced.
+- MP-0156, artifact 16510045872, 1600×1067, SHA-256 `c5ba34fb83a1bfcf092087a57dca7d85fb57e5d765962aa985439f1521cb931b`: REJECT. Samosa plate and chutney bowls are not an isolated tomato sauce/chutney product. Existing TradeIndia labelled-pouch rejection remains preserved.
+
+### Neon updates applied
+- Candidate rows updated to reflect manual brand/form rejection or pass/hold; no source history deleted.
+- Added two `gramsetu_media_assets` records for KBR-01-014 and LOCAL-0032. Both are preview-only, `html_embedded=false`, rights PENDING_REVIEW. LOCAL-0032 records creator Barthateslisa, CC BY-SA 4.0 and its licence URL.
+- V2.5 media batch notes updated. Original `embedded_assets=4` remains historical gallery publication bookkeeping, not approval.
+- Candidate ledger: 2,825 rows / 796 SKUs; WEBP_READY 845 / 573 unique; REMOTE_CANDIDATE 1,019 / 631 unique; REJECTED 795 / 383 unique; hosted union 595.
+- Media-assets ledger: 102 rows / 89 SKUs; 87 HTML-embedded rows / 81 SKUs; SHA-256 verified rows 68 / 55 unique; rights PASS 0.
+
+### Active catalogue count after rejection
+- 676 visible unique SKUs.
+- 584 active GitHub-hosted WebP previews.
+- 92 external-only references.
+- 416 remaining to the 1,000 hosted-preview target.
+- Human-approved and production-eligible remain zero.
+
+The original V2.5 workflow output (4 candidates, 0 source-QA rejects, 20/20 shards) is immutable workflow evidence. Manual pixel QA is a separate downstream gate: 2 rejected and 2 retained preview-only.
+
+The historical V2.3-labelled auto-retry trigger is paused. Next: verify exact-main V7 preflight after the audit/docs commits, then prepare a fresh 50-SKU immutable manifest only when every selected SKU has an explicit rule, a fresh strategy attempt and no rejected source URL reuse.
