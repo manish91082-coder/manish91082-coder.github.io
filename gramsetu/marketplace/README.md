@@ -97,37 +97,26 @@ One canonical SKU/listing may surface in multiple approved discovery channels, b
 
 ---
 
-## Experience v2 populated product simulation — 11 December 2026
+## Experience v2 main merge and deployment checkpoint — 11 December 2026
 
-**Branch:** `gramsetu-marketplace-experience-v2`  
-**Verified source commit:** `fb8a8f02c1f7ceb10abf18b24eabc781845a17fc`  
-**GitHub Actions:** [Run 48817888788](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48817888788)  
-**Result:** **22/22 passed, 0 failed** across Desktop Chromium and Mobile Chromium emulation.  
-**Artifact:** [Playwright report (16540417985)](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48817888788/artifacts/16540417985)
+**PR:** [#2](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/2) · merged  
+**Main merge commit:** `2b10aafef54e438c663d466d459cbc8bd654de33`  
+**GitHub Pages deployment:** [run 48818584412](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48818584412) · success  
+**Main-branch browser QA:** [run 48818586853](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48818586853) · **22/22 passed**  
+**Artifact:** [gramsetu-marketplace-browser-qa · ID 16539597322](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48818586853/artifacts/16539597322) · expires 25 December 2026.
 
-### Experience additions
+### Public deployment verification
+After the Pages deployment job reported success, public fetch of the marketplace URL and the new `experience.css`, `experience.js` and `image-review-manifest.json` assets succeeded. The merged main browser suite then passed all 22 tests. The browser suite tests the checked-out main snapshot through a local Pages mirror, whereas the separate GitHub Pages workflow confirms deployment; these are recorded as distinct evidence.
 
-- New `experience.css` and `experience.js` add a richer responsive product-simulation layer while retaining the approved v1.0 tokens and 55-district themes.
-- All six role workspaces have populated subpages: Customer, Producer, Seller, Local Partner, Franchise and Operations.
-- Operations includes Image QA / Preview Only and Design / Settings tabs.
-- Every workspace tab renders a role-specific experience with checklists, tables, forms, workflow timelines, quick actions and explicit demo states.
-- Ujjain is the safe default district and dropdowns have an immediately usable selected option.
-- Dashboard, utility and mobile navigation retain access to the workspace routes.
-- Demo form actions return local-only preview confirmations; they do not send data to a backend or create a real application/order.
+### What is now on main
+- Experience v2 is merged and deployed under `gramsetu/marketplace/`.
+- Six role workspaces and all their tabs have populated, responsive, product-style demonstration screens.
+- District-specific UI themes, default Ujjain selection, usable dropdowns, local-only demo forms, tables, checklists, timelines, modals and interaction feedback are present.
+- Operations has Image QA / Preview Only and Design / Settings tabs.
+- 28 SKU-matched WebP assets are loaded and tested in the Operations review gallery. Every candidate remains `rights_status=PENDING_REVIEW`; human-approved = 0 and production-eligible = 0. None is authorised for consumer listings or advertising.
+- The legacy image-operations dashboard and the image pipeline were not changed.
 
-### Image evidence and restrictions
+### Release boundary and next step
+This is a production-style **frontend simulation**, not live commerce or production readiness. Login, server-side applications, seller KYC/verification, live seller pricing/stock, cart, checkout, payment, orders, courier, notifications and AI backends remain disabled.
 
-- 28 SKU-matched WebP candidates were loaded in the Operations image-review gallery and all 28 files were browser-verified as loaded.
-- Their source manifest still says `rights_status=PENDING_REVIEW`; human-approved = 0 and production-eligible = 0.
-- They remain preview-only in Operations. No asset was promoted to public consumer product photography, advertising or a live listing.
-- Each preview exposes SKU, batch, dimensions, SHA-256 and the rights warning.
-
-### Browser coverage
-
-- 22/22 tests passed, including the 58-route matrix, all six workspaces, every role tab, default dropdown values, local-only forms, 28 image assets, regional utility navigation, desktop keyboard access, mobile overflow and Axe scan execution on three screens.
-- The 58-route matrix covers the three divisions and all 55 district detail routes.
-- The test workflow serves the checked-out branch with a local Pages mirror. It does not claim the branch is already deployed to the public URL.
-
-### Release state
-
-**Experience v2 branch acceptance PASS. PR review and merge to main are the next gate.** The UI remains a frontend simulation. Authentication, actual server submissions, verified seller activation, live prices/stock, orders, cart/checkout, payments, courier, real AI and franchise financials remain disabled. Manual accessibility review, physical-device/WebKit testing and production security/business validation remain open.
+**Next execution: P2-004 — manual accessibility acceptance, owner UX review and physical-device/WebKit validation.** Review the Axe scan results, screen-reader labels, keyboard order, contrast, Devanagari, reduced motion and touch targets; capture owner feedback on final visual hierarchy and Hindi terminology. Keep `production_ready=false`.
