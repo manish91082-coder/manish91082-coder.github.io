@@ -71,7 +71,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   await page.waitForFunction(async () => {
     const registrations = await navigator.serviceWorker.getRegistrations();
     return registrations.some(reg => reg.scope.endsWith("/gramsetu/marketplace/"));
-  }, { timeout: 15000 }).catch(() => {});
+  }, undefined, { timeout: 15000 }).catch(() => {});
   const scopedRegistration = await page.evaluate(async () => {
     const registrations = await navigator.serviceWorker.getRegistrations();
     return registrations.some(reg => reg.scope.endsWith("/gramsetu/marketplace/"));
@@ -133,7 +133,7 @@ test("producer, partner and franchise forms remain local demo previews", async (
       await requiredSelects.nth(index).selectOption({ index: 1 });
     }
 
-    const submit = form.locator('button[type="submit"], input[type="submit"]').first();
+    const submit = form.locator(".form-actions button:not([type=reset])").first();
     await submit.click();
     await expect(form.locator(".demo-result")).toBeVisible();
     await expect(form.locator(".demo-result")).toContainText("कोई जानकारी server पर नहीं भेजी गई");
