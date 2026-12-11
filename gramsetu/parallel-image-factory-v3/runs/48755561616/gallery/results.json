@@ -1,17 +1,17 @@
 {
   "batch": "GRAMSETU-TARGETED-IMAGE-FACTORY-V7",
   "run_id": "48755561616",
-  "shards_completed": 19,
+  "shards_completed": 20,
   "expected_shards": 20,
-  "shards_failed": 1,
-  "missing_shard_skus": 1,
+  "shards_failed": 0,
+  "missing_shard_skus": 0,
   "requested_skus": 20,
-  "reported_requested_skus": 19,
+  "reported_requested_skus": 20,
   "raw_candidate_images": 1,
   "candidate_images": 1,
   "source_qa_rejected": 0,
-  "worker_shard_failed": 1,
-  "no_clean_match": 18,
+  "worker_shard_failed": 0,
+  "no_clean_match": 19,
   "pending_or_skipped": 19,
   "human_approval_required": true,
   "production_eligible": 0,
@@ -2608,6 +2608,89 @@
       ]
     },
     {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-15",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0053",
+          "product_name": "नीमच खसखस ठंडाई",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 143,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "bad_image_url": 11,
+              "identity_overlap": 107,
+              "source_blocked": 21,
+              "non_product_source": 20,
+              "non_product_or_bad_image_url": 6
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
       "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-16",
       "requested_skus": 1,
       "candidate_images": 0,
@@ -4906,6 +4989,47 @@
       "download_rejection_samples": []
     },
     {
+      "product_id": "LOCAL-0053",
+      "product_name": "नीमच खसखस ठंडाई",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 143,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "bad_image_url": 11,
+          "identity_overlap": 107,
+          "source_blocked": 21,
+          "non_product_source": 20,
+          "non_product_or_bad_image_url": 6
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
       "product_id": "LOCAL-0055",
       "product_name": "नीमच गोंद पाक",
       "category_group": "local-food",
@@ -5070,12 +5194,6 @@
       },
       "download_rejections": {},
       "download_rejection_samples": []
-    },
-    {
-      "product_id": "LOCAL-0053",
-      "result": "WORKER_SHARD_FAILED",
-      "reason": "SHARD_REPORT_MISSING_AFTER_WORKER_FAILURE",
-      "retryable": true
     }
   ]
 }

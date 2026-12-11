@@ -4429,3 +4429,15 @@
 - Neon: final run-scoped candidate rows synced; candidate-only, rights UNKNOWN, human approval 0 and production eligible 0.
 - Publication: gallery and dashboard merged with race-safe fetch/reset/re-aggregate/Neon-sync/push; verify the follow-up Pages deployment for the reconciliation commit.
 - Next: keep the stale V2.3 dispatcher paused; build a fresh V2.4 Openverse/Commons manifest with explicit SKU rules and a 20-SKU strategy canary before any 50-SKU scale.
+
+
+## V2.4 canary reconciliation · 48755561616
+
+- Source execution: GitHub Actions run 48755561616; original 20 shard artifacts reconciled without rediscovery.
+- V2.4 SKU-form rule coverage: 19/19; 40 explicit SKU rules; regression gate passed (10 REJECT, 11 REVIEW_REQUIRED).
+- Reconciled request: 20 SKUs; 1 review-only WebP candidates; 19 no-clean-match/pending; 0 source-QA rejects.
+- Search path: OPENVERSE-COMMONS-V2.4; every manifest item carries the explicit strategy version and the V2.4 SKU-form gate remained active.
+- Active grid: 675 visible / 582 hosted WebP / 93 external-only; 418 unique hosted previews remain.
+- Neon: final run-scoped candidate rows synced; candidate-only, rights UNKNOWN, human approval 0 and production eligible 0.
+- Publication: gallery and dashboard merged with race-safe fetch/reset/re-aggregate/Neon-sync/push; verify the follow-up Pages deployment for the reconciliation commit.
+- Next: audit the completed V2.4 Openverse/Commons strategy canary, inspect product-form/brand/rights and source precision, and reconcile Neon, HTML and Pages. Do not scale to 50 until all 20 shards and all release gates are verified.
