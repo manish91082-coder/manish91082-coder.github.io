@@ -124,7 +124,7 @@ jobs:
           assert 'r.get("provider")=="Openverse"' in worker
           assert 'r.get("provider")=="Wikimedia Commons"' in worker
           assert 'r.get("provider")=="Bing Images"' in worker
-          assert "lacquerware" in worker
+          assert "V24-PRODUCT-FORM-RULES.json" in worker  # V2.4 SKU-specific allowlist replaces broad legacy form fallback
           assert "requests.utils.requote_uri" in worker
           assert "non_image_response" in worker
           assert "unbranded close-up photograph" in worker
