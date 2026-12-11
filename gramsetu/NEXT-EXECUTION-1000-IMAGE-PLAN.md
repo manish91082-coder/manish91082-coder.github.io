@@ -196,3 +196,38 @@ Start with this plan, then read:
 - latest GitHub Actions runs and the live Neon current snapshot.
 
 Never infer project state from a prior chat message. Fetch current main, current manifest, run artifacts, Neon current snapshot, active HTML and Pages deployment before continuing.
+
+
+## V2.6 fresh 50-SKU wave prepared — 11 December 2026
+
+Manifest frozen:
+`gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V26-20261211T120500Z.json`
+Strategy: `OPENVERSE-COMMONS-V2.6`; 50 unique SKUs; all 50 selected-scope records verified as `PENDING_DISCOVERY` with `review_assets_count=0`.
+
+### Cohort shape
+
+- Biogas: 26
+- Crafts: 10
+- Gobar products: 7
+- Spices: 2
+- Textiles: 5
+- Explicit V2.4 SKU-form rules now total 91 unique IDs; V2.6 manifest coverage is 50/50.
+- The 50 SKUs have no overlap with the earlier V2.4 and V2.5 canary cohorts.
+- 144 rejected source-page/image URLs and 75 rejected source titles carried forward per SKU; exact URL and title duplicates are excluded from its preseed candidate list.
+- 103 historical remote candidate rows were available; 98 remain as preseed candidates after blocking rows overlapping rejected URL/title history. These records are search hints only and must pass the current worker's material, source, identity, product-form, visual-brand, OCR and Source-QA filters.
+- No auto-promotion; all resulting assets are review-only and production eligibility remains false.
+
+### V2.6 regression and execution barriers
+
+- `scripts/test_gramsetu_product_form_gate_v24.py` now validates 91 SKU rules, exact 50-SKU V2.6 immutable manifest membership, per-item strategy-version pinning and rejected-source/preseed exclusion.
+- `.github/workflows/gramsetu-image-factory-v7.yml` supports the `DISPATCH V2.6 WAVE` guarded commit trigger.
+- Before prepare/discovery begins, the V7 image workflow now requires a successful `GramSetu V7 Code Preflight` for the exact checked-out main SHA. It rechecks for up to five minutes and fails closed if missing.
+- The historical auto-retry trigger remains disabled and paused. V2.6 does not use the legacy auto-retry dispatcher.
+- The V2.6 manifest is frozen but not yet referenced by `EXECUTE-V7.json`; no image workflow has been dispatched from this cohort yet.
+
+### Current catalogue baseline
+
+- Active grid: 676 visible / 584 GitHub-hosted WebP / 92 external-only / 416 remaining.
+- Neon current snapshot reconciled at `2026-12-11T11:59:31.511941Z` to the same active-grid counts.
+- Candidate ledger and media-assets ledger are separate: candidate ledger 2,825 rows / 796 SKUs / 573 WEBP_READY unique; media assets 102 rows / 89 SKUs / 81 HTML-embedded unique; rights-cleared 0.
+- Exact next action: verify green preflight for the latest preparation commit, then update `EXECUTE-V7.json` to the frozen V2.6 manifest. That change starts the V7 workflow, which independently enforces exact-main preflight before prepare. Verify 20/20 shard terminal outcomes, aggregate commit, Neon sync, HTML active-grid count and Pages before considering any further wave.
