@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-11T10:01:07.141386+00:00",
+  "updated_at": "2026-12-11T10:18:18.141Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V2.4 canary run 48759269059 completed: 20/20 shards, 4 review-only WebP candidates, 16 no-clean-match/pending, 0 production-approved. Active grid: 678 visible / 586 hosted WebP / 92 external-only; 414 hosted unique previews remain. Search path: COMMONS-FOCUSED-V2.5; SKU-FORM-GATES-v7 enforced; strategy-specific provider profile recorded.",
+  "site_status": "V2.5 canary run 48759269059 completed: 20/20 shards, aggregate and Neon sync SUCCESS; 4 review-only WebP candidates, 16 no-clean-match/pending, 0 production-approved. Active grid: 678 visible / 586 hosted WebP / 92 external-only; 414 hosted unique previews remain. Search path: COMMONS-FOCUSED-V2.5; SKU-FORM-GATES-v7 enforced; all 4 new previews remain brand/form PENDING and rights UNKNOWN.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -12001,7 +12001,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Do not scale to 100 yet. First repair the V7 source-semantic gate: current passes_product_form_gate() returns True for every SKU without an explicit rule, allowing weak token-overlap matches (e.g. flaxseed-oil health article, gobar-gas article for fuel block, seedling pot for seedling tray, horticulture film for horticulture pack). Add a V2.4 fail-closed rule for SKU classes lacking explicit form rules, block editorial/health/article/PDF/PNG category pages, require source-title + image-path evidence for exact product form, and test against all 21 V2.3 outputs as a regression corpus. Then run current-main preflight and one fresh 20-SKU V2.4 canary. Keep all candidates review-only and rights UNKNOWN unless verified; only scale after manual/source QA proves precision.",
+  "next_resume_step": "Verify exact-main V7 Code Preflight after the current status/continuity commits; complete pixel/source provenance review of the four V2.5 preview candidates; reconcile the media-assets ledger separately; then prepare a fresh 50-SKU cohort with explicit 100% SKU-form rule coverage.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -14098,12 +14098,12 @@
     }
   },
   "next_execution_plan": {
-    "version": "GRAMSETU-1000-PREVIEW-RECOVERY-V2.4",
+    "version": "GRAMSETU-1000-PREVIEW-RECOVERY-V2.4.3",
     "target_hosted_unique_sku_webps": 1000,
-    "current_hosted_unique_sku_webps": 587,
-    "remaining": 413,
-    "phase": "RULE_COVERAGE_AND_V24_CANARY",
-    "wave_policy": "20-SKU precision canary; then 50/100/200 waves only after measured yield and reconciliation",
+    "current_hosted_unique_sku_webps": 586,
+    "remaining": 414,
+    "phase": "V2.5_CANDIDATE_REVIEW_AND_FRESH_50_WAVE_GATE",
+    "wave_policy": "V2.4 and V2.5 20-SKU canaries completed; next fresh 50-SKU wave only after exact-main preflight, candidate source review, rule coverage and GitHub/Neon/HTML/Pages reconciliation.",
     "no_quality_gate_relaxation": true,
     "no_auto_production_promotion": true,
     "no_duplicate_or_historical_path_counting": true
@@ -14205,16 +14205,16 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-11T10:01:07.141386+00:00",
+    "at": "2026-12-11T10:18:18.141Z",
     "last_image_wave_run_id": 48759269059,
-    "last_image_wave_status": "SUCCESS_20_OF_20_SHARDS",
+    "last_image_wave_status": "SUCCESS_20_OF_20_SHARDS_AGGREGATE_NEON_SYNC_PAGES_SUCCESS",
     "last_image_wave_requested_skus": 20,
     "last_image_wave_candidate_webps": 4,
     "last_image_wave_no_clean_match": 16,
     "last_image_wave_production_approved": 0,
-    "latest_code_preflight_run_id": 48735341836,
-    "latest_code_preflight_status": "SUCCESS",
-    "latest_pages_deployment_run_id": 48735338843,
+    "latest_code_preflight_run_id": 48759111221,
+    "latest_code_preflight_status": "SUCCESS_ON_PRIOR_SHA_ONLY",
+    "latest_pages_deployment_run_id": 48759610050,
     "latest_pages_deployment_status": "SUCCESS",
     "current_active_grid": {
       "visible": 678,
@@ -14222,22 +14222,26 @@
       "external_only": 92,
       "remaining_to_1000": 414
     },
-    "neon_snapshot_updated_at": "2026-12-11T10:01:07.141386+00:00",
-    "v24_canary_run_id": 48759269059,
-    "v24_canary_status": "COMPLETED_REVIEW_ONLY",
+    "neon_snapshot_updated_at": "2026-12-11T10:01:03.592Z",
+    "v24_canary_run_id": 48755561616,
+    "v24_canary_status": "DISCOVERY_COMPLETE_AGGREGATE_REBASE_FAILED",
     "product_form_rules_coverage": 41,
     "v23_regression_cases": 21,
     "v23_known_reject_cases": 10,
     "rights_cleared": 0,
     "human_approved": 0,
     "production_eligible": 0,
-    "next_action": "Review COMMONS-FOCUSED-V2.5 provider yield before scaling: 4 hosted candidate(s), 16 no-clean-match/pending; inspect provider diagnostics, source precision, product form, brand and rights. Do not scale until a controlled follow-up wave improves yield and all GitHub/Neon/HTML/Pages gates are green.",
+    "next_action": "Exact-main V7 Code Preflight must pass; review the 4 V2.5 candidate images and provenance; do not scale until all four-system release gates and the separate media-assets reconciliation are green.",
     "v24_canary_rule_coverage": "20/20",
-    "v24_canary_search_strategy_version": "COMMONS-FOCUSED-V2.5",
-    "v24_canary_candidate_webps": 4,
-    "v24_canary_no_clean_match": 16,
+    "v24_canary_search_strategy_version": "OPENVERSE-COMMONS-V2.4",
+    "v24_canary_candidate_webps": 1,
+    "v24_canary_no_clean_match": 19,
     "candidate_ledger_hosted_union_unique_skus": 597,
-    "candidate_ledger_hosted_union_not_active_grid": 11
+    "candidate_ledger_hosted_union_not_active_grid": 11,
+    "last_image_wave_search_strategy_version": "COMMONS-FOCUSED-V2.5",
+    "latest_code_preflight_sha": "e7e7fe5bd91a94d86ecdf13694f9c30ca274400b",
+    "exact_main_preflight_verified": false,
+    "latest_pages_deployment_sha": "72fc58b327a72c4c94c92190a7e5a35772d5ccbc"
   },
   "visual_brand_screen_candidates": 697,
   "v7_2_benchmark": {
@@ -17052,7 +17056,7 @@
   },
   "neon_reconciliation": {
     "snapshot_key": "current",
-    "updated_at": "2026-12-11T10:01:07.141386+00:00",
+    "updated_at": "2026-12-11T10:01:03.592Z",
     "visible_unique_skus": 678,
     "hosted_webp_unique_skus": 586,
     "external_only_unique_skus": 92,
@@ -17720,7 +17724,7 @@
     "note": "These 409 are not automatically eligible; pending state, hosted-preview coverage, active-run and strategy-version checks still apply."
   },
   "strategy_v2_canary": {
-    "status": "QUEUED",
+    "status": "COMPLETED_REVIEW_ONLY",
     "strategy_version": "COMMONS-FOCUSED-V2.5",
     "requested_skus": 20,
     "selected_ids": [
@@ -17748,7 +17752,11 @@
     "legacy_attempt_counters_preserved": true,
     "automatic_scale_up": false,
     "sku_form_rule_version": "SKU-FORM-GATES-v7",
-    "sku_form_rule_coverage": "20/20"
+    "sku_form_rule_coverage": "20/20",
+    "run_id": 48759269059,
+    "candidate_webps": 4,
+    "no_clean_match": 16,
+    "production_eligible": 0
   },
   "strategy_v2_1_canary": {
     "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
