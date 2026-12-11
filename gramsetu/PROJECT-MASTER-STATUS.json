@@ -2,7 +2,7 @@
   "project_id": "GRAMSETU",
   "status_version": "0.1.0",
   "status_date": "2026-12-11",
-  "overall_status": "P0_BASELINE_RECOVERY_AND_PRODUCT_GOVERNANCE",
+  "overall_status": "P0_SOURCE_RECOVERY_AND_COMMERCE_FOUNDATION",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -13,7 +13,8 @@
     "image_pipeline_plan": "gramsetu/NEXT-EXECUTION-1000-IMAGE-PLAN.md",
     "existing_image_operations_dashboard": "gramsetu/index.html",
     "baseline_main_sha_before_master_status_commit": "6b11ad5df6093ca0ebd1f6adb9819074ce96dc8d",
-    "existing_public_url": "https://manish91082-coder.github.io/gramsetu/"
+    "existing_public_url": "https://manish91082-coder.github.io/gramsetu/",
+    "latest_main_sha_before_platform_audit_update": "b658f52dcc2ef40f2c168cd14b81d298dfbb679a"
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -119,9 +120,9 @@
     {
       "id": "WS-PLATFORM",
       "name": "Backend, identity, database and security",
-      "status": "AUDIT_REQUIRED",
+      "status": "READ_ONLY_AUDIT_COMPLETE; ISOLATED_DEV_BRANCH_CREATED",
       "current_phase": "P0",
-      "next_action": "Audit Neon schema, auth, public roles, storage, API access, migrations and secure server-side write path."
+      "next_action": "Create reviewed commerce data dictionary and tenant/RLS policies on marketplace-foundation-dev; do not alter Neon main."
     },
     {
       "id": "WS-PRODUCER",
@@ -168,30 +169,32 @@
     "launch": "No public production transaction launch until security, privacy, legal, payment, fulfilment, support and E2E gates pass."
   },
   "current_blockers": [
-    "Consumer v0.4 source package/code/assets have not yet been recovered into the canonical GitHub app directory.",
-    "Current gramsetu/index.html is the image-operations dashboard and must not be overwritten by the consumer storefront.",
-    "Neon read-only public dashboard access does not prove secure commerce writes or production authorization.",
-    "Catalogue records contain legacy records, locality references and proposed concepts; they are not all verified active seller inventory.",
+    "Consumer v0.4 source package/code/assets have not yet been recovered into canonical GitHub workspace; reconstruct only after a final source search.",
+    "Current gramsetu/index.html is image-operations dashboard and must not be overwritten.",
+    "Neon currently has image-pipeline tables only; no commerce data model or live order flow.",
+    "Existing Neon Auth allows email/password signup without mandatory email verification; production policy is not yet configured.",
+    "The development branch exists but has no compute and no commerce migration yet.",
+    "Catalogue contains historical records, locality references and proposed concepts; not all are verified products or current inventory.",
     "Seller identity, village origin, product specifications, prices, pack sizes, stock, shelf-life and licences need real verification.",
     "Payments, refunds, tax invoices, courier dispatch, notifications and live customer support are not production-enabled.",
-    "Franchise territories, service definitions, contracts, fees and economics are not approved.",
-    "Image-preview progress is not production asset approval; current rights-cleared and human-approved count is zero."
+    "Franchise territories, service definitions, contracts, fees and unit economics are not approved.",
+    "Image-preview progress is not production asset approval; current rights-cleared and human-approved image counts are zero."
   ],
   "next_execution": {
-    "step_id": "P0-002",
-    "title": "Recover consumer app source and audit production backend readiness",
+    "step_id": "P0-003",
+    "title": "Recover or reconstruct the v0.4 storefront and define commerce data model",
     "actions": [
-      "Re-verify the current main SHA and relevant commits before edits.",
-      "Recover the v0.4 marketplace code/assets from the exact archive if available; otherwise reconstruct from the saved v0.4 contract.",
-      "Inspect the Neon project schema, auth configuration, database roles, exposed APIs, storage buckets and access controls.",
-      "Keep the consumer storefront in gramsetu/marketplace/ and preserve gramsetu/index.html image operations.",
-      "Create a product/seller data dictionary and explicit record-state lifecycle before catalogue import."
+      "Search project files and source history for the v0.4 marketplace app, assets and MP catalogue data; if unavailable, rebuild from PROJECT-CONTINUITY v0.4.",
+      "Create a separate gramsetu/marketplace/ application workspace; preserve gramsetu/index.html image-operations dashboard.",
+      "Define seller, producer-origin evidence, sellable product, variants, price book, inventory, serviceability, cart, order, fulfilment, payment, refund, partner territory and audit entities.",
+      "Design tenant and role authorization with deny-by-default RLS; separate public product projection from private operational data.",
+      "Prototype and test schema only on marketplace-foundation-dev; do not apply schema to Neon main."
     ],
     "done_when": [
-      "Consumer source inventory is complete and reproducible from GitHub.",
-      "Backend access risks and migration strategy are documented.",
-      "The first deployable application workspace exists without disrupting the existing dashboard.",
-      "The next vertical slice is defined against real API contracts and test criteria."
+      "Source recovery is evidenced or reconstruction scope is explicit.",
+      "Commerce entity dictionary and lifecycle state transitions are reviewed.",
+      "RLS policy matrix covers consumer, seller, partner, support and admin data access.",
+      "No migration affects the existing image pipeline or main branch."
     ]
   },
   "decisions": [
@@ -224,6 +227,73 @@
   "notes": [
     "This status file is the project-wide executive state. status.json remains the image-pipeline machine status.",
     "Update this file after each meaningful milestone with evidence, exact commit SHA, tests and next action.",
-    "No execution should be marked complete without observing the corresponding artifact or test result."
-  ]
+    "No execution should be marked complete without observing the corresponding artifact or test result.",
+    "11 Dec 2026 Neon audit: project main was read-only inspected; marketplace-foundation-dev no-compute branch created. No schema/config/data changes made to Neon main."
+  ],
+  "platform_audit": {
+    "completed_at": "2026-12-11",
+    "project_name": "gramsetu-media-catalog",
+    "project_plan": "free",
+    "postgres_version": 17,
+    "main_branch": {
+      "name": "main",
+      "ready": true,
+      "protected": false
+    },
+    "public_schema_table_count": 7,
+    "public_tables": {
+      "gramsetu_image_candidates": 2825,
+      "gramsetu_media_assets": 102,
+      "gramsetu_media_batches": 1549,
+      "gramsetu_selected_scope_skus": 200,
+      "gramsetu_project_continuity": 1,
+      "gramsetu_public_dashboard_snapshot": 1,
+      "gramsetu_image_policy": "exists"
+    },
+    "security": {
+      "public_dashboard_snapshot_rls": true,
+      "public_dashboard_snapshot_policy": "anonymous SELECT only",
+      "image_ledger_rls": false,
+      "image_ledger_grants": "owner only; no anonymous/authenticated grants observed",
+      "neon_auth": "Better Auth integration present",
+      "email_password_signup": true,
+      "email_verification_required": false,
+      "trusted_origins": [
+        "https://manish91082-coder.github.io"
+      ],
+      "auth_users": 0,
+      "auth_sessions": 0,
+      "audit_scope": "read-only metadata, ACL, policies and configuration; no live data/config changed"
+    },
+    "storage": {
+      "enabled": true,
+      "buckets": [
+        {
+          "name": "gramsetu-review-staging",
+          "access": "private",
+          "objects": 7
+        },
+        {
+          "name": "gramsetu-review-previews",
+          "access": "public_read",
+          "objects": 32
+        },
+        {
+          "name": "gramsetu-product-images",
+          "access": "public_read",
+          "objects": 0
+        }
+      ]
+    },
+    "isolated_development_branch": {
+      "name": "marketplace-foundation-dev",
+      "branch_id": "br-lucky-cell-big25ma4",
+      "parent_branch_id": "br-dry-firefly-bipkh5qy",
+      "no_compute": true,
+      "schema_migrated": false,
+      "customer_data": false,
+      "purpose": "isolated future commerce schema and policy development"
+    },
+    "production_assessment": "NOT_READY: no commerce tables, no order/payment/fulfilment flow; auth verification and tenant policies require design and testing before production."
+  }
 }
