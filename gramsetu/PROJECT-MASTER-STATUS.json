@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.3.0",
+  "status_version": "0.4.0",
   "status_date": "2026-12-11",
-  "overall_status": "P1_MARKETPLACE_DISCOVERY_SLICE_QA_PASSED",
+  "overall_status": "P1_PRODUCT_ARCHITECTURE_V1_0_INCORPORATED_IMPLEMENTATION_PENDING",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -114,30 +114,30 @@
     {
       "id": "WS-PRODUCT",
       "name": "Consumer marketplace and product experience",
-      "status": "DISCOVERY_UI_AND_SEED_PRESENT_ON_FEATURE_BRANCH; PREVIEW_HTTP_429_BLOCKED; CENTRAL_TAKEOVER",
-      "current_phase": "P1",
-      "next_action": "Retry isolated preview after rate-limit recovery; run real-browser E2E and behavioural RLS/API tests."
+      "status": "DISCOVERY_SLICE_QA_PASSED; THREE_DIVISION_PRODUCT_SPEC_V1_0_APPROVED; FULL_UX_AND_TRANSACTIONAL_BUILD_PENDING",
+      "current_phase": "P1/P2",
+      "next_action": "Implement three-division navigation, category/locality facets and reference-only versus orderable listing states in marketplace UI."
     },
     {
       "id": "WS-PLATFORM",
       "name": "Backend, identity, database and security",
-      "status": "READ_ONLY_AUDIT_COMPLETE; ISOLATED_NO_COMPUTE_BRANCH_CREATED; COMMERCE_SCHEMA_NOT_YET_MIGRATED",
-      "current_phase": "P2",
-      "next_action": "Design and test commerce schema, app DB role and deny-by-default tenant policies on a compute-enabled dev branch derived from marketplace-foundation-dev."
+      "status": "MAIN_DOCUMENTATION_ONLY;ISOLATED_SCHEMA_EXISTS; THREE_DIVISION_SCHEMA_EXTENSION_NOT_YET_MIGRATED; BEHAVIOURAL_RLS_TESTS_PENDING",
+      "current_phase": "P2/P3",
+      "next_action": "Update data model; prepare forward-only migration 0005 for product division, discovery channels, locality-scope and evidence linkage; test on development branch only."
     },
     {
       "id": "WS-PRODUCER",
       "name": "Producer, seller and product verification",
-      "status": "REQUIREMENTS_RECOVERED; PRODUCTION_WORKFLOW_NOT_IMPLEMENTED",
-      "current_phase": "P1",
-      "next_action": "Define seller/product evidence states, required fields, moderation and category-specific compliance."
+      "status": "INDIVIDUAL_AND_ORGANISATION_ONBOARDING_SCOPE_V1_0_DEFINED; VERIFICATION_WORKFLOW_NOT_IMPLEMENTED",
+      "current_phase": "P1/P4",
+      "next_action": "Implement applicant types, organisation membership, producer sites, activity-stage evidence, consent and verifier queue."
     },
     {
       "id": "WS-FRANCHISE",
       "name": "Territorial franchise and local fulfilment network",
-      "status": "DEMO_CONCEPT_EXISTS; COMMERCIAL_MODEL_NOT_APPROVED",
-      "current_phase": "P1",
-      "next_action": "Define role boundaries, territory, service obligations and unit-economics evidence; no recruitment-based compensation."
+      "status": "SIX_TERRITORIAL_OPERATION_LEVELS_DEFINED; COMMERCIAL_TERMS_DEFERRED_TO_OWNER",
+      "current_phase": "P1/P6",
+      "next_action": "Define territory boundaries, permitted service capabilities, partner applications, approval and SLA states; leave all fee/rate values unset."
     },
     {
       "id": "WS-IMAGE",
@@ -149,16 +149,22 @@
     {
       "id": "WS-AI",
       "name": "AI and workflow automation",
-      "status": "TARGET_ARCHITECTURE_DEFINED; NOT_YET_RELEASED",
-      "current_phase": "P7_PLANNED",
-      "next_action": "Start with evidence-backed search/catalogue QA/support assistance; keep human approval on consequential actions."
+      "status": "AI_AUTOMATION_SCOPE_V1_0_DEFINED; RUNTIME_NOT_CONNECTED",
+      "current_phase": "P1/P7",
+      "next_action": "Start low-risk evidence-backed form assistance, catalogue QA and support triage with human approval boundaries and audit."
     },
     {
       "id": "WS-RELEASE",
       "name": "Security, QA, pilot and production deployment",
       "status": "NOT_READY",
       "current_phase": "P8_P9_PLANNED",
-      "next_action": "Build end-to-end production transaction tests, security tests, operational monitoring, backup/restore and pilot gates."
+      "next_action": "Isolated preview, real browser E2E, role-based security, transactional tests and consenting human pilot are required."
+    },
+    {
+      "id": "WS-DATA",
+      "status": "DAY_ZERO_SOURCE_AND_CATALOGUE_STRATEGY_V1_0_DEFINED; SOURCE_REGISTRY_AND_CANDIDATE_PIPELINE_NOT_IMPLEMENTED",
+      "current_phase": "P1",
+      "next_action": "Create source registry, taxonomy and private candidate-business intake; keep public activation consent- and verification-gated."
     }
   ],
   "release_gates": {
@@ -182,22 +188,22 @@
     "No browser accessibility audit, security test, load test, backup/restore test or end-to-end pilot transaction has passed."
   ],
   "next_execution": {
-    "step_id": "P2-001",
-    "title": "Isolated marketplace deployment preview and secure commerce backend foundation",
+    "step_id": "P1-001",
+    "title": "Three-division taxonomy, Day-Zero data model and source registry",
     "actions": [
-      "Create an isolated preview deployment for gramsetu/marketplace/ from the feature branch without changing the existing GitHub Pages source.",
-      "Run actual Chromium mobile/desktop E2E checks on category navigation, catalogue load, search, district filtering, pagination and product detail.",
-      "Create a compute-enabled development branch derived from marketplace-foundation-dev; keep Neon main untouched.",
-      "Implement versioned commerce schema for organizations, memberships, seller/producer profiles, origin claims/evidence, SKUs/listings, inventory, serviceability, orders, payments, fulfilment and audit/outbox.",
-      "Confirm Neon Auth token/JWT claim mapping before any authenticated RLS policy; start deny-by-default and verify tenant isolation with negative tests.",
-      "Build the first server-side API vertical slice for seller submission and moderator approval; do not enable public checkout yet."
+      "Update marketplace/PRODUCT-DATA-MODEL.md to v0.2 with the three product divisions, locality scope, discovery channels and evidence states.",
+      "Create the canonical category/subcategory and locality-scope dictionary for all three divisions.",
+      "Create a source registry and private candidate-business intake schema; capture source licence/terms, provenance and last-checked date.",
+      "Prepare forward-only Neon migration 0005 on marketplace development branch only; add no broad client writes.",
+      "Update consumer navigation to three distinct divisions and show reference-only versus active-orderable states.",
+      "Keep image pipeline on main separate; no image crosswalk record is production-approved without exact SKU, rights and human review."
     ],
     "done_when": [
-      "A public preview URL renders the actual feature-branch application and loads the complete seed without cross-origin or MIME errors.",
-      "Real-browser E2E passes on mobile and desktop viewports.",
-      "Commerce schema migration is versioned and limited to a disposable/development branch.",
-      "RLS/API tests prove cross-customer and cross-seller reads/writes are denied.",
-      "A verified seller and evidence-backed listing can be created through authenticated UI/API, with every decision recorded."
+      "A single test product can be classified into the correct division and optionally more than one discovery channel without duplicate SKU or inventory.",
+      "A public reference record cannot enter checkout.",
+      "A candidate business cannot become a public seller without consent and verified status.",
+      "Category, origin/speciality/craft evidence and listing states are represented in versioned schema.",
+      "Tests prove existing image operations and marketplace branches remain isolated."
     ]
   },
   "decisions": [
@@ -224,6 +230,18 @@
       "date": "2026-12-11",
       "decision": "Treat 1,000 hosted previews separately from rights-cleared production images and marketplace release readiness.",
       "reason": "The image pipeline has separate visual, provenance, rights and human-review gates."
+    },
+    {
+      "id": "D-006",
+      "date": "2026-12-11",
+      "decision": "Adopt three separate customer-facing product divisions over one canonical catalogue and commerce engine.",
+      "reason": "Village-origin products, place-specific local foods, and MP arts/crafts/handloom have different origin rules but must share seller, SKU, inventory, checkout and fulfilment."
+    },
+    {
+      "id": "D-007",
+      "date": "2026-12-11",
+      "decision": "Use a staged Day-Zero data model: source reference → private candidate → consented profile → verified producer/origin → approved SKU/listing → active orderable offer.",
+      "reason": "Preload useful discovery data without implying that a directory record is a consenting seller or live stock."
     }
   ],
   "recent_governance_commit": "6b11ad5df6093ca0ebd1f6adb9819074ce96dc8d",
@@ -233,7 +251,8 @@
     "No execution should be marked complete without observing the corresponding artifact or test result.",
     "11 Dec 2026 Neon audit: project main was read-only inspected; marketplace-foundation-dev no-compute branch created. No schema/config/data changes made to Neon main.",
     "11 Dec 2026: complete v0.5 1,197-record seed imported to marketplace feature branch; initial responsive discovery UI implemented; source-level and mocked-DOM interaction QA passed; no production transaction path exists.",
-    "11 Dec 2026: explicit two-stream governance established. WS-IMAGE remains main-only; WS-MARKETPLACE remains gramsetu-marketplace-foundation-only. Central takeover assigned to this chat; previous image chat should be paused to prevent concurrent writes."
+    "11 Dec 2026: explicit two-stream governance established. WS-IMAGE remains main-only; WS-MARKETPLACE remains gramsetu-marketplace-foundation-only. Central takeover assigned to this chat; previous image chat should be paused to prevent concurrent writes.",
+    "11 Dec 2026: owner clarified three product divisions, urban/local speciality food, MP-wide arts/crafts/handloom, local and home delivery, individual/organisation applications, Day-Zero consented default data, end-to-end automation, revenue/scheme architecture, zero-cost controlled testing and deferred commercial rates. Incorporated in GRAMSETU-PRODUCT-ARCHITECTURE-AND-EXECUTION-PLAN-v1.0.md."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
@@ -431,7 +450,7 @@
     "conclusion": "DISCOVERY_PROTOTYPE_QA_PASS_ONLY; NOT_PRODUCTION_READY"
   },
   "workstream_governance": {
-    "model": "ONE_CENTRAL_DELIVERY_LEAD_TWO_ISOLATED_EXECUTION_STREAMS",
+    "model": "ONE_CENTRAL_DELIVERY_LEAD_TWO_ISOLATED_ENGINEERING_STREAMS_WITH_DATA_INTAKE_FEEDER",
     "central_coordinator": "This central GramSetu chat",
     "previous_image_chat": "PAUSE_REFERENCE_ONLY_NO_CONCURRENT_WRITES",
     "stream_A": {
@@ -493,7 +512,18 @@
         "views": 1,
         "public_catalogue_rows": 0
       },
-      "next_gate": "Isolated preview deployment, mobile/desktop browser E2E, behavioural RLS tests and constrained server-side seller/listing APIs."
+      "next_gate": "Isolated preview deployment, mobile/desktop browser E2E, behavioural RLS tests and constrained server-side seller/listing APIs.",
+      "data_intake_lane": {
+        "purpose": "Acquire permitted public/official product and business reference data; preserve sources/licences; build candidate records; obtain consent and verification before public activation.",
+        "output_artifacts": [
+          "source_registry",
+          "reference_catalogue",
+          "candidate_business_intake",
+          "exact_sku_crosswalk",
+          "consent_and_verification_state"
+        ],
+        "no_publish_rule": "No candidate individual/business is shown as an active seller and no candidate product is orderable without consent, verification and listing approval."
+      }
     },
     "integration_rules": [
       "Do not overwrite the image dashboard HTML from the marketplace stream.",
@@ -504,5 +534,76 @@
     ],
     "previous_chat_paused_by_user": "PENDING_USER_ACTION",
     "last_updated": "2026-12-11"
+  },
+  "product_architecture": {
+    "version": "1.0.0",
+    "document_path": "gramsetu/GRAMSETU-PRODUCT-ARCHITECTURE-AND-EXECUTION-PLAN-v1.0.md",
+    "branch": "main",
+    "continuity_commit": "e0e4fd5ecb362db6d94bc207bc557e1f49e707fb",
+    "divisions": [
+      {
+        "id": "VILLAGE_ORIGIN",
+        "name": "Village-Origin Products",
+        "origin_requirement": "Actual village production activity (grown/made/processed/packed/assembled) supported by evidence."
+      },
+      {
+        "id": "LOCAL_SPECIAL_FOOD",
+        "name": "MP Local Special Foods",
+        "origin_requirement": "Specific MP village/town/city/district/locality speciality evidence; rural origin not required."
+      },
+      {
+        "id": "MP_ARTS_CRAFTS_HANDLOOM",
+        "name": "MP Arts, Crafts & Handloom",
+        "origin_requirement": "MP artisan/craft/handloom production identity and evidence; village origin not required."
+      }
+    ],
+    "shared_engine": "One canonical catalogue family/product/SKU/listing/inventory/order/payment/fulfilment identity; multiple discovery channels without duplicate stock.",
+    "day_zero_policy": "Preload valid reference taxonomy and permitted source candidates separately; public business/profile activation requires consent and verification; no synthetic seller/stock/price/reviews.",
+    "delivery_modes": [
+      "LOCAL_DELIVERY",
+      "HOME_DELIVERY",
+      "SELLER_DISPATCH",
+      "FRANCHISE_STORE_DISPATCH",
+      "COLLECTION_PICKUP",
+      "COURIER",
+      "SCHEDULED_MADE_TO_ORDER"
+    ],
+    "franchise_levels": [
+      "STATE_MASTER",
+      "REGION_DIVISION",
+      "DISTRICT",
+      "TEHSIL_BLOCK",
+      "VILLAGE_WARD_STORE",
+      "DELIVERY_COLLECTION_ASSOCIATE"
+    ],
+    "ai_policy": "Automate low-risk reversible tasks; human review for identity, origin/speciality/GI claims, regulated compliance, refunds/payouts and franchise agreements.",
+    "design_system": {
+      "constitution_blue": "#173F6B",
+      "forest_green": "#176B45",
+      "leaf_green": "#55A66B",
+      "saffron": "#E99A32",
+      "ivory": "#FFFDF7",
+      "soft_neutral": "#F3F6F4",
+      "charcoal": "#1C2B31",
+      "muted_grey": "#65747B",
+      "food_accent": "#B85B35",
+      "craft_accent": "#7656A5",
+      "status": "PROPOSED_V1_BASELINE_PENDING_VISUAL_ACCESSIBILITY_QA"
+    },
+    "owner_decisions_deferred": [
+      "seller_commission",
+      "franchise_fees_and_royalty",
+      "seller_subscription_fees",
+      "territory_exclusivity",
+      "partner_revenue_sharing",
+      "delivery_and_handling_fees",
+      "promotion_budgets",
+      "production_hosting",
+      "payment_gateway",
+      "communication_provider",
+      "courier_provider"
+    ],
+    "completed_as_of": "2026-12-11",
+    "implementation_state": "ARCHITECTURE_DEFINED_NOT_IMPLEMENTED_END_TO_END"
   }
 }
