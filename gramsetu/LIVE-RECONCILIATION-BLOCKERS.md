@@ -19,15 +19,23 @@ Neon project: gramsetu-media-catalog (`wild-glitter-21378769`), main branch `br-
 - `gramsetu_media_assets`: 100 rows / 87 unique SKUs; 87 `html_embedded=true` rows / 81 unique SKUs; rights PASS = 0.
 - Neon `gramsetu_public_dashboard_snapshot` current row last updated `2026-12-11T04:03:38.089Z`, about 50 minutes older than GitHub status. Its payload says 671 visible / 577 hosted / 94 external and still references deployment commit `434f1eea2a8a036f099483f7b2f77695ea445a66`.
 
+## Current audit update — 11 Dec 2026, 08:44 UTC
+- Latest green code preflight: 48735341836 SUCCESS, main SHA 1955599262ac6455e6e496281e6c157e645c4d20.
+- Latest Pages deployment: 48735338843 SUCCESS on the same SHA.
+- GitHub active grid: 681 visible / 587 hosted / 94 external-only; 413 remaining; 0 production eligible.
+- Neon snapshot reconciliation object patched at 2026-12-11T08:43:55.345Z to 681 / 587 / 94 and 413 remaining. This is not a full snapshot rebuild; candidate selection and browser refresh remain open.
+- Neon candidate table: 2,811 rows / 790 SKUs. Media table: 100 rows / 87 SKUs, 81 distinct HTML-embedded; rights PASS 0. Batch 48708943255: 50 expected / 21 candidates / 21 binaries / 0 approved / 21 candidate-gallery entries.
+- V2.4 fail-closed worker and executable regression test are in green preflight, but only 18 SKU-specific rules exist. No V2.4 image canary has run. Broad discovery remains blocked until next 20-SKU scope has complete rules.
+
 ## Blockers and remediation
-### B1 [OPEN] Neon dashboard snapshot lags GitHub
-Refresh `snapshot_key=current` only after canonical candidate selection; include one shared watermark (Git SHA, run ID, status timestamp, visible/hosted/external unique SKU counts). Prevent stale snapshots from winning by timestamp.
+### B1 [PARTIALLY RESOLVED] Neon dashboard snapshot lags GitHub
+The current reconciliation object was patched to GitHub's 681 visible / 587 hosted / 94 external / 413 remaining at 2026-12-11T08:43:55.345Z. Full snapshot payload and shared Git SHA/run ID watermark are not yet refreshed. Verify browser-side fetch before closing.
 
 ### B2 [OPEN] Candidate canonicalization can select the wrong SKU image
 HTML merges GitHub `visual_candidates` with Neon `visual_candidates`, deduplicating on `product_id` using a coarse score. This can let stale or semantically weak sources win. Canonical selection must first exclude REJECTED / brand REJECT / form REJECT, then prefer exact product-form PASS and brand PASS, then a verified GitHub-hosted WebP path, then newest timestamp. Do not allow REMOTE_CANDIDATE/PENDING to displace a valid hosted alternative.
 
-### B3 [FIX COMMITTED; VERIFY] Preflight contained stale fixed-value assertions
-Run `48716620874` failed in `Verify source QA and approval gates exist`; Tesseract and Python compile passed. It checked hardcoded 664/568 metrics and legacy FRD-051 copy. Updated the preflight in commit `faa63f3143d8c1cc052f735a5e5fb38fd3472fe6` to assert dynamic element anchors instead. A green run is still required.
+### B3 [RESOLVED] Preflight stale assertions and test harness
+Obsolete legacy assertions and duplicate test blocks were corrected. Latest run 48735341836 completed SUCCESS, including OCR runtime, Python compilation, source-QA/approval gate checks and V2.4 regression runner.
 
 ### B4 [OPEN] Neon candidate ledger is historical/multi-attempt, not active catalogue
 2,811 rows / 790 IDs include multiple states with one SKU represented in several source attempts. Preserve audit records; create a deterministic per-SKU selected-candidate view rather than treating all rows as active cards.
@@ -38,8 +46,8 @@ Several HTML counters have static literal defaults and are later partially repla
 ### B6 [OPEN] Media-assets ledger lags candidate discovery and has no rights-cleared asset
 Media ledger last update `2026-12-07T07:33:03Z`; latest candidate ledger rows `2026-12-11T04:03:38Z`. Rights PASS=0. Candidate WebP entries are review-only and must not be silently converted into media approvals.
 
-### B7 [OPEN - QUALITY STOP] V2.3 product-form gate previously failed open
-`passes_product_form_gate()` had a permissive default and V2.3 produced known wrong-form candidates. V2.4 must fail closed for unsupported forms and regression-test all 21 V2.3 candidates. Do not start another expansion before a clean 20-SKU V2.4 canary.
+### B7 [REPAIRED; RULE-COVERAGE GATE OPEN] V2.3 product-form gate previously failed open
+Worker now consumes V24-PRODUCT-FORM-RULES.json and fails closed for unknown/missing rules. Executable regression script is included in green preflight; 18 SKU rules exist and all 10 known wrong-form cases are tested as rejects. Remaining 11 cases stay review-required. Only 18 IDs are mapped, so broad waves remain blocked until the next selected 20-SKU scope has explicit SKU-specific rules and passes a fresh V2.4 canary.
 
 ### B8 [OPEN] Batch embedded counter is semantically ambiguous
 Batch `GRAMSETU-V7-RUN-48708943255` has `embedded_assets=21`, but those are candidate-gallery entries rather than rights-cleared production embeds. Separate gallery-published, HTML-preview-embedded, media-ledger-embedded and production-bucket-approved counts.
@@ -70,3 +78,12 @@ STOP expansion beyond the next controlled V2.4 precision canary until B1-B8 are 
 
 ## Counts caveat
 - Canonical GitHub `status.json` timestamp remains `2026-12-11T04:53:22.948Z`. Current unique active grid = 681 visible / 587 hosted / 94 external-only; production approval = 0. Do not derive progress from 1,583 total image paths or 746 unique filenames because they include old attempts.
+
+## 11 Dec 2026 follow-up — latest verified state
+- Code preflight 48735341836: SUCCESS.
+- Pages deployment 48735338843: SUCCESS, same main SHA 1955599262ac6455e6e496281e6c157e645c4d20.
+- GitHub active candidate baseline: 681 visible / 587 hosted / 94 external-only / 413 remaining / 0 production eligible.
+- Neon current snapshot reconciliation object updated to same counts at 2026-12-11T08:43:55.345Z. Full payload watermark, per-SKU candidate selection and live browser refresh remain open.
+- Latest actual image-producing run remains 48708943255; there is no V2.4 image-producing run yet.
+- Rule coverage is 18 SKUs only. Prepare rules for the next eligible 20 IDs before dispatch. Do not fire the existing V2.3 trigger.
+- Canonical execution instructions: gramsetu/NEXT-EXECUTION-1000-IMAGE-PLAN.md.
