@@ -4526,3 +4526,19 @@ Canonical audit: `gramsetu/parallel-image-factory-v3/runs/48759269059/gallery/MA
 The original V2.5 workflow output (4 candidates, 0 source-QA rejects, 20/20 shards) is immutable workflow evidence. Manual pixel QA is a separate downstream gate: 2 rejected and 2 retained preview-only.
 
 The historical V2.3-labelled auto-retry trigger is paused. Next: verify exact-main V7 preflight after the audit/docs commits, then prepare a fresh 50-SKU immutable manifest only when every selected SKU has an explicit rule, a fresh strategy attempt and no rejected source URL reuse.
+
+
+## V2.6 fresh 50-SKU wave frozen — 11 December 2026
+
+- Immutable manifest: `gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V26-20261211T120500Z.json`.
+- Fresh strategy version: `OPENVERSE-COMMONS-V2.6`; requested SKUs: 50; category mix: biogas 26, crafts 10, gobar 7, spices 2, textiles 5.
+- All 50 IDs were verified against the master MANIFEST-1110 and Neon `gramsetu_selected_scope_skus`; all 50 were `PENDING_DISCOVERY` with `review_assets_count=0`.
+- SKU-form rules increased from 41 to 91 unique SKU IDs; V2.6 selected scope coverage is 50/50.
+- 144 exact rejected source-page/image URLs and 75 rejected titles were carried forward. No preseed candidate contains a rejected URL or title.
+- 98 of 103 historical REMOTE_CANDIDATE rows remain eligible as preseed hints after exact URL/title exclusions; worker gates must re-evaluate all before use.
+- V2.6 regression runner tests exact manifest membership, strategy version on every item, 91 rules, positive/forbidden aliases, 21 historical regression cases and per-SKU rejected-source exclusion.
+- V7 image workflow now waits for successful Code Preflight on its exact checked-out main SHA before prepare. Guarded push trigger accepts `DISPATCH V2.6 WAVE`.
+- The legacy `AUTO-RETRY-TRIGGER.json` remains disabled. `EXECUTE-V7.json` still points at the prior V2.5 manifest while this preparation checkpoint is recorded; V2.6 has not yet been dispatched.
+- Current active catalogue: 676 visible / 584 hosted / 92 external-only / 416 remaining. Neon current snapshot reconciled to these counts at `2026-12-11T11:59:31.511941Z`.
+- Candidate ledger: 2,825 rows / 796 SKUs / 573 WEBP_READY unique. Media-assets ledger: 102 rows / 89 SKUs / 81 HTML-embedded unique, rights PASS 0.
+- Resume next: check exact-main preflight for the latest preparation SHA; then point EXECUTE-V7 at the immutable V2.6 manifest and let the image workflow's own exact-SHA preflight barrier pass before it starts. No scale-up beyond this 50-SKU wave until full publication and Neon/HTML/Pages reconciliation.
