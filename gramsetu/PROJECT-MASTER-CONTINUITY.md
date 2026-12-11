@@ -461,3 +461,54 @@ This does not certify physical Android/iOS devices, WebKit/Safari, assistive-tec
 5. Do not enable real accounts, live listing, checkout or money collection until behavioural RBAC/RLS, privacy, legal, security, payment, fulfilment, support and transaction gates are independently passed.
 
 **Governance:** The frontend preview remains a demonstration only. Production readiness remains `false`.
+
+
+---
+
+## 15. Experience v2 — main merge, Pages deployment and main-browser acceptance (11 December 2026)
+
+### Canonical delivery checkpoint
+- Experience v2 PR: [#2](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/2), merged to `main`.
+- Merge commit: `2b10aafef54e438c663d466d459cbc8bd654de33`.
+- Public marketplace: https://manish91082-coder.github.io/gramsetu/marketplace/
+- GitHub Pages deployment: [run 48818584412](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48818584412), build and deployment successful.
+- Main browser acceptance: [run 48818586853](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48818586853), **22/22 passed** across Desktop Chromium and Mobile Chromium emulation.
+- Browser artifact: [16539597322](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48818586853/artifacts/16539597322), retained until 25 December 2026.
+- Continuation prompt: `gramsetu/marketplace/CONTINUE-PROMPT.md`.
+
+### What the merged frontend contains
+- Hindi-first marketplace with the approved Constitution Blue / Forest Green / Leaf Green / Saffron / Ivory palette and the agreed neutral, food and craft accents.
+- District-aware regional visual themes; Ujjain as the default demo district.
+- Three marketplace divisions sharing the canonical catalogue: Village-Origin, MP Local Special Foods, and MP Arts/Crafts/Handloom.
+- Populated, responsive Customer, Producer, Seller, Local Partner, Franchise and Operations workspaces. Every role tab has a purpose-built demonstration screen rather than a blank destination.
+- Operational tables, checklists, workflows, timeline views, forms, dropdowns with usable defaults, filters, local preview feedback, image-review modal and responsive navigation.
+- Operations > Image QA / Preview Only and Design / Settings tabs.
+- Service-worker cache updated to include the Experience v2 shell and review manifest.
+
+### Browser-verified scope on the merged main snapshot
+- 22/22 Playwright tests passed, 11 in the desktop Chromium project and 11 in mobile Chromium emulation.
+- Public app shell and the checked-out main asset graph loaded in the browser; GitHub Pages deployment succeeded and public fetches of `experience.css`, `experience.js` and `image-review-manifest.json` succeeded after deployment.
+- Route matrix: all 3 divisions plus all 55 district detail routes passed.
+- Every tab in all 6 role workspaces rendered populated content.
+- Dropdown defaults and local-only demo form behaviour passed.
+- 28/28 SKU-matched QA-preview WebP assets loaded in the Operations review experience on both browser projects.
+- Desktop keyboard search, mobile overflow, utility navigation and Axe scan execution on Home, Producer Application and Customer Workspace passed.
+- The main test workflow uses a local Pages mirror of the exact checked-out main commit; the GitHub Pages deployment result is recorded separately. These are distinct verification layers.
+
+### Image rights and consumer-publishing boundary
+The gallery contains 28 SKU-matched visual QA candidates from `gramsetu/qa-pass-images/`. All 28 still have `rights_status=PENDING_REVIEW`; human-approved = 0 and production-eligible = 0. The images are available only in Operations preview with SKU, batch, dimensions, SHA-256 and rights warnings. Do not expose them as consumer listing photos, promotions or advertisements until source/licence evidence and human approval are recorded.
+
+### Isolation verification
+- Existing image-operations dashboard `gramsetu/index.html` was not edited; its verified blob SHA remains `41821316795ecbf3a7d82af4286c28c212b26043`.
+- Image pipeline `gramsetu/status.json`, `gramsetu/CONTINUITY.md`, `gramsetu/NEXT-EXECUTION-1000-IMAGE-PLAN.md`, V7 workflows, image workers and image manifests were not changed by the marketplace release.
+- Marketplace remains a separate application under `gramsetu/marketplace/`.
+
+### Release status and next execution
+**Experience v2 is merged and deployed as a frontend simulation.** This is not production commerce. Login, secure server-side applications, seller verification, live price/stock, serviceability, cart/checkout, payment, orders, courier, notification and production AI services remain disabled. Production readiness remains `false`.
+
+**Next execution: P2-004 — manual accessibility, owner UX acceptance and physical-device validation.**
+1. Review automated Axe findings and manually verify screen-reader labels, focus order, contrast, Devanagari, reduced motion and mobile touch targets.
+2. Capture owner feedback on the deployed desktop/mobile hierarchy, Hindi labels, product divisions, regional visual themes and dashboard information architecture.
+3. Verify physical Android/iOS and WebKit/Safari where available; do not equate Chromium emulation with device certification.
+4. After UX acceptance, proceed to the isolated backend/data sequence: taxonomy, locality/source registry and consent-gated producer onboarding.
+5. Keep live accounts, seller activation, transactions and money collection disabled until their individual privacy, security, legal, payment, fulfilment and operational gates pass.
