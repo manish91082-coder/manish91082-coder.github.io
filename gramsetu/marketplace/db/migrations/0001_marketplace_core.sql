@@ -686,7 +686,7 @@ CREATE POLICY origin_evidence_member_read ON marketplace.origin_evidence FOR SEL
 );
 CREATE POLICY seller_documents_member_read ON marketplace.seller_documents FOR SELECT TO authenticated USING (marketplace.is_org_member(organisation_id) OR marketplace.has_platform_role('VERIFIER'));
 CREATE POLICY product_specs_member_read ON marketplace.product_specifications FOR SELECT TO authenticated USING (
-  EXISTS (SELECT 1 FROM marketplace.seller_listings l WHERE l.product_sku_id = product_sku_id AND marketplace.is_org_member(l.organisation_id))
+  EXISTS (SELECT 1 FROM marketplace.seller_listings l WHERE l.product_sku_id = product_specifications.product_sku_id AND marketplace.is_org_member(l.organisation_id))
   OR marketplace.has_platform_role('MODERATOR')
 );
 CREATE POLICY compliance_member_read ON marketplace.product_compliance_records FOR SELECT TO authenticated USING (marketplace.is_org_member(organisation_id) OR marketplace.has_platform_role('MODERATOR'));
@@ -793,7 +793,7 @@ SELECT
   s.variant_name,
   s.net_quantity,
   s.quantity_unit,
-  sp.public_name AS seller_name,
+  o.public_name AS seller_name,
   oc.village AS origin_village,
   oc.district AS origin_district,
   oc.activity_claim AS verified_origin_activity,
