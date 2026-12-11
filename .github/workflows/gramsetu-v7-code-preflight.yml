@@ -71,19 +71,6 @@ jobs:
           assert len(regress.get("cases",[])) == 21
           assert sum(1 for c in regress["cases"] if c.get("expected")=="REJECT") == 10
           assert sum(1 for c in regress["cases"] if c.get("expected")=="REVIEW_REQUIRED") == 11
-          gate_start=worker.index("def passes_product_form_gate")
-          gate_end=worker.index("def toks(",gate_start)
-          gate=worker[gate_start:gate_end]
-          assert "V24-PRODUCT-FORM-RULES.json" in gate
-          assert 'if not rule:\\n        return False' in gate
-          form_rules=Path("gramsetu/parallel-image-factory-v3/V24-PRODUCT-FORM-RULES.json").read_text()
-          form_rules_data=__import__("json").loads(form_rules)
-          assert form_rules_data.get("fail_closed") is True
-          assert form_rules_data.get("version") == "SKU-FORM-GATES-v7"
-          regress=__import__("json").loads(Path("gramsetu/parallel-image-factory-v3/V24-REGRESSION-CASES.json").read_text())
-          assert len(regress.get("cases",[])) == 21
-          assert sum(1 for c in regress["cases"] if c.get("expected")=="REJECT") == 10
-          assert sum(1 for c in regress["cases"] if c.get("expected")=="REVIEW_REQUIRED") == 11
           assert "passes_product_form_gate" in worker
           gate_start=worker.index("def passes_product_form_gate")
           gate_end=worker.index("def toks(",gate_start)
