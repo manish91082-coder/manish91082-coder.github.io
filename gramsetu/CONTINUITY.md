@@ -4441,3 +4441,58 @@
 - Neon: final run-scoped candidate rows synced; candidate-only, rights UNKNOWN, human approval 0 and production eligible 0.
 - Publication: gallery and dashboard merged with race-safe fetch/reset/re-aggregate/Neon-sync/push; verify the follow-up Pages deployment for the reconciliation commit.
 - Next: audit the completed V2.4 Openverse/Commons strategy canary, inspect product-form/brand/rights and source precision, and reconcile Neon, HTML and Pages. Do not scale to 50 until all 20 shards and all release gates are verified.
+
+
+## 11 December 2026 - V2.4/V2.5 audited execution checkpoint
+
+Audit date: 11 December 2026
+Canonical repository: `manish91082-coder/manish91082-coder.github.io`
+Latest published main observed before this checkpoint append: `72fc58b327a72c4c94c92190a7e5a35772d5ccbc`.
+
+### Canonical active-grid count
+
+- Master catalogue: 1,203 SKUs; eligible image queue: 1,110.
+- Active grid: 678 visible / 586 GitHub-hosted WebP / 92 external-only.
+- Remaining active hosted unique SKU previews to 1,000: 414.
+- Do not substitute repository-wide counts: 1,557 WebP paths include 805 duplicate/retry paths; 752 unique WebP filename IDs include hidden/history; they are not active-grid counts.
+- Neon current snapshot updated `2026-12-11T10:01:03.592Z`; GitHub status payload updated `2026-12-11T10:01:07.141386Z`. Both report 678 / 586 / 92 / 414.
+- Neon candidate ledger: 2,825 rows / 796 unique SKUs; WEBP_READY 847 rows / 575 unique SKUs; HTML_EMBEDDED 134 rows / 81 unique SKUs.
+- Neon media-assets ledger: 100 rows / 87 unique SKUs, 81 distinct HTML-embedded SKUs, rights PASS 0; latest update remains `2026-12-07T07:33:03.939Z`. It is stale relative to candidate discovery and is a separate ledger.
+
+### V2.4 strategy canary: run 48755561616
+
+- Executed manifest: `gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-20261211T093541Z.json`.
+- Every selected item carried `search_strategy_version: OPENVERSE-COMMONS-V2.4`.
+- Prepare job and V2.4 regression gate: SUCCESS. All 20/20 discovery shards: SUCCESS.
+- Outcome: 1 review-only WebP candidate; 19 no-clean-match/pending; 0 source-QA rejects; 0 approved.
+- Neon per-shard sync succeeded for processed candidate data; final batch record has one WEBP_READY candidate and no approval.
+- **Important correction:** aggregate job FAILED at `Rebase before merging run status`. The following merge, final Neon sync and gallery publication steps were skipped. Do not describe run 48755561616 as a completed GitHub gallery/Pages release.
+- The V2.4 one-canary attempt is already marked dispatched. Preserve the attempt ledger; do not replay the same V2.4 one-canary.
+
+### V2.5 follow-up canary: run 48759269059
+
+- Manifest: `gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V25-20261211T095907Z.json`; strategy `COMMONS-FOCUSED-V2.5`.
+- Prepare SUCCESS; 20/20 discovery shards SUCCESS; 0 failed.
+- Outcome: 4 review-only WebP candidates; 16 no-clean-match/pending; 0 source-QA rejects; 0 production eligible.
+- Aggregate, final Neon sync and gallery/status commit: SUCCESS.
+- Pages deployment: run `48759610050`, SUCCESS for main SHA `72fc58b327a72c4c94c92190a7e5a35772d5ccbc`.
+- Four retained IDs: `KBR-01-007`, `KBR-01-014`, `LOCAL-0032`, `MP-0156`.
+- Their Neon statuses remain visual brand PENDING, product form PENDING, rights UNKNOWN. Source/title checks raise: branded Heritage listing and missing licence metadata for KBR-01-007; food-blog origin and missing licence metadata for KBR-01-014; generic Commons banana-chips image does not prove local Burhanpur provenance for LOCAL-0032; Commons samosa-with-chutney scene is not an isolated sauce/chutney product for MP-0156. Keep these preview-only; do not promote to production.
+- Batch record's `embedded_assets=4` is candidate-gallery bookkeeping, not four rights-cleared production embeds.
+
+### V2.4 rules and regression coverage
+
+- Current canonical `V24-PRODUCT-FORM-RULES.json`: 41 unique SKU rules, `SKU-FORM-GATES-v7`, `fail_closed=true`.
+- The V2.4 selected cohort has explicit rule coverage 20/20.
+- `V24-REGRESSION-CASES.json`: 21 cases, 10 expected REJECT and 11 REVIEW_REQUIRED.
+- `test_gramsetu_product_form_gate_v24.py` executed successfully in the V2.4 prepare job.
+- Scope caveat: 41 SKU-specific rules do not cover the full 1,110-SKU queue. Require 100% explicit rule coverage in every future immutable wave manifest.
+- Use the executed `093541Z` V2.4 strategy manifest. Do not dispatch the similarly named `MANIFEST-STRATEGY-V2-CANARY-V24-20261211T120000Z.json`; its per-item strategy-version field is missing.
+
+### Preflight and immediate resume point
+
+- At the time of this audit, main SHA `72fc58b327a72c4c94c92190a7e5a35772d5ccbc` had Pages deployment SUCCESS but no V7 Code Preflight run on that exact SHA.
+- Latest preflight then visible was run `48759111221`, SUCCESS on older SHA `e7e7fe5bd91a94d86ecdf13694f9c30ca274400b`; this does not satisfy exact-main preflight.
+- The canonical plan was refreshed in commit `259ebf1c65a96410443140c9304e7f37c55161c7`; this continuity append and the following blocker/status updates will advance main again and are expected to trigger preflight.
+- After the final project-file commit, verify the newest `GramSetu V7 Code Preflight` has `head_sha` exactly equal to current main. Do not start another wave before that.
+- Next: complete source/pixel review of the four V2.5 candidates; resolve the V2.4 aggregate-rebase defect in the run history without altering the failed outcome; refresh the lagging media-assets ledger only through the supported workflow; then prepare a fresh 50-SKU cohort with explicit per-SKU rules and no exhausted/rejected-source retries. Do not fire the stale V2.3 scale-50 trigger. Keep all new assets preview-only until rights and human approval are evidenced.
