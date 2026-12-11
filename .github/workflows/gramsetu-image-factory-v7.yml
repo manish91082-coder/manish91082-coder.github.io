@@ -6,6 +6,10 @@ on:
         description: Exact committed V7 retry manifest path
         required: true
         type: string
+  push:
+    branches: [main]
+    paths:
+      - 'gramsetu/parallel-image-factory-v3/EXECUTE-V7.json'
 permissions:
   contents: write
   actions: read
@@ -14,6 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   prepare:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'DISPATCH V2.4 CANARY') }}
     runs-on: ubuntu-latest
     outputs:
       shards: ${{ steps.matrix.outputs.shards }}
@@ -28,6 +33,8 @@ jobs:
       - name: Validate V7 worker and aggregator syntax
         run: |
           python -m py_compile scripts/gramsetu_fast_image_wave_v7.py scripts/gramsetu_parallel_wave_aggregate_v7.py scripts/gramsetu_sync_v7_neon.py scripts/gramsetu_sync_v7_shard_neon.py
+      - name: Enforce V2.4 product-form regression gate
+        run: python scripts/test_gramsetu_product_form_gate_v24.py
       - id: config
         name: Validate exact committed V7 request manifest
         env:
