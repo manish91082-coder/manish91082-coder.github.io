@@ -1,0 +1,185 @@
+# GramSetu — Project Master Continuity & Delivery Constitution
+
+**Project:** GramSetu  
+**Product scope:** Madhya Pradesh village-origin B2C commerce + producer network + territorial franchise/last-mile ecosystem  
+**Owner:** Project owner  
+**Delivery lead:** ChatGPT project execution lead  
+**Status date:** 11 December 2026  
+**Canonical repository:** \`manish91082-coder/manish91082-coder.github.io\`  
+**Canonical project directory:** \`/gramsetu/\`  
+**Production target URL (existing image-operations site):** https://manish91082-coder.github.io/gramsetu/  
+**Branch:** \`main\`
+
+> This file is the project-wide source of truth for product scope, architecture decisions, release gates and cross-workstream continuity. The existing \`CONTINUITY.md\`, \`status.json\` and \`NEXT-EXECUTION-1000-IMAGE-PLAN.md\` remain authoritative for the specialist image-catalogue pipeline. Do not collapse the two tracks.
+
+---
+
+## 1. Product mission
+
+Build GramSetu as a trustworthy, mobile-first marketplace that connects consumers with genuine products originating in villages of Madhya Pradesh. Eligible sources may include farmers, farmer groups/FPOs, women self-help groups, village-based food makers, small manufacturers, artisans, weavers, home-based enterprises and individuals operating from villages.
+
+The marketplace may cover food, farm produce, processed foods, grains and millets, spices, dairy, household products, handicrafts, art, textiles and other lawful local products. The defining promise is **verified Madhya Pradesh village origin and accountable producer/seller identity**, not simply a rural-looking brand or a generic marketplace.
+
+The public platform will be B2C first. It will also support producer onboarding, local selling/fulfilment partners and a territorial franchise network. These are connected operating channels under one brand, not unrelated websites.
+
+### Primary customer action
+Discover an eligible product, understand who made/packed it and where it came from, confirm price/availability/delivery to the customer's location, and place and track a real order.
+
+### Secondary actions
+- A producer applies to sell and manages approved listings, stock and orders.
+- A local business/individual applies to become a local selling or fulfilment partner.
+- A franchise applicant reviews the territory, responsibilities and approved commercial terms before applying.
+- Operations staff verify producers/products, manage orders, support customers and settle transactions.
+
+## 2. Non-negotiable product rules
+
+1. **Origin integrity:** do not call a product village-made, locally sourced, MP-origin or district-special merely because it appears in a regional directory. Record evidence and verification state.
+2. **Supplier integrity:** no seller, manufacturer, SHG, farmer, FPO, stock, certification or capacity claim is public until verified to the required level.
+3. **Price integrity:** no invented MRP, discount, seller quote, margin, delivery fee, franchise fee, commission or earnings claim. Prices must be seller-authorized, timestamped and auditable.
+4. **Catalogue integrity:** proposed concepts, regional food references, legacy product masters and verified sellable SKUs are different record classes. Only approved, in-stock or orderable SKUs may enter live checkout.
+5. **Image integrity:** product images must match the exact product form, avoid prohibited branding/packaging per the current image policy, have provenance, and carry appropriate rights. Preview-only images are not automatically production assets.
+6. **Customer safety:** category-specific food, labelling, hygiene, consumer protection, tax, restricted-goods and safety checks must be implemented before publication or sale.
+7. **No deceptive franchise model:** franchise levels represent actual territorial services, facilities, fulfilment or operating responsibilities. No pay-to-recruit, downline, pyramid or recruitment-based commission design. Commercial terms require evidence and legal review.
+8. **Human oversight:** AI can propose, classify, forecast, recommend and assist. It must not independently approve KYC, legal compliance, regulated product claims, refunds, payouts, franchise contracts or high-risk listing decisions.
+9. **Privacy/security:** never store customer addresses, identity documents, bank information, authentication secrets or seller KYC in browser localStorage or public HTML. Enforce access on the server, not merely by hiding UI controls.
+10. **Honest readiness:** a successful build, static page, mock order, sample record, preview image or green deployment is not proof that production commerce works.
+
+## 3. Product architecture and information hierarchy
+
+### A. Consumer marketplace (public B2C)
+- Home, search and category navigation.
+- Madhya Pradesh district / locality discovery and district-speciality directory.
+- Category, seller, origin and serviceability filters.
+- Product details: seller, origin village/district, verified status, ingredients/materials, size/weight/variant, price, stock state, relevant licence/label data, image provenance and delivery estimate where verified.
+- Cart, address, serviceability check, checkout, order confirmation, tracking, cancellation/return/refund request and support.
+- Hindi-first experience with an English option; mobile-first responsive PWA and accessible controls.
+
+### B. Producer and seller workspace
+- Applications for farmers, FPOs, SHGs, village manufacturers, food makers, artisans, weavers, home enterprises and other eligible producers.
+- Profile and location verification, role/activity declarations and category-specific document requirements.
+- Product submission, evidence and image uploads, price/pack/stock management, order acceptance, fulfilment and settlement visibility.
+- Application review, product moderation and suspension/recall workflows.
+
+### C. Local partner and franchise workspace
+Territorial roles are proposed operational levels, not yet approved fee or earnings packages:
+1. State-level operating/master partner.
+2. Division or regional cluster partner.
+3. District partner.
+4. Tehsil/block partner.
+5. Village/ward/local store or micro-reseller.
+6. Delivery/collection/fulfilment associate.
+
+Each level must have a defined service territory, permitted actions, service obligations, capacity, support, reconciliation, customer-care responsibility, agreement and measurable service standards. Avoid overlapping territories and ambiguous ownership. The hierarchy is not a recruitment commission tree. Final levels, exclusivity, fees, commissions and contract terms remain gated by unit-economics and legal review.
+
+### D. Operations console
+- Seller and producer verification.
+- Product evidence and moderation queues.
+- Catalogue and category management.
+- Orders, inventory, procurement, fulfilment, dispatch and returns.
+- Partner territories, capacity and serviceability.
+- Payment reconciliation, refunds and seller settlements.
+- Consumer support, complaints, grievance tracking and policy controls.
+- Audit trail, role management, reporting, risk alerts and system settings.
+
+### E. AI operations layer
+Use AI where it reduces effort without weakening trust:
+- Hindi/English search, spelling variants and product discovery.
+- Structured extraction and quality checks for producer submissions.
+- Category mapping, duplicate detection and catalogue enrichment.
+- Translation and producer assistance in simple Hindi and relevant regional-language variants.
+- Demand and inventory forecasting after enough genuine transaction data exists.
+- Replenishment suggestions, fulfilment matching and route/batch recommendations.
+- Customer-service triage, order summarisation and support-agent assistance.
+- Anomaly/fraud signals and operational exception alerts.
+
+AI-generated facts, product claims, origin labels, licences, ratings, prices and supplier verification must never be silently published. Require evidence, confidence thresholds and human approval for consequential decisions.
+
+## 4. Current baseline recovered
+
+### Consumer product baseline: v0.4 (2 December 2026)
+The saved v0.4 continuity and QA records describe:
+- Hindi-first Madhya Pradesh marketplace demo.
+- 16 category cards and a 55-district directory.
+- 1,109 unified catalogue records.
+- 98 locality/region food references (97 with external source links; one owner-provided Khachrod Revdi lead).
+- 624 consolidated Kuber Raj legacy records, 67 Freedom/profile placeholders and 106 rural product/value-add concepts.
+- Seller/producer onboarding, local associate onboarding, demo basket/checkout and a simulated partner/order operations console.
+- Previous static/data validation and function-level markup smoke tests passed.
+
+**Important limits:** this is a browser-local demo. Its sample orders, partners and approvals are not real. It has no production authentication, server-side RBAC, secure backend order write, real KYC/document verification, live inventory, payment/refund, tax engine, courier booking, notifications or real delivery. Full browser visual/E2E acceptance was not certified in the v0.4 report.
+
+### Canonical repository baseline
+The canonical repository is \`manish91082-coder/manish91082-coder.github.io\`, branch \`main\`. The verified directory \`gramsetu/\` currently contains the image-operations dashboard and image-pipeline records. The current \`gramsetu/index.html\` is an image-operations dashboard, not the consumer storefront. Keep it intact; develop the consumer marketplace in a separate path (initial proposal: \`gramsetu/marketplace/\`) and link the two intentionally only after the navigation and deployment architecture are tested.
+
+The v0.4 consumer-demo continuity and README are present in the project file history/library, but the v0.4 source package has not yet been recovered into the canonical GitHub application directory. Recover the actual source/assets if available; otherwise rebuild against the documented v0.4 contract and audited data. Do not pretend the code has already been migrated.
+
+### Image-catalogue workstream (separate track)
+Latest verified image-plan/status baseline on 11 December 2026:
+- 1,203 master SKU records; 1,110 eligible image refresh queue.
+- Active candidate grid: 676 unique visible SKUs; 584 GitHub-hosted WebP previews; 92 external-only candidates.
+- 416 additional unique hosted previews to reach the separate 1,000-preview target.
+- Rights-cleared / human-approved / production-eligible images: 0 / 0 / 0.
+- The latest completed V7 wave is preview-only. Manual review rejected two of four candidates and retained two as review-only.
+- The historical auto-retry trigger is paused. Do not dispatch it. Next image steps remain exact-main preflight, reconciliation and a fresh immutable SKU cohort with 100% SKU-form rule coverage.
+
+A 1,000-preview milestone is not a commerce launch gate and must not override exact product match, source provenance, licensing or human review.
+
+## 5. Target architecture (decision baseline, subject to deployment audit)
+
+- **Frontend:** mobile-first TypeScript web application/PWA; consumer store separated from seller, partner and operations workspaces; Hindi/English localisation.
+- **Hosting:** retain the existing GitHub Pages site for its current image-operations dashboard and static artifacts. Choose the production app host after verifying build/runtime, custom-domain, server functions, secrets and cost constraints. Do not place secrets in a static bundle.
+- **Database:** audit and reuse the existing Neon PostgreSQL project where suitable. Design normalized product, seller, origin, verification, inventory, order, payment, fulfilment, partner-territory, support and audit tables. Use PostGIS or equivalent only after a real location/serviceability requirement is confirmed.
+- **API:** server-side endpoints for every sensitive write and external integration. Public browser access must not have privileged database credentials.
+- **Identity/access:** authenticated customer, seller, partner, support and admin roles; enforce server-side role and record-level authorization. Separate platform admin from seller/partner tenancy.
+- **Files:** private document storage for KYC/licences; public product media only after moderation and rights checks; signed upload/download where appropriate.
+- **Commerce:** price and stock snapshots on order lines; idempotent order/payment operations; signed payment webhooks; immutable settlement and refund ledger.
+- **Fulfilment:** start with explicit district/tehsil/pincode serviceability and local partner capacity. Add courier APIs only after provider and service contracts exist.
+- **Operations:** queues, retries, outbox/event log, observability, rate limits, backups, restore drills and disaster-recovery procedures.
+- **AI:** provider-agnostic model adapter, bounded tools, prompt/version registry, evidence citations, audit logs, human approval queues and fallbacks.
+
+Existing zero-cost infrastructure should be reused where it is reliable and policy-compatible. Zero-cost is an optimization constraint, not a promise: production payments, messaging, verification, domain, logistics and support may carry unavoidable fees. Record recurring and per-transaction costs before launch.
+
+## 6. Delivery phases and exit gates
+
+| Phase | Deliverable | Exit gate |
+|---|---|---|
+| P0 — Baseline & governance | Recover v0.4 source/assets, verify current repository/Neon/hosting, consolidate the product and image tracks | Source inventory, reconciled status, no parallel competing copies |
+| P1 — Product contract & data trust | Product states, seller roles, origin evidence, category rules, franchise service definitions, consumer policies | Every public claim and sellable record has a defined evidence owner and state |
+| P2 — Marketplace frontend | Responsive PWA, navigation, search, filters, product detail, cart and account surfaces | Mobile/desktop browser tests pass against real API contracts or explicit test doubles |
+| P3 — Secure platform foundation | Database schema/migrations, API, authentication, RBAC/RLS, private file upload, audit events | Access-control tests prove users cannot read/write other tenants' records |
+| P4 — Producer onboarding & catalogue | Seller applications, verification queue, product submission, moderation, stock and price controls | A real test seller completes approved onboarding and publishes an evidence-backed SKU |
+| P5 — Customer transaction lifecycle | Serviceability, checkout, order records, payment sandbox/COD rules, webhook idempotency, cancellation and refund states | End-to-end test order is created, paid/test-paid or COD-authorised, fulfilled/cancelled and reconciled |
+| P6 — Local network & franchise | Territory/partner management, capacity, seller matching, delivery assignment, partner settlements | One controlled territory completes a full order without manual database edits |
+| P7 — AI and automation | Search assistant, catalogue QA, support triage, forecasting and exception routing | Each AI feature has quality tests, audit logs, fallback and human-override behaviour |
+| P8 — Release hardening | Security, privacy, legal/tax review, accessibility, load/performance, backup/restore and support readiness | No critical/high release blocker; launch checklist signed off |
+| P9 — Controlled pilot and scale | Limited real pilot, then phased district expansion based on service capacity | Measured operations, reconciled money/stock/orders, customer support and unit economics |
+
+### Production definition of done
+GramSetu is not ready merely because the homepage looks finished. It is ready for public transactions only when consumers can safely browse and buy real, verified inventory; sellers can manage approved products/orders; partner assignment and delivery work; money, refunds and settlements reconcile; customer support and grievance handling exist; security/privacy/legal checks pass; and the system is monitored, backed up and tested on mobile and desktop.
+
+Statewide discovery may be visible earlier, but checkout must be restricted to serviceable locations and verified sellers. Do not imply statewide fulfilment until actual coverage exists.
+
+## 7. Governance and continuity contract
+
+- Always read this file and \`PROJECT-MASTER-STATUS.json\` before making cross-track changes.
+- For image work, additionally read \`CONTINUITY.md\`, \`status.json\`, \`NEXT-EXECUTION-1000-IMAGE-PLAN.md\` and the exact manifest/run references named there.
+- Before code changes, verify current \`main\`, changed files, active workflows and latest deployment. Preserve existing work and historical execution evidence.
+- Make small, auditable commits. Do not make conflicting writes to the same file in parallel.
+- Update \`PROJECT-MASTER-STATUS.json\` after every meaningful milestone with evidence, commit SHA, test result, blockers and the next exact action.
+- Never convert a proposal, AI estimate, local demo record or preview into a verified fact.
+- Every test report must distinguish static checks, unit tests, integration tests, browser E2E, security tests and production smoke tests.
+- Every response should end with the latest verified checkpoint and one next action. Continue from that exact point; do not repeat completed work.
+- Work in a response is limited to actions actually executed and verified in that response. Scheduled monitoring, if enabled, can inspect and report drift; it does not replace implementation or release testing.
+
+## 8. Immediate next execution sequence
+
+1. Verify the exact latest \`main\` SHA after this governance commit and confirm the repository remains writable.
+2. Recover the v0.4 consumer app source, data files and images from the available project archive/library. If unavailable, recreate the app from the v0.4 continuity contract, preserving the data/evidence distinctions.
+3. Audit the current Neon project: schema, auth configuration, public roles, storage buckets, migrations and API access. Read-only public dashboard access is not evidence of secure commerce writes.
+4. Create the separate \`gramsetu/marketplace/\` application workspace. Do not overwrite the image-operations \`gramsetu/index.html\`.
+5. Produce a real product data dictionary and record-state model before importing all catalogue rows.
+6. Implement the first vertical slice: verified seller → approved SKU → stock/price → customer cart → serviceability → test/COD order → partner fulfilment → order tracking → return/support.
+7. Add automated tests around that vertical slice, then expand modules in dependency order.
+
+**Current phase:** P0 — baseline recovery and product governance.  
+**Next exact action:** recover or reconstruct the v0.4 storefront source and perform the Neon/backend security audit before implementing live checkout.
