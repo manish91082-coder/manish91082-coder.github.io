@@ -11,5 +11,7 @@
   "note": "V2.3 provider/OCR canary 48610329478 completed: 9 raw WebP, 8 automated Source-QA retained, 6 manual visible brand/product-form pass, 2 manual rejects; rights UNKNOWN and production-approved 0. The later 2-SKU legacy retry 48699017316 yielded one Butterfly-branded floor-cleaner bottle candidate (FRD-051), now manually rejected and source-excluded, plus one no-clean-match. The explicit strategy trigger must now take priority over a non-empty legacy queue. Select up to 50 fresh category-diversified SKUs not attempted under any prior strategy version; exclude hosted, terminal QA holds, manual-source rejects and source-QA holds. Preserve all legacy and prior strategy attempt counters. One wave only; no automatic scale beyond 50. Preview-only; never relax brand/OCR/product-form/commercial-rights gates.",
   "next_step": "Trigger dispatcher from current main; wait for same-SHA V7 Code Preflight success, then dispatch one fresh 50-SKU V2.3 scale wave.",
   "dispatch_strategy_wave": true,
-  "dispatch_generation": 1
+  "dispatch_generation": 1,
+  "pause_dispatch": true,
+  "pause_reason": "V2.4 precision canary 48750718867 completed 20/20 with 2 review-only WebPs and 18 no-clean-match. Reconcile the Neon watermark and build a fresh V2.4 strategy manifest with complete SKU rules before any next wave. Do not dispatch stale V2.3."
 }

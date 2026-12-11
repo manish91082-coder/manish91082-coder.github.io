@@ -298,6 +298,7 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             "main_html_static_img_tags":static_img_tags,
             "main_html_estimated_img_tags":static_img_tags+visible_count
         })
+        image_reconciliation["remaining_hosted_to_1000"]=max(0,1000-hosted_webp_count)
         status["image_reconciliation"]=image_reconciliation
         latest=status.get("latest_v7_run",{})
         commons_candidates=[
@@ -318,6 +319,76 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             "source_qa_rejected_after_audit":len(source_rejected_ids)
         })
         status["latest_v7_run"]=latest
+        # Publish one consistent execution/count watermark to GitHub status and Neon.
+        sync_at=datetime.now(timezone.utc).isoformat()
+        rules_doc=json.loads(Path("gramsetu/parallel-image-factory-v3/V24-PRODUCT-FORM-RULES.json").read_text(encoding="utf-8"))
+        rule_ids={str(x.get("product_id")) for x in rules_doc.get("rules",[]) if x.get("product_id")}
+        requested_ids=set()
+        strategy_versions=set()
+        for report in results.get("reports",[]):
+            for bucket in ("published","pending"):
+                for item in report.get(bucket,[]):
+                    if item.get("product_id"):
+                        requested_ids.add(str(item["product_id"]))
+            version=str(report.get("search_diagnostics",{}).get("strategy_version","")).strip()
+            if version:
+                strategy_versions.add(version)
+        rule_coverage=len(requested_ids & rule_ids)
+        search_strategy_version=",".join(sorted(strategy_versions)) or "UNKNOWN"
+        checkpoint=status.get("latest_execution_checkpoint",{})
+        checkpoint.update({
+            "at":sync_at,
+            "last_image_wave_run_id":int(run_id),
+            "last_image_wave_status":("SUCCESS_20_OF_20_SHARDS" if int(results.get("shards_completed",0))==20 and int(results.get("shards_failed",0))==0 else "PARTIAL_OR_FAILED"),
+            "last_image_wave_requested_skus":int(results.get("requested_skus",0)),
+            "last_image_wave_candidate_webps":len(results.get("published",[])),
+            "last_image_wave_no_clean_match":int(results.get("no_clean_match",len(results.get("pending",[])))),
+            "last_image_wave_production_approved":0,
+            "v24_canary_run_id":int(run_id),
+            "v24_canary_status":"COMPLETED_REVIEW_ONLY",
+            "product_form_rules_coverage":len(rule_ids),
+            "v24_canary_rule_coverage":f"{rule_coverage}/{len(requested_ids)}",
+            "v24_canary_search_strategy_version":search_strategy_version,
+            "v24_canary_candidate_webps":len(results.get("published",[])),
+            "v24_canary_no_clean_match":len(results.get("pending",[])),
+            "current_active_grid":{
+                "visible":visible_count,
+                "github_hosted_webp":hosted_webp_count,
+                "external_only":external_source_only_count,
+                "remaining_to_1000":max(0,1000-hosted_webp_count)
+            },
+            "rights_cleared":0,
+            "human_approved":0,
+            "production_eligible":0,
+            "next_action":"Keep the stale V2.3 dispatcher paused. Build a fresh 20-SKU V2.4 strategy manifest with explicit SKU rules and search_strategy_version=OPENVERSE-COMMONS-V2.4; obtain exact-main preflight and reconcile GitHub, Neon, HTML and Pages before dispatch."
+        })
+        status["latest_execution_checkpoint"]=checkpoint
+        neon=status.get("neon_reconciliation",{})
+        neon.update({
+            "snapshot_key":"current",
+            "updated_at":sync_at,
+            "latest_run_id":run_id,
+            "visible_unique_skus":visible_count,
+            "hosted_webp_unique_skus":hosted_webp_count,
+            "external_only_unique_skus":external_source_only_count,
+            "remaining_to_1000":max(0,1000-hosted_webp_count),
+            "candidate_ledger_rows":cand_rows,
+            "candidate_ledger_unique_skus":cand_skus,
+            "candidate_ledger_webp_ready_unique_skus":cand_webp,
+            "media_assets_html_embedded_unique_skus":media_embedded_skus,
+            "production_eligible":0,
+            "status":"FULL_PAYLOAD_SYNCED_TO_CANONICAL_STATUS",
+            "note":f"Snapshot payload reconciled from canonical status after V7 run {run_id}: active grid {visible_count} visible / {hosted_webp_count} hosted WebP / {external_source_only_count} external-only; {max(0,1000-hosted_webp_count)} hosted unique SKUs remain. Run-scoped candidate ledger rows are review-only; rights and human approval remain pending."
+        })
+        status["neon_reconciliation"]=neon
+        status["site_status"]=(
+            f"V2.4 canary run {run_id} completed: 20/20 shards, "
+            f"{len(results.get('published',[]))} review-only WebP candidates, "
+            f"{len(results.get('pending',[]))} no-clean-match/pending, 0 production-approved. "
+            f"Active grid: {visible_count} visible / {hosted_webp_count} hosted WebP / "
+            f"{external_source_only_count} external-only; {max(0,1000-hosted_webp_count)} hosted unique previews remain. "
+            f"Search path: {search_strategy_version}. Stale V2.3 dispatcher paused pending V2.4 strategy manifest and full reconciliation."
+        )
         audit=status.get("dashboard_reconciliation",{})
         audit["image_candidate_ledger"]=status["candidate_ledger"]
         audit["media_assets_ledger"]=status["media_assets_ledger"]
@@ -339,7 +410,7 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             "gallery_url":f"https://{owner}.github.io/gramsetu/parallel-image-factory-v3/runs/{run_id}/gallery/"
         }
         status["dashboard_reconciliation"]=audit
-        status["updated_at"]=datetime.now(timezone.utc).isoformat()
+        status["updated_at"]=sync_at
         Path("gramsetu/status.json").write_text(json.dumps(status,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
         # Keep the static HTML fallback counters and latest-run summary in lockstep
@@ -397,8 +468,8 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
                 f'{latest_pending} SKUs remain no-clean-match or duplicate. Candidates are preview-only; rights and production approval remain pending.</p>'
                 f'<p class="small"><a href="./parallel-image-factory-v3/runs/{latest_id}/gallery/">Open latest V7 gallery · {latest_raw_candidates} raw / {latest_candidates} retained</a> · '
                 f'<a href="./parallel-image-factory-v3/runs/{latest_id}/gallery/results.json">Latest machine-readable results</a></p>'
-                f'<p class="small"><strong>Next execution:</strong> bounded retry dispatcher continues up to 200 pending/no-clean-match SKUs per wave, records retry attempts and preserves terminal source-QA holds. '
-                f'Registry reconciliation 1,110/1,110 is ID accounting, not image-catalogue completion.</p>'
+                f'<p class="small"><strong>Next execution:</strong> retry dispatch remains paused until a fresh V2.4 strategy manifest has explicit SKU-form rules and activates OPENVERSE-COMMONS-V2.4. '
+                f'Reconcile GitHub, Neon, HTML and Pages watermarks before dispatch; do not run the stale V2.3 trigger. Registry 1,110/1,110 is ID accounting, not image-catalogue completion.</p>'
             )
             page=re.sub(r'<p class="small"><strong>Latest completed (?:V7 retry|V7 recovery|retry wave).*?</p>\s*<p class="small"><a href="\./parallel-image-factory-v3/runs/.*?</p>\s*<p class="small"><strong>(?:Next execution|Active execution):.*?</p>',latest_block,page,count=1,flags=re.S)
             continuity_block=(

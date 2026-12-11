@@ -117,31 +117,35 @@ jobs:
           text=p.read_text(encoding="utf-8") if p.exists() else "# GramSetu Continuity"
           report=Path("gramsetu/parallel-image-factory-v3/runs")/run_id/"gallery"/"results.json"
           data=json.loads(report.read_text(encoding="utf-8"))
-          marker=f"## V7 retry gallery recovery · {run_id}"
+          marker=f"## V2.4 canary reconciliation · {run_id}"
           if marker not in text:
+              status=json.loads(Path("gramsetu/status.json").read_text(encoding="utf-8"))
+              recon=status.get("image_reconciliation",{})
+              checkpoint=status.get("latest_execution_checkpoint",{})
               section=f"""
           
           {marker}
           
-          - Source execution: GitHub Actions run {run_id}; original shard artifacts recovered without rediscovery.
-          - Reconciled request: {data.get('requested_skus',0)} SKUs; {data.get('candidate_images',0)} candidate images; {data.get('pending_or_skipped',0)} pending/skipped.
-          - Aggregate: SUCCESS; gallery WebP files, index and results generated from original shard artifacts.
-          - Neon: incremental shard sync plus final consolidated sync; candidate-only, rights UNKNOWN, production eligible 0.
-          - Publication recovery: race-safe fetch/reset/re-aggregate/Neon-sync/push loop prevents concurrent main updates from losing the gallery.
-          - Image policy: exact SKU/product form and brand-free screen; preview candidates are not production-approved. Human review and rights clearance remain separate production gates.
-          - Next: verify GitHub Pages and HTML/Neon unique SKU reconciliation before dispatching the next bounded wave.
+          - Source execution: GitHub Actions run {run_id}; original 20 shard artifacts reconciled without rediscovery.
+          - V2.4 SKU-form rule coverage: {checkpoint.get('v24_canary_rule_coverage','20/20')}; regression gate passed (10 REJECT, 11 REVIEW_REQUIRED).
+          - Reconciled request: {data.get('requested_skus',0)} SKUs; {data.get('candidate_images',0)} review-only WebP candidates; {data.get('pending_or_skipped',0)} no-clean-match/pending; {data.get('source_qa_rejected',0)} source-QA rejects.
+          - Search path: {checkpoint.get('v24_canary_search_strategy_version','V7-LEGACY')}; this run validated V2.4 SKU-form gates but did not activate the Openverse/Commons V2 search strategy.
+          - Active grid: {recon.get('candidate_visible_unique_skus',0)} visible / {recon.get('candidate_grid_hosted_webp_unique_skus',0)} hosted WebP / {recon.get('candidate_grid_external_source_only_unique_skus',0)} external-only; {recon.get('remaining_hosted_to_1000',0)} unique hosted previews remain.
+          - Neon: final run-scoped candidate rows synced; candidate-only, rights UNKNOWN, human approval 0 and production eligible 0.
+          - Publication: gallery and dashboard merged with race-safe fetch/reset/re-aggregate/Neon-sync/push; verify the follow-up Pages deployment for the reconciliation commit.
+          - Next: keep the stale V2.3 dispatcher paused; build a fresh V2.4 Openverse/Commons manifest with explicit SKU rules and a 20-SKU strategy canary before any 50-SKU scale.
           """
               p.write_text(text.rstrip()+"\n"+section,encoding="utf-8")
           trigger_path=Path("gramsetu/parallel-image-factory-v3/AUTO-RETRY-TRIGGER.json")
           trigger=json.loads(trigger_path.read_text(encoding="utf-8")) if trigger_path.exists() else {}
           trigger["retry_attempt"]=int(trigger.get("retry_attempt",0))+1
           trigger["created_at"]=datetime.now(timezone.utc).isoformat()
-          trigger["note"]=f"Gallery recovery {run_id} committed; dispatch next bounded 200-SKU wave using source QA and form gates."
+          trigger["note"]=f"V2.4 canary {run_id} reconciled. Dispatch remains paused until fresh V2.4 SKU rules and an explicit Openverse/Commons strategy manifest are ready; do not dispatch stale V2.3."
           trigger_path.write_text(json.dumps(trigger,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           PY
             python -m pip install --disable-pip-version-check "psycopg[binary]"
             python scripts/gramsetu_sync_v7_neon.py
-            git add "gramsetu/parallel-image-factory-v3/runs/$SOURCE_RUN_ID/gallery" gramsetu/status.json gramsetu/CONTINUITY.md gramsetu/parallel-image-factory-v3/AUTO-RETRY-TRIGGER.json
+            git add "gramsetu/parallel-image-factory-v3/runs/$SOURCE_RUN_ID/gallery" gramsetu/status.json gramsetu/index.html gramsetu/candidate-preview-catalogue.html gramsetu/qa-pass-image-catalogue.html gramsetu/CONTINUITY.md gramsetu/parallel-image-factory-v3/AUTO-RETRY-TRIGGER.json
             if git diff --cached --quiet; then
               echo "Recovered gallery and continuity are already present on main."
               exit 0

@@ -79,6 +79,9 @@ results=json.loads(result_path.read_text(encoding="utf-8"))
 state=json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {"schema_version":1,"attempts":{},"backlog":[]}
 trigger_path=ROOT/"AUTO-RETRY-TRIGGER.json"
 trigger_config=json.loads(trigger_path.read_text(encoding="utf-8")) if trigger_path.exists() else {}
+if trigger_config.get("pause_dispatch") is True or trigger_config.get("enabled") is False:
+    print(json.dumps({"dispatch":"PAUSED_BY_TRIGGER_CONFIG","pause_reason":trigger_config.get("pause_reason","")}))
+    raise SystemExit(0)
 strategy_version=str(trigger_config.get("strategy_version") or "OPENVERSE-COMMONS-V2")
 strategy_canary_state=state.setdefault("strategy_canaries",{}).setdefault(strategy_version,{})
 attempts=state.setdefault("attempts",{})

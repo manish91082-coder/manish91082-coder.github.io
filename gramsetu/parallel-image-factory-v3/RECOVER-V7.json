@@ -1,11 +1,11 @@
 {
-  "request_id": "gramsetu-recover-v7-gallery-48075453135",
-  "source_run_id": 48075453135,
-  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-AUTO-RETRY-20261208T135524Z.json",
+  "request_id": "gramsetu-v24-canary-neon-reconcile-48750718867",
+  "source_run_id": 48750718867,
+  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V24-20261211T120000Z.json",
   "expected_shards": 20,
   "candidate_only": true,
   "production_eligible": 0,
-  "purpose": "Recover the exact 20 successful Wave 6 shard artifacts; aggregate with corrected source QA helper, sync Neon, and publish gallery without rediscovery.",
-  "trigger_nonce": "recovery-v7-48075453135-source-qa-fix3-20261209",
-  "requested_at": "2026-12-09T11:20:00+05:30"
+  "purpose": "Reconcile the exact completed V2.4 canary shard artifacts, candidate ledger, canonical status, Neon snapshot, dashboard HTML and continuity without rediscovery or another image search wave.",
+  "trigger_nonce": "v24-canary-reconcile-48750718867-neon-snapshot-watermark-fix",
+  "requested_at": "2026-12-11T09:10:00Z"
 }
