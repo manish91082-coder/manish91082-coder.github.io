@@ -8,12 +8,12 @@
   "source_run_id": 48750718867,
   "retry_attempt": 53,
   "created_at": "2026-12-11T09:17:17.702606+00:00",
-  "note": "Run one 20-SKU OPENVERSE-COMMONS-V2.4 strategy canary. Every selected SKU must have a V2.4 rule; exclude the two hosted candidates, all prior strategy attempts and all QA holds/rejects. No automatic scale-up.",
+  "note": "Run one 20-SKU OPENVERSE-COMMONS-V2.4 strategy canary after exact-main preflight. Manual rejected source URLs are excluded per URL; affected SKUs remain eligible for alternative sources. No automatic scale-up.",
   "next_step": "Trigger dispatcher from current main; wait for same-SHA V7 Code Preflight success, then dispatch one fresh 50-SKU V2.3 scale wave.",
   "dispatch_strategy_wave": true,
   "dispatch_generation": 1,
   "pause_dispatch": false,
   "pause_reason": "",
-  "trigger_nonce": "gramsetu-openverse-commons-v24-canary-20-20261211",
-  "requested_at": "2026-12-11T09:20:00Z"
+  "trigger_nonce": "gramsetu-openverse-commons-v24-canary-20-20261211-retry2",
+  "requested_at": "2026-12-11T09:34:00Z"
 }
