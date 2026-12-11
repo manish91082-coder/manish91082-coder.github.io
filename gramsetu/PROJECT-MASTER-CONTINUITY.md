@@ -220,3 +220,35 @@ The image pipeline and its existing public dashboard remain untouched. A new Neo
 
 ### Exact next action
 Recover the v0.4 consumer app source/assets if available; otherwise reconstruct the public storefront in \`gramsetu/marketplace/\`. In parallel, prepare a reviewed commerce data dictionary and tenant/RLS model on the isolated development branch. Do not apply schema changes to the existing Neon main branch.
+
+
+## 10. Consumer source recovery and first interactive marketplace slice — 11 December 2026
+
+### Recovered source lineage
+- Recovered the older v0.4 consumer HTML reference and the self-contained v1.70 safe baseline from the project Library.
+- v1.70 is a 16.2 MB UI/feature reference with browser-local demo behavior; it is not production code and is not copied into the application bundle.
+- Extracted the v0.5 product seed from that exact source. It contains 1,197 unique catalogue records, 16 category definitions, a 55-district directory and six source record types. All 1,197 records are seller-unverified; every price is quote-pending. Exact seller/SKU product photos verified: zero.
+- Imported the complete source JSON to \`gramsetu/marketplace/catalogue-v0.5.json\` on feature branch \`gramsetu-marketplace-foundation\`. It is a seed/discovery dataset only. The 1,203-SKU image pipeline is a separate ID domain.
+
+### First consumer discovery slice
+Created \`gramsetu/marketplace/\` on a separate feature branch so the existing \`gramsetu/index.html\` image-operations dashboard remains untouched. Current files:
+- \`README.md\`, \`SOURCE-RECOVERY.md\`, \`PRODUCT-DATA-MODEL.md\`, \`QA-REPORT.md\`
+- \`index.html\`, \`styles.css\`, \`app.js\`, \`catalogue-v0.5.json\`
+
+The interactive shell is Hindi-first and mobile-responsive, with all 16 source-defined category entries, the district directory, full-catalogue loading, search, category filters, exact district filter, paginated catalogue cards, source/evidence detail dialog, producer onboarding section, and proposed operational franchise levels. The SHG tile routes to producer onboarding. Product imagery uses category glyphs, not false seller photographs.
+
+### QA boundary
+- JavaScript syntax, CSS structural check, HTML asset-path checks and complete catalogue JSON checks passed.
+- Mocked-DOM runtime tests passed: 1,197 records load, 125 craft records filter, search returns expected matches, exact Ujjain label filter returns 15 source records, pagination reaches 48, product detail includes a source link, and SHG navigation reaches producer section.
+- A report is committed at \`gramsetu/marketplace/QA-REPORT.md\`.
+- This is not a real Chromium/WebKit browser E2E, backend integration, accessibility, security, load, backup/restore or production transaction test.
+
+### Feature branch and release status
+- Feature branch: \`gramsetu-marketplace-foundation\`
+- Latest verified branch head: \`43f47cbc50ab47ccd1b5970ff0e40ae7eeedfe3f\`
+- Not merged to \`main\`; not deployed.
+- Consumer checkout, accounts, producer forms, real inventory, payment/COD, order lifecycle, fulfilment, returns/refunds, franchise contract management and production AI are not implemented.
+- Production-ready remains false. Do not accept real orders or payments from this prototype.
+
+### Next exact execution
+Create an isolated preview deployment and run actual mobile/desktop browser E2E. In parallel, prepare a compute-enabled development branch from \`marketplace-foundation-dev\` and implement the versioned commerce schema, with deny-by-default access. Confirm Neon Auth claims before writing tenant RLS policies. Only after this foundation passes can the first seller-verification and product-approval API slice be implemented.
