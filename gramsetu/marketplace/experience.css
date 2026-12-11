@@ -197,7 +197,7 @@
 /* Page-level gallery control is portaled to body to escape workspace stacking contexts. */
 #gs-legacy-more-row[hidden]{display:none!important}
 .gs-legacy-pagination-portal{
-  position:fixed;right:24px;bottom:24px;z-index:10000;
+  position:fixed;right:24px;bottom:24px;z-index:2147483647;
   display:flex;align-items:center;justify-content:center;
   max-width:calc(100vw - 32px);padding:9px 11px;
   border:1px solid rgba(23,63,107,.16);border-radius:14px;
