@@ -17,7 +17,7 @@
     "latest_main_sha_before_platform_audit_update": "b658f52dcc2ef40f2c168cd14b81d298dfbb679a",
     "development_branch": "gramsetu-marketplace-foundation",
     "latest_development_commit": "ac956eff7311bfbeaf3436cbb1940c858cef032a",
-    "latest_master_continuity_commit": "dbcd7f78ee0921e79fa3357704bb0976f47eb4f9"
+    "latest_master_continuity_commit": "159adb47b80d02749f81ef03511e7e007d006aeb"
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -118,14 +118,14 @@
       "name": "Consumer marketplace and product experience",
       "status": "DISCOVERY_SLICE_QA_PASSED; THREE_DIVISION_PRODUCT_SPEC_V1_0_APPROVED; FULL_UX_AND_TRANSACTIONAL_BUILD_PENDING",
       "current_phase": "P1/P2",
-      "next_action": "Implement three-division navigation, category/locality facets and reference-only versus orderable listing states in marketplace UI."
+      "next_action": "Update storefront navigation and browse filters for the three divisions; keep reference-only records non-orderable."
     },
     {
       "id": "WS-PLATFORM",
       "name": "Backend, identity, database and security",
-      "status": "ISOLATED_SCHEMA_EXISTS; THREE_DIVISION_SCHEMA_EXTENSION_NOT_YET_MIGRATED; BEHAVIOURAL_RLS_TESTS_PENDING",
+      "status": "49_TABLE_SCHEMA_PRESENT; PRODUCT_DATA_MODEL_V0_2_UPDATED; THREE_DIVISION_SCHEMA_MIGRATION_0005_NOT_YET_CREATED; BEHAVIOURAL_RLS_TESTS_PENDING",
       "current_phase": "P2/P3",
-      "next_action": "Update data model; prepare forward-only migration 0005 for product division, discovery channels, locality-scope and evidence linkage; test on development branch only."
+      "next_action": "Draft forward-only migration 0005 on isolated Neon branch after taxonomy and locality-scope dictionary is stable; test constraints and RLS."
     },
     {
       "id": "WS-PRODUCER",
@@ -164,9 +164,9 @@
     },
     {
       "id": "WS-DATA",
-      "status": "DAY_ZERO_SOURCE_AND_CATALOGUE_STRATEGY_V1_0_DEFINED; SOURCE_REGISTRY_AND_CANDIDATE_PIPELINE_NOT_IMPLEMENTED",
+      "status": "PRODUCT_ARCHITECTURE_V1_0_AND_DATA_MODEL_V0_2_DEFINED; DAY_ZERO_SOURCE_REGISTRY_NOT_IMPLEMENTED",
       "current_phase": "P1",
-      "next_action": "Create source registry, taxonomy and private candidate-business intake; keep public activation consent- and verification-gated."
+      "next_action": "Build category/subcategory dictionary, locality-scope reference, source-registry schema and private candidate-business intake."
     }
   ],
   "release_gates": {
@@ -192,22 +192,20 @@
     "All 43 current RLS policies are SELECT-only; seller/customer writes and order creation require constrained server-side APIs/RPC plus behavioural tenant-isolation tests."
   ],
   "next_execution": {
-    "step_id": "P1-001",
-    "title": "Three-division taxonomy, Day-Zero data model and source registry",
+    "step_id": "P1-002",
+    "title": "Canonical taxonomy, locality and Day-Zero source registry",
     "actions": [
-      "Update marketplace/PRODUCT-DATA-MODEL.md to v0.2 with the three product divisions, locality scope, discovery channels and evidence states.",
-      "Create the canonical category/subcategory and locality-scope dictionary for all three divisions.",
-      "Create a source registry and private candidate-business intake schema; capture source licence/terms, provenance and last-checked date.",
-      "Prepare forward-only Neon migration 0005 on marketplace development branch only; add no broad client writes.",
-      "Update consumer navigation to three distinct divisions and show reference-only versus active-orderable states.",
-      "Keep image pipeline on main separate; no image crosswalk record is production-approved without exact SKU, rights and human review."
+      "Create a versioned taxonomy dictionary with product-division codes, category/subcategory identifiers, Hindi/English labels, locality scope and required field/compliance profiles.",
+      "Create a canonical Madhya Pradesh locality reference and alias strategy for district/city/town/block/village/pincode discovery.",
+      "Design the source registry and private candidate-business intake records with source licence/terms, provenance, refresh date, confidence and consent state.",
+      "Prepare migration 0005 for product_division, discovery_channels, locality-speciality/craft claims and evidence/source relationships on the isolated Neon development branch only.",
+      "Update the storefront to show the three divisions as separate shopping experiences while sharing one product/SKU/listing identity."
     ],
     "done_when": [
-      "A single test product can be classified into the correct division and optionally more than one discovery channel without duplicate SKU or inventory.",
-      "A public reference record cannot enter checkout.",
-      "A candidate business cannot become a public seller without consent and verified status.",
-      "Category, origin/speciality/craft evidence and listing states are represented in versioned schema.",
-      "Tests prove existing image operations and marketplace branches remain isolated."
+      "Each product test record can be assigned to one primary division and optional discovery channels without duplicate SKU or inventory.",
+      "A reference-only seed can never enter cart/checkout.",
+      "No candidate business is exposed as an active seller without consent and verification.",
+      "The category/locality dictionary is versioned and migration 0005 passes schema and RLS tests on the development branch."
     ]
   },
   "decisions": [
@@ -263,7 +261,8 @@
     "11 Dec 2026 marketplace checkpoint: feature branch has dedicated marketplace workspace and isolated Neon development schema. 49/49 tables RLS-enabled, 43 policies, 95 indexes, 1 view, 0 public catalogue rows. Vercel preview API request returned HTTP 429 due connected GitHub rate limit; no deployment success claimed.",
     "11 Dec 2026 follow-on: migration 0004 applied; ledger now records 0001-0003. Inspected 43 SELECT-only RLS policies and two SECURITY DEFINER membership helpers; behavioural cross-tenant tests remain pending.",
     "11 Dec 2026: explicit two-stream governance established. WS-IMAGE remains main-only; WS-MARKETPLACE remains gramsetu-marketplace-foundation-only. Central takeover assigned to this chat; previous image chat should be paused to prevent concurrent writes.",
-    "11 Dec 2026: owner clarified three product divisions, urban/local speciality food, MP-wide arts/crafts/handloom, local and home delivery, individual/organisation applications, Day-Zero consented default data, end-to-end automation, revenue/scheme architecture, zero-cost controlled testing and deferred commercial rates. Incorporated in GRAMSETU-PRODUCT-ARCHITECTURE-AND-EXECUTION-PLAN-v1.0.md."
+    "11 Dec 2026: owner clarified three product divisions, urban/local speciality food, MP-wide arts/crafts/handloom, local and home delivery, individual/organisation applications, Day-Zero consented default data, end-to-end automation, revenue/scheme architecture, zero-cost controlled testing and deferred commercial rates. Incorporated in GRAMSETU-PRODUCT-ARCHITECTURE-AND-EXECUTION-PLAN-v1.0.md.",
+    "11 Dec 2026: Product Data Model v0.2 and marketplace README design-system update committed on gramsetu-marketplace-foundation; next exact action advanced to P1-002 taxonomy/locality/source registry."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
@@ -552,8 +551,8 @@
     "continuity_contains_v1_link": true,
     "product_data_model": {
       "version": "0.2",
-      "sha": "2309ae67e7e4cd5ed9dd8ba3cd98ffcda70a18d4",
-      "readme_sha": "07adf5fd3f5012975f9c766bc3b9c535436d6d11"
-    }
+      "sha": "2309ae67e7e4cd5ed9dd8ba3cd98ffcda70a18d4"
+    },
+    "readme_sha": "07adf5fd3f5012975f9c766bc3b9c535436d6d11"
   }
 }
