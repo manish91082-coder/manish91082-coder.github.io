@@ -54,3 +54,9 @@ STOP expansion beyond the next controlled V2.4 precision canary until B1-B8 are 
 - HTML fallback counters were refreshed in commit `2f5ad6d581fc25d6692bece15ca6bdce594bdd7e`; Pages deploy `48733259736` SUCCESS. Current counters are 1,203 master SKUs, 1,110 queue, 200 selected, 7 staged, 681 visible, 587 hosted, 94 external-only; production approved 0.
 - GitHub status still says updated_at `2026-12-11T04:53:22.948Z`; Neon snapshot current row remains `2026-12-11T04:03:38.089Z`. Neon was not written during this audit, so B1 remains OPEN.
 - Full source-title audit found 21 new gallery candidates with clear semantic mismatches; at least 10 clear mismatches were identified in status. All V2.3 candidates remain non-production and require product-form/visual review.
+
+## V2.4 regression artifacts (11 Dec 2026)
+- Added `gramsetu/parallel-image-factory-v3/V24-PRODUCT-FORM-RULES.json` (commit `9bd04660a542a78b9f0e4f9bedada4140ea6dbfc`): SKU-specific positive/forbidden source-form aliases for 18 affected SKUs; these are evidence gates, not production approvals.
+- Added `gramsetu/parallel-image-factory-v3/V24-REGRESSION-CASES.json` (commit `8b11a318bcbaabd97a53d594db9a567f3cd06603`): all 21 V2.3 gallery cases preserved; 10 are explicit known-wrong source-title rejection cases and the rest remain review-required. No candidate is auto-promoted.
+- Worker `passes_product_form_gate()` now fails closed for unsupported SKUs, but currently the worker does not yet load/consume the new JSON rule file. That integration and automated unit test execution are still required before a V2.4 image wave.
+- Current preflight run `48733914285` was queued/in progress at the previous poll; prior failures were preflight assertion/test plumbing, not proof that the worker code itself was invalid. Verify final outcome.
