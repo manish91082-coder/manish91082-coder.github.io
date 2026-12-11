@@ -34,7 +34,7 @@ def main():
     cases = json.loads(CASES_PATH.read_text(encoding="utf-8"))
     assert rules.get("fail_closed") is True
     assert rules.get("version") == "SKU-FORM-GATES-v7"
-    assert len(rules.get("rules", [])) == 41
+    assert len(rules.get("rules", [])) == 91
     assert len(cases.get("cases", [])) == 21
     assert len({x.get("product_id") for x in cases["cases"]}) == 21, "Regression cases must have unique product IDs"
     canary_ids = ["MP-0092","MP-0121","MP-0127","MP-0130","MP-0132","MP-0133","MP-0145","LOCAL-0008","LOCAL-0033","LOCAL-0035","LOCAL-0039","LOCAL-0041","LOCAL-0053","LOCAL-0055","LOCAL-0056","LOCAL-0058","LOCAL-0068","KBR-01-007","KBR-01-014","KBR-02-040"]
@@ -44,6 +44,25 @@ def main():
     assert set(canary_ids).issubset(rule_ids), "V2.4 precision canary SKU missing an explicit form rule"
     assert set(strategy_canary_ids).issubset(rule_ids), "V2.4 strategy canary SKU missing an explicit form rule"
     assert set(commons_strategy_ids).issubset(rule_ids), "V2.5 Commons strategy SKU missing an explicit form rule"
+    # Fresh V2.6 bounded cohort: exact committed manifest, fresh strategy and 100% rule coverage.
+    V26_MANIFEST_PATH = ROOT / "parallel-image-factory-v3" / "MANIFEST-STRATEGY-V2-CANARY-V26-20261211T120500Z.json"
+    v26 = json.loads(V26_MANIFEST_PATH.read_text(encoding="utf-8"))
+    v26_items = v26.get("items", [])
+    v26_ids = [x.get("product_id") for x in v26_items]
+    expected_v26_ids = set(["KBR-04-022","KBR-04-024","KBR-04-028","KBR-04-029","KBR-04-030","KBR-04-031","KBR-04-032","KBR-04-033","KBR-04-034","KBR-04-035","KBR-04-037","KBR-04-038","KBR-04-041","KBR-04-042","KBR-04-043","KBR-04-044","KBR-04-045","KBR-04-046","KBR-04-047","KBR-04-048","KBR-04-049","KBR-04-050","KBR-04-051","KBR-04-052","KBR-04-053","KBR-04-054","CRAFT-0024","CRAFT-0028","CRAFT-0032","CRAFT-0037","CRAFT-0038","CRAFT-0040","CRAFT-0041","CRAFT-0049","CRAFT-0050","CRAFT-0053","KBR-06-003","KBR-06-004","KBR-06-023","KBR-06-024","KBR-06-025","KBR-06-026","KBR-06-027","MP-0136","MP-0163","CRAFT-0012","CRAFT-0015","CRAFT-0023","CRAFT-0052","CRAFT-0063"])
+    assert v26.get("requested_skus") == 50 and len(v26_items) == 50
+    assert len(set(v26_ids)) == 50 and set(v26_ids) == expected_v26_ids, "V2.6 manifest SKU scope changed"
+    assert v26.get("strategy_version") == "OPENVERSE-COMMONS-V2.6" and v26.get("search_strategy_version") == "OPENVERSE-COMMONS-V2.6"
+    assert all(x.get("search_strategy_version") == "OPENVERSE-COMMONS-V2.6" for x in v26_items), "Every V2.6 item must pin the strategy version"
+    assert set(v26_ids).issubset(rule_ids), f"V2.6 SKU rule coverage incomplete: {set(v26_ids)-rule_ids}"
+    assert sum(1 for x in v26_items if x.get("manual_rejected_source_urls") is not None) == 50, "Rejected source URL exclusions are mandatory per SKU"
+    for item in v26_items:
+        blocked_urls = set(item.get("manual_rejected_source_urls", []))
+        blocked_titles = set(item.get("manual_rejected_source_titles", []))
+        assert len(blocked_urls) == len(item.get("manual_rejected_source_urls", [])), f"Duplicate rejected source URL on {item['product_id']}"
+        for seed in item.get("preseed_candidates", []):
+            assert seed.get("image_url") not in blocked_urls and seed.get("source_page_url") not in blocked_urls, f"Rejected URL leaked into V2.6 preseed for {item['product_id']}"
+            assert seed.get("title", "") not in blocked_titles, f"Rejected title leaked into V2.6 preseed for {item['product_id']}"
     gate = load_actual_gate()
 
     # Every SKU-specific trigger must be accepted by the real worker function.
@@ -67,7 +86,7 @@ def main():
 
     # Unknown IDs, absent/corrupt rule data and missing source evidence fail closed.
     assert gate({"product_id": "UNKNOWN-SKU", "product_name": "unknown"}, "unknown generic image", "https://example.test/image") is False
-    print(f"V2.4 product-form gate PASS: {len(rules['rules'])} SKU rules; {len(rejected)} known mismatches rejected; {len(review)} review-only cases preserved.")
+    print(f"V7 SKU-form gate PASS: {len(rules['rules'])} SKU rules; {len(rejected)} known mismatches rejected; {len(review)} review-only cases preserved.")
 
 if __name__ == "__main__":
     main()
