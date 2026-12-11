@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths:
       - 'scripts/gramsetu_fast_image_wave_v7.py'
+      - 'gramsetu/parallel-image-factory-v3/V24-PRODUCT-FORM-RULES.json'
+      - 'gramsetu/parallel-image-factory-v3/V24-REGRESSION-CASES.json'
+      - 'gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V24-20261211T120000Z.json'
+      - 'gramsetu/parallel-image-factory-v3/EXECUTE-V7.json'
+      - 'scripts/test_gramsetu_product_form_gate_v24.py'
       - 'scripts/gramsetu_parallel_wave_aggregate_v7.py'
       - 'scripts/gramsetu_sync_v7_neon.py'
       - 'scripts/gramsetu_sync_v7_shard_neon.py'
