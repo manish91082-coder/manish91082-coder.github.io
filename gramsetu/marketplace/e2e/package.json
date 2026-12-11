@@ -1,0 +1,13 @@
+{
+  "name": "gramsetu-marketplace-browser-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Public Chromium desktop/mobile acceptance tests for the GramSetu static marketplace preview.",
+  "scripts": {
+    "test": "playwright test --config=playwright.config.cjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.56.1"
+  }
+}
