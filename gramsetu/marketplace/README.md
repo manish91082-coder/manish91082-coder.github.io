@@ -93,3 +93,41 @@ One canonical SKU/listing may surface in multiple approved discovery channels, b
 - Application forms are local visual demonstrations and do not submit or store entered personal information. Do not enter real identity, bank, phone or confidential documents.
 - No verified seller/product photo is implied by an illustration or a source record.
 - The old \`gramsetu/index.html\` image-operations dashboard remains a separate application and must not be overwritten.
+
+
+---
+
+## Experience v2 populated product simulation — 11 December 2026
+
+**Branch:** `gramsetu-marketplace-experience-v2`  
+**Verified source commit:** `fb8a8f02c1f7ceb10abf18b24eabc781845a17fc`  
+**GitHub Actions:** [Run 48817888788](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48817888788)  
+**Result:** **22/22 passed, 0 failed** across Desktop Chromium and Mobile Chromium emulation.  
+**Artifact:** [Playwright report (16540417985)](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48817888788/artifacts/16540417985)
+
+### Experience additions
+
+- New `experience.css` and `experience.js` add a richer responsive product-simulation layer while retaining the approved v1.0 tokens and 55-district themes.
+- All six role workspaces have populated subpages: Customer, Producer, Seller, Local Partner, Franchise and Operations.
+- Operations includes Image QA / Preview Only and Design / Settings tabs.
+- Every workspace tab renders a role-specific experience with checklists, tables, forms, workflow timelines, quick actions and explicit demo states.
+- Ujjain is the safe default district and dropdowns have an immediately usable selected option.
+- Dashboard, utility and mobile navigation retain access to the workspace routes.
+- Demo form actions return local-only preview confirmations; they do not send data to a backend or create a real application/order.
+
+### Image evidence and restrictions
+
+- 28 SKU-matched WebP candidates were loaded in the Operations image-review gallery and all 28 files were browser-verified as loaded.
+- Their source manifest still says `rights_status=PENDING_REVIEW`; human-approved = 0 and production-eligible = 0.
+- They remain preview-only in Operations. No asset was promoted to public consumer product photography, advertising or a live listing.
+- Each preview exposes SKU, batch, dimensions, SHA-256 and the rights warning.
+
+### Browser coverage
+
+- 22/22 tests passed, including the 58-route matrix, all six workspaces, every role tab, default dropdown values, local-only forms, 28 image assets, regional utility navigation, desktop keyboard access, mobile overflow and Axe scan execution on three screens.
+- The 58-route matrix covers the three divisions and all 55 district detail routes.
+- The test workflow serves the checked-out branch with a local Pages mirror. It does not claim the branch is already deployed to the public URL.
+
+### Release state
+
+**Experience v2 branch acceptance PASS. PR review and merge to main are the next gate.** The UI remains a frontend simulation. Authentication, actual server submissions, verified seller activation, live prices/stock, orders, cart/checkout, payments, courier, real AI and franchise financials remain disabled. Manual accessibility review, physical-device/WebKit testing and production security/business validation remain open.
