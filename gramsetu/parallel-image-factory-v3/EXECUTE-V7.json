@@ -12,5 +12,6 @@
   "dispatch_mode": "guarded_config_push_after_green_preflight",
   "updated_at": "2026-12-11T12:00:00Z",
   "product_form_gate_version": "SKU-FORM-GATES-v7",
-  "dispatch_gate": "GitHub Actions prepare job reruns V2.4 regression gate and requires canonical immutable manifest; commit message must contain DISPATCH V2.4 CANARY"
+  "dispatch_gate": "GitHub Actions prepare job reruns V2.4 regression gate and requires canonical immutable manifest; commit message must contain DISPATCH V2.4 CANARY",
+  "dispatch_attempt": "retry-after-canonical-manifest-order-fix"
 }
