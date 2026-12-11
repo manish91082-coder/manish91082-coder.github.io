@@ -4417,3 +4417,15 @@
 - V2.4 worker is fail-closed and consumes SKU-specific rules. Regression file has 21 cases (10 known rejects, 11 review-required); executable runner passed in latest green preflight. Only 18 explicit SKU rules exist. No V2.4 image canary has run. Do not dispatch stale V2.3 trigger until the next 20 selected IDs have explicit form rules.
 - Next canonical plan: gramsetu/NEXT-EXECUTION-1000-IMAGE-PLAN.md. Follow Phase A rule coverage, Phase B 20-SKU V2.4 canary, Phase C controlled 50/100/200 scale and Phase D remaining 413 hosted previews. Preserve all prior attempts and never relax quality/rights gates.
 - New chat must fetch the plan, status.json, LIVE-RECONCILIATION-BLOCKERS.md, BULK-IMAGE-COMPLETION-PLAN.md, EXECUTE-V7.json and current GitHub Actions/Neon/Pages state before continuing.
+
+
+## V2.4 canary reconciliation · 48750718867
+
+- Source execution: GitHub Actions run 48750718867; original 20 shard artifacts reconciled without rediscovery.
+- V2.4 SKU-form rule coverage: 20/20; regression gate passed (10 REJECT, 11 REVIEW_REQUIRED).
+- Reconciled request: 20 SKUs; 2 review-only WebP candidates; 18 no-clean-match/pending; 0 source-QA rejects.
+- Search path: V7-LEGACY; this run validated V2.4 SKU-form gates but did not activate the Openverse/Commons V2 search strategy.
+- Active grid: 674 visible / 581 hosted WebP / 93 external-only; 413 unique hosted previews remain.
+- Neon: final run-scoped candidate rows synced; candidate-only, rights UNKNOWN, human approval 0 and production eligible 0.
+- Publication: gallery and dashboard merged with race-safe fetch/reset/re-aggregate/Neon-sync/push; verify the follow-up Pages deployment for the reconciliation commit.
+- Next: keep the stale V2.3 dispatcher paused; build a fresh V2.4 Openverse/Commons manifest with explicit SKU rules and a 20-SKU strategy canary before any 50-SKU scale.
