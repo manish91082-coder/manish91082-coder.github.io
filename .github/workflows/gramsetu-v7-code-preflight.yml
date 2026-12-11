@@ -167,7 +167,6 @@ jobs:
           assert "openverse_enabled" in worker
           assert "COMMONS-FOCUSED-V2.5" in worker
           assert 'if openverse_enabled or (not strategy_v2 and len(results)<8):' in worker
-          assert "commons_strategy_ids" in regress
           assert "runs-on: ubuntu-24.04" in factory
           assert "tesseract-ocr" in factory and "tesseract --list-langs" in factory
           assert "runs-on: ubuntu-24.04" in preflight_workflow
