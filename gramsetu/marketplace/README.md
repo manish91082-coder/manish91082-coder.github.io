@@ -10,7 +10,7 @@ GramSetu is a Madhya Pradesh-first, three-division commerce ecosystem: (1) Villa
 
 ## Current workspace state
 
-- Status: foundation / source recovery.
+- Status: Experience v2 plus legacy-hosted-image visual audit merged to main and GitHub Pages deployment successful; frontend simulation only, not production commerce.
 - No production checkout.
 - No real seller accounts, live inventory, customer addresses, payment collection or delivery.
 - Catalogue seeds are discovery records only.
@@ -120,3 +120,22 @@ After the Pages deployment job reported success, public fetch of the marketplace
 This is a production-style **frontend simulation**, not live commerce or production readiness. Login, server-side applications, seller KYC/verification, live seller pricing/stock, cart, checkout, payment, orders, courier, notifications and AI backends remain disabled.
 
 **Next execution: P2-004 — manual accessibility acceptance, owner UX review and physical-device/WebKit validation.** Review the Axe scan results, screen-reader labels, keyboard order, contrast, Devanagari, reduced motion and touch targets; capture owner feedback on final visual hierarchy and Hindi terminology. Keep `production_ready=false`.
+
+
+---
+
+## Legacy hosted image integration and visual audit — 11 December 2026
+
+**PR #3** is merged to `main` at `a03d865ea67ce44e6db3294cb7f5f55a5eee19a1`. The published marketplace remains at:
+
+https://manish91082-coder.github.io/gramsetu/marketplace/
+
+The source inventory is `legacy-hosted-image-manifest.json`: 584 unique previews referenced by the old candidate-preview HTML, all with exact GitHub files present; 579 match current catalogue SKUs and five unmatched IDs remain Operations-only. The 155 image references found in the older `gramsetu/index.html` are within this 584-image set.
+
+The storefront now renders the SVG logo, agreed palette, home photo stage, three photographed divisions and exact SKU-matched images in product/category previews. Operations has a searchable, filterable, paginated 584-image review gallery and per-image source/rights detail.
+
+**Verification:** GitHub Actions main browser run 48846461824 passed 26/26 desktop/mobile Chromium tests. GitHub Pages deployment run 48846458665 completed successfully. A direct public page fetch from the verification runtime timed out, so deployment success and browser-mirror acceptance are recorded as distinct evidence.
+
+**Do not overstate image verification:** presence in old HTML and GitHub verifies legacy hosting and source reference only. It does not prove ownership/licence or seller authenticity. All 584 remain preview-only; seller-photo-verified = 0. Five unmatched legacy SKU images are not mapped to unrelated products. The separate 28-image QA queue retains its prior rights-pending Operations-only status.
+
+The old `gramsetu/index.html` image-operations dashboard and its pipeline are unchanged. Login, seller onboarding, live offers, checkout, payments and backend commerce remain disabled.
