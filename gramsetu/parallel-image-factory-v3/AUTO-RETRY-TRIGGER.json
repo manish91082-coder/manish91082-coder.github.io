@@ -9,15 +9,17 @@
   "retry_attempt": 54,
   "created_at": "2026-12-11T09:44:13.467386+00:00",
   "note": "Run one 20-SKU COMMONS-FOCUSED-V2.5 canary: exactly 19 pending no-clean-match SKUs from complete V2.4 run 48755561616 plus fresh curated Commons reference LOCAL-0032. Short queries for Commons/DDGS/Bing; Openverse disabled; exact rejected URLs excluded; all 20 SKU-form rules required; no automatic scale-up.",
-  "next_step": "Trigger dispatcher from current main; wait for same-SHA V7 Code Preflight success, then dispatch one fresh 50-SKU V2.3 scale wave.",
+  "next_step": "PAUSED. Do not dispatch this trigger. Prepare a new immutable 50-SKU manifest with 100% explicit SKU-form rules, unused strategy attempts and exact rejected-source exclusions; run exact-main preflight and reconcile GitHub, HTML, Neon and Pages before dispatch.",
   "dispatch_strategy_wave": true,
   "dispatch_generation": 1,
-  "pause_dispatch": false,
-  "pause_reason": "",
+  "pause_dispatch": true,
+  "pause_reason": "Historical V2.3-labelled auto-retry trigger is stale. The V2.5 one-canary has completed and was manually audited; do not dispatch this config. Build a fresh immutable 50-SKU manifest only after exact-main preflight, complete SKU-form rule coverage and current ledger reconciliation.",
   "trigger_nonce": "gramsetu-commons-focused-v25-canary-20-20261211-retry3",
   "requested_at": "2026-12-11T09:58:00Z",
   "retry_previous_no_clean_match": true,
   "additional_strategy_ids": [
     "LOCAL-0032"
-  ]
+  ],
+  "enabled": false,
+  "audit_pause_at": "2026-12-11T11:37:19.088Z"
 }
