@@ -1,0 +1,1723 @@
+{
+  "batch": "GRAMSETU-STRATEGY-V2-CANARY-V26-20261211T120500Z",
+  "created_at": "2026-12-11T12:05:00Z",
+  "source": "Fresh 50-SKU bounded cohort from canonical MANIFEST-1110 and Neon PENDING_DISCOVERY scope; 50/50 selected IDs have zero selected review assets; isolated strategy version; historical rejected source URLs excluded.",
+  "baseline_release": "v1.50 Batch42C",
+  "baseline_total_skus": 1203,
+  "eligible_refresh_queue": 1110,
+  "source_queue_size": 50,
+  "requested_skus": 50,
+  "retry_attempt_limit": 1,
+  "retry_wave": "STRATEGY-V2-CANARY-V26-20261211T120500Z",
+  "strategy_version": "OPENVERSE-COMMONS-V2.6",
+  "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+  "category_counts": {
+    "biogas": 26,
+    "crafts": 10,
+    "gobar": 7,
+    "spices": 2,
+    "textiles": 5
+  },
+  "policy": {
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "review_only": true,
+    "human_approval_required": true,
+    "production_eligible": false,
+    "candidate_gallery_auto_publish": true,
+    "production_rights_and_semantic_qa_required": true,
+    "generic_product_text_allowed": true,
+    "plain_unbranded_packaging_allowed": false,
+    "brand_like_ocr_reject": true,
+    "rights_blocks_preview": false,
+    "rights_blocks_production": true,
+    "version": "BRAND-FREE-v2",
+    "product_form_gate_version": "SKU-FORM-GATES-v7",
+    "strict_source_title_product_form_match": true,
+    "hindi_name_alias_expansion": true,
+    "non_product_source_pages_reject": true,
+    "local_food_exact_dish_match": true,
+    "artisan_material_and_object_form_match": true,
+    "packaging_and_kit_completeness_match": true,
+    "plain_unbranded_label_allowed": false,
+    "packaging_images_allowed": false,
+    "product_only_image_required": true,
+    "source_qa_gate": "SOURCE_QA_REJECT-v2",
+    "filter_reasons_version": "V7-FILTER-REASONS-v1",
+    "policy_note": "Only actual product-only photographs. Retail packaging, labels, bottles, jars, boxes, bags and containers used as packaging are prohibited. The SKU itself may be a box/container product, but the image must show that exact object, not retail packaging. Human and rights approval required before production."
+  },
+  "items": [
+    {
+      "product_id": "KBR-04-022",
+      "product_name": "गाढ़ा जैविक खाद (Concentrated Organic Fertilizer)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.arenaev.com/vinfast_vf9-pictures-128.php",
+        "https://st.arenaev.com/specs/vinfast/vinfast-vf9-inter3.jpg",
+        "https://st.arenaev.com/specs/vinfast/vinfast-vf9-inter1.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "VinFast VF9 pictures, official photos [candidate 2]",
+        "VinFast VF9 pictures, official photos [candidate 1]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://thefarmdream.com/cdn/shop/files/EcoStyle-Moestuin-Voeding-Straight.jpg?v=1716385904&width=1214",
+          "source_page_url": "https://thefarmdream.com/products/organic-liquid-fertilizer-500-ml-concentrate-for-50l",
+          "title": "500 mL Organic Fertilizer Concentrate – Boost Plant Health with NPK ...",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-024",
+      "product_name": "ऑर्गेनिक कम्पोस्ट (Organic Compost)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "COMMONS_CANDIDATE_OR_HOLD_REMOTE",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Organic_Compost.jpg",
+      "evidence_note": "Exact organic-compost material subject. Source page describes compost material for fertilizer production; original download, SHA-1/SHA-256, full pixel review and exact GramSetu SKU form still pending.",
+      "manual_rejected_source_urls": [
+        "https://www.gettyimages.co.uk/photos/steve-land",
+        "https://media.gettyimages.com/id/169639072/photo/toronto-on-actor-steve-lund-attends-the-premiere-of-now-you-see-me-at-the-scotiabank-theatre.jpg?s=612x612&w=gi&k=20&c=wzuC4fP5jJyPZ9V6EAKrm66_XxOH9plAFz4fbPcyL-E=",
+        "https://www.gethucinema.com/wiki/steve-lund",
+        "https://www.gethucinema.com/tmdb/3SZYOskUWeH0GotNsuUXhZ2nJGy.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "Steve Land Photos and Premium High Res Pictures - Getty Images [candidate 2]",
+        "Steve Lund Wiki, Biography, Age, Gallery, Spouse and more [candidate 1]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://media.gettyimages.com/id/487471718/photo/actor-steve-lund-attends-the-2015-toronto-international-film-festival-4th-annual-festival-kick.jpg?s=612x612&w=gi&k=20&c=EpaSXPffFvxuMYFPapvyMbKaMuMoYLQEEo95jj_Vpnc=",
+          "source_page_url": "https://www.gettyimages.com/photos/steve-lund",
+          "title": "Steve Lund Photos and Premium High Res Pictures - Getty Images [candidate 3]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://amgardens.com/cdn/shop/files/EvergreenCompost_Manure1.jpg?v=1716571221&width=1200",
+          "source_page_url": "https://amgardens.com/products/black-kow-manure-copy",
+          "title": "Compost and Manure Blend",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-028",
+      "product_name": "मिट्टी सुधारक (Soil Conditioner)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.dreamstime.com/illustration/digital-business-icons-set.html",
+        "https://thumbs.dreamstime.com/b/business-finance-thin-red-black-line-icons-set-security-analysis-digital-marketing-technology-vector-illustration-linear-224796719.jpg?w=992",
+        "https://wiki.jmir.org/clipart-windows-office-free-download-for-word/microsoft-office-365-icon-clipart-full-size-clipart-77422-pinclipart",
+        "https://static.vecteezy.com/system/resources/previews/089/233/344/non_2x/office-business-doodle-set-with-computer-stationery-and-productivity-tools-line-art-icons-clipart-vector.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "Digital Business Icons Set Stock Illustrations – 160,228 Digital ... [candidate 2]",
+        "Office 365 Icon Clipart [candidate 1]"
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-029",
+      "product_name": "कार्बन समृद्ध खाद (Carbon Rich Compost)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://music.apple.com/mz/album/spinall-in-lagos-jun-2-2025-dj-mix/1831855082",
+        "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3c/3a/ad/3c3aadbb-656f-84b3-23f9-478555401257/9b53bb5f-a748-4742-b250-d53a520e01f3.jpg/1200x630bf-60.jpg",
+        "https://music.apple.com/in/album/nye-2025-dj-mix/1784370499",
+        "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/53/1d/49/531d49e6-3a7e-d2ec-6999-23983804d300/0a2ee1e2-c6f4-4cc1-a179-16b64ef9d116.png/1200x1200bf-60.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "SPINALL in Lagos, Jun 2, 2025 (DJ Mix) - Album by SPINALL - Apple Music [candidate 1]",
+        "NYE 2025 (DJ Mix) - Album by SPINALL - Apple Music [candidate 2]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://carbonearth.co.uk/wp-content/uploads/2025/11/Carbon-Earth-Compost-Bag-3D-v7-1024x1024.webp",
+          "source_page_url": "https://carbonearth.co.uk/product-category/compost/",
+          "title": "Garden Compost Shropshire | Bulk & Bagged Compost | Carbon Earth",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://csagrolk.com/wp-content/uploads/2024/08/bio-carbon-2.jpg",
+          "source_page_url": "https://csagrolk.com/product/bio-carbon-organic-compost-granular-fertilizer/",
+          "title": "Bio Carbon Organic Compost Granular Fertilizer - CS Agro",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3c/3a/ad/3c3aadbb-656f-84b3-23f9-478555401257/9b53bb5f-a748-4742-b250-d53a520e01f3.jpg/1200x630wp-60.jpg",
+          "source_page_url": "https://music.apple.com/ng/album/spinall-in-lagos-jun-2-2025-dj-mix/1831855082",
+          "title": "SPINALL in Lagos, Jun 2, 2025 (DJ Mix) - Album by SPINALL - Apple Music [candidate 3]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-030",
+      "product_name": "माइक्रोबियल खाद (Microbial Compost)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://exploringanimals.com/dog-training-techniques-that-actually-work/",
+        "https://exploringanimals.com/wp-content/uploads/2025/04/Obedience-Classes.jpg",
+        "https://noosadogtraining.com.au/service-area/caloundra/",
+        "https://noosadogtraining.com.au/wp-content/uploads/Noosa-Dog-Traiing-Advanced-Classes-03-1920x1536.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "14 Dog Training Techniques That Actually Work - Exploring Animals [candidate 1]",
+        "Dog Training Services for Caloundra [candidate 2]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://www.training.com.au/wp-content/uploads/dog-trainer.jpg",
+          "source_page_url": "https://www.training.com.au/role/dog-trainer/",
+          "title": "How to Become a Dog Trainer: An Enjoyable Job That Makes a Difference ... [candidate 3]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-031",
+      "product_name": "जैव उर्वरक (Bio Fertilizer)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.earthtrekkers.com/best-hikes-in-sedona/",
+        "https://www.earthtrekkers.com/wp-content/uploads/2021/05/Sedona-Hikes-for-Facebook.jpg.optimal.jpg",
+        "https://www.reneeroaming.com/",
+        "https://www.reneeroaming.com/wp-content/uploads/2022/04/Sedona-Bucket-List-Hikes.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "12 Best Sedona Hikes, Ranked Shortest to Longest [candidate 1]",
+        "Home - Renee Roaming [candidate 2]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://credible-wiki.com/wp-content/uploads/2023/12/Jonathan-Gilbert-Photo.jpg",
+          "source_page_url": "https://credible-wiki.com/jonathan-gilbert/",
+          "title": "Who is Jonathan Gilbert? Bio, Facts, Age, Height, Weight, Family & Net Worth",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://i.pinimg.com/originals/0c/54/7a/0c547a77cf40235a9e1b82f6581fb390.jpg",
+          "source_page_url": "https://www.pinterest.com/pin/are-you-going-to-explore-the-beautiful-red-rocks-of-sedona-get-a-guide-to-the-very-best-hikes-in-sedona-includ-in-2022--32228953574349391/",
+          "title": "Are you going to explore the beautiful red rocks of Sedona? Get a guide ... [candidate 3]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-032",
+      "product_name": "तरल माइक्रो न्यूट्रिएंट (Liquid Micronutrient)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://hotcore.info/babki/candy-doll-laura-b-candydoll-tv-laura-b-model-foto-dog.htm",
+        "https://i.etsystatic.com/33337053/r/il/b54e5e/3549632802/il_fullxfull.3549632802_1wjx.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "Candy Doll Laura B Candydoll Tv Laura B Model Foto Dog Imagen Estilo [candidate 1]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://5.imimg.com/data5/SELLER/Default/2023/7/322730156/NL/RM/LZ/48419084/micronutrient-classic-ca-11--1000x1000.jpg",
+          "source_page_url": "https://www.indiamart.com/proddetail/micronutrient-nano-classic-ca-11-2849488457473.html",
+          "title": "Liquid Agricultural Grade MICRONUTRIENT NANO CLASSIC Ca 11%, Packaging Type: Bottle, Packaging ...",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://www.thoughtco.com/thmb/99Yj0YtL2qYrzlbsSrtgoU2lH6Q=/5113x3409/filters:fill(auto,1)/waterdrops-splashing-on-water-surface-522937305-582494ed5f9b58d5b15af89b.jpg",
+          "source_page_url": "https://www.thoughtco.com/definition-of-liquid-604558",
+          "title": "Liquid Definition in Chemistry",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-033",
+      "product_name": "फसल वृद्धि टॉनिक (Crop Growth Tonic)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://logos-world.net/amazon-web-services-logo/",
+        "https://logos-world.net/wp-content/uploads/2021/08/Amazon-Web-Services-AWS-Logo.png",
+        "https://logos-world.net/wp-content/uploads/2021/08/Amazon-Web-Services-AWS-Symbol.png"
+      ],
+      "manual_rejected_source_titles": [
+        "Amazon Web Services Logo, symbol, meaning, history, PNG, brand [candidate 2]",
+        "Amazon Web Services Logo, symbol, meaning, history, PNG, brand [candidate 1]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://tiimg.tistatic.com/fp/1/007/193/crop-s-tonic-plant-growth-regulator-811.jpg",
+          "source_page_url": "https://www.tradeindia.com/products/crop-s-tonic-plant-growth-regulator-7193811.html",
+          "title": "Crop's Tonic - Plant Growth Regulator at 89.25 INR at Best Price in ...",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://logosmarken.com/wp-content/uploads/2021/08/Amazon-Web-Services-AWS-Zeichen.png",
+          "source_page_url": "https://logosmarken.com/amazon-web-services-logo/",
+          "title": "Amazon Web Services Logo - Logo, zeichen, emblem, symbol. Geschichte ... [candidate 3]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-034",
+      "product_name": "जैविक पर्ण स्प्रे (Organic Foliar Spray)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.freepik.com/premium-vector/simple-logo-coffee-restaurant-vector-illustration_357961299.htm",
+        "https://img.freepik.com/premium-vector/simple-logo-coffee-restaurant-vector-illustration_1249925-4247.jpg",
+        "https://ph.pinterest.com/pin/26951297766182605/",
+        "https://i.pinimg.com/736x/d2/e5/f9/d2e5f978b1eeccd69e4224d8d4572700.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "Simple logo for a coffee restaurant vector illustration | Premium AI ... [candidate 1]",
+        "Creative Coffee Shop Logo Design | Coffee clipart, Coffee tattoos ... [candidate 2]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://thumbs.dreamstime.com/z/vector-illustration-cafe-building-bright-banner-54250143.jpg",
+          "source_page_url": "http://www.dreamstime.com/stock-illustration-vector-illustration-cafe-building-bright-banner-image54250143",
+          "title": "Vector Illustration Of Cafe Building With Bright Stock Vector - Image ... [candidate 3]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-035",
+      "product_name": "जड़ विकास घोल (Root Growth Solution)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://storage.googleapis.com/dcjmmwyzefpyne/example-of-apa-citation-for-a-book-with-one-author.html",
+        "https://s2.studylib.net/store/data/010895228_1-b38f51de666ebaf0978081cbcba8223d-768x994.png",
+        "https://www.slideserve.com/vila/mla-book-one-author",
+        "https://image1.slideserve.com/1859207/apa-book-single-author-with-more-than-one-book-an-example-l.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "Example Of Apa Citation For A Book With One Author at Richard Armes blog [candidate 2]",
+        "PPT - MLA: Book: One Author PowerPoint Presentation, free download - ID ... [candidate 1]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://www.samwell.ai/_next/image?url=https://csuxjmfbwmkxiegfpljm.supabase.co/storage/v1/object/public/blog-images/organization-64/1750991310014_apa_in-text_citation_structure_flowchart_for_beginners__tWR1i1tJ7jZtUfGhqTox.png&w=3840&q=75",
+          "source_page_url": "https://www.samwell.ai/blog/apa-how-to-cite-in-text-guide",
+          "title": "APA How to Cite In Text: Complete 2025 Guide for Students & Educators [candidate 3]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-037",
+      "product_name": "ड्रिप न्यूट्रिएंट (Drip Fertigation Input)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://premiercloud.com/about/company-overview/",
+        "https://premiercloud.com/wp-content/uploads/2025/02/Screenshot_2025-02-18_at_10.13.40a_¯AM-transformed.png",
+        "https://www.nbcdfw.com/weather/weather-connection/photos-cool-clouds-over-north-texas-oct-3-2023-2/3353129/",
+        "https://media.nbcdfw.com/2023/10/562776.jpeg?quality=85&strip=all&fit=2016,1512"
+      ],
+      "manual_rejected_source_titles": [
+        "Company Overview & Leadership | Premier Cloud [candidate 2]",
+        "Photos: Cool clouds over North Texas Oct. 3, 2023 – NBC 5 Dallas-Fort Worth [candidate 1]"
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-038",
+      "product_name": "वर्मी कम्पोस्ट बेस (Vermicompost Base)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "COMMONS_CANDIDATE_OR_HOLD_REMOTE",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Vermicompost.JPG",
+      "evidence_note": "Exact vermicompost subject and an allowed attribution licence; no MP origin, seller, exact batch or quality proof. Original binary hash and full-resolution pixel review pending.",
+      "manual_rejected_source_urls": [
+        "https://people.com/see-jennifer-garner-treehouse-kitchen-8705978",
+        "https://people.com/thmb/lflau8cUsSNwM1ok2ePpZa4B-NQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(999x0:1001x2)/jennifer-garner-family-switch-premiere-040424-664c6130be9443d98fb0f43558239ebb.jpg",
+        "https://www.exportersindia.com/bloom-mantra-organics/",
+        "https://img1.exportersindia.com/product_images/bc-500/2025/6/14755860/vermi-compost-1748841205-8105676.jpeg",
+        "https://www.instyle.com/jennifer-garner-blonde-highlights-hair-color-mermaid-waves-apple-tv-press-day-11898917",
+        "https://www.instyle.com/thmb/VDiPPRnehYQ-Rx_WZxanzIafugc=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-2259241718-90b383f9637840f4b511bae74f21ed76.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "See Jennifer Garner's 'Treehouse' Kitchen [candidate 1]",
+        "Vermi Compost - Bloom Mantra Organics Neemuch",
+        "Jennifer Garner Debuts Lightest Hair Color in Years With Gen Z-Loved Style [candidate 2]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://5.imimg.com/data5/SELLER/Default/2022/11/NH/NK/QV/47402019/powder-bio-organic-vermicompost-500x500.jpg",
+          "source_page_url": "https://www.indiamart.com/proddetail/powder-bio-organic-vermicompost-27591271762.html",
+          "title": "Powder Bio Organic Vermicompost at ₹ 12/kg | Ludhiana | ID: 27591271762",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://plantsville-health.com/wp-content/uploads/2017/03/vermicast-321.jpg",
+          "source_page_url": "https://plantsville-health.com/how-to-make-vermicompost-at-home-for-organic-fertilizer-2/",
+          "title": "How To Make Vermicompost At Home for Organic Fertilizer",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://www.usmagazine.com/wp-content/uploads/2023/04/Jennifer-Garner-Takes-New-Bob-Out-on-the-Town-00.jpg?w=1200&quality=40&strip=all",
+          "source_page_url": "https://www.usmagazine.com/stylish/pictures/jennifer-garner-debuts-chic-bob-while-promoting-new-show-pics/",
+          "title": "Jennifer Garner Debuts 'Chic Bob' While Promoting New Show: Pics | Us ... [candidate 3]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-041",
+      "product_name": "प्रीमियम तरल जैव उर्वरक (Premium Liquid Bio Fertilizer)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "preseed_candidates": [
+        {
+          "image_url": "https://tiimg.tistatic.com/fp/2/009/063/liquid-bio-fertilizer-606.jpg",
+          "source_page_url": "https://www.tradeindia.com/products/liquid-bio-fertilizer-9063606.html",
+          "title": "Liquid Bio Fertilizer - Premium Quality Ammonium Sulphate, 98% Purity | Optimized For Quick ...",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-042",
+      "product_name": "नैनो जैव उर्वरक (Nano Bio Fertilizer)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://fancaps.net/tv/picture.php?/23763715",
+        "https://cdni.fancaps.net/file/fancaps-tvimages/23763715.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "The Boss Baby: Back in Business Season 2 Image | Fancaps [candidate 1]"
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-043",
+      "product_name": "प्रीमियम माइक्रोबियल कल्चर (Premium Microbial Culture)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.stinsonleathers.com/product/28-years-later-erik-sundqvist-jacket/",
+        "https://www.stinsonleathers.com/wp-content/uploads/2025/07/28-years-later-erik-sundqvist-jacket-outfit-856x1024.jpg",
+        "https://www.mycast.io/talent/erik-sundqvist-28-years-later/images",
+        "https://assets.mycast.io/actor_images/actor-erik-sundqvist-28-years-later-1669599_large.jpg?1765721431"
+      ],
+      "manual_rejected_source_titles": [
+        "Edvin Ryding 28 Years Later 2025 Erik Sundqvist Green Jacket [candidate 2]",
+        "Photos of Erik Sundqvist (28 Years Later) on myCast - Fan Casting Your ... [candidate 1]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://fwmedia.fandomwire.com/wp-content/uploads/2025/06/23084926/28-years-later-erik-1024x540.jpg",
+          "source_page_url": "https://fandomwire.com/28-years-later-theory-the-government-will-use-the-alphas-to-create-rage-virus-super-soldiers/",
+          "title": "28 Years Later Theory: The Government Will Use The Alphas to Create ... [candidate 3]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-044",
+      "product_name": "जैविक फल पोषण घोल (Organic Fruit Nutrition Solution)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.studocu.com/ph/document/saint-joseph-college-of-maasin/criminology/tables-essays/53091429",
+        "https://d20ohkaloyme4g.cloudfront.net/img/document_thumbnails/d61dc6893c5b68c3530d4d200056430b/thumb_1200_1553.png",
+        "https://www.scribd.com/document/523139996/Table-of-Standard-Normal-Probabilities-for-Negative-z",
+        "https://imgv2-2-f.scribdassets.com/img/document/523139996/original/e3288deadb/1695959604?v=1"
+      ],
+      "manual_rejected_source_titles": [
+        "Tables - Essays - Table Z: Areas under the standard normal curve ... [candidate 2]",
+        "Table of Standard Normal Probabilities For Negative Z | PDF [candidate 1]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "http://slidetodoc.com/presentation_image_h2/652932f095d86f6c619b1495bf9549ac/image-11.jpg",
+          "source_page_url": "https://slidetodoc.com/the-standard-normal-distribution-lesson-3-3-what/",
+          "title": "The Standard Normal Distribution Lesson 3 3 What [candidate 3]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-045",
+      "product_name": "जैविक सब्जी पोषण घोल (Organic Vegetable Nutrition Solution)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://adamprintables.com/coloring-pages-for-kids-christmas-printable/",
+        "https://adamprintables.com/wp-content/uploads/2026/12/christmas-christmas-coloring-pages-for-kids-2.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "Coloring Pages for Kids Christmas Printable [candidate 1]"
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-046",
+      "product_name": "फूलों के लिए जैविक पोषक (Flower Crop Nutrient)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://ph.pinterest.com/pin/381539399664650405/",
+        "https://i.pinimg.com/originals/b1/92/e6/b192e6505c22d9f943c3a97a9694ae7e.jpg",
+        "https://www.florisbooks.co.uk/book/Jacob-and-Wilhelm-Grimm/Cinderella/9780863159480",
+        "http://www.florisbooks.co.uk/images/onix-large/9780863159480.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "cinderella picture books | Сказки, Книжные обложки, Баннер [candidate 2]",
+        "Jacob and Wilhelm Grimm - Cinderella - Floris Books [candidate 1]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://images3.alphacoders.com/705/705702.jpg",
+          "source_page_url": "https://bestflowersite.co/beautiful-flowers-pics-in-hd/",
+          "title": "Beautiful Flowers Pics In Hd | Best Flower Site",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://m.media-amazon.com/images/I/91BunMktIPL._SL1500_.jpg",
+          "source_page_url": "https://www.amazon.fr/Cinderella-Disney-Princess-RH/dp/0736423621",
+          "title": "Walt Disney's Cinderella : Random House Disney, Dias, Ron: Amazon.fr ... [candidate 3]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-047",
+      "product_name": "हाइड्रोपोनिक बायो न्यूट्रिएंट (Hydroponic Bio Nutrient)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.kubikbooks.com/pages/books/214960/richard-m-langworth-the-auto-of-consumer-guide/the-complete-history-of-ford-motor-company",
+        "https://kubikbooks.cdn.bibliopolis.com/pictures/214960_1.jpg?width=768&height=1000&fit=bounds&auto=webp&v=1771097632",
+        "https://www.deslegte.com/the-complete-history-of-ford-motor-company-3686357/",
+        "https://www.deslegte.com/images/cached/resample/webp/data/uploads/400/483/cms_visual_2545886.jpg_1737469046000_400x483_0.8_p-2d3ae1cc21.webp"
+      ],
+      "manual_rejected_source_titles": [
+        "THE COMPLETE HISTORY OF FORD MOTOR COMPANY | Richard M. Langworth, the ... [candidate 1]",
+        "The Complete History of Ford Motor Company - Richard M. Langworth ... [candidate 2]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://www.tthydroponic.com/wp-content/uploads/2023/11/bio-gold-1kg.jpg",
+          "source_page_url": "https://www.tthydroponic.com/product/green-planet-bio-gold-500g/",
+          "title": "Green Planet Bio-Gold 500g - T & T Hydroponic Supplies",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://pictures.abebooks.com/inventory/32390314832_4.jpg",
+          "source_page_url": "https://www.abebooks.com/COMPLETE-HISTORY-FORD-MOTOR-COMPANY-Richard/32390314832/bd",
+          "title": "THE COMPLETE HISTORY OF FORD MOTOR COMPANY by Richard M. Langworth and ... [candidate 3]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-048",
+      "product_name": "ड्रिप प्रीमियम न्यूट्रिएंट (Premium Drip Nutrient)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://phpmyadmin.muycomputerpro.com/art/practice-exercises/how-to-draw-a-snowman-hat.html",
+        "https://i.pinimg.com/originals/cb/cd/ee/cbcdeeb62e37473e1a11158c407ee230.png"
+      ],
+      "manual_rejected_source_titles": [
+        "How To Draw A Snowman Hat [candidate 1]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://growlightheaven.com/cdn/shop/products/Drip-Hydro-Base-A-Nutrient-1-Quart-Case-of-12.jpg?v=1676166008",
+          "source_page_url": "https://growlightheaven.com/products/drip-nutrients-28079-nutrients",
+          "title": "Get Free Shipping On The Drip Hydro Base A Nutrient 1 Quart (Case of – GrowLight Heaven",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-049",
+      "product_name": "ऑर्गेनिक टी एक्सट्रैक्ट (Organic Compost Tea Extract)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.shutterstock.com/search/thai-alphabet",
+        "https://www.shutterstock.com/shutterstock/photos/1699904992/display_1500/stock-vector-hand-drawn-write-set-of-thai-alphabet-and-vowel-or-thai-language-fonts-consonants-thai-1699904992.jpg",
+        "https://www.shutterstock.com/search/thai-lettering",
+        "https://www.shutterstock.com/shutterstock/photos/1608493993/display_1500/stock-vector-hand-drawn-set-of-thai-alphabet-or-thai-language-fonts-consonants-thai-characters-1608493993.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "5,808 Thai Alphabet Images, Stock Photos & Vectors | Shutterstock [candidate 1]",
+        "17,265 Thai Lettering Royalty-Free Images, Stock Photos & Pictures ... [candidate 2]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://i0.wp.com/nearmefoods.com/wp-content/uploads/2022/12/coffee-bean-tea-leaf.jpg?w=1023&ssl=1",
+          "source_page_url": "https://nearmefoods.com/food/coffee-bean-near-me/",
+          "title": "Coffee Bean Near Me - Near Me Foods",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "http://www.instant-tea-powder.com/wp-content/uploads/2024/02/White-Tea-Extract1.webp",
+          "source_page_url": "http://www.instant-tea-powder.com/product.html",
+          "title": "Products – China Water Soluble Powder, Extract Powder, Tea Extract ...",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://thaiexplorer.com.sg/wp-content/uploads/2025/06/thai-alphabet.png",
+          "source_page_url": "https://thaiexplorer.com.sg/thai-alphabet/",
+          "title": "Thai Alphabet: How It Works and Why It Matters [candidate 3]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-050",
+      "product_name": "बायो स्टिमुलेंट (Bio Stimulant)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.aliexpress.com/item/1005006011414679.html",
+        "https://ae01.alicdn.com/kf/S81360d06ea82438e85f712951ce394aeg/Japanese-Style-Mt-Fuji-Sakura-Cherry-Blossom-Kitchen-Short-Window-Curtain-Modern-Home-Decor-Small-Window.jpg_.webp",
+        "https://japan-clothing.com/products/japanese-noren-style-split-curtain",
+        "https://japan-clothing.com/cdn/shop/files/Japanese-Noren_66f3c7a6-b4c0-4072-ace6-37d5a37fed9c.webp?v=1690536264&width=3840"
+      ],
+      "manual_rejected_source_titles": [
+        "Store Home Products Feedback [candidate 1]",
+        "Japanese noren style split curtain | Japan-Clothing [candidate 2]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://5.imimg.com/data5/SELLER/Default/2021/6/PY/YJ/PW/130293462/magic-plus-bio-stimulant-500x500.jpg",
+          "source_page_url": "https://www.indiamart.com/proddetail/bio-stimulant-1343610488.html",
+          "title": "Bio Stimulant Liquid (100ml) at best price in Dakor | ID: 1343610488",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://i5.walmartimages.com/seo/jejeloiu-Pink-Cherry-Flower-Blackout-Curtains-Set-2-52x84-Each-Japanese-Ukiyoe-Style-Window-Curtains-Japan-Tradition-Aesthetic-Curtains-Drapes-Men-Wo_4c02e525-9783-4143-b790-a42f6bc2d375.985f37e03678af45855c161f1ec8ea03.jpeg",
+          "source_page_url": "https://www.walmart.com/ip/jejeloiu-Pink-Cherry-Flower-Blackout-Curtains-Set-2-52x84-Each-Japanese-Ukiyoe-Style-Window-Curtains-Japan-Tradition-Aesthetic-Curtains-Drapes-Men-Wo/18738969299",
+          "title": "jejeloiu Pink Cherry Flower Blackout Curtains Set of 2 (52x84 Each ... [candidate 3]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-051",
+      "product_name": "सीवीड मिश्रित जैव घोल (Seaweed Bio Blend)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.slideserve.com/anaya/unit-2-week-3",
+        "https://image1.slideserve.com/2164271/anomia-versus-agnosia1-l.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "PPT - Unit 2- Week 3 PowerPoint Presentation, free download - ID:2164271 [candidate 1]"
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-052",
+      "product_name": "ह्यूमिक समृद्ध घोल (Humic Enriched Solution)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.ebay.com/p/2329418843",
+        "https://i.ebayimg.com/images/g/xTsAAOSwnupoGXco/s-l500.png"
+      ],
+      "manual_rejected_source_titles": [
+        "Crossing the Line : Finding America in the Borderlands by Sarah B ... [candidate 1]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://www.emnz.com/cdn/shop/files/Humic-Side.png?v=1700791209&width=1500",
+          "source_page_url": "https://www.emnz.com/products/humic",
+          "title": "Soil Conditioner Humic Acid – Root Growth | EMNZ – Naturefarm trading ...",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-053",
+      "product_name": "फुल्विक समृद्ध घोल (Fulvic Enriched Solution)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://music.apple.com/us/album/school-of-rock-original-music-from-the-series/1666741158",
+        "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/52/68/81/526881d9-505c-3470-b132-f6afd54854ed/23UMGIM05608.rgb.jpg/1200x1200bf-60.jpg",
+        "https://www.giantfreakinrobot.com/msn/01best-pieces-of-cinema-that-have-been-defined-by-music.html",
+        "https://media.giantfreakinrobot.com/wp-content/uploads/2018/11/the-school-of-rock_ZVCV3h-73134.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "School of Rock (Original Music from the Series) - Album by Nickelodeon ... [candidate 2]",
+        "20+ Photos from movies with the greatest soundtracks of all time ... [candidate 1]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://www.kissanghar.pk/assets/img/product/03121320241006469.jpg",
+          "source_page_url": "https://www.kissanghar.pk/product-details?name=Rich-Bio-Fulvic-Acid-1Kg-Fulvic-Acid-80-Percent-Imported-Water-soluble-Enriched-with-organic-minerals-Vita-Verde-Fertilizers&c=1843",
+          "title": "Rich Bio Fulvic Acid 1Kg Fulvic Acid 80 Percent Imported Water soluble ...",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://m.media-amazon.com/images/I/81gtCOwWXdL._SL1443_.jpg",
+          "source_page_url": "https://www.amazon.fr/School-Rock-BOF-Artistes-Divers/dp/B0000C8AQM",
+          "title": "School of Rock: Original Soundtrack: Amazon.fr: CD et Vinyles} [candidate 3]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-04-054",
+      "product_name": "कार्बन फार्मिंग इनपुट (Carbon Farming Input)",
+      "category_group": "biogas",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.pictoa.com/albums/mature-ladies-braless-cleavage-pokies-124-3949499.html",
+        "https://s2.pictoa.com/media/galleries/298/006/298006603a26c9b3545/3949499603a26ccc7ca1.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "Mature ladies braless cleavage pokies 124 Porn Pictures, XXX Photos ... [candidate 1]"
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "CRAFT-0024",
+      "product_name": "हाथकरघा lugda / पारंपरिक drape",
+      "category_group": "crafts",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.perniaspopupshop.com/lugda-by-dihi-off-white-khadi-cotton-tunic-lugdi092201.html",
+        "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0024.webp"
+      ],
+      "manual_rejected_source_titles": [
+        "Off-White Khadi Cotton Tunic by Lugda by DIHI at Pernia's Pop Up Shop 2026"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://www.georgiaexpo.com/wp-content/uploads/2024/04/D7106BPD-White-Pleated-Drape-CLOSE-UP-555x600.jpg",
+          "source_page_url": "https://www.georgiaexpo.com/product/poly-stretch-drape-box-pleated-120w/",
+          "title": "Poly Stretch™ Drape Box Pleated (122\"W)-Drape Panels, Party Rental, Poly Stretch™, Production ...",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://i.pinimg.com/originals/7b/ac/f6/7bacf6f943e2bada16ff37e3937fa85a.jpg",
+          "source_page_url": "https://greendocks.de/10-incredible-yoga-room-ideas-for-your-home/",
+          "title": "10 Incredible Yoga Room Ideas For Your Home – PTPSJ [candidate 2]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://i.pinimg.com/originals/21/3b/bf/213bbf1f78a0446859a829bd25f6afce.jpg",
+          "source_page_url": "https://www.pinterest.com/lbdblog/wellness-rooms/",
+          "title": "Discover 19 Wellness Rooms and wellness room ideas on this Pinterest ... [candidate 3]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://i.pinimg.com/originals/80/82/0f/80820ff7139643408ac803de05a3994d.jpg",
+          "source_page_url": "https://storage.googleapis.com/mskmooijjqhaprvosbclblog/yoga-room-design-photos.html",
+          "title": "Stunning Yoga Room Design Photos for Serene Practice Spaces [candidate 1]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "CRAFT-0028",
+      "product_name": "लकड़ी की miniature tribal house",
+      "category_group": "crafts",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "preseed_candidates": [
+        {
+          "image_url": "https://giheritage.com/cdn/shop/files/bamboo-tribal-warli-house-h.jpg?v=1763206222&width=1445",
+          "source_page_url": "https://giheritage.com/products/bamboo-tribal-warli-house",
+          "title": "BAMBOO TRIBAL WARLI HOUSE– Gi Heritage",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://blogs.ubc.ca/jilldickson/files/2015/07/rita-pierson-feature.jpg",
+          "source_page_url": "https://blogs.ubc.ca/jilldickson/resources/",
+          "title": "Resources – Ms. DICKSON [candidate 1]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "CRAFT-0032",
+      "product_name": "लकड़ी का puzzle / educational toy",
+      "category_group": "crafts",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://skillotoys.com/products/wooden-india-elephant-puzzle-board",
+        "https://skillotoys.com/cdn/shop/files/BuyWoodenIndiaElephantPuzzleBoard-SkilloToys_1.jpg?v=1686676889&width=1946"
+      ],
+      "manual_rejected_source_titles": [
+        "Wooden India Elephant Puzzle Board"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://image.made-in-china.com/2f0j00LTJkDQsdfVzw/Wooden-Educational-Puzzle-Toys-Matching-Block-Puzzles-Toy.jpg",
+          "source_page_url": "https://generaluniontoys.en.made-in-china.com/product/iOHfdewGrZUx/China-Wooden-Educational-Puzzle-Toys-Matching-Block-Puzzles-Toy.html",
+          "title": "Wooden Educational Puzzle Toys Matching Block Puzzles Toy - Wooden Toy and Building Blocks price",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://img2.tradewheel.com/uploads/images/products/7/6/wooden-jigsaw-puzzle-educational-kids-toys-2021-popular-3d-educational-toy-wood-1515-cm-colorful-hxwp002-cnhun-huixue-unisex2-0431233001627043017.jpg",
+          "source_page_url": "https://www.tradewheel.com/p/wooden-jigsaw-puzzle-educational-kids-toys-1891196/",
+          "title": "Buy Wooden Jigsaw Puzzle Educational Kids Toys 2021 Popular 3d ...",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://forums.terraria.org/index.php?attachments/snow_town-png.406704/",
+          "source_page_url": "https://forums.terraria.org/index.php?threads/my-builds-for-every-biome.118867/",
+          "title": "Builds - My Builds For Every Biome | Terraria Community Forums [candidate 1]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "CRAFT-0037",
+      "product_name": "wrought-iron garden / balcony décor",
+      "category_group": "crafts",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://dindori.nic.in/en/culture-heritage/",
+        "https://cdn.s3waas.gov.in/s315de21c670ae7c3f6f3f1f37029303c9/uploads/2018/05/2018052279.jpg",
+        "https://cdn.s3waas.gov.in/s315de21c670ae7c3f6f3f1f37029303c9/uploads/2018/05/2018052250-1.png"
+      ],
+      "manual_rejected_source_titles": [
+        "Dindori District Official Culture and Heritage - metal/bamboo candidate 5",
+        "Dindori District Official Culture and Heritage - metal/bamboo candidate 4"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://www.yakupyilmazboru.com/en/uploads/products/wrought-iron-balconies-686a2aa94f9bb.jpg",
+          "source_page_url": "https://www.yakupyilmazboru.com/en/wrought-iron-products/wrought-iron-balconies",
+          "title": "Wrought Iron Balconies - Yakup Yılmaz Boru",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://static.wikia.nocookie.net/super-monsters-monster-pets/images/1/17/HD_Human_Katya.webp/revision/latest?cb=20211016035620",
+          "source_page_url": "https://super-monsters-monster-pets.fandom.com/wiki/Katya_Spelling",
+          "title": "Katya Spelling | SUPER MONSTERS: MONSTER PETS Wiki | Fandom [candidate 1]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "CRAFT-0038",
+      "product_name": "हस्तनिर्मित धातु घंटी / bell décor",
+      "category_group": "crafts",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://pixabay.com/photos/bell-church-sky-religion-3652226/",
+        "https://cdn.pixabay.com/photo/2018/09/03/19/53/bell-3652226_1280.jpg",
+        "https://www.asiainch.org/collection/bell-metal-ware-of-datia-and-tikamgarh/",
+        "https://www.asiainch.org/wp-content/uploads/2019/09/bell-e1568806501201.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "Bell Church Sky - Free photo on Pixabay",
+        "Bell Metal Ware of Datia and Tikamgarh - bell image"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://a.1stdibscdn.com/large-antique-bronze-ships-bell-for-sale/f_24983/f_306272321664459311824/f_30627232_1664459313035_bg_processed.jpg?width=768",
+          "source_page_url": "https://www.1stdibs.com/furniture/more-furniture-collectibles/collectibles-curiosities/musical-instruments/large-antique-bronze-ships-bell/id-f_30627232/",
+          "title": "Large Antique Bronze Ships Bell For Sale at 1stDibs",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://nationaltoday.com/wp-content/uploads/2022/08/15-Ring-a-Bell-Day-1200x834.jpg",
+          "source_page_url": "https://nationaltoday.com/ring-a-bell-day/",
+          "title": "RING A BELL DAY - January 1, 2027 - National Today",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://radiologykey.com/wp-content/uploads/2016/03/B9781437714173000127_f12-02-9781437714173.jpg",
+          "source_page_url": "https://radiologykey.com/ultrasound-assessment-of-the-intracranial-arteries/",
+          "title": "Ultrasound Assessment of the Intracranial Arteries | Radiology Key [candidate 1]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://radathand.com/wp-content/uploads/2023/10/ACA-radaide.png",
+          "source_page_url": "https://radathand.com/radiology-call-resources-for-trainees/",
+          "title": "Radiology Call Resources For Trainees - Rad At Hand [candidate 2]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://storage.googleapis.com/dl.dentistrykey.com/clinical/AnteriorCirculationAneurysms/1_3s20B9780323431408000172.jpg",
+          "source_page_url": "https://clinicalpub.com/anterior-circulation-aneurysms/",
+          "title": "Anterior Circulation Aneurysms - Clinical Tree [candidate 3]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "CRAFT-0040",
+      "product_name": "सागर terracotta planter / pot",
+      "category_group": "crafts",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "preseed_candidates": [
+        {
+          "image_url": "https://5.imimg.com/data5/SELLER/Default/2021/12/WQ/RC/PX/56156310/terracotta-border-planter-g039-1000x1000.jpg",
+          "source_page_url": "https://www.indiamart.com/proddetail/terracotta-planter-pot-24272382048.html",
+          "title": "Terracotta Planter Pot, For Planting at best price in Khurja | ID ...",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://cdn11.bigcommerce.com/s-it60rq959y/images/stencil/1280x1280/products/38755/1842834/1254553_O__23807.1773743082.jpg?c=1",
+          "source_page_url": "https://easyfloristsupplies.co.uk/vases/ceramics/natural-terracotta-planter-pot-30-8cm-h-/p961233.html",
+          "title": "Natural Terracotta Planter Pot (30.8cm H)",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://i5.walmartimages.com/asr/36178d7d-ed04-4f1b-9564-5073de8b1671_1.849738ba569e13201265ab0261401114.jpeg",
+          "source_page_url": "https://www.walmart.com/ip/Pennington-Terra-Cotta-Clay-Pot-Planter-6-inch/16795424",
+          "title": "Pennington Terra Cotta Clay Pot/Planter, 6 inch - Walmart.com",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "CRAFT-0041",
+      "product_name": "छिंदवाड़ा terracotta décor",
+      "category_group": "crafts",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.loveyouwedding.com/21-stunning-traditional-south-indian-wedding-decor-ideas/",
+        "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0041.webp"
+      ],
+      "manual_rejected_source_titles": [
+        "21 Stunning Traditional South Indian Wedding Decor Ideas"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://imgmedia.lbb.in/media/2023/03/6405a03346573d0e613a3fb9_1678090291014.jpg",
+          "source_page_url": "https://lbb.in/delhi/terracotta-products-to-shop-from-nykaa-fashion/",
+          "title": "7 Terracotta Products Under INR 2000 On Nykaa Fashion | LBB",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://articles.hepper.com/wp-content/uploads/2025/03/cat-breeds-2-800x432.png",
+          "source_page_url": "https://articles.hepper.com/cat-breeds/",
+          "title": "Cat Breeds A-Z Category Page | Hepper [candidate 2]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://catbeep.com/wp-content/uploads/2024/01/10-Intelligent-Cat-Breeds-for-Smart-Pet-Owners.jpg",
+          "source_page_url": "https://storage.googleapis.com/dkqcogustlsvfe/cat-breeds-ranked-by-intelligence.html",
+          "title": "Cat Breeds Ranked By Intelligence at Dean Rice blog [candidate 1]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "CRAFT-0049",
+      "product_name": "बाँस का bird feeder / garden product",
+      "category_group": "crafts",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://giheritage.com/products/bamboo-bird-feeder",
+        "https://giheritage.com/cdn/shop/files/bamboo-bird-feeder-h_1920x.jpg?v=1763202404"
+      ],
+      "manual_rejected_source_titles": [
+        "Bamboo Bird Feeder - Bhopal artisan catalogue"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://assets-global.website-files.com/636c92ce4e1da034f1f55963/6421da0ac121617035c2284a_brightfields_gardendecor_birdfeeders-1.jpg",
+          "source_page_url": "https://www.brightfields.co.za/garden-decor-products",
+          "title": "Garden decor products",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://d3gqasl9vmjfd8.cloudfront.net/d0c1e117-e4b7-479e-8c88-ee917a3c7396.png",
+          "source_page_url": "https://tools.woot.com/offers/natures-way-bird-products-bamboo-feeder-5",
+          "title": "Nature's Way Bird Products Bamboo Feeder",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://ae01.alicdn.com/kf/S70ad8eb4f65740cd893039a21459b309F.jpg",
+          "source_page_url": "https://www.aliexpress.com/item/1005007060042795.html",
+          "title": "Pet Supplies Bird Feeder Bird Feeding Tool Outdoor Decoration Garden Paddock Wild Bird Seed ...",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://assets.editorial.aetnd.com/uploads/2022/01/martin-luther-king-speeches-gettyimages-517320132.jpg",
+          "source_page_url": "https://www.history.com/news/martin-luther-king-jr-speeches",
+          "title": "Quotes from 7 of Martin Luther King Jr.'s Most Notable Speeches | HISTORY [candidate 1]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "CRAFT-0050",
+      "product_name": "बाँस का miniature Sanchi Stupa",
+      "category_group": "crafts",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://shop.gaatha.com/bamboo-miniature-sanchi-stupa",
+        "https://shop.gaatha.com/image/cache/wp/gj/Lalit-Soni---Dosk-Online-Solution-(MPT)/24_04_2024/Handmade-From-Bamboo-Miniature-Sanchi-Stupa-1100x1100w.webp",
+        "https://shop.gaatha.com/image/cache/wp/gj/Lalit-Soni---Dosk-Online-Solution-(MPT)/24_04_2024/01s-bamboo-miniature-(7)-1100x1100h.webp",
+        "https://shop.gaatha.com/image/cache/wp/gj/Lalit-Soni---Dosk-Online-Solution-(MPT)/24_04_2024/01s-bamboo-miniature-(8)-1100x1100h.webp"
+      ],
+      "manual_rejected_source_titles": [
+        "Handmade From Bamboo - Miniature Sanchi Stupa - Bhopal, Madhya Pradesh",
+        "Bamboo Miniature Sanchi Stupa alternate gallery image CRAFT-0050-ALT1",
+        "Bamboo Miniature Sanchi Stupa alternate gallery image CRAFT-0050-ALT2"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://handmadeexpo.com/pics/product/33327.jpg",
+          "source_page_url": "https://handicraftseller.com/product/stupa-set-buddhist-statue-gold-plated-33327",
+          "title": "Stupa Set | Price: US$1360 | Statue - Miniature | Gold Plated Statue, Size :13x7x7cm, Material ...",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://image.slidesharecdn.com/ictigcsepracticalrevision-wordprocessing-230927172427-adaa191b/75/ICT-IGCSE-Practical-Revision-Word-Processing-pdf-7-2048.jpg",
+          "source_page_url": "https://www.slideshare.net/slideshow/ict-igcse-practical-revision-word-processingpdf/261512523",
+          "title": "ICT IGCSE Practical Revision - Word Processing.pdf [candidate 3]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://i.etsystatic.com/43109353/r/il/118e55/5802175281/il_fullxfull.5802175281_i3ly.jpg",
+          "source_page_url": "https://www.etsy.com/listing/1676756589/serif-italic-font-bundle-modern-serif",
+          "title": "Serif Italic Font Bundle, Modern Serif Italic Fonts OTF, Classy Logo ... [candidate 1]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://i.etsystatic.com/43109353/r/il/bd9437/5802173249/il_1080xN.5802173249_ajzq.jpg",
+          "source_page_url": "https://www.etsy.com/listing/1676756589/serif-italic-font-bundle-modern-serif",
+          "title": "Serif Italic Font Bundle, Modern Serif Italic Fonts OTF, Classy Logo ... [candidate 2]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "CRAFT-0053",
+      "product_name": "हाथ से बुनी cane / natural fibre lamp décor",
+      "category_group": "crafts",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "preseed_candidates": [
+        {
+          "image_url": "https://cdn.officestationery.co.uk/products/PLN00094-2250803-500/fibre-optic-led-spray-lamp-with-glitter-base-sfl13-pln00094-image-1.jpg",
+          "source_page_url": "https://www.officestationery.co.uk/product/unbranded-fibre-optic-led-spray-lamp-with-glitter-base-sfl13-pln00094-PLN00094/",
+          "title": "Unbranded Fibre Optic LED Spray Lamp with | PLN00094 | Sensory",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://img.indiahandmade.com/catalog/product/cache/e99398c8fc3d6ee61006f689aaabc9ba/7/1/718ck2ocffl._sx425_.jpg",
+          "source_page_url": "https://www.indiahandmade.com/cane-weave-round-lamp.html",
+          "title": "Cane Round Lamp",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://www.bhatiacane.com/wp-content/uploads/2023/01/71jODTOJkUL._SL1500_.jpg",
+          "source_page_url": "https://www.bhatiacane.com/product/handcrafted-cane-lamp-shades-ceiling-light-set-of-2/",
+          "title": "Handcrafted Bamboo Cane Cone Lamp Shade (Pack of 2) – 11 Inch Ribbed ...",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://www.youloveit.com/uploads/posts/2026-03/1772760130_youloveit_com_moonspell_magic_claire_de_luna_doll_in_box.jpg",
+          "source_page_url": "https://www.youloveit.com/dolls/4938-monster-high-moonspell-high-dolls-claire-de-luna-willow-thorne-laya-stone-carina-song.html",
+          "title": "Moonspell Magic dolls: Claire de Luna, Willow Thorne, Laya Stone ... [candidate 1]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-06-003",
+      "product_name": "गोमय फोटो फ्रेम (Photo Frame)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://swadeshimandir.net/products/PHOTO-FRAME-MADE-FROM-COW-DUNG-GOBAR-p223258406",
+        "https://d2j6dbq0eux0bg.cloudfront.net/images/26760098/1565702307.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "Handcrafted Cow Dung Paper Photo Frame"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://marriedwiki.com/uploads/2021/05/13/martha-mae-salitan-pictured-with-her-husband-erik-salitan-and-son--1620900333.jpeg",
+          "source_page_url": "https://marriedwiki.com/wiki/martha-mae-salitan",
+          "title": "Martha Mae Salitan - Baby, Husband, Net Worth, Parents, Ethnicity ... [candidate 1]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-06-004",
+      "product_name": "गोमय कोस्टर सेट (Coaster Set)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.thepalkhi.com/product-page/elephant-dung-set-of-coasters-4",
+        "https://www.gettyimages.com/photos/fetu",
+        "https://media.gettyimages.com/id/140892343/vector/foetus-artwork.jpg?s=612x612&w=gi&k=20&c=CtSgdhc7usjc4DK9dotseiRZqd1ssH6bm0v-ATTzpt8=",
+        "https://shasthrasnehi.com/fetus-in-fetu-a-rare-congenital-anomaly/",
+        "https://i0.wp.com/shasthrasnehi.com/wp-content/uploads/2021/05/WhatsApp-Image-2021-05-07-at-8.40.24-PM.jpeg?resize=342,271&ssl=1",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8180561/",
+        "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9c8c/8180561/d5223c9bee16/fped-09-678479-g0002.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "Elephant Dung Set of 5 Coasters",
+        "12,794 Fetu Stock Photos, High-Res Pictures, and Images - Getty Images [candidate 1]",
+        "Fetus in fetu (FIF), a rare congenital anomaly – Shasthra Snehi [candidate 2]",
+        "Rare Fetus-in-Fetu: Experience From a Large Tertiary Pediatric Referral ... [candidate 3]"
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-06-023",
+      "product_name": "गोमय ज्वेलरी बॉक्स (Jewellery Box)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://upharkaro.com/collections/eco-friendly-cow-dung-products-sustainable-sacred-handcrafted",
+        "https://upharkaro.com/cdn/shop/files/Eco-Friendly-Gobar-Diya-Box-_-Cow-Dung-Diya-for-Pooja_-Meditation-_-Decoration-_-Handmade-Gobar-Deepak-for-Festivals-_-Spiritual-Use_-Upharkaro-Upharkaro-305904057.jpg?v=1773309484&width=533"
+      ],
+      "manual_rejected_source_titles": [
+        "Eco-Friendly Cow Dung Products – Sustainable, Sacred & Handcrafted–Upharkaro"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://img.freepik.com/premium-vector/white-background-with-text-added-top_617684-850.jpg",
+          "source_page_url": "https://ru.freepik.com/premium-vector/white-background-with-text-added-top_109043745.htm",
+          "title": "белый фон с текстом, добавленным вверху | Премиум вектор [candidate 1]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://creativo.one/lessons/les4314/171.jpg",
+          "source_page_url": "https://creativo.one/lessons/text/4314-sozda-m-v-fotoshop-belyiy-tekst-na-belom-fone.html",
+          "title": "Создаём в Фотошоп белый текст на белом фоне / Creativo.one [candidate 3]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://img.freepik.com/premium-vector/white-sheet-paper-with-your-text-realistic-background-vector-illustration-eps10_127746-3624.jpg?w=1060",
+          "source_page_url": "https://ru.freepik.com/premium-vector/white-sheet-paper-with-your-text-realistic-background-vector-illustration-eps10_23028473.htm",
+          "title": "Белый лист бумаги с вашим текстом. Реалистичный фон. Векторная ... [candidate 2]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-06-024",
+      "product_name": "गोमय स्टेशनरी बॉक्स (Stationery Organizer Box)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.deviantart.com/mcthar/art/British-Empire-Around-1920-917402043",
+        "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/f430907b-4f12-4a7c-85ac-36aaf08955c5/df673y3-ae9e7bcc-72fd-4878-b5e3-58cf932a5be6.png/v1/fill/w_1280,h_931,q_80,strp/british_empire_around_1920_by_mcthar_df673y3-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9OTMxIiwicGF0aCI6IlwvZlwvZjQzMDkwN2ItNGYxMi00YTdjLTg1YWMtMzZhYWYwODk1NWM1XC9kZjY3M3kzLWFlOWU3YmNjLTcyZmQtNDg3OC1iNWUzLTU4Y2Y5MzJhNWJlNi5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.pVi24445ePAAWVr8aQDq8DshSZ7dzN9ZMRdRU_mYSdo",
+        "https://www.deviantart.com/republicofniger/art/Flag-Map-of-the-British-Empire-1920-994850010",
+        "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/1b5cb420-8e78-4d64-9064-17239bcf41e5/dggb36i-203278c9-db21-4d94-b325-1819904ffa64.png/v1/fill/w_1280,h_772/flag_map_of_the_british_empire__1920__by_republicofniger_dggb36i-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzcyIiwicGF0aCI6IlwvZlwvMWI1Y2I0MjAtOGU3OC00ZDY0LTkwNjQtMTcyMzliY2Y0MWU1XC9kZ2diMzZpLTIwMzI3OGM5LWRiMjEtNGQ5NC1iMzI1LTE4MTk5MDRmZmE2NC5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.lCJJltV9OyrxvyWXLgmY9EHqifup2Kn-N-PxRXPhi2U",
+        "https://uk.pinterest.com/pin/map-of-the-growth-of-the-british-empire-1920--433260426669782975/",
+        "https://i.pinimg.com/originals/34/fb/5e/34fb5e187af3d824de577485cd670d99.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "British Empire Around 1920 by McThar on DeviantArt [candidate 1]",
+        "Flag Map of the British Empire (1920) by RepublicOfNiger on DeviantArt [candidate 2]",
+        "Map of the Growth of the British Empire 1920 [candidate 3]"
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-06-025",
+      "product_name": "गोमय डॉक्यूमेंट होल्डर (Document Holder)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://template.mapadapalavra.ba.gov.br/en/trade-offer-meme-template.html",
+        "https://preview.redd.it/0lp6ko65ryt61.jpg?auto=webp&s=ac9fd63fdcf2701b6a15f3b4512efced9668c7ac",
+        "https://knowyourmeme.com/photos/2072649-trade-offer",
+        "https://i.kym-cdn.com/photos/images/original/002/072/649/368.jpg",
+        "https://indianmemetemplates.com/trade-offer-meme-template/",
+        "https://indianmemetemplates.com/wp-content/uploads/trade-offer-meme-template.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "Trade Offer Meme Template [candidate 2]",
+        "It’s an *OKAY* meme template. | Trade Offer | Know Your Meme [candidate 3]",
+        "Trade Offer Meme Template - Indian Meme Templates [candidate 1]"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://5.imimg.com/data5/SELLER/Default/2025/4/504175809/GL/QF/RL/233197163/cow-dung-decorative-curd-holder-1000x1000.jpeg",
+          "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-decorative-curd-holder-2856308207591.html",
+          "title": "Cow dung Decorative curd holder, 1 kg at ₹ 500/piece in New Delhi | ID ...",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-06-026",
+      "product_name": "गोमय फाइल फोल्डर (Eco File Folder)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://www.gaukriti.com/products/file-folder-with-pocket-seed",
+        "https://firebasestorage.googleapis.com/v0/b/gaukriticom.firebasestorage.app/o/products%2Fimport%2Ffile-folder-with-pocket-seed%2Fca36b5fb2e.webp?alt=media"
+      ],
+      "manual_rejected_source_titles": [
+        "File Folder with Pocket Seed (S117)"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://upharkaro.com/cdn/shop/files/Eco-Friendly-Gobar-Diya-Box-_-Cow-Dung-Diya-for-Pooja_-Meditation-_-Decoration-_-Handmade-Gobar-Deepak-for-Festivals-_-Spiritual-Use_-Upharkaro-Upharkaro-305904057.jpg?v=1773309484&width=533",
+          "source_page_url": "https://upharkaro.com/collections/eco-friendly-cow-dung-products-sustainable-sacred-handcrafted",
+          "title": "Eco-Friendly Cow Dung Products – Sustainable, Sacred & Handcrafted ...",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://c8.alamy.com/comp/EN47X7/tennessee-aquarium-chattanooga-tennessee-usa-EN47X7.jpg",
+          "source_page_url": "https://www.alamy.com/stock-photo-tennessee-aquarium-chattanooga-tennessee-usa-81843279.html",
+          "title": "Tennessee Aquarium, Chattanooga, Tennessee, USA Stock Photo - Alamy [candidate 3]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://c8.alamy.com/comp/2C483B1/tennessee-aquariumchattanoogatennesseeusa-2C483B1.jpg",
+          "source_page_url": "https://www.alamy.com/stock-photo/tennessee-aquarium.html",
+          "title": "Tennessee aquarium hi-res stock photography and images - Alamy [candidate 2]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://thumbs.dreamstime.com/z/tennessee-aquarium-chattanooga-tn-may-facade-river-journey-building-tn-may-welcomes-31306423.jpg",
+          "source_page_url": "https://www.dreamstime.com/stock-photos-tennessee-aquarium-chattanooga-tn-may-facade-river-journey-building-tn-may-welcomes-image31306423",
+          "title": "Tennessee Aquarium in Chattanooga Editorial Stock Photo - Image of ... [candidate 1]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "KBR-06-027",
+      "product_name": "गोमय नोटबुक कवर (Notebook Cover)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://wherebluebirdsfly.co.uk/cow-dung-notebook/",
+        "https://wherebluebirdsfly.co.uk/wp-content/uploads/2026/05/Cow-Dung-Notebook-Pocket-sized-.png",
+        "https://swadeshimandir.net/products/Diary-with-Brass-Lock-Made-from-Cow-Dung-Gobar-p223695517",
+        "https://d2j6dbq0eux0bg.cloudfront.net/images/26760098/1569537536.jpg",
+        "https://garudalife.in/diary-with-brass-lock-made-from-cow-dung-gobar",
+        "https://garudalife.in/cache/large/product/97008/SDMV9NF53AM3.webp"
+      ],
+      "manual_rejected_source_titles": [
+        "Cow Dung Notebook · handmade cotton rag paper blended with cow dung",
+        "Cow Dung Eco Diary",
+        "Cow Dung Paper Diary with Brass Lock"
+      ],
+      "preseed_candidates": [
+        {
+          "image_url": "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1558865027i/46017160.jpg",
+          "source_page_url": "https://www.goodreads.com/book/show/46017160",
+          "title": "Pàtria by Fernando Aramburu | Goodreads [candidate 2]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://pictures.abebooks.com/isbn/9782330135720-us.jpg",
+          "source_page_url": "https://www.abebooks.com/Patria-Fernando-Aramburu-Claude-Bleton-Actes/32426354928/bd",
+          "title": "Patria by Fernando Aramburu et Claude Bleton: Très bon Softcover (2020 ... [candidate 1]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://i5.walmartimages.cl/asr/5b508428-dc66-4e5f-9e96-56af7e0c2851.bc5b4dc56d9f8723e8d51a06ced30016.jpeg?odnHeight=2000&odnWidth=2000&odnBg=ffffff",
+          "source_page_url": "https://www.lider.cl/ip/f/libro-patria-edicion-especial-fernando-aramburu/00978841107690",
+          "title": "Libro Patria. Edición especial - Fernando Aramburu | Lider [candidate 3]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "MP-0136",
+      "product_name": "coriander spice blends",
+      "category_group": "spices",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://authenticfoodquest.com/vietnamese-broken-rice-recipe-com-tam/",
+        "https://authenticfoodquest.com/wp-content/uploads/2021/01/VietnameseBrokenRicePorkChopRecipe_ComTam_AuthenticFoodQuest.jpeg",
+        "https://task.custom-helicopter.de/best-authentic-vietnamese-broken-rice-com-tam-recipe/",
+        "https://asianinspirations.com.au/wp-content/uploads/2019/08/R01069_Com-Tam-3.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "Best Authentic Vietnamese Broken Rice Com Tam Recipe [candidate 2]",
+        "Best Authentic Vietnamese Broken Rice Com Tam Recipe – ODNVQ [candidate 1]"
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "MP-0163",
+      "product_name": "turmeric spice blends",
+      "category_group": "spices",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [
+        "https://ldor95mbjcvhg054lfi8bnq23lao.santander.cl/template/apa-style-cover-page-template.html",
+        "https://i2.wp.com/www.bibguru.com/blog/img/apa-cover-page-professional-paper-700x734.png",
+        "https://pngtree.com/freebackground/turmeric-isolated-on-white-background-root-spice-exotic-photo_9391200.html",
+        "https://png.pngtree.com/thumb_back/fw800/background/20220719/pngtree-turmeric-isolated-on-white-background-root-spice-exotic-photo-image_26843266.jpg"
+      ],
+      "manual_rejected_source_titles": [
+        "Apa Style Cover Page Template - Template Design Resources [candidate 1]",
+        "Turmeric Isolated On White Background Root Spice Exotic Photo And ..."
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "CRAFT-0012",
+      "product_name": "नंदना print stole / dupatta",
+      "category_group": "textiles",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "COMMONS_CANDIDATE_OR_HOLD_REMOTE",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Bagh-print-silk-stole-sample.jpg",
+      "evidence_note": "Exact silk-stole/Bagh-print form reference. Underlying textile pattern/design rights still need separate evidence; original binary/hash and pixels pending.",
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "preseed_candidates": [
+        {
+          "image_url": "https://artcraft.pk/wp-content/uploads/2024/03/Yellow-Dupatta-Block-Print.jpg",
+          "source_page_url": "https://artcraft.pk/product/block-print-dupatta-art-06/",
+          "title": "Yellow Block Print Dupatta - Raw Silk Mehndi Dupatta",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://i.etsystatic.com/27884828/r/il/01b5f5/5109402967/il_fullxfull.5109402967_npc0.jpg",
+          "source_page_url": "https://www.etsy.com/listing/1013469741/disney-sing-along-songs-vhs-sold",
+          "title": "Disney Sing Along Songs VHS // Sold Individually - Etsy [candidate 2]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://www.picclickimg.com/S8kAAOSwWnlnLDT0/Walt-Disney-Sing-Along-Songs-1-11.webp",
+          "source_page_url": "https://picclick.co.uk/Walt-Disney-Sing-Along-Songs-1-11-146166726096.html",
+          "title": "WALT DISNEY SING Along Songs 1 - 11 VHS Hard Cover Tape Set Lot £92.00 ... [candidate 3]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://i.etsystatic.com/5413171/r/il/9cf338/4322519051/il_fullxfull.4322519051_8xcl.jpg",
+          "source_page_url": "https://storage.googleapis.com/dkqyhqlehorlhe/full-vhs-tape-disney-sing-along-songs.html",
+          "title": "Full Vhs Tape Disney Sing Along Songs at Stephanie Wolfe blog [candidate 1]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "CRAFT-0015",
+      "product_name": "हैंड ब्लॉक प्रिंट home décor fabric",
+      "category_group": "textiles",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "preseed_candidates": [
+        {
+          "image_url": "https://content.abt.com/media/images/utility_connected_home.jpg",
+          "source_page_url": "https://www.abt.com/Classic-Home-Element-Sofa-in-Beige-Fabric-CH53051316/p/226819.html",
+          "title": "Classic Home Element Sofa in Beige Fabric - CH-53051316",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://www.warrenphotographic.co.uk/photography/bigs/00097-Hen-and-chicks-in-motion.jpg",
+          "source_page_url": "https://www.warrenphotographic.co.uk/00097-hen-and-chicks-in-motion",
+          "title": "Hen and chicks in motion photo WP00097 [candidate 3]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://thumbs.dreamstime.com/b/hen-her-chicks-mother-35957274.jpg",
+          "source_page_url": "https://www.dreamstime.com/stock-images-hen-her-chicks-mother-image35957274",
+          "title": "Hen and her chicks stock photo. Image of beautiful, food - 35957274 [candidate 1]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://thumbs.dreamstime.com/z/mother-hen-her-chicks-cute-little-all-protected-under-wings-showing-chick-heads-241175214.jpg",
+          "source_page_url": "https://www.dreamstime.com/mother-hen-her-chicks-cute-little-all-protected-under-wings-showing-chick-heads-image241175214",
+          "title": "Mother hen with her chicks stock photo. Image of peafowl - 241175214 [candidate 2]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "CRAFT-0023",
+      "product_name": "स्थानीय handloom gamcha / अंगोछा",
+      "category_group": "textiles",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "preseed_candidates": [
+        {
+          "image_url": "https://5.imimg.com/data5/SELLER/Default/2023/3/292341925/RY/AB/VA/153076069/printed-cotton-gamcha-1000x1000.jpg",
+          "source_page_url": "https://www.indiamart.com/proddetail/handloom-cotton-gamcha-2850496988148.html",
+          "title": "Handloom Cotton Gamcha at ₹ 65/piece | Cotton Gamcha in Ludhiana | ID ...",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://img.indiahandmade.com/catalog/product/cache/a6d28210d326ae257c535fcd32c319af/h/f/hfgcgp310053a.png",
+          "source_page_url": "https://www.indiahandmade.com/gamchha-red-and-white-space-dyed-gamchha-with-white-stripes-hfgcgp310053.html",
+          "title": "Gamchha Red and White Space Dyed Gamchha with White Stripes - IndiaHandmade / Shramdaan Sagar",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://i.pinimg.com/originals/ba/36/8b/ba368b0f2379dfe24c9a0ae6fe2e865a.png",
+          "source_page_url": "https://www.pinterest.com/pin/29062360090301823/",
+          "title": "Easy Crochet Scarf Pattern - Free Crochet Pattern | Crochet scarf ... [candidate 1]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "CRAFT-0052",
+      "product_name": "जूट / प्राकृतिक रेशा baskets और storage",
+      "category_group": "textiles",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "preseed_candidates": [
+        {
+          "image_url": "https://www.blackconceptstore.co.nz/cdn/shop/files/bdbbjb13blk.png?v=1761694536&width=1946",
+          "source_page_url": "https://www.blackconceptstore.co.nz/products/mixed-jute-basket-set-of-3",
+          "title": "Mixed Jute Basket Set of 3 - Jute Storage - BLACK Concept Store",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Polar_Bear_AdF.jpg",
+          "source_page_url": "https://commons.wikimedia.org/wiki/File:Polar_Bear_AdF.jpg",
+          "title": "File:Polar Bear AdF.jpg - Wikimedia Commons [candidate 1]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    },
+    {
+      "product_id": "CRAFT-0063",
+      "product_name": "अलीराजपुर Punja durrie",
+      "category_group": "textiles",
+      "priority": "P2",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null,
+      "manual_rejected_source_urls": [],
+      "manual_rejected_source_titles": [],
+      "preseed_candidates": [
+        {
+          "image_url": "https://5.imimg.com/data5/SELLER/Default/2023/2/IW/FJ/LQ/955035/cotton-rugs-floor-carpet-handwoven-punja-durrie-cotton-durrie-1000x1000.jpg",
+          "source_page_url": "https://www.indiamart.com/proddetail/cotton-rugs-floor-carpet-handwoven-punja-durrie-cotton-durrie-10521229788.html",
+          "title": "Red Cotton Rugs Floor Carpet Handwoven Punja Durrie Cotton Durrie at Rs ...",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://amounee.com/cdn/shop/collections/249_f13ea1d9-33ee-470c-86dc-7f3412befdee.jpg?v=1688626881",
+          "source_page_url": "https://amounee.com/collections/panja-durrie",
+          "title": "Panja Durrie – AMOUNEE - Handloom & Handicraft",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://c8.alamy.com/comp/2XDP5TK/amalfi-coast-italy-view-of-the-amalfi-town-2XDP5TK.jpg",
+          "source_page_url": "https://www.alamy.com/amalfi-coast-italy-view-of-the-amalfi-town-image610840963.html",
+          "title": "Amalfi Coast, Italy. View of the Amalfi town Stock Photo - Alamy [candidate 2]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://cdn.getyourguide.com/img/location/5c95ff244ef06.jpeg/88.jpg",
+          "source_page_url": "https://www.getyourguide.com/amalfi-coast-l32579/",
+          "title": "Amalfi Coast 2021: Top 10 Tours & Activities (with Photos) - Things to ... [candidate 1]",
+          "rights_status": "UNKNOWN"
+        },
+        {
+          "image_url": "https://www.earthtrekkers.com/wp-content/uploads/2022/10/Amalfi-Coast-Towns.jpg.optimal.jpg",
+          "source_page_url": "https://www.earthtrekkers.com/best-towns-on-the-amalfi-coast/",
+          "title": "17 Beautiful Towns on the Amalfi Coast (+Map & Photos) [candidate 3]",
+          "rights_status": "UNKNOWN"
+        }
+      ],
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
+      "selection_reason": "Fresh V2.6 attempt; Neon PENDING_DISCOVERY with zero selected review assets. Historical rejected source page/image URLs and titles excluded; eligible remote candidates are re-evaluated by the fail-closed worker; expanded V7 search with Openverse enabled; review-only."
+    }
+  ]
+}
