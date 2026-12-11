@@ -201,9 +201,10 @@ function renderCandidates(items, examples=[], rejectedIds=[]) {
     } else {
       grid.innerHTML = visibleItems.map(x => {
         const provenance = isHostedWebp(x) ? "GitHub-hosted WebP · preview only" : "External source · WebP not hosted";
-        const review = x.review_status === "VISUAL_QA_PASS" ? "automated visual QA pass · rights pending" :
-          (x.review_status === "VISUAL_QA_HOLD" || x.review_status === "SOURCE_QA_HOLD_PIXEL_QA_PENDING" ? "source QA hold · pixel/branding/rights QA pending" :
-          (((x.brand_status || x.visual_brand_status) === "PASS" && x.product_form_status === "PASS") ? "thumbnail screen pass · full-size QA pending" : "unverified candidate · pixel/form QA pending"));
+        const review = x.review_status === "VISUAL_QA_PASS" ? "manual pixel/product/brand screen PASS · rights pending" :
+          (x.review_status === "VISUAL_QA_HOLD" || x.review_status === "SOURCE_QA_HOLD_PIXEL_QA_PENDING" ? "manual review hold · product-only suitability/rights pending" :
+          (x.review_status === "MANUAL_PIXEL_QA_REJECT" ? "manual pixel QA REJECT · hidden from active catalogue" :
+          (((x.brand_status || x.visual_brand_status) === "PASS" && x.product_form_status === "PASS") ? "thumbnail screen pass · full-size QA pending" : "unverified candidate · pixel/form QA pending")));
         return `
         <article class="candidate">
           <img loading="lazy" decoding="async" src="${String(x.image_url||"")}" alt="${String(x.product_name||x.product_id||"Product image").replace(/[&<>"']/g,"")}" referrerpolicy="no-referrer">
@@ -212,6 +213,9 @@ function renderCandidates(items, examples=[], rejectedIds=[]) {
             <div class="small">${String(x.product_id||"")} · ${String(x.category||"")}</div>
             <span class="status">${provenance} · ${review}</span>
             <div class="small"><a href="${String(x.source_page_url||"#")}" target="_blank" rel="noopener noreferrer">Source page</a></div>
+            <div class="small">${String(x.creator||"") ? "Creator: "+String(x.creator) : "Creator: not verified"} · ${String(x.license_name||"") ? "Licence: "+String(x.license_name) : "Licence: not verified"}</div>
+            ${String(x.license_url||"").startsWith("https://") ? '<div class="small"><a href="'+String(x.license_url)+'" target="_blank" rel="noopener noreferrer">Licence terms</a></div>' : '<div class="small">Rights: '+String(x.rights_status||"UNKNOWN")+'</div>'}
+            ${String(x.match_scope||"") === "product_type_reference_only" ? '<div class="small">Product-type reference only · regional provenance not verified</div>' : ""}
           </div>
         </article>`;
       }).join("");
