@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-11T02:34:57.296467+00:00",
+  "updated_at": "2026-12-11T03:43:16.623Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Next retry wave queued: 2 pending/no-clean-match SKUs from successful source run 48610329478; 20 workers; recovery backlog 2. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0.",
+  "site_status": "Manual QA override applied: FRD-051 Butterfly-branded floor-cleaner bottle rejected; active grid reconciled to 664 visible / 568 hosted WebP / 96 external-only; production approved 0. Next: preflight-gated fresh 50-SKU V2.3 strategy wave.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -1797,13 +1797,15 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48699017316/gallery/images/FRD-051.webp",
       "source_page_url": "https://www.indiamart.com/proddetail/5l-butterfly-liquid-floor-cleaner-19289703955.html",
       "source_title": "5L Butterfly Liquid Floor Cleaner at ₹ 350/can | Liquid Cleaner in ...",
-      "asset_status": "WEBP_READY",
-      "visual_brand_status": "PENDING",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "asset_status": "REJECTED",
+      "visual_brand_status": "REJECT",
+      "brand_status": "REJECT",
+      "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48699017316",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48699017316/gallery/images/FRD-051.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48699017316/gallery/images/FRD-051.webp",
+      "review_status": "MANUAL_SOURCE_REJECTED",
+      "visible_brand_notes": "Manual policy review 2026-12-11: source title identifies a Butterfly-branded 5L floor-cleaner bottle/can listing. BRAND-FREE-v2 requires an unbranded product-only photograph and disallows bottles/containers/retail packaging. Reject this exact IndiaMART source and its hosted WebP; keep FRD-051 retryable for a different unpackaged, unbranded source."
     },
     {
       "product_id": "FRD-056",
@@ -11656,7 +11658,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Complete Ubuntu 24.04 Tesseract preflight, then dispatch one new 20-SKU OPENVERSE-COMMONS-V2-OCRFIX canary using a separate strategy counter. Re-evaluate candidate yield and OCR QA; only scale after evidence. Do not mark FRD-002 production-approved until brand, form and rights review pass.",
+  "next_resume_step": "Run current-main preflight, then dispatch one fresh 50-SKU OPENVERSE-COMMONS-V2.3-SCALE50 wave. The dispatcher must prioritize the configured strategy wave over legacy pending backlog, exclude all previously strategy-attempted IDs, preserve legacy retry counters, and stop after this 50-SKU wave for yield/QA review.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -13926,7 +13928,7 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-10T18:11:36.979Z",
+    "at": "2026-12-11T03:43:16.623Z",
     "completed_batch": "V16 final OPP-0096 one-SKU",
     "workflow_run_id": "48017988778",
     "workflow_run_number": 19,
@@ -13954,14 +13956,14 @@
     "main_dashboard_deployment": "PENDING_VERIFICATION",
     "next_batch": "Visual QA and rights verification",
     "next_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-FINAL-RECONCILIATION-45.json",
-    "next_action": "Continue full-resolution pixel/form and reuse-rights review for existing non-rejected candidate cards. Do not create another discovery manifest while safe pending queue is zero. Production approval remains 0.",
+    "next_action": "Preflight-gated fresh 50-SKU V2.3 scale wave; manual source retries remain separate; review yield before any further scale.",
     "note": "OPP-0096 full-resolution pixels reviewed: no visible brand/logo/packaging/watermark; source page verifies cow-manure 5-inch square biodegradable pot. Preview-only because rights remain UNKNOWN. V10-V15 candidates still require pixel-level review.",
     "post_run_pixel_qa": "PASS_PREVIEW_ONLY",
     "visual_qa_report": "gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/PIXEL-QA-REPORT.json",
     "historical_count_delta": 45,
     "unmatched_master_skus": 0,
     "registry_coverage": "1110/1110",
-    "latest_completed_v7_run": "48610329478",
+    "latest_completed_v7_run": "48699017316",
     "latest_dispatcher_run": "48550575747",
     "latest_green_preflight": "48552066621",
     "strategy_v2_canary": {
@@ -13972,8 +13974,34 @@
       "no_clean_match": 19,
       "production_eligible": 0
     },
-    "latest_pages_deployment": "48611099277",
-    "next_step": "Static candidate gallery and current HTML status are being reconciled to 663 visible / 568 hosted / 95 external. Six new images passed visible brand/product-form screening; two were manually rejected and source-retry recorded. Rights remain UNKNOWN. Next, expand dispatcher safely to a fresh 50-SKU V2.3 scale wave only after gallery/status/Neon snapshot reconciliation passes."
+    "latest_pages_deployment": "48699259812",
+    "next_step": "Static candidate gallery and current HTML status are being reconciled to 663 visible / 568 hosted / 95 external. Six new images passed visible brand/product-form screening; two were manually rejected and source-retry recorded. Rights remain UNKNOWN. Next, expand dispatcher safely to a fresh 50-SKU V2.3 scale wave only after gallery/status/Neon snapshot reconciliation passes.",
+    "catalogue": {
+      "visible_unique_skus": 664,
+      "hosted_github_webp_previews": 568,
+      "external_only": 96,
+      "remaining_hosted_to_1000": 432,
+      "production_approved": 0
+    },
+    "v2_3_canary": {
+      "run_id": "48610329478",
+      "requested_skus": 20,
+      "raw_candidate_images": 9,
+      "source_qa_retained": 8,
+      "manual_visual_pass": 6,
+      "manual_visual_rejected": 2,
+      "rights_cleared": 0,
+      "production_eligible": 0
+    },
+    "latest_retry_run": {
+      "run_id": "48699017316",
+      "requested_skus": 2,
+      "raw_candidates": 1,
+      "manual_rejected": 1,
+      "no_clean_match": 1,
+      "aggregate": "SUCCESS",
+      "pages_deployment": "SUCCESS"
+    }
   },
   "visual_brand_screen_candidates": 697,
   "v7_2_benchmark": {
@@ -14080,16 +14108,16 @@
     "requested_skus": 2,
     "raw_candidate_images": 1,
     "candidate_images": 1,
-    "usable_candidate_images_after_source_qa": 1,
+    "usable_candidate_images_after_source_qa": 0,
     "source_qa_rejected": 0,
-    "source_qa_rejected_after_audit": 0,
+    "source_qa_rejected_after_audit": 1,
     "worker_shard_failed": 0,
     "missing_shard_skus": 0,
     "no_clean_match": 1,
     "pending_or_skipped": 1,
-    "dashboard_candidates_added": 1,
+    "dashboard_candidates_added": 0,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED",
+    "status": "CANDIDATE_REJECTED_AFTER_MANUAL_AUDIT",
     "workflow_status": "SUCCESS",
     "aggregate_status": "SUCCESS",
     "gallery_published": true,
@@ -14098,10 +14126,12 @@
     "shards_failed": 0,
     "source_qa_gate": "SOURCE_QA_REJECT-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v6",
-    "pages_deployment": "PENDING",
+    "pages_deployment": "SUCCESS",
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
-    "commons_license_sample": ""
+    "commons_license_sample": "",
+    "manual_review_rejected": 1,
+    "pages_deployment_run_id": 48699259812
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -14547,14 +14577,10 @@
     "rights_status": "UNKNOWN"
   },
   "pages_deployment_latest": {
-    "run_id": 48507656302,
-    "source_commit": "80dd1da7aaa40b36ca592eae6576eeaa5c11f1ed",
+    "run_id": 48699259812,
     "status": "SUCCESS",
-    "build_status": "SUCCESS",
-    "deploy_status": "SUCCESS",
-    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48507656302",
-    "live_http_independently_verified": false,
-    "note": "Pages deployed the partial V7 gallery with four retained preview candidates and five missing-shard SKUs held for retry."
+    "conclusion": "success",
+    "source_v7_run_id": 48699017316
   },
   "latest_resume_checkpoint": {
     "at": "2026-12-08T08:47:33.833Z",
@@ -15308,9 +15334,9 @@
     "candidate_ledger_rows": 2770,
     "candidate_ledger_unique_skus": 773,
     "candidate_ledger_html_embedded_unique_skus": 81,
-    "candidate_ledger_webp_ready_unique_skus": 560,
+    "candidate_ledger_webp_ready_unique_skus": 559,
     "candidate_ledger_rejected_unique_skus": 372,
-    "candidate_visible_unique_skus": 665,
+    "candidate_visible_unique_skus": 664,
     "html_product_brand_pass_unique_skus": 75,
     "html_rights_pending_unique_skus": 81,
     "html_rights_cleared_unique_skus": 0,
@@ -15320,53 +15346,54 @@
     "qa_rejected_skus_with_alternative_candidates": 125,
     "qa_rejected_skus_still_hidden": 52,
     "main_html_static_sku_image_refs": 79,
-    "main_html_dynamic_candidate_cards": 665,
-    "main_html_unique_sku_images": 665,
+    "main_html_dynamic_candidate_cards": 664,
+    "main_html_unique_sku_images": 664,
     "main_html_static_img_tags": 156,
     "main_html_estimated_img_tags": 821,
     "github_image_count_basis": "tracked Git tree plus current gallery images staged by this run; shard artifacts excluded",
     "github_webp_file_paths": 1529,
     "github_unique_webp_sku_ids": 728,
-    "candidate_ledger_webp_ready_rows": 830,
-    "candidate_ledger_remote_candidate_rows": 1007,
-    "candidate_ledger_rejected_rows": 767,
+    "candidate_ledger_webp_ready_rows": 829,
+    "candidate_ledger_remote_candidate_rows": 1005,
+    "candidate_ledger_rejected_rows": 770,
     "candidate_ledger_pending_rows": 32,
     "candidate_ledger_html_embedded_rows": 134,
-    "candidate_ledger_remote_candidate_unique_skus": 620,
+    "candidate_ledger_remote_candidate_unique_skus": 619,
     "candidate_ledger_pending_unique_skus": 23,
-    "candidate_grid_hosted_webp_unique_skus": 569,
+    "candidate_grid_hosted_webp_unique_skus": 568,
     "candidate_grid_external_source_only_unique_skus": 96,
-    "candidate_grid_hosted_webp_paths_verified": 569,
+    "candidate_grid_hosted_webp_paths_verified": 568,
     "github_repo_webp_file_paths": 1529,
     "github_repo_unique_webp_sku_ids": 728,
     "github_repo_duplicate_or_retry_webp_paths": 801,
-    "github_repo_file_ids_also_in_visible_candidates": 630,
-    "github_repo_file_ids_hidden_by_qa": 84,
+    "github_repo_file_ids_also_in_visible_candidates": 629,
+    "github_repo_file_ids_hidden_by_qa": 85,
     "visible_skus_with_older_local_file_but_remote_current_source": 118,
-    "main_html_hosted_webp_unique_skus": 569,
+    "main_html_hosted_webp_unique_skus": 568,
     "main_html_external_source_only_unique_skus": 96,
     "human_approved": 0,
-    "reconciliation_basis": "Current GitHub recursive tree (all gramsetu .webp paths) + canonical status.json candidate set + live page rendering. Only currently selected candidate URLs that resolve to tracked GitHub WebP files count as hosted previews. Older files for 118 visible SKUs are not auto-selected because their prior QA/source provenance is not guaranteed."
+    "reconciliation_basis": "Current GitHub recursive tree (all gramsetu .webp paths) + canonical status.json candidate set + live page rendering. Only currently selected candidate URLs that resolve to tracked GitHub WebP files count as hosted previews. Older files for 118 visible SKUs are not auto-selected because their prior QA/source provenance is not guaranteed.",
+    "reconciliation_note": "FRD-051 current Butterfly-branded bottle source rejected and excluded from active grid; SKU remains retryable for an alternative source."
   },
   "candidate_ledger": {
     "rows": 2770,
     "unique_skus": 773,
     "html_embedded_unique_skus": 81,
-    "webp_ready_unique_skus": 560,
+    "webp_ready_unique_skus": 559,
     "rejected_unique_skus": 372,
     "status_rows": {
       "HTML_EMBEDDED": 134,
       "PENDING": 32,
-      "REJECTED": 767,
-      "REMOTE_CANDIDATE": 1007,
-      "WEBP_READY": 830
+      "REJECTED": 770,
+      "REMOTE_CANDIDATE": 1005,
+      "WEBP_READY": 829
     },
     "status_unique_skus": {
       "HTML_EMBEDDED": 81,
       "PENDING": 23,
       "REJECTED": 372,
-      "REMOTE_CANDIDATE": 620,
-      "WEBP_READY": 560
+      "REMOTE_CANDIDATE": 619,
+      "WEBP_READY": 559
     },
     "webp_hashed_rows": 2660,
     "webp_unique_hashes": 1380,
@@ -15388,7 +15415,7 @@
   },
   "main_html_image_unique_skus": 81,
   "preview_html_embedded_unique_skus": 81,
-  "preview_candidate_visible_unique_skus": 665,
+  "preview_candidate_visible_unique_skus": 664,
   "production_embedded_images": 0,
   "production_eligible": 0,
   "qa_rejected_source_sku_ids": [
@@ -15763,7 +15790,8 @@
     "MP-0265": "Image is a branded SATVAM chaas-masala retail box; packaging and brand prohibited.",
     "OPP-0066": "Image carries visible SK Food Cold Storage watermark and appears in clear packaging; watermark/packaging prohibited.",
     "MP-0015": "Loose bamboo sticks are raw material, not the Dewas Bamboo artisan-collection product form. Additional active V7 source exclusion: Bamboo spares/crafting kit listing does not establish a finished Dewas artisan-collection product.",
-    "OPP-0084": "Image is a branded Khawa Preservatives retail pouch, not product-only khoya."
+    "OPP-0084": "Image is a branded Khawa Preservatives retail pouch, not product-only khoya.",
+    "FRD-051": "Manual policy review 2026-12-11: source title identifies a Butterfly-branded 5L floor-cleaner bottle/can listing. BRAND-FREE-v2 requires an unbranded product-only photograph and disallows bottles/containers/retail packaging. Reject this exact IndiaMART source and its hosted WebP; keep FRD-051 retryable for a different unpackaged, unbranded source."
   },
   "manual_source_reject_sources": {
     "CRAFT-0057": [
@@ -16658,6 +16686,11 @@
         "source_title": "Floor Cleaner 500mL – clean and simple",
         "source_page_url": "https://cleansimple.ph/products/floor-cleaner-500ml",
         "reason": "Visible clean+ simple brand name/logo and labelled floor-cleaner bottle. Exact source rejected under BRAND-FREE-v2; SKU remains retryable for an unbranded alternative."
+      },
+      {
+        "source_title": "5L Butterfly Liquid Floor Cleaner at ₹ 350/can | Liquid Cleaner in ...",
+        "source_page_url": "https://www.indiamart.com/proddetail/5l-butterfly-liquid-floor-cleaner-19289703955.html",
+        "reason": "Manual policy review 2026-12-11: source title identifies a Butterfly-branded 5L floor-cleaner bottle/can listing. BRAND-FREE-v2 requires an unbranded product-only photograph and disallows bottles/containers/retail packaging. Reject this exact IndiaMART source and its hosted WebP; keep FRD-051 retryable for a different unpackaged, unbranded source."
       }
     ],
     "KBR-04-009": [
@@ -16899,7 +16932,7 @@
     "quarantined_count": 6,
     "reason": "Manual source QA mismatches from the prior wave; alternative-source retry remains allowed."
   },
-  "candidate_grid_hosted_webp_unique_skus": 569,
+  "candidate_grid_hosted_webp_unique_skus": 568,
   "candidate_grid_external_source_only_unique_skus": 96,
   "publication_count_semantics": {
     "visible_candidate_skus": 665,
@@ -17447,7 +17480,7 @@
     "note": "These 409 are not automatically eligible; pending state, hosted-preview coverage, active-run and strategy-version checks still apply."
   },
   "strategy_v2_canary": {
-    "status": "QUEUED",
+    "status": "COMPLETED_PREVIEW_ONLY_REVIEW_REQUIRED",
     "strategy_version": "OPENVERSE-COMMONS-V2.3-PROVIDER-OCR",
     "requested_skus": 20,
     "selected_ids": [
@@ -17473,7 +17506,14 @@
       "CRAFT-0088"
     ],
     "legacy_attempt_counters_preserved": true,
-    "automatic_scale_up": false
+    "automatic_scale_up": false,
+    "run_id": "48610329478",
+    "raw_candidate_images": 9,
+    "source_qa_retained": 8,
+    "manual_visual_pass": 6,
+    "manual_visual_rejected": 2,
+    "production_eligible": 0,
+    "rights_cleared": 0
   },
   "strategy_v2_1_canary": {
     "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
@@ -17597,5 +17637,17 @@
     "rights_clearance_count": 0,
     "production_approved_count": 0,
     "policy": "BRAND-FREE-v2; visible logos/brands and product-form mismatch rejected; rights status is independent."
+  },
+  "strategy_v2_3_canary": {
+    "strategy_version": "OPENVERSE-COMMONS-V2.3-PROVIDER-OCR",
+    "status": "COMPLETED_PREVIEW_ONLY_REVIEW_REQUIRED",
+    "run_id": "48610329478",
+    "requested_skus": 20,
+    "raw_candidate_images": 9,
+    "source_qa_retained": 8,
+    "manual_visual_pass": 6,
+    "manual_visual_rejected": 2,
+    "production_eligible": 0,
+    "rights_cleared": 0
   }
-}
+}\n

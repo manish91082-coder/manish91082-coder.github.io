@@ -25,6 +25,22 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Require green preflight for the checked-out main SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current_sha="$(git rev-parse HEAD)"
+          preflight_runs="$(gh run list --workflow gramsetu-v7-code-preflight.yml --branch main --limit 1 --json headSha,status,conclusion)"
+          python - "$current_sha" "$preflight_runs" <<'PY'
+          import json,sys
+          current=sys.argv[1]
+          runs=json.loads(sys.argv[2])
+          latest=runs[0] if runs else {}
+          if latest.get("headSha") != current or latest.get("status") != "completed" or latest.get("conclusion") != "success":
+              raise SystemExit(f"Preflight not green for current main SHA {current}; latest={latest}")
+          print(f"Current-main preflight passed: {current}")
+          PY
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

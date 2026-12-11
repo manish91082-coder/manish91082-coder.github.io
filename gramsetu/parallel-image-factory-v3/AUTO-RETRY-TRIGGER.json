@@ -1,13 +1,14 @@
 {
   "project": "GramSetu",
-  "trigger": "OPENVERSE-COMMONS-V2.3 PROVIDER-OCR CANARY",
-  "strategy_version": "OPENVERSE-COMMONS-V2.3-PROVIDER-OCR",
-  "max_wave": 20,
+  "trigger": "OPENVERSE-COMMONS-V2.3 FRESH 50-SKU SCALE WAVE",
+  "strategy_version": "OPENVERSE-COMMONS-V2.3-SCALE50",
+  "max_wave": 50,
   "one_canary_only": true,
   "legacy_retry_history": "IMMUTABLE",
-  "source_run_id": "48548207138",
-  "retry_attempt": 50,
-  "created_at": "2026-12-10T17:56:46.406Z",
-  "note": "V2.2 completed 20/20 shards but produced 0 usable/hosted images; one wrong-product CRAFT-0088 source was rejected. V2.3 code commit 6ec91e80b90774a4f709498aa14809ff9ae2453a passed preflight 48609992826. V2.3 runs Bing/Openverse/Commons regardless of DDGS yield with independent provider caps, uses Tesseract word-confidence >=65 for OCR brand evidence, percent-encodes Unicode Referer URLs, and enforces lacquerware product form against brass/vajra false matches. Run one fresh 20-SKU canary under an independent strategy counter. Preserve all legacy/V2/V2.1/V2.2 history. Do not relax OCR/brand/product-form/license gates or scale automatically. Candidates remain review-only.",
-  "next_step": "Dispatch one V2 manifest now that the V7 validator accepts STRATEGY-V2-CANARY manifests and aggregate is gated on prepare success."
-}
+  "source_run_id": "48699017316",
+  "retry_attempt": 51,
+  "created_at": "2026-12-11T03:43:16.623Z",
+  "note": "V2.3 provider/OCR canary 48610329478 completed: 9 raw WebP, 8 automated Source-QA retained, 6 manual visible brand/product-form pass, 2 manual rejects; rights UNKNOWN and production-approved 0. The later 2-SKU legacy retry 48699017316 yielded one Butterfly-branded floor-cleaner bottle candidate (FRD-051), now manually rejected and source-excluded, plus one no-clean-match. The explicit strategy trigger must now take priority over a non-empty legacy queue. Select up to 50 fresh category-diversified SKUs not attempted under any prior strategy version; exclude hosted, terminal QA holds, manual-source rejects and source-QA holds. Preserve all legacy and prior strategy attempt counters. One wave only; no automatic scale beyond 50. Preview-only; never relax brand/OCR/product-form/commercial-rights gates.",
+  "next_step": "After the current-main V7 Code Preflight passes, dispatcher creates one OPENVERSE-COMMONS-V2.3-SCALE50 manifest with 50 fresh SKUs. Reconcile candidate yield and QA before any further scale.",
+  "dispatch_strategy_wave": true
+}\n

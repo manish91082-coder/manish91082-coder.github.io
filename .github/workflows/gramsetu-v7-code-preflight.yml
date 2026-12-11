@@ -9,7 +9,7 @@ on:
       - 'scripts/gramsetu_sync_v7_neon.py'
       - 'scripts/gramsetu_sync_v7_shard_neon.py'
       - 'scripts/gramsetu_autonomous_retry_dispatch.py'
-      - 'gramsetu/status.json'
+      - 'gramsetu/status.json'\n      - 'gramsetu/parallel-image-factory-v3/AUTO-RETRY-TRIGGER.json'\n      - '.github/workflows/gramsetu-zero-cost-retry-dispatcher.yml'
       - '.github/workflows/gramsetu-image-factory-v7.yml'
       - '.github/workflows/gramsetu-zero-cost-retry-dispatcher.yml'
       - '.github/workflows/gramsetu-v7-code-preflight.yml'
@@ -80,6 +80,9 @@ jobs:
           assert '"attempts"' in retry_state
           assert "new_html_embedded" not in aggregate
           assert "candidate-grid-stats" in dashboard
+          assert "664 unique visible candidate SKUs" in dashboard
+          assert "568 GitHub-hosted WebP previews" in dashboard
+          assert "Butterfly-branded" in dashboard
           assert "Canonical GitHub status.json (13:03:17Z)" not in dashboard
           assert "Current visible grid: 657 unique candidate SKUs, 561 hosted GitHub WebP previews, 96 external-only references." not in dashboard
           assert "Historical snapshots are retained for audit only" in dashboard
@@ -108,6 +111,10 @@ jobs:
           assert "provider_error_samples" in worker
           assert '"gsrsearch":query' in worker
           assert "strategy_attempts" in dispatcher
+          assert "dispatch_strategy_wave" in dispatcher
+          assert "strategy_wave_requested" in dispatcher
+          assert "prior_strategy_attempted" in dispatcher
+          assert "strategy_wave_limit=min(max(int(trigger_config.get(\"max_wave\",50)),1),50)" in dispatcher
           assert "OPENVERSE-COMMONS-V2" in dispatcher
           assert "strategy_v2_canary_dispatched" in dispatcher
           assert "BLOCKED_PREPARE_GATE_RETRYABLE" in dispatcher

@@ -229,31 +229,22 @@ for pid in sorted(backlog):
 
 eligible.sort(key=lambda pid: (int(attempts.get(pid,0)), 0 if master_by_id[pid].get("source_page_url") else 1, pid))
 selected_ids=eligible[:MAX_WAVE]
-for pid in selected_ids:
-    attempts[pid]=int(attempts.get(pid,0))+1
-# Keep selected IDs in backlog until a later successful V7 result publishes them.
-# This makes dispatch failures and interrupted runs recoverable without losing SKUs.
-backlog.difference_update(exhausted)
-state["backlog"]=sorted(backlog)
-state["last_source_run"]=run_id
-state["last_evaluated_at"]=datetime.now(timezone.utc).isoformat()
-state["pending_ids_seen"]=len(pending_ids)
-state["retry_ids_selected"]=len(selected_ids)
-state["retry_ids_remaining"]=len(backlog)
-state["retry_ids_exhausted"]=sorted(set(state.get("retry_ids_exhausted",[])) | set(exhausted))
-
 strategy_v2_active=False
-if not selected_ids:
-    if strategy_canary_state.get("dispatched") is True:
-        STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-        print(json.dumps({"dispatch":"NO_STRATEGY_CANARY_ALREADY_DISPATCHED","strategy_version":strategy_version,"source_run":run_id}))
-        sys.exit(0)
+strategy_wave_requested=bool(trigger_config.get("dispatch_strategy_wave"))
+strategy_wave_limit=min(max(int(trigger_config.get("max_wave",50)),1),50)
+
+# Explicit strategy-scale trigger takes priority over a non-empty legacy backlog.
+# Select fresh SKU IDs across all prior strategy versions; preserve legacy counters.
+if strategy_wave_requested and not strategy_canary_state.get("dispatched"):
     strategy_attempts=state.setdefault("strategy_attempts",{}).setdefault(strategy_version,{})
+    prior_strategy_attempted=set()
+    for version_attempts in state.get("strategy_attempts",{}).values():
+        prior_strategy_attempted.update(str(pid) for pid in version_attempts)
     candidates=[]
     for pid,item in master_by_id.items():
-        if pid in hosted_preview_ids or pid in terminal_qa_hold_ids or pid in manual_qa_rejected_ids:
+        if pid in hosted_preview_ids or pid in terminal_qa_hold_ids or pid in manual_qa_rejected_ids or pid in source_qa_hold_ids:
             continue
-        if int(strategy_attempts.get(pid,0))>=1:
+        if pid in prior_strategy_attempted:
             continue
         candidates.append(pid)
     groups={}
@@ -268,26 +259,88 @@ if not selected_ids:
             pid
         ))
     selected_ids=[]
-    while groups and len(selected_ids)<20:
+    while groups and len(selected_ids)<strategy_wave_limit:
         for cat in sorted(list(groups)):
-            if groups[cat] and len(selected_ids)<20:
+            if groups[cat] and len(selected_ids)<strategy_wave_limit:
                 selected_ids.append(groups[cat].pop(0))
             if not groups[cat]:
                 groups.pop(cat,None)
     if not selected_ids:
-        STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-        print(json.dumps({"dispatch":"NO_STRATEGY_V2_SAFE_IDS","source_run":run_id,"hosted_preview_ids":len(hosted_preview_ids),"terminal_qa_holds":len(terminal_qa_hold_ids),"manual_qa_rejected":len(manual_qa_rejected_ids)}))
+        STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        print(json.dumps({"dispatch":"NO_STRATEGY_SCALE_SAFE_IDS","strategy_version":strategy_version,"fresh_strategy_eligible":len(candidates),"prior_strategy_attempted":len(prior_strategy_attempted)}))
         sys.exit(0)
     for pid in selected_ids:
         strategy_attempts[pid]=1
     dispatched_at=datetime.now(timezone.utc).isoformat()
-    strategy_canary_state.update({"dispatched":True,"status":"QUEUED","selected_ids":selected_ids,"dispatched_at":dispatched_at,"source_run":run_id})
+    strategy_canary_state.update({"dispatched":True,"status":"QUEUED","selected_ids":selected_ids,"requested_skus":len(selected_ids),"dispatched_at":dispatched_at,"source_run":run_id,"fresh_strategy_only":True,"prior_strategy_attempts_excluded":len(prior_strategy_attempted)})
     state["strategy_v2_canary_dispatched"]=True
     state["strategy_v2_canary_status"]="QUEUED"
     state["strategy_v2_canary_selected_ids"]=selected_ids
     state["strategy_v2_canary_dispatched_at"]=dispatched_at
     state["strategy_v2_canary_source_run"]=run_id
+    state["retry_ids_selected"]=0
     strategy_v2_active=True
+else:
+    for pid in selected_ids:
+        attempts[pid]=int(attempts.get(pid,0))+1
+    if not selected_ids:
+        if strategy_canary_state.get("dispatched") is True:
+            STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+            print(json.dumps({"dispatch":"NO_STRATEGY_CANARY_ALREADY_DISPATCHED","strategy_version":strategy_version,"source_run":run_id}))
+            sys.exit(0)
+        strategy_attempts=state.setdefault("strategy_attempts",{}).setdefault(strategy_version,{})
+        candidates=[]
+        for pid,item in master_by_id.items():
+            if pid in hosted_preview_ids or pid in terminal_qa_hold_ids or pid in manual_qa_rejected_ids:
+                continue
+            if int(strategy_attempts.get(pid,0))>=1:
+                continue
+            candidates.append(pid)
+        groups={}
+        for pid in candidates:
+            cat=str(master_by_id[pid].get("category_group","other") or "other")
+            groups.setdefault(cat,[]).append(pid)
+        for cat in groups:
+            groups[cat].sort(key=lambda pid: (
+                0 if str(master_by_id[pid].get("priority","P3")).upper()=="P1" else
+                1 if str(master_by_id[pid].get("priority","P3")).upper()=="P2" else 2,
+                0 if master_by_id[pid].get("source_page_url") else 1,
+                pid
+            ))
+        selected_ids=[]
+        while groups and len(selected_ids)<20:
+            for cat in sorted(list(groups)):
+                if groups[cat] and len(selected_ids)<20:
+                    selected_ids.append(groups[cat].pop(0))
+                if not groups[cat]:
+                    groups.pop(cat,None)
+        if not selected_ids:
+            STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+            print(json.dumps({"dispatch":"NO_STRATEGY_V2_SAFE_IDS","source_run":run_id,"hosted_preview_ids":len(hosted_preview_ids),"terminal_qa_holds":len(terminal_qa_hold_ids),"manual_qa_rejected":len(manual_qa_rejected_ids)}))
+            sys.exit(0)
+        for pid in selected_ids:
+            strategy_attempts[pid]=1
+        dispatched_at=datetime.now(timezone.utc).isoformat()
+        strategy_canary_state.update({"dispatched":True,"status":"QUEUED","selected_ids":selected_ids,"requested_skus":len(selected_ids),"dispatched_at":dispatched_at,"source_run":run_id})
+        state["strategy_v2_canary_dispatched"]=True
+        state["strategy_v2_canary_status"]="QUEUED"
+        state["strategy_v2_canary_selected_ids"]=selected_ids
+        state["strategy_v2_canary_dispatched_at"]=dispatched_at
+        state["strategy_v2_canary_source_run"]=run_id
+        strategy_v2_active=True
+
+backlog.difference_update(exhausted)
+state["backlog"]=sorted(backlog)
+state["last_source_run"]=run_id
+state["last_evaluated_at"]=datetime.now(timezone.utc).isoformat()
+state["pending_ids_seen"]=len(pending_ids)
+if not strategy_v2_active:
+    state["retry_ids_selected"]=len(selected_ids)
+state["retry_ids_remaining"]=len(backlog)
+state["retry_ids_exhausted"]=sorted(set(state.get("retry_ids_exhausted",[])) | set(exhausted))
+state["source_qa_hold_ids"]=sorted(source_qa_hold_ids)
+state["source_qa_hold_reasons"]={k:v for k,v in state.get("source_qa_hold_reasons",{}).items() if str(k) not in manual_qa_rejected_ids}
+state["source_qa_hold_reasons"].update({str(x["product_id"]):str(x.get("reason","REJECTED_SOURCE_QA")) for x in pending_rows if x.get("result")=="REJECTED_SOURCE_QA" and str(x["product_id"]) not in manual_qa_rejected_ids})
 
 wave=(f"STRATEGY-V2-CANARY-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
       if strategy_v2_active else
@@ -342,7 +395,7 @@ execute={
 EXECUTE.write_text(json.dumps(execute,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 dashboard["active_v7_wave"]={"run_id":None,"manifest_path":str(manifest_path),"requested_skus":len(items),"shards_total":20,"shards_completed":0,"status":"QUEUED","dispatcher_run_id":None,"policy_version":"BRAND-FREE-v2","product_form_gate_version":"SKU-FORM-GATES-v6","source_qa_gate":"SOURCE_QA_REJECT-v2","commons_fallback":"WIKIMEDIA-COMMONS-v2","filter_reasons_version":"V7-FILTER-REASONS-v1","strategy_version":strategy_version if strategy_v2_active else "LEGACY-RETRY","previous_wave_overlap":0}
-dashboard["retry_dispatcher"]={**dashboard.get("retry_dispatcher",{}),"last_dispatcher_source_run_id":run_id,"active_v7_run_status":"QUEUED","active_manifest_path":str(manifest_path),"next_wave_limit":MAX_WAVE,"retry_backlog":len(backlog),"source_qa_hold_count":len(state.get("source_qa_hold_ids",[])),"next_wave_policy":(strategy_version+" + BRAND-FREE-v2 + COMMERCIAL-CC-PUBLIC-DOMAIN + SOURCE-QA-v2" if strategy_v2_active else "BRAND-FREE-v2 + PRODUCT-ONLY-v1 + SKU-FORM-GATES-v6 + SOURCE_QA_REJECT-v2 + WIKIMEDIA-COMMONS-v1 + V7-FILTER-REASONS-v1")}
+dashboard["retry_dispatcher"]={**dashboard.get("retry_dispatcher",{}),"last_dispatcher_source_run_id":run_id,"active_v7_run_status":"QUEUED","active_manifest_path":str(manifest_path),"next_wave_limit":len(items) if strategy_v2_active else MAX_WAVE,"retry_backlog":len(backlog),"source_qa_hold_count":len(state.get("source_qa_hold_ids",[])),"next_wave_policy":(strategy_version+" + BRAND-FREE-v2 + COMMERCIAL-CC-PUBLIC-DOMAIN + SOURCE-QA-v2" if strategy_v2_active else "BRAND-FREE-v2 + PRODUCT-ONLY-v1 + SKU-FORM-GATES-v6 + SOURCE_QA_REJECT-v2 + WIKIMEDIA-COMMONS-v1 + V7-FILTER-REASONS-v1")}
 dashboard["strategy_v2_canary"]={"status":"QUEUED","strategy_version":strategy_version,"requested_skus":len(items),"selected_ids":selected_ids,"legacy_attempt_counters_preserved":True,"automatic_scale_up":False} if strategy_v2_active else dashboard.get("strategy_v2_canary",{})
 dashboard["site_status"]=(f"Strategy V2 canary queued: {len(items)} category-diversified SKUs; independent strategy counter; legacy attempts unchanged; Openverse broad licensed query + Wikimedia Commons simplified search; 20 workers; preview-only; production eligible 0." if strategy_v2_active else f"Next retry wave queued: {len(items)} pending/no-clean-match SKUs from successful source run {run_id}; 20 workers; recovery backlog {len(backlog)}. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0.")
 dashboard["updated_at"]=datetime.now(timezone.utc).isoformat()
