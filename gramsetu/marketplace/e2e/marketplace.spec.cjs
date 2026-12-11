@@ -343,7 +343,16 @@ test("legacy 584-image Operations library searches, paginates and preserves unma
   const card = screen.locator("[data-gs-legacy-image-card]").first();
   await card.locator("img").scrollIntoViewIfNeeded();
   await expect.poll(() => card.locator("img").evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
-  await card.locator('[data-gs-action="legacy-image-preview"]').click();
+  const previewButton = card.locator('[data-gs-action="legacy-image-preview"]');
+  const previewBox = await previewButton.boundingBox();
+  expect(previewBox).not.toBeNull();
+  const previewHit = await previewButton.evaluate(button => {
+    const rect = button.getBoundingClientRect();
+    const top = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return top === button || button.contains(top);
+  });
+  expect(previewHit).toBe(true);
+  await page.mouse.click(previewBox.x + previewBox.width / 2, previewBox.y + previewBox.height / 2);
   await expect(page.locator(".gs-modal")).toContainText("Rights");
   await expect(page.locator(".gs-modal")).toContainText("UNKNOWN");
   await expect(page.locator(".gs-modal")).toContainText("Seller photo verified");
