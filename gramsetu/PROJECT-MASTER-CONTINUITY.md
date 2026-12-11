@@ -420,3 +420,44 @@ The UI deliberately withholds real price, stock, cart, checkout and delivery pro
 
 ### Immediate next step
 Verify the public Pages URL and run real mobile/desktop browser E2E and accessibility checks. Capture owner visual feedback for a v1.1 refinement before connecting the authenticated backend.
+
+
+---
+
+## 14. P2-003 — Public URL and real-browser acceptance checkpoint (11 December 2026)
+
+### Canonical preview and isolation
+The marketplace preview is published from `main` at:
+
+`https://manish91082-coder.github.io/gramsetu/marketplace/`
+
+The consumer marketplace remains isolated under `gramsetu/marketplace/`. The existing image-operations dashboard at `gramsetu/index.html` was not modified; its previously verified blob SHA remains `41821316795ecbf3a7d82af4286c28c212b26043`. The image workstream's `gramsetu/status.json`, V7 dispatcher and image manifest were not changed by this frontend QA action.
+
+### P2-003 browser evidence
+- QA source commit: `fd5a050267876799e50604aaceb270dde90f7f35`.
+- GitHub Actions workflow: `.github/workflows/gramsetu-marketplace-browser-e2e.yml`.
+- Test suite: `gramsetu/marketplace/e2e/` using pinned Playwright 1.56.1 and Axe Core 4.10.2.
+- Run `48813077713`: **14/14 tests passed** across desktop Chromium (1365 × 900) and mobile Chromium emulation (390 × 844).
+- Public app shell rendered. The seven static assets (HTML, CSS, app JS, catalogue JSON, PWA manifest, icon and service worker) returned HTTP 200 in the browser.
+- Browser catalogue validation: 1,197 records, 1,197 unique IDs, 16 categories and 55 districts.
+- Service worker registered with the expected marketplace subpath scope.
+- 58-route browser matrix passed on both projects: three product divisions and 55 district detail routes.
+- All six role workspaces rendered.
+- Producer, local partner and franchise demo forms confirmed local-only preview; the UI stated no data was submitted to a server.
+- Desktop keyboard search shortcut passed; mobile horizontal overflow check passed.
+- Automated Axe scans executed for Home, producer application and customer workspace. This is scan execution evidence, not a declaration of WCAG conformance; manual findings review remains open.
+- Actions report artifact: `gramsetu-marketplace-browser-qa`, ID `16536609120`, associated with run `48813077713`.
+
+### Updated release decision
+The public static frontend is now **HTTP-verified and Chromium desktop/mobile accepted**. The previous P2-003 blockers for public URL reachability and real Chromium route execution are closed for the current preview commit.
+
+This does not certify physical Android/iOS devices, WebKit/Safari, assistive-technology conformance, contrast, reduced-motion behaviour, production security or business transactions. No production login, server-side application submission, seller verification, live price/stock, cart, checkout, payment, courier, notifications or AI service has been enabled. The 1,197 catalogue records remain seed references with seller verification and prices pending.
+
+### Next execution step — P2-004
+1. Review the automated Axe findings and perform manual accessibility acceptance: screen-reader names, keyboard focus order, contrast, Devanagari line rendering, reduced motion and mobile touch targets.
+2. Conduct owner review of the desktop/mobile visual hierarchy, division naming and Hindi labels; record any accepted v1.1 refinements.
+3. Validate on a physical Android device, a physical iOS device where available, and WebKit/Safari before treating device compatibility as closed.
+4. After UX acceptance, resume the isolated marketplace backend/data stream: canonical taxonomy, locality/source registry and consent-gated producer onboarding. Keep the existing image pipeline and image-operations dashboard isolated.
+5. Do not enable real accounts, live listing, checkout or money collection until behavioural RBAC/RLS, privacy, legal, security, payment, fulfilment, support and transaction gates are independently passed.
+
+**Governance:** The frontend preview remains a demonstration only. Production readiness remains `false`.
