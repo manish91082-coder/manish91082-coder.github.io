@@ -215,6 +215,7 @@ test("every role tab opens a populated product-style screen", async ({ page }) =
       const screen = page.locator("#gs-workspace-experience");
       await expect(screen, role + "/" + tab).toBeVisible();
       await expect(screen.locator(".gs-page-head h2").first()).not.toBeEmpty();
+      await expect(screen.locator("[data-gs-render-error]"), role + "/" + tab + " must not fall back to a render-error panel").toHaveCount(0);
       await expect(screen.locator(".gs-experience-banner")).toContainText("डेमो मोड");
       const text = await screen.innerText();
       expect(text.length, role + "/" + tab + " should not render a blank placeholder").toBeGreaterThan(120);
