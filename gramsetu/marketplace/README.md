@@ -25,9 +25,32 @@ GramSetu is a Madhya Pradesh village-origin B2C marketplace. It connects consume
 - **SOURCE-RECOVERY.md**: recovered prototype and catalogue lineage.
 - **PRODUCT-DATA-MODEL.md**: entity, state, transaction, access and AI design.
 
-## Design system baseline
+## Design system baseline — proposed v1.0 tokens
 
-Use Hindi-first language with familiar English technical terms, responsive mobile-first composition, forest green / leaf green, deep navy, restrained saffron or warm gold, and ivory / neutral product surfaces. The latest generated GramSetu homepage concept is a visual direction reference, not approved final copy.
+Use Hindi-first language with familiar English technical terms and a lightweight, mobile-first responsive PWA. The visual direction is trustworthy Madhya Pradesh origin, contemporary Indian commerce and rural enterprise.
+
+| Token | HEX | Use |
+|---|---|---|
+| Constitution Blue | #173F6B | Trust, navigation, headings |
+| Forest Green | #176B45 | Primary actions, producer/origin |
+| Leaf Green | #55A66B | Positive/supporting accents |
+| Saffron / Warm Gold | #E99A32 | Restrained discovery highlight |
+| Ivory | #FFFDF7 | Main canvas |
+| Soft Neutral | #F3F6F4 | Cards and page surfaces |
+| Charcoal | #1C2B31 | Body text |
+| Muted Grey | #65747B | Secondary text |
+| Food Accent | #B85B35 | Small food-section accents |
+| Arts/Craft Accent | #7656A5 | Small craft-section accents |
+
+Use mostly ivory/neutral surfaces, forest green and constitution blue as brand anchors, and restrained saffron. Category accents are navigation identifiers, not verification badges. Validate contrast/accessibility before release. The current generated homepage concept is a visual reference, not approved final copy.
+
+## Three product divisions
+
+1. **Village-Origin Products:** agricultural and non-agricultural items actually grown/made/processed/packed in MP villages by eligible individuals or organisations.
+2. **MP Local Special Foods:** locality-specific food specialities from villages, towns and cities; local authenticity is evidenced separately and rural origin is not mandatory.
+3. **MP Arts, Crafts & Handloom:** art forms, crafts, handicrafts and handloom from anywhere in Madhya Pradesh; village origin is not mandatory.
+
+One canonical SKU/listing may surface in multiple approved discovery channels, but it must never duplicate stock or order accounting. See the project-level Product Architecture v1.0 document for the complete category, source, Day-Zero, revenue, franchise, AI, legal and execution contract.
 
 ## Development guardrails
 
