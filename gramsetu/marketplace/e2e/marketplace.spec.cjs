@@ -230,6 +230,11 @@ test("operations image review shows 28 SKU-matched previews with rights warnings
   const cards = page.locator("[data-gs-image-card]");
   await expect(cards).toHaveCount(28);
   await expect(page.locator(".gs-image-warning")).toContainText("Human approval");
+  for (let i = 0; i < 28; i++) {
+    await cards.nth(i).scrollIntoViewIfNeeded();
+    await expect(cards.nth(i).locator("img")).toHaveJSProperty("complete", true);
+    await expect.poll(() => cards.nth(i).locator("img").evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  }
   const imageState = await page.locator("[data-gs-image-card] img").evaluateAll(images => ({
     count: images.length,
     loaded: images.filter(img => img.complete && img.naturalWidth > 0).length
@@ -249,7 +254,7 @@ test("dashboard dropdowns have usable defaults and demo forms remain local only"
     await expect(fields.nth(i)).not.toHaveValue("");
   }
   await expect(page.locator("#gs-district")).toHaveValue("Ujjain");
-  await page.locator("#gs-workspace-experience form[data-gs-form] button[type=submit]").click();
+  await page.locator("#gs-workspace-experience form[data-gs-form] .gs-action-row button:first-child").click();
   await expect(page.locator(".gs-form-result")).toContainText("कोई जानकारी server पर नहीं भेजी गई");
 });
 
