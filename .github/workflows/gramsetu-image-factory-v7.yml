@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       manifest_path:
-        description: Exact committed V7 retry manifest path
+        description: Exact committed V7 manifest path; guarded config-push uses the canonical EXECUTE-V7.json path
         required: true
         type: string
   push:
@@ -44,7 +44,7 @@ jobs:
           import json, os
           from pathlib import Path
           cfg=json.loads(Path("gramsetu/parallel-image-factory-v3/EXECUTE-V7.json").read_text(encoding="utf-8"))
-          requested=os.environ["GRAMSETU_REQUEST_MANIFEST"].strip()
+          requested=os.environ["GRAMSETU_REQUEST_MANIFEST"].strip() or canonical
           canonical=str(cfg["manifest_path"])
           if not requested or requested != canonical:
               raise SystemExit(f"V7_MANIFEST_CONFIG_MISMATCH: input={requested!r} canonical={canonical!r}")
