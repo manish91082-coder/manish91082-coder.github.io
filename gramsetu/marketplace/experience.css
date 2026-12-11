@@ -172,3 +172,24 @@
 .gs-legacy-more-row .gs-action{position:relative;z-index:13;pointer-events:auto;touch-action:manipulation}
 #gs-legacy-image-grid{position:relative;z-index:0;overflow:visible;isolation:isolate}
 .gs-legacy-image-card{position:relative;z-index:0}
+
+@media(max-width:760px){
+  .gs-legacy-more-row{
+    position:fixed;
+    left:50%;
+    bottom:78px;
+    transform:translateX(-50%);
+    z-index:250;
+    width:max-content;
+    max-width:calc(100vw - 28px);
+    margin:0;
+    padding:8px 10px;
+    border:1px solid rgba(23,63,107,.14);
+    border-radius:14px;
+    background:rgba(255,253,247,.97);
+    box-shadow:0 10px 28px rgba(15,42,35,.18);
+    backdrop-filter:blur(12px);
+    pointer-events:auto;
+  }
+  .gs-legacy-more-row .gs-action{min-height:42px;max-width:100%;white-space:nowrap}
+}
