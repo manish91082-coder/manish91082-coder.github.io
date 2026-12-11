@@ -1,8 +1,8 @@
 # GramSetu Marketplace: Product Data Model and Lifecycle
 
-**Version:** 0.1  
+**Version:** 0.2  
 **Date:** 11 December 2026  
-**Status:** Design baseline for isolated development only
+**Status:** Updated to align with GRAMSETU-PRODUCT-ARCHITECTURE-AND-EXECUTION-PLAN-v1.0.md; three-division taxonomy approved; schema implementation pending
 
 This document defines the commerce domain before production migrations are applied. It is intentionally stricter than the browser-local prototype.
 
@@ -225,3 +225,64 @@ Implement and test one complete route before broad feature expansion:
 10. Payment, refund and seller/partner settlement ledgers reconcile.
 
 Only after this flow passes desktop/mobile browser E2E, authorization negative tests, idempotency, monitoring and backup/restore checks should the product expand to more territories.
+
+
+## 10. Owner-approved three-division product taxonomy — v0.2
+
+The marketplace has three separate customer-facing product divisions over one shared canonical product, seller, SKU, listing and inventory engine.
+
+### 10.1 Division codes
+
+| Division code | Customer-facing division | Primary evidence rule |
+|---|---|---|
+| VILLAGE_ORIGIN | Village-Origin Products | Actual village activity such as grown, harvested, made, processed, packed or assembled must be evidenced. |
+| LOCAL_SPECIAL_FOOD | MP Local Special Foods | A food speciality must be evidenced as associated with the claimed MP locality (district/city/town/village/cluster); rural origin is not mandatory. |
+| MP_ARTS_CRAFTS_HANDLOOM | MP Arts, Crafts & Handloom | The maker/artisan/craft/handloom production and MP location must be evidenced; village origin is not mandatory. |
+
+### 10.2 Cross-cutting data fields
+
+The following are required design fields; they are not yet all implemented in the 49-table development schema:
+
+- product_division: one canonical primary division code.
+- category_code and subcategory_code: versioned taxonomy identifiers.
+- discovery_channels: approved set of storefront sections in which one canonical SKU/listing may appear.
+- locality_scope_type: STATE, REGION, DISTRICT, CITY, TOWN, BLOCK, VILLAGE, GRAM_PANCHAYAT, LOCALITY or CLUSTER.
+- locality_reference_id: reference to canonical geographic data, not free-text-only matching.
+- producer_activity: one or more evidenced activity stages.
+- origin_claim_ids: separately reviewed claims with exact process/location scope.
+- local_speciality_claim: separate claim and source/evidence for a locality-speciality food.
+- craft_claim: craft/handloom type, maker, technique/material and any registered GI claim evidence.
+- source_registry_id and source_snapshot_version: provenance of imported discovery references.
+- publication_consent_state: profile/public display permission; distinct from identity verification.
+- listing_eligibility_state: distinct from seed/reference and seller verification.
+
+### 10.3 One SKU, multiple discovery channels
+
+A product must not be duplicated to appear in two sections. A village SHG's namkeen may be discoverable in both Village-Origin and Local Special Foods, but it retains one SKU, one seller listing, one inventory source, one stock reservation and one order ledger. Discovery-channel membership is a controlled relationship, not a second commercial offer.
+
+### 10.4 Required Day-Zero data domains
+
+Maintain separate tables/collections or logically isolated records for:
+1. Taxonomy and MP geography reference data.
+2. Source registry with licence/terms, URL, collection date, source version and allowed use.
+3. Catalogue-family/reference records.
+4. Candidate businesses and producer leads, private until consent.
+5. Consented profiles and organisations.
+6. Verification cases, evidence and reviewer decisions.
+7. Producer sites, speciality/locality claims and craft claims.
+8. Product master and exact sellable SKUs.
+9. Product media and rights/approval.
+10. Seller listings, price validity, stock lots and service areas.
+
+### 10.5 Public visibility and orderability
+
+- REFERENCE_ONLY: may be shown as an attributed discovery reference; no seller assertion and no cart.
+- SOURCE_CANDIDATE / CONTACT_PENDING / CLAIM_INVITED: private intake states; not a public active seller.
+- CONSENTED_PROFILE: public profile only within the granted consent scope; not automatically a verified seller.
+- IDENTITY_VERIFIED / LOCATION_VERIFIED / ORIGIN_OR_SPECIALITY_VERIFIED: distinct evidence states.
+- LISTING_APPROVED: product-level and seller-level reviews passed; still not orderable without authorised current price, live stock, fulfilment and media/compliance requirements.
+- ACTIVE_ORDERABLE: all configured publication, inventory and serviceability gates pass.
+
+### 10.6 Schema implementation note
+
+The current marketplace development schema was created before this owner clarification. Do not imply product_division, discovery_channels, locality-speciality/craft claims or source registry are already fully represented. Prepare a forward-only migration 0005 on the isolated Neon development branch after schema review; test data migration and RLS before applying to any production branch.
