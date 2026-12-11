@@ -2,7 +2,7 @@ name: GramSetu Marketplace Browser QA
 
 on:
   push:
-    branches: [main]
+    branches: [main, gramsetu-marketplace-experience-v2]
     paths:
       - "gramsetu/marketplace/**"
       - ".github/workflows/gramsetu-marketplace-browser-e2e.yml"
@@ -41,8 +41,15 @@ jobs:
         working-directory: gramsetu/marketplace/e2e
         env:
           CI: "true"
-          GRAMSETU_BASE_URL: https://manish91082-coder.github.io/gramsetu/marketplace/
-        run: npm test
+        run: |
+          python3 -m http.server 4173 --directory ../../../ > /tmp/gramsetu-pages-mirror.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --silent --fail http://127.0.0.1:4173/gramsetu/marketplace/ > /dev/null; then break; fi
+            sleep 1
+          done
+          GRAMSETU_BASE_URL=http://127.0.0.1:4173/gramsetu/marketplace/ npm test
 
       - name: Upload browser evidence
         if: always()
