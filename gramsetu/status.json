@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-11T10:18:18.141Z",
+  "updated_at": "2026-12-11T11:37:49.390Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V2.5 canary run 48759269059 completed: 20/20 shards, aggregate and Neon sync SUCCESS; 4 review-only WebP candidates, 16 no-clean-match/pending, 0 production-approved. Active grid: 678 visible / 586 hosted WebP / 92 external-only; 414 hosted unique previews remain. Search path: COMMONS-FOCUSED-V2.5; SKU-FORM-GATES-v7 enforced; all 4 new previews remain brand/form PENDING and rights UNKNOWN.",
+  "site_status": "V2.5 manual pixel/source QA reconciled: KBR-01-007 and MP-0156 rejected; KBR-01-014 and LOCAL-0032 retained preview-only. Active grid: 676 visible / 584 hosted WebP / 92 external-only; 416 remaining to 1,000. Rights-cleared and production-approved: 0.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -2022,13 +2022,17 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48759269059/gallery/images/KBR-01-007.webp",
       "source_page_url": "https://www.bigbasket.com/pd/40206347/heritage-probiotic-curd-400-g-cup/",
       "source_title": "Buy Heritage Probiotic Curd Online at Best Price of Rs 49 - bigbasket",
-      "asset_status": "WEBP_READY",
-      "visual_brand_status": "PENDING",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "asset_status": "REJECTED",
+      "visual_brand_status": "REJECT",
+      "brand_status": "REJECT",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48759269059",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48759269059/gallery/images/KBR-01-007.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48759269059/gallery/images/KBR-01-007.webp",
+      "review_status": "MANUAL_PIXEL_QA_REJECT",
+      "manual_pixel_qa_status": "REJECTED",
+      "manual_pixel_qa_reason": "Visible Heritage brand/logo and retail curd tub/package; not a brand-free product-only image.",
+      "manual_pixel_qa_at": "2026-12-11T11:37:49.390Z"
     },
     {
       "product_id": "KBR-01-008",
@@ -2128,12 +2132,17 @@
       "source_page_url": "https://kitchenflavours.net/coriander-flavoured-buttermilk/",
       "source_title": "Coriander Flavoured Buttermilk",
       "asset_status": "WEBP_READY",
-      "visual_brand_status": "PENDING",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "visual_brand_status": "PASS",
+      "brand_status": "PASS",
+      "product_form_status": "PASS",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48759269059",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48759269059/gallery/images/KBR-01-014.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48759269059/gallery/images/KBR-01-014.webp",
+      "review_status": "VISUAL_QA_HOLD",
+      "pixel_review_status": "PENDING_REVIEW",
+      "manual_pixel_qa_status": "RETAINED_PREVIEW_ONLY",
+      "manual_pixel_qa_reason": "Coriander buttermilk in two glasses, no visible brand. Lifestyle composition/decor props and missing licence keep product-only suitability and rights pending.",
+      "manual_pixel_qa_at": "2026-12-11T11:37:49.390Z"
     },
     {
       "product_id": "KBR-01-016",
@@ -8233,12 +8242,22 @@
       "source_page_url": "https://commons.wikimedia.org/wiki/File:Banana_Chips_from_India.jpg",
       "source_title": "Banana Chips from India.jpg",
       "asset_status": "WEBP_READY",
-      "visual_brand_status": "PENDING",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
-      "rights_status": "UNKNOWN",
+      "visual_brand_status": "PASS",
+      "brand_status": "PASS",
+      "product_form_status": "PASS",
+      "rights_status": "PENDING_REVIEW",
       "batch_id": "GRAMSETU-V7-RUN-48759269059",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48759269059/gallery/images/LOCAL-0032.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48759269059/gallery/images/LOCAL-0032.webp",
+      "review_status": "VISUAL_QA_PASS",
+      "pixel_review_status": "PASS",
+      "creator": "Barthateslisa",
+      "license_name": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "match_scope": "product_type_reference_only",
+      "provenance_status": "UNVERIFIED_LOCAL_ORIGIN",
+      "manual_pixel_qa_status": "RETAINED_PRODUCT_TYPE_PREVIEW_ONLY",
+      "manual_pixel_qa_reason": "Unbranded banana chips. CC BY-SA 4.0 attribution and ShareAlike obligations recorded; Burhanpur provenance unverified.",
+      "manual_pixel_qa_at": "2026-12-11T11:37:49.390Z"
     },
     {
       "product_id": "LOCAL-0035",
@@ -9957,13 +9976,17 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48759269059/gallery/images/MP-0156.webp",
       "source_page_url": "https://commons.wikimedia.org/wiki/File%3ASamosa_with_tamarind_chutney_and_tomato_sauce.jpg",
       "source_title": "Samosa with tamarind chutney and tomato sauce.jpg",
-      "asset_status": "WEBP_READY",
+      "asset_status": "REJECTED",
       "visual_brand_status": "PENDING",
       "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-48759269059",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48759269059/gallery/images/MP-0156.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/48759269059/gallery/images/MP-0156.webp",
+      "review_status": "MANUAL_PIXEL_QA_REJECT",
+      "manual_pixel_qa_status": "REJECTED",
+      "manual_pixel_qa_reason": "Samosa meal with chutney bowls, not an isolated tomato sauce/chutney product.",
+      "manual_pixel_qa_at": "2026-12-11T11:37:49.390Z"
     },
     {
       "product_id": "MP-0157",
@@ -12001,7 +12024,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Verify exact-main V7 Code Preflight after the current status/continuity commits; complete pixel/source provenance review of the four V2.5 preview candidates; reconcile the media-assets ledger separately; then prepare a fresh 50-SKU cohort with explicit 100% SKU-form rule coverage.",
+  "next_resume_step": "Prepare a fresh immutable 50-SKU scope only after exact-main V7 preflight, explicit SKU-form rule coverage for every selected ID, unused strategy attempts, exact rejected-source exclusions, and GitHub/Neon/HTML/Pages reconciliation.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -14098,12 +14121,12 @@
     }
   },
   "next_execution_plan": {
-    "version": "GRAMSETU-1000-PREVIEW-RECOVERY-V2.4.3",
+    "version": "GRAMSETU-1000-PREVIEW-RECOVERY-V2.4.4",
     "target_hosted_unique_sku_webps": 1000,
-    "current_hosted_unique_sku_webps": 586,
-    "remaining": 414,
-    "phase": "V2.5_CANDIDATE_REVIEW_AND_FRESH_50_WAVE_GATE",
-    "wave_policy": "V2.4 and V2.5 20-SKU canaries completed; next fresh 50-SKU wave only after exact-main preflight, candidate source review, rule coverage and GitHub/Neon/HTML/Pages reconciliation.",
+    "current_hosted_unique_sku_webps": 584,
+    "remaining": 416,
+    "phase": "V2.5_MANUAL_QA_RECONCILED_FRESH_50_SCOPE_PREPARATION",
+    "wave_policy": "Fresh immutable 50-SKU scope only after exact-main preflight, manual QA exclusions, 100% explicit SKU-form rule coverage, unused attempts, exact source exclusions and GitHub/Neon/HTML/Pages reconciliation.",
     "no_quality_gate_relaxation": true,
     "no_auto_production_promotion": true,
     "no_duplicate_or_historical_path_counting": true
@@ -14205,22 +14228,22 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-11T10:18:18.141Z",
+    "at": "2026-12-11T11:37:49.390Z",
     "last_image_wave_run_id": 48759269059,
-    "last_image_wave_status": "SUCCESS_20_OF_20_SHARDS_AGGREGATE_NEON_SYNC_PAGES_SUCCESS",
+    "last_image_wave_status": "SUCCESS_20_OF_20_SHARDS_AGGREGATE_NEON_SYNC_PAGES_SUCCESS_MANUAL_QA_RECONCILED",
     "last_image_wave_requested_skus": 20,
     "last_image_wave_candidate_webps": 4,
     "last_image_wave_no_clean_match": 16,
     "last_image_wave_production_approved": 0,
-    "latest_code_preflight_run_id": 48759111221,
-    "latest_code_preflight_status": "SUCCESS_ON_PRIOR_SHA_ONLY",
-    "latest_pages_deployment_run_id": 48759610050,
-    "latest_pages_deployment_status": "SUCCESS",
+    "latest_code_preflight_run_id": 48762367340,
+    "latest_code_preflight_status": "SUCCESS_ON_BASE_SHA",
+    "latest_pages_deployment_run_id": 48762365283,
+    "latest_pages_deployment_status": "SUCCESS_ON_BASE_SHA",
     "current_active_grid": {
-      "visible": 678,
-      "github_hosted_webp": 586,
+      "visible": 676,
+      "github_hosted_webp": 584,
       "external_only": 92,
-      "remaining_to_1000": 414
+      "remaining_to_1000": 416
     },
     "neon_snapshot_updated_at": "2026-12-11T10:01:03.592Z",
     "v24_canary_run_id": 48755561616,
@@ -14231,7 +14254,7 @@
     "rights_cleared": 0,
     "human_approved": 0,
     "production_eligible": 0,
-    "next_action": "Exact-main V7 Code Preflight must pass; review the 4 V2.5 candidate images and provenance; do not scale until all four-system release gates and the separate media-assets reconciliation are green.",
+    "next_action": "This audit/status commit triggers a new exact-main preflight and Pages build. Only then prepare a fresh immutable 50-SKU cohort with 100% explicit SKU-form rules, unused attempts, and exact rejected-source exclusions. Stale auto-retry trigger is paused.",
     "v24_canary_rule_coverage": "20/20",
     "v24_canary_search_strategy_version": "OPENVERSE-COMMONS-V2.4",
     "v24_canary_candidate_webps": 1,
@@ -14239,9 +14262,26 @@
     "candidate_ledger_hosted_union_unique_skus": 597,
     "candidate_ledger_hosted_union_not_active_grid": 11,
     "last_image_wave_search_strategy_version": "COMMONS-FOCUSED-V2.5",
-    "latest_code_preflight_sha": "e7e7fe5bd91a94d86ecdf13694f9c30ca274400b",
+    "latest_code_preflight_sha": "ff672467093044b9925f65e47ffda2c48db82fd8",
     "exact_main_preflight_verified": false,
-    "latest_pages_deployment_sha": "72fc58b327a72c4c94c92190a7e5a35772d5ccbc"
+    "latest_pages_deployment_sha": "ff672467093044b9925f65e47ffda2c48db82fd8",
+    "candidate_ledger": {
+      "rows": 2825,
+      "unique_skus": 796,
+      "webp_ready_unique": 573,
+      "remote_candidate_unique": 631,
+      "rejected_unique": 383
+    },
+    "media_assets_ledger": {
+      "rows": 102,
+      "unique_skus": 89,
+      "html_embedded_unique": 81,
+      "rights_cleared_unique": 0
+    },
+    "manual_pixel_qa_run_id": 48759269059,
+    "manual_pixel_qa_candidates": 4,
+    "manual_pixel_qa_rejected": 2,
+    "manual_pixel_qa_retained_review_only": 2
   },
   "visual_brand_screen_candidates": 697,
   "v7_2_benchmark": {
@@ -14372,7 +14412,14 @@
     "commons_license_sample": "CC BY-SA 4.0",
     "search_strategy_version": "COMMONS-FOCUSED-V2.5",
     "v24_canary_rule_coverage": "20/20",
-    "product_form_rules_count_at_sync": 41
+    "product_form_rules_count_at_sync": 41,
+    "manual_pixel_qa": {
+      "audit_path": "gramsetu/parallel-image-factory-v3/runs/48759269059/gallery/MANUAL-PIXEL-SOURCE-QA-AUDIT.json",
+      "audited_candidates": 4,
+      "rejected": 2,
+      "retained_review_only": 2,
+      "production_approved": 0
+    }
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -14521,7 +14568,9 @@
     "LOCAL-0043",
     "MP-0070",
     "MP-0076",
-    "OPP-0048"
+    "OPP-0048",
+    "KBR-01-007",
+    "MP-0156"
   ],
   "qa_hold_candidates": [
     {
@@ -15040,7 +15089,7 @@
     "source_audit_method": "Source-page product identity and SKU semantic check. Pixel-level visual inspection is not claimed."
   },
   "dashboard_reconciliation": {
-    "as_of": "2026-12-11T10:01:06.900614+00:00",
+    "as_of": "2026-12-11T11:37:49.390Z",
     "source_of_truth": "Neon live SQL reconciliation; media, candidate, and production ledgers are separate and never summed.",
     "master_catalogue": {
       "total_skus": 1203,
@@ -15050,38 +15099,38 @@
       "ai_concept_skus_separate": 93
     },
     "media_assets_ledger": {
-      "rows": 100,
-      "unique_skus": 87,
+      "rows": 102,
+      "unique_skus": 89,
       "html_embedded_rows": 87,
       "html_embedded_unique_skus": 81,
       "product_brand_pass_unique_skus": 75,
-      "rights_pending_unique_skus": 81,
+      "rights_pending_unique_skus": 89,
       "rights_cleared_unique_skus": 0,
-      "sha256_verified_rows": 66,
-      "sha256_verified_unique_skus": 53,
-      "preview_only_rows": 100,
-      "preview_only_unique_skus": 87,
+      "sha256_verified_rows": 68,
+      "sha256_verified_unique_skus": 55,
+      "preview_only_rows": 102,
+      "preview_only_unique_skus": 89,
       "production_bucket_objects": 0
     },
     "image_candidate_ledger": {
       "rows": 2825,
       "unique_skus": 796,
       "html_embedded_unique_skus": 81,
-      "webp_ready_unique_skus": 575,
-      "rejected_unique_skus": 382,
+      "webp_ready_unique_skus": 573,
+      "rejected_unique_skus": 383,
       "status_rows": {
         "HTML_EMBEDDED": 134,
         "PENDING": 32,
-        "REJECTED": 790,
-        "REMOTE_CANDIDATE": 1022,
-        "WEBP_READY": 847
+        "REJECTED": 795,
+        "REMOTE_CANDIDATE": 1019,
+        "WEBP_READY": 845
       },
       "status_unique_skus": {
         "HTML_EMBEDDED": 81,
         "PENDING": 23,
-        "REJECTED": 382,
-        "REMOTE_CANDIDATE": 633,
-        "WEBP_READY": 575
+        "REJECTED": 383,
+        "REMOTE_CANDIDATE": 631,
+        "WEBP_READY": 573
       },
       "webp_hashed_rows": 2715,
       "webp_unique_hashes": 1408,
@@ -15105,7 +15154,9 @@
       "commons_license_sample": "CC BY-SA 4.0",
       "rights_status": "UNKNOWN",
       "production_eligible": 0,
-      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48759269059/gallery/"
+      "gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48759269059/gallery/",
+      "manual_pixel_qa_rejected": 2,
+      "manual_pixel_qa_retained_review_only": 2
     },
     "latest_candidate_grid": {
       "snapshot_records": 269,
@@ -15159,16 +15210,16 @@
       "asset_status_rows": {
         "HTML_EMBEDDED": 134,
         "PENDING": 32,
-        "REJECTED": 790,
-        "REMOTE_CANDIDATE": 1022,
-        "WEBP_READY": 847
+        "REJECTED": 795,
+        "REMOTE_CANDIDATE": 1019,
+        "WEBP_READY": 845
       },
       "asset_status_unique_skus": {
         "HTML_EMBEDDED": 81,
         "PENDING": 23,
-        "REJECTED": 382,
-        "REMOTE_CANDIDATE": 633,
-        "WEBP_READY": 575
+        "REJECTED": 383,
+        "REMOTE_CANDIDATE": 631,
+        "WEBP_READY": 573
       },
       "review_status_rows": {
         "VISUAL_QA_PASS": 24,
@@ -15177,8 +15228,60 @@
         "UNVERIFIED_CANDIDATE_ONLY": 115,
         "UNCLASSIFIED": 46
       },
-      "qa_rejected_product_ids": 117,
-      "note": "One selected candidate per SKU; preview-only, not production approval."
+      "qa_rejected_product_ids": [
+        "CRAFT-0056",
+        "KBR-01-013",
+        "KBR-01-016",
+        "KBR-01-017",
+        "KBR-01-035",
+        "KBR-01-055",
+        "KBR-01-076",
+        "KBR-02-023",
+        "KBR-03-010",
+        "KBR-04-004",
+        "MP-0039",
+        "MP-0058",
+        "MP-0066",
+        "MP-0071",
+        "MP-0073",
+        "MP-0107",
+        "MP-0109",
+        "MP-0135",
+        "MP-0159",
+        "MP-0171",
+        "MP-0244",
+        "MP-0253",
+        "OPP-0038",
+        "OPP-0039",
+        "OPP-0041",
+        "OPP-0043",
+        "OPP-0044",
+        "OPP-0049",
+        "OPP-0058",
+        "OPP-0110",
+        "KBR-02-055",
+        "KBR-02-077",
+        "KBR-02-100",
+        "KBR-03-042",
+        "KBR-04-019",
+        "KBR-04-073",
+        "KBR-04-082",
+        "KBR-04-085",
+        "KBR-04-093",
+        "KBR-04-096",
+        "KBR-04-099",
+        "KBR-04-100",
+        "KBR-05-020",
+        "KBR-05-072",
+        "KBR-06-100",
+        "LOCAL-0043",
+        "MP-0070",
+        "MP-0076",
+        "OPP-0048",
+        "KBR-01-007",
+        "MP-0156"
+      ],
+      "note": "One selected candidate per SKU after hard rejection and manual pixel-QA exclusions. Preview-only, not production approval."
     },
     "source_reject_filter": {
       "source_rejected_skus_total": 136,
@@ -15575,11 +15678,11 @@
     "candidate_ledger_rows": 2825,
     "candidate_ledger_unique_skus": 796,
     "candidate_ledger_html_embedded_unique_skus": 81,
-    "candidate_ledger_webp_ready_unique_skus": 575,
-    "candidate_ledger_rejected_unique_skus": 382,
-    "candidate_visible_unique_skus": 678,
+    "candidate_ledger_webp_ready_unique_skus": 573,
+    "candidate_ledger_rejected_unique_skus": 383,
+    "candidate_visible_unique_skus": 676,
     "html_product_brand_pass_unique_skus": 75,
-    "html_rights_pending_unique_skus": 81,
+    "html_rights_pending_unique_skus": 89,
     "html_rights_cleared_unique_skus": 0,
     "production_eligible": 0,
     "as_of": "2026-12-11",
@@ -15587,74 +15690,83 @@
     "qa_rejected_skus_with_alternative_candidates": 125,
     "qa_rejected_skus_still_hidden": 52,
     "main_html_static_sku_image_refs": 79,
-    "main_html_dynamic_candidate_cards": 678,
-    "main_html_unique_sku_images": 678,
+    "main_html_dynamic_candidate_cards": 676,
+    "main_html_unique_sku_images": 676,
     "main_html_static_img_tags": 156,
-    "main_html_estimated_img_tags": 834,
+    "main_html_estimated_img_tags": 832,
     "github_image_count_basis": "tracked Git tree plus current gallery images staged by this run; shard artifacts excluded",
     "github_webp_file_paths": 1557,
     "github_unique_webp_sku_ids": 752,
-    "candidate_ledger_webp_ready_rows": 847,
-    "candidate_ledger_remote_candidate_rows": 1022,
-    "candidate_ledger_rejected_rows": 790,
+    "candidate_ledger_webp_ready_rows": 845,
+    "candidate_ledger_remote_candidate_rows": 1019,
+    "candidate_ledger_rejected_rows": 795,
     "candidate_ledger_pending_rows": 32,
     "candidate_ledger_html_embedded_rows": 134,
-    "candidate_ledger_remote_candidate_unique_skus": 633,
+    "candidate_ledger_remote_candidate_unique_skus": 631,
     "candidate_ledger_pending_unique_skus": 23,
-    "candidate_grid_hosted_webp_unique_skus": 586,
+    "candidate_grid_hosted_webp_unique_skus": 584,
     "candidate_grid_external_source_only_unique_skus": 92,
-    "candidate_grid_hosted_webp_paths_verified": 586,
+    "candidate_grid_hosted_webp_paths_verified": 584,
     "github_repo_webp_file_paths": 1557,
     "github_repo_unique_webp_sku_ids": 752,
     "github_repo_duplicate_or_retry_webp_paths": 805,
     "github_repo_file_ids_also_in_visible_candidates": 629,
     "github_repo_file_ids_hidden_by_qa": 85,
     "visible_skus_with_older_local_file_but_remote_current_source": 118,
-    "main_html_hosted_webp_unique_skus": 586,
+    "main_html_hosted_webp_unique_skus": 584,
     "main_html_external_source_only_unique_skus": 92,
     "human_approved": 0,
     "reconciliation_basis": "Current GitHub recursive tree (all gramsetu .webp paths) + canonical status.json candidate set + live page rendering. Only currently selected candidate URLs that resolve to tracked GitHub WebP files count as hosted previews. Older files for 118 visible SKUs are not auto-selected because their prior QA/source provenance is not guaranteed.",
-    "reconciliation_note": "Canonical GitHub status and Neon snapshot reconciled after V7 run 48759269059: active grid 678 visible / 586 hosted WebP / 92 external-only; 414 hosted previews remain. Neon candidate-ledger hosted union is 597; 11 historical/hidden candidate SKUs are not selected in the active grid. Rights-cleared, human-approved and production-eligible remain 0.",
-    "remaining_hosted_to_1000": 414,
-    "candidate_ledger_hosted_union_unique_skus": 597,
-    "candidate_ledger_hosted_union_not_active_grid": 11
+    "reconciliation_note": "Manual pixel/source audit of V2.5 run 48759269059: KBR-01-007 and MP-0156 rejected; KBR-01-014 and LOCAL-0032 retained preview-only. Active grid 676 visible / 584 hosted / 92 external-only / 416 remaining. Candidate and media ledgers are separate; rights-cleared, human-approved and production-eligible remain zero.",
+    "remaining_hosted_to_1000": 416,
+    "candidate_ledger_hosted_union_unique_skus": 595,
+    "candidate_ledger_hosted_union_not_active_grid": 11,
+    "media_assets_rows": 102,
+    "media_assets_unique_skus": 89,
+    "media_assets_sha256_verified_rows": 68,
+    "media_assets_sha256_verified_unique_skus": 55,
+    "manual_pixel_qa_run_id": 48759269059,
+    "manual_pixel_qa_rejected_unique_skus": 2,
+    "manual_pixel_qa_retained_review_skus": 2,
+    "manual_pixel_qa_audit_path": "gramsetu/parallel-image-factory-v3/runs/48759269059/gallery/MANUAL-PIXEL-SOURCE-QA-AUDIT.json",
+    "rights_cleared": 0
   },
   "candidate_ledger": {
     "rows": 2825,
     "unique_skus": 796,
     "html_embedded_unique_skus": 81,
-    "webp_ready_unique_skus": 575,
-    "rejected_unique_skus": 382,
+    "webp_ready_unique_skus": 573,
+    "rejected_unique_skus": 383,
     "status_rows": {
       "HTML_EMBEDDED": 134,
       "PENDING": 32,
-      "REJECTED": 790,
-      "REMOTE_CANDIDATE": 1022,
-      "WEBP_READY": 847
+      "REJECTED": 795,
+      "REMOTE_CANDIDATE": 1019,
+      "WEBP_READY": 845
     },
     "status_unique_skus": {
       "HTML_EMBEDDED": 81,
       "PENDING": 23,
-      "REJECTED": 382,
-      "REMOTE_CANDIDATE": 633,
-      "WEBP_READY": 575
+      "REJECTED": 383,
+      "REMOTE_CANDIDATE": 631,
+      "WEBP_READY": 573
     },
     "webp_hashed_rows": 2715,
     "webp_unique_hashes": 1408,
     "html_embedded_hashed_rows": 128
   },
   "media_assets_ledger": {
-    "rows": 100,
-    "unique_skus": 87,
+    "rows": 102,
+    "unique_skus": 89,
     "html_embedded_rows": 87,
     "html_embedded_unique_skus": 81,
     "product_brand_pass_unique_skus": 75,
-    "rights_pending_unique_skus": 81,
+    "rights_pending_unique_skus": 89,
     "rights_cleared_unique_skus": 0,
-    "sha256_verified_rows": 66,
-    "sha256_verified_unique_skus": 53,
-    "preview_only_rows": 100,
-    "preview_only_unique_skus": 87,
+    "sha256_verified_rows": 68,
+    "sha256_verified_unique_skus": 55,
+    "preview_only_rows": 102,
+    "preview_only_unique_skus": 89,
     "production_bucket_objects": 0
   },
   "main_html_image_unique_skus": 81,
@@ -15946,7 +16058,8 @@
     "MP-0015",
     "OPP-0084",
     "FRD-051",
-    "KBR-04-009"
+    "KBR-04-009",
+    "KBR-01-007"
   ],
   "manual_source_reject_reasons": {
     "FRD-063": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed.",
@@ -16024,7 +16137,7 @@
     "OPP-0063": "Orange squash is shown in a branded Green Leaves retail bottle; brand and packaging disallowed.",
     "LOCAL-0067": "Editorial source is about Indore poha-jalebi, not the Jabalpur-specific SKU; locality/source mismatch and rights unknown. Additional V7 interim source exclusion: Plain white poha source does not establish the combined Jabalpur poha-jalebi SKU or its local identity.",
     "FRD-018": "Full-resolution pixel audit shows visible OotyMart retailer watermark; asset rejected under brand-free policy.",
-    "MP-0156": "Full-resolution pixel audit shows only a labelled tomato-chutney retail pouch; user requires product-only imagery, not packaging.",
+    "MP-0156": "Manual V2.5 pixel/source audit 2026-12-11: Commons source depicts samosa with two chutney bowls, not an isolated tomato sauce/chutney product. Earlier labelled TradeIndia pouch source remains rejected.",
     "OPP-0010": "Full-resolution pixel audit shows Amaro branded retail packet/logo; asset rejected under brand-free policy.",
     "KBR-04-086": "Image is a Microbit/electronics smart-farming kit, not the regenerative-farming SKU.",
     "KBR-02-117": "Image is decorative gift-box/packaging presentation; user requires product-only, non-packaging images.",
@@ -16035,7 +16148,8 @@
     "OPP-0066": "Image carries visible SK Food Cold Storage watermark and appears in clear packaging; watermark/packaging prohibited.",
     "MP-0015": "Loose bamboo sticks are raw material, not the Dewas Bamboo artisan-collection product form. Additional active V7 source exclusion: Bamboo spares/crafting kit listing does not establish a finished Dewas artisan-collection product.",
     "OPP-0084": "Image is a branded Khawa Preservatives retail pouch, not product-only khoya.",
-    "FRD-051": "Manual policy review 2026-12-11: source title identifies a Butterfly-branded 5L floor-cleaner bottle/can listing. BRAND-FREE-v2 requires an unbranded product-only photograph and disallows bottles/containers/retail packaging. Reject this exact IndiaMART source and its hosted WebP; keep FRD-051 retryable for a different unpackaged, unbranded source."
+    "FRD-051": "Manual policy review 2026-12-11: source title identifies a Butterfly-branded 5L floor-cleaner bottle/can listing. BRAND-FREE-v2 requires an unbranded product-only photograph and disallows bottles/containers/retail packaging. Reject this exact IndiaMART source and its hosted WebP; keep FRD-051 retryable for a different unpackaged, unbranded source.",
+    "KBR-01-007": "Manual V2.5 pixel/source audit 2026-12-11: visible Heritage logo/brand and retail curd tub/package. Rejected under the brand-free product-only rule."
   },
   "manual_source_reject_sources": {
     "CRAFT-0057": [
@@ -16848,6 +16962,11 @@
         "source_title": "Red Original Taste Tomato Chutney For Eating at Best Price in Ulhasnagar | Mahavir Enterprises",
         "source_page_url": "https://www.tradeindia.com/products/original-taste-tomato-chutney-for-eating-8364546.html",
         "reason": "Full-resolution pixel audit shows only a labelled tomato-chutney retail pouch; user requires product-only imagery, not packaging."
+      },
+      {
+        "source_title": "Samosa with tamarind chutney and tomato sauce.jpg",
+        "source_page_url": "https://commons.wikimedia.org/wiki/File:Samosa_with_tamarind_chutney_and_tomato_sauce.jpg",
+        "reason": "Manual V2.5 pixel/source audit 2026-12-11: Commons source depicts samosa with two chutney bowls, not an isolated tomato sauce/chutney product. Earlier labelled TradeIndia pouch source remains rejected."
       }
     ],
     "OPP-0010": [
@@ -16942,6 +17061,13 @@
         "source_title": "10TPD Commercial Bio CNG Plant / BioCBG PLANT Manufacturer & Seller in ...",
         "source_page_url": "https://www.aajjo.com/product/10tpd-commercial-bio-cng-plant-biocbg-plant-in-surat-biofics-private-limited-2",
         "reason": "Image depicts a commercial Bio-CNG plant/equipment rather than bottled Bio-CNG and shows BioCNG marks on tanks. Wrong product form and visible brand mark; exact source rejected."
+      }
+    ],
+    "KBR-01-007": [
+      {
+        "source_title": "Buy Heritage Probiotic Curd Online at Best Price of Rs 49 - bigbasket",
+        "source_page_url": "https://www.bigbasket.com/pd/40206347/heritage-probiotic-curd-400-g-cup/",
+        "reason": "Manual V2.5 pixel/source audit 2026-12-11: visible Heritage logo/brand and retail curd tub/package. Rejected under the brand-free product-only rule."
       }
     ]
   },
@@ -17056,22 +17182,25 @@
   },
   "neon_reconciliation": {
     "snapshot_key": "current",
-    "updated_at": "2026-12-11T10:01:03.592Z",
-    "visible_unique_skus": 678,
-    "hosted_webp_unique_skus": 586,
+    "updated_at": "2026-12-11T11:37:49.390Z",
+    "visible_unique_skus": 676,
+    "hosted_webp_unique_skus": 584,
     "external_only_unique_skus": 92,
-    "remaining_to_1000": 414,
+    "remaining_to_1000": 416,
     "production_eligible": 0,
-    "status": "SNAPSHOT_ACTIVE_GRID_MATCH_LEDGER_HISTORY_RETAINED",
-    "note": "Snapshot payload synced from canonical status after V7 run 48759269059: active grid 678 visible / 586 hosted WebP / 92 external-only; 414 hosted unique SKUs remain. Candidate-ledger hosted union is 597; 11 historical/hidden SKUs remain outside the active grid by QA/provenance selection. Rights and human approval remain pending.",
+    "status": "MANUAL_PIXEL_QA_RECONCILED_PENDING_PUBLIC_SNAPSHOT_PUBLISH",
+    "note": "Manual pixel QA: 2 rejected, 2 retained preview-only. Candidate and media ledgers separate. Snapshot publication will follow the canonical audit commit.",
     "latest_run_id": "48759269059",
     "candidate_ledger_rows": 2825,
     "candidate_ledger_unique_skus": 796,
-    "candidate_ledger_webp_ready_unique_skus": 575,
+    "candidate_ledger_webp_ready_unique_skus": 573,
     "media_assets_html_embedded_unique_skus": 81,
     "candidate_ledger_html_embedded_unique_skus": 81,
-    "candidate_ledger_hosted_union_unique_skus": 597,
-    "candidate_ledger_hosted_union_not_active_grid": 11
+    "candidate_ledger_hosted_union_unique_skus": 595,
+    "candidate_ledger_hosted_union_not_active_grid": 11,
+    "media_assets_rows": 102,
+    "media_assets_unique_skus": 89,
+    "media_assets_rights_cleared_unique_skus": 0
   },
   "next_validation": {
     "status": "COMPLETED_CANDIDATE_ONLY_AUDIT_REQUIRED",
@@ -17178,14 +17307,17 @@
   "candidate_grid_hosted_webp_unique_skus": 586,
   "candidate_grid_external_source_only_unique_skus": 92,
   "publication_count_semantics": {
-    "visible_candidate_skus": 678,
-    "hosted_github_webp_preview_skus": 586,
+    "visible_candidate_skus": 676,
+    "hosted_github_webp_preview_skus": 584,
     "external_source_only_candidate_skus": 92,
     "production_approved_skus": 0,
     "repo_webp_file_paths": 1557,
     "repo_unique_sku_filenames": 752,
     "duplicate_or_retry_file_paths": 805,
-    "note": "Generated files, unique SKU images, hosted preview candidates, external source references, and production-approved images are separate counts. Only selected candidate URLs resolving to tracked GitHub WebP files count as hosted previews."
+    "note": "Generated files, unique SKU images, hosted preview candidates, external source references, and production-approved images are separate counts. Only selected candidate URLs resolving to tracked GitHub WebP files count as hosted previews.",
+    "remaining_hosted_unique_sku_previews": 416,
+    "manual_pixel_qa_rejected_skus": 2,
+    "manual_pixel_qa_retained_review_skus": 2
   },
   "count_reconciliation_updated_at": "2026-12-10T09:41:02.159Z",
   "legacy_metric_semantics": {
@@ -17724,7 +17856,7 @@
     "note": "These 409 are not automatically eligible; pending state, hosted-preview coverage, active-run and strategy-version checks still apply."
   },
   "strategy_v2_canary": {
-    "status": "COMPLETED_REVIEW_ONLY",
+    "status": "COMPLETED_MANUAL_QA_RECONCILED",
     "strategy_version": "COMMONS-FOCUSED-V2.5",
     "requested_skus": 20,
     "selected_ids": [
@@ -17756,7 +17888,10 @@
     "run_id": 48759269059,
     "candidate_webps": 4,
     "no_clean_match": 16,
-    "production_eligible": 0
+    "production_eligible": 0,
+    "manual_pixel_qa_rejected": 2,
+    "manual_pixel_qa_retained_review_only": 2,
+    "rights_cleared": 0
   },
   "strategy_v2_1_canary": {
     "strategy_version": "OPENVERSE-COMMONS-V2-OCRFIX",
