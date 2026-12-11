@@ -382,7 +382,7 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             "rights_cleared":0,
             "human_approved":0,
             "production_eligible":0,
-            "next_action":"Keep the stale V2.3 dispatcher paused. Build a fresh 20-SKU V2.4 strategy manifest with explicit SKU rules and search_strategy_version=OPENVERSE-COMMONS-V2.4; obtain exact-main preflight and reconcile GitHub, Neon, HTML and Pages before dispatch."
+            "next_action":f"Review {search_strategy_version} provider yield before scaling: {len(results.get('published',[]))} hosted candidate(s), {len(results.get('pending',[]))} no-clean-match/pending; inspect provider diagnostics, source precision, product form, brand and rights. Do not scale until a controlled follow-up wave improves yield and all GitHub/Neon/HTML/Pages gates are green."
         })
         status["latest_execution_checkpoint"]=checkpoint
         neon=status.get("neon_reconciliation",{})
@@ -412,7 +412,7 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             f"{len(results.get('pending',[]))} no-clean-match/pending, 0 production-approved. "
             f"Active grid: {visible_count} visible / {hosted_webp_count} hosted WebP / "
             f"{external_source_only_count} external-only; {max(0,1000-hosted_webp_count)} hosted unique previews remain. "
-            f"Search path: {search_strategy_version}. Stale V2.3 dispatcher paused pending V2.4 strategy manifest and full reconciliation."
+            f"Search path: {search_strategy_version}; SKU-FORM-GATES-v7 enforced; strategy-specific provider profile recorded."
         )
         audit=status.get("dashboard_reconciliation",{})
         audit["image_candidate_ledger"]=status["candidate_ledger"]
@@ -493,7 +493,7 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
                 f'{latest_pending} SKUs remain no-clean-match or duplicate. Candidates are preview-only; rights and production approval remain pending.</p>'
                 f'<p class="small"><a href="./parallel-image-factory-v3/runs/{latest_id}/gallery/">Open latest V7 gallery · {latest_raw_candidates} raw / {latest_candidates} retained</a> · '
                 f'<a href="./parallel-image-factory-v3/runs/{latest_id}/gallery/results.json">Latest machine-readable results</a></p>'
-                f'<p class="small"><strong>Next execution:</strong> retry dispatch remains paused until a fresh V2.4 strategy manifest has explicit SKU-form rules and activates OPENVERSE-COMMONS-V2.4. '
+                f'<p class="small"><strong>Next execution:</strong> review {search_strategy_version} yield and provider diagnostics; no scale-up until source precision and all release gates are verified. '
                 f'Reconcile GitHub, Neon, HTML and Pages watermarks before dispatch; do not run the stale V2.3 trigger. Registry 1,110/1,110 is ID accounting, not image-catalogue completion.</p>'
             )
             page=re.sub(r'<p class="small"><strong>Latest completed (?:V7 retry|V7 recovery|retry wave).*?</p>\s*<p class="small"><a href="\./parallel-image-factory-v3/runs/.*?</p>\s*<p class="small"><strong>(?:Next execution|Active execution):.*?</p>',latest_block,page,count=1,flags=re.S)

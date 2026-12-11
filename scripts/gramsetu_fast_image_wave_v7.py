@@ -496,7 +496,21 @@ def search_item(item):
         filter_rejects[reason]=filter_rejects.get(reason,0)+1
     results=[]; seen=set(); provider_counts={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}; query_counts={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}; provider_errors={"DDGS":0,"Bing":0,"Openverse":0,"Commons":0}
     provider_error_samples={}
-    strategy_v2=str(item.get("search_strategy_version","")).startswith("OPENVERSE-COMMONS-V2")
+    strategy_version=str(item.get("search_strategy_version",""))
+    strategy_v2=strategy_version.startswith(("OPENVERSE-COMMONS-V2","COMMONS-FOCUSED-V2"))
+    strategy_v25=strategy_version.startswith("COMMONS-FOCUSED-V2.5")
+    openverse_enabled=strategy_version.startswith("OPENVERSE-COMMONS-V2")
+    if strategy_v25:
+        short_core=" ".join(query_name.split()[:4]) or name
+        short_alias=" ".join(aliases.split()[:3]) or short_core
+        category_term=(category_hint.split()[0] if category_hint.split() else "product")
+        query_specs=[
+            f'"{short_core}"',
+            f'"{short_core}" {category_term}',
+            f'{short_alias} {category_term}',
+            f'"{name}" {category_term}'
+        ]
+        queries=list(dict.fromkeys(q.strip() for q in query_specs if q.strip()))
     # Hydrate an existing Neon remote-source candidate before spending another
     # discovery pass. The same source, product-form, material and identity gates
     # apply; it is still review-only and rights are never auto-cleared.
@@ -634,7 +648,7 @@ def search_item(item):
             if (sum(1 for r in results if r.get("provider")=="Bing Images")>=8 if strategy_v2 else len(results)>=8): break
     # Free/open-license fallback 1: Openverse commercial-use photographs.
     # License metadata is retained; no candidate is production-cleared automatically.
-    if strategy_v2 or len(results)<8:
+    if openverse_enabled or (not strategy_v2 and len(results)<8):
         # Retry alternate provider queries with category-specific terms. The
         # previous wave used the same three generic phrases for every product,
         # which returned zero Openverse/Commons matches for most SKUs.
@@ -712,7 +726,19 @@ def search_item(item):
     # Free open-license repository fallback 2: Wikimedia Commons.
     # Rights metadata is retained, but all such assets remain UNKNOWN until rights review.
     if strategy_v2 or len(results)<8:
-        if strategy_v2:
+        if strategy_v25:
+            short_core=" ".join(query_name.split()[:4]) or name
+            short_alias=" ".join(aliases.split()[:3]) or short_core
+            category_key_map={"local-food":"food","spices":"spice","grains":"produce","grain":"produce","crafts":"craft","handicrafts":"craft","textiles":"textile","dairy":"food","pulses":"pulse","homecare":"homecare","pantry":"pantry","produce":"produce","food":"food"}
+            category_key=category_key_map.get(str(category).strip().lower(),str(category).strip().lower())
+            commons_queries=list(dict.fromkeys([
+                short_core,
+                f'intitle:"{short_core}"',
+                f"{short_core} {category_key}",
+                short_alias,
+                name
+            ]))
+        elif strategy_v2:
             commons_queries=list(dict.fromkeys([
                 f"{query_name} {aliases} {category_query}".strip(),
                 f"{query_name} {category_query}".strip(),
@@ -782,7 +808,7 @@ def search_item(item):
         if any(x in url for x in ("/blog/","/article/","/forum/","linkedin.com","skyscrapercity.com")): score-=200
         return score
     filtered.sort(key=source_score,reverse=True)
-    item["_search_diagnostics"]={"provider_raw_results":provider_counts,"query_attempts":query_counts,"provider_errors":provider_errors,"provider_error_samples":provider_error_samples,"strategy_version":item.get("search_strategy_version","V7-LEGACY"),"filter_rejects":filter_rejects,"preseed_candidates_checked":preseed_checked,"prefilter_candidates":len(results),"post_source_filter_candidates":len(filtered)}
+    item["_search_diagnostics"]={"provider_raw_results":provider_counts,"query_attempts":query_counts,"provider_errors":provider_errors,"provider_error_samples":provider_error_samples,"strategy_version":item.get("search_strategy_version","V7-LEGACY"),"openverse_enabled":openverse_enabled,"query_profile":"COMMONS-FOCUSED-V2.5" if strategy_v25 else "OPENVERSE-COMMONS-V2" if strategy_v2 else "V7-LEGACY","filter_rejects":filter_rejects,"preseed_candidates_checked":preseed_checked,"prefilter_candidates":len(results),"post_source_filter_candidates":len(filtered)}
     print(f"[{item.get('product_id')}] search diagnostics: {json.dumps(item['_search_diagnostics'],ensure_ascii=False)}",flush=True)
     return item,filtered[:8]
 

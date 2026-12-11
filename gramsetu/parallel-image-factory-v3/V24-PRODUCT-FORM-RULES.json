@@ -187,6 +187,27 @@
       ]
     },
     {
+      "product_id": "LOCAL-0032",
+      "triggers": [
+        "banana chips",
+        "banana wafers",
+        "banana crisps",
+        "plantain chips"
+      ],
+      "forbidden": [
+        "potato chips",
+        "banana fruit",
+        "banana plant",
+        "banana leaves",
+        "banana bread",
+        "banana flour",
+        "banana powder",
+        "banana chips recipe",
+        "branded packaging",
+        "company logo"
+      ]
+    },
+    {
       "product_id": "LOCAL-0033",
       "triggers": [
         "Burhanpuri dal chawal",
@@ -552,32 +573,32 @@
     }
   ],
   "coverage_extension": {
-    "version": "V2.4-OPENVERSE-COMMONS-STRATEGY-CANARY-20",
+    "version": "V2.5-COMMONS-FOCUSED-STRATEGY-CANARY-20",
     "created_at": "2026-12-11",
     "manifest_ids": [
+      "KBR-01-007",
+      "KBR-02-040",
       "MP-0092",
-      "MP-0121",
+      "LOCAL-0008",
+      "MP-0156",
+      "KBR-01-014",
       "MP-0130",
       "MP-0132",
-      "MP-0133",
-      "MP-0145",
-      "LOCAL-0008",
       "LOCAL-0033",
+      "MP-0133",
       "LOCAL-0039",
       "LOCAL-0041",
+      "MP-0145",
       "LOCAL-0053",
       "LOCAL-0055",
       "LOCAL-0056",
       "LOCAL-0058",
       "LOCAL-0068",
-      "KBR-01-007",
-      "KBR-01-014",
-      "KBR-02-040",
       "MP-0094",
-      "MP-0156"
+      "LOCAL-0032"
     ],
-    "selection_basis": "18 rule-covered SKUs from the V7-LEGACY V2.4 precision canary that returned no clean match and have no prior strategy-version attempt, plus two fresh eligible IDs MP-0094 and MP-0156. The two hosted review candidates are excluded; prior strategy attempts, QA holds, QA rejects and existing hosted previews remain excluded.",
-    "note": "All 20 selected IDs have explicit SKU-specific form rules. The immutable strategy manifest must set search_strategy_version=OPENVERSE-COMMONS-V2.4 on every item. This is a controlled search-strategy comparison; product-form, brand, OCR, Source-QA and rights gates remain mandatory."
+    "selection_basis": "19 no-clean-match SKUs from the fully completed V2.4 strategy canary, reattempted under a distinct concise-query strategy, plus fresh rule-covered LOCAL-0032 with a curated Wikimedia Commons file-page reference. Previously hosted MP-0121 is excluded.",
+    "note": "All 20 selected IDs have explicit SKU-specific form rules. V2.5 uses concise Commons/DDGS/Bing queries and disables Openverse after 0 raw results across 60 V2.4 queries. Prior manual source rejections remain URL-scoped and excluded; source-QA holds, terminal QA holds, brand/OCR and rights gates remain mandatory. Commons file LOCAL-0032 is a product-type reference only; Burhanpur origin is not proven. Preview-only; no automatic production approval."
   },
   "coverage_extension_history": [
     {
@@ -607,6 +628,34 @@
       ],
       "selection_basis": "Fresh PRODUCT_PHOTO_PENDING records from canonical MANIFEST-1110, excluding visible candidate IDs, QA rejects, QA holds and V2.3 strategy attempt IDs.",
       "note": "Positive aliases are SKU-specific title/path evidence only. Forbidden aliases reject common wrong-form, editorial, recipe and packaging matches. This gate is not image or rights approval."
+    },
+    {
+      "version": "V2.4-OPENVERSE-COMMONS-STRATEGY-CANARY-20",
+      "created_at": "2026-12-11",
+      "manifest_ids": [
+        "MP-0092",
+        "MP-0121",
+        "MP-0130",
+        "MP-0132",
+        "MP-0133",
+        "MP-0145",
+        "LOCAL-0008",
+        "LOCAL-0033",
+        "LOCAL-0039",
+        "LOCAL-0041",
+        "LOCAL-0053",
+        "LOCAL-0055",
+        "LOCAL-0056",
+        "LOCAL-0058",
+        "LOCAL-0068",
+        "KBR-01-007",
+        "KBR-01-014",
+        "KBR-02-040",
+        "MP-0094",
+        "MP-0156"
+      ],
+      "selection_basis": "18 rule-covered SKUs from the V7-LEGACY V2.4 precision canary that returned no clean match and have no prior strategy-version attempt, plus two fresh eligible IDs MP-0094 and MP-0156. The two hosted review candidates are excluded; prior strategy attempts, QA holds, QA rejects and existing hosted previews remain excluded.",
+      "note": "All 20 selected IDs have explicit SKU-specific form rules. The immutable strategy manifest must set search_strategy_version=OPENVERSE-COMMONS-V2.4 on every item. This is a controlled search-strategy comparison; product-form, brand, OCR, Source-QA and rights gates remain mandatory."
     }
   ]
 }

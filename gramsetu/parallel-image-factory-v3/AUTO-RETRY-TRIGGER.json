@@ -1,19 +1,23 @@
 {
   "project": "GramSetu",
   "trigger": "OPENVERSE-COMMONS-V2.3 FRESH 50-SKU SCALE WAVE",
-  "strategy_version": "OPENVERSE-COMMONS-V2.4",
+  "strategy_version": "COMMONS-FOCUSED-V2.5",
   "max_wave": 20,
   "one_canary_only": true,
   "legacy_retry_history": "IMMUTABLE",
-  "source_run_id": 48750718867,
+  "source_run_id": 48755561616,
   "retry_attempt": 54,
   "created_at": "2026-12-11T09:44:13.467386+00:00",
-  "note": "V2.4 canary 48755561616 reconciled. Dispatch remains paused until fresh V2.4 SKU rules and an explicit Openverse/Commons strategy manifest are ready; do not dispatch stale V2.3.",
+  "note": "Run one 20-SKU COMMONS-FOCUSED-V2.5 canary: exactly 19 pending no-clean-match SKUs from complete V2.4 run 48755561616 plus fresh curated Commons reference LOCAL-0032. Short queries for Commons/DDGS/Bing; Openverse disabled; exact rejected URLs excluded; all 20 SKU-form rules required; no automatic scale-up.",
   "next_step": "Trigger dispatcher from current main; wait for same-SHA V7 Code Preflight success, then dispatch one fresh 50-SKU V2.3 scale wave.",
   "dispatch_strategy_wave": true,
   "dispatch_generation": 1,
   "pause_dispatch": false,
   "pause_reason": "",
-  "trigger_nonce": "gramsetu-openverse-commons-v24-canary-20-20261211-retry2",
-  "requested_at": "2026-12-11T09:34:00Z"
+  "trigger_nonce": "gramsetu-commons-focused-v25-canary-20-20261211",
+  "requested_at": "2026-12-11T10:00:00Z",
+  "retry_previous_no_clean_match": true,
+  "additional_strategy_ids": [
+    "LOCAL-0032"
+  ]
 }
