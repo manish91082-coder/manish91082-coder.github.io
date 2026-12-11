@@ -45,15 +45,22 @@ The candidates are loaded only in Operations > Image QA / Preview Only with visi
 
 Authentication, server-side producer submission, KYC/document upload, approved sellers, live prices, real stock, cart/checkout, payment/COD, orders, refunds, courier dispatch, serviceability promises, franchise contracts and connected AI services remain disabled until backend, security, privacy, legal and operational gates are implemented and tested.
 
-## Verified branch acceptance — 11 December 2026
+## Verified merge and deployment — 11 December 2026
 
-- Source commit: `fb8a8f02c1f7ceb10abf18b24eabc781845a17fc`.
-- GitHub Actions run `48817888788`: **22/22 passed** across desktop and mobile Chromium.
-- Coverage: 58 route matrix, all role tabs, 28/28 image-review WebPs loaded, form defaults/local-only preview, utility navigation, mobile overflow, desktop keyboard shortcut and automated Axe scan execution.
-- Artifact: `gramsetu-marketplace-browser-qa`, ID `16540417985`.
-- Fixed during browser QA: mobile utility nav visibility; dashboard heading locator; Operations Catalogue table row/cell contract.
-- Branch is ready for cross-stream diff review and PR to `main`; not yet deployed publicly.
+- PR #2 merged to `main`; merge SHA `2b10aafef54e438c663d466d459cbc8bd654de33`.
+- Pages deployment run `48818584412` completed successfully.
+- Main browser run `48818586853`: 22/22 passed on Desktop Chromium and Mobile Chromium emulation.
+- Artifact ID `16539597322`; expires 25 December 2026.
+- Public fetch after deployment succeeded for the marketplace page, `experience.css`, `experience.js` and `image-review-manifest.json`.
+- The main browser suite used a local Pages mirror of the checked-out main snapshot; GitHub Pages deployment is separately confirmed by the Pages workflow.
+- 28/28 SKU-matched QA WebPs load in Operations > Image QA / Preview Only. All remain rights-pending; human-approved 0; production-eligible 0.
+- The legacy dashboard and image pipeline remain isolated and unchanged.
 
-**Next:** open PR to `main`, ensure only marketplace paths and the existing browser QA workflow are changed, run tests on the PR/main commit, merge after green, then verify the public GitHub Pages URL and deploy output. Afterwards continue manual accessibility / physical device acceptance.
+### Next execution — P2-004
+1. Review Axe scan findings and document fixes/exceptions.
+2. Manually test screen-reader labels, keyboard focus order, colour contrast, Devanagari rendering, reduced motion and touch-target sizes.
+3. Capture owner feedback on the public and dashboard information hierarchy, Hindi labels, section naming and regional styling.
+4. Verify physical Android/iOS devices and WebKit/Safari; do not equate Chromium emulation with physical-device certification.
+5. After UX acceptance, continue the isolated backend/data stream for canonical taxonomy, locality/source registry and consent-gated producer onboarding.
 
-**Release state:** Experience v2 branch acceptance PASS; PR/main deployment pending. Do not set `production_ready=true`.
+**Release state:** Experience v2 is merged to main, Pages deployment successful and main Chromium acceptance 22/22 PASS. Frontend simulation only; `production_ready=false`.
