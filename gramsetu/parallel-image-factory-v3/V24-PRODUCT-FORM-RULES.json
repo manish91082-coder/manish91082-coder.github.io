@@ -226,6 +226,316 @@
       "forbidden": [
         "parvati roop form"
       ]
+    },
+    {
+      "product_id": "MP-0092",
+      "triggers": [
+        "kodo kutki flour",
+        "kodo millet flour",
+        "little millet flour"
+      ],
+      "forbidden": [
+        "generic flour",
+        "rice flour",
+        "wheat flour",
+        "millet grain",
+        "kodo recipe"
+      ]
+    },
+    {
+      "product_id": "MP-0121",
+      "triggers": [
+        "chilli pickle",
+        "chili pickle",
+        "regional chilli pickle"
+      ],
+      "forbidden": [
+        "pickle recipe",
+        "pickle making",
+        "restaurant menu",
+        "chilli sauce",
+        "pickle jar"
+      ]
+    },
+    {
+      "product_id": "MP-0127",
+      "triggers": [
+        "garlic seasoning blend",
+        "garlic spice blend",
+        "garlic seasoning mix"
+      ],
+      "forbidden": [
+        "garlic powder",
+        "garlic cloves",
+        "garlic bread",
+        "garlic sauce"
+      ]
+    },
+    {
+      "product_id": "MP-0130",
+      "triggers": [
+        "mustard oil cake",
+        "mustard seed cake",
+        "mustard cake animal feed"
+      ],
+      "forbidden": [
+        "mustard oil",
+        "mustard seed oil",
+        "mustard cake recipe",
+        "mustard greens"
+      ]
+    },
+    {
+      "product_id": "MP-0132",
+      "triggers": [
+        "toor dal flour",
+        "arhar dal flour",
+        "pigeon pea flour"
+      ],
+      "forbidden": [
+        "toor dal whole",
+        "split pigeon peas",
+        "dal recipe",
+        "toor dal curry"
+      ]
+    },
+    {
+      "product_id": "MP-0133",
+      "triggers": [
+        "ready to cook dal mix",
+        "instant dal mix",
+        "ready made dal mix"
+      ],
+      "forbidden": [
+        "dal recipe",
+        "dal tadka",
+        "restaurant menu",
+        "lentil soup recipe"
+      ]
+    },
+    {
+      "product_id": "MP-0145",
+      "triggers": [
+        "ready to cook pulao mix",
+        "instant pulao mix",
+        "pulao premix"
+      ],
+      "forbidden": [
+        "cooked pulao",
+        "pulao recipe",
+        "restaurant menu",
+        "biryani masala"
+      ]
+    },
+    {
+      "product_id": "LOCAL-0008",
+      "triggers": [
+        "shahi shikanji",
+        "shahi shikanji drink",
+        "Indian spiced lemon drink"
+      ],
+      "forbidden": [
+        "shikanji recipe",
+        "restaurant menu",
+        "lemon soda bottle",
+        "packaged beverage"
+      ]
+    },
+    {
+      "product_id": "LOCAL-0033",
+      "triggers": [
+        "Burhanpuri dal chawal",
+        "Burhanpur dal rice",
+        "dal chawal dish"
+      ],
+      "forbidden": [
+        "dal chawal recipe",
+        "restaurant menu",
+        "catering menu",
+        "food blog"
+      ]
+    },
+    {
+      "product_id": "LOCAL-0035",
+      "triggers": [
+        "Burhanpuri mawa jalebi",
+        "mawa jalebi",
+        "khoya jalebi"
+      ],
+      "forbidden": [
+        "jalebi recipe",
+        "restaurant menu",
+        "jalebi batter",
+        "packaged sweet box"
+      ]
+    },
+    {
+      "product_id": "LOCAL-0039",
+      "triggers": [
+        "Bhopali paan",
+        "Bhopal meetha paan",
+        "betel leaf paan"
+      ],
+      "forbidden": [
+        "pan masala",
+        "gutkha",
+        "tobacco paan",
+        "paan masala packet"
+      ]
+    },
+    {
+      "product_id": "LOCAL-0041",
+      "triggers": [
+        "Surkhi mangodi",
+        "mangodi dried lentil nuggets",
+        "mungodi"
+      ],
+      "forbidden": [
+        "mangodi curry recipe",
+        "mangodi sabzi",
+        "restaurant menu",
+        "cooked curry"
+      ]
+    },
+    {
+      "product_id": "LOCAL-0053",
+      "triggers": [
+        "Neemuch khus khus thandai",
+        "khus khus thandai",
+        "poppy seed thandai"
+      ],
+      "forbidden": [
+        "poppy seed oil",
+        "opium",
+        "thandai recipe",
+        "restaurant menu"
+      ]
+    },
+    {
+      "product_id": "LOCAL-0055",
+      "triggers": [
+        "Neemuch gond pak",
+        "gond pak",
+        "edible gum sweet"
+      ],
+      "forbidden": [
+        "gond katira",
+        "gum resin",
+        "gond pak recipe",
+        "restaurant menu"
+      ]
+    },
+    {
+      "product_id": "LOCAL-0056",
+      "triggers": [
+        "Neemuch aam pak",
+        "aam pak mango sweet",
+        "mango aam pak"
+      ],
+      "forbidden": [
+        "mango pickle",
+        "mango chutney",
+        "aam pak recipe",
+        "restaurant menu"
+      ]
+    },
+    {
+      "product_id": "LOCAL-0058",
+      "triggers": [
+        "Neemuch maize rabdi",
+        "makki rabdi",
+        "corn rabri"
+      ],
+      "forbidden": [
+        "rabri recipe",
+        "restaurant menu",
+        "corn flour",
+        "maize starch"
+      ]
+    },
+    {
+      "product_id": "LOCAL-0068",
+      "triggers": [
+        "Katni sweet corn",
+        "sweet corn kernels",
+        "fresh sweet corn"
+      ],
+      "forbidden": [
+        "canned sweet corn",
+        "corn starch",
+        "corn flour",
+        "popcorn"
+      ]
+    },
+    {
+      "product_id": "KBR-01-007",
+      "triggers": [
+        "probiotic curd",
+        "live culture curd",
+        "probiotic yogurt"
+      ],
+      "forbidden": [
+        "probiotic article",
+        "probiotic capsule",
+        "yogurt recipe",
+        "retail packaging"
+      ]
+    },
+    {
+      "product_id": "KBR-01-014",
+      "triggers": [
+        "flavoured buttermilk",
+        "flavored buttermilk",
+        "masala chaas"
+      ],
+      "forbidden": [
+        "buttermilk recipe",
+        "dairy brand bottle",
+        "packaged beverage",
+        "plain milk"
+      ]
+    },
+    {
+      "product_id": "KBR-02-040",
+      "triggers": [
+        "biomass pellet",
+        "biomass fuel pellet",
+        "compressed biomass pellet"
+      ],
+      "forbidden": [
+        "pellet stove",
+        "wood pellet bag",
+        "plastic pellet",
+        "feed pellet"
+      ]
     }
-  ]
+  ],
+  "coverage_extension": {
+    "version": "V2.4-CANARY-20",
+    "created_at": "2026-12-11",
+    "manifest_ids": [
+      "MP-0092",
+      "MP-0121",
+      "MP-0127",
+      "MP-0130",
+      "MP-0132",
+      "MP-0133",
+      "MP-0145",
+      "LOCAL-0008",
+      "LOCAL-0033",
+      "LOCAL-0035",
+      "LOCAL-0039",
+      "LOCAL-0041",
+      "LOCAL-0053",
+      "LOCAL-0055",
+      "LOCAL-0056",
+      "LOCAL-0058",
+      "LOCAL-0068",
+      "KBR-01-007",
+      "KBR-01-014",
+      "KBR-02-040"
+    ],
+    "selection_basis": "Fresh PRODUCT_PHOTO_PENDING records from canonical MANIFEST-1110, excluding visible candidate IDs, QA rejects, QA holds and V2.3 strategy attempt IDs.",
+    "note": "Positive aliases are SKU-specific title/path evidence only. Forbidden aliases reject common wrong-form, editorial, recipe and packaging matches. This gate is not image or rights approval."
+  }
 }
