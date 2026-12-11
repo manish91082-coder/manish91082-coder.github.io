@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-11T04:53:22.948Z",
+  "updated_at": "2026-12-11T08:45:31.851Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -14007,83 +14007,17 @@
       "verified_on_github": true
     }
   },
-  "next_execution_plan": [
-    {
-      "step": 1,
-      "task": "Recover and validate full 1,110 SKU master manifest",
-      "status": "COMPLETED"
-    },
-    {
-      "step": 2,
-      "task": "Run all 20 V6 discovery shards and exact manifest reconciliation",
-      "status": "COMPLETED"
-    },
-    {
-      "step": 3,
-      "task": "Publish aggregate candidate gallery and machine-readable reconciliation",
-      "status": "COMPLETED"
-    },
-    {
-      "step": 4,
-      "task": "Sync 48 final candidates and 3 duplicate-binary pending exceptions into Neon idempotently",
-      "status": "COMPLETED"
-    },
-    {
-      "step": 5,
-      "task": "Complete full-resolution review of all 48 candidate assets",
-      "status": "COMPLETED_AUTONOMOUS_QA_40_OF_40"
-    },
-    {
-      "step": 6,
-      "task": "Publish only review-qualified images to review gallery; maintain private originals and pending rights status",
-      "status": "COMPLETED_REVIEW_GALLERY_PUBLISHED_IN_GIT"
-    },
-    {
-      "step": 7,
-      "task": "Build and benchmark targeted V7 retry for remaining 1,062 pending SKUs",
-      "status": "V8_PENDING_ONLY_100_LAUNCHING"
-    },
-    {
-      "step": 8,
-      "task": "Continue remaining pending queue in parallel waves until no-clean-match SKUs are minimized",
-      "status": "PENDING_AFTER_V8"
-    },
-    {
-      "step": 9,
-      "task": "Promote independently approved images to production and verify main catalogue",
-      "status": "PENDING"
-    },
-    {
-      "step": 10,
-      "task": "Execute V11 100-SKU pending-only wave from the conservative 501-SKU safe queue; reconcile the 45-entry reserve separately.",
-      "status": "MANIFEST_COMMITTED_AWAITING_SINGLE_PUSH_TRIGGER"
-    },
-    {
-      "step": 11,
-      "task": "Execute V12 pending-only 100-SKU wave from the 401-SKU safe queue; maintain 20-way parallel discovery, incremental Neon sync and candidate-only publication.",
-      "status": "MANIFEST_COMMITTED_AWAITING_SINGLE_PUSH_TRIGGER"
-    },
-    {
-      "step": 12,
-      "task": "Execute V13 pending-only 100-SKU wave from the 301-SKU safe queue; maintain 20-way parallel discovery, incremental Neon sync and candidate-only publication.",
-      "status": "MANIFEST_COMMITTED_AWAITING_SINGLE_PUSH_TRIGGER"
-    },
-    {
-      "step": 13,
-      "task": "Execute V14 pending-only 100-SKU wave from the 201-SKU safe queue; maintain 20-way parallel discovery, incremental Neon sync and candidate-only publication.",
-      "status": "MANIFEST_COMMITTED_AWAITING_SINGLE_PUSH_TRIGGER"
-    },
-    {
-      "step": 14,
-      "task": "Execute V15 100-SKU pending-only wave; after it, reconcile and process the final reserved OPP-0096 SKU plus the separate 45-entry reserve.",
-      "status": "MANIFEST_COMMITTED_AWAITING_SINGLE_PUSH_TRIGGER"
-    },
-    {
-      "step": 15,
-      "task": "Execute final OPP-0096 one-SKU discovery, then reconcile 45-entry reserve and produce full 1,110-SKU disposition accounting.",
-      "status": "MANIFEST_COMMITTED_AWAITING_SINGLE_PUSH_TRIGGER"
-    }
-  ],
+  "next_execution_plan": {
+    "version": "GRAMSETU-1000-PREVIEW-RECOVERY-V2.4",
+    "target_hosted_unique_sku_webps": 1000,
+    "current_hosted_unique_sku_webps": 587,
+    "remaining": 413,
+    "phase": "RULE_COVERAGE_AND_V24_CANARY",
+    "wave_policy": "20-SKU precision canary; then 50/100/200 waves only after measured yield and reconciliation",
+    "no_quality_gate_relaxation": true,
+    "no_auto_production_promotion": true,
+    "no_duplicate_or_historical_path_counting": true
+  },
   "database_sync_checkpoint": {
     "project_id": "wild-glitter-21378769",
     "branch_id": "br-dry-firefly-bipkh5qy",
@@ -14181,80 +14115,33 @@
     "audit_note": "Aggregate results.json verified: 23 candidate-only rows + 77 pending = 100 unique benchmark SKUs. Source/title spot audit identifies multiple semantic/form/source mismatches (ricotta editorial, ghee unrelated PNG, bell-metal SKU mapped to church bells, seed treatment branded pack, etc.). All 23 remain unapproved; no production promotion."
   },
   "latest_execution_checkpoint": {
-    "at": "2026-12-11T03:43:16.623Z",
-    "completed_batch": "V16 final OPP-0096 one-SKU",
-    "workflow_run_id": "48017988778",
-    "workflow_run_number": 19,
-    "workflow_status": "SUCCESS",
-    "shards_successful": 20,
-    "shards_total": 20,
-    "aggregate_status": "SUCCESS",
-    "candidate_webp_files": 1,
-    "pending_or_skipped": 0,
-    "qa": {
-      "source_reject": 0,
-      "source_hold": 0,
-      "visual_pixel_pass": 1,
-      "visual_pixel_pending": 0,
-      "rights_unknown": 1
+    "at": "2026-12-11T08:45:31.851Z",
+    "last_image_wave_run_id": 48708943255,
+    "last_image_wave_status": "SUCCESS_20_OF_20_SHARDS",
+    "last_image_wave_requested_skus": 50,
+    "last_image_wave_candidate_webps": 21,
+    "last_image_wave_no_clean_match": 29,
+    "last_image_wave_production_approved": 0,
+    "latest_code_preflight_run_id": 48735341836,
+    "latest_code_preflight_status": "SUCCESS",
+    "latest_pages_deployment_run_id": 48735338843,
+    "latest_pages_deployment_status": "SUCCESS",
+    "current_active_grid": {
+      "visible": 681,
+      "github_hosted_webp": 587,
+      "external_only": 94,
+      "remaining_to_1000": 413
     },
-    "remaining_safe_queue": 0,
-    "reconciliation_reserve": 0,
-    "rights_status": "UNKNOWN",
+    "neon_snapshot_updated_at": "2026-12-11T08:43:55.345Z",
+    "v24_canary_run_id": null,
+    "v24_canary_status": "NOT_DISPATCHED",
+    "product_form_rules_coverage": 18,
+    "v23_regression_cases": 21,
+    "v23_known_reject_cases": 10,
+    "rights_cleared": 0,
+    "human_approved": 0,
     "production_eligible": 0,
-    "latest_gallery_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/",
-    "latest_gallery_commit": "4846eba079f06d50cbec8772a0514f88d2fc6004",
-    "neon_candidate_synced": true,
-    "public_snapshot_includes_candidate": true,
-    "main_dashboard_deployment": "PENDING_VERIFICATION",
-    "next_batch": "Visual QA and rights verification",
-    "next_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-FINAL-RECONCILIATION-45.json",
-    "next_action": "Preflight-gated fresh 50-SKU V2.3 scale wave; manual source retries remain separate; review yield before any further scale.",
-    "note": "OPP-0096 full-resolution pixels reviewed: no visible brand/logo/packaging/watermark; source page verifies cow-manure 5-inch square biodegradable pot. Preview-only because rights remain UNKNOWN. V10-V15 candidates still require pixel-level review.",
-    "post_run_pixel_qa": "PASS_PREVIEW_ONLY",
-    "visual_qa_report": "gramsetu/parallel-image-factory-v3/runs/48017988778/gallery/PIXEL-QA-REPORT.json",
-    "historical_count_delta": 45,
-    "unmatched_master_skus": 0,
-    "registry_coverage": "1110/1110",
-    "latest_completed_v7_run": "48699017316",
-    "latest_dispatcher_run": "48550575747",
-    "latest_green_preflight": "48552066621",
-    "strategy_v2_canary": {
-      "strategy_version": "OPENVERSE-COMMONS-V2",
-      "status": "COMPLETED_CANDIDATE_ONLY_REVIEW_REQUIRED",
-      "requested_skus": 20,
-      "candidate_images": 1,
-      "no_clean_match": 19,
-      "production_eligible": 0
-    },
-    "latest_pages_deployment": "48699259812",
-    "next_step": "Static candidate gallery and current HTML status are being reconciled to 663 visible / 568 hosted / 95 external. Six new images passed visible brand/product-form screening; two were manually rejected and source-retry recorded. Rights remain UNKNOWN. Next, expand dispatcher safely to a fresh 50-SKU V2.3 scale wave only after gallery/status/Neon snapshot reconciliation passes.",
-    "catalogue": {
-      "visible_unique_skus": 664,
-      "hosted_github_webp_previews": 568,
-      "external_only": 96,
-      "remaining_hosted_to_1000": 432,
-      "production_approved": 0
-    },
-    "v2_3_canary": {
-      "run_id": "48610329478",
-      "requested_skus": 20,
-      "raw_candidate_images": 9,
-      "source_qa_retained": 8,
-      "manual_visual_pass": 6,
-      "manual_visual_rejected": 2,
-      "rights_cleared": 0,
-      "production_eligible": 0
-    },
-    "latest_retry_run": {
-      "run_id": "48699017316",
-      "requested_skus": 2,
-      "raw_candidates": 1,
-      "manual_rejected": 1,
-      "no_clean_match": 1,
-      "aggregate": "SUCCESS",
-      "pages_deployment": "SUCCESS"
-    }
+    "next_action": "Build and test SKU-specific product-form rules for the next eligible 20-SKU scope; run a V2.4 canary only after current-main preflight is green; reconcile GitHub status, Neon snapshot/ledger, gallery HTML and Pages deployment before any 100-SKU scale."
   },
   "visual_brand_screen_candidates": 697,
   "v7_2_benchmark": {
@@ -15624,7 +15511,7 @@
     "main_html_external_source_only_unique_skus": 94,
     "human_approved": 0,
     "reconciliation_basis": "Current GitHub recursive tree (all gramsetu .webp paths) + canonical status.json candidate set + live page rendering. Only currently selected candidate URLs that resolve to tracked GitHub WebP files count as hosted previews. Older files for 118 visible SKUs are not auto-selected because their prior QA/source provenance is not guaranteed.",
-    "reconciliation_note": "Latest V2.3 scale-50 wave added 21 review-only hosted candidate binaries. Neon aggregate: 50 expected, 21 candidates, 21 binaries uploaded, 0 approved, 21 embedded in candidate/review HTML. Pages deployment 48709219154 succeeded. Source metadata audit found clear product-form mismatches; candidate-only counts are not production-approved exact-match counts.",
+    "reconciliation_note": "Canonical GitHub status.json checkpoint updated after V2.4 code preflight and Pages deployment. Active preview grid: 681 visible unique SKUs = 587 GitHub-hosted WebP + 94 external-only. Neon reconciliation object updated at 2026-12-11T08:43:55.345Z to these counts. Rights-cleared, human-approved and production-eligible remain 0.",
     "remaining_hosted_to_1000": 413
   },
   "candidate_ledger": {
@@ -17063,24 +16950,15 @@
     "verification_note": "All 155 static image src paths in gramsetu/index.html resolve to existing WebP files in the canonical GitHub tree. 156 img tags includes one dynamic template. These paths include review/history gallery assets and are not equivalent to production-approved catalogue images."
   },
   "neon_reconciliation": {
-    "run_id": "48360587546",
-    "exact_rejected_rows": 13,
-    "remaining_preview_only_rows": 4,
+    "snapshot_key": "current",
+    "updated_at": "2026-12-11T08:43:55.345Z",
+    "visible_unique_skus": 681,
+    "hosted_webp_unique_skus": 587,
+    "external_only_unique_skus": 94,
+    "remaining_to_1000": 413,
     "production_eligible": 0,
-    "public_snapshot_refreshed": true,
-    "older_batches_touched": 0,
-    "updated_at": "2026-12-09T17:49:08.580Z",
-    "pixel_audit_reject_ids": [
-      "FRD-018",
-      "MP-0156",
-      "OPP-0010"
-    ],
-    "pixel_audit_pass_preview_ids": [
-      "FRD-016",
-      "FRD-035",
-      "MP-0267",
-      "OPP-0066"
-    ]
+    "status": "RECONCILIATION_OBJECT_PATCHED; FULL_PAYLOAD_WATERMARK_AND_CANDIDATE_VIEW_REMAIN_OPEN",
+    "note": "Only the canonical reconciliation object in Neon was updated. Historical candidate rows and other snapshot payload fields remain preserved and require deterministic per-SKU view reconciliation."
   },
   "next_validation": {
     "status": "COMPLETED_CANDIDATE_ONLY_AUDIT_REQUIRED",
