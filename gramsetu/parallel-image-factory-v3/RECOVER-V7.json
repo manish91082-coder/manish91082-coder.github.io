@@ -1,11 +1,11 @@
 {
-  "request_id": "gramsetu-v24-canary-neon-reconcile-48750718867",
-  "source_run_id": 48750718867,
-  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V24-20261211T120000Z.json",
+  "request_id": "gramsetu-v24-strategy-reconcile-48755561616",
+  "source_run_id": 48755561616,
+  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-20261211T093541Z.json",
   "expected_shards": 20,
   "candidate_only": true,
   "production_eligible": 0,
-  "purpose": "Retry exact V2.4 canary reconciliation after correcting latest-run strategy watermark initialization order. No image rediscovery.",
-  "trigger_nonce": "v24-canary-reconcile-48750718867-retry3-fix-latest-watermark-order",
-  "requested_at": "2026-12-11T09:20:00Z"
+  "purpose": "Reaggregate all 20 original V2.4 Openverse/Commons strategy shard artifacts after shard 15 dependency-install retry succeeded. Reconcile the complete run into GitHub status, HTML, Neon and Pages. No image rediscovery.",
+  "trigger_nonce": "v24-strategy-reconcile-48755561616-after-shard15-retry",
+  "requested_at": "2026-12-11T09:42:00Z"
 }

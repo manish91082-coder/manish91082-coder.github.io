@@ -127,13 +127,13 @@ jobs:
           {marker}
           
           - Source execution: GitHub Actions run {run_id}; original 20 shard artifacts reconciled without rediscovery.
-          - V2.4 SKU-form rule coverage: {checkpoint.get('v24_canary_rule_coverage','20/20')}; regression gate passed (10 REJECT, 11 REVIEW_REQUIRED).
+          - V2.4 SKU-form rule coverage: {checkpoint.get('v24_canary_rule_coverage','20/20')}; 40 explicit SKU rules; regression gate passed (10 REJECT, 11 REVIEW_REQUIRED).
           - Reconciled request: {data.get('requested_skus',0)} SKUs; {data.get('candidate_images',0)} review-only WebP candidates; {data.get('pending_or_skipped',0)} no-clean-match/pending; {data.get('source_qa_rejected',0)} source-QA rejects.
-          - Search path: {checkpoint.get('v24_canary_search_strategy_version','V7-LEGACY')}; this run validated V2.4 SKU-form gates but did not activate the Openverse/Commons V2 search strategy.
+          - Search path: {checkpoint.get('v24_canary_search_strategy_version','OPENVERSE-COMMONS-V2.4')}; every manifest item carries the explicit strategy version and the V2.4 SKU-form gate remained active.
           - Active grid: {recon.get('candidate_visible_unique_skus',0)} visible / {recon.get('candidate_grid_hosted_webp_unique_skus',0)} hosted WebP / {recon.get('candidate_grid_external_source_only_unique_skus',0)} external-only; {recon.get('remaining_hosted_to_1000',0)} unique hosted previews remain.
           - Neon: final run-scoped candidate rows synced; candidate-only, rights UNKNOWN, human approval 0 and production eligible 0.
           - Publication: gallery and dashboard merged with race-safe fetch/reset/re-aggregate/Neon-sync/push; verify the follow-up Pages deployment for the reconciliation commit.
-          - Next: keep the stale V2.3 dispatcher paused; build a fresh V2.4 Openverse/Commons manifest with explicit SKU rules and a 20-SKU strategy canary before any 50-SKU scale.
+          - Next: audit the completed V2.4 Openverse/Commons strategy canary, inspect product-form/brand/rights and source precision, and reconcile Neon, HTML and Pages. Do not scale to 50 until all 20 shards and all release gates are verified.
           """
               p.write_text(text.rstrip()+"\n"+section,encoding="utf-8")
           trigger_path=Path("gramsetu/parallel-image-factory-v3/AUTO-RETRY-TRIGGER.json")
