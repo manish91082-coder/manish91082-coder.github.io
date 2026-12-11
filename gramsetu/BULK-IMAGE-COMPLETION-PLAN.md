@@ -264,3 +264,12 @@ Preflight is now green, but no new image wave is authorized yet. First reconcile
 - Important precision failure: `passes_product_form_gate()` has explicit rules for selected SKU classes but returns True by default when no rule matches. The V2.3 candidate set includes obvious mismatches (table runner assigned to bamboo lamp; gobar-gas article assigned to fuel block; asafoetida powder assigned to hing mixture; floor-coating slurry kit assigned to bio-slurry kit; brass diya assigned to bell-metal decor; mango-ginger powder assigned to dry ginger; seedling pot assigned to seedling tray; horticulture film assigned to horticulture pack; generic painting assigned to Gond-style painting; generic flour PNG assigned to kodo-kutki flour).
 - V2.4 remediation: fail closed when no exact SKU/product-form rule exists; require title and image-path evidence for form; reject editorial/health/article/PDF/category/transparent-PNG pages; keep provider results review-only and rights UNKNOWN. Regression-test all 21 V2.3 candidates so none of the known mismatches can re-enter.
 - No 100-SKU scale-up until V2.4 preflight passes and a fresh 20-SKU canary demonstrates materially better source precision. Preserve all previous attempt counters.
+
+
+## 7.26 V2.4 precision recovery and 1,000 hosted previews — 11 December 2026
+- Current baseline: 681 visible / 587 GitHub-hosted WebP / 94 external-only; 413 more hosted unique SKU previews required; 0 production eligible.
+- Last actual image wave 48708943255: 50 requested, 20/20 shards, 21 candidate WebPs, 29 no-clean-match, 0 production approved. Latest green preflight 48735341836; latest Pages deployment 48735338843. These latter runs are code/deployment validations, not new image output.
+- V2.4 worker fails closed and consumes SKU-specific form rules. Executable regression runner passes in preflight. Rule file currently covers 18 SKUs; next fresh 20-SKU scope must be explicitly mapped before dispatch. No V2.4 canary has run yet.
+- Neon snapshot reconciliation object patched from stale 671/577/94 to 681/587/94 at 2026-12-11T08:43:55.345Z. Full snapshot payload and per-SKU candidate/media ledger remain to be reconciled.
+- Do not count 746 archive SKU filenames or 1,550 paths toward active hosted progress. Never relax brand, product-form, source or rights checks to increase counts.
+- Canonical next steps and release gates: gramsetu/NEXT-EXECUTION-1000-IMAGE-PLAN.md.
