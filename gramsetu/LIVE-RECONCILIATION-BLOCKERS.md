@@ -139,3 +139,20 @@ Do not start a 50-SKU wave until:
 4. a new immutable 50-SKU cohort has 100% explicit SKU-form rule coverage, no duplicate/exhausted strategy attempt and exact rejected-URL exclusions.
 
 Do not dispatch the stale V2.3 scale-50 trigger. Preserve rights, human-approval and product-only gates. No automatic production promotion.
+
+
+## Superseding audit - manual pixel/source QA, 11 December 2026
+
+This section supersedes prior active-grid counts. Earlier canary totals remain immutable historical execution evidence.
+
+- V2.5 run 48759269059 originally published four preview WebPs. Pixel/source QA rejects KBR-01-007 (Heritage branded tub) and MP-0156 (samosa/chutney serving scene). KBR-01-014 is retained as a preview hold; LOCAL-0032 is retained as an unbranded banana-chip product-type reference with CC BY-SA 4.0 metadata and unverified Burhanpur provenance.
+- Neon candidate table now marks both rejected SKUs REJECTED, while preserving older attempts. Two media-assets preview records were added; neither is HTML embedded or production approved.
+- Active grid after manual exclusions: 676 visible / 584 GitHub-hosted WebP / 92 external-only / 416 remaining.
+- Candidate ledger: 2,825 rows / 796 SKUs; WEBP_READY 845 rows / 573 unique; REMOTE_CANDIDATE 1,019 rows / 631 unique; REJECTED 795 rows / 383 unique; hosted union 595 unique.
+- Media-assets ledger: 102 rows / 89 unique; 87 HTML-embedded rows / 81 unique; SHA verified 68 rows / 55 SKUs; rights PASS 0.
+- B2 [PARTIALLY RESOLVED] Four newest V2.5 candidate binaries have pixel/source review. Two rejected candidates are excluded; two remain review-only pending product-only/provenance/licence conditions.
+- B6 [UPDATED, STILL OPEN] Media-assets ledger advanced to 102 rows / 89 unique. Rights PASS remains 0; the two new records are preview-only.
+- B8 [RECLASSIFIED] V2.5 `embedded_assets=4` is the immutable original candidate-gallery publication count. Manual QA outcome is 2 rejected, 2 preview-only retained, zero production approvals.
+- Stale `AUTO-RETRY-TRIGGER.json` is now `pause_dispatch=true` and `enabled=false`. Do not dispatch it or treat its V2.3-labelled description as an active instruction.
+
+Next execution gate: exact-main V7 preflight after the audit/docs updates; then a new immutable 50-SKU scope with 100% explicit SKU-form rule coverage, fresh eligible attempts, exact rejected-source exclusions and fully reconciled GitHub/HTML/Neon/Pages counts. No automatic production promotion.
