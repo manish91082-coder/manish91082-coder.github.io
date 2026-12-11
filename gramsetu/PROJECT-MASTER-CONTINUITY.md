@@ -378,3 +378,45 @@ The current 1,197 v0.5 records remain seller-unverified/quote-pending seed data;
 - The marketplace feature branch has Product Data Model v0.2 with three division codes, locality scope, discovery channels, source registry requirements and Day-Zero trust states.
 - The marketplace README has proposed v1.0 colour tokens; accessibility/contrast and final visual QA remain pending.
 - Next exact action across the project is P1-002: canonical taxonomy, locality and Day-Zero source registry.
+
+
+---
+
+## 13. Frontend Experience v1.0 — static preview release record (11 December 2026)
+
+### Release scope and isolation
+The marketplace frontend is committed to \`main\` under \`gramsetu/marketplace/\`, separate from the existing image-operations dashboard at \`gramsetu/index.html\`. The dashboard's verified blob SHA at this release is unchanged: \`41821316795ecbf3a7d82af4286c28c212b26043\`.
+
+The static frontend assets published to the GitHub repository are:
+- \`index.html\`, \`styles.css\`, \`app.js\`
+- \`catalogue-v0.5.json\`
+- \`manifest.webmanifest\`, \`icon.svg\`, \`sw.js\`
+- \`README.md\`, \`QA-REPORT.md\`, \`FRONTEND-IMPLEMENTATION-REPORT-v1.0.md\`
+
+Expected GitHub Pages address: \`https://manish91082-coder.github.io/gramsetu/marketplace/\`. GitHub repository metadata confirms Pages is enabled. The URL's actual HTTP response could not be checked from the current execution runtime because DNS resolution failed; therefore public availability is **pending external verification**, not claimed as confirmed.
+
+### Frontend capabilities
+- Hindi-first responsive HTML/CSS/vanilla-JS application, no framework/build step required.
+- Three separate customer-facing divisions: Village-Origin Products, MP Local Special Foods and MP Arts, Crafts & Handloom; shared source catalogue and SKU identity.
+- Category/search/district discovery, 55 district directory, product-reference detail pages and visible evidence/verification status.
+- Six role dashboards with nested pages: customer, producer, seller, local partner, franchise and operations.
+- Producer/franchise/partner form previews, AI assistance centre, help, verification, policy and about pages.
+- Browser voice recognition in Hindi where supported, typed-search fallback, speech read-out, keyboard shortcuts and mobile bottom navigation.
+- PWA manifest and scoped service worker for static assets; catalogue is cached after a successful fetch.
+- District-specific UI accents and pattern skins map all 55 district-directory names across nine regional theme families. The patterns are contemporary design interpretations, not claims of authenticated craft artefacts.
+
+### Data and honest publication state
+The 1,197 v0.5 seed records are split in the current browse experience into 921 Village-Origin, 100 Local Special Foods and 175 Arts/Crafts/Handloom references; one service-only record is not shown as a product. All seed records are seller-unverified and all prices remain quote-pending. Generic/AI concept images are not displayed as seller product photographs.
+
+The UI deliberately withholds real price, stock, cart, checkout and delivery promises. Form submissions, logins, AI backend, payments, SMS/email/WhatsApp/voice provider integrations and courier workflows are not connected. Do not enter real personal documents, banking information or real payment credentials into this demo.
+
+### QA evidence and boundary
+- 58/58 representative routes rendered in a mocked DOM harness after the franchise application route was corrected to use its own form.
+- 2,430 internal links were inspected across route output.
+- 55/55 district names mapped to a regional theme.
+- Catalogue integrity 1,197/16/55 verified.
+- JavaScript and service-worker syntax, CSS brace balance, Hindi HTML language, PWA manifest JSON and service-worker registration passed static checks.
+- Real Chromium/WebKit/device E2E, assistive-technology audit, contrast/colour audit, security testing and live transaction testing are not yet complete.
+
+### Immediate next step
+Verify the public Pages URL and run real mobile/desktop browser E2E and accessibility checks. Capture owner visual feedback for a v1.1 refinement before connecting the authenticated backend.
