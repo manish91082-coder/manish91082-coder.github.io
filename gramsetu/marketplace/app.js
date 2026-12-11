@@ -1,108 +1,234 @@
-const categories = [
- {id:"local-food",title:"स्थानीय मशहूर स्वाद",icon:"🍬",sub:"क्षेत्रीय खाद्य विशेषताएँ"},
- {id:"grains",title:"अनाज एवं मिलेट्स",icon:"🌾",sub:"अनाज, धान और मिलेट्स"},
- {id:"pulses",title:"दालें एवं प्रोटीन",icon:"🫘",sub:"दालें, चना और सत्तू"},
- {id:"flours",title:"आटा एवं मिलिंग",icon:"🥣",sub:"आटा, बेसन और मिक्स"},
- {id:"spices",title:"मसाले एवं तेल",icon:"🌶️",sub:"मसाले और खाद्य तेल"},
- {id:"pantry",title:"गुड़, शहद एवं pantry",icon:"🍯",sub:"अचार, गुड़ और शहद"},
- {id:"produce",title:"फल, सब्ज़ियाँ एवं प्रसंस्करण",icon:"🍊",sub:"ताज़ी और processed उपज"},
- {id:"dairy",title:"दूध एवं डेयरी",icon:"🥛",sub:"डेयरी उत्पाद"},
- {id:"gobar",title:"गोबर आधारित उत्पाद",icon:"🌱",sub:"ग्रामीण जैव-संसाधन"},
- {id:"gomutra",title:"गोमूत्र आधारित कृषि उत्पाद",icon:"🌿",sub:"कृषि-उपयोग संदर्भ"},
- {id:"panchagavya",title:"पंचगव्य एवं पारंपरिक कृषि inputs",icon:"🪴",sub:"प्रमाणन और परीक्षण आवश्यक"},
- {id:"biogas",title:"बायोगैस एवं bio-slurry",icon:"♻️",sub:"ऊर्जा और जैव-संसाधन"},
- {id:"homecare",title:"होम केयर एवं स्वच्छता",icon:"🧼",sub:"घरेलू उपयोग की श्रेणी"},
- {id:"crafts",title:"कला, हस्तशिल्प एवं décor",icon:"🏺",sub:"हस्तनिर्मित कला और शिल्प"},
- {id:"textiles",title:"हैंडलूम एवं वस्त्र",icon:"🧵",sub:"स्थानीय वस्त्र और बुनाई"},
- {id:"women",title:"महिला समूह / SHG से जुड़ें",icon:"👩🏽‍🌾",sub:"उत्पादक नेटवर्क"}
-];
-const districts = [
- "Agar Malwa","Alirajpur","Anuppur","Ashoknagar","Balaghat","Barwani","Betul","Bhind","Bhopal","Burhanpur","Chhatarpur","Chhindwara","Damoh","Datia","Dewas","Dhar","Dindori","Guna","Gwalior","Harda","Indore","Jabalpur","Jhabua","Katni","Khandwa","Khargone","Maihar","Mandla","Mandsaur","Mauganj","Morena","Narmadapuram","Narsingpur","Neemuch","Niwari","Pandhurna","Panna","Raisen","Rajgarh","Ratlam","Rewa","Sagar","Satna","Sehore","Seoni","Shahdol","Shajapur","Sheopur","Shivpuri","Sidhi","Singrauli","Tikamgarh","Ujjain","Umaria","Vidisha"
-];
-const products = [
- {id:"MP-0001",name:"Agar Malwa Orange",district:"Agar Malwa",group:"produce",kind:"food",icon:"🍊",recordType:"MP product / value-add catalogue",status:"Seller onboarding + QC pending",description:"Agar Malwa ODOP source product; lot, grade, origin, current supplier and actual availability need verification.",proof:"District / state product reference",source:"https://invest.mp.gov.in/export-promotion/"},
- {id:"MP-0002",name:"Alirajpur Mahua",district:"Alirajpur",group:"produce",kind:"food",icon:"🌼",recordType:"MP product / value-add catalogue",status:"Seller onboarding + QC pending",description:"Alirajpur ODOP source product; lot, grade, origin, current supplier and actual availability need verification.",proof:"District / state product reference",source:"https://invest.mp.gov.in/export-promotion/"},
- {id:"MP-0003",name:"Anuppur Kodu Kutki",district:"Anuppur",group:"grains",kind:"millet",icon:"🌾",recordType:"MP product / value-add catalogue",status:"Seller onboarding + QC pending",description:"Anuppur ODOP source product; lot, grade, origin, current supplier and actual availability need verification.",proof:"District / state product reference",source:"https://invest.mp.gov.in/export-promotion/"},
- {id:"MP-0004",name:"Ashoknagar Chanderi Handloom - artisan collection",district:"Ashoknagar",group:"textiles",kind:"craft",icon:"🧵",recordType:"MP product / value-add catalogue",status:"Seller onboarding + QC pending",description:"Ashoknagar Chanderi Handloom reference; maker, material, origin and current production proof pending.",proof:"District / state product reference",source:"https://invest.mp.gov.in/export-promotion/"},
- {id:"MP-0005",name:"Balaghat Chinnor Rice",district:"Balaghat",group:"grains",kind:"grain",icon:"🍚",recordType:"MP product / value-add catalogue",status:"Seller onboarding + QC pending",description:"Balaghat Chinnor Rice source reference; lot, grade, origin, current supplier and availability need verification.",proof:"District / state product reference",source:"https://invest.mp.gov.in/export-promotion/"},
- {id:"MP-0006",name:"Barwani Ginger",district:"Barwani",group:"spices",kind:"spice",icon:"🫚",recordType:"MP product / value-add catalogue",status:"Seller onboarding + QC pending",description:"Barwani Ginger source reference; lot, grade, origin, current supplier and availability need verification.",proof:"District / state product reference",source:"https://invest.mp.gov.in/export-promotion/"},
- {id:"MP-0007",name:"Betul Teak - artisan collection",district:"Betul",group:"crafts",kind:"craft",icon:"🪵",recordType:"MP product / value-add catalogue",status:"Seller onboarding + QC pending",description:"Betul Teak artisan collection reference; maker, material, origin and current production proof pending.",proof:"District / state product reference",source:"https://invest.mp.gov.in/export-promotion/"},
- {id:"MP-0008",name:"Bhind Mustard",district:"Bhind",group:"spices",kind:"oilseed",icon:"🌻",recordType:"MP product / value-add catalogue",status:"Seller onboarding + QC pending",description:"Bhind Mustard source reference; lot, grade, origin, current supplier and availability need verification.",proof:"District / state product reference",source:"https://invest.mp.gov.in/export-promotion/"},
- {id:"MP-0009",name:"Bhopal Zari Jardozi - artisan collection",district:"Bhopal",group:"crafts",kind:"craft",icon:"🪡",recordType:"MP product / value-add catalogue",status:"Seller onboarding + QC pending",description:"Bhopal Zari Jardozi artisan collection reference; maker, material and current production proof pending.",proof:"District / state product reference",source:"https://invest.mp.gov.in/export-promotion/"},
- {id:"MP-0010",name:"Burhanpur Banana",district:"Burhanpur",group:"produce",kind:"food",icon:"🍌",recordType:"MP product / value-add catalogue",status:"Seller onboarding + QC pending",description:"Burhanpur Banana source reference; lot, grade, origin, current supplier and availability need verification.",proof:"District / state product reference",source:"https://invest.mp.gov.in/export-promotion/"},
- {id:"MP-0011",name:"Chhatarpur Wooden Furniture - artisan collection",district:"Chhatarpur",group:"crafts",kind:"craft",icon:"🪑",recordType:"MP product / value-add catalogue",status:"Seller onboarding + QC pending",description:"Chhatarpur Wooden Furniture artisan collection reference; maker, material and current production proof pending.",proof:"District / state product reference",source:"https://invest.mp.gov.in/export-promotion/"},
- {id:"MP-0012",name:"Chhindwara Orange",district:"Chhindwara",group:"produce",kind:"food",icon:"🍊",recordType:"MP product / value-add catalogue",status:"Seller onboarding + QC pending",description:"Chhindwara Orange source reference; lot, grade, origin, current supplier and availability need verification.",proof:"District / state product reference",source:"https://invest.mp.gov.in/export-promotion/"}
-];
-const state={category:"all",district:"all",query:""};
-const $=id=>document.getElementById(id);
-const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function initCategories(){
- $("categoryGrid").innerHTML=categories.map(c=>'<button class="category-card" type="button" data-category="'+esc(c.id)+'"><span class="category-icon">'+c.icon+'</span><span><b>'+esc(c.title)+'</b><small>'+esc(c.sub)+'</small></span></button>').join("");
+let categories = [];
+let districts = [];
+let products = [];
+const state = { category: "all", district: "all", query: "", limit: 24 };
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+const categoryIcons = {
+  "local-food":"🍬","grains":"🌾","pulses":"🫘","flours":"🥣","spices":"🌶️",
+  "pantry":"🍯","produce":"🍊","dairy":"🥛","gobar":"🌱","gomutra":"🌿",
+  "panchagavya":"🪴","biogas":"♻️","homecare":"🧼","crafts":"🏺","textiles":"🧵","women":"👩🏽‍🌾"
+};
+function categoryIcon(group) { return categoryIcons[group] || "🏡"; }
+function productIcon(product) {
+  const group = product.category_group || "";
+  const kind = product.kind || "";
+  if (group === "local-food" || group === "pantry") return "🍯";
+  if (group === "grains" || group === "pulses" || group === "flours") return "🌾";
+  if (group === "spices") return "🌶️";
+  if (group === "produce") return "🍊";
+  if (group === "dairy") return "🥛";
+  if (group === "crafts" || group === "textiles") return "🧵";
+  if (group === "gobar" || group === "gomutra" || group === "panchagavya" || group === "biogas") return "🌿";
+  if (group === "homecare") return "🧼";
+  if (kind === "craft") return "🏺";
+  return "🌱";
 }
-function initDistricts(){
- const options=districts.map(d=>'<option value="'+esc(d)+'">'+esc(d)+'</option>').join("");
- $("districtFilter").insertAdjacentHTML("beforeend",options);
- $("districtJump").insertAdjacentHTML("beforeend",options);
- $("districtCount").textContent=String(districts.length);
+
+function initCategories() {
+  $("categoryGrid").innerHTML = categories.map(c =>
+    '<button class="category-card" type="button" data-category="' + esc(c.id) + '">' +
+      '<span class="category-icon">' + categoryIcon(c.group) + '</span>' +
+      '<span><b>' + esc(c.title) + '</b><small>' + esc(c.subtitle || "") + '</small></span>' +
+    '</button>'
+  ).join("");
 }
-function filteredProducts(){
- const q=state.query.toLocaleLowerCase("hi");
- return products.filter(p=>{
-  const catOk=state.category==="all"||p.group===state.category;
-  const districtOk=state.district==="all"||p.district===state.district;
-  const textOk=!q||[p.name,p.district,p.id,p.kind,p.description].join(" ").toLocaleLowerCase("hi").includes(q);
-  return catOk&&districtOk&&textOk;
- });
+function initDistricts() {
+  const options = districts.map(d => '<option value="' + esc(d) + '">' + esc(d) + '</option>').join("");
+  $("districtFilter").insertAdjacentHTML("beforeend", options);
+  $("districtJump").insertAdjacentHTML("beforeend", options);
+  $("districtCount").textContent = String(districts.length);
 }
-function renderProducts(){
- const rows=filteredProducts();
- $("resultSummary").textContent=rows.length+" preview records shown · source sample only";
- $("activeFilters").textContent=(state.category==="all"?"सभी श्रेणियाँ":(categories.find(c=>c.id===state.category)?.title||state.category))+" · "+(state.district==="all"?"सभी जिले":state.district)+(state.query?" · “"+state.query+"”":"");
- $("clearFilters").hidden=state.category==="all"&&state.district==="all"&&!state.query;
- if(!rows.length){
-  $("productGrid").innerHTML='<div class="empty-state">इस फ़िल्टर में अभी कोई preview record नहीं है। इसका अर्थ यह नहीं कि इस जिले में उत्पादक या उत्पाद उपलब्ध नहीं हैं।</div>';
-  return;
- }
- $("productGrid").innerHTML=rows.map(p=>'<article class="product-card"><div class="product-art"><span aria-hidden="true">'+p.icon+'</span><small>स्रोत संदर्भ</small></div><div class="product-body"><div class="product-meta"><span>'+esc(p.id)+'</span><span>'+esc(p.district)+'</span></div><h4>'+esc(p.name)+'</h4><span class="product-status"><i></i>विक्रेता सत्यापन लंबित</span><p>यह एक catalogue discovery reference है। सक्रिय seller listing या current stock नहीं है।</p><div class="product-footer"><span>कीमत / उपलब्धता लंबित</span><button type="button" class="detail-button" data-product="'+esc(p.id)+'">विवरण देखें</button></div></div></article>').join("");
+
+function filteredProducts() {
+  const q = state.query.toLocaleLowerCase("hi");
+  return products.filter(p => {
+    const categoryOk = state.category === "all" || p.category_group === state.category;
+    const districtOk = state.district === "all" || p.district === state.district;
+    const searchable = [
+      p.name,p.district,p.id,p.kind,p.category,p.category_group,p.record_type,
+      p.description,p.source_name,p.evidence_note
+    ].join(" ").toLocaleLowerCase("hi");
+    return categoryOk && districtOk && (!q || searchable.includes(q));
+  });
 }
-function setCategory(id){
- state.category=state.category===id?"all":id;
- document.querySelectorAll(".category-card").forEach(el=>el.classList.toggle("selected",el.dataset.category===state.category));
- renderProducts();
- $("shop").scrollIntoView({behavior:"smooth",block:"start"});
+
+function renderProducts() {
+  const rows = filteredProducts();
+  const visible = rows.slice(0, state.limit);
+  $("resultSummary").textContent =
+    rows.length.toLocaleString("en-IN") + " catalogue references · " +
+    products.length.toLocaleString("en-IN") + " total seed records · बिक्री के लिए सत्यापन बाकी";
+  $("activeFilters").textContent =
+    (state.category === "all" ? "सभी श्रेणियाँ" : (categories.find(c => c.group === state.category)?.title || state.category)) +
+    " · " + (state.district === "all" ? "सभी जिले" : state.district) +
+    (state.query ? " · “" + state.query + "”" : "");
+  $("clearFilters").hidden = state.category === "all" && state.district === "all" && !state.query;
+  $("loadMore").hidden = visible.length >= rows.length;
+  $("loadMore").textContent = "अगले " + Math.min(24, rows.length - visible.length) + " उत्पाद संदर्भ देखें";
+
+  if (!rows.length) {
+    $("productGrid").innerHTML =
+      '<div class="empty-state">इस फ़िल्टर में कोई catalogue reference नहीं मिला। इसका अर्थ यह नहीं कि इस जिले या श्रेणी में उत्पादक उपलब्ध नहीं हैं।</div>';
+    return;
+  }
+
+  $("productGrid").innerHTML = visible.map(p =>
+    '<article class="product-card">' +
+      '<div class="product-art"><span aria-hidden="true">' + productIcon(p) + '</span><small>कैटलॉग संदर्भ</small></div>' +
+      '<div class="product-body">' +
+        '<div class="product-meta"><span>' + esc(p.id) + '</span><span>' + esc(p.district) + '</span></div>' +
+        '<h4>' + esc(p.name) + '</h4>' +
+        '<span class="product-status"><i></i>' + (p.seller_verified ? 'लिस्टिंग की समीक्षा आवश्यक' : 'विक्रेता सत्यापन लंबित') + '</span>' +
+        '<p>' + esc(p.record_type || p.category || "Product reference") + '. लाइव विक्रेता, कीमत और स्टॉक की पुष्टि नहीं है।</p>' +
+        '<div class="product-footer"><span>कीमत / उपलब्धता लंबित</span><button type="button" class="detail-button" data-product="' + esc(p.id) + '">विवरण देखें</button></div>' +
+      '</div>' +
+    '</article>'
+  ).join("");
 }
-function openProduct(id){
- const p=products.find(x=>x.id===id);if(!p)return;
- $("dialogTitle").textContent=p.name;
- $("dialogContent").innerHTML='<div class="dialog-details"><div class="detail-cell"><small>कैटलॉग ID</small><b>'+esc(p.id)+'</b></div><div class="detail-cell"><small>जिला संदर्भ</small><b>'+esc(p.district)+'</b></div><div class="detail-cell"><small>रिकॉर्ड प्रकार</small><b>'+esc(p.recordType)+'</b></div><div class="detail-cell"><small>वर्तमान स्थिति</small><b>'+esc(p.status)+'</b></div><div class="detail-cell"><small>उत्पादक</small><b>सत्यापन लंबित</b></div><div class="detail-cell"><small>कीमत / स्टॉक</small><b>अभी उपलब्ध नहीं</b></div></div><p class="dialog-description">'+esc(p.description)+'</p><p class="dialog-description">स्रोत श्रेणी: '+esc(p.proof)+'. स्रोत: <a href="'+esc(p.source)+'" target="_blank" rel="noopener noreferrer">Invest MP ODOP reference</a>. यह संदर्भ विक्रेता, वास्तविक गाँव, मौजूदा उत्पादन, stock या product-specific GI अधिकार प्रमाणित नहीं करता।</p>';
- $("productDialog").showModal();
+
+function setCategory(id) {
+  state.category = state.category === id ? "all" : id;
+  state.limit = 24;
+  document.querySelectorAll(".category-card").forEach(el =>
+    el.classList.toggle("selected", el.dataset.category === state.category)
+  );
+  renderProducts();
+  $("shop").scrollIntoView({ behavior: "smooth", block: "start" });
 }
-function onDistrictJump(){
- const d=$("districtJump").value;
- if(!d){$("districtResult").textContent="जिला चुनने पर उपलब्ध कैटलॉग संदर्भ दिखेंगे।";return;}
- state.district=d;$("districtFilter").value=d;renderProducts();
- const matches=products.filter(p=>p.district===d);
- $("districtResult").textContent=matches.length?matches.length+" discovery reference उपलब्ध · seller/stock verification लंबित":"इस sample view में "+d+" का product reference शामिल नहीं है। इसका अर्थ उत्पादक उपलब्ध न होना नहीं है।";
- $("shop").scrollIntoView({behavior:"smooth",block:"start"});
+
+function openProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  $("dialogTitle").textContent = p.name;
+  const sourceLink = p.source_url
+    ? '<a href="' + esc(p.source_url) + '" target="_blank" rel="noopener noreferrer">स्रोत खोलें ↗</a>'
+    : "इस रिकॉर्ड में स्रोत लिंक उपलब्ध नहीं";
+  const mediaNote = p.image_evidence?.visual_scope
+    ? '<p class="dialog-description"><b>छवि स्थिति:</b> ' + esc(p.image_evidence.visual_scope) + '</p>'
+    : "";
+  const evidence = p.evidence_note
+    ? '<p class="dialog-description"><b>स्रोत टिप्पणी:</b> ' + esc(p.evidence_note) + '</p>'
+    : "";
+  $("dialogContent").innerHTML =
+    '<div class="dialog-details">' +
+      '<div class="detail-cell"><small>कैटलॉग ID</small><b>' + esc(p.id) + '</b></div>' +
+      '<div class="detail-cell"><small>जिला / स्रोत क्षेत्र</small><b>' + esc(p.district) + '</b></div>' +
+      '<div class="detail-cell"><small>रिकॉर्ड प्रकार</small><b>' + esc(p.record_type || "Not specified") + '</b></div>' +
+      '<div class="detail-cell"><small>विक्रेता सत्यापन</small><b>' + (p.seller_verified ? "अलग listing review आवश्यक" : "सत्यापित नहीं") + '</b></div>' +
+      '<div class="detail-cell"><small>कीमत स्थिति</small><b>' + esc(p.price_status || "उपलब्ध नहीं") + '</b></div>' +
+      '<div class="detail-cell"><small>लिस्टिंग स्थिति</small><b>' + esc(p.listing_status || "सत्यापन लंबित") + '</b></div>' +
+    '</div>' +
+    '<p class="dialog-description">' + esc(p.description || "इस catalogue reference का विवरण उपलब्ध नहीं है।") + '</p>' +
+    '<p class="dialog-description"><b>उत्पत्ति / प्रमाण श्रेणी:</b> ' + esc(p.proof || "प्रमाण उपलब्ध नहीं") + '</p>' +
+    (p.source_name ? '<p class="dialog-description"><b>स्रोत:</b> ' + esc(p.source_name) + ' · ' + sourceLink + '</p>' : '<p class="dialog-description">' + sourceLink + '</p>') +
+    evidence + mediaNote +
+    (p.market_status ? '<p class="dialog-description"><b>बाज़ार स्थिति:</b> ' + esc(p.market_status) + '</p>' : "");
+  $("productDialog").showModal();
 }
-function clearFilters(){
- state.category="all";state.district="all";state.query="";
- $("searchInput").value="";$("districtFilter").value="all";$("districtJump").value="";
- document.querySelectorAll(".category-card").forEach(el=>el.classList.remove("selected"));
- $("districtResult").textContent="जिला चुनने पर उपलब्ध कैटलॉग संदर्भ दिखेंगे।";
- renderProducts();
+
+function onDistrictJump() {
+  const d = $("districtJump").value;
+  if (!d) {
+    $("districtResult").textContent = "जिला चुनने पर उपलब्ध कैटलॉग संदर्भ दिखेंगे।";
+    return;
+  }
+  state.district = d;
+  state.limit = 24;
+  $("districtFilter").value = d;
+  renderProducts();
+  const matches = products.filter(p => p.district === d);
+  $("districtResult").textContent = matches.length
+    ? matches.length + " exact district-labelled catalogue references · seller verification pending"
+    : "इस seed में " + d + " के नाम से कोई exact district-labelled reference नहीं है। इससे वास्तविक उत्पादकों की अनुपलब्धता सिद्ध नहीं होती।";
+  $("shop").scrollIntoView({ behavior: "smooth", block: "start" });
 }
-function init(){
- initCategories();initDistricts();renderProducts();
- $("categoryGrid").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(b)setCategory(b.dataset.category);});
- $("productGrid").addEventListener("click",e=>{const b=e.target.closest("[data-product]");if(b)openProduct(b.dataset.product);});
- $("searchInput").addEventListener("input",e=>{state.query=e.target.value.trim();renderProducts();});
- $("districtFilter").addEventListener("change",e=>{state.district=e.target.value;renderProducts();});
- $("districtJump").addEventListener("change",onDistrictJump);
- $("clearFilters").addEventListener("click",clearFilters);
- $("closeDialog").addEventListener("click",()=>$("productDialog").close());
- $("productDialog").addEventListener("click",e=>{if(e.target===$("productDialog"))$("productDialog").close();});
- $("menuToggle").addEventListener("click",()=>{const nav=$("mobileNav");const open=nav.hidden;nav.hidden=!open;$("menuToggle").setAttribute("aria-expanded",String(open));});
- $("mobileNav").addEventListener("click",e=>{if(e.target.closest("a")){$("mobileNav").hidden=true;$("menuToggle").setAttribute("aria-expanded","false");}});
+function clearFilters() {
+  state.category = "all";
+  state.district = "all";
+  state.query = "";
+  state.limit = 24;
+  $("searchInput").value = "";
+  $("districtFilter").value = "all";
+  $("districtJump").value = "";
+  document.querySelectorAll(".category-card").forEach(el => el.classList.remove("selected"));
+  $("districtResult").textContent = "जिला चुनने पर उपलब्ध कैटलॉग संदर्भ दिखेंगे।";
+  renderProducts();
+}
+
+async function loadCatalogue() {
+  $("resultSummary").textContent = "v0.5 catalogue लोड हो रहा है…";
+  try {
+    const response = await fetch("./catalogue-v0.5.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Catalogue request failed: " + response.status);
+    const catalogue = await response.json();
+    if (!Array.isArray(catalogue.records) || catalogue.records.length !== catalogue.record_count ||
+        catalogue.records.length !== 1197 || !Array.isArray(catalogue.categories) ||
+        catalogue.categories.length !== 16 || !Array.isArray(catalogue.district_directory) ||
+        catalogue.district_directory.length !== 55) {
+      throw new Error("Catalogue integrity check failed");
+    }
+    products = catalogue.records;
+    categories = catalogue.categories;
+    districts = catalogue.district_directory.map(x => x.district).sort((a,b) => a.localeCompare(b));
+    initCategories();
+    initDistricts();
+    renderProducts();
+    $("districtResult").textContent =
+      "District directory v" + catalogue.version + " · " + districts.length + " source-listed districts. Seller presence and fulfilment are not implied.";
+  } catch (error) {
+    $("resultSummary").textContent = "Catalogue लोड नहीं हुआ। कृपया बाद में पुनः प्रयास करें।";
+    $("productGrid").innerHTML =
+      '<div class="empty-state">Catalogue data अभी उपलब्ध नहीं है। इस कारण कोई product या price अनुमान से नहीं दिखाया जा रहा।</div>';
+    console.error(error);
+  }
+}
+
+async function init() {
+  $("categoryGrid").addEventListener("click", e => {
+    const b = e.target.closest("[data-category]");
+    if (b) setCategory(b.dataset.category);
+  });
+  $("productGrid").addEventListener("click", e => {
+    const b = e.target.closest("[data-product]");
+    if (b) openProduct(b.dataset.product);
+  });
+  $("searchInput").addEventListener("input", e => {
+    state.query = e.target.value.trim();
+    state.limit = 24;
+    renderProducts();
+  });
+  $("districtFilter").addEventListener("change", e => {
+    state.district = e.target.value;
+    state.limit = 24;
+    $("districtJump").value = state.district === "all" ? "" : state.district;
+    renderProducts();
+  });
+  $("districtJump").addEventListener("change", onDistrictJump);
+  $("clearFilters").addEventListener("click", clearFilters);
+  $("loadMore").addEventListener("click", () => {
+    state.limit += 24;
+    renderProducts();
+  });
+  $("closeDialog").addEventListener("click", () => $("productDialog").close());
+  $("productDialog").addEventListener("click", e => {
+    if (e.target === $("productDialog")) $("productDialog").close();
+  });
+  $("menuToggle").addEventListener("click", () => {
+    const nav = $("mobileNav");
+    const open = nav.hidden;
+    nav.hidden = !open;
+    $("menuToggle").setAttribute("aria-expanded", String(open));
+  });
+  $("mobileNav").addEventListener("click", e => {
+    if (e.target.closest("a")) {
+      $("mobileNav").hidden = true;
+      $("menuToggle").setAttribute("aria-expanded", "false");
+    }
+  });
+  await loadCatalogue();
 }
 init();
