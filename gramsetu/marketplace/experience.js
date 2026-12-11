@@ -417,7 +417,7 @@ import "./app.js";
   window.addEventListener("hashchange", scheduleRender);
   if (root) {
     var observer = new MutationObserver(scheduleRender);
-    observer.observe(root, { childList: true, subtree: true });
+    observer.observe(root, { childList: true });
   }
   Promise.all([
     fetch("./catalogue-v0.5.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("catalogue " + r.status); return r.json(); }),
