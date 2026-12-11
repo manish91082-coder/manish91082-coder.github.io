@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   prepare:
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'DISPATCH V2.4 CANARY') }}
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'DISPATCH V2.4 CANARY') || contains(github.event.head_commit.message, 'DISPATCH V2.6 WAVE') }}
     runs-on: ubuntu-latest
     outputs:
       shards: ${{ steps.matrix.outputs.shards }}
@@ -27,6 +27,30 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Require green V7 preflight for this exact main SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current_sha="$(git rev-parse HEAD)"
+          for attempt in $(seq 1 30); do
+            runs="$(gh run list --branch main --limit 100 --json name,headSha,status,conclusion)"
+            if python - "$current_sha" "$runs" <<'PY'
+          import json,sys
+          sha=sys.argv[1]
+          rows=json.loads(sys.argv[2])
+          matches=[x for x in rows if x.get("name")=="GramSetu V7 Code Preflight" and x.get("headSha")==sha]
+          if matches and matches[0].get("status")=="completed" and matches[0].get("conclusion")=="success":
+              print("Exact-main V7 preflight passed:",sha)
+              raise SystemExit(0)
+          raise SystemExit(1)
+          PY
+            then exit 0; fi
+            echo "Awaiting exact-main preflight for $current_sha (check $attempt/30)"
+            sleep 10
+          done
+          echo "::error::No green exact-main V7 Code Preflight for $current_sha"
+          exit 1
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
