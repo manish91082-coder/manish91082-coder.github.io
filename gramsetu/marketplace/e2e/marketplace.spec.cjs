@@ -321,7 +321,10 @@ test("legacy 584-image Operations library searches, paginates and preserves unma
   await expect(screen).toContainText("5 पुराने");
   await expect(screen.locator("[data-gs-legacy-image-card]")).toHaveCount(48);
 
-  await screen.locator('[data-gs-action="legacy-load-more"]').click();
+  const more = page.locator('#gs-legacy-pagination-portal [data-gs-action="legacy-load-more"]');
+  await expect(more).toBeVisible();
+  await expect(page.locator("#gs-legacy-pagination-portal")).toHaveCSS("position", "fixed");
+  await more.click();
   await expect(screen.locator("[data-gs-legacy-image-card]")).toHaveCount(96);
 
   await screen.locator("[data-gs-legacy-search]").fill("KBR-01-073");
