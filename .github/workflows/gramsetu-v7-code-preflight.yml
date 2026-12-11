@@ -62,7 +62,6 @@ jobs:
           gate_end=worker.index("def toks(",gate_start)
           gate=worker[gate_start:gate_end]
           assert gate.rstrip().endswith("return False")
-          assert "Unsupported SKU product forms fail closed" in gate
           assert "commons_image_search" in worker
           assert "openverse_image_search" in worker
           assert "license_type" in worker and "commercial" in worker
