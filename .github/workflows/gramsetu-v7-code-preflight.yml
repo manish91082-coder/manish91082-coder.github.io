@@ -58,6 +58,11 @@ jobs:
           factory=Path(".github/workflows/gramsetu-image-factory-v7.yml").read_text()
           preflight_workflow=Path(".github/workflows/gramsetu-v7-code-preflight.yml").read_text()
           assert "passes_critical_identity_gate" in worker
+          gate_start=worker.index("def passes_product_form_gate")
+          gate_end=worker.index("\\ndef toks(",gate_start)
+          gate=worker[gate_start:gate_end]
+          assert gate.rstrip().endswith("return False")
+          assert "Unsupported SKU product forms fail closed" in gate
           assert "commons_image_search" in worker
           assert "openverse_image_search" in worker
           assert "license_type" in worker and "commercial" in worker
