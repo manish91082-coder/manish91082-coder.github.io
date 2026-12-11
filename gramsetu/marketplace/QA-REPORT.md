@@ -74,3 +74,41 @@ These are source-level checks and a mocked DOM/runtime harness, not a real Chrom
 
 ### Release state
 **Frontend preview candidate. Not a live commercial marketplace and must not accept real orders or money.**
+
+
+---
+
+## P2-003 public-site Chromium acceptance — 11 December 2026
+
+**Public preview:** https://manish91082-coder.github.io/gramsetu/marketplace/  
+**Tested source commit:** `fd5a050267876799e50604aaceb270dde90f7f35`  
+**GitHub Actions run:** [48813077713](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48813077713)  
+**Result:** **14/14 passed, 0 failed**  
+**Browser projects:** Desktop Chromium (1365 × 900) and mobile Chromium emulation (390 × 844).
+
+### Browser-verified
+
+- Public app shell rendered in both browser projects.
+- HTTP 200 verified for `index.html`, `styles.css`, `app.js`, `catalogue-v0.5.json`, `manifest.webmanifest`, `icon.svg` and `sw.js`.
+- Catalogue integrity in the browser: 1,197 records, 1,197 unique IDs, 16 categories and 55 district entries.
+- PWA manifest parsed, and service worker registered under the `/gramsetu/marketplace/` scope.
+- The 58-route acceptance matrix passed on desktop and mobile: all three product divisions plus all 55 district detail routes.
+- All six role workspaces rendered: customer, producer, seller, local partner, franchise and operations.
+- Producer, partner and franchise forms displayed local demo confirmation and explicitly reported that no information was sent to a server.
+- Desktop `/` search shortcut passed.
+- Mobile layout horizontal overflow check passed (maximum allowed delta: 1 CSS pixel).
+- AI assistance, help, verification, about, policies, workspaces, producer network, franchise and district index pages rendered.
+- Automated Axe scans executed on Home, producer application and customer workspace screens; scan evidence was attached to the Playwright report.
+
+### Evidence
+
+The Actions artifact is named `gramsetu-marketplace-browser-qa` (artifact ID `16536609120`). It contains the Playwright HTML report and is retained by GitHub until 25 December 2026.
+
+### Remaining release gates
+
+- Review the Axe findings and complete manual screen-reader, keyboard-focus, colour-contrast, reduced-motion, Devanagari and touch-target checks.
+- Verify on physical Android/iOS devices and a WebKit/Safari browser; the current mobile result is Chromium device emulation, not a physical-device certification.
+- Run security/privacy, API/RBAC/RLS, load, backup/restore and end-to-end business transaction tests after backend implementation.
+- Keep real login, server-side applications, seller verification, inventory, cart, checkout, payments, courier and AI integrations disabled until their independent gates pass.
+
+**Conclusion:** Public static frontend preview and Chromium desktop/mobile acceptance are verified. This is not production readiness and must not accept live orders or money.
