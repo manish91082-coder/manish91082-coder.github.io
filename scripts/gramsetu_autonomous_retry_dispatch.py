@@ -266,7 +266,7 @@ if strategy_wave_requested and not strategy_canary_state.get("dispatched"):
             if not groups[cat]:
                 groups.pop(cat,None)
     if not selected_ids:
-        STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         print(json.dumps({"dispatch":"NO_STRATEGY_SCALE_SAFE_IDS","strategy_version":strategy_version,"fresh_strategy_eligible":len(candidates),"prior_strategy_attempted":len(prior_strategy_attempted)}))
         sys.exit(0)
     for pid in selected_ids:
@@ -285,7 +285,7 @@ else:
         attempts[pid]=int(attempts.get(pid,0))+1
     if not selected_ids:
         if strategy_canary_state.get("dispatched") is True:
-            STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+            STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
             print(json.dumps({"dispatch":"NO_STRATEGY_CANARY_ALREADY_DISPATCHED","strategy_version":strategy_version,"source_run":run_id}))
             sys.exit(0)
         strategy_attempts=state.setdefault("strategy_attempts",{}).setdefault(strategy_version,{})
@@ -315,7 +315,7 @@ else:
                 if not groups[cat]:
                     groups.pop(cat,None)
         if not selected_ids:
-            STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+            STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
             print(json.dumps({"dispatch":"NO_STRATEGY_V2_SAFE_IDS","source_run":run_id,"hosted_preview_ids":len(hosted_preview_ids),"terminal_qa_holds":len(terminal_qa_hold_ids),"manual_qa_rejected":len(manual_qa_rejected_ids)}))
             sys.exit(0)
         for pid in selected_ids:

@@ -82,7 +82,7 @@ jobs:
           assert "candidate-grid-stats" in dashboard
           assert "664 unique visible candidate SKUs" in dashboard
           assert "568 GitHub-hosted WebP previews" in dashboard
-          assert "Butterfly-branded" in dashboard
+          assert "branded floor-cleaner bottle" in dashboard
           assert "Canonical GitHub status.json (13:03:17Z)" not in dashboard
           assert "Current visible grid: 657 unique candidate SKUs, 561 hosted GitHub WebP previews, 96 external-only references." not in dashboard
           assert "Historical snapshots are retained for audit only" in dashboard

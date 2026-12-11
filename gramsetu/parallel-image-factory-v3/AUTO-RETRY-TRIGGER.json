@@ -11,4 +11,4 @@
   "note": "V2.3 provider/OCR canary 48610329478 completed: 9 raw WebP, 8 automated Source-QA retained, 6 manual visible brand/product-form pass, 2 manual rejects; rights UNKNOWN and production-approved 0. The later 2-SKU legacy retry 48699017316 yielded one Butterfly-branded floor-cleaner bottle candidate (FRD-051), now manually rejected and source-excluded, plus one no-clean-match. The explicit strategy trigger must now take priority over a non-empty legacy queue. Select up to 50 fresh category-diversified SKUs not attempted under any prior strategy version; exclude hosted, terminal QA holds, manual-source rejects and source-QA holds. Preserve all legacy and prior strategy attempt counters. One wave only; no automatic scale beyond 50. Preview-only; never relax brand/OCR/product-form/commercial-rights gates.",
   "next_step": "After the current-main V7 Code Preflight passes, dispatcher creates one OPENVERSE-COMMONS-V2.3-SCALE50 manifest with 50 fresh SKUs. Reconcile candidate yield and QA before any further scale.",
   "dispatch_strategy_wave": true
-}\n
+}
