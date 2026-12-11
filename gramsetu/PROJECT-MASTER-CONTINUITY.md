@@ -254,3 +254,11 @@ This is a development database foundation only. The public catalogue is empty; n
 3. Review migrations 0001–0003 against the actual schema and correct the migration ledger so every applied migration is represented with reproducible checksums; record migration 0003 via a subsequent migration rather than a self-referential hash.
 4. Seed no fabricated catalogue records. Implement a controlled producer onboarding and product moderation path, then add only evidence-backed test fixtures in a non-production test namespace.
 5. Implement server-side order creation with inventory reservation, immutable price snapshots, idempotency, payment/COD state transitions and audit events before enabling checkout.
+
+
+### Follow-on migration and policy inspection — 11 December 2026
+- Added and applied `0004_record_ledger_migration.sql`; the development database now records migration versions 0001, 0002 and 0003 with the exact Git blob SHAs. The ledger is now reconciled through the ledger-bootstrap migration.
+- Inspected all 43 RLS policies: current policies are SELECT-scoped read policies for authenticated roles; no client-side INSERT/UPDATE/DELETE policies were observed. This is a deliberate deny-by-default foundation, not yet a usable seller/order workflow.
+- Inspected helper functions: `is_org_member(uuid)` and `has_platform_role(text)` are SECURITY DEFINER with fixed `search_path=marketplace, pg_temp`; EXECUTE is granted to authenticated, not anonymous.
+- Role-based behavioural RLS tests with distinct test identities have not yet been executed. Do not mark tenant isolation as fully penetration-tested.
+- Latest schema state remains 49/49 tables with RLS enabled, 43 policies, 95 indexes, 1 public view and 0 public catalogue rows.
