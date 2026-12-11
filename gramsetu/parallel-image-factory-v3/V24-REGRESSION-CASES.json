@@ -9,147 +9,279 @@
       "expected": "REJECT",
       "source_title": "Bamboomn Carbonized Bamboo Matchstick Natural Table Runner, Home D Cor ...",
       "source_page_url": "https://homenkitchenshop.com/products/bamboomn-carbonized-bamboo-matchstick-natural-table-runner-home-d-cor-1-piece",
-      "rule_required": true
+      "rule_required": true,
+      "positive": [],
+      "forbidden": [
+        "table runner",
+        "matchstick table runner",
+        "bamboo runner"
+      ],
+      "reason": "Lamp vs runner form mismatch"
     },
     {
       "product_id": "OPP-0056",
       "expected": "REJECT",
       "source_title": "Flaxseed and Flaxseed Oil: Usefulness and Safety | NCCIH",
       "source_page_url": "https://www.nccih.nih.gov/health/flaxseed-and-flaxseed-oil",
-      "rule_required": true
+      "rule_required": true,
+      "positive": [],
+      "forbidden": [
+        "usefulness and safety",
+        "health information"
+      ],
+      "reason": "NCCIH health article not a product image source"
     },
     {
       "product_id": "KBR-01-008",
-      "expected": "REVIEW_RULE_REQUIRED",
+      "expected": "REVIEW_REQUIRED",
       "source_title": "Mishti Doi: Bengal’s Creamy Probiotic Powerhouse with a Sweet, Healing ...",
       "source_page_url": "https://krishijagran.com/health-lifestyle/mishti-doi-bengal-s-creamy-probiotic-powerhouse-with-a-sweet-healing-touch/",
-      "rule_required": true
+      "rule_required": true,
+      "positive": [
+        "mishti doi"
+      ],
+      "forbidden": [
+        "probiotic power house",
+        "health lifestyle"
+      ],
+      "reason": "Source headline article, not product photo page"
     },
     {
       "product_id": "LOCAL-0019",
-      "expected": "REVIEW_RULE_REQUIRED",
+      "expected": "REVIEW_REQUIRED",
       "source_title": "Aloo Bonda.jpg",
       "source_page_url": "https://commons.wikimedia.org/wiki/File:Aloo_Bonda.jpg",
-      "rule_required": false
+      "rule_required": false,
+      "positive": [
+        "aloo bonda"
+      ],
+      "forbidden": [],
+      "reason": "Generic food-type reference only; not Ujjain seller or recipe evidence"
     },
     {
       "product_id": "CRAFT-0006",
-      "expected": "REJECT",
+      "expected": "REVIEW_REQUIRED",
       "source_title": "Hindu Folk Art Painting of Parvati from India 'Parvati Roop Form ...",
       "source_page_url": "https://handmade.com/hindu-folk-art-painting-of-parvati-from-india-parvati-roop-form",
-      "rule_required": true
+      "rule_required": true,
+      "positive": [
+        "folk painting",
+        "gond painting"
+      ],
+      "forbidden": [
+        "parvati roop form"
+      ],
+      "reason": "Specific Parvati painting does not evidence commissioned/custom SKU"
     },
     {
       "product_id": "KBR-02-037",
       "expected": "REJECT",
       "source_title": "Gobar Gas to fuel the USD 93 billion global biogas market – Incubees",
       "source_page_url": "https://incubees.com/gobar-gas-to-fuel-the-usd-93-billion-global-biogas-market/",
-      "rule_required": true
+      "rule_required": true,
+      "positive": [],
+      "forbidden": [
+        "biogas market",
+        "editorial"
+      ],
+      "reason": "Fuel block vs editorial article"
     },
     {
       "product_id": "LOCAL-0017",
-      "expected": "REVIEW_RULE_REQUIRED",
+      "expected": "REVIEW_REQUIRED",
       "source_title": "Gulab jamun.jpg",
       "source_page_url": "https://commons.wikimedia.org/wiki/File:Gulab_jamun.jpg",
-      "rule_required": false
+      "rule_required": false,
+      "positive": [
+        "gulab jamun"
+      ],
+      "forbidden": [],
+      "reason": "Generic food-type reference only; not Ujjain seller or recipe evidence"
     },
     {
       "product_id": "FRD-036",
       "expected": "REJECT",
       "source_title": "Buy Asafoetida Powder 95g | Pure Natural Hing | Spice Realm UK",
       "source_page_url": "https://spicerealm.com/products/asafoetida-natural-spice",
-      "rule_required": true
+      "rule_required": true,
+      "positive": [],
+      "forbidden": [
+        "asafoetida powder"
+      ],
+      "reason": "Hing mixture vs powder form"
     },
     {
       "product_id": "FRD-009",
-      "expected": "REVIEW_RULE_REQUIRED",
+      "expected": "REVIEW_REQUIRED",
       "source_title": "What To Know Before Substituting White Flour With Freshly Milled Flour",
       "source_page_url": "https://www.tastingtable.com/1191516/what-to-know-before-substituting-white-flour-with-freshly-milled-flour/",
-      "rule_required": true
+      "rule_required": true,
+      "positive": [
+        "chakki fresh wheat flour",
+        "freshly milled wheat flour"
+      ],
+      "forbidden": [
+        "substituting white flour"
+      ],
+      "reason": "Editorial flour article"
     },
     {
       "product_id": "FRD-060",
-      "expected": "REVIEW_RULE_REQUIRED",
+      "expected": "REVIEW_REQUIRED",
       "source_title": "Jaggery – Tulsi Global General Trading LLC – UAE",
       "source_page_url": "https://tulsiglobal.ae/product/jaggery/",
-      "rule_required": true
+      "rule_required": true,
+      "positive": [
+        "jaggery"
+      ],
+      "forbidden": [],
+      "reason": "Generic product listing, rights pending"
     },
     {
       "product_id": "KBR-04-060",
       "expected": "REJECT",
       "source_title": "BioCem™ SF from Resinwerks Floor Coating Systems",
       "source_page_url": "https://www.resinwerks.com/products/bio-cem-sf",
-      "rule_required": true
+      "rule_required": true,
+      "positive": [],
+      "forbidden": [
+        "floor coating",
+        "biocem"
+      ],
+      "reason": "Bio-slurry kit vs coating compound"
     },
     {
       "product_id": "OPP-0024",
-      "expected": "REVIEW_RULE_REQUIRED",
+      "expected": "REVIEW_REQUIRED",
       "source_title": "Moth Beans/ Matki Best Quality – NS",
       "source_page_url": "https://nsfoodindustries.in/product/moth-beans-matki-best-quality/",
-      "rule_required": true
+      "rule_required": true,
+      "positive": [
+        "moth beans",
+        "matki"
+      ],
+      "forbidden": [],
+      "reason": "Retail listing, pixel and rights checks required"
     },
     {
       "product_id": "MP-0261",
       "expected": "REJECT",
       "source_title": "Beautiful Designer Brass Diya With Hanging Bell at ₹ 950/piece ...",
       "source_page_url": "https://www.indiamart.com/proddetail/beautiful-designer-brass-diya-with-hanging-bell-2854453501062.html",
-      "rule_required": true
+      "rule_required": true,
+      "positive": [],
+      "forbidden": [
+        "brass diya"
+      ],
+      "reason": "Bell-metal decor vs diya product"
     },
     {
       "product_id": "MP-0179",
-      "expected": "REVIEW_RULE_REQUIRED",
+      "expected": "REVIEW_REQUIRED",
       "source_title": "Dry Ginger Powder at ₹ 550/kg | Ginger Powder in New Delhi | ID ...",
       "source_page_url": "https://www.indiamart.com/proddetail/dry-ginger-powder-2855240518891.html",
-      "rule_required": true
+      "rule_required": true,
+      "positive": [
+        "dry ginger powder"
+      ],
+      "forbidden": [],
+      "reason": "Retail listing, form close but rights and pixel QA pending"
     },
     {
       "product_id": "MP-0258",
-      "expected": "REVIEW_RULE_REQUIRED",
+      "expected": "REVIEW_REQUIRED",
       "source_title": "Wool Handmade Carpets at Rs 550/sq ft in Gwalior | ID: 2850637142288",
       "source_page_url": "https://www.indiamart.com/proddetail/handmade-carpets-2850637142288.html",
-      "rule_required": true
+      "rule_required": true,
+      "positive": [
+        "handmade carpet",
+        "wool handmade carpet"
+      ],
+      "forbidden": [],
+      "reason": "Retail listing, regional origin and rights unverified"
     },
     {
       "product_id": "KBR-02-035",
       "expected": "REJECT",
       "source_title": "Cow Dung Eco Seedling Pot at ₹ 60/piece | Cow Dung Pot in Chittoor | ID ...",
       "source_page_url": "https://www.indiamart.com/proddetail/cow-dung-eco-seedling-pot-2850475132648.html",
-      "rule_required": true
+      "rule_required": true,
+      "positive": [],
+      "forbidden": [
+        "seedling pot",
+        "nursery pot"
+      ],
+      "reason": "Tray vs pot mismatch"
     },
     {
       "product_id": "KBR-04-058",
       "expected": "REJECT",
       "source_title": "Horticulture Film | High-performance products | Trioworld",
       "source_page_url": "https://www.trioworld.com/products/agriculture-horticulture-film/horticulture-film/",
-      "rule_required": true
+      "rule_required": true,
+      "positive": [],
+      "forbidden": [
+        "horticulture film"
+      ],
+      "reason": "Horticulture pack vs film mismatch"
     },
     {
       "product_id": "MP-0242",
-      "expected": "REVIEW_RULE_REQUIRED",
+      "expected": "REVIEW_REQUIRED",
       "source_title": "Original Paintings For Sale Online & in Port Melbourne",
       "source_page_url": "https://portart.com.au/products/original-paintings-for-sale-online--in-port-melbourne",
-      "rule_required": true
+      "rule_required": true,
+      "positive": [
+        "gond painting",
+        "gond art",
+        "tribal painting"
+      ],
+      "forbidden": [
+        "generic paintings for sale"
+      ],
+      "reason": "Source title is generic, no SKU exact form proof"
     },
     {
       "product_id": "FRD-006",
       "expected": "REJECT",
       "source_title": "Grain of the month: Barley - Harvard Health",
       "source_page_url": "https://www.health.harvard.edu/heart-health/grain-of-the-month-barley",
-      "rule_required": true
+      "rule_required": true,
+      "positive": [],
+      "forbidden": [
+        "grain of the month"
+      ],
+      "reason": "Health editorial about barley"
     },
     {
       "product_id": "OPP-0035",
-      "expected": "REVIEW_RULE_REQUIRED",
+      "expected": "REJECT",
       "source_title": "Flour PNG Transparent Images, Pictures, Photos",
       "source_page_url": "https://www.pngarts.com/explore/tag/flour",
-      "rule_required": true
+      "rule_required": true,
+      "positive": [],
+      "forbidden": [
+        "flour png",
+        "flour transparent images"
+      ],
+      "reason": "Kodo-kutki flour vs generic stock PNG"
     },
     {
       "product_id": "LOCAL-0026",
-      "expected": "REVIEW_RULE_REQUIRED",
+      "expected": "REVIEW_REQUIRED",
       "source_title": "Kalakand1.JPG",
       "source_page_url": "https://commons.wikimedia.org/wiki/File:Kalakand1.JPG",
-      "rule_required": false
+      "rule_required": false,
+      "positive": [
+        "kalakand"
+      ],
+      "forbidden": [],
+      "reason": "Generic food-type reference only; not Bhind seller or recipe evidence"
     }
-  ]
+  ],
+  "case_logic": {
+    "REJECT": "Must not appear in current candidate grid as a chosen image. Candidate kept in immutable gallery for audit.",
+    "REVIEW_REQUIRED": "May only appear in explicitly labelled review candidate area; never a production approved record.",
+    "production_approval": "None of these outcomes grant production approval or rights clearance."
+  }
 }
