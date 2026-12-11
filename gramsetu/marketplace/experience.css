@@ -193,3 +193,19 @@
   }
   .gs-legacy-more-row .gs-action{min-height:42px;max-width:100%;white-space:nowrap}
 }
+
+/* Page-level gallery control is portaled to body to escape workspace stacking contexts. */
+#gs-legacy-more-row[hidden]{display:none!important}
+.gs-legacy-pagination-portal{
+  position:fixed;right:24px;bottom:24px;z-index:10000;
+  display:flex;align-items:center;justify-content:center;
+  max-width:calc(100vw - 32px);padding:9px 11px;
+  border:1px solid rgba(23,63,107,.16);border-radius:14px;
+  background:rgba(255,253,247,.98);box-shadow:0 12px 32px rgba(15,42,35,.2);
+  backdrop-filter:blur(12px);pointer-events:auto
+}
+.gs-legacy-pagination-portal .gs-action{min-height:44px;touch-action:manipulation;pointer-events:auto}
+@media(max-width:760px){
+ .gs-legacy-pagination-portal{left:50%;right:auto;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px)}
+ .gs-legacy-pagination-portal .gs-action{min-height:46px;padding-inline:17px}
+}
