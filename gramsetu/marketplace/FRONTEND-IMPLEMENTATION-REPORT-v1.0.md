@@ -1,0 +1,97 @@
+# GramSetu Frontend Implementation Report v1.0
+
+**Date:** 11 December 2026  
+**Version:** 1.0.0  
+**Branch:** \`gramsetu-marketplace-foundation\`  
+**Workspace:** \`gramsetu/marketplace/\`  
+**Release class:** static, read-only product experience preview
+
+## Product experience delivered
+
+The frontend implements the three owner-approved customer-facing divisions:
+1. Village-Origin Products: agricultural and non-agricultural village products, with actual village activity as an evidence requirement.
+2. MP Local Special Foods: locality-specific foods from villages, towns and cities; rural origin is not required.
+3. MP Arts, Crafts & Handloom: MP-wide makers and artisans from village, town or city.
+
+The divisions have distinct navigation cards, tones and catalogue views. They share one underlying seed record identity and do not clone stock or orders.
+
+## Page and workspace inventory
+
+### Public discovery
+- Home and product division entry.
+- Village-origin browse and category facets.
+- MP local-special-food browse and category facets.
+- Arts, crafts and handloom browse and category facets.
+- Global search, district directory, district detail pages and product reference detail.
+- Producer network, verification explainer, franchise explainer and application routes.
+- About, help, safety/policy and AI assistance routes.
+
+### Role dashboards and nested pages
+- Customer: overview, orders, wishlist, addresses, support.
+- Producer: overview, profile, application, products, orders, settlements, verification.
+- Seller: overview, products, add product, inventory, orders, delivery area, billing.
+- Local partner: overview, tasks, service coverage, deliveries, settlement, training.
+- Franchise: overview, territories, application, operations, billing, training.
+- Operations: overview, verification, catalogue, orders, logistics, finance, partners, AI, audit.
+
+## Interaction design
+- Hash-based client routing. All primary page navigation is internal and does not require a framework/build pipeline.
+- Search by product, locality, district and source text.
+- District filters and local-theme preference for role dashboards.
+- Responsive desktop/tablet/mobile layout and a five-action mobile bottom navigation.
+- Browser voice recognition with Hindi locale when supported; typed search stays available as fallback.
+- Speech read-out uses browser speech synthesis where supported.
+- Visible keyboard help; / and Ctrl/Cmd+K focus search; Alt+1 through Alt+5 navigate the common areas; Tab/Shift+Tab/Enter follow standard accessible navigation.
+- Demo application forms make the workflow visible but do not send or store personal information.
+- Product reference details show source/evidence notes and explicitly withhold live pricing/cart until the true offer is verified.
+- AI centre exposes intended capabilities and only performs simple local navigation/search in this preview; it does not call a live model.
+
+## Cultural visual system
+
+The base palette follows the GramSetu v1.0 tokens:
+- Constitution Blue #173F6B
+- Forest Green #176B45
+- Leaf Green #55A66B
+- Saffron #E99A32
+- Ivory #FFFDF7
+- Soft Neutral #F3F6F4
+- Charcoal #1C2B31
+- Muted Grey #65747B
+- Food accent #B85B35
+- Arts/Craft accent #7656A5
+
+Division-specific visual accents distinguish village products, local foods and craft/handloom. District selection applies a regional UI skin across workspaces. The patterns are contemporary design interpretations inspired by regional colour/material/geometry, not reproductions or claims that a product is a verified traditional artefact.
+
+Cultural references guiding the direction include MP Tourism descriptions of Chanderi, Maheshwari, Bagh and Nandna prints, Zardozi, Dhokra, Gond and Bhil forms. GI claims remain a separate legal/data-verification process and are not inferred from the visual theme.
+
+## Product-data treatment
+The v0.5 catalogue has 1,197 seed records, 16 category definitions and 55 district references. Three product browse divisions expose 1,196 product-related references; the single service-only reference remains outside the product shop. Catalogue images with generated-concept, category-reference or product-type-only status are not presented as seller product photos. Product cards use category icon artwork until rights-cleared exact-SKU assets are available.
+
+## Technology
+- HTML5 application shell.
+- CSS custom-property design system and responsive breakpoints.
+- Vanilla JavaScript SPA router and delegated interaction handling.
+- JSON catalogue served as a static reference asset.
+- Web App Manifest and service worker for PWA shell/offline static assets.
+- Browser Web Speech API for voice input/read-out where available.
+- No external JavaScript runtime framework, paid map SDK, payment client or AI provider dependency.
+
+## What is intentionally not connected
+- Authentication, user registration and server-side role enforcement.
+- Producer/seller onboarding API, KYC, evidence uploads or moderation.
+- Product publication, current seller prices or stock.
+- Cart, checkout, payment, COD, invoicing, refunds or settlement.
+- Courier booking, local delivery, partner assignment or tracking.
+- Email, SMS, WhatsApp, voice/IVR provider integrations.
+- Live AI model adapter, automation worker or AI approvals.
+- Real personal data, file upload storage or production APIs.
+
+The preview must not accept real personal documents, real payment details or real customer orders.
+
+## Next engineering sequence
+1. Publish the static preview at the separate GitHub Pages subpath while preserving \`gramsetu/index.html\`.
+2. Run actual Chromium desktop/mobile smoke tests against the published URL.
+3. Fix visual/accessibility defects and test keyboard/screen-reader flows.
+4. Update the data dictionary and isolated migration 0005 for product division, discovery channels, locality scope, source registry and consent states.
+5. Implement authenticated producer/seller onboarding and verifier API.
+6. Continue through one secure order-to-fulfilment vertical slice; keep checkout disabled until all safety, legal and operational gates pass.
