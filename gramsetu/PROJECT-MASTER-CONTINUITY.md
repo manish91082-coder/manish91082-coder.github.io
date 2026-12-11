@@ -262,3 +262,87 @@ This is a development database foundation only. The public catalogue is empty; n
 - Inspected helper functions: `is_org_member(uuid)` and `has_platform_role(text)` are SECURITY DEFINER with fixed `search_path=marketplace, pg_temp`; EXECUTE is granted to authenticated, not anonymous.
 - Role-based behavioural RLS tests with distinct test identities have not yet been executed. Do not mark tenant isolation as fully penetration-tested.
 - Latest schema state remains 49/49 tables with RLS enabled, 43 policies, 95 indexes, 1 public view and 0 public catalogue rows.
+
+
+---
+
+## 11. Single-owner governance: two separate GramSetu execution streams
+
+**Effective date:** 11 December 2026  
+**Project delivery owner:** ChatGPT in this central GramSetu conversation  
+**Repository:** \`manish91082-coder/manish91082-coder.github.io\`
+
+GramSetu has two separate engineering streams inside the same GitHub repository. They are connected by product identity and future media hand-off, but they are not the same application, not the same HTML, and not the same release process. The project owner has assigned central delivery coordination to this conversation. The previous image-work chat is reference/history only during this takeover; it must not continue making writes or dispatching workflows in parallel.
+
+### STREAM A — Existing catalogue images, HTML gallery and image pipeline
+
+**Purpose:** complete the existing SKU-matched, brand-free product-image discovery, preview publication, HTML/dashboard reconciliation and the separate 1,000 unique hosted-preview objective.
+
+**Execution source of truth:** \`main\` only.
+
+**Owned paths and records:**
+- \`gramsetu/CONTINUITY.md\`
+- \`gramsetu/status.json\`
+- \`gramsetu/NEXT-EXECUTION-1000-IMAGE-PLAN.md\`
+- \`gramsetu/BULK-IMAGE-COMPLETION-PLAN.md\`
+- \`gramsetu/index.html\` and its existing gallery/dashboard surfaces
+- \`gramsetu/parallel-image-factory-v3/\`, immutable manifests, run evidence and gallery files
+- \`.github/workflows/gramsetu-image-factory-v7.yml\` and the V7 preflight workflow
+- Existing image-pipeline Neon main branch and its existing tables/snapshot
+
+**Current verified position on 11 December 2026:**
+- Master image IDs: 1,203; eligible refresh queue: 1,110.
+- Active image grid: 676 visible unique SKUs; 584 unique GitHub-hosted WebP previews; 92 external-only candidates; 416 more unique hosted previews to reach 1,000.
+- Current production-approved / human-approved / rights-cleared image count: 0 / 0 / 0.
+- The V2.5 manual audit left two candidates preview-only and rejected two. Preview-only is not production approval.
+- V2.6 is a fresh, immutable 50-SKU cohort. SKU-form rule coverage is 50/50 across the 50 selected IDs; 144 rejected source URLs and 75 rejected source titles are preserved/excluded; no automatic scale-up.
+- V2.6 manifest: \`gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V26-20261211T120500Z.json\`.
+- \`EXECUTE-V7.json\` currently references the V2.6 manifest. The V2.6 cohort is frozen, not dispatched. The next gate is a successful V7 code preflight for the exact current \`main\` SHA, then a controlled dispatch using the guarded V2.6 trigger.
+- Historical auto-retry is paused. Do not resume or relabel that old trigger.
+
+**Change boundary:** this stream may update its own image pipeline, image gallery and existing image-operations HTML. It must not implement the consumer marketplace by replacing this HTML.
+
+### STREAM B — New B2C marketplace and commercial platform
+
+**Purpose:** build the real consumer commerce platform with producer/seller onboarding, village-origin verification, catalogue/SKU/listings, live price/stock, cart/order lifecycle, local partner fulfilment, franchise operations and AI-assisted workflows.
+
+**Execution source of truth:** feature branch \`gramsetu-marketplace-foundation\` until preview, security, integration and acceptance gates pass.
+
+**Owned paths and records:**
+- \`gramsetu/marketplace/\` including consumer HTML/CSS/JS, source recovery, data model, QA report, seed data and versioned schema migrations
+- Neon project \`wild-glitter-21378769\`, development branch \`br-fancy-credit-bitdm3xt\`, database \`neondb\`, schema \`marketplace\`
+- A separate Vercel preview or equivalent staging deployment, not the live image catalogue site
+
+**Current verified position on 11 December 2026:**
+- Complete v0.5 seed: 1,197 discovery records, 16 category definitions, 55 district-directory entries. All 1,197 seed records remain seller-unverified and quote-pending; they are not live inventory.
+- A Hindi-first discovery storefront exists in \`gramsetu/marketplace/\` with search, category/district filters, pagination and sourced product details. Mock-DOM tests passed; real-browser E2E is not yet certified.
+- Isolated Neon commerce foundation: 49 tables, 49/49 with RLS, 43 SELECT-only policies, 95 indexes, one public catalogue view and zero public catalogue rows. Behavioural cross-tenant tests and server-side write APIs remain pending.
+- Neon Auth requires email verification on this development branch.
+- Vercel preview attempts returned HTTP 429 from the connected GitHub API rate limit. No successful preview deployment or production release is claimed.
+- The marketplace branch is not merged to \`main\`; no real checkout, payment, order fulfilment or franchise contract operation is live.
+
+**Change boundary:** this stream may change only \`gramsetu/marketplace/\` and its dedicated development backend/preview. It must not edit \`gramsetu/index.html\`, the image-pipeline manifests, V7 workflow or image production snapshot.
+
+### Shared integration contract — do not merge the streams prematurely
+
+1. The v0.5 marketplace seed has 1,197 records; the image pipeline has 1,203 master IDs. These are separate datasets and are not assumed to have one-to-one identity. Maintain an explicit crosswalk by exact stable SKU/product ID; never join by product-name similarity alone.
+2. Image-pipeline WebP output is a candidate/preview asset, not automatically a marketplace product photograph. The marketplace may ingest an image only after exact product/SKU match, product-form review, source provenance, rights clearance, applicable attribution/ShareAlike obligations, and human approval are recorded.
+3. Preview-only, externally hosted, rejected, rights-unknown or identity-ambiguous images must not enter live customer listings.
+4. The two streams may progress independently on their designated branch/backend. Do not create concurrent commits to the same path. During an active V7 image publication on \`main\`, avoid unrelated main-branch edits; marketplace development continues on its feature branch.
+5. No feature-branch merge or production deployment until both the branch diff and shared asset/data contract are reviewed. A merge is a controlled release event, not the mechanism for day-to-day parallel work.
+
+### Central takeover and continuity procedure
+
+- This conversation is the sole execution coordinator for both streams. The previous image-work thread should be paused by the project owner and retained only as historical reference; do not issue more build/dispatch instructions there.
+- At the start of each execution cycle, read this section and the latest machine status for the relevant stream.
+- Work can be coordinated from one chat as two independent lanes. GitHub Actions may perform the image wave's 20 worker shards in parallel; marketplace development proceeds on its own feature branch. ChatGPT does not run invisible background work between messages and reports only operations actually executed and verified.
+- For every image wave, preserve the immutable manifest, exact-main preflight, no-automatic-scale-up rule, source/brand/OCR/product-form checks, manual review, Neon/GitHub/HTML/Pages reconciliation and rights gate.
+- For every marketplace release, preserve seller/origin evidence, role isolation, secure server-side writes, transaction audit/idempotency, real browser testing and operational/legal release gates.
+- Update this master continuity and status after every material milestone. Keep the specialist image continuity/status/plan files authoritative for image-specific details and the marketplace feature-branch files authoritative for marketplace-specific details.
+
+**Immediate coordinated order:**
+1. Freeze the old chat as reference-only (no concurrent writes).
+2. Refresh exact \`main\` status and V7 preflight for its current SHA; dispatch the already-frozen V2.6 50-SKU cohort only if preflight is green and no conflicting V7 run is active.
+3. While the image workers execute, continue marketplace preview/security work only on \`gramsetu-marketplace-foundation\` and the isolated Neon branch.
+4. After each lane has its own verified evidence, reconcile the shared SKU crosswalk and approved media hand-off.
+5. Merge/deploy only after a controlled integration and release review.
