@@ -390,3 +390,12 @@ The current 1,197 v0.5 records remain seller-unverified/quote-pending seed data;
 - Visual/accessibility verification of the proposed colours is still pending; these are approved design direction tokens, not a completed WCAG audit.
 - No frontend category navigation, taxonomy seed, source registry or migration 0005 has been implemented yet.
 - Next exact action: P1-002, canonical category/subcategory and locality-scope dictionary plus source-registry schema.
+
+
+### Frontend v1.0 main-branch static preview checkpoint — 11 December 2026
+- Frontend static assets from this feature branch are now published as repository files on \`main\` under \`gramsetu/marketplace/\`. The separate image-operations \`gramsetu/index.html\` remains unchanged (blob SHA \`41821316795ecbf3a7d82af4286c28c212b26043\`).
+- Expected Pages route: \`https://manish91082-coder.github.io/gramsetu/marketplace/\`. Repository metadata says GitHub Pages is enabled; actual public HTTP access could not be independently verified from the current runtime due DNS resolution failure. Do not claim a confirmed live page until the external URL is checked.
+- 58/58 representative routes render in the mocked DOM harness; both producer and franchise application forms have been checked separately; 2,430 internal link occurrences inspected; all 55 district names have a theme.
+- PWA manifest, service worker and static catalogue are included. Checkout, auth, real form submissions, payment, logistics, notifications and live AI remain disconnected.
+- Full frontend implementation/QA details are in \`gramsetu/marketplace/FRONTEND-IMPLEMENTATION-REPORT-v1.0.md\` and \`QA-REPORT.md\`.
+- Next exact step: P2-003, public URL verification and real mobile/desktop browser E2E + accessibility acceptance.
