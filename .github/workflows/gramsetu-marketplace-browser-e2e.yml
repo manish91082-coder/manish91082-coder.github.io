@@ -18,24 +18,24 @@ concurrency:
 jobs:
   browser-e2e:
     name: Chromium desktop + mobile acceptance
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host
     timeout-minutes: 20
     steps:
       - name: Checkout canonical main
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
       - name: Install pinned browser test dependencies
         working-directory: gramsetu/marketplace/e2e
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
         run: npm install --no-package-lock
 
-      - name: Install Chromium and operating-system dependencies
+      - name: Verify preinstalled Playwright Chromium
         working-directory: gramsetu/marketplace/e2e
-        run: npx playwright install --with-deps chromium
+        run: npx playwright --version && node -e "console.log(require('@playwright/test').chromium.executablePath())"
 
       - name: Run published-site acceptance tests
         working-directory: gramsetu/marketplace/e2e
