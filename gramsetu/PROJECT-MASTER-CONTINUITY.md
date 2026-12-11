@@ -371,3 +371,10 @@ Use the v1.0 document's modular-monolith-first, PostgreSQL-backed, server-side A
 The current 1,197 v0.5 records remain seller-unverified/quote-pending seed data; the image pipeline's 1,203 IDs remain a separate identity domain. A controlled exact-ID crosswalk and media rights/approval gate are mandatory. Product division taxonomy, source registry, consented seller claim, transactional workflows, real integrations and production certification are still to be built.
 
 **Version rule:** v1.0.0 is the current product scope baseline. Any future owner-approved scope change requires a versioned amendment and a status/continuity checkpoint.
+
+
+### Data-model and design-system checkpoint — 11 December 2026
+- Product Architecture v1.0.0 is committed and linked from this master continuity file.
+- The marketplace feature branch has Product Data Model v0.2 with three division codes, locality scope, discovery channels, source registry requirements and Day-Zero trust states.
+- The marketplace README has proposed v1.0 colour tokens; accessibility/contrast and final visual QA remain pending.
+- Next exact action across the project is P1-002: canonical taxonomy, locality and Day-Zero source registry.
