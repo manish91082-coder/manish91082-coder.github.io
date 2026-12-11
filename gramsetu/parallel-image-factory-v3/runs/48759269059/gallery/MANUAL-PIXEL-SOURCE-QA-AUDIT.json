@@ -1,0 +1,94 @@
+{
+  "project": "GramSetu",
+  "audit_version": "V2.5-MANUAL-PIXEL-SOURCE-QA-1.0",
+  "audit_date": "2026-12-11",
+  "source_run_id": 48759269059,
+  "manual_pixel_qa": [
+    {
+      "sku": "KBR-01-007",
+      "artifact_id": 16509585498,
+      "dimensions": "500x500",
+      "bytes": 38950,
+      "sha256": "5d29db8bcb7910e826b10ee7359fd6f3686e876ec779a715a3145d4441a69246",
+      "source": "https://www.bigbasket.com/pd/40206347/heritage-probiotic-curd-400-g-cup/",
+      "brand": "REJECT",
+      "product_form": "REJECT",
+      "rights": "UNKNOWN",
+      "disposition": "REJECTED",
+      "reason": "Visible Heritage brand/logo and retail curd tub/package; not a brand-free product-only image."
+    },
+    {
+      "sku": "KBR-01-014",
+      "artifact_id": 16509680499,
+      "dimensions": "600x800",
+      "bytes": 56148,
+      "sha256": "f6aa7d9b096c97220fb6e2af5242095563af5f6a0dbfd6a62c6f0a93d6548ac2",
+      "source": "https://kitchenflavours.net/coriander-flavoured-buttermilk/",
+      "brand": "PASS",
+      "product_form": "PASS",
+      "pixel_review": "PENDING_REVIEW",
+      "rights": "UNKNOWN",
+      "disposition": "RETAINED_PREVIEW_ONLY",
+      "reason": "Coriander buttermilk visible in two glasses; no visible brand. Lifestyle composition/decor props and missing licence evidence keep product-only suitability and rights pending."
+    },
+    {
+      "sku": "LOCAL-0032",
+      "artifact_id": 16510975487,
+      "dimensions": "1200x1600",
+      "bytes": 163304,
+      "sha256": "c1c76cd9361affc71545b34ec14f3ce62df69993c4ba1eb99787d47380d02bcf",
+      "source": "https://commons.wikimedia.org/wiki/File:Banana_Chips_from_India.jpg",
+      "creator": "Barthateslisa",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "brand": "PASS",
+      "product_form": "PASS",
+      "pixel_review": "PASS",
+      "rights": "PENDING_REVIEW",
+      "disposition": "RETAINED_PRODUCT_TYPE_PREVIEW_ONLY",
+      "reason": "Unbranded banana chips on a plate. Preserve attribution and ShareAlike obligations. Burhanpur provenance is not evidenced."
+    },
+    {
+      "sku": "MP-0156",
+      "artifact_id": 16510045872,
+      "dimensions": "1600x1067",
+      "bytes": 206774,
+      "sha256": "c5ba34fb83a1bfcf092087a57dca7d85fb57e5d765962aa985439f1521cb931b",
+      "source": "https://commons.wikimedia.org/wiki/File:Samosa_with_tamarind_chutney_and_tomato_sauce.jpg",
+      "creator": "Madhura Vaze",
+      "license": "CC BY-SA 4.0",
+      "brand": "PENDING",
+      "product_form": "REJECT",
+      "rights": "UNKNOWN",
+      "disposition": "REJECTED",
+      "reason": "Samosa meal with two chutney bowls, not an isolated tomato sauce/chutney product."
+    }
+  ],
+  "result": {
+    "requested": 4,
+    "retained_preview_only": 2,
+    "rejected": 2,
+    "rights_cleared": 0,
+    "production_approved": 0
+  },
+  "active_grid_after_manual_qa": {
+    "visible": 676,
+    "hosted_webp": 584,
+    "external_only": 92,
+    "remaining_to_1000": 416
+  },
+  "neon": {
+    "candidate_rows": 2825,
+    "candidate_unique_skus": 796,
+    "webp_ready_rows": 845,
+    "webp_ready_unique_skus": 573,
+    "remote_candidate_rows": 1019,
+    "remote_candidate_unique_skus": 631,
+    "rejected_rows": 795,
+    "rejected_unique_skus": 383,
+    "media_asset_rows": 102,
+    "media_asset_unique_skus": 89,
+    "html_embedded_unique_skus": 81,
+    "rights_pass": 0
+  }
+}
