@@ -9,7 +9,8 @@
   "dashboard": "gramsetu/index.html",
   "source_scope": "20 fresh SKUs from canonical MANIFEST-1110; excluded visible candidate IDs, QA rejects/holds and V2.3 strategy attempt IDs. Immutable V2.4 SKU-form rules coverage extension.",
   "purpose": "V2.4 fail-closed precision canary; 20 parallel shards; incremental and final Neon sync; review-only gallery; no production promotion.",
-  "dispatch_mode": "manual_workflow_dispatch_after_green_preflight",
+  "dispatch_mode": "guarded_config_push_after_green_preflight",
   "updated_at": "2026-12-11T12:00:00Z",
-  "product_form_gate_version": "SKU-FORM-GATES-v7"
+  "product_form_gate_version": "SKU-FORM-GATES-v7",
+  "dispatch_gate": "GitHub Actions prepare job reruns V2.4 regression gate and requires canonical immutable manifest; commit message must contain DISPATCH V2.4 CANARY"
 }
