@@ -1,0 +1,48 @@
+# GramSetu Live Reconciliation Blocker Register
+
+Audit date: 2026-12-11
+Canonical branch: main
+Repository: manish91082-coder/manish91082-coder.github.io
+Neon project: gramsetu-media-catalog (`wild-glitter-21378769`), main branch `br-dry-firefly-bipkh5qy`.
+
+## Current trusted GitHub baseline
+- Status timestamp: `2026-12-11T04:53:22.948Z`
+- Last completed V7 wave: `48708943255`
+- Active candidate grid: 681 visible unique SKUs / 587 GitHub-hosted WebP previews / 94 external-only / 0 production-approved.
+- Historical output counters `new_webp_files=1162` and `new_html_embedded=785` are not live unique-card or production-approved counts.
+
+## Live Neon database facts
+- `gramsetu_image_candidates`: 2,811 rows / 790 unique product IDs.
+- WEBP_READY: 840 rows / 568 unique SKUs.
+- HTML_EMBEDDED: 134 rows / 81 unique SKUs.
+- REJECTED: 790 rows, mixed with other states across SKU IDs.
+- `gramsetu_media_assets`: 100 rows / 87 unique SKUs; 87 `html_embedded=true` rows / 81 unique SKUs; rights PASS = 0.
+- Neon `gramsetu_public_dashboard_snapshot` current row last updated `2026-12-11T04:03:38.089Z`, about 50 minutes older than GitHub status. Its payload says 671 visible / 577 hosted / 94 external and still references deployment commit `434f1eea2a8a036f099483f7b2f77695ea445a66`.
+
+## Blockers and remediation
+### B1 [OPEN] Neon dashboard snapshot lags GitHub
+Refresh `snapshot_key=current` only after canonical candidate selection; include one shared watermark (Git SHA, run ID, status timestamp, visible/hosted/external unique SKU counts). Prevent stale snapshots from winning by timestamp.
+
+### B2 [OPEN] Candidate canonicalization can select the wrong SKU image
+HTML merges GitHub `visual_candidates` with Neon `visual_candidates`, deduplicating on `product_id` using a coarse score. This can let stale or semantically weak sources win. Canonical selection must first exclude REJECTED / brand REJECT / form REJECT, then prefer exact product-form PASS and brand PASS, then a verified GitHub-hosted WebP path, then newest timestamp. Do not allow REMOTE_CANDIDATE/PENDING to displace a valid hosted alternative.
+
+### B3 [FIX COMMITTED; VERIFY] Preflight contained stale fixed-value assertions
+Run `48716620874` failed in `Verify source QA and approval gates exist`; Tesseract and Python compile passed. It checked hardcoded 664/568 metrics and legacy FRD-051 copy. Updated the preflight in commit `faa63f3143d8c1cc052f735a5e5fb38fd3472fe6` to assert dynamic element anchors instead. A green run is still required.
+
+### B4 [OPEN] Neon candidate ledger is historical/multi-attempt, not active catalogue
+2,811 rows / 790 IDs include multiple states with one SKU represented in several source attempts. Preserve audit records; create a deterministic per-SKU selected-candidate view rather than treating all rows as active cards.
+
+### B5 [OPEN] HTML first-paint fallback counters remain hard-coded
+Several HTML counters have static literal defaults and are later partially replaced by JS. A failed/slow Neon script yields visibly different stats from the live snapshot. All counts must derive from one canonical payload; show source timestamp and stale/fallback state explicitly.
+
+### B6 [OPEN] Media-assets ledger lags candidate discovery and has no rights-cleared asset
+Media ledger last update `2026-12-07T07:33:03Z`; latest candidate ledger rows `2026-12-11T04:03:38Z`. Rights PASS=0. Candidate WebP entries are review-only and must not be silently converted into media approvals.
+
+### B7 [OPEN - QUALITY STOP] V2.3 product-form gate previously failed open
+`passes_product_form_gate()` had a permissive default and V2.3 produced known wrong-form candidates. V2.4 must fail closed for unsupported forms and regression-test all 21 V2.3 candidates. Do not start another expansion before a clean 20-SKU V2.4 canary.
+
+### B8 [OPEN] Batch embedded counter is semantically ambiguous
+Batch `GRAMSETU-V7-RUN-48708943255` has `embedded_assets=21`, but those are candidate-gallery entries rather than rights-cleared production embeds. Separate gallery-published, HTML-preview-embedded, media-ledger-embedded and production-bucket-approved counts.
+
+## Execution gate
+STOP expansion beyond the next controlled V2.4 precision canary until B1-B8 are closed or explicitly reclassified. Preserve historical retries and rejected candidates. Rights clearance and human approval remain a separate mandatory production gate.
