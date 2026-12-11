@@ -241,18 +241,6 @@ import "./app.js";
       } else if (sub === "catalogue") {
         var all = state.catalogue && state.catalogue.records ? state.catalogue.records : [];
         out += '<div class="gs-grid">' + metric("Total seed references",number(all.length || 1197),"All remain reference-only","▤") + metric("Categories",number(state.catalogue && state.catalogue.categories ? state.catalogue.categories.length : 16),"Source categories","◫") + metric("Districts",number(districts().length),"MP directory","⌖") + metric("Approved listings","0","No live checkout","✓") + '</div>';
-      } else if (sub === "legacy-images") {
-        var legacyAll = state.legacyImages || [];
-        var legacyMatched = legacyAll.filter(function (x) { return x.catalogue_match; }).length;
-        var legacyPass = legacyAll.filter(function (x) { return x.brand_qa === "PASS" && x.product_form_qa === "PASS"; }).length;
-        var legacyUnmatched = legacyAll.length - legacyMatched;
-        out += '<div class="gs-image-warning"><b>Legacy image library:</b> ये तस्वीरें पुराने GramSetu HTML में दिखाई गई थीं और exact files canonical GitHub repository में मौजूद हैं। 584 previews indexed हैं; 579 current catalogue SKU से match हैं। पाँच unmatched images केवल audit/review में रहेंगी। ये seller-authenticated या rights-cleared photos नहीं हैं।</div>';
-        out += '<div class="gs-grid">' + metric("Legacy GitHub previews",number(legacyAll.length),"पुराने HTML से matched files","▧") + metric("Exact SKU matches",number(legacyMatched),"Product card पर image लग सकती है","✓") + metric("Brand + form PASS",number(legacyPass),"Source HTML status","◉") + metric("Unmatched legacy IDs",number(legacyUnmatched),"गलत SKU से attach नहीं होंगे","⚠") + '</div>';
-        out += '<div class="gs-toolbar"><input type="search" placeholder="SKU या उत्पाद खोजें…" data-gs-legacy-search><select class="gs-field" style="max-width:230px" data-gs-legacy-division><option value="all">सभी divisions</option><option value="village-origin">गाँव के उत्पाद</option><option value="local-food">स्थानीय स्वाद</option><option value="arts-crafts">कला और शिल्प</option><option value="unmatched">Catalogue match नहीं</option></select><select class="gs-field" style="max-width:205px" data-gs-legacy-qa><option value="all">सभी QA states</option><option value="both-pass">Brand + form PASS</option><option value="brand-pass">Brand PASS</option><option value="pending">QA pending</option></select></div>';
-        out += '<div class="gs-section-title"><h3>584 पुरानी GitHub-hosted तस्वीरें</h3><span class="gs-status-chip" id="gs-legacy-result-count">0 / ' + number(legacyAll.length) + '</span></div>';
-        out += '<div class="gs-image-grid" id="gs-legacy-image-grid">' + legacyAll.slice(0, state.legacyVisibleCount).map(legacyImageCard).join("") + '</div>';
-        out += '<div class="gs-action-row" id="gs-legacy-more-row">' + (legacyAll.length > state.legacyVisibleCount ? action("और 48 images दिखाएँ","legacy-load-more","primary") : '<span class="gs-muted">सभी उपलब्ध images दिखा दी गई हैं।</span>') + '</div>';
-        out += '<p class="gs-muted">Card खोलकर image path, exact SKU match, Brand QA, Product-form QA और source rights note देखें। Consumer preview में केवल 579 exact SKU matches attach होंगे।</p>';
         out += '<div class="gs-section-title"><h3>Catalogue records</h3>' + chip("REFERENCE_ONLY","info") + '</div>' + tableWithFilters(table(["उत्पाद / SKU","जिला-संदर्भ","विक्रेता स्थिति","अगला पृष्ठ"],productRows(all.slice(0,10))));
         out += '<div class="gs-action-row">' + link("Consumer catalogue देखें","#/browse/village-origin","primary") + link("Origin verification","#/workspace/ops/verification") + '</div>';
       } else if (sub === "legacy-images") {
