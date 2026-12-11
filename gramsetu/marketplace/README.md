@@ -4,7 +4,7 @@ This directory is the dedicated consumer marketplace application workspace. It m
 
 ## Product boundary
 
-GramSetu is a Madhya Pradesh village-origin B2C marketplace. It connects consumers to verified village producers, farmers, women SHGs, artisans, weavers, home enterprises and small manufacturers. The franchise and local partner network supports real local selling, collection, fulfilment and service responsibilities.
+GramSetu is a Madhya Pradesh-first, three-division commerce ecosystem: (1) Village-Origin Products, (2) MP Local Special Foods from villages, towns and cities, and (3) MP Arts, Crafts & Handloom from across the state. These divisions share one catalogue/SKU, seller, stock, orders, fulfilment and AI/operations foundation.
 
 **Primary consumer action:** discover an eligible MP village-origin product, inspect verified maker/origin and product details, check serviceability and place a real order.
 
@@ -61,3 +61,35 @@ One canonical SKU/listing may surface in multiple approved discovery channels, b
 5. AI outputs remain suggestions until verified; consequential approvals require a human reviewer.
 6. Every order, payment, refund and settlement must be auditable and idempotent.
 7. Every branch and deployment must be tested; a static success page is not a transaction-ready marketplace.
+
+
+## Frontend experience v1.0
+
+- Hindi-first responsive public website with keyboard and browser-native voice search.
+- Home, three division landing/browse pages, category filters, search, 55 district pages and source-record product details.
+- Customer, producer, seller, local partner, franchise and operations workspaces with nested pages.
+- Visible AI assistance centre, keyboard shortcut help and speech read-out where the browser supports it.
+- District-specific regional visual skins across workspaces; selected district is saved only as a non-sensitive interface preference.
+- PWA manifest and conservative service-worker cache for static UI files and the catalogue after it is first fetched.
+- Product reference cards deliberately use category illustrations rather than unverified exact-SKU seller photographs.
+
+### Routes
+- \`/#/\` Home
+- \`/#/browse/village-origin\`, \`/#/browse/local-food\`, \`/#/browse/arts-crafts\`
+- \`/#/districts\`, \`/#/district?name=...\`, \`/#/product/...\`, \`/#/search?q=...\`
+- \`/#/producers\`, \`/#/verification\`, \`/#/franchise\`, \`/#/apply/producer\`, \`/#/apply/partner\`, \`/#/apply/franchise\`
+- \`/#/workspace/customer/...\`, \`/#/workspace/producer/...\`, \`/#/workspace/seller/...\`, \`/#/workspace/partner/...\`, \`/#/workspace/franchise/...\`, \`/#/workspace/ops/...\`
+- \`/#/ai\`, \`/#/help\`, \`/#/about\`, \`/#/policies\`, \`/#/workspaces\`
+
+### Technology choices
+- Lightweight static HTML/CSS/JavaScript; no frontend framework or build step required.
+- Responsive CSS with accessible semantic links/forms/buttons.
+- Browser Web Speech API when available; keyboard search and standard navigation remain available as fallbacks.
+- Web App Manifest + Service Worker. The service worker caches the static application shell and caches the catalogue after it is fetched.
+- Source JSON remains a reference dataset, not a live product or offer API.
+
+### Demo and safety boundary
+- Login/authentication, data submission, seller verification, live prices, stock, cart/checkout, payments, COD, order, delivery, notifications, franchise contracting and AI model APIs are not connected.
+- Application forms are local visual demonstrations and do not submit or store entered personal information. Do not enter real identity, bank, phone or confidential documents.
+- No verified seller/product photo is implied by an illustration or a source record.
+- The old \`gramsetu/index.html\` image-operations dashboard remains a separate application and must not be overwritten.
