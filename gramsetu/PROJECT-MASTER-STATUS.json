@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.0",
+  "status_version": "0.5.1",
   "status_date": "2026-12-11",
-  "overall_status": "FRONTEND_V1_STATIC_PREVIEW_COMMITTED_TO_MAIN_PUBLIC_HTTP_VERIFICATION_PENDING",
+  "overall_status": "FRONTEND_V1_PUBLIC_HTTP_AND_CHROMIUM_DESKTOP_MOBILE_ACCEPTANCE_PASS; PRODUCTION_READINESS_BLOCKED",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -15,7 +15,7 @@
     "baseline_main_sha_before_master_status_commit": "6b11ad5df6093ca0ebd1f6adb9819074ce96dc8d",
     "existing_public_url": "https://manish91082-coder.github.io/gramsetu/",
     "latest_main_sha_before_platform_audit_update": "b658f52dcc2ef40f2c168cd14b81d298dfbb679a",
-    "latest_master_continuity_commit": "179d4f0539182c8d8d5a1f656aa932907ef0a346",
+    "latest_master_continuity_commit": "c51689f962e9cbec69a0d7bb85686a21e40452c5",
     "frontend_preview": {
       "path": "gramsetu/marketplace/",
       "expected_url": "https://manish91082-coder.github.io/gramsetu/marketplace/",
@@ -36,17 +36,19 @@
         "gramsetu/marketplace/QA-REPORT.md",
         "gramsetu/marketplace/FRONTEND-IMPLEMENTATION-REPORT-v1.0.md"
       ],
-      "public_http_status": "NOT_VERIFIED_FROM_CURRENT_RUNTIME_DNS_RESOLUTION_FAILED",
+      "public_http_status": "PASS_HTTP_200_FOR_SEVEN_ASSETS_IN_PUBLIC_CHROMIUM_RUN_48813077713",
       "published_to_main": true,
       "checkout_enabled": false,
       "auth_enabled": false,
       "real_forms_enabled": false,
       "real_ai_provider_connected": false,
       "payments_enabled": false,
-      "courier_enabled": false
+      "courier_enabled": false,
+      "production_state": "STATIC_DEMO_ONLY_NOT_PRODUCTION_READY"
     },
-    "latest_main_sha_after_frontend_preview": "cbddba490d4f23e68fa41b4acf0b4038671ef74f",
-    "existing_image_operations_dashboard_blob_sha": "41821316795ecbf3a7d82af4286c28c212b26043"
+    "latest_main_sha_after_frontend_preview": "fd5a050267876799e50604aaceb270dde90f7f35",
+    "existing_image_operations_dashboard_blob_sha": "41821316795ecbf3a7d82af4286c28c212b26043",
+    "latest_main_sha_before_this_status_update": "c51689f962e9cbec69a0d7bb85686a21e40452c5"
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -145,9 +147,9 @@
     {
       "id": "WS-PRODUCT",
       "name": "Consumer marketplace and product experience",
-      "status": "FRONTEND_V1_STATIC_PREVIEW_COMMITTED_TO_MAIN; PUBLIC_HTTP_AND_REAL_BROWSER_CONFIRMATION_PENDING; BACKEND_NOT_CONNECTED",
+      "status": "FRONTEND_V1_PUBLIC_PREVIEW_HTTP_VERIFIED; CHROMIUM_DESKTOP_MOBILE_E2E_14_OF_14_PASS; BACKEND_NOT_CONNECTED; NOT_PRODUCTION_READY",
       "current_phase": "P2",
-      "next_action": "Verify the expected GitHub Pages URL externally, run real Chromium desktop/mobile tests, then iterate UI feedback before backend integration."
+      "next_action": "P2-004: review Axe scan findings and manual accessibility, collect owner visual feedback, verify physical Android/iOS and WebKit, then refine v1.1 before backend integration."
     },
     {
       "id": "WS-PLATFORM",
@@ -187,9 +189,9 @@
     {
       "id": "WS-RELEASE",
       "name": "Security, QA, pilot and production deployment",
-      "status": "STATIC_FRONTEND_PREVIEW_COMMITTED; NOT_PRODUCTION_READY; HTTP_AND_BROWSER_E2E_PENDING",
+      "status": "PUBLIC_STATIC_PREVIEW_HTTP_VERIFIED; CHROMIUM_DESKTOP_MOBILE_E2E_PASS; MANUAL_ACCESSIBILITY_SECURITY_DEVICE_AND_PRODUCTION_GATES_OPEN",
       "current_phase": "P8_P9_PLANNED",
-      "next_action": "External smoke test and real mobile/desktop E2E; then accessibility/performance checks and controlled demo sessions."
+      "next_action": "P2-004: manual accessibility and owner visual review; physical-device/WebKit validation; then security, performance and controlled demo gates."
     },
     {
       "id": "WS-DATA",
@@ -208,34 +210,35 @@
   },
   "current_blockers": [
     "Marketplace source and catalogue seed are recovered, but the self-contained 16 MB reference remains demo-only and is not used as production application code.",
-    "Current consumer UI has no real-browser/device E2E certification.",
     "No commerce API, production authentication, seller KYC/origin evidence workflow, RBAC/RLS or private seller document flow is implemented.",
     "All 1,197 v0.5 seed records are seller-unverified and quote-pending; no record is eligible for live checkout.",
     "Exact seller/SKU product photographs verified: 0; generated/categorical visuals must not be represented as seller product photos.",
     "No live inventory, serviceability, cart, checkout, payment/COD, order, courier, return, refund, settlement or support operations.",
     "Franchise levels are a proposed operational design only; no public fees, ROI or earnings claims are approved.",
     "AI recommendations and automations are architecture requirements only; no production AI runtime is connected.",
-    "No browser accessibility audit, security test, load test, backup/restore test or end-to-end pilot transaction has passed.",
-    "Marketplace static UI files are committed to main under gramsetu/marketplace; public GitHub Pages HTTP availability could not be verified from the current runtime because DNS resolution failed.",
-    "Real Chromium/WebKit/mobile device E2E and accessibility audit are not yet run; current 58-route verification used a mocked DOM harness.",
-    "Frontend forms, role dashboards, voice/AI centre are interface demonstrations only; authentication, server submissions, live AI, checkout, payment, notification and delivery APIs are not connected."
+    "Frontend forms, role dashboards, voice/AI centre are interface demonstrations only; authentication, server submissions, live AI, checkout, payment, notification and delivery APIs are not connected.",
+    "Chromium desktop and mobile emulation passed 14/14; physical Android/iOS devices and WebKit/Safari remain untested.",
+    "Axe automated accessibility scans ran on Home, producer application and customer workspace; manual review of scan findings, screen-reader names, keyboard focus order, colour contrast, reduced motion, Devanagari rendering and touch targets remains open.",
+    "No production authentication, API, seller KYC/origin evidence workflow, behavioural RBAC/RLS or private seller document flow is implemented.",
+    "No security/penetration, load, backup/restore or end-to-end business transaction test has passed."
   ],
   "next_execution": {
-    "step_id": "P2-003",
-    "title": "Published URL verification and real-browser UI acceptance",
+    "step_id": "P2-004",
+    "title": "Manual accessibility, owner UX acceptance and device validation",
     "actions": [
-      "Open https://manish91082-coder.github.io/gramsetu/marketplace/ and verify the actual public response after GitHub Pages deploy completes.",
-      "Verify catalogue JSON fetch, CSS/JS assets, PWA manifest and service worker scope on the published subpath.",
-      "Run Chromium desktop and mobile viewport E2E across the 58 routes, all six role dashboards, form previews, voice fallback, keyboard shortcuts and district-specific skins.",
-      "Run accessibility checks for keyboard focus, screen-reader names, contrast, Devanagari rendering, reduced motion and mobile touch targets.",
-      "Collect owner feedback on visual hierarchy and division/category naming before freezing frontend v1.1.",
-      "After frontend acceptance, implement taxonomy/source registry and authenticated producer onboarding on isolated backend branch; do not enable live checkout yet."
+      "Review the Axe automated scan findings for Home, producer application and customer workspace; record each accepted fix or documented exception.",
+      "Run manual accessibility acceptance for screen-reader names, keyboard focus order, colour contrast, Devanagari rendering, reduced motion and mobile touch targets.",
+      "Collect owner feedback on desktop/mobile visual hierarchy, division naming and Hindi labels; record approved v1.1 refinements.",
+      "Validate on physical Android, physical iOS where available, and WebKit/Safari; keep Chromium emulation as already-passed evidence.",
+      "After UX acceptance, resume the isolated marketplace backend/data workstream: canonical taxonomy, locality/source registry and consent-gated producer onboarding.",
+      "Keep real accounts, server-side application submissions, live listings, cart, checkout, payment and courier disabled until their own security/legal/operational gates pass."
     ],
     "done_when": [
-      "Public URL returns the actual app shell and loads the full catalogue without MIME/CORS/404 errors.",
-      "Real-browser mobile and desktop test matrix passes with evidence.",
-      "All internal navigation targets work in browser, forms clearly state demo/no submission, and no sensitive data is collected.",
-      "No production transaction action is enabled before backend, legal and security gates."
+      "Axe findings are reviewed and high-impact accessibility issues are fixed or explicitly tracked.",
+      "Manual keyboard, screen-reader, contrast, reduced-motion and mobile touch-target review is recorded.",
+      "Owner-approved or owner-deferred v1.1 visual feedback is recorded.",
+      "Physical device/WebKit test coverage is recorded or explicitly left as a release limitation.",
+      "No production transaction action is enabled before backend, privacy, legal, security, payment and fulfilment gates pass."
     ]
   },
   "decisions": [
@@ -286,7 +289,10 @@
     "11 Dec 2026: explicit two-stream governance established. WS-IMAGE remains main-only; WS-MARKETPLACE remains gramsetu-marketplace-foundation-only. Central takeover assigned to this chat; previous image chat should be paused to prevent concurrent writes.",
     "11 Dec 2026: owner clarified three product divisions, urban/local speciality food, MP-wide arts/crafts/handloom, local and home delivery, individual/organisation applications, Day-Zero consented default data, end-to-end automation, revenue/scheme architecture, zero-cost controlled testing and deferred commercial rates. Incorporated in GRAMSETU-PRODUCT-ARCHITECTURE-AND-EXECUTION-PLAN-v1.0.md.",
     "11 Dec 2026: marketplace feature branch has Product Data Model v0.2 and README design system update; project-wide next execution advanced to P1-002.",
-    "11 Dec 2026: frontend v1.0 static assets committed to main at gramsetu/marketplace/. Existing gramsetu/index.html image dashboard blob unchanged. Static/route QA passed; external public URL verification and full browser/device E2E remain pending."
+    "11 Dec 2026: frontend v1.0 static assets committed to main at gramsetu/marketplace/. Existing gramsetu/index.html image dashboard blob unchanged. Static/route QA passed; external public URL verification and full browser/device E2E remain pending.",
+    "11 Dec 2026 P2-003: public GitHub Pages marketplace URL verified in Chromium; seven static assets returned HTTP 200, catalogue integrity 1,197/1,197 IDs, PWA service-worker scope confirmed.",
+    "11 Dec 2026 P2-003: GitHub Actions run 48813077713 passed 14/14 tests on desktop Chromium and mobile Chromium emulation, including 58 routes, six role dashboards, three local-only form previews, desktop keyboard shortcut, mobile overflow and Axe scan execution on three screens. Report commit a650cc975b68368b09c1874ab938905b8d74a154; continuity commit c51689f962e9cbec69a0d7bb85686a21e40452c5.",
+    "11 Dec 2026: marketplace browser QA workflow uses the pinned Playwright 1.56.1 Noble container and zero-cost GitHub Actions runner. Existing image operations dashboard and image-pipeline status.json were not modified."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
@@ -458,7 +464,7 @@
   "latest_qa": {
     "date": "2026-12-11",
     "report_path": "gramsetu/marketplace/QA-REPORT.md",
-    "report_commit": "43f47cbc50ab47ccd1b5970ff0e40ae7eeedfe3f",
+    "report_commit": "a650cc975b68368b09c1874ab938905b8d74a154",
     "test_types": {
       "javascript_syntax": "PASS",
       "css_brace_balance": "PASS",
@@ -475,13 +481,17 @@
         "product_details_and_source_link": "PASS",
         "women_shg_tile_to_producer_section": "PASS"
       },
-      "real_chromium_or_webkit_e2e": "NOT_RUN",
+      "real_chromium_or_webkit_e2e": "PASS_CHROMIUM_DESKTOP_MOBILE_14_OF_14; WEBKIT_AND_PHYSICAL_DEVICE_TESTS_PENDING",
       "backend_integration": "NOT_RUN",
       "security_penetration": "NOT_RUN",
-      "accessibility_audit": "NOT_RUN",
-      "load_test": "NOT_RUN"
+      "accessibility_audit": "AXE_AUTOMATED_SCAN_EXECUTED_ON_3_SCREENS; MANUAL_SCREEN_READER_CONTRAST_AND_DEVICE_REVIEW_PENDING",
+      "load_test": "NOT_RUN",
+      "public_http_smoke": "PASS_HTTP_200_FOR_SEVEN_STATIC_ASSETS_AND_SERVICE_WORKER_SCOPE"
     },
-    "conclusion": "DISCOVERY_PROTOTYPE_QA_PASS_ONLY; NOT_PRODUCTION_READY"
+    "conclusion": "PUBLIC_STATIC_PREVIEW_AND_CHROMIUM_DESKTOP_MOBILE_ACCEPTANCE_PASS; NOT_PRODUCTION_READY",
+    "browser_run_id": 48813077713,
+    "browser_test_commit": "fd5a050267876799e50604aaceb270dde90f7f35",
+    "browser_result": "14_PASSED_0_FAILED"
   },
   "workstream_governance": {
     "model": "ONE_CENTRAL_DELIVERY_LEAD_TWO_ISOLATED_ENGINEERING_STREAMS_WITH_DATA_INTAKE_FEEDER",
@@ -530,7 +540,7 @@
       "workspace": "gramsetu/marketplace/",
       "neon_project_id": "wild-glitter-21378769",
       "neon_branch_id": "br-fancy-credit-bitdm3xt",
-      "current_state": "FOUNDATION_CREATED; PREVIEW_BLOCKED_HTTP_429; NOT_MERGED; NOT_PRODUCTION_READY",
+      "current_state": "FOUNDATION_CREATED; STATIC_MARKETPLACE_PREVIEW_PUBLISHED_ON_MAIN; PUBLIC_HTTP_AND_CHROMIUM_DESKTOP_MOBILE_ACCEPTANCE_PASS; BACKEND_AND_PRODUCTION_GATES_OPEN",
       "seed": {
         "records": 1197,
         "categories": 16,
@@ -546,7 +556,7 @@
         "views": 1,
         "public_catalogue_rows": 0
       },
-      "next_gate": "Isolated preview deployment, mobile/desktop browser E2E, behavioural RLS tests and constrained server-side seller/listing APIs.",
+      "next_gate": "P2-004 manual accessibility, owner UX review and physical-device/WebKit validation; then isolated taxonomy/source registry and consent-gated producer onboarding. No live checkout.",
       "data_intake_lane": {
         "purpose": "Acquire permitted public/official product and business reference data; preserve sources/licences; build candidate records; obtain consent and verification before public activation.",
         "output_artifacts": [
@@ -742,8 +752,77 @@
       "manifest_json": "PASS",
       "service_worker_registration": "PRESENT"
     },
-    "browser_e2e": "NOT_RUN",
-    "accessibility_audit": "NOT_RUN",
-    "public_http_smoke": "PENDING"
-  }
+    "browser_e2e": "PASS_14_OF_14_DESKTOP_AND_MOBILE_CHROMIUM",
+    "accessibility_audit": "AXE_AUTOMATED_SCAN_EXECUTED_ON_HOME_PRODUCER_APPLICATION_AND_CUSTOMER_WORKSPACE; MANUAL_REVIEW_PENDING",
+    "public_http_smoke": "PASS_HTTP_200_FOR_HTML_CSS_JS_CATALOGUE_MANIFEST_ICON_AND_SERVICE_WORKER; MARKETPLACE_SCOPE_CONFIRMED",
+    "browser_qa": {
+      "workflow_path": ".github/workflows/gramsetu-marketplace-browser-e2e.yml",
+      "test_path": "gramsetu/marketplace/e2e/",
+      "tested_commit": "fd5a050267876799e50604aaceb270dde90f7f35",
+      "run_id": 48813077713,
+      "run_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48813077713",
+      "result": "14_PASSED_0_FAILED",
+      "projects": [
+        {
+          "name": "desktop-chromium",
+          "viewport": "1365x900",
+          "result": "PASS"
+        },
+        {
+          "name": "mobile-chromium",
+          "viewport": "390x844",
+          "device_emulation": true,
+          "result": "PASS"
+        }
+      ],
+      "route_matrix": {
+        "routes": 58,
+        "divisions": 3,
+        "district_detail_routes": 55,
+        "result": "PASS_ON_BOTH_PROJECTS"
+      },
+      "role_dashboards": [
+        "customer",
+        "producer",
+        "seller",
+        "partner",
+        "franchise",
+        "ops"
+      ],
+      "demo_forms": [
+        "producer",
+        "partner",
+        "franchise"
+      ],
+      "static_assets_http_200": [
+        "index.html",
+        "styles.css",
+        "app.js",
+        "catalogue-v0.5.json",
+        "manifest.webmanifest",
+        "icon.svg",
+        "sw.js"
+      ],
+      "catalogue": {
+        "records": 1197,
+        "unique_ids": 1197,
+        "categories": 16,
+        "districts": 55
+      },
+      "service_worker_scope": "/gramsetu/marketplace/",
+      "desktop_keyboard_search_shortcut": "PASS",
+      "mobile_horizontal_overflow": "PASS_MAXIMUM_DELTA_1_CSS_PIXEL",
+      "axe_scan_screens": [
+        "home",
+        "producer-application",
+        "customer-workspace"
+      ],
+      "axe_manual_review": "PENDING",
+      "artifact_id": 16536609120,
+      "artifact_name": "gramsetu-marketplace-browser-qa",
+      "artifact_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48813077713/artifacts/16536609120",
+      "artifact_expires": "2026-12-25"
+    }
+  },
+  "last_updated": "2026-12-11"
 }
