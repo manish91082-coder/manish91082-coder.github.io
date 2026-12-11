@@ -58,6 +58,9 @@ jobs:
           factory=Path(".github/workflows/gramsetu-image-factory-v7.yml").read_text()
           preflight_workflow=Path(".github/workflows/gramsetu-v7-code-preflight.yml").read_text()
           assert "passes_critical_identity_gate" in worker
+          gate_start=worker.index("def passes_product_form_gate")
+          gate_end=worker.index("def toks(",gate_start)
+          gate=worker[gate_start:gate_end]
           assert "V24-PRODUCT-FORM-RULES.json" in worker
           assert "V24-PRODUCT-FORM-RULES.json" in gate
           form_rules=Path("gramsetu/parallel-image-factory-v3/V24-PRODUCT-FORM-RULES.json").read_text()
