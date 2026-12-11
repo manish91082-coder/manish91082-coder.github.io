@@ -91,6 +91,10 @@ function renderProducts() {
 }
 
 function setCategory(id) {
+  if (id === "women") {
+    $("producers").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
   state.category = state.category === id ? "all" : id;
   state.limit = 24;
   document.querySelectorAll(".category-card").forEach(el =>
