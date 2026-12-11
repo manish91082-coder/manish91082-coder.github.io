@@ -45,4 +45,15 @@ The candidates are loaded only in Operations > Image QA / Preview Only with visi
 
 Authentication, server-side producer submission, KYC/document upload, approved sellers, live prices, real stock, cart/checkout, payment/COD, orders, refunds, courier dispatch, serviceability promises, franchise contracts and connected AI services remain disabled until backend, security, privacy, legal and operational gates are implemented and tested.
 
-**Release state:** Experience v2 is a branch preview under QA. Do not set `production_ready=true`.
+## Verified branch acceptance — 11 December 2026
+
+- Source commit: `fb8a8f02c1f7ceb10abf18b24eabc781845a17fc`.
+- GitHub Actions run `48817888788`: **22/22 passed** across desktop and mobile Chromium.
+- Coverage: 58 route matrix, all role tabs, 28/28 image-review WebPs loaded, form defaults/local-only preview, utility navigation, mobile overflow, desktop keyboard shortcut and automated Axe scan execution.
+- Artifact: `gramsetu-marketplace-browser-qa`, ID `16540417985`.
+- Fixed during browser QA: mobile utility nav visibility; dashboard heading locator; Operations Catalogue table row/cell contract.
+- Branch is ready for cross-stream diff review and PR to `main`; not yet deployed publicly.
+
+**Next:** open PR to `main`, ensure only marketplace paths and the existing browser QA workflow are changed, run tests on the PR/main commit, merge after green, then verify the public GitHub Pages URL and deploy output. Afterwards continue manual accessibility / physical device acceptance.
+
+**Release state:** Experience v2 branch acceptance PASS; PR/main deployment pending. Do not set `production_ready=true`.
