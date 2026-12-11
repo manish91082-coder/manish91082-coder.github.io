@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-11T03:53:58.623446+00:00",
+  "updated_at": "2026-12-11T04:53:22.948Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "Strategy V2 canary queued: 50 category-diversified SKUs; independent strategy counter; legacy attempts unchanged; Openverse broad licensed query + Wikimedia Commons simplified search; 20 workers; preview-only; production eligible 0.",
+  "site_status": "V2.3 50-SKU wave 48708943255 completed successfully: 20/20 shards, 21 hosted review-only candidate WebPs, 29 no-clean-match, 0 production-approved. Neon aggregate sync recorded 21 candidate/binary/embedded rows; Pages deployment 48709219154 succeeded. Live reconciled catalogue: 681 visible candidate SKUs, 587 GitHub-hosted WebP previews, 94 external-only. Source-title audit found multiple semantic/product-form mismatches among the 21 new candidates; they remain unverified and must not be counted as production-quality exact matches.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -11911,7 +11911,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Run current-main preflight, then dispatch one fresh 50-SKU OPENVERSE-COMMONS-V2.3-SCALE50 wave. The dispatcher must prioritize the configured strategy wave over legacy pending backlog, exclude all previously strategy-attempted IDs, preserve legacy retry counters, and stop after this 50-SKU wave for yield/QA review.",
+  "next_resume_step": "Do not scale to 100 yet. First repair the V7 source-semantic gate: current passes_product_form_gate() returns True for every SKU without an explicit rule, allowing weak token-overlap matches (e.g. flaxseed-oil health article, gobar-gas article for fuel block, seedling pot for seedling tray, horticulture film for horticulture pack). Add a V2.4 fail-closed rule for SKU classes lacking explicit form rules, block editorial/health/article/PDF/PNG category pages, require source-title + image-path evidence for exact product form, and test against all 21 V2.3 outputs as a regression corpus. Then run current-main preflight and one fresh 20-SKU V2.4 canary. Keep all candidates review-only and rights UNKNOWN unless verified; only scale after manual/source QA proves precision.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -15624,7 +15624,8 @@
     "main_html_external_source_only_unique_skus": 94,
     "human_approved": 0,
     "reconciliation_basis": "Current GitHub recursive tree (all gramsetu .webp paths) + canonical status.json candidate set + live page rendering. Only currently selected candidate URLs that resolve to tracked GitHub WebP files count as hosted previews. Older files for 118 visible SKUs are not auto-selected because their prior QA/source provenance is not guaranteed.",
-    "reconciliation_note": "FRD-051 current Butterfly-branded bottle source rejected and excluded from active grid; SKU remains retryable for an alternative source."
+    "reconciliation_note": "Latest V2.3 scale-50 wave added 21 review-only hosted candidate binaries. Neon aggregate: 50 expected, 21 candidates, 21 binaries uploaded, 0 approved, 21 embedded in candidate/review HTML. Pages deployment 48709219154 succeeded. Source metadata audit found clear product-form mismatches; candidate-only counts are not production-approved exact-match counts.",
+    "remaining_hosted_to_1000": 413
   },
   "candidate_ledger": {
     "rows": 2811,
@@ -17655,7 +17656,7 @@
     }
   },
   "engineering_blocker_audit": {
-    "updated_at": "2026-12-10T17:56:17.042Z",
+    "updated_at": "2026-12-11T04:53:22.948Z",
     "plan": "gramsetu/BULK-IMAGE-COMPLETION-PLAN.md",
     "blockers": {
       "A": "PARTIAL: candidate/hosted/external/production counts separated",
@@ -17681,18 +17682,19 @@
       "U": "RESOLVED: V7 prepare accepts both AUTO-RETRY and STRATEGY-V2-CANARY manifest prefixes.",
       "V": "RESOLVED: aggregate now runs only when prepare succeeds; no empty-manifest aggregate failure.",
       "W": "OPEN: Ubuntu 26.04 runner image exposed only Microsoft apt repositories; Tesseract install failed and worker logs reported OCR binary unavailable. Pin OCR workers/preflight to Ubuntu 24.04 and fail-fast on Tesseract verification.",
-      "X": "OPEN: V2 canary yield was 1/20 (5%); 19 SKUs had no clean match. No scale-up until OCR runtime is consistent and a second 20-SKU OCR-ready canary demonstrates materially better yield."
+      "X": "OPEN: V2 canary yield was 1/20 (5%); 19 SKUs had no clean match. No scale-up until OCR runtime is consistent and a second 20-SKU OCR-ready canary demonstrates materially better yield.",
+      "Y": "OPEN: V2.3 source semantic gate fails open when a SKU has no explicit product-form rule. Twenty-one candidates were published to review gallery, but source-title audit found clear mismatches (e.g. seedling pot vs tray, horticulture film vs pack, generic editorial pages). Add V2.4 fail-closed matching and regression-test all 21 candidates before scaling."
     },
     "current_counts": {
-      "visible_candidates": 657,
-      "hosted_webp_preview_skus": 562,
-      "external_only_skus": 95,
+      "visible_candidates": 681,
+      "hosted_webp_preview_skus": 587,
+      "external_only_skus": 94,
       "production_approved": 0,
       "github_webp_paths": 1519,
       "unique_sku_filenames": 720,
       "duplicate_retry_paths": 800,
       "unselected_existing_sku_files": 159,
-      "remaining_hosted_to_1000": 438,
+      "remaining_hosted_to_1000": 413,
       "github_unique_sku_filenames": 720
     }
   },
@@ -17923,5 +17925,70 @@
     "manual_visual_rejected": 2,
     "production_eligible": 0,
     "rights_cleared": 0
+  },
+  "latest_strategy_v2_3_scale50": {
+    "run_id": "48708943255",
+    "strategy_version": "OPENVERSE-COMMONS-V2.3-SCALE50",
+    "requested_skus": 50,
+    "shards_completed": 20,
+    "shards_failed": 0,
+    "candidate_images": 21,
+    "no_clean_match": 29,
+    "production_eligible": 0,
+    "provider_raw_results": {
+      "DDGS": 7742,
+      "Bing": 2241,
+      "Openverse": 0,
+      "Commons": 570
+    },
+    "download_rejections": {
+      "download_or_decode_error": 19,
+      "ocr_or_download_timeout": 21,
+      "brand_or_non_generic_ocr_text": 23,
+      "low_resolution": 10,
+      "non_image_response": 6,
+      "packaging_marker": 1
+    },
+    "neon_sync": {
+      "aggregate_expected_skus": 50,
+      "candidate_rows": 21,
+      "binaries_uploaded": 21,
+      "approved_assets": 0,
+      "embedded_assets": 21
+    },
+    "pages_deployment": {
+      "run_id": "48709219154",
+      "status": "SUCCESS"
+    },
+    "source_semantic_audit": {
+      "clear_mismatches": [
+        "MP-0153",
+        "KBR-02-037",
+        "FRD-036",
+        "KBR-04-060",
+        "MP-0261",
+        "MP-0179",
+        "KBR-02-035",
+        "KBR-04-058",
+        "MP-0242",
+        "OPP-0035"
+      ],
+      "uncertain_or_needs_pixel_review": [
+        "OPP-0056",
+        "KBR-01-008",
+        "LOCAL-0019",
+        "CRAFT-0006",
+        "LOCAL-0017",
+        "FRD-009",
+        "FRD-060",
+        "OPP-0024",
+        "MP-0258",
+        "FRD-006",
+        "LOCAL-0026"
+      ],
+      "audit_method": "Source title/page URL compared to SKU name and exact product form; this is a source-metadata audit, not full-resolution pixel QA.",
+      "rights_status": "UNKNOWN for all non-Commons; Commons licenses recorded for LOCAL-0019, LOCAL-0017, LOCAL-0026 but attribution/share-alike obligations remain",
+      "status": "CANDIDATE_ONLY_NOT_PRODUCTION_APPROVED"
+    }
   }
 }
