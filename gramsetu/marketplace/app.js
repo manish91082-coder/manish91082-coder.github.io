@@ -52,7 +52,7 @@ function shell(content,path){
  </header>
  <main id="app-main">${content}</main>
  <footer class="site-footer"><div class="footer-inner">
-  <div class="footer-brand"><a class="brand" href="#/"><span class="brand-emblem"><b>ग</b></span><span class="brand-copy"><strong style="color:#fff">Gram<span>Setu</span></strong><small style="color:#C8D7D7">मध्य प्रदेश का अपना बाज़ार</small></span></a><p>गाँव, शहर, स्थानीय स्वाद, कला और हुनर को पहचान, प्रमाण और बाज़ार से जोड़ने का मंच।</p></div>
+  <div class="footer-brand"><a class="brand" href="#/"><span class="brand-emblem"><img class="brand-logo-image" src="./icon.svg" alt="" width="48" height="48"></span><span class="brand-copy"><strong style="color:#fff">Gram<span>Setu</span></strong><small style="color:#C8D7D7">मध्य प्रदेश का अपना बाज़ार</small></span></a><p>गाँव, शहर, स्थानीय स्वाद, कला और हुनर को पहचान, प्रमाण और बाज़ार से जोड़ने का मंच।</p></div>
   <div class="footer-col"><b>खोजें</b>${nav("browse/village-origin","गाँव के उत्पाद")}${nav("browse/local-food","खास स्वाद")}${nav("browse/arts-crafts","कला और हैंडलूम")}${nav("districts","जिला निर्देशिका")}</div>
   <div class="footer-col"><b>जुड़ें</b>${nav("apply/producer","उत्पादक आवेदन")}${nav("apply/partner","स्थानीय पार्टनर")}${nav("franchise","फ्रेंचाइज़")}${nav("workspaces","डैशबोर्ड")}</div>
   <div class="footer-col"><b>सहायता</b>${nav("verification","सत्यापन")}${nav("about","हमारे बारे में")}${nav("help","मदद केंद्र")}${nav("policies","सुरक्षा और नीतियाँ")}${nav("ai","AI सहायता")}</div>
