@@ -1,7 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<rect width="128" height="128" rx="28" fill="#173F6B"/>
-<path d="M18 86 64 25l46 61" fill="none" stroke="#FFFDF7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M31 86h66M43 70h42M56 53h16" stroke="#E99A32" stroke-width="7" stroke-linecap="round"/>
-<path d="M64 25v61" stroke="#FFFDF7" stroke-width="5" stroke-linecap="round"/>
-<circle cx="64" cy="101" r="7" fill="#55A66B"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="GramSetu bridge mark">
+  <rect width="128" height="128" rx="28" fill="#173F6B"/>
+  <circle cx="94" cy="32" r="13" fill="#E99A32"/>
+  <path d="M16 82c13-24 27-36 48-36s35 12 48 36" fill="none" stroke="#FFFDF7" stroke-width="8" stroke-linecap="round"/>
+  <path d="M17 82h94" stroke="#FFFDF7" stroke-width="7" stroke-linecap="round"/>
+  <path d="M33 84v17m31-17v17m31-17v17" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round"/>
+  <path d="M13 108c14-7 25-7 39 0s25 7 39 0 22-7 27-5" fill="none" stroke="#55A66B" stroke-width="7" stroke-linecap="round"/>
+  <path d="M25 62h78" stroke="#E99A32" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="26" cy="31" r="4" fill="#FFFDF7" opacity=".8"/>
+  <circle cx="39" cy="24" r="2.8" fill="#FFFDF7" opacity=".55"/>
 </svg>

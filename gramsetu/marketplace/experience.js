@@ -4,7 +4,7 @@ import "./app.js";
   "use strict";
 
   var root = document.getElementById("app-root");
-  var state = { catalogue: null, images: [], scheduled: false, toastTimer: null };
+  var state = { catalogue: null, images: [], legacyImages: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null };
   var regionByDistrict = {
     "Agar Malwa":"मालवा","Dewas":"मालवा","Dhar":"मालवा","Indore":"मालवा","Jhabua":"मालवा","Mandsaur":"मालवा","Neemuch":"मालवा","Ratlam":"मालवा","Shajapur":"मालवा","Ujjain":"मालवा",
     "Barwani":"निमाड़","Burhanpur":"निमाड़","Khargone":"निमाड़","Khandwa":"निमाड़",
@@ -138,7 +138,7 @@ import "./app.js";
       seller:{overview:"विक्रेता संचालन",products:"उत्पाद सूची", "add-product":"नया उत्पाद तैयार करें",inventory:"स्टॉक और बैच व्यवस्था",orders:"ऑर्डर प्रबंधन","service-area":"सेवा क्षेत्र",billing:"बिलिंग और हिसाब"},
       partner:{overview:"स्थानीय सेवा केंद्र",tasks:"काम और जिम्मेदारियाँ",coverage:"आपका सेवा क्षेत्र",deliveries:"संग्रह और डिलीवरी",settlement:"सेवा भुगतान",training:"काम सीखने का केंद्र"},
       franchise:{overview:"क्षेत्रीय संचालन कार्यक्षेत्र",territories:"क्षेत्रीय मॉडल",application:"फ्रेंचाइज़ आवेदन",operations:"संचालन व्यवस्था",billing:"वाणिज्यिक शर्तें",training:"प्रशिक्षण केंद्र"},
-      ops:{overview:"केंद्रीय संचालन नियंत्रण कक्ष",verification:"सत्यापन कार्यप्रवाह",catalogue:"कैटलॉग और SKU नियंत्रण", "media-review":"उत्पाद छवि QA और अधिकार समीक्षा",orders:"ऑर्डर नियंत्रण",logistics:"लॉजिस्टिक्स और सेवा क्षमता",finance:"वित्त और भुगतान नियंत्रण",partners:"पार्टनर नेटवर्क",ai:"AI संचालन सहायक",audit:"ऑडिट और गतिविधि रिकॉर्ड",system:"डिजाइन और क्षेत्र सेटिंग"}
+      ops:{overview:"केंद्रीय संचालन नियंत्रण कक्ष",verification:"सत्यापन कार्यप्रवाह",catalogue:"कैटलॉग और SKU नियंत्रण","legacy-images":"पुरानी HTML / GitHub hosted image library","media-review":"उत्पाद छवि QA और अधिकार समीक्षा",orders:"ऑर्डर नियंत्रण",logistics:"लॉजिस्टिक्स और सेवा क्षमता",finance:"वित्त और भुगतान नियंत्रण",partners:"पार्टनर नेटवर्क",ai:"AI संचालन सहायक",audit:"ऑडिट और गतिविधि रिकॉर्ड",system:"डिजाइन और क्षेत्र सेटिंग"}
     };
     var title = titleMap[role] && titleMap[role][sub] ? titleMap[role][sub] : "कार्य पृष्ठ";
     out += pageHead(role.toUpperCase() + " / " + sub, title, "चुना क्षेत्र: " + district + " · " + region + ". यह स्क्रीन वास्तविक उत्पाद-प्रवाह का डेमो है; कोई लाइव account या लेन-देन नहीं।", chip("UI Simulation", "info"));
@@ -233,16 +233,29 @@ import "./app.js";
     } else if (role === "ops") {
       if (sub === "overview") {
         var recCount = state.catalogue && state.catalogue.records ? state.catalogue.records.length : 1197;
-        out += '<div class="gs-grid">' + metric("Catalogue references",number(recCount),"Seed / discovery data only","▤") + metric("QA preview images",number(state.images.length),"Rights review pending","▧") + metric("Human-approved images","0","Live product photo approval नहीं","✓") + metric("Live orderable SKUs","0","Checkout बंद है","▣") + '</div>';
-        out += '<div class="gs-grid two">' + card("Release readiness","Frontend experience और transaction readiness अलग-अलग हैं",checks([{title:"Public frontend",note:"Static UI और Chromium route QA पास",done:true},{title:"Accessibility manual review",note:"Axe findings, screen reader और contrast review",done:false},{title:"Backend identity / permissions",note:"Auth, RBAC/RLS और consented profiles",done:false},{title:"Live commerce transactions",note:"Price, stock, payment, fulfilment और refund",done:false}])) + card("कार्य क्षेत्र","केंद्रीय संचालन के सभी मॉड्यूल",'<div class="gs-action-row">' + link("कैटलॉग","#/workspace/ops/catalogue") + link("Image QA","#/workspace/ops/media-review","primary") + link("Verification","#/workspace/ops/verification") + link("AI सहायता","#/workspace/ops/ai") + '</div>') + '</div>';
+        out += '<div class="gs-grid">' + metric("Catalogue references",number(recCount),"Seed / discovery data only","▤") + metric("Legacy hosted previews",number(state.legacyImages.length),"पुराने HTML + GitHub","▧") + metric("QA preview images",number(state.images.length),"अलग rights review queue","▤") + metric("Live orderable SKUs","0","Checkout बंद है","▣") + '</div>';
+        out += '<div class="gs-grid two">' + card("Release readiness","Frontend experience और transaction readiness अलग-अलग हैं",checks([{title:"Public frontend",note:"Static UI और Chromium route QA पास",done:true},{title:"Legacy image matching",note:"579 exact SKU matches; 5 unmatched review-only",done:true},{title:"Accessibility manual review",note:"Axe findings, screen reader और contrast review",done:false},{title:"Backend identity / permissions",note:"Auth, RBAC/RLS और consented profiles",done:false}])) + card("कार्य क्षेत्र","केंद्रीय संचालन के सभी मॉड्यूल",'<div class="gs-action-row">' + link("कैटलॉग","#/workspace/ops/catalogue") + link("पुरानी 584 image library","#/workspace/ops/legacy-images","primary") + link("Image QA","#/workspace/ops/media-review") + link("Verification","#/workspace/ops/verification") + '</div>') + '</div>';
       } else if (sub === "verification") {
         out += '<div class="gs-grid">' + metric("Verified sellers","0","किसी seller को live approval नहीं","✓") + metric("Origin approvals","0","किसी origin claim की approval नहीं","⌖") + metric("Live listings","0","Listing approval pipeline pending","▤") + '</div>';
         out += checks([{title:"Applicant identity and authority",note:"Individual, organisation, authorised role",done:false},{title:"Producer site and locality",note:"Village / town / block / district evidence",done:false},{title:"Activity-stage evidence",note:"GROWN / MADE / PROCESSED / PACKED",done:false},{title:"Product compliance",note:"Category-specific checks",done:false},{title:"Human approval and audit",note:"No AI-only approval",done:false}]);
       } else if (sub === "catalogue") {
-        var all = state.catalogue && state.catalogue.records ? state.catalogue.records : [];
+        var all = state.catalogue && Array.isArray(state.catalogue.records) ? state.catalogue.records : [];
         out += '<div class="gs-grid">' + metric("Total seed references",number(all.length || 1197),"All remain reference-only","▤") + metric("Categories",number(state.catalogue && state.catalogue.categories ? state.catalogue.categories.length : 16),"Source categories","◫") + metric("Districts",number(districts().length),"MP directory","⌖") + metric("Approved listings","0","No live checkout","✓") + '</div>';
         out += '<div class="gs-section-title"><h3>Catalogue records</h3>' + chip("REFERENCE_ONLY","info") + '</div>' + tableWithFilters(table(["उत्पाद / SKU","जिला-संदर्भ","विक्रेता स्थिति","अगला पृष्ठ"],productRows(all.slice(0,10))));
-        out += '<div class="gs-action-row">' + link("Consumer catalogue देखें","#/browse/village-origin","primary") + link("Origin verification","#/workspace/ops/verification") + '</div>';
+        out += '<div class="gs-action-row">' + link("Consumer catalogue देखें","#/browse/village-origin","primary") + link("Origin verification","#/workspace/ops/verification") + link("Legacy images","#/workspace/ops/legacy-images") + '</div>';
+      } else if (sub === "legacy-images") {
+        var legacy = Array.isArray(state.legacyImages) ? state.legacyImages : [];
+        var legacyMatched = legacy.filter(function (x) { return x.catalogue_match; }).length;
+        var legacyBothPass = legacy.filter(function (x) { return x.brand_qa === "PASS" && x.product_form_qa === "PASS"; }).length;
+        var legacyUnmatched = legacy.length - legacyMatched;
+        state.legacyVisibleCount = 48;
+        out += '<div class="gs-image-warning"><b>पुराने HTML से पुनः जोड़ी गई GitHub image library:</b> 584 अलग SKU images पुराने candidate-preview HTML में थीं और सभी के exact files GitHub में मौजूद हैं। 579 images current marketplace catalogue से match होती हैं। 5 पुराने SKU अब current catalogue में नहीं मिले, इसलिए वे केवल इस Operations review में रहेंगे। ये legacy hosted previews हैं, seller की प्रमाणित तस्वीर या rights-cleared commercial assets नहीं।</div>';
+        out += '<div class="gs-grid">' + metric("Hosted legacy previews",number(legacy.length),"पुराने HTML + GitHub exact file match","▧") + metric("Catalogue SKU matches",number(legacyMatched),"सही SKU से जुड़ी previews","✓") + metric("Brand + form QA PASS",number(legacyBothPass),"Source HTML में दोनों PASS","◉") + metric("Unmatched legacy SKUs",number(legacyUnmatched),"केवल review; गलत product पर नहीं लगेंगे","⚠") + '</div>';
+        out += '<div class="gs-toolbar"><input type="search" placeholder="SKU, उत्पाद या जिले से खोजें…" data-gs-legacy-search><select class="gs-field" style="max-width:220px" data-gs-legacy-division><option value="all">सभी divisions</option><option value="village-origin">गाँव के उत्पाद</option><option value="local-food">स्थानीय स्वाद</option><option value="arts-crafts">कला और शिल्प</option><option value="unmatched">कैटलॉग match नहीं</option></select><select class="gs-field" style="max-width:190px" data-gs-legacy-qa><option value="all">सभी QA states</option><option value="both-pass">Brand + form PASS</option><option value="brand-pass">Brand PASS</option><option value="pending">कोई QA लंबित</option></select></div>';
+        out += '<div class="gs-section-title"><h3>584 पुरानी GitHub-hosted तस्वीरें</h3><span class="gs-status-chip" id="gs-legacy-result-count">0 / ' + number(legacy.length) + '</span></div>';
+        out += '<div class="gs-action-row gs-legacy-more-row" id="gs-legacy-more-row">' + (legacy.length > state.legacyVisibleCount ? action("और 48 images दिखाएँ","legacy-load-more","primary") : '<span class="gs-muted">सभी उपलब्ध images दिखा दी गई हैं।</span>') + '</div>';
+        out += '<div class="gs-image-grid" id="gs-legacy-image-grid">' + legacy.slice(0, state.legacyVisibleCount).map(legacyImageCard).join("") + '</div>';
+        out += '<p class="gs-muted">हर card पर पुराना GitHub path, SKU match, source HTML Brand QA और Product-form QA तथा Rights स्थिति अलग-अलग दिखाई जाती है। Storefront पर केवल exact catalogue SKU match दिखेगा।</p>';
       } else if (sub === "media-review") {
         out += '<div class="gs-image-warning"><b>Image rights gate:</b> नीचे 28 SKU-matched assets visual / brand / product-form QA preview के रूप में दर्ज हैं। Manifest में सभी का <b>rights_status = PENDING_REVIEW</b> है। Human approval और production-eligible count अभी 0 है। इसलिए ये छवियाँ consumer product cards, advertisements या live listings के लिए स्वीकृत नहीं हैं।</div>';
         out += '<div class="gs-grid three">' + metric("Visual QA preview",number(state.images.length),"SKU mapping मौजूद","▧") + metric("Rights cleared","0","सभी rights review pending","©") + metric("Production eligible","0","Human approval के बाद ही","✓") + '</div>';
@@ -294,6 +307,157 @@ import "./app.js";
       '<img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + ' · visual QA preview only" loading="lazy" decoding="async"></button>' +
       '<div class="gs-image-info"><b>' + esc(asset.name) + '</b><small>' + esc(asset.sku) + ' · ' + esc(asset.district || "MP reference") + '</small><small>' + esc(asset.width) + ' × ' + esc(asset.height) + ' · ' + esc(asset.batch) + '</small>' +
       chip("Rights pending", "warn") + '</div></article>';
+  }
+  function legacyImageCard(asset) {
+    var name = asset.catalogue_name || asset.title || asset.sku;
+    var division = asset.division || "unmatched";
+    var qa = asset.brand_qa + " / " + asset.product_form_qa;
+    var rights = asset.rights_note || "UNKNOWN · PREVIEW ONLY";
+    var match = asset.catalogue_match ? "SKU match" : "Catalogue match नहीं";
+    var group = asset.category_group || "unmatched";
+    return '<article class="gs-image-card gs-legacy-image-card" data-gs-legacy-image-card data-sku="' + esc(asset.sku) + '" data-division="' + esc(division) + '" data-group="' + esc(group) + '" data-qa="' + esc(qa) + '" data-search="' + esc((name + " " + asset.sku + " " + rights + " " + group).toLowerCase()) + '">' +
+      '<button type="button" data-gs-action="legacy-image-preview" data-sku="' + esc(asset.sku) + '" style="display:block;border:0;background:none;padding:0;width:100%;cursor:zoom-in" aria-label="' + esc(name) + ' legacy image preview">' +
+      '<img src="' + esc(asset.image_path) + '" alt="' + esc(name) + ' · legacy GitHub preview only" loading="lazy" decoding="async"></button>' +
+      '<div class="gs-image-info"><b>' + esc(name) + '</b><small>' + esc(asset.sku) + ' · ' + esc(match) + '</small><small>Brand QA: ' + esc(asset.brand_qa) + ' · Product form: ' + esc(asset.product_form_qa) + '</small>' +
+      chip("पुराना GitHub preview", "info") + chip(rights, "warn") + '</div></article>';
+  }
+  function renderLegacyGallery() {
+    var grid = document.getElementById("gs-legacy-image-grid");
+    if (!grid) return;
+    var search = document.querySelector("[data-gs-legacy-search]");
+    var division = document.querySelector("[data-gs-legacy-division]");
+    var qa = document.querySelector("[data-gs-legacy-qa]");
+    var q = search ? search.value.toLowerCase().trim() : "";
+    var d = division ? division.value : "all";
+    var qf = qa ? qa.value : "all";
+    var items = state.legacyImages.filter(function (asset) {
+      if (q && ((asset.title + " " + (asset.catalogue_name || "") + " " + asset.sku + " " + asset.category_group).toLowerCase().indexOf(q) < 0)) return false;
+      if (d === "unmatched" && asset.catalogue_match) return false;
+      if (d !== "all" && d !== "unmatched" && asset.division !== d) return false;
+      if (qf === "both-pass" && !(asset.brand_qa === "PASS" && asset.product_form_qa === "PASS")) return false;
+      if (qf === "brand-pass" && asset.brand_qa !== "PASS") return false;
+      if (qf === "pending" && asset.brand_qa === "PASS" && asset.product_form_qa === "PASS") return false;
+      return true;
+    });
+    var count = Math.min(state.legacyVisibleCount, items.length);
+    grid.innerHTML = items.slice(0, count).map(legacyImageCard).join("");
+    var counter = document.getElementById("gs-legacy-result-count");
+    if (counter) counter.textContent = number(count) + " / " + number(items.length) + " परिणाम";
+    var more = document.getElementById("gs-legacy-more-row");
+    if (more) more.innerHTML = count < items.length ? action("और 48 images दिखाएँ", "legacy-load-more", "primary") : '<span class="gs-muted">सभी matching images दिखाई गई हैं।</span>';
+    syncLegacyPaginationPortal();
+  }
+  function syncLegacyPaginationPortal() {
+    var path = hashPath();
+    var active = path.indexOf("workspace/ops/legacy-images") === 0;
+    var source = document.getElementById("gs-legacy-more-row");
+    var portal = document.getElementById("gs-legacy-pagination-portal");
+    if (!active || !source) {
+      if (portal) portal.remove();
+      return;
+    }
+    var button = source.querySelector('[data-gs-action="legacy-load-more"]');
+    if (!button) {
+      if (portal) portal.remove();
+      source.hidden = false;
+      return;
+    }
+    source.hidden = true;
+    if (!portal) {
+      portal = document.createElement("div");
+      portal.id = "gs-legacy-pagination-portal";
+      portal.className = "gs-legacy-pagination-portal";
+      portal.setAttribute("aria-label", "Image gallery pagination");
+      document.documentElement.appendChild(portal);
+    }
+    portal.innerHTML = source.innerHTML;
+  }
+  function showLegacyImage(asset) {
+    var modalRoot = document.getElementById("modal-root") || document.body;
+    var name = asset.catalogue_name || asset.title || asset.sku;
+    modalRoot.innerHTML = '<div class="gs-modal-backdrop" data-gs-close><section class="gs-modal" role="dialog" aria-modal="true" aria-label="Legacy image review"><div class="gs-modal-head"><div><p class="gs-kicker">LEGACY GITHUB PREVIEW · REVIEW ONLY</p><h3>' + esc(name) + '</h3></div><button class="gs-action" type="button" data-gs-close>बंद करें ×</button></div>' +
+      '<img src="' + esc(asset.image_path) + '" alt="' + esc(name) + ' · legacy hosted preview">' +
+      '<div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Current catalogue match</small><b>' + (asset.catalogue_match ? "हाँ" : "नहीं") + '</b></div><div><small>Brand QA (source HTML)</small><b>' + esc(asset.brand_qa) + '</b></div><div><small>Product form QA (source HTML)</small><b>' + esc(asset.product_form_qa) + '</b></div><div><small>Rights</small><b style="color:#98601a">' + esc(asset.rights_note) + '</b></div><div><small>Seller photo verified</small><b>नहीं</b></div></div>' +
+      '<p class="gs-form-note" style="margin-top:12px">यह तस्वीर पुराने GramSetu HTML में मौजूद और GitHub पर hosted होने के आधार पर जोड़ी गई है। Source HTML में rights UNKNOWN / PREVIEW ONLY हैं। इसलिए इसे verified seller photo या rights-cleared commercial asset न समझें।</p><small class="gs-muted">' + esc(asset.github_repo_path) + '</small></section></div>';
+  }
+  function pickLegacyImage(division) {
+    var matches = state.legacyImages.filter(function (asset) { return asset.catalogue_match && asset.division === division; });
+    matches.sort(function (a, b) {
+      var score = function (x) { return (x.brand_qa === "PASS" ? 2 : 0) + (x.product_form_qa === "PASS" ? 2 : 0) + (x.legacy_index_html_hosted ? 1 : 0); };
+      return score(b) - score(a);
+    });
+    return matches[0] || null;
+  }
+  function decorateLegacyProductImages() {
+    if (!state.legacyImages.length) return;
+    document.querySelectorAll(".product-art[data-product-id]").forEach(function (node) {
+      var sku = node.getAttribute("data-product-id");
+      var asset = state.legacyImages.find(function (item) { return item.sku === sku && item.catalogue_match; });
+      if (!asset || node.querySelector(".gs-product-photo")) return;
+      node.classList.add("gs-has-legacy-photo");
+      var img = document.createElement("img");
+      img.className = "gs-product-photo";
+      img.src = asset.image_path;
+      img.alt = (asset.catalogue_name || asset.title || sku) + " · पुराना GitHub-hosted preview";
+      img.loading = "lazy";
+      img.decoding = "async";
+      node.insertBefore(img, node.firstChild);
+      var badge = document.createElement("span");
+      badge.className = "gs-photo-preview-label";
+      badge.textContent = "पुराना hosted preview · rights review बाकी";
+      node.appendChild(badge);
+      node.setAttribute("data-legacy-image-qa", asset.brand_qa + "/" + asset.product_form_qa);
+    });
+    document.querySelectorAll(".category-tile[data-category-group]").forEach(function (node) {
+      if (node.querySelector(".gs-category-photo")) return;
+      var group = node.getAttribute("data-category-group");
+      var asset = state.legacyImages.find(function (item) { return item.catalogue_match && item.category_group === group; });
+      if (!asset) return;
+      var holder = node.querySelector(".cat-icon");
+      if (!holder) return;
+      holder.textContent = "";
+      var img = document.createElement("img");
+      img.className = "gs-category-photo";
+      img.src = asset.image_path;
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      holder.appendChild(img);
+    });
+    document.querySelectorAll(".division-card[data-division]").forEach(function (node) {
+      if (node.querySelector(".gs-division-photo")) return;
+      var asset = pickLegacyImage(node.getAttribute("data-division"));
+      if (!asset) return;
+      var photo = document.createElement("div");
+      photo.className = "gs-division-photo";
+      var img = document.createElement("img");
+      img.src = asset.image_path;
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      photo.appendChild(img);
+      var tag = document.createElement("span");
+      tag.textContent = "GitHub preview";
+      photo.appendChild(tag);
+      node.insertBefore(photo, node.firstChild);
+    });
+  }
+  function decorateHomePhotoStage() {
+    var stage = document.querySelector("[data-gs-home-photo-stage]");
+    if (!stage || !state.legacyImages.length || stage.getAttribute("data-gs-photo-ready") === "true") return;
+    var picks = [
+      { key:"village-origin", title:"गाँव की उपज", label:"गाँव के उत्पाद" },
+      { key:"local-food", title:"मध्य प्रदेश के स्वाद", label:"खास स्थानीय स्वाद" },
+      { key:"arts-crafts", title:"कारीगर का हुनर", label:"कला और शिल्प" }
+    ].map(function (item) { return { meta:item, asset:pickLegacyImage(item.key) }; }).filter(function (item) { return !!item.asset; });
+    if (!picks.length) return;
+    stage.classList.add("gs-home-photo-stage");
+    stage.innerHTML = '<div class="gs-photo-stage-heading"><span>मध्य प्रदेश · अपने लोग · अपनी पहचान</span><b>मिट्टी से हुनर तक</b></div><div class="gs-photo-stage-grid">' +
+      picks.map(function (item, i) {
+        var target = item.meta.key;
+        return '<a class="gs-photo-stage-tile tile-' + (i + 1) + '" href="#/browse/' + target + '"><img src="' + esc(item.asset.image_path) + '" alt="' + esc(item.asset.catalogue_name || item.asset.title) + '" loading="lazy" decoding="async"><span>' + esc(item.meta.title) + '</span><small>' + esc(item.meta.label) + '</small></a>';
+      }).join("") + '</div><p class="gs-photo-stage-foot">तीनों divisions · GitHub-hosted catalogue previews · सत्यापन और rights review अलग-अलग</p>';
+    stage.setAttribute("data-gs-photo-ready", "true");
   }
   function showToast(text) {
     var old = document.querySelector(".gs-toast");
@@ -370,6 +534,9 @@ import "./app.js";
       state.scheduled = false;
       decorateHeader();
       renderWorkspace();
+      syncLegacyPaginationPortal();
+      decorateLegacyProductImages();
+      decorateHomePhotoStage();
       decoratePublicPage();
     });
   }
@@ -388,6 +555,13 @@ import "./app.js";
       var sku = btn.getAttribute("data-sku");
       var asset = state.images.find(function (x) { return x.sku === sku; });
       if (asset) showImage(asset);
+    } else if (key === "legacy-image-preview") {
+      var legacySku = btn.getAttribute("data-sku");
+      var legacyAsset = state.legacyImages.find(function (x) { return x.sku === legacySku; });
+      if (legacyAsset) showLegacyImage(legacyAsset);
+    } else if (key === "legacy-load-more") {
+      state.legacyVisibleCount += 48;
+      renderLegacyGallery();
     } else if (key === "go-home") {
       location.hash = "#/";
     } else if (key === "training-step") {
@@ -410,6 +584,10 @@ import "./app.js";
         item.hidden = item.getAttribute("data-search").indexOf(q) < 0;
       });
     }
+    if (event.target.matches("[data-gs-legacy-search]")) {
+      state.legacyVisibleCount = 48;
+      renderLegacyGallery();
+    }
     if (event.target.matches("[data-gs-table-search]")) {
       var q2 = event.target.value.toLowerCase();
       document.querySelectorAll(".gs-table tbody tr").forEach(function (row) {
@@ -423,6 +601,10 @@ import "./app.js";
       document.querySelectorAll("[data-gs-image-card]").forEach(function (item) {
         item.hidden = v !== "all" && item.getAttribute("data-group") !== v;
       });
+    }
+    if (event.target.matches("[data-gs-legacy-division], [data-gs-legacy-qa]")) {
+      state.legacyVisibleCount = 48;
+      renderLegacyGallery();
     }
   });
   document.addEventListener("keydown", function (event) {
@@ -439,10 +621,13 @@ import "./app.js";
   }
   Promise.all([
     fetch("./catalogue-v0.5.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("catalogue " + r.status); return r.json(); }),
-    fetch("./image-review-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("image manifest " + r.status); return r.json(); })
+    fetch("./image-review-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("image manifest " + r.status); return r.json(); }),
+    fetch("./legacy-hosted-image-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("legacy image manifest " + r.status); return r.json(); })
   ]).then(function (data) {
     state.catalogue = data[0];
     state.images = Array.isArray(data[1].assets) ? data[1].assets : [];
+    state.legacyImages = Array.isArray(data[2].assets) ? data[2].assets : [];
+    state.legacyImageBySku = Object.fromEntries(state.legacyImages.filter(function (x) { return x.catalogue_match; }).map(function (x) { return [x.sku, x]; }));
     scheduleRender();
   }).catch(function (error) {
     console.error("GramSetu experience data:", error);

@@ -25,7 +25,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   page.on("response", response => {
     const pathname = new URL(response.url()).pathname;
     const file = pathname.split("/").pop();
-    if (["index.html", "styles.css", "experience.css", "app.js", "experience.js", "catalogue-v0.5.json", "image-review-manifest.json", "manifest.webmanifest", "icon.svg", "sw.js"].includes(file)) {
+    if (["index.html", "styles.css", "experience.css", "app.js", "experience.js", "catalogue-v0.5.json", "image-review-manifest.json", "legacy-hosted-image-manifest.json", "manifest.webmanifest", "icon.svg", "sw.js"].includes(file)) {
       responses.set(file, response.status());
     }
   });
@@ -34,7 +34,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   await page.waitForLoadState("networkidle");
 
   const health = await page.evaluate(async () => {
-    const files = ["./index.html", "./styles.css", "./experience.css", "./app.js", "./experience.js", "./catalogue-v0.5.json", "./image-review-manifest.json", "./manifest.webmanifest", "./icon.svg", "./sw.js"];
+    const files = ["./index.html", "./styles.css", "./experience.css", "./app.js", "./experience.js", "./catalogue-v0.5.json", "./image-review-manifest.json", "./legacy-hosted-image-manifest.json", "./manifest.webmanifest", "./icon.svg", "./sw.js"];
     const assets = await Promise.all(files.map(async file => {
       try {
         const response = await fetch(file, { cache: "no-store" });
@@ -49,6 +49,8 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
     const manifest = await manifestResponse.json();
     const imageReviewResponse = await fetch("./image-review-manifest.json", { cache: "no-store" });
     const imageReview = await imageReviewResponse.json();
+    const legacyResponse = await fetch("./legacy-hosted-image-manifest.json", { cache: "no-store" });
+    const legacy = await legacyResponse.json();
     return {
       assets,
       catalogue: {
@@ -59,6 +61,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
       },
       manifest: { status: manifestResponse.status, name: manifest.name },
       imageReview: { status: imageReviewResponse.status, count: imageReview.assets?.length, allRightsPending: (imageReview.assets || []).every(asset => asset.rights_status === "PENDING_REVIEW"), humanApproved: imageReview.human_approved_count, productionEligible: imageReview.production_eligible_count },
+      legacyImages: { status: legacyResponse.status, count: legacy.assets?.length, uniqueSkus: new Set((legacy.assets || []).map(asset => asset.sku)).size, catalogueMatches: legacy.summary?.exact_matches_to_marketplace_catalogue, unmatched: legacy.summary?.unmatched_legacy_skus, allFilesHosted: legacy.assets?.every(asset => !!asset.github_repo_path) },
       serviceWorkerSupported: "serviceWorker" in navigator
     };
   });
@@ -70,6 +73,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   expect(health.manifest.status).toBe(200);
   expect(health.manifest.name).toContain("GramSetu");
   expect(health.imageReview).toEqual({ status: 200, count: 28, allRightsPending: true, humanApproved: 0, productionEligible: 0 });
+  expect(health.legacyImages).toEqual({ status: 200, count: 584, uniqueSkus: 584, catalogueMatches: 579, unmatched: 5, allFilesHosted: true });
   expect(health.serviceWorkerSupported).toBeTruthy();
 
   await page.waitForFunction(async () => {
@@ -203,7 +207,7 @@ const WORKSPACE_PAGES = {
   seller: ["overview", "products", "add-product", "inventory", "orders", "service-area", "billing"],
   partner: ["overview", "tasks", "coverage", "deliveries", "settlement", "training"],
   franchise: ["overview", "territories", "application", "operations", "billing", "training"],
-  ops: ["overview", "verification", "catalogue", "media-review", "orders", "logistics", "finance", "partners", "ai", "audit", "system"]
+  ops: ["overview", "verification", "catalogue", "legacy-images", "media-review", "orders", "logistics", "finance", "partners", "ai", "audit", "system"]
 };
 
 test("every role tab opens a populated product-style screen", async ({ page }) => {
@@ -264,4 +268,92 @@ test("utility navigation and regional default are present", async ({ page }) => 
   await expect(page.locator(".gs-utility-strip")).toBeVisible();
   await expect(page.locator(".gs-utility-strip")).toContainText("Ujjain");
   await expect(page.locator('.gs-utility-strip a[href="#/workspaces"]')).toBeVisible();
+});
+
+
+test("GramSetu brand logo, approved palette and product photography appear on the real storefront", async ({ page }) => {
+  await openApp(page);
+
+  const logos = page.locator(".brand-logo-image");
+  await expect(logos).toHaveCount(2);
+  await expect(logos.first()).toHaveJSProperty("complete", true);
+  await expect.poll(() => logos.first().evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator(".site-header")).not.toContainText("undefined");
+
+  const palette = await page.locator("html").evaluate(node => {
+    const s = getComputedStyle(node);
+    return {
+      blue: s.getPropertyValue("--blue").trim(),
+      green: s.getPropertyValue("--green").trim(),
+      saffron: s.getPropertyValue("--saffron").trim(),
+      ivory: s.getPropertyValue("--ivory").trim()
+    };
+  });
+  expect(palette).toEqual({ blue: "#173F6B", green: "#176B45", saffron: "#E99A32", ivory: "#FFFDF7" });
+
+  await expect(page.locator(".gs-home-photo-stage .gs-photo-stage-tile")).toHaveCount(3);
+  for (let i = 0; i < 3; i++) {
+    const img = page.locator(".gs-photo-stage-tile img").nth(i);
+    await img.scrollIntoViewIfNeeded();
+    await expect(img).toHaveJSProperty("complete", true);
+    await expect.poll(() => img.evaluate(node => node.naturalWidth)).toBeGreaterThan(0);
+  }
+  await expect(page.locator(".division-card .gs-division-photo img")).toHaveCount(3);
+
+  for (const division of ["village-origin", "local-food", "arts-crafts"]) {
+    await page.evaluate(id => { location.hash = "#/browse/" + id; }, division);
+    await expect(page.locator(".page-shell .product-card").first()).toBeVisible();
+    await expect(page.locator(".page-shell")).not.toContainText("undefined");
+    await expect(page.locator(".product-art.gs-has-legacy-photo .gs-product-photo").first(), division + " should show an exact SKU-matched GitHub preview").toBeVisible();
+    const image = page.locator(".product-art.gs-has-legacy-photo .gs-product-photo").first();
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate(node => node.naturalWidth)).toBeGreaterThan(0);
+  }
+});
+
+test("legacy 584-image Operations library searches, paginates and preserves unmatched SKUs", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/ops/legacy-images"; });
+  const screen = page.locator("#gs-workspace-experience");
+  await expect(screen).toBeVisible();
+  await expect(screen).toContainText("584");
+  await expect(screen).toContainText("579");
+  await expect(screen).toContainText("5 पुराने");
+  await expect(screen.locator("[data-gs-legacy-image-card]")).toHaveCount(48);
+
+  const more = page.locator('#gs-legacy-pagination-portal [data-gs-action="legacy-load-more"]');
+  await expect(more).toBeVisible();
+  await expect(page.locator("#gs-legacy-pagination-portal")).toHaveCSS("position", "fixed");
+  await expect(page.locator("#gs-legacy-pagination-portal")).toHaveJSProperty("tagName", "DIV");
+  const hitTest = await more.evaluate(button => {
+    const portal = button.parentElement;
+    const rect = button.getBoundingClientRect();
+    const top = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return { portalParent: portal.parentElement.tagName, topmostIsButton: top === button || button.contains(top) };
+  });
+  expect(hitTest).toEqual({ portalParent: "HTML", topmostIsButton: true });
+  const tapBox = await more.boundingBox();
+  expect(tapBox).not.toBeNull();
+  await page.mouse.click(tapBox.x + tapBox.width / 2, tapBox.y + tapBox.height / 2);
+  await expect(screen.locator("[data-gs-legacy-image-card]")).toHaveCount(96);
+
+  await screen.locator("[data-gs-legacy-search]").fill("KBR-01-073");
+  await expect(screen.locator("[data-gs-legacy-image-card]")).toHaveCount(1);
+  await expect(screen.locator("[data-gs-legacy-image-card]")).toContainText("कलाकंद");
+  const card = screen.locator("[data-gs-legacy-image-card]").first();
+  await card.locator("img").scrollIntoViewIfNeeded();
+  await expect.poll(() => card.locator("img").evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  const previewButton = card.locator('[data-gs-action="legacy-image-preview"]');
+  const previewBox = await previewButton.boundingBox();
+  expect(previewBox).not.toBeNull();
+  const previewHit = await previewButton.evaluate(button => {
+    const rect = button.getBoundingClientRect();
+    const top = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return top === button || button.contains(top);
+  });
+  expect(previewHit).toBe(true);
+  await page.mouse.click(previewBox.x + previewBox.width / 2, previewBox.y + previewBox.height / 2);
+  await expect(page.locator(".gs-modal")).toContainText("Rights");
+  await expect(page.locator(".gs-modal")).toContainText("UNKNOWN");
+  await expect(page.locator(".gs-modal")).toContainText("Seller photo verified");
 });

@@ -1,5 +1,5 @@
-const CACHE="gramsetu-ui-v2-experience";
-const CORE=["./","./index.html","./styles.css","./experience.css","./app.js","./experience.js","./catalogue-v0.5.json","./image-review-manifest.json","./manifest.webmanifest","./icon.svg"];
+const CACHE="gramsetu-ui-v3-legacy-images";
+const CORE=["./","./index.html","./styles.css","./experience.css","./app.js","./experience.js","./catalogue-v0.5.json","./image-review-manifest.json","./legacy-hosted-image-manifest.json","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
@@ -11,7 +11,7 @@ self.addEventListener("fetch",event=>{
   return;
  }
  event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request).then(response=>{
-  if(response.ok&&url.pathname.includes("/marketplace/")){const copy=response.clone();caches.open(CACHE).then(c=>c.put(event.request,copy));}
+  if(response.ok&&(url.pathname.includes("/marketplace/")||/\\.(?:webp|svg|png|jpe?g)$/i.test(url.pathname))){const copy=response.clone();caches.open(CACHE).then(c=>c.put(event.request,copy));}
   return response;
  })));
 });

@@ -2,7 +2,7 @@ name: GramSetu Marketplace Browser QA
 
 on:
   push:
-    branches: [main, gramsetu-marketplace-experience-v2]
+    branches: [main, gramsetu-marketplace-experience-v2, gramsetu-marketplace-visual-audit-fix-v1]
     paths:
       - "gramsetu/marketplace/**"
       - ".github/workflows/gramsetu-marketplace-browser-e2e.yml"
