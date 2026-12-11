@@ -97,7 +97,12 @@ import "./app.js";
   }
   function productRows(records) {
     return records.map(function (r) {
-      return '<tr><td><b>' + esc(r.name) + '</b><small style="display:block;color:#75847d">' + esc(r.id) + '</small></td><td>' + esc(r.district || "MP reference") + '</td><td>' + chip("REFERENCE_ONLY", "info") + '</td><td>' + link("विवरण देखें ↗", "#/product/" + encodeURIComponent(r.id), "ghost") + '</td></tr>';
+      return [
+        '<b>' + esc(r.name) + '</b><small style="display:block;color:#75847d">' + esc(r.id) + '</small>',
+        esc(r.district || "MP reference"),
+        chip("REFERENCE_ONLY", "info"),
+        link("विवरण देखें ↗", "#/product/" + encodeURIComponent(r.id), "ghost")
+      ];
     });
   }
   function referenceCards(records) {
