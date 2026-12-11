@@ -318,8 +318,6 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             "usable_candidate_images_after_source_qa":len(results.get("published",[])),
             "source_qa_rejected_after_audit":len(source_rejected_ids)
         })
-        latest["search_strategy_version"]=search_strategy_version
-        latest["v24_canary_rule_coverage"]=f"{rule_coverage}/{len(requested_ids)}"
         status["latest_v7_run"]=latest
         # Publish one consistent execution/count watermark to GitHub status and Neon.
         sync_at=datetime.now(timezone.utc).isoformat()
@@ -340,6 +338,9 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
                         strategy_versions.add(version)
         rule_coverage=len(requested_ids & rule_ids)
         search_strategy_version=",".join(sorted(strategy_versions)) or "UNKNOWN"
+        latest["search_strategy_version"]=search_strategy_version
+        latest["v24_canary_rule_coverage"]=f"{rule_coverage}/{len(requested_ids)}"
+        status["latest_v7_run"]=latest
         checkpoint=status.get("latest_execution_checkpoint",{})
         checkpoint.update({
             "at":sync_at,

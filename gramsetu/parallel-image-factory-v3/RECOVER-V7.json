@@ -5,7 +5,7 @@
   "expected_shards": 20,
   "candidate_only": true,
   "production_eligible": 0,
-  "purpose": "Retry the exact completed V2.4 canary artifact reconciliation after fixing the recovery workflow's second-rebase dirty-HTML cleanup and strategy-version watermark extraction. No image rediscovery.",
-  "trigger_nonce": "v24-canary-reconcile-48750718867-retry2-clean-rebase-strategy-version-fix",
-  "requested_at": "2026-12-11T09:18:00Z"
+  "purpose": "Retry exact V2.4 canary reconciliation after correcting latest-run strategy watermark initialization order. No image rediscovery.",
+  "trigger_nonce": "v24-canary-reconcile-48750718867-retry3-fix-latest-watermark-order",
+  "requested_at": "2026-12-11T09:20:00Z"
 }
