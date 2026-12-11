@@ -16,6 +16,201 @@
       ]
     },
     {
+      "product_id": "CRAFT-0012",
+      "triggers": [
+        "nandana printed stole",
+        "nandana block print dupatta",
+        "nandana textile stole"
+      ],
+      "forbidden": [
+        "vhs tape",
+        "printed saree",
+        "cotton fabric yardage"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0015",
+      "triggers": [
+        "hand block print home decor fabric",
+        "block printed home decor fabric",
+        "hand block printed fabric"
+      ],
+      "forbidden": [
+        "sofa furniture",
+        "poultry animal photo",
+        "hen and chicks"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0023",
+      "triggers": [
+        "handloom gamcha",
+        "handwoven gamcha towel",
+        "cotton angochha"
+      ],
+      "forbidden": [
+        "terry bath towel",
+        "handkerchief",
+        "synthetic bath robe"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0024",
+      "triggers": [
+        "handloom lugda",
+        "traditional lugda drape",
+        "handwoven lugda drape"
+      ],
+      "forbidden": [
+        "printed saree",
+        "dupatta",
+        "cotton yardage fabric"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0028",
+      "triggers": [
+        "miniature tribal house",
+        "wooden miniature house",
+        "handcrafted tribal miniature house"
+      ],
+      "forbidden": [
+        "wall panel",
+        "painting",
+        "architectural house photo"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0032",
+      "triggers": [
+        "wooden puzzle",
+        "wooden educational toy",
+        "wooden puzzle toy"
+      ],
+      "forbidden": [
+        "wooden wall art",
+        "wooden figurine",
+        "plastic puzzle"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0037",
+      "triggers": [
+        "wrought iron garden decor",
+        "wrought iron balcony decor",
+        "iron garden sculpture"
+      ],
+      "forbidden": [
+        "steel gate",
+        "fence grill",
+        "wall painting"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0038",
+      "triggers": [
+        "handmade metal bell",
+        "bell metal bell",
+        "handcrafted brass bell"
+      ],
+      "forbidden": [
+        "church bell",
+        "bell tower",
+        "electric bell"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0040",
+      "triggers": [
+        "terracotta planter",
+        "clay planter pot",
+        "terracotta flower pot"
+      ],
+      "forbidden": [
+        "plastic planter",
+        "ceramic glazed planter",
+        "terracotta wall art"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0041",
+      "triggers": [
+        "terracotta decor",
+        "terracotta home decor",
+        "terracotta decorative object"
+      ],
+      "forbidden": [
+        "terracotta planter",
+        "terracotta pot",
+        "terracotta vase"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0049",
+      "triggers": [
+        "bamboo bird feeder",
+        "bamboo garden bird feeder",
+        "handmade bamboo bird feeder"
+      ],
+      "forbidden": [
+        "bird cage",
+        "bird house",
+        "bird seed mix"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0050",
+      "triggers": [
+        "bamboo miniature sanchi stupa",
+        "sanchi stupa bamboo miniature",
+        "bamboo stupa model"
+      ],
+      "forbidden": [
+        "sanchi stupa monument",
+        "stone stupa sculpture",
+        "temple architecture photo"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0052",
+      "triggers": [
+        "jute basket",
+        "natural fibre storage basket",
+        "jute storage basket"
+      ],
+      "forbidden": [
+        "jute bag",
+        "jute rug",
+        "wool basket"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0053",
+      "triggers": [
+        "cane lamp",
+        "natural fibre lamp shade",
+        "woven cane lampshade"
+      ],
+      "forbidden": [
+        "cane basket",
+        "rattan chair",
+        "bamboo bird feeder"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0063",
+      "triggers": [
+        "alirajpur punja durrie",
+        "punja durrie rug",
+        "handwoven punja rug"
+      ],
+      "forbidden": [
+        "shahdol dari",
+        "machine made carpet",
+        "carpet tile"
+      ]
+    },
+    {
       "product_id": "FRD-006",
       "triggers": [
         "barley grain",
@@ -147,6 +342,344 @@
       ]
     },
     {
+      "product_id": "KBR-04-022",
+      "triggers": [
+        "concentrated organic fertilizer",
+        "organic fertilizer concentrate",
+        "concentrated organic manure"
+      ],
+      "forbidden": [
+        "liquid bio fertilizer",
+        "nano bio fertilizer",
+        "compost tea extract"
+      ]
+    },
+    {
+      "product_id": "KBR-04-024",
+      "triggers": [
+        "organic compost",
+        "compost soil amendment",
+        "mature organic compost"
+      ],
+      "forbidden": [
+        "vermicompost",
+        "mushroom compost",
+        "compost tea extract"
+      ]
+    },
+    {
+      "product_id": "KBR-04-028",
+      "triggers": [
+        "soil conditioner",
+        "soil conditioning amendment",
+        "soil conditioner granules"
+      ],
+      "forbidden": [
+        "liquid micronutrient",
+        "bio fertilizer",
+        "foliar spray"
+      ]
+    },
+    {
+      "product_id": "KBR-04-029",
+      "triggers": [
+        "carbon rich compost",
+        "carbon-rich compost",
+        "carbon enriched compost"
+      ],
+      "forbidden": [
+        "vermicompost",
+        "mushroom compost",
+        "compost tea extract"
+      ]
+    },
+    {
+      "product_id": "KBR-04-030",
+      "triggers": [
+        "microbial compost",
+        "microbial compost amendment",
+        "microbial compost fertilizer"
+      ],
+      "forbidden": [
+        "vermicompost",
+        "mushroom compost",
+        "compost tea extract"
+      ]
+    },
+    {
+      "product_id": "KBR-04-031",
+      "triggers": [
+        "bio fertilizer",
+        "biofertilizer",
+        "biological fertilizer"
+      ],
+      "forbidden": [
+        "nano bio fertilizer",
+        "liquid bio fertilizer",
+        "microbial compost"
+      ]
+    },
+    {
+      "product_id": "KBR-04-032",
+      "triggers": [
+        "liquid micronutrient",
+        "micronutrient solution",
+        "liquid micro nutrient fertilizer"
+      ],
+      "forbidden": [
+        "liquid bio fertilizer",
+        "foliar spray",
+        "drip nutrient"
+      ]
+    },
+    {
+      "product_id": "KBR-04-033",
+      "triggers": [
+        "crop growth tonic",
+        "plant growth tonic",
+        "crop growth stimulant"
+      ],
+      "forbidden": [
+        "root growth solution",
+        "foliar spray",
+        "drip nutrient"
+      ]
+    },
+    {
+      "product_id": "KBR-04-034",
+      "triggers": [
+        "organic foliar spray",
+        "foliar nutrient spray",
+        "plant foliar spray"
+      ],
+      "forbidden": [
+        "drip nutrient",
+        "soil conditioner",
+        "root growth solution"
+      ]
+    },
+    {
+      "product_id": "KBR-04-035",
+      "triggers": [
+        "root growth solution",
+        "root growth stimulant",
+        "root booster solution"
+      ],
+      "forbidden": [
+        "foliar spray",
+        "crop growth tonic",
+        "drip nutrient"
+      ]
+    },
+    {
+      "product_id": "KBR-04-037",
+      "triggers": [
+        "drip fertigation input",
+        "drip fertigation nutrient",
+        "fertigation fertilizer"
+      ],
+      "forbidden": [
+        "drip irrigation pipe",
+        "drip irrigation kit",
+        "sprinkler irrigation"
+      ]
+    },
+    {
+      "product_id": "KBR-04-038",
+      "triggers": [
+        "vermicompost",
+        "worm compost",
+        "vermi compost"
+      ],
+      "forbidden": [
+        "organic compost",
+        "mushroom compost",
+        "compost tea extract"
+      ]
+    },
+    {
+      "product_id": "KBR-04-041",
+      "triggers": [
+        "premium liquid bio fertilizer",
+        "liquid biofertilizer",
+        "liquid bio fertilizer"
+      ],
+      "forbidden": [
+        "solid fertilizer granules",
+        "vermicompost",
+        "compost"
+      ]
+    },
+    {
+      "product_id": "KBR-04-042",
+      "triggers": [
+        "nano bio fertilizer",
+        "nanobio fertilizer",
+        "nano biofertilizer"
+      ],
+      "forbidden": [
+        "liquid bio fertilizer",
+        "organic compost",
+        "microbial culture"
+      ]
+    },
+    {
+      "product_id": "KBR-04-043",
+      "triggers": [
+        "premium microbial culture",
+        "microbial culture",
+        "beneficial microbial culture"
+      ],
+      "forbidden": [
+        "microbial compost",
+        "organic compost",
+        "compost tea"
+      ]
+    },
+    {
+      "product_id": "KBR-04-044",
+      "triggers": [
+        "organic fruit nutrition solution",
+        "fruit crop nutrient solution",
+        "fruit plant nutrition"
+      ],
+      "forbidden": [
+        "vegetable nutrition solution",
+        "foliar spray",
+        "drip nutrient"
+      ]
+    },
+    {
+      "product_id": "KBR-04-045",
+      "triggers": [
+        "organic vegetable nutrition solution",
+        "vegetable crop nutrition",
+        "vegetable plant nutrient solution"
+      ],
+      "forbidden": [
+        "fruit nutrition solution",
+        "foliar spray",
+        "soil conditioner"
+      ]
+    },
+    {
+      "product_id": "KBR-04-046",
+      "triggers": [
+        "flower crop nutrient",
+        "flowering plant fertilizer",
+        "flower nutrient"
+      ],
+      "forbidden": [
+        "fruit nutrition solution",
+        "vegetable nutrition solution",
+        "hydroponic nutrient"
+      ]
+    },
+    {
+      "product_id": "KBR-04-047",
+      "triggers": [
+        "hydroponic bio nutrient",
+        "hydroponic nutrient solution",
+        "hydroponic plant nutrient"
+      ],
+      "forbidden": [
+        "hydroponic grow kit",
+        "drip irrigation pipe",
+        "drip nutrient"
+      ]
+    },
+    {
+      "product_id": "KBR-04-048",
+      "triggers": [
+        "premium drip nutrient",
+        "drip nutrient",
+        "premium fertigation nutrient"
+      ],
+      "forbidden": [
+        "drip irrigation pipe",
+        "drip fertigation kit",
+        "liquid micronutrient"
+      ]
+    },
+    {
+      "product_id": "KBR-04-049",
+      "triggers": [
+        "organic compost tea extract",
+        "compost tea extract",
+        "compost tea fertilizer"
+      ],
+      "forbidden": [
+        "organic compost",
+        "vermicompost",
+        "tea beverage"
+      ]
+    },
+    {
+      "product_id": "KBR-04-050",
+      "triggers": [
+        "bio stimulant",
+        "biostimulant",
+        "plant biostimulant"
+      ],
+      "forbidden": [
+        "root growth solution",
+        "crop growth tonic",
+        "plant growth regulator"
+      ]
+    },
+    {
+      "product_id": "KBR-04-051",
+      "triggers": [
+        "seaweed bio blend",
+        "seaweed fertilizer blend",
+        "seaweed plant nutrient"
+      ],
+      "forbidden": [
+        "pure seaweed powder",
+        "kelp supplement",
+        "seaweed extract only"
+      ]
+    },
+    {
+      "product_id": "KBR-04-052",
+      "triggers": [
+        "humic enriched solution",
+        "humic acid solution",
+        "liquid humic acid"
+      ],
+      "forbidden": [
+        "fulvic acid solution",
+        "seaweed extract",
+        "micronutrient solution"
+      ]
+    },
+    {
+      "product_id": "KBR-04-053",
+      "triggers": [
+        "fulvic enriched solution",
+        "fulvic acid solution",
+        "liquid fulvic acid"
+      ],
+      "forbidden": [
+        "humic acid solution",
+        "seaweed extract",
+        "micronutrient solution"
+      ]
+    },
+    {
+      "product_id": "KBR-04-054",
+      "triggers": [
+        "carbon farming input",
+        "carbon farming soil amendment",
+        "carbon soil amendment"
+      ],
+      "forbidden": [
+        "carbon credit report",
+        "carbon footprint calculator",
+        "carbon accounting software"
+      ]
+    },
+    {
       "product_id": "KBR-04-058",
       "triggers": [
         "horticulture pack",
@@ -170,6 +703,97 @@
         "floor coating",
         "resin coating",
         "biocem"
+      ]
+    },
+    {
+      "product_id": "KBR-06-003",
+      "triggers": [
+        "gomay photo frame",
+        "cow dung photo frame",
+        "gobar photo frame"
+      ],
+      "forbidden": [
+        "wooden photo frame",
+        "metal photo frame",
+        "plastic photo frame"
+      ]
+    },
+    {
+      "product_id": "KBR-06-004",
+      "triggers": [
+        "gomay coaster",
+        "cow dung coaster set",
+        "gobar coaster"
+      ],
+      "forbidden": [
+        "elephant dung coaster",
+        "wooden coaster",
+        "resin coaster"
+      ]
+    },
+    {
+      "product_id": "KBR-06-023",
+      "triggers": [
+        "gomay jewellery box",
+        "cow dung jewellery box",
+        "gobar jewellery box"
+      ],
+      "forbidden": [
+        "gobar diya box",
+        "cardboard jewellery box",
+        "wooden jewellery box"
+      ]
+    },
+    {
+      "product_id": "KBR-06-024",
+      "triggers": [
+        "gomay stationery box",
+        "cow dung stationery organizer",
+        "gobar stationery organizer"
+      ],
+      "forbidden": [
+        "british empire map",
+        "paper stationery",
+        "wooden desk organizer"
+      ]
+    },
+    {
+      "product_id": "KBR-06-025",
+      "triggers": [
+        "gomay document holder",
+        "cow dung document holder",
+        "gobar document holder"
+      ],
+      "forbidden": [
+        "trade offer meme",
+        "file folder",
+        "notebook cover"
+      ]
+    },
+    {
+      "product_id": "KBR-06-026",
+      "triggers": [
+        "gomay file folder",
+        "cow dung file folder",
+        "gobar eco file folder"
+      ],
+      "forbidden": [
+        "gobar diya box",
+        "notebook cover",
+        "stationery box"
+      ]
+    },
+    {
+      "product_id": "KBR-06-027",
+      "triggers": [
+        "gomay notebook cover",
+        "cow dung notebook cover",
+        "gobar notebook cover"
+      ],
+      "forbidden": [
+        "diary with brass lock",
+        "paper notebook",
+        "document holder"
       ]
     },
     {
@@ -442,6 +1066,19 @@
       ]
     },
     {
+      "product_id": "MP-0136",
+      "triggers": [
+        "coriander spice blend",
+        "coriander masala blend",
+        "ground coriander seasoning blend"
+      ],
+      "forbidden": [
+        "vietnamese broken rice",
+        "com tam rice",
+        "whole coriander seeds"
+      ]
+    },
+    {
       "product_id": "MP-0145",
       "triggers": [
         "ready to cook pulao mix",
@@ -488,6 +1125,19 @@
         "tomato cultivation article",
         "tomato market report",
         "branded packaging"
+      ]
+    },
+    {
+      "product_id": "MP-0163",
+      "triggers": [
+        "turmeric spice blend",
+        "turmeric seasoning blend",
+        "ground turmeric spice blend"
+      ],
+      "forbidden": [
+        "turmeric root only",
+        "turmeric plant",
+        "apa cover page"
       ]
     },
     {
@@ -573,32 +1223,62 @@
     }
   ],
   "coverage_extension": {
-    "version": "V2.5-COMMONS-FOCUSED-STRATEGY-CANARY-20",
+    "version": "V2.6-OPENVERSE-COMMONS-FRESH-50",
     "created_at": "2026-12-11",
     "manifest_ids": [
-      "KBR-01-007",
-      "KBR-02-040",
-      "MP-0092",
-      "LOCAL-0008",
-      "MP-0156",
-      "KBR-01-014",
-      "MP-0130",
-      "MP-0132",
-      "LOCAL-0033",
-      "MP-0133",
-      "LOCAL-0039",
-      "LOCAL-0041",
-      "MP-0145",
-      "LOCAL-0053",
-      "LOCAL-0055",
-      "LOCAL-0056",
-      "LOCAL-0058",
-      "LOCAL-0068",
-      "MP-0094",
-      "LOCAL-0032"
+      "KBR-04-022",
+      "KBR-04-024",
+      "KBR-04-028",
+      "KBR-04-029",
+      "KBR-04-030",
+      "KBR-04-031",
+      "KBR-04-032",
+      "KBR-04-033",
+      "KBR-04-034",
+      "KBR-04-035",
+      "KBR-04-037",
+      "KBR-04-038",
+      "KBR-04-041",
+      "KBR-04-042",
+      "KBR-04-043",
+      "KBR-04-044",
+      "KBR-04-045",
+      "KBR-04-046",
+      "KBR-04-047",
+      "KBR-04-048",
+      "KBR-04-049",
+      "KBR-04-050",
+      "KBR-04-051",
+      "KBR-04-052",
+      "KBR-04-053",
+      "KBR-04-054",
+      "CRAFT-0024",
+      "CRAFT-0028",
+      "CRAFT-0032",
+      "CRAFT-0037",
+      "CRAFT-0038",
+      "CRAFT-0040",
+      "CRAFT-0041",
+      "CRAFT-0049",
+      "CRAFT-0050",
+      "CRAFT-0053",
+      "KBR-06-003",
+      "KBR-06-004",
+      "KBR-06-023",
+      "KBR-06-024",
+      "KBR-06-025",
+      "KBR-06-026",
+      "KBR-06-027",
+      "MP-0136",
+      "MP-0163",
+      "CRAFT-0012",
+      "CRAFT-0015",
+      "CRAFT-0023",
+      "CRAFT-0052",
+      "CRAFT-0063"
     ],
-    "selection_basis": "19 no-clean-match SKUs from the fully completed V2.4 strategy canary, reattempted under a distinct concise-query strategy, plus fresh rule-covered LOCAL-0032 with a curated Wikimedia Commons file-page reference. Previously hosted MP-0121 is excluded.",
-    "note": "All 20 selected IDs have explicit SKU-specific form rules. V2.5 uses concise Commons/DDGS/Bing queries and disables Openverse after 0 raw results across 60 V2.4 queries. Prior manual source rejections remain URL-scoped and excluded; source-QA holds, terminal QA holds, brand/OCR and rights gates remain mandatory. Commons file LOCAL-0032 is a product-type reference only; Burhanpur origin is not proven. Preview-only; no automatic production approval."
+    "selection_basis": "Fresh bounded 50-SKU cohort from Neon PENDING_DISCOVERY, zero review assets and no selected accepted preview. Fresh isolated OPENVERSE-COMMONS-V2.6 strategy counter.",
+    "note": "100% SKU-FORM-GATES-v7 rule coverage. Rejected source page/image URLs and titles are excluded. Remote candidates may be preseeded only after passing the same worker source/material/identity/form filters. Openverse enabled; DDGS, Bing and Commons retained. Review-only; no production approval."
   },
   "coverage_extension_history": [
     {
@@ -656,6 +1336,64 @@
       ],
       "selection_basis": "18 rule-covered SKUs from the V7-LEGACY V2.4 precision canary that returned no clean match and have no prior strategy-version attempt, plus two fresh eligible IDs MP-0094 and MP-0156. The two hosted review candidates are excluded; prior strategy attempts, QA holds, QA rejects and existing hosted previews remain excluded.",
       "note": "All 20 selected IDs have explicit SKU-specific form rules. The immutable strategy manifest must set search_strategy_version=OPENVERSE-COMMONS-V2.4 on every item. This is a controlled search-strategy comparison; product-form, brand, OCR, Source-QA and rights gates remain mandatory."
+    },
+    {
+      "version": "V2.6-OPENVERSE-COMMONS-FRESH-50",
+      "created_at": "2026-12-11",
+      "manifest_ids": [
+        "KBR-04-022",
+        "KBR-04-024",
+        "KBR-04-028",
+        "KBR-04-029",
+        "KBR-04-030",
+        "KBR-04-031",
+        "KBR-04-032",
+        "KBR-04-033",
+        "KBR-04-034",
+        "KBR-04-035",
+        "KBR-04-037",
+        "KBR-04-038",
+        "KBR-04-041",
+        "KBR-04-042",
+        "KBR-04-043",
+        "KBR-04-044",
+        "KBR-04-045",
+        "KBR-04-046",
+        "KBR-04-047",
+        "KBR-04-048",
+        "KBR-04-049",
+        "KBR-04-050",
+        "KBR-04-051",
+        "KBR-04-052",
+        "KBR-04-053",
+        "KBR-04-054",
+        "CRAFT-0024",
+        "CRAFT-0028",
+        "CRAFT-0032",
+        "CRAFT-0037",
+        "CRAFT-0038",
+        "CRAFT-0040",
+        "CRAFT-0041",
+        "CRAFT-0049",
+        "CRAFT-0050",
+        "CRAFT-0053",
+        "KBR-06-003",
+        "KBR-06-004",
+        "KBR-06-023",
+        "KBR-06-024",
+        "KBR-06-025",
+        "KBR-06-026",
+        "KBR-06-027",
+        "MP-0136",
+        "MP-0163",
+        "CRAFT-0012",
+        "CRAFT-0015",
+        "CRAFT-0023",
+        "CRAFT-0052",
+        "CRAFT-0063"
+      ],
+      "selection_basis": "50 unique master SKUs verified in Neon selected scope as PENDING_DISCOVERY with review_assets_count=0. Fresh isolated OPENVERSE-COMMONS-V2.6 attempt counter. All candidate REJECTED source URLs and historical manual rejection URLs are carried forward.",
+      "note": "All selected IDs have explicit SKU-form gates. V2.6 uses expanded V7 provider queries with Openverse enabled. Rejected source URLs are excluded; remote candidates are rechecked by worker gates. Preview-only; no automatic production approval."
     }
   ]
 }
