@@ -15,7 +15,7 @@
     "baseline_main_sha_before_master_status_commit": "6b11ad5df6093ca0ebd1f6adb9819074ce96dc8d",
     "existing_public_url": "https://manish91082-coder.github.io/gramsetu/",
     "latest_main_sha_before_platform_audit_update": "b658f52dcc2ef40f2c168cd14b81d298dfbb679a",
-    "latest_master_continuity_commit": "f052bcac16b136aa1be79afd4ea578b7b2ec32b4"
+    "latest_master_continuity_commit": "585cfd33551384ade04f9d474ccfc2b19a816339"
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -188,20 +188,19 @@
     "No browser accessibility audit, security test, load test, backup/restore test or end-to-end pilot transaction has passed."
   ],
   "next_execution": {
-    "step_id": "P1-001",
-    "title": "Three-division taxonomy, Day-Zero data model and source registry",
+    "step_id": "P1-002",
+    "title": "Canonical taxonomy, locality and Day-Zero source registry",
     "actions": [
-      "Update marketplace/PRODUCT-DATA-MODEL.md to v0.2 with the three product divisions, locality scope, discovery channels and evidence states.",
-      "Create the canonical category/subcategory and locality-scope dictionary for all three divisions.",
-      "Create a source registry and private candidate-business intake schema; capture source licence/terms, provenance and last-checked date.",
-      "Prepare forward-only Neon migration 0005 on marketplace development branch only; add no broad client writes.",
-      "Update consumer navigation to three distinct divisions and show reference-only versus active-orderable states.",
-      "Keep image pipeline on main separate; no image crosswalk record is production-approved without exact SKU, rights and human review."
+      "Create a versioned taxonomy dictionary with product-division codes, category/subcategory identifiers, Hindi/English labels, locality scope and required field/compliance profiles.",
+      "Create a canonical Madhya Pradesh locality reference and alias strategy for district/city/town/block/village/pincode discovery.",
+      "Design source registry and private candidate-business intake records with source licence/terms, provenance, refresh date, confidence and consent state.",
+      "Prepare forward-only migration 0005 for product_division, discovery_channels, locality-speciality/craft claims and evidence/source relationships on the isolated Neon development branch.",
+      "Update storefront navigation to show three divisions as separate shopping experiences while sharing one product/SKU/listing identity."
     ],
     "done_when": [
       "A single test product can be classified into the correct division and optionally more than one discovery channel without duplicate SKU or inventory.",
       "A public reference record cannot enter checkout.",
-      "A candidate business cannot become a public seller without consent and verified status.",
+      "A candidate business cannot become a public seller without consent and verification.",
       "Category, origin/speciality/craft evidence and listing states are represented in versioned schema.",
       "Tests prove existing image operations and marketplace branches remain isolated."
     ]
@@ -252,7 +251,8 @@
     "11 Dec 2026 Neon audit: project main was read-only inspected; marketplace-foundation-dev no-compute branch created. No schema/config/data changes made to Neon main.",
     "11 Dec 2026: complete v0.5 1,197-record seed imported to marketplace feature branch; initial responsive discovery UI implemented; source-level and mocked-DOM interaction QA passed; no production transaction path exists.",
     "11 Dec 2026: explicit two-stream governance established. WS-IMAGE remains main-only; WS-MARKETPLACE remains gramsetu-marketplace-foundation-only. Central takeover assigned to this chat; previous image chat should be paused to prevent concurrent writes.",
-    "11 Dec 2026: owner clarified three product divisions, urban/local speciality food, MP-wide arts/crafts/handloom, local and home delivery, individual/organisation applications, Day-Zero consented default data, end-to-end automation, revenue/scheme architecture, zero-cost controlled testing and deferred commercial rates. Incorporated in GRAMSETU-PRODUCT-ARCHITECTURE-AND-EXECUTION-PLAN-v1.0.md."
+    "11 Dec 2026: owner clarified three product divisions, urban/local speciality food, MP-wide arts/crafts/handloom, local and home delivery, individual/organisation applications, Day-Zero consented default data, end-to-end automation, revenue/scheme architecture, zero-cost controlled testing and deferred commercial rates. Incorporated in GRAMSETU-PRODUCT-ARCHITECTURE-AND-EXECUTION-PLAN-v1.0.md.",
+    "11 Dec 2026: marketplace feature branch has Product Data Model v0.2 and README design system update; project-wide next execution advanced to P1-002."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
