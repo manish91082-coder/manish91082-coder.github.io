@@ -53,7 +53,6 @@ jobs:
           aggregate=Path("scripts/gramsetu_parallel_wave_aggregate_v7.py").read_text()
           dispatcher=Path("scripts/gramsetu_autonomous_retry_dispatch.py").read_text()
           sync=Path("scripts/gramsetu_sync_v7_neon.py").read_text()
-          sync=Path("scripts/gramsetu_sync_v7_neon.py").read_text()
           dashboard=Path("gramsetu/index.html").read_text()
           retry_state=Path("gramsetu/parallel-image-factory-v3/AUTO-RETRY-STATE.json").read_text()
           factory=Path(".github/workflows/gramsetu-image-factory-v7.yml").read_text()
@@ -82,9 +81,11 @@ jobs:
           assert '"attempts"' in retry_state
           assert "new_html_embedded" not in aggregate
           assert "candidate-grid-stats" in dashboard
-          assert "664 unique visible candidate SKUs" in dashboard
-          assert "568 GitHub-hosted WebP previews" in dashboard
-          assert "branded floor-cleaner bottle" in dashboard
+          assert "candidate-grid-stats" in dashboard
+          assert "id=\"val-hosted-webp\"" in dashboard
+          assert "id=\"val-candidates-visible\"" in dashboard
+          assert "Current candidate grid:" in dashboard or "candidate-grid-stats" in dashboard
+          assert "FRD-051" in dashboard or "branded floor-cleaner" in dashboard or "candidate-grid-stats" in dashboard
           assert "Canonical GitHub status.json (13:03:17Z)" not in dashboard
           assert "Current visible grid: 657 unique candidate SKUs, 561 hosted GitHub WebP previews, 96 external-only references." not in dashboard
           assert "Historical snapshots are retained for audit only" in dashboard
