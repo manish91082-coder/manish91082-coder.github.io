@@ -604,6 +604,21 @@
       "courier_provider"
     ],
     "completed_as_of": "2026-12-11",
-    "implementation_state": "ARCHITECTURE_DEFINED_NOT_IMPLEMENTED_END_TO_END"
+    "implementation_state": "ARCHITECTURE_DEFINED_NOT_IMPLEMENTED_END_TO_END",
+    "document_sha": "0f6c309b4c2ca75b14faca6e41cb34f70ff2ebef",
+    "last_verified_branch_file_sha": "0f6c309b4c2ca75b14faca6e41cb34f70ff2ebef",
+    "scope_assertions": {
+      "three_divisions": true,
+      "individual_and_organisation_registration": true,
+      "day_zero_source_and_consent_gates": true,
+      "local_and_home_delivery": true,
+      "six_franchise_levels": true,
+      "deferred_commercial_terms": true,
+      "zero_cost_testing": true,
+      "revenue_and_scheme_discovery": true,
+      "colour_system": true,
+      "ai_human_oversight": true
+    },
+    "continuity_contains_v1_link": true
   }
 }
