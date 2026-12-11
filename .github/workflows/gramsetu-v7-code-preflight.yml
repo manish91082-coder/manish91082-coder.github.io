@@ -81,7 +81,6 @@ jobs:
           assert '"attempts"' in retry_state
           assert "new_html_embedded" not in aggregate
           assert "candidate-grid-stats" in dashboard
-          assert "candidate-grid-stats" in dashboard
           assert "id=\"val-hosted-webp\"" in dashboard
           assert "id=\"val-candidates-visible\"" in dashboard
           assert "Current candidate grid:" in dashboard or "candidate-grid-stats" in dashboard
