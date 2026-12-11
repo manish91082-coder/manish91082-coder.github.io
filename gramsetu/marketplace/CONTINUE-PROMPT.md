@@ -74,30 +74,27 @@ Experience v2 adds:
 
 ## Latest verified checkpoint — 11 December 2026
 
-- Branch HEAD: `fb8a8f02c1f7ceb10abf18b24eabc781845a17fc`.
-- Browser run: [48817888788](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48817888788), result **22/22 passed** (Desktop Chromium + Mobile Chromium emulation).
-- Evidence artifact: [gramsetu-marketplace-browser-qa, ID 16540417985](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48817888788/artifacts/16540417985), expires 25 December 2026.
-- Added role-specific tabs, default-selected dropdowns, mobile-visible workspace navigation, Operations catalogue table, and 28-image rights-pending review gallery.
-- Operations Catalogue table mismatch fixed; render-error diagnostics and no-error test assertion remain in place.
-- 28/28 visual QA WebPs load, but every item is rights-pending; human-approved 0 and production-eligible 0.
-- Branch tests use a local Pages mirror of the checked-out feature branch; public URL still points to main until merge/deployment.
+- Canonical main merge commit: `2b10aafef54e438c663d466d459cbc8bd654de33`.
+- PR #2 is merged: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/2
+- GitHub Pages deployment run `48818584412`: success.
+- Main browser run `48818586853`: **22/22 passed** on Desktop Chromium and Mobile Chromium emulation.
+- Evidence artifact ID `16539597322`, expires 25 December 2026.
+- Public fetch after deployment succeeded for `experience.css`, `experience.js` and `image-review-manifest.json`, alongside the marketplace HTML shell.
+- Six role workspaces and every role tab are populated; 58 route matrix (3 divisions + 55 district pages) passes.
+- Operations image-review gallery renders and browser-loads all 28 SKU-matched WebP preview candidates.
+- All 28 images still have `rights_status=PENDING_REVIEW`; human-approved = 0, production-eligible = 0. Preview-only in Operations; do not use them in consumer listings or advertising.
+- `gramsetu/index.html` and the image pipeline status/continuity/workers remain unchanged.
+- The main browser suite ran against a local Pages mirror of the checked-out main commit. The separate GitHub Pages deployment workflow passed; keep those evidence types distinct.
 
 ## Immediate next execution sequence
 
-1. Read the latest main HEAD and exact branch HEAD. Compare the complete PR diff. Only after the green run above, open a PR to main and verify no edits to the image pipeline or `gramsetu/index.html`.
-2. Require the PR/main browser workflow to pass; resolve every failure from job logs. Do not hide or weaken real assertions merely to turn the suite green.
-3. The browser suite must pass on desktop and mobile Chromium for:
-   - public app shell and all static assets;
-   - three divisions and 55 district routes;
-   - every subpage/tab in all six workspaces;
-   - default-selected dropdowns and demo-only forms;
-   - 28 Image QA preview assets loading in Operations, every item rights-pending;
-   - mobile overflow, desktop keyboard shortcut and automated Axe evidence.
-3. Add any missing navigation destinations or meaningful screens discovered by the matrix. Every visible action must have a working demo behaviour or be visibly disabled with a reason.
-4. Update `QA-REPORT.md`, `EXPERIENCE-V2-RELEASE-PLAN.md` and this prompt with the exact run ID, test counts, artifact ID and commit SHA.
-5. Open a pull request from `gramsetu-marketplace-experience-v2` to `main`. Confirm the diff does not touch the image workstream or the legacy dashboard. Merge only after PR/main workflow acceptance and release review.
-6. After merge, verify GitHub Pages public URL and deployment status. Run a public URL smoke test on the exact new main commit.
-7. Update project master continuity/status and QA report with the exact merge SHA, run ID and next execution point. Keep `production_ready=false`.
+1. Resume from the latest main HEAD and read this prompt, project master continuity/status, release plan and QA report first.
+2. Execute **P2-004**: review Axe output and manually verify screen-reader labels, keyboard focus order, contrast, Devanagari, reduced motion and mobile touch targets.
+3. Obtain owner feedback on the actual public desktop/mobile visual hierarchy, Hindi terms, divisions, localized colours and dashboards; record accepted or deferred v1.1 changes.
+4. Test on physical Android/iOS devices and WebKit/Safari where available. Do not claim Chromium emulation equals physical-device acceptance.
+5. After UX acceptance, proceed to isolated backend/data work: canonical taxonomy, locality/source registry and consent-gated producer onboarding. Keep image pipeline isolated.
+6. Keep real identity documents, bank details, real seller activation, live prices/stock, checkout, payments, courier and AI backend disabled until their own security/privacy/legal/operational gates pass.
+7. Update QA report, release plan, continuation prompt, project master continuity and status with exact commit/test evidence after every milestone. Keep `production_ready=false`.
 
 ## Canonical links
 
