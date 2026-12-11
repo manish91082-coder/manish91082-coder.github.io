@@ -156,3 +156,16 @@ This section supersedes prior active-grid counts. Earlier canary totals remain i
 - Stale `AUTO-RETRY-TRIGGER.json` is now `pause_dispatch=true` and `enabled=false`. Do not dispatch it or treat its V2.3-labelled description as an active instruction.
 
 Next execution gate: exact-main V7 preflight after the audit/docs updates; then a new immutable 50-SKU scope with 100% explicit SKU-form rule coverage, fresh eligible attempts, exact rejected-source exclusions and fully reconciled GitHub/HTML/Neon/Pages counts. No automatic production promotion.
+
+
+## V2.6 fresh 50-SKU scope prepared — execution not yet dispatched
+
+- B1 [RESOLVED FOR CURRENT AUDIT] GitHub status and Neon current snapshot agree at 676 visible / 584 hosted / 92 external-only / 416 remaining. Neon snapshot row was updated to `2026-12-11T11:59:31.511941Z`; preserve candidate and media-assets ledgers separately.
+- B2 [OPEN] New preview sources still require source/pixel/product-form/brand and rights review before any production approval.
+- B6 [OPEN] Media-assets ledger currently has 102 rows / 89 SKUs / 81 HTML-embedded unique / rights PASS 0. This is current after manual audit; candidate ledger is 2,825 rows / 796 SKUs and is not the approval ledger.
+- B7 [RESOLVED FOR NEXT COHORT] Rules now contain 91 unique SKU-specific fail-closed gates. Frozen V2.6 cohort has 50/50 rule coverage and the regression runner checks it.
+- B9 [RESOLVED AT WORKFLOW GUARD LEVEL] V7 image workflow now requires a green Code Preflight for its exact checked-out main SHA before it can start prepare/discovery. Historical V2.4 aggregate rebase failure remains preserved.
+- B10 [PREPARED / NOT DISPATCHED] New 50-SKU manifest is frozen as V2.6. It includes 144 rejected source page/image URLs, 75 rejected titles and 98 eligible remote preseed hints. The V2.6 manifest is not yet in EXECUTE-V7; no V2.6 workflow run has started.
+- The 50 selected IDs all remain PENDING_DISCOVERY with zero selected review assets in Neon. Category mix: biogas 26, crafts 10, gobar 7, textiles 5, spices 2.
+- The legacy auto-retry trigger remains disabled and must not be reused.
+- Next gate: exact-main preflight after the preparation commits. Then update EXECUTE-V7 to the immutable V2.6 manifest. The resulting V7 workflow independently waits for exact-main preflight before running. Do not bypass the gate or auto-scale.
