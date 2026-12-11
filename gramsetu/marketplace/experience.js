@@ -368,7 +368,7 @@ import "./app.js";
       portal.id = "gs-legacy-pagination-portal";
       portal.className = "gs-legacy-pagination-portal";
       portal.setAttribute("aria-label", "Image gallery pagination");
-      document.body.appendChild(portal);
+      document.documentElement.appendChild(portal);
     }
     portal.innerHTML = source.innerHTML;
   }
