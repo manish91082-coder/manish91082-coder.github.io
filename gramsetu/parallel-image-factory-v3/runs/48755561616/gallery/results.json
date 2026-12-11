@@ -1,0 +1,5081 @@
+{
+  "batch": "GRAMSETU-TARGETED-IMAGE-FACTORY-V7",
+  "run_id": "48755561616",
+  "shards_completed": 19,
+  "expected_shards": 20,
+  "shards_failed": 1,
+  "missing_shard_skus": 1,
+  "requested_skus": 20,
+  "reported_requested_skus": 19,
+  "raw_candidate_images": 1,
+  "candidate_images": 1,
+  "source_qa_rejected": 0,
+  "worker_shard_failed": 1,
+  "no_clean_match": 18,
+  "pending_or_skipped": 19,
+  "human_approval_required": true,
+  "production_eligible": 0,
+  "candidate_only": true,
+  "reports": [
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-00",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-01-007",
+          "product_name": "प्रोबायोटिक दही (Probiotic Curd)",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 132,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "identity_overlap": 105,
+              "source_blocked": 25,
+              "non_product_source": 25,
+              "bad_image_url": 9,
+              "non_product_or_bad_image_url": 19
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-01",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-02-040",
+          "product_name": "बायोमास पेलेट (Biomass Pellet)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 242,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 10
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "material_evidence_missing": 94,
+              "bad_image_url": 6,
+              "non_product_source": 8,
+              "source_blocked": 61,
+              "duplicate_image_url": 54,
+              "identity_overlap": 10,
+              "product_form_gate": 10
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-02",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0092",
+          "product_name": "kodo-kutki flour",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 41,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "product_form_gate": 5,
+              "identity_overlap": 34,
+              "non_product_or_bad_image_url": 4
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 25,
+            "post_source_filter_candidates": 22
+          },
+          "download_rejections": {
+            "packaging_marker": 3,
+            "download_or_decode_error": 1,
+            "brand_or_non_generic_ocr_text": 4
+          },
+          "download_rejection_samples": [
+            {
+              "reason": "packaging_marker",
+              "source_title": "Shop High-Quality Kodo Millet Flour Online | Bnborganics.com – B&B Organics",
+              "source_page_url": "https://bnborganics.com/products/kodo-millet-flour",
+              "source_image_url": "https://bnborganics.com/cdn/shop/products/KodoMilletFlour.jpg?v=1649413254&width=1500",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "Orga",
+                "Online",
+                "store",
+                "Lab",
+                "tested",
+                "Certified",
+                "organic",
+                "more",
+                "please",
+                "visit",
+                "our",
+                "website",
+                "app",
+                "store"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "Orga",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "Online",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "store",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Lab",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "tested",
+                  "confidence": 93.0
+                },
+                {
+                  "text": "Certified",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "organic",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "more",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "please",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "visit",
+                  "confidence": 89.0
+                },
+                {
+                  "text": "our",
+                  "confidence": 89.0
+                },
+                {
+                  "text": "website",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "app",
+                  "confidence": 92.0
+                },
+                {
+                  "text": "store",
+                  "confidence": 79.0
+                }
+              ],
+              "packaging_markers": [
+                "website"
+              ]
+            },
+            {
+              "reason": "download_or_decode_error",
+              "source_title": "Kodo Millet - Flour – Ask Nutri Foods",
+              "source_page_url": "https://www.ohmymillets.com/products/kodo-millet-flour",
+              "source_image_url": "https://www.ohmymillets.com/cdn/shop/files/KodoMillet_Flour.jpg?v=1708507923",
+              "provider": "DuckDuckGo Images",
+              "exception_type": "SSLError",
+              "exception": "HTTPSConnectionPool(host='www.ohmymillets.com', port=443): Max retries exceeded with url: /cdn/shop/files/KodoMillet_Flour.jpg?v=1708507923 (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure "
+            },
+            {
+              "reason": "packaging_marker",
+              "source_title": "Organic Kodo Millet Flour Online",
+              "source_page_url": "https://saraswathiorganics.com/products/kodo-millet-flour/",
+              "source_image_url": "https://saraswathiorganics.com/cdn/shop/files/kodo-millet-flour.jpg?v=1711355628&width=1946",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "Saraswathi",
+                "Organics",
+                "UNPOLISHED",
+                "KODO",
+                "MILLET",
+                "FLOUR",
+                "DOOD",
+                "11218311000288",
+                "Processed",
+                "Marketed",
+                "Net",
+                "Weight",
+                "Nagara",
+                "Near",
+                "DIC",
+                "MRP",
+                "Jogimatti",
+                "Chitradurga",
+                "India",
+                "Packed",
+                "Customer",
+                "Best",
+                "before",
+                "Months",
+                "packaging"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "Saraswathi",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "Organics",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "UNPOLISHED",
+                  "confidence": 91.0
+                },
+                {
+                  "text": "KODO",
+                  "confidence": 92.0
+                },
+                {
+                  "text": "MILLET",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "FLOUR",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "DOOD",
+                  "confidence": 65.0
+                },
+                {
+                  "text": "11218311000288",
+                  "confidence": 71.0
+                },
+                {
+                  "text": "Processed",
+                  "confidence": 93.0
+                },
+                {
+                  "text": "Marketed",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Net",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Weight",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Nagara",
+                  "confidence": 93.0
+                },
+                {
+                  "text": "Near",
+                  "confidence": 94.0
+                },
+                {
+                  "text": "DIC",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "MRP",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Jogimatti",
+                  "confidence": 90.0
+                },
+                {
+                  "text": "Chitradurga",
+                  "confidence": 90.0
+                },
+                {
+                  "text": "India",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Packed",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Customer",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Best",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "before",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Months",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "packaging",
+                  "confidence": 96.0
+                }
+              ],
+              "packaging_markers": [
+                "Weight",
+                "MRP",
+                "Packed",
+                "Customer",
+                "before",
+                "packaging"
+              ]
+            },
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Kodo Millet Flour – Lakshmifresh",
+              "source_page_url": "https://lakshmi.lakshmifresh.com/product/kodo-millet-flour/",
+              "source_image_url": "https://lakshmi.lakshmifresh.com/wp-content/uploads/2023/05/kodo-millet.jpg",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "MILI",
+                "FLOUR"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "MILI",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "FLOUR",
+                  "confidence": 96.0
+                }
+              ],
+              "brand_like_tokens": [
+                "MILI"
+              ],
+              "width": 1080,
+              "height": 1080
+            },
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Kodo Millet Flour 700 Gms | Gluten Free | 100% Naturally Organic ...",
+              "source_page_url": "https://eatmillet.in/products/kodo-millet-flour-700-gms",
+              "source_image_url": "https://eatmillet.in/cdn/shop/files/119_b8f0cfd3-4288-42a2-9386-2147def10722_1080x.png?v=1708322157",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "Low",
+                "Rich",
+                "Rich",
+                "fibre",
+                "Rich",
+                "Protein",
+                "minerals"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "Low",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Rich",
+                  "confidence": 89.0
+                },
+                {
+                  "text": "Rich",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "fibre",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Rich",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Protein",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "minerals",
+                  "confidence": 93.0
+                }
+              ],
+              "brand_like_tokens": [
+                "Low",
+                "Rich",
+                "Rich",
+                "Rich",
+                "minerals"
+              ],
+              "width": 1080,
+              "height": 1080
+            },
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Shop Organic Kodo Millet Flour Online | Nutty Yogi",
+              "source_page_url": "https://nuttyyogi.com/products/organic-kodo-millet-flour",
+              "source_image_url": "https://nuttyyogi.com/cdn/shop/files/1_58f9d352-1675-4bb5-ae67-2c742cba0c75.png?v=1716880662",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "NUTTY",
+                "YOGI",
+                "NUTTY",
+                "ONLY",
+                "Kodo",
+                "Millet",
+                "Flour",
+                "High",
+                "Rich",
+                "High"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "NUTTY",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "YOGI",
+                  "confidence": 94.0
+                },
+                {
+                  "text": "NUTTY",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "ONLY",
+                  "confidence": 69.0
+                },
+                {
+                  "text": "Kodo",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Millet",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Flour",
+                  "confidence": 80.0
+                },
+                {
+                  "text": "High",
+                  "confidence": 87.0
+                },
+                {
+                  "text": "Rich",
+                  "confidence": 92.0
+                },
+                {
+                  "text": "High",
+                  "confidence": 87.0
+                }
+              ],
+              "brand_like_tokens": [
+                "NUTTY",
+                "YOGI",
+                "NUTTY",
+                "ONLY",
+                "Kodo",
+                "High",
+                "Rich",
+                "High"
+              ],
+              "width": 1000,
+              "height": 1000
+            },
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Organic Kodo Millet Flour Online",
+              "source_page_url": "https://saraswathiorganics.com/products/kodo-millet-flour/",
+              "source_image_url": "https://saraswathiorganics.com/cdn/shop/files/Kodo_millet_Flour.webp?v=1770884632&width=1946",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "Sataswathi",
+                "Reclaim",
+                "Your",
+                "Health",
+                "Organic",
+                "Kodo",
+                "Millet",
+                "High",
+                "Dietary",
+                "Fibre",
+                "Rich",
+                "Essential",
+                "KODO",
+                "MILLET",
+                "ORGANIC",
+                "FLOUR",
+                "Naturally",
+                "Low",
+                "Glycemic",
+                "Whole",
+                "unpolished",
+                "millets",
+                "processed",
+                "naturally",
+                "preserve"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "Sataswathi",
+                  "confidence": 87.0
+                },
+                {
+                  "text": "Reclaim",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "Your",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Health",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Organic",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Kodo",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Millet",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "High",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Dietary",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Fibre",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Rich",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Essential",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "KODO",
+                  "confidence": 92.0
+                },
+                {
+                  "text": "MILLET",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "ORGANIC",
+                  "confidence": 94.0
+                },
+                {
+                  "text": "FLOUR",
+                  "confidence": 94.0
+                },
+                {
+                  "text": "Naturally",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Low",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Glycemic",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "Whole",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "unpolished",
+                  "confidence": 93.0
+                },
+                {
+                  "text": "millets",
+                  "confidence": 91.0
+                },
+                {
+                  "text": "processed",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "naturally",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "preserve",
+                  "confidence": 96.0
+                }
+              ],
+              "brand_like_tokens": [
+                "Sataswathi",
+                "Reclaim",
+                "Your",
+                "Health",
+                "Kodo",
+                "High",
+                "Dietary",
+                "Rich",
+                "Essential",
+                "KODO",
+                "Naturally",
+                "Low",
+                "Glycemic",
+                "unpolished",
+                "millets",
+                "processed",
+                "naturally",
+                "preserve"
+              ],
+              "width": 1024,
+              "height": 1024
+            },
+            {
+              "reason": "packaging_marker",
+              "source_title": "Kodo Millet Flour, High in Protein at ₹ 93/kg in Namakkal | ID ...",
+              "source_page_url": "https://www.indiamart.com/proddetail/kodo-millet-flour-2850811579462.html",
+              "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2023/4/301468257/ZF/SL/NV/38354525/kodo-millet-flour-1000x1000.jpg",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "Foods",
+                "YUREKA",
+                "KODO",
+                "Kodo",
+                "Millet",
+                "grains",
+                "are",
+                "procured",
+                "directly",
+                "farmer",
+                "groups",
+                "are",
+                "safely",
+                "hygienically",
+                "processed",
+                "our",
+                "food",
+                "factory",
+                "deliver",
+                "unpolished",
+                "Kodo",
+                "millet",
+                "flour",
+                "our",
+                "Our",
+                "Kodo",
+                "millet",
+                "flour",
+                "contains",
+                "more",
+                "dietary",
+                "Vitamin",
+                "other",
+                "minerals",
+                "content",
+                "than",
+                "regular",
+                "white",
+                "Millets",
+                "pave"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "Foods",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "YUREKA",
+                  "confidence": 92.0
+                },
+                {
+                  "text": "KODO",
+                  "confidence": 77.0
+                },
+                {
+                  "text": "Kodo",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Millet",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "grains",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "are",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "procured",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "directly",
+                  "confidence": 93.0
+                },
+                {
+                  "text": "farmer",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "groups",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "are",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "safely",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "hygienically",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "processed",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "our",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "food",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "factory",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "deliver",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "unpolished",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "Kodo",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "millet",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "flour",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "our",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "Our",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Kodo",
+                  "confidence": 84.0
+                },
+                {
+                  "text": "millet",
+                  "confidence": 84.0
+                },
+                {
+                  "text": "flour",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "contains",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "more",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "dietary",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Vitamin",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "other",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "minerals",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "content",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "than",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "regular",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "white",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Millets",
+                  "confidence": 94.0
+                },
+                {
+                  "text": "pave",
+                  "confidence": 96.0
+                }
+              ],
+              "packaging_markers": [
+                "Manufactured",
+                "Packed",
+                "before"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-03",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0008",
+          "product_name": "शाही शिकंजी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 184,
+              "Bing": 32,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "identity_overlap": 144,
+              "bad_image_url": 20,
+              "source_blocked": 27,
+              "non_product_source": 21,
+              "non_product_or_bad_image_url": 2
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-04",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0156",
+          "product_name": "tomato sauce / chutney",
+          "category_group": "produce",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 4
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "identity_overlap": 21,
+              "bad_image_url": 8,
+              "non_product_source": 5,
+              "source_blocked": 1,
+              "duplicate_image_url": 265
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-05",
+      "requested_skus": 1,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 0,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [
+        {
+          "product_id": "MP-0121",
+          "product_name": "regional chilli pickle",
+          "category_group": "spices",
+          "source_page_url": "https://viprakart.com/products/red-chilli-pnddu-mirp",
+          "source_image_url": "https://dukaan.b-cdn.net/1000x1000/webp/media/645ae1e0-c006-4947-89b1-b5ded0d8d001.png",
+          "source_title": "Authentic Red Chilli Pickle - No Preservatives",
+          "source_sha256": "dbe34a14774f0712d027bcbea14ca1ef6b4116de44125346509409573693373b",
+          "webp_sha256": "357663da144227b136414ada4b965be2c976cb665d5df2232441cf9353c8c70a",
+          "width": 1000,
+          "height": 930,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 30,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 1,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "identity_overlap": 32,
+              "product_form_gate": 2,
+              "non_product_or_bad_image_url": 12
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 24,
+            "post_source_filter_candidates": 23
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 2
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/48755561616/gallery/images/MP-0121.webp",
+          "public_image_url": "./images/MP-0121.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": []
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-06",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-01-014",
+          "product_name": "फ्लेवर्ड छाछ (Flavoured Buttermilk)",
+          "category_group": "dairy",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 271,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 4
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "bad_image_url": 35,
+              "source_blocked": 66,
+              "product_form_gate": 96,
+              "identity_overlap": 70,
+              "non_product_source": 17,
+              "duplicate_image_url": 24,
+              "non_product_or_bad_image_url": 2
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-07",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0094",
+          "product_name": "millet dosa / idli / khichdi mix",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 90,
+              "Bing": 24,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 6,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "identity_overlap": 7,
+              "bad_image_url": 2,
+              "non_product_source": 6,
+              "duplicate_image_url": 48,
+              "product_form_gate": 19,
+              "source_blocked": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 8,
+            "post_source_filter_candidates": 8
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 6,
+            "download_or_decode_error": 2
+          },
+          "download_rejection_samples": [
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Foxtail Millet Dosa Mix - Multi Millet Idli Mix combo 500g each(Pack of ...",
+              "source_page_url": "https://www.indiamart.com/proddetail/foxtail-millet-dosa-mix-multi-millet-idli-mix-combo-500g-each-pack-of-2-2854431856688.html",
+              "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2024/7/433927285/ZT/FH/CM/199809665/1-dosa-idli-01-1000x1000.png",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "millet",
+                "revolution",
+                "sustainable",
+                "NUTRIVISE",
+                "MULTI",
+                "MILLET",
+                "IDLI",
+                "MIX",
+                "FOXTAIL",
+                "MILLET",
+                "DOSA",
+                "MIX"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "millet",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "revolution",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "sustainable",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "NUTRIVISE",
+                  "confidence": 68.0
+                },
+                {
+                  "text": "MULTI",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "MILLET",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "IDLI",
+                  "confidence": 92.0
+                },
+                {
+                  "text": "MIX",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "FOXTAIL",
+                  "confidence": 92.0
+                },
+                {
+                  "text": "MILLET",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "DOSA",
+                  "confidence": 91.0
+                },
+                {
+                  "text": "MIX",
+                  "confidence": 96.0
+                }
+              ],
+              "brand_like_tokens": [
+                "revolution",
+                "sustainable",
+                "NUTRIVISE",
+                "MULTI",
+                "IDLI",
+                "MIX",
+                "FOXTAIL",
+                "DOSA",
+                "MIX"
+              ],
+              "width": 1000,
+              "height": 1000
+            },
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Millet Dosa Mix (500g), Millet Rava Idli mix (250g) and Millet Upma Mi ...",
+              "source_page_url": "https://harithafoods.in/products/millet-dosa-mix-500g-and-millet-rava-idli-mix-250g-and-millet-upma-mix-200g",
+              "source_image_url": "https://harithafoods.in/cdn/shop/files/milletdosa_idli_upma.png?v=1711013224",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "Millet",
+                "Upma",
+                "mix",
+                "Millet",
+                "Dosa",
+                "Mix",
+                "wholesome",
+                "breakfast",
+                "recipes",
+                "Millet",
+                "rava",
+                "Idli",
+                "Goodness",
+                "instant",
+                "premix",
+                "tous",
+                "papper",
+                "ond",
+                "Made",
+                "Prepared",
+                "Desi",
+                "Cow",
+                "Ghee"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "Millet",
+                  "confidence": 93.0
+                },
+                {
+                  "text": "Upma",
+                  "confidence": 65.0
+                },
+                {
+                  "text": "mix",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Millet",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Dosa",
+                  "confidence": 94.0
+                },
+                {
+                  "text": "Mix",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "wholesome",
+                  "confidence": 84.0
+                },
+                {
+                  "text": "breakfast",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "recipes",
+                  "confidence": 74.0
+                },
+                {
+                  "text": "Millet",
+                  "confidence": 91.0
+                },
+                {
+                  "text": "rava",
+                  "confidence": 91.0
+                },
+                {
+                  "text": "Idli",
+                  "confidence": 80.0
+                },
+                {
+                  "text": "Goodness",
+                  "confidence": 67.0
+                },
+                {
+                  "text": "instant",
+                  "confidence": 93.0
+                },
+                {
+                  "text": "premix",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "tous",
+                  "confidence": 77.0
+                },
+                {
+                  "text": "papper",
+                  "confidence": 68.0
+                },
+                {
+                  "text": "ond",
+                  "confidence": 75.0
+                },
+                {
+                  "text": "Made",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Prepared",
+                  "confidence": 91.0
+                },
+                {
+                  "text": "Desi",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Cow",
+                  "confidence": 93.0
+                },
+                {
+                  "text": "Ghee",
+                  "confidence": 93.0
+                }
+              ],
+              "brand_like_tokens": [
+                "Upma",
+                "mix",
+                "Dosa",
+                "Mix",
+                "wholesome",
+                "breakfast",
+                "recipes",
+                "rava",
+                "Idli",
+                "Goodness",
+                "instant",
+                "premix",
+                "tous",
+                "papper",
+                "ond",
+                "Prepared"
+              ],
+              "width": 1080,
+              "height": 1080
+            },
+            {
+              "reason": "download_or_decode_error",
+              "source_title": "Millet Khichidi mix (250g) and Millet Dosa mix (250g) combo - iWekart ...",
+              "source_page_url": "https://iwekart.earbor.com/products/millet-khichidi-mix-250g-and-millet-dosa-mix-250g-combo",
+              "source_image_url": "https://iwekart.earbor.com/storage/stores/fittrbites/bigbasketfittrbitesdosa-99231e72-8948-4db0-bc25-4aa35fdd6531.jpg",
+              "provider": "DuckDuckGo Images",
+              "exception_type": "ConnectionError",
+              "exception": "HTTPSConnectionPool(host='iwekart.earbor.com', port=443): Max retries exceeded with url: /storage/stores/fittrbites/bigbasketfittrbitesdosa-99231e72-8948-4db0-bc25-4aa35fdd6531.jpg (Caused by NameResolutionError(\"HTTPSConnection(host='iweka"
+            },
+            {
+              "reason": "download_or_decode_error",
+              "source_title": "Instant Millet Khichdi Mix - Agrinee Naturals",
+              "source_page_url": "https://agrinee.corpteaser.net/product/instant-millet-khichdi-mix/",
+              "source_image_url": "https://agrinee.corpteaser.net/wp-content/uploads/2023/08/Khichdi-1.png",
+              "provider": "DuckDuckGo Images",
+              "exception_type": "HTTPError",
+              "exception": "403 Client Error: Forbidden for url: https://agrinee.corpteaser.net/wp-content/uploads/2023/08/Khichdi-1.png"
+            },
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Millet Khichdi Mix | Gluten Free, Rich in Protein & Fiber | Ready To ...",
+              "source_page_url": "https://harithafoods.in/products/millet-khichdi-mix-200gms",
+              "source_image_url": "https://harithafoods.in/cdn/shop/files/MilletKhichdi.png?v=1712383378&width=1445",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "Millet",
+                "Khichdi",
+                "Millet",
+                "wholesome",
+                "meal",
+                "recipes",
+                "Comforting",
+                "Meal",
+                "Comforting",
+                "Meal",
+                "Goodness",
+                "Millets",
+                "Goodness",
+                "Millets"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "Millet",
+                  "confidence": 93.0
+                },
+                {
+                  "text": "Khichdi",
+                  "confidence": 92.0
+                },
+                {
+                  "text": "Millet",
+                  "confidence": 90.0
+                },
+                {
+                  "text": "wholesome",
+                  "confidence": 89.0
+                },
+                {
+                  "text": "meal",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "recipes",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Comforting",
+                  "confidence": 65.0
+                },
+                {
+                  "text": "Meal",
+                  "confidence": 82.0
+                },
+                {
+                  "text": "Comforting",
+                  "confidence": 92.0
+                },
+                {
+                  "text": "Meal",
+                  "confidence": 86.0
+                },
+                {
+                  "text": "Goodness",
+                  "confidence": 87.0
+                },
+                {
+                  "text": "Millets",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Goodness",
+                  "confidence": 87.0
+                },
+                {
+                  "text": "Millets",
+                  "confidence": 95.0
+                }
+              ],
+              "brand_like_tokens": [
+                "Khichdi",
+                "wholesome",
+                "meal",
+                "recipes",
+                "Comforting",
+                "Meal",
+                "Comforting",
+                "Meal",
+                "Goodness",
+                "Millets",
+                "Goodness",
+                "Millets"
+              ],
+              "width": 1080,
+              "height": 1080
+            },
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Instant Khichdi Mix – Healthy Millet Khichdi Mix – Millet Matters",
+              "source_page_url": "https://milletmatters.com/products/millet-instant-khichdi-mix",
+              "source_image_url": "https://milletmatters.com/cdn/shop/files/millet-instant-khichdi-mix-9990607.jpg?v=1752478785&width=823",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "INSTANT",
+                "ODO"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "INSTANT",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "ODO",
+                  "confidence": 65.0
+                }
+              ],
+              "brand_like_tokens": [
+                "INSTANT",
+                "ODO"
+              ],
+              "width": 823,
+              "height": 547
+            },
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Millets Idli Mix - Wholesome and Delicious South Indian Delicacy at ...",
+              "source_page_url": "https://7millets.com/millet-idli-mix/",
+              "source_image_url": "https://7millets.com/wp-content/uploads/2023/06/7Millets-dosa-front.png",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "Millets",
+                "Instant",
+                "Dosa",
+                "Mix",
+                "healthy",
+                "bhi",
+                "Easy",
+                "Steps",
+                "GAR",
+                "added",
+                "preservatives",
+                "added",
+                "color",
+                "flavours",
+                "Makes",
+                "Millets",
+                "Dosa",
+                "NET",
+                "WET",
+                "200"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "Millets",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Instant",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "Dosa",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Mix",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "healthy",
+                  "confidence": 82.0
+                },
+                {
+                  "text": "bhi",
+                  "confidence": 86.0
+                },
+                {
+                  "text": "Easy",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Steps",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "GAR",
+                  "confidence": 93.0
+                },
+                {
+                  "text": "added",
+                  "confidence": 76.0
+                },
+                {
+                  "text": "preservatives",
+                  "confidence": 65.0
+                },
+                {
+                  "text": "added",
+                  "confidence": 81.0
+                },
+                {
+                  "text": "color",
+                  "confidence": 73.0
+                },
+                {
+                  "text": "flavours",
+                  "confidence": 93.0
+                },
+                {
+                  "text": "Makes",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Millets",
+                  "confidence": 95.0
+                },
+                {
+                  "text": "Dosa",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "NET",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "WET",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "200",
+                  "confidence": 93.0
+                }
+              ],
+              "brand_like_tokens": [
+                "Millets",
+                "Instant",
+                "Dosa",
+                "Mix",
+                "healthy",
+                "bhi",
+                "Easy",
+                "Steps",
+                "GAR",
+                "flavours",
+                "Makes",
+                "Millets",
+                "Dosa",
+                "WET"
+              ],
+              "width": 500,
+              "height": 499
+            },
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Millets Idli Mix - Wholesome and Delicious South Indian Delicacy at ...",
+              "source_page_url": "https://7millets.com/millet-idli-mix/",
+              "source_image_url": "https://7millets.com/wp-content/uploads/2023/06/7millets-idli-shoot.jpg",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "Millets",
+                "Instant",
+                "Idali",
+                "Mix",
+                "Ste"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "Millets",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Instant",
+                  "confidence": 93.0
+                },
+                {
+                  "text": "Idali",
+                  "confidence": 92.0
+                },
+                {
+                  "text": "Mix",
+                  "confidence": 97.0
+                },
+                {
+                  "text": "Ste",
+                  "confidence": 92.0
+                }
+              ],
+              "brand_like_tokens": [
+                "Millets",
+                "Instant",
+                "Idali",
+                "Mix",
+                "Ste"
+              ],
+              "width": 738,
+              "height": 504
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-08",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0033",
+          "product_name": "बुरहानपुरी दाल-चावल",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 11
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "non_product_source": 24,
+              "product_form_gate": 12,
+              "bad_image_url": 10,
+              "duplicate_image_url": 179,
+              "source_blocked": 18,
+              "identity_overlap": 67,
+              "non_product_or_bad_image_url": 6
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-09",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0130",
+          "product_name": "mustard oil cake (feed-use classification)",
+          "category_group": "spices",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 274,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 30
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "product_form_gate": 20,
+              "identity_overlap": 192,
+              "non_product_source": 26,
+              "bad_image_url": 17,
+              "source_blocked": 16,
+              "duplicate_image_url": 33,
+              "non_product_or_bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-10",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0132",
+          "product_name": "toor dal flour",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 26,
+              "Openverse": 0,
+              "Commons": 30
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "product_form_gate": 148,
+              "source_blocked": 71,
+              "identity_overlap": 41,
+              "duplicate_image_url": 56,
+              "bad_image_url": 3,
+              "non_product_source": 4,
+              "non_product_or_bad_image_url": 2
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-11",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0039",
+          "product_name": "भोपाली पान",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 208,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "bad_image_url": 8,
+              "source_blocked": 36,
+              "non_product_source": 31,
+              "identity_overlap": 162,
+              "non_product_or_bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-12",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0133",
+          "product_name": "ready-to-cook dal mix",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 4
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "source_blocked": 13,
+              "identity_overlap": 12,
+              "non_product_source": 1,
+              "bad_image_url": 6,
+              "duplicate_image_url": 269,
+              "commons_license_not_commercial_compatible": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-13",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0041",
+          "product_name": "सुरखी की मंगोड़ी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 243,
+              "Bing": 42,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "identity_overlap": 126,
+              "source_blocked": 56,
+              "non_product_source": 28,
+              "bad_image_url": 42,
+              "duplicate_image_url": 11,
+              "non_product_or_bad_image_url": 2
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-14",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0145",
+          "product_name": "ready-to-cook pulao mix",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 120,
+              "Bing": 24,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "source_blocked": 9,
+              "identity_overlap": 3,
+              "duplicate_image_url": 108
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-16",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0055",
+          "product_name": "नीमच गोंद पाक",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 255,
+              "Bing": 55,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "source_blocked": 66,
+              "identity_overlap": 158,
+              "bad_image_url": 47,
+              "non_product_source": 22,
+              "non_product_or_bad_image_url": 14
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-17",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0056",
+          "product_name": "नीमच आमपाक",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 253,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "source_blocked": 20,
+              "identity_overlap": 239,
+              "non_product_source": 25,
+              "bad_image_url": 15,
+              "non_product_or_bad_image_url": 8
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-18",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0058",
+          "product_name": "नीमच मक्के की रबड़ी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 295,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "product_form_gate": 68,
+              "source_blocked": 66,
+              "bad_image_url": 22,
+              "duplicate_image_url": 79,
+              "identity_overlap": 66,
+              "non_product_source": 15,
+              "non_product_or_bad_image_url": 17
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-STRATEGY-V2-CANARY-20261211T093541Z-SHARD-19",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. No retail packaging, labels, bottles, jars, boxes, bags, containers, branded or unbranded. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0068",
+          "product_name": "कटनी स्वीट कॉर्न",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 199,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.4",
+            "filter_rejects": {
+              "identity_overlap": 134,
+              "non_product_source": 32,
+              "source_blocked": 26,
+              "bad_image_url": 19,
+              "non_product_or_bad_image_url": 10
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    }
+  ],
+  "published": [
+    {
+      "product_id": "MP-0121",
+      "product_name": "regional chilli pickle",
+      "category_group": "spices",
+      "source_page_url": "https://viprakart.com/products/red-chilli-pnddu-mirp",
+      "source_image_url": "https://dukaan.b-cdn.net/1000x1000/webp/media/645ae1e0-c006-4947-89b1-b5ded0d8d001.png",
+      "source_title": "Authentic Red Chilli Pickle - No Preservatives",
+      "source_sha256": "dbe34a14774f0712d027bcbea14ca1ef6b4116de44125346509409573693373b",
+      "webp_sha256": "357663da144227b136414ada4b965be2c976cb665d5df2232441cf9353c8c70a",
+      "width": 1000,
+      "height": 930,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "identity_overlap": 32,
+          "product_form_gate": 2,
+          "non_product_or_bad_image_url": 12
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 24,
+        "post_source_filter_candidates": 23
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 2
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/48755561616/gallery/images/MP-0121.webp",
+      "public_image_url": "./images/MP-0121.webp",
+      "published": true,
+      "human_approval_required": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "KBR-01-007",
+      "product_name": "प्रोबायोटिक दही (Probiotic Curd)",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 132,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "identity_overlap": 105,
+          "source_blocked": 25,
+          "non_product_source": 25,
+          "bad_image_url": 9,
+          "non_product_or_bad_image_url": 19
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "KBR-02-040",
+      "product_name": "बायोमास पेलेट (Biomass Pellet)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 242,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 10
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "material_evidence_missing": 94,
+          "bad_image_url": 6,
+          "non_product_source": 8,
+          "source_blocked": 61,
+          "duplicate_image_url": 54,
+          "identity_overlap": 10,
+          "product_form_gate": 10
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "MP-0092",
+      "product_name": "kodo-kutki flour",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 30,
+          "Bing": 41,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 1,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "product_form_gate": 5,
+          "identity_overlap": 34,
+          "non_product_or_bad_image_url": 4
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 25,
+        "post_source_filter_candidates": 22
+      },
+      "download_rejections": {
+        "packaging_marker": 3,
+        "download_or_decode_error": 1,
+        "brand_or_non_generic_ocr_text": 4
+      },
+      "download_rejection_samples": [
+        {
+          "reason": "packaging_marker",
+          "source_title": "Shop High-Quality Kodo Millet Flour Online | Bnborganics.com – B&B Organics",
+          "source_page_url": "https://bnborganics.com/products/kodo-millet-flour",
+          "source_image_url": "https://bnborganics.com/cdn/shop/products/KodoMilletFlour.jpg?v=1649413254&width=1500",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "Orga",
+            "Online",
+            "store",
+            "Lab",
+            "tested",
+            "Certified",
+            "organic",
+            "more",
+            "please",
+            "visit",
+            "our",
+            "website",
+            "app",
+            "store"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "Orga",
+              "confidence": 95.0
+            },
+            {
+              "text": "Online",
+              "confidence": 96.0
+            },
+            {
+              "text": "store",
+              "confidence": 96.0
+            },
+            {
+              "text": "Lab",
+              "confidence": 96.0
+            },
+            {
+              "text": "tested",
+              "confidence": 93.0
+            },
+            {
+              "text": "Certified",
+              "confidence": 96.0
+            },
+            {
+              "text": "organic",
+              "confidence": 95.0
+            },
+            {
+              "text": "more",
+              "confidence": 96.0
+            },
+            {
+              "text": "please",
+              "confidence": 96.0
+            },
+            {
+              "text": "visit",
+              "confidence": 89.0
+            },
+            {
+              "text": "our",
+              "confidence": 89.0
+            },
+            {
+              "text": "website",
+              "confidence": 96.0
+            },
+            {
+              "text": "app",
+              "confidence": 92.0
+            },
+            {
+              "text": "store",
+              "confidence": 79.0
+            }
+          ],
+          "packaging_markers": [
+            "website"
+          ]
+        },
+        {
+          "reason": "download_or_decode_error",
+          "source_title": "Kodo Millet - Flour – Ask Nutri Foods",
+          "source_page_url": "https://www.ohmymillets.com/products/kodo-millet-flour",
+          "source_image_url": "https://www.ohmymillets.com/cdn/shop/files/KodoMillet_Flour.jpg?v=1708507923",
+          "provider": "DuckDuckGo Images",
+          "exception_type": "SSLError",
+          "exception": "HTTPSConnectionPool(host='www.ohmymillets.com', port=443): Max retries exceeded with url: /cdn/shop/files/KodoMillet_Flour.jpg?v=1708507923 (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure "
+        },
+        {
+          "reason": "packaging_marker",
+          "source_title": "Organic Kodo Millet Flour Online",
+          "source_page_url": "https://saraswathiorganics.com/products/kodo-millet-flour/",
+          "source_image_url": "https://saraswathiorganics.com/cdn/shop/files/kodo-millet-flour.jpg?v=1711355628&width=1946",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "Saraswathi",
+            "Organics",
+            "UNPOLISHED",
+            "KODO",
+            "MILLET",
+            "FLOUR",
+            "DOOD",
+            "11218311000288",
+            "Processed",
+            "Marketed",
+            "Net",
+            "Weight",
+            "Nagara",
+            "Near",
+            "DIC",
+            "MRP",
+            "Jogimatti",
+            "Chitradurga",
+            "India",
+            "Packed",
+            "Customer",
+            "Best",
+            "before",
+            "Months",
+            "packaging"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "Saraswathi",
+              "confidence": 95.0
+            },
+            {
+              "text": "Organics",
+              "confidence": 96.0
+            },
+            {
+              "text": "UNPOLISHED",
+              "confidence": 91.0
+            },
+            {
+              "text": "KODO",
+              "confidence": 92.0
+            },
+            {
+              "text": "MILLET",
+              "confidence": 96.0
+            },
+            {
+              "text": "FLOUR",
+              "confidence": 96.0
+            },
+            {
+              "text": "DOOD",
+              "confidence": 65.0
+            },
+            {
+              "text": "11218311000288",
+              "confidence": 71.0
+            },
+            {
+              "text": "Processed",
+              "confidence": 93.0
+            },
+            {
+              "text": "Marketed",
+              "confidence": 96.0
+            },
+            {
+              "text": "Net",
+              "confidence": 96.0
+            },
+            {
+              "text": "Weight",
+              "confidence": 96.0
+            },
+            {
+              "text": "Nagara",
+              "confidence": 93.0
+            },
+            {
+              "text": "Near",
+              "confidence": 94.0
+            },
+            {
+              "text": "DIC",
+              "confidence": 96.0
+            },
+            {
+              "text": "MRP",
+              "confidence": 96.0
+            },
+            {
+              "text": "Jogimatti",
+              "confidence": 90.0
+            },
+            {
+              "text": "Chitradurga",
+              "confidence": 90.0
+            },
+            {
+              "text": "India",
+              "confidence": 96.0
+            },
+            {
+              "text": "Packed",
+              "confidence": 96.0
+            },
+            {
+              "text": "Customer",
+              "confidence": 96.0
+            },
+            {
+              "text": "Best",
+              "confidence": 96.0
+            },
+            {
+              "text": "before",
+              "confidence": 96.0
+            },
+            {
+              "text": "Months",
+              "confidence": 96.0
+            },
+            {
+              "text": "packaging",
+              "confidence": 96.0
+            }
+          ],
+          "packaging_markers": [
+            "Weight",
+            "MRP",
+            "Packed",
+            "Customer",
+            "before",
+            "packaging"
+          ]
+        },
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Kodo Millet Flour – Lakshmifresh",
+          "source_page_url": "https://lakshmi.lakshmifresh.com/product/kodo-millet-flour/",
+          "source_image_url": "https://lakshmi.lakshmifresh.com/wp-content/uploads/2023/05/kodo-millet.jpg",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "MILI",
+            "FLOUR"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "MILI",
+              "confidence": 96.0
+            },
+            {
+              "text": "FLOUR",
+              "confidence": 96.0
+            }
+          ],
+          "brand_like_tokens": [
+            "MILI"
+          ],
+          "width": 1080,
+          "height": 1080
+        },
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Kodo Millet Flour 700 Gms | Gluten Free | 100% Naturally Organic ...",
+          "source_page_url": "https://eatmillet.in/products/kodo-millet-flour-700-gms",
+          "source_image_url": "https://eatmillet.in/cdn/shop/files/119_b8f0cfd3-4288-42a2-9386-2147def10722_1080x.png?v=1708322157",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "Low",
+            "Rich",
+            "Rich",
+            "fibre",
+            "Rich",
+            "Protein",
+            "minerals"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "Low",
+              "confidence": 96.0
+            },
+            {
+              "text": "Rich",
+              "confidence": 89.0
+            },
+            {
+              "text": "Rich",
+              "confidence": 96.0
+            },
+            {
+              "text": "fibre",
+              "confidence": 96.0
+            },
+            {
+              "text": "Rich",
+              "confidence": 96.0
+            },
+            {
+              "text": "Protein",
+              "confidence": 95.0
+            },
+            {
+              "text": "minerals",
+              "confidence": 93.0
+            }
+          ],
+          "brand_like_tokens": [
+            "Low",
+            "Rich",
+            "Rich",
+            "Rich",
+            "minerals"
+          ],
+          "width": 1080,
+          "height": 1080
+        },
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Shop Organic Kodo Millet Flour Online | Nutty Yogi",
+          "source_page_url": "https://nuttyyogi.com/products/organic-kodo-millet-flour",
+          "source_image_url": "https://nuttyyogi.com/cdn/shop/files/1_58f9d352-1675-4bb5-ae67-2c742cba0c75.png?v=1716880662",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "NUTTY",
+            "YOGI",
+            "NUTTY",
+            "ONLY",
+            "Kodo",
+            "Millet",
+            "Flour",
+            "High",
+            "Rich",
+            "High"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "NUTTY",
+              "confidence": 96.0
+            },
+            {
+              "text": "YOGI",
+              "confidence": 94.0
+            },
+            {
+              "text": "NUTTY",
+              "confidence": 96.0
+            },
+            {
+              "text": "ONLY",
+              "confidence": 69.0
+            },
+            {
+              "text": "Kodo",
+              "confidence": 96.0
+            },
+            {
+              "text": "Millet",
+              "confidence": 96.0
+            },
+            {
+              "text": "Flour",
+              "confidence": 80.0
+            },
+            {
+              "text": "High",
+              "confidence": 87.0
+            },
+            {
+              "text": "Rich",
+              "confidence": 92.0
+            },
+            {
+              "text": "High",
+              "confidence": 87.0
+            }
+          ],
+          "brand_like_tokens": [
+            "NUTTY",
+            "YOGI",
+            "NUTTY",
+            "ONLY",
+            "Kodo",
+            "High",
+            "Rich",
+            "High"
+          ],
+          "width": 1000,
+          "height": 1000
+        },
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Organic Kodo Millet Flour Online",
+          "source_page_url": "https://saraswathiorganics.com/products/kodo-millet-flour/",
+          "source_image_url": "https://saraswathiorganics.com/cdn/shop/files/Kodo_millet_Flour.webp?v=1770884632&width=1946",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "Sataswathi",
+            "Reclaim",
+            "Your",
+            "Health",
+            "Organic",
+            "Kodo",
+            "Millet",
+            "High",
+            "Dietary",
+            "Fibre",
+            "Rich",
+            "Essential",
+            "KODO",
+            "MILLET",
+            "ORGANIC",
+            "FLOUR",
+            "Naturally",
+            "Low",
+            "Glycemic",
+            "Whole",
+            "unpolished",
+            "millets",
+            "processed",
+            "naturally",
+            "preserve"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "Sataswathi",
+              "confidence": 87.0
+            },
+            {
+              "text": "Reclaim",
+              "confidence": 95.0
+            },
+            {
+              "text": "Your",
+              "confidence": 96.0
+            },
+            {
+              "text": "Health",
+              "confidence": 96.0
+            },
+            {
+              "text": "Organic",
+              "confidence": 96.0
+            },
+            {
+              "text": "Kodo",
+              "confidence": 96.0
+            },
+            {
+              "text": "Millet",
+              "confidence": 96.0
+            },
+            {
+              "text": "High",
+              "confidence": 96.0
+            },
+            {
+              "text": "Dietary",
+              "confidence": 96.0
+            },
+            {
+              "text": "Fibre",
+              "confidence": 96.0
+            },
+            {
+              "text": "Rich",
+              "confidence": 96.0
+            },
+            {
+              "text": "Essential",
+              "confidence": 95.0
+            },
+            {
+              "text": "KODO",
+              "confidence": 92.0
+            },
+            {
+              "text": "MILLET",
+              "confidence": 96.0
+            },
+            {
+              "text": "ORGANIC",
+              "confidence": 94.0
+            },
+            {
+              "text": "FLOUR",
+              "confidence": 94.0
+            },
+            {
+              "text": "Naturally",
+              "confidence": 96.0
+            },
+            {
+              "text": "Low",
+              "confidence": 96.0
+            },
+            {
+              "text": "Glycemic",
+              "confidence": 95.0
+            },
+            {
+              "text": "Whole",
+              "confidence": 95.0
+            },
+            {
+              "text": "unpolished",
+              "confidence": 93.0
+            },
+            {
+              "text": "millets",
+              "confidence": 91.0
+            },
+            {
+              "text": "processed",
+              "confidence": 96.0
+            },
+            {
+              "text": "naturally",
+              "confidence": 96.0
+            },
+            {
+              "text": "preserve",
+              "confidence": 96.0
+            }
+          ],
+          "brand_like_tokens": [
+            "Sataswathi",
+            "Reclaim",
+            "Your",
+            "Health",
+            "Kodo",
+            "High",
+            "Dietary",
+            "Rich",
+            "Essential",
+            "KODO",
+            "Naturally",
+            "Low",
+            "Glycemic",
+            "unpolished",
+            "millets",
+            "processed",
+            "naturally",
+            "preserve"
+          ],
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "reason": "packaging_marker",
+          "source_title": "Kodo Millet Flour, High in Protein at ₹ 93/kg in Namakkal | ID ...",
+          "source_page_url": "https://www.indiamart.com/proddetail/kodo-millet-flour-2850811579462.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2023/4/301468257/ZF/SL/NV/38354525/kodo-millet-flour-1000x1000.jpg",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "Foods",
+            "YUREKA",
+            "KODO",
+            "Kodo",
+            "Millet",
+            "grains",
+            "are",
+            "procured",
+            "directly",
+            "farmer",
+            "groups",
+            "are",
+            "safely",
+            "hygienically",
+            "processed",
+            "our",
+            "food",
+            "factory",
+            "deliver",
+            "unpolished",
+            "Kodo",
+            "millet",
+            "flour",
+            "our",
+            "Our",
+            "Kodo",
+            "millet",
+            "flour",
+            "contains",
+            "more",
+            "dietary",
+            "Vitamin",
+            "other",
+            "minerals",
+            "content",
+            "than",
+            "regular",
+            "white",
+            "Millets",
+            "pave"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "Foods",
+              "confidence": 95.0
+            },
+            {
+              "text": "YUREKA",
+              "confidence": 92.0
+            },
+            {
+              "text": "KODO",
+              "confidence": 77.0
+            },
+            {
+              "text": "Kodo",
+              "confidence": 96.0
+            },
+            {
+              "text": "Millet",
+              "confidence": 95.0
+            },
+            {
+              "text": "grains",
+              "confidence": 96.0
+            },
+            {
+              "text": "are",
+              "confidence": 96.0
+            },
+            {
+              "text": "procured",
+              "confidence": 96.0
+            },
+            {
+              "text": "directly",
+              "confidence": 93.0
+            },
+            {
+              "text": "farmer",
+              "confidence": 96.0
+            },
+            {
+              "text": "groups",
+              "confidence": 96.0
+            },
+            {
+              "text": "are",
+              "confidence": 95.0
+            },
+            {
+              "text": "safely",
+              "confidence": 96.0
+            },
+            {
+              "text": "hygienically",
+              "confidence": 96.0
+            },
+            {
+              "text": "processed",
+              "confidence": 96.0
+            },
+            {
+              "text": "our",
+              "confidence": 96.0
+            },
+            {
+              "text": "food",
+              "confidence": 96.0
+            },
+            {
+              "text": "factory",
+              "confidence": 96.0
+            },
+            {
+              "text": "deliver",
+              "confidence": 96.0
+            },
+            {
+              "text": "unpolished",
+              "confidence": 95.0
+            },
+            {
+              "text": "Kodo",
+              "confidence": 95.0
+            },
+            {
+              "text": "millet",
+              "confidence": 95.0
+            },
+            {
+              "text": "flour",
+              "confidence": 96.0
+            },
+            {
+              "text": "our",
+              "confidence": 95.0
+            },
+            {
+              "text": "Our",
+              "confidence": 96.0
+            },
+            {
+              "text": "Kodo",
+              "confidence": 84.0
+            },
+            {
+              "text": "millet",
+              "confidence": 84.0
+            },
+            {
+              "text": "flour",
+              "confidence": 96.0
+            },
+            {
+              "text": "contains",
+              "confidence": 96.0
+            },
+            {
+              "text": "more",
+              "confidence": 96.0
+            },
+            {
+              "text": "dietary",
+              "confidence": 96.0
+            },
+            {
+              "text": "Vitamin",
+              "confidence": 96.0
+            },
+            {
+              "text": "other",
+              "confidence": 96.0
+            },
+            {
+              "text": "minerals",
+              "confidence": 96.0
+            },
+            {
+              "text": "content",
+              "confidence": 96.0
+            },
+            {
+              "text": "than",
+              "confidence": 96.0
+            },
+            {
+              "text": "regular",
+              "confidence": 96.0
+            },
+            {
+              "text": "white",
+              "confidence": 96.0
+            },
+            {
+              "text": "Millets",
+              "confidence": 94.0
+            },
+            {
+              "text": "pave",
+              "confidence": 96.0
+            }
+          ],
+          "packaging_markers": [
+            "Manufactured",
+            "Packed",
+            "before"
+          ]
+        }
+      ]
+    },
+    {
+      "product_id": "LOCAL-0008",
+      "product_name": "शाही शिकंजी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 184,
+          "Bing": 32,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "identity_overlap": 144,
+          "bad_image_url": 20,
+          "source_blocked": 27,
+          "non_product_source": 21,
+          "non_product_or_bad_image_url": 2
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "MP-0156",
+      "product_name": "tomato sauce / chutney",
+      "category_group": "produce",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 4
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "identity_overlap": 21,
+          "bad_image_url": 8,
+          "non_product_source": 5,
+          "source_blocked": 1,
+          "duplicate_image_url": 265
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "KBR-01-014",
+      "product_name": "फ्लेवर्ड छाछ (Flavoured Buttermilk)",
+      "category_group": "dairy",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 271,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 4
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "bad_image_url": 35,
+          "source_blocked": 66,
+          "product_form_gate": 96,
+          "identity_overlap": 70,
+          "non_product_source": 17,
+          "duplicate_image_url": 24,
+          "non_product_or_bad_image_url": 2
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "MP-0094",
+      "product_name": "millet dosa / idli / khichdi mix",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 90,
+          "Bing": 24,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 6,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "identity_overlap": 7,
+          "bad_image_url": 2,
+          "non_product_source": 6,
+          "duplicate_image_url": 48,
+          "product_form_gate": 19,
+          "source_blocked": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 8,
+        "post_source_filter_candidates": 8
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 6,
+        "download_or_decode_error": 2
+      },
+      "download_rejection_samples": [
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Foxtail Millet Dosa Mix - Multi Millet Idli Mix combo 500g each(Pack of ...",
+          "source_page_url": "https://www.indiamart.com/proddetail/foxtail-millet-dosa-mix-multi-millet-idli-mix-combo-500g-each-pack-of-2-2854431856688.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2024/7/433927285/ZT/FH/CM/199809665/1-dosa-idli-01-1000x1000.png",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "millet",
+            "revolution",
+            "sustainable",
+            "NUTRIVISE",
+            "MULTI",
+            "MILLET",
+            "IDLI",
+            "MIX",
+            "FOXTAIL",
+            "MILLET",
+            "DOSA",
+            "MIX"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "millet",
+              "confidence": 96.0
+            },
+            {
+              "text": "revolution",
+              "confidence": 96.0
+            },
+            {
+              "text": "sustainable",
+              "confidence": 95.0
+            },
+            {
+              "text": "NUTRIVISE",
+              "confidence": 68.0
+            },
+            {
+              "text": "MULTI",
+              "confidence": 96.0
+            },
+            {
+              "text": "MILLET",
+              "confidence": 95.0
+            },
+            {
+              "text": "IDLI",
+              "confidence": 92.0
+            },
+            {
+              "text": "MIX",
+              "confidence": 96.0
+            },
+            {
+              "text": "FOXTAIL",
+              "confidence": 92.0
+            },
+            {
+              "text": "MILLET",
+              "confidence": 96.0
+            },
+            {
+              "text": "DOSA",
+              "confidence": 91.0
+            },
+            {
+              "text": "MIX",
+              "confidence": 96.0
+            }
+          ],
+          "brand_like_tokens": [
+            "revolution",
+            "sustainable",
+            "NUTRIVISE",
+            "MULTI",
+            "IDLI",
+            "MIX",
+            "FOXTAIL",
+            "DOSA",
+            "MIX"
+          ],
+          "width": 1000,
+          "height": 1000
+        },
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Millet Dosa Mix (500g), Millet Rava Idli mix (250g) and Millet Upma Mi ...",
+          "source_page_url": "https://harithafoods.in/products/millet-dosa-mix-500g-and-millet-rava-idli-mix-250g-and-millet-upma-mix-200g",
+          "source_image_url": "https://harithafoods.in/cdn/shop/files/milletdosa_idli_upma.png?v=1711013224",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "Millet",
+            "Upma",
+            "mix",
+            "Millet",
+            "Dosa",
+            "Mix",
+            "wholesome",
+            "breakfast",
+            "recipes",
+            "Millet",
+            "rava",
+            "Idli",
+            "Goodness",
+            "instant",
+            "premix",
+            "tous",
+            "papper",
+            "ond",
+            "Made",
+            "Prepared",
+            "Desi",
+            "Cow",
+            "Ghee"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "Millet",
+              "confidence": 93.0
+            },
+            {
+              "text": "Upma",
+              "confidence": 65.0
+            },
+            {
+              "text": "mix",
+              "confidence": 96.0
+            },
+            {
+              "text": "Millet",
+              "confidence": 96.0
+            },
+            {
+              "text": "Dosa",
+              "confidence": 94.0
+            },
+            {
+              "text": "Mix",
+              "confidence": 96.0
+            },
+            {
+              "text": "wholesome",
+              "confidence": 84.0
+            },
+            {
+              "text": "breakfast",
+              "confidence": 96.0
+            },
+            {
+              "text": "recipes",
+              "confidence": 74.0
+            },
+            {
+              "text": "Millet",
+              "confidence": 91.0
+            },
+            {
+              "text": "rava",
+              "confidence": 91.0
+            },
+            {
+              "text": "Idli",
+              "confidence": 80.0
+            },
+            {
+              "text": "Goodness",
+              "confidence": 67.0
+            },
+            {
+              "text": "instant",
+              "confidence": 93.0
+            },
+            {
+              "text": "premix",
+              "confidence": 95.0
+            },
+            {
+              "text": "tous",
+              "confidence": 77.0
+            },
+            {
+              "text": "papper",
+              "confidence": 68.0
+            },
+            {
+              "text": "ond",
+              "confidence": 75.0
+            },
+            {
+              "text": "Made",
+              "confidence": 96.0
+            },
+            {
+              "text": "Prepared",
+              "confidence": 91.0
+            },
+            {
+              "text": "Desi",
+              "confidence": 96.0
+            },
+            {
+              "text": "Cow",
+              "confidence": 93.0
+            },
+            {
+              "text": "Ghee",
+              "confidence": 93.0
+            }
+          ],
+          "brand_like_tokens": [
+            "Upma",
+            "mix",
+            "Dosa",
+            "Mix",
+            "wholesome",
+            "breakfast",
+            "recipes",
+            "rava",
+            "Idli",
+            "Goodness",
+            "instant",
+            "premix",
+            "tous",
+            "papper",
+            "ond",
+            "Prepared"
+          ],
+          "width": 1080,
+          "height": 1080
+        },
+        {
+          "reason": "download_or_decode_error",
+          "source_title": "Millet Khichidi mix (250g) and Millet Dosa mix (250g) combo - iWekart ...",
+          "source_page_url": "https://iwekart.earbor.com/products/millet-khichidi-mix-250g-and-millet-dosa-mix-250g-combo",
+          "source_image_url": "https://iwekart.earbor.com/storage/stores/fittrbites/bigbasketfittrbitesdosa-99231e72-8948-4db0-bc25-4aa35fdd6531.jpg",
+          "provider": "DuckDuckGo Images",
+          "exception_type": "ConnectionError",
+          "exception": "HTTPSConnectionPool(host='iwekart.earbor.com', port=443): Max retries exceeded with url: /storage/stores/fittrbites/bigbasketfittrbitesdosa-99231e72-8948-4db0-bc25-4aa35fdd6531.jpg (Caused by NameResolutionError(\"HTTPSConnection(host='iweka"
+        },
+        {
+          "reason": "download_or_decode_error",
+          "source_title": "Instant Millet Khichdi Mix - Agrinee Naturals",
+          "source_page_url": "https://agrinee.corpteaser.net/product/instant-millet-khichdi-mix/",
+          "source_image_url": "https://agrinee.corpteaser.net/wp-content/uploads/2023/08/Khichdi-1.png",
+          "provider": "DuckDuckGo Images",
+          "exception_type": "HTTPError",
+          "exception": "403 Client Error: Forbidden for url: https://agrinee.corpteaser.net/wp-content/uploads/2023/08/Khichdi-1.png"
+        },
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Millet Khichdi Mix | Gluten Free, Rich in Protein & Fiber | Ready To ...",
+          "source_page_url": "https://harithafoods.in/products/millet-khichdi-mix-200gms",
+          "source_image_url": "https://harithafoods.in/cdn/shop/files/MilletKhichdi.png?v=1712383378&width=1445",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "Millet",
+            "Khichdi",
+            "Millet",
+            "wholesome",
+            "meal",
+            "recipes",
+            "Comforting",
+            "Meal",
+            "Comforting",
+            "Meal",
+            "Goodness",
+            "Millets",
+            "Goodness",
+            "Millets"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "Millet",
+              "confidence": 93.0
+            },
+            {
+              "text": "Khichdi",
+              "confidence": 92.0
+            },
+            {
+              "text": "Millet",
+              "confidence": 90.0
+            },
+            {
+              "text": "wholesome",
+              "confidence": 89.0
+            },
+            {
+              "text": "meal",
+              "confidence": 96.0
+            },
+            {
+              "text": "recipes",
+              "confidence": 96.0
+            },
+            {
+              "text": "Comforting",
+              "confidence": 65.0
+            },
+            {
+              "text": "Meal",
+              "confidence": 82.0
+            },
+            {
+              "text": "Comforting",
+              "confidence": 92.0
+            },
+            {
+              "text": "Meal",
+              "confidence": 86.0
+            },
+            {
+              "text": "Goodness",
+              "confidence": 87.0
+            },
+            {
+              "text": "Millets",
+              "confidence": 96.0
+            },
+            {
+              "text": "Goodness",
+              "confidence": 87.0
+            },
+            {
+              "text": "Millets",
+              "confidence": 95.0
+            }
+          ],
+          "brand_like_tokens": [
+            "Khichdi",
+            "wholesome",
+            "meal",
+            "recipes",
+            "Comforting",
+            "Meal",
+            "Comforting",
+            "Meal",
+            "Goodness",
+            "Millets",
+            "Goodness",
+            "Millets"
+          ],
+          "width": 1080,
+          "height": 1080
+        },
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Instant Khichdi Mix – Healthy Millet Khichdi Mix – Millet Matters",
+          "source_page_url": "https://milletmatters.com/products/millet-instant-khichdi-mix",
+          "source_image_url": "https://milletmatters.com/cdn/shop/files/millet-instant-khichdi-mix-9990607.jpg?v=1752478785&width=823",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "INSTANT",
+            "ODO"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "INSTANT",
+              "confidence": 95.0
+            },
+            {
+              "text": "ODO",
+              "confidence": 65.0
+            }
+          ],
+          "brand_like_tokens": [
+            "INSTANT",
+            "ODO"
+          ],
+          "width": 823,
+          "height": 547
+        },
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Millets Idli Mix - Wholesome and Delicious South Indian Delicacy at ...",
+          "source_page_url": "https://7millets.com/millet-idli-mix/",
+          "source_image_url": "https://7millets.com/wp-content/uploads/2023/06/7Millets-dosa-front.png",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "Millets",
+            "Instant",
+            "Dosa",
+            "Mix",
+            "healthy",
+            "bhi",
+            "Easy",
+            "Steps",
+            "GAR",
+            "added",
+            "preservatives",
+            "added",
+            "color",
+            "flavours",
+            "Makes",
+            "Millets",
+            "Dosa",
+            "NET",
+            "WET",
+            "200"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "Millets",
+              "confidence": 96.0
+            },
+            {
+              "text": "Instant",
+              "confidence": 95.0
+            },
+            {
+              "text": "Dosa",
+              "confidence": 96.0
+            },
+            {
+              "text": "Mix",
+              "confidence": 96.0
+            },
+            {
+              "text": "healthy",
+              "confidence": 82.0
+            },
+            {
+              "text": "bhi",
+              "confidence": 86.0
+            },
+            {
+              "text": "Easy",
+              "confidence": 96.0
+            },
+            {
+              "text": "Steps",
+              "confidence": 96.0
+            },
+            {
+              "text": "GAR",
+              "confidence": 93.0
+            },
+            {
+              "text": "added",
+              "confidence": 76.0
+            },
+            {
+              "text": "preservatives",
+              "confidence": 65.0
+            },
+            {
+              "text": "added",
+              "confidence": 81.0
+            },
+            {
+              "text": "color",
+              "confidence": 73.0
+            },
+            {
+              "text": "flavours",
+              "confidence": 93.0
+            },
+            {
+              "text": "Makes",
+              "confidence": 96.0
+            },
+            {
+              "text": "Millets",
+              "confidence": 95.0
+            },
+            {
+              "text": "Dosa",
+              "confidence": 96.0
+            },
+            {
+              "text": "NET",
+              "confidence": 96.0
+            },
+            {
+              "text": "WET",
+              "confidence": 96.0
+            },
+            {
+              "text": "200",
+              "confidence": 93.0
+            }
+          ],
+          "brand_like_tokens": [
+            "Millets",
+            "Instant",
+            "Dosa",
+            "Mix",
+            "healthy",
+            "bhi",
+            "Easy",
+            "Steps",
+            "GAR",
+            "flavours",
+            "Makes",
+            "Millets",
+            "Dosa",
+            "WET"
+          ],
+          "width": 500,
+          "height": 499
+        },
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Millets Idli Mix - Wholesome and Delicious South Indian Delicacy at ...",
+          "source_page_url": "https://7millets.com/millet-idli-mix/",
+          "source_image_url": "https://7millets.com/wp-content/uploads/2023/06/7millets-idli-shoot.jpg",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "Millets",
+            "Instant",
+            "Idali",
+            "Mix",
+            "Ste"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "Millets",
+              "confidence": 96.0
+            },
+            {
+              "text": "Instant",
+              "confidence": 93.0
+            },
+            {
+              "text": "Idali",
+              "confidence": 92.0
+            },
+            {
+              "text": "Mix",
+              "confidence": 97.0
+            },
+            {
+              "text": "Ste",
+              "confidence": 92.0
+            }
+          ],
+          "brand_like_tokens": [
+            "Millets",
+            "Instant",
+            "Idali",
+            "Mix",
+            "Ste"
+          ],
+          "width": 738,
+          "height": 504
+        }
+      ]
+    },
+    {
+      "product_id": "LOCAL-0033",
+      "product_name": "बुरहानपुरी दाल-चावल",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 11
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "non_product_source": 24,
+          "product_form_gate": 12,
+          "bad_image_url": 10,
+          "duplicate_image_url": 179,
+          "source_blocked": 18,
+          "identity_overlap": 67,
+          "non_product_or_bad_image_url": 6
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "MP-0130",
+      "product_name": "mustard oil cake (feed-use classification)",
+      "category_group": "spices",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 274,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 30
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "product_form_gate": 20,
+          "identity_overlap": 192,
+          "non_product_source": 26,
+          "bad_image_url": 17,
+          "source_blocked": 16,
+          "duplicate_image_url": 33,
+          "non_product_or_bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "MP-0132",
+      "product_name": "toor dal flour",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 26,
+          "Openverse": 0,
+          "Commons": 30
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "product_form_gate": 148,
+          "source_blocked": 71,
+          "identity_overlap": 41,
+          "duplicate_image_url": 56,
+          "bad_image_url": 3,
+          "non_product_source": 4,
+          "non_product_or_bad_image_url": 2
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "LOCAL-0039",
+      "product_name": "भोपाली पान",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 208,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "bad_image_url": 8,
+          "source_blocked": 36,
+          "non_product_source": 31,
+          "identity_overlap": 162,
+          "non_product_or_bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "MP-0133",
+      "product_name": "ready-to-cook dal mix",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 4
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "source_blocked": 13,
+          "identity_overlap": 12,
+          "non_product_source": 1,
+          "bad_image_url": 6,
+          "duplicate_image_url": 269,
+          "commons_license_not_commercial_compatible": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "LOCAL-0041",
+      "product_name": "सुरखी की मंगोड़ी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 243,
+          "Bing": 42,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "identity_overlap": 126,
+          "source_blocked": 56,
+          "non_product_source": 28,
+          "bad_image_url": 42,
+          "duplicate_image_url": 11,
+          "non_product_or_bad_image_url": 2
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "MP-0145",
+      "product_name": "ready-to-cook pulao mix",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 120,
+          "Bing": 24,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "source_blocked": 9,
+          "identity_overlap": 3,
+          "duplicate_image_url": 108
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "LOCAL-0055",
+      "product_name": "नीमच गोंद पाक",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 255,
+          "Bing": 55,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "source_blocked": 66,
+          "identity_overlap": 158,
+          "bad_image_url": 47,
+          "non_product_source": 22,
+          "non_product_or_bad_image_url": 14
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "LOCAL-0056",
+      "product_name": "नीमच आमपाक",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 253,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "source_blocked": 20,
+          "identity_overlap": 239,
+          "non_product_source": 25,
+          "bad_image_url": 15,
+          "non_product_or_bad_image_url": 8
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "LOCAL-0058",
+      "product_name": "नीमच मक्के की रबड़ी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 295,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "product_form_gate": 68,
+          "source_blocked": 66,
+          "bad_image_url": 22,
+          "duplicate_image_url": 79,
+          "identity_overlap": 66,
+          "non_product_source": 15,
+          "non_product_or_bad_image_url": 17
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "LOCAL-0068",
+      "product_name": "कटनी स्वीट कॉर्न",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 199,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.4",
+        "filter_rejects": {
+          "identity_overlap": 134,
+          "non_product_source": 32,
+          "source_blocked": 26,
+          "bad_image_url": 19,
+          "non_product_or_bad_image_url": 10
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "LOCAL-0053",
+      "result": "WORKER_SHARD_FAILED",
+      "reason": "SHARD_REPORT_MISSING_AFTER_WORKER_FAILURE",
+      "retryable": true
+    }
+  ]
+}
