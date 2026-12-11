@@ -1,0 +1,19 @@
+{
+  "name": "GramSetu | मध्य प्रदेश का अपना बाज़ार",
+  "short_name": "GramSetu",
+  "description": "मध्य प्रदेश के स्थानीय उत्पाद, विशेष स्वाद, कला और उत्पादक नेटवर्क।",
+  "lang": "hi-IN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFDF7",
+  "theme_color": "#173F6B",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
