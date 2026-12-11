@@ -182,7 +182,9 @@ def passes_product_form_gate(item,title,page_url):
             if any(norm(k) in t for k in forbidden):
                 return False
             return any(norm(k) in t for k in required)
-    return True
+    # Unsupported SKU product forms fail closed; generic token/category overlap
+    # is never sufficient evidence to publish a candidate.
+    return False
 
 def toks(s): return {x for x in norm(s).split() if len(x)>2 and x not in STOP}
 def ocr_tokens_with_conf(im):
