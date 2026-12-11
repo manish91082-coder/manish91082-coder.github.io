@@ -1,86 +1,160 @@
 # GramSetu 1,000 Hosted Product-Image Completion Plan
 
-Version: GRAMSETU-1000-PREVIEW-RECOVERY-V2.4.2
+Version: GRAMSETU-1000-PREVIEW-RECOVERY-V2.4.3
 Audit date: 11 December 2026
-Repository: manish91082-coder/manish91082-coder.github.io (main)
+Repository: manish91082-coder/manish91082-coder.github.io
+Canonical project path: gramsetu/
+Branch: main
+Latest observed main SHA before this plan update: 72fc58b327a72c4c94c92190a7e5a35772d5ccbc
 
-## 1. Goal and counting contract
+## 1. Objective and counting contract
+
 Deliver 1,000 unique SKU-matched, brand-free, GitHub-hosted WebP preview images in the active GramSetu catalogue.
 
-Keep these states separate: hosted preview, visible candidate, product-form/brand visual pass, rights-cleared, and production-approved. A hosted preview is not automatically a production-approved asset.
+Keep these states distinct:
+- active-grid GitHub-hosted preview;
+- external-only source reference;
+- candidate-ledger WEBP_READY;
+- HTML-preview embedded;
+- product-form and visual-brand review;
+- rights-cleared;
+- human-approved and production-eligible.
 
-## 2. Latest verified execution baseline
-| Metric | Current |
+Only one currently selected, unique SKU whose image URL resolves to a tracked GitHub WebP inside the active catalogue counts toward the 1,000 hosted-preview target. Do not count repository-wide duplicate paths, old retries, hidden historical candidates, external URLs or raw provider hits. A hosted preview is not a production-approved asset.
+
+## 2. Current verified baseline
+
+Source: canonical GitHub `gramsetu/status.json`, live Neon main snapshot, current Git tree, and the completed V7 run 48759269059.
+
+| Metric | Current verified value |
 |---|---:|
 | Master catalogue | 1,203 SKUs |
 | Eligible image queue | 1,110 SKUs |
-| Visible candidate SKUs | 674 |
-| GitHub-hosted WebP previews in active grid | 581 |
-| External-only references | 93 |
-| Remaining hosted unique previews to 1,000 | 419 |
-| Repository-wide unique WebP SKU filenames | 748 (archive metric, not active grid) |
-| WebP file paths | 1,552 (includes duplicate/retry history) |
-| Duplicate/retry paths | 804 |
-| Production eligible | 0 |
-| Rights-cleared / human-approved | 0 |
+| Active candidate grid | 678 unique SKUs |
+| GitHub-hosted WebP previews in active grid | 586 |
+| External-only references in active grid | 92 |
+| Remaining to 1,000 active hosted previews | 414 |
+| Repository-wide unique WebP SKU filename IDs | 752 (archive metric only) |
+| Repository WebP file paths | 1,557 |
+| Duplicate/retry WebP paths | 805 |
+| Candidate ledger | 2,825 rows / 796 unique SKUs |
+| Candidate ledger WEBP_READY | 847 rows / 575 unique SKUs |
+| Candidate ledger HTML_EMBEDDED | 134 rows / 81 unique SKUs |
+| Media-assets ledger | 100 rows / 87 unique SKUs |
+| Media-assets rows with rights PASS | 0 |
+| Human-approved / production-eligible | 0 / 0 |
 
-Do not count repository filenames, retry copies, external links, candidate ledger rows or raw provider hits toward the 1,000 active hosted-SKU target.
+GitHub status timestamp: 2026-12-11T10:01:07.141386Z.
+Neon current snapshot timestamp: 2026-12-11T10:01:03.592Z. The active-grid payloads agree at 678 visible / 586 hosted / 92 external / 414 remaining. The snapshot-to-status watermark gap is about 3.55 seconds.
 
-Latest image-producing run: **48750718867**. It requested 20 SKUs; all 20/20 discovery shards succeeded; 2 review-only WebP candidates were retained; 18 SKUs had no clean match or were skipped; 0 source-QA rejects; 0 production-approved. Candidate IDs: `LOCAL-0035` (Burhanpuri Mawa Jalebi) and `MP-0127` (Garlic Seasoning Blend). Both remain pending brand/product-form/rights review.
+The media-assets ledger is materially older than the current candidate ledger: its latest update is 2026-12-07T07:33:03.939Z. Its 100 rows represent 87 unique SKUs, with 81 unique SKUs marked HTML-embedded and zero rights PASS. Do not treat current candidate-ledger additions as media-assets approvals.
 
-Latest Pages deployment: **48752675229 SUCCESS** for published reconciliation commit `8300cd3d6e8573385a551519446cf8c929afc6c9`. Latest code preflight: **48752586189 SUCCESS** for `e59c931c05d523f210e21d18b7b50822da422615`; it is not a same-SHA preflight for main `8300cd3d6e8573385a551519446cf8c929afc6c9`. The next trigger commit must receive its own exact-main preflight before dispatch.
+## 3. Completed V2.4 and V2.5 execution evidence
 
-## 3. Three-system reconciliation
-- GitHub `status.json`, active HTML and Neon snapshot image counts match: **674 visible / 581 hosted WebP / 93 external-only**. The active grid has **419** unique hosted SKUs left to reach 1,000.
-- Neon candidate-ledger hosted union is **592 unique SKUs**: 570 `WEBP_READY` plus 81 `HTML_EMBEDDED` statuses with overlap. Eleven ledger-hosted SKUs are historical/hidden and are not selected in the active grid; retain them for audit and do not auto-promote them.
-- Neon contains two final run-scoped `WEBP_READY` rows for `LOCAL-0035` and `MP-0127`, with GitHub-hosted URLs and SHA-256 values. Brand and product-form statuses remain PENDING; rights remain UNKNOWN.
-- The two new WebPs are preview-only. No new production approval or rights clearance was created. Production eligible remains 0.
-- Pages deployment for the current reconciled gallery succeeded. The next strategy canary must create its own run-scoped gallery and Pages deployment.
+### 3.1 V2.4 Openverse/Commons strategy canary
 
-## 4. V2.4 precision gate
-- `V24-PRODUCT-FORM-RULES.json` now contains **40** SKU-specific rules.
-- The first immutable 20-SKU precision manifest had **20/20** explicit rule coverage. Its run validated the V2.4 fail-closed product-form gate under the `V7-LEGACY` discovery path.
-- `V24-REGRESSION-CASES.json` retains 21 cases: 10 known wrong-form cases expected REJECT and 11 review-required cases. The executable regression runner passes against the worker's actual gate.
-- Important distinction: run **48750718867** did not activate the Openverse/Commons V2 search strategy because its manifest items lacked `search_strategy_version`. Do not claim it was a V2.4 search-strategy test.
-- Two additional rules now cover `MP-0094` (millet dosa/idli/khichdi mix) and `MP-0156` (tomato sauce/chutney), bringing the rule file to 40 entries.
+Immutable manifest:
+`gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-20261211T093541Z.json`
 
-## 5. Next execution: V2.4 Openverse/Commons strategy canary
-The next 20-SKU strategy cohort is explicitly rule-gated:
-- 18 SKUs that returned no clean match in the V7-LEGACY precision canary and have no prior strategy-version attempt: `MP-0092`, `MP-0121`, `MP-0130`, `MP-0132`, `MP-0133`, `MP-0145`, `LOCAL-0008`, `LOCAL-0033`, `LOCAL-0039`, `LOCAL-0041`, `LOCAL-0053`, `LOCAL-0055`, `LOCAL-0056`, `LOCAL-0058`, `LOCAL-0068`, `KBR-01-007`, `KBR-01-014`, `KBR-02-040`.
-- 2 additional fresh, rule-covered SKUs: `MP-0094` and `MP-0156`. MP-0156 has a manual rejection for one prior source URL; the dispatcher must keep the SKU eligible for alternative-source discovery while carrying that exact rejected URL into the manifest exclusion list.
-- The two already-hosted review candidates from the previous canary are excluded.
-- Every manifest item must carry `search_strategy_version: OPENVERSE-COMMONS-V2.4`. The dispatcher must fail closed if a selected SKU has no V2.4 rule or if fewer than 20 rule-covered SKUs remain.
-- The dispatcher is configured for one 20-SKU canary only. After dispatch, it must not fall through to a legacy retry wave or auto-scale.
+The manifest includes `search_strategy_version: OPENVERSE-COMMONS-V2.4` on its 20 items. Its selected cohort has explicit SKU-form rules. The current canonical rule file has 41 unique SKU rules, and the 20-item V2.4 cohort is covered 20/20. The executable regression runner checks 21 cases: 10 known wrong-form cases must REJECT; 11 cases remain REVIEW_REQUIRED.
 
-## 6. Controlled throughput ramp
-- Do not dispatch the stale V2.3 scale-50 trigger.
-- First complete the V2.4 Openverse/Commons 20-SKU strategy canary and reconcile GitHub, Neon, HTML and Pages.
-- If precision and provider yield are acceptable and all release gates are green, advance to one 50-SKU wave.
-- After two consecutive clean, fully reconciled waves, move to 100 SKUs per wave.
-- Increase to 200 only if provider throughput, source precision, Neon sync, aggregate commit and Pages deployment remain healthy.
-- Keep 20 parallel shards and bounded per-provider/download concurrency.
-- On missing shards, concurrent commit failure, stale Neon or HTML count mismatch, stop dispatch and reconcile first.
+GitHub Actions run: **48755561616**
+- Prepare job: SUCCESS, including the V2.4 product-form regression runner and manifest validation.
+- Discovery: all 20/20 shard jobs SUCCESS.
+- Result: 1 review-only WebP candidate, 19 no-clean-match/pending, 0 source-QA rejects, 0 approvals.
+- Neon incremental shard sync: successful for completed shards; Neon contains one run-scoped WEBP_READY candidate row for this batch.
+- Aggregate: FAILED at `Rebase before merging run status`. The subsequent status merge, final Neon sync and race-safe gallery publication steps were skipped. This run must not be described as a fully published gallery/Pages success.
+- The V2.4 one-canary attempt is already recorded as dispatched. Do not replay it or reset its strategy counter.
 
-## 7. Close the 419-preview gap
-Target **419 additional unique active hosted SKU WebPs**, not 419 files. For every wave report requested, searched, raw results, downloaded, source-QA passed, product-form passed, brand passed, hosted WebP created, unique SKU added, duplicates, no-clean-match, rejects, Neon sync, gallery embed and Pages deployment.
+This is a completed discovery canary with a failed aggregate/publication stage, not a fully released gallery run. Preserve its artifacts and attempt history.
 
-Use alternate-source retries for no-clean-match SKUs and preserve source-specific rejects. Never retry the same rejected URL. Recompute the remaining gap from canonical active hosted SKU IDs after each deployment.
+### 3.2 COMMONS-FOCUSED-V2.5 follow-up canary
 
-## 8. Release gate for every wave
-- All configured shard manifests have terminal outcomes.
-- Aggregate has no missing SKU/shard records or duplicate active SKU selection.
-- Every published candidate has a tracked GitHub WebP path and verified SHA-256.
+Immutable manifest:
+`gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V25-20261211T095907Z.json`
+
+GitHub Actions run: **48759269059**
+- Prepare: SUCCESS.
+- Discovery: 20/20 shards SUCCESS, 0 failed shards.
+- Result: 4 review-only WebP candidates, 16 no-clean-match/pending, 0 source-QA rejects, 0 production-eligible assets.
+- Aggregate: SUCCESS.
+- Final Neon candidate/dashboard sync: SUCCESS.
+- Gallery/status commit was published to main.
+- GitHub Pages deployment **48759610050**: SUCCESS for main SHA `72fc58b327a72c4c94c92190a7e5a35772d5ccbc`.
+
+Four newly retained candidates and source caveats:
+1. `KBR-01-007`: source title identifies Heritage probiotic curd on BigBasket; licence metadata is blank. Brand, form and rights remain PENDING/UNKNOWN.
+2. `KBR-01-014`: source is a coriander-flavoured-buttermilk food-blog page; licence metadata is blank. Brand, form and rights remain PENDING/UNKNOWN.
+3. `LOCAL-0032`: Wikimedia Commons “Banana Chips from India”, CC BY-SA 4.0. This is a product-type reference; the image does not prove Burhanpur seller/origin provenance.
+4. `MP-0156`: Wikimedia Commons “Samosa with tamarind chutney and tomato sauce”, CC BY-SA 4.0. The source title describes a prepared samosa/dip scene, not an isolated tomato sauce/chutney product photograph.
+
+Neon records show all four as WEBP_READY with visual_brand_status=PENDING, product_form_status=PENDING and rights_status=UNKNOWN. These four count as hosted previews under the current catalogue counting contract, but they are not confirmed exact-product images and must not be promoted to production. The source/title audit flags potential product-only and provenance mismatches for human review.
+
+## 4. V2.4 SKU-form rule coverage
+
+Canonical artifacts:
+- `gramsetu/parallel-image-factory-v3/V24-PRODUCT-FORM-RULES.json`
+- `gramsetu/parallel-image-factory-v3/V24-REGRESSION-CASES.json`
+- `scripts/test_gramsetu_product_form_gate_v24.py`
+
+Current rule file:
+- Version: `SKU-FORM-GATES-v7`
+- `fail_closed: true`
+- 41 unique SKU-specific rules.
+- V2.4 and V2.5 canary cohorts are covered by explicit SKU rules; V2.4 selected cohort coverage is 20/20.
+- Regression suite: 21 unique cases, comprising 10 REJECT and 11 REVIEW_REQUIRED.
+- The runner extracts and executes the real worker gate, checks each rule's positive aliases and forbidden aliases, validates the 10 known wrong-form rejections, and confirms unknown SKUs fail closed.
+
+Important scope limit: 41 rules are not coverage for all 1,110 eligible SKUs. Every future wave must prove 100% rule coverage for its own immutable selected manifest before dispatch. The similarly named file `MANIFEST-STRATEGY-V2-CANARY-V24-20261211T120000Z.json` is not the executed V2.4 strategy manifest: its items lack the required per-item strategy-version field. Use the immutable 093541Z manifest as the V2.4 execution record; do not dispatch the malformed 120000Z file.
+
+## 5. Exact-main preflight and publication status
+
+Latest observed main SHA at the start of this audit: `72fc58b327a72c4c94c92190a7e5a35772d5ccbc`.
+
+Latest V7 Code Preflight visible during the audit: run **48759111221**, SUCCESS, but it tested SHA `e7e7fe5bd91a94d86ecdf13694f9c30ca274400b`, not the current main SHA. Therefore, there was no verified green V7 Code Preflight for the exact main SHA `72fc58b327a72c4c94c92190a7e5a35772d5ccbc` at audit time.
+
+Latest Pages deployment: **48759610050**, SUCCESS on `72fc58b327a72c4c94c92190a7e5a35772d5ccbc`. The deployment check is green; independent browser-side live-page verification was not available in this audit.
+
+This plan update is intended to trigger a fresh V7 Code Preflight through the workflow's watched path. After the final project-file commit, verify that the newest completed `GramSetu V7 Code Preflight` has exactly the same `head_sha` as the newest main commit. A successful preflight on an earlier SHA does not satisfy the gate.
+
+## 6. Release blockers and safe next execution
+
+Do not dispatch the stale V2.3 50-SKU trigger. Do not replay the already-used V2.4 or V2.5 one-canary attempts.
+
+Immediate sequence:
+1. Verify exact-main V7 Code Preflight for the latest main SHA.
+2. Keep the four V2.5 candidates explicitly review-only until actual pixels, source provenance, product-form and brand status are reviewed. Remove any source that violates the product-only, brand-free or exact-form policy from the active selection; recompute the hosted count after any removal.
+3. Preserve the historical V2.4 aggregate failure. Its failure point was the rebase step; do not rewrite its run outcome. Confirm future aggregate/rebase recovery from the successful V2.5 publication path.
+4. Reconcile candidate rows, media-assets records, GitHub gallery, status.json, HTML visible/hosted/external counts, Neon current snapshot and Pages deployment. The candidate table and the media-assets ledger are different ledgers; keep their counts separate.
+5. Prepare a fresh 50-SKU cohort only after the V2.5 source audit is complete. Use only SKUs without an existing accepted active hosted image or exhausted strategy attempt; carry exact rejected-source URLs forward; require an explicit SKU rule for every selected ID; freeze a new immutable strategy manifest; pass exact-main preflight; dispatch only that manifest.
+6. Report requested, searched, raw results, accepted candidates, download rejects, unique hosted SKUs added, duplicates, no-clean-match, source-QA rejects, rule coverage, Neon sync, HTML reconciliation and Pages deployment for every wave.
+7. Increase from 50 to 100 only after two consecutive clean, fully reconciled waves. Increase to 200 only if source precision, provider throughput, aggregate commit, Neon sync, HTML counts and Pages remain green.
+
+The next wave is not automatically authorized by the 4/20 preview yield alone. The candidate source audit and exact-main preflight are still gates. No rule, brand, source-QA, rights or human-review gate may be relaxed to improve the numeric count.
+
+## 7. Non-negotiable release gates
+
+- All configured shard manifests have terminal outcomes; no missing shard or SKU.
+- Every selected SKU has an explicit matching SKU-form rule.
+- No duplicate active SKU selection, duplicate binary or repeated rejected source URL.
+- Every retained image has a tracked GitHub WebP path and verified SHA-256.
 - Rejected candidates are absent from active HTML selection.
-- Neon candidate rows and media records reconcile to the same SKU/source/binary identifiers; historical/hidden ledger rows remain outside active counts until revalidated.
-- Neon snapshot and GitHub status share one run ID and timestamp watermark.
-- HTML visible/hosted/external counts equal canonical status and Neon snapshot.
-- Pages deployment for that exact commit is SUCCESS and live HTTP verification confirms the gallery.
-- Production approval remains 0 unless separate rights and human-review evidence exists.
+- Candidate rows reconcile by SKU, source and binary identity; media-assets records remain separate and auditable.
+- GitHub status.json, active HTML and Neon snapshot agree on visible, hosted and external-only unique SKU counts and share the same run/SHA watermark.
+- Pages deployment for the exact published commit is SUCCESS.
+- Rights-cleared, human-approved and production-eligible stay at zero unless independent evidence and review explicitly change them.
+- Historical/hidden ledger rows remain excluded from active counts unless revalidated.
 
-## 9. Immediate next action
-The trigger is prepared for one **20-SKU `OPENVERSE-COMMONS-V2.4`** strategy canary, with 40 rules in the canonical file and 20/20 selected-SKU coverage. Obtain green preflight for the exact new main SHA; the dispatcher then commits an immutable manifest and dispatches that exact manifest. Verify all 20 items carry the strategy-version field, all 20 shards terminate, and the V2.4 form gate remains active. Review candidate yield and reconcile Neon, HTML and Pages before considering a 50-SKU wave.
+## 8. New-chat continuity contract
 
-## 10. New-chat continuity contract
-Start from this file, then `gramsetu/status.json` (`latest_execution_checkpoint`, `image_reconciliation`, `neon_reconciliation`, `next_execution_plan`), `LIVE-RECONCILIATION-BLOCKERS.md`, `CONTINUITY.md`, `EXECUTE-V7.json` and its exact manifest.
+Start with this plan, then read:
+- `gramsetu/status.json`
+- `gramsetu/CONTINUITY.md`
+- `gramsetu/LIVE-RECONCILIATION-BLOCKERS.md`
+- `gramsetu/parallel-image-factory-v3/EXECUTE-V7.json`
+- `gramsetu/parallel-image-factory-v3/AUTO-RETRY-TRIGGER.json`
+- `gramsetu/parallel-image-factory-v3/AUTO-RETRY-STATE.json`
+- the exact immutable manifest named by EXECUTE-V7.json
+- latest GitHub Actions runs and the live Neon current snapshot.
 
-Never infer state from a prior chat answer. Fetch current main, latest Actions runs, Neon snapshot_key=current, candidate/media ledgers, HTML and latest Pages deployment before continuing.
+Never infer project state from a prior chat message. Fetch current main, current manifest, run artifacts, Neon current snapshot, active HTML and Pages deployment before continuing.
