@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.2.0",
+  "status_version": "0.2.1",
   "status_date": "2026-12-11",
   "overall_status": "P0_MARKETPLACE_FOUNDATION_PREVIEW_BLOCKED_BY_RATE_LIMIT",
   "production_ready": false,
@@ -16,7 +16,7 @@
     "existing_public_url": "https://manish91082-coder.github.io/gramsetu/",
     "latest_main_sha_before_platform_audit_update": "b658f52dcc2ef40f2c168cd14b81d298dfbb679a",
     "development_branch": "gramsetu-marketplace-foundation",
-    "latest_development_commit": "f1d9db74884cc5c74a22886bef4855ef141922c7"
+    "latest_development_commit": "ac956eff7311bfbeaf3436cbb1940c858cef032a"
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -181,22 +181,23 @@
     "Payments, refunds, tax invoices, courier dispatch, notifications and live customer support are not production-enabled.",
     "Franchise territories, service definitions, contracts, fees and unit economics are not approved.",
     "Image-preview progress is not production asset approval; current rights-cleared and human-approved image counts are zero.",
-    "Vercel preview deployment request for feature branch returned HTTP 429 because connected GitHub API rate limit was exceeded; no preview URL/build success confirmed."
+    "Vercel preview deployment request for feature branch returned HTTP 429 because connected GitHub API rate limit was exceeded; no preview URL/build success confirmed.",
+    "All 43 current RLS policies are SELECT-only; seller/customer writes and order creation require constrained server-side APIs/RPC plus behavioural tenant-isolation tests."
   ],
   "next_execution": {
     "step_id": "P0-004",
-    "title": "Deploy isolated marketplace preview and validate role policies",
+    "title": "Preview deployment and behavioural security tests",
     "actions": [
-      "Retry Vercel preview for gramsetu-marketplace-foundation commit 2db7c414a46fea550671dae520216af7157e889d with root directory gramsetu/marketplace after rate-limit recovery.",
-      "Inspect deployment state and build logs; do not promote to production.",
-      "Run SQL policy tests for anonymous, customer, seller, partner, support and admin roles including cross-tenant denial.",
-      "Correct migration ledger in a forward-only migration and record checksums."
+      "Retry isolated Vercel preview after connected GitHub API rate limit recovers; use exact feature branch and commit, root gramsetu/marketplace.",
+      "Run anonymous/authenticated access tests and distinct-identity cross-tenant RLS tests using non-production fixtures.",
+      "Design server-side seller onboarding, listing submission and order creation APIs with idempotency and audit logging; do not add broad direct table grants.",
+      "Build browser smoke/E2E tests against the preview before any production decision."
     ],
     "done_when": [
-      "A READY preview URL is verified against the exact feature-branch commit.",
-      "Preview browser smoke tests pass on mobile and desktop.",
-      "RLS matrix tests prove allowed and denied access for each role.",
-      "Migration ledger matches all applied migration versions and repository checksums."
+      "READY preview deployment is tied to the exact feature-branch commit.",
+      "Anonymous and authenticated role tests pass including cross-tenant denial.",
+      "A constrained server-side test workflow creates and reads only authorized records.",
+      "Mobile and desktop browser E2E smoke tests pass."
     ]
   },
   "decisions": [
@@ -237,7 +238,8 @@
     "Update this file after each meaningful milestone with evidence, exact commit SHA, tests and next action.",
     "No execution should be marked complete without observing the corresponding artifact or test result.",
     "11 Dec 2026 Neon audit: project main was read-only inspected; marketplace-foundation-dev no-compute branch created. No schema/config/data changes made to Neon main.",
-    "11 Dec 2026 marketplace checkpoint: feature branch has dedicated marketplace workspace and isolated Neon development schema. 49/49 tables RLS-enabled, 43 policies, 95 indexes, 1 view, 0 public catalogue rows. Vercel preview API request returned HTTP 429 due connected GitHub rate limit; no deployment success claimed."
+    "11 Dec 2026 marketplace checkpoint: feature branch has dedicated marketplace workspace and isolated Neon development schema. 49/49 tables RLS-enabled, 43 policies, 95 indexes, 1 view, 0 public catalogue rows. Vercel preview API request returned HTTP 429 due connected GitHub rate limit; no deployment success claimed.",
+    "11 Dec 2026 follow-on: migration 0004 applied; ledger now records 0001-0003. Inspected 43 SELECT-only RLS policies and two SECURITY DEFINER membership helpers; behavioural cross-tenant tests remain pending."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
@@ -315,7 +317,7 @@
       "views": 1,
       "policies": 43,
       "indexes": 95,
-      "migration_ledger_entries": 2,
+      "migration_ledger_entries": 3,
       "public_catalogue_rows": 0,
       "anonymous_public_catalogue_select": true,
       "anonymous_orders_select": false,
@@ -329,7 +331,28 @@
       "email_password_signup": true,
       "email_verification_required": true,
       "preview_deployment": "BLOCKED_HTTP_429_GITHUB_API_RATE_LIMIT",
-      "production_assessment": "NOT_READY"
+      "production_assessment": "NOT_READY",
+      "policies_select_only": 43,
+      "write_policies": 0,
+      "helper_functions": [
+        {
+          "name": "is_org_member(uuid)",
+          "security_definer": true,
+          "search_path": "marketplace, pg_temp",
+          "execute_roles": [
+            "authenticated"
+          ]
+        },
+        {
+          "name": "has_platform_role(text)",
+          "security_definer": true,
+          "search_path": "marketplace, pg_temp",
+          "execute_roles": [
+            "authenticated"
+          ]
+        }
+      ],
+      "behavioural_rls_tests": "NOT_YET_EXECUTED"
     }
   }
 }
