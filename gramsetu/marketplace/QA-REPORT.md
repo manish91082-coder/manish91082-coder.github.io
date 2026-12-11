@@ -139,3 +139,42 @@ After the Pages deployment job reported success, public fetch of the marketplace
 This is a production-style **frontend simulation**, not live commerce or production readiness. Login, server-side applications, seller KYC/verification, live seller pricing/stock, cart, checkout, payment, orders, courier, notifications and AI backends remain disabled.
 
 **Next execution: P2-004 — manual accessibility acceptance, owner UX review and physical-device/WebKit validation.** Review the Axe scan results, screen-reader labels, keyboard order, contrast, Devanagari, reduced motion and touch targets; capture owner feedback on final visual hierarchy and Hindi terminology. Keep `production_ready=false`.
+
+
+---
+
+## Legacy hosted image + storefront visual audit — 11 December 2026
+
+**Release PR:** [#3](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/3) · merged to `main`  
+**Merge commit:** `a03d865ea67ce44e6db3294cb7f5f55a5eee19a1`  
+**Feature-branch acceptance:** [run 48845968239](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48845968239) · 26/26 passed  
+**Main-branch acceptance:** [run 48846461824](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48846461824) · 26/26 passed  
+**Main browser artifact:** [gramsetu-marketplace-browser-qa · ID 16557416017](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48846461824/artifacts/16557416017) · expires 25 December 2026.  
+**GitHub Pages deployment:** [run 48846458665](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48846458665) · build and deploy jobs successful.
+
+### Legacy image inventory and mapping
+
+- The old `gramsetu/candidate-preview-catalogue.html` contains 584 distinct SKU image cards. Every referenced image has an exact file in the canonical GitHub tree.
+- The old `gramsetu/index.html` contributes 155 hosted image references within this legacy set.
+- The new `gramsetu/marketplace/legacy-hosted-image-manifest.json` records all 584 assets with SKU, source path, GitHub path, catalogue crosswalk, division, source Brand QA, source Product-form QA and rights note.
+- 579 image records match a current marketplace catalogue SKU exactly and are attached to that SKU's consumer-facing preview imagery. Five unmatched legacy SKUs stay in Operations review and are not assigned to another product.
+- The separate 28-image `image-review-manifest.json` queue remains distinct and unchanged.
+
+### Visual and interaction corrections
+
+- Header and footer now use the same dedicated GramSetu SVG brand mark.
+- The storefront applies the agreed Constitution Blue, Forest Green, Saffron and Ivory palette treatment.
+- The home visual stage and all three divisions use real legacy GitHub-hosted catalogue previews, with an explicit preview / rights-review label.
+- Product cards, product details and category tiles use exact SKU/category matches rather than fallback category emoji where a legacy image exists.
+- Operations now exposes a searchable, division-filterable and QA-filterable 584-image library, paginated by 48, with an image-detail modal.
+- Mobile pagination and image-preview interaction were verified with viewport-coordinate taps and hit testing.
+
+### Browser acceptance scope
+
+The 26 desktop/mobile Chromium tests passed on the merged `main` snapshot. Coverage includes the 58-route matrix (three divisions plus 55 district routes), all role tabs, demo form boundaries, logo asset loading in header/footer, exact palette tokens, division photography, real image natural-width checks, 584/579/5 inventory, legacy search, pagination and detail modal.
+
+### Integrity and release boundary
+
+The 584 images are **legacy hosted previews** because the old HTML references them and the matching files exist in GitHub. This does not establish ownership/licensing or seller-photo authenticity. All 584 remain rights UNKNOWN/PENDING or otherwise uncleared, and seller-photo-verified remains zero. They must not be called rights-cleared product photographs or approved seller photos. The consumer UI labels them as previews. The separate 28-image QA queue remains rights-pending and Operations-only. Live seller verification, production listings, checkout, payments and commerce APIs remain disabled.
+
+**Deployment evidence distinction:** the GitHub Pages build/deploy workflow completed successfully. A direct public-page content fetch attempt from the verification runtime timed out, so this report does not claim a successful direct HTTP body inspection after deployment. The main-branch local Pages-mirror browser suite is a separate passing verification layer.
