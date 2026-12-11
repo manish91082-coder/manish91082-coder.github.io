@@ -84,6 +84,28 @@ if trigger_config.get("pause_dispatch") is True or trigger_config.get("enabled")
     raise SystemExit(0)
 strategy_version=str(trigger_config.get("strategy_version") or "OPENVERSE-COMMONS-V2")
 strategy_canary_state=state.setdefault("strategy_canaries",{}).setdefault(strategy_version,{})
+strategy_wave_requested=bool(trigger_config.get("dispatch_strategy_wave"))
+v24_strategy=strategy_version.startswith("OPENVERSE-COMMONS-V2.4")
+v24_rule_ids=set()
+v24_rule_version=""
+if v24_strategy:
+    rule_path=ROOT/"V24-PRODUCT-FORM-RULES.json"
+    if not rule_path.exists():
+        print(json.dumps({"dispatch":"BLOCKED_V24_RULE_FILE_MISSING","strategy_version":strategy_version}))
+        sys.exit(0)
+    rules_doc=json.loads(rule_path.read_text(encoding="utf-8"))
+    v24_rule_version=str(rules_doc.get("version",""))
+    if rules_doc.get("fail_closed") is not True or v24_rule_version!="SKU-FORM-GATES-v7":
+        print(json.dumps({"dispatch":"BLOCKED_V24_RULE_FILE_INVALID","strategy_version":strategy_version,"rule_version":v24_rule_version}))
+        sys.exit(0)
+    v24_rule_ids={str(x.get("product_id")) for x in rules_doc.get("rules",[]) if x.get("product_id")}
+    if not v24_rule_ids:
+        print(json.dumps({"dispatch":"BLOCKED_V24_RULE_SET_EMPTY","strategy_version":strategy_version}))
+        sys.exit(0)
+if strategy_wave_requested and strategy_canary_state.get("dispatched") is True and trigger_config.get("one_canary_only",True):
+    STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps({"dispatch":"NO_STRATEGY_CANARY_ALREADY_DISPATCHED","strategy_version":strategy_version,"source_run":run_id}))
+    sys.exit(0)
 attempts=state.setdefault("attempts",{})
 backlog=set(str(x) for x in state.get("backlog",[]) if str(x) in master_by_id)
 pending_rows=[x for x in results.get("pending",[]) if x.get("product_id") and str(x.get("product_id")) in master_by_id]
@@ -233,7 +255,6 @@ for pid in sorted(backlog):
 eligible.sort(key=lambda pid: (int(attempts.get(pid,0)), 0 if master_by_id[pid].get("source_page_url") else 1, pid))
 selected_ids=eligible[:MAX_WAVE]
 strategy_v2_active=False
-strategy_wave_requested=bool(trigger_config.get("dispatch_strategy_wave"))
 strategy_wave_limit=min(max(int(trigger_config.get("max_wave",50)),1),50)
 
 # Explicit strategy-scale trigger takes priority over a non-empty legacy backlog.
@@ -248,6 +269,8 @@ if strategy_wave_requested and not strategy_canary_state.get("dispatched"):
         if pid in hosted_preview_ids or pid in terminal_qa_hold_ids or pid in manual_qa_rejected_ids or pid in source_qa_hold_ids:
             continue
         if pid in prior_strategy_attempted:
+            continue
+        if v24_strategy and pid not in v24_rule_ids:
             continue
         candidates.append(pid)
     groups={}
@@ -268,6 +291,10 @@ if strategy_wave_requested and not strategy_canary_state.get("dispatched"):
                 selected_ids.append(groups[cat].pop(0))
             if not groups[cat]:
                 groups.pop(cat,None)
+    if v24_strategy and len(selected_ids)<strategy_wave_limit:
+        STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        print(json.dumps({"dispatch":"BLOCKED_V24_RULE_COVERAGE_INSUFFICIENT","strategy_version":strategy_version,"selected_rule_covered":len(selected_ids),"required":strategy_wave_limit,"available_rule_ids":len(v24_rule_ids)}))
+        sys.exit(0)
     if not selected_ids:
         STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         print(json.dumps({"dispatch":"NO_STRATEGY_SCALE_SAFE_IDS","strategy_version":strategy_version,"fresh_strategy_eligible":len(candidates),"prior_strategy_attempted":len(prior_strategy_attempted)}))
@@ -275,7 +302,7 @@ if strategy_wave_requested and not strategy_canary_state.get("dispatched"):
     for pid in selected_ids:
         strategy_attempts[pid]=1
     dispatched_at=datetime.now(timezone.utc).isoformat()
-    strategy_canary_state.update({"dispatched":True,"status":"QUEUED","selected_ids":selected_ids,"requested_skus":len(selected_ids),"dispatched_at":dispatched_at,"source_run":run_id,"fresh_strategy_only":True,"prior_strategy_attempts_excluded":len(prior_strategy_attempted)})
+    strategy_canary_state.update({"dispatched":True,"status":"QUEUED","selected_ids":selected_ids,"requested_skus":len(selected_ids),"dispatched_at":dispatched_at,"source_run":run_id,"fresh_strategy_only":True,"prior_strategy_attempts_excluded":len(prior_strategy_attempted),"sku_form_rule_version":v24_rule_version if v24_strategy else "LEGACY","sku_form_rule_coverage":f"{sum(1 for pid in selected_ids if pid in v24_rule_ids)}/{len(selected_ids)}" if v24_strategy else "NOT_REQUIRED","sku_form_rules_required":v24_strategy})
     state["strategy_v2_canary_dispatched"]=True
     state["strategy_v2_canary_status"]="QUEUED"
     state["strategy_v2_canary_selected_ids"]=selected_ids
@@ -367,7 +394,7 @@ for pid in selected_ids:
 manifest={
  "batch":f"GRAMSETU-{wave}",
  "created_at":datetime.now(timezone.utc).isoformat(),
- "source":(f"Strategy V2 category-diversified canary from successful V7 run {run_id}; separate strategy counter; legacy retry history preserved." if strategy_v2_active else f"Autonomous retry queue from successful V7 run {run_id}; bounded backlog from canonical 1,110-SKU master."),
+ "source":(f"Strategy-version canary {strategy_version} with explicit SKU-form rules from successful V7 run {run_id}; separate strategy counter; legacy retry history preserved." if strategy_v2_active else f"Autonomous retry queue from successful V7 run {run_id}; bounded backlog from canonical 1,110-SKU master."),
  "baseline_release":master.get("baseline_release"),
  "baseline_total_skus":master.get("baseline_total_skus",1203),
  "eligible_refresh_queue":1110,
@@ -377,7 +404,7 @@ manifest={
  "retry_wave":wave,
  "strategy_version":strategy_version if strategy_v2_active else "LEGACY-RETRY",
  "search_strategy_version":strategy_version if strategy_v2_active else "V7-LEGACY",
- "policy":{**master.get("policy",{}),"human_approval_required":True,"candidate_gallery_auto_publish":True,"review_only":True,"production_eligible":False,"rights_blocks_production":True,"rights_blocks_preview":False},
+ "policy":{**master.get("policy",{}),"human_approval_required":True,"candidate_gallery_auto_publish":True,"review_only":True,"production_eligible":False,"rights_blocks_production":True,"rights_blocks_preview":False,"product_form_gate_version":"SKU-FORM-GATES-v7" if v24_strategy else "SKU-FORM-GATES-v6"},
  "items":items
 }
 manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -390,16 +417,16 @@ execute={
  "incremental_shard_sync":"scripts/gramsetu_sync_v7_shard_neon.py",
  "final_neon_sync":"scripts/gramsetu_sync_v7_neon.py",
  "dashboard":"gramsetu/index.html",
- "source_scope":(f"{len(items)} category-diversified SKUs with an isolated strategy-version counter; legacy six-attempt history untouched; source run {run_id}; canary only." if strategy_v2_active else f"{len(items)} retryable pending, no-clean-match and worker-shard recovery SKUs from prior reconciled run {run_id}; retry wave {wave}."),
+ "source_scope":(f"{len(items)} category-diversified SKUs with an isolated strategy-version counter with explicit SKU-form rule coverage {len(items)}/{len(items)}; legacy six-attempt history untouched; source run {run_id}; canary only." if strategy_v2_active else f"{len(items)} retryable pending, no-clean-match and worker-shard recovery SKUs from prior reconciled run {run_id}; retry wave {wave}."),
  "purpose":"Zero-cost bounded autonomous retry; incremental Neon sync, consolidated Neon sync, GitHub gallery and Pages publication. No fake images or production promotion.",
  "dispatch_mode":"workflow_dispatch_from_scheduled_retry_controller",
  "updated_at":datetime.now(timezone.utc).isoformat()
 }
 EXECUTE.write_text(json.dumps(execute,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 STATE.write_text(json.dumps(state,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-dashboard["active_v7_wave"]={"run_id":None,"manifest_path":str(manifest_path),"requested_skus":len(items),"shards_total":20,"shards_completed":0,"status":"QUEUED","dispatcher_run_id":None,"policy_version":"BRAND-FREE-v2","product_form_gate_version":"SKU-FORM-GATES-v6","source_qa_gate":"SOURCE_QA_REJECT-v2","commons_fallback":"WIKIMEDIA-COMMONS-v2","filter_reasons_version":"V7-FILTER-REASONS-v1","strategy_version":strategy_version if strategy_v2_active else "LEGACY-RETRY","previous_wave_overlap":0}
+dashboard["active_v7_wave"]={"run_id":None,"manifest_path":str(manifest_path),"requested_skus":len(items),"shards_total":20,"shards_completed":0,"status":"QUEUED","dispatcher_run_id":None,"policy_version":"BRAND-FREE-v2","product_form_gate_version":"SKU-FORM-GATES-v7" if v24_strategy else "SKU-FORM-GATES-v6","source_qa_gate":"SOURCE_QA_REJECT-v2","commons_fallback":"WIKIMEDIA-COMMONS-v2","filter_reasons_version":"V7-FILTER-REASONS-v1","strategy_version":strategy_version if strategy_v2_active else "LEGACY-RETRY","previous_wave_overlap":0}
 dashboard["retry_dispatcher"]={**dashboard.get("retry_dispatcher",{}),"last_dispatcher_source_run_id":run_id,"active_v7_run_status":"QUEUED","active_manifest_path":str(manifest_path),"next_wave_limit":len(items) if strategy_v2_active else MAX_WAVE,"retry_backlog":len(backlog),"source_qa_hold_count":len(state.get("source_qa_hold_ids",[])),"next_wave_policy":(strategy_version+" + BRAND-FREE-v2 + COMMERCIAL-CC-PUBLIC-DOMAIN + SOURCE-QA-v2" if strategy_v2_active else "BRAND-FREE-v2 + PRODUCT-ONLY-v1 + SKU-FORM-GATES-v6 + SOURCE_QA_REJECT-v2 + WIKIMEDIA-COMMONS-v1 + V7-FILTER-REASONS-v1")}
-dashboard["strategy_v2_canary"]={"status":"QUEUED","strategy_version":strategy_version,"requested_skus":len(items),"selected_ids":selected_ids,"legacy_attempt_counters_preserved":True,"automatic_scale_up":False} if strategy_v2_active else dashboard.get("strategy_v2_canary",{})
+dashboard["strategy_v2_canary"]={"status":"QUEUED","strategy_version":strategy_version,"requested_skus":len(items),"selected_ids":selected_ids,"legacy_attempt_counters_preserved":True,"automatic_scale_up":False,"sku_form_rule_version":v24_rule_version if v24_strategy else "LEGACY","sku_form_rule_coverage":f"{len(items)}/{len(items)}" if v24_strategy else "NOT_REQUIRED"} if strategy_v2_active else dashboard.get("strategy_v2_canary",{})
 dashboard["site_status"]=(f"Strategy V2 canary queued: {len(items)} category-diversified SKUs; independent strategy counter; legacy attempts unchanged; Openverse broad licensed query + Wikimedia Commons simplified search; 20 workers; preview-only; production eligible 0." if strategy_v2_active else f"Next retry wave queued: {len(items)} pending/no-clean-match SKUs from successful source run {run_id}; 20 workers; recovery backlog {len(backlog)}. These are bounded retry attempts, not untouched SKUs. Preview-only, production eligible 0.")
 dashboard["updated_at"]=datetime.now(timezone.utc).isoformat()
 Path("gramsetu/status.json").write_text(json.dumps(dashboard,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

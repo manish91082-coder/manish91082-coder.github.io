@@ -1,17 +1,19 @@
 {
   "project": "GramSetu",
   "trigger": "OPENVERSE-COMMONS-V2.3 FRESH 50-SKU SCALE WAVE",
-  "strategy_version": "OPENVERSE-COMMONS-V2.3-SCALE50",
-  "max_wave": 50,
+  "strategy_version": "OPENVERSE-COMMONS-V2.4",
+  "max_wave": 20,
   "one_canary_only": true,
   "legacy_retry_history": "IMMUTABLE",
-  "source_run_id": "48699017316",
+  "source_run_id": 48750718867,
   "retry_attempt": 53,
   "created_at": "2026-12-11T09:17:17.702606+00:00",
-  "note": "V2.4 canary 48750718867 reconciled. Dispatch remains paused until fresh V2.4 SKU rules and an explicit Openverse/Commons strategy manifest are ready; do not dispatch stale V2.3.",
+  "note": "Run one 20-SKU OPENVERSE-COMMONS-V2.4 strategy canary. Every selected SKU must have a V2.4 rule; exclude the two hosted candidates, all prior strategy attempts and all QA holds/rejects. No automatic scale-up.",
   "next_step": "Trigger dispatcher from current main; wait for same-SHA V7 Code Preflight success, then dispatch one fresh 50-SKU V2.3 scale wave.",
   "dispatch_strategy_wave": true,
   "dispatch_generation": 1,
-  "pause_dispatch": true,
-  "pause_reason": "V2.4 precision canary 48750718867 completed 20/20 with 2 review-only WebPs and 18 no-clean-match. Reconcile the Neon watermark and build a fresh V2.4 strategy manifest with complete SKU rules before any next wave. Do not dispatch stale V2.3."
+  "pause_dispatch": false,
+  "pause_reason": "",
+  "trigger_nonce": "gramsetu-openverse-commons-v24-canary-20-20261211",
+  "requested_at": "2026-12-11T09:20:00Z"
 }

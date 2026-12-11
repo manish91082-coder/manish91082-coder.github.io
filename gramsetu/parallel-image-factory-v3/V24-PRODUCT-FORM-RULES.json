@@ -5,19 +5,115 @@
   "source_run_id": 48708943255,
   "rules": [
     {
-      "product_id": "MP-0153",
+      "product_id": "CRAFT-0006",
       "triggers": [
-        "bamboo lamp",
-        "bamboo lighting",
-        "bamboo pendant lamp",
-        "bamboo table lamp"
+        "commissioned folk painting",
+        "custom name painting",
+        "customized gond painting"
       ],
       "forbidden": [
-        "table runner",
-        "runner",
-        "placemat",
-        "table mat",
-        "matchstick"
+        "parvati roop form"
+      ]
+    },
+    {
+      "product_id": "FRD-006",
+      "triggers": [
+        "barley grain",
+        "barley kernels",
+        "whole barley"
+      ],
+      "forbidden": [
+        "health article",
+        "grain of the month"
+      ]
+    },
+    {
+      "product_id": "FRD-009",
+      "triggers": [
+        "chakki fresh wheat flour",
+        "freshly milled wheat flour",
+        "wheat atta"
+      ],
+      "forbidden": [
+        "substituting white flour article",
+        "flour substitution"
+      ]
+    },
+    {
+      "product_id": "FRD-036",
+      "triggers": [
+        "hing mixture",
+        "asafoetida blend",
+        "hing spice blend",
+        "asafoetida mixture"
+      ],
+      "forbidden": [
+        "asafoetida powder",
+        "pure hing powder",
+        "powder 95g"
+      ]
+    },
+    {
+      "product_id": "FRD-060",
+      "triggers": [
+        "jaggery",
+        "gur",
+        "unrefined cane sugar"
+      ],
+      "forbidden": [
+        "trading company listing"
+      ]
+    },
+    {
+      "product_id": "KBR-01-007",
+      "triggers": [
+        "probiotic curd",
+        "live culture curd",
+        "probiotic yogurt"
+      ],
+      "forbidden": [
+        "probiotic article",
+        "probiotic capsule",
+        "yogurt recipe",
+        "retail packaging"
+      ]
+    },
+    {
+      "product_id": "KBR-01-008",
+      "triggers": [
+        "mishti doi"
+      ],
+      "forbidden": [
+        "probiotic article",
+        "health lifestyle article"
+      ]
+    },
+    {
+      "product_id": "KBR-01-014",
+      "triggers": [
+        "flavoured buttermilk",
+        "flavored buttermilk",
+        "masala chaas"
+      ],
+      "forbidden": [
+        "buttermilk recipe",
+        "dairy brand bottle",
+        "packaged beverage",
+        "plain milk"
+      ]
+    },
+    {
+      "product_id": "KBR-02-035",
+      "triggers": [
+        "seedling tray",
+        "nursery tray",
+        "plant propagation tray"
+      ],
+      "forbidden": [
+        "seedling pot",
+        "nursery pot",
+        "grow pot",
+        "planter"
       ]
     },
     {
@@ -37,31 +133,17 @@
       ]
     },
     {
-      "product_id": "FRD-036",
+      "product_id": "KBR-02-040",
       "triggers": [
-        "hing mixture",
-        "asafoetida blend",
-        "hing spice blend",
-        "asafoetida mixture"
+        "biomass pellet",
+        "biomass fuel pellet",
+        "compressed biomass pellet"
       ],
       "forbidden": [
-        "asafoetida powder",
-        "pure hing powder",
-        "powder 95g"
-      ]
-    },
-    {
-      "product_id": "KBR-02-035",
-      "triggers": [
-        "seedling tray",
-        "nursery tray",
-        "plant propagation tray"
-      ],
-      "forbidden": [
-        "seedling pot",
-        "nursery pot",
-        "grow pot",
-        "planter"
+        "pellet stove",
+        "wood pellet bag",
+        "plastic pellet",
+        "feed pellet"
       ]
     },
     {
@@ -88,244 +170,6 @@
         "floor coating",
         "resin coating",
         "biocem"
-      ]
-    },
-    {
-      "product_id": "OPP-0035",
-      "triggers": [
-        "kodo kutki flour",
-        "kodo millet flour",
-        "little millet flour"
-      ],
-      "forbidden": [
-        "generic flour png",
-        "flour transparent images",
-        "generic flour"
-      ]
-    },
-    {
-      "product_id": "MP-0261",
-      "triggers": [
-        "bell metal decor",
-        "bell metal craft",
-        "brass decor"
-      ],
-      "forbidden": [
-        "brass diya",
-        "single diya",
-        "hanging bell diya"
-      ]
-    },
-    {
-      "product_id": "MP-0242",
-      "triggers": [
-        "gond painting",
-        "gond art",
-        "tribal painting",
-        "folk painting"
-      ],
-      "forbidden": [
-        "generic paintings for sale",
-        "painting catalogue"
-      ]
-    },
-    {
-      "product_id": "KBR-01-008",
-      "triggers": [
-        "mishti doi"
-      ],
-      "forbidden": [
-        "probiotic article",
-        "health lifestyle article"
-      ]
-    },
-    {
-      "product_id": "FRD-009",
-      "triggers": [
-        "chakki fresh wheat flour",
-        "freshly milled wheat flour",
-        "wheat atta"
-      ],
-      "forbidden": [
-        "substituting white flour article",
-        "flour substitution"
-      ]
-    },
-    {
-      "product_id": "FRD-006",
-      "triggers": [
-        "barley grain",
-        "barley kernels",
-        "whole barley"
-      ],
-      "forbidden": [
-        "health article",
-        "grain of the month"
-      ]
-    },
-    {
-      "product_id": "MP-0179",
-      "triggers": [
-        "dry ginger powder",
-        "dried ginger slices"
-      ],
-      "forbidden": [
-        "generic ingredient guide"
-      ]
-    },
-    {
-      "product_id": "MP-0258",
-      "triggers": [
-        "handmade carpet",
-        "handwoven dhurrie",
-        "gwalior rug"
-      ],
-      "forbidden": [
-        "generic category listing"
-      ]
-    },
-    {
-      "product_id": "FRD-060",
-      "triggers": [
-        "jaggery",
-        "gur",
-        "unrefined cane sugar"
-      ],
-      "forbidden": [
-        "trading company listing"
-      ]
-    },
-    {
-      "product_id": "OPP-0056",
-      "triggers": [
-        "flaxseed oil",
-        "linseed oil"
-      ],
-      "forbidden": [
-        "usefulness and safety",
-        "health information"
-      ]
-    },
-    {
-      "product_id": "OPP-0024",
-      "triggers": [
-        "moth beans",
-        "matki"
-      ],
-      "forbidden": [
-        "category best quality listing"
-      ]
-    },
-    {
-      "product_id": "CRAFT-0006",
-      "triggers": [
-        "commissioned folk painting",
-        "custom name painting",
-        "customized gond painting"
-      ],
-      "forbidden": [
-        "parvati roop form"
-      ]
-    },
-    {
-      "product_id": "MP-0092",
-      "triggers": [
-        "kodo kutki flour",
-        "kodo millet flour",
-        "little millet flour"
-      ],
-      "forbidden": [
-        "generic flour",
-        "rice flour",
-        "wheat flour",
-        "millet grain",
-        "kodo recipe"
-      ]
-    },
-    {
-      "product_id": "MP-0121",
-      "triggers": [
-        "chilli pickle",
-        "chili pickle",
-        "regional chilli pickle"
-      ],
-      "forbidden": [
-        "pickle recipe",
-        "pickle making",
-        "restaurant menu",
-        "chilli sauce",
-        "pickle jar"
-      ]
-    },
-    {
-      "product_id": "MP-0127",
-      "triggers": [
-        "garlic seasoning blend",
-        "garlic spice blend",
-        "garlic seasoning mix"
-      ],
-      "forbidden": [
-        "garlic powder",
-        "garlic cloves",
-        "garlic bread",
-        "garlic sauce"
-      ]
-    },
-    {
-      "product_id": "MP-0130",
-      "triggers": [
-        "mustard oil cake",
-        "mustard seed cake",
-        "mustard cake animal feed"
-      ],
-      "forbidden": [
-        "mustard oil bottle",
-        "mustard oil press",
-        "mustard seed oil",
-        "mustard cake recipe",
-        "mustard greens"
-      ]
-    },
-    {
-      "product_id": "MP-0132",
-      "triggers": [
-        "toor dal flour",
-        "arhar dal flour",
-        "pigeon pea flour"
-      ],
-      "forbidden": [
-        "toor dal whole",
-        "split pigeon peas",
-        "dal recipe",
-        "toor dal curry"
-      ]
-    },
-    {
-      "product_id": "MP-0133",
-      "triggers": [
-        "ready to cook dal mix",
-        "instant dal mix",
-        "ready made dal mix"
-      ],
-      "forbidden": [
-        "dal recipe",
-        "dal tadka",
-        "restaurant menu",
-        "lentil soup recipe"
-      ]
-    },
-    {
-      "product_id": "MP-0145",
-      "triggers": [
-        "ready to cook pulao mix",
-        "instant pulao mix",
-        "pulao premix"
-      ],
-      "forbidden": [
-        "cooked pulao",
-        "pulao recipe",
-        "restaurant menu",
-        "biryani masala"
       ]
     },
     {
@@ -469,62 +313,256 @@
       ]
     },
     {
-      "product_id": "KBR-01-007",
+      "product_id": "MP-0092",
       "triggers": [
-        "probiotic curd",
-        "live culture curd",
-        "probiotic yogurt"
+        "kodo kutki flour",
+        "kodo millet flour",
+        "little millet flour"
       ],
       "forbidden": [
-        "probiotic article",
-        "probiotic capsule",
-        "yogurt recipe",
-        "retail packaging"
+        "generic flour",
+        "rice flour",
+        "wheat flour",
+        "millet grain",
+        "kodo recipe"
       ]
     },
     {
-      "product_id": "KBR-01-014",
+      "product_id": "MP-0094",
       "triggers": [
-        "flavoured buttermilk",
-        "flavored buttermilk",
-        "masala chaas"
+        "millet dosa mix",
+        "millet idli mix",
+        "millet khichdi mix",
+        "ready-to-cook millet mix",
+        "instant millet meal mix"
       ],
       "forbidden": [
-        "buttermilk recipe",
-        "dairy brand bottle",
-        "packaged beverage",
-        "plain milk"
+        "millet flour",
+        "millet flakes",
+        "whole millet grain",
+        "cooked dosa",
+        "cooked idli",
+        "khichdi recipe",
+        "breakfast recipe",
+        "millet cultivation article",
+        "branded packaging"
       ]
     },
     {
-      "product_id": "KBR-02-040",
+      "product_id": "MP-0121",
       "triggers": [
-        "biomass pellet",
-        "biomass fuel pellet",
-        "compressed biomass pellet"
+        "chilli pickle",
+        "chili pickle",
+        "regional chilli pickle"
       ],
       "forbidden": [
-        "pellet stove",
-        "wood pellet bag",
-        "plastic pellet",
-        "feed pellet"
+        "pickle recipe",
+        "pickle making",
+        "restaurant menu",
+        "chilli sauce",
+        "pickle jar"
+      ]
+    },
+    {
+      "product_id": "MP-0127",
+      "triggers": [
+        "garlic seasoning blend",
+        "garlic spice blend",
+        "garlic seasoning mix"
+      ],
+      "forbidden": [
+        "garlic powder",
+        "garlic cloves",
+        "garlic bread",
+        "garlic sauce"
+      ]
+    },
+    {
+      "product_id": "MP-0130",
+      "triggers": [
+        "mustard oil cake",
+        "mustard seed cake",
+        "mustard cake animal feed"
+      ],
+      "forbidden": [
+        "mustard oil bottle",
+        "mustard oil press",
+        "mustard seed oil",
+        "mustard cake recipe",
+        "mustard greens"
+      ]
+    },
+    {
+      "product_id": "MP-0132",
+      "triggers": [
+        "toor dal flour",
+        "arhar dal flour",
+        "pigeon pea flour"
+      ],
+      "forbidden": [
+        "toor dal whole",
+        "split pigeon peas",
+        "dal recipe",
+        "toor dal curry"
+      ]
+    },
+    {
+      "product_id": "MP-0133",
+      "triggers": [
+        "ready to cook dal mix",
+        "instant dal mix",
+        "ready made dal mix"
+      ],
+      "forbidden": [
+        "dal recipe",
+        "dal tadka",
+        "restaurant menu",
+        "lentil soup recipe"
+      ]
+    },
+    {
+      "product_id": "MP-0145",
+      "triggers": [
+        "ready to cook pulao mix",
+        "instant pulao mix",
+        "pulao premix"
+      ],
+      "forbidden": [
+        "cooked pulao",
+        "pulao recipe",
+        "restaurant menu",
+        "biryani masala"
+      ]
+    },
+    {
+      "product_id": "MP-0153",
+      "triggers": [
+        "bamboo lamp",
+        "bamboo lighting",
+        "bamboo pendant lamp",
+        "bamboo table lamp"
+      ],
+      "forbidden": [
+        "table runner",
+        "runner",
+        "placemat",
+        "table mat",
+        "matchstick"
+      ]
+    },
+    {
+      "product_id": "MP-0156",
+      "triggers": [
+        "tomato sauce",
+        "tomato chutney",
+        "tomato relish",
+        "tomato dip"
+      ],
+      "forbidden": [
+        "tomato paste",
+        "tomato puree",
+        "tomato soup",
+        "tomato ketchup",
+        "tomato recipe",
+        "tomato cultivation article",
+        "tomato market report",
+        "branded packaging"
+      ]
+    },
+    {
+      "product_id": "MP-0179",
+      "triggers": [
+        "dry ginger powder",
+        "dried ginger slices"
+      ],
+      "forbidden": [
+        "generic ingredient guide"
+      ]
+    },
+    {
+      "product_id": "MP-0242",
+      "triggers": [
+        "gond painting",
+        "gond art",
+        "tribal painting",
+        "folk painting"
+      ],
+      "forbidden": [
+        "generic paintings for sale",
+        "painting catalogue"
+      ]
+    },
+    {
+      "product_id": "MP-0258",
+      "triggers": [
+        "handmade carpet",
+        "handwoven dhurrie",
+        "gwalior rug"
+      ],
+      "forbidden": [
+        "generic category listing"
+      ]
+    },
+    {
+      "product_id": "MP-0261",
+      "triggers": [
+        "bell metal decor",
+        "bell metal craft",
+        "brass decor"
+      ],
+      "forbidden": [
+        "brass diya",
+        "single diya",
+        "hanging bell diya"
+      ]
+    },
+    {
+      "product_id": "OPP-0024",
+      "triggers": [
+        "moth beans",
+        "matki"
+      ],
+      "forbidden": [
+        "category best quality listing"
+      ]
+    },
+    {
+      "product_id": "OPP-0035",
+      "triggers": [
+        "kodo kutki flour",
+        "kodo millet flour",
+        "little millet flour"
+      ],
+      "forbidden": [
+        "generic flour png",
+        "flour transparent images",
+        "generic flour"
+      ]
+    },
+    {
+      "product_id": "OPP-0056",
+      "triggers": [
+        "flaxseed oil",
+        "linseed oil"
+      ],
+      "forbidden": [
+        "usefulness and safety",
+        "health information"
       ]
     }
   ],
   "coverage_extension": {
-    "version": "V2.4-CANARY-20",
+    "version": "V2.4-OPENVERSE-COMMONS-STRATEGY-CANARY-20",
     "created_at": "2026-12-11",
     "manifest_ids": [
       "MP-0092",
       "MP-0121",
-      "MP-0127",
       "MP-0130",
       "MP-0132",
       "MP-0133",
       "MP-0145",
       "LOCAL-0008",
       "LOCAL-0033",
-      "LOCAL-0035",
       "LOCAL-0039",
       "LOCAL-0041",
       "LOCAL-0053",
@@ -534,9 +572,41 @@
       "LOCAL-0068",
       "KBR-01-007",
       "KBR-01-014",
-      "KBR-02-040"
+      "KBR-02-040",
+      "MP-0094",
+      "MP-0156"
     ],
-    "selection_basis": "Fresh PRODUCT_PHOTO_PENDING records from canonical MANIFEST-1110, excluding visible candidate IDs, QA rejects, QA holds and V2.3 strategy attempt IDs.",
-    "note": "Positive aliases are SKU-specific title/path evidence only. Forbidden aliases reject common wrong-form, editorial, recipe and packaging matches. This gate is not image or rights approval."
-  }
+    "selection_basis": "18 rule-covered SKUs from the V7-LEGACY V2.4 precision canary that returned no clean match and have no prior strategy-version attempt, plus two fresh eligible IDs MP-0094 and MP-0156. The two hosted review candidates are excluded; prior strategy attempts, QA holds, QA rejects and existing hosted previews remain excluded.",
+    "note": "All 20 selected IDs have explicit SKU-specific form rules. The immutable strategy manifest must set search_strategy_version=OPENVERSE-COMMONS-V2.4 on every item. This is a controlled search-strategy comparison; product-form, brand, OCR, Source-QA and rights gates remain mandatory."
+  },
+  "coverage_extension_history": [
+    {
+      "version": "V2.4-CANARY-20",
+      "created_at": "2026-12-11",
+      "manifest_ids": [
+        "MP-0092",
+        "MP-0121",
+        "MP-0127",
+        "MP-0130",
+        "MP-0132",
+        "MP-0133",
+        "MP-0145",
+        "LOCAL-0008",
+        "LOCAL-0033",
+        "LOCAL-0035",
+        "LOCAL-0039",
+        "LOCAL-0041",
+        "LOCAL-0053",
+        "LOCAL-0055",
+        "LOCAL-0056",
+        "LOCAL-0058",
+        "LOCAL-0068",
+        "KBR-01-007",
+        "KBR-01-014",
+        "KBR-02-040"
+      ],
+      "selection_basis": "Fresh PRODUCT_PHOTO_PENDING records from canonical MANIFEST-1110, excluding visible candidate IDs, QA rejects, QA holds and V2.3 strategy attempt IDs.",
+      "note": "Positive aliases are SKU-specific title/path evidence only. Forbidden aliases reject common wrong-form, editorial, recipe and packaging matches. This gate is not image or rights approval."
+    }
+  ]
 }

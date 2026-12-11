@@ -71,10 +71,11 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             SELECT COUNT(*),COUNT(DISTINCT product_id),
                    COUNT(DISTINCT product_id) FILTER (WHERE asset_status='HTML_EMBEDDED'),
                    COUNT(DISTINCT product_id) FILTER (WHERE asset_status='WEBP_READY'),
+                   COUNT(DISTINCT product_id) FILTER (WHERE asset_status IN ('HTML_EMBEDDED','WEBP_READY')),
                    COUNT(DISTINCT product_id) FILTER (WHERE asset_status='REJECTED' OR product_form_status='REJECT' OR visual_brand_status='REJECT')
             FROM public.gramsetu_image_candidates
         """)
-        cand_rows,cand_skus,cand_embedded,cand_webp,cand_rejected=cur.fetchone()
+        cand_rows,cand_skus,cand_embedded,cand_webp,cand_hosted_union,cand_rejected=cur.fetchone()
         cur.execute("""
             SELECT asset_status,COUNT(*),COUNT(DISTINCT product_id)
             FROM public.gramsetu_image_candidates GROUP BY asset_status
@@ -299,6 +300,15 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             "main_html_estimated_img_tags":static_img_tags+visible_count
         })
         image_reconciliation["remaining_hosted_to_1000"]=max(0,1000-hosted_webp_count)
+        image_reconciliation["candidate_ledger_hosted_union_unique_skus"]=cand_hosted_union
+        image_reconciliation["candidate_ledger_hosted_union_not_active_grid"]=max(0,cand_hosted_union-hosted_webp_count)
+        image_reconciliation["reconciliation_note"]=(
+            f"Canonical GitHub status and Neon snapshot reconciled after V7 run {run_id}: "
+            f"active grid {visible_count} visible / {hosted_webp_count} hosted WebP / "
+            f"{external_source_only_count} external-only; {max(0,1000-hosted_webp_count)} hosted previews remain. "
+            f"Neon candidate-ledger hosted union is {cand_hosted_union}; {max(0,cand_hosted_union-hosted_webp_count)} "
+            "historical/hidden candidate SKUs are not selected in the active grid. Rights-cleared, human-approved and production-eligible remain 0."
+        )
         status["image_reconciliation"]=image_reconciliation
         latest=status.get("latest_v7_run",{})
         commons_candidates=[
@@ -340,10 +350,16 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
         search_strategy_version=",".join(sorted(strategy_versions)) or "UNKNOWN"
         latest["search_strategy_version"]=search_strategy_version
         latest["v24_canary_rule_coverage"]=f"{rule_coverage}/{len(requested_ids)}"
+        latest["product_form_gate_version"]=rules_doc.get("version","SKU-FORM-GATES-v7")
+        latest["dashboard_candidates_added"]=len(results.get("published",[]))
+        latest["product_form_rules_count_at_sync"]=len(rule_ids)
         status["latest_v7_run"]=latest
         checkpoint=status.get("latest_execution_checkpoint",{})
         checkpoint.update({
             "at":sync_at,
+            "neon_snapshot_updated_at":sync_at,
+            "candidate_ledger_hosted_union_unique_skus":cand_hosted_union,
+            "candidate_ledger_hosted_union_not_active_grid":max(0,cand_hosted_union-hosted_webp_count),
             "last_image_wave_run_id":int(run_id),
             "last_image_wave_status":("SUCCESS_20_OF_20_SHARDS" if int(results.get("shards_completed",0))==20 and int(results.get("shards_failed",0))==0 else "PARTIAL_OR_FAILED"),
             "last_image_wave_requested_skus":int(results.get("requested_skus",0)),
@@ -381,10 +397,13 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             "candidate_ledger_rows":cand_rows,
             "candidate_ledger_unique_skus":cand_skus,
             "candidate_ledger_webp_ready_unique_skus":cand_webp,
+            "candidate_ledger_html_embedded_unique_skus":cand_embedded,
+            "candidate_ledger_hosted_union_unique_skus":cand_hosted_union,
+            "candidate_ledger_hosted_union_not_active_grid":max(0,cand_hosted_union-hosted_webp_count),
             "media_assets_html_embedded_unique_skus":media_embedded_skus,
             "production_eligible":0,
-            "status":"FULL_PAYLOAD_SYNCED_TO_CANONICAL_STATUS",
-            "note":f"Snapshot payload reconciled from canonical status after V7 run {run_id}: active grid {visible_count} visible / {hosted_webp_count} hosted WebP / {external_source_only_count} external-only; {max(0,1000-hosted_webp_count)} hosted unique SKUs remain. Run-scoped candidate ledger rows are review-only; rights and human approval remain pending."
+            "status":"SNAPSHOT_ACTIVE_GRID_MATCH_LEDGER_HISTORY_RETAINED",
+            "note":f"Snapshot payload synced from canonical status after V7 run {run_id}: active grid {visible_count} visible / {hosted_webp_count} hosted WebP / {external_source_only_count} external-only; {max(0,1000-hosted_webp_count)} hosted unique SKUs remain. Candidate-ledger hosted union is {cand_hosted_union}; {max(0,cand_hosted_union-hosted_webp_count)} historical/hidden SKUs remain outside the active grid by QA/provenance selection. Rights and human approval remain pending."
         })
         status["neon_reconciliation"]=neon
         status["site_status"]=(

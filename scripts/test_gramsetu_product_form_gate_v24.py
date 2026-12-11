@@ -34,12 +34,14 @@ def main():
     cases = json.loads(CASES_PATH.read_text(encoding="utf-8"))
     assert rules.get("fail_closed") is True
     assert rules.get("version") == "SKU-FORM-GATES-v7"
-    assert len(rules.get("rules", [])) == 38
+    assert len(rules.get("rules", [])) == 40
     assert len(cases.get("cases", [])) == 21
     assert len({x.get("product_id") for x in cases["cases"]}) == 21, "Regression cases must have unique product IDs"
     canary_ids = ["MP-0092","MP-0121","MP-0127","MP-0130","MP-0132","MP-0133","MP-0145","LOCAL-0008","LOCAL-0033","LOCAL-0035","LOCAL-0039","LOCAL-0041","LOCAL-0053","LOCAL-0055","LOCAL-0056","LOCAL-0058","LOCAL-0068","KBR-01-007","KBR-01-014","KBR-02-040"]
+    strategy_canary_ids = ["MP-0092","MP-0121","MP-0130","MP-0132","MP-0133","MP-0145","LOCAL-0008","LOCAL-0033","LOCAL-0039","LOCAL-0041","LOCAL-0053","LOCAL-0055","LOCAL-0056","LOCAL-0058","LOCAL-0068","KBR-01-007","KBR-01-014","KBR-02-040","MP-0094","MP-0156"]
     rule_ids = {x.get("product_id") for x in rules["rules"]}
-    assert set(canary_ids).issubset(rule_ids), "V2.4 canary SKU missing an explicit form rule"
+    assert set(canary_ids).issubset(rule_ids), "V2.4 precision canary SKU missing an explicit form rule"
+    assert set(strategy_canary_ids).issubset(rule_ids), "V2.4 strategy canary SKU missing an explicit form rule"
     gate = load_actual_gate()
 
     # Every SKU-specific trigger must be accepted by the real worker function.
