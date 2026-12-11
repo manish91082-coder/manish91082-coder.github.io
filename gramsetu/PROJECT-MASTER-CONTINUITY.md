@@ -381,3 +381,12 @@ Use the v1.0 document's modular-monolith-first, PostgreSQL-backed, server-side A
 The current 1,197 v0.5 records remain seller-unverified/quote-pending seed data; the image pipeline's 1,203 IDs remain a separate identity domain. A controlled exact-ID crosswalk and media rights/approval gate are mandatory. Product division taxonomy, source registry, consented seller claim, transactional workflows, real integrations and production certification are still to be built.
 
 **Version rule:** v1.0.0 is the current product scope baseline. Any future owner-approved scope change requires a versioned amendment and a status/continuity checkpoint.
+
+
+### Data-model and design-system implementation checkpoint — 11 December 2026
+- Detailed Product Architecture v1.0.0 is committed on both main and gramsetu-marketplace-foundation.
+- Marketplace PRODUCT-DATA-MODEL.md is now v0.2 on the marketplace feature branch. It explicitly defines the three division codes, evidence rules, locality scope, discovery channels, Day-Zero data domains and non-orderable reference states.
+- Marketplace README now carries the proposed v1.0 colour tokens: Constitution Blue #173F6B, Forest Green #176B45, Leaf Green #55A66B, Saffron #E99A32, Ivory #FFFDF7 and supporting neutral/food/craft accents.
+- Visual/accessibility verification of the proposed colours is still pending; these are approved design direction tokens, not a completed WCAG audit.
+- No frontend category navigation, taxonomy seed, source registry or migration 0005 has been implemented yet.
+- Next exact action: P1-002, canonical category/subcategory and locality-scope dictionary plus source-registry schema.
