@@ -279,7 +279,6 @@ img,svg{max-width:100%}
 .region-shell{--region-accent:var(--green);position:relative}
 .region-header{border-left:5px solid var(--region-accent);padding-left:14px}
 .region-pattern{height:7px;border-radius:999px;background:linear-gradient(90deg,var(--region-accent),var(--saffron),transparent);opacity:.65;margin:8px 0 18px}
-.region-mal waa{--region-accent:#B85B35}
 .region-malwa{--region-accent:#B85B35}
 .region-nimar{--region-accent:#176B45}
 .region-bundelkhand{--region-accent:#A76D35}
@@ -359,3 +358,25 @@ img,svg{max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media print{.preview-banner,.site-header,.main-nav,.mobile-bottom-nav,.site-footer,.toast-region{display:none!important}.page-shell{padding:0}.panel,.product-card{break-inside:avoid}}
+
+
+/* District and regional cultural skins: illustrative palettes, not claims of authentic artefacts. */
+.region-satpura{--region-accent:#4F7657}
+.region-narmada{--region-accent:#3D7E85}
+.region-malwa .culture-pattern{background-color:#B85B35;background-image:repeating-linear-gradient(45deg,transparent 0 9px,rgba(255,255,255,.28) 9px 11px),repeating-linear-gradient(-45deg,transparent 0 18px,rgba(255,255,255,.18) 18px 20px)}
+.region-nimar .culture-pattern{background-color:#176B45;background-image:repeating-linear-gradient(90deg,transparent 0 10px,rgba(255,255,255,.25) 10px 12px),repeating-linear-gradient(0deg,transparent 0 13px,rgba(255,255,255,.15) 13px 15px)}
+.region-bundelkhand .culture-pattern{background-color:#A76D35;background-image:repeating-linear-gradient(45deg,transparent 0 12px,rgba(255,255,255,.28) 12px 14px),repeating-linear-gradient(-45deg,transparent 0 12px,rgba(255,255,255,.2) 12px 14px)}
+.region-baghelkhand .culture-pattern{background-color:#7656A5;background-image:radial-gradient(rgba(255,255,255,.36) 1.4px,transparent 1.7px);background-size:12px 12px}
+.region-mahakoshal .culture-pattern{background-color:#3B7D87;background-image:repeating-radial-gradient(ellipse at 14px 18px,transparent 0 8px,rgba(255,255,255,.25) 9px 10px,transparent 11px 19px)}
+.region-chambal .culture-pattern{background-color:#7A6444;background-image:repeating-linear-gradient(0deg,transparent 0 7px,rgba(255,255,255,.27) 7px 9px),repeating-linear-gradient(90deg,transparent 0 24px,rgba(255,255,255,.12) 24px 26px)}
+.region-bhopal .culture-pattern{background-color:#285B83;background-image:linear-gradient(45deg,rgba(255,255,255,.18) 25%,transparent 25% 75%,rgba(255,255,255,.18) 75%),linear-gradient(45deg,rgba(255,255,255,.18) 25%,transparent 25% 75%,rgba(255,255,255,.18) 75%);background-position:0 0,9px 9px;background-size:18px 18px}
+.region-satpura .culture-pattern{background-color:#4F7657;background-image:repeating-linear-gradient(135deg,transparent 0 10px,rgba(255,255,255,.24) 10px 12px),radial-gradient(rgba(255,255,255,.2) 1.2px,transparent 1.5px);background-size:auto,14px 14px}
+.region-narmada .culture-pattern{background-color:#3D7E85;background-image:repeating-radial-gradient(ellipse at 0 50%,transparent 0 9px,rgba(255,255,255,.25) 10px 11px,transparent 12px 22px)}
+.region-shell .workspace-banner{border-bottom:4px solid var(--region-accent,var(--saffron))}
+.region-shell .workspace-side .workspace-avatar{background:color-mix(in srgb,var(--region-accent,var(--green)) 12%,white);color:var(--region-accent,var(--green))}
+.region-shell .region-theme-card{border-left:4px solid var(--region-accent,var(--green))}
+.region-shell .workspace-side a.active{background:color-mix(in srgb,var(--region-accent,var(--green)) 11%,white);color:var(--region-accent,var(--green))}
+@media(max-width:760px){
+ .region-shell .workspace-banner{border-bottom-width:3px}
+ .region-shell .region-theme-card{padding:14px}
+}
