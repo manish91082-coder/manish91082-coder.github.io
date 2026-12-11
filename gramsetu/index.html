@@ -138,7 +138,7 @@ async function getNeonSnapshot() {
         if (brand === "PASS") value += 30;
         else if (brand === "PENDING") value += 3;
         const url = String(x.image_url || "");
-        const hosted = url.startsWith("https://manish91082-coder.github.io/gramsetu/") && /\\.webp(?:$|[?#])/i.test(url);
+        const hosted = url.startsWith("https://manish91082-coder.github.io/gramsetu/") && /\.webp(?:$|[?#])/i.test(url);
         if (hosted) value += 20;
         if (status === "HTML_EMBEDDED") value += 5;
         else if (status === "WEBP_READY") value += 4;
