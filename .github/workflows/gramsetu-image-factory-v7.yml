@@ -44,8 +44,8 @@ jobs:
           import json, os
           from pathlib import Path
           cfg=json.loads(Path("gramsetu/parallel-image-factory-v3/EXECUTE-V7.json").read_text(encoding="utf-8"))
-          requested=os.environ["GRAMSETU_REQUEST_MANIFEST"].strip() or canonical
           canonical=str(cfg["manifest_path"])
+          requested=os.environ["GRAMSETU_REQUEST_MANIFEST"].strip() or canonical
           if not requested or requested != canonical:
               raise SystemExit(f"V7_MANIFEST_CONFIG_MISMATCH: input={requested!r} canonical={canonical!r}")
           allowed_prefixes=(
