@@ -42,149 +42,30 @@ def norm(s):
     value=re.sub(r"[^a-z0-9]+"," ",value)
     return re.sub(r"\s+"," ",value).strip()
 def passes_product_form_gate(item,title,page_url):
-    raw_name=item.get("product_name","")
+    # V2.4: unknown SKU forms fail closed. Rules are an explicit allowlist.
+    raw_name=str(item.get("product_name","") or "")
     n=norm(raw_name+" "+english_seed(raw_name))
     t=norm((title or "")+" "+urlparse(page_url or "").path.replace("-"," "))
-    # Product-form gates: broad category overlap is insufficient for these SKUs.
-    rules=[
-      (("regenerative farming kit","regenerative agriculture kit"),("regenerative farming","regenerative agriculture","soil regeneration kit","soil health kit"),("microbit","electronics","smart farming kit","sensor kit","electronic kit")),
-      (("premium gift hamper","gobar gift hamper"),("premium gift hamper","gobar gift hamper","cow dung gift hamper"),("gift box","gift packaging","gift hamper box")),
-      (("bath gel","body wash","shower gel"),("bath gel","body wash","shower gel"),("dishwashing","dish washing","dishwash","utensil soap","dish washing soap")),
-      (("hair tonic","panchagavya hair tonic"),("hair tonic","panchagavya hair tonic"),("hair oil","shampoo","conditioner")),
-      (("yagya platform","yajna platform","havan platform"),("yagya platform","yajna platform","havan platform","havan altar"),("patanjali","retail box","packaging")),
-      (("village wellness kit","panchagavya wellness kit"),("village wellness kit","panchagavya wellness kit","herbal wellness kit"),("gift box","gift hamper","product collection","panchagavya products")),
-      (("toor dal","arhar dal","pigeon pea"),("toor dal","arhar dal","pigeon pea","split pigeon peas"),("yellow lentils","yellow split peas","generic pulses")),
-      (("chana dal","split chickpea","split bengal gram"),("chana dal","split chickpea","split bengal gram"),("whole chickpea","whole chana","lentils nutrition","lentil nutrition")),
-      (("cow dung acoustic panel","gobar acoustic panel","acoustic panel"),("cow dung acoustic panel","gobar acoustic panel","cow dung board","gobar board"),("acoustic guitar","guitar","soundproofing foam")),
-      (("animal bedding","cow dung bedding","livestock bedding"),("animal bedding","cow dung bedding","livestock bedding"),("news article","animal husbandry news","editorial")),
-      (("handmade carpet","handmade rug","gwalior rug"),("handmade carpet","handmade rug","gwalior rug","gwalior carpet"),("ikea","category","carpet collection")),
-      (("barnyard millet","sama rice","samak"),("barnyard millet","sama rice","samak"),("raw paddy","paddy rice","rice flour")),
-      (("foxtail millet","kangni","kakun"),("foxtail millet","kangni","kakun"),("foxtail millet flour","millet flour")),
-      (("sattu","roasted gram flour","roasted chickpea flour"),("sattu","roasted gram flour","roasted chickpea flour"),("besan ladoo","prepared snack")),
-      (("poha","flattened rice","beaten rice"),("poha","flattened rice","beaten rice"),("raw paddy","paddy rice","whole rice grain")),
-      (("buttermilk","chaas","spiced buttermilk"),("buttermilk","chaas","spiced buttermilk"),("lassi","yogurt drink")),
-      (("daliya","broken wheat","cracked wheat"),("daliya","broken wheat","cracked wheat"),("oats","oatmeal")),
-      (("puffed rice","murmura","lai"),("puffed rice","murmura","lai"),("raw paddy","paddy rice","rice grain")),
-      (("khoya","mawa","milk solids"),("khoya","mawa","milk solids"),("barfi","sweet shop","prepared sweet")),
-      (("semolina","sooji","rava"),("semolina","sooji","rava"),("wheat flour","whole wheat")),
-      (("maida","refined wheat flour"),("maida","refined wheat flour"),("whole wheat","atta")),
-      (("cowpea","black eyed peas","lobia"),("cowpea","black eyed peas","lobia"),("chickpea flour","gram flour","besan")),
-      (("vermicompost","worm compost"),("vermicompost","worm compost"),("compost machine","composting machine")),
-      (("fenugreek seeds","methi dana"),("fenugreek seeds","methi dana","methi seed"),("fenugreek powder","fenugreek leaves","kasuri methi")),
-      (("khandsari","raw cane sugar"),("khandsari","raw cane sugar"),("refined white sugar")),
-      (("moth beans","matki"),("moth beans","matki"),("moong","mung","green gram")),
-      (("hing mixture","asafoetida blend","asafoetida hing"),("hing","asafoetida"),("hing dispenser","hing container")),
-      (("garam masala",),("garam masala",),("whole spice assortment","spice rack")),
-      (("vegetable masala",),("vegetable masala",),("vegetable curry recipe","vegetable dish")),
-      (("sambar masala",),("sambar masala",),("sambar recipe","prepared sambar")),
-      (("namkeen masala","snack seasoning"),("namkeen masala","snack seasoning"),("ready snack","namkeen snack")),
-      (("kitchen king masala",),("kitchen king masala",),("kitchen design","kitchenware")),
-      (("papad","papadum","badi","wadi"),("papad","papadum","badi","wadi"),("papad making machine")),
-      (("amla candy","gooseberry candy","amla murabba"),("amla candy","gooseberry candy","amla murabba","gooseberry preserve"),("fresh amla fruit","amla plant")),
-      (("orange juice","orange squash"),("orange juice","orange squash"),("orange tree","orange fruit")),
-      (("guava pulp","guava jam"),("guava pulp","guava jam"),("fresh guava fruit","guava tree")),
-      (("custard apple pulp","sitaphal pulp"),("custard apple pulp","sitaphal pulp"),("whole custard apple fruit","custard apple tree")),
-      (("idli dosa millet mix","idli mix","dosa mix"),("idli dosa millet mix","idli mix","dosa mix","millet mix"),("prepared idli","prepared dosa")),
-      (("flaxseed oil","linseed oil"),("flaxseed oil","linseed oil"),("flax seed","flaxseed meal")),
-      (("soybean oil",),("soybean oil",),("soybean seeds","soybean meal")),
-      (("sesame jaggery chikki","til gur chikki"),("sesame jaggery chikki","til gur chikki","sesame chikki"),("sesame seeds","jaggery block")),
-      (("sunflower oil",),("sunflower oil",),("sunflower seeds","sunflower seed")),
-      (("pearl millet","bajra"),("pearl millet","bajra"),("pearl millet flour","bajra flour")),
-      (("finger millet","ragi","mandua"),("finger millet","ragi","mandua"),("ragi flour","finger millet flour")),
-      (("barley grain","barley"),("barley grain","barley"),("barley flour","barley malt")),
-      (("glass cleaner",),("glass cleaner","window cleaner"),("glass cleaner spray bottle empty")),
-      (("kitchen cleaner",),("kitchen cleaner","kitchen degreaser"),("kitchen cleaning service","cleaning machine")),
-      (("bathroom cleaner",),("bathroom cleaner","bathroom cleaning liquid"),("bathroom cleaning service")),
-      (("floor cleaner",),("floor cleaner","floor cleaning liquid"),("floor cleaning machine","floor cleaning service")),
-      (("toilet cleaner",),("toilet cleaner","toilet cleaning liquid"),("toilet cleaning service")),
-      (("hand wash","handwash"),("hand wash","handwash","liquid hand soap"),("hand wash station","handwashing guide")),
-      (("dishwashing liquid","dishwash liquid","dish soap"),("dishwashing liquid","dishwash liquid","dish soap"),("dish rack","dishwasher machine")),
-      (("liquid laundry detergent","liquid detergent"),("liquid laundry detergent","liquid detergent"),("detergent powder","washing machine")),
-      (("multipurpose cleaner","all purpose cleaner"),("multipurpose cleaner","all purpose cleaner"),("cleaning service","cleaning machine")),
-      (("herbal body wash",),("body wash","shower gel","body cleanser"),("gomutra ark","cow urine ark")),
-      (("havan mix",),("havan mix","havan samagri","havan ingredients","homa mix"),("gobar uple","cow dung cake","fuel cake")),
-      (("eco furniture board",),("furniture board","eco board","fiberboard","fibreboard","cow dung board"),("planter","grow pot","flower pot")),
-      (("dairy nutrition mix",),("dairy nutrition mix","milk nutrition mix","dairy supplement mix"),("facts","article","blog","nutrition facts")),
-      (("pooja kit","puja kit"),("pooja kit","puja kit","worship kit","prayer kit"),("diya only","single diya")),
-      (("milk syrup base",),("milk syrup","dairy syrup","milk concentrate","milk base"),("almond milk orgeat","orgeat syrup")),
-      (("sports nutrition base",),("sports nutrition","sports drink mix","sports protein blend"),("sports association","sports skills","community")),
-      (("natural cow dung paint",),("cow dung paint","gobar paint","natural cow dung paint"),("upla","cow dung cake","fuel cake")),
-      (("export incense base",),("incense base","dhoop base","incense powder","incense raw material"),("incense cone","dhoop cone","finished incense")),
-      (("health drink base",),("health drink","health beverage","nutrition drink","health drink mix"),("health skills","health facts","article","blog")),
-      (("premium havan kit",),("havan kit","hawan kit","havan set","hawan set"),("havan cups only","diya only","dhoop cone only")),
-      (("diya decoration kit",),("diya decoration kit","diya set","decorated diya kit","diya craft kit"),("diya only","single diya")),
-      (("eco art canvas",),("eco art canvas","cow dung canvas","gobar art canvas","canvas art"),("general collection","product collection")),
-      (("eco packaging filler",),("packaging filler","packing filler","protective filler","packaging material"),("business article","news","blog","business making")),
-      (("cow dung charcoal",),("cow dung charcoal","charcoal briquette","cow dung briquette","biochar"),("machine","briquetting machine")),
-      (("cow dung wall panel",),("cow dung wall panel","gobar wall panel","decorative wall panel","wall panel"),("agnihotra yajna","yajna fuel")),
-      (("filtered cow urine",),("filtered cow urine","filtered gomutra","gomutra filtered"),("bbc news","news article","shops in london")),
-      (("wooden lacquer turned toy","wooden lacquer-turned toy"),("toy","spinning top","pull toy","wooden toy"),("rolling pin","kankavati","bowl","plate")),
-      (("leather toy","leather puppet","leather toy puppet"),("leather toy","puppet","marionette","leather puppet"),("upholstery fabric","faux leather fabric","fabric for")),
-      (("terracotta animal","folk toys","terracotta folk toy"),("terracotta toy","animal figurine","folk toy","clay animal","animal toy"),("pottery","flower pot","vase","terracotta pot")),
-      (("lugda","traditional drape"),("lugda","saree","sari","garment drape","wearable drape"),("curtain","drape panel","window panel")),
-      (("red chilli powder","red chili powder","chilli powder","chili powder"),("chilli powder","chili powder","ground chilli","ground chili"),("whole chilli","whole chili","dried whole")),
-      (("jowar flour",),("jowar flour","sorghum flour","jowar"),("rice flour","rice powder")),
-      (("moong dal","mung dal","moong","mung","green gram"),("moong","mung","green gram"),("masoor","red lentil")),
-      (("pickle raw material","raw material for pickle"),("raw mango","pickle ingredients","pickle spice","raw pickle material","pickle masala"),("dill pickle","finished pickle","pickle bucket","pickled cucumber")),
-      (("coffee creamer",),("coffee creamer","powder creamer","liquid creamer","non dairy creamer"),("ceramic","server","jug","pitcher","sauce vessel")),
-      (("milk fudge",),("milk fudge","fudge","barfi","burfi","kalakand"),("milk facts","milk article","m is for milk")),
-      (("chocolate ice cream",),("chocolate ice cream","frozen chocolate dessert"),("chocolate treat","brownie","keto treat")),
-      (("white butter",),("white butter","butter"),("white png","transparent white","white background")),
-      (("dairy protein base",),("dairy protein","milk protein","whey","casein"),("women protein powder","sports supplement","protein guide")),
-      (("rasgulla base","chhena"),("chhena","chenna","paneer","curd cheese"),("rasgulla sweet","rasgulla recipe","finished rasgulla")),
-      (("whipping cream",),("whipping cream","heavy cream","cream for whipping"),("whipped cream topping","ready whipped cream")),
-      (("bamboo bird feeder",),("bird feeder","birdhouse","bird house"),("garden decor products","garden decor ideas")),
-      (("embroidery cap","embroidered cap"),("embroidered cap","embroidery cap","threadwork cap","embroidered hat"),("plain cap","perforated hat")),
-      (("gond painting","gond art"),("gond art","gond painting","tribal painting","folk painting"),("generic wood wall panel","natural wood art wall panel")),
-      (("terracotta toys","terracotta home decor"),("terracotta toy","terracotta decor","terracotta figurine","clay figurine"),("pottery ideas","decor ideas","flower pot")),
-      (("seasonal dal","grain combo","dal grain combo"),("dal combo","pulse combo","grain combo","lentil mix","pulses mix","mixed grains"),("processing equipment","pulses processing")),
-      (("pharma grade gomutra base",),("gomutra base","cow urine base","cow urine extract","gomutra extract"),("ghanvati","tablet","capsule")),
-      (("green gas pack",),("biogas kit","bio cng","compressed biogas","biogas cylinder"),("camping gas","propane","butane","lpg")),
-      (("carbon credit energy unit",),("carbon credit certificate","carbon offset credit","carbon credit token"),("initiative","energy led","offset initiative")),
-      (("green impact combo",),("green impact combo","impact combo kit","eco impact kit"),("impact driver","3d model","cordless tool")),
-      (("university research pack",),("university research pack","research kit","laboratory kit","lab pack"),("wooden spoon","spoon","cutlery")),
-      (("premium liquid bio fertilizer",),("liquid bio fertilizer","biofertilizer","bio fertilizer"),("ammonium sulphate","ammonium sulfate","chemical fertilizer","urea")),
-      (("industrial microbial culture",),("microbial culture","bio culture","bacterial culture","industrial microbial"),("identification system","identification kit")),
-      (("heritage panchgavya series",),("panchgavya series","panchgavya collection","heritage panchgavya"),("pain relief","single pain relief product")),
-      (("gomutra mega value kit",),("gomutra kit","cow urine kit","mega value kit"),("gomutra cow urine","single bottle","ark bottle")),
-      (("raw biogas",),("raw biogas","biogas raw gas","raw bio gas"),("wwe","tonight","spoiler","news")),
-      (("sewage treatment activator",),("sewage treatment activator","effluent treatment bio activator","bio activator"),("separator","screw press","machine")),
-      (("flower crop nutrient",),("flower crop nutrient","flowering plant fertilizer","flower nutrient"),("pics","photos","images","hd")),
-      (("global horticulture pack",),("horticulture pack","nursery pack","garden input pack"),("energy","supply chain","crisis")),
-      (("high value nursery input",),("nursery input","nursery plant nutrient","seedling input"),("high jump","athletics")),
-      (("wooden furniture",),("furniture","chair","table","bed","cabinet","sofa","wardrobe","stool","bench","desk"),("spoon","cutlery","utensil")),
-      (("nimadi dal pithi","dal pithi","pithi"),("dal pithi","nimadi pithi","pithi recipe"),("pulses processing","raw pulses","pulses category")),
-      (("dal bafla","dal baati","dal bati","bafla"),("dal bafla","dal baati","dal bati","bafla"),("pulses processing","raw pulses","pulses category")),
-      (("dal paniye","dal panniye","paniye"),("dal paniye","paniye","alirajpur dal"),("pulses processing","raw pulses","pulses category")),
-      (("eco luxury range",),("eco luxury range","gobar luxury range","cow dung luxury range"),("business making","best out of waste","article","blog")),
-      (("kadaknath chicken",),("kadaknath","black chicken"),("chicken feed","poultry equipment")),
-      (("damoh gram",),("bengal gram","chickpea","gram"),("gram flour","besan")),
-      (("cloth jacket","artisan jacket"),("jacket","coat","outerwear"),("fabric roll","fabric swatch")),
-      (("resort decor pack","resort décor pack"),("resort decor pack","resort gift pack","decor pack","décor pack"),("gobar uple","cow dung cake","fuel cake")),
-      (("panchgavya ultimate master kit",),("panchgavya ultimate master kit","ultimate master kit","panchgavya kit"),("wall hanging","om wall frame","single frame")),
-      (("csr exhibition pack",),("csr exhibition pack","exhibition display pack","display pack","exhibition kit"),("uple","cow dung cake","fuel cake")),
-      (("eco name plate","eco nameplate"),("eco name plate","eco nameplate","cow dung name plate","gobar name plate"),("generic cow dung products","product collection")),
-      (("export retail pack",),("export retail pack","export pack","retail pack"),("raw cow dung","cow dung at","cow dung per piece")),
-      (("flower vase",),("flower vase","vase"),("hanging flower pot","planter","flower pot")),
-      (("sarafa food street assortment",),("food street assortment","street food assortment","food assortment"),("food consulting","training","consulting")),
-      (("basmati rice",),("basmati rice","basmati"),("send sweets","sweet delivery","sweets to usa")),
-      (("vehicle grade bio cng",),("vehicle grade bio cng","bio cng","compressed biogas"),("scheme","university","buses","news")),
-    ]
-    if "lacquerware" in n or "lacquer ware" in n:
-        return (any(x in t for x in ("lacquerware","lacquer ware","lacquered wood","lacquer craft","lacquered craft"))
-                and not any(x in t for x in ("brass","vajra","metal","bronze")))
-    if "poha jalebi" in n or "jalebi poha" in n:
-        return (any(x in t for x in ("poha","flattened rice","beaten rice")) and any(x in t for x in ("jalebi","imarti")) and not any(x in t for x in ("microscope","scientific image")))
-    if "chhena" in n or "rasgulla base" in n:
-        return any(x in t for x in ("chhena","chenna","paneer","curd cheese")) and not any(x in t for x in ("prepared rasgulla","rasgulla sweet","syrup balls"))
-    for triggers,required,forbidden in rules:
-        if any(norm(k) in n for k in triggers):
-            if any(norm(k) in t for k in forbidden):
-                return False
-            return any(norm(k) in t for k in required)
-    # Unsupported SKU product forms fail closed; generic token/category overlap
-    # is never sufficient evidence to publish a candidate.
-    return False
+    product_id=str(item.get("product_id","") or "").strip()
+    rule_path=ROOT/"parallel-image-factory-v3"/"V24-PRODUCT-FORM-RULES.json"
+    try:
+        rule_doc=json.loads(rule_path.read_text(encoding="utf-8"))
+    except (OSError,ValueError,TypeError):
+        return False
+    if rule_doc.get("fail_closed") is not True or rule_doc.get("version")!="SKU-FORM-GATES-v7":
+        return False
+    rules={str(x.get("product_id","")):x for x in rule_doc.get("rules",[]) if isinstance(x,dict)}
+    rule=rules.get(product_id)
+    if not rule:
+        return False
+    expected=[norm(str(x)) for x in rule.get("triggers",[]) if str(x).strip()]
+    forbidden=[norm(str(x)) for x in rule.get("forbidden",[]) if str(x).strip()]
+    if not expected or not t:
+        return False
+    if any(term and term in t for term in forbidden):
+        return False
+    # A positive exact-form alias must be present in the source title or URL path.
+    return any(term and term in t for term in expected)
 
 def toks(s): return {x for x in norm(s).split() if len(x)>2 and x not in STOP}
 def ocr_tokens_with_conf(im):
