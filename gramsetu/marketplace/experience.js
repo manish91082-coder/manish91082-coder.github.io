@@ -345,6 +345,32 @@ import "./app.js";
     if (counter) counter.textContent = number(count) + " / " + number(items.length) + " परिणाम";
     var more = document.getElementById("gs-legacy-more-row");
     if (more) more.innerHTML = count < items.length ? action("और 48 images दिखाएँ", "legacy-load-more", "primary") : '<span class="gs-muted">सभी matching images दिखाई गई हैं।</span>';
+    syncLegacyPaginationPortal();
+  }
+  function syncLegacyPaginationPortal() {
+    var path = hashPath();
+    var active = path.indexOf("workspace/ops/legacy-images") === 0;
+    var source = document.getElementById("gs-legacy-more-row");
+    var portal = document.getElementById("gs-legacy-pagination-portal");
+    if (!active || !source) {
+      if (portal) portal.remove();
+      return;
+    }
+    var button = source.querySelector('[data-gs-action="legacy-load-more"]');
+    if (!button) {
+      if (portal) portal.remove();
+      source.hidden = false;
+      return;
+    }
+    source.hidden = true;
+    if (!portal) {
+      portal = document.createElement("div");
+      portal.id = "gs-legacy-pagination-portal";
+      portal.className = "gs-legacy-pagination-portal";
+      portal.setAttribute("aria-label", "Image gallery pagination");
+      document.body.appendChild(portal);
+    }
+    portal.innerHTML = source.innerHTML;
   }
   function showLegacyImage(asset) {
     var modalRoot = document.getElementById("modal-root") || document.body;
@@ -508,6 +534,7 @@ import "./app.js";
       state.scheduled = false;
       decorateHeader();
       renderWorkspace();
+      syncLegacyPaginationPortal();
       decorateLegacyProductImages();
       decorateHomePhotoStage();
       decoratePublicPage();
