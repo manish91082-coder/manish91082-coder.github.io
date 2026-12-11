@@ -220,3 +220,37 @@ The image pipeline and its existing public dashboard remain untouched. A new Neo
 
 ### Exact next action
 Recover the v0.4 consumer app source/assets if available; otherwise reconstruct the public storefront in \`gramsetu/marketplace/\`. In parallel, prepare a reviewed commerce data dictionary and tenant/RLS model on the isolated development branch. Do not apply schema changes to the existing Neon main branch.
+
+
+---
+
+## 9. Marketplace foundation checkpoint — 11 December 2026
+
+**Workspace:** `gramsetu/marketplace/`  
+**Development branch:** `gramsetu-marketplace-foundation`  
+**Latest observed branch commit before deployment attempt:** `2db7c414a46fea550671dae520216af7157e889d`
+
+### Completed and verified in this checkpoint
+- Dedicated marketplace workspace and README exist; existing `gramsetu/index.html` image-operations dashboard remains separate and untouched.
+- Development-only Neon branch: `br-fancy-credit-bitdm3xt`, project `wild-glitter-21378769`, database `neondb`.
+- Marketplace schema audit: 49 tables; all 49 tables have RLS enabled; 1 view; 43 policies; 95 indexes.
+- Public catalogue view currently has 0 rows. This is expected until approved seller/product data is onboarded.
+- Anonymous role can SELECT the public catalogue view and cannot SELECT orders.
+- Authenticated role has no direct INSERT/UPDATE/DELETE privilege on orders. Order creation must be implemented through a constrained server-side transaction/RPC with authorization and idempotency, not by broad table grants.
+- Neon Data API is active and exposes the `marketplace` schema with anonymous role configured. OpenAPI is disabled; CORS is restricted to `https://manish91082-coder.github.io`.
+- Neon Auth uses Better Auth. Email/password signup is enabled and email verification is required. Trusted origin is the existing GitHub Pages origin.
+- Migration files 0001 and 0002 are recorded in the migration ledger; migration 0003 created the ledger. The database currently reports two ledger entries, not three.
+- Existing image pipeline main branch was checked read-only: `marketplace` schema is absent there; image pipeline tables remain separate and untouched.
+
+### Deployment attempt and blocker
+A Vercel preview deployment was requested for commit `2db7c414a46fea550671dae520216af7157e889d`, branch `gramsetu-marketplace-foundation`, root directory `gramsetu/marketplace`, target `preview`. Vercel rejected the API request with HTTP 429 rate limiting because the connected GitHub API limit was exceeded. No deployment URL or successful build is available. Do not report this preview as deployed.
+
+### Release interpretation
+This is a development database foundation only. The public catalogue is empty; no verified seller/product onboarding, live inventory, secure order API, payment, fulfilment, refund, settlement or production browser E2E is complete. Do not expose it as a live store or switch production traffic.
+
+### Exact next actions
+1. After GitHub/Vercel rate limit recovery, retry only the preview deployment for the exact feature-branch commit and root directory above; inspect build logs and deployed URL.
+2. Run SQL tests for each RLS policy using anonymous, customer, seller, partner, support and admin identities. Verify cross-tenant denial, not only grants.
+3. Review migrations 0001–0003 against the actual schema and correct the migration ledger so every applied migration is represented with reproducible checksums; record migration 0003 via a subsequent migration rather than a self-referential hash.
+4. Seed no fabricated catalogue records. Implement a controlled producer onboarding and product moderation path, then add only evidence-backed test fixtures in a non-production test namespace.
+5. Implement server-side order creation with inventory reservation, immutable price snapshots, idempotency, payment/COD state transitions and audit events before enabling checkout.
