@@ -1,0 +1,213 @@
+{
+  "batch": "GRAMSETU-V2.4-PRECISION-CANARY-20",
+  "created_at": "2026-12-11T12:00:00Z",
+  "source": "Canonical MANIFEST-1110.json; filtered against current status candidate IDs, QA rejects/holds and V2.3 strategy attempts.",
+  "source_library_file_id": "file_00000000fb248211bb165c646f8a970a",
+  "baseline_release": "v1.50 Batch42C",
+  "baseline_total_skus": 1203,
+  "excluded_ai_concept_skus": 93,
+  "requested_skus": 20,
+  "policy": "BRAND-FREE-v2 + SKU-FORM-GATES-v7 + SOURCE-QA-REJECT-v2; review-only, no production promotion.",
+  "items": [
+    {
+      "product_id": "MP-0092",
+      "product_name": "kodo-kutki flour",
+      "category_group": "grains",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "MP-0121",
+      "product_name": "regional chilli pickle",
+      "category_group": "spices",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "MP-0127",
+      "product_name": "garlic seasoning blend",
+      "category_group": "spices",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "MP-0130",
+      "product_name": "mustard oil cake (feed-use classification)",
+      "category_group": "spices",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "MP-0132",
+      "product_name": "toor dal flour",
+      "category_group": "grains",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "MP-0133",
+      "product_name": "ready-to-cook dal mix",
+      "category_group": "grains",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "MP-0145",
+      "product_name": "ready-to-cook pulao mix",
+      "category_group": "grains",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "LOCAL-0008",
+      "product_name": "शाही शिकंजी",
+      "category_group": "local-food",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "LOCAL-0033",
+      "product_name": "बुरहानपुरी दाल-चावल",
+      "category_group": "local-food",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "LOCAL-0035",
+      "product_name": "बुरहानपुरी मावा जलेबी",
+      "category_group": "local-food",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "LOCAL-0039",
+      "product_name": "भोपाली पान",
+      "category_group": "local-food",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "LOCAL-0041",
+      "product_name": "सुरखी की मंगोड़ी",
+      "category_group": "local-food",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "LOCAL-0053",
+      "product_name": "नीमच खसखस ठंडाई",
+      "category_group": "local-food",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "LOCAL-0055",
+      "product_name": "नीमच गोंद पाक",
+      "category_group": "local-food",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "LOCAL-0056",
+      "product_name": "नीमच आमपाक",
+      "category_group": "local-food",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "LOCAL-0058",
+      "product_name": "नीमच मक्के की रबड़ी",
+      "category_group": "local-food",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "LOCAL-0068",
+      "product_name": "कटनी स्वीट कॉर्न",
+      "category_group": "local-food",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "KBR-01-007",
+      "product_name": "प्रोबायोटिक दही (Probiotic Curd)",
+      "category_group": "dairy",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "KBR-01-014",
+      "product_name": "फ्लेवर्ड छाछ (Flavoured Buttermilk)",
+      "category_group": "dairy",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    },
+    {
+      "product_id": "KBR-02-040",
+      "product_name": "बायोमास पेलेट (Biomass Pellet)",
+      "category_group": "gobar",
+      "priority": "P1",
+      "baseline_image_status": "PRODUCT_PHOTO_PENDING",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "evidence_note": null
+    }
+  ]
+}
