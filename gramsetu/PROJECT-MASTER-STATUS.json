@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.4.0",
+  "status_version": "0.5.0",
   "status_date": "2026-12-11",
-  "overall_status": "P1_PRODUCT_ARCHITECTURE_V1_0_INCORPORATED_IMPLEMENTATION_PENDING",
+  "overall_status": "FRONTEND_V1_STATIC_PREVIEW_COMMITTED_TO_MAIN_PUBLIC_HTTP_VERIFICATION_PENDING",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -15,7 +15,38 @@
     "baseline_main_sha_before_master_status_commit": "6b11ad5df6093ca0ebd1f6adb9819074ce96dc8d",
     "existing_public_url": "https://manish91082-coder.github.io/gramsetu/",
     "latest_main_sha_before_platform_audit_update": "b658f52dcc2ef40f2c168cd14b81d298dfbb679a",
-    "latest_master_continuity_commit": "585cfd33551384ade04f9d474ccfc2b19a816339"
+    "latest_master_continuity_commit": "179d4f0539182c8d8d5a1f656aa932907ef0a346",
+    "frontend_preview": {
+      "path": "gramsetu/marketplace/",
+      "expected_url": "https://manish91082-coder.github.io/gramsetu/marketplace/",
+      "source_branch": "main",
+      "source_commit": "cbddba490d4f23e68fa41b4acf0b4038671ef74f",
+      "release_type": "STATIC_FRONTEND_PREVIEW_ONLY",
+      "static_files": [
+        "index.html",
+        "styles.css",
+        "app.js",
+        "catalogue-v0.5.json",
+        "manifest.webmanifest",
+        "icon.svg",
+        "sw.js"
+      ],
+      "support_docs": [
+        "gramsetu/marketplace/README.md",
+        "gramsetu/marketplace/QA-REPORT.md",
+        "gramsetu/marketplace/FRONTEND-IMPLEMENTATION-REPORT-v1.0.md"
+      ],
+      "public_http_status": "NOT_VERIFIED_FROM_CURRENT_RUNTIME_DNS_RESOLUTION_FAILED",
+      "published_to_main": true,
+      "checkout_enabled": false,
+      "auth_enabled": false,
+      "real_forms_enabled": false,
+      "real_ai_provider_connected": false,
+      "payments_enabled": false,
+      "courier_enabled": false
+    },
+    "latest_main_sha_after_frontend_preview": "cbddba490d4f23e68fa41b4acf0b4038671ef74f",
+    "existing_image_operations_dashboard_blob_sha": "41821316795ecbf3a7d82af4286c28c212b26043"
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -114,9 +145,9 @@
     {
       "id": "WS-PRODUCT",
       "name": "Consumer marketplace and product experience",
-      "status": "DISCOVERY_SLICE_QA_PASSED; THREE_DIVISION_PRODUCT_SPEC_V1_0_APPROVED; FULL_UX_AND_TRANSACTIONAL_BUILD_PENDING",
-      "current_phase": "P1/P2",
-      "next_action": "Implement three-division navigation, category/locality facets and reference-only versus orderable listing states in marketplace UI."
+      "status": "FRONTEND_V1_STATIC_PREVIEW_COMMITTED_TO_MAIN; PUBLIC_HTTP_AND_REAL_BROWSER_CONFIRMATION_PENDING; BACKEND_NOT_CONNECTED",
+      "current_phase": "P2",
+      "next_action": "Verify the expected GitHub Pages URL externally, run real Chromium desktop/mobile tests, then iterate UI feedback before backend integration."
     },
     {
       "id": "WS-PLATFORM",
@@ -156,9 +187,9 @@
     {
       "id": "WS-RELEASE",
       "name": "Security, QA, pilot and production deployment",
-      "status": "NOT_READY",
+      "status": "STATIC_FRONTEND_PREVIEW_COMMITTED; NOT_PRODUCTION_READY; HTTP_AND_BROWSER_E2E_PENDING",
       "current_phase": "P8_P9_PLANNED",
-      "next_action": "Isolated preview, real browser E2E, role-based security, transactional tests and consenting human pilot are required."
+      "next_action": "External smoke test and real mobile/desktop E2E; then accessibility/performance checks and controlled demo sessions."
     },
     {
       "id": "WS-DATA",
@@ -177,7 +208,6 @@
   },
   "current_blockers": [
     "Marketplace source and catalogue seed are recovered, but the self-contained 16 MB reference remains demo-only and is not used as production application code.",
-    "Marketplace feature branch has not been merged to main or deployed; existing image-operations dashboard remains protected.",
     "Current consumer UI has no real-browser/device E2E certification.",
     "No commerce API, production authentication, seller KYC/origin evidence workflow, RBAC/RLS or private seller document flow is implemented.",
     "All 1,197 v0.5 seed records are seller-unverified and quote-pending; no record is eligible for live checkout.",
@@ -185,24 +215,27 @@
     "No live inventory, serviceability, cart, checkout, payment/COD, order, courier, return, refund, settlement or support operations.",
     "Franchise levels are a proposed operational design only; no public fees, ROI or earnings claims are approved.",
     "AI recommendations and automations are architecture requirements only; no production AI runtime is connected.",
-    "No browser accessibility audit, security test, load test, backup/restore test or end-to-end pilot transaction has passed."
+    "No browser accessibility audit, security test, load test, backup/restore test or end-to-end pilot transaction has passed.",
+    "Marketplace static UI files are committed to main under gramsetu/marketplace; public GitHub Pages HTTP availability could not be verified from the current runtime because DNS resolution failed.",
+    "Real Chromium/WebKit/mobile device E2E and accessibility audit are not yet run; current 58-route verification used a mocked DOM harness.",
+    "Frontend forms, role dashboards, voice/AI centre are interface demonstrations only; authentication, server submissions, live AI, checkout, payment, notification and delivery APIs are not connected."
   ],
   "next_execution": {
-    "step_id": "P1-002",
-    "title": "Canonical taxonomy, locality and Day-Zero source registry",
+    "step_id": "P2-003",
+    "title": "Published URL verification and real-browser UI acceptance",
     "actions": [
-      "Create a versioned taxonomy dictionary with product-division codes, category/subcategory identifiers, Hindi/English labels, locality scope and required field/compliance profiles.",
-      "Create a canonical Madhya Pradesh locality reference and alias strategy for district/city/town/block/village/pincode discovery.",
-      "Design source registry and private candidate-business intake records with source licence/terms, provenance, refresh date, confidence and consent state.",
-      "Prepare forward-only migration 0005 for product_division, discovery_channels, locality-speciality/craft claims and evidence/source relationships on the isolated Neon development branch.",
-      "Update storefront navigation to show three divisions as separate shopping experiences while sharing one product/SKU/listing identity."
+      "Open https://manish91082-coder.github.io/gramsetu/marketplace/ and verify the actual public response after GitHub Pages deploy completes.",
+      "Verify catalogue JSON fetch, CSS/JS assets, PWA manifest and service worker scope on the published subpath.",
+      "Run Chromium desktop and mobile viewport E2E across the 58 routes, all six role dashboards, form previews, voice fallback, keyboard shortcuts and district-specific skins.",
+      "Run accessibility checks for keyboard focus, screen-reader names, contrast, Devanagari rendering, reduced motion and mobile touch targets.",
+      "Collect owner feedback on visual hierarchy and division/category naming before freezing frontend v1.1.",
+      "After frontend acceptance, implement taxonomy/source registry and authenticated producer onboarding on isolated backend branch; do not enable live checkout yet."
     ],
     "done_when": [
-      "A single test product can be classified into the correct division and optionally more than one discovery channel without duplicate SKU or inventory.",
-      "A public reference record cannot enter checkout.",
-      "A candidate business cannot become a public seller without consent and verification.",
-      "Category, origin/speciality/craft evidence and listing states are represented in versioned schema.",
-      "Tests prove existing image operations and marketplace branches remain isolated."
+      "Public URL returns the actual app shell and loads the full catalogue without MIME/CORS/404 errors.",
+      "Real-browser mobile and desktop test matrix passes with evidence.",
+      "All internal navigation targets work in browser, forms clearly state demo/no submission, and no sensitive data is collected.",
+      "No production transaction action is enabled before backend, legal and security gates."
     ]
   },
   "decisions": [
@@ -252,7 +285,8 @@
     "11 Dec 2026: complete v0.5 1,197-record seed imported to marketplace feature branch; initial responsive discovery UI implemented; source-level and mocked-DOM interaction QA passed; no production transaction path exists.",
     "11 Dec 2026: explicit two-stream governance established. WS-IMAGE remains main-only; WS-MARKETPLACE remains gramsetu-marketplace-foundation-only. Central takeover assigned to this chat; previous image chat should be paused to prevent concurrent writes.",
     "11 Dec 2026: owner clarified three product divisions, urban/local speciality food, MP-wide arts/crafts/handloom, local and home delivery, individual/organisation applications, Day-Zero consented default data, end-to-end automation, revenue/scheme architecture, zero-cost controlled testing and deferred commercial rates. Incorporated in GRAMSETU-PRODUCT-ARCHITECTURE-AND-EXECUTION-PLAN-v1.0.md.",
-    "11 Dec 2026: marketplace feature branch has Product Data Model v0.2 and README design system update; project-wide next execution advanced to P1-002."
+    "11 Dec 2026: marketplace feature branch has Product Data Model v0.2 and README design system update; project-wide next execution advanced to P1-002.",
+    "11 Dec 2026: frontend v1.0 static assets committed to main at gramsetu/marketplace/. Existing gramsetu/index.html image dashboard blob unchanged. Static/route QA passed; external public URL verification and full browser/device E2E remain pending."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
@@ -620,5 +654,96 @@
       "ai_human_oversight": true
     },
     "continuity_contains_v1_link": true
+  },
+  "frontend_implementation": {
+    "version": "1.0.0",
+    "branch": "main",
+    "latest_commit": "cbddba490d4f23e68fa41b4acf0b4038671ef74f",
+    "report_path": "gramsetu/marketplace/FRONTEND-IMPLEMENTATION-REPORT-v1.0.md",
+    "qa_path": "gramsetu/marketplace/QA-REPORT.md",
+    "stack": [
+      "HTML5",
+      "CSS3",
+      "Vanilla JavaScript",
+      "Hash Router",
+      "PWA Manifest",
+      "Service Worker",
+      "Browser Web Speech API"
+    ],
+    "route_families": [
+      "home",
+      "three product divisions",
+      "category/search",
+      "55 MP districts",
+      "product detail",
+      "producer registration preview",
+      "franchise/partner application preview",
+      "customer workspace",
+      "producer workspace",
+      "seller workspace",
+      "local partner workspace",
+      "franchise workspace",
+      "operations console",
+      "AI assistance",
+      "help",
+      "verification",
+      "about",
+      "policies"
+    ],
+    "role_dashboards": [
+      "customer",
+      "producer",
+      "seller",
+      "partner",
+      "franchise",
+      "ops"
+    ],
+    "route_harness": {
+      "checked": 58,
+      "rendered": 58,
+      "failed": 0,
+      "internal_links_inspected": 2430,
+      "franchise_application_form_correct": true,
+      "producer_application_form_correct": true
+    },
+    "catalogue": {
+      "records": 1197,
+      "categories": 16,
+      "districts": 55,
+      "division_counts": {
+        "village_origin": 921,
+        "local_special_foods": 100,
+        "arts_crafts_handloom": 175
+      },
+      "service_only_records": 1,
+      "all_seed_seller_unverified": true,
+      "all_seed_prices_pending": true
+    },
+    "regional_themes": {
+      "districts_mapped": 55,
+      "unmapped": 0,
+      "regional_styles": [
+        "malwa",
+        "nimar",
+        "bundelkhand",
+        "baghelkhand",
+        "mahakoshal",
+        "chambal",
+        "bhopal",
+        "satpura",
+        "narmada"
+      ]
+    },
+    "static_checks": {
+      "javascript_syntax": "PASS",
+      "service_worker_syntax": "PASS",
+      "css_brace_balance": "PASS",
+      "html_language_hindi": "PASS",
+      "manifest_json": "PASS",
+      "service_worker_registration": "PRESENT"
+    },
+    "browser_e2e": "NOT_RUN",
+    "accessibility_audit": "NOT_RUN",
+    "public_http_smoke": "PENDING"
   }
 }
