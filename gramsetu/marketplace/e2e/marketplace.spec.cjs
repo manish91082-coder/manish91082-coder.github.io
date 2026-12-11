@@ -10,7 +10,7 @@ const DIVISIONS = [
 const ROLES = ["customer", "producer", "seller", "partner", "franchise", "ops"];
 
 async function openApp(page) {
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator(".site-header")).toBeVisible();
   await expect(page.locator("#app-main")).toBeVisible();
   await expect(page.locator(".hero h1")).toBeVisible();
