@@ -1,6 +1,6 @@
 # GramSetu 1,000 Hosted Product-Image Completion Plan
 
-Version: GRAMSETU-1000-PREVIEW-RECOVERY-V2.4.3
+Version: GRAMSETU-1000-PREVIEW-RECOVERY-V2.4.4
 Audit date: 11 December 2026
 Repository: manish91082-coder/manish91082-coder.github.io
 Canonical project path: gramsetu/
@@ -30,17 +30,17 @@ Source: canonical GitHub `gramsetu/status.json`, live Neon main snapshot, curren
 |---|---:|
 | Master catalogue | 1,203 SKUs |
 | Eligible image queue | 1,110 SKUs |
-| Active candidate grid | 678 unique SKUs |
-| GitHub-hosted WebP previews in active grid | 586 |
+| Active candidate grid | 676 unique SKUs |
+| GitHub-hosted WebP previews in active grid | 584 |
 | External-only references in active grid | 92 |
-| Remaining to 1,000 active hosted previews | 414 |
+| Remaining to 1,000 active hosted previews | 416 |
 | Repository-wide unique WebP SKU filename IDs | 752 (archive metric only) |
 | Repository WebP file paths | 1,557 |
 | Duplicate/retry WebP paths | 805 |
 | Candidate ledger | 2,825 rows / 796 unique SKUs |
-| Candidate ledger WEBP_READY | 847 rows / 575 unique SKUs |
+| Candidate ledger WEBP_READY | 845 rows / 573 unique SKUs |
 | Candidate ledger HTML_EMBEDDED | 134 rows / 81 unique SKUs |
-| Media-assets ledger | 100 rows / 87 unique SKUs |
+| Media-assets ledger | 102 rows / 89 unique SKUs |
 | Media-assets rows with rights PASS | 0 |
 | Human-approved / production-eligible | 0 / 0 |
 
@@ -145,7 +145,45 @@ The next wave is not automatically authorized by the 4/20 preview yield alone. T
 - Rights-cleared, human-approved and production-eligible stay at zero unless independent evidence and review explicitly change them.
 - Historical/hidden ledger rows remain excluded from active counts unless revalidated.
 
-## 8. New-chat continuity contract
+## 9. Manual pixel/source audit update - 11 December 2026
+
+The four V2.5 WebPs were downloaded from run-scoped GitHub Actions shard artifacts, checked for dimensions and SHA-256, visually inspected at full image resolution and compared with source-page metadata. Canonical report: `gramsetu/parallel-image-factory-v3/runs/48759269059/gallery/MANUAL-PIXEL-SOURCE-QA-AUDIT.json`.
+
+| SKU | QA outcome | Evidence |
+|---|---|---|
+| KBR-01-007 | REJECTED | 500×500 image visibly contains Heritage branding and retail curd tub/package. Not brand-free/product-only. |
+| KBR-01-014 | RETAINED PREVIEW ONLY | 600×800 coriander buttermilk in two glasses, no visible brand. Lifestyle/decorative composition needs product-only review; recipe page licence/creator not documented. |
+| LOCAL-0032 | RETAINED PRODUCT-TYPE REFERENCE | 1200×1600 unbranded banana chips, no logo/text. Commons creator Barthateslisa and CC BY-SA 4.0 recorded. Attribution and ShareAlike obligations must be preserved. Burhanpur origin is not evidenced. |
+| MP-0156 | REJECTED | 1600×1067 samosa meal with two chutney bowls, not an isolated tomato sauce/chutney product. Earlier TradeIndia labelled pouch source remains rejected. |
+
+Neon marks the two rejected SKUs `REJECTED`; their attempt/source history remains in the audit ledger. The two retained records are brand/product-form screen PASS but preview-only. LOCAL-0032 licence metadata is recorded; rights remain PENDING_REVIEW until attribution/ShareAlike obligations are surfaced. KBR-01-014 rights and product-only suitability remain pending.
+
+### Reconciled active-grid baseline after manual QA
+
+| Metric | Current |
+|---|---:|
+| Master catalogue | 1,203 |
+| Eligible refresh queue | 1,110 |
+| Active visible unique SKUs | 676 |
+| Active GitHub-hosted WebP previews | 584 |
+| External-only candidates | 92 |
+| Remaining to 1,000 | 416 |
+| Candidate ledger | 2,825 rows / 796 unique SKUs |
+| Candidate ledger WEBP_READY | 845 rows / 573 unique SKUs |
+| Candidate ledger REMOTE_CANDIDATE | 1,019 rows / 631 unique SKUs |
+| Candidate ledger REJECTED | 795 rows / 383 unique SKUs |
+| Media-assets ledger | 102 rows / 89 unique SKUs |
+| Media-assets HTML-embedded | 87 rows / 81 unique SKUs |
+| Media-assets rights PASS | 0 |
+| Human-approved / production-eligible | 0 / 0 |
+
+The same deterministic selection order used by the V7 Neon reconciler (exclude rejected, then prefer product-form PASS, brand PASS, tracked GitHub WebP and state/timestamp) now yields 676 / 584 / 92. The two rejected SKUs were removed from active selection; no historical rows or files were deleted.
+
+### Dispatch safety correction
+
+The existing auto-retry trigger was still labelled as a V2.3 50-SKU wave despite referring to the completed V2.5 one-canary. It has now been paused. Do not dispatch it. A new 50-SKU immutable manifest is required only after exact-main preflight, 100% SKU-form rule coverage, unused strategy attempts, exact rejected-source exclusions and GitHub/Neon/HTML/Pages reconciliation.
+
+## 10. New-chat continuity contract
 
 Start with this plan, then read:
 - `gramsetu/status.json`
