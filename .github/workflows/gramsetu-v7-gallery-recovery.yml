@@ -55,7 +55,7 @@ jobs:
         run: python scripts/gramsetu_parallel_wave_aggregate_v7.py
       - name: Rebase against latest main without stale status
         run: |
-          git checkout -- gramsetu/status.json
+          git checkout -- gramsetu/status.json gramsetu/index.html gramsetu/candidate-preview-catalogue.html gramsetu/qa-pass-image-catalogue.html
           git fetch origin main
           git rebase origin/main
       - name: Merge recovered run into latest status
@@ -75,7 +75,7 @@ jobs:
           python scripts/gramsetu_sync_v7_neon.py
       - name: Rebase and reconcile immediately before publication
         run: |
-          git checkout -- gramsetu/status.json
+          git checkout -- gramsetu/status.json gramsetu/index.html gramsetu/candidate-preview-catalogue.html gramsetu/qa-pass-image-catalogue.html
           git fetch origin main
           git rebase origin/main
       - name: Re-merge recovery against final latest status

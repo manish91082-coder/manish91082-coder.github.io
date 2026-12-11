@@ -5,7 +5,7 @@
   "expected_shards": 20,
   "candidate_only": true,
   "production_eligible": 0,
-  "purpose": "Reconcile the exact completed V2.4 canary shard artifacts, candidate ledger, canonical status, Neon snapshot, dashboard HTML and continuity without rediscovery or another image search wave.",
-  "trigger_nonce": "v24-canary-reconcile-48750718867-neon-snapshot-watermark-fix",
-  "requested_at": "2026-12-11T09:10:00Z"
+  "purpose": "Retry the exact completed V2.4 canary artifact reconciliation after fixing the recovery workflow's second-rebase dirty-HTML cleanup and strategy-version watermark extraction. No image rediscovery.",
+  "trigger_nonce": "v24-canary-reconcile-48750718867-retry2-clean-rebase-strategy-version-fix",
+  "requested_at": "2026-12-11T09:18:00Z"
 }

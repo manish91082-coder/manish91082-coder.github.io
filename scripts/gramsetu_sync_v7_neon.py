@@ -318,6 +318,8 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             "usable_candidate_images_after_source_qa":len(results.get("published",[])),
             "source_qa_rejected_after_audit":len(source_rejected_ids)
         })
+        latest["search_strategy_version"]=search_strategy_version
+        latest["v24_canary_rule_coverage"]=f"{rule_coverage}/{len(requested_ids)}"
         status["latest_v7_run"]=latest
         # Publish one consistent execution/count watermark to GitHub status and Neon.
         sync_at=datetime.now(timezone.utc).isoformat()
@@ -326,13 +328,16 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
         requested_ids=set()
         strategy_versions=set()
         for report in results.get("reports",[]):
+            report_version=str(report.get("search_diagnostics",{}).get("strategy_version","")).strip()
+            if report_version:
+                strategy_versions.add(report_version)
             for bucket in ("published","pending"):
                 for item in report.get(bucket,[]):
                     if item.get("product_id"):
                         requested_ids.add(str(item["product_id"]))
-            version=str(report.get("search_diagnostics",{}).get("strategy_version","")).strip()
-            if version:
-                strategy_versions.add(version)
+                    version=str(item.get("search_diagnostics",{}).get("strategy_version","")).strip()
+                    if version:
+                        strategy_versions.add(version)
         rule_coverage=len(requested_ids & rule_ids)
         search_strategy_version=",".join(sorted(strategy_versions)) or "UNKNOWN"
         checkpoint=status.get("latest_execution_checkpoint",{})
