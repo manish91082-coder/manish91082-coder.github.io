@@ -324,6 +324,14 @@ test("legacy 584-image Operations library searches, paginates and preserves unma
   const more = page.locator('#gs-legacy-pagination-portal [data-gs-action="legacy-load-more"]');
   await expect(more).toBeVisible();
   await expect(page.locator("#gs-legacy-pagination-portal")).toHaveCSS("position", "fixed");
+  await expect(page.locator("#gs-legacy-pagination-portal")).toHaveJSProperty("tagName", "DIV");
+  const hitTest = await more.evaluate(button => {
+    const portal = button.parentElement;
+    const rect = button.getBoundingClientRect();
+    const top = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return { portalParent: portal.parentElement.tagName, topmostIsButton: top === button || button.contains(top) };
+  });
+  expect(hitTest).toEqual({ portalParent: "HTML", topmostIsButton: true });
   await more.click();
   await expect(screen.locator("[data-gs-legacy-image-card]")).toHaveCount(96);
 
