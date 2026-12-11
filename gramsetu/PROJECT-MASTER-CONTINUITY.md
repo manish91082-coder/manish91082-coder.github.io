@@ -183,3 +183,40 @@ Statewide discovery may be visible earlier, but checkout must be restricted to s
 
 **Current phase:** P0 — baseline recovery and product governance.  
 **Next exact action:** recover or reconstruct the v0.4 storefront source and perform the Neon/backend security audit before implementing live checkout.
+
+
+## 9. Neon backend audit — 11 December 2026
+
+Read-only inspection of the existing Neon project \`gramsetu-media-catalog\` was completed. The production/default branch remains \`main\`; no existing schema, data, auth setting or bucket was modified by this audit.
+
+### Findings
+- Neon project exists on the Free plan; PostgreSQL 17; default branch \`main\` was ready and unprotected at audit time.
+- Existing public schema contains seven tables, all scoped to the image catalogue/continuity dashboard. No consumer, seller, cart, order, payment, fulfilment, franchise, territory or support schema exists.
+- Current image/operations row counts:
+  - \`gramsetu_image_candidates\`: 2,825
+  - \`gramsetu_media_assets\`: 102
+  - \`gramsetu_media_batches\`: 1,549
+  - \`gramsetu_selected_scope_skus\`: 200
+  - \`gramsetu_project_continuity\`: 1
+  - \`gramsetu_public_dashboard_snapshot\`: 1
+  - \`gramsetu_image_policy\`: table exists; row count not needed for the first audit.
+- RLS is enabled on \`gramsetu_public_dashboard_snapshot\` with an anonymous SELECT-only policy. Other public image ledger tables have RLS disabled but their grants are owner-only; no anonymous or authenticated grants were found for them. Do not change these existing policies while starting commerce development.
+- Neon Auth (Better Auth integration) exists. Email/password sign-up is enabled; email verification is not required. Google shared OAuth is listed; phone sign-in and magic link are disabled. Trusted origin currently lists only the existing GitHub Pages host. No auth users or sessions currently exist. This is configuration evidence, not an end-to-end login verification.
+- Storage is enabled. Buckets:
+  - \`gramsetu-review-staging\`: private, 7 objects.
+  - \`gramsetu-review-previews\`: public-read, 32 objects.
+  - \`gramsetu-product-images\`: public-read, 0 objects.
+- Existing project is Free plan. Do not assume the free tier is sufficient for production traffic, auth email, payments, messaging, image delivery, database compute or operational SLAs.
+
+### Architecture decision
+The image pipeline and its existing public dashboard remain untouched. A new Neon branch named \`marketplace-foundation-dev\` was created from the current image-catalogue main branch with no compute, to isolate future marketplace schema work. This branch is development-only and has not been migrated or used for live customer data.
+
+### Security and implementation implications
+1. The existing Neon Auth settings are development settings, not production launch settings. Require verified email or an appropriate verified phone/identity flow before activating a seller or partner account; decide customer sign-in policy separately.
+2. Build commerce tables in a dedicated application schema or isolated project after data-model review. Enable RLS on tenant/user-owned records and define narrow read/write policies. Keep privileged writes behind server-side APIs.
+3. A public product catalogue may expose only a reviewed public projection. Never expose seller KYC, private documents, order PII, internal moderation notes, settlement details or audit-only records.
+4. Keep private seller/KYC uploads separate from public product images; publish product media only after seller permission, product match and rights checks.
+5. Create a dedicated commerce outbox/audit ledger; make order, payment, refund and settlement operations idempotent and reconcilable.
+
+### Exact next action
+Recover the v0.4 consumer app source/assets if available; otherwise reconstruct the public storefront in \`gramsetu/marketplace/\`. In parallel, prepare a reviewed commerce data dictionary and tenant/RLS model on the isolated development branch. Do not apply schema changes to the existing Neon main branch.
