@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.2",
+  "status_version": "0.5.3",
   "status_date": "2026-12-11",
-  "overall_status": "EXPERIENCE_V2_MERGED_MAIN_PAGES_DEPLOYED_MAIN_CHROMIUM_DESKTOP_MOBILE_ACCEPTANCE_22_OF_22_PASS; PRODUCTION_READINESS_BLOCKED",
+  "overall_status": "MARKETPLACE_LEGACY_IMAGE_VISUAL_AUDIT_MERGED_MAIN_PAGES_DEPLOYMENT_SUCCESS_MAIN_DESKTOP_MOBILE_CHROMIUM_ACCEPTANCE_26_OF_26_PASS; PRODUCTION_READINESS_BLOCKED",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -14,14 +14,14 @@
     "existing_image_operations_dashboard": "gramsetu/index.html",
     "baseline_main_sha_before_master_status_commit": "6b11ad5df6093ca0ebd1f6adb9819074ce96dc8d",
     "existing_public_url": "https://manish91082-coder.github.io/gramsetu/",
-    "latest_main_sha_before_platform_audit_update": "b658f52dcc2ef40f2c168cd14b81d298dfbb679a",
+    "latest_main_sha_before_platform_audit_update": "a03d865ea67ce44e6db3294cb7f5f55a5eee19a1",
     "latest_master_continuity_commit": "5b266313b53f3527836dbaec02216ecf0a6cb1ea",
     "frontend_preview": {
       "path": "gramsetu/marketplace/",
       "expected_url": "https://manish91082-coder.github.io/gramsetu/marketplace/",
       "source_branch": "main",
-      "source_commit": "2b10aafef54e438c663d466d459cbc8bd654de33",
-      "release_type": "EXPERIENCE_V2_FRONTEND_SIMULATION_DEPLOYED; NOT_LIVE_COMMERCE",
+      "source_commit": "a03d865ea67ce44e6db3294cb7f5f55a5eee19a1",
+      "release_type": "EXPERIENCE_V2_PLUS_LEGACY_VISUAL_AUDIT_FRONTEND_SIMULATION_DEPLOYED; NOT_LIVE_COMMERCE",
       "static_files": [
         "index.html",
         "styles.css",
@@ -29,14 +29,18 @@
         "catalogue-v0.5.json",
         "manifest.webmanifest",
         "icon.svg",
-        "sw.js"
+        "sw.js",
+        "experience.css",
+        "experience.js",
+        "legacy-hosted-image-manifest.json",
+        "e2e/marketplace.spec.cjs"
       ],
       "support_docs": [
         "gramsetu/marketplace/README.md",
         "gramsetu/marketplace/QA-REPORT.md",
         "gramsetu/marketplace/FRONTEND-IMPLEMENTATION-REPORT-v1.0.md"
       ],
-      "public_http_status": "GITHUB_PAGES_DEPLOYMENT_SUCCESS_48818584412; PUBLIC_FETCH_CONFIRMED_FOR_EXPERIENCE_CSS_JS_AND_IMAGE_REVIEW_MANIFEST_AFTER_DEPLOY",
+      "public_http_status": "GITHUB_PAGES_BUILD_AND_DEPLOY_SUCCESS_48846458665; DIRECT_PUBLIC_CONTENT_FETCH_TIMED_OUT_IN_VERIFICATION_RUNTIME",
       "published_to_main": true,
       "checkout_enabled": false,
       "auth_enabled": false,
@@ -48,7 +52,8 @@
     },
     "latest_main_sha_after_frontend_preview": "2b10aafef54e438c663d466d459cbc8bd654de33",
     "existing_image_operations_dashboard_blob_sha": "41821316795ecbf3a7d82af4286c28c212b26043",
-    "latest_main_sha_before_this_status_update": "2b10aafef54e438c663d466d459cbc8bd654de33"
+    "latest_main_sha_before_this_status_update": "edb45796851a8b39ddd5b77fcc8add189a03236c",
+    "latest_main_sha_after_visual_audit": "edb45796851a8b39ddd5b77fcc8add189a03236c"
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -226,7 +231,8 @@
     "No production authentication, server-side applications, seller KYC/origin evidence, behavioural RBAC/RLS or private seller document flow is implemented.",
     "No live seller-authorized price, inventory, serviceability, cart, checkout, payment/COD, order, courier, return, refund, settlement or customer-support operations.",
     "No production AI runtime is connected; frontend AI screens remain interface demonstrations.",
-    "No production security/penetration, load, backup/restore or end-to-end live business transaction test has passed."
+    "No production security/penetration, load, backup/restore or end-to-end live business transaction test has passed.",
+    "The 584 legacy HTML/GitHub-hosted image previews are a visual catalogue recovery set only; exact hosting and SKU match do not establish seller-photo authenticity or licensing. Seller-photo-verified = 0; rights-cleared = 0; consumer publishing remains gated."
   ],
   "next_execution": {
     "step_id": "P2-004",
@@ -431,10 +437,10 @@
   },
   "marketplace_development": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
-    "branch": "gramsetu-marketplace-foundation",
-    "latest_verified_head": "43f47cbc50ab47ccd1b5970ff0e40ae7eeedfe3f",
-    "merged_to_main": false,
-    "deployed": false,
+    "branch": "main",
+    "latest_verified_head": "edb45796851a8b39ddd5b77fcc8add189a03236c",
+    "merged_to_main": true,
+    "deployed": true,
     "workspace": "gramsetu/marketplace/",
     "files": [
       "README.md",
@@ -444,7 +450,13 @@
       "index.html",
       "styles.css",
       "app.js",
-      "catalogue-v0.5.json"
+      "catalogue-v0.5.json",
+      "experience.css",
+      "experience.js",
+      "legacy-hosted-image-manifest.json",
+      "icon.svg",
+      "sw.js",
+      "e2e/marketplace.spec.cjs"
     ],
     "ui_features": [
       "Hindi-first responsive consumer discovery shell",
@@ -456,7 +468,14 @@
       "24-record pagination",
       "source/evidence product detail dialog",
       "producer and proposed territorial partner/franchise sections",
-      "non-orderable verification/pending states"
+      "non-orderable verification/pending states",
+      "GramSetu SVG logo shared by header and footer",
+      "Constitution Blue / Forest Green / Saffron / Ivory storefront visual styling",
+      "Legacy hosted SKU image integration: 584 indexed, 579 exact catalogue matches, five unmatched held in Operations",
+      "Photo-based home hero, division cards, category tiles, exact SKU product cards and detail previews",
+      "Searchable and filterable 584-image Operations legacy library with pagination and source/rights detail modal",
+      "Mobile viewport-tap verified pagination and image preview modal",
+      "Service-worker cache includes legacy image manifest and viewed image resources"
     ],
     "explicitly_not_implemented": [
       "real accounts/authentication",
@@ -470,12 +489,60 @@
       "AI runtime or live automation",
       "production APIs"
     ],
-    "critical_rule": "Do not replace gramsetu/index.html; that path remains the existing image-operations dashboard."
+    "critical_rule": "Do not replace gramsetu/index.html; that path remains the existing image-operations dashboard.",
+    "visual_audit_v1": {
+      "pull_request": 3,
+      "pull_request_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/3",
+      "merged": true,
+      "merge_commit": "a03d865ea67ce44e6db3294cb7f5f55a5eee19a1",
+      "current_main_after_release_docs": "edb45796851a8b39ddd5b77fcc8add189a03236c",
+      "feature_branch": "gramsetu-marketplace-visual-audit-fix-v1",
+      "feature_branch_browser_run_id": 48845968239,
+      "main_browser_run_id": 48846461824,
+      "main_browser_result": "26_PASSED_0_FAILED",
+      "main_browser_artifact_id": 16557416017,
+      "deployment_run_id": 48846458665,
+      "deployment_status": "SUCCESS",
+      "public_direct_fetch": "TIMED_OUT_IN_VERIFICATION_RUNTIME; NOT_CLAIMED",
+      "legacy_manifest": "gramsetu/marketplace/legacy-hosted-image-manifest.json",
+      "legacy_images": {
+        "unique_sku_images": 584,
+        "exact_github_files_present": 584,
+        "legacy_index_html_references": 155,
+        "exact_current_catalogue_sku_matches": 579,
+        "unmatched_skus": 5,
+        "seller_photo_verified": 0,
+        "rights_cleared": 0,
+        "publishing_policy": "LEGACY_HOSTED_PREVIEW_ONLY; SELLER_AUTHENTICITY_AND_LICENCE_NOT_ESTABLISHED"
+      },
+      "separate_28_image_qa_queue": {
+        "source": "gramsetu/marketplace/image-review-manifest.json",
+        "rights_status": "PENDING_REVIEW",
+        "human_approved": 0,
+        "production_eligible": 0,
+        "status": "UNCHANGED_AND_SEPARATE_FROM_584_LEGACY_PREVIEWS"
+      },
+      "test_coverage": [
+        "header_and_footer_svg_logo_asset_load",
+        "exact_palette_tokens",
+        "three_division_photo_stage",
+        "product_and_category_image_natural_width",
+        "58_routes",
+        "six_role_workspaces",
+        "584_579_5_legacy_image_inventory",
+        "search",
+        "pagination",
+        "preview_detail_modal",
+        "mobile_viewport_taps"
+      ],
+      "existing_dashboard_unchanged": true,
+      "production_ready": false
+    }
   },
   "latest_qa": {
     "date": "2026-12-11",
     "report_path": "gramsetu/marketplace/QA-REPORT.md",
-    "report_commit": "6b368dbf5c30a3a514af01a15253953e779c4ae4",
+    "report_commit": "5501569a72014753a6efee4105c0af0c58bb90b2",
     "test_types": {
       "javascript_syntax": "PASS",
       "css_brace_balance": "PASS",
@@ -492,19 +559,19 @@
         "product_details_and_source_link": "PASS",
         "women_shg_tile_to_producer_section": "PASS"
       },
-      "real_chromium_or_webkit_e2e": "MAIN_EXPERIENCE_V2_CHROMIUM_DESKTOP_MOBILE_22_OF_22_PASS; WEBKIT_AND_PHYSICAL_DEVICE_TESTS_PENDING",
+      "real_chromium_or_webkit_e2e": "MAIN_DESKTOP_MOBILE_CHROMIUM_26_OF_26_PASS; WEBKIT_AND_PHYSICAL_DEVICE_TESTS_PENDING",
       "backend_integration": "NOT_RUN",
       "security_penetration": "NOT_RUN",
       "accessibility_audit": "AXE_AUTOMATED_SCAN_EXECUTED_ON_3_SCREENS; MANUAL_SCREEN_READER_CONTRAST_AND_DEVICE_REVIEW_PENDING",
       "load_test": "NOT_RUN",
-      "public_http_smoke": "GITHUB_PAGES_DEPLOYMENT_SUCCESS; PUBLIC_EXPERIENCE_ASSETS_FETCHED_AFTER_DEPLOY"
+      "public_http_smoke": "GITHUB_PAGES_BUILD_AND_DEPLOY_SUCCESS_48846458665; DIRECT_PUBLIC_CONTENT_FETCH_TIMED_OUT_AND_IS_NOT_CLAIMED"
     },
-    "conclusion": "EXPERIENCE_V2_MERGED_MAIN_PAGES_DEPLOYED_MAIN_CHROMIUM_ACCEPTANCE_PASS; NOT_PRODUCTION_READY",
-    "browser_run_id": 48818586853,
-    "browser_test_commit": "2b10aafef54e438c663d466d459cbc8bd654de33",
-    "browser_result": "22_PASSED_0_FAILED",
-    "browser_artifact_id": 16539597322,
-    "deployment_run_id": 48818584412,
+    "conclusion": "LEGACY_HOSTED_IMAGE_VISUAL_AUDIT_MERGED_MAIN_PAGES_DEPLOYMENT_SUCCESS_MAIN_CHROMIUM_DESKTOP_MOBILE_26_OF_26_PASS; NOT_PRODUCTION_READY",
+    "browser_run_id": 48846461824,
+    "browser_test_commit": "a03d865ea67ce44e6db3294cb7f5f55a5eee19a1",
+    "browser_result": "26_PASSED_0_FAILED",
+    "browser_artifact_id": 16557416017,
+    "deployment_run_id": 48846458665,
     "deployment_result": "SUCCESS"
   },
   "workstream_governance": {
@@ -682,7 +749,7 @@
   "frontend_implementation": {
     "version": "1.0.0",
     "branch": "main",
-    "latest_commit": "2b10aafef54e438c663d466d459cbc8bd654de33",
+    "latest_commit": "a03d865ea67ce44e6db3294cb7f5f55a5eee19a1",
     "report_path": "gramsetu/marketplace/FRONTEND-IMPLEMENTATION-REPORT-v1.0.md",
     "qa_path": "gramsetu/marketplace/QA-REPORT.md",
     "stack": [
@@ -766,9 +833,9 @@
       "manifest_json": "PASS",
       "service_worker_registration": "PRESENT"
     },
-    "browser_e2e": "PASS_22_OF_22_MAIN_DESKTOP_AND_MOBILE_CHROMIUM",
+    "browser_e2e": "PASS_26_OF_26_MAIN_DESKTOP_AND_MOBILE_CHROMIUM",
     "accessibility_audit": "AXE_AUTOMATED_SCAN_EXECUTED_ON_HOME_PRODUCER_APPLICATION_AND_CUSTOMER_WORKSPACE; MANUAL_REVIEW_PENDING",
-    "public_http_smoke": "GITHUB_PAGES_DEPLOYMENT_SUCCESS; PUBLIC_EXPERIENCE_CSS_JS_AND_IMAGE_MANIFEST_FETCHED_AFTER_DEPLOY",
+    "public_http_smoke": "GITHUB_PAGES_BUILD_AND_DEPLOY_SUCCESS_48846458665; DIRECT_PUBLIC_CONTENT_FETCH_TIMED_OUT_AND_IS_NOT_CLAIMED",
     "browser_qa": {
       "workflow_path": ".github/workflows/gramsetu-marketplace-browser-e2e.yml",
       "test_path": "gramsetu/marketplace/e2e/",
@@ -889,7 +956,24 @@
         "manual_review": "PENDING"
       },
       "physical_devices_and_webkit": "PENDING",
-      "backend": "NOT_CONNECTED"
+      "backend": "NOT_CONNECTED",
+      "legacy_visual_audit_v1": {
+        "pull_request": 3,
+        "merged": true,
+        "merge_commit": "a03d865ea67ce44e6db3294cb7f5f55a5eee19a1",
+        "browser_run_id": 48846461824,
+        "browser_result": "26_PASSED_0_FAILED",
+        "artifact_id": 16557416017,
+        "deployment_run_id": 48846458665,
+        "deployment_status": "SUCCESS",
+        "legacy_images": 584,
+        "exact_catalogue_matches": 579,
+        "unmatched": 5,
+        "rights_cleared": 0,
+        "seller_photo_verified": 0,
+        "manifest_path": "gramsetu/marketplace/legacy-hosted-image-manifest.json",
+        "publishing_policy": "PREVIEW_ONLY_NOT_SELLER_VERIFIED_OR_RIGHTS_CLEARED"
+      }
     }
   },
   "last_updated": "2026-12-11"
