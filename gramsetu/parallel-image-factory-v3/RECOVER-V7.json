@@ -1,11 +1,11 @@
 {
-  "request_id": "gramsetu-v24-strategy-reconcile-48755561616",
+  "request_id": "gramsetu-v24-strategy-reconcile-48755561616-retry2",
   "source_run_id": 48755561616,
   "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-20261211T093541Z.json",
   "expected_shards": 20,
   "candidate_only": true,
   "production_eligible": 0,
-  "purpose": "Reaggregate all 20 original V2.4 Openverse/Commons strategy shard artifacts after shard 15 dependency-install retry succeeded. Reconcile the complete run into GitHub status, HTML, Neon and Pages. No image rediscovery.",
-  "trigger_nonce": "v24-strategy-reconcile-48755561616-after-shard15-retry",
-  "requested_at": "2026-12-11T09:42:00Z"
+  "purpose": "Reaggregate all 20 original V2.4 Openverse/Commons strategy shard artifacts after shard 15 retry. Recovery workflow now resets all generated tracked/untracked outputs to latest main before re-aggregation, avoiding dirty-tree rebase failure. No image rediscovery.",
+  "trigger_nonce": "v24-strategy-reconcile-48755561616-reset-clean-retry2",
+  "requested_at": "2026-12-11T09:44:00Z"
 }
