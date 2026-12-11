@@ -46,3 +46,11 @@ Batch `GRAMSETU-V7-RUN-48708943255` has `embedded_assets=21`, but those are cand
 
 ## Execution gate
 STOP expansion beyond the next controlled V2.4 precision canary until B1-B8 are closed or explicitly reclassified. Preserve historical retries and rejected candidates. Rights clearance and human approval remain a separate mandatory production gate.
+
+## Follow-up 2026-12-11 (latest audit)
+- Green fail-closed validation: V2.4 worker commit `b9b8c41a19aacf921f04f4f6c58e382d09fb3bbe`, preflight run `48733529293` SUCCESS. The worker compilation and policy checks passed with unknown product-form SKUs defaulting to REJECT.
+- Follow-up preflight assertion initially failed because its own function-boundary locator used an escaped newline literal. Corrected workflow commit `105f6e07a80e587905c5825dd1d5a715adf2fadb`; run `48733717953` is in progress at latest check.
+- Stale-generation selector fix: commit `6e30d430c779ef182f2f26e020b74129866c9e72`. It no longer merges old Neon candidates into newer GitHub `status.json`. It filters rejected candidates and uses deterministic QA/hosted-image ranking inside the selected generation.
+- HTML fallback counters were refreshed in commit `2f5ad6d581fc25d6692bece15ca6bdce594bdd7e`; Pages deploy `48733259736` SUCCESS. Current counters are 1,203 master SKUs, 1,110 queue, 200 selected, 7 staged, 681 visible, 587 hosted, 94 external-only; production approved 0.
+- GitHub status still says updated_at `2026-12-11T04:53:22.948Z`; Neon snapshot current row remains `2026-12-11T04:03:38.089Z`. Neon was not written during this audit, so B1 remains OPEN.
+- Full source-title audit found 21 new gallery candidates with clear semantic mismatches; at least 10 clear mismatches were identified in status. All V2.3 candidates remain non-production and require product-form/visual review.
