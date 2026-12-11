@@ -25,7 +25,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   page.on("response", response => {
     const pathname = new URL(response.url()).pathname;
     const file = pathname.split("/").pop();
-    if (["index.html", "styles.css", "app.js", "catalogue-v0.5.json", "manifest.webmanifest", "icon.svg", "sw.js"].includes(file)) {
+    if (["index.html", "styles.css", "experience.css", "app.js", "experience.js", "catalogue-v0.5.json", "image-review-manifest.json", "manifest.webmanifest", "icon.svg", "sw.js"].includes(file)) {
       responses.set(file, response.status());
     }
   });
@@ -34,7 +34,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   await page.waitForLoadState("networkidle");
 
   const health = await page.evaluate(async () => {
-    const files = ["./index.html", "./styles.css", "./app.js", "./catalogue-v0.5.json", "./manifest.webmanifest", "./icon.svg", "./sw.js"];
+    const files = ["./index.html", "./styles.css", "./experience.css", "./app.js", "./experience.js", "./catalogue-v0.5.json", "./image-review-manifest.json", "./manifest.webmanifest", "./icon.svg", "./sw.js"];
     const assets = await Promise.all(files.map(async file => {
       try {
         const response = await fetch(file, { cache: "no-store" });
@@ -47,6 +47,8 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
     const catalogue = await catalogueResponse.json();
     const manifestResponse = await fetch("./manifest.webmanifest", { cache: "no-store" });
     const manifest = await manifestResponse.json();
+    const imageReviewResponse = await fetch("./image-review-manifest.json", { cache: "no-store" });
+    const imageReview = await imageReviewResponse.json();
     return {
       assets,
       catalogue: {
@@ -56,6 +58,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
         uniqueIds: new Set((catalogue.records || []).map(row => row.id)).size
       },
       manifest: { status: manifestResponse.status, name: manifest.name },
+      imageReview: { status: imageReviewResponse.status, count: imageReview.assets?.length, allRightsPending: (imageReview.assets || []).every(asset => asset.rights_status === "PENDING_REVIEW"), humanApproved: imageReview.human_approved_count, productionEligible: imageReview.production_eligible_count },
       serviceWorkerSupported: "serviceWorker" in navigator
     };
   });
@@ -66,6 +69,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   expect(health.catalogue).toEqual({ records: 1197, categories: 16, districts: 55, uniqueIds: 1197 });
   expect(health.manifest.status).toBe(200);
   expect(health.manifest.name).toContain("GramSetu");
+  expect(health.imageReview).toEqual({ status: 200, count: 28, allRightsPending: true, humanApproved: 0, productionEligible: 0 });
   expect(health.serviceWorkerSupported).toBeTruthy();
 
   await page.waitForFunction(async () => {
@@ -80,6 +84,9 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
 
   expect(responses.get("app.js")).toBe(200);
   expect(responses.get("styles.css")).toBe(200);
+  expect(responses.get("experience.js")).toBe(200);
+  expect(responses.get("experience.css")).toBe(200);
+  expect(responses.get("image-review-manifest.json")).toBe(200);
   expect(responses.get("catalogue-v0.5.json")).toBe(200);
 });
 
@@ -116,6 +123,7 @@ test("all six role workspaces render without pretending to authenticate", async 
     await expect(page.locator(".workspace-banner h2"), role).toBeVisible();
     await expect(page.locator(".workspace-profile small")).toContainText("login जुड़ा नहीं");
     await expect(page.locator(".workspace-content")).toBeVisible();
+    await expect(page.locator("#gs-workspace-experience")).toBeVisible();
   }
 });
 
@@ -186,4 +194,68 @@ test("accessibility audit evidence is captured for the home page and key applica
     contentType: "application/json"
   });
   expect(reports).toHaveLength(3);
+});
+
+
+const WORKSPACE_PAGES = {
+  customer: ["overview", "orders", "wishlist", "addresses", "support"],
+  producer: ["overview", "profile", "application", "products", "orders", "settlements", "verification"],
+  seller: ["overview", "products", "add-product", "inventory", "orders", "service-area", "billing"],
+  partner: ["overview", "tasks", "coverage", "deliveries", "settlement", "training"],
+  franchise: ["overview", "territories", "application", "operations", "billing", "training"],
+  ops: ["overview", "verification", "catalogue", "media-review", "orders", "logistics", "finance", "partners", "ai", "audit", "system"]
+};
+
+test("every role tab opens a populated product-style screen", async ({ page }) => {
+  await openApp(page);
+
+  for (const [role, tabs] of Object.entries(WORKSPACE_PAGES)) {
+    for (const tab of tabs) {
+      await page.evaluate(value => { location.hash = "#/workspace/" + value.role + "/" + value.tab; }, { role, tab });
+      const screen = page.locator("#gs-workspace-experience");
+      await expect(screen, role + "/" + tab).toBeVisible();
+      await expect(screen.locator(".gs-page-head h2")).not.toBeEmpty();
+      await expect(screen.locator(".gs-experience-banner")).toContainText("डेमो मोड");
+      const text = await screen.innerText();
+      expect(text.length, role + "/" + tab + " should not render a blank placeholder").toBeGreaterThan(120);
+    }
+  }
+});
+
+test("operations image review shows 28 SKU-matched previews with rights warnings", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/ops/media-review"; });
+  await expect(page.locator("#gs-workspace-experience")).toBeVisible();
+  await expect(page.locator("#gs-workspace-experience")).toContainText("PENDING_REVIEW");
+  const cards = page.locator("[data-gs-image-card]");
+  await expect(cards).toHaveCount(28);
+  await expect(page.locator(".gs-image-warning")).toContainText("Human approval");
+  const imageState = await page.locator("[data-gs-image-card] img").evaluateAll(images => ({
+    count: images.length,
+    loaded: images.filter(img => img.complete && img.naturalWidth > 0).length
+  }));
+  expect(imageState.count).toBe(28);
+  expect(imageState.loaded).toBe(28);
+});
+
+test("dashboard dropdowns have usable defaults and demo forms remain local only", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/producer/application"; });
+  await expect(page.locator("#gs-workspace-experience")).toBeVisible();
+  const fields = page.locator("#gs-workspace-experience form[data-gs-form] select");
+  const count = await fields.count();
+  expect(count).toBeGreaterThanOrEqual(4);
+  for (let i = 0; i < count; i++) {
+    await expect(fields.nth(i)).not.toHaveValue("");
+  }
+  await expect(page.locator("#gs-district")).toHaveValue("Ujjain");
+  await page.locator("#gs-workspace-experience form[data-gs-form] button[type=submit]").click();
+  await expect(page.locator(".gs-form-result")).toContainText("कोई जानकारी server पर नहीं भेजी गई");
+});
+
+test("utility navigation and regional default are present", async ({ page }) => {
+  await openApp(page);
+  await expect(page.locator(".gs-utility-strip")).toBeVisible();
+  await expect(page.locator(".gs-utility-strip")).toContainText("Ujjain");
+  await expect(page.locator('.gs-utility-strip a[href="#/workspaces"]')).toBeVisible();
 });
