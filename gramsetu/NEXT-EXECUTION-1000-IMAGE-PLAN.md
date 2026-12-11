@@ -47,7 +47,7 @@ Latest Pages deployment: **48752675229 SUCCESS** for published reconciliation co
 ## 5. Next execution: V2.4 Openverse/Commons strategy canary
 The next 20-SKU strategy cohort is explicitly rule-gated:
 - 18 SKUs that returned no clean match in the V7-LEGACY precision canary and have no prior strategy-version attempt: `MP-0092`, `MP-0121`, `MP-0130`, `MP-0132`, `MP-0133`, `MP-0145`, `LOCAL-0008`, `LOCAL-0033`, `LOCAL-0039`, `LOCAL-0041`, `LOCAL-0053`, `LOCAL-0055`, `LOCAL-0056`, `LOCAL-0058`, `LOCAL-0068`, `KBR-01-007`, `KBR-01-014`, `KBR-02-040`.
-- 2 additional fresh, rule-covered SKUs: `MP-0094` and `MP-0156`.
+- 2 additional fresh, rule-covered SKUs: `MP-0094` and `MP-0156`. MP-0156 has a manual rejection for one prior source URL; the dispatcher must keep the SKU eligible for alternative-source discovery while carrying that exact rejected URL into the manifest exclusion list.
 - The two already-hosted review candidates from the previous canary are excluded.
 - Every manifest item must carry `search_strategy_version: OPENVERSE-COMMONS-V2.4`. The dispatcher must fail closed if a selected SKU has no V2.4 rule or if fewer than 20 rule-covered SKUs remain.
 - The dispatcher is configured for one 20-SKU canary only. After dispatch, it must not fall through to a legacy retry wave or auto-scale.

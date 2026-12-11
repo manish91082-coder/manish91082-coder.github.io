@@ -157,6 +157,8 @@ jobs:
           assert "BLOCKED_V24_RULE_COVERAGE_INSUFFICIENT" in dispatcher
           assert "NO_STRATEGY_CANARY_ALREADY_DISPATCHED" in dispatcher
           assert "sku_form_rule_coverage" in dispatcher
+          assert "manual_rejected_source_urls" in dispatcher
+          assert "if pid in hosted_preview_ids or pid in terminal_qa_hold_ids or pid in source_qa_hold_ids:" in dispatcher
           assert 'startswith("OPENVERSE-COMMONS-V2")' in worker
           assert "runs-on: ubuntu-24.04" in factory
           assert "tesseract-ocr" in factory and "tesseract --list-langs" in factory

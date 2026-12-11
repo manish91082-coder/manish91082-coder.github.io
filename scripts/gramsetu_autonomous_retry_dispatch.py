@@ -266,7 +266,10 @@ if strategy_wave_requested and not strategy_canary_state.get("dispatched"):
         prior_strategy_attempted.update(str(pid) for pid in version_attempts)
     candidates=[]
     for pid,item in master_by_id.items():
-        if pid in hosted_preview_ids or pid in terminal_qa_hold_ids or pid in manual_qa_rejected_ids or pid in source_qa_hold_ids:
+        # Manual source rejection is URL-scoped, not a terminal SKU rejection.
+        # The exact rejected URLs are copied into the manifest and excluded by the worker;
+        # the SKU remains eligible for a different source.
+        if pid in hosted_preview_ids or pid in terminal_qa_hold_ids or pid in source_qa_hold_ids:
             continue
         if pid in prior_strategy_attempted:
             continue
