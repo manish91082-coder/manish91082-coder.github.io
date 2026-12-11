@@ -87,3 +87,55 @@ STOP expansion beyond the next controlled V2.4 precision canary until B1-B8 are 
 - Latest actual image-producing run remains 48708943255; there is no V2.4 image-producing run yet.
 - Rule coverage is 18 SKUs only. Prepare rules for the next eligible 20 IDs before dispatch. Do not fire the existing V2.3 trigger.
 - Canonical execution instructions: gramsetu/NEXT-EXECUTION-1000-IMAGE-PLAN.md.
+
+
+## Superseding live audit - V2.4/V2.5 checkpoint, 11 December 2026
+
+This section supersedes the older counts and state statements above where they conflict. The older observations remain historical evidence.
+
+### Current reconciled baseline
+
+- Latest published gallery/status main SHA at the time of audit: `72fc58b327a72c4c94c92190a7e5a35772d5ccbc`.
+- Active grid: 678 visible / 586 GitHub-hosted WebP / 92 external-only / 414 remaining to 1,000.
+- Neon current snapshot: 678 / 586 / 92 / 414; snapshot updated `2026-12-11T10:01:03.592Z`, GitHub status payload timestamp `2026-12-11T10:01:07.141386Z`.
+- Neon candidate ledger: 2,825 rows / 796 unique SKUs; WEBP_READY 847 rows / 575 unique; HTML_EMBEDDED 134 rows / 81 unique.
+- GitHub repo archive: 1,557 WebP paths / 752 unique filename IDs / 805 duplicate-or-retry paths. These are not active-grid counts.
+- Media-assets ledger: 100 rows / 87 unique SKUs, 81 unique HTML-embedded SKUs, rights PASS 0; latest update `2026-12-07T07:33:03.939Z`. The table remains stale and must not be conflated with the refreshed candidate ledger.
+- Production eligible, human-approved and rights-cleared remain 0.
+
+### V2.4 canary and aggregate failure
+
+- Executed V2.4 strategy manifest: `MANIFEST-STRATEGY-V2-CANARY-20261211T093541Z.json`, with explicit `OPENVERSE-COMMONS-V2.4` strategy field per SKU.
+- Run `48755561616`: prepare and V2.4 regression gate SUCCESS; all 20/20 discovery shards SUCCESS; 1 review-only WebP, 19 no-clean-match/pending, 0 source-QA rejects.
+- Aggregate job FAILED specifically at `Rebase before merging run status`; subsequent status merge, final Neon sync and gallery publication steps were skipped. Preserve this failed outcome. The Neon candidate ledger has one run-scoped WEBP_READY row for that run from shard-level sync.
+- Do not replay the one-canary V2.4 attempt.
+
+### V2.5 publication
+
+- Run `48759269059`: 20/20 shards SUCCESS; 4 review-only WebP candidates; 16 no-clean-match/pending; 0 source-QA rejects; 0 production-eligible.
+- Aggregate and final Neon sync SUCCESS. Pages deployment `48759610050` SUCCESS for commit `72fc58b327a72c4c94c92190a7e5a35772d5ccbc`.
+- Four run-scoped candidates: `KBR-01-007`, `KBR-01-014`, `LOCAL-0032`, `MP-0156`. All four remain visual_brand_status=PENDING, product_form_status=PENDING, rights_status=UNKNOWN.
+- Source review concerns: BigBasket title identifies Heritage brand and no licence; KBR-01-014 is a food-blog source with no licence; LOCAL-0032 is generic Commons banana chips, with no evidence of Burhanpur provenance; MP-0156 is a samosa-with-chutney scene rather than an isolated sauce/chutney product. Treat all four as candidate previews only.
+- Batch `embedded_assets=4` is gallery/candidate bookkeeping, not a count of rights-cleared production embeds.
+
+### Blocker state changes
+
+- B1 [RESOLVED FOR CURRENT SNAPSHOT] GitHub active-grid counts and Neon current snapshot agree at 678/586/92/414 with a 3.55-second timestamp difference. Keep checking exact run/SHA watermark on future waves.
+- B2 [OPEN] Candidate selection still needs source/pixel review. The four V2.5 candidate source records above are not enough to establish exact product-only suitability.
+- B3 [RESOLVED HISTORICALLY; EXACT-HEAD GATE OPEN] The V2.4 regression runner passes in the canary prepare job. However, at audit time the newest main SHA `72fc58b327a72c4c94c92190a7e5a35772d5ccbc` had no exact-SHA V7 Code Preflight. Latest preflight `48759111221` was SUCCESS on older SHA `e7e7fe5bd91a94d86ecdf13694f9c30ca274400b`. Require exact-head preflight after the final documentation/status commits.
+- B4 [OPEN] Candidate ledger remains a historical multi-attempt table: 2,825 rows / 796 unique SKUs. Active selection must continue to exclude hidden/rejected/history records.
+- B5 [OPEN] HTML first-paint fallback counters need a single canonical payload and an explicit stale/fallback state.
+- B6 [OPEN] Media-assets ledger remains at 100 rows / 87 unique SKUs with latest update 7 Dec and rights PASS 0. Candidate discovery has moved ahead of this ledger.
+- B7 [RESOLVED FOR CURRENT CANARY COHORT] Current V2.4 rule file has 41 unique SKU rules; V2.4 cohort coverage is 20/20; 21 regressions include 10 REJECT and 11 REVIEW_REQUIRED; worker test passed in run 48755561616. This does not mean the whole 1,110-SKU queue is mapped.
+- B8 [OPEN; SEMANTICS RECLASSIFIED] The V2.5 batch's four gallery candidates are review-only previews. Its `embedded_assets=4` value is not production/media-ledger approval.
+- B9 [OPEN] V2.4 aggregate rebase failure at run 48755561616 remains a known historical coordination defect. V2.5 later aggregated and published successfully, but do not rewrite the V2.4 job outcome; inspect future rebase steps and stop on a repeat conflict.
+
+### Execution gate
+
+Do not start a 50-SKU wave until:
+1. exact-main V7 Code Preflight is green;
+2. the four preview sources pass pixel, exact-form, brand and provenance review or are removed from active selection;
+3. candidate ledger, media-assets ledger, HTML, GitHub status, Neon snapshot and Pages are reconciled;
+4. a new immutable 50-SKU cohort has 100% explicit SKU-form rule coverage, no duplicate/exhausted strategy attempt and exact rejected-URL exclusions.
+
+Do not dispatch the stale V2.3 scale-50 trigger. Preserve rights, human-approval and product-only gates. No automatic production promotion.
