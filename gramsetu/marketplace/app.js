@@ -135,7 +135,7 @@ function workspaceContent(role,sub){
   return `<div class="panel"><div class="panel-head"><h3>${titles[sub]||"Operations"}</h3><span class="pill pending">0 live record</span></div>${no}</div>`;
  }
  if(role==="seller"&&sub==="add-product")return `<div class="panel">${form("product","नया उत्पाद जोड़ें","यह केवल product entry का frontend flow है। Listing server पर नहीं बनेगी।")}</div>`;
- if((role==="producer"&&(sub==="application"||sub==="profile"))||(role==="franchise"&&sub==="application")||(role==="partner"&&sub==="tasks"&&false))return `<div class="panel">${form("producer","उत्पादक आवेदन","व्यक्ति, किसान, SHG, FPO, कारीगर या निर्माता के रूप में जुड़ने का preview।")}</div>`;
+ if(role==="producer"&&(sub==="application"||sub==="profile"))return `<div class="panel">${form("producer","उत्पादक आवेदन","व्यक्ति, किसान, SHG, FPO, कारीगर या निर्माता के रूप में जुड़ने का preview।")}</div>`;
  if(role==="customer"&&sub==="support")return `<div class="panel">${form("support","मदद माँगें","यह demo request server पर नहीं जाएगी।")}</div>`;
  if(role==="franchise"&&sub==="application")return `<div class="panel">${form("franchise","फ्रेंचाइज़ आवेदन","क्षेत्र और सेवा मॉडल का preview। कोई fees/ROI claim नहीं।")}</div>`;
  if(role==="partner"&&sub==="coverage")return `<div class="panel"><h3>सेवा क्षेत्र</h3><select class="field" data-action="district">${districtOptions()}</select>${no}<p class="local-theme-note">District theme बदलना serviceability का प्रमाण नहीं है।</p></div>`;
