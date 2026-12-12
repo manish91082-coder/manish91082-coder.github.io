@@ -505,7 +505,7 @@ function maskPhone(value) {
 function buildPreviewPayload(data, kind) {
   var applicationTypes = {producer:"PRODUCER",seller:"SELLER",partner:"PARTNER",delivery:"DELIVERY",franchise:"FRANCHISE"};
   var sharedApplicant = ["applicant_type","representative_name","representative_role","contact_email","contact_phone","whatsapp_phone","preferred_contact"];
-  var sharedOrganisation = ["organisation_type","public_name","legal_name","business_stage"];
+  var sharedOrganisation = ["organisation_type","public_name","legal_name","business_stage","public_reference_url"];
   var sharedSite = ["site_name","village","gram_panchayat","block_or_tehsil","district","state","pincode","site_address_summary"];
   var excluded = new Set(sharedApplicant.concat(sharedOrganisation,sharedSite,["documents_available","documents_pending_notes","compliance_questions","consent_application_processing","consent_accuracy_declaration","consent_approval_boundary","consent_contact_followup","consent_public_profile","notice_version"]));
   var numericKeys = new Set(["production_capacity","sites_count","sku_count","daily_dispatch_capacity","team_size","daily_capacity","vehicle_count","max_route_km","daily_deliveries","shift_hours","premises_area_sqft","experience_years"]);
@@ -530,7 +530,8 @@ function buildPreviewPayload(data, kind) {
       organisation_type:data.organisation_type || null,
       public_name:data.public_name || null,
       legal_name:data.legal_name || null,
-      business_stage:data.business_stage || null
+      business_stage:data.business_stage || null,
+      public_reference_url:data.public_reference_url || null
     },
     applicant:{
       applicant_type:data.applicant_type || null,
