@@ -557,3 +557,23 @@ The existing `gramsetu/index.html` image-operations dashboard remains unchanged 
 **Production readiness remains false.** This release is a frontend simulation, not live commerce. Authentication, server-side seller onboarding, KYC/origin approval, live inventory/pricing, cart/checkout, payment, orders, courier and production AI remain disabled.
 
 **Next execution remains P2-004:** manually review Axe results, screen-reader labels, keyboard focus, contrast, Devanagari rendering, reduced motion and touch targets; complete owner UX acceptance; validate physical Android/iOS and WebKit/Safari where available. Continue to keep backend and commercial release gates separate.
+
+
+## 17. Five-role registration frontend — merged main checkpoint (12 December 2026)
+
+PR #4 is merged. Main code SHA: c9f3041e2a127b166bda4fc88d607f46421b7bb1.
+GitHub Pages deployment run 48954319426: SUCCESS.
+Main browser run 48954320850: 46/46 passed across Desktop Chromium and Mobile Chromium emulation.
+Evidence artifact 16608527137 (gramsetu-marketplace-browser-qa), expires 26 December 2026.
+
+Five public journeys: Producer #/apply/producer; Seller #/apply/seller; Local Partner #/apply/partner; Delivery #/apply/delivery; Franchise #/apply/franchise. Each has five Hindi-first steps and a corresponding workspace entry point.
+
+Field audit: 87 unique frontend keys and 64 role-specific profile schema properties in gramsetu-registration/1.1. Every schema-required profile property has a form control. The payload contains organisation, applicant, operating-site, profile, evidence, consent and database-mapping groups. Contact values are masked. Multi-select choices remain arrays; Local Partner NONE vehicle selection is exclusive; Delivery motor-vehicle evidence is conditional; Franchise PINCODE territory has a separate requested_pincodes field.
+
+Neon marketplace-schema-dev was inspected read-only. Migration ledger 0001-0003 matches repository SQL blob hashes exactly. Core marketplace tables exist; registration_intakes and registration_review_events do not. db/proposed/0004_registration_intake.sql remains proposed and unapplied. No database writes or applicant records were created.
+
+The main Playwright suite uses a local Pages mirror of the checked-out main snapshot. The separate Pages workflow succeeded; public fetch returned the Hindi marketplace shell and versioned registration schema.
+
+All forms remain DRAFT_PREVIEW_ONLY: no POST, localStorage write, database write, authentication, applicant record, document upload or role/territory assignment. This is frontend registration, not live application intake.
+
+Next: P2-004 manual accessibility, owner UX and physical-device/WebKit review. Then a separate backend phase for authenticated intake, server validation, RLS, review events/RPCs, private document storage and retention/deletion. Keep production_ready=false.
