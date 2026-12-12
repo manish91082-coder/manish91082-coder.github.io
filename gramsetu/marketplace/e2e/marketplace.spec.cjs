@@ -138,7 +138,7 @@ test("legacy public application routes now resolve to the full registration wiza
     const form = page.locator('form[data-gs-registration="' + type + '"]');
     await expect(form).toBeVisible();
     await expect(form.locator("[data-gs-reg-step-panel]")).toHaveCount(5);
-    await expect(form.locator(".gs-reg-footnote")).toContainText("कुछ नहीं भेजा जाता");
+    await expect(page.locator('[data-gs-registration-wrap="' + type + '"] .gs-reg-footnote')).toContainText("किसी अन्य database में नहीं भेजी जाती");
     await expect(form.locator("[data-gs-reg-submit]")).toBeVisible({ timeout: 1000 }).catch(() => {});
   }
 });
@@ -257,7 +257,7 @@ test("workspace registration starts with explicit required choices and district 
   await form.locator("[data-gs-reg-next]").click();
   await expect(form).toHaveAttribute("data-current-step","2");
   await expect(form.locator('[name="contact_email"]')).toBeVisible();
-  await expect(form).toContainText("कोई जानकारी server, GitHub, Neon या किसी अन्य database में नहीं भेजी जाती");
+  await expect(page.locator('[data-gs-registration-wrap="producer"] .gs-reg-footnote')).toContainText("किसी अन्य database में नहीं भेजी जाती");
 });
 
 test("utility navigation and regional default are present", async ({ page }) => {
@@ -407,6 +407,10 @@ async function completeRegistration(page, type, route) {
       await expect(form).toHaveAttribute("data-current-step", String(step + 1));
     }
   }
+  const review = form.locator("[data-gs-reg-review]");
+  await expect(review).toContainText(type === "producer" ? "उत्पाद / फसल / कारीगरी के उदाहरण" : type === "seller" ? "कौन-सी उत्पाद श्रेणियाँ बेचेंगे?" : type === "partner" ? "पार्टनर की सेवा श्रेणी" : "प्रस्तावित क्षेत्र का प्रकार");
+  await expect(review).toContainText("चरण 5");
+  await expect(review).toContainText("सहमति");
   await form.locator("[data-gs-reg-submit]").click();
   await expect(form.locator("[data-gs-reg-result]")).toBeVisible();
   await expect(form.locator("[data-gs-reg-result]")).toContainText("कोई जानकारी database में जमा नहीं हुई");
