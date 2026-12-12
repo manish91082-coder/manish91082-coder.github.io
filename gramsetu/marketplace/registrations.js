@@ -219,7 +219,7 @@ function organisationStep(kind, config) {
     field("कानूनी / पंजीकृत नाम", "legal_name", "text", null, "दस्तावेज़ में दर्ज नाम; लागू न हो तो खाली छोड़ें", false, 'maxlength="180"') +
     field("ईमेल संपर्क (सिर्फ Demo उदाहरण)", "contact_email", "email", null, "demo@example.com", true, 'autocomplete="email"') +
     field("मोबाइल संपर्क (सिर्फ Demo उदाहरण)", "contact_phone", "tel", null, "9876543210 (काल्पनिक उदाहरण)", true, 'inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel"') +
-    field("WhatsApp संपर्क (वैकल्पिक Demo)", "whatsapp_phone", "tel", null, "काल्पनिक 10 अंकों का उदाहरण", false, 'inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel") +
+    field("WhatsApp संपर्क (वैकल्पिक Demo)", "whatsapp_phone", "tel", null, "काल्पनिक 10 अंकों का उदाहरण", false, 'inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel"') +
     field("संपर्क का पसंदीदा माध्यम", "preferred_contact", "select", [["PHONE","फोन"],["WHATSAPP","WhatsApp"],["EMAIL","ईमेल"]], "", true) +
     field("व्यवसाय / संस्था की प्रकृति", "business_stage", "select", [
       ["NEW","नया व्यवसाय / शुरुआत"],["OPERATING","पहले से चल रहा है"],["PILOT","सीमित Pilot"],["EXPANDING","विस्तार करना चाहते हैं"]
@@ -375,7 +375,7 @@ function buildStepFields(kind, districts) {
     stepPanel(1, "आवेदक का प्रकार", "किसकी ओर से और किस भूमिका में आवेदन है, यह स्पष्ट करें।", applicantStep(CONFIG[kind])),
     stepPanel(2, "व्यवसाय / संस्था और संपर्क", "सार्वजनिक नाम, कानूनी नाम और authorised representative की जानकारी।", organisationStep(kind, CONFIG[kind])),
     stepPanel(3, "काम का वास्तविक स्थान", "वह locality बताएँ जहाँ उत्पादन, दुकान, कार्यालय या सेवा केंद्र वास्तव में स्थित है।", location),
-    stepPanel(4, "काम, उत्पाद, सेवाएँ और क्षमता", "सिर्फ अपने वास्तविक काम और उपलब्ध क्षमता चुनें।", operatingStep(kind)),
+    stepPanel(4, "काम, उत्पाद, सेवाएँ और क्षमता", "सिर्फ अपने वास्तविक काम और उपलब्ध क्षमता चुनें।", operatingStep(kind, districts)),
     stepPanel(5, "प्रमाण की तैयारी और सहमति", "किस दस्तावेज़ की जरूरत पड़ सकती है, यह दर्ज करें; अभी कोई upload नहीं।", documentStep(CONFIG[kind]) + reviewStep())
   ];
 }
@@ -595,6 +595,14 @@ export function initRegistrationInteractions() {
     refreshReview(form);
   });
   document.addEventListener("input", function (event) {
+    var search = event.target.closest("[data-gs-reg-district-search]");
+    if (search) {
+      var group = search.closest("[data-gs-reg-choice-group]");
+      var query = search.value.toLocaleLowerCase();
+      group.querySelectorAll("[data-gs-reg-district-option]").forEach(function (option) {
+        option.hidden = option.getAttribute("data-search").indexOf(query) < 0;
+      });
+    }
     var form = event.target.closest("form[data-gs-registration]");
     if (form) refreshReview(form);
   });
