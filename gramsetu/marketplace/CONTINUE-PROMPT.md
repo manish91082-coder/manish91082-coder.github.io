@@ -49,13 +49,14 @@ Public URL: https://manish91082-coder.github.io/gramsetu/marketplace/
 ## Active P2-004 frontend audit
 - PR #6: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/6
 - Branch: `gramsetu-frontend-p2-004-audit-v1`
-- Current branch head at checkpoint: `f5933df019a98ab8c3cf9d1d9b29fdd96d6c853c`
-- Workflow run `48961231779` was in progress at the last recorded check. Re-check it before any merge.
+- Initial docs-inclusive head `70157bf64118822731b67cb36bcf2ef15ea5ce8b` failed QA run `48961436376`; see root cause below.
+- Run `48961436376` failed 46/48 tests: 46 passed, image audit failed on Desktop + Mobile because native lazy-loaded product images were inspected before they were decoded. The source files are present in the checked-out Git tree; this is a test synchronization defect, not yet proof of broken published assets.
 - Work in PR: raise Hindi form typography/readability while preserving compact density; expand Axe audit from 3 routes to Home, Join, all 5 public forms and 6 workspace routes; verify product image loading and product-photo alt text.
+- Fix commit `5837c8e4122d9a326b0228aeef28fe2bb65a7b9d`: image audit now sets visible lazy images to eager and awaits `decode()`; Axe JSON is written to `e2e/artifacts/axe-accessibility-audit-<project>.json`, and serious/critical findings fail the test. This commit supersedes the failed head. Wait for final exact-head QA before further edits.
 - Do not merge until the exact latest branch head has a green Desktop + Mobile Chromium run and its Axe report is reviewed. If docs are updated, rerun QA on the docs-inclusive head.
 
 ## Next steps
-1. Check PR #6 workflow and review attached Axe evidence. Fix serious/critical findings; record any accepted exceptions with rationale.
+1. Check the latest workflow on the docs-inclusive branch head. Retrieve `axe-accessibility-audit-desktop-chromium.json` and `axe-accessibility-audit-mobile-chromium.json` from the artifact. Fix every critical/serious issue; record lesser findings and rationale.
 2. Check all visible product images load and exact SKU mapping remains intact; no rights claims.
 3. Verify Hindi labels, keyboard/focus, touch targets, reduced motion and responsive layout. Physical Android/iOS and WebKit/Safari remain separate manual gates.
 4. Update QA report, release plan, README, this prompt and project continuity/status after every verified milestone.
