@@ -311,7 +311,7 @@
 .gs-reg-choice{display:flex;align-items:flex-start;gap:7px;min-width:0;border:1px solid #edf0eb;border-radius:8px;padding:7px 8px;color:#42534c;font-size:11px;line-height:1.35}
 .gs-reg-choice input{width:15px;height:15px;flex:0 0 15px;margin:0;accent-color:var(--gs-green)}
 .gs-reg-choice-group.invalid{border-color:#c96d62;background:#fff9f8}
-.gs-reg-actions{position:sticky;bottom:9px;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;padding:9px;border:1px solid rgba(23,63,107,.1);border-radius:12px;background:rgba(255,253,247,.97);box-shadow:0 6px 18px rgba(20,50,40,.08);backdrop-filter:blur(10px)}
+.gs-reg-actions{position:static;bottom:auto;z-index:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;margin-bottom:12px;padding:9px;border:1px solid rgba(23,63,107,.1);border-radius:12px;background:rgba(255,253,247,.97);box-shadow:0 6px 18px rgba(20,50,40,.08)}
 .gs-reg-actions button{font-size:12px}
 .gs-reg-actions [disabled]{opacity:.4}
 .gs-reg-step-count{color:var(--gs-muted);font-size:10px;font-weight:800}
