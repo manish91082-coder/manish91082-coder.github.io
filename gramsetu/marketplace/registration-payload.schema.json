@@ -66,6 +66,13 @@
             "string",
             "null"
           ]
+        },
+        "public_reference_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
         }
       }
     },
@@ -486,6 +493,7 @@
         },
         "vehicle_types": {
           "type": [
+            "string",
             "array",
             "null"
           ],
@@ -611,18 +619,6 @@
             "null"
           ]
         },
-        "documents_pending_notes": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "compliance_questions": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
         "max_route_km": {
           "type": [
             "integer",
@@ -674,6 +670,12 @@
           ]
         },
         "smartphone_access": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "storage_capacity": {
           "type": [
             "string",
             "null"
