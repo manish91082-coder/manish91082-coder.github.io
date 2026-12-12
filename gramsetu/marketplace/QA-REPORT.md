@@ -254,7 +254,7 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - Run `48961436376` on SHA `70157bf64118822731b67cb36bcf2ef15ea5ce8b`: **46/48 passed**. The only two failures were the new image-loading test, on Desktop and Mobile Chromium. The test sampled `img.complete` / `naturalWidth` before lazy-loaded images had been requested/decoded; it did not establish an asset 404. The exact referenced image paths are present in the branch Git tree.
 - Axe route-evidence test itself passed, but the first workflow artifact did not persist its JSON attachment in the uploaded artifact directory. The follow-up writes separate desktop/mobile Axe JSON files into `e2e/artifacts/` so they are downloadable and reviewable.
 - Fix commit `5837c8e4122d9a326b0228aeef28fe2bb65a7b9d` forces visible candidate images to eager loading and awaits `HTMLImageElement.decode()`. It also makes critical/serious Axe violations fail acceptance and persists per-project JSON evidence.
-- Exact-head rerun is required. Do not merge until image test passes, both Axe JSON files are reviewed, and zero critical/serious findings remain.
+- Historical gate, completed by the final exact-head runs 48968929987 and 48969369134; both passed 48/48 and both Axe reports per run had zero violations.
 
 
 ## P2-004 exact-head audit follow-up — 12 December 2026
@@ -262,7 +262,7 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - Exact-head run 48962127022 on d1b12200dfcbf59ce05e2c087dfa8be883deb93f completed with failure: 44 passed / 4 failed across Desktop and Mobile Chromium. The image test failed because Playwright locator.evaluate() was used against 25 image elements (strict-mode violation), not because images were proved broken.
 - Uploaded artifact 16611293006 contains both Axe JSON reports. Across the 12 audited routes, Desktop reported 57 serious contrast node occurrences and Mobile 21; both reported six critical select-name nodes across workspace routes. Findings traced to muted homepage/regional text, footer brand accent, low-contrast registration step labels, active workspace navigation, and district/filter selects without programmatic names.
 - Source remediation uses evaluateAll() for the multi-image audit, labels affected selects, and adjusts only the failing text/link contrast tokens. New exact-head Desktop + Mobile QA and fresh Axe evidence are required before merge.
-- PR #6 remains open/draft/unmerged. Main remains d7fb8083793a1cd78d18b44e75b420c05683c988. production_ready=false; backend, privacy/security and physical-device/WebKit/manual assistive-technology gates remain open. No live submissions or database writes. Migration 0004 remains proposed/unapplied.
+- Historical status at that checkpoint; PR #6 has since merged as b8e91b7806ccef62a9fd9cb8bb225259c94802d7. `production_ready=false`; backend, privacy/security and physical-device/WebKit/manual assistive-technology gates remain open. No live submissions or database writes. Migration 0004 remains proposed/unapplied.
 
 ## P2-004 second expanded audit result — 12 December 2026
 
@@ -270,7 +270,7 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - The image loading/decode checks passed for all measured images. The remaining failure was an over-broad selector: checking every image URL containing /gallery/images/ also selected category thumbnails that intentionally use alt="" because their containing links have visible text names.
 - Both Desktop and Mobile Axe JSON files (12 routes each) were inspected from artifact 16613714188: zero violations of any impact level were present.
 - Follow-up changes scope non-empty alt assertions to img.gs-product-photo and explicitly preserve decorative empty-alt treatment for images inside category/division text-labelled links. All visible image load/decode checks remain enabled.
-- Exact-head QA must be rerun. PR #6 remains open/draft/unmerged until all 48 browser checks pass and fresh artifacts are inspected. production_ready=false.
+- Historical status only: the final docs-inclusive QA and subsequent post-merge main QA both passed 48/48; see the current released checkpoint below.
 
 ## Test source review correction — 12 December 2026
 - The image-alt test refinement commit 72dd7fe4a2ee046f103322df33108bea5c3aba8a contained literal escaped newline characters in the test source. This was caught during source review before any QA result from that SHA was accepted. The test source is corrected in the next branch commit; any workflow for the intermediate SHA is superseded and is not merge evidence.
@@ -286,3 +286,17 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - PR #6 remains open until the final docs-inclusive exact-head workflow passes. Then mark ready, merge only the reviewed head, and verify the resulting `main` SHA and Pages deployment.
 - No production claims: forms remain `DRAFT_PREVIEW_ONLY`; no POST, storage or database writes. Rights-cleared images = 0; seller-photo verified = 0; production-eligible = 0.
 - Physical Android/iOS, WebKit/Safari, screen-reader/manual assistive-tech, authenticated backend, privacy/security and operational readiness gates remain open. `production_ready=false`. Migration 0004 remains proposed/unapplied.
+
+## Current released checkpoint — 12 December 2026
+
+- PR #6 has been merged. PR: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/6
+- Current main SHA: `b8e91b7806ccef62a9fd9cb8bb225259c94802d7`.
+- Post-merge browser QA run [48969774217](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48969774217): SUCCESS, **48/48** (24 Desktop Chromium + 24 Mobile Chromium).
+- Post-merge GitHub Pages build/deployment run [48969772895](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48969772895): SUCCESS on the same merge SHA.
+- Post-merge browser evidence artifact: `16615001935`. Desktop and Mobile Axe reports each cover 12 routes and contain zero violations at every impact level.
+- Public marketplace URL: https://manish91082-coder.github.io/gramsetu/marketplace/ . The public page response and Hindi metadata were verified; the user-provided preceding execution screenshots also show JavaScript content rendering verified.
+- A separate TinyFish visual browser automation was attempted for an additional manual browser check but did not start because the connected TinyFish wallet was below zero. This is a tooling/account blocker, not a website failure; no retry was made.
+- The source/frontend acceptance phase is merged and deployed. Do not describe this as production commerce readiness.
+- Forms remain `DRAFT_PREVIEW_ONLY`, with no POST, localStorage or database writes. Rights-cleared images = 0; seller-photo verified = 0; production-eligible = 0.
+- `production_ready=false`. Remaining gates: manual physical Android/iOS, WebKit/Safari, assistive-technology review, authenticated intake backend, RLS/privacy/security, private evidence handling, retention/deletion, real seller verification and operational sign-off.
+- `db/proposed/0004_registration_intake.sql` remains proposed and unapplied. Never alter `gramsetu/index.html`, V7 image pipelines/manifests or Neon as part of frontend release follow-up.

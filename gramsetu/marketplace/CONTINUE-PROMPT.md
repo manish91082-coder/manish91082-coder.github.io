@@ -84,8 +84,8 @@ Execution principle: exact evidence, no drift, no false production claims.
 - Main SHA: d7fb8083793a1cd78d18b44e75b420c05683c988.
 - PR #6 branch head before current remediation: d1b12200dfcbf59ce05e2c087dfa8be883deb93f; run 48962127022 failed (44 passed / 4 failed). Image audit failure was Playwright strict-mode misuse of locator.evaluate() for 25 images. Axe evidence showed serious contrast and critical select-name violations; see QA-REPORT.md.
 - Current source fixes: multi-image audit uses evaluateAll(); district and filter selects receive accessible names; targeted CSS contrast corrections cover footer brand, home/regional text, registration step labels and active workspace navigation.
-- Do not merge until the next exact branch-head Desktop + Mobile Chromium workflow succeeds and uploaded Axe JSON has zero critical/serious violations. Inspect image audit results and artifact contents.
-- PR #6 remains draft/open/unmerged until exact-head QA and diff review pass. Verify main and Pages deployment after merge.
+- Historical gate, completed 12 December 2026: PR #6 was merged only after exact-head Desktop + Mobile Chromium QA and Axe JSON inspection. See the current released checkpoint below.
+- PR #6 is now merged; verify the current main SHA and latest Pages deployment before further release changes.
 - Never touch gramsetu/index.html, legacy image pipeline/V7 workflows/manifests, Neon or migration 0004 during this frontend phase. Keep forms DRAFT_PREVIEW_ONLY, with no POST/storage/DB writes. Preserve production_ready=false until backend security/privacy and manual physical-device, WebKit/Safari and assistive-technology gates pass.
 
 ## Exact-head QA #48968329206 — 12 December 2026
@@ -93,7 +93,7 @@ Execution principle: exact evidence, no drift, no false production claims.
 - Both persisted Axe JSON files cover 12 routes each and contain zero violations on Desktop and Mobile (no critical, serious, moderate or minor items).
 - The two image-alt findings were category/division thumbnails inside text-labelled links. Their empty alt is intentional decorative treatment. Product image QA must be scoped to img.gs-product-photo, not every URL containing /gallery/images/.
 - Current correction narrows the alt assertion to true .gs-product-photo elements while retaining load/decode checks for all visible images and decorative-alt semantics for link thumbnails.
-- Await the next exact-head Desktop + Mobile QA result and inspect its full artifacts. Do not merge until green.
+- This intermediate run was superseded. Final source and docs-inclusive runs both passed; post-merge main QA and Pages deployment are recorded below.
 
 ## Intermediate test-source correction — 12 December 2026
 - During review of the image-alt-scope follow-up, an escaped newline sequence was found in the new test code before its run could be accepted as evidence. The sequence is corrected to real source line breaks. The associated in-progress workflow on SHA 72dd7fe4a2ee046f103322df33108bea5c3aba8a is superseded by the corrected branch head; do not use it for merge approval.
@@ -102,11 +102,25 @@ Execution principle: exact evidence, no drift, no false production claims.
 
 ## Final P2-004 exact-head acceptance — 12 December 2026
 
-- Final docs-inclusive branch head is pending this documentation commit; source implementation was tested successfully on SHA `b3a4b2a4aa64ac9c47322b2b322edcfbece5a0a9` in workflow run [48968929987](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48968929987).
+- Final docs-inclusive branch head `86458a644dda8bdd261b36ae36375c5ed8524941` passed run [48969369134](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48969369134), followed by merge commit `b8e91b7806ccef62a9fd9cb8bb225259c94802d7`.
 - Desktop Chromium: 24/24 passed. Mobile Chromium: 24/24 passed. Overall: **48/48 PASS**.
 - Axe JSON reports: 12 audited routes on Desktop and 12 on Mobile; zero violations of every impact level in both reports (critical, serious, moderate and minor all zero). Artifact ID: `16614925925`.
 - Visible image load/decode checks passed. Product-photo alt-text checks are limited to actual `.gs-product-photo` images; category/division thumbnail images retain intentional empty alt text within visibly labelled links.
 - Route coverage: 58 routes, including all 55 district detail routes; six workspace roles; all five registration journeys and schema-required field mapping passed.
-- PR #6 remains open until the final docs-inclusive exact-head workflow passes. Then mark ready, merge only the reviewed head, and verify the resulting `main` SHA and Pages deployment.
+- PR #6 is merged. Post-merge `main` QA run 48969774217 and GitHub Pages deployment run 48969772895 both succeeded on the merge commit.
 - No production claims: forms remain `DRAFT_PREVIEW_ONLY`; no POST, storage or database writes. Rights-cleared images = 0; seller-photo verified = 0; production-eligible = 0.
 - Physical Android/iOS, WebKit/Safari, screen-reader/manual assistive-tech, authenticated backend, privacy/security and operational readiness gates remain open. `production_ready=false`. Migration 0004 remains proposed/unapplied.
+
+## Current released checkpoint — 12 December 2026
+
+- PR #6 has been merged. PR: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/6
+- Current main SHA: `b8e91b7806ccef62a9fd9cb8bb225259c94802d7`.
+- Post-merge browser QA run [48969774217](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48969774217): SUCCESS, **48/48** (24 Desktop Chromium + 24 Mobile Chromium).
+- Post-merge GitHub Pages build/deployment run [48969772895](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48969772895): SUCCESS on the same merge SHA.
+- Post-merge browser evidence artifact: `16615001935`. Desktop and Mobile Axe reports each cover 12 routes and contain zero violations at every impact level.
+- Public marketplace URL: https://manish91082-coder.github.io/gramsetu/marketplace/ . The public page response and Hindi metadata were verified; the user-provided preceding execution screenshots also show JavaScript content rendering verified.
+- A separate TinyFish visual browser automation was attempted for an additional manual browser check but did not start because the connected TinyFish wallet was below zero. This is a tooling/account blocker, not a website failure; no retry was made.
+- The source/frontend acceptance phase is merged and deployed. Do not describe this as production commerce readiness.
+- Forms remain `DRAFT_PREVIEW_ONLY`, with no POST, localStorage or database writes. Rights-cleared images = 0; seller-photo verified = 0; production-eligible = 0.
+- `production_ready=false`. Remaining gates: manual physical Android/iOS, WebKit/Safari, assistive-technology review, authenticated intake backend, RLS/privacy/security, private evidence handling, retention/deletion, real seller verification and operational sign-off.
+- `db/proposed/0004_registration_intake.sql` remains proposed and unapplied. Never alter `gramsetu/index.html`, V7 image pipelines/manifests or Neon as part of frontend release follow-up.

@@ -198,3 +198,17 @@ Field contract: 87 unique frontend field keys, 64 role-specific profile properti
 Verification: main run 48954320850 passed 46/46 desktop/mobile Chromium tests; artifact 16608527137 expires 26 December 2026. Pages deployment 48954319426 succeeded.
 
 Database boundary: migration sources 0001-0003 match the Neon development ledger. Proposed migration db/proposed/0004_registration_intake.sql is not applied. UI creates only an in-memory DRAFT_PREVIEW_ONLY payload: no POST, localStorage, database write, applicant record or document upload.
+
+## Current released checkpoint — 12 December 2026
+
+- PR #6 has been merged. PR: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/6
+- Current main SHA: `b8e91b7806ccef62a9fd9cb8bb225259c94802d7`.
+- Post-merge browser QA run [48969774217](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48969774217): SUCCESS, **48/48** (24 Desktop Chromium + 24 Mobile Chromium).
+- Post-merge GitHub Pages build/deployment run [48969772895](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48969772895): SUCCESS on the same merge SHA.
+- Post-merge browser evidence artifact: `16615001935`. Desktop and Mobile Axe reports each cover 12 routes and contain zero violations at every impact level.
+- Public marketplace URL: https://manish91082-coder.github.io/gramsetu/marketplace/ . The public page response and Hindi metadata were verified; the user-provided preceding execution screenshots also show JavaScript content rendering verified.
+- A separate TinyFish visual browser automation was attempted for an additional manual browser check but did not start because the connected TinyFish wallet was below zero. This is a tooling/account blocker, not a website failure; no retry was made.
+- The source/frontend acceptance phase is merged and deployed. Do not describe this as production commerce readiness.
+- Forms remain `DRAFT_PREVIEW_ONLY`, with no POST, localStorage or database writes. Rights-cleared images = 0; seller-photo verified = 0; production-eligible = 0.
+- `production_ready=false`. Remaining gates: manual physical Android/iOS, WebKit/Safari, assistive-technology review, authenticated intake backend, RLS/privacy/security, private evidence handling, retention/deletion, real seller verification and operational sign-off.
+- `db/proposed/0004_registration_intake.sql` remains proposed and unapplied. Never alter `gramsetu/index.html`, V7 image pipelines/manifests or Neon as part of frontend release follow-up.

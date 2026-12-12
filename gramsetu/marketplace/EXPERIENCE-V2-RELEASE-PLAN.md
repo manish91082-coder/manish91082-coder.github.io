@@ -166,3 +166,17 @@ A literal escaped-newline sequence was found in the test-source refinement on in
 - PR #6 remains open until the final docs-inclusive exact-head workflow passes. Then mark ready, merge only the reviewed head, and verify the resulting `main` SHA and Pages deployment.
 - No production claims: forms remain `DRAFT_PREVIEW_ONLY`; no POST, storage or database writes. Rights-cleared images = 0; seller-photo verified = 0; production-eligible = 0.
 - Physical Android/iOS, WebKit/Safari, screen-reader/manual assistive-tech, authenticated backend, privacy/security and operational readiness gates remain open. `production_ready=false`. Migration 0004 remains proposed/unapplied.
+
+## Current released checkpoint — 12 December 2026
+
+- PR #6 has been merged. PR: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/6
+- Current main SHA: `b8e91b7806ccef62a9fd9cb8bb225259c94802d7`.
+- Post-merge browser QA run [48969774217](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48969774217): SUCCESS, **48/48** (24 Desktop Chromium + 24 Mobile Chromium).
+- Post-merge GitHub Pages build/deployment run [48969772895](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48969772895): SUCCESS on the same merge SHA.
+- Post-merge browser evidence artifact: `16615001935`. Desktop and Mobile Axe reports each cover 12 routes and contain zero violations at every impact level.
+- Public marketplace URL: https://manish91082-coder.github.io/gramsetu/marketplace/ . The public page response and Hindi metadata were verified; the user-provided preceding execution screenshots also show JavaScript content rendering verified.
+- A separate TinyFish visual browser automation was attempted for an additional manual browser check but did not start because the connected TinyFish wallet was below zero. This is a tooling/account blocker, not a website failure; no retry was made.
+- The source/frontend acceptance phase is merged and deployed. Do not describe this as production commerce readiness.
+- Forms remain `DRAFT_PREVIEW_ONLY`, with no POST, localStorage or database writes. Rights-cleared images = 0; seller-photo verified = 0; production-eligible = 0.
+- `production_ready=false`. Remaining gates: manual physical Android/iOS, WebKit/Safari, assistive-technology review, authenticated intake backend, RLS/privacy/security, private evidence handling, retention/deletion, real seller verification and operational sign-off.
+- `db/proposed/0004_registration_intake.sql` remains proposed and unapplied. Never alter `gramsetu/index.html`, V7 image pipelines/manifests or Neon as part of frontend release follow-up.
