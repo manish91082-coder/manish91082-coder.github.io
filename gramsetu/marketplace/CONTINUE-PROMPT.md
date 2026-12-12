@@ -178,3 +178,13 @@ Execution principle: exact evidence, no drift, no false production claims.
 - P2-005 product-discovery scope is accepted: 48-result pagination with accessible previous/next controls and result ranges for browse, global search and district pages; global search division and district filters; filter state preserved in pagination and browse search; page reset when district filter changes; service-only catalogue record MP-0030 remains in reference data but is excluded from product search, product detail and district product listings/counts.
 - Remaining non-production gates are unchanged: preview-only registration; no POST/storage/database writes; no authentication, seller activation, live pricing/stock, checkout, payment, orders or fulfilment; image rights-cleared/seller-verified/production-eligible counts remain zero; `production_ready=false`.
 - Next milestone: **P2-006 — catalogue taxonomy and locality semantics**. First audit source-field coverage and unnormalised district/locality values, then add explicit UI treatment only where source evidence supports it. Do not invent district mapping, origin verification, GI status, active sellers or locality claims.
+
+
+## P2-006 catalogue taxonomy/locality semantics — 12 December 2026
+
+- Data audit: 1,197 unique records, 55 directory entries, 119 distinct raw locality labels, 775 records tagged `MP rural clusters`, 399 non-empty direct source URLs. Regional/cluster/multi-locality/pending strings must not be auto-mapped to district.
+- P2-006 corrects the district directory spelling from `Narsingpur` to the official `Narsinghpur`, preserving all 55 directory entries and every raw product record. Government of Madhya Pradesh district portal: https://mpdistricts.nic.in/.
+- Adds a source-preserving locality-scope classifier and explicit labels for exact district, cluster, regional, multi-locality, pending-confirmation, multi-maker bundle and other locality references. Cards and details retain the raw value.
+- District counts/filters disclose exact-name semantics; regional, cluster, multi-location and pending values are not assigned. Zero count must not be read as no local producers/products.
+- Detail pages show available source-name and evidence-note text; direct source link remains conditional on a non-empty source_url.
+- Added tests for Narsinghpur's five exact-name rows and all six locality scopes. Exact-head source/live QA pending. New audit: `P2-006-CATALOGUE-TAXONOMY-LOCALITY-QA.md`.

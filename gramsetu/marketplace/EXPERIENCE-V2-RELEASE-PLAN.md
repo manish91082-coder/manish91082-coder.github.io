@@ -201,3 +201,8 @@ P2-005 closes silent result truncation, separates service-only source records fr
 The public discovery layer now provides complete pagination, division/district search filters, state-preserving browse navigation, and separation of service-only references from tangible product results. Registration, authentication, seller verification, live inventory/pricing, checkout/payment/order fulfilment remain disabled. `production_ready=false`.
 
 **Next proposed milestone P2-006:** catalogue taxonomy and locality semantics audit, beginning with explicit-source coverage of category, district, locality, production-origin and evidence fields. Only source-backed mappings should be surfaced; ambiguous district labels remain “locality to confirm” rather than being auto-normalised.
+
+
+## P2-006 — catalogue taxonomy and locality semantics
+
+P2-006 is a provenance-first locality correction, not geographic enrichment. The 1,197-row catalogue has 119 raw locality labels, including 775 records with the generic `MP rural clusters` value. Corrected the district-directory typo `Narsingpur` to `Narsinghpur`; added explicit locality scope labels to distinguish exact district matches from cluster, region, multi-locality, confirmation-pending and multi-maker bundle references. District count/filter semantics are explicit; raw source strings are preserved and not auto-assigned. Product source name/evidence note are displayed without fabricating direct source links. Exact-head QA pending.

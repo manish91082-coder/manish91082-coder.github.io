@@ -27,6 +27,21 @@ const toast=m=>{const host=$("toast-region");if(!host)return;const n=document.cr
 const divFor=p=>p.category_group==="local-food"||p.is_local_speciality===true||String(p.record_type||"").includes("Local speciality")?"local-food":p.category_group==="crafts"||p.category_group==="textiles"||String(p.record_type||"").includes("handicraft")?"arts-crafts":"village-origin";
 const productRecords=()=>S.records.filter(p=>p.category_group!=="services"&&p.kind!=="service");
 const records=id=>productRecords().filter(p=>divFor(p)===id);
+function localityInfo(value){
+ const raw=String(value??"").trim();
+ if(!raw)return {type:"unknown",label:"स्थान दर्ज नहीं",value:"स्थान उपलब्ध नहीं"};
+ if(S.districts.includes(raw))return {type:"district",label:"जिला निर्देशिका से exact match",value:raw};
+ if(/to confirm|location to confirm|locality to confirm/i.test(raw))return {type:"pending",label:"स्थान की पुष्टि बाकी",value:raw};
+ if(/multi-maker bundle/i.test(raw))return {type:"bundle",label:"बहु-निर्माता संदर्भ",value:raw};
+ if(/\bclusters?\b/i.test(raw))return {type:"cluster",label:"क्लस्टर/समूह संदर्भ",value:raw};
+ if(/\bregion\b/i.test(raw)||/^(nimar|malwa)$/i.test(raw))return {type:"regional",label:"क्षेत्रीय संदर्भ",value:raw};
+ if(/[\/,]/.test(raw))return {type:"multi",label:"बहु-स्थान संदर्भ",value:raw};
+ return {type:"locality",label:"स्थानीयता संदर्भ",value:raw};
+}
+function localityMarkup(value,compact=false){
+ const location=localityInfo(value);
+ return `<span class="locality-identity${compact?" locality-identity--compact":""}"><span class="locality-name">${esc(location.value)}</span><small class="locality-scope locality-scope--${location.type}">${esc(location.label)}</small></span>`;
+}
 const counts=()=>Object.fromEntries(Object.keys(DIV).map(k=>[k,records(k).length]));
 const theme=()=>REGION[S.district]||"other";
 const category=p=>GROUP[p.category_group]?.[0]||p.category||"उत्पाद संदर्भ";
@@ -67,7 +82,10 @@ function shell(content,path){
 
 function header(k,t,d,extra=""){return `<div class="page-header"><div><p class="eyebrow">${k}</p><h1>${t}</h1><p>${d}</p></div>${extra?`<div class="page-tools">${extra}</div>`:""}</div>`}
 function tile(p){const g=GROUP[p.group]||[p.title||p.id,"🏡", "village-origin"];return `<a class="category-tile" data-category-group="${esc(p.group||p.id)}" href="#/browse/${g[2]}?category=${encodeURIComponent(p.group||p.id)}"><span class="cat-icon">${g[1]}</span><span><b>${esc(p.title||g[0])}</b><small>${fmt(S.records.filter(x=>x.category_group===(p.group||p.id)).length)} खोज-संदर्भ</small></span></a>`}
-function card(p){const d=divFor(p),tone=d==="local-food"?"food":d==="arts-crafts"?"craft":"";return `<article class="product-card" data-product-id="${esc(p.id)}" data-division="${d}"><a class="product-art ${tone}" data-product-id="${esc(p.id)}" href="#/product/${encodeURIComponent(p.id)}"><span class="art-icon">${ico(p)}</span><span class="ref-label">खोज-संदर्भ</span><span class="art-label">${esc(category(p))}</span></a><div class="product-info"><div class="product-meta"><span>${esc(p.id)}</span><span>${esc(p.district||"स्थान बाकी")}</span></div><h3>${esc(p.name)}</h3><p>${esc((p.description||"इस record का उपयोग उत्पाद और उत्पादक की खोज के लिए है।").slice(0,95))}…</p><span class="status-pending">विक्रेता पुष्टि बाकी</span><div class="product-actions"><small>कीमत और स्टॉक<br>पुष्टि बाकी</small><a href="#/product/${encodeURIComponent(p.id)}">विवरण देखें →</a></div></div></article>`}
+function card(p){
+ const d=divFor(p),tone=d==="local-food"?"food":d==="arts-crafts"?"craft":"";
+ return `<article class="product-card" data-product-id="${esc(p.id)}" data-division="${d}"><a class="product-art ${tone}" data-product-id="${esc(p.id)}" href="#/product/${encodeURIComponent(p.id)}"><span class="art-icon">${ico(p)}</span><span class="ref-label">खोज-संदर्भ</span><span class="art-label">${esc(category(p))}</span></a><div class="product-info"><div class="product-meta"><span>${esc(p.id)}</span>${localityMarkup(p.district,true)}</div><h3>${esc(p.name)}</h3><p>${esc((p.description||"इस record का उपयोग उत्पाद और उत्पादक की खोज के लिए है।").slice(0,95))}…</p><span class="status-pending">विक्रेता पुष्टि बाकी</span><div class="product-actions"><small>कीमत और स्टॉक<br>पुष्टि बाकी</small><a href="#/product/${encodeURIComponent(p.id)}">विवरण देखें →</a></div></div></article>`;
+}
 function cards(rows,limit=48){return rows.length?`<div class="product-grid">${rows.slice(0,limit).map(card).join("")}</div>`:`<div class="empty-state">🔎<br><b>अभी इस खोज में कोई रिकॉर्ड नहीं मिला।</b><p>दूसरा नाम या जिला चुनें। इससे यह साबित नहीं होता कि वहाँ उत्पादक नहीं हैं।</p></div>`}
 function catalogueResults(rows,routePath,params,pageSize=48){
  const total=rows.length,totalPages=Math.max(1,Math.ceil(total/pageSize));
@@ -116,18 +134,27 @@ function browse(r){
  <div class="region-theme-card region-${theme()}"><b>${meta.icon} ${meta.short}</b><p>${fmt(records(id).length)} source references · verified sellers नहीं</p><div class="local-theme-note">आपका चुना क्षेत्र: ${esc(S.district)} · ${esc(RNAME[theme()]||RNAME.other)}</div></div>
  <div class="category-grid">${cats.map(tile).join("")}</div>
  <div class="product-toolbar"><div><p class="eyebrow ${meta.tone}">CATALOGUE DISCOVERY</p><h2>${cat?esc(GROUP[cat]?.[0]||cat):"उत्पाद और स्थानीय संदर्भ"}</h2><p>${fmt(list.length)} खोज-संदर्भ · लाइव ऑफर नहीं</p></div><div class="filter-tools"><form id="browse-search" class="search-field"><input class="field" name="q" value="${esc(q)}" placeholder="नाम, उत्पाद या जगह खोजें…"><button>⌕</button></form><select class="field filter-select" id="division-district" aria-label="जिला फ़िल्टर"><option value="">सभी जिले</option>${S.districts.map(d=>`<option value="${esc(d)}" ${dist===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div></div>
- <div class="result-line"><span>${fmt(list.length)} उत्पाद-संदर्भ मिले</span><a href="#/browse/${id}">फ़िल्टर साफ़ करें</a></div>${catalogueResults(list,"browse/"+id,r.params)}
+ <div class="result-line"><span>${fmt(list.length)} उत्पाद-संदर्भ मिले</span><a href="#/browse/${id}">फ़िल्टर साफ़ करें</a></div><p class="locality-coverage-note">जिला फ़िल्टर केवल जिले के नाम से exact-match वाले रिकॉर्ड दिखाता है। क्लस्टर, क्षेत्रीय, बहु-स्थान और स्थान-पुष्टि लंबित रिकॉर्ड स्वतः किसी जिले में नहीं जोड़े जाते।</p>${catalogueResults(list,"browse/"+id,r.params)}
  ${notice("इस record में seller, exact SKU, कीमत, stock, compliance और serviceability की पुष्टि बाकी है। इसलिए अभी cart और payment नहीं हैं।")}</div>`;
 }
 function product(id){
  const p=productRecords().find(x=>x.id===id);if(!p)return notFound();const d=divFor(p),m=DIV[d],e=p.image_evidence||{};
- const src=p.source_url?`<a class="secondary-button" href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">मूल स्रोत देखें ↗</a>`:"<span class='pill pending'>स्रोत लिंक उपलब्ध नहीं</span>";
+ const src=p.source_url? `<a class="secondary-button" href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">मूल स्रोत देखें ↗</a>` : "<span class='pill pending'>स्रोत लिंक उपलब्ध नहीं</span>";
  return `<div class="page-shell"><div class="result-line"><a href="#/browse/${d}">← ${m.short} पर लौटें</a><span class="pill pending">सिर्फ खोज-संदर्भ</span></div>
  <div class="split-section" style="align-items:start"><div class="product-art ${m.tone}" data-product-id="${esc(p.id)}" style="min-height:310px;border-radius:24px"><span class="art-icon" style="font-size:88px">${ico(p)}</span><span class="ref-label">seller photo verified नहीं</span></div>
- <div><p class="eyebrow ${m.tone}">${m.name}</p><h1 style="color:var(--blue);font-size:34px;margin:8px 0 14px">${esc(p.name)}</h1><div class="product-meta"><span>${esc(p.id)}</span><span>${esc(p.district||"जिला जाँच बाकी")}</span></div><span class="status-pending" style="margin:14px 0">विक्रेता पुष्टि बाकी</span><p style="color:var(--muted)">${esc(p.description||"इस रिकॉर्ड का विवरण उपलब्ध नहीं।")}</p>
+ <div><p class="eyebrow ${m.tone}">${m.name}</p><h1 style="color:var(--blue);font-size:34px;margin:8px 0 14px">${esc(p.name)}</h1><div class="product-meta"><span>${esc(p.id)}</span>${localityMarkup(p.district,true)}</div><span class="status-pending" style="margin:14px 0">विक्रेता पुष्टि बाकी</span><p style="color:var(--muted)">${esc(p.description||"इस रिकॉर्ड का विवरण उपलब्ध नहीं।")}</p>
  ${notice("यह खरीदने योग्य listing नहीं है। seller, exact item, origin, अनुपालन, कीमत, stock और delivery की पुष्टि बाकी है।")}
  <div class="hero-actions"><a class="primary-button" href="#/apply/producer">मैं यह उत्पाद बनाता/बनाती हूँ</a><button class="secondary-button" data-action="interest">इसमें रुचि है</button></div></div></div>
- <div class="panel"><div class="panel-head"><h3>उत्पाद की स्रोत जानकारी</h3><span class="pill pending">समीक्षा बाकी</span></div><div class="form-grid"><div><small>जिला-संदर्भ</small><b>${esc(p.district||"उपलब्ध नहीं")}</b></div><div><small>स्रोत श्रेणी</small><b>${esc(p.record_type||"कैटलॉग संदर्भ")}</b></div><div><small>विक्रेता</small><b>अभी पुष्टि नहीं</b></div><div><small>कीमत</small><b>${esc(p.price_status||"विक्रेता से पुष्टि बाकी")}</b></div><div><small>उत्पत्ति</small><b>${esc(p.proof||"प्रमाण समीक्षा बाकी")}</b></div><div><small>डिलीवरी</small><b>क्षेत्र पुष्टि बाकी</b></div></div><p class="local-theme-note">${esc(e.visual_scope||"यह seller की वास्तविक उत्पाद फोटो प्रमाणित नहीं है।")}</p><div style="margin-top:12px">${src}</div></div></div>`;
+ <div class="panel"><div class="panel-head"><h3>उत्पाद की स्रोत जानकारी</h3><span class="pill pending">समीक्षा बाकी</span></div><div class="form-grid">
+ <div class="locality-detail"><small>स्थान-संदर्भ</small>${localityMarkup(p.district)}</div>
+ <div><small>स्रोत श्रेणी</small><b>${esc(p.record_type||"कैटलॉग संदर्भ")}</b></div>
+ <div><small>स्रोत रिकॉर्ड</small><b>${esc(p.source_name||"स्रोत नाम दर्ज नहीं")}</b></div>
+ <div><small>साक्ष्य टिप्पणी</small><b>${esc(p.evidence_note||p.proof||"अलग प्रमाण विवरण दर्ज नहीं")}</b></div>
+ <div><small>विक्रेता</small><b>अभी पुष्टि नहीं</b></div>
+ <div><small>कीमत</small><b>${esc(p.price_status||"विक्रेता से पुष्टि बाकी")}</b></div>
+ <div><small>उत्पत्ति / दावा</small><b>${esc(p.proof||"प्रमाण समीक्षा बाकी")}</b></div>
+ <div><small>डिलीवरी</small><b>क्षेत्र पुष्टि बाकी</b></div>
+ </div><p class="local-theme-note">${esc(e.visual_scope||"यह seller की वास्तविक उत्पाद फोटो प्रमाणित नहीं है।")}</p><div style="margin-top:12px">${src}</div></div></div>`;
 }
 function searchPage(r){
  const q=(r.params.get("q")||"").trim(),division=r.params.get("division")||"",districtName=r.params.get("district")||"";
@@ -147,11 +174,24 @@ function searchPage(r){
   <button class="primary-button">खोजें</button>
   <a class="secondary-button" href="#/search">फ़िल्टर साफ़ करें</a>
  </form>
- <div class="result-line"><span>${fmt(list.length)} उत्पाद-संदर्भ मिले</span><span>दिखाए गए परिणाम पृष्ठों में बाँटे गए हैं</span></div>
+ <div class="result-line"><span>${fmt(list.length)} उत्पाद-संदर्भ मिले</span><span>दिखाए गए परिणाम पृष्ठों में बाँटे गए हैं</span></div><p class="locality-coverage-note">जिला फ़िल्टर केवल जिले के नाम से exact-match वाले रिकॉर्ड दिखाता है। क्षेत्र/क्लस्टर/बहु-स्थान references raw location search से मिलेंगे, लेकिन किसी एक जिले में नहीं जोड़े जाते।</p>
  ${catalogueResults(list,"search",r.params)}</div>`;
 }
-function districts(){const products=productRecords();return `<div class="page-shell">${header("MP DISTRICT DIRECTORY","अपना जिला चुनें","जिले के नाम से जुड़े catalogue references, स्थानीय पहचान और उत्पाद देखें।")}<input id="district-search" class="field" type="search" placeholder="जैसे उज्जैन, रतलाम, सागर…" style="max-width:420px"><div class="district-grid" id="all-districts" style="grid-template-columns:repeat(4,1fr);gap:12px">${S.districts.map(d=>`<a class="district-chip" href="#/district?name=${encodeURIComponent(d)}">${esc(d)}<small>${fmt(products.filter(p=>p.district===d).length)} उत्पाद संदर्भ · देखें →</small></a>`).join("")}</div>${notice("जिला directory का अर्थ यह नहीं कि वहाँ active seller, franchise या delivery service उपलब्ध है।")}</div>`}
-function district(r){const d=r.params.get("name")||"",list=productRecords().filter(p=>p.district===d);return `<div class="page-shell region-${REGION[d]||"other"}">${header("जिला विशेष",esc(d)+" से जुड़े उत्पाद",`${esc(d)} के ${fmt(list.length)} उत्पाद-संदर्भ।`,`<a class="secondary-button" href="#/districts">← सभी जिले</a>`)}<div class="region-theme-card region-${REGION[d]||"other"}"><b>📍 ${esc(d)} · ${esc(RNAME[REGION[d]||"other"])}</b><p>जिले के हिसाब से रंग और सजावटी pattern बदलता है। यह सांस्कृतिक प्रेरणा है, प्रामाणिक craft pattern का दावा नहीं।</p><div class="culture-pattern"></div></div>${catalogueResults(list,"district",r.params)}</div>`}
+function districts(){
+ const products=productRecords();
+ return `<div class="page-shell">${header("MP DISTRICT DIRECTORY","अपना जिला चुनें","मध्य प्रदेश की 55 जिलों की निर्देशिका। नीचे की संख्या केवल catalogue में जिले के नाम से exact-match वाले रिकॉर्ड हैं, verified sellers नहीं.")}
+ <input id="district-search" class="field" type="search" placeholder="जैसे उज्जैन, रतलाम, सागर…" style="max-width:420px">
+ <p class="locality-coverage-note">यह exact-name directory view है। राज्य/क्लस्टर, क्षेत्रीय, बहु-स्थान और पुष्टि लंबित references को किसी एक जिले में नहीं बाँटा गया है। 0 का अर्थ यह नहीं कि उस जिले में उत्पादक या उत्पाद मौजूद नहीं हैं।</p>
+ <div class="district-grid" id="all-districts" style="grid-template-columns:repeat(4,1fr);gap:12px">${S.districts.map(d=>`<a class="district-chip" href="#/district?name=${encodeURIComponent(d)}">${esc(d)}<small>${fmt(products.filter(p=>p.district===d).length)} रिकॉर्ड: जिला नाम का exact match · देखें →</small></a>`).join("")}</div>
+ ${notice("जिला directory में किसी नाम का होना active seller, franchise, ODOP coverage, inventory या delivery availability का प्रमाण नहीं है।")}</div>`;
+}
+function district(r){
+ const d=r.params.get("name")||"",list=productRecords().filter(p=>p.district===d);
+ return `<div class="page-shell region-${REGION[d]||"other"}">${header("जिला विशेष",esc(d)+" से जुड़े उत्पाद",`${esc(d)} के ${fmt(list.length)} ऐसे catalogue records जिनका district field इस नाम से exact match करता है।`,`<a class="secondary-button" href="#/districts">← सभी जिले</a>`)}
+ <div class="region-theme-card region-${REGION[d]||"other"}"><b>📍 ${esc(d)} · ${esc(RNAME[REGION[d]||"other"])}</b><p>जिले के हिसाब से रंग और सजावटी pattern बदलता है। यह सांस्कृतिक प्रेरणा है, प्रामाणिक craft pattern का दावा नहीं।</p><div class="culture-pattern"></div></div>
+ <p class="locality-coverage-note">यहाँ केवल exact district-name matches हैं। क्षेत्रीय, क्लस्टर, multi-locality और location-to-confirm references को इस जिले में auto-assign नहीं किया गया है। खाली परिणाम का मतलब स्थानीय उत्पादक/उत्पाद का न होना नहीं है।</p>
+ ${catalogueResults(list,"district",r.params)}</div>`;
+}
 function producers(){const a=[["🌾","किसान और FPO","खेती, फसल और कृषि आधारित उत्पाद"],["👩🏽‍🌾","महिला SHG","समूह के खाद्य, घरेलू और handmade उत्पाद"],["🏺","कारीगर","कला, मिट्टी, लकड़ी और धातु"],["🧵","बुनकर","हैंडलूम और वस्त्र"],["🏭","छोटे निर्माता","processing और packaging"],["👤","व्यक्तिगत उद्यमी","अपने नाम से काम करने वाले पात्र व्यक्ति"]];return `<div class="page-shell">${header("PRODUCER NETWORK","जो बनाते हैं, वे खुद जुड़ें","कोई भी पात्र व्यक्ति या संगठन आवेदन कर सकता है। आवेदन अपने आप seller approval नहीं है।")}<div class="feature-grid">${a.map(x=>`<div class="feature-card"><span class="feature-icon">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("")}</div><div class="panel"><h3>जुड़ने के चार कदम</h3><div class="steps-grid">${[["01","प्रकार चुनें","व्यक्ति, SHG, FPO या व्यवसाय"],["02","जगह बताएँ","गाँव, शहर और जिला"],["03","काम बताएँ","उगाना, बनाना, प्रोसेस, पैक"],["04","जाँच पूरी करें","प्रमाण और consent review"]].map(x=>`<div class="step-card"><span class="step-number">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p></div>`).join("")}</div><div class="hero-actions"><a class="primary-button" href="#/apply/producer">उत्पादक आवेदन खोलें</a><a class="secondary-button" href="#/verification">जाँच कैसे होगी?</a></div></div>${notice("यह public UI demo है। अभी Aadhaar, बैंक या निजी दस्तावेज़ न दें; server submission सक्रिय नहीं है।")}</div>`}
 function verification(){return `<div class="page-shell">${header("TRUST AND VERIFICATION","हर उत्पाद की सही पहचान कैसे होगी?","व्यक्ति, उत्पाद, जगह, स्थानीय पहचान और बिक्री की अनुमति अलग-अलग जाँची जाएगी।")}<div class="steps-grid">${[["01","कौन बना रहा है?","व्यक्ति/संगठन की पहचान"],["02","कहाँ काम होता है?","गाँव, शहर या workshop"],["03","क्या काम होता है?","उगाना, बनाना, प्रोसेस, पैक"],["04","उत्पाद कैसा है?","सामग्री, pack, मात्रा, नियम"],["05","तस्वीर किसकी है?","exact product, source और rights"],["06","बेचने की तैयारी?","कीमत, stock और delivery"],["07","किसने जाँचा?","reviewer, प्रमाण और कारण"],["08","कब दोबारा जाँच?","expiry और re-verification"]].map(x=>`<div class="step-card"><span class="step-number">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p></div>`).join("")}</div>${notice("Seller verified होने से हर SKU verified नहीं होता। Locality या नाम से GI claim नहीं बनता। AI मदद करेगा, consequential approvals जिम्मेदार reviewer करेगा।")}</div>`}
 function franchise(){const a=[["01","राज्य स्तर","राज्य समन्वय"],["02","क्षेत्र / डिवीजन","कई जिलों का coordination"],["03","जिला पार्टनर","seller और सेवा नेटवर्क"],["04","तहसील / ब्लॉक","collection और fulfilment"],["05","गाँव / वार्ड / स्टोर","स्थानीय बिक्री और सहायता"],["06","कलेक्शन / डिलीवरी","pickup और last mile"]];return `<div class="page-shell">${header("LOCAL FRANCHISE NETWORK","अपने क्षेत्र में GramSetu का काम सँभालें","फ्रेंचाइज़ मॉडल का आधार असली सेवा, क्षमता और जिम्मेदारी होगी। यह recruitment या downline scheme नहीं है।")}<div class="franchise-hero"><h2>स्थानीय काम · स्पष्ट जिम्मेदारी · सही हिसाब</h2><p>हर क्षेत्र में कौन-सी सेवा होगी, कितनी capacity है और customer support कौन करेगा, यह आवेदन और समीक्षा में तय होगा।</p><div class="hero-actions"><a class="primary-button" href="#/apply/franchise">फ्रेंचाइज़ आवेदन</a><a class="secondary-button" href="#/apply/partner">स्थानीय पार्टनर</a></div></div><div class="territory-grid" style="margin-top:18px">${a.map(x=>`<div class="territory-card"><span class="level">स्तर ${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("")}</div>${notice("Franchise fee, deposit, royalty, commission, exclusivity और income claim अभी तय नहीं। Owner input, unit economics और legal review जरूरी है।")}</div>`}

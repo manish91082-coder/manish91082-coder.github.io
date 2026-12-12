@@ -234,3 +234,12 @@ Database boundary: migration sources 0001-0003 match the Neon development ledger
 - New storefront features: pagination across browse/search/district results; division and district filters in global search; preserved query/category/district across navigation; product-only selector excluding service-only MP-0030 from product display while preserving the data record.
 - Remaining release gates unchanged: no real registration storage/submission, seller approval, order/payment/fulfilment, or production image-rights claims; `production_ready=false`.
 - Next focus: P2-006 catalogue taxonomy and locality semantics, with provenance-first normalization.
+
+
+## P2-006 catalogue locality semantics — implementation checkpoint — 12 December 2026
+
+- Corrected the district directory spelling `Narsingpur` to `Narsinghpur` without changing its 55 entries or product source rows.
+- Added explicit locality scope labels for exact district, cluster, regional, multi-locality, pending-confirmation, multi-maker bundle and other locality references. The raw location value stays visible; no automatic crosswalk or geography inference was added.
+- District pages/counts and district filters explain exact-name matching. Zero exact-match rows do not imply no products or producers in an area.
+- Product detail now shows source record name and evidence note where present; direct source links remain conditional on an actual URL.
+- New regression tests added; exact-head browser/live Pages acceptance pending.

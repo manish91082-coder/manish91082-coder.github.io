@@ -831,3 +831,36 @@ test("service-only catalogue records never appear as product search or district 
   await expect(page.locator('[data-product-id="MP-0030"]')).toHaveCount(0);
   await expect(page.locator(".empty-state")).toBeVisible();
 });
+
+
+
+test("district directory uses the official Narsinghpur spelling and exact-name counts", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/districts"; });
+  const correctLink = page.locator('a[href="#/district?name=Narsinghpur"]');
+  await expect(correctLink).toBeVisible();
+  await expect(correctLink).toContainText("5 रिकॉर्ड: जिला नाम का exact match");
+  await expect(page.locator('a[href="#/district?name=Narsingpur"]')).toHaveCount(0);
+  await page.evaluate(() => { location.hash = "#/district?name=Narsinghpur"; });
+  await expect(page.locator(".product-card")).toHaveCount(5);
+  await expect(page.locator('[data-product-id="MP-0031"]')).toBeVisible();
+  await expect(page.locator('[data-product-id="KBR-01-001"]')).toHaveCount(0);
+  await expect(page.locator(".locality-coverage-note")).toContainText("exact district-name matches");
+});
+
+test("catalogue locality scope distinguishes district, cluster, regional, multi-location, pending and maker-bundle references", async ({ page }) => {
+  await openApp(page);
+  const cases = [
+    ["KBR-01-001", "cluster", "MP rural clusters", "क्लस्टर/समूह संदर्भ"],
+    ["LOCAL-0076", "regional", "Nimar region", "क्षेत्रीय संदर्भ"],
+    ["MP-0243", "multi", "Bagh, Dhar", "बहु-स्थान संदर्भ"],
+    ["CRAFT-0003", "pending", "Madhya Pradesh - artisan locality to confirm", "स्थान की पुष्टि बाकी"],
+    ["MP-0031", "district", "Narsinghpur", "जिला निर्देशिका से exact match"],
+    ["CRAFT-0081", "bundle", "Madhya Pradesh - multi-maker bundle", "बहु-निर्माता संदर्भ"]
+  ];
+  for (const [id, scope, rawLocation, label] of cases) {
+    await page.evaluate(value => { location.hash = "#/product/" + value; }, id);
+    await expect(page.locator(".locality-name").first(), id + " raw location").toHaveText(rawLocation);
+    await expect(page.locator(".locality-scope--" + scope).first(), id + " locality scope").toContainText(label);
+  }
+});

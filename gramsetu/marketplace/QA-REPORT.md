@@ -349,3 +349,12 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - Both source and live Axe evidence: Desktop 12 routes / 0 violations; Mobile 12 routes / 0 violations. Both JSON reports downloaded and inspected.
 - Product discovery now pages all browse/search/district result sets (48 cards per page), exposes global search division/district filters, preserves active filters across paging/search submission, and excludes service-only MP-0030 from tangible product search and district product counts without deleting the source reference.
 - Preview/production boundaries remain unchanged; `production_ready=false`.
+
+
+## P2-006 locality semantics audit — implementation pending acceptance — 12 December 2026
+
+- Catalogue SHA `7c54c42e9f668733d6561cfcec342ddff1c77cee`: 1,197 unique records, 55 district-directory entries, 119 distinct raw locality labels; 775 records use `MP rural clusters`; 399 non-empty source URLs and 798 blank source URLs.
+- Corrected `Narsingpur` directory typo to `Narsinghpur` based on the Government of Madhya Pradesh District Portal. Directory length stays 55; all five product records already labelled Narsinghpur are retained without mutation.
+- P2-006 labels exact district, cluster, regional, multi-locality, pending-confirmation, multi-maker and other locality references separately. Raw location text remains visible. District counts and dropdowns are exact-name matches only.
+- Product details show source record name and evidence note where available; a clickable source URL is shown only when an actual non-empty URL exists.
+- New tests cover the five Narsinghpur rows and locality classifications; exact-head source QA, Pages deployment, direct live Pages QA and Axe review pending. `production_ready=false`.

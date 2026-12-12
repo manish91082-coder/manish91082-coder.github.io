@@ -447,3 +447,20 @@ img,svg{max-width:100%}
 .catalogue-page-current{background:var(--canvas);border-color:#C8D7E2}
 .catalogue-page-link.is-disabled{color:var(--muted);background:#F6F7F6;opacity:.72}
 @media(max-width:640px){.catalogue-pagination{justify-content:space-between;gap:7px;padding:10px}.catalogue-range{width:100%;margin:0 0 4px;font-size:14px;text-align:center}.catalogue-page-link,.catalogue-page-current{min-height:44px;padding:8px 11px}}
+
+/* P2-006: evidence-based locality scope */
+.product-meta{align-items:flex-start}
+.locality-identity{display:inline-flex;min-width:0;max-width:68%;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}
+.locality-identity--compact{max-width:70%}
+.locality-name{color:var(--charcoal);font-size:11px;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
+.locality-scope{display:inline-flex;width:max-content;max-width:100%;align-items:center;padding:2px 6px;border:1px solid #D6E0E4;border-radius:999px;background:#F1F4F5;color:#43545B;font-size:10px;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
+.locality-scope--district{border-color:#C7DDCD;background:#E8F3EC;color:#165B3E}
+.locality-scope--cluster{border-color:#CCDCEB;background:#EAF1F7;color:#173F6B}
+.locality-scope--regional{border-color:#D7CCE9;background:#F0EDF7;color:#513B79}
+.locality-scope--multi{border-color:#EBD7AE;background:#FFF4E3;color:#76500F}
+.locality-scope--pending{border-color:#E9C9B9;background:#FFF0EA;color:#803C20}
+.locality-coverage-note{margin:12px 2px 18px;padding:10px 12px;border-left:3px solid var(--blue);border-radius:8px;background:#F2F6F8;color:#314A56;font-size:13px;line-height:1.6}
+.locality-detail{min-width:0}
+.locality-detail>.locality-identity{max-width:100%;align-items:flex-start;text-align:left;margin-top:6px}
+.locality-detail>.locality-identity .locality-scope{align-self:flex-start}
+@media(max-width:640px){.locality-identity{max-width:68%}.locality-name{font-size:11px}.locality-scope{font-size:10px}.locality-coverage-note{font-size:13px;padding:10px}}
