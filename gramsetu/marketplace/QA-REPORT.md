@@ -247,3 +247,11 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - PR #6 branch run 48961231779 was still in progress at the time of this report update. Do not merge until exact-head browser QA is green and Axe evidence is reviewed.
 - Physical Android/iOS and WebKit/Safari checks remain manual; not certified by Chromium emulation.
 - Live intake remains disabled; `production_ready=false`.
+
+
+## P2-004 first expanded audit failure and remediation — 12 December 2026
+
+- Run `48961436376` on SHA `70157bf64118822731b67cb36bcf2ef15ea5ce8b`: **46/48 passed**. The only two failures were the new image-loading test, on Desktop and Mobile Chromium. The test sampled `img.complete` / `naturalWidth` before lazy-loaded images had been requested/decoded; it did not establish an asset 404. The exact referenced image paths are present in the branch Git tree.
+- Axe route-evidence test itself passed, but the first workflow artifact did not persist its JSON attachment in the uploaded artifact directory. The follow-up writes separate desktop/mobile Axe JSON files into `e2e/artifacts/` so they are downloadable and reviewable.
+- Fix commit `5837c8e4122d9a326b0228aeef28fe2bb65a7b9d` forces visible candidate images to eager loading and awaits `HTMLImageElement.decode()`. It also makes critical/serious Axe violations fail acceptance and persists per-project JSON evidence.
+- Exact-head rerun is required. Do not merge until image test passes, both Axe JSON files are reviewed, and zero critical/serious findings remain.
