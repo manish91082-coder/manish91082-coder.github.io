@@ -488,3 +488,92 @@
 .gs-reg-step-indicator small{color:#43534B}
 .workspace-side a.active,
 .region-shell .workspace-side a.active{color:#173F6B}
+
+
+/* F1 retail editorial photography panel and richer Ops console. */
+.marketplace-photo-stage.gs-home-photo-stage{min-height:430px!important;padding:22px!important;display:flex;flex-direction:column;gap:15px;background:linear-gradient(135deg,#173f6b,#176b45)!important}
+.marketplace-photo-stage.gs-home-photo-stage{border:0;box-shadow:0 18px 45px rgba(20,48,43,.13)}
+.gs-photo-stage-heading{align-items:flex-start}
+.gs-photo-stage-heading span{font-size:11px;letter-spacing:1.2px;color:#F6D89F}
+.gs-photo-stage-heading b{display:block;margin-top:7px;font-size:clamp(20px,2vw,27px);letter-spacing:-.3px}
+.gs-photo-stage-heading>small{font-size:10px;letter-spacing:1px;color:#D9E8DE;text-transform:uppercase}
+.gs-photo-stage-grid{grid-template-columns:1.2fr 1fr 1fr;gap:10px}
+.gs-photo-stage-tile{border-radius:12px;min-height:235px;background:#345D54}
+.gs-photo-stage-tile:after{inset:18% 0 0;background:linear-gradient(transparent,rgba(7,24,28,.9))}
+.gs-photo-stage-tile span{font-size:16px;font-weight:800}
+.gs-photo-stage-tile small{font-size:10px;letter-spacing:.55px}
+.gs-photo-stage-tile em{position:relative;z-index:1;margin:0 12px 12px;font-style:normal;font-size:8px;letter-spacing:.6px;color:#F5D99F;font-weight:900}
+.gs-photo-stage-foot{font-size:10px;line-height:1.55;color:#D9E6DE}
+.gs-ops-simulation-banner{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;background:#FFF7E9;border:1px solid #ECD8B4;border-radius:12px;color:#674C20;font-size:12px;line-height:1.55}
+.gs-ops-simulation-banner b{white-space:nowrap;color:#825611;font-size:10px;letter-spacing:1px}
+.gs-ops-page{display:grid;gap:14px}
+.gs-ops-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gs-ops-quick-link{display:flex;flex-direction:column;gap:6px;min-height:145px;transition:transform .18s,box-shadow .18s}
+.gs-ops-quick-link:hover{transform:translateY(-2px);box-shadow:var(--gs-shadow)}
+.gs-ops-quick-link h3{margin:0;font-size:16px}
+.gs-ops-quick-link p{font-size:13px;line-height:1.55}
+.gs-ops-quick-link>span{margin-top:auto;color:var(--gs-green);font-size:12px;font-weight:850}
+.gs-ops-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gs-ops-toolbar .gs-field{flex:1 1 250px;max-width:520px}
+.gs-ops-list{display:grid;gap:10px}
+.gs-ops-record{display:flex;flex-direction:column;gap:10px}
+.gs-ops-record-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.gs-ops-record-head h3{margin:0 0 4px;font-size:16px;line-height:1.35;color:var(--gs-blue)}
+.gs-ops-record-head p{margin:0;font-size:13px;line-height:1.5;color:var(--gs-muted)}
+.gs-ops-record-head .gs-pill{margin-top:2px}
+.gs-ops-note{margin:0;font-size:13px;line-height:1.6;color:#42565D}
+.gs-ops-state{font-size:11px;font-weight:850;letter-spacing:.25px}
+.gs-ops-page .gs-action{font-size:12px;min-height:40px}
+.gs-ops-page .gs-table{font-size:13px}
+.gs-ops-page .gs-table th{font-size:12px}
+.gs-ops-page .gs-table td{font-size:13px}
+.gs-swatch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gs-swatch{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--gs-line);border-radius:10px;font-size:12px;font-weight:750}
+.gs-swatch i{width:26px;height:26px;border-radius:8px;flex:0 0 26px}
+.gs-swatch small{display:block;color:var(--gs-muted);font-size:10px;font-weight:600}
+@media(max-width:760px){
+ .gs-photo-stage-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .gs-photo-stage-tile{min-height:145px}
+ .gs-photo-stage-tile span{font-size:13px;margin-inline:9px}
+ .gs-photo-stage-tile small{font-size:9px;margin-inline:9px}
+ .gs-photo-stage-tile em{font-size:7px;margin-inline:9px}
+ .gs-photo-stage-heading{display:block}
+ .gs-photo-stage-heading>small{display:block;margin-top:8px}
+ .gs-ops-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gs-ops-record-head{display:grid}
+ .gs-swatch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ .gs-photo-stage-grid{grid-template-columns:1fr;max-height:none}
+ .gs-photo-stage-tile{min-height:155px}
+ .gs-ops-quick-grid{grid-template-columns:1fr}
+}
+
+
+/* F1 mobile retail readability: experience.css loads after storefront styles.css. */
+@media(max-width:760px){
+  .product-info h3{font-size:14px!important;line-height:1.4}
+}
+
+
+/* F4 role workspaces: task cards, session simulation notices and responsive controls. */
+.gs-role-demo{display:grid;gap:14px}
+.gs-role-simulation-note{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid #E8D8B7;background:#FFF8EC;border-radius:12px;color:#5D4B2E;font-size:12px;line-height:1.6}
+.gs-role-simulation-note b{font-size:10px;letter-spacing:1px;color:#835A1A;white-space:nowrap}
+.gs-role-record{display:flex;flex-direction:column;gap:9px}
+.gs-role-record .gs-action-row{margin-top:auto}
+.gs-role-demo-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--gs-line);padding-top:12px;color:var(--gs-muted);font-size:11px}
+.gs-role-demo .gs-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gs-role-demo .gs-form-field{min-width:0}
+.gs-role-demo input,.gs-role-demo select,.gs-role-demo textarea{width:100%;max-width:100%;min-width:0}
+.gs-role-demo .gs-toolbar{align-items:center}
+.gs-role-demo .gs-toolbar .gs-field{flex:1 1 220px}
+.gs-role-demo .gs-timeline{overflow:auto}
+@media(max-width:760px){
+ .gs-role-simulation-note{display:block}
+ .gs-role-simulation-note b{display:block;margin-bottom:4px}
+ .gs-role-demo .gs-form-grid{grid-template-columns:minmax(0,1fr)}
+ .gs-role-demo .gs-grid.two,.gs-role-demo .gs-grid.three{grid-template-columns:minmax(0,1fr)}
+ .gs-role-demo .gs-ops-record-head{display:grid}
+ .gs-role-demo .gs-action{min-height:42px}
+}
