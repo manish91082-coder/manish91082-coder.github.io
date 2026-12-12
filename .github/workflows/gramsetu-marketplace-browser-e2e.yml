@@ -24,7 +24,7 @@ jobs:
       options: --ipc=host
     timeout-minutes: 20
     steps:
-      - name: Checkout canonical main
+      - name: Checkout triggering branch ref
         uses: actions/checkout@v4
 
       - name: Install pinned browser test dependencies
