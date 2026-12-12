@@ -6,9 +6,9 @@
   let districts = fallbackDistricts.slice();
 
   const divisions = [
-    { value:"village-origin", label:"गाँव में उगा / बना" },
-    { value:"local-food", label:"मध्य प्रदेश के खास स्थानीय स्वाद" },
-    { value:"arts-crafts", label:"कला, हस्तशिल्प और हैंडलूम" }
+    ["village-origin","गाँव में उगा / बना"],
+    ["local-food","मध्य प्रदेश के खास स्थानीय स्वाद"],
+    ["arts-crafts","कला, हस्तशिल्प और हैंडलूम"]
   ];
   const categories = [
     ["local-food","स्थानीय खास स्वाद"],["grains","अनाज और मिलेट्स"],["pulses","दालें और प्रोटीन"],["flours","आटा और मिलिंग"],
