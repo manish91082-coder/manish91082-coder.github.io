@@ -11,7 +11,7 @@ self.addEventListener("fetch",event=>{
   return;
  }
  event.respondWith(caches.match(event.request).then(cached=>cached||fetch(event.request).then(response=>{
-  if(response.ok&&(url.pathname.includes("/marketplace/")||/\\.(?:webp|svg|png|jpe?g)$/i.test(url.pathname))){const copy=response.clone();caches.open(CACHE).then(c=>c.put(event.request,copy));}
+  if(response.ok&&(url.pathname.includes("/marketplace/")||/\.(?:webp|svg|png|jpe?g)$/i.test(url.pathname))){const copy=response.clone();caches.open(CACHE).then(c=>c.put(event.request,copy));}
   return response;
  })));
 });
