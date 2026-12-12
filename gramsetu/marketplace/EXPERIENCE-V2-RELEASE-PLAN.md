@@ -229,3 +229,9 @@ No production commerce is enabled. Keep `production_ready=false`.
 ## P2-007 — product detail provenance audit (12 December 2026)
 
 Branch `gramsetu-marketplace-p2-007-provenance-v1`, draft [PR #7](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/7). Product detail now has a source/provenance panel with separate source URL, source name, source institution status, evidence note, listing/price/GI metadata and image match/creator/license/source-page/visual-scope fields. Responsive styling and four browser regression tests added. Catalogue field coverage and exact QA gates are recorded in [P2-007-PRODUCT-PROVENANCE-QA.md](P2-007-PRODUCT-PROVENANCE-QA.md). Exact-head source run 48983009473 remained in progress at last inspection; do not call accepted or merge until it and direct live Pages QA pass with Axe artifacts inspected.
+
+## P2-007 browser QA correction — 12 December 2026
+
+- Run [48983148149](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48983148149), SHA `26ba72777d1ec69bd1cd8db0e766dd2d91357880`, failed 64/66 project executions: 32/33 Desktop and 32/33 Mobile. Only the direct product route test for service-only MP-0030 failed because it expected a generic `.empty-state` selector; the correct runtime response is the Not Found heading `यह रास्ता अभी उपलब्ध नहीं है`.
+- Artifact 16620119641 inspected. Existing Axe route coverage: Desktop 12 / zero violations; Mobile 12 / zero violations. Provenance product details were missing from the axe route list.
+- Fix the test expectation without changing product runtime; add three product-detail variants to Axe route coverage. Keep PR #7 draft until exact-head rerun passes 66/66 and the expanded Axe reports are inspected.
