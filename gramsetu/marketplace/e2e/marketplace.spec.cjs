@@ -204,8 +204,8 @@ test("accessibility audit evidence is captured for the home page and key applica
 const WORKSPACE_PAGES = {
   customer: ["overview", "orders", "wishlist", "addresses", "support"],
   producer: ["overview", "profile", "application", "products", "orders", "settlements", "verification"],
-  seller: ["overview", "products", "add-product", "inventory", "orders", "service-area", "billing"],
-  partner: ["overview", "tasks", "coverage", "deliveries", "settlement", "training"],
+  seller: ["overview", "application", "products", "add-product", "inventory", "orders", "service-area", "billing"],
+  partner: ["overview", "application", "tasks", "coverage", "deliveries", "settlement", "training"],
   franchise: ["overview", "territories", "application", "operations", "billing", "training"],
   ops: ["overview", "verification", "catalogue", "legacy-images", "media-review", "orders", "logistics", "finance", "partners", "ai", "audit", "system"]
 };
@@ -356,4 +356,126 @@ test("legacy 584-image Operations library searches, paginates and preserves unma
   await expect(page.locator(".gs-modal")).toContainText("Rights");
   await expect(page.locator(".gs-modal")).toContainText("UNKNOWN");
   await expect(page.locator(".gs-modal")).toContainText("Seller photo verified");
+});
+
+
+async function fillRegistrationStep(form, step) {
+  const panel = form.locator('[data-gs-reg-step-panel="' + step + '"]');
+  const groups = panel.locator('[data-gs-reg-choice-group][data-required]');
+  for (let i = 0; i < await groups.count(); i++) {
+    const first = groups.nth(i).locator('input[type=checkbox]').first();
+    await first.check();
+  }
+  const controls = panel.locator('input, select, textarea');
+  for (let i = 0; i < await controls.count(); i++) {
+    const control = controls.nth(i);
+    if (!(await control.isVisible())) continue;
+    const type = await control.getAttribute("type");
+    const tag = await control.evaluate(node => node.tagName.toLowerCase());
+    const required = await control.evaluate(node => node.required);
+    if (type === "checkbox") {
+      if (required) await control.check();
+      continue;
+    }
+    if (!required) continue;
+    if (tag === "select") {
+      await control.selectOption({ index: 1 });
+    } else if (tag === "textarea") {
+      await control.fill("डेमो विवरण: वास्तविक आवेदन डेटा नहीं");
+    } else if (type === "email") {
+      await control.fill("demo@example.com");
+    } else if (type === "tel") {
+      await control.fill("9876543210");
+    } else if (type === "number") {
+      await control.fill("2");
+    } else {
+      await control.fill("डेमो आवेदक");
+    }
+  }
+}
+
+async function completeRegistration(page, type, route) {
+  await page.evaluate(path => { location.hash = "#/" + path; }, route);
+  const form = page.locator('form[data-gs-registration="' + type + '"]');
+  await expect(form).toBeVisible();
+  await expect(form.locator("[data-gs-reg-step-panel]")).toHaveCount(5);
+  await expect(form.locator("[data-gs-reg-step-panel][hidden]")).toHaveCount(4);
+  await expect(form.locator('input[type="file"]')).toHaveCount(0);
+  for (let step = 1; step <= 5; step++) {
+    await fillRegistrationStep(form, step);
+    if (step < 5) {
+      await form.locator("[data-gs-reg-next]").click();
+      await expect(form).toHaveAttribute("data-current-step", String(step + 1));
+    }
+  }
+  await form.locator("[data-gs-reg-submit]").click();
+  await expect(form.locator("[data-gs-reg-result]")).toBeVisible();
+  await expect(form.locator("[data-gs-reg-result]")).toContainText("कोई जानकारी database में जमा नहीं हुई");
+  await expect(form).toHaveClass(/gs-reg-complete/);
+}
+
+test("join hub exposes all four working public registration destinations", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/join"; });
+  const hub = page.locator(".gs-join-grid");
+  await expect(hub).toBeVisible();
+  for (const route of ["producer", "seller", "franchise", "partner"]) {
+    await expect(hub.locator('a[href="#/apply/' + route + '"]')).toBeVisible();
+    await page.evaluate(value => { location.hash = "#/apply/" + value; }, route);
+    await expect(page.locator("#gs-registration-public-root")).toBeVisible();
+    await expect(page.locator("form[data-gs-registration]")).toHaveAttribute("data-gs-registration", route);
+  }
+  await expect(page.locator(".site-header")).not.toContainText("undefined");
+});
+
+test("producer, seller, delivery partner and franchise public forms validate every step and stay local-only", async ({ page }) => {
+  await openApp(page);
+  const nonReadRequests = [];
+  page.on("request", request => {
+    if (!["GET", "HEAD"].includes(request.method())) nonReadRequests.push({ method:request.method(), url:request.url() });
+  });
+  const routes = [
+    ["producer", "apply/producer"],
+    ["seller", "apply/seller"],
+    ["partner", "apply/partner"],
+    ["franchise", "apply/franchise"]
+  ];
+  for (const [type, route] of routes) {
+    await completeRegistration(page, type, route);
+  }
+  expect(nonReadRequests, "Demo registration must never POST or mutate remote data").toEqual([]);
+});
+
+test("workspace registration tabs open the same complete application wizards", async ({ page }) => {
+  await openApp(page);
+  const routes = [
+    ["producer", "application"],
+    ["seller", "application"],
+    ["partner", "application"],
+    ["franchise", "application"]
+  ];
+  for (const [role, tab] of routes) {
+    await page.evaluate(value => { location.hash = "#/workspace/" + value.role + "/" + value.tab; }, { role, tab });
+    const screen = page.locator("#gs-workspace-experience");
+    await expect(screen).toBeVisible();
+    await expect(screen.locator("form[data-gs-registration]")).toHaveAttribute("data-gs-registration", role);
+    await expect(screen.locator("[data-gs-reg-step-panel]")).toHaveCount(5);
+    await expect(screen.locator("[data-gs-reg-result]")).toContainText("");
+  }
+});
+
+test("compact marketplace layout restores tricolour stripe and four registration entry points", async ({ page }) => {
+  await openApp(page);
+  await expect(page.locator(".gs-utility-strip")).toBeVisible();
+  await expect(page.locator(".site-header")).toHaveCSS("padding-top", "4px");
+  await expect(page.locator('a[href="#/join"]').first()).toBeVisible();
+  await expect(page.locator(".hero h1")).toBeVisible();
+  const metrics = await page.locator(".hero h1").evaluate(node => ({
+    fontSize: parseFloat(getComputedStyle(node).fontSize),
+    lineHeight: parseFloat(getComputedStyle(node).lineHeight)
+  }));
+  expect(metrics.fontSize).toBeLessThanOrEqual(48);
+  expect(metrics.lineHeight).toBeLessThanOrEqual(55);
+  await page.evaluate(() => { location.hash = "#/join"; });
+  await expect(page.locator(".gs-join-card")).toHaveCount(4);
 });
