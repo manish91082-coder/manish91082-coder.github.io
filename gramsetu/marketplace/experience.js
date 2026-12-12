@@ -512,7 +512,7 @@ import { renderRegistrationWizard, initRegistrationInteractions } from "./regist
   }
   function renderPublicRegistration() {
     var host = document.getElementById("gs-registration-public-root");
-    if (!host) return;
+    if (!host || !state.catalogue) return;
     var kind = host.getAttribute("data-registration-type") || "producer";
     if (host.getAttribute("data-rendered") === kind) return;
     host.innerHTML = renderRegistrationWizard(kind, districts(), "public");
