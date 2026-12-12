@@ -167,7 +167,7 @@ import "./app.js";
         out += '<div class="gs-grid">' + metric("प्रोफ़ाइल स्थिति","शुरू नहीं","आवेदन जमा नहीं हुआ","◉") + metric("स्वीकृत उत्पाद","0","कोई live listing नहीं","▤") + metric("उत्पत्ति जाँच","लंबित","प्रमाण workflow जुड़ना बाकी","⌖") + metric("सेटलमेंट","0","कोई भुगतान/हिसाब record नहीं","₹") + '</div>';
         out += '<div class="gs-grid two">' + card("जुड़ने की प्रक्रिया","साफ़ जानकारी से शुरुआत करें",checks([{title:"व्यक्ति / संगठन प्रकार",note:"किसान, SHG, FPO, कारीगर या निर्माता",done:false},{title:"उत्पादन स्थान",note:"गाँव, ब्लॉक और जिला",done:false},{title:"काम का चरण",note:"उगाना, बनाना, प्रोसेस या पैक",done:false},{title:"प्रमाण और सहमति",note:"सुरक्षित backend workflow बाद में",done:false}])) + card("अभी क्या कर सकते हैं?","डेमो फ़ॉर्म और उत्पाद संदर्भ देखें",'<div class="gs-action-row">' + link("प्रोफ़ाइल तैयार करें","#/workspace/producer/profile","primary") + link("आवेदन देखें","#/workspace/producer/application") + link("उत्पाद जोड़ने का तरीका","#/workspace/producer/products") + '</div>') + '</div>';
       } else if (sub === "profile" || sub === "application") {
-        out += demoForm(sub === "profile" ? "उत्पादक परिचय" : "उत्पादक / संगठन आवेदन","असली पहचान-पत्र, Aadhaar, बैंक विवरण या निजी फोन न डालें। कोई आवेदन जमा नहीं होगा।",formColumns("producer") + formField("संगठन / इकाई का नाम","producer_entity","text","उदाहरण: अपना समूह या इकाई") + formField("भूमिका / अधिकृत व्यक्ति","producer_contact_role","select","",["स्वयं","अधिकृत प्रतिनिधि","समूह समन्वयक"]) + formField("उत्पादन क्षमता (विवरण)","producer_capacity","textarea","सामान्य क्षमता और मौसमी जानकारी",null,null,true),"डेमो प्रोफ़ाइल जाँचें");
+        out += card("पूरा उत्पादक आवेदन","चार चरणों में संपर्क, संगठन, उत्पादन स्थल, उत्पाद, क्षमता, प्रमाण उपलब्धता और सहमति की जानकारी दें।",'<div class="gs-action-row">' + link("पूरा उत्पादक पंजीकरण खोलें","#/apply/producer","primary") + link("सत्यापन प्रक्रिया","#/verification") + '</div>') + '<div class="gs-form-note">पुराना छोटा demo form हटाया गया है। वास्तविक निजी दस्तावेज़ केवल secure login और private upload के बाद लिए जाएँगे।</div>';
       } else if (sub === "products") {
         out += '<div class="gs-section-title"><h3>उत्पाद के लिए शुरुआत</h3>' + chip("कोई approved listing नहीं","warn") + '</div>' + demoForm("उत्पाद संदर्भ तैयार करें","यह local sample है। प्रकाशित listing, कीमत या stock नहीं बनेगा।",formColumns("product"),"उत्पाद विवरण जाँचें");
         out += '<div class="gs-section-title" style="margin-top:16px"><h3>कैटलॉग संदर्भ से तुलना</h3></div>' + referenceCards(recs.slice(0,3));
@@ -183,9 +183,9 @@ import "./app.js";
     } else if (role === "seller") {
       if (sub === "overview") {
         out += '<div class="gs-grid">' + metric("Live listings","0","कोई approved seller listing नहीं","▤") + metric("Live stock","—","Inventory engine नहीं","▦") + metric("नए ऑर्डर","0","Order API नहीं","▣") + metric("Settlement","—","कोई राशि देय नहीं","₹") + '</div>';
-        out += '<div class="gs-grid two">' + card("उत्पाद प्रकाशन के चरण","सही listing तभी जब प्रमाण पूरे हों",checks([{title:"Seller और authority verified",note:"व्यक्ति / संगठन / इकाई",done:false},{title:"Product form और SKU",note:"सटीक वस्तु, पैक और variant",done:false},{title:"Authorized price and stock",note:"Seller-controlled source of truth",done:false},{title:"Serviceability और compliance",note:"क्षेत्र, safety और policy gates",done:false}])) + card("तेज़ शुरुआत","नया listing draft तैयार करें",'<div class="gs-action-row">' + link("उत्पाद जोड़ें","#/workspace/seller/add-product","primary") + link("इन्वेंटरी","#/workspace/seller/inventory") + link("सेवा क्षेत्र","#/workspace/seller/service-area") + '</div>') + '</div>';
+        out += '<div class="gs-grid two">' + card("उत्पाद प्रकाशन के चरण","सही listing तभी जब प्रमाण पूरे हों",checks([{title:"Seller और authority verified",note:"व्यक्ति / संगठन / इकाई",done:false},{title:"Product form और SKU",note:"सटीक वस्तु, पैक और variant",done:false},{title:"Authorized price and stock",note:"Seller-controlled source of truth",done:false},{title:"Serviceability और compliance",note:"क्षेत्र, safety और policy gates",done:false}])) + card("तेज़ शुरुआत","नया listing draft तैयार करें",'<div class="gs-action-row">' + link("विक्रेता पंजीकरण","#/apply/seller","primary") + link("उत्पाद जोड़ें","#/workspace/seller/add-product") + link("इन्वेंटरी","#/workspace/seller/inventory") + link("सेवा क्षेत्र","#/workspace/seller/service-area") + '</div>') + '</div>';
       } else if (sub === "add-product") {
-        out += demoForm("नया उत्पाद विवरण","इससे केवल local UI preview बनेगा। कोई SKU, listing, price या stock database में नहीं जाएगा।",formColumns("product") + formField("निर्माता / ब्रांड दावा","brand_claim","text","यदि लागू हो तो प्रमाण सहित; demo में खाली छोड़ें") + formField("अनुपालन स्थिति","compliance","select","",["लागू नियम की जाँच बाकी","दस्तावेज़ उपलब्ध हैं (जाँच बाकी)","लागू नहीं — कारण लिखना होगा"]),"डेमो listing जाँचें");
+        out += '<div class="gs-form-note"><b>पहला कदम:</b> विक्रेता / रीसेलर के रूप में पंजीकरण और संगठन की जाँच। उसके बाद उत्पाद, SKU, पैक, compliance, तस्वीर के अधिकार और stock का अलग listing workflow खुलेगा।</div>' + card("विक्रेता पंजीकरण पूरा करें","पहले अपनी भूमिका, कारोबारी संपर्क, पता, विभाग, उत्पाद श्रेणियाँ, brand अधिकार और dispatch क्षमता बताएँ।",'<div class="gs-action-row">' + link("विक्रेता आवेदन खोलें","#/apply/seller","primary") + '</div>') + demoForm("उत्पाद listing का अलग demo","यह केवल product-entry sample है। विक्रेता सत्यापन या listing approval नहीं बनता।",formColumns("product") + formField("निर्माता / ब्रांड दावा","brand_claim","text","यदि लागू हो तो प्रमाण सुरक्षित portal पर दिया जाएगा") + formField("अनुपालन स्थिति","compliance","select","",["लागू नियम की जाँच बाकी","दस्तावेज़ उपलब्ध हैं (जाँच बाकी)","लागू नहीं — कारण review में देना होगा"]),"स्थानीय listing preview");
       } else if (sub === "products") {
         out += empty("अभी कोई verified listing नहीं","आपके खाते या संगठन से जुड़ी कोई live product listing उपलब्ध नहीं है। Seed catalogue को आपकी listing नहीं माना गया है।","▤") + demoForm("Listing की तैयारी","पहले producer/seller verification और product evidence की जाँच होगी।",formColumns("product"),"उत्पाद draft देखें");
       } else if (sub === "inventory") {
@@ -204,6 +204,7 @@ import "./app.js";
         out += '<div class="gs-grid two">' + card("सेवा तैयारी","संचालन शुरू करने से पहले",checks([{title:"क्षेत्र और क्षमता",note:"स्थान, टीम और कार्यक्षमता",done:false},{title:"Handling और handover",note:"पार्सल और proof-of-handover",done:false},{title:"Customer support",note:"शिकायत और escalation path",done:false}])) + card("कार्य विकल्प","अपनी भूमिका का demo देखें",'<div class="gs-action-row">' + link("क्षेत्र तय करें","#/workspace/partner/coverage","primary") + link("Training","#/workspace/partner/training") + link("Delivery view","#/workspace/partner/deliveries") + '</div>') + '</div>';
       } else if (sub === "coverage") {
         out += '<div class="gs-grid two">' + card("स्थानीय सेवा क्षेत्र","क्षेत्र चयन से dispatch permission नहीं मिलती",'<div class="gs-form-field"><label>जिला</label><select class="gs-field" data-action="district">' + districtOptions(district) + '</select></div><div class="gs-form-field" style="margin-top:9px"><label>सेवा स्तर</label><select class="gs-field"><option selected>कलेक्शन / स्थानीय सेवा</option><option>स्थानीय स्टोर</option><option>पैकिंग / fulfilment</option><option>डिलीवरी</option></select></div>') + card("सक्रियता से पहले","सभी गेट मानव और सिस्टम द्वारा जाँचे जाएँगे",checks([{title:"Territory approval",note:"Non-overlapping service boundary",done:false},{title:"Facility / vehicle proof",note:"क्षमता, सुरक्षा और रखरखाव",done:false},{title:"SLA / support readiness",note:"समय, escalation और audit",done:false}])) + '</div>';
+        out += '<div class="gs-action-row" style="margin-top:12px">' + link("स्थानीय पार्टनर पंजीकरण","#/apply/partner","primary") + link("डिलीवरी पार्टनर पंजीकरण","#/apply/delivery") + '</div>';
       } else if (sub === "tasks") {
         out += empty("कोई कार्य आवंटित नहीं","नया task तभी दिखेगा जब कोई वास्तविक collection, packing या fulfilment assignment बने।","✓") + '<div class="gs-step-list"><div class="gs-step"><span>1</span><b>Task प्राप्त करें</b><small>Order event के बाद</small></div><div class="gs-step"><span>2</span><b>क्षमता जाँचें</b><small>वस्तु और क्षेत्र</small></div><div class="gs-step"><span>3</span><b>Handover करें</b><small>सुरक्षित proof</small></div><div class="gs-step"><span>4</span><b>हिसाब मिलाएँ</b><small>Audit record</small></div></div>';
       } else if (sub === "deliveries") {
@@ -217,12 +218,12 @@ import "./app.js";
       if (sub === "overview") {
         out += '<div class="gs-grid">' + metric("स्वीकृत क्षेत्र","0","कोई territory agreement नहीं","⌖") + metric("Active stores","0","कोई operational store नहीं","⌂") + metric("Service SLA","—","कोई approved SLA नहीं","◷") + metric("वित्तीय शर्तें","लंबित","Owner approval आवश्यक","₹") + '</div>';
         out += card("क्षेत्रीय संचालन का ढाँचा","हर स्तर एक वास्तविक सेवा और जिम्मेदारी निभाएगा",territoryCards());
-        out += '<div class="gs-action-row">' + link("Territory मॉडल","#/workspace/franchise/territories","primary") + link("आवेदन","#/workspace/franchise/application") + link("Training","#/workspace/franchise/training") + '</div>';
+        out += '<div class="gs-action-row">' + link("Territory मॉडल","#/workspace/franchise/territories","primary") + link("आवेदन","#/apply/franchise") + link("Training","#/workspace/franchise/training") + '</div>';
       } else if (sub === "territories") {
         out += card("छह प्रस्तावित संचालन स्तर","यह hierarchy सेवा जिम्मेदारियों के लिए है, recruitment commission के लिए नहीं।",territoryCards());
         out += '<div class="gs-form-field" style="margin-top:12px"><label>प्रस्तावित जिला</label><select class="gs-field" data-action="district">' + districtOptions(district) + '</select></div>';
       } else if (sub === "application") {
-        out += demoForm("क्षेत्रीय पार्टनर / फ्रेंचाइज़ आवेदन","कोई fee, ROI, earning या territory exclusivity घोषित नहीं है। यह केवल प्रस्ताव का UI preview है।",formColumns("franchise") + formField("प्रस्तावित संगठन / उद्यम","franchise_entity","text","उदाहरण: संस्था या उद्यम") + formField("अनुभव का सार","franchise_experience","textarea","टीम, सुविधा, स्थानीय सेवा और अनुभव",null,null,true),"आवेदन preview तैयार करें");
+        out += card("पूर्ण फ्रेंचाइज़ / क्षेत्रीय आवेदन","प्रस्तावित territory, service model, premises, storage, team, vehicles, daily capacity और experience एक ही क्रमबद्ध आवेदन में दें। कोई fee, ROI या exclusivity promise नहीं।",'<div class="gs-action-row">' + link("फ्रेंचाइज़ आवेदन खोलें","#/apply/franchise","primary") + link("छह क्षेत्रीय स्तर देखें","#/franchise") + '</div>') + '<div class="gs-form-note">Territory तभी allocate होगी जब operations team मौजूदा territory registry में उपलब्धता और overlap जाँच लेगी।</div>';
       } else if (sub === "operations") {
         out += '<div class="gs-step-list">' + ["क्षेत्र की serviceability","Producer / seller coordination","Collection और store handling","Partner capacity","Customer escalation","Daily reconciliation","Audit review"].map(function (t,i) { return '<div class="gs-step"><span>' + (i+1) + '</span><b>' + esc(t) + '</b><small>डेमो संचालन checklist</small>' + action("जाँचें","training-step","ghost",'data-step="ops-' + i + '"') + '</div>'; }).join("") + '</div>';
       } else if (sub === "billing") {
@@ -390,39 +391,67 @@ import "./app.js";
   }
   function decorateLegacyProductImages() {
     if (!state.legacyImages.length) return;
+    function bestAsset(items) {
+      return items.slice().sort(function (a, b) {
+        var score = function (x) { return (x.brand_qa === "PASS" ? 2 : 0) + (x.product_form_qa === "PASS" ? 2 : 0) + (x.legacy_index_html_hosted ? 1 : 0); };
+        return score(b) - score(a);
+      })[0] || null;
+    }
+    function representative(division, group) {
+      var matched = state.legacyImages.filter(function (item) { return item.catalogue_match; });
+      if (group) {
+        var exactCategory = bestAsset(matched.filter(function (item) { return item.category_group === group; }));
+        if (exactCategory) return { asset:exactCategory, scope:"CATEGORY_REFERENCE" };
+      }
+      var divisionAsset = bestAsset(matched.filter(function (item) { return item.division === division; }));
+      return divisionAsset ? { asset:divisionAsset, scope:"DIVISION_REFERENCE" } : null;
+    }
     document.querySelectorAll(".product-art[data-product-id]").forEach(function (node) {
+      if (node.querySelector(".gs-product-photo")) return;
       var sku = node.getAttribute("data-product-id");
-      var asset = state.legacyImages.find(function (item) { return item.sku === sku && item.catalogue_match; });
-      if (!asset || node.querySelector(".gs-product-photo")) return;
+      var exact = state.legacyImages.find(function (item) { return item.sku === sku && item.catalogue_match; });
+      var division = node.getAttribute("data-division") || (node.classList.contains("food") ? "local-food" : node.classList.contains("craft") ? "arts-crafts" : "village-origin");
+      var group = node.getAttribute("data-category-group") || node.closest("[data-category-group]")?.getAttribute("data-category-group") || "";
+      var chosen = exact ? { asset:exact, scope:"EXACT_SKU" } : representative(division, group);
+      if (!chosen) return;
+      var asset = chosen.asset;
       node.classList.add("gs-has-legacy-photo");
+      node.setAttribute("data-legacy-image-scope", chosen.scope);
       var img = document.createElement("img");
       img.className = "gs-product-photo";
       img.src = asset.image_path;
-      img.alt = (asset.catalogue_name || asset.title || sku) + " · पुराना GitHub-hosted preview";
+      img.alt = chosen.scope === "EXACT_SKU"
+        ? (asset.catalogue_name || asset.title || sku) + " · exact SKU legacy preview, rights review pending"
+        : (asset.catalogue_name || asset.title || "श्रेणी") + " · representative category image, not this exact SKU";
       img.loading = "lazy";
       img.decoding = "async";
       node.insertBefore(img, node.firstChild);
       var badge = document.createElement("span");
-      badge.className = "gs-photo-preview-label";
-      badge.textContent = "पुराना hosted preview · rights review बाकी";
+      badge.className = "gs-photo-preview-label " + (chosen.scope === "EXACT_SKU" ? "is-exact" : "is-representative");
+      badge.textContent = chosen.scope === "EXACT_SKU"
+        ? "SKU preview · rights review बाकी"
+        : (chosen.scope === "CATEGORY_REFERENCE" ? "श्रेणी का उदाहरण · exact SKU फोटो नहीं" : "विभाग का उदाहरण · exact SKU फोटो नहीं");
       node.appendChild(badge);
       node.setAttribute("data-legacy-image-qa", asset.brand_qa + "/" + asset.product_form_qa);
+      node.setAttribute("data-legacy-image-source-sku", asset.sku);
     });
     document.querySelectorAll(".category-tile[data-category-group]").forEach(function (node) {
       if (node.querySelector(".gs-category-photo")) return;
       var group = node.getAttribute("data-category-group");
-      var asset = state.legacyImages.find(function (item) { return item.catalogue_match && item.category_group === group; });
-      if (!asset) return;
+      var division = node.getAttribute("data-division") || "village-origin";
+      var chosen = representative(division, group);
+      if (!chosen) return;
       var holder = node.querySelector(".cat-icon");
       if (!holder) return;
       holder.textContent = "";
       var img = document.createElement("img");
       img.className = "gs-category-photo";
-      img.src = asset.image_path;
+      img.src = chosen.asset.image_path;
       img.alt = "";
       img.loading = "lazy";
       img.decoding = "async";
       holder.appendChild(img);
+      node.setAttribute("data-category-image-scope", chosen.scope);
     });
     document.querySelectorAll(".division-card[data-division]").forEach(function (node) {
       if (node.querySelector(".gs-division-photo")) return;
@@ -437,7 +466,7 @@ import "./app.js";
       img.decoding = "async";
       photo.appendChild(img);
       var tag = document.createElement("span");
-      tag.textContent = "GitHub preview";
+      tag.textContent = "GitHub preview · rights pending";
       photo.appendChild(tag);
       node.insertBefore(photo, node.firstChild);
     });
