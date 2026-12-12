@@ -155,6 +155,15 @@ test("five complete registration journeys open with role-specific required field
     await expect(form.locator('[name="pincode"]')).toHaveAttribute("pattern", "[1-9][0-9]{5}");
     await expect(form.locator('[name="privacy_consent"]')).toBeAttached();
     await expect(form.locator('[name="approval_boundary"]')).toBeAttached();
+    if (type === "partner" || type === "delivery") {
+      await expect(form.locator('[name="service_districts"]')).toHaveCount(55);
+      await expect(form.locator('[data-reg-filter="service_districts"]')).toBeVisible();
+      await form.locator('[data-reg-filter="service_districts"]').fill("Ujjain");
+      await expect(form.locator('[name="service_districts"][value="Ujjain"]')).toBeVisible();
+      await expect(form.locator('[name="service_districts"][value="Bhopal"]')).toBeHidden();
+      await form.locator('[data-reg-filter="service_districts"]').clear();
+      await expect(form.locator('[name="service_districts"][value="Bhopal"]')).toBeVisible();
+    }
     for (const name of requiredNames) {
       await expect(form.locator('[name="' + name + '"]').first(), type + " must capture " + name).toBeAttached();
     }
