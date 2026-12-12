@@ -81,3 +81,9 @@ textarea.gs-reg-control{min-height:76px;resize:vertical}
  .gs-reg-back,.gs-reg-next,.gs-reg-disabled-submit{flex:1;min-height:42px}
  .gs-reg-review-list{grid-template-columns:1fr}
 }
+
+.gs-reg-filter{width:100%;min-height:35px;padding:7px 10px;border:1px solid #d5dfd7;border-radius:9px;background:#fbfcfa;color:#173f6b;font:inherit;font-size:11px;margin-bottom:7px}
+.gs-reg-filter:focus{outline:3px solid rgba(23,107,69,.12);border-color:#176b45}
+.gs-reg-check[hidden]{display:none!important}
+@media(min-width:921px){.gs-reg-check-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.gs-reg-filter{min-height:39px;font-size:12px}}
