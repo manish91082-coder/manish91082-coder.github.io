@@ -412,12 +412,12 @@ function readForm(form) {
 
 function updateConditionalRequirements(form) {
   var territory = form.querySelector('[name="territory_type"]');
-  var pincode = form.querySelector('[name="pincode"]');
-  if (territory && pincode) {
+  var requestedPincodes = form.querySelector('[name="requested_pincodes"]');
+  if (territory && requestedPincodes) {
     var pinRequired = territory.value === "PINCODE";
-    pincode.required = pinRequired;
-    var pincodeLabel = form.querySelector('label[for="gs-reg-pincode"]');
-    if (pincodeLabel) pincodeLabel.innerHTML = "पिनकोड" + (pinRequired ? ' <span aria-hidden="true">*</span>' : '');
+    requestedPincodes.required = pinRequired;
+    var requestedPincodesLabel = form.querySelector('label[for="gs-reg-requested_pincodes"]');
+    if (requestedPincodesLabel) requestedPincodesLabel.innerHTML = "प्रस्तावित PIN Code क्षेत्र" + (pinRequired ? ' <span aria-hidden="true">*</span>' : '');
   }
   var vehicleGroup = form.querySelector('[data-gs-reg-choice-group="vehicle_types"]');
   if (form.getAttribute("data-gs-registration") === "delivery" && vehicleGroup) {
