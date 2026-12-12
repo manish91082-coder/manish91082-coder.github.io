@@ -1,7 +1,7 @@
 # GramSetu Registration Form and Database Contract v1.0
 
 **Status:** Frontend contract complete; browser demo only. No registration submission API is active.  
-**UI schema version:** GRAMSETU-REGISTRATION-DEMO-1.0  
+**UI schema version:** GRAMSETU-REGISTRATION-DEMO-1.1  
 **Repository:** manish91082-coder/manish91082-coder.github.io  
 **Development database inspected:** Neon project gramsetu-media-catalog, isolated branch marketplace-schema-dev (branch id br-fancy-credit-bitdm3xt). No database writes were performed.
 
@@ -12,7 +12,8 @@
 | Producer / maker | #/apply/producer | #/workspace/producer/application |
 | Seller / shop / distributor | #/apply/seller | #/workspace/seller/application |
 | Franchise / regional operator | #/apply/franchise | #/workspace/franchise/application |
-| Collection / fulfilment / delivery partner | #/apply/partner | #/workspace/partner/application |
+| Local collection / fulfilment partner | #/apply/partner | #/workspace/partner/application |
+| Independent delivery rider / fleet | #/apply/delivery | #/workspace/partner/delivery-application |
 
 All four journeys are linked from the Join GramSetu hub (#/join), the home hero CTA, header/footer navigation and their corresponding workspace tabs.
 
@@ -124,7 +125,7 @@ Read-only schema inspection was performed on the isolated marketplace-schema-dev
 Add a generic marketplace.registration_intakes table before enabling any public registration API. It should store:
 
 - id UUID primary key;
-- application_type: PRODUCER, SELLER, PARTNER or FRANCHISE;
+- application_type: PRODUCER, SELLER, PARTNER, DELIVERY or FRANCHISE;
 - applicant_user_id referencing neon_auth.user;
 - organisation_id nullable until organisation creation is authorised;
 - application_status with SUBMITTED, UNDER_REVIEW, NEEDS_INFORMATION, APPROVED_IN_PRINCIPLE, REJECTED and WITHDRAWN;
@@ -152,4 +153,107 @@ Before any real submission is activated:
 
 ## 8. Current status
 
-The four forms are interactive, multi-step browser previews with client-side validation and a review summary. They do not persist any data. This is intentional until identity, consent, server validation, storage and RLS write policies have passed their independent gates.
+The five forms are interactive, multi-step browser previews with client-side validation and a review summary. They do not persist any data. This is intentional until identity, consent, server validation, storage and RLS write policies have passed their independent gates.
+
+
+---
+
+## 9. Registration completeness v1.1 — five separate application journeys
+
+**Frontend implementation:** `registrations.js`  
+**Payload schema:** `registration-payload.schema.json`  
+**Payload version:** `gramsetu-registration/1.1`  
+**UI notice version:** `GRAMSETU-REGISTRATION-DEMO-1.1`  
+**Client state:** `DRAFT_PREVIEW_ONLY`
+
+### Separate public journeys and dashboard entry points
+
+| Journey | Public route | Workspace entry |
+|---|---|---|
+| Producer / manufacturer | `#/apply/producer` | Producer → Application / Profile |
+| Seller / reseller / distributor | `#/apply/seller` | Seller → Business registration |
+| Franchise / regional operator | `#/apply/franchise` | Franchise → Application |
+| Local service partner | `#/apply/partner` | Partner → Partner registration |
+| Delivery rider / delivery fleet | `#/apply/delivery` | Partner → Delivery registration |
+
+Join GramSetu hub contains five individual cards. Local partner and delivery partner are no longer merged into one ambiguous journey.
+
+### Shared field groups
+
+**Applicant:** applicant type, organisation type, representative name and role.  
+**Organisation:** public name, legal name, business stage.  
+**Contact:** email, mobile, optional WhatsApp and preferred contact channel.  
+**Operating site:** site name, locality/village, Gram Panchayat/ward, block/tehsil, district, state, PIN and address summary where applicable.  
+**Evidence readiness:** applicant-specific document availability, missing-evidence notes and compliance applicability questions. No document upload or sensitive document number is collected in this frontend demo.
+
+### Role-specific completeness
+
+**Producer / manufacturer**
+- Producer type, divisions and product categories, activity stages, site and products.
+- Product examples, portfolio description and production-process summary.
+- Product image/content rights declaration.
+- Quantified production capacity, capacity unit and number of work sites.
+- Seasonality, food-handling status, FSSAI, GST and Udyam/MSME applicability states.
+- Storage and packing capability.
+
+**Seller / shop / reseller / distributor**
+- Seller relationship and seller model.
+- Operating divisions, product categories and portfolio.
+- Brand/trademark status, authorisation readiness and product photo/content rights.
+- Estimated SKU count and daily dispatch capacity.
+- Fulfilment method, inventory control and returns/complaints readiness.
+- GST/FSSAI readiness and pickup hours.
+
+**Franchise / regional operator**
+- Requested territory type/name, requested district, block and optional PIN codes.
+- Service model and franchise responsibility checklist.
+- Premises ownership/status and area.
+- Storage capacity, team size, daily service capacity and prior experience.
+- Optional non-binding resource band; available vehicles and operating hours.
+- Proposed start window and operating capability summary.
+- No fee, deposit, royalty, ROI, earnings, exclusivity or territory availability is quoted or promised.
+
+**Local service partner**
+- Partner class and supported capabilities.
+- One or more service districts selected from the canonical 55-district list using a searchable checklist; optional service PIN codes.
+- Facility type, premises status and optional area.
+- Vehicle class, team size, daily capacity, cold-chain and handling capability, operating hours.
+- Service district selection is a proposal only; it does not activate serviceability.
+
+**Delivery partner**
+- Multiple vehicle types including bicycle, two-wheeler, e-rickshaw, loading auto, car, van, light commercial vehicle and truck.
+- Vehicle ownership/arrangement, fleet count and one or more service districts.
+- Optional service PIN codes, maximum one-way route, daily delivery capacity, shift hours and operating days.
+- Cold-chain readiness, smartphone/GPS access and readiness for driving licence, vehicle RC and insurance.
+- Licence/RC/insurance fields become required only when a motorised vehicle is selected; bicycle-only applicants are not asked for motor-vehicle licence evidence.
+
+### Consent and review safeguards
+
+- Required acknowledgements are separated into application-processing/privacy notice, accuracy declaration and approval-boundary acknowledgement.
+- Contact follow-up and public-profile interests are optional and independent.
+- The review summary masks email, mobile and WhatsApp values.
+- The collapsible JSON preview uses `gramsetu-registration/1.1`, `DRAFT_PREVIEW_ONLY`, nested organisation/applicant/site/profile/evidence/consent/database mapping.
+- The preview excludes raw contact fields, actual identity/document numbers and bank identifiers.
+- No HTTP POST, localStorage write, upload or database write is performed. The submit control only produces a masked in-memory preview.
+
+### Proposed database mapping
+
+Initial authenticated application intake should go to `marketplace.registration_intakes` (proposed, not created/applied) with application types:
+
+`PRODUCER | SELLER | PARTNER | DELIVERY | FRANCHISE`
+
+Store versioned JSONB `intake_payload`, a distinct `consent_snapshot`, authenticated `applicant_user_id`, optional `organisation_id`, server-generated idempotency key and workflow timestamps. The applicant browser must never assign its own user ID, organisation ID, reviewer ID, franchise territory UUID or service-coverage approval.
+
+After Operations review:
+- Producer details → organisations, producer_profiles, producer_sites, origin_claims and private origin_evidence.
+- Seller details → organisations, seller_profiles and seller business/site structures; listing publication remains a separate approval gate.
+- Franchise details → franchise_applications only after a real approved territory UUID is resolved server-side.
+- Local partner and delivery details → partner_profiles and normalised service_areas / partner_territories / partner_assignments after service-boundary approval.
+- Document availability checkboxes remain intake metadata; they are not uploaded documents and must not create seller_documents rows.
+- Reviewer notes and decisions remain in reviewer-only append-only events.
+
+**Migration safety:** `db/proposed/0004_registration_intake.sql` now includes the `DELIVERY` application type in the proposed CHECK constraint. This SQL file remains a proposal. No migration was applied to Neon and no database write was performed.
+
+### Frontend acceptance gate
+
+Each of the five public application routes and its workspace entry must render the same wizard; each of the five journeys must pass client-side required validation, review summary and masked JSON-payload checks. Negative browser assertions must confirm zero POST/PUT/PATCH/DELETE requests, zero file inputs and no local-storage persistence.
