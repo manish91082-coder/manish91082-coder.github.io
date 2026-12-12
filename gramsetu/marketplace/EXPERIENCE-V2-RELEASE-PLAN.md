@@ -120,4 +120,16 @@ The frontend registration suite is accepted at **46/46** on the tested code chec
 4. Add private document storage, explicit purpose-specific consent and retention/deletion controls.
 5. Only after security/privacy review enable real applications; maintain human approval for seller/origin/territory activation.
 
-**Release state:** Five-role registration frontend complete as a branch-preview/demo; PR/main release pending. Live submissions remain disabled; `production_ready=false`.
+Release state: five-role registration frontend merged to main, Pages deployment successful and main browser acceptance 46/46 PASS. Live submissions remain disabled; production_ready=false.
+
+## Main merge and five-role registration acceptance — 12 December 2026
+- PR #4 merged to main: c9f3041e2a127b166bda4fc88d607f46421b7bb1.
+- Pages deployment 48954319426: success.
+- Main browser run 48954320850: 46/46 passed on Desktop Chromium and Mobile Chromium emulation.
+- Evidence artifact 16608527137; expires 26 December 2026.
+- Five independent five-step journeys; 87 unique frontend keys and 64 role-specific profile properties passed schema/control tests.
+- Frontend UI/schema contract is complete for demo preview. Live registration submission is not enabled.
+
+Next: P2-004 manual accessibility, owner UX and physical-device/WebKit acceptance. Then a separate backend phase for authenticated intake, server validation, RLS, review events/RPCs and private document storage.
+
+Release state: registration frontend merged, Pages deployment successful and main browser acceptance 46/46 PASS. Live submissions disabled; production_ready=false.
