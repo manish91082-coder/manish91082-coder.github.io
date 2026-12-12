@@ -188,7 +188,10 @@ test("accessibility audit evidence covers home, join, all five registration jour
     { name:"producer-workspace", hash:"#/workspace/producer/application" },
     { name:"seller-workspace", hash:"#/workspace/seller/application" },
     { name:"partner-workspace", hash:"#/workspace/partner/application" },
-    { name:"franchise-workspace", hash:"#/workspace/franchise/application" }
+    { name:"franchise-workspace", hash:"#/workspace/franchise/application" },
+    { name:"product-detail-source", hash:"#/product/MP-0001" },
+    { name:"product-detail-owner-lead", hash:"#/product/LOCAL-0098" },
+    { name:"product-detail-licensed-image", hash:"#/product/KBR-01-001" }
   ];
   const reports = [];
   for (const route of routes) {
@@ -908,6 +911,6 @@ test("licensed generic product image is not represented as seller SKU or origin 
 test("service-only catalogue reference does not gain a product detail listing", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/product/MP-0030"; });
-  await expect(page.locator(".provenance-panel")).toBeHidden();
-  await expect(page.locator(".empty-state")).toBeVisible();
+  await expect(page.locator(".provenance-panel")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "यह रास्ता अभी उपलब्ध नहीं है" })).toBeVisible();
 });
