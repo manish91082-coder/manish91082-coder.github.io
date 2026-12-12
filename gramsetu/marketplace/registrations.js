@@ -667,7 +667,10 @@ export function initRegistrationInteractions() {
   document.addEventListener("change", function (event) {
     var form = event.target.closest("form[data-gs-registration]");
     if (!form) return;
-    if (event.target.name === "territory_type") updateConditionalRequirements(form);
+    if (event.target.name === "territory_type" ||
+        (form.getAttribute("data-gs-registration") === "delivery" && event.target.closest('[data-gs-reg-choice-group="vehicle_types"]'))) {
+      updateConditionalRequirements(form);
+    }
     refreshReview(form);
   });
   document.addEventListener("input", function (event) {
