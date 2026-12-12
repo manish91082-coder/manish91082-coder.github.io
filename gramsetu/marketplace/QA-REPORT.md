@@ -271,3 +271,6 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - Both Desktop and Mobile Axe JSON files (12 routes each) were inspected from artifact 16613714188: zero violations of any impact level were present.
 - Follow-up changes scope non-empty alt assertions to img.gs-product-photo and explicitly preserve decorative empty-alt treatment for images inside category/division text-labelled links. All visible image load/decode checks remain enabled.
 - Exact-head QA must be rerun. PR #6 remains open/draft/unmerged until all 48 browser checks pass and fresh artifacts are inspected. production_ready=false.
+
+## Test source review correction — 12 December 2026
+- The image-alt test refinement commit 72dd7fe4a2ee046f103322df33108bea5c3aba8a contained literal escaped newline characters in the test source. This was caught during source review before any QA result from that SHA was accepted. The test source is corrected in the next branch commit; any workflow for the intermediate SHA is superseded and is not merge evidence.

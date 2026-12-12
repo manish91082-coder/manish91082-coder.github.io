@@ -94,3 +94,7 @@ Execution principle: exact evidence, no drift, no false production claims.
 - The two image-alt findings were category/division thumbnails inside text-labelled links. Their empty alt is intentional decorative treatment. Product image QA must be scoped to img.gs-product-photo, not every URL containing /gallery/images/.
 - Current correction narrows the alt assertion to true .gs-product-photo elements while retaining load/decode checks for all visible images and decorative-alt semantics for link thumbnails.
 - Await the next exact-head Desktop + Mobile QA result and inspect its full artifacts. Do not merge until green.
+
+## Intermediate test-source correction — 12 December 2026
+- During review of the image-alt-scope follow-up, an escaped newline sequence was found in the new test code before its run could be accepted as evidence. The sequence is corrected to real source line breaks. The associated in-progress workflow on SHA 72dd7fe4a2ee046f103322df33108bea5c3aba8a is superseded by the corrected branch head; do not use it for merge approval.
+- Current next gate: wait for the corrected exact-head run, inspect both Axe JSON files and image results, then review the PR diff.

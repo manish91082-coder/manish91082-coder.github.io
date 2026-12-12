@@ -150,3 +150,7 @@ Exact-head run 48962127022 on SHA d1b12200dfcbf59ce05e2c087dfa8be883deb93f faile
 ## P2-004 second exact-head QA result — 12 December 2026
 
 Run 48968329206 on SHA 9fda64da5821b764018596c1de6b47e7538ddbda completed 46/48. All Desktop and Mobile Axe reports were clean (zero violations across 12 routes each); only the image-alt test failed because it treated decorative category/division thumbnails as product photos. Those thumbnail images intentionally have empty alt text inside links with visible text labels. The test now scopes non-empty alt checks to img.gs-product-photo, while retaining image load/decode checks and explicit decorative-image semantics. Rerun exact-head QA before merge; production_ready remains false.
+
+## Test source review correction — 12 December 2026
+
+A literal escaped-newline sequence was found in the test-source refinement on intermediate SHA 72dd7fe4a2ee046f103322df33108bea5c3aba8a. The code is corrected in the following branch commit; any in-progress workflow on the intermediate SHA is not eligible for acceptance or merge approval.
