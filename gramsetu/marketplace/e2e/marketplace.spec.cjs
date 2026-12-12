@@ -495,6 +495,7 @@ async function completeRegistration(page, type, route) {
   await expect(form.locator("[data-gs-reg-result]")).toBeVisible();
   await expect(form.locator("[data-gs-reg-result]")).toContainText("कोई जानकारी database में जमा नहीं हुई");
   await expect(form).toHaveClass(/gs-reg-complete/);
+  return payload;
 }
 
 test("join hub exposes five independent registration links and each public route renders", async ({ page }) => {
@@ -529,8 +530,25 @@ test("all five registration journeys validate every step and stay local-only", a
     ["delivery", "apply/delivery"],
     ["franchise", "apply/franchise"]
   ];
+  const schemaResponse = await page.request.get(process.env.GRAMSETU_BASE_URL + "registration-payload.schema.json");
+  expect(schemaResponse.ok()).toBeTruthy();
+  const schema = await schemaResponse.json();
   for (const [type, route] of routes) {
-    await completeRegistration(page, type, route);
+    const payload = await completeRegistration(page, type, route);
+    expect(Object.keys(payload).sort(), type + " payload must contain every root contract group").toEqual([...schema.required].sort());
+    for (const group of ["organisation", "applicant", "operating_site", "evidence", "consent", "database_mapping"]) {
+      for (const key of schema.properties[group].required || []) {
+        expect(payload[group], type + " payload is missing " + group + "." + key).toHaveProperty(key);
+        expect(payload[group][key], type + " payload has null " + group + "." + key).not.toBeNull();
+      }
+    }
+    const rule = schema.allOf.find(item => item.if?.properties?.application_type?.const === payload.application_type);
+    for (const key of rule.then.properties.profile.required) {
+      const value = payload.profile[key];
+      expect(value, type + " payload is missing profile." + key).not.toBeNull();
+      expect(value, type + " payload is empty for profile." + key).not.toBe("");
+      if (Array.isArray(value)) expect(value.length, type + " payload has an empty profile array: " + key).toBeGreaterThan(0);
+    }
   }
   expect(nonReadRequests, "Demo registration must never POST or mutate remote data").toEqual([]);
 });
@@ -590,6 +608,41 @@ test("delivery partner vehicle-dependent compliance fields are conditional", asy
   expect(await form.locator('[name="driving_licence_status"]').evaluate(node => node.required)).toBe(true);
   expect(await form.locator('[name="vehicle_rc_status"]').evaluate(node => node.required)).toBe(true);
   expect(await form.locator('[name="vehicle_insurance_status"]').evaluate(node => node.required)).toBe(true);
+});
+
+test("local partner can select multiple vehicle types and preserves an array in its payload", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/apply/partner"; });
+  const form = page.locator('form[data-gs-registration="partner"]');
+  for (const step of [1, 2, 3]) {
+    await fillRegistrationStep(form, step);
+    await form.locator("[data-gs-reg-next]").click();
+  }
+  await fillRegistrationStep(form, 4);
+  const group = form.locator('[data-gs-reg-choice-group="vehicle_types"]');
+  await group.locator('input[value="BICYCLE"]').check();
+  await group.locator('input[value="CAR"]').check();
+  await expect(group.locator('input[value="NONE"]')).not.toBeChecked();
+  await form.locator("[data-gs-reg-next]").click();
+  const payload = JSON.parse(await form.locator(".gs-reg-payload-preview pre").textContent());
+  expect(payload.profile.vehicle_types).toEqual(["BICYCLE", "CAR"]);
+});
+
+test("franchise PINCODE territory makes the operating PIN required only when selected", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/apply/franchise"; });
+  const form = page.locator('form[data-gs-registration="franchise"]');
+  for (const step of [1, 2, 3]) {
+    await fillRegistrationStep(form, step);
+    await form.locator("[data-gs-reg-next]").click();
+  }
+  const territory = form.locator('[name="territory_type"]');
+  const pincode = form.locator('[name="pincode"]');
+  await territory.selectOption("PINCODE");
+  await expect(pincode).toBeRequired();
+  await pincode.fill("456001");
+  await territory.selectOption("DISTRICT");
+  await expect(pincode).not.toBeRequired();
 });
 
 test("service district search preserves selected districts", async ({ page }) => {
