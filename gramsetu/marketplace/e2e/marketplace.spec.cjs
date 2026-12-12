@@ -639,10 +639,10 @@ test("franchise PINCODE territory makes the operating PIN required only when sel
   const territory = form.locator('[name="territory_type"]');
   const pincode = form.locator('[name="pincode"]');
   await territory.selectOption("PINCODE");
-  await expect(pincode).toBeRequired();
+  expect(await pincode.evaluate(node => node.required)).toBe(true);
   await pincode.fill("456001");
   await territory.selectOption("DISTRICT");
-  await expect(pincode).not.toBeRequired();
+  expect(await pincode.evaluate(node => node.required)).toBe(false);
 });
 
 test("service district search preserves selected districts", async ({ page }) => {
