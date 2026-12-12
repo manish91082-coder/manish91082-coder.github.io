@@ -263,3 +263,11 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - Uploaded artifact 16611293006 contains both Axe JSON reports. Across the 12 audited routes, Desktop reported 57 serious contrast node occurrences and Mobile 21; both reported six critical select-name nodes across workspace routes. Findings traced to muted homepage/regional text, footer brand accent, low-contrast registration step labels, active workspace navigation, and district/filter selects without programmatic names.
 - Source remediation uses evaluateAll() for the multi-image audit, labels affected selects, and adjusts only the failing text/link contrast tokens. New exact-head Desktop + Mobile QA and fresh Axe evidence are required before merge.
 - PR #6 remains open/draft/unmerged. Main remains d7fb8083793a1cd78d18b44e75b420c05683c988. production_ready=false; backend, privacy/security and physical-device/WebKit/manual assistive-technology gates remain open. No live submissions or database writes. Migration 0004 remains proposed/unapplied.
+
+## P2-004 second expanded audit result — 12 December 2026
+
+- Run 48968329206 on SHA 9fda64da5821b764018596c1de6b47e7538ddbda completed with 46/48 passing. Only the Desktop and Mobile image test failed.
+- The image loading/decode checks passed for all measured images. The remaining failure was an over-broad selector: checking every image URL containing /gallery/images/ also selected category thumbnails that intentionally use alt="" because their containing links have visible text names.
+- Both Desktop and Mobile Axe JSON files (12 routes each) were inspected from artifact 16613714188: zero violations of any impact level were present.
+- Follow-up changes scope non-empty alt assertions to img.gs-product-photo and explicitly preserve decorative empty-alt treatment for images inside category/division text-labelled links. All visible image load/decode checks remain enabled.
+- Exact-head QA must be rerun. PR #6 remains open/draft/unmerged until all 48 browser checks pass and fresh artifacts are inspected. production_ready=false.

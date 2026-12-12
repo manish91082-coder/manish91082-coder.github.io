@@ -146,3 +146,7 @@ Manual physical-device, WebKit/Safari, screen-reader, owner UX and any remaining
 ## P2-004 expanded Axe findings and source remediation — 12 December 2026
 
 Exact-head run 48962127022 on SHA d1b12200dfcbf59ce05e2c087dfa8be883deb93f failed with 44/48 passes. The image test failure was a strict-mode locator API error, not a confirmed missing image. Desktop/Mobile Axe JSON reported 57/21 serious contrast node occurrences and six critical select-name nodes. The source audit identified low-contrast footer brand accent, homepage/regional text, registration step progress labels, active workspace navigation, and unnamed district/filter selects. A source correction now uses evaluateAll() and applies accessible select names and targeted contrast styles. Next gate: rerun exact branch head, review fresh Axe JSON and image checks, then review PR diff. Do not merge until green.
+
+## P2-004 second exact-head QA result — 12 December 2026
+
+Run 48968329206 on SHA 9fda64da5821b764018596c1de6b47e7538ddbda completed 46/48. All Desktop and Mobile Axe reports were clean (zero violations across 12 routes each); only the image-alt test failed because it treated decorative category/division thumbnails as product photos. Those thumbnail images intentionally have empty alt text inside links with visible text labels. The test now scopes non-empty alt checks to img.gs-product-photo, while retaining image load/decode checks and explicit decorative-image semantics. Rerun exact-head QA before merge; production_ready remains false.

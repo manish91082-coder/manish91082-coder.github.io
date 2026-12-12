@@ -87,3 +87,10 @@ Execution principle: exact evidence, no drift, no false production claims.
 - Do not merge until the next exact branch-head Desktop + Mobile Chromium workflow succeeds and uploaded Axe JSON has zero critical/serious violations. Inspect image audit results and artifact contents.
 - PR #6 remains draft/open/unmerged until exact-head QA and diff review pass. Verify main and Pages deployment after merge.
 - Never touch gramsetu/index.html, legacy image pipeline/V7 workflows/manifests, Neon or migration 0004 during this frontend phase. Keep forms DRAFT_PREVIEW_ONLY, with no POST/storage/DB writes. Preserve production_ready=false until backend security/privacy and manual physical-device, WebKit/Safari and assistive-technology gates pass.
+
+## Exact-head QA #48968329206 — 12 December 2026
+- Branch SHA tested: 9fda64da5821b764018596c1de6b47e7538ddbda. Result: 46 passed / 2 failed, both browser projects failed the same overly broad product-alt assertion; all images loaded successfully.
+- Both persisted Axe JSON files cover 12 routes each and contain zero violations on Desktop and Mobile (no critical, serious, moderate or minor items).
+- The two image-alt findings were category/division thumbnails inside text-labelled links. Their empty alt is intentional decorative treatment. Product image QA must be scoped to img.gs-product-photo, not every URL containing /gallery/images/.
+- Current correction narrows the alt assertion to true .gs-product-photo elements while retaining load/decode checks for all visible images and decorative-alt semantics for link thumbnails.
+- Await the next exact-head Desktop + Mobile QA result and inspect its full artifacts. Do not merge until green.

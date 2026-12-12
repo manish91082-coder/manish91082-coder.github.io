@@ -232,18 +232,18 @@ test("visible product and division images have valid sources and useful alternat
     return Promise.all(candidates.map(async img => {
       try {
         await img.decode();
-        return { src:img.currentSrc || img.src, alt:img.getAttribute("alt") || "", loaded:true, naturalWidth:img.naturalWidth };
+        return { src:img.currentSrc || img.src, alt:img.getAttribute("alt") || "", loaded:true, naturalWidth:img.naturalWidth, isProductPhoto:img.classList.contains("gs-product-photo"), isDecorativeLinkImage:!!img.closest(".category-tile[data-category-group], .division-card[data-division]") };
       } catch (error) {
-        return { src:img.currentSrc || img.src, alt:img.getAttribute("alt") || "", loaded:false, naturalWidth:img.naturalWidth, error:String(error) };
+        return { src:img.currentSrc || img.src, alt:img.getAttribute("alt") || "", loaded:false, naturalWidth:img.naturalWidth, isProductPhoto:img.classList.contains("gs-product-photo"), isDecorativeLinkImage:!!img.closest(".category-tile[data-category-group], .division-card[data-division]"), error:String(error) };
       }
     }));
   });
   expect(imageAudit.length, "the product division should display visual product references").toBeGreaterThan(0);
   expect(imageAudit.filter(img => !img.loaded || img.naturalWidth === 0), JSON.stringify(imageAudit.filter(img => !img.loaded || img.naturalWidth === 0), null, 2)).toEqual([]);
 
-  const productImages = imageAudit.filter(img => (img.src || "").includes("/gallery/images/"));
+  const productImages = imageAudit.filter(img => img.isProductPhoto && (img.src || "").includes("/gallery/images/"));
   expect(productImages.length, "SKU-matched product photos should be visible on product cards").toBeGreaterThan(0);
-  expect(productImages.filter(img => !img.alt.trim()), JSON.stringify(productImages.filter(img => !img.alt.trim()), null, 2)).toEqual([]);
+  expect(productImages.filter(img => !img.alt.trim()), JSON.stringify(productImages.filter(img => !img.alt.trim()), null, 2)).toEqual([]);\n\n  // Category/division thumbnails are decorative inside links that already have visible text names.\n  const decorativeLinkImages = imageAudit.filter(img => img.isDecorativeLinkImage);\n  expect(decorativeLinkImages.filter(img => img.alt.trim()), JSON.stringify(decorativeLinkImages.filter(img => img.alt.trim()), null, 2)).toEqual([]);
 });
 
 
