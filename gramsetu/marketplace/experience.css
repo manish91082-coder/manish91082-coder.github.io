@@ -554,3 +554,26 @@
 @media(max-width:760px){
   .product-info h3{font-size:14px!important;line-height:1.4}
 }
+
+
+/* F4 role workspaces: task cards, session simulation notices and responsive controls. */
+.gs-role-demo{display:grid;gap:14px}
+.gs-role-simulation-note{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid #E8D8B7;background:#FFF8EC;border-radius:12px;color:#5D4B2E;font-size:12px;line-height:1.6}
+.gs-role-simulation-note b{font-size:10px;letter-spacing:1px;color:#835A1A;white-space:nowrap}
+.gs-role-record{display:flex;flex-direction:column;gap:9px}
+.gs-role-record .gs-action-row{margin-top:auto}
+.gs-role-demo-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--gs-line);padding-top:12px;color:var(--gs-muted);font-size:11px}
+.gs-role-demo .gs-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gs-role-demo .gs-form-field{min-width:0}
+.gs-role-demo input,.gs-role-demo select,.gs-role-demo textarea{width:100%;max-width:100%;min-width:0}
+.gs-role-demo .gs-toolbar{align-items:center}
+.gs-role-demo .gs-toolbar .gs-field{flex:1 1 220px}
+.gs-role-demo .gs-timeline{overflow:auto}
+@media(max-width:760px){
+ .gs-role-simulation-note{display:block}
+ .gs-role-simulation-note b{display:block;margin-bottom:4px}
+ .gs-role-demo .gs-form-grid{grid-template-columns:minmax(0,1fr)}
+ .gs-role-demo .gs-grid.two,.gs-role-demo .gs-grid.three{grid-template-columns:minmax(0,1fr)}
+ .gs-role-demo .gs-ops-record-head{display:grid}
+ .gs-role-demo .gs-action{min-height:42px}
+}
