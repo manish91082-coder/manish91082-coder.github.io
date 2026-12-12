@@ -257,21 +257,29 @@ test("workspace registration starts with explicit required choices and district 
   await firstStep.locator('select[name="organisation_type"]').selectOption({index:1});
   await firstStep.locator('input[name="representative_name"]').fill("डेमो आवेदक");
   await firstStep.locator('select[name="representative_role"]').selectOption({index:1});
-  const actionBox = await form.locator("[data-gs-reg-next]").boundingBox();
+  const nextButton = form.locator("[data-gs-reg-next]");
+  // The wizard is intentionally in normal document flow; the user must scroll to the action row.
+  // Bring the actual button into the visual viewport before hit-testing its screen coordinates.
+  await nextButton.scrollIntoViewIfNeeded();
+  await expect(nextButton).toBeInViewport();
+  const actionBox = await nextButton.boundingBox();
+  expect(actionBox).not.toBeNull();
   const fieldBoxes = await firstStep.locator("input,select,textarea").evaluateAll(nodes => nodes.filter(node => node.getBoundingClientRect().width && node.getBoundingClientRect().height).map(node => {
     const r = node.getBoundingClientRect();
     return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};
   }));
   expect(fieldBoxes.every(r => !actionBox || actionBox.x + actionBox.width <= r.left || actionBox.x >= r.right || actionBox.y + actionBox.height <= r.top || actionBox.y >= r.bottom), JSON.stringify({actionBox,fieldBoxes})).toBe(true);
-  const nextButton = form.locator("[data-gs-reg-next]");
   const nextBox = await nextButton.boundingBox();
   expect(nextBox).not.toBeNull();
   const topmost = await nextButton.evaluate(button => {
     const rect = button.getBoundingClientRect();
-    const node = document.elementFromPoint(rect.left + rect.width/2, rect.top + rect.height/2);
-    return node === button || button.contains(node);
+    const x = rect.left + rect.width/2;
+    const y = rect.top + rect.height/2;
+    const node = document.elementFromPoint(x, y);
+    return {visiblePoint:x>=0&&y>=0&&x<innerWidth&&y<innerHeight,topmost:node === button || button.contains(node),hitTag:node?.tagName||null,hitClass:typeof node?.className === "string" ? node.className : "",buttonRect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},viewport:{width:innerWidth,height:innerHeight}};
   });
-  expect(topmost, "next step button must not be covered by sticky header or fields").toBe(true);
+  expect(topmost.visiblePoint, JSON.stringify(topmost)).toBe(true);
+  expect(topmost.topmost, "next step button must be the topmost element at its visible tap point: " + JSON.stringify(topmost)).toBe(true);
   await page.mouse.click(nextBox.x + nextBox.width/2, nextBox.y + nextBox.height/2);
   await expect(form).toHaveAttribute("data-current-step","2");
   await expect(form.locator('[name="contact_email"]')).toBeVisible();
@@ -586,4 +594,41 @@ test("registration payload schema is versioned for all five applicant types", as
   expect(schema.properties.application_type.enum).toEqual(["PRODUCER","SELLER","PARTNER","DELIVERY","FRANCHISE"]);
   expect(schema.allOf).toHaveLength(5);
   expect(schema.properties.database_mapping.properties.state.const).toBe("PROPOSED_NOT_CREATED_OR_APPLIED");
+});
+
+
+test("all five registration forms expose every schema-required field and nested payload mapping", async ({ page }) => {
+  await openApp(page);
+  const response = await page.request.get(process.env.GRAMSETU_BASE_URL + "registration-payload.schema.json");
+  expect(response.ok()).toBeTruthy();
+  const schema = await response.json();
+  const routes = [
+    ["producer", "PRODUCER"],
+    ["seller", "SELLER"],
+    ["partner", "PARTNER"],
+    ["delivery", "DELIVERY"],
+    ["franchise", "FRANCHISE"]
+  ];
+  for (const [route, type] of routes) {
+    await page.evaluate(value => { location.hash = "#/apply/" + value; }, route);
+    const form = page.locator('form[data-gs-registration="' + route + '"]');
+    await expect(form).toBeVisible();
+    const names = await form.locator("[name]").evaluateAll(nodes => nodes.map(node => node.name.replace(/\\[\\]$/, "")));
+    const rule = schema.allOf.find(item => item.if?.properties?.application_type?.const === type);
+    expect(rule, type + " schema branch must exist").toBeTruthy();
+    const requiredProfile = rule.then?.properties?.profile?.required || [];
+    for (const key of requiredProfile) {
+      expect(names, type + " UI is missing required profile field: " + key).toContain(key);
+    }
+    for (const key of ["applicant_type", "organisation_type", "representative_name", "representative_role", "contact_email", "contact_phone", "public_name", "business_stage", "village", "block_or_tehsil", "district", "state"]) {
+      expect(names, type + " UI is missing shared field: " + key).toContain(key);
+    }
+    expect(names, type + " UI must collect the distinct site address summary").toContain("site_address_summary");
+    expect(names, type + " UI must capture document readiness").toContain("documents_available");
+    for (const key of ["consent_application_processing", "consent_accuracy_declaration", "consent_approval_boundary"]) {
+      expect(names, type + " UI is missing required consent: " + key).toContain(key);
+    }
+    expect(names, type + " UI must keep optional follow-up consent separate").toContain("consent_contact_followup");
+    expect(names, type + " UI must keep public-profile consent separate").toContain("consent_public_profile");
+  }
 });
