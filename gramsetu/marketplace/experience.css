@@ -491,7 +491,7 @@
 
 
 /* F1 retail editorial photography panel and richer Ops console. */
-.marketplace-photo-stage .gs-home-photo-stage{min-height:430px!important;padding:22px!important;display:flex;flex-direction:column;gap:15px;background:linear-gradient(135deg,#173f6b,#176b45)!important}
+.marketplace-photo-stage.gs-home-photo-stage{min-height:430px!important;padding:22px!important;display:flex;flex-direction:column;gap:15px;background:linear-gradient(135deg,#173f6b,#176b45)!important}
 .marketplace-photo-stage.gs-home-photo-stage{border:0;box-shadow:0 18px 45px rgba(20,48,43,.13)}
 .gs-photo-stage-heading{align-items:flex-start}
 .gs-photo-stage-heading span{font-size:11px;letter-spacing:1.2px;color:#F6D89F}

@@ -1003,5 +1003,5 @@ test("operations finance and AI panels require human preview dispositions and sh
   await expect(suggestion).toBeVisible();
   await suggestion.locator('[data-gs-action="ops-ai-keep"]').click();
   await expect(suggestion).toContainText("KEPT_FOR_HUMAN_REVIEW");
-  await expect(ai).toContainText("किसी seller, origin, compliance, money या franchise decision को स्वचालित रूप से approve नहीं होता");
+  await expect(ai).toContainText("किसी seller, origin, compliance, money या franchise decision को यह स्वचालित रूप से approve नहीं करेगा");
 });
