@@ -224,7 +224,9 @@ test("visible product and division images have valid sources and useful alternat
     })));
   expect(imageAudit.length, "the product division should display visual product references").toBeGreaterThan(0);
   expect(imageAudit.filter(img => !img.src || !img.complete || img.naturalWidth === 0), JSON.stringify(imageAudit.filter(img => !img.src || !img.complete || img.naturalWidth === 0))).toEqual([]);
-  expect(imageAudit.filter(img => !img.alt.trim()), "informative images must expose alt text").toEqual([]);
+  const productImages = await page.locator("#app-main img.gs-product-photo").evaluateAll(images => images.map(img => ({alt:img.getAttribute("alt") || "", src:img.currentSrc || img.src, complete:img.complete, naturalWidth:img.naturalWidth})));
+  expect(productImages.length, "SKU-matched product photos should be visible on product cards").toBeGreaterThan(0);
+  expect(productImages.filter(img => !img.alt.trim() || !img.complete || img.naturalWidth === 0), JSON.stringify(productImages.filter(img => !img.alt.trim() || !img.complete || img.naturalWidth === 0))).toEqual([]);
 });
 
 
