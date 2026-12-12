@@ -378,12 +378,6 @@
             "null"
           ]
         },
-        "selling_categories": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
         "brand_status": {
           "type": [
             "string",
