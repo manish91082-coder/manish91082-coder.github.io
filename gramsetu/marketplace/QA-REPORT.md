@@ -382,3 +382,12 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - Product detail panel surfaces source URL/name/status/evidence, listing and price metadata, GI claim metadata, image match status, creator, license, source page and visual scope. Missing source metadata stays explicitly missing, not a trust judgement. Only valid HTTP(S) URLs become links.
 - Added 4 browser regression cases. Source QA run [48983009473](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48983009473) on exact head `2054367949016b9751b28ba9eba42de1417de00b`: runner setup and dependency checks passed; Desktop/Mobile browser test step was in progress at last inspection. No terminal result/artifact yet. **P2-007 not accepted.**
 - Zero-cost only: standard public GitHub-hosted ubuntu-latest runner; no TinyFish, paid service, DB/Neon, image pipeline or legacy index changes. `production_ready=false`.
+
+
+## P2-007 QA run 48983148149 — 12 December 2026
+
+- Exact feature branch head `26ba72777d1ec69bd1cd8db0e766dd2d91357880`: **FAILED**. Desktop Chromium: 32 passed / 1 failed. Mobile Chromium: 32 passed / 1 failed. Both failures were the same new service-only direct-product-route assertion; total 64/66 project executions passed.
+- Root cause: the test expected `.empty-state`, but the intentional Not Found renderer displays heading `यह रास्ता अभी उपलब्ध नहीं है` and no `.empty-state` element. The page did not show product detail or provenance content. Runtime behaviour is correct; the assertion must be fixed to expect zero `.provenance-panel` elements plus the Not Found heading.
+- Artifact [16620119641](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48983148149/artifacts/16620119641) inspected. Desktop Axe JSON: 12 routes / 0 violations. Mobile Axe JSON: 12 routes / 0 violations. Those 12 routes did not yet include product detail.
+- Next test correction also adds three representative product detail routes to the Axe scan: MP-0001, LOCAL-0098, and KBR-01-001. The next exact-head run must pass 33/33 on both projects and produce 15-route zero-serious/critical Axe evidence; inspect all remaining findings.
+- P2-007 is not accepted and PR #7 remains draft. Do not merge on the basis of 64/66.
