@@ -421,3 +421,11 @@
  .gs-reg-actions{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:5px}
  .gs-reg-actions [data-gs-reg-submit]{grid-column:1/-1;width:100%}
 }
+
+/* Registration action row uses a non-sticky document-flow layout; align it safely when keyboard or test focus scrolls it into view. */
+.gs-reg-actions{scroll-margin-top:132px;scroll-margin-bottom:124px}
+.gs-reg-actions [data-gs-reg-next],.gs-reg-actions [data-gs-reg-prev],.gs-reg-actions [data-gs-reg-submit]{scroll-margin-top:132px;scroll-margin-bottom:124px}
+@media(max-width:600px){
+ .gs-reg-actions{scroll-margin-top:132px;scroll-margin-bottom:calc(124px + env(safe-area-inset-bottom))}
+ .gs-reg-actions [data-gs-reg-next],.gs-reg-actions [data-gs-reg-prev],.gs-reg-actions [data-gs-reg-submit]{scroll-margin-top:132px;scroll-margin-bottom:calc(124px + env(safe-area-inset-bottom))}
+}
