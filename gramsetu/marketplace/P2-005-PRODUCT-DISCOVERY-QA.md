@@ -1,0 +1,37 @@
+# P2-005 — Product discovery correctness and navigation audit
+
+**Date:** 12 December 2026  
+**Workspace:** `gramsetu/marketplace/` only  
+**Purpose:** make product-reference discovery complete, filterable and honest without enabling commerce.
+
+## Evidence baseline
+
+- Catalogue source: `catalogue-v0.5.json`, 1,197 records, 1,196 product-related references plus one explicitly service-only record.
+- Service-only record: `MP-0030`, Narmadapuram local nature/rural experience; `kind=service`, `category_group=services`; it is not a tangible product SKU.
+- Previous storefront result helper showed a maximum of 48 cards but did not provide next/previous navigation. Browse, global search and district pages could silently hide matching records after the first 48.
+- Global search used the raw 1,197-record array and could classify the service-only record as a village-origin product via the fallback division mapping.
+- District directory counts also included the service-only record.
+
+## P2-005 implementation
+
+1. Introduced one canonical product-reference selector excluding both `category_group=services` and `kind=service`. Division counts, global search, district listings and product details now use the product-only collection. The source record itself is preserved.
+2. Added accessible previous/next pagination to browse, global search and district results. The 48-card page size is retained; exact result ranges and total counts are displayed.
+3. Pagination preserves active category, division, search-term and district filters.
+4. Global search now exposes division and district filters; filter submission resets pagination to page 1.
+5. Browse search now preserves existing category/district filters while updating the query.
+6. District changes reset the browse page number so a narrower filter cannot leave the customer on a stale out-of-range page.
+7. Added automated regression tests for 100-record local-food pagination, search division/district filters and service-only record exclusion.
+
+## Non-goals and guardrails
+
+- No prices, stock, seller names, ratings, origin approvals, delivery promises or checkout actions are fabricated.
+- No API, database, localStorage, authentication, identity or payment behavior is introduced.
+- Legacy image dashboard `gramsetu/index.html`, V7 image workflows/manifests, Neon and proposed migration 0004 are untouched.
+- Existing preview-image and rights warnings remain unchanged.
+
+## Acceptance gates
+
+- Exact-head standard Chromium desktop/mobile suite must pass.
+- Dedicated live GitHub Pages workflow must test the same deployed SHA.
+- Inspect both desktop/mobile Axe JSON reports and the live run artifact.
+- Keep `production_ready=false`.

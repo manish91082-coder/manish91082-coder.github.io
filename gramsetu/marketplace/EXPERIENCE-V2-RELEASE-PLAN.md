@@ -182,3 +182,8 @@ A literal escaped-newline sequence was found in the test-source refinement on in
 - Continue zero-cost-only implementation and verification for all subsequent frontend, content, catalogue, asset, integration and QA work.
 - Frontend remains a preview, not production commerce. Forms are `DRAFT_PREVIEW_ONLY`; no POST, localStorage or database writes; rights-cleared images = 0; seller-photo verified = 0; production-eligible = 0; `production_ready=false`.
 - Remaining gates: physical Android/iOS, WebKit/Safari, screen-reader/manual assistive-technology review, authenticated intake backend, RLS/privacy/security, private evidence handling, retention/deletion, seller verification and operational sign-off. Migration 0004 remains proposed/unapplied. Do not touch `gramsetu/index.html`, V7 image workflows/manifests or Neon.
+
+
+## P2-005 — product discovery completeness
+
+P2-005 closes silent result truncation, separates service-only source records from tangible product discovery, adds global search division/district filters, and ensures pagination/filter state is retained. Acceptance requires source QA and a direct live Pages Desktop/Mobile browser run against the exact deployed SHA with Axe JSON review. This remains a preview; live stock, pricing, seller identity, checkout and payment are not enabled.

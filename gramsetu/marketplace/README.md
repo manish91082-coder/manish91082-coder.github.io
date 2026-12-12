@@ -214,3 +214,11 @@ Database boundary: migration sources 0001-0003 match the Neon development ledger
 - Continue zero-cost-only implementation and verification for all subsequent frontend, content, catalogue, asset, integration and QA work.
 - Frontend remains a preview, not production commerce. Forms are `DRAFT_PREVIEW_ONLY`; no POST, localStorage or database writes; rights-cleared images = 0; seller-photo verified = 0; production-eligible = 0; `production_ready=false`.
 - Remaining gates: physical Android/iOS, WebKit/Safari, screen-reader/manual assistive-technology review, authenticated intake backend, RLS/privacy/security, private evidence handling, retention/deletion, seller verification and operational sign-off. Migration 0004 remains proposed/unapplied. Do not touch `gramsetu/index.html`, V7 image workflows/manifests or Neon.
+
+
+## Current active checkpoint — 12 December 2026
+
+- P2-004 frontend acceptance remains complete; live published-site run [48973072640](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48973072640) passed 48/48 on SHA `171c1e80c9338fbb1c74fe2b598a01617e9a83d1`. Its exact-SHA deployment run [48972841421](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48972841421) succeeded. Both live Axe reports cover 12 routes each with zero violations.
+- P2-005 extends product discovery correctness: 48-result paging for browse/search/district pages, division and district filters in global search, filter preservation through paging, and exclusion of service-only MP-0030 from product listings.
+- Exact-head P2-005 QA and deployed-site revalidation are pending. Source-mirror and direct live Pages browser workflows are separate evidence layers.
+- Seed records remain references, seller/image rights are not verified, applications are preview-only, and no orders or payment are enabled; `production_ready=false`.

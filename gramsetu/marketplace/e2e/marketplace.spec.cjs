@@ -779,3 +779,55 @@ test("all five registration forms expose every schema-required field and nested 
     expect(names, type + " UI must keep public-profile consent separate").toContain("consent_public_profile");
   }
 });
+
+
+
+test("storefront category results paginate without losing their active filters", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/browse/local-food?category=local-food"; });
+  await expect(page.locator(".product-card")).toHaveCount(48);
+  await expect(page.locator(".catalogue-pagination")).toBeVisible();
+  await expect(page.locator(".catalogue-range")).toContainText("दिखाए जा रहे 1–48 / 100");
+  await page.getByRole("link", { name: "अगले परिणाम" }).click();
+  await expect(page).toHaveURL(/browse\/local-food\?category=local-food&page=2/);
+  await expect(page.locator(".catalogue-range")).toContainText("दिखाए जा रहे 49–96 / 100");
+  const pageTwoDivision = await page.locator(".product-card").evaluateAll(nodes =>
+    nodes.every(node => node.getAttribute("data-division") === "local-food")
+  );
+  expect(pageTwoDivision).toBeTruthy();
+  await page.getByRole("link", { name: "पिछले परिणाम" }).click();
+  await expect(page).toHaveURL(/browse\/local-food\?category=local-food$/);
+  await expect(page.locator(".catalogue-range")).toContainText("दिखाए जा रहे 1–48 / 100");
+});
+
+test("global catalogue search supports division and district filters with result paging", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/search?division=local-food"; });
+  await expect(page.locator(".product-card")).toHaveCount(48);
+  await expect(page.locator('select[name="division"]')).toHaveValue("local-food");
+  await expect(page.locator(".catalogue-range")).toContainText("दिखाए जा रहे 1–48 / 100");
+  await page.getByRole("link", { name: "अगले परिणाम" }).click();
+  await expect(page).toHaveURL(/search\?division=local-food&page=2/);
+  await expect(page.locator(".catalogue-range")).toContainText("दिखाए जा रहे 49–96 / 100");
+
+  await page.locator('select[name="district"]').selectOption("Ujjain");
+  await page.getByRole("button", { name: "खोजें" }).click();
+  await expect(page).toHaveURL(/search\?division=local-food&district=Ujjain$/);
+  await expect(page.locator('select[name="division"]')).toHaveValue("local-food");
+  await expect(page.locator('select[name="district"]')).toHaveValue("Ujjain");
+  await expect(page.locator(".catalogue-pagination")).toBeHidden();
+  await expect(page.locator(".product-card")).toHaveCount(7);
+  await expect(page.locator(".catalogue-range")).toContainText("दिखाए जा रहे 1–7 / 7");
+});
+
+test("service-only catalogue records never appear as product search or district listings", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => {
+    location.hash = "#/search?q=" + encodeURIComponent("नर्मदापुरम स्थानीय प्रकृति एवं ग्रामीण अनुभव");
+  });
+  await expect(page.locator(".empty-state")).toBeVisible();
+  await expect(page.locator('[data-product-id="MP-0030"]')).toHaveCount(0);
+  await page.evaluate(() => { location.hash = "#/district?name=Narmadapuram"; });
+  await expect(page.locator('[data-product-id="MP-0030"]')).toHaveCount(0);
+  await expect(page.locator(".empty-state")).toBeVisible();
+});

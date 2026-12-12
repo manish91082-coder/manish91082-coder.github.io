@@ -309,3 +309,11 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - The separate live Pages workflow was active but did not yet have an independently verifiable run. Added `push: branches: [main]` to its triggers in commit `7e16f3edeac26b75bbbf6bbcc6a06bafb81e5403`, preserving `workflow_run` and `workflow_dispatch`.
 - Live public-page browser acceptance remains **PENDING** until a dedicated live workflow run, exact-SHA Pages deployment check, public asset smoke check, and Desktop/Mobile Playwright result are all inspected.
 - No paid automation or paid infrastructure introduced. The standard source QA remains source-mirror evidence and must not be represented as direct live-site browser proof.
+
+
+## P2-005 product discovery audit — 12 December 2026
+
+- Live Pages baseline established: run [48973072640](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48973072640) succeeded on SHA `171c1e80c9338fbb1c74fe2b598a01617e9a83d1`; Pages deployment run [48972841421](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48972841421) succeeded on the same SHA. Live artifact [16616074347](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48973072640/artifacts/16616074347) contains the 48-test live Desktop/Mobile acceptance and both Axe JSON files; each Axe report covers 12 routes with zero violations. All substantive live job steps succeeded, including exact-SHA Pages verification, public asset smoke-check and full live-site browser suite.
+- P2-005 source audit identified the 48-card silent truncation in browse/search/district pages and service-only record MP-0030 leaking into global product search and district counts. Browse search also discarded selected category/district filters.
+- P2-005 adds accessible previous/next pagination with exact result ranges, product-only catalogue filtering, global search division/district controls and filter-preserving browse search. Regression tests added for 100-record pagination, search filters and service-only record exclusion.
+- This implementation is pending exact-head source QA, Pages deployment and direct live Pages browser acceptance. Do not use the older 48/48 run as acceptance evidence for the new P2-005 source.
