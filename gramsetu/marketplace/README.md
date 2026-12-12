@@ -222,3 +222,15 @@ Database boundary: migration sources 0001-0003 match the Neon development ledger
 - P2-005 extends product discovery correctness: 48-result paging for browse/search/district pages, division and district filters in global search, filter preservation through paging, and exclusion of service-only MP-0030 from product listings.
 - Exact-head P2-005 QA and deployed-site revalidation are pending. Source-mirror and direct live Pages browser workflows are separate evidence layers.
 - Seed records remain references, seller/image rights are not verified, applications are preview-only, and no orders or payment are enabled; `production_ready=false`.
+
+
+## P2-005 product discovery completion — 12 December 2026
+
+- Accepted code SHA: `5abc6c5f6e0a175f63f98263936300e5fab45efc`.
+- Source Browser QA [48977357603](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48977357603): 54/54 pass; artifact 16617758948.
+- Pages deployment [48977356063](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48977356063): success.
+- Direct live Pages Browser QA [48977357567](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48977357567): 54/54 pass; artifact 16617794502.
+- Desktop and Mobile Axe: 12 routes per viewport, zero violations. Live exact-SHA deployment and public asset checks passed.
+- New storefront features: pagination across browse/search/district results; division and district filters in global search; preserved query/category/district across navigation; product-only selector excluding service-only MP-0030 from product display while preserving the data record.
+- Remaining release gates unchanged: no real registration storage/submission, seller approval, order/payment/fulfilment, or production image-rights claims; `production_ready=false`.
+- Next focus: P2-006 catalogue taxonomy and locality semantics, with provenance-first normalization.

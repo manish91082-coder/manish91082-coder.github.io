@@ -339,3 +339,13 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - Exact-head source run [48976995470](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48976995470) on SHA `f6287f90a00de8027c474f2555d8c87b245efcc2` completed **53 passed / 1 failed**. The mobile project passed the new global search flow. Desktop alone failed because the header global-search icon button has `aria-label="खोजें"`, which is also an exact accessible-name match; therefore `exact: true` still found both the header icon and the form submit button.
 - Refined the test to scope the submit locator to `#search-page-form` before looking for its accessible button name. This isolates the form submit while leaving the global header search action unchanged.
 - The P2-005 source QA and direct live Pages suite on the corrected next SHA are still mandatory; 53/54 is not accepted as a green release result.
+
+
+## P2-005 acceptance — 12 December 2026
+
+- Implementation SHA `5abc6c5f6e0a175f63f98263936300e5fab45efc` passed the source/mirror Browser QA: run [48977357603](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48977357603), **54/54** (27 Desktop + 27 Mobile), artifact [16617758948](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48977357603/artifacts/16617758948).
+- Pages deployment [48977356063](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48977356063) succeeded on that SHA.
+- Direct live Pages Browser QA [48977357567](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48977357567) **SUCCESS, 54/54** on the same exact SHA; live artifact [16617794502](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48977357567/artifacts/16617794502). Exact-deployment SHA check, public URL/assets smoke test and 58-route browser suite all passed.
+- Both source and live Axe evidence: Desktop 12 routes / 0 violations; Mobile 12 routes / 0 violations. Both JSON reports downloaded and inspected.
+- Product discovery now pages all browse/search/district result sets (48 cards per page), exposes global search division/district filters, preserves active filters across paging/search submission, and excludes service-only MP-0030 from tangible product search and district product counts without deleting the source reference.
+- Preview/production boundaries remain unchanged; `production_ready=false`.

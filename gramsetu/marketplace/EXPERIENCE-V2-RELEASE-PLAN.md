@@ -187,3 +187,17 @@ A literal escaped-newline sequence was found in the test-source refinement on in
 ## P2-005 — product discovery completeness
 
 P2-005 closes silent result truncation, separates service-only source records from tangible product discovery, adds global search division/district filters, and ensures pagination/filter state is retained. Acceptance requires source QA and a direct live Pages Desktop/Mobile browser run against the exact deployed SHA with Axe JSON review. This remains a preview; live stock, pricing, seller identity, checkout and payment are not enabled.
+
+
+## P2-005 release acceptance — 12 December 2026
+
+**Status: ACCEPTED** on implementation SHA `5abc6c5f6e0a175f63f98263936300e5fab45efc`.
+
+- Source Chromium Desktop/Mobile: [run 48977357603](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48977357603), 54/54; artifact 16617758948.
+- GitHub Pages deployment: [run 48977356063](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48977356063), success on the exact SHA.
+- Direct public Pages Desktop/Mobile: [run 48977357567](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48977357567), 54/54; artifact 16617794502.
+- Axe: 12 routes per viewport, zero violations in both source and live reports.
+
+The public discovery layer now provides complete pagination, division/district search filters, state-preserving browse navigation, and separation of service-only references from tangible product results. Registration, authentication, seller verification, live inventory/pricing, checkout/payment/order fulfilment remain disabled. `production_ready=false`.
+
+**Next proposed milestone P2-006:** catalogue taxonomy and locality semantics audit, beginning with explicit-source coverage of category, district, locality, production-origin and evidence fields. Only source-backed mappings should be surfaced; ambiguous district labels remain “locality to confirm” rather than being auto-normalised.

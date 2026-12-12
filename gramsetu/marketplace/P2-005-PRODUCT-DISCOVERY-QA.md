@@ -49,3 +49,28 @@
 - Exact-head source run [48976995470](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48976995470) on SHA `f6287f90a00de8027c474f2555d8c87b245efcc2` completed **53 passed / 1 failed**. The mobile project passed the new global search flow. Desktop alone failed because the header global-search icon button has `aria-label="खोजें"`, which is also an exact accessible-name match; therefore `exact: true` still found both the header icon and the form submit button.
 - Refined the test to scope the submit locator to `#search-page-form` before looking for its accessible button name. This isolates the form submit while leaving the global header search action unchanged.
 - The P2-005 source QA and direct live Pages suite on the corrected next SHA are still mandatory; 53/54 is not accepted as a green release result.
+
+
+## P2-005 final acceptance evidence — 12 December 2026
+
+**Accepted implementation SHA:** `5abc6c5f6e0a175f63f98263936300e5fab45efc`.
+
+| Gate | Evidence | Result |
+|---|---|---|
+| Source QA | [48977357603](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48977357603) · artifact 16617758948 | 54/54 PASS |
+| Pages deployment | [48977356063](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48977356063) | SUCCESS |
+| Live Pages QA | [48977357567](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48977357567) · artifact 16617794502 | 54/54 PASS |
+| Axe Desktop | Source + live JSON, 12 routes each | 0 violations |
+| Axe Mobile | Source + live JSON, 12 routes each | 0 violations |
+| Exact published SHA gate | Live QA job step | PASS |
+| Public static asset smoke check | Live QA job step | PASS |
+
+### Final defect closure
+- Pagination is active for all product browse, global search and district results, with previous/next controls and visible result ranges.
+- Global search now filters by division and district; pagination and browse search retain current filter state.
+- Service-only source record `MP-0030` remains in the catalogue reference dataset but does not appear as a tangible product, a product-detail record or district product count.
+- The final form submit test locator is scoped to `#search-page-form`; the previous failed attempts were test-only accessible-name ambiguity and are superseded by the accepted 54/54 runs above.
+
+**Release boundary:** preview-only; no live seller or consumer transactions. `production_ready=false`.
+
+**Next:** P2-006 catalogue taxonomy/locality semantics audit; preserve provenance and do not manufacture geographic or origin mappings.
