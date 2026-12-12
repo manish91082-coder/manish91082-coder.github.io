@@ -10,7 +10,7 @@ GramSetu is a Madhya Pradesh-first, three-division commerce ecosystem: (1) Villa
 
 ## Current workspace state
 
-- Status: Experience v2 plus legacy-hosted-image visual audit merged to main and GitHub Pages deployment successful; frontend simulation only, not production commerce.
+- Status: Experience v2 and legacy-hosted-image visual audit are on main. Registration frontend finalization is complete on `gramsetu-frontend-finalization-v1` and passed 46/46 desktop/mobile browser tests; its PR/main release is pending. Frontend simulation only, not live registration or production commerce.
 - No production checkout.
 - No real seller accounts, live inventory, customer addresses, payment collection or delivery.
 - Catalogue seeds are discovery records only.
@@ -139,3 +139,39 @@ The storefront now renders the SVG logo, agreed palette, home photo stage, three
 **Do not overstate image verification:** presence in old HTML and GitHub verifies legacy hosting and source reference only. It does not prove ownership/licence or seller authenticity. All 584 remain preview-only; seller-photo-verified = 0. Five unmatched legacy SKU images are not mapped to unrelated products. The separate 28-image QA queue retains its prior rights-pending Operations-only status.
 
 The old `gramsetu/index.html` image-operations dashboard and its pipeline are unchanged. Login, seller onboarding, live offers, checkout, payments and backend commerce remain disabled.
+
+
+---
+
+## Five-role registration frontend — 12 December 2026
+
+The Join GramSetu hub now exposes five separate registration journeys:
+1. Producer / maker
+2. Seller / shop / distributor
+3. Local service / collection / fulfilment partner
+4. Independent delivery rider / fleet
+5. Franchise / regional operator
+
+Every route has a five-step wizard, role-specific activity/capacity questions, district selection, required-field validation, multi-selects, evidence-readiness checklist, purpose/accuracy/approval-boundary consent, a complete field-by-field review and a versioned masked payload preview.
+
+### Routes
+- Public: `#/apply/producer`, `#/apply/seller`, `#/apply/partner`, `#/apply/delivery`, `#/apply/franchise`
+- Workspace: Producer Application, Seller Business Registration, Partner Registration, Delivery Partner Registration and Franchise Application tabs.
+
+### Field/data contract
+See:
+- `registration-payload.schema.json` — JSON Schema 1.1, five application types, shared nested objects and role-specific profile requirements.
+- `REGISTRATION-FORM-DATA-CONTRACT-v1.0.md` — field inventory, database mapping, privacy boundaries and migration status.
+- `registrations.js` — wizard rendering, field validation, conditional requirements, review and masked payload builder.
+
+The schema has 64 role-specific profile properties, all represented by the forms. The total frontend field inventory is 87 unique keys. Partner vehicles are a multi-select array; motor-vehicle compliance fields are conditional on a delivery vehicle choice. A Franchise PINCODE territory requires the Step-4 `requested_pincodes` field, separate from the applicant's operating-site pincode.
+
+### Acceptance
+- GitHub Actions run [48952114016](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48952114016): **46/46 passed**, desktop + mobile Chromium emulation.
+- Artifact: [16606938575](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48952114016/artifacts/16606938575), expires 26 December 2026.
+- Tests validate five public routes, five-step form completion, field-by-field review, required nested payload data, masked contact values, no non-GET/HEAD submission, partner multi-vehicle arrays, delivery compliance conditions and franchise PINCODE requirements.
+
+### Important data boundary
+The forms currently produce only an in-memory `DRAFT_PREVIEW_ONLY` payload. They do not POST data, save to local storage, create applicant records or upload documents. The live intake database migration `db/proposed/0004_registration_intake.sql` remains proposed and unapplied. Neon `marketplace-schema-dev` contains applied migrations 0001-0003 but has no registration intake/review tables yet. Secure authenticated intake, RLS-backed review, private document storage and controlled status-transition RPCs are separate backend/security milestones.
+
+Do not collect real Aadhaar/PAN/bank data or private identity documents in this frontend demo. Do not describe a preview as an approved seller, partner, delivery operator or franchise.
