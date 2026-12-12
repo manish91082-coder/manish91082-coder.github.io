@@ -1,7 +1,7 @@
 # P2-007 — Product detail and provenance transparency audit
 
 **Date:** 12 December 2026  
-**Status:** IMPLEMENTED ON FEATURE BRANCH; SOURCE BROWSER QA IN PROGRESS  
+**Status:** SOURCE QA ACCEPTED; LIVE PAGES QA PENDING MERGE  
 **Feature branch:** `gramsetu-marketplace-p2-007-provenance-v1`  
 **Pull request:** [#7](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/7) (draft; do not merge before acceptance)  
 **Source QA run:** [48983009473](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48983009473)  
@@ -50,7 +50,11 @@ Files changed:
 
 ## 4. QA gate
 
-Run `48983009473` is bound to exact branch SHA `2054367949016b9751b28ba9eba42de1417de00b`. At last inspection, runner setup, checkout, dependency installation and Playwright Chromium verification had succeeded; the Desktop + Mobile browser test step was still in progress. No terminal conclusion or uploaded artifact was available at that inspection.
+Source acceptance run [48989515366](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48989515366) tested exact implementation SHA `1c1d724c50e27ced261848632cdd963bcd04a3a4`: SUCCESS. The suite contains 33 scenarios and passed on both Desktop and Mobile Chromium (66/66 project executions). Artifact [16623710516](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48989515366/artifacts/16623710516) was downloaded. Desktop Axe: 15 routes / 0 violations. Mobile Axe: 15 routes / 0 violations. The three product detail routes MP-0001, LOCAL-0098 and KBR-01-001 are in the Axe set.
+
+The previous 64/66 failure was a Not Found test selector defect; the subsequent 48988295096 run then exposed the real contrast issue. Product SKU/locality text was changed to high-contrast charcoal and at least 13px, with computed-style assertions in the browser test. The latest Axe evidence reports zero violations across all 15 routes per viewport.
+
+P2-007 source QA is accepted. Live Pages QA remains pending until PR #7 is merged and a successful Pages deployment plus direct live-browser run for the exact merged SHA are inspected.
 
 Do not mark accepted until:
 1. Run `48983009473` reaches SUCCESS on the exact head.

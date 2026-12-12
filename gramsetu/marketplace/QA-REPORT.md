@@ -391,3 +391,13 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - Artifact [16620119641](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48983148149/artifacts/16620119641) inspected. Desktop Axe JSON: 12 routes / 0 violations. Mobile Axe JSON: 12 routes / 0 violations. Those 12 routes did not yet include product detail.
 - Next test correction also adds three representative product detail routes to the Axe scan: MP-0001, LOCAL-0098, and KBR-01-001. The next exact-head run must pass 33/33 on both projects and produce 15-route zero-serious/critical Axe evidence; inspect all remaining findings.
 - P2-007 is not accepted and PR #7 remains draft. Do not merge on the basis of 64/66.
+
+
+## P2-007 source QA acceptance — 12 December 2026
+
+- Tested SHA `1c1d724c50e27ced261848632cdd963bcd04a3a4`; source Browser QA [48989515366](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48989515366) SUCCESS, 33/33 Desktop and 33/33 Mobile Chromium scenarios (66/66 executions).
+- Artifact [16623710516](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48989515366/artifacts/16623710516) inspected: Desktop Axe 15 routes / 0 violations; Mobile Axe 15 routes / 0 violations, including three provenance detail variants.
+- Contrast correction: product metadata uses dark charcoal and at least 13px; browser assertions verify computed color/font size. No contrast violation remains in the 15-route reports.
+- Corrected the Not Found route test and retained exact exclusion of service-only record MP-0030.
+- P2-007 source QA accepted. PR #7 review/merge and exact-SHA Pages deployment plus live Pages QA remain pending.
+- Production remains preview-only: `production_ready=false`; no registration POST, live listing, order, payment or seller activation. Media rights-cleared = 0; seller-photo verified = 0; production-eligible = 0.

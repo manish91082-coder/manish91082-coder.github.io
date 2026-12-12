@@ -235,3 +235,12 @@ Branch `gramsetu-marketplace-p2-007-provenance-v1`, draft [PR #7](https://github
 - Run [48983148149](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48983148149), SHA `26ba72777d1ec69bd1cd8db0e766dd2d91357880`, failed 64/66 project executions: 32/33 Desktop and 32/33 Mobile. Only the direct product route test for service-only MP-0030 failed because it expected a generic `.empty-state` selector; the correct runtime response is the Not Found heading `यह रास्ता अभी उपलब्ध नहीं है`.
 - Artifact 16620119641 inspected. Existing Axe route coverage: Desktop 12 / zero violations; Mobile 12 / zero violations. Provenance product details were missing from the axe route list.
 - Fix the test expectation without changing product runtime; add three product-detail variants to Axe route coverage. Keep PR #7 draft until exact-head rerun passes 66/66 and the expanded Axe reports are inspected.
+
+
+## P2-007 source browser acceptance — 12 December 2026
+
+- Source run [48989515366](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48989515366), exact SHA `1c1d724c50e27ced261848632cdd963bcd04a3a4`: **SUCCESS, 66/66** (33 Desktop Chromium + 33 Mobile Chromium executions).
+- Artifact [16623710516](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48989515366/artifacts/16623710516) inspected: Axe Desktop 15 routes / zero violations; Mobile 15 routes / zero violations.
+- Product SKU/locality contrast corrected to high-contrast charcoal, minimum 13px; automated CSS assertions plus Axe now pass.
+- Service-only record MP-0030 remains excluded; actual Not Found response is asserted.
+- P2-007 source QA accepted. Exact-merge-SHA Pages deploy and direct live Pages browser QA remain mandatory before calling the milestone deployed.
