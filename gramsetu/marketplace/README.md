@@ -10,7 +10,7 @@ GramSetu is a Madhya Pradesh-first, three-division commerce ecosystem: (1) Villa
 
 ## Current workspace state
 
-- Status: Experience v2 and legacy-hosted-image visual audit are on main. Registration frontend finalization is complete on `gramsetu-frontend-finalization-v1` and passed 46/46 desktop/mobile browser tests; its PR/main release is pending. Frontend simulation only, not live registration or production commerce.
+- Status: five-role registration frontend and single-choice array-contract fix are merged to main. Main browser QA run 48961082353 and Pages deployment 48961081135 succeeded. P2-004 readability/accessibility audit is proposed in PR #6. Frontend simulation only, not live registration or production commerce.
 - No production checkout.
 - No real seller accounts, live inventory, customer addresses, payment collection or delivery.
 - Catalogue seeds are discovery records only.
