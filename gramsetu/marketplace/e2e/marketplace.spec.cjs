@@ -254,6 +254,12 @@ test("workspace registration starts with explicit required choices and district 
   await firstStep.locator('input[name="representative_name"]').fill("डेमो आवेदक");
   await firstStep.locator('select[name="representative_role"]').selectOption({index:1});
   await firstStep.locator('select[name="representative_role"]').selectOption({index:1});
+  const actionBox = await form.locator("[data-gs-reg-next]").boundingBox();
+  const fieldBoxes = await firstStep.locator("input,select,textarea").evaluateAll(nodes => nodes.filter(node => node.getBoundingClientRect().width && node.getBoundingClientRect().height).map(node => {
+    const r = node.getBoundingClientRect();
+    return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};
+  }));
+  expect(fieldBoxes.every(r => !actionBox || actionBox.right <= r.left || actionBox.left >= r.right || actionBox.bottom <= r.top || actionBox.top >= r.bottom)).toBe(true);
   await form.locator("[data-gs-reg-next]").click();
   await expect(form).toHaveAttribute("data-current-step","2");
   await expect(form.locator('[name="contact_email"]')).toBeVisible();
