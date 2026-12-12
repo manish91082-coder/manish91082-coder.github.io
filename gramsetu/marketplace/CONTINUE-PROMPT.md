@@ -152,3 +152,10 @@ Execution principle: exact evidence, no drift, no false production claims.
 - The standard Marketplace Browser QA was started as run `48976607733`; Pages deployment as run `48976606595`. The direct live workflow run `48976607734` was created on the same SHA but was skipped because its job-level condition permitted only `workflow_dispatch` or a successful `workflow_run`, not `push`.
 - Corrected the dedicated workflow: keep `push: branches: [main]` and `workflow_dispatch`, remove redundant `workflow_run` (which would create duplicate live runs), and allow both push/manual events in the job condition. The live job still verifies a successful Pages deployment for its exact SHA before checking the live URL and running the full Desktop/Mobile suite.
 - The P2-005 exact-head source QA / Pages run and the corrected direct live run are still required; the skipped run is not acceptance evidence.
+
+
+## P2-005 Playwright locator correction — 12 December 2026
+
+- First direct live run on source SHA `fe08586e87590d3d81846df7ac30ccd36d12d03e` completed the real Pages deployment verification and public asset smoke-check, then reported **52 passed / 2 failed**. Both failures were the same strict-mode ambiguity in the new global search filter test: non-exact accessible-name matching for `खोजें` also matched the header voice-search button labelled `बोलकर खोजें`. This was a test locator defect, not a storefront click or filter implementation error.
+- Corrected the selector to `getByRole("button", { name: "खोजें", exact: true })`; no app runtime or user-facing behavior change. The same selector is now unique across Desktop and Mobile.
+- The next exact-head source QA and direct live Pages QA are mandatory; do not carry forward the 52/54 attempt as acceptance.

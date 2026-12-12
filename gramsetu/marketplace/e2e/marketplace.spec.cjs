@@ -811,7 +811,7 @@ test("global catalogue search supports division and district filters with result
   await expect(page.locator(".catalogue-range")).toContainText("दिखाए जा रहे 49–96 / 100");
 
   await page.locator('select[name="district"]').selectOption("Ujjain");
-  await page.getByRole("button", { name: "खोजें" }).click();
+  await page.getByRole("button", { name: "खोजें", exact: true }).click();
   await expect(page).toHaveURL(/search\?division=local-food&district=Ujjain$/);
   await expect(page.locator('select[name="division"]')).toHaveValue("local-food");
   await expect(page.locator('select[name="district"]')).toHaveValue("Ujjain");

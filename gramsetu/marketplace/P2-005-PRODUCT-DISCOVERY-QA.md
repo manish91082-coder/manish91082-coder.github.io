@@ -35,3 +35,10 @@
 - Dedicated live GitHub Pages workflow must test the same deployed SHA.
 - Inspect both desktop/mobile Axe JSON reports and the live run artifact.
 - Keep `production_ready=false`.
+
+
+## P2-005 Playwright locator correction — 12 December 2026
+
+- First direct live run on source SHA `fe08586e87590d3d81846df7ac30ccd36d12d03e` completed the real Pages deployment verification and public asset smoke-check, then reported **52 passed / 2 failed**. Both failures were the same strict-mode ambiguity in the new global search filter test: non-exact accessible-name matching for `खोजें` also matched the header voice-search button labelled `बोलकर खोजें`. This was a test locator defect, not a storefront click or filter implementation error.
+- Corrected the selector to `getByRole("button", { name: "खोजें", exact: true })`; no app runtime or user-facing behavior change. The same selector is now unique across Desktop and Mobile.
+- The next exact-head source QA and direct live Pages QA are mandatory; do not carry forward the 52/54 attempt as acceptance.
