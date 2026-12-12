@@ -138,7 +138,7 @@ test("legacy public application routes now resolve to the full registration wiza
     const form = page.locator('form[data-gs-registration="' + type + '"]');
     await expect(form).toBeVisible();
     await expect(form.locator("[data-gs-reg-step-panel]")).toHaveCount(5);
-    await expect(form).toContainText("अभी कोई जानकारी");
+    await expect(form.locator(".gs-reg-footnote")).toContainText("कुछ नहीं भेजा जाता");
     await expect(form.locator("[data-gs-reg-submit]")).toBeVisible({ timeout: 1000 }).catch(() => {});
   }
 });
@@ -245,13 +245,14 @@ test("workspace registration starts with explicit required choices and district 
   const form = page.locator('#gs-workspace-experience form[data-gs-registration="producer"]');
   await expect(form).toBeVisible();
   const firstStep = form.locator('[data-gs-reg-step-panel="1"]');
-  await expect(firstStep.locator('select[required]')).toHaveCount(2);
+  await expect(firstStep.locator('select[required]')).toHaveCount(3);
   for (const select of await firstStep.locator('select[required]').all()) {
     await expect(select).toHaveValue("");
   }
   await firstStep.locator('select[name="applicant_type"]').selectOption({index:1});
   await firstStep.locator('select[name="organisation_type"]').selectOption({index:1});
   await firstStep.locator('input[name="representative_name"]').fill("डेमो आवेदक");
+  await firstStep.locator('select[name="representative_role"]').selectOption({index:1});
   await firstStep.locator('select[name="representative_role"]').selectOption({index:1});
   await form.locator("[data-gs-reg-next]").click();
   await expect(form).toHaveAttribute("data-current-step","2");
@@ -374,7 +375,9 @@ async function fillRegistrationStep(form, step) {
       continue;
     }
     if (!required) continue;
-    if (tag === "select") {
+    if (await control.getAttribute("name") === "pincode") {
+      await control.fill("456001");
+    } else if (tag === "select") {
       await control.selectOption({ index: 1 });
     } else if (tag === "textarea") {
       await control.fill("डेमो विवरण: वास्तविक आवेदन डेटा नहीं");
