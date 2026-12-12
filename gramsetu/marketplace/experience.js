@@ -1,4 +1,5 @@
 import "./app.js";
+import { renderRegistrationWizard, initRegistrationInteractions } from "./registrations.js";
 
 (function () {
   "use strict";
@@ -167,7 +168,7 @@ import "./app.js";
         out += '<div class="gs-grid">' + metric("प्रोफ़ाइल स्थिति","शुरू नहीं","आवेदन जमा नहीं हुआ","◉") + metric("स्वीकृत उत्पाद","0","कोई live listing नहीं","▤") + metric("उत्पत्ति जाँच","लंबित","प्रमाण workflow जुड़ना बाकी","⌖") + metric("सेटलमेंट","0","कोई भुगतान/हिसाब record नहीं","₹") + '</div>';
         out += '<div class="gs-grid two">' + card("जुड़ने की प्रक्रिया","साफ़ जानकारी से शुरुआत करें",checks([{title:"व्यक्ति / संगठन प्रकार",note:"किसान, SHG, FPO, कारीगर या निर्माता",done:false},{title:"उत्पादन स्थान",note:"गाँव, ब्लॉक और जिला",done:false},{title:"काम का चरण",note:"उगाना, बनाना, प्रोसेस या पैक",done:false},{title:"प्रमाण और सहमति",note:"सुरक्षित backend workflow बाद में",done:false}])) + card("अभी क्या कर सकते हैं?","डेमो फ़ॉर्म और उत्पाद संदर्भ देखें",'<div class="gs-action-row">' + link("प्रोफ़ाइल तैयार करें","#/workspace/producer/profile","primary") + link("आवेदन देखें","#/workspace/producer/application") + link("उत्पाद जोड़ने का तरीका","#/workspace/producer/products") + '</div>') + '</div>';
       } else if (sub === "profile" || sub === "application") {
-        out += demoForm(sub === "profile" ? "उत्पादक परिचय" : "उत्पादक / संगठन आवेदन","असली पहचान-पत्र, Aadhaar, बैंक विवरण या निजी फोन न डालें। कोई आवेदन जमा नहीं होगा।",formColumns("producer") + formField("संगठन / इकाई का नाम","producer_entity","text","उदाहरण: अपना समूह या इकाई") + formField("भूमिका / अधिकृत व्यक्ति","producer_contact_role","select","",["स्वयं","अधिकृत प्रतिनिधि","समूह समन्वयक"]) + formField("उत्पादन क्षमता (विवरण)","producer_capacity","textarea","सामान्य क्षमता और मौसमी जानकारी",null,null,true),"डेमो प्रोफ़ाइल जाँचें");
+        out += renderRegistrationWizard("producer", districts(), "workspace");
       } else if (sub === "products") {
         out += '<div class="gs-section-title"><h3>उत्पाद के लिए शुरुआत</h3>' + chip("कोई approved listing नहीं","warn") + '</div>' + demoForm("उत्पाद संदर्भ तैयार करें","यह local sample है। प्रकाशित listing, कीमत या stock नहीं बनेगा।",formColumns("product"),"उत्पाद विवरण जाँचें");
         out += '<div class="gs-section-title" style="margin-top:16px"><h3>कैटलॉग संदर्भ से तुलना</h3></div>' + referenceCards(recs.slice(0,3));
@@ -184,6 +185,8 @@ import "./app.js";
       if (sub === "overview") {
         out += '<div class="gs-grid">' + metric("Live listings","0","कोई approved seller listing नहीं","▤") + metric("Live stock","—","Inventory engine नहीं","▦") + metric("नए ऑर्डर","0","Order API नहीं","▣") + metric("Settlement","—","कोई राशि देय नहीं","₹") + '</div>';
         out += '<div class="gs-grid two">' + card("उत्पाद प्रकाशन के चरण","सही listing तभी जब प्रमाण पूरे हों",checks([{title:"Seller और authority verified",note:"व्यक्ति / संगठन / इकाई",done:false},{title:"Product form और SKU",note:"सटीक वस्तु, पैक और variant",done:false},{title:"Authorized price and stock",note:"Seller-controlled source of truth",done:false},{title:"Serviceability और compliance",note:"क्षेत्र, safety और policy gates",done:false}])) + card("तेज़ शुरुआत","नया listing draft तैयार करें",'<div class="gs-action-row">' + link("उत्पाद जोड़ें","#/workspace/seller/add-product","primary") + link("इन्वेंटरी","#/workspace/seller/inventory") + link("सेवा क्षेत्र","#/workspace/seller/service-area") + '</div>') + '</div>';
+      } else if (sub === "application") {
+        out += renderRegistrationWizard("seller", districts(), "workspace");
       } else if (sub === "add-product") {
         out += demoForm("नया उत्पाद विवरण","इससे केवल local UI preview बनेगा। कोई SKU, listing, price या stock database में नहीं जाएगा।",formColumns("product") + formField("निर्माता / ब्रांड दावा","brand_claim","text","यदि लागू हो तो प्रमाण सहित; demo में खाली छोड़ें") + formField("अनुपालन स्थिति","compliance","select","",["लागू नियम की जाँच बाकी","दस्तावेज़ उपलब्ध हैं (जाँच बाकी)","लागू नहीं — कारण लिखना होगा"]),"डेमो listing जाँचें");
       } else if (sub === "products") {
@@ -202,6 +205,8 @@ import "./app.js";
       if (sub === "overview") {
         out += '<div class="gs-grid">' + metric("Allocated tasks","0","कोई service assignment नहीं","✓") + metric("Active routes","0","कोई route dispatch नहीं","⌖") + metric("Delivery events","0","कोई live parcel event नहीं","🚚") + metric("Settlement","—","कोई सेवा भुगतान नहीं","₹") + '</div>';
         out += '<div class="gs-grid two">' + card("सेवा तैयारी","संचालन शुरू करने से पहले",checks([{title:"क्षेत्र और क्षमता",note:"स्थान, टीम और कार्यक्षमता",done:false},{title:"Handling और handover",note:"पार्सल और proof-of-handover",done:false},{title:"Customer support",note:"शिकायत और escalation path",done:false}])) + card("कार्य विकल्प","अपनी भूमिका का demo देखें",'<div class="gs-action-row">' + link("क्षेत्र तय करें","#/workspace/partner/coverage","primary") + link("Training","#/workspace/partner/training") + link("Delivery view","#/workspace/partner/deliveries") + '</div>') + '</div>';
+      } else if (sub === "application") {
+        out += renderRegistrationWizard("partner", districts(), "workspace");
       } else if (sub === "coverage") {
         out += '<div class="gs-grid two">' + card("स्थानीय सेवा क्षेत्र","क्षेत्र चयन से dispatch permission नहीं मिलती",'<div class="gs-form-field"><label>जिला</label><select class="gs-field" data-action="district">' + districtOptions(district) + '</select></div><div class="gs-form-field" style="margin-top:9px"><label>सेवा स्तर</label><select class="gs-field"><option selected>कलेक्शन / स्थानीय सेवा</option><option>स्थानीय स्टोर</option><option>पैकिंग / fulfilment</option><option>डिलीवरी</option></select></div>') + card("सक्रियता से पहले","सभी गेट मानव और सिस्टम द्वारा जाँचे जाएँगे",checks([{title:"Territory approval",note:"Non-overlapping service boundary",done:false},{title:"Facility / vehicle proof",note:"क्षमता, सुरक्षा और रखरखाव",done:false},{title:"SLA / support readiness",note:"समय, escalation और audit",done:false}])) + '</div>';
       } else if (sub === "tasks") {
@@ -222,7 +227,7 @@ import "./app.js";
         out += card("छह प्रस्तावित संचालन स्तर","यह hierarchy सेवा जिम्मेदारियों के लिए है, recruitment commission के लिए नहीं।",territoryCards());
         out += '<div class="gs-form-field" style="margin-top:12px"><label>प्रस्तावित जिला</label><select class="gs-field" data-action="district">' + districtOptions(district) + '</select></div>';
       } else if (sub === "application") {
-        out += demoForm("क्षेत्रीय पार्टनर / फ्रेंचाइज़ आवेदन","कोई fee, ROI, earning या territory exclusivity घोषित नहीं है। यह केवल प्रस्ताव का UI preview है।",formColumns("franchise") + formField("प्रस्तावित संगठन / उद्यम","franchise_entity","text","उदाहरण: संस्था या उद्यम") + formField("अनुभव का सार","franchise_experience","textarea","टीम, सुविधा, स्थानीय सेवा और अनुभव",null,null,true),"आवेदन preview तैयार करें");
+        out += renderRegistrationWizard("franchise", districts(), "workspace");
       } else if (sub === "operations") {
         out += '<div class="gs-step-list">' + ["क्षेत्र की serviceability","Producer / seller coordination","Collection और store handling","Partner capacity","Customer escalation","Daily reconciliation","Audit review"].map(function (t,i) { return '<div class="gs-step"><span>' + (i+1) + '</span><b>' + esc(t) + '</b><small>डेमो संचालन checklist</small>' + action("जाँचें","training-step","ghost",'data-step="ops-' + i + '"') + '</div>'; }).join("") + '</div>';
       } else if (sub === "billing") {
@@ -505,6 +510,14 @@ import "./app.js";
     }
     content.appendChild(host);
   }
+  function renderPublicRegistration() {
+    var host = document.getElementById("gs-registration-public-root");
+    if (!host) return;
+    var kind = host.getAttribute("data-registration-type") || "producer";
+    if (host.getAttribute("data-rendered") === kind) return;
+    host.innerHTML = renderRegistrationWizard(kind, districts(), "public");
+    host.setAttribute("data-rendered", kind);
+  }
   function decorateHeader() {
     var header = document.querySelector(".site-header");
     if (!header || header.querySelector(".gs-utility-strip")) return;
@@ -534,12 +547,15 @@ import "./app.js";
       state.scheduled = false;
       decorateHeader();
       renderWorkspace();
+      renderPublicRegistration();
       syncLegacyPaginationPortal();
       decorateLegacyProductImages();
       decorateHomePhotoStage();
       decoratePublicPage();
     });
   }
+
+  initRegistrationInteractions();
 
   document.addEventListener("click", function (event) {
     var btn = event.target.closest("[data-gs-action]");
