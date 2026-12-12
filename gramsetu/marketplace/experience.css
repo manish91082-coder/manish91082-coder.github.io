@@ -369,3 +369,10 @@
  .hero{padding-top:15px}
 }
 @media(prefers-reduced-motion:reduce){.gs-join-card{transition:none}.gs-reg-progress span{transition:none}}
+
+.gs-reg-review-section{margin-top:9px;padding:10px;border:1px solid #e3ebe3;border-radius:11px;background:#fff}
+.gs-reg-review-section h4{margin:0 0 8px;color:var(--gs-blue);font-size:11px;font-weight:900}
+.gs-reg-review-section .gs-reg-review-list{gap:5px}
+.gs-reg-review-section .gs-reg-review-list>div{background:#f7f9f6}
+.gs-reg-review-section .gs-reg-review-list dd{font-size:10px;line-height:1.45}
+.gs-reg-review-section .gs-reg-review-list dd:empty:after{content:"नहीं दिया";color:var(--gs-muted)}
