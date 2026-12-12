@@ -411,6 +411,10 @@ async function completeRegistration(page, type, route) {
   await expect(review).toContainText(type === "producer" ? "उत्पाद / फसल / कारीगरी के उदाहरण" : type === "seller" ? "कौन-सी उत्पाद श्रेणियाँ बेचेंगे?" : type === "partner" ? "पार्टनर की सेवा श्रेणी" : "प्रस्तावित क्षेत्र का प्रकार");
   await expect(review).toContainText("चरण 5");
   await expect(review).toContainText("सहमति");
+  await expect(review).toContainText("d•••@example.com");
+  await expect(review).toContainText("••••••3210");
+  await expect(review).not.toContainText("9876543210");
+  await expect(review).not.toContainText("demo@example.com");
   await form.locator("[data-gs-reg-submit]").click();
   await expect(form.locator("[data-gs-reg-result]")).toBeVisible();
   await expect(form.locator("[data-gs-reg-result]")).toContainText("कोई जानकारी database में जमा नहीं हुई");
