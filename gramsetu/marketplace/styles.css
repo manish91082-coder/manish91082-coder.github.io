@@ -464,3 +464,60 @@ img,svg{max-width:100%}
 .locality-detail>.locality-identity{max-width:100%;align-items:flex-start;text-align:left;margin-top:6px}
 .locality-detail>.locality-identity .locality-scope{align-self:flex-start}
 @media(max-width:640px){.locality-identity{max-width:68%}.locality-name{font-size:11px}.locality-scope{font-size:10px}.locality-coverage-note{font-size:13px;padding:10px}}
+
+
+/* P2-007: product-level provenance clarity, never imply seller or origin verification. */
+.provenance-panel{margin-top:18px;border-top:4px solid var(--blue)}
+.provenance-intro,.provenance-boundary p{margin:0 0 14px;color:#314A56;font-size:14px;line-height:1.7}
+.provenance-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0 18px}
+.provenance-stat{min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#F8FAF9}
+.provenance-stat small,.provenance-field small{display:block;color:#53636A;font-size:12px;line-height:1.45;margin-bottom:5px}
+.provenance-stat b{display:block;color:var(--blue);font-size:13px;line-height:1.45}
+.provenance-grid{gap:13px}
+.provenance-field{min-width:0;padding:10px 11px;border:1px solid #E3EAE5;border-radius:11px;background:#fff}
+.provenance-field b{display:block;color:var(--charcoal);font-size:14px;line-height:1.6;font-weight:650;overflow-wrap:anywhere}
+.provenance-image-note{margin:14px 0 0;padding:12px;border-left:3px solid var(--saffron);border-radius:8px;background:#FFF8E9;color:#654A20;font-size:13px;line-height:1.7}
+.provenance-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.provenance-boundary{border-left:4px solid var(--saffron)}
+.provenance-boundary h3{margin:0 0 8px;color:var(--blue);font-size:15px}
+.provenance-boundary p{margin:0}
+@media(max-width:760px){
+ .provenance-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .provenance-stat{padding:10px}
+ .provenance-field b{font-size:14px}
+ .provenance-links .secondary-button{min-height:44px}
+}
+@media(max-width:420px){
+ .provenance-summary{grid-template-columns:minmax(0,1fr)}
+ .provenance-intro,.provenance-boundary p{font-size:14px}
+}
+
+
+/* P2-007 a11y correction: product identifiers and locality must remain readable on ivory. */
+.product-meta{
+  color:#33464B;
+  font-size:13px;
+  line-height:1.5;
+  align-items:flex-start;
+}
+.product-meta > span:first-child{
+  color:#1C2B31;
+  font-size:13px;
+  font-weight:800;
+  line-height:1.5;
+  opacity:1;
+}
+.product-meta .locality-name{
+  color:#1C2B31 !important;
+  font-size:13px;
+  font-weight:750;
+  line-height:1.5;
+  opacity:1;
+}
+@media(max-width:640px){
+  .product-meta,
+  .product-meta > span:first-child,
+  .product-meta .locality-name{
+    font-size:13px;
+  }
+}

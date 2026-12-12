@@ -374,3 +374,30 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - Source and live Axe reports were downloaded: Desktop 12 routes / 0 violations; Mobile 12 routes / 0 violations in both artifacts.
 - Corrected the district-directory typo to `Narsinghpur`, retaining 55 entries. Locality labels preserve raw values and distinguish district, cluster, region, multi-location, pending, maker-bundle and other locality scopes.
 - No district crosswalk or origin/GI/seller inference. Direct source link only when a real source_url is present. `production_ready=false`.
+
+## P2-007 — product detail/provenance transparency (12 December 2026)
+
+- Feature branch: `gramsetu-marketplace-p2-007-provenance-v1`; draft PR [#7](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/7).
+- Audit: [P2-007-PRODUCT-PROVENANCE-QA.md](P2-007-PRODUCT-PROVENANCE-QA.md). Catalogue: 1,197 unique records; source URL 399/1,197; source name 983/1,197; evidence note 983/1,197; source_status 91/1,197; image_evidence 1,197/1,197. Image states: reconciliation 1,139; generic CC-licensed product-type 32; AI concepts 24; heritage references 2.
+- Product detail panel surfaces source URL/name/status/evidence, listing and price metadata, GI claim metadata, image match status, creator, license, source page and visual scope. Missing source metadata stays explicitly missing, not a trust judgement. Only valid HTTP(S) URLs become links.
+- Added 4 browser regression cases. Source QA run [48983009473](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48983009473) on exact head `2054367949016b9751b28ba9eba42de1417de00b`: runner setup and dependency checks passed; Desktop/Mobile browser test step was in progress at last inspection. No terminal result/artifact yet. **P2-007 not accepted.**
+- Zero-cost only: standard public GitHub-hosted ubuntu-latest runner; no TinyFish, paid service, DB/Neon, image pipeline or legacy index changes. `production_ready=false`.
+
+
+## P2-007 QA run 48983148149 — 12 December 2026
+
+- Exact feature branch head `26ba72777d1ec69bd1cd8db0e766dd2d91357880`: **FAILED**. Desktop Chromium: 32 passed / 1 failed. Mobile Chromium: 32 passed / 1 failed. Both failures were the same new service-only direct-product-route assertion; total 64/66 project executions passed.
+- Root cause: the test expected `.empty-state`, but the intentional Not Found renderer displays heading `यह रास्ता अभी उपलब्ध नहीं है` and no `.empty-state` element. The page did not show product detail or provenance content. Runtime behaviour is correct; the assertion must be fixed to expect zero `.provenance-panel` elements plus the Not Found heading.
+- Artifact [16620119641](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48983148149/artifacts/16620119641) inspected. Desktop Axe JSON: 12 routes / 0 violations. Mobile Axe JSON: 12 routes / 0 violations. Those 12 routes did not yet include product detail.
+- Next test correction also adds three representative product detail routes to the Axe scan: MP-0001, LOCAL-0098, and KBR-01-001. The next exact-head run must pass 33/33 on both projects and produce 15-route zero-serious/critical Axe evidence; inspect all remaining findings.
+- P2-007 is not accepted and PR #7 remains draft. Do not merge on the basis of 64/66.
+
+
+## P2-007 source QA acceptance — 12 December 2026
+
+- Tested SHA `1c1d724c50e27ced261848632cdd963bcd04a3a4`; source Browser QA [48989515366](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48989515366) SUCCESS, 33/33 Desktop and 33/33 Mobile Chromium scenarios (66/66 executions).
+- Artifact [16623710516](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48989515366/artifacts/16623710516) inspected: Desktop Axe 15 routes / 0 violations; Mobile Axe 15 routes / 0 violations, including three provenance detail variants.
+- Contrast correction: product metadata uses dark charcoal and at least 13px; browser assertions verify computed color/font size. No contrast violation remains in the 15-route reports.
+- Corrected the Not Found route test and retained exact exclusion of service-only record MP-0030.
+- P2-007 source QA accepted. PR #7 review/merge and exact-SHA Pages deployment plus live Pages QA remain pending.
+- Production remains preview-only: `production_ready=false`; no registration POST, live listing, order, payment or seller activation. Media rights-cleared = 0; seller-photo verified = 0; production-eligible = 0.

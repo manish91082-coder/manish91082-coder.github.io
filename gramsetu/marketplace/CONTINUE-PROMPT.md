@@ -211,3 +211,21 @@ Accepted implementation SHA: `af125e3c5a778fd2d9cf69cefb4ce8675747d7c4`.
 - Production boundary unchanged: `production_ready=false`; no live seller activation, registration submission, database write, payment, checkout, order or fulfilment. Image rights-cleared, seller-photo verified and production-eligible counts remain zero.
 
 Next milestone: P2-007, product detail and source/provenance completeness audit, followed by producer/seller onboarding conversion UX. Keep production gates closed.
+
+## P2-007 current execution — 12 December 2026 (source QA accepted)
+
+- Accepted previous product milestone: P2-006 implementation `af125e3c5a778fd2d9cf69cefb4ce8675747d7c4`; main was `ddeead66d44a6aa7be2cba81b76f3ff0136bd070` before P2-007.
+- Feature branch: `gramsetu-marketplace-p2-007-provenance-v1`.
+- Draft PR #7: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/7
+- Tested implementation SHA: `1c1d724c50e27ced261848632cdd963bcd04a3a4`.
+- Source Browser QA: [run 48989515366](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48989515366), SUCCESS. There are 33 Playwright scenarios in the suite and both Desktop Chromium and Mobile Chromium completed successfully: 66/66 project executions.
+- QA artifact: [16623710516](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48989515366/artifacts/16623710516).
+- Desktop Axe: 15 routes / 0 violations. Mobile Axe: 15 routes / 0 violations. The three new product detail routes include MP-0001 direct-source product, LOCAL-0098 owner-provided no-URL lead and KBR-01-001 generic licensed product-type image. Both JSON reports were downloaded and inspected.
+- Previous serious contrast finding: `#73827D` on ivory was only 3.96:1 and the SKU/locality labels were 10–11px. Corrected product metadata to charcoal/high-contrast text, minimum 13px. A browser assertion now checks computed RGB and minimum font size. Latest Axe reports contain zero violations on all 15 routes in each viewport.
+- The prior 64/66 run [48983148149](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48983148149) failed only because a service-only Not Found page test incorrectly expected `.empty-state`; corrected to assert no provenance panel and the actual Not Found heading. The later 66/66 run supersedes it.
+- Catalogue audit in `P2-007-PRODUCT-PROVENANCE-QA.md`: 1,197 unique records; source URL 399, source name 983, evidence note 983, source_status 91, image evidence 1,197. Image state: reconciliation 1,139; generic CC-licensed product-type 32; AI concept 24; heritage reference 2.
+- Source QA is accepted. Next: review/ready PR #7, merge after source review, verify exact-SHA GitHub Pages deployment and direct live Pages browser QA; inspect live artifact and both Axe reports before calling P2-007 fully released.
+- Live Pages QA workflow triggers on main pushes and checks the exact successful Pages deployment plus the public URL/assets. It is distinct from the source-mirror QA.
+- Strict boundary: no live seller activation, registration POST, database write, payment, checkout, order, fulfilment or real approval. `production_ready=false`; media rights-cleared 0, seller-photo verified 0, production-eligible 0.
+- No TinyFish, paid services, metered browser tools, Neon/database mutations, migration 0004, V7 image pipeline or `gramsetu/index.html` changes.
+- Next frontend delivery after release gate: F1 professional visual system/homepage, followed by public discovery/product journey, full five-form context hand-off, all role dashboards and functional Ops/Admin simulation per `FRONTEND-WORLD-CLASS-COMPLETION-PLAN-v1.0.md`.

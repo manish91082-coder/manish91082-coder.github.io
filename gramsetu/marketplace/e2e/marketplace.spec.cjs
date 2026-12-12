@@ -188,7 +188,10 @@ test("accessibility audit evidence covers home, join, all five registration jour
     { name:"producer-workspace", hash:"#/workspace/producer/application" },
     { name:"seller-workspace", hash:"#/workspace/seller/application" },
     { name:"partner-workspace", hash:"#/workspace/partner/application" },
-    { name:"franchise-workspace", hash:"#/workspace/franchise/application" }
+    { name:"franchise-workspace", hash:"#/workspace/franchise/application" },
+    { name:"product-detail-source", hash:"#/product/MP-0001" },
+    { name:"product-detail-owner-lead", hash:"#/product/LOCAL-0098" },
+    { name:"product-detail-licensed-image", hash:"#/product/KBR-01-001" }
   ];
   const reports = [];
   for (const route of routes) {
@@ -863,4 +866,57 @@ test("catalogue locality scope distinguishes district, cluster, regional, multi-
     await expect(page.locator(".locality-name").first(), id + " raw location").toHaveText(rawLocation);
     await expect(page.locator(".locality-scope--" + scope).first(), id + " locality scope").toContainText(label);
   }
+});
+
+
+test("product detail exposes honest source provenance coverage and image licensing metadata", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/MP-0001"; });
+  const panel = page.locator(".provenance-panel");
+  await expect(panel).toBeVisible();
+  const skuMeta = page.locator(".product-meta > span").first();
+  const localityMeta = page.locator(".product-meta .locality-name");
+  await expect(skuMeta).toHaveCSS("color", "rgb(28, 43, 49)");
+  await expect(localityMeta).toHaveCSS("color", "rgb(28, 43, 49)");
+  expect(await skuMeta.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(13);
+  expect(await localityMeta.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(13);
+  await expect(panel).toContainText("MP-0001");
+  await expect(panel).toContainText("स्रोत URL");
+  await expect(panel).toContainText("उपलब्ध");
+  await expect(panel).toContainText("AI-निर्मित product-family concept");
+  await expect(panel).toContainText("seller की वास्तविक SKU फोटो");
+  await expect(panel).toContainText("GI दावा");
+  await expect(panel.locator('a[href="https://invest.mp.gov.in/export-promotion/"]')).toHaveCount(1);
+  await expect(panel.locator('a[href="https://invest.mp.gov.in/export-promotion/"]')).toHaveAttribute("rel", "noopener noreferrer");
+});
+
+test("product detail makes missing source URLs explicit without suppressing owner-provided evidence", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/LOCAL-0098"; });
+  const panel = page.locator(".provenance-panel");
+  await expect(panel).toBeVisible();
+  await expect(panel).toContainText("Project owner input");
+  await expect(panel).toContainText("Owner-provided local-market lead");
+  await expect(panel).toContainText("सीधा स्रोत लिंक उपलब्ध नहीं");
+  await expect(panel.locator("a")).toHaveCount(0);
+  await expect(panel).toContainText("छवि मिलान / reconciliation लंबित");
+});
+
+test("licensed generic product image is not represented as seller SKU or origin proof", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/KBR-01-001"; });
+  const panel = page.locator(".provenance-panel");
+  await expect(panel).toContainText("लाइसेंस-युक्त सामान्य product-type फोटो");
+  await expect(panel).toContainText("FiveRings");
+  await expect(panel).toContainText("CC BY 3.0");
+  await expect(panel).toContainText("not an MP dairy brand or seller SKU");
+  await expect(panel).toContainText("स्रोत की संस्थागत स्थिति दर्ज नहीं");
+  await expect(panel.locator('a[href="https://commons.wikimedia.org/wiki/File:Milk-bottle.jpg"]')).toHaveCount(1);
+});
+
+test("service-only catalogue reference does not gain a product detail listing", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/MP-0030"; });
+  await expect(page.locator(".provenance-panel")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "यह रास्ता अभी उपलब्ध नहीं है" })).toBeVisible();
 });
