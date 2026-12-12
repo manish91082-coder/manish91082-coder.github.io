@@ -317,3 +317,11 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - P2-005 source audit identified the 48-card silent truncation in browse/search/district pages and service-only record MP-0030 leaking into global product search and district counts. Browse search also discarded selected category/district filters.
 - P2-005 adds accessible previous/next pagination with exact result ranges, product-only catalogue filtering, global search division/district controls and filter-preserving browse search. Regression tests added for 100-record pagination, search filters and service-only record exclusion.
 - This implementation is pending exact-head source QA, Pages deployment and direct live Pages browser acceptance. Do not use the older 48/48 run as acceptance evidence for the new P2-005 source.
+
+
+## Live workflow push-condition correction — 12 December 2026
+
+- P2-005 application/test/docs commit: `149ae4cc1390afbfc89b9489a2c4742c6049be72`.
+- The standard Marketplace Browser QA was started as run `48976607733`; Pages deployment as run `48976606595`. The direct live workflow run `48976607734` was created on the same SHA but was skipped because its job-level condition permitted only `workflow_dispatch` or a successful `workflow_run`, not `push`.
+- Corrected the dedicated workflow: keep `push: branches: [main]` and `workflow_dispatch`, remove redundant `workflow_run` (which would create duplicate live runs), and allow both push/manual events in the job condition. The live job still verifies a successful Pages deployment for its exact SHA before checking the live URL and running the full Desktop/Mobile suite.
+- The P2-005 exact-head source QA / Pages run and the corrected direct live run are still required; the skipped run is not acceptance evidence.

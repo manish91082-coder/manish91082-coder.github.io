@@ -144,3 +144,11 @@ Execution principle: exact evidence, no drift, no false production claims.
 - P2-005 audit found: (a) browse/search/district cards were limited to 48 without pagination, (b) service-only record MP-0030 could enter global product search as a village-origin item, (c) district directory counts included that service-only record, and (d) browse search dropped active category/district filters.
 - P2-005 remediation is implemented in `app.js`, `styles.css` and `e2e/marketplace.spec.cjs`; regression tests cover local-food 100-record pagination, search filters and service-only exclusion. Exact-head QA and Pages/live verification remain pending after the P2-005 commit.
 - New audit: `P2-005-PRODUCT-DISCOVERY-QA.md`. Zero-cost-only; no TinyFish, paid runner, paid service, backend, Neon or image-pipeline changes. Keep `production_ready=false`.
+
+
+## Live workflow push-condition correction — 12 December 2026
+
+- P2-005 application/test/docs commit: `149ae4cc1390afbfc89b9489a2c4742c6049be72`.
+- The standard Marketplace Browser QA was started as run `48976607733`; Pages deployment as run `48976606595`. The direct live workflow run `48976607734` was created on the same SHA but was skipped because its job-level condition permitted only `workflow_dispatch` or a successful `workflow_run`, not `push`.
+- Corrected the dedicated workflow: keep `push: branches: [main]` and `workflow_dispatch`, remove redundant `workflow_run` (which would create duplicate live runs), and allow both push/manual events in the job condition. The live job still verifies a successful Pages deployment for its exact SHA before checking the live URL and running the full Desktop/Mobile suite.
+- The P2-005 exact-head source QA / Pages run and the corrected direct live run are still required; the skipped run is not acceptance evidence.
