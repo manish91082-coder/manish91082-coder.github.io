@@ -128,6 +128,125 @@ import { renderRegistrationWizard, initRegistrationInteractions } from "./regist
     return formField("नाम","name","text","उदाहरण");
   }
 
+
+  function getOpsDemo() {
+    if (!state.opsDemo) {
+      state.opsDemo = {
+        applicants: [
+          {id:"DEMO-APP-001",type:"PRODUCER",title:"डेमो उत्पादक समूह 01",district:"Ujjain",status:"SUBMITTED",checklist:["आवेदक की भूमिका","संगठन का अधिकार","उत्पादन स्थल","वास्तविक गतिविधि और प्रमाण"]},
+          {id:"DEMO-APP-002",type:"SELLER",title:"डेमो विक्रेता इकाई 02",district:"Indore",status:"UNDER_REVIEW",checklist:["व्यवसाय का परिचय","Seller authority","Pickup location","Product and compliance"]},
+          {id:"DEMO-APP-003",type:"DELIVERY",title:"डेमो delivery associate 03",district:"Dewas",status:"SUBMITTED",checklist:["Vehicle readiness","Licence/insurance applicability","Service capacity","Operating hours"]}
+        ],
+        orders: [
+          {id:"DEMO-ORDER-001",status:"READY_FOR_PICK_PACK",district:"Ujjain",mode:"Collection pickup",next:"PACKING_PREVIEW"},
+          {id:"DEMO-ORDER-002",status:"PACKING_PREVIEW",district:"Indore",mode:"Local delivery",next:"HANDOVER_PREVIEW"},
+          {id:"DEMO-ORDER-003",status:"EXCEPTION_PREVIEW",district:"Dewas",mode:"Scheduled dispatch",next:"EXCEPTION_PREVIEW"}
+        ],
+        tasks: [
+          {id:"DEMO-TASK-001",order:"DEMO-ORDER-001",district:"Ujjain",status:"QUEUED_PREVIEW"},
+          {id:"DEMO-TASK-002",order:"DEMO-ORDER-002",district:"Indore",status:"ASSIGNED_PREVIEW"}
+        ],
+        partners: [
+          {id:"DEMO-PARTNER-001",type:"LOCAL_COLLECTION",district:"Ujjain",status:"CAPABILITY_REVIEW"},
+          {id:"DEMO-PARTNER-002",type:"DELIVERY",district:"Dewas",status:"EVIDENCE_PENDING"}
+        ],
+        suggestions: [
+          {id:"DEMO-AI-001",title:"स्रोत evidence अधूरा है",detail:"एक catalogue reference में direct source URL दर्ज नहीं है। Reviewer से source/evidence माँगने का सुझाव।",status:"PENDING_HUMAN"},
+          {id:"DEMO-AI-002",title:"Image match reconciliation",detail:"किसी candidate image का product-form match पूरा reconcile नहीं हुआ। मानव QA queue में रखें।",status:"PENDING_HUMAN"}
+        ],
+        catalogueReview:{},
+        financeReview:{},
+        events:[],
+        catalogueOffset:0
+      };
+    }
+    return state.opsDemo;
+  }
+  function opsLog(module,id,label) {
+    var demo=getOpsDemo();
+    demo.events.unshift({id:"DEMO-EVT-"+String(demo.events.length+1).padStart(3,"0"),module:module,record:id,label:label,time:new Date().toISOString()});
+  }
+  function opsStatus(value) {
+    var tones={SUBMITTED:"warn",UNDER_REVIEW:"info",NEEDS_INFORMATION:"warn",REVIEWED_IN_DEMO:"good",ON_HOLD_PREVIEW:"warn",READY_FOR_PICK_PACK:"info",PACKING_PREVIEW:"info",HANDOVER_PREVIEW:"good",DISPATCH_PREVIEW:"good",EXCEPTION_PREVIEW:"danger",QUEUED_PREVIEW:"info",ASSIGNED_PREVIEW:"info",CAPABILITY_REVIEW:"warn",EVIDENCE_PENDING:"warn",CHECKED_IN_DEMO:"good",PENDING_HUMAN:"warn",KEPT_FOR_HUMAN_REVIEW:"info",DISMISSED_IN_DEMO:"info",HOLD_PREVIEW:"warn",EVIDENCE_REQUESTED_PREVIEW:"warn"};
+    return chip(value || "NOT_RECORDED",tones[value] || "info");
+  }
+  function opsAction(label,key,id,style) {
+    return action(label,key,style || "ghost",'data-ops-id="'+esc(id || "")+'"');
+  }
+  function opsRecordCard(title,subtitle,id,status,body,buttons,search) {
+    return '<article class="gs-card gs-ops-record" data-ops-record="'+esc(id)+'" data-search="'+esc((title+" "+subtitle+" "+id+" "+status).toLowerCase())+'"><div class="gs-ops-record-head"><div><p class="gs-kicker">'+esc(id)+'</p><h3>'+esc(title)+'</h3><p>'+esc(subtitle)+'</p></div>'+opsStatus(status)+'</div>'+(body||"")+'<div class="gs-action-row">'+(buttons||"")+'</div></article>';
+  }
+  function opsModuleHead(kicker,title,desc,right) {
+    return pageHead("OPS / "+kicker,title,desc,(right||chip("DEMO ONLY","warn")));
+  }
+  function renderOpsDemo(sub,district,region,recs) {
+    var demo=getOpsDemo();
+    var catalogue=state.catalogue&&Array.isArray(state.catalogue.records)?state.catalogue.records:[];
+    var html='<div class="gs-ops-page" data-ops-page="'+esc(sub)+'">';
+    html+='<div class="gs-ops-simulation-banner"><b>SIMULATION ONLY</b><span>यहाँ के records और actions केवल इस browser session में हैं। कोई seller approve, listing publish, order dispatch या payment execute नहीं होता।</span></div>';
+    if(sub==="overview") {
+      html+=opsModuleHead("CONTROL ROOM","संचालन नियंत्रण कक्ष","Review queues, catalogue integrity, fulfilment exceptions और human-review tasks का एक ही दृश्य।");
+      html+='<div class="gs-grid"><div data-testid="ops-open-reviews">'+metric("खुले आवेदन",String(demo.applicants.filter(x=>["SUBMITTED","UNDER_REVIEW","NEEDS_INFORMATION"].includes(x.status)).length),"केवल synthetic review queue","▤")+'</div>'+metric("Catalogue references",number(catalogue.length),"Seed references, orderable products नहीं","◫")+metric("Demo order scenarios",String(demo.orders.length),"कोई वास्तविक ग्राहक order नहीं","▣")+metric("Session audit events",String(demo.events.length),"केवल इस tab/session में","◷")+'</div>';
+      html+='<div class="gs-ops-quick-grid">'+[
+        ["आवेदन समीक्षा","Identity, organisation, site और evidence checklist","verification"],
+        ["Catalogue moderation","Source reference, locality और evidence gaps","catalogue"],
+        ["Order / fulfilment","Packing, handover और exception scenarios","orders"],
+        ["Partner network","Capability और territory request review","partners"],
+        ["AI suggestions","Evidence-linked सुझाव, human disposition","ai"],
+        ["Audit trail","इस session के preview actions","audit"]
+      ].map(x=>'<a class="gs-card gs-ops-quick-link" href="#/workspace/ops/'+x[2]+'"><p class="gs-kicker">OPS MODULE</p><h3>'+x[0]+'</h3><p>'+x[1]+'</p><span>खोलें →</span></a>').join("")+'</div>';
+      html+='<div class="gs-card"><h3>Release guardrails</h3>'+checks([{title:"Public marketplace pages",note:"Catalogue/source information only",done:true},{title:"Seller and origin verification",note:"Server-side evidence and reviewer decision required",done:false},{title:"Media rights and exact-SKU match",note:"All existing images remain preview-only until cleared",done:false},{title:"Price, stock and serviceability",note:"No checkout before authorised data is connected",done:false},{title:"Authenticated intake and RBAC/RLS",note:"Backend release gate, not a browser-only control",done:false}])+'</div>';
+    } else if(sub==="verification") {
+      html+=opsModuleHead("VERIFICATION INBOX","आवेदन और प्रमाण समीक्षा","Identity, organisation, operating site और origin/activity evidence अलग-अलग जाँचें। यहाँ कोई वास्तविक applicant नहीं है।");
+      html+='<div class="gs-grid three">'+metric("Submitted / in review",String(demo.applicants.filter(x=>x.status!=="REVIEWED_IN_DEMO").length),"Demo queue only","▤")+metric("Human review required",String(demo.applicants.length),"कोई AI-only approval नहीं","◉")+metric("Activated sellers","0","Live activation is disabled","✓")+'</div>';
+      html+='<div class="gs-toolbar"><input type="search" class="gs-field" placeholder="DEMO ID, role या district खोजें" data-gs-ops-search><span class="gs-pill warn">सभी synthetic records</span></div><div class="gs-grid two">';
+      html+=demo.applicants.map(function(x){return opsRecordCard(x.title,x.type+" · "+x.district,x.id,x.status,"<p class=\"gs-ops-note\">Review checklist: "+x.checklist.map(esc).join(" · ")+"</p>",opsAction("जानकारी माँगें","ops-verification-needs-info",x.id)+" "+opsAction("Checklist reviewed","ops-verification-reviewed",x.id)+" "+opsAction("Hold","ops-verification-hold",x.id),"");}).join("");
+      html+='</div><p class="gs-muted">“Checklist reviewed” का अर्थ seller approval, identity verification या listing activation नहीं है।</p>';
+    } else if(sub==="catalogue") {
+      var offset=demo.catalogueOffset||0, batch=catalogue.slice(offset,offset+24);
+      html+=opsModuleHead("CATALOGUE CONTROL","Catalogue और SKU moderation","1,197 source records को search और review करें। Reference record को live SKU या approved listing न मानें।");
+      html+='<div class="gs-grid three">'+metric("Source records",number(catalogue.length),"Raw/reference catalogue","▤")+metric("Rows in view",String(batch.length),"24 records per page","▦")+metric("Held in this demo",String(Object.keys(demo.catalogueReview).length),"Session-only moderation marks","◷")+'</div>';
+      html+='<div class="gs-toolbar"><input type="search" class="gs-field" placeholder="इस page के नाम, ID या locality खोजें" data-gs-ops-search><select class="gs-field" data-gs-catalogue-division aria-label="Division filter"><option value="all">सभी divisions</option><option value="village-origin">गाँव के उत्पाद</option><option value="local-food">स्थानीय स्वाद</option><option value="arts-crafts">कला और शिल्प</option></select><span class="gs-pill info">REFERENCE ONLY</span></div><div class="gs-ops-list">';
+      html+=batch.map(function(p){var review=demo.catalogueReview[p.id]||"REFERENCE_ONLY";return '<article class="gs-card gs-ops-record" data-ops-record="'+esc(p.id)+'" data-search="'+esc((p.name+" "+p.id+" "+(p.district||"")).toLowerCase())+'" data-division="'+esc(p.category_group==="local-food"||p.is_local_speciality?"local-food":p.category_group==="crafts"||p.category_group==="textiles"?"arts-crafts":"village-origin")+'"><div class="gs-ops-record-head"><div><p class="gs-kicker">'+esc(p.id)+'</p><h3>'+esc(p.name)+'</h3><p>'+esc(p.district||"Locality / cluster reference not resolved")+'</p></div>'+opsStatus(review)+'</div><p class="gs-ops-note">'+esc(p.source_name||"Source name not recorded")+" · "+esc(p.evidence_note||p.proof||"Separate evidence note not recorded")+'</p><div class="gs-action-row">'+opsAction("Source evidence माँगें","ops-catalogue-evidence",p.id)+" "+opsAction("Review hold","ops-catalogue-hold",p.id)+" "+link("Public detail preview","#/product/"+encodeURIComponent(p.id),"ghost")+'</div></article>';}).join("");
+      html+='</div><div class="gs-action-row">'+opsAction("पिछले 24","ops-catalogue-prev","")+' <span class="gs-pill info">Page '+(Math.floor(offset/24)+1)+' / '+Math.max(1,Math.ceil(catalogue.length/24))+'</span> '+opsAction("अगले 24","ops-catalogue-next","")+'</div>';
+      html+='<p class="gs-muted">ये actions session-only review flags हैं। कोई record source JSON/DB में mutate नहीं होता और कोई seed item approve-to-sell नहीं होता।</p>';
+    } else if(sub==="orders") {
+      html+=opsModuleHead("ORDER CONTROL","Order lifecycle walkthrough","केवल synthetic scenario IDs। कोई payment, customer PII, inventory reservation या courier event नहीं बनता।");
+      html+='<div class="gs-grid three">'+metric("Demo orders",String(demo.orders.length),"No live order connection","▣")+metric("Exception scenarios",String(demo.orders.filter(x=>x.status==="EXCEPTION_PREVIEW").length),"Human exception path shown","!")+metric("Money events","0","No payment / refund API","₹")+'</div><div class="gs-grid two">';
+      html+=demo.orders.map(function(o){return opsRecordCard(o.id,o.district+" · "+o.mode,o.id,o.status,"<p class=\"gs-ops-note\">Seller acceptance, actual stock and payment state are not connected. This is a workflow visual only.</p>",opsAction("अगला demo चरण","ops-order-next",o.id)+" "+opsAction("Exception दिखाएँ","ops-order-exception",o.id));}).join("");
+      html+='</div>';
+    } else if(sub==="logistics") {
+      html+=opsModuleHead("FULFILMENT DESK","Logistics और delivery operations","Task assignment, handover और exception की preview states। Pincode/delivery serviceability प्रमाणित नहीं है।");
+      html+='<div class="gs-grid three">'+metric("Demo tasks",String(demo.tasks.length),"No partner assignments","▣")+metric("Live routes","0","No route engine connected","⌖")+metric("Proof of delivery","0","No customer delivery events","✓")+'</div><div class="gs-grid two">';
+      html+=demo.tasks.map(function(t){return opsRecordCard(t.id,t.district+" · "+t.order,t.id,t.status,"<p class=\"gs-ops-note\">Synthetic task. Route, capacity and customer delivery are not real.</p>",opsAction("Assign preview","ops-task-assign",t.id)+" "+opsAction("Handover preview","ops-task-handover",t.id)+" "+opsAction("Exception","ops-task-exception",t.id));}).join("");
+      html+='</div>';
+    } else if(sub==="finance") {
+      html+=opsModuleHead("FINANCE READINESS","Finance, settlement और reconciliation","No financial values are fabricated. Real fees, commission, tax, payouts and settlements require owner-approved terms and backend ledger.");
+      html+='<div class="gs-grid three">'+metric("Settlement batches","0","No actual payout batch","⇄")+metric("Reconciliation checks",String(Object.keys(demo.financeReview).length),"Session-only checks","✓")+metric("Currency amounts","Not shown","No approved commercial data","₹")+'</div><div class="gs-card"><h3>Finance control checklist</h3>'+checks([{title:"Seller-authorised price and tax mapping",note:"Price history and invoice snapshot",done:false},{title:"Payment gateway event signature",note:"Verified webhook and idempotency",done:false},{title:"Refund / return authorisation",note:"Human approval and audit trail",done:false},{title:"Settlement ledger",note:"Gross, fee, deductions and net are calculated only from verified transactions",done:false}])+'<div class="gs-action-row">'+opsAction("Demo checklist reviewed","ops-finance-reviewed","DEMO-FINANCE-001")+'</div><div class="gs-form-note">'+esc(demo.financeReview["DEMO-FINANCE-001"]||"इस session में अभी review नहीं किया गया।")+'</div></div>';
+    } else if(sub==="partners") {
+      html+=opsModuleHead("PARTNER NETWORK","Local partners और territory requests","Capability review और proposed service scope। No assigned territory, fee, exclusivity or income promise.");
+      html+='<div class="gs-grid three">'+metric("Demo partner requests",String(demo.partners.length),"Synthetic applications","⌖")+metric("Approved territories","0","No territory assignment","▤")+metric("Commercial terms","Deferred","Owner approval required","₹")+'</div><div class="gs-grid two">';
+      html+=demo.partners.map(function(p){return opsRecordCard(p.id,p.type+" · "+p.district,p.id,p.status,"<p class=\"gs-ops-note\">Requested service scope only. Vehicle, facility, capacity and contract require evidence and human review.</p>",opsAction("Evidence माँगें","ops-partner-needs-info",p.id)+" "+opsAction("Capability reviewed","ops-partner-reviewed",p.id));}).join("");
+      html+='</div>';
+    } else if(sub==="ai") {
+      html+=opsModuleHead("AI ASSISTANCE","AI suggestions और human oversight","AI केवल सुझाव दे सकता है। कोई seller, origin, compliance, money या franchise decision स्वचालित रूप से approve नहीं होता।");
+      html+='<div class="gs-grid three">'+metric("Pending suggestions",String(demo.suggestions.filter(x=>x.status==="PENDING_HUMAN").length),"Human disposition required","✧")+metric("Auto approvals","0","Policy forbids high-risk autonomous approval","✓")+metric("AI runtime","Preview only","No model provider connected","◌")+'</div><div class="gs-grid two">';
+      html+=demo.suggestions.map(function(s){return opsRecordCard(s.title,s.detail,s.id,s.status,"<p class=\"gs-ops-note\">Suggestion only · Evidence reference is incomplete until a reviewer inspects the underlying source.</p>",opsAction("Keep for review","ops-ai-keep",s.id)+" "+opsAction("Dismiss suggestion","ops-ai-dismiss",s.id));}).join("");
+      html+='</div>';
+    } else if(sub==="audit") {
+      html+=opsModuleHead("AUDIT TRAIL","Session audit and activity history","यह केवल इस browser session में किए गए demo actions का log है। Server-side append-only audit अभी connected नहीं है।",opsAction("Clear demo log","ops-audit-clear",""));
+      html+='<div class="gs-grid three">'+metric("Session events",String(demo.events.length),"Local memory only","▤")+metric("Database audit events","0","No API/DB write","◷")+metric("Actor identity","Demo operator","No authenticated user","◎")+'</div>';
+      html+=demo.events.length?'<div class="gs-table-wrap"><table class="gs-table"><thead><tr><th>Event</th><th>Module</th><th>Record</th><th>Action</th><th>Time (local session)</th></tr></thead><tbody>'+demo.events.map(x=>'<tr><td>'+esc(x.id)+'</td><td>'+esc(x.module)+'</td><td>'+esc(x.record)+'</td><td>'+esc(x.label)+'</td><td>'+esc(new Date(x.time).toLocaleTimeString("hi-IN"))+'</td></tr>').join("")+'</tbody></table></div>':empty("इस session में अभी कोई demo activity नहीं","Verification, catalogue, order, partner और AI tabs में preview action करने पर event यहाँ दिखेगा।","▤");
+    } else if(sub==="system") {
+      html+=opsModuleHead("DESIGN & SYSTEM","Design tokens, region और demo controls","Brand tokens read-only हैं। Region selection visual preference है, origin या serviceability proof नहीं।");
+      html+='<div class="gs-grid two"><div class="gs-card"><h3>Brand palette</h3><div class="gs-swatch-grid">'+[["Constitution Blue","#173F6B"],["Forest Green","#176B45"],["Leaf Green","#55A66B"],["Saffron","#E99A32"],["Ivory","#FFFDF7"],["Soft Neutral","#F3F6F4"],["Charcoal","#1C2B31"],["Food Accent","#B85B35"],["Craft Accent","#7656A5"]].map(x=>'<div class="gs-swatch"><i style="background:'+x[1]+'"></i><span>'+x[0]+'<small>'+x[1]+'</small></span></div>').join("")+'</div></div><div class="gs-card"><h3>Regional preference</h3><div class="gs-form-field"><label>जिला</label><select class="gs-field" data-action="district" aria-label="जिला चुनें">'+districtOptions(district)+'</select></div><p class="gs-muted">चुना जिला '+esc(district)+' · '+esc(region)+'; केवल theme preference।</p><div class="gs-action-row">'+opsAction("Reset demo session","ops-demo-reset","")+' '+link("Project policies","#/policies","ghost")+'</div></div></div>';
+    } else {
+      html+=empty("Module route not found","इस Operations tab का frontend अभी उपलब्ध नहीं है।","▤");
+    }
+    html+='</div>';
+    return html;
+  }
+
   function rolePage(role, sub) {
     var district = selectedDistrict();
     var region = regionByDistrict[district] || "मध्य प्रदेश";
@@ -145,7 +264,9 @@ import { renderRegistrationWizard, initRegistrationInteractions } from "./regist
     out += pageHead(role.toUpperCase() + " / " + sub, title, "चुना क्षेत्र: " + district + " · " + region + ". यह स्क्रीन वास्तविक उत्पाद-प्रवाह का डेमो है; कोई लाइव account या लेन-देन नहीं।", chip("UI Simulation", "info"));
     out += banner("तालिकाएँ, फ़ॉर्म, फ़िल्टर और पृष्ठ-नेविगेशन वास्तविक उत्पाद की तरह चलेंगे। नमूना डेटा को वास्तविक ग्राहक, विक्रेता, स्टॉक या ऑर्डर न समझें।");
 
-    if (role === "customer") {
+    if (role === "ops" && ["overview","verification","catalogue","orders","logistics","finance","partners","ai","audit","system"].indexOf(sub) >= 0) {
+      out += renderOpsDemo(sub,district,region,recs);
+    } else if (role === "customer") {
       if (sub === "overview") {
         out += '<div class="gs-grid">' + metric("लाइव ऑर्डर","0","अभी कोई वास्तविक ऑर्डर नहीं","▣") + metric("पसंद के संदर्भ","0","आपकी सूची अभी खाली है","♡") + metric("चुना हुआ जिला",district,"केवल UI preference","⌖") + metric("सहायता अनुरोध","0","अभी कोई अनुरोध भेजा नहीं गया","?") + '</div>';
         out += '<div class="gs-grid two">' + card("खोज से शुरुआत करें","मध्य प्रदेश के उत्पादों और स्थानीय पहचान को देखें",'<div class="gs-action-row">' + link("गाँव के उत्पाद देखें","#/browse/village-origin","primary") + link("स्थानीय स्वाद","#/browse/local-food") + link("कला और शिल्प","#/browse/arts-crafts") + '</div>') + card("आपका क्षेत्र","अपने जिले का स्थानीय दृश्य चुनें",'<div class="gs-form-field"><label>जिला</label><select class="gs-field" data-action="district" aria-label="जिला चुनें">' + districtOptions(district) + '</select></div><p class="gs-muted" style="margin-top:8px">रंग और स्थानीय पेज बदलेंगे; delivery उपलब्धता इससे प्रमाणित नहीं होती।</p>') + '</div>';
@@ -453,17 +574,16 @@ import { renderRegistrationWizard, initRegistrationInteractions } from "./regist
     var stage = document.querySelector("[data-gs-home-photo-stage]");
     if (!stage || !state.legacyImages.length || stage.getAttribute("data-gs-photo-ready") === "true") return;
     var picks = [
-      { key:"village-origin", title:"गाँव की उपज", label:"गाँव के उत्पाद" },
-      { key:"local-food", title:"मध्य प्रदेश के स्वाद", label:"खास स्थानीय स्वाद" },
-      { key:"arts-crafts", title:"कारीगर का हुनर", label:"कला और शिल्प" }
+      { key:"village-origin", title:"गाँव में उगा और बना", label:"VILLAGE ORIGIN" },
+      { key:"local-food", title:"प्रदेश के खास स्वाद", label:"LOCAL SPECIAL FOODS" },
+      { key:"arts-crafts", title:"कारीगरी और बुनावट", label:"ARTS · CRAFTS · HANDLOOM" }
     ].map(function (item) { return { meta:item, asset:pickLegacyImage(item.key) }; }).filter(function (item) { return !!item.asset; });
     if (!picks.length) return;
     stage.classList.add("gs-home-photo-stage");
-    stage.innerHTML = '<div class="gs-photo-stage-heading"><span>मध्य प्रदेश · अपने लोग · अपनी पहचान</span><b>मिट्टी से हुनर तक</b></div><div class="gs-photo-stage-grid">' +
+    stage.innerHTML = '<div class="gs-photo-stage-heading"><div><span>GRAMSETU · MADHYA PRADESH</span><b>अपने प्रदेश की उपज, स्वाद और शिल्प</b></div><small>तीन discovery divisions</small></div><div class="gs-photo-stage-grid">' +
       picks.map(function (item, i) {
-        var target = item.meta.key;
-        return '<a class="gs-photo-stage-tile tile-' + (i + 1) + '" href="#/browse/' + target + '"><img src="' + esc(item.asset.image_path) + '" alt="' + esc(item.asset.catalogue_name || item.asset.title) + '" loading="lazy" decoding="async"><span>' + esc(item.meta.title) + '</span><small>' + esc(item.meta.label) + '</small></a>';
-      }).join("") + '</div><p class="gs-photo-stage-foot">तीनों divisions · GitHub-hosted catalogue previews · सत्यापन और rights review अलग-अलग</p>';
+        return '<a class="gs-photo-stage-tile tile-' + (i + 1) + '" href="#/browse/' + item.meta.key + '"><img src="' + esc(item.asset.image_path) + '" alt="' + esc(item.asset.catalogue_name || item.asset.title) + '" loading="lazy" decoding="async"><span>' + esc(item.meta.title) + '</span><small>' + esc(item.meta.label) + '</small><em>CATALOGUE PREVIEW · RIGHTS REVIEW PENDING</em></a>';
+      }).join("") + '</div><p class="gs-photo-stage-foot">ये GitHub-hosted catalogue previews हैं। इनमें seller-photo authenticity या commercial image rights verified मानकर नहीं चलें।</p>';
     stage.setAttribute("data-gs-photo-ready", "true");
   }
   function showToast(text) {
@@ -585,6 +705,32 @@ import { renderRegistrationWizard, initRegistrationInteractions } from "./regist
     } else if (key === "training-step") {
       btn.textContent = btn.textContent.indexOf("✓") >= 0 ? "जाँचें" : "✓ देखा";
       showToast("यह केवल इस browser session का training preview है।");
+    } else if (key.indexOf("ops-") === 0) {
+      var demo = getOpsDemo();
+      var recordId = btn.getAttribute("data-ops-id") || "";
+      var feedback = "Preview action दर्ज हुआ।";
+      function setStatus(list,id,status) { var row=list.find(function(x){return x.id===id;}); if(row) row.status=status; }
+      if (key === "ops-verification-needs-info") { setStatus(demo.applicants,recordId,"NEEDS_INFORMATION"); opsLog("verification",recordId,"NEEDS_INFORMATION · demo only"); feedback="जानकारी माँगने की स्थिति demo में दिखाई गई।"; }
+      else if (key === "ops-verification-reviewed") { setStatus(demo.applicants,recordId,"REVIEWED_IN_DEMO"); opsLog("verification",recordId,"REVIEWED_IN_DEMO · not approved"); feedback="Checklist reviewed · कोई seller approval नहीं हुआ।"; }
+      else if (key === "ops-verification-hold") { setStatus(demo.applicants,recordId,"ON_HOLD_PREVIEW"); opsLog("verification",recordId,"ON_HOLD_PREVIEW"); feedback="Record को demo hold पर रखा गया।"; }
+      else if (key === "ops-catalogue-evidence") { demo.catalogueReview[recordId]="EVIDENCE_REQUESTED_PREVIEW"; opsLog("catalogue",recordId,"EVIDENCE_REQUESTED_PREVIEW"); feedback="Source evidence request preview दर्ज हुआ।"; }
+      else if (key === "ops-catalogue-hold") { demo.catalogueReview[recordId]="HOLD_PREVIEW"; opsLog("catalogue",recordId,"HOLD_PREVIEW"); feedback="Reference को demo review hold पर रखा गया।"; }
+      else if (key === "ops-catalogue-next") { demo.catalogueOffset=Math.min(demo.catalogueOffset+24,Math.max(0,(state.catalogue?.records?.length||0)-1)); opsLog("catalogue","PAGE","NEXT_PAGE_PREVIEW"); }
+      else if (key === "ops-catalogue-prev") { demo.catalogueOffset=Math.max(0,demo.catalogueOffset-24); opsLog("catalogue","PAGE","PREVIOUS_PAGE_PREVIEW"); }
+      else if (key === "ops-order-next") { var order=demo.orders.find(function(x){return x.id===recordId;}); if(order){order.status=order.next; order.next=order.status==="PACKING_PREVIEW"?"HANDOVER_PREVIEW":order.status==="HANDOVER_PREVIEW"?"DISPATCH_PREVIEW":"DISPATCH_PREVIEW";} opsLog("orders",recordId,"NEXT_ORDER_STAGE_PREVIEW"); feedback="Synthetic order scenario अगले चरण में बढ़ा।"; }
+      else if (key === "ops-order-exception") { setStatus(demo.orders,recordId,"EXCEPTION_PREVIEW"); opsLog("orders",recordId,"EXCEPTION_PREVIEW"); feedback="Exception path demo में खोला गया।"; }
+      else if (key === "ops-task-assign") { setStatus(demo.tasks,recordId,"ASSIGNED_PREVIEW"); opsLog("logistics",recordId,"ASSIGNED_PREVIEW"); feedback="Task assignment केवल preview में हुआ।"; }
+      else if (key === "ops-task-handover") { setStatus(demo.tasks,recordId,"HANDOVER_PREVIEW"); opsLog("logistics",recordId,"HANDOVER_PREVIEW"); feedback="Handover केवल preview में दिखाया गया।"; }
+      else if (key === "ops-task-exception") { setStatus(demo.tasks,recordId,"EXCEPTION_PREVIEW"); opsLog("logistics",recordId,"EXCEPTION_PREVIEW"); feedback="Delivery exception preview दर्ज हुआ।"; }
+      else if (key === "ops-finance-reviewed") { demo.financeReview[recordId]="Checklist reviewed in demo · no amount, payment or payout"; opsLog("finance",recordId,"CHECKLIST_REVIEWED_DEMO"); feedback="Finance checklist review दर्ज हुआ; कोई रकम/settlement नहीं।"; }
+      else if (key === "ops-partner-needs-info") { setStatus(demo.partners,recordId,"EVIDENCE_PENDING"); opsLog("partners",recordId,"EVIDENCE_PENDING"); feedback="Partner evidence pending स्थिति दिखाई गई।"; }
+      else if (key === "ops-partner-reviewed") { setStatus(demo.partners,recordId,"CAPABILITY_REVIEWED_DEMO"); opsLog("partners",recordId,"CAPABILITY_REVIEWED_DEMO · no territory assignment"); feedback="Capability review preview दर्ज हुआ; territory नहीं मिला।"; }
+      else if (key === "ops-ai-keep") { setStatus(demo.suggestions,recordId,"KEPT_FOR_HUMAN_REVIEW"); opsLog("ai",recordId,"KEPT_FOR_HUMAN_REVIEW"); feedback="Suggestion human review queue में रखी गई।"; }
+      else if (key === "ops-ai-dismiss") { setStatus(demo.suggestions,recordId,"DISMISSED_IN_DEMO"); opsLog("ai",recordId,"DISMISSED_IN_DEMO"); feedback="Suggestion demo में dismiss हुई; कोई underlying record नहीं बदला।"; }
+      else if (key === "ops-audit-clear") { demo.events=[]; feedback="Session demo audit log साफ़ किया गया।"; }
+      else if (key === "ops-demo-reset") { state.opsDemo=null; feedback="सभी demo actions reset किए गए।"; }
+      renderWorkspace();
+      showToast(feedback);
     }
   });
   document.addEventListener("submit", function (event) {
@@ -612,6 +758,12 @@ import { renderRegistrationWizard, initRegistrationInteractions } from "./regist
         row.hidden = row.innerText.toLowerCase().indexOf(q2) < 0;
       });
     }
+    if (event.target.matches("[data-gs-ops-search]")) {
+      var oq = event.target.value.toLowerCase();
+      document.querySelectorAll(".gs-ops-record").forEach(function (row) {
+        row.hidden = row.getAttribute("data-search").indexOf(oq) < 0;
+      });
+    }
   });
   document.addEventListener("change", function (event) {
     if (event.target.matches("[data-gs-image-filter]")) {
@@ -623,6 +775,12 @@ import { renderRegistrationWizard, initRegistrationInteractions } from "./regist
     if (event.target.matches("[data-gs-legacy-division], [data-gs-legacy-qa]")) {
       state.legacyVisibleCount = 48;
       renderLegacyGallery();
+    }
+    if (event.target.matches("[data-gs-catalogue-division]")) {
+      var division = event.target.value;
+      document.querySelectorAll("[data-division].gs-ops-record").forEach(function (row) {
+        row.hidden = division !== "all" && row.getAttribute("data-division") !== division;
+      });
     }
   });
   document.addEventListener("keydown", function (event) {

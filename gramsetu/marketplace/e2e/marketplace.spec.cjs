@@ -920,3 +920,88 @@ test("service-only catalogue reference does not gain a product detail listing", 
   await expect(page.locator(".provenance-panel")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "यह रास्ता अभी उपलब्ध नहीं है" })).toBeVisible();
 });
+
+
+test("premium homepage uses an editorial three-division catalogue photo stage", async ({ page }) => {
+  await openApp(page);
+  const stage = page.locator(".marketplace-photo-stage");
+  await expect(stage).toBeVisible();
+  await expect(stage).toContainText("एक प्रदेश · तीन पहचान");
+  await expect(page.locator(".culture-stage")).toHaveCount(0);
+  await expect(page.locator(".stage-product")).toHaveCount(0);
+  await expect(page.locator(".gs-photo-stage-tile").first()).toBeVisible();
+  await expect(stage).toContainText("RIGHTS REVIEW PENDING");
+  await expect(page.locator(".division-symbol")).toHaveText(["01", "02", "03"]);
+});
+
+test("mobile masthead exposes search and retail typography remains readable", async ({ page }) => {
+  await page.setViewportSize({ width:390, height:844 });
+  await openApp(page);
+  const search = page.locator("#global-search");
+  await expect(search).toBeVisible();
+  expect(await search.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(14);
+  const navText = page.locator(".main-nav a").first();
+  expect(await navText.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(12);
+  await page.evaluate(() => { location.hash = "#/browse/village-origin"; });
+  const productTitle = page.locator(".product-info h3").first();
+  await expect(productTitle).toBeVisible();
+  expect(await productTitle.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(14);
+});
+
+test("operations verification queue supports safe session-only review actions and audit events", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/ops/verification"; });
+  const row = page.locator('.gs-ops-record[data-ops-record="DEMO-APP-001"]');
+  await expect(row).toBeVisible();
+  await expect(row).toContainText("SUBMITTED");
+  await row.locator('[data-gs-action="ops-verification-needs-info"]').click();
+  await expect(row).toContainText("NEEDS_INFORMATION");
+  await page.evaluate(() => { location.hash = "#/workspace/ops/audit"; });
+  await expect(page.locator(".gs-ops-page")).toContainText("NEEDS_INFORMATION");
+  await expect(page.locator(".gs-ops-page")).toContainText("DEMO-APP-001");
+});
+
+test("operations catalogue moderation searches source references and adds a preview hold without editing source data", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/ops/catalogue"; });
+  const pageRoot = page.locator('.gs-ops-page[data-ops-page="catalogue"]');
+  await expect(pageRoot).toBeVisible();
+  const first = pageRoot.locator(".gs-ops-record").first();
+  await expect(first).toBeVisible();
+  const recordId = await first.getAttribute("data-ops-record");
+  await first.locator('[data-gs-action="ops-catalogue-hold"]').click();
+  await expect(pageRoot.locator('.gs-ops-record[data-ops-record="' + recordId + '"]')).toContainText("HOLD_PREVIEW");
+  await expect(pageRoot).toContainText("1,197");
+  await pageRoot.locator('[data-gs-action="ops-catalogue-next"]').click();
+  await expect(pageRoot).toContainText("Page 2");
+});
+
+test("operations order and logistics scenarios support preview-only state transitions", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/ops/orders"; });
+  const order = page.locator('.gs-ops-record[data-ops-record="DEMO-ORDER-001"]');
+  await expect(order).toBeVisible();
+  await order.locator('[data-gs-action="ops-order-next"]').click();
+  await expect(order).toContainText("PACKING_PREVIEW");
+  await page.evaluate(() => { location.hash = "#/workspace/ops/logistics"; });
+  const task = page.locator('.gs-ops-record[data-ops-record="DEMO-TASK-001"]');
+  await expect(task).toBeVisible();
+  await task.locator('[data-gs-action="ops-task-assign"]').click();
+  await expect(task).toContainText("ASSIGNED_PREVIEW");
+});
+
+test("operations finance and AI panels require human preview dispositions and show no fabricated amounts", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/ops/finance"; });
+  const finance = page.locator('.gs-ops-page[data-ops-page="finance"]');
+  await expect(finance).toContainText("No financial values are fabricated");
+  await finance.locator('[data-gs-action="ops-finance-reviewed"]').click();
+  await expect(finance).toContainText("Checklist reviewed in demo");
+  await page.evaluate(() => { location.hash = "#/workspace/ops/ai"; });
+  const ai = page.locator('.gs-ops-page[data-ops-page="ai"]');
+  const suggestion = ai.locator('.gs-ops-record[data-ops-record="DEMO-AI-001"]');
+  await expect(suggestion).toBeVisible();
+  await suggestion.locator('[data-gs-action="ops-ai-keep"]').click();
+  await expect(suggestion).toContainText("KEPT_FOR_HUMAN_REVIEW");
+  await expect(ai).toContainText("किसी seller, origin, compliance, money या franchise decision को स्वचालित रूप से approve नहीं होता");
+});
