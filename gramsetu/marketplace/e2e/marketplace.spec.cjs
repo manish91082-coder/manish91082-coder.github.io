@@ -245,7 +245,9 @@ test("visible product and division images have valid sources and useful alternat
   expect(productImages.length, "SKU-matched product photos should be visible on product cards").toBeGreaterThan(0);
   expect(productImages.filter(img => !img.alt.trim()), JSON.stringify(productImages.filter(img => !img.alt.trim()), null, 2)).toEqual([]);
 
-  // Category/division thumbnails are decorative inside links that already have visible text names.\n  const decorativeLinkImages = imageAudit.filter(img => img.isDecorativeLinkImage);\n  expect(decorativeLinkImages.filter(img => img.alt.trim()), JSON.stringify(decorativeLinkImages.filter(img => img.alt.trim()), null, 2)).toEqual([]);
+  // Category/division thumbnails are decorative inside links that already have visible text names.
+  const decorativeLinkImages = imageAudit.filter(img => img.isDecorativeLinkImage);
+  expect(decorativeLinkImages.filter(img => img.alt.trim()), JSON.stringify(decorativeLinkImages.filter(img => img.alt.trim()), null, 2)).toEqual([]);
 });
 
 
