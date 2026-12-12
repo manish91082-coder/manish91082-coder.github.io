@@ -262,25 +262,37 @@ test("workspace registration starts with explicit required choices and district 
   // Bring the actual button into the visual viewport before hit-testing its screen coordinates.
   await nextButton.scrollIntoViewIfNeeded();
   await expect(nextButton).toBeInViewport();
-  const actionBox = await nextButton.boundingBox();
-  expect(actionBox).not.toBeNull();
-  const fieldBoxes = await firstStep.locator("input,select,textarea").evaluateAll(nodes => nodes.filter(node => node.getBoundingClientRect().width && node.getBoundingClientRect().height).map(node => {
-    const r = node.getBoundingClientRect();
-    return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};
-  }));
-  expect(fieldBoxes.every(r => !actionBox || actionBox.x + actionBox.width <= r.left || actionBox.x >= r.right || actionBox.y + actionBox.height <= r.top || actionBox.y >= r.bottom), JSON.stringify({actionBox,fieldBoxes})).toBe(true);
-  const nextBox = await nextButton.boundingBox();
-  expect(nextBox).not.toBeNull();
-  const topmost = await nextButton.evaluate(button => {
-    const rect = button.getBoundingClientRect();
-    const x = rect.left + rect.width/2;
-    const y = rect.top + rect.height/2;
-    const node = document.elementFromPoint(x, y);
-    return {visiblePoint:x>=0&&y>=0&&x<innerWidth&&y<innerHeight,topmost:node === button || button.contains(node),hitTag:node?.tagName||null,hitClass:typeof node?.className === "string" ? node.className : "",buttonRect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},viewport:{width:innerWidth,height:innerHeight}};
+  const layoutAudit = await form.evaluate(form => {
+    const button = form.querySelector("[data-gs-reg-next]");
+    const panel = form.querySelector('[data-gs-reg-step-panel="1"]');
+    const a = button.getBoundingClientRect();
+    const actionRect = {left:a.left,right:a.right,top:a.top,bottom:a.bottom};
+    const fieldRects = Array.from(panel.querySelectorAll("input,select,textarea"))
+      .filter(node => node.getBoundingClientRect().width && node.getBoundingClientRect().height)
+      .map(node => {
+        const r = node.getBoundingClientRect();
+        return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,name:node.name};
+      });
+    const overlaps = fieldRects.filter(r => !(actionRect.right <= r.left || actionRect.left >= r.right || actionRect.bottom <= r.top || actionRect.top >= r.bottom));
+    const x = a.left + a.width / 2;
+    const y = a.top + a.height / 2;
+    const top = document.elementFromPoint(x, y);
+    return {
+      actionRect,
+      fieldRects,
+      overlaps,
+      viewport: {width: innerWidth, height: innerHeight},
+      buttonVisible: x >= 0 && y >= 0 && x < innerWidth && y < innerHeight,
+      topmost: top === button || button.contains(top),
+      hitTag: top?.tagName || null,
+      hitClass: typeof top?.className === "string" ? top.className : "",
+      tapPoint: {x,y}
+    };
   });
-  expect(topmost.visiblePoint, JSON.stringify(topmost)).toBe(true);
-  expect(topmost.topmost, "next step button must be the topmost element at its visible tap point: " + JSON.stringify(topmost)).toBe(true);
-  await page.mouse.click(nextBox.x + nextBox.width/2, nextBox.y + nextBox.height/2);
+  expect(layoutAudit.overlaps, JSON.stringify(layoutAudit)).toEqual([]);
+  expect(layoutAudit.buttonVisible, JSON.stringify(layoutAudit)).toBe(true);
+  expect(layoutAudit.topmost, "next button must be the topmost element at its visible tap point: " + JSON.stringify(layoutAudit)).toBe(true);
+  await page.mouse.click(layoutAudit.tapPoint.x, layoutAudit.tapPoint.y);
   await expect(form).toHaveAttribute("data-current-step","2");
   await expect(form.locator('[name="contact_email"]')).toBeVisible();
   await expect(page.locator('[data-gs-registration-wrap="producer"] .gs-reg-footnote')).toContainText("किसी अन्य database में नहीं भेजी जाती");
@@ -613,7 +625,7 @@ test("all five registration forms expose every schema-required field and nested 
     await page.evaluate(value => { location.hash = "#/apply/" + value; }, route);
     const form = page.locator('form[data-gs-registration="' + route + '"]');
     await expect(form).toBeVisible();
-    const names = await form.locator("[name]").evaluateAll(nodes => nodes.map(node => node.name.replace(/\\[\\]$/, "")));
+    const names = await form.locator("[name]").evaluateAll(nodes => nodes.map(node => node.name.endsWith("[]") ? node.name.slice(0, -2) : node.name)
     const rule = schema.allOf.find(item => item.if?.properties?.application_type?.const === type);
     expect(rule, type + " schema branch must exist").toBeTruthy();
     const requiredProfile = rule.then?.properties?.profile?.required || [];
