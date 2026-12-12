@@ -29,7 +29,7 @@
   ];
   const vehicleTypes = [
     ["TWO_WHEELER","मोटरसाइकिल / स्कूटर"],["E_RICKSHAW","ई-रिक्शा"],["THREE_WHEELER","लोडिंग ऑटो"],["CAR","कार"],
-    ["VAN","वैन"],["LIGHT_COMMERCIAL","छोटा commercial वाहन"],["TRUCK","ट्रक"]
+    ["VAN","वैन"],["LIGHT_COMMERCIAL","छोटा commercial वाहन"],["TRUCK","ट्रक"],["BICYCLE","साइकिल / गैर-मोटर वाहन"]
   ];
   const commonIdentity = [
     {name:"applicant_type",label:"आप किस रूप में आवेदन कर रहे हैं?",type:"select",required:true,options:[] ,hint:"व्यक्ति या संस्था के हिसाब से सही विकल्प चुनें।"},
@@ -57,6 +57,7 @@
     {name:"available_documents",label:"आपके पास कौन-से प्रमाण उपलब्ध हैं?",type:"checks",options:docs,hint:"केवल उपलब्धता बताएँ। इस सार्वजनिक frontend पर कोई document upload या document number न दें।"},
     {name:"secure_upload_readiness",label:"जरूरत पड़ने पर सुरक्षित login के बाद प्रमाण देना",type:"select",required:true,options:[["READY","हाँ, सुरक्षित portal पर दूँगा / दूँगी"],["NEED_HELP","दस्तावेज़ सूची समझने में सहायता चाहिए"]]},
     {name:"privacy_consent",label:"मैंने गोपनीयता सूचना पढ़ी है और आवेदन की समीक्षा के लिए आवश्यक जानकारी उपयोग करने की सहमति देता / देती हूँ।",type:"check",required:true},
+    {name:"approval_boundary",label:"मैं समझता / समझती हूँ कि आवेदन भरने से seller verification, franchise territory, partner approval या delivery assignment अपने आप स्वीकृत नहीं होता। कोई आय / ROI / fee promise नहीं है।",type:"check",required:true},
     {name:"accuracy_declaration",label:"मैं पुष्टि करता / करती हूँ कि दी गई जानकारी मेरी जानकारी के अनुसार सही है और मैं संस्था की ओर से आवेदन करने के लिए अधिकृत हूँ।",type:"check",required:true},
     {name:"contact_consent",label:"आवेदन की स्थिति और जरूरी सूचना फोन / ईमेल पर भेजने की सहमति (वैकल्पिक)।",type:"check"}
   ];
@@ -71,7 +72,9 @@
         {name:"operating_divisions",label:"आप किन विभागों के उत्पाद देते हैं?",type:"checks",requiredGroup:true,options:divisions},
         {name:"activity_types",label:"आप वास्तव में कौन-सा काम करते हैं?",type:"checks",requiredGroup:true,options:activities},
         {name:"product_categories",label:"मुख्य उत्पाद श्रेणियाँ",type:"checks",requiredGroup:true,options:categories},
+        {name:"site_name",label:"खेत / कार्यशाला / उत्पादन इकाई का नाम (वैकल्पिक)",type:"text",placeholder:"उदाहरण: अपना उत्पादन केंद्र"},
         {name:"primary_products",label:"आप क्या उगाते / बनाते / तैयार करते हैं?",type:"textarea",required:true,placeholder:"उत्पाद का नाम, प्रकार, सामग्री, पैकिंग और स्थानीय पहचान लिखें।",full:true},
+        {name:"photo_rights",label:"उत्पाद फोटो / content का अधिकार",type:"select",required:true,options:[["OWNED","तस्वीर / सामग्री मेरी या हमारी है"],["LICENSED","लिखित अनुमति / licence है"],["NEED_PERMISSION","अनुमति लेनी बाकी है"],["NOT_READY","अभी तस्वीर तैयार नहीं"]]},
         {name:"production_capacity",label:"सामान्य उत्पादन क्षमता",type:"number",required:true,min:"0.01",step:"0.01",placeholder:"उदाहरण: 250"},
         {name:"capacity_unit",label:"क्षमता की इकाई",type:"select",required:true,options:[["KG_PER_MONTH","किलो / माह"],["QUINTAL_PER_MONTH","क्विंटल / माह"],["TON_PER_MONTH","टन / माह"],["UNITS_PER_MONTH","पीस / माह"],["LITRE_PER_DAY","लीटर / दिन"],["SEASONAL","मौसमी / फसल-आधारित"]]},
         {name:"sites_count",label:"उत्पादन / कार्यस्थल की संख्या",type:"number",required:true,min:"1",step:"1",value:"1"},
@@ -94,6 +97,7 @@
         {name:"primary_products",label:"उत्पादों / brand portfolio का विवरण",type:"textarea",required:true,placeholder:"मुख्य उत्पाद, variant, pack size और निर्माता का विवरण।",full:true},
         {name:"brand_status",label:"Brand / trademark स्थिति",type:"select",required:true,options:[["OWN_BRAND","अपना brand"],["AUTHORISED_BRAND","अधिकृत brand"],["UNBRANDED","बिना brand / स्थानीय उत्पाद"],["MULTI_BRAND","कई brand"]]},
         {name:"brand_authorisation",label:"जहाँ जरूरी है, brand बेचने का अधिकार उपलब्ध है?",type:"select",required:true,options:[["YES","हाँ, प्रमाण उपलब्ध है"],["PENDING","प्रमाण जुटाना बाकी"],["NOT_APPLICABLE","लागू नहीं"]]},
+        {name:"photo_rights",label:"उत्पाद फोटो / content का अधिकार",type:"select",required:true,options:[["OWNED","तस्वीर / सामग्री मेरी या हमारी है"],["LICENSED","लिखित अनुमति / licence है"],["NEED_PERMISSION","अनुमति लेनी बाकी है"],["NOT_READY","अभी तस्वीर तैयार नहीं"]]},
         {name:"sku_count",label:"लगभग कितने अलग SKU / उत्पाद हैं?",type:"number",required:true,min:"1",step:"1",placeholder:"उदाहरण: 25"},
         {name:"daily_dispatch_capacity",label:"एक दिन में कितने पैक / ऑर्डर तैयार कर सकते हैं?",type:"number",required:true,min:"1",step:"1"},
         {name:"fulfilment_model",label:"ऑर्डर कौन तैयार और भेजेगा?",type:"select",required:true,options:[["SELF","अपना परिसर / टीम"],["GRAMSETU_PARTNER","GramSetu पार्टनर (स्वीकृति के बाद)"],["THIRD_PARTY","अलग fulfilment व्यवस्था"],["TO_BE_DECIDED","अभी तय नहीं"]]},
@@ -120,6 +124,7 @@
         {name:"team_size",label:"उपलब्ध टीम के सदस्य",type:"number",required:true,min:"1",step:"1"},
         {name:"daily_capacity",label:"प्रतिदिन सम्भाली जा सकने वाली सेवा / ऑर्डर संख्या",type:"number",required:true,min:"1",step:"1"},
         {name:"experience_years",label:"ऐसे कारोबार / संचालन का अनुभव (वर्ष)",type:"number",required:true,min:"0",max:"80",step:"1"},
+        {name:"available_capital_band",label:"स्थापना के लिए उपलब्ध संसाधन का अनुमान (वैकल्पिक)",type:"select",options:[["BELOW_1_LAKH","₹1 लाख से कम"],["1_TO_5_LAKH","₹1–5 लाख"],["5_TO_10_LAKH","₹5–10 लाख"],["10_TO_25_LAKH","₹10–25 लाख"],["ABOVE_25_LAKH","₹25 लाख से अधिक"],["NOT_DECIDED","अभी तय नहीं"]],hint:"यह केवल क्षमता की जानकारी है। कोई franchise fee, ROI या निवेश की बाध्यता घोषित नहीं है।"},
         {name:"vehicle_types",label:"उपलब्ध वाहन (वैकल्पिक)",type:"checks",options:vehicleTypes},
         {name:"operating_hours",label:"काम के सामान्य समय",type:"text",required:true,placeholder:"उदाहरण: सुबह 9 से शाम 7 बजे"}
       ],
@@ -276,11 +281,48 @@
     }
     return true;
   }
+  function businessRuleError(form,name,message){
+    const field=form.querySelector('[name="'+CSS.escape(name)+'"]');
+    if(!field)return true;
+    field.setAttribute("aria-invalid","true");
+    field.setCustomValidity(message);
+    field.reportValidity();
+    field.focus();
+    return false;
+  }
+  function validateBusinessRules(form,panel){
+    const type=form.dataset.registrationForm;
+    const value=name=>form.querySelector('[name="'+CSS.escape(name)+'"]')?.value||"";
+    const selected=name=>[...form.querySelectorAll('[name="'+CSS.escape(name)+'"]:checked')].map(x=>x.value);
+    if(type==="producer"&&value("food_handling")==="YES"&&value("fssai_status")==="NOT_APPLICABLE"){
+      return businessRuleError(form,"fssai_status","खाद्य / पेय संभालने पर FSSAI लागू है या नहीं, इसकी उचित जाँच का विकल्प चुनें।");
+    }
+    if(type==="seller"&&value("brand_status")==="AUTHORISED_BRAND"&&value("brand_authorisation")!=="YES"){
+      return businessRuleError(form,"brand_authorisation","अधिकृत brand के लिए प्रमाण उपलब्ध होने पर ही YES चुनें; अन्यथा अपना brand / pending status चुनें।");
+    }
+    const pinField=type==="franchise"?"requested_pincodes":"service_pincodes";
+    if(["franchise","partner","delivery"].includes(type)&&value(pinField)){
+      const pins=value(pinField).split(/[;,\s]+/).filter(Boolean);
+      if(pins.some(pin=>! /^[1-9][0-9]{5}$/.test(pin))){
+        return businessRuleError(form,pinField,"हर PIN Code छह अंकों का होना चाहिए। कई PIN Code comma से अलग करें।");
+      }
+    }
+    if(type==="delivery"){
+      const motorised=selected("vehicle_types").some(v=>v!=="BICYCLE");
+      if(motorised&&value("driving_license_status")==="NOT_APPLICABLE"){
+        return businessRuleError(form,"driving_license_status","मोटर वाहन के लिए driving licence लागू होगा।");
+      }
+    }
+    return true;
+  }
   function validatePanel(panel){
+    const form=panel.closest("form");
     const inputs=[...panel.querySelectorAll("input,select,textarea")].filter(x=>!x.disabled);
+    for(const field of inputs)field.setCustomValidity("");
     const invalid=inputs.find(x=>!x.checkValidity());
     if(invalid){invalid.reportValidity();invalid.focus();return false;}
-    return validateGroups(panel);
+    if(!validateGroups(panel))return false;
+    return validateBusinessRules(form,panel);
   }
   function validateAll(form){
     const panels=[...form.querySelectorAll("[data-reg-panel]")];
@@ -310,6 +352,7 @@
     if(type==="producer")organisationType=appType==="FPO"?"FPO":appType==="SHG"?"SHG":appType==="VILLAGE_MANUFACTURER"?"MANUFACTURER":"PRODUCER";
     if(type==="seller")organisationType=["MANUFACTURER","PRODUCER","FPO_SHG"].includes(appType)?(appType==="MANUFACTURER"?"MANUFACTURER":appType==="FPO_SHG"?"FPO":"PRODUCER"):"SELLER";
     if(type==="franchise")organisationType="FRANCHISE_OPERATOR";
+    if(type==="delivery")values.partner_type="DELIVERY";
     const payload={
       schema_version:"gramsetu-registration/1.0",
       application_type:type.toUpperCase(),
