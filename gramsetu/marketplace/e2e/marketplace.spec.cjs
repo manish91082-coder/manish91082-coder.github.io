@@ -628,7 +628,7 @@ test("local partner can select multiple vehicle types and preserves an array in 
   expect(payload.profile.vehicle_types).toEqual(["BICYCLE", "CAR"]);
 });
 
-test("franchise PINCODE territory makes the operating PIN required only when selected", async ({ page }) => {
+test("franchise PINCODE territory requires requested PIN Codes only when selected", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/apply/franchise"; });
   const form = page.locator('form[data-gs-registration="franchise"]');
@@ -637,12 +637,14 @@ test("franchise PINCODE territory makes the operating PIN required only when sel
     await form.locator("[data-gs-reg-next]").click();
   }
   const territory = form.locator('[name="territory_type"]');
-  const pincode = form.locator('[name="pincode"]');
+  const requestedPincodes = form.locator('[name="requested_pincodes"]');
   await territory.selectOption("PINCODE");
-  expect(await pincode.evaluate(node => node.required)).toBe(true);
-  await pincode.fill("456001");
+  expect(await requestedPincodes.evaluate(node => node.required)).toBe(true);
+  await expect(requestedPincodes).toBeVisible();
+  await requestedPincodes.fill("456001, 456010");
   await territory.selectOption("DISTRICT");
-  expect(await pincode.evaluate(node => node.required)).toBe(false);
+  expect(await requestedPincodes.evaluate(node => node.required)).toBe(false);
+  await expect(requestedPincodes).toBeVisible();
 });
 
 test("service district search preserves selected districts", async ({ page }) => {
