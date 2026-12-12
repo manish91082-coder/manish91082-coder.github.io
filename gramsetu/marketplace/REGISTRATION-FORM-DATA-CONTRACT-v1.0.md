@@ -133,7 +133,7 @@ Add a generic marketplace.registration_intakes table before enabling any public 
 - consent_snapshot JSONB with notice version and separately recorded purposes;
 - server-generated idempotency_key;
 - submitted_at, created_at and updated_at;
-- review assignment, decision and audit metadata.
+- private review assignment, decision, reviewer note and audit metadata must live in a separate reviewer-only append-only event table or audit stream, not the applicant-readable intake row.
 
 After review, normalise accepted fields into the existing domain tables. Do not treat JSONB intake as a replacement for the producer, seller, territory or partner domain model. A proposed, unapplied SQL draft is stored at db/proposed/0004_registration_intake.sql.
 
@@ -144,7 +144,7 @@ Before any real submission is activated:
 1. Reconcile and version the existing 0001-0003 migration source files in GitHub.
 2. Add the registration_intakes migration through the repository's migration process and apply only to the isolated development branch first.
 3. Require authenticated user identity; create an organisation and OWNER membership only through a server-controlled transaction.
-4. Add owner-scoped INSERT/SELECT/withdraw policies and operations/reviewer-only decision policies. Keep private reviewer notes and decision metadata unavailable to applicants.
+4. Add applicant-owned INSERT/SELECT policies, active OWNER/ADMIN scoped organisation reads, and operations/reviewer-only state transitions. Keep private reviewer notes and decision metadata in the separate reviewer-only append-only review-event table, never in an applicant-readable intake row. Implement applicant withdrawal through a narrow server-controlled RPC rather than granting broad row UPDATE.
 5. Add private object storage and an authenticated upload route for documents. Validate size, MIME, malware scan, expiry and access scope.
 6. Record purpose-specific consent in consent_records and append audit_events on every application state transition.
 7. Add server-side validation, rate limiting, idempotency, duplicate detection, abuse controls, retention/deletion and user-facing privacy notice.
