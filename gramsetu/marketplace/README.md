@@ -44,6 +44,12 @@ Use Hindi-first language with familiar English technical terms and a lightweight
 
 Use mostly ivory/neutral surfaces, forest green and constitution blue as brand anchors, and restrained saffron. Category accents are navigation identifiers, not verification badges. Validate contrast/accessibility before release. The current generated homepage concept is a visual reference, not approved final copy.
 
+## World-class frontend completion plan
+
+- **FRONTEND-WORLD-CLASS-COMPLETION-PLAN-v1.0.md**: complete frontend audit, gap register, phase order and release gates.
+- **PRODUCT-DATA-MODEL.md**: canonical product/SKU/listing/source/origin/media/inventory/serviceability/order and registration mapping for the future backend.
+- **FRONTEND-GAP-REGISTER.json**: machine-readable current gap state and verified baseline.
+
 ## Three product divisions
 
 1. **Village-Origin Products:** agricultural and non-agricultural items actually grown/made/processed/packed in MP villages by eligible individuals or organisations.
