@@ -175,3 +175,26 @@ The schema has 64 role-specific profile properties, all represented by the forms
 The forms currently produce only an in-memory `DRAFT_PREVIEW_ONLY` payload. They do not POST data, save to local storage, create applicant records or upload documents. The live intake database migration `db/proposed/0004_registration_intake.sql` remains proposed and unapplied. Neon `marketplace-schema-dev` contains applied migrations 0001-0003 but has no registration intake/review tables yet. Secure authenticated intake, RLS-backed review, private document storage and controlled status-transition RPCs are separate backend/security milestones.
 
 Do not collect real Aadhaar/PAN/bank data or private identity documents in this frontend demo. Do not describe a preview as an approved seller, partner, delivery operator or franchise.
+
+---
+
+## Five-role registration frontend — main release (12 December 2026)
+
+PR #4 merged: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/4
+Main code SHA: c9f3041e2a127b166bda4fc88d607f46421b7bb1
+Marketplace: https://manish91082-coder.github.io/gramsetu/marketplace/
+
+Five public entry points:
+- Producer: #/apply/producer
+- Seller: #/apply/seller
+- Local Partner: #/apply/partner
+- Delivery Partner: #/apply/delivery
+- Franchise: #/apply/franchise
+
+Each has a five-step Hindi-first wizard, validation, role-specific activity/capacity questions, evidence readiness, consent, full review and masked schema preview. The Join hub and workspace tabs link to all five.
+
+Field contract: 87 unique frontend field keys, 64 role-specific profile properties and JSON Schema gramsetu-registration/1.1. Multi-select choices serialize as arrays; 55-district service-area controls are searchable; vehicle compliance and Franchise PINCODE fields are conditional.
+
+Verification: main run 48954320850 passed 46/46 desktop/mobile Chromium tests; artifact 16608527137 expires 26 December 2026. Pages deployment 48954319426 succeeded.
+
+Database boundary: migration sources 0001-0003 match the Neon development ledger. Proposed migration db/proposed/0004_registration_intake.sql is not applied. UI creates only an in-memory DRAFT_PREVIEW_ONLY payload: no POST, localStorage, database write, applicant record or document upload.
