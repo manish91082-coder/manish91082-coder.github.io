@@ -195,3 +195,19 @@ Execution principle: exact evidence, no drift, no false production claims.
 - The five-card Narsinghpur district assertion passed. The next assertion `locator('[data-product-id="MP-0031"]')` matched both the product-card article and its nested product-art anchor, causing Playwright strict-mode ambiguity. This was a test selector defect; the product card itself was present and visible.
 - Scoped the selector to `.product-card[data-product-id="MP-0031"]`. No application code or catalogue data behavior changed in this correction.
 - Both source and live Axe artifacts for the failed run were inspected: Desktop and Mobile each audited 12 routes with zero violations. Exact-head source QA, Pages deployment and direct live QA must be repeated on the corrected SHA; the 56/58 runs remain failed evidence, not acceptance.
+
+## P2-006 final acceptance — 12 December 2026
+
+Accepted implementation SHA: `af125e3c5a778fd2d9cf69cefb4ce8675747d7c4`.
+
+- Source Chromium QA: [run 48979773823](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48979773823), SUCCESS. The 29 Playwright scenarios ran in Desktop and Mobile Chromium (58 project executions total). Artifact: [16618353495](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48979773823/artifacts/16618353495).
+- GitHub Pages deployment: [run 48979772609](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48979772609), SUCCESS on the same SHA.
+- Direct live published-site Chromium QA: [run 48979773788](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48979773788), SUCCESS. Exact-SHA Pages verification and public asset smoke checks passed. Artifact: [16618797486](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48979773788/artifacts/16618797486).
+- Source and live Axe reports were downloaded and inspected. Each contains 12 Desktop routes and 12 Mobile routes, all with zero violations.
+- Directory: 55 entries retained; spelling corrected from `Narsingpur` to `Narsinghpur`. Five source rows already using `Narsinghpur` now resolve through the directory. No raw product locality values were rewritten.
+- Cards/details distinguish exact district matches from cluster, regional, multi-locality, pending-confirmation, multi-maker and general locality references. Raw locality is retained; no inferred geography, origin, GI or seller claims were added.
+- District counts disclose exact-name semantics; zero exact matches are not represented as absence of products/producers. Direct source links appear only where a non-empty source_url exists.
+- First P2-006 test attempt failed only because a Playwright locator matched a card and its nested child link. It was scoped to `.product-card[data-product-id="MP-0031"]`; no application behavior changed. The corrected runs above are the accepted evidence.
+- Production boundary unchanged: `production_ready=false`; no live seller activation, registration submission, database write, payment, checkout, order or fulfilment. Image rights-cleared, seller-photo verified and production-eligible counts remain zero.
+
+Next milestone: P2-007, product detail and source/provenance completeness audit, followed by producer/seller onboarding conversion UX. Keep production gates closed.

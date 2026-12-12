@@ -55,3 +55,19 @@
 - The five-card Narsinghpur district assertion passed. The next assertion `locator('[data-product-id="MP-0031"]')` matched both the product-card article and its nested product-art anchor, causing Playwright strict-mode ambiguity. This was a test selector defect; the product card itself was present and visible.
 - Scoped the selector to `.product-card[data-product-id="MP-0031"]`. No application code or catalogue data behavior changed in this correction.
 - Both source and live Axe artifacts for the failed run were inspected: Desktop and Mobile each audited 12 routes with zero violations. Exact-head source QA, Pages deployment and direct live QA must be repeated on the corrected SHA; the 56/58 runs remain failed evidence, not acceptance.
+
+## Final acceptance evidence — P2-006 — 12 December 2026
+
+| Gate | Evidence | Result |
+|---|---|---|
+| Source Desktop/Mobile | [48979773823](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48979773823), artifact 16618353495 | SUCCESS, 58 executions |
+| Pages deployment | [48979772609](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48979772609) | SUCCESS |
+| Direct live Pages | [48979773788](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48979773788), artifact 16618797486 | SUCCESS |
+| Source Axe | Both 12-route viewport reports | 0 violations |
+| Live Axe | Both 12-route viewport reports | 0 violations |
+
+The first P2-006 attempt failed 56/58 because a Playwright selector matched both a product card and nested link. It was scoped to the product-card article; the corrected exact-head source and live runs passed.
+
+Accepted implementation SHA: `af125e3c5a778fd2d9cf69cefb4ce8675747d7c4`.
+
+P2-006 provides locality scope labels, corrects the district-directory spelling to Narsinghpur, preserves all raw product-locality values, explains exact-name district counts and only shows direct source links when source_url exists. `production_ready=false`.
