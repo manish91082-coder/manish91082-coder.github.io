@@ -272,6 +272,20 @@ The final browser test must inspect the generated payload values, not just the H
 - the payload stays `DRAFT_PREVIEW_ONLY`;
 - no non-GET/HEAD request or database mutation is sent.
 
-Local Partner vehicle/transport types are collected as a multi-select array. `NONE` is mutually exclusive with actual vehicle types. Franchise PINCODE territory selection makes the site pincode required; other territory types do not.
+Local Partner vehicle/transport types are collected as a multi-select array. `NONE` is mutually exclusive with actual vehicle types. Franchise में territory type `PINCODE` चुनने पर Step 4 का `requested_pincodes` field required होता है। Step 3 का actual operating-site `pincode` इससे स्वतंत्र रहता है।
 
 **Database state remains development-only and unchanged:** migration versions 0001-0003 are recorded in the `marketplace-schema-dev` ledger. `registration_intakes` and `registration_review_events` do not yet exist there. The 0004 SQL remains proposed, not applied. Registration front-end submit is therefore a masked local preview only, not a live application intake.
+
+
+### Final desktop/mobile acceptance — 12 December 2026
+
+- GitHub Actions run: [48952114016](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48952114016)
+- Tested branch commit: `3e64ac5bd1f70d15ad255d9c1237100b224ce656`
+- Result: **46/46 passed** across Desktop Chromium and Mobile Chromium emulation.
+- Evidence artifact: `gramsetu-marketplace-browser-qa`, ID `16606938575`, retained until 26 December 2026.
+- The test opens all five registration routes, completes each five-step form, validates schema-required root/nested/profile values, confirms contact masking, and asserts no non-GET/HEAD registration submission.
+- Local Partner vehicle types are a multi-select array, with the no-vehicle option mutually exclusive.
+- Franchise PINCODE territory requires the visible Step-4 `requested_pincodes` control; the actual operating-site pincode remains separate.
+- The schema inventory exposes 64 role-specific profile properties; every required profile key is mapped to a form control. Shared applicant, organisation, site, evidence, consent and database-mapping objects are represented in the generated payload.
+
+The successful browser run validates the frontend contract only. The 0004 migration is not applied, no registration intake tables or applicant records have been created, and all registration submissions remain local, masked previews.
