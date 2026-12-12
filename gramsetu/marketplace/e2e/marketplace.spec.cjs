@@ -292,10 +292,23 @@ test("workspace registration starts with explicit required choices and district 
   expect(layoutAudit.overlaps, JSON.stringify(layoutAudit)).toEqual([]);
   expect(layoutAudit.buttonVisible, JSON.stringify(layoutAudit)).toBe(true);
   expect(layoutAudit.topmost, "next button must be the topmost element at its visible tap point: " + JSON.stringify(layoutAudit)).toBe(true);
-  if (testInfo.project.name.includes("mobile")) {
-    await page.touchscreen.tap(layoutAudit.tapPoint.x, layoutAudit.tapPoint.y);
+  const configuredViewport = page.viewportSize();
+  const liveViewport = await page.evaluate(() => ({
+    innerWidth: window.innerWidth,
+    innerHeight: window.innerHeight,
+    documentClientWidth: document.documentElement.clientWidth,
+    documentScrollWidth: document.documentElement.scrollWidth,
+    visualViewportWidth: window.visualViewport ? window.visualViewport.width : null,
+    visualViewportScale: window.visualViewport ? window.visualViewport.scale : null,
+    scrollX: window.scrollX
+  }));
+  expect(liveViewport.innerWidth, JSON.stringify({configuredViewport,liveViewport,layoutAudit})).toBe(configuredViewport.width);
+  expect(liveViewport.documentScrollWidth, JSON.stringify({configuredViewport,liveViewport,layoutAudit})).toBeLessThanOrEqual(liveViewport.documentClientWidth);
+  expect(layoutAudit.tapPoint.x, JSON.stringify({configuredViewport,liveViewport,layoutAudit})).toBeLessThan(configuredViewport.width);
+  if (testInfo.project.name.toLowerCase().includes("mobile")) {
+    await nextButton.tap();
   } else {
-    await page.mouse.click(layoutAudit.tapPoint.x, layoutAudit.tapPoint.y);
+    await nextButton.click();
   }
   await expect(form).toHaveAttribute("data-current-step","2");
   await expect(form.locator('[name="contact_email"]')).toBeVisible();
