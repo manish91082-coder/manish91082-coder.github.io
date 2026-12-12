@@ -395,33 +395,69 @@ function showStep(form, step) {
   form.scrollIntoView({ behavior:"smooth", block:"start" });
 }
 
-function makeReview(data, kind) {
-  var sections = {
-    producer:["आवेदक","व्यवसाय / संस्था","उत्पादन स्थल","उत्पाद और क्षमता"],
-    seller:["आवेदक","व्यवसाय / संस्था","दुकान / Pickup स्थल","उत्पाद और Fulfilment"],
-    partner:["आवेदक","व्यवसाय / संस्था","सेवा क्षेत्र","वाहन / क्षमता"],
-    franchise:["आवेदक","उद्यम","प्रस्तावित क्षेत्र","सेवा मॉडल और क्षमता"]
-  };
-  var items = [];
-  function add(label, key) { if (data[key]) items.push([label, data[key]]); }
-  add("आवेदक", "representative_name");
-  add("आवेदक का प्रकार", "applicant_type");
-  add("कानूनी / व्यवसाय नाम", "legal_name");
-  add("सार्वजनिक नाम", "public_name");
-  if (data.contact_email) items.push(["ईमेल", data.contact_email.replace(/^(.).+(@.*)$/, "$1•••$2")]);
-  if (data.contact_phone) items.push(["मोबाइल", "••••••" + String(data.contact_phone).slice(-4)]);
-  add("जिला", "district");
-  add("गाँव / locality", "village");
-  add("ब्लॉक / तहसील", "block_or_tehsil");
-  add("पिनकोड", "pincode");
-  add("मुख्य प्रकार", kind === "producer" ? "producer_type" : kind === "partner" ? "partner_type" : kind === "franchise" ? "territory_type" : "seller_relationship");
-  add("सेवा / उत्पादन सार", kind === "producer" ? "production_summary" : "capacity_notes");
-  var html = '<div class="gs-reg-review-heading"><b>Demo आवेदन की जाँच</b><span>कोई server submission नहीं</span></div><dl class="gs-reg-review-list">';
-  html += items.map(function (item) { return '<div><dt>' + esc(item[0]) + '</dt><dd>' + esc(item[1]) + '</dd></div>'; }).join("");
-  html += '</dl><div class="gs-reg-note"><b>आगे का workflow:</b> Login और consent → application review → documents / site verification → decision → approved role / territory setup. इस preview से इनमें से कोई चरण शुरू नहीं हुआ।</div>';
+function makeReview(data, kind, form) {
+  var html = '<div class="gs-reg-review-heading"><b>पूरा Demo आवेदन सार</b><span>' + Object.keys(data).length + ' field groups</span></div>';
+  var panels = form ? Array.from(form.querySelectorAll("[data-gs-reg-step-panel]")) : [];
+  panels.forEach(function (panel, index) {
+    var title = panel.querySelector(".gs-reg-step-heading h3");
+    var rows = [];
+    var handledGroups = new Set();
+    panel.querySelectorAll("input[name], select[name], textarea[name]").forEach(function (element) {
+      var rawName = element.name || "";
+      if (!rawName) return;
+      var key = rawName.replace(/\[\]$/, "");
+      var label = "";
+      var value = "";
+      if (element.type === "checkbox" && rawName.endsWith("[]")) {
+        if (handledGroups.has(key)) return;
+        handledGroups.add(key);
+        var group = element.closest("[data-gs-reg-choice-group]");
+        var legend = group ? group.querySelector("legend") : null;
+        label = legend ? legend.textContent.replace(/\s*\*\s*$/, "").trim() : key;
+        var checked = group ? Array.from(group.querySelectorAll('input[type="checkbox"]:checked')).map(function (node) {
+          var choice = node.closest(".gs-reg-choice");
+          return choice ? choice.querySelector("span").textContent.trim() : node.value;
+        }) : [];
+        value = checked.length ? checked.join(" · ") : "कुछ नहीं चुना";
+      } else if (element.type === "checkbox") {
+        var consentLabel = element.closest(".gs-reg-consent");
+        label = consentLabel ? consentLabel.textContent.trim() : key;
+        value = element.checked ? "सहमति: हाँ" : "सहमति: नहीं";
+      } else {
+        var labelNode = element.id ? form.querySelector('label[for="' + element.id + '"]') : null;
+        label = labelNode ? labelNode.textContent.replace(/\s*\*\s*$/, "").trim() : key;
+        if (element.tagName.toLowerCase() === "select") {
+          var selected = Array.from(element.selectedOptions || []).filter(function (option) { return option.value; });
+          value = selected.length ? selected.map(function (option) { return option.textContent.trim(); }).join(" · ") : "नहीं चुना";
+        } else if (element.type === "hidden") {
+          if (key !== "notice_version") return;
+          label = "Form schema version";
+          value = element.value;
+        } else {
+          value = String(element.value || "").trim() || "नहीं दिया";
+        }
+        if (key === "contact_email" && value !== "नहीं दिया") {
+          value = String(data.contact_email || "").replace(/^(.).+(@.*)$/, "$1•••$2");
+        }
+        if (key === "contact_phone" && value !== "नहीं दिया") {
+          value = "••••••" + String(data.contact_phone || "").slice(-4);
+        }
+      }
+      rows.push([label, value]);
+    });
+    html += '<section class="gs-reg-review-section"><h4>' + esc("चरण " + (index + 1) + " · " + (title ? title.textContent.trim() : "")) + '</h4><dl class="gs-reg-review-list">' +
+      rows.map(function (item) { return '<div><dt>' + esc(item[0]) + '</dt><dd>' + esc(item[1]) + '</dd></div>'; }).join("") +
+      '</dl></section>';
+  });
+  html += '<div class="gs-reg-note"><b>आगे का workflow:</b> Secure login → application intake → evidence review → site / product verification → human decision → approved role / territory setup. इस preview से इनमें से कोई चरण शुरू नहीं हुआ। ईमेल और मोबाइल preview में mask किए गए हैं।</div>';
   return html;
 }
 
+function refreshReview(form) {
+  if (!form || Number(form.getAttribute("data-current-step") || 1) !== 5) return;
+  var review = form.querySelector("[data-gs-reg-review]");
+  if (review) review.innerHTML = makeReview(readForm(form), form.getAttribute("data-gs-registration"), form);
+}
 export function initRegistrationInteractions() {
   if (window.__gsRegistrationEventsBound) return;
   window.__gsRegistrationEventsBound = true;
@@ -440,7 +476,7 @@ export function initRegistrationInteractions() {
         showStep(form, Math.min(max, current + 1));
         if (current + 1 === max) {
           var review = form.querySelector("[data-gs-reg-review]");
-          if (review) review.innerHTML = makeReview(readForm(form), form.getAttribute("data-gs-registration"));
+          if (review) review.innerHTML = makeReview(readForm(form), form.getAttribute("data-gs-registration"), form);
         }
       }
     } else if (prev) {
@@ -452,6 +488,11 @@ export function initRegistrationInteractions() {
     var form = event.target.closest("form[data-gs-registration]");
     if (!form) return;
     if (event.target.name === "territory_type") updateConditionalRequirements(form);
+    refreshReview(form);
+  });
+  document.addEventListener("input", function (event) {
+    var form = event.target.closest("form[data-gs-registration]");
+    if (form) refreshReview(form);
   });
 
   document.addEventListener("submit", function (event) {
