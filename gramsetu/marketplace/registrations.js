@@ -137,7 +137,7 @@
       capabilities:[
         {name:"partner_type",label:"आप किस प्रकार के पार्टनर बनना चाहते हैं?",type:"select",required:true,options:[["COLLECTION","उत्पाद कलेक्शन"],["LOCAL_STORE","स्थानीय स्टोर"],["FULFILMENT","पैकिंग / fulfilment केन्द्र"],["DISTRICT_OPERATIONS","जिला संचालन"],["REGIONAL_OPERATIONS","क्षेत्रीय संचालन"]]},
         {name:"service_capabilities",label:"आप किन सेवाओं की क्षमता रखते हैं?",type:"checks",requiredGroup:true,options:[["COLLECTION","उत्पाद कलेक्शन"],["LOCAL_STORE","स्थानीय स्टोर"],["FULFILMENT","पैकिंग / fulfilment"],["QUALITY_HANDLING","गुणवत्ता जाँच / सही handling"],["CUSTOMER_SUPPORT","ग्राहक सहायता"],["DISTRICT_OPERATIONS","जिला समन्वय"]]},
-        {name:"service_districts",label:"कौन-कौन से जिले कवर कर सकते हैं?",type:"text",required:true,placeholder:"जिले के नाम comma से लिखें"},
+        {name:"service_districts",label:"कौन-कौन से जिले कवर कर सकते हैं?",type:"checks",requiredGroup:true,options:[]},
         {name:"service_pincodes",label:"PIN Code कवरेज (यदि तय है)",type:"text",placeholder:"6 अंकों के PIN Code comma से अलग करें"},
         {name:"facility_type",label:"आपकी सुविधा / स्थान",type:"select",required:true,options:[["SHOP","दुकान"],["GODOWN","गोदाम"],["PACKING_UNIT","पैकिंग इकाई"],["OFFICE","ऑफिस / सेवा केंद्र"],["HOME_BASED","घर से संचालित"],["NONE","अभी स्थान तय नहीं"]]},
         {name:"premises_status",label:"परिसर की स्थिति",type:"select",required:true,options:[["OWNED","अपना"],["LEASED","किराये पर"],["IDENTIFIED","पहचाना हुआ, व्यवस्था बाकी"],["PLANNED","योजना में"]]},
@@ -158,7 +158,7 @@
         {name:"vehicle_types",label:"आपके पास कौन-से वाहन हैं?",type:"checks",requiredGroup:true,options:vehicleTypes},
         {name:"vehicle_ownership",label:"वाहन किसके स्वामित्व / व्यवस्था में हैं?",type:"select",required:true,options:[["OWNED","अपने वाहन"],["LEASED","Lease / किराये पर"],["ATTACHED","अन्य fleet से जुड़े"],["MIXED","मिश्रित व्यवस्था"]]},
         {name:"vehicle_count",label:"उपलब्ध वाहनों की संख्या",type:"number",required:true,min:"1",step:"1"},
-        {name:"service_districts",label:"कौन-कौन से जिले कवर कर सकते हैं?",type:"text",required:true,placeholder:"जिले के नाम comma से अलग करें"},
+        {name:"service_districts",label:"कौन-कौन से जिले कवर कर सकते हैं?",type:"checks",requiredGroup:true,options:[]},
         {name:"service_pincodes",label:"सेवा PIN Code (वैकल्पिक)",type:"text",placeholder:"उदाहरण: 456001, 456006"},
         {name:"max_route_km",label:"एक तरफ अधिकतम सेवा दूरी (किमी)",type:"number",required:true,min:"1",step:"1"},
         {name:"daily_deliveries",label:"एक दिन में सम्भाली जा सकने वाली डिलीवरी",type:"number",required:true,min:"1",step:"1"},
@@ -223,6 +223,13 @@
     const location=commonLocation.map(f=>Object.assign({},f));
     location[5].options=districts.map(d=>[d,d]);
     const work=config.capabilities.map(f=>Object.assign({},f));
+    work.forEach(function(field){
+      if(field.name==="service_districts"){
+        field.type="checks";
+        field.requiredGroup=true;
+        field.options=districts.map(d=>[d,d]);
+      }
+    });
     const evidence=consentFields.map(f=>Object.assign({},f));
     return [
       {title:"आपका परिचय",desc:"संपर्क व्यक्ति, संस्था और आवेदन की भूमिका।",fields:identity},
@@ -344,6 +351,7 @@
         const control=els[0];
         values[name]=control?control.value.trim():"";
         if(values[name]==="")values[name]=null;
+        else if(control && control.type==="number")values[name]=Number(values[name]);
       }
     });
     const config=configs[type];
@@ -358,11 +366,11 @@
       application_type:type.toUpperCase(),
       client_state:"DRAFT_PREVIEW_ONLY",
       organisation:{organisation_type:organisationType,legal_name:values.legal_name,public_name:values.public_name},
-      applicant:{applicant_type:appType,contact_name:values.contact_name,contact_role:values.contact_role,contact_email:values.contact_email,contact_phone:values.contact_phone,whatsapp_phone:values.whatsapp_phone,preferred_contact:values.preferred_contact},
-      operating_site:{address_line1:values.address_line1,landmark:values.landmark,village:values.village_or_town,gram_panchayat:values.gram_panchayat,block_or_tehsil:values.block_or_tehsil,district:values.district,state:values.state,pincode:values.pincode},
+      applicant:{applicant_type:appType,contact_name:values.contact_name,contact_role:values.contact_role,contact_email:values.contact_email,contact_phone:values.contact_phone,whatsapp_phone:values.whatsapp_phone,preferred_contact:values.preferred_contact,website_url:values.website_url},
+      operating_site:{site_name:values.site_name,address_line1:values.address_line1,landmark:values.landmark,village:values.village_or_town,gram_panchayat:values.gram_panchayat,block_or_tehsil:values.block_or_tehsil,district:values.district,state:values.state,pincode:values.pincode},
       profile:values,
       evidence:{available_document_types:values.available_documents||[],upload_status:"NOT_ENABLED_SECURE_PORTAL_REQUIRED"},
-      consent:{notice_version:NOTICE_VERSION,privacy_granted:values.privacy_consent===true,accuracy_confirmed:values.accuracy_declaration===true,application_contact_allowed:values.contact_consent===true},
+      consent:{notice_version:NOTICE_VERSION,privacy_granted:values.privacy_consent===true,accuracy_confirmed:values.accuracy_declaration===true,approval_boundary_acknowledged:values.approval_boundary===true,application_contact_allowed:values.contact_consent===true},
       database_mapping:config.dbMapping,
       submission_note:"No network request was sent. This payload exists in page memory for preview only."
     };
