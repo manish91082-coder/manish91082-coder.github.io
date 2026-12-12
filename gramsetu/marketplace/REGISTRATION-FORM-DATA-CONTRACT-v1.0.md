@@ -15,7 +15,7 @@
 | Local collection / fulfilment partner | #/apply/partner | #/workspace/partner/application |
 | Independent delivery rider / fleet | #/apply/delivery | #/workspace/partner/delivery-application |
 
-All four journeys are linked from the Join GramSetu hub (#/join), the home hero CTA, header/footer navigation and their corresponding workspace tabs.
+All five journeys are linked from the Join GramSetu hub (#/join), the home hero CTA, header/footer navigation and their corresponding workspace tabs.
 
 ## 2. Shared five-step form
 
@@ -217,7 +217,7 @@ Join GramSetu hub contains five individual cards. Local partner and delivery par
 - Partner class and supported capabilities.
 - One or more service districts selected from the canonical 55-district list using a searchable checklist; optional service PIN codes.
 - Facility type, premises status and optional area.
-- Vehicle class, team size, daily capacity, cold-chain and handling capability, operating hours.
+- Multiple vehicle / transport types (bicycle, two-wheeler, e-rickshaw, loading auto, car, van, light commercial vehicle, truck or no-vehicle service), team size, daily capacity, cold-chain and handling capability, operating hours.
 - Service district selection is a proposal only; it does not activate serviceability.
 
 **Delivery partner**
@@ -252,8 +252,26 @@ After Operations review:
 - Document availability checkboxes remain intake metadata; they are not uploaded documents and must not create seller_documents rows.
 - Reviewer notes and decisions remain in reviewer-only append-only events.
 
-**Migration safety:** `db/proposed/0004_registration_intake.sql` now includes the `DELIVERY` application type in the proposed CHECK constraint. This SQL file remains a proposal. No migration was applied to Neon and no database write was performed.
+**Migration safety:** `db/proposed/0004_registration_intake.sql` includes all five application types, explicit `REVOKE` / `GRANT` statements and row-level security. Authenticated applicants receive only `SELECT` and `INSERT` privileges, further restricted by RLS; reviewers can append review events. No broad `UPDATE` or `DELETE` grant is provided. Status transitions and withdrawal must be implemented later as narrow server-controlled RPCs. This SQL file remains a proposal. No migration was applied to Neon and no database write was performed.
 
 ### Frontend acceptance gate
 
 Each of the five public application routes and its workspace entry must render the same wizard; each of the five journeys must pass client-side required validation, review summary and masked JSON-payload checks. Negative browser assertions must confirm zero POST/PUT/PATCH/DELETE requests, zero file inputs and no local-storage persistence.
+
+
+## 10. Verified UI-to-payload completeness and release evidence — 12 December 2026
+
+The frontend field inventory was cross-checked against all 64 properties in the versioned schema's role-specific `profile` object. Every property is represented in one of the five applicant journeys. Schema-required profile fields are also checked against actual controls on each route. Shared applicant, organisation, operating-site, evidence and consent groups are covered.
+
+The final browser test must inspect the generated payload values, not just the HTML field names:
+- every top-level schema-required key exists;
+- required nested organisation, applicant, site, evidence, consent and database-mapping keys exist;
+- every role-specific required profile value is non-null / non-empty;
+- multi-select values are serialised as arrays;
+- contact values remain masked;
+- the payload stays `DRAFT_PREVIEW_ONLY`;
+- no non-GET/HEAD request or database mutation is sent.
+
+Local Partner vehicle/transport types are collected as a multi-select array. `NONE` is mutually exclusive with actual vehicle types. Franchise PINCODE territory selection makes the site pincode required; other territory types do not.
+
+**Database state remains development-only and unchanged:** migration versions 0001-0003 are recorded in the `marketplace-schema-dev` ledger. `registration_intakes` and `registration_review_events` do not yet exist there. The 0004 SQL remains proposed, not applied. Registration front-end submit is therefore a masked local preview only, not a live application intake.
