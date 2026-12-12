@@ -198,14 +198,15 @@ function organisationStep(kind, config) {
 function locationStep(kind, districts) {
   var siteLabel = kind === "producer" ? "उत्पादन स्थल का नाम" : kind === "seller" ? "दुकान / Pickup स्थल का नाम" : kind === "franchise" ? "प्रस्तावित कार्यालय / केंद्र का नाम" : "सेवा केंद्र / गोदाम का नाम";
   var villageLabel = kind === "producer" ? "गाँव / उत्पादन locality" : "गाँव / कस्बा / locality";
-  return field(siteLabel, "site_name", "text", null, "स्थल / इकाई का नाम", false) +
+  var siteRequired = kind === "seller" || kind === "partner";
+  return field(siteLabel, "site_name", "text", null, "स्थल / इकाई का नाम", siteRequired) +
     field(villageLabel, "village", "text", null, "गाँव, वार्ड या कस्बा", true, 'maxlength="120"') +
     field("ग्राम पंचायत / वार्ड", "gram_panchayat", "text", null, "जहाँ लागू हो", false) +
     field("ब्लॉक / तहसील", "block_or_tehsil", "text", null, "ब्लॉक / तहसील", false) +
     field("जिला", "district", "select", (districts || []).map(function (d) { return [d,d]; }), "", true) +
     field("राज्य", "state", "select", [["Madhya Pradesh","मध्य प्रदेश"]], "", true) +
-    field("पिनकोड", "pincode", "text", null, "6 अंकों का पिनकोड", false, 'inputmode="numeric" pattern="[0-9]{6}" maxlength="6"') +
-    field("पूरा स्थल / Pickup पता (Demo placeholder)", "site_address_summary", "textarea", null, "मकान/सड़क/लैंडमार्क का उदाहरण; असली निजी पता न लिखें", false, 'maxlength="500"') +
+    field("पिनकोड", "pincode", "text", null, "6 अंकों का पिनकोड", siteRequired, 'inputmode="numeric" pattern="[0-9]{6}" maxlength="6" data-gs-reg-conditional-pincode') +
+    field("पूरा स्थल / Pickup पता (Demo placeholder)", "site_address_summary", "textarea", null, "मकान/सड़क/लैंडमार्क का काल्पनिक उदाहरण; असली निजी पता न लिखें", siteRequired, 'maxlength="500"') +
     '<div class="gs-reg-full gs-reg-note">जिला और locality चुने जाने से सेवा उपलब्धता, territory allocation या उत्पाद की origin verification अपने आप प्रमाणित नहीं होती।</div>';
 }
 
@@ -330,7 +331,18 @@ function readForm(form) {
   return data;
 }
 
+function updateConditionalRequirements(form) {
+  var territory = form.querySelector('[name="territory_type"]');
+  var pincode = form.querySelector('[name="pincode"]');
+  if (!territory || !pincode) return;
+  var required = territory.value === "PINCODE";
+  pincode.required = required;
+  var label = form.querySelector('label[for="gs-reg-pincode"]');
+  if (label) label.innerHTML = "पिनकोड" + (required ? ' <span aria-hidden="true">*</span>' : '');
+}
+
 function validateStep(form, step) {
+  updateConditionalRequirements(form);
   var panel = form.querySelector('[data-gs-reg-step-panel="' + step + '"]');
   if (!panel) return true;
   panel.querySelectorAll("[data-gs-reg-choice-group][data-required]").forEach(function (group) {
@@ -396,8 +408,8 @@ function makeReview(data, kind) {
   add("आवेदक का प्रकार", "applicant_type");
   add("कानूनी / व्यवसाय नाम", "legal_name");
   add("सार्वजनिक नाम", "public_name");
-  add("ईमेल", "contact_email");
-  add("मोबाइल", "contact_phone");
+  if (data.contact_email) items.push(["ईमेल", data.contact_email.replace(/^(.).+(@.*)$/, "$1•••$2")]);
+  if (data.contact_phone) items.push(["मोबाइल", "••••••" + String(data.contact_phone).slice(-4)]);
   add("जिला", "district");
   add("गाँव / locality", "village");
   add("ब्लॉक / तहसील", "block_or_tehsil");
@@ -434,6 +446,12 @@ export function initRegistrationInteractions() {
     } else if (prev) {
       showStep(form, current - 1);
     }
+  });
+
+  document.addEventListener("change", function (event) {
+    var form = event.target.closest("form[data-gs-registration]");
+    if (!form) return;
+    if (event.target.name === "territory_type") updateConditionalRequirements(form);
   });
 
   document.addEventListener("submit", function (event) {
