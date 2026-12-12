@@ -1,4 +1,6 @@
 const { test, expect } = require("@playwright/test");
+const fs = require("node:fs");
+const path = require("node:path");
 const AxeBuilder = require("@axe-core/playwright").default;
 
 const DIVISIONS = [
@@ -203,30 +205,45 @@ test("accessibility audit evidence covers home, join, all five registration jour
     });
   }
 
+  const axeJson = JSON.stringify(reports, null, 2);
+  fs.mkdirSync(path.join(process.cwd(), "artifacts"), { recursive: true });
+  fs.writeFileSync(path.join(process.cwd(), "artifacts", "axe-accessibility-audit-" + testInfo.project.name + ".json"), axeJson);
   await testInfo.attach("axe-accessibility-audit.json", {
-    body:JSON.stringify(reports, null, 2),
+    body:axeJson,
     contentType:"application/json"
   });
   expect(reports).toHaveLength(routes.length);
+  const seriousOrCritical = reports.flatMap(report => report.violations
+    .filter(item => item.impact === "critical" || item.impact === "serious")
+    .map(item => ({ route:report.route, id:item.id, impact:item.impact, nodes:item.nodes, targets:item.targets })));
+  expect(seriousOrCritical, JSON.stringify(seriousOrCritical, null, 2)).toEqual([]);
 });
 
 test("visible product and division images have valid sources and useful alternative text", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/browse/village-origin"; });
   await expect(page.locator("#app-main")).toBeVisible();
-  const imageAudit = await page.locator("#app-main img").evaluateAll(images => images
-    .filter(img => img.getClientRects().length)
-    .map(img => ({
-      src:img.currentSrc || img.src,
-      alt:img.getAttribute("alt") || "",
-      complete:img.complete,
-      naturalWidth:img.naturalWidth
-    })));
+
+  // Product cards use native lazy loading. Force eager loading in this audit,
+  // then await decode() so the test measures broken assets, not viewport timing.
+  const imageAudit = await page.locator("#app-main img").evaluate(async images => {
+    const candidates = Array.from(images).filter(img => img.getClientRects().length);
+    for (const img of candidates) img.loading = "eager";
+    return Promise.all(candidates.map(async img => {
+      try {
+        await img.decode();
+        return { src:img.currentSrc || img.src, alt:img.getAttribute("alt") || "", loaded:true, naturalWidth:img.naturalWidth };
+      } catch (error) {
+        return { src:img.currentSrc || img.src, alt:img.getAttribute("alt") || "", loaded:false, naturalWidth:img.naturalWidth, error:String(error) };
+      }
+    }));
+  });
   expect(imageAudit.length, "the product division should display visual product references").toBeGreaterThan(0);
-  expect(imageAudit.filter(img => !img.src || !img.complete || img.naturalWidth === 0), JSON.stringify(imageAudit.filter(img => !img.src || !img.complete || img.naturalWidth === 0))).toEqual([]);
-  const productImages = await page.locator("#app-main img.gs-product-photo").evaluateAll(images => images.map(img => ({alt:img.getAttribute("alt") || "", src:img.currentSrc || img.src, complete:img.complete, naturalWidth:img.naturalWidth})));
+  expect(imageAudit.filter(img => !img.loaded || img.naturalWidth === 0), JSON.stringify(imageAudit.filter(img => !img.loaded || img.naturalWidth === 0), null, 2)).toEqual([]);
+
+  const productImages = imageAudit.filter(img => (img.src || "").includes("/gallery/images/"));
   expect(productImages.length, "SKU-matched product photos should be visible on product cards").toBeGreaterThan(0);
-  expect(productImages.filter(img => !img.alt.trim() || !img.complete || img.naturalWidth === 0), JSON.stringify(productImages.filter(img => !img.alt.trim() || !img.complete || img.naturalWidth === 0))).toEqual([]);
+  expect(productImages.filter(img => !img.alt.trim()), JSON.stringify(productImages.filter(img => !img.alt.trim()), null, 2)).toEqual([]);
 });
 
 
