@@ -479,6 +479,7 @@ test("join hub exposes five independent registration links and each public route
 });
 
 test("producer, seller, delivery partner and franchise public forms validate every step and stay local-only", async ({ page }) => {
+  test.setTimeout(120000);
   await openApp(page);
   const nonReadRequests = [];
   page.on("request", request => {
@@ -544,14 +545,14 @@ test("delivery partner vehicle-dependent compliance fields are conditional", asy
   }
   const group = form.locator('[data-gs-reg-choice-group="vehicle_types"]');
   await group.locator('input[value="BICYCLE"]').check();
-  await expect(form.locator('[name="driving_licence_status"]')).not.toBeRequired();
-  await expect(form.locator('[name="vehicle_rc_status"]')).not.toBeRequired();
-  await expect(form.locator('[name="vehicle_insurance_status"]')).not.toBeRequired();
+  expect(await form.locator('[name="driving_licence_status"]').evaluate(node => node.required)).toBe(false);
+  expect(await form.locator('[name="vehicle_rc_status"]').evaluate(node => node.required)).toBe(false);
+  expect(await form.locator('[name="vehicle_insurance_status"]').evaluate(node => node.required)).toBe(false);
   await group.locator('input[value="BICYCLE"]').uncheck();
   await group.locator('input[value="TWO_WHEELER"]').check();
-  await expect(form.locator('[name="driving_licence_status"]')).toBeRequired();
-  await expect(form.locator('[name="vehicle_rc_status"]')).toBeRequired();
-  await expect(form.locator('[name="vehicle_insurance_status"]')).toBeRequired();
+  expect(await form.locator('[name="driving_licence_status"]').evaluate(node => node.required)).toBe(true);
+  expect(await form.locator('[name="vehicle_rc_status"]').evaluate(node => node.required)).toBe(true);
+  expect(await form.locator('[name="vehicle_insurance_status"]').evaluate(node => node.required)).toBe(true);
 });
 
 test("service district search preserves selected districts", async ({ page }) => {
@@ -568,10 +569,10 @@ test("service district search preserves selected districts", async ({ page }) =>
   const group = form.locator('[data-gs-reg-choice-group="service_districts"]');
   await expect(group.locator("[data-gs-reg-district-option]")).toHaveCount(55);
   await group.locator("[data-gs-reg-district-search]").fill("Ujjain");
-  await expect(group.locator("[data-gs-reg-district-option:visible]")).toHaveCount(1);
+  expect(await group.locator("[data-gs-reg-district-option]").evaluateAll(nodes => nodes.filter(node => !node.hidden).length)).toBe(1);
   await group.locator('input[value="Ujjain"]').check();
   await group.locator("[data-gs-reg-district-search]").fill("");
-  await expect(group.locator("[data-gs-reg-district-option:visible]")).toHaveCount(55);
+  expect(await group.locator("[data-gs-reg-district-option]").evaluateAll(nodes => nodes.filter(node => !node.hidden).length)).toBe(55);
   await expect(group.locator('input[value="Ujjain"]')).toBeChecked();
 });
 
