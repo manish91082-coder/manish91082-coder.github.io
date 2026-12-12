@@ -547,7 +547,12 @@ test("all five registration journeys validate every step and stay local-only", a
       const value = payload.profile[key];
       expect(value, type + " payload is missing profile." + key).not.toBeNull();
       expect(value, type + " payload is empty for profile." + key).not.toBe("");
-      if (Array.isArray(value)) expect(value.length, type + " payload has an empty profile array: " + key).toBeGreaterThan(0);
+      const fieldSchema = schema.properties.profile.properties[key];
+      const acceptedTypes = Array.isArray(fieldSchema?.type) ? fieldSchema.type : [fieldSchema?.type];
+      if (acceptedTypes.includes("array")) {
+        expect(Array.isArray(value), type + " payload must serialize profile." + key + " as an array even when one checkbox is selected").toBe(true);
+        expect(value.length, type + " payload has an empty profile array: " + key).toBeGreaterThan(0);
+      }
     }
   }
   expect(nonReadRequests, "Demo registration must never POST or mutate remote data").toEqual([]);
