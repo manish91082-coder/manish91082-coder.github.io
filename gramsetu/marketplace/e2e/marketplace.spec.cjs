@@ -131,25 +131,110 @@ test("all six role workspaces render without pretending to authenticate", async 
   }
 });
 
-test("producer, partner and franchise forms remain local demo previews", async ({ page }) => {
+test("five complete registration journeys open with role-specific required fields and honest privacy boundaries", async ({ page }) => {
+  const writeRequests = [];
+  page.on("request", request => {
+    if (["POST", "PUT", "PATCH", "DELETE"].includes(request.method())) writeRequests.push({ method: request.method(), url: request.url() });
+  });
   await openApp(page);
-
-  for (const type of ["producer", "partner", "franchise"]) {
+  const expected = {
+    producer: ["producer_type", "operating_divisions", "activity_types", "product_categories", "production_capacity", "fssai_status", "photo_rights"],
+    seller: ["seller_model", "operating_divisions", "brand_status", "brand_authorisation", "sku_count", "daily_dispatch_capacity", "photo_rights"],
+    franchise: ["territory_type", "requested_district", "service_model", "service_capabilities", "premises_status", "team_size", "daily_capacity"],
+    partner: ["partner_type", "service_capabilities", "service_districts", "facility_type", "team_size", "cold_chain"],
+    delivery: ["vehicle_types", "vehicle_ownership", "vehicle_count", "service_districts", "daily_deliveries", "driving_license_status", "vehicle_rc_status", "vehicle_insurance_status"]
+  };
+  for (const [type, requiredNames] of Object.entries(expected)) {
     await page.evaluate(kind => { location.hash = "#/apply/" + kind; }, type);
-    const form = page.locator('form[data-demo-form="' + type + '"]');
-    await expect(form).toBeVisible();
-
-    const requiredSelects = form.locator("select[required]");
-    const count = await requiredSelects.count();
-    for (let index = 0; index < count; index++) {
-      await requiredSelects.nth(index).selectOption({ index: 1 });
+    const form = page.locator("#gs-registration-form");
+    await expect(form, type + " application should mount").toBeVisible();
+    await expect(form).toHaveAttribute("data-registration-form", type);
+    await expect(form.locator("[data-reg-panel]")).toHaveCount(4);
+    await expect(form).toContainText("database में जानकारी जमा नहीं करता");
+    await expect(form.locator('[name="contact_phone"]')).toHaveAttribute("pattern", "[6-9][0-9]{9}");
+    await expect(form.locator('[name="pincode"]')).toHaveAttribute("pattern", "[1-9][0-9]{5}");
+    await expect(form.locator('[name="privacy_consent"]')).toBeAttached();
+    await expect(form.locator('[name="approval_boundary"]')).toBeAttached();
+    for (const name of requiredNames) {
+      await expect(form.locator('[name="' + name + '"]').first(), type + " must capture " + name).toBeAttached();
     }
-
-    const submit = form.locator(".form-actions button:not([type=reset])").first();
-    await submit.click();
-    await expect(form.locator(".demo-result")).toBeVisible();
-    await expect(form.locator(".demo-result")).toContainText("कोई जानकारी server पर नहीं भेजी गई");
+    await expect(form.locator('[data-reg-panel="0"]')).toBeVisible();
+    await expect(form.locator('[data-reg-panel="1"]')).toBeHidden();
   }
+  await page.evaluate(() => { location.hash = "#/join"; });
+  await expect(page.locator(".join-page-card")).toHaveCount(5);
+  for (const route of ["producer", "seller", "franchise", "partner", "delivery"]) {
+    await expect(page.locator('.join-page-card a[href="#/apply/' + route + '"]')).toBeVisible();
+  }
+  expect(writeRequests, "registration preview must not submit any PII before authenticated backend is released").toEqual([]);
+});
+
+test("producer application validates four steps, builds a complete local payload and never posts applicant data", async ({ page }) => {
+  const writeRequests = [];
+  page.on("request", request => {
+    if (["POST", "PUT", "PATCH", "DELETE"].includes(request.method())) writeRequests.push(request.url());
+  });
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/apply/producer"; });
+  const form = page.locator("#gs-registration-form");
+  await expect(form).toBeVisible();
+
+  await form.locator('[name="applicant_type"]').selectOption("FARMER");
+  await form.locator('[name="legal_name"]').fill("Demo Farmer Group");
+  await form.locator('[name="public_name"]').fill("Demo Farm");
+  await form.locator('[name="contact_name"]').fill("Test Applicant");
+  await form.locator('[name="contact_role"]').selectOption("OWNER");
+  await form.locator('[name="contact_email"]').fill("demo@example.com");
+  await form.locator('[name="contact_phone"]').fill("9876543210");
+  await form.locator('[name="preferred_contact"]').selectOption("PHONE");
+  await form.locator('[data-reg-next]').click();
+  await expect(form.locator('[data-reg-panel="1"]')).toBeVisible();
+
+  await form.locator('[name="address_line1"]').fill("Ward 1, Demo Road");
+  await form.locator('[name="village_or_town"]').fill("Demo Village");
+  await form.locator('[name="block_or_tehsil"]').fill("Ujjain");
+  await form.locator('[name="district"]').selectOption("Ujjain");
+  await form.locator('[name="pincode"]').fill("456001");
+  await form.locator('[data-reg-next]').click();
+  await expect(form.locator('[data-reg-panel="2"]')).toBeVisible();
+
+  await form.locator('[name="producer_type"]').selectOption("FARMER");
+  await form.locator('[name="operating_divisions"][value="village-origin"]').check();
+  await form.locator('[name="activity_types"][value="GROWN"]').check();
+  await form.locator('[name="product_categories"][value="grains"]').check();
+  await form.locator('[name="primary_products"]').fill("Wheat and millet grown by the group.");
+  await form.locator('[name="photo_rights"]').selectOption("OWNED");
+  await form.locator('[name="production_capacity"]').fill("250");
+  await form.locator('[name="capacity_unit"]').selectOption("QUINTAL_PER_MONTH");
+  await form.locator('[name="seasonality"]').selectOption("YEAR_ROUND");
+  await form.locator('[name="food_handling"]').selectOption("NO");
+  await form.locator('[name="fssai_status"]').selectOption("NOT_APPLICABLE");
+  await form.locator('[name="gst_status"]').selectOption("NOT_REGISTERED");
+  await form.locator('[name="udyam_status"]').selectOption("NOT_APPLICABLE");
+  await form.locator('[data-reg-next]').click();
+  await expect(form.locator('[data-reg-panel="3"]')).toBeVisible();
+
+  await form.locator('[name="secure_upload_readiness"]').selectOption("READY");
+  await form.locator('[name="privacy_consent"]').check();
+  await form.locator('[name="accuracy_declaration"]').check();
+  await form.locator('[name="approval_boundary"]').check();
+  await form.locator('[data-reg-review]').click();
+
+  const preview = form.locator("[data-reg-preview]");
+  await expect(preview).toBeVisible();
+  await expect(preview).toContainText("LOCAL PREVIEW");
+  await expect(preview).toContainText("Test Applicant");
+  await expect(preview).toContainText("Ujjain");
+  await expect(preview).toContainText("Wheat and millet");
+  await expect(preview).toContainText("कोई आवेदन database में जमा नहीं हुआ");
+  await preview.locator("summary").click();
+  const payload = preview.locator("pre");
+  await expect(payload).toContainText('"schema_version": "gramsetu-registration/1.0"');
+  await expect(payload).toContainText('"application_type": "PRODUCER"');
+  await expect(payload).toContainText('"client_state": "DRAFT_PREVIEW_ONLY"');
+  await expect(payload).toContainText('"privacy_granted": true');
+  await expect(payload).toContainText('"accuracy_confirmed": true');
+  expect(writeRequests, "preview-only registration must not issue database write requests").toEqual([]);
 });
 
 test("desktop keyboard search works and mobile viewport has no horizontal overflow", async ({ page }, testInfo) => {
@@ -248,19 +333,20 @@ test("operations image review shows 28 SKU-matched previews with rights warnings
   expect(imageState.loaded).toBe(28);
 });
 
-test("dashboard dropdowns have usable defaults and demo forms remain local only", async ({ page }) => {
+test("workspace registration entry points use the full application routes and 55-district selector", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/workspace/producer/application"; });
   await expect(page.locator("#gs-workspace-experience")).toBeVisible();
-  const fields = page.locator("#gs-workspace-experience form[data-gs-form] select");
-  const count = await fields.count();
-  expect(count).toBeGreaterThanOrEqual(4);
-  for (let i = 0; i < count; i++) {
-    await expect(fields.nth(i)).not.toHaveValue("");
-  }
-  await expect(page.locator("#gs-district")).toHaveValue("Ujjain");
-  await page.locator("#gs-workspace-experience form[data-gs-form] .gs-action-row button:first-child").click();
-  await expect(page.locator(".gs-form-result")).toContainText("कोई जानकारी server पर नहीं भेजी गई");
+  await expect(page.locator('#gs-workspace-experience a[href="#/apply/producer"]')).toBeVisible();
+  await page.locator('#gs-workspace-experience a[href="#/apply/producer"]').click();
+  const form = page.locator("#gs-registration-form");
+  await expect(form).toBeVisible();
+  const districtOptions = await form.locator('[name="district"] option').count();
+  expect(districtOptions).toBe(56);
+  await expect(form.locator('[name="state"]')).toHaveValue("मध्य प्रदेश");
+  await expect(form.locator('[name="district"]')).toHaveValue("");
+  await expect(form.locator('[name="contact_phone"]')).toHaveAttribute("maxlength", "10");
+  await expect(form.locator('[name="pincode"]')).toHaveAttribute("maxlength", "6");
 });
 
 test("utility navigation and regional default are present", async ({ page }) => {
