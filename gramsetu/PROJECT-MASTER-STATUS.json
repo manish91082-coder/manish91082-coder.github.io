@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.4",
+  "status_version": "0.5.5",
   "status_date": "2026-12-12",
   "overall_status": "FIVE_ROLE_REGISTRATION_FRONTEND_MERGED_MAIN_PAGES_DEPLOYED_MAIN_CHROMIUM_DESKTOP_MOBILE_ACCEPTANCE_46_OF_46_PASS; BACKEND_INTAKE_NOT_CONNECTED; PRODUCTION_READINESS_BLOCKED",
   "production_ready": false,
@@ -15,7 +15,7 @@
     "baseline_main_sha_before_master_status_commit": "6b11ad5df6093ca0ebd1f6adb9819074ce96dc8d",
     "existing_public_url": "https://manish91082-coder.github.io/gramsetu/",
     "latest_main_sha_before_platform_audit_update": "a03d865ea67ce44e6db3294cb7f5f55a5eee19a1",
-    "latest_master_continuity_commit": "5b266313b53f3527836dbaec02216ecf0a6cb1ea",
+    "latest_master_continuity_commit": "1c053bf4def29e81e618c32f761feb3bf1e36f0c",
     "frontend_preview": {
       "path": "gramsetu/marketplace/",
       "expected_url": "https://manish91082-coder.github.io/gramsetu/marketplace/",
@@ -52,10 +52,20 @@
     },
     "latest_main_sha_after_frontend_preview": "2b10aafef54e438c663d466d459cbc8bd654de33",
     "existing_image_operations_dashboard_blob_sha": "41821316795ecbf3a7d82af4286c28c212b26043",
-    "latest_main_sha_before_this_status_update": "edb45796851a8b39ddd5b77fcc8add189a03236c",
+    "latest_main_sha_before_this_status_update": "e015d89f7a33d93bf94737dcab2e7cefcb7a962d",
     "latest_main_sha_after_visual_audit": "edb45796851a8b39ddd5b77fcc8add189a03236c",
     "latest_main_sha_before_registration_docs": "c9f3041e2a127b166bda4fc88d607f46421b7bb1",
-    "latest_main_sha_after_registration_merge": "c9f3041e2a127b166bda4fc88d607f46421b7bb1"
+    "latest_main_sha_after_registration_merge": "c9f3041e2a127b166bda4fc88d607f46421b7bb1",
+    "latest_main_sha_after_registration_docs": "e015d89f7a33d93bf94737dcab2e7cefcb7a962d",
+    "registration_documentation": {
+      "continuation_prompt_commit": "62a18fc2fc47b93d727e72d1e3d1be69f1cbe430",
+      "registration_contract_commit": "7758c4f2c10e7aad28ef1b9b6906ceb1272b8f5f",
+      "qa_report_commit": "e6c306636381b9215003ac8e75e5fd7c2f9d0116",
+      "readme_commit": "0fa0602eba10c30bd0e92b55fc852ae5ce2acd75",
+      "release_plan_commit": "205e50564daf4af0e3216f4fdf6d398947404131",
+      "master_continuity_commit": "1c053bf4def29e81e618c32f761feb3bf1e36f0c",
+      "latest_docs_head_before_status": "e015d89f7a33d93bf94737dcab2e7cefcb7a962d"
+    }
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -590,7 +600,7 @@
   "latest_qa": {
     "date": "2026-12-12",
     "report_path": "gramsetu/marketplace/QA-REPORT.md",
-    "report_commit": "5501569a72014753a6efee4105c0af0c58bb90b2",
+    "report_commit": "e6c306636381b9215003ac8e75e5fd7c2f9d0116",
     "test_types": {
       "javascript_syntax": "PASS",
       "css_brace_balance": "PASS",
@@ -615,7 +625,7 @@
       "public_http_smoke": "PAGES_DEPLOYMENT_SUCCESS_48954319426; PUBLIC_MARKETPLACE_HINDI_SHELL_AND_VERSIONED_SCHEMA_FETCHED; MAIN_LOCAL_PAGES_MIRROR_BROWSER_ACCEPTANCE_46_OF_46",
       "database_migration": "0001_0003_SOURCE_HASHES_MATCH_NEON_DEV_LEDGER; 0004_PROPOSED_NOT_APPLIED"
     },
-    "conclusion": "FIVE_ROLE_REGISTRATION_FRONTEND_MERGED_MAIN_PAGES_DEPLOYED_MAIN_DESKTOP_MOBILE_CHROMIUM_46_OF_46_PASS; LIVE_INTAKE_DISABLED",
+    "conclusion": "FIVE_ROLE_REGISTRATION_FRONTEND_MERGED_MAIN_PAGES_DEPLOYED_MAIN_CHROMIUM_46_OF_46_PASS; DOCUMENTATION_SYNCED; LIVE_INTAKE_DISABLED",
     "browser_run_id": 48954320850,
     "browser_test_commit": "c9f3041e2a127b166bda4fc88d607f46421b7bb1",
     "browser_result": "46_PASSED_0_FAILED",
@@ -635,7 +645,12 @@
       "role_specific_profile_properties": 64,
       "schema_version": "gramsetu-registration/1.1",
       "live_submission": "DISABLED"
-    }
+    },
+    "report_blob_sha": "0e4044b16e847f09eb7131db0f9418d5b7002a6b",
+    "documentation_checkpoint_browser_run_id": 48955500278,
+    "documentation_checkpoint_browser_run_state": "IN_PROGRESS_AT_STATUS_UPDATE; CORE_MAIN_46_OF_46_RUN_48954320850_ALREADY_PASS",
+    "documentation_checkpoint_pages_run_id": 48955503494,
+    "documentation_checkpoint_pages_status": "SUCCESS"
   },
   "workstream_governance": {
     "model": "ONE_CENTRAL_DELIVERY_LEAD_TWO_ISOLATED_ENGINEERING_STREAMS_WITH_DATA_INTAKE_FEEDER",
