@@ -10,7 +10,7 @@ GramSetu is a Madhya Pradesh-first, three-division commerce ecosystem: (1) Villa
 
 ## Current workspace state
 
-- Status: Experience v2 and legacy-hosted-image visual audit are on main. Registration frontend finalization is complete on `gramsetu-frontend-finalization-v1` and passed 46/46 desktop/mobile browser tests; its PR/main release is pending. Frontend simulation only, not live registration or production commerce.
+- Status: five-role registration frontend and single-choice array-contract fix are merged to main. Main browser QA run 48961082353 and Pages deployment 48961081135 succeeded. P2-004 remains in PR #6. Latest run 48968329206 on branch SHA 9fda64da5821b764018596c1de6b47e7538ddbda passed 46/48; both Axe reports showed zero violations across 12 routes per viewport. The two remaining image-alt failures were category/division thumbnails with intentionally empty alt text inside labelled links. Test scope is corrected to check actual .gs-product-photo elements. Final source-head browser QA run 48968929987 passed 48/48 (24 Desktop + 24 Mobile). Both Axe JSON reports show zero violations across 12 routes per viewport; product images load/decode and product alt checks pass. Artifact 16614925925 is attached to the workflow run. A docs-only update is being added, so its exact-head rerun remains the final merge gate. Frontend simulation only, not live registration or production commerce.
 - No production checkout.
 - No real seller accounts, live inventory, customer addresses, payment collection or delivery.
 - Catalogue seeds are discovery records only.

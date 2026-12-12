@@ -238,3 +238,51 @@ This is an interactive frontend form, not a live registration intake. Browser su
 - Main browser uses a local Pages mirror of checked-out main; Pages deployment is separate evidence.
 
 Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant data. Migration 0004 remains proposed/unapplied; no applicant records or private document uploads exist.
+
+## Follow-up contract and P2-004 audit — 12 December 2026
+
+- PR #5 merged at `d7fb8083793a1cd78d18b44e75b420c05683c988`; single-selected checkbox fields now serialize to arrays as required by schema v1.1.
+- PR #5 branch browser run 48956974318: SUCCESS; main browser run 48961082353: SUCCESS; Pages deployment run 48961081135: SUCCESS.
+- P2-004 PR #6 expands Axe coverage to Home, Join, all five public registration routes and six workspace routes; adds product-photo loading/alt checks; improves compact Hindi typography and touch-friendly mobile fields.
+- PR #6 branch run 48961231779 was still in progress at the time of this report update. Do not merge until exact-head browser QA is green and Axe evidence is reviewed.
+- Physical Android/iOS and WebKit/Safari checks remain manual; not certified by Chromium emulation.
+- Live intake remains disabled; `production_ready=false`.
+
+
+## P2-004 first expanded audit failure and remediation — 12 December 2026
+
+- Run `48961436376` on SHA `70157bf64118822731b67cb36bcf2ef15ea5ce8b`: **46/48 passed**. The only two failures were the new image-loading test, on Desktop and Mobile Chromium. The test sampled `img.complete` / `naturalWidth` before lazy-loaded images had been requested/decoded; it did not establish an asset 404. The exact referenced image paths are present in the branch Git tree.
+- Axe route-evidence test itself passed, but the first workflow artifact did not persist its JSON attachment in the uploaded artifact directory. The follow-up writes separate desktop/mobile Axe JSON files into `e2e/artifacts/` so they are downloadable and reviewable.
+- Fix commit `5837c8e4122d9a326b0228aeef28fe2bb65a7b9d` forces visible candidate images to eager loading and awaits `HTMLImageElement.decode()`. It also makes critical/serious Axe violations fail acceptance and persists per-project JSON evidence.
+- Exact-head rerun is required. Do not merge until image test passes, both Axe JSON files are reviewed, and zero critical/serious findings remain.
+
+
+## P2-004 exact-head audit follow-up — 12 December 2026
+
+- Exact-head run 48962127022 on d1b12200dfcbf59ce05e2c087dfa8be883deb93f completed with failure: 44 passed / 4 failed across Desktop and Mobile Chromium. The image test failed because Playwright locator.evaluate() was used against 25 image elements (strict-mode violation), not because images were proved broken.
+- Uploaded artifact 16611293006 contains both Axe JSON reports. Across the 12 audited routes, Desktop reported 57 serious contrast node occurrences and Mobile 21; both reported six critical select-name nodes across workspace routes. Findings traced to muted homepage/regional text, footer brand accent, low-contrast registration step labels, active workspace navigation, and district/filter selects without programmatic names.
+- Source remediation uses evaluateAll() for the multi-image audit, labels affected selects, and adjusts only the failing text/link contrast tokens. New exact-head Desktop + Mobile QA and fresh Axe evidence are required before merge.
+- PR #6 remains open/draft/unmerged. Main remains d7fb8083793a1cd78d18b44e75b420c05683c988. production_ready=false; backend, privacy/security and physical-device/WebKit/manual assistive-technology gates remain open. No live submissions or database writes. Migration 0004 remains proposed/unapplied.
+
+## P2-004 second expanded audit result — 12 December 2026
+
+- Run 48968329206 on SHA 9fda64da5821b764018596c1de6b47e7538ddbda completed with 46/48 passing. Only the Desktop and Mobile image test failed.
+- The image loading/decode checks passed for all measured images. The remaining failure was an over-broad selector: checking every image URL containing /gallery/images/ also selected category thumbnails that intentionally use alt="" because their containing links have visible text names.
+- Both Desktop and Mobile Axe JSON files (12 routes each) were inspected from artifact 16613714188: zero violations of any impact level were present.
+- Follow-up changes scope non-empty alt assertions to img.gs-product-photo and explicitly preserve decorative empty-alt treatment for images inside category/division text-labelled links. All visible image load/decode checks remain enabled.
+- Exact-head QA must be rerun. PR #6 remains open/draft/unmerged until all 48 browser checks pass and fresh artifacts are inspected. production_ready=false.
+
+## Test source review correction — 12 December 2026
+- The image-alt test refinement commit 72dd7fe4a2ee046f103322df33108bea5c3aba8a contained literal escaped newline characters in the test source. This was caught during source review before any QA result from that SHA was accepted. The test source is corrected in the next branch commit; any workflow for the intermediate SHA is superseded and is not merge evidence.
+
+
+## Final P2-004 exact-head acceptance — 12 December 2026
+
+- Final docs-inclusive branch head is pending this documentation commit; source implementation was tested successfully on SHA `b3a4b2a4aa64ac9c47322b2b322edcfbece5a0a9` in workflow run [48968929987](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48968929987).
+- Desktop Chromium: 24/24 passed. Mobile Chromium: 24/24 passed. Overall: **48/48 PASS**.
+- Axe JSON reports: 12 audited routes on Desktop and 12 on Mobile; zero violations of every impact level in both reports (critical, serious, moderate and minor all zero). Artifact ID: `16614925925`.
+- Visible image load/decode checks passed. Product-photo alt-text checks are limited to actual `.gs-product-photo` images; category/division thumbnail images retain intentional empty alt text within visibly labelled links.
+- Route coverage: 58 routes, including all 55 district detail routes; six workspace roles; all five registration journeys and schema-required field mapping passed.
+- PR #6 remains open until the final docs-inclusive exact-head workflow passes. Then mark ready, merge only the reviewed head, and verify the resulting `main` SHA and Pages deployment.
+- No production claims: forms remain `DRAFT_PREVIEW_ONLY`; no POST, storage or database writes. Rights-cleared images = 0; seller-photo verified = 0; production-eligible = 0.
+- Physical Android/iOS, WebKit/Safari, screen-reader/manual assistive-tech, authenticated backend, privacy/security and operational readiness gates remain open. `production_ready=false`. Migration 0004 remains proposed/unapplied.

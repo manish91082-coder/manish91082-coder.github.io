@@ -1,4 +1,6 @@
 const { test, expect } = require("@playwright/test");
+const fs = require("node:fs");
+const path = require("node:path");
 const AxeBuilder = require("@axe-core/playwright").default;
 
 const DIVISIONS = [
@@ -168,31 +170,84 @@ test("AI assistance, help, policy and verification pages render", async ({ page 
   }
 });
 
-test("accessibility audit evidence is captured for the home page and key application screens", async ({ page }, testInfo) => {
+test("accessibility audit evidence covers home, join, all five registration journeys and workspaces", async ({ page }, testInfo) => {
   await openApp(page);
 
+  const routes = [
+    { name:"home", hash:"#/" },
+    { name:"join", hash:"#/join" },
+    { name:"producer", hash:"#/apply/producer" },
+    { name:"seller", hash:"#/apply/seller" },
+    { name:"partner", hash:"#/apply/partner" },
+    { name:"delivery", hash:"#/apply/delivery" },
+    { name:"franchise", hash:"#/apply/franchise" },
+    { name:"customer-workspace", hash:"#/workspace/customer" },
+    { name:"producer-workspace", hash:"#/workspace/producer/application" },
+    { name:"seller-workspace", hash:"#/workspace/seller/application" },
+    { name:"partner-workspace", hash:"#/workspace/partner/application" },
+    { name:"franchise-workspace", hash:"#/workspace/franchise/application" }
+  ];
   const reports = [];
-  for (const route of ["/", "/#/apply/producer", "/#/workspace/customer"]) {
-    await page.evaluate(value => { location.hash = value === "/" ? "#/" : value.slice(1); }, route);
-    await expect(page.locator("#app-main .page-shell, #app-main .hero").first()).toBeVisible();
+  for (const route of routes) {
+    await page.evaluate(value => { location.hash = value; }, route.hash);
+    await expect(page.locator("#app-main").first()).toBeVisible();
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     reports.push({
-      route,
-      violations: results.violations.map(item => ({
-        id: item.id,
-        impact: item.impact,
-        description: item.description,
-        help: item.help,
-        nodes: item.nodes.length
+      route:route.name,
+      violations:results.violations.map(item => ({
+        id:item.id,
+        impact:item.impact,
+        description:item.description,
+        help:item.help,
+        nodes:item.nodes.length,
+        targets:item.nodes.slice(0,12).map(node => node.target)
       }))
     });
   }
 
+  const axeJson = JSON.stringify(reports, null, 2);
+  fs.mkdirSync(path.join(process.cwd(), "artifacts"), { recursive: true });
+  fs.writeFileSync(path.join(process.cwd(), "artifacts", "axe-accessibility-audit-" + testInfo.project.name + ".json"), axeJson);
   await testInfo.attach("axe-accessibility-audit.json", {
-    body: JSON.stringify(reports, null, 2),
-    contentType: "application/json"
+    body:axeJson,
+    contentType:"application/json"
   });
-  expect(reports).toHaveLength(3);
+  expect(reports).toHaveLength(routes.length);
+  const seriousOrCritical = reports.flatMap(report => report.violations
+    .filter(item => item.impact === "critical" || item.impact === "serious")
+    .map(item => ({ route:report.route, id:item.id, impact:item.impact, nodes:item.nodes, targets:item.targets })));
+  expect(seriousOrCritical, JSON.stringify(seriousOrCritical, null, 2)).toEqual([]);
+});
+
+test("visible product and division images have valid sources and useful alternative text", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/browse/village-origin"; });
+  await expect(page.locator("#app-main")).toBeVisible();
+
+  // Product cards use native lazy loading. Force eager loading in this audit,
+  // then await decode() so the test measures broken assets, not viewport timing.
+  const imageAudit = await page.locator("#app-main img").evaluateAll(async images => {
+    const candidates = Array.from(images).filter(img => img.getClientRects().length);
+    for (const img of candidates) img.loading = "eager";
+    return Promise.all(candidates.map(async img => {
+      try {
+        await img.decode();
+        return { src:img.currentSrc || img.src, alt:img.getAttribute("alt") || "", loaded:true, naturalWidth:img.naturalWidth, isProductPhoto:img.classList.contains("gs-product-photo"), isDecorativeLinkImage:!!img.closest(".category-tile[data-category-group], .division-card[data-division]") };
+      } catch (error) {
+        return { src:img.currentSrc || img.src, alt:img.getAttribute("alt") || "", loaded:false, naturalWidth:img.naturalWidth, isProductPhoto:img.classList.contains("gs-product-photo"), isDecorativeLinkImage:!!img.closest(".category-tile[data-category-group], .division-card[data-division]"), error:String(error) };
+      }
+    }));
+  });
+  expect(imageAudit.length, "the product division should display visual product references").toBeGreaterThan(0);
+  expect(imageAudit.filter(img => !img.loaded || img.naturalWidth === 0), JSON.stringify(imageAudit.filter(img => !img.loaded || img.naturalWidth === 0), null, 2)).toEqual([]);
+
+  const productImages = imageAudit.filter(img => img.isProductPhoto && (img.src || "").includes("/gallery/images/"));
+  expect(productImages.length, "SKU-matched product photos should be visible on product cards").toBeGreaterThan(0);
+  expect(productImages.filter(img => !img.alt.trim()), JSON.stringify(productImages.filter(img => !img.alt.trim()), null, 2)).toEqual([]);
+
+  // Category/division thumbnails are decorative inside links that already have visible text names.
+  const decorativeLinkImages = imageAudit.filter(img => img.isDecorativeLinkImage);
+  expect(decorativeLinkImages.filter(img => img.alt.trim()), JSON.stringify(decorativeLinkImages.filter(img => img.alt.trim()), null, 2)).toEqual([]);
 });
 
 

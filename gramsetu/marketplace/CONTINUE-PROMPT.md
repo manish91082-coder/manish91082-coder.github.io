@@ -1,85 +1,112 @@
 # GramSetu — Canonical Continuation Prompt
 
-Copy this prompt into any new GramSetu chat to resume from the latest verified GitHub state.
+Continue the GramSetu marketplace frontend from the newest verified GitHub state. Do not ask the owner to repeat known requirements. Verify current main HEAD and Actions before every execution.
 
-Continue GramSetu from the canonical repository and newest verified checkpoint. Do not ask the owner to repeat known context. Inspect current main HEAD before acting.
+Repository: https://github.com/manish91082-coder/manish91082-coder.github.io
+Canonical workspace: `gramsetu/marketplace/`
+Public URL: https://manish91082-coder.github.io/gramsetu/marketplace/
 
-Repository: manish91082-coder/manish91082-coder.github.io
-
-## Required reading order
-1. gramsetu/PROJECT-MASTER-CONTINUITY.md
-2. gramsetu/PROJECT-MASTER-STATUS.json
-3. gramsetu/marketplace/CONTINUE-PROMPT.md
-4. gramsetu/marketplace/EXPERIENCE-V2-RELEASE-PLAN.md
-5. gramsetu/marketplace/QA-REPORT.md
-6. gramsetu/marketplace/README.md
-7. gramsetu/marketplace/REGISTRATION-FORM-DATA-CONTRACT-v1.0.md
-8. gramsetu/marketplace/registration-payload.schema.json and registrations.js
-9. gramsetu/marketplace/db/proposed/0004_registration_intake.sql (read-only; do not apply during frontend work).
+## Owner's frontend acceptance requirements
+- Complete the entire Hindi-first marketplace frontend, not just the landing page.
+- Preserve the Constitution Blue / Forest Green / Saffron tricolour identity.
+- Compact, space-efficient desktop/tablet/mobile layouts, but never sacrifice Hindi readability with micro-sized text.
+- Audit internal navigation, public links, page routes, images, forms, responsive layout and visible errors.
+- Product images should be SKU-matched and labelled honestly. Do not invent seller authenticity or image rights.
+- Complete Producer, Seller, Local Partner, Delivery Partner and Franchise registration forms. No required field may be omitted; all payloads must match the versioned JSON Schema.
+- Keep live registration, identity collection, payment, checkout and order operations disabled until secure backend gates are implemented.
 
 ## Latest verified main checkpoint — 12 December 2026
-- PR #4 merged: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/4
-- Main code SHA: c9f3041e2a127b166bda4fc88d607f46421b7bb1
-- Pages deployment run 48954319426: SUCCESS.
-- Main browser run 48954320850: 46/46 passed across Desktop Chromium and Mobile Chromium emulation.
-- Artifact 16608527137, expires 26 December 2026.
-- Public marketplace HTML shell and versioned registration schema were fetched successfully.
-- Playwright validates checked-out main through a local Pages mirror; keep it distinct from Pages deployment evidence.
+- Main SHA: `d7fb8083793a1cd78d18b44e75b420c05683c988`.
+- PR #4 delivered the five-role registration frontend; merge commit `c9f3041e2a127b166bda4fc88d607f46421b7bb1`.
+- PR #5 fixed the single-selected-checkbox array serialization defect; merged as `d7fb8083793a1cd78d18b44e75b420c05683c988`.
+- Dedicated PR #5 branch browser QA run `48956974318`: SUCCESS.
+- Main browser QA after PR #5 run `48961082353`: SUCCESS.
+- Pages deployment after PR #5 run `48961081135`: SUCCESS.
+- Registration remains `DRAFT_PREVIEW_ONLY`; no HTTP POST, localStorage or database writes.
 
-## Five registration journeys now on main
-| Journey | Public route | Workspace route |
-|---|---|---|
-| Producer | #/apply/producer | #/workspace/producer/application |
-| Seller | #/apply/seller | #/workspace/seller/application |
-| Local Partner | #/apply/partner | #/workspace/partner/application |
-| Delivery Partner | #/apply/delivery | #/workspace/partner/delivery-application |
-| Franchise | #/apply/franchise | #/workspace/franchise/application |
+## Registration contract
+- Public routes: `#/apply/producer`, `#/apply/seller`, `#/apply/partner`, `#/apply/delivery`, `#/apply/franchise`.
+- Matching workspace tabs exist for Producer, Seller, Partner, Delivery and Franchise.
+- Five-step Hindi-first wizard for each role.
+- Schema: `registration-payload.schema.json`, version `gramsetu-registration/1.1`.
+- 87 unique form field keys; 64 role-specific profile properties.
+- Required root groups: organisation, applicant, operating_site, profile, evidence, consent, database_mapping.
+- Checkbox fields marked `[]` serialize as arrays even with one selected option.
+- Local Partner `NONE` vehicle option is exclusive.
+- Delivery licence/RC/insurance requirements depend on motorised vehicle selection.
+- Franchise PINCODE territory requires `requested_pincodes`, separate from operating-site pincode.
+- Contact data is masked in preview. Do not ask for Aadhaar/PAN/bank data or private documents in this demo.
 
-Each is a five-step Hindi-first wizard linked from the Join hub and matching workspace tabs.
+## Images and links audit
+- 584 unique legacy GitHub-hosted SKU image files exist.
+- 579 exact matches to marketplace catalogue records are integrated as labelled preview imagery.
+- 5 unmatched legacy SKU images remain Operations-only.
+- A separate 28-image QA lane remains Operations-only and rights-pending.
+- Rights-cleared = 0; seller-photo verified = 0; production eligible = 0.
+- Existing route audit: 58 routes rendered; 2,430 internal link inspections.
+- Do not describe legacy hosted images as seller-authentic or rights-cleared.
 
-## Form completeness checkpoint
-- JSON Schema version gramsetu-registration/1.1.
-- 87 unique frontend field keys; 64 role-specific profile schema properties.
-- Every schema-required profile key has a form control.
-- Payload includes organisation, applicant, operating_site, profile, evidence, consent and database_mapping groups.
-- Contact values are masked in preview; raw contact values are excluded from JSON preview.
-- Multi-select values are arrays; Local Partner NONE vehicle option is exclusive.
-- Delivery licence/RC/insurance readiness is conditional on motorised vehicle selection.
-- Franchise PINCODE territory requires requested_pincodes, distinct from operating-site pincode.
-- Partner/delivery service-area search covers all 55 MP districts.
+## Active P2-004 frontend audit
+- PR #6: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/6
+- Branch: `gramsetu-frontend-p2-004-audit-v1`
+- Initial docs-inclusive head `70157bf64118822731b67cb36bcf2ef15ea5ce8b` failed QA run `48961436376`; see root cause below.
+- Run `48961436376` failed 46/48 tests: 46 passed, image audit failed on Desktop + Mobile because native lazy-loaded product images were inspected before they were decoded. The source files are present in the checked-out Git tree; this is a test synchronization defect, not yet proof of broken published assets.
+- Work in PR: raise Hindi form typography/readability while preserving compact density; expand Axe audit from 3 routes to Home, Join, all 5 public forms and 6 workspace routes; verify product image loading and product-photo alt text.
+- Fix commit `5837c8e4122d9a326b0228aeef28fe2bb65a7b9d`: image audit now sets visible lazy images to eager and awaits `decode()`; Axe JSON is written to `e2e/artifacts/axe-accessibility-audit-<project>.json`, and serious/critical findings fail the test. This commit supersedes the failed head. Wait for final exact-head QA before further edits.
+- Do not merge until the exact latest branch head has a green Desktop + Mobile Chromium run and its Axe report is reviewed. If docs are updated, rerun QA on the docs-inclusive head.
 
-## Critical frontend/backend boundary
-Forms create only an in-memory masked DRAFT_PREVIEW_ONLY payload. No HTTP POST, localStorage write, database write, applicant record, authentication or document upload occurs. Do not enter real identity, bank, contact or private document data in this demo. Do not claim anyone is registered, approved or assigned.
+## Next steps
+1. Check the latest workflow on the docs-inclusive branch head. Retrieve `axe-accessibility-audit-desktop-chromium.json` and `axe-accessibility-audit-mobile-chromium.json` from the artifact. Fix every critical/serious issue; record lesser findings and rationale.
+2. Check all visible product images load and exact SKU mapping remains intact; no rights claims.
+3. Verify Hindi labels, keyboard/focus, touch targets, reduced motion and responsive layout. Physical Android/iOS and WebKit/Safari remain separate manual gates.
+4. Update QA report, release plan, README, this prompt and project continuity/status after every verified milestone.
+5. Only after P2-004 frontend acceptance, plan backend R1: authenticated intake API, auth-derived identity, server-side schema validation, idempotency, strict RLS, reviewer events/RPCs, private evidence storage and retention/deletion.
+6. Do not apply migration 0004 during frontend work. It remains proposed only.
+7. Keep `production_ready=false`.
 
-## Neon and migration state
-- Project gramsetu-media-catalog, ID wild-glitter-21378769.
-- Development branch marketplace-schema-dev, ID br-fancy-credit-bitdm3xt.
-- Migration ledger 0001-0003 matches repository SQL blob hashes exactly.
-- Core organisation, producer, seller, partner, franchise, territory and consent tables exist on dev branch.
-- registration_intakes and registration_review_events do not exist yet.
-- db/proposed/0004_registration_intake.sql is PROPOSED ONLY and NOT APPLIED. Do not apply without separate backend review, isolated migration tests, RLS checks and explicit approval.
-
-## Isolation and no-drift rules
-- Never modify gramsetu/index.html; it is the legacy image-operations dashboard.
-- Do not edit gramsetu/CONTINUITY.md, gramsetu/status.json, gramsetu/NEXT-EXECUTION-1000-IMAGE-PLAN.md, V7 image workflows, workers or image manifests during marketplace work.
-- Keep 584 legacy-hosted previews separate from the 28-image rights-pending QA lane. Legacy HTML/GitHub hosting does not establish seller authenticity or image rights.
-- Keep production_ready=false.
-
-## Immediate next sequence
-1. P2-004: review Axe findings and manually inspect screen-reader labels, keyboard focus, contrast, Devanagari legibility, reduced motion and touch targets across Home, Join hub, all five forms and workspaces.
-2. Obtain owner UX feedback on Hindi wording, compact typography/spacing, form wording, division hierarchy and all five registration entry points.
-3. Test physical Android/iOS devices and WebKit/Safari; distinguish this evidence from Chromium emulation.
-4. Then plan backend R1: authenticated intake API, auth-derived applicant identity, server-side schema validation, idempotency, RLS, reviewer events, narrow status/withdrawal RPCs, private documents and retention/deletion controls.
-5. Server owns user IDs, organisation IDs, reviewer IDs, territory IDs, idempotency and status transitions. No public/anonymous insert or client-assigned approval.
-6. Update continuity/status/QA/README/release plan/prompt after each verified milestone.
+## Isolation guardrails
+- Never modify `gramsetu/index.html`, the legacy image-operations dashboard.
+- Keep image-pipeline files, `gramsetu/CONTINUITY.md`, `gramsetu/status.json`, `gramsetu/NEXT-EXECUTION-1000-IMAGE-PLAN.md`, V7 workflows, workers, manifests and Neon orchestration separate from marketplace frontend changes.
+- Do not claim live registrations, approvals, listings, payments, orders, fulfilment or franchise contracts.
 
 ## Canonical links
 - Marketplace: https://manish91082-coder.github.io/gramsetu/marketplace/
 - Repository: https://github.com/manish91082-coder/manish91082-coder.github.io
-- Master Continuity: https://github.com/manish91082-coder/manish91082-coder.github.io/blob/main/gramsetu/PROJECT-MASTER-CONTINUITY.md
-- Master Status: https://github.com/manish91082-coder/manish91082-coder.github.io/blob/main/gramsetu/PROJECT-MASTER-STATUS.json
-- Registration Data Contract: https://github.com/manish91082-coder/manish91082-coder.github.io/blob/main/gramsetu/marketplace/REGISTRATION-FORM-DATA-CONTRACT-v1.0.md
-- Registration JSON Schema: https://github.com/manish91082-coder/manish91082-coder.github.io/blob/main/gramsetu/marketplace/registration-payload.schema.json
-- QA Report: https://github.com/manish91082-coder/manish91082-coder.github.io/blob/main/gramsetu/marketplace/QA-REPORT.md
+- Master continuity: https://github.com/manish91082-coder/manish91082-coder.github.io/blob/main/gramsetu/PROJECT-MASTER-CONTINUITY.md
+- Master status: https://github.com/manish91082-coder/manish91082-coder.github.io/blob/main/gramsetu/PROJECT-MASTER-STATUS.json
+- Registration contract: https://github.com/manish91082-coder/manish91082-coder.github.io/blob/main/gramsetu/marketplace/REGISTRATION-FORM-DATA-CONTRACT-v1.0.md
+- Registration schema: https://github.com/manish91082-coder/manish91082-coder.github.io/blob/main/gramsetu/marketplace/registration-payload.schema.json
+- QA report: https://github.com/manish91082-coder/manish91082-coder.github.io/blob/main/gramsetu/marketplace/QA-REPORT.md
 
-Execution principle: use current GitHub evidence and exact schema contracts. No project drift. No false live-submission or production claims.
+Execution principle: exact evidence, no drift, no false production claims.
+
+## Latest verified checkpoint — 12 December 2026 (PR #6 audit remediation)
+- Main SHA: d7fb8083793a1cd78d18b44e75b420c05683c988.
+- PR #6 branch head before current remediation: d1b12200dfcbf59ce05e2c087dfa8be883deb93f; run 48962127022 failed (44 passed / 4 failed). Image audit failure was Playwright strict-mode misuse of locator.evaluate() for 25 images. Axe evidence showed serious contrast and critical select-name violations; see QA-REPORT.md.
+- Current source fixes: multi-image audit uses evaluateAll(); district and filter selects receive accessible names; targeted CSS contrast corrections cover footer brand, home/regional text, registration step labels and active workspace navigation.
+- Do not merge until the next exact branch-head Desktop + Mobile Chromium workflow succeeds and uploaded Axe JSON has zero critical/serious violations. Inspect image audit results and artifact contents.
+- PR #6 remains draft/open/unmerged until exact-head QA and diff review pass. Verify main and Pages deployment after merge.
+- Never touch gramsetu/index.html, legacy image pipeline/V7 workflows/manifests, Neon or migration 0004 during this frontend phase. Keep forms DRAFT_PREVIEW_ONLY, with no POST/storage/DB writes. Preserve production_ready=false until backend security/privacy and manual physical-device, WebKit/Safari and assistive-technology gates pass.
+
+## Exact-head QA #48968329206 — 12 December 2026
+- Branch SHA tested: 9fda64da5821b764018596c1de6b47e7538ddbda. Result: 46 passed / 2 failed, both browser projects failed the same overly broad product-alt assertion; all images loaded successfully.
+- Both persisted Axe JSON files cover 12 routes each and contain zero violations on Desktop and Mobile (no critical, serious, moderate or minor items).
+- The two image-alt findings were category/division thumbnails inside text-labelled links. Their empty alt is intentional decorative treatment. Product image QA must be scoped to img.gs-product-photo, not every URL containing /gallery/images/.
+- Current correction narrows the alt assertion to true .gs-product-photo elements while retaining load/decode checks for all visible images and decorative-alt semantics for link thumbnails.
+- Await the next exact-head Desktop + Mobile QA result and inspect its full artifacts. Do not merge until green.
+
+## Intermediate test-source correction — 12 December 2026
+- During review of the image-alt-scope follow-up, an escaped newline sequence was found in the new test code before its run could be accepted as evidence. The sequence is corrected to real source line breaks. The associated in-progress workflow on SHA 72dd7fe4a2ee046f103322df33108bea5c3aba8a is superseded by the corrected branch head; do not use it for merge approval.
+- Current next gate: wait for the corrected exact-head run, inspect both Axe JSON files and image results, then review the PR diff.
+
+
+## Final P2-004 exact-head acceptance — 12 December 2026
+
+- Final docs-inclusive branch head is pending this documentation commit; source implementation was tested successfully on SHA `b3a4b2a4aa64ac9c47322b2b322edcfbece5a0a9` in workflow run [48968929987](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48968929987).
+- Desktop Chromium: 24/24 passed. Mobile Chromium: 24/24 passed. Overall: **48/48 PASS**.
+- Axe JSON reports: 12 audited routes on Desktop and 12 on Mobile; zero violations of every impact level in both reports (critical, serious, moderate and minor all zero). Artifact ID: `16614925925`.
+- Visible image load/decode checks passed. Product-photo alt-text checks are limited to actual `.gs-product-photo` images; category/division thumbnail images retain intentional empty alt text within visibly labelled links.
+- Route coverage: 58 routes, including all 55 district detail routes; six workspace roles; all five registration journeys and schema-required field mapping passed.
+- PR #6 remains open until the final docs-inclusive exact-head workflow passes. Then mark ready, merge only the reviewed head, and verify the resulting `main` SHA and Pages deployment.
+- No production claims: forms remain `DRAFT_PREVIEW_ONLY`; no POST, storage or database writes. Rights-cleared images = 0; seller-photo verified = 0; production-eligible = 0.
+- Physical Android/iOS, WebKit/Safari, screen-reader/manual assistive-tech, authenticated backend, privacy/security and operational readiness gates remain open. `production_ready=false`. Migration 0004 remains proposed/unapplied.
