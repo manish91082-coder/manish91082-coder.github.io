@@ -1,0 +1,81 @@
+name: GramSetu Live Pages Browser QA
+
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gramsetu-live-pages-browser-qa
+  cancel-in-progress: false
+
+jobs:
+  live-browser-acceptance:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    name: Live GitHub Pages Desktop + Mobile acceptance
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host
+    timeout-minutes: 30
+    steps:
+      - name: Checkout the deployed source commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Install pinned browser test dependencies
+        working-directory: gramsetu/marketplace/e2e
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+        run: npm install --no-package-lock --no-audit --no-fund
+
+      - name: Verify preinstalled Playwright Chromium
+        working-directory: gramsetu/marketplace/e2e
+        run: npx playwright --version && node -e "console.log(require('@playwright/test').chromium.executablePath())"
+
+      - name: Smoke-check deployed public Pages assets
+        env:
+          GRAMSETU_BASE_URL: https://manish91082-coder.github.io/gramsetu/marketplace/
+        run: |
+          set -eu
+          for attempt in $(seq 1 12); do
+            if curl --fail --silent --show-error "$GRAMSETU_BASE_URL" -o /tmp/gramsetu-live-index.html; then
+              break
+            fi
+            if [ "$attempt" -eq 12 ]; then
+              echo "GitHub Pages URL did not return a successful response."
+              exit 1
+            fi
+            sleep 5
+          done
+          grep -q 'lang="hi"' /tmp/gramsetu-live-index.html
+          grep -q 'experience.js' /tmp/gramsetu-live-index.html
+          for asset in styles.css experience.css app.js experience.js registrations.js catalogue-v0.5.json image-review-manifest.json legacy-hosted-image-manifest.json registration-payload.schema.json manifest.webmanifest icon.svg sw.js; do
+            status="$(curl --silent --show-error -o /dev/null -w '%{http_code}' "${GRAMSETU_BASE_URL}${asset}")"
+            if [ "$status" != "200" ]; then
+              echo "Live asset ${asset} returned HTTP ${status}"
+              exit 1
+            fi
+          done
+
+      - name: Run complete Desktop + Mobile suite against the deployed site
+        working-directory: gramsetu/marketplace/e2e
+        env:
+          CI: "true"
+          GRAMSETU_BASE_URL: https://manish91082-coder.github.io/gramsetu/marketplace/
+        run: npm test
+
+      - name: Upload live-site browser and Axe evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gramsetu-live-pages-browser-qa
+          path: gramsetu/marketplace/e2e/artifacts/
+          if-no-files-found: warn
+          retention-days: 7

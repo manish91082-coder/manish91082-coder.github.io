@@ -199,16 +199,18 @@ Verification: main run 48954320850 passed 46/46 desktop/mobile Chromium tests; a
 
 Database boundary: migration sources 0001-0003 match the Neon development ledger. Proposed migration db/proposed/0004_registration_intake.sql is not applied. UI creates only an in-memory DRAFT_PREVIEW_ONLY payload: no POST, localStorage, database write, applicant record or document upload.
 
-## Current released checkpoint — 12 December 2026
+## Zero-cost public-site verification checkpoint — 12 December 2026
 
-- PR #6 has been merged. PR: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/6
-- Current main SHA: `b8e91b7806ccef62a9fd9cb8bb225259c94802d7`.
-- Post-merge browser QA run [48969774217](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48969774217): SUCCESS, **48/48** (24 Desktop Chromium + 24 Mobile Chromium).
-- Post-merge GitHub Pages build/deployment run [48969772895](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48969772895): SUCCESS on the same merge SHA.
-- Post-merge browser evidence artifact: `16615001935`. Desktop and Mobile Axe reports each cover 12 routes and contain zero violations at every impact level.
-- Public marketplace URL: https://manish91082-coder.github.io/gramsetu/marketplace/ . The public page response and Hindi metadata were verified; the user-provided preceding execution screenshots also show JavaScript content rendering verified.
-- A separate TinyFish visual browser automation was attempted for an additional manual browser check but did not start because the connected TinyFish wallet was below zero. This is a tooling/account blocker, not a website failure; no retry was made.
-- The source/frontend acceptance phase is merged and deployed. Do not describe this as production commerce readiness.
-- Forms remain `DRAFT_PREVIEW_ONLY`, with no POST, localStorage or database writes. Rights-cleared images = 0; seller-photo verified = 0; production-eligible = 0.
-- `production_ready=false`. Remaining gates: manual physical Android/iOS, WebKit/Safari, assistive-technology review, authenticated intake backend, RLS/privacy/security, private evidence handling, retention/deletion, real seller verification and operational sign-off.
-- `db/proposed/0004_registration_intake.sql` remains proposed and unapplied. Never alter `gramsetu/index.html`, V7 image pipelines/manifests or Neon as part of frontend release follow-up.
+- User requirement: no TinyFish, paid browser automation, paid API, paid hosting or paid runner for any GramSetu work.
+- Use the canonical public GitHub repository, GitHub Pages and standard GitHub-hosted Actions runners only. Keep workflows on `ubuntu-latest` standard runners; never use larger runners. GitHub documentation states standard hosted runners in public repositories are free: https://docs.github.com/en/actions/concepts/billing-and-usage and https://docs.github.com/en/billing/concepts/product-billing/github-actions.
+- Main head immediately before this zero-cost automation improvement: `7c0982c73bea6eff10e1404cada8e43058c4d42f`.
+- Main browser acceptance run `48971175394`: SUCCESS, 48/48 (24 Desktop Chromium + 24 Mobile Chromium), artifact `16615014566`.
+- Both Axe JSON reports in artifact `16615014566` were inspected: Desktop 12 routes / 0 violations; Mobile 12 routes / 0 violations.
+- GitHub Pages deployment run `48971173731`: SUCCESS on the same main SHA.
+- The existing browser workflow tests a checked-out source snapshot via a local Pages mirror. A new workflow `.github/workflows/gramsetu-marketplace-live-pages-e2e.yml` now triggers only after a successful `pages build and deployment` workflow and runs the complete Playwright + axe-core suite against the actual public Pages URL.
+- The live workflow has read-only repository permissions, no secrets, no third-party paid service, and retains QA artifacts for seven days. It checks the public HTML and required static assets, then runs Desktop + Mobile browser tests and writes Axe JSON evidence.
+- The 58-route acceptance test now also fails on uncaught JavaScript page errors while traversing all three divisions and 55 district routes.
+- Initial live Pages browser run for the new workflow is triggered by the Pages deployment associated with this commit; inspect its terminal status and artifact before treating live-site verification as complete.
+- Continue to use the zero-cost policy for all subsequent frontend, content, asset, integration and QA work.
+- Frontend release remains a preview, not production commerce. Forms are `DRAFT_PREVIEW_ONLY`, no POST/storage/database writes; rights-cleared images = 0; seller-photo verified = 0; production-eligible = 0; `production_ready=false`.
+- Remaining release gates: physical Android/iOS, WebKit/Safari, screen-reader/manual assistive-technology review, authenticated intake backend, RLS/privacy/security, private evidence handling, retention/deletion, seller verification and operational sign-off. Migration 0004 remains proposed/unapplied. Do not touch `gramsetu/index.html`, V7 image workflows/manifests or Neon.

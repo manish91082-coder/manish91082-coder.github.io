@@ -101,6 +101,8 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
 });
 
 test("58-route browser acceptance: three divisions and all 55 district detail routes", async ({ page }) => {
+  const uncaughtPageErrors = [];
+  page.on("pageerror", error => uncaughtPageErrors.push(error.message));
   await openApp(page);
 
   for (const [division, heading] of DIVISIONS) {
@@ -123,6 +125,7 @@ test("58-route browser acceptance: three divisions and all 55 district detail ro
     await expect(page.locator(".region-theme-card b").first(), district).toContainText(district);
     await expect(page.locator(".page-shell h1").first()).toContainText(district);
   }
+  expect(uncaughtPageErrors, "public route navigation must not create uncaught JavaScript errors").toEqual([]);
 });
 
 test("all six role workspaces render without pretending to authenticate", async ({ page }) => {
