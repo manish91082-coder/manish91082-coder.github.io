@@ -2,13 +2,14 @@ name: GramSetu Live Pages Browser QA
 
 on:
   workflow_run:
-    workflows: ["pages build and deployment"]
+    workflows: ["GramSetu Marketplace Browser QA"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: gramsetu-live-pages-browser-qa
@@ -24,7 +25,7 @@ jobs:
       options: --ipc=host
     timeout-minutes: 30
     steps:
-      - name: Checkout the deployed source commit
+      - name: Checkout the exact QA source commit
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
@@ -38,6 +39,43 @@ jobs:
       - name: Verify preinstalled Playwright Chromium
         working-directory: gramsetu/marketplace/e2e
         run: npx playwright --version && node -e "console.log(require('@playwright/test').chromium.executablePath())"
+
+      - name: Verify Pages deployment succeeded for this exact SHA
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          TARGET_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          set -eu
+          matched=0
+          for attempt in $(seq 1 12); do
+            curl --fail --silent --show-error \
+              -H "Authorization: Bearer $GITHUB_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs?branch=main&per_page=100" \
+              -o /tmp/gramsetu-actions-runs.json
+            if node -e '
+              const fs = require("fs");
+              const target = process.env.TARGET_SHA;
+              const runs = JSON.parse(fs.readFileSync("/tmp/gramsetu-actions-runs.json", "utf8")).workflow_runs || [];
+              const match = runs.find(run =>
+                run.path === "dynamic/pages/pages-build-deployment" &&
+                run.head_sha === target &&
+                run.status === "completed" &&
+                run.conclusion === "success"
+              );
+              if (!match) process.exit(1);
+              console.log("Pages deployment verified:", match.html_url, "SHA:", match.head_sha);
+            '; then
+              matched=1
+              break
+            fi
+            sleep 5
+          done
+          if [ "$matched" != "1" ]; then
+            echo "No successful GitHub Pages deployment was found for SHA $TARGET_SHA."
+            exit 1
+          fi
 
       - name: Smoke-check deployed public Pages assets
         env:
