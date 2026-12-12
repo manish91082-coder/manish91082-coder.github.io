@@ -1,0 +1,1193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://manish91082-coder.github.io/gramsetu/marketplace/registration-payload.schema.json",
+  "title": "GramSetu Registration Preview Payload",
+  "description": "Versioned preview payload for five registration journeys. Browser-only preview contract; not yet a server submission contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "application_type",
+    "client_state",
+    "organisation",
+    "applicant",
+    "operating_site",
+    "profile",
+    "evidence",
+    "consent",
+    "database_mapping",
+    "submission_note"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "gramsetu-registration/1.0"
+    },
+    "application_type": {
+      "type": "string",
+      "enum": [
+        "PRODUCER",
+        "SELLER",
+        "FRANCHISE",
+        "PARTNER",
+        "DELIVERY"
+      ]
+    },
+    "client_state": {
+      "const": "DRAFT_PREVIEW_ONLY"
+    },
+    "organisation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "organisation_type",
+        "legal_name",
+        "public_name"
+      ],
+      "properties": {
+        "organisation_type": {
+          "type": "string",
+          "enum": [
+            "PRODUCER",
+            "SHG",
+            "FPO",
+            "MANUFACTURER",
+            "SELLER",
+            "LOCAL_PARTNER",
+            "FRANCHISE_OPERATOR"
+          ]
+        },
+        "legal_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "public_name": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "applicant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applicant_type",
+        "contact_name",
+        "contact_role",
+        "contact_email",
+        "contact_phone",
+        "preferred_contact"
+      ],
+      "properties": {
+        "applicant_type": {
+          "type": "string"
+        },
+        "contact_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contact_role": {
+          "type": "string"
+        },
+        "contact_email": {
+          "type": "string",
+          "format": "email"
+        },
+        "contact_phone": {
+          "type": "string",
+          "pattern": "^[6-9][0-9]{9}$"
+        },
+        "whatsapp_phone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^$|^[6-9][0-9]{9}$"
+        },
+        "preferred_contact": {
+          "type": "string",
+          "enum": [
+            "PHONE",
+            "WHATSAPP",
+            "EMAIL"
+          ]
+        },
+        "website_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      }
+    },
+    "operating_site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "address_line1",
+        "village",
+        "block_or_tehsil",
+        "district",
+        "state",
+        "pincode"
+      ],
+      "properties": {
+        "site_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "address_line1": {
+          "type": "string",
+          "minLength": 1
+        },
+        "landmark": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "village": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gram_panchayat": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "block_or_tehsil": {
+          "type": "string",
+          "minLength": 1
+        },
+        "district": {
+          "type": "string",
+          "enum": [
+            "Agar Malwa",
+            "Alirajpur",
+            "Anuppur",
+            "Ashoknagar",
+            "Balaghat",
+            "Barwani",
+            "Betul",
+            "Bhind",
+            "Bhopal",
+            "Burhanpur",
+            "Chhatarpur",
+            "Chhindwara",
+            "Damoh",
+            "Datia",
+            "Dewas",
+            "Dhar",
+            "Dindori",
+            "Guna",
+            "Gwalior",
+            "Harda",
+            "Indore",
+            "Jabalpur",
+            "Jhabua",
+            "Katni",
+            "Khandwa",
+            "Khargone",
+            "Maihar",
+            "Mandla",
+            "Mandsaur",
+            "Mauganj",
+            "Morena",
+            "Narmadapuram",
+            "Narsingpur",
+            "Neemuch",
+            "Niwari",
+            "Pandhurna",
+            "Panna",
+            "Raisen",
+            "Rajgarh",
+            "Ratlam",
+            "Rewa",
+            "Sagar",
+            "Satna",
+            "Sehore",
+            "Seoni",
+            "Shahdol",
+            "Shajapur",
+            "Sheopur",
+            "Shivpuri",
+            "Sidhi",
+            "Singrauli",
+            "Tikamgarh",
+            "Ujjain",
+            "Umaria",
+            "Vidisha"
+          ]
+        },
+        "state": {
+          "type": "string",
+          "const": "मध्य प्रदेश"
+        },
+        "pincode": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{5}$"
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "applicant_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "legal_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "public_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contact_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contact_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contact_email": {
+          "type": "string",
+          "format": "email"
+        },
+        "contact_phone": {
+          "type": "string",
+          "pattern": "^[6-9][0-9]{9}$"
+        },
+        "whatsapp_phone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "preferred_contact": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "website_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "site_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "address_line1": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "landmark": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "village_or_town": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gram_panchayat": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "block_or_tehsil": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "district": {
+          "type": "string",
+          "enum": [
+            "Agar Malwa",
+            "Alirajpur",
+            "Anuppur",
+            "Ashoknagar",
+            "Balaghat",
+            "Barwani",
+            "Betul",
+            "Bhind",
+            "Bhopal",
+            "Burhanpur",
+            "Chhatarpur",
+            "Chhindwara",
+            "Damoh",
+            "Datia",
+            "Dewas",
+            "Dhar",
+            "Dindori",
+            "Guna",
+            "Gwalior",
+            "Harda",
+            "Indore",
+            "Jabalpur",
+            "Jhabua",
+            "Katni",
+            "Khandwa",
+            "Khargone",
+            "Maihar",
+            "Mandla",
+            "Mandsaur",
+            "Mauganj",
+            "Morena",
+            "Narmadapuram",
+            "Narsingpur",
+            "Neemuch",
+            "Niwari",
+            "Pandhurna",
+            "Panna",
+            "Raisen",
+            "Rajgarh",
+            "Ratlam",
+            "Rewa",
+            "Sagar",
+            "Satna",
+            "Sehore",
+            "Seoni",
+            "Shahdol",
+            "Shajapur",
+            "Sheopur",
+            "Shivpuri",
+            "Sidhi",
+            "Singrauli",
+            "Tikamgarh",
+            "Ujjain",
+            "Umaria",
+            "Vidisha"
+          ]
+        },
+        "pincode": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{5}$"
+        },
+        "state": {
+          "type": "string",
+          "const": "मध्य प्रदेश"
+        },
+        "primary_products": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "photo_rights": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "capacity_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seasonality": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "food_handling": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fssai_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gst_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "udyam_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seller_model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "brand_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "brand_authorisation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fulfilment_model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inventory_control": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "returns_handling": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "territory_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "territory_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requested_district": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Agar Malwa",
+            "Alirajpur",
+            "Anuppur",
+            "Ashoknagar",
+            "Balaghat",
+            "Barwani",
+            "Betul",
+            "Bhind",
+            "Bhopal",
+            "Burhanpur",
+            "Chhatarpur",
+            "Chhindwara",
+            "Damoh",
+            "Datia",
+            "Dewas",
+            "Dhar",
+            "Dindori",
+            "Guna",
+            "Gwalior",
+            "Harda",
+            "Indore",
+            "Jabalpur",
+            "Jhabua",
+            "Katni",
+            "Khandwa",
+            "Khargone",
+            "Maihar",
+            "Mandla",
+            "Mandsaur",
+            "Mauganj",
+            "Morena",
+            "Narmadapuram",
+            "Narsingpur",
+            "Neemuch",
+            "Niwari",
+            "Pandhurna",
+            "Panna",
+            "Raisen",
+            "Rajgarh",
+            "Ratlam",
+            "Rewa",
+            "Sagar",
+            "Satna",
+            "Sehore",
+            "Seoni",
+            "Shahdol",
+            "Shajapur",
+            "Sheopur",
+            "Shivpuri",
+            "Sidhi",
+            "Singrauli",
+            "Tikamgarh",
+            "Ujjain",
+            "Umaria",
+            "Vidisha",
+            null
+          ]
+        },
+        "requested_block": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requested_pincodes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "service_model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "premises_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "storage_capacity": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "available_capital_band": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operating_hours": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "partner_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "service_pincodes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "facility_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cold_chain": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vehicle_ownership": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operating_days": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "driving_license_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vehicle_rc_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vehicle_insurance_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "smartphone_access": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "secure_upload_readiness": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "producer_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "FARMER",
+            "SHG",
+            "FPO",
+            "ARTISAN",
+            "WEAVER",
+            "FOOD_MAKER",
+            "VILLAGE_MANUFACTURER",
+            "HOME_ENTERPRISE",
+            "OTHER",
+            null
+          ]
+        },
+        "operating_divisions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "enum": [
+              "village-origin",
+              "local-food",
+              "arts-crafts"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "activity_types": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "enum": [
+              "GROWN",
+              "HARVESTED",
+              "MADE",
+              "PROCESSED",
+              "PACKED",
+              "ASSEMBLED"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "product_categories": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "enum": [
+              "local-food",
+              "grains",
+              "pulses",
+              "flours",
+              "spices",
+              "pantry",
+              "produce",
+              "dairy",
+              "gobar",
+              "gomutra",
+              "panchagavya",
+              "biogas",
+              "homecare",
+              "crafts",
+              "textiles",
+              "rural-enterprise"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "service_capabilities": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "enum": [
+              "COLLECTION",
+              "LOCAL_STORE",
+              "FULFILMENT",
+              "DELIVERY",
+              "SELLER_SUPPORT",
+              "CUSTOMER_SUPPORT",
+              "DISTRICT_OPERATIONS",
+              "QUALITY_HANDLING"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "service_districts": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "enum": [
+              "Agar Malwa",
+              "Alirajpur",
+              "Anuppur",
+              "Ashoknagar",
+              "Balaghat",
+              "Barwani",
+              "Betul",
+              "Bhind",
+              "Bhopal",
+              "Burhanpur",
+              "Chhatarpur",
+              "Chhindwara",
+              "Damoh",
+              "Datia",
+              "Dewas",
+              "Dhar",
+              "Dindori",
+              "Guna",
+              "Gwalior",
+              "Harda",
+              "Indore",
+              "Jabalpur",
+              "Jhabua",
+              "Katni",
+              "Khandwa",
+              "Khargone",
+              "Maihar",
+              "Mandla",
+              "Mandsaur",
+              "Mauganj",
+              "Morena",
+              "Narmadapuram",
+              "Narsingpur",
+              "Neemuch",
+              "Niwari",
+              "Pandhurna",
+              "Panna",
+              "Raisen",
+              "Rajgarh",
+              "Ratlam",
+              "Rewa",
+              "Sagar",
+              "Satna",
+              "Sehore",
+              "Seoni",
+              "Shahdol",
+              "Shajapur",
+              "Sheopur",
+              "Shivpuri",
+              "Sidhi",
+              "Singrauli",
+              "Tikamgarh",
+              "Ujjain",
+              "Umaria",
+              "Vidisha"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "vehicle_types": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "enum": [
+              "TWO_WHEELER",
+              "E_RICKSHAW",
+              "THREE_WHEELER",
+              "CAR",
+              "VAN",
+              "LIGHT_COMMERCIAL",
+              "TRUCK",
+              "BICYCLE"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "available_documents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "PAN",
+              "ADDRESS_PROOF",
+              "GST_CERTIFICATE",
+              "UDYAM_CERTIFICATE",
+              "FSSAI_LICENSE",
+              "TRADE_LICENSE",
+              "BANK_PROOF",
+              "DRIVING_LICENSE",
+              "VEHICLE_RC",
+              "VEHICLE_INSURANCE",
+              "VEHICLE_FITNESS"
+            ]
+          }
+        },
+        "production_capacity": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "premises_area_sqft": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "sites_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "sku_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "daily_dispatch_capacity": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "team_size": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "daily_capacity": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "vehicle_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "max_route_km": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "daily_deliveries": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "shift_hours": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "experience_years": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 80
+        },
+        "privacy_consent": {
+          "type": "boolean"
+        },
+        "accuracy_declaration": {
+          "type": "boolean"
+        },
+        "approval_boundary": {
+          "type": "boolean"
+        },
+        "contact_consent": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "applicant_type",
+        "legal_name",
+        "public_name",
+        "contact_name",
+        "contact_role",
+        "contact_email",
+        "contact_phone",
+        "preferred_contact",
+        "address_line1",
+        "village_or_town",
+        "block_or_tehsil",
+        "district",
+        "pincode",
+        "state",
+        "secure_upload_readiness",
+        "privacy_consent",
+        "accuracy_declaration",
+        "approval_boundary"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "available_document_types",
+        "upload_status"
+      ],
+      "properties": {
+        "available_document_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "upload_status": {
+          "const": "NOT_ENABLED_SECURE_PORTAL_REQUIRED"
+        }
+      }
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "notice_version",
+        "privacy_granted",
+        "accuracy_confirmed",
+        "approval_boundary_acknowledged",
+        "application_contact_allowed"
+      ],
+      "properties": {
+        "notice_version": {
+          "const": "GRAMSETU-REGISTRATION-1.0"
+        },
+        "privacy_granted": {
+          "const": true
+        },
+        "accuracy_confirmed": {
+          "const": true
+        },
+        "approval_boundary_acknowledged": {
+          "const": true
+        },
+        "application_contact_allowed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "database_mapping": {
+      "type": "string",
+      "minLength": 1
+    },
+    "submission_note": {
+      "const": "No network request was sent. This payload exists in page memory for preview only."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "application_type": {
+            "const": "PRODUCER"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "profile": {
+            "required": [
+              "producer_type",
+              "operating_divisions",
+              "activity_types",
+              "product_categories",
+              "primary_products",
+              "photo_rights",
+              "production_capacity",
+              "capacity_unit",
+              "sites_count",
+              "seasonality",
+              "food_handling",
+              "fssai_status",
+              "gst_status",
+              "udyam_status"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "application_type": {
+            "const": "SELLER"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "profile": {
+            "required": [
+              "seller_model",
+              "operating_divisions",
+              "product_categories",
+              "primary_products",
+              "brand_status",
+              "brand_authorisation",
+              "photo_rights",
+              "sku_count",
+              "daily_dispatch_capacity",
+              "fulfilment_model",
+              "inventory_control",
+              "returns_handling"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "application_type": {
+            "const": "FRANCHISE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "profile": {
+            "required": [
+              "territory_type",
+              "territory_name",
+              "requested_district",
+              "requested_block",
+              "service_model",
+              "service_capabilities",
+              "premises_status",
+              "team_size",
+              "daily_capacity",
+              "experience_years",
+              "operating_hours"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "application_type": {
+            "const": "PARTNER"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "profile": {
+            "required": [
+              "partner_type",
+              "service_capabilities",
+              "service_districts",
+              "facility_type",
+              "premises_status",
+              "team_size",
+              "daily_capacity",
+              "cold_chain",
+              "operating_hours"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "application_type": {
+            "const": "DELIVERY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "profile": {
+            "required": [
+              "vehicle_types",
+              "vehicle_ownership",
+              "vehicle_count",
+              "service_districts",
+              "max_route_km",
+              "daily_deliveries",
+              "shift_hours",
+              "operating_days",
+              "cold_chain",
+              "driving_license_status",
+              "vehicle_rc_status",
+              "vehicle_insurance_status",
+              "smartphone_access"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
