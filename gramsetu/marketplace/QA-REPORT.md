@@ -332,3 +332,10 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - First direct live run on source SHA `fe08586e87590d3d81846df7ac30ccd36d12d03e` completed the real Pages deployment verification and public asset smoke-check, then reported **52 passed / 2 failed**. Both failures were the same strict-mode ambiguity in the new global search filter test: non-exact accessible-name matching for `खोजें` also matched the header voice-search button labelled `बोलकर खोजें`. This was a test locator defect, not a storefront click or filter implementation error.
 - Corrected the selector to `getByRole("button", { name: "खोजें", exact: true })`; no app runtime or user-facing behavior change. The same selector is now unique across Desktop and Mobile.
 - The next exact-head source QA and direct live Pages QA are mandatory; do not carry forward the 52/54 attempt as acceptance.
+
+
+## P2-005 locator scope refinement — 12 December 2026
+
+- Exact-head source run [48976995470](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48976995470) on SHA `f6287f90a00de8027c474f2555d8c87b245efcc2` completed **53 passed / 1 failed**. The mobile project passed the new global search flow. Desktop alone failed because the header global-search icon button has `aria-label="खोजें"`, which is also an exact accessible-name match; therefore `exact: true` still found both the header icon and the form submit button.
+- Refined the test to scope the submit locator to `#search-page-form` before looking for its accessible button name. This isolates the form submit while leaving the global header search action unchanged.
+- The P2-005 source QA and direct live Pages suite on the corrected next SHA are still mandatory; 53/54 is not accepted as a green release result.
