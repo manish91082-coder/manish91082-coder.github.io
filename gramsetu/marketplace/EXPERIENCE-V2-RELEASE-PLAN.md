@@ -133,3 +133,11 @@ Release state: five-role registration frontend merged to main, Pages deployment 
 Next: P2-004 manual accessibility, owner UX and physical-device/WebKit acceptance. Then a separate backend phase for authenticated intake, server validation, RLS, review events/RPCs and private document storage.
 
 Release state: registration frontend merged, Pages deployment successful and main browser acceptance 46/46 PASS. Live submissions disabled; production_ready=false.
+
+## P2-004 follow-up — 12 December 2026
+
+PR #5 closes the single-choice checkbox array contract defect. The fix was merged to main at `d7fb8083793a1cd78d18b44e75b420c05683c988`; branch QA 48956974318 passed, main QA 48961082353 passed and Pages deployment 48961081135 succeeded.
+
+PR #6 (`gramsetu-frontend-p2-004-audit-v1`) adds readable Hindi typography while preserving compact information density, expands Axe scans to Home/Join/five public registration journeys/six workspace routes, and adds SKU product-photo loading/alt checks. Run 48961231779 was in progress at update time. Review its complete report and merge only after exact-head Desktop + Mobile Chromium acceptance passes.
+
+Manual physical-device, WebKit/Safari, screen-reader, owner UX and any remaining Axe remediation gates remain open. Do not claim production readiness.
