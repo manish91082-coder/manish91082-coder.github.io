@@ -168,31 +168,63 @@ test("AI assistance, help, policy and verification pages render", async ({ page 
   }
 });
 
-test("accessibility audit evidence is captured for the home page and key application screens", async ({ page }, testInfo) => {
+test("accessibility audit evidence covers home, join, all five registration journeys and workspaces", async ({ page }, testInfo) => {
   await openApp(page);
 
+  const routes = [
+    { name:"home", hash:"#/" },
+    { name:"join", hash:"#/join" },
+    { name:"producer", hash:"#/apply/producer" },
+    { name:"seller", hash:"#/apply/seller" },
+    { name:"partner", hash:"#/apply/partner" },
+    { name:"delivery", hash:"#/apply/delivery" },
+    { name:"franchise", hash:"#/apply/franchise" },
+    { name:"customer-workspace", hash:"#/workspace/customer" },
+    { name:"producer-workspace", hash:"#/workspace/producer/application" },
+    { name:"seller-workspace", hash:"#/workspace/seller/application" },
+    { name:"partner-workspace", hash:"#/workspace/partner/application" },
+    { name:"franchise-workspace", hash:"#/workspace/franchise/application" }
+  ];
   const reports = [];
-  for (const route of ["/", "/#/apply/producer", "/#/workspace/customer"]) {
-    await page.evaluate(value => { location.hash = value === "/" ? "#/" : value.slice(1); }, route);
-    await expect(page.locator("#app-main .page-shell, #app-main .hero").first()).toBeVisible();
+  for (const route of routes) {
+    await page.evaluate(value => { location.hash = value; }, route.hash);
+    await expect(page.locator("#app-main").first()).toBeVisible();
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     reports.push({
-      route,
-      violations: results.violations.map(item => ({
-        id: item.id,
-        impact: item.impact,
-        description: item.description,
-        help: item.help,
-        nodes: item.nodes.length
+      route:route.name,
+      violations:results.violations.map(item => ({
+        id:item.id,
+        impact:item.impact,
+        description:item.description,
+        help:item.help,
+        nodes:item.nodes.length,
+        targets:item.nodes.slice(0,12).map(node => node.target)
       }))
     });
   }
 
   await testInfo.attach("axe-accessibility-audit.json", {
-    body: JSON.stringify(reports, null, 2),
-    contentType: "application/json"
+    body:JSON.stringify(reports, null, 2),
+    contentType:"application/json"
   });
-  expect(reports).toHaveLength(3);
+  expect(reports).toHaveLength(routes.length);
+});
+
+test("visible product and division images have valid sources and useful alternative text", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/browse/village-origin"; });
+  await expect(page.locator("#app-main")).toBeVisible();
+  const imageAudit = await page.locator("#app-main img").evaluateAll(images => images
+    .filter(img => img.getClientRects().length)
+    .map(img => ({
+      src:img.currentSrc || img.src,
+      alt:img.getAttribute("alt") || "",
+      complete:img.complete,
+      naturalWidth:img.naturalWidth
+    })));
+  expect(imageAudit.length, "the product division should display visual product references").toBeGreaterThan(0);
+  expect(imageAudit.filter(img => !img.src || !img.complete || img.naturalWidth === 0), JSON.stringify(imageAudit.filter(img => !img.src || !img.complete || img.naturalWidth === 0))).toEqual([]);
+  expect(imageAudit.filter(img => !img.alt.trim()), "informative images must expose alt text").toEqual([]);
 });
 
 
