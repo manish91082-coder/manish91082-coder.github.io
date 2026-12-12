@@ -502,6 +502,79 @@ function maskPhone(value) {
   var digits = String(value || "").replace(/\D/g, "");
   return digits ? "••••••" + digits.slice(-4) : "नहीं दिया";
 }
+function buildPreviewPayload(data, kind) {
+  var applicationTypes = {producer:"PRODUCER",seller:"SELLER",partner:"PARTNER",delivery:"DELIVERY",franchise:"FRANCHISE"};
+  var sharedApplicant = ["applicant_type","representative_name","representative_role","contact_email","contact_phone","whatsapp_phone","preferred_contact"];
+  var sharedOrganisation = ["organisation_type","public_name","legal_name","business_stage"];
+  var sharedSite = ["site_name","village","gram_panchayat","block_or_tehsil","district","state","pincode","site_address_summary"];
+  var excluded = new Set(sharedApplicant.concat(sharedOrganisation,sharedSite,["documents_available","documents_pending_notes","compliance_questions","consent_application_processing","consent_accuracy_declaration","consent_approval_boundary","consent_contact_followup","consent_public_profile","notice_version"]));
+  var numericKeys = new Set(["production_capacity","sites_count","sku_count","daily_dispatch_capacity","team_size","daily_capacity","vehicle_count","max_route_km","daily_deliveries","shift_hours","premises_area_sqft","experience_years"]);
+  var profile = {};
+  Object.keys(data).forEach(function (key) {
+    if (excluded.has(key)) return;
+    var value = data[key];
+    if (numericKeys.has(key)) {
+      var parsed = value === "" || value == null ? null : Number(value);
+      profile[key] = parsed == null || Number.isNaN(parsed) ? null : parsed;
+    } else {
+      profile[key] = value;
+    }
+  });
+  var docs = data.documents_available || [];
+  if (!Array.isArray(docs)) docs = [docs];
+  return {
+    schema_version:"gramsetu-registration/1.1",
+    application_type:applicationTypes[kind] || "PRODUCER",
+    client_state:"DRAFT_PREVIEW_ONLY",
+    organisation:{
+      organisation_type:data.organisation_type || null,
+      public_name:data.public_name || null,
+      legal_name:data.legal_name || null,
+      business_stage:data.business_stage || null
+    },
+    applicant:{
+      applicant_type:data.applicant_type || null,
+      representative_name:data.representative_name || null,
+      representative_role:data.representative_role || null,
+      contact_email_masked:maskEmail(data.contact_email),
+      contact_phone_masked:maskPhone(data.contact_phone),
+      whatsapp_phone_masked:maskPhone(data.whatsapp_phone),
+      preferred_contact:data.preferred_contact || null
+    },
+    operating_site:{
+      site_name:data.site_name || null,
+      address_summary:data.site_address_summary || null,
+      village:data.village || null,
+      gram_panchayat:data.gram_panchayat || null,
+      block_or_tehsil:data.block_or_tehsil || null,
+      district:data.district || null,
+      state:data.state || null,
+      pincode:data.pincode || null
+    },
+    profile:profile,
+    evidence:{
+      available_document_types:docs,
+      pending_notes:data.documents_pending_notes || null,
+      compliance_questions:data.compliance_questions || null,
+      upload_status:"NOT_ENABLED_SECURE_PORTAL_REQUIRED"
+    },
+    consent:{
+      notice_version:data.notice_version || "GRAMSETU-REGISTRATION-DEMO-1.1",
+      application_processing:data.consent_application_processing === "GRANTED",
+      accuracy_declaration:data.consent_accuracy_declaration === "GRANTED",
+      approval_boundary_acknowledged:data.consent_approval_boundary === "ACKNOWLEDGED",
+      contact_followup_optional:data.consent_contact_followup === "GRANTED",
+      public_profile_optional:data.consent_public_profile === "GRANTED"
+    },
+    database_mapping:{
+      initial_intake:"marketplace.registration_intakes",
+      state:"PROPOSED_NOT_CREATED_OR_APPLIED",
+      role_tables:"Populate only after authenticated intake, operations review and role-specific approval"
+    },
+    submission_note:"No network request was sent. No application was stored. This is a masked, in-memory frontend preview only."
+  };
+}
+
 function makeReview(data, kind, form) {
   var html = '<div class="gs-reg-review-heading"><b>पूरा Demo आवेदन सार</b><span>' + Object.keys(data).length + ' field groups</span></div>';
   var panels = form ? Array.from(form.querySelectorAll("[data-gs-reg-step-panel]")) : [];
@@ -553,7 +626,9 @@ function makeReview(data, kind, form) {
       rows.map(function (item) { return '<div><dt>' + esc(item[0]) + '</dt><dd>' + esc(item[1]) + '</dd></div>'; }).join("") +
       '</dl></section>';
   });
-  html += '<div class="gs-reg-note"><b>आगे का workflow:</b> Secure login → application intake → evidence review → site / product verification → human decision → approved role / territory setup. इस preview से इनमें से कोई चरण शुरू नहीं हुआ। ईमेल और मोबाइल preview में mask किए गए हैं।</div>';
+  html += '<div class="gs-reg-note"><b>आगे का workflow:</b> Secure login → application intake → evidence review → site / product verification → human decision → approved role / territory setup. इस preview से इनमें से कोई चरण शुरू नहीं हुआ। संपर्क विवरण mask किए गए हैं।</div>';
+  var safePayload = buildPreviewPayload(data, kind);
+  html += '<details class="gs-reg-payload-preview"><summary>पूरा masked data payload / database mapping देखें</summary><pre>' + esc(JSON.stringify(safePayload, null, 2)) + '</pre></details>';
   return html;
 }
 
