@@ -255,3 +255,11 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - Axe route-evidence test itself passed, but the first workflow artifact did not persist its JSON attachment in the uploaded artifact directory. The follow-up writes separate desktop/mobile Axe JSON files into `e2e/artifacts/` so they are downloadable and reviewable.
 - Fix commit `5837c8e4122d9a326b0228aeef28fe2bb65a7b9d` forces visible candidate images to eager loading and awaits `HTMLImageElement.decode()`. It also makes critical/serious Axe violations fail acceptance and persists per-project JSON evidence.
 - Exact-head rerun is required. Do not merge until image test passes, both Axe JSON files are reviewed, and zero critical/serious findings remain.
+
+
+## P2-004 exact-head audit follow-up — 12 December 2026
+
+- Exact-head run 48962127022 on d1b12200dfcbf59ce05e2c087dfa8be883deb93f completed with failure: 44 passed / 4 failed across Desktop and Mobile Chromium. The image test failed because Playwright locator.evaluate() was used against 25 image elements (strict-mode violation), not because images were proved broken.
+- Uploaded artifact 16611293006 contains both Axe JSON reports. Across the 12 audited routes, Desktop reported 57 serious contrast node occurrences and Mobile 21; both reported six critical select-name nodes across workspace routes. Findings traced to muted homepage/regional text, footer brand accent, low-contrast registration step labels, active workspace navigation, and district/filter selects without programmatic names.
+- Source remediation uses evaluateAll() for the multi-image audit, labels affected selects, and adjusts only the failing text/link contrast tokens. New exact-head Desktop + Mobile QA and fresh Axe evidence are required before merge.
+- PR #6 remains open/draft/unmerged. Main remains d7fb8083793a1cd78d18b44e75b420c05683c988. production_ready=false; backend, privacy/security and physical-device/WebKit/manual assistive-technology gates remain open. No live submissions or database writes. Migration 0004 remains proposed/unapplied.

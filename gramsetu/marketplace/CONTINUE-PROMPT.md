@@ -79,3 +79,11 @@ Public URL: https://manish91082-coder.github.io/gramsetu/marketplace/
 - QA report: https://github.com/manish91082-coder/manish91082-coder.github.io/blob/main/gramsetu/marketplace/QA-REPORT.md
 
 Execution principle: exact evidence, no drift, no false production claims.
+
+## Latest verified checkpoint — 12 December 2026 (PR #6 audit remediation)
+- Main SHA: d7fb8083793a1cd78d18b44e75b420c05683c988.
+- PR #6 branch head before current remediation: d1b12200dfcbf59ce05e2c087dfa8be883deb93f; run 48962127022 failed (44 passed / 4 failed). Image audit failure was Playwright strict-mode misuse of locator.evaluate() for 25 images. Axe evidence showed serious contrast and critical select-name violations; see QA-REPORT.md.
+- Current source fixes: multi-image audit uses evaluateAll(); district and filter selects receive accessible names; targeted CSS contrast corrections cover footer brand, home/regional text, registration step labels and active workspace navigation.
+- Do not merge until the next exact branch-head Desktop + Mobile Chromium workflow succeeds and uploaded Axe JSON has zero critical/serious violations. Inspect image audit results and artifact contents.
+- PR #6 remains draft/open/unmerged until exact-head QA and diff review pass. Verify main and Pages deployment after merge.
+- Never touch gramsetu/index.html, legacy image pipeline/V7 workflows/manifests, Neon or migration 0004 during this frontend phase. Keep forms DRAFT_PREVIEW_ONLY, with no POST/storage/DB writes. Preserve production_ready=false until backend security/privacy and manual physical-device, WebKit/Safari and assistive-technology gates pass.

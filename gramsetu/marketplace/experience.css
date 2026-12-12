@@ -480,3 +480,11 @@
   .gs-reg-payload-preview pre{font-size:10px}
   .gs-action{font-size:12px}
 }
+
+/* P2-004 Axe remediation: retain the palette while meeting readable contrast. */
+.section-inner > .section-head-row > div > .section-intro,
+.culture-note p{color:#43545A}
+.footer-brand .brand-copy strong span{color:#F4D9A0}
+.gs-reg-step-indicator small{color:#43534B}
+.workspace-side a.active,
+.region-shell .workspace-side a.active{color:#173F6B}

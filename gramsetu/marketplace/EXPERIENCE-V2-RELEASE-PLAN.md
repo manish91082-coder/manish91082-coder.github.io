@@ -141,3 +141,8 @@ PR #5 closes the single-choice checkbox array contract defect. The fix was merge
 PR #6 (`gramsetu-frontend-p2-004-audit-v1`) adds readable Hindi typography while preserving compact information density, expands Axe scans to Home/Join/five public registration journeys/six workspace routes, and adds SKU product-photo loading/alt checks. Run 48961436376 on SHA `70157bf64118822731b67cb36bcf2ef15ea5ce8b` failed 46/48: both failures were the new image test reading lazy-loaded images before decode. Referenced image files exist in the branch tree. Fix commit `5837c8e4122d9a326b0228aeef28fe2bb65a7b9d` makes image loading deterministic and writes desktop/mobile Axe JSON to the uploaded artifacts folder; it also gates critical/serious findings. Review the exact-head rerun and JSON evidence before merge.
 
 Manual physical-device, WebKit/Safari, screen-reader, owner UX and any remaining Axe remediation gates remain open. Do not claim production readiness.
+
+
+## P2-004 expanded Axe findings and source remediation — 12 December 2026
+
+Exact-head run 48962127022 on SHA d1b12200dfcbf59ce05e2c087dfa8be883deb93f failed with 44/48 passes. The image test failure was a strict-mode locator API error, not a confirmed missing image. Desktop/Mobile Axe JSON reported 57/21 serious contrast node occurrences and six critical select-name nodes. The source audit identified low-contrast footer brand accent, homepage/regional text, registration step progress labels, active workspace navigation, and unnamed district/filter selects. A source correction now uses evaluateAll() and applies accessible select names and targeted contrast styles. Next gate: rerun exact branch head, review fresh Axe JSON and image checks, then review PR diff. Do not merge until green.

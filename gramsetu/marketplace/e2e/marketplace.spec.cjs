@@ -226,7 +226,7 @@ test("visible product and division images have valid sources and useful alternat
 
   // Product cards use native lazy loading. Force eager loading in this audit,
   // then await decode() so the test measures broken assets, not viewport timing.
-  const imageAudit = await page.locator("#app-main img").evaluate(async images => {
+  const imageAudit = await page.locator("#app-main img").evaluateAll(async images => {
     const candidates = Array.from(images).filter(img => img.getClientRects().length);
     for (const img of candidates) img.loading = "eager";
     return Promise.all(candidates.map(async img => {
