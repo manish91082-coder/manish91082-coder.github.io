@@ -336,7 +336,8 @@
     const names=[...form.querySelectorAll("[data-reg-panel]")].flatMap(panel=>[...panel.querySelectorAll(".gs-reg-field")]).map(box=>{
       const control=box.querySelector("[name]");
       if(!control)return null;
-      const label=box.querySelector("label")?.textContent.replace("*","").trim()||control.name;
+      const labelNode=box.querySelector(".gs-reg-field-label")||box.querySelector(".gs-reg-consent span")||box.querySelector(":scope > label")||box.querySelector("label");
+      const label=labelNode?.textContent.replace("*","").trim()||control.name;
       const value=payload.profile[control.name];
       return value===null||value===false||Array.isArray(value)&&!value.length?null:"<div class=\"gs-reg-review-row\"><span>"+esc(label)+"</span><b>"+esc(pretty(value))+"</b></div>";
     }).filter(Boolean);
