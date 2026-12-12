@@ -2,7 +2,7 @@ name: GramSetu Marketplace Browser QA
 
 on:
   push:
-    branches: [main, gramsetu-marketplace-experience-v2, gramsetu-marketplace-visual-audit-fix-v1, gramsetu-frontend-registration-completion-v1, gramsetu-registration-mobile-tap-fix-v1, gramsetu-frontend-finalization-v1, gramsetu-single-choice-array-fix-v1, gramsetu-frontend-p2-004-audit-v1]
+    branches: [main, gramsetu-marketplace-p2-007-provenance-v1, gramsetu-marketplace-experience-v2, gramsetu-marketplace-visual-audit-fix-v1, gramsetu-frontend-registration-completion-v1, gramsetu-registration-mobile-tap-fix-v1, gramsetu-frontend-finalization-v1, gramsetu-single-choice-array-fix-v1, gramsetu-frontend-p2-004-audit-v1]
     paths:
       - "gramsetu/marketplace/**"
       - ".github/workflows/gramsetu-marketplace-browser-e2e.yml"
@@ -31,7 +31,7 @@ jobs:
         working-directory: gramsetu/marketplace/e2e
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
-        run: npm install --no-package-lock
+        run: npm install --no-package-lock --no-audit --no-fund
 
       - name: Verify preinstalled Playwright Chromium
         working-directory: gramsetu/marketplace/e2e
@@ -56,7 +56,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: gramsetu-marketplace-browser-qa
-          path: |
-            gramsetu/marketplace/e2e/artifacts/
+          path: gramsetu/marketplace/e2e/artifacts/
           if-no-files-found: warn
           retention-days: 14
