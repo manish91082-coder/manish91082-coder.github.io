@@ -374,3 +374,11 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - Source and live Axe reports were downloaded: Desktop 12 routes / 0 violations; Mobile 12 routes / 0 violations in both artifacts.
 - Corrected the district-directory typo to `Narsinghpur`, retaining 55 entries. Locality labels preserve raw values and distinguish district, cluster, region, multi-location, pending, maker-bundle and other locality scopes.
 - No district crosswalk or origin/GI/seller inference. Direct source link only when a real source_url is present. `production_ready=false`.
+
+## P2-007 — product detail/provenance transparency (12 December 2026)
+
+- Feature branch: `gramsetu-marketplace-p2-007-provenance-v1`; draft PR [#7](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/7).
+- Audit: [P2-007-PRODUCT-PROVENANCE-QA.md](P2-007-PRODUCT-PROVENANCE-QA.md). Catalogue: 1,197 unique records; source URL 399/1,197; source name 983/1,197; evidence note 983/1,197; source_status 91/1,197; image_evidence 1,197/1,197. Image states: reconciliation 1,139; generic CC-licensed product-type 32; AI concepts 24; heritage references 2.
+- Product detail panel surfaces source URL/name/status/evidence, listing and price metadata, GI claim metadata, image match status, creator, license, source page and visual scope. Missing source metadata stays explicitly missing, not a trust judgement. Only valid HTTP(S) URLs become links.
+- Added 4 browser regression cases. Source QA run [48983009473](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48983009473) on exact head `2054367949016b9751b28ba9eba42de1417de00b`: runner setup and dependency checks passed; Desktop/Mobile browser test step was in progress at last inspection. No terminal result/artifact yet. **P2-007 not accepted.**
+- Zero-cost only: standard public GitHub-hosted ubuntu-latest runner; no TinyFish, paid service, DB/Neon, image pipeline or legacy index changes. `production_ready=false`.
