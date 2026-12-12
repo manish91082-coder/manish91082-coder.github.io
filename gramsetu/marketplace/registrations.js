@@ -300,7 +300,7 @@ function operatingStep(kind, districts) {
       field("सुविधा / केंद्र का प्रकार", "facility_type", "select", [["COLLECTION_POINT","कलेक्शन पॉइंट"],["LOCAL_STORE","स्थानीय स्टोर"],["FULFILMENT_CENTRE","Fulfilment केंद्र"],["WAREHOUSE","गोदाम"],["MOBILE_TEAM","चलती सेवा टीम"],["NONE","स्थायी सुविधा नहीं"]], "", true) +
       field("परिसर की स्थिति", "premises_status", "select", [["OWNED","स्वयं का"],["RENTED","किराए पर"],["LEASED","लीज़ पर"],["SHARED","साझा"],["NOT_READY","अभी तय नहीं"]], "", true) +
       field("परिसर का क्षेत्रफल (वर्ग फुट)", "premises_area_sqft", "number", null, "जैसे 500", false, 'min="0" max="10000000" step="1"') +
-      field("वाहन के प्रकार", "vehicle_types", "select", [["NONE","वाहन नहीं"],["TWO_WHEELER","दो पहिया"],["BICYCLE","साइकिल"],["THREE_WHEELER","तीन पहिया"],["FOUR_WHEELER","चार पहिया"],["LIGHT_COMMERCIAL","हल्का मालवाहक"],["MULTIPLE","एक से अधिक"]], "", true) +
+      choiceGroup("कौन-से वाहन / परिवहन विकल्प उपलब्ध हैं?", "vehicle_types", [["NONE","वाहन की आवश्यकता नहीं"],["BICYCLE","साइकिल"],["TWO_WHEELER","दो पहिया"],["E_RICKSHAW","ई-रिक्शा"],["THREE_WHEELER","लोडिंग ऑटो"],["CAR","कार"],["VAN","वैन"],["LIGHT_COMMERCIAL","हल्का मालवाहक"],["TRUCK","ट्रक"]], true, "एक से अधिक वाहन प्रकार चुनें। बिना वाहन सेवा के लिए केवल पहला विकल्प चुनें।") +
       field("वाहन / टीम / उपकरण की क्षमता", "capacity_notes", "textarea", null, "उदाहरण: वाहन की संख्या, स्टाफ, पैकिंग क्षेत्र, handling उपकरण", true, 'maxlength="1400"') +
       field("टीम में काम करने वाले लोगों की संख्या", "team_size", "number", null, "जैसे 2", false, 'min="0" max="10000" step="1"') +
       field("प्रतिदिन सेवा क्षमता", "daily_capacity", "number", null, "जैसे 30 parcel / collection", false, 'min="0" max="1000000" step="1"') +
@@ -680,7 +680,19 @@ export function initRegistrationInteractions() {
     var form = event.target.closest("form[data-gs-registration]");
     if (!form) return;
     if (event.target.name === "territory_type" ||
-        (form.getAttribute("data-gs-registration") === "delivery" && event.target.closest('[data-gs-reg-choice-group="vehicle_types"]'))) {
+        (["delivery","partner"].includes(form.getAttribute("data-gs-registration")) && event.target.closest('[data-gs-reg-choice-group="vehicle_types"]'))) {
+      if (form.getAttribute("data-gs-registration") === "partner") {
+        var vehicleGroup = event.target.closest('[data-gs-reg-choice-group="vehicle_types"]');
+        var selectedVehicle = event.target;
+        var noneOption = vehicleGroup && vehicleGroup.querySelector('input[value="NONE"]');
+        if (noneOption && selectedVehicle.name === "vehicle_types[]" && selectedVehicle.checked) {
+          if (selectedVehicle.value === "NONE") {
+            vehicleGroup.querySelectorAll('input[name="vehicle_types[]"]').forEach(function (input) { if (input !== selectedVehicle) input.checked = false; });
+          } else {
+            noneOption.checked = false;
+          }
+        }
+      }
       updateConditionalRequirements(form);
     }
     refreshReview(form);
