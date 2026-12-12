@@ -625,7 +625,7 @@ test("all five registration forms expose every schema-required field and nested 
     await page.evaluate(value => { location.hash = "#/apply/" + value; }, route);
     const form = page.locator('form[data-gs-registration="' + route + '"]');
     await expect(form).toBeVisible();
-    const names = await form.locator("[name]").evaluateAll(nodes => nodes.map(node => node.name.endsWith("[]") ? node.name.slice(0, -2) : node.name)
+    const names = await form.locator("[name]").evaluateAll(nodes => nodes.map(node => node.name.endsWith("[]") ? node.name.slice(0, -2) : node.name));
     const rule = schema.allOf.find(item => item.if?.properties?.application_type?.const === type);
     expect(rule, type + " schema branch must exist").toBeTruthy();
     const requiredProfile = rule.then?.properties?.profile?.required || [];
