@@ -225,3 +225,7 @@ Status: ACCEPTED on SHA `af125e3c5a778fd2d9cf69cefb4ce8675747d7c4`.
 - Locality display is provenance-preserving. Directory spelling corrected to Narsinghpur; 55 districts retained. Regional, cluster, multi-location and uncertain values are not mapped to a single district.
 
 No production commerce is enabled. Keep `production_ready=false`.
+
+## P2-007 — product detail provenance audit (12 December 2026)
+
+Branch `gramsetu-marketplace-p2-007-provenance-v1`, draft [PR #7](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/7). Product detail now has a source/provenance panel with separate source URL, source name, source institution status, evidence note, listing/price/GI metadata and image match/creator/license/source-page/visual-scope fields. Responsive styling and four browser regression tests added. Catalogue field coverage and exact QA gates are recorded in [P2-007-PRODUCT-PROVENANCE-QA.md](P2-007-PRODUCT-PROVENANCE-QA.md). Exact-head source run 48983009473 remained in progress at last inspection; do not call accepted or merge until it and direct live Pages QA pass with Axe artifacts inspected.
