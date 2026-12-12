@@ -302,3 +302,10 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - Continue zero-cost-only implementation and verification for all subsequent frontend, content, catalogue, asset, integration and QA work.
 - Frontend remains a preview, not production commerce. Forms are `DRAFT_PREVIEW_ONLY`; no POST, localStorage or database writes; rights-cleared images = 0; seller-photo verified = 0; production-eligible = 0; `production_ready=false`.
 - Remaining gates: physical Android/iOS, WebKit/Safari, screen-reader/manual assistive-technology review, authenticated intake backend, RLS/privacy/security, private evidence handling, retention/deletion, seller verification and operational sign-off. Migration 0004 remains proposed/unapplied. Do not touch `gramsetu/index.html`, V7 image workflows/manifests or Neon.
+
+## Zero-cost live Pages workflow trigger repair — 12 December 2026
+
+- Source/mirror browser workflow run [48972843099](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48972843099) succeeded on SHA `171c1e80c9338fbb1c74fe2b598a01617e9a83d1`; artifact [16616162065](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48972843099/artifacts/16616162065) was downloaded and inspected. Desktop and Mobile Axe reports each cover 12 routes and show zero violations.
+- The separate live Pages workflow was active but did not yet have an independently verifiable run. Added `push: branches: [main]` to its triggers in commit `7e16f3edeac26b75bbbf6bbcc6a06bafb81e5403`, preserving `workflow_run` and `workflow_dispatch`.
+- Live public-page browser acceptance remains **PENDING** until a dedicated live workflow run, exact-SHA Pages deployment check, public asset smoke check, and Desktop/Mobile Playwright result are all inspected.
+- No paid automation or paid infrastructure introduced. The standard source QA remains source-mirror evidence and must not be represented as direct live-site browser proof.
