@@ -238,3 +238,12 @@ This is an interactive frontend form, not a live registration intake. Browser su
 - Main browser uses a local Pages mirror of checked-out main; Pages deployment is separate evidence.
 
 Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant data. Migration 0004 remains proposed/unapplied; no applicant records or private document uploads exist.
+
+## Follow-up contract and P2-004 audit — 12 December 2026
+
+- PR #5 merged at `d7fb8083793a1cd78d18b44e75b420c05683c988`; single-selected checkbox fields now serialize to arrays as required by schema v1.1.
+- PR #5 branch browser run 48956974318: SUCCESS; main browser run 48961082353: SUCCESS; Pages deployment run 48961081135: SUCCESS.
+- P2-004 PR #6 expands Axe coverage to Home, Join, all five public registration routes and six workspace routes; adds product-photo loading/alt checks; improves compact Hindi typography and touch-friendly mobile fields.
+- PR #6 branch run 48961231779 was still in progress at the time of this report update. Do not merge until exact-head browser QA is green and Axe evidence is reviewed.
+- Physical Android/iOS and WebKit/Safari checks remain manual; not certified by Chromium emulation.
+- Live intake remains disabled; `production_ready=false`.
