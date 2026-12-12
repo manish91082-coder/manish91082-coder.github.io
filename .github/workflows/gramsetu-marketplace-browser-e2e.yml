@@ -2,7 +2,7 @@ name: GramSetu Marketplace Browser QA
 
 on:
   push:
-    branches: [main, gramsetu-marketplace-experience-v2, gramsetu-marketplace-visual-audit-fix-v1, gramsetu-frontend-registration-completion-v1, gramsetu-registration-mobile-tap-fix-v1, gramsetu-frontend-finalization-v1, gramsetu-single-choice-array-fix-v1]
+    branches: [main, gramsetu-marketplace-experience-v2, gramsetu-marketplace-visual-audit-fix-v1, gramsetu-frontend-registration-completion-v1, gramsetu-registration-mobile-tap-fix-v1, gramsetu-frontend-finalization-v1, gramsetu-single-choice-array-fix-v1, gramsetu-frontend-p2-004-audit-v1]
     paths:
       - "gramsetu/marketplace/**"
       - ".github/workflows/gramsetu-marketplace-browser-e2e.yml"
