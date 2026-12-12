@@ -488,7 +488,12 @@ function showStep(form, step) {
   }
   var scrollTarget = form.closest(".gs-reg-wizard-wrap") || form;
   var mobile = window.matchMedia && window.matchMedia("(max-width: 600px)").matches;
-  scrollTarget.scrollIntoView({ behavior: mobile ? "auto" : "smooth", block: "start" });
+  var stickyHeader = document.querySelector(".site-header");
+  var stickyHeight = stickyHeader ? stickyHeader.getBoundingClientRect().height : 0;
+  var targetRect = scrollTarget.getBoundingClientRect();
+  var absoluteTop = window.scrollY + targetRect.top;
+  var safeTop = Math.max(0, absoluteTop - stickyHeight - 18);
+  window.scrollTo({ top: safeTop, behavior: mobile ? "auto" : "smooth" });
 }
 
 function maskEmail(value) {
