@@ -515,7 +515,7 @@ test("join hub exposes five independent registration links and each public route
   await expect(page.locator(".site-header")).not.toContainText("undefined");
 });
 
-test("producer, seller, delivery partner and franchise public forms validate every step and stay local-only", async ({ page }) => {
+test("all five registration journeys validate every step and stay local-only", async ({ page }) => {
   test.setTimeout(120000);
   await openApp(page);
   const nonReadRequests = [];
@@ -554,7 +554,7 @@ test("workspace registration tabs open the same complete application wizards", a
   }
 });
 
-test("compact marketplace layout restores tricolour stripe and four registration entry points", async ({ page }) => {
+test("compact marketplace layout restores tricolour stripe and five registration entry points", async ({ page }) => {
   await openApp(page);
   await expect(page.locator(".gs-utility-strip")).toBeVisible();
   await expect(page.locator(".site-header")).toHaveCSS("padding-top", "4px");
