@@ -289,3 +289,11 @@ Local Partner vehicle/transport types are collected as a multi-select array. `NO
 - The schema inventory exposes 64 role-specific profile properties; every required profile key is mapped to a form control. Shared applicant, organisation, site, evidence, consent and database-mapping objects are represented in the generated payload.
 
 The successful browser run validates the frontend contract only. The 0004 migration is not applied, no registration intake tables or applicant records have been created, and all registration submissions remain local, masked previews.
+
+### Final merged-main acceptance — 12 December 2026
+- PR #4 merged to main at c9f3041e2a127b166bda4fc88d607f46421b7bb1.
+- Pages deployment run 48954319426 succeeded.
+- Main browser run 48954320850 passed 46/46 desktop/mobile Chromium tests.
+- Evidence artifact 16608527137, expires 26 December 2026.
+- Public marketplace shell and versioned JSON Schema fetched after deployment.
+- All five public/workspace registration journeys are merged and browser-accepted; live data intake is not enabled.
