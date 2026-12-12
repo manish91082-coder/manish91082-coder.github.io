@@ -376,3 +376,18 @@
 .gs-reg-review-section .gs-reg-review-list>div{background:#f7f9f6}
 .gs-reg-review-section .gs-reg-review-list dd{font-size:10px;line-height:1.45}
 .gs-reg-review-section .gs-reg-review-list dd:empty:after{content:"नहीं दिया";color:var(--gs-muted)}
+
+/* Mobile registration controls stay in document flow so no field can cover the action bar. */
+.gs-reg-wizard-wrap{scroll-margin-top:132px}
+@media(max-width:600px){
+  .gs-reg-wizard-wrap{scroll-margin-top:124px;scroll-margin-bottom:116px}
+  .gs-reg-form{padding-bottom:86px}
+  .gs-reg-actions{
+    position:static;
+    bottom:auto;
+    margin-top:14px;
+    margin-bottom:14px;
+    z-index:auto;
+    box-shadow:0 4px 13px rgba(20,50,40,.07)
+  }
+}
