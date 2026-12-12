@@ -211,3 +211,18 @@ Accepted implementation SHA: `af125e3c5a778fd2d9cf69cefb4ce8675747d7c4`.
 - Production boundary unchanged: `production_ready=false`; no live seller activation, registration submission, database write, payment, checkout, order or fulfilment. Image rights-cleared, seller-photo verified and production-eligible counts remain zero.
 
 Next milestone: P2-007, product detail and source/provenance completeness audit, followed by producer/seller onboarding conversion UX. Keep production gates closed.
+
+## P2-007 current execution — 12 December 2026
+
+- Previous accepted milestone: P2-006 implementation `af125e3c5a778fd2d9cf69cefb4ce8675747d7c4`; latest main docs SHA before P2-007 feature work `ddeead66d44a6aa7be2cba81b76f3ff0136bd070`.
+- Feature branch: `gramsetu-marketplace-p2-007-provenance-v1`.
+- Draft PR #7: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/7
+- Current feature branch head when documented: `2054367949016b9751b28ba9eba42de1417de00b`; branch is 4 commits ahead of main and not behind.
+- Product provenance panel implemented in `app.js`; responsive CSS added in `styles.css`; 4 browser tests appended in `e2e/marketplace.spec.cjs`.
+- P2-007 audit: `gramsetu/marketplace/P2-007-PRODUCT-PROVENANCE-QA.md`. Dataset coverage: 1,197 records; source URL 399, source name 983, evidence note 983, source_status 91, image metadata 1,197. Image states: 1,139 reconciliation pending, 32 generic CC-licensed product-type photos, 24 AI concepts, 2 heritage references.
+- QA branch trigger added to `.github/workflows/gramsetu-marketplace-browser-e2e.yml` for this feature branch only, using standard `ubuntu-latest`, source mirror and Desktop/Mobile Chromium. No paid services.
+- Exact-head source workflow run: https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48983009473 on SHA `2054367949016b9751b28ba9eba42de1417de00b`. At last inspection, runner init, checkout, dependency installation and Playwright version check had passed; browser E2E step was still in progress. No artifact yet. Inspect run/job/artifact before deciding.
+- Do not merge PR #7 until source suite succeeds on exact head and both Axe JSON reports are reviewed. Then merge, confirm Pages deployment, trigger/verify live Pages QA workflow and inspect its artifact. Live QA workflow currently triggers for main pushes only, so it does not validate the feature branch directly.
+- Production boundary unchanged: preview-only, no POST/storage/DB writes, no seller activation, pricing/stock, checkout/payment/orders/fulfilment, and `production_ready=false`. Rights-cleared images 0, seller-photo verified 0, production eligible 0.
+- Strict isolation: do not edit `gramsetu/index.html`, legacy V7 image pipeline/workers/manifests, Neon, or migration 0004. No TinyFish or paid tools.
+- Next milestone after P2-007 acceptance: P2-008 producer/seller onboarding conversion UX; keep applications draft-only and preserve product context in navigation without persisting personal data.
