@@ -132,21 +132,19 @@ CREATE POLICY registration_intakes_insert_own
     )
   );
 
--- Applicant withdrawal must be exposed via a server-controlled RPC that changes
--- only application_status and appends an audit event. Do not grant broad UPDATE
--- access on the intake row to applicants.
+-- Explicit grants are required for newly-created tables; the core migration's
+-- earlier GRANT SELECT ON ALL TABLES does not automatically cover this migration.
+-- Only authenticated applicants can INSERT their own intake. Reviewers can SELECT
+-- intake rows and append review events. There is intentionally no table UPDATE or
+-- DELETE privilege here: state transitions and applicant withdrawal must later be
+-- exposed through narrow server-controlled RPCs that validate the transition and
+-- append the matching review/audit event in the same transaction.
 
-CREATE POLICY registration_intakes_operations_update
-  ON marketplace.registration_intakes
-  FOR UPDATE TO authenticated
-  USING (
-    marketplace.has_platform_role('OPERATIONS_ADMIN'::text)
-    OR marketplace.has_platform_role('SUPER_ADMIN'::text)
-  )
-  WITH CHECK (
-    marketplace.has_platform_role('OPERATIONS_ADMIN'::text)
-    OR marketplace.has_platform_role('SUPER_ADMIN'::text)
-  );
+REVOKE ALL ON TABLE marketplace.registration_intakes FROM PUBLIC, anonymous;
+REVOKE ALL ON TABLE marketplace.registration_review_events FROM PUBLIC, anonymous;
+
+GRANT SELECT, INSERT ON TABLE marketplace.registration_intakes TO authenticated;
+GRANT SELECT, INSERT ON TABLE marketplace.registration_review_events TO authenticated;
 
 COMMENT ON TABLE marketplace.registration_intakes IS
   'Authenticated application intake envelope. Payload is versioned and is normalised into producer/seller/local-partner/delivery/franchise domain tables after human review.';
