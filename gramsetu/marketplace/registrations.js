@@ -187,7 +187,8 @@
     }else if(f.type==="textarea"){
       control='<textarea class="gs-reg-control" id="'+id+'" name="'+name+'" rows="3" placeholder="'+esc(f.placeholder||"")+'"'+required+'></textarea>';
     }else if(f.type==="checks"){
-      control='<div class="gs-reg-check-grid" id="'+id+'" role="group" aria-labelledby="gs-reg-label-'+name+'" data-reg-group="'+name+'"'+(f.requiredGroup?' data-reg-required-group="true"':"")+'>'+(f.options||[]).map(o=>'<label class="gs-reg-check"><input type="checkbox" name="'+name+'" value="'+esc(o[0])+'"><span>'+esc(o[1])+'</span></label>').join("")+'</div>';
+      const filter=f.name==="service_districts" ? '<input type="search" class="gs-reg-filter" data-reg-filter="service_districts" placeholder="जिला खोजें…" aria-label="सेवा जिले खोजें">' : "";
+      control=filter+'<div class="gs-reg-check-grid" id="'+id+'" role="group" aria-labelledby="gs-reg-label-'+name+'" data-reg-group="'+name+'"'+(f.requiredGroup?' data-reg-required-group="true"':"")+'>'+(f.options||[]).map(o=>'<label class="gs-reg-check"><input type="checkbox" name="'+name+'" value="'+esc(o[0])+'"><span>'+esc(o[1])+'</span></label>').join("")+'</div>';
     }else if(f.type==="check"){
       control='<label class="gs-reg-consent"><input type="checkbox" id="'+id+'" name="'+name+'" value="true"'+required+'><span>'+label+'</span></label>';
       return '<div class="'+cls+'">'+control+hint+'</div>';
@@ -397,6 +398,16 @@
     preview.scrollIntoView({behavior:"smooth",block:"start"});
   }
   function bind(){
+    document.addEventListener("input",event=>{
+      const filter=event.target.closest("[data-reg-filter]");
+      if(!filter)return;
+      const group=filter.closest(".gs-reg-field")?.querySelector("[data-reg-group]");
+      if(!group)return;
+      const query=filter.value.trim().toLocaleLowerCase("en-IN");
+      group.querySelectorAll(".gs-reg-check").forEach(label=>{
+        label.hidden=query!==""&&!label.textContent.trim().toLocaleLowerCase("en-IN").includes(query);
+      });
+    });
     document.addEventListener("click",event=>{
       const next=event.target.closest("[data-reg-next]");
       const back=event.target.closest("[data-reg-back]");
