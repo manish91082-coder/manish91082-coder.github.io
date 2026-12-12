@@ -491,3 +491,33 @@ img,svg{max-width:100%}
  .provenance-summary{grid-template-columns:minmax(0,1fr)}
  .provenance-intro,.provenance-boundary p{font-size:14px}
 }
+
+
+/* P2-007 a11y correction: product identifiers and locality must remain readable on ivory. */
+.product-meta{
+  color:#33464B;
+  font-size:13px;
+  line-height:1.5;
+  align-items:flex-start;
+}
+.product-meta > span:first-child{
+  color:#1C2B31;
+  font-size:13px;
+  font-weight:800;
+  line-height:1.5;
+  opacity:1;
+}
+.product-meta .locality-name{
+  color:#1C2B31 !important;
+  font-size:13px;
+  font-weight:750;
+  line-height:1.5;
+  opacity:1;
+}
+@media(max-width:640px){
+  .product-meta,
+  .product-meta > span:first-child,
+  .product-meta .locality-name{
+    font-size:13px;
+  }
+}

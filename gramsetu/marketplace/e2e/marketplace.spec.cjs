@@ -874,6 +874,12 @@ test("product detail exposes honest source provenance coverage and image licensi
   await page.evaluate(() => { location.hash = "#/product/MP-0001"; });
   const panel = page.locator(".provenance-panel");
   await expect(panel).toBeVisible();
+  const skuMeta = page.locator(".product-meta > span").first();
+  const localityMeta = page.locator(".product-meta .locality-name");
+  await expect(skuMeta).toHaveCSS("color", "rgb(28, 43, 49)");
+  await expect(localityMeta).toHaveCSS("color", "rgb(28, 43, 49)");
+  expect(await skuMeta.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(13);
+  expect(await localityMeta.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(13);
   await expect(panel).toContainText("MP-0001");
   await expect(panel).toContainText("स्रोत URL");
   await expect(panel).toContainText("उपलब्ध");
