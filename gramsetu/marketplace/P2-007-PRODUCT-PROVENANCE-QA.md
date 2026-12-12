@@ -76,3 +76,14 @@ P2-008 should improve producer/seller onboarding conversion UX without enabling 
 - measure UX only through local browser tests; no analytics or personal data collection.
 
 After frontend milestones, backend intake remains a separate security architecture project: authenticated intake API, auth-derived identity, server-side JSON Schema validation, idempotency, strict RLS, reviewer events/RPCs, private evidence storage, retention/deletion and auditability. Do not apply migration 0004 in frontend work.
+
+
+## 7. First exact-head QA outcome and correction
+
+Run [48983148149](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48983148149) tested SHA `26ba72777d1ec69bd1cd8db0e766dd2d91357880` and failed 64/66 Desktop/Mobile project executions (32 passed / 1 failed in each project).
+
+The sole scenario was the service-only MP-0030 direct detail-route test. The application correctly renders the Not Found page heading `यह रास्ता अभी उपलब्ध नहीं है`; the test incorrectly expected an `.empty-state` element that the Not Found renderer does not use. The failed snapshots show no product detail and no provenance panel. This is a test assertion defect, not an application regression. Correct the assertion to expect no `.provenance-panel` and the Not Found heading.
+
+Artifact `16620119641` was downloaded and inspected. Existing Desktop and Mobile Axe JSON each cover 12 routes with zero violations. These reports did not include P2-007 product detail pages. Add MP-0001 (source URL), LOCAL-0098 (owner lead, no URL) and KBR-01-001 (generic licensed image) to the Axe route list before rerunning.
+
+**Release decision:** P2-007 is NOT accepted. PR #7 remains draft. Required next evidence: exact docs-inclusive head, 33/33 Desktop and 33/33 Mobile scenarios (66/66), 15-route Desktop and Mobile Axe reports, zero critical/serious violations and reviewed remainder. Then PR review, merge, exact-SHA Pages deployment and direct live Pages QA.
