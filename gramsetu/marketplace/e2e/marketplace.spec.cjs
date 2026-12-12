@@ -259,7 +259,7 @@ test("workspace registration starts with explicit required choices and district 
     const r = node.getBoundingClientRect();
     return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};
   }));
-  expect(fieldBoxes.every(r => !actionBox || actionBox.right <= r.left || actionBox.left >= r.right || actionBox.bottom <= r.top || actionBox.top >= r.bottom)).toBe(true);
+  expect(fieldBoxes.every(r => !actionBox || actionBox.x + actionBox.width <= r.left || actionBox.x >= r.right || actionBox.y + actionBox.height <= r.top || actionBox.y >= r.bottom), JSON.stringify({actionBox,fieldBoxes})).toBe(true);
   await form.locator("[data-gs-reg-next]").click();
   await expect(form).toHaveAttribute("data-current-step","2");
   await expect(form.locator('[name="contact_email"]')).toBeVisible();
