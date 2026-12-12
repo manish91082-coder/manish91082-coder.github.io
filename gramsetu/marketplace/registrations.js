@@ -399,9 +399,13 @@ export function renderRegistrationWizard(kind, districts, mode) {
 function readForm(form) {
   var data = {};
   new FormData(form).forEach(function (value, key) {
-    var cleanKey = key.replace(/\[\]$/, "");
-    if (Object.prototype.hasOwnProperty.call(data, cleanKey)) {
-      if (!Array.isArray(data[cleanKey])) data[cleanKey] = [data[cleanKey]];
+    var isArrayField = key.slice(-2) === "[]";
+    var cleanKey = isArrayField ? key.slice(0, -2) : key;
+    var hasExistingValue = Object.prototype.hasOwnProperty.call(data, cleanKey);
+    if (isArrayField || hasExistingValue) {
+      if (!Array.isArray(data[cleanKey])) {
+        data[cleanKey] = hasExistingValue ? [data[cleanKey]] : [];
+      }
       data[cleanKey].push(value);
     } else {
       data[cleanKey] = value;
