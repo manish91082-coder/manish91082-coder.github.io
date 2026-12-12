@@ -178,3 +178,49 @@ The 26 desktop/mobile Chromium tests passed on the merged `main` snapshot. Cover
 The 584 images are **legacy hosted previews** because the old HTML references them and the matching files exist in GitHub. This does not establish ownership/licensing or seller-photo authenticity. All 584 remain rights UNKNOWN/PENDING or otherwise uncleared, and seller-photo-verified remains zero. They must not be called rights-cleared product photographs or approved seller photos. The consumer UI labels them as previews. The separate 28-image QA queue remains rights-pending and Operations-only. Live seller verification, production listings, checkout, payments and commerce APIs remain disabled.
 
 **Deployment evidence distinction:** the GitHub Pages build/deploy workflow completed successfully. A direct public-page content fetch attempt from the verification runtime timed out, so this report does not claim a successful direct HTTP body inspection after deployment. The main-branch local Pages-mirror browser suite is a separate passing verification layer.
+
+
+---
+
+## Registration frontend completion + data-contract acceptance — 12 December 2026
+
+**Branch:** `gramsetu-frontend-finalization-v1`  
+**Tested head:** `3e64ac5bd1f70d15ad255d9c1237100b224ce656`  
+**GitHub Actions:** [run 48952114016](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48952114016)  
+**Result:** **46/46 passed** across Desktop Chromium and Mobile Chromium emulation.  
+**Artifact:** [gramsetu-marketplace-browser-qa · ID 16606938575](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48952114016/artifacts/16606938575), expires 26 December 2026.
+
+### Registration surfaces now complete in the frontend
+
+Five independent public routes are available from the Join hub and their corresponding workspace tabs:
+- Producer / maker: `#/apply/producer`
+- Seller / shop / distributor: `#/apply/seller`
+- Local service / collection / fulfilment partner: `#/apply/partner`
+- Independent delivery rider / fleet: `#/apply/delivery`
+- Franchise / regional operator: `#/apply/franchise`
+
+Each is a five-step wizard: applicant type; organisation/contact; operating site/locality; role-specific activities/services/capacity; evidence readiness and consent. Each has required-field and multi-select validation, progress, previous/next controls, a field-by-field review, and a masked versioned payload preview.
+
+### Field and payload audit
+
+- The JSON Schema `registration-payload.schema.json` is versioned as `gramsetu-registration/1.1` and enumerates all five application types.
+- The schema's 64 role-specific profile properties were compared against the form implementation; all are represented. The UI contains 87 distinct field names across all shared and role-specific flows.
+- The browser suite validates every schema-required profile field on each of the five actual routes and validates the generated payload's root and nested `organisation`, `applicant`, `operating_site`, `evidence`, `consent` and `database_mapping` groups.
+- Email, mobile and WhatsApp values are masked in the review/payload preview. Raw contact fields are not included in the preview payload.
+- Local Partner vehicle capability is multi-select and serialises to an array. The `NONE` option cannot be combined with actual vehicle types.
+- Delivery vehicle selection conditionally requires driving-licence, RC and insurance readiness for motorised vehicles; bicycle-only selection does not require those fields.
+- Franchise territory `PINCODE` requires the visible Step-4 `requested_pincodes` input. The Step-3 actual operating-site pincode is kept independent.
+- Five route links, workspace entry points, district search, compact tricolour layout and mobile wizard interactions are covered.
+
+### Safe submission boundary
+
+This is an interactive frontend form, not a live registration intake. Browser submission generates only an in-memory `DRAFT_PREVIEW_ONLY` payload; the acceptance suite confirms that no non-GET/HEAD request is made. There are no file inputs or document uploads. The form explicitly warns users not to enter Aadhaar/PAN/bank details or upload private documents in the demo. No real application or seller/partner/franchise approval is created.
+
+### Database contract and current state
+
+- `REGISTRATION-FORM-DATA-CONTRACT-v1.0.md` defines the field-to-table mapping.
+- Migrations 0001-0003 are restored under `db/migrations/` to match the development database's applied migration ledger.
+- `db/proposed/0004_registration_intake.sql` defines the future intake envelope and append-only review events with RLS and explicit grants. It grants only authenticated `SELECT`/`INSERT`; there are no broad `UPDATE`/`DELETE` privileges. Narrow status transitions/withdrawal require a future server-controlled RPC.
+- Neon `marketplace-schema-dev` was inspected read-only: 0001-0003 are applied; `registration_intakes` and `registration_review_events` are absent. The 0004 migration is **proposed only and was not applied**. No database writes or applicant data were created.
+
+**Release boundary:** frontend registration is complete and browser-accepted; live authentication, secure document upload/storage, server-side intake API, reviewer RPC, organisation normalisation, private evidence verification and real applicant records remain backend/security work. Keep `production_ready=false`.

@@ -1,0 +1,918 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://manish91082-coder.github.io/gramsetu/marketplace/registration-payload.schema.json",
+  "title": "GramSetu Registration Preview Payload",
+  "description": "Versioned masked preview contract for Producer, Seller, Local Service Partner, Delivery Partner and Franchise applications. This is not an API submission contract; no data is stored by the frontend.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "application_type",
+    "client_state",
+    "organisation",
+    "applicant",
+    "operating_site",
+    "profile",
+    "evidence",
+    "consent",
+    "database_mapping",
+    "submission_note"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "gramsetu-registration/1.1"
+    },
+    "application_type": {
+      "type": "string",
+      "enum": [
+        "PRODUCER",
+        "SELLER",
+        "PARTNER",
+        "DELIVERY",
+        "FRANCHISE"
+      ]
+    },
+    "client_state": {
+      "const": "DRAFT_PREVIEW_ONLY"
+    },
+    "organisation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "organisation_type",
+        "public_name"
+      ],
+      "properties": {
+        "organisation_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "public_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "legal_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "business_stage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "public_reference_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      }
+    },
+    "applicant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applicant_type",
+        "representative_name",
+        "representative_role",
+        "contact_email_masked",
+        "contact_phone_masked",
+        "whatsapp_phone_masked",
+        "preferred_contact"
+      ],
+      "properties": {
+        "applicant_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "representative_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "representative_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contact_email_masked": {
+          "type": "string"
+        },
+        "contact_phone_masked": {
+          "type": "string"
+        },
+        "whatsapp_phone_masked": {
+          "type": "string"
+        },
+        "preferred_contact": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "operating_site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "village",
+        "block_or_tehsil",
+        "district",
+        "state"
+      ],
+      "properties": {
+        "site_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "address_summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "village": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gram_panchayat": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "block_or_tehsil": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "district": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Agar Malwa",
+            "Alirajpur",
+            "Anuppur",
+            "Ashoknagar",
+            "Balaghat",
+            "Barwani",
+            "Betul",
+            "Bhind",
+            "Bhopal",
+            "Burhanpur",
+            "Chhatarpur",
+            "Chhindwara",
+            "Damoh",
+            "Datia",
+            "Dewas",
+            "Dhar",
+            "Dindori",
+            "Guna",
+            "Gwalior",
+            "Harda",
+            "Indore",
+            "Jabalpur",
+            "Jhabua",
+            "Katni",
+            "Khandwa",
+            "Khargone",
+            "Maihar",
+            "Mandla",
+            "Mandsaur",
+            "Mauganj",
+            "Morena",
+            "Narmadapuram",
+            "Narsingpur",
+            "Neemuch",
+            "Niwari",
+            "Pandhurna",
+            "Panna",
+            "Raisen",
+            "Rajgarh",
+            "Ratlam",
+            "Rewa",
+            "Sagar",
+            "Satna",
+            "Sehore",
+            "Seoni",
+            "Shahdol",
+            "Shajapur",
+            "Sheopur",
+            "Shivpuri",
+            "Sidhi",
+            "Singrauli",
+            "Tikamgarh",
+            "Ujjain",
+            "Umaria",
+            "Vidisha",
+            null
+          ]
+        },
+        "state": {
+          "const": "Madhya Pradesh"
+        },
+        "pincode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[1-9][0-9]{5}$"
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "producer_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operating_divisions": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "division": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "activity_types": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "product_categories": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "product_examples": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "primary_products": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "production_summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "photo_rights": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "production_capacity": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "capacity_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sites_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "seasonality": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "food_handling": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fssai_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gst_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "udyam_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "storage_facilities": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seller_relationship": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seller_model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "brand_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "brand_authorisation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sku_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "daily_dispatch_capacity": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "fulfilment_mode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inventory_control": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "returns_handling": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pickup_hours": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seller_capacity_summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "partner_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "service_capabilities": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "service_districts": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "service_pincodes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "facility_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "premises_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "premises_area_sqft": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "vehicle_types": {
+          "type": [
+            "string",
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "vehicle_ownership": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vehicle_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "capacity_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "team_size": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "daily_capacity": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cold_chain": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "operating_hours": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "handling_capabilities": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "territory_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requested_territory_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requested_district": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requested_block": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requested_pincodes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "service_model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "franchise_services": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "experience_years": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 80
+        },
+        "available_capital_band": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "proposed_start_window": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "max_route_km": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "daily_deliveries": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "shift_hours": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 24
+        },
+        "operating_days": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "driving_licence_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vehicle_rc_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vehicle_insurance_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "smartphone_access": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "storage_capacity": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "available_document_types",
+        "upload_status"
+      ],
+      "properties": {
+        "available_document_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "pending_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "compliance_questions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "upload_status": {
+          "const": "NOT_ENABLED_SECURE_PORTAL_REQUIRED"
+        }
+      }
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "notice_version",
+        "application_processing",
+        "accuracy_declaration",
+        "approval_boundary_acknowledged",
+        "contact_followup_optional",
+        "public_profile_optional"
+      ],
+      "properties": {
+        "notice_version": {
+          "const": "GRAMSETU-REGISTRATION-DEMO-1.1"
+        },
+        "application_processing": {
+          "type": "boolean"
+        },
+        "accuracy_declaration": {
+          "type": "boolean"
+        },
+        "approval_boundary_acknowledged": {
+          "type": "boolean"
+        },
+        "contact_followup_optional": {
+          "type": "boolean"
+        },
+        "public_profile_optional": {
+          "type": "boolean"
+        }
+      }
+    },
+    "database_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "initial_intake",
+        "state",
+        "role_tables"
+      ],
+      "properties": {
+        "initial_intake": {
+          "const": "marketplace.registration_intakes"
+        },
+        "state": {
+          "const": "PROPOSED_NOT_CREATED_OR_APPLIED"
+        },
+        "role_tables": {
+          "type": "string"
+        }
+      }
+    },
+    "submission_note": {
+      "const": "No network request was sent. No application was stored. This is a masked, in-memory frontend preview only."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "application_type": {
+            "const": "PRODUCER"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "profile": {
+            "required": [
+              "producer_type",
+              "operating_divisions",
+              "division",
+              "activity_types",
+              "product_categories",
+              "product_examples",
+              "primary_products",
+              "production_summary",
+              "photo_rights",
+              "production_capacity",
+              "capacity_unit",
+              "sites_count",
+              "seasonality",
+              "food_handling",
+              "fssai_status",
+              "gst_status",
+              "udyam_status"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "application_type": {
+            "const": "SELLER"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "profile": {
+            "required": [
+              "seller_relationship",
+              "seller_model",
+              "operating_divisions",
+              "division",
+              "product_categories",
+              "primary_products",
+              "brand_status",
+              "brand_authorisation",
+              "photo_rights",
+              "sku_count",
+              "daily_dispatch_capacity",
+              "fulfilment_mode",
+              "inventory_control",
+              "returns_handling",
+              "gst_status",
+              "fssai_status"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "application_type": {
+            "const": "PARTNER"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "profile": {
+            "required": [
+              "partner_type",
+              "service_capabilities",
+              "service_districts",
+              "facility_type",
+              "premises_status",
+              "vehicle_types",
+              "capacity_notes",
+              "cold_chain",
+              "handling_capabilities"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "application_type": {
+            "const": "DELIVERY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "profile": {
+            "required": [
+              "vehicle_types",
+              "vehicle_ownership",
+              "vehicle_count",
+              "service_districts",
+              "max_route_km",
+              "daily_deliveries",
+              "shift_hours",
+              "operating_days",
+              "cold_chain",
+              "smartphone_access"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "application_type": {
+            "const": "FRANCHISE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "profile": {
+            "required": [
+              "territory_type",
+              "requested_territory_name",
+              "requested_district",
+              "service_model",
+              "franchise_services",
+              "premises_status",
+              "team_size",
+              "daily_capacity",
+              "experience_years",
+              "proposed_start_window",
+              "capacity_notes"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

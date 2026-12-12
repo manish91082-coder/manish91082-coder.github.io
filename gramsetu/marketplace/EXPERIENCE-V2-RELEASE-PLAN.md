@@ -64,3 +64,60 @@ Authentication, server-side producer submission, KYC/document upload, approved s
 5. After UX acceptance, continue the isolated backend/data stream for canonical taxonomy, locality/source registry and consent-gated producer onboarding.
 
 **Release state:** Experience v2 is merged to main, Pages deployment successful and main Chromium acceptance 22/22 PASS. Frontend simulation only; `production_ready=false`.
+
+---
+
+## Registration frontend completion — 12 December 2026
+
+**Workstream branch:** `gramsetu-frontend-finalization-v1`  
+**Main base when created:** `71d932f17615c53ef5f02dec92c41749573e4315`  
+**Tested code checkpoint:** `3e64ac5bd1f70d15ad255d9c1237100b224ce656`  
+**Browser run:** [48952114016](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48952114016) · **46/46 passed** desktop + mobile Chromium  
+**Evidence artifact:** [ID 16606938575](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48952114016/artifacts/16606938575), expires 26 December 2026.
+
+### Five registration journeys delivered
+
+- Producer / maker
+- Seller / shop / distributor
+- Local collection / fulfilment partner
+- Independent delivery rider / fleet
+- Franchise / regional operator
+
+Each route has a five-step workflow: applicant type; organisation and contact; operating location; role-specific product/service/capacity; evidence readiness and consent. Join hub, homepage/footer links and workspace tabs point to the corresponding journey.
+
+### Field and schema contract
+
+- JSON Schema version `gramsetu-registration/1.1`, with five application types.
+- 64 role-specific profile properties were cross-checked against the form controls; all schema-required profile fields exist on their corresponding UI.
+- 87 unique field keys exist across shared and role-specific forms.
+- Final payload test checks every schema-required root key; nested organisation, applicant, site, evidence, consent and database-mapping groups; and non-empty required profile data for all five applicant types.
+- Contact email/mobile/WhatsApp are masked in the review/payload preview. The preview excludes raw contact values.
+- Partner vehicle/transport types are multi-select and serialised as an array. `NONE` cannot be combined with actual vehicle types.
+- Delivery driving-licence, RC and insurance readiness is conditionally required for motorised vehicle choices.
+- Franchise PINCODE territory makes the Step-4 `requested_pincodes` field required. The Step-3 operating-site `pincode` remains independent.
+- All journeys include evidence-readiness checklists; no document upload is provided in this demo.
+
+### Privacy and submission boundary
+
+The UI produces only an in-memory, masked `DRAFT_PREVIEW_ONLY` payload. Browser tests assert that no non-GET/HEAD request is made. No personal data is posted, persisted to browser storage, sent to GitHub/Neon, or uploaded. The forms must not ask for real Aadhaar/PAN/bank identifiers or private documents in this demo.
+
+### Database target and migration status
+
+- The form-to-database map is documented in `REGISTRATION-FORM-DATA-CONTRACT-v1.0.md`.
+- `db/migrations/0001-0003` are restored as source files whose blob hashes reconcile to the development database migration ledger.
+- `db/proposed/0004_registration_intake.sql` defines an authenticated intake envelope and append-only review events. It explicitly revokes public/anonymous table access and grants authenticated SELECT/INSERT only, with RLS. There is no broad UPDATE/DELETE grant. Review status transitions and withdrawal need narrow server-controlled RPCs.
+- Neon project `gramsetu-media-catalog`, branch `marketplace-schema-dev`: versions 0001-0003 applied; registration intake/review tables absent. Migration 0004 is not applied. No database writes were performed.
+
+### Release gate
+
+The frontend registration suite is accepted at **46/46** on the tested code checkpoint. The documentation is being brought to the same release point; re-run the branch suite on the exact docs-inclusive head, inspect the complete diff against main, open a PR, then require main browser acceptance and Pages deployment. No real registration collection begins with this frontend-only release.
+
+### Next execution after frontend merge
+
+1. Merge only after the latest docs-inclusive branch run passes and the PR diff is reviewed.
+2. Run main-branch acceptance and GitHub Pages deployment; verify the public route/link map.
+3. Design authenticated application intake and reviewer APIs, strict RLS, status-transition/withdrawal RPCs and audit events.
+4. Add private document storage, explicit purpose-specific consent and retention/deletion controls.
+5. Only after security/privacy review enable real applications; maintain human approval for seller/origin/territory activation.
+
+**Release state:** Five-role registration frontend complete as a branch-preview/demo; PR/main release pending. Live submissions remain disabled; `production_ready=false`.

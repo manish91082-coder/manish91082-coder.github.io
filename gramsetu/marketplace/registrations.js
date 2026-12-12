@@ -89,6 +89,14 @@ const DOCS = {
     ["FACILITY_PHOTO","सुविधा / उपकरण का प्रमाण"],
     ["SAFETY_EQUIPMENT","सुरक्षा उपकरण / handling क्षमता का प्रमाण"]
   ],
+  delivery: [
+    ["VEHICLE_RC","वाहन RC (मोटर वाहन पर लागू होने पर)"],
+    ["VEHICLE_INSURANCE","वाहन बीमा (मोटर वाहन पर लागू होने पर)"],
+    ["DRIVING_LICENCE","ड्राइविंग लाइसेंस (मोटर वाहन चलाने पर)"],
+    ["VEHICLE_FITNESS","वाहन fitness प्रमाण (जहाँ लागू हो)"],
+    ["ADDRESS_PROOF","सेवा केंद्र / पते का प्रमाण"],
+    ["SAFETY_EQUIPMENT","सुरक्षा / handling उपकरण का प्रमाण"]
+  ],
   franchise: [
     ["ENTITY_REGISTRATION","व्यवसाय / संस्था पंजीकरण (जहाँ लागू हो)"],
     ["AUTHORITY_LETTER","अधिकृत प्रतिनिधि पत्र"],
@@ -124,6 +132,14 @@ const CONFIG = {
     orgTypes:[["LOCAL_PARTNER","स्थानीय सेवा पार्टनर"]],
     steps:["आवेदक","व्यवसाय और संपर्क","सेवा क्षेत्र","वाहन / सुविधा और क्षमता","प्रमाण और सहमति"],
     documents:DOCS.partner
+  },
+  delivery: {
+    code:"DELIVERY",
+    title:"डिलीवरी पार्टनर पंजीकरण",
+    subtitle:"स्वतंत्र delivery rider, bicycle / EV / वाहन fleet और स्थानीय last-mile delivery टीमों के लिए",
+    orgTypes:[["DELIVERY_PARTNER","डिलीवरी पार्टनर"],["LOCAL_PARTNER","स्थानीय सेवा संस्था"],["PROPRIETORSHIP","व्यक्तिगत / एकल व्यवसाय"],["PARTNERSHIP","साझेदारी / fleet"]],
+    steps:["आवेदक","संपर्क और संस्था","आधार क्षेत्र","वाहन और delivery क्षमता","प्रमाण और सहमति"],
+    documents:DOCS.delivery
   },
   franchise: {
     code:"FRANCHISE",
@@ -168,6 +184,20 @@ function choiceGroup(title, name, options, required, note) {
     '<small class="gs-reg-error" data-gs-reg-error-for="' + esc(name) + '" aria-live="polite"></small></fieldset>';
 }
 
+function districtChoiceGroup(title, name, districts, required, note) {
+  var options = (districts || []).map(function (district) {
+    return [district, district];
+  });
+  return '<fieldset class="gs-reg-choice-group gs-reg-district-group" data-gs-reg-choice-group="' + esc(name) + '"' + (required ? ' data-required="true"' : '') + '>' +
+    '<legend>' + esc(title) + (required ? ' *' : '') + '</legend>' +
+    '<input type="search" class="gs-reg-district-search" data-gs-reg-district-search placeholder="जिला खोजें…" aria-label="जिला सूची खोजें">' +
+    '<div class="gs-reg-choice-grid gs-reg-district-options">' + options.map(function (item) {
+      return '<label class="gs-reg-choice" data-gs-reg-district-option data-search="' + esc(item[0].toLowerCase()) + '"><input type="checkbox" name="' + esc(name) + '[]" value="' + esc(item[0]) + '"><span>' + esc(item[1]) + '</span></label>';
+    }).join("") + '</div>' +
+    (note ? '<small class="gs-reg-help">' + esc(note) + '</small>' : '') +
+    '<small class="gs-reg-error" data-gs-reg-error-for="' + esc(name) + '" aria-live="polite"></small></fieldset>';
+}
+
 function stepPanel(index, title, hint, body) {
   return '<section class="gs-reg-step-panel" data-gs-reg-step-panel="' + index + '"' + (index === 1 ? '' : ' hidden') + '>' +
     '<div class="gs-reg-step-heading"><div><p class="gs-kicker">चरण ' + index + '</p><h3>' + esc(title) + '</h3><p>' + esc(hint) + '</p></div><span class="gs-reg-required-note">* जरूरी जानकारी</span></div>' +
@@ -185,10 +215,12 @@ function applicantStep(config) {
 }
 
 function organisationStep(kind, config) {
-  return field("व्यवसाय / संस्था का सार्वजनिक नाम", "public_name", "text", null, "ग्राहक को जो नाम दिखेगा", true, 'maxlength="160"') +
-    field("कानूनी नाम (यदि अलग हो)", "legal_name", "text", null, "दस्तावेज़ में दर्ज कानूनी नाम", false, 'maxlength="180"') +
-    field("ईमेल संपर्क (Demo placeholder)", "contact_email", "email", null, "demo@example.com", true, 'autocomplete="email"') +
-    field("मोबाइल संपर्क (Demo placeholder)", "contact_phone", "tel", null, "9876543210 (केवल उदाहरण)", true, 'inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel"') +
+  return field("व्यवसाय / संस्था का सार्वजनिक नाम", "public_name", "text", null, "ग्राहक को जो नाम दिखेगा", true, 'maxlength="160" autocomplete="organization"') +
+    field("कानूनी / पंजीकृत नाम", "legal_name", "text", null, "दस्तावेज़ में दर्ज नाम; लागू न हो तो खाली छोड़ें", false, 'maxlength="180"') +
+    field("ईमेल संपर्क (सिर्फ Demo उदाहरण)", "contact_email", "email", null, "demo@example.com", true, 'autocomplete="email"') +
+    field("मोबाइल संपर्क (सिर्फ Demo उदाहरण)", "contact_phone", "tel", null, "9876543210 (काल्पनिक उदाहरण)", true, 'inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel"') +
+    field("WhatsApp संपर्क (वैकल्पिक Demo)", "whatsapp_phone", "tel", null, "काल्पनिक 10 अंकों का उदाहरण", false, 'inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel"') +
+    field("संपर्क का पसंदीदा माध्यम", "preferred_contact", "select", [["PHONE","फोन"],["WHATSAPP","WhatsApp"],["EMAIL","ईमेल"]], "", true) +
     field("व्यवसाय / संस्था की प्रकृति", "business_stage", "select", [
       ["NEW","नया व्यवसाय / शुरुआत"],["OPERATING","पहले से चल रहा है"],["PILOT","सीमित Pilot"],["EXPANDING","विस्तार करना चाहते हैं"]
     ], "", true) +
@@ -196,46 +228,65 @@ function organisationStep(kind, config) {
 }
 
 function locationStep(kind, districts) {
-  var siteLabel = kind === "producer" ? "उत्पादन स्थल का नाम" : kind === "seller" ? "दुकान / Pickup स्थल का नाम" : kind === "franchise" ? "प्रस्तावित कार्यालय / केंद्र का नाम" : "सेवा केंद्र / गोदाम का नाम";
-  var villageLabel = kind === "producer" ? "गाँव / उत्पादन locality" : "गाँव / कस्बा / locality";
-  var siteRequired = kind === "seller" || kind === "partner";
-  return field(siteLabel, "site_name", "text", null, "स्थल / इकाई का नाम", siteRequired) +
+  var siteLabel = kind === "producer" ? "उत्पादन स्थल का नाम" : kind === "seller" ? "दुकान / Pickup स्थल का नाम" : kind === "franchise" ? "प्रस्तावित कार्यालय / केंद्र का नाम" : kind === "delivery" ? "Home base / Dispatch point" : "सेवा केंद्र / गोदाम का नाम";
+  var villageLabel = kind === "producer" ? "गाँव / उत्पादन locality" : "गाँव / शहर / कस्बा / locality";
+  var siteRequired = ["seller","partner","delivery"].includes(kind);
+  var addressRequired = ["seller","partner","delivery"].includes(kind);
+  return field(siteLabel, "site_name", "text", null, "स्थल / इकाई का नाम", siteRequired, 'maxlength="160"') +
     field(villageLabel, "village", "text", null, "गाँव, वार्ड या कस्बा", true, 'maxlength="120"') +
-    field("ग्राम पंचायत / वार्ड", "gram_panchayat", "text", null, "जहाँ लागू हो", false) +
-    field("ब्लॉक / तहसील", "block_or_tehsil", "text", null, "ब्लॉक / तहसील", false) +
+    field("ग्राम पंचायत / वार्ड", "gram_panchayat", "text", null, "जहाँ लागू हो", false, 'maxlength="120"') +
+    field("ब्लॉक / तहसील", "block_or_tehsil", "text", null, "ब्लॉक / तहसील", true, 'maxlength="120"') +
     field("जिला", "district", "select", (districts || []).map(function (d) { return [d,d]; }), "", true) +
     field("राज्य", "state", "select", [["Madhya Pradesh","मध्य प्रदेश"]], "", true) +
-    field("पिनकोड", "pincode", "text", null, "6 अंकों का पिनकोड", siteRequired, 'inputmode="numeric" pattern="[0-9]{6}" maxlength="6" data-gs-reg-conditional-pincode') +
-    field("पूरा स्थल / Pickup पता (Demo placeholder)", "site_address_summary", "textarea", null, "मकान/सड़क/लैंडमार्क का काल्पनिक उदाहरण; असली निजी पता न लिखें", siteRequired, 'maxlength="500"') +
-    '<div class="gs-reg-full gs-reg-note">जिला और locality चुने जाने से सेवा उपलब्धता, territory allocation या उत्पाद की origin verification अपने आप प्रमाणित नहीं होती।</div>';
+    field("पिनकोड", "pincode", "text", null, "6 अंकों का Demo पिनकोड", addressRequired, 'inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" data-gs-reg-conditional-pincode') +
+    field("पूरा स्थल / Pickup पता (Demo placeholder)", "site_address_summary", "textarea", null, "केवल काल्पनिक पता; वास्तविक निजी पता न लिखें", addressRequired, 'maxlength="500"') +
+    '<div class="gs-reg-full gs-reg-note">जिला और locality चयन से serviceability, territory allocation या उत्पाद की origin verification अपने आप प्रमाणित नहीं होती। इस UI preview में वास्तविक निजी पता न भरें।</div>';
 }
 
-function operatingStep(kind) {
+function operatingStep(kind, districts) {
   if (kind === "producer") {
     return field("उत्पादक का प्रकार", "producer_type", "select", PRODUCER_TYPES, "", true) +
-      field("उत्पाद विभाग", "division", "select", DIVISIONS, "", true) +
-      choiceGroup("आप कौन-से काम वास्तव में करते हैं?", "activity_types", ACTIVITIES, true, "एक से अधिक चुन सकते हैं; जो काम खुद नहीं करते, उसे न चुनें।") +
+      choiceGroup("आप किन product divisions में काम करते हैं?", "operating_divisions", DIVISIONS, true, "एक से अधिक लागू हों तो चुनें।") +
+      field("मुख्य उत्पाद विभाग", "division", "select", DIVISIONS, "", true) +
+      choiceGroup("मुख्य उत्पाद श्रेणियाँ", "product_categories", [
+        ["grains","अनाज / मिलेट्स"],["pulses","दालें / प्रोटीन"],["spices","मसाले / तेल"],["produce","फल / सब्ज़ियाँ"],["dairy","डेयरी"],["local-food","स्थानीय खाद्य"],["gobar","गोबर आधारित"],["homecare","घरेलू उपयोग"],["crafts","हस्तशिल्प"],["textiles","हैंडलूम"],["rural-enterprise","अन्य ग्रामीण उद्यम"]
+      ], true, "अपने वास्तविक उत्पाद वर्ग चुनें।") +
+      choiceGroup("आप कौन-से काम वास्तव में करते हैं?", "activity_types", ACTIVITIES, true, "जो काम खुद नहीं करते, उसे न चुनें।") +
       field("उत्पाद / फसल / कारीगरी के उदाहरण", "product_examples", "textarea", null, "एक या अधिक उत्पाद के नाम और प्रकार", true, 'maxlength="1400"') +
+      field("मुख्य उत्पादों का विस्तृत विवरण", "primary_products", "textarea", null, "किस्म, सामग्री, पैक size और मुख्य विशेषता; कोई अप्रमाणित दावा नहीं", true, 'maxlength="1800"') +
       field("उत्पादन प्रक्रिया का सार", "production_summary", "textarea", null, "कैसे उगाते / बनाते / प्रोसेस / पैक करते हैं?", true, 'maxlength="1800"') +
-      field("मासिक / मौसमी क्षमता का विवरण", "capacity_summary", "textarea", null, "मात्रा और इकाई के साथ अनुमान; अभी केवल Demo", false, 'maxlength="900"') +
-      field("मौसमी उपलब्धता", "seasonality", "select", [["YEAR_ROUND","पूरे वर्ष"],["SEASONAL","मौसमी"],["MADE_TO_ORDER","Order मिलने पर बनाते हैं"],["IRREGULAR","अभी नियमित नहीं"]], "", true) +
+      field("उत्पाद तस्वीर / content अधिकार स्थिति", "photo_rights", "select", [["OWNED","मेरी / हमारी बनाई तस्वीर"],["LICENSED","लिखित अनुमति / licence है"],["NEED_PERMISSION","अनुमति लेना बाकी है"],["NOT_READY","तस्वीर अभी तैयार नहीं"]], "", true) +
+      field("सामान्य उत्पादन क्षमता (संख्या)", "production_capacity", "number", null, "जैसे 250", true, 'min="0.01" max="100000000" step="0.01"') +
+      field("क्षमता की इकाई", "capacity_unit", "select", [["KG_PER_MONTH","किलो / माह"],["QUINTAL_PER_MONTH","क्विंटल / माह"],["TON_PER_MONTH","टन / माह"],["UNITS_PER_MONTH","पीस / माह"],["LITRE_PER_DAY","लीटर / दिन"],["SEASONAL","मौसमी / फसल आधारित"]], "", true) +
+      field("उत्पादन / कार्यस्थलों की संख्या", "sites_count", "number", null, "जैसे 1", true, 'min="1" max="10000" step="1"') +
+      field("मौसमी उपलब्धता", "seasonality", "select", [["YEAR_ROUND","पूरे वर्ष"],["SEASONAL","मौसमी"],["MADE_TO_ORDER","Order मिलने पर"],["HARVEST_WINDOW","फसल / कटाई के समय"]], "", true) +
+      field("क्या खाद्य / पेय उत्पाद संभालते हैं?", "food_handling", "select", [["YES","हाँ"],["NO","नहीं"],["NOT_APPLICABLE","लागू नहीं"]], "", true) +
+      field("FSSAI स्थिति (जहाँ लागू हो)", "fssai_status", "select", [["LICENSED","लाइसेंस / पंजीकरण उपलब्ध"],["APPLIED","आवेदन किया है"],["NOT_YET","अभी नहीं है"],["NOT_APPLICABLE","लागू नहीं"]], "", true) +
+      field("GST स्थिति", "gst_status", "select", [["REGISTERED","पंजीकृत"],["NOT_REGISTERED","पंजीकृत नहीं"],["APPLIED","आवेदन किया है"],["REVIEW_REQUIRED","लागू होने की जाँच बाकी"]], "", true) +
+      field("Udyam / MSME स्थिति", "udyam_status", "select", [["REGISTERED","पंजीकृत"],["NOT_REGISTERED","पंजीकृत नहीं"],["APPLIED","आवेदन किया है"],["NOT_APPLICABLE","लागू नहीं"],["UNSURE","जानकारी नहीं"]], "", true) +
       field("भंडारण / पैकिंग सुविधा", "storage_facilities", "textarea", null, "कमरा, गोदाम, शीत भंडारण, पैकिंग आदि; जो लागू हो", false, 'maxlength="700"');
   }
   if (kind === "seller") {
     return field("आप किसके उत्पाद बेचेंगे?", "seller_relationship", "select", [
       ["OWN_MANUFACTURE","अपने बनाए उत्पाद"],["PRODUCER_GROUP","किसान / SHG / FPO से"],["DISTRIBUTOR","अधिकृत वितरक"],["LOCAL_RETAIL","स्थानीय दुकान / Retail"],["MIXED","एक से अधिक स्रोत"]
     ], "", true) +
-      field("उत्पाद विभाग", "division", "select", DIVISIONS, "", true) +
-      field("कौन-सी उत्पाद श्रेणियाँ बेचेंगे?", "selling_categories", "textarea", null, "उदाहरण: खाद्य, मसाले, हस्तशिल्प, हैंडलूम", true, 'maxlength="1200"') +
-      field("Pickup / Dispatch का तरीका", "fulfilment_mode", "select", [
-        ["SELLER_DISPATCH","अपने स्थान से Dispatch"],["STORE_DISPATCH","स्थानीय दुकान / स्टोर से"],["PARTNER_HANDOVER","GramSetu स्वीकृत पार्टनर को सौंपना"],["CUSTOMER_PICKUP","ग्राहक Pickup"],["MADE_TO_ORDER","Order के बाद बनाना"]
-      ], "", true) +
-      field("GST स्थिति", "gst_status", "select", [
-        ["REGISTERED","GST पंजीकृत"],["NOT_REGISTERED","GST पंजीकरण नहीं"],["EXEMPT_OR_NOT_APPLICABLE","छूट / लागू नहीं (कारण बाद में जाँचा जाएगा)"],["UNSURE","समझने / जाँचने में सहायता चाहिए"]
-      ], "", true) +
-      field("Food business / FSSAI स्थिति", "fssai_status", "select", [
-        ["LICENSED","लाइसेंस उपलब्ध"],["APPLIED","आवेदन किया है"],["NOT_APPLICABLE","लागू नहीं"],["UNSURE","लागू होता है या नहीं, जाँच बाकी"]
-      ], "", true) +
+      field("विक्रेता मॉडल", "seller_model", "select", [["OWN_BRAND","अपना ब्रांड"],["RESELLER","Reseller / Retail"],["DISTRIBUTOR","अधिकृत वितरक"],["PRODUCER_GROUP","उत्पादक समूह"],["MIXED","मिश्रित मॉडल"]], "", true) +
+      choiceGroup("आप किन divisions में बेचेंगे?", "operating_divisions", DIVISIONS, true) +
+      field("मुख्य उत्पाद विभाग", "division", "select", DIVISIONS, "", true) +
+      choiceGroup("कौन-सी उत्पाद श्रेणियाँ बेचेंगे?", "product_categories", [
+        ["grains","अनाज / मिलेट्स"],["pulses","दालें"],["spices","मसाले"],["produce","फल / सब्ज़ियाँ"],["dairy","डेयरी"],["local-food","स्थानीय खाद्य"],["homecare","होम केयर"],["crafts","हस्तशिल्प"],["textiles","हैंडलूम"],["rural-enterprise","अन्य"]
+      ], true) +
+      field("उत्पाद / ब्रांड portfolio का विवरण", "primary_products", "textarea", null, "उत्पाद नाम, किस्म, pack size, source और range", true, 'maxlength="1800"') +
+      field("ब्रांड / trademark स्थिति", "brand_status", "select", [["OWN_BRAND","अपना ब्रांड"],["AUTHORISED_BRAND","अधिकृत brand"],["UNBRANDED","बिना brand"],["MIXED","मिश्रित"],["NOT_SURE","जाँच आवश्यक"]], "", true) +
+      field("जहाँ जरूरी हो, बेचने / वितरण की अनुमति", "brand_authorisation", "select", [["AVAILABLE","अनुमति उपलब्ध"],["PENDING","अनुमति लेना बाकी"],["NOT_APPLICABLE","लागू नहीं"],["NOT_SURE","जाँच आवश्यक"]], "", true) +
+      field("उत्पाद फोटो / content अधिकार", "photo_rights", "select", [["OWNED","अपनी / स्वयं बनाई तस्वीर"],["LICENSED","लिखित अनुमति है"],["NEED_PERMISSION","अनुमति बाकी"],["NOT_READY","तस्वीर तैयार नहीं"]], "", true) +
+      field("लगभग कितने अलग SKU / उत्पाद?", "sku_count", "number", null, "जैसे 25", true, 'min="1" max="1000000" step="1"') +
+      field("प्रतिदिन कितने पैक / ऑर्डर तैयार कर सकते हैं?", "daily_dispatch_capacity", "number", null, "जैसे 40", true, 'min="1" max="1000000" step="1"') +
+      field("Pickup / Dispatch का तरीका", "fulfilment_mode", "select", [["SELLER_DISPATCH","अपने स्थान से Dispatch"],["STORE_DISPATCH","स्थानीय दुकान / स्टोर से"],["PARTNER_HANDOVER","स्वीकृत पार्टनर को सौंपना"],["CUSTOMER_PICKUP","ग्राहक Pickup"],["MADE_TO_ORDER","Order के बाद बनाना"]], "", true) +
+      field("Stock का रिकॉर्ड कैसे रखते हैं?", "inventory_control", "select", [["DIGITAL","Software / Excel"],["REGISTER","Register / लिखित रिकॉर्ड"],["MANUAL","मौखिक / मैनुअल"],["MIXED","मिश्रित"],["NOT_READY","अभी व्यवस्था नहीं"]], "", true) +
+      field("Returns / शिकायत संभालने की व्यवस्था", "returns_handling", "select", [["READY","प्रक्रिया उपलब्ध"],["NEEDS_SETUP","व्यवस्था बनानी है"],["NOT_APPLICABLE","अभी लागू नहीं"]], "", true) +
+      field("GST स्थिति", "gst_status", "select", [["REGISTERED","GST पंजीकृत"],["NOT_REGISTERED","GST पंजीकरण नहीं"],["EXEMPT_OR_NOT_APPLICABLE","छूट / लागू नहीं; जाँच बाकी"],["UNSURE","समझने में सहायता चाहिए"]], "", true) +
+      field("Food business / FSSAI स्थिति", "fssai_status", "select", [["LICENSED","लाइसेंस उपलब्ध"],["APPLIED","आवेदन किया है"],["NOT_APPLICABLE","लागू नहीं"],["UNSURE","लागू होने की जाँच बाकी"]], "", true) +
       field("दुकान / Pickup का सामान्य समय", "pickup_hours", "text", null, "जैसे: सोमवार-शनिवार, 10 से 6", false) +
       field("वर्तमान पैकिंग / स्टॉक व्यवस्था", "seller_capacity_summary", "textarea", null, "भंडारण, पैकिंग, कितने SKU सँभाल सकते हैं", false, 'maxlength="1000"');
   }
@@ -244,29 +295,55 @@ function operatingStep(kind) {
       choiceGroup("आप कौन-सी सेवाएँ दे सकते हैं?", "service_capabilities", [
         ["PICKUP","कलेक्शन / Pickup"],["LOCAL_STORE","स्थानीय स्टोर"],["PACKING","पैकिंग"],["FULFILMENT","Fulfilment"],["LAST_MILE_DELIVERY","Last-mile delivery"],["CUSTOMER_HANDOVER","ग्राहक को सुपुर्दगी"],["CUSTOMER_SUPPORT","स्थानीय ग्राहक सहायता"]
       ], true, "सिर्फ वही सेवाएँ चुनें जिनकी वास्तविक व्यवस्था है।") +
-      field("वाहन का प्रकार (लागू होने पर)", "vehicle_types", "select", [
-        ["NONE","वाहन आधारित सेवा नहीं"],["TWO_WHEELER","दो पहिया"],["THREE_WHEELER","तीन पहिया"],["FOUR_WHEELER","चार पहिया"],["LIGHT_COMMERCIAL","हल्का मालवाहक"],["MULTIPLE","एक से अधिक प्रकार"]
-      ], "", true) +
+      districtChoiceGroup("कौन-कौन से जिले सेवा दे सकते हैं?", "service_districts", districts, true, "एक या अधिक जिले चुनें; चयन से सेवा सक्रिय नहीं होती।") +
+      field("सेवा PIN Code (वैकल्पिक)", "service_pincodes", "textarea", null, "एक या अधिक 6-digit PIN; comma या नई line से अलग करें", false, 'maxlength="1200"') +
+      field("सुविधा / केंद्र का प्रकार", "facility_type", "select", [["COLLECTION_POINT","कलेक्शन पॉइंट"],["LOCAL_STORE","स्थानीय स्टोर"],["FULFILMENT_CENTRE","Fulfilment केंद्र"],["WAREHOUSE","गोदाम"],["MOBILE_TEAM","चलती सेवा टीम"],["NONE","स्थायी सुविधा नहीं"]], "", true) +
+      field("परिसर की स्थिति", "premises_status", "select", [["OWNED","स्वयं का"],["RENTED","किराए पर"],["LEASED","लीज़ पर"],["SHARED","साझा"],["NOT_READY","अभी तय नहीं"]], "", true) +
+      field("परिसर का क्षेत्रफल (वर्ग फुट)", "premises_area_sqft", "number", null, "जैसे 500", false, 'min="0" max="10000000" step="1"') +
+      choiceGroup("कौन-से वाहन / परिवहन विकल्प उपलब्ध हैं?", "vehicle_types", [["NONE","वाहन की आवश्यकता नहीं"],["BICYCLE","साइकिल"],["TWO_WHEELER","दो पहिया"],["E_RICKSHAW","ई-रिक्शा"],["THREE_WHEELER","लोडिंग ऑटो"],["CAR","कार"],["VAN","वैन"],["LIGHT_COMMERCIAL","हल्का मालवाहक"],["TRUCK","ट्रक"]], true, "एक से अधिक वाहन प्रकार चुनें। बिना वाहन सेवा के लिए केवल पहला विकल्प चुनें।") +
       field("वाहन / टीम / उपकरण की क्षमता", "capacity_notes", "textarea", null, "उदाहरण: वाहन की संख्या, स्टाफ, पैकिंग क्षेत्र, handling उपकरण", true, 'maxlength="1400"') +
       field("टीम में काम करने वाले लोगों की संख्या", "team_size", "number", null, "जैसे 2", false, 'min="0" max="10000" step="1"') +
-      field("काम के दिन और समय", "service_hours", "text", null, "जैसे: सप्ताह में 6 दिन, सुबह 9 से शाम 7", false) +
-      field("विशेष handling क्षमता", "handling_capabilities", "select", [
-        ["AMBIENT","सामान्य / Ambient सामान"],["FRAGILE","नाज़ुक सामान"],["PERISHABLE","नाशवान वस्तु (नियम/उपकरण जाँच के बाद)"],["COLD_CHAIN","Cold-chain (प्रमाण और उपकरण जरूरी)"],["MIXED","एक से अधिक"]
-      ], "", true);
+      field("प्रतिदिन सेवा क्षमता", "daily_capacity", "number", null, "जैसे 30 parcel / collection", false, 'min="0" max="1000000" step="1"') +
+      field("Cold-chain / तापमान नियंत्रण", "cold_chain", "select", [["YES","हाँ, प्रमाण / उपकरण उपलब्ध"],["NO","नहीं"],["PLANNED","योजना में"],["NOT_APPLICABLE","लागू नहीं"]], "", true) +
+      field("काम के दिन और समय", "operating_hours", "text", null, "जैसे: सोमवार-शनिवार, सुबह 9 से शाम 7", false) +
+      field("विशेष handling क्षमता", "handling_capabilities", "select", [["AMBIENT","सामान्य / Ambient सामान"],["FRAGILE","नाज़ुक सामान"],["PERISHABLE","नाशवान वस्तु"],["COLD_CHAIN","Cold-chain"],["MIXED","एक से अधिक"]], "", true);
+  }
+  if (kind === "delivery") {
+    return choiceGroup("कौन-से वाहन उपलब्ध हैं?", "vehicle_types", [["BICYCLE","साइकिल / गैर-मोटर"],["TWO_WHEELER","मोटरसाइकिल / स्कूटर"],["E_RICKSHAW","ई-रिक्शा"],["THREE_WHEELER","लोडिंग ऑटो"],["CAR","कार"],["VAN","वैन"],["LIGHT_COMMERCIAL","छोटा मालवाहक"],["TRUCK","ट्रक"]], true, "यदि motor vehicle चुनते हैं तो लागू licence/RC/insurance readiness बताएँ।") +
+      field("वाहन किसके स्वामित्व / व्यवस्था में हैं?", "vehicle_ownership", "select", [["SELF_OWNED","स्वयं के"],["FAMILY_OWNED","परिवार के"],["LEASED","लीज़ / किराए पर"],["EMPLOYER_FLEET","कंपनी / fleet के"],["MIXED","मिश्रित"],["NOT_READY","अभी तय नहीं"]], "", true) +
+      field("उपलब्ध वाहनों की संख्या", "vehicle_count", "number", null, "जैसे 1", true, 'min="1" max="10000" step="1"') +
+      districtChoiceGroup("कौन-कौन से जिले cover करेंगे?", "service_districts", districts, true, "एक या अधिक जिले चुनें।") +
+      field("Service PIN Code (वैकल्पिक)", "service_pincodes", "textarea", null, "एक या अधिक PIN code", false, 'maxlength="1200"') +
+      field("एक तरफ अधिकतम सेवा दूरी (किमी)", "max_route_km", "number", null, "जैसे 15", true, 'min="1" max="1000" step="1"') +
+      field("प्रतिदिन सम्भाली जा सकने वाली डिलीवरी", "daily_deliveries", "number", null, "जैसे 25", true, 'min="1" max="100000" step="1"') +
+      field("प्रतिदिन उपलब्ध काम के घंटे", "shift_hours", "number", null, "जैसे 8", true, 'min="1" max="24" step="1"') +
+      choiceGroup("कौन-से दिन उपलब्ध हैं?", "operating_days", [["MON","सोमवार"],["TUE","मंगलवार"],["WED","बुधवार"],["THU","गुरुवार"],["FRI","शुक्रवार"],["SAT","शनिवार"],["SUN","रविवार"]], true) +
+      field("Cold-chain / तापमान नियंत्रित डिलीवरी", "cold_chain", "select", [["YES","हाँ, सुविधा / प्रमाण उपलब्ध"],["NO","नहीं"],["PLANNED","योजना में"],["NOT_APPLICABLE","लागू नहीं"]], "", true) +
+      field("वैध driving licence readiness", "driving_licence_status", "select", [["AVAILABLE","उपलब्ध"],["PENDING","प्रक्रिया में"],["NOT_APPLICABLE","Non-motor vehicle / लागू नहीं"],["NOT_READY","अभी उपलब्ध नहीं"]], "", false) +
+      field("वाहन RC readiness", "vehicle_rc_status", "select", [["AVAILABLE","उपलब्ध"],["PENDING","प्रक्रिया में"],["NOT_APPLICABLE","Non-motor vehicle / लागू नहीं"],["NOT_READY","अभी उपलब्ध नहीं"]], "", false) +
+      field("वाहन बीमा readiness", "vehicle_insurance_status", "select", [["AVAILABLE","उपलब्ध"],["PENDING","प्रक्रिया में"],["NOT_APPLICABLE","Non-motor vehicle / लागू नहीं"],["NOT_READY","अभी उपलब्ध नहीं"]], "", false) +
+      field("GPS / ऐप चलाने के लिए smartphone", "smartphone_access", "select", [["YES","हाँ"],["SHARED","साझा"],["NO","नहीं"],["PLANNED","व्यवस्था करेंगे"]], "", true) +
+      field("काम का समय / shift", "operating_hours", "text", null, "जैसे: सुबह 9 से शाम 6", false);
   }
   return field("प्रस्तावित क्षेत्र का प्रकार", "territory_type", "select", TERRITORY_TYPES, "", true) +
     field("प्रस्तावित क्षेत्र / जिला / locality का नाम", "requested_territory_name", "text", null, "क्षेत्र का नाम; यह अभी allocation नहीं है", true, 'maxlength="180"') +
-    field("प्रस्तावित सेवा मॉडल", "service_model", "select", [
-      ["STATE_OPERATIONS","राज्य संचालन समन्वय"],["REGIONAL_COORDINATION","क्षेत्र / डिवीजन संचालन"],["DISTRICT_OPERATIONS","जिला संचालन"],["BLOCK_FULFILMENT","ब्लॉक / तहसील Fulfilment"],["VILLAGE_STORE","गाँव / वार्ड / स्थानीय स्टोर"],["COLLECTION_NETWORK","कलेक्शन नेटवर्क"],["DELIVERY_NETWORK","डिलीवरी नेटवर्क"],["MIXED_SERVICES","एक से अधिक सेवाएँ"]
-    ], "", true) +
-    choiceGroup("आप कौन-सी जिम्मेदारियाँ सँभाल सकते हैं?", "franchise_services", [
-      ["PRODUCER_COORDINATION","उत्पादक / विक्रेता समन्वय"],["COLLECTION","कलेक्शन"],["STORAGE","भंडारण"],["PACKING","पैकिंग"],["FULFILMENT","Fulfilment"],["LOCAL_DELIVERY","स्थानीय डिलीवरी"],["CUSTOMER_SUPPORT","ग्राहक सहायता"],["LOCAL_TRAINING","स्थानीय प्रशिक्षण"]
-    ], true) +
-    field("स्थानीय टीम, परिसर और अनुभव", "capacity_notes", "textarea", null, "सुविधा, टीम आकार, स्थानीय नेटवर्क, पूर्व अनुभव और संचालन योजना", true, 'maxlength="1800"') +
-    field("प्रस्तावित शुरुआत की समय-सीमा", "proposed_start_window", "select", [
-      ["IMMEDIATE_AFTER_APPROVAL","जाँच और स्वीकृति के बाद"],["WITHIN_30_DAYS","30 दिन के भीतर"],["WITHIN_90_DAYS","90 दिन के भीतर"],["EXPLORATORY","अभी केवल जानकारी / रुचि"]
-    ], "", true) +
-    '<div class="gs-reg-full gs-reg-note">कोई Franchise fee, deposit, royalty, guaranteed income, ROI या territory exclusivity यहाँ घोषित नहीं की गई है। ये शर्तें unit economics, owner approval और कानूनी agreement के बाद ही तय होंगी।</div>';
+    field("प्रस्तावित जिला", "requested_district", "select", (districts || []).map(function (d) { return [d,d]; }), "", true) +
+    field("प्रस्तावित ब्लॉक / तहसील", "requested_block", "text", null, "जहाँ लागू हो", false, 'maxlength="120"') +
+    field("प्रस्तावित PIN Code क्षेत्र", "requested_pincodes", "textarea", null, "एक या अधिक PIN code; optional", false, 'maxlength="1000"') +
+    field("प्रस्तावित सेवा मॉडल", "service_model", "select", [["STATE_OPERATIONS","राज्य संचालन समन्वय"],["REGIONAL_COORDINATION","क्षेत्र / डिवीजन संचालन"],["DISTRICT_OPERATIONS","जिला संचालन"],["BLOCK_FULFILMENT","ब्लॉक / तहसील Fulfilment"],["VILLAGE_STORE","गाँव / वार्ड / स्थानीय स्टोर"],["COLLECTION_NETWORK","कलेक्शन नेटवर्क"],["DELIVERY_NETWORK","डिलीवरी नेटवर्क"],["MIXED_SERVICES","एक से अधिक सेवाएँ"]], "", true) +
+    choiceGroup("आप कौन-सी जिम्मेदारियाँ सँभाल सकते हैं?", "franchise_services", [["PRODUCER_COORDINATION","उत्पादक / विक्रेता समन्वय"],["COLLECTION","कलेक्शन"],["STORAGE","भंडारण"],["PACKING","पैकिंग"],["FULFILMENT","Fulfilment"],["LOCAL_DELIVERY","स्थानीय डिलीवरी"],["CUSTOMER_SUPPORT","ग्राहक सहायता"],["LOCAL_TRAINING","स्थानीय प्रशिक्षण"]], true) +
+    field("परिसर की स्थिति", "premises_status", "select", [["OWNED","स्वयं का"],["RENTED","किराए पर"],["LEASED","लीज़ पर"],["SHARED","साझा"],["TO_BE_IDENTIFIED","अभी तय करना है"]], "", true) +
+    field("परिसर का क्षेत्रफल (वर्ग फुट)", "premises_area_sqft", "number", null, "जैसे 800", false, 'min="0" max="10000000" step="1"') +
+    field("भंडारण / गोदाम क्षमता", "storage_capacity", "textarea", null, "जगह, storage प्रकार, तापमान नियंत्रण; यदि लागू हो", false, 'maxlength="1000"') +
+    field("उपलब्ध टीम सदस्य", "team_size", "number", null, "जैसे 5", true, 'min="1" max="100000" step="1"') +
+    field("प्रतिदिन सम्भाली जा सकने वाली सेवा / ऑर्डर क्षमता", "daily_capacity", "number", null, "जैसे 50", true, 'min="1" max="1000000" step="1"') +
+    field("समान कारोबार / संचालन का अनुभव (वर्ष)", "experience_years", "number", null, "जैसे 2; नया हो तो 0", true, 'min="0" max="80" step="1"') +
+    field("स्थापना हेतु संसाधन का अनुमान (वैकल्पिक)", "available_capital_band", "select", [["NOT_DISCLOSED","अभी साझा नहीं करना"],["LOW","सीमित संसाधन"],["MEDIUM","मध्यम संसाधन"],["HIGH","विस्तृत संसाधन"],["TO_BE_ASSESSED","बाद में जाँचेंगे"]], "", false) +
+    choiceGroup("उपलब्ध वाहन (वैकल्पिक)", "vehicle_types", [["BICYCLE","साइकिल"],["TWO_WHEELER","दो पहिया"],["E_RICKSHAW","ई-रिक्शा"],["THREE_WHEELER","लोडिंग ऑटो"],["FOUR_WHEELER","कार"],["VAN","वैन"],["LIGHT_COMMERCIAL","हल्का मालवाहक"]], false) +
+    field("काम के सामान्य समय", "operating_hours", "text", null, "जैसे सोमवार-शनिवार, 9 से 6", false) +
+    field("प्रस्तावित शुरुआत की समय-सीमा", "proposed_start_window", "select", [["IMMEDIATE_AFTER_APPROVAL","जाँच और स्वीकृति के बाद"],["WITHIN_30_DAYS","30 दिन के भीतर"],["WITHIN_90_DAYS","90 दिन के भीतर"],["EXPLORATORY","अभी केवल जानकारी / रुचि"]], "", true) +
+    field("स्थानीय टीम, परिसर और अनुभव का सार", "capacity_notes", "textarea", null, "स्थानीय नेटवर्क, सुविधा, टीम और संचालन योजना", true, 'maxlength="1800"') +
+    '<div class="gs-reg-full gs-reg-note">कोई Franchise fee, deposit, royalty, guaranteed income, ROI या territory exclusivity यहाँ घोषित नहीं की गई है। ये शर्तें unit economics, owner approval और कानूनी agreement के बाद ही तय होंगी। प्रस्तावित क्षेत्र अभी केवल preference है, territory allocation नहीं।</div>';
 }
 
 function documentStep(config) {
@@ -277,12 +354,14 @@ function documentStep(config) {
 }
 
 function reviewStep() {
-  return '<div class="gs-reg-full gs-reg-note"><b>आवेदन जमा करने से पहले जाँचें।</b> अगला बटन local preview बनाएगा; अभी कोई वास्तविक registration request, account, territory assignment या seller approval नहीं बनेगा।</div>' +
+  return '<div class="gs-reg-full gs-reg-note"><b>आवेदन जमा करने से पहले जाँचें।</b> यह केवल local preview है; कोई वास्तविक registration request, account, territory assignment या seller approval नहीं बनेगा।</div>' +
     '<div class="gs-reg-review" data-gs-reg-review aria-live="polite"><strong>Preview अभी तैयार नहीं है</strong><p>पिछले चरणों की जानकारी भरकर आगे आएँ।</p></div>' +
-    '<label class="gs-reg-consent"><input type="checkbox" name="consent_application_processing" value="GRANTED" required><span>मैं पुष्टि करता/करती हूँ कि दिए गए Demo विवरण सत्य हैं और भविष्य में वास्तविक आवेदन के लिए अलग privacy notice पढ़कर सहमति आवश्यक होगी। *</span></label>' +
-    '<label class="gs-reg-consent"><input type="checkbox" name="consent_contact_followup" value="GRANTED" required><span>मैं आवेदन के संबंध में संपर्क किए जाने की सहमति देता/देती हूँ। यह केवल Demo consent है; कोई message नहीं भेजा जाएगा। *</span></label>' +
-    '<label class="gs-reg-consent optional"><input type="checkbox" name="consent_public_profile" value="GRANTED"><span>भविष्य में स्वीकृत सार्वजनिक प्रोफ़ाइल के बारे में मुझे अलग से विकल्प दिखाया जाए। अभी कोई public profile प्रकाशित नहीं होगी।</span></label>' +
-    '<input type="hidden" name="notice_version" value="GRAMSETU-REGISTRATION-DEMO-1.0">';
+    '<label class="gs-reg-consent"><input type="checkbox" name="consent_application_processing" value="GRANTED" required><span>मैं समझता/समझती हूँ कि भविष्य में वास्तविक आवेदन के लिए अलग privacy notice पढ़कर, उद्देश्य और retention समझकर सहमति देनी होगी। यह demo consent वास्तविक data processing शुरू नहीं करता। *</span></label>' +
+    '<label class="gs-reg-consent"><input type="checkbox" name="consent_accuracy_declaration" value="GRANTED" required><span>मैं पुष्टि करता/करती हूँ कि demo preview में दर्ज जानकारी काल्पनिक है और भविष्य के वास्तविक आवेदन में सही जानकारी देने की जिम्मेदारी मेरी होगी। *</span></label>' +
+    '<label class="gs-reg-consent"><input type="checkbox" name="consent_approval_boundary" value="ACKNOWLEDGED" required><span>मैं समझता/समझती हूँ कि आवेदन करने से seller verification, origin approval, franchise territory, partner approval या delivery assignment अपने आप स्वीकृत नहीं होता। *</span></label>' +
+    '<label class="gs-reg-consent optional"><input type="checkbox" name="consent_contact_followup" value="GRANTED"><span>आवेदन चालू होने पर मैं स्थिति संबंधी संपर्क / सूचना प्राप्त करना चाहूँगा/चाहूँगी। यह वैकल्पिक है।</span></label>' +
+    '<label class="gs-reg-consent optional"><input type="checkbox" name="consent_public_profile" value="GRANTED"><span>भविष्य में स्वीकृत सार्वजनिक प्रोफ़ाइल दिखाने का विकल्प अलग से प्राप्त करना चाहूँगा/चाहूँगी। अभी कोई public profile प्रकाशित नहीं होगी।</span></label>' +
+    '<input type="hidden" name="notice_version" value="GRAMSETU-REGISTRATION-DEMO-1.1">';
 }
 
 function buildStepFields(kind, districts) {
@@ -296,7 +375,7 @@ function buildStepFields(kind, districts) {
     stepPanel(1, "आवेदक का प्रकार", "किसकी ओर से और किस भूमिका में आवेदन है, यह स्पष्ट करें।", applicantStep(CONFIG[kind])),
     stepPanel(2, "व्यवसाय / संस्था और संपर्क", "सार्वजनिक नाम, कानूनी नाम और authorised representative की जानकारी।", organisationStep(kind, CONFIG[kind])),
     stepPanel(3, "काम का वास्तविक स्थान", "वह locality बताएँ जहाँ उत्पादन, दुकान, कार्यालय या सेवा केंद्र वास्तव में स्थित है।", location),
-    stepPanel(4, "काम, उत्पाद, सेवाएँ और क्षमता", "सिर्फ अपने वास्तविक काम और उपलब्ध क्षमता चुनें।", operatingStep(kind)),
+    stepPanel(4, "काम, उत्पाद, सेवाएँ और क्षमता", "सिर्फ अपने वास्तविक काम और उपलब्ध क्षमता चुनें।", operatingStep(kind, districts)),
     stepPanel(5, "प्रमाण की तैयारी और सहमति", "किस दस्तावेज़ की जरूरत पड़ सकती है, यह दर्ज करें; अभी कोई upload नहीं।", documentStep(CONFIG[kind]) + reviewStep())
   ];
 }
@@ -333,12 +412,24 @@ function readForm(form) {
 
 function updateConditionalRequirements(form) {
   var territory = form.querySelector('[name="territory_type"]');
-  var pincode = form.querySelector('[name="pincode"]');
-  if (!territory || !pincode) return;
-  var required = territory.value === "PINCODE";
-  pincode.required = required;
-  var label = form.querySelector('label[for="gs-reg-pincode"]');
-  if (label) label.innerHTML = "पिनकोड" + (required ? ' <span aria-hidden="true">*</span>' : '');
+  var requestedPincodes = form.querySelector('[name="requested_pincodes"]');
+  if (territory && requestedPincodes) {
+    var pinRequired = territory.value === "PINCODE";
+    requestedPincodes.required = pinRequired;
+    var requestedPincodesLabel = form.querySelector('label[for="gs-reg-requested_pincodes"]');
+    if (requestedPincodesLabel) requestedPincodesLabel.innerHTML = "प्रस्तावित PIN Code क्षेत्र" + (pinRequired ? ' <span aria-hidden="true">*</span>' : '');
+  }
+  var vehicleGroup = form.querySelector('[data-gs-reg-choice-group="vehicle_types"]');
+  if (form.getAttribute("data-gs-registration") === "delivery" && vehicleGroup) {
+    var motorised = Array.prototype.slice.call(vehicleGroup.querySelectorAll('input[type="checkbox"]:checked'))
+      .some(function (input) { return input.value !== "BICYCLE"; });
+    ["driving_licence_status","vehicle_rc_status","vehicle_insurance_status"].forEach(function (name) {
+      var control = form.querySelector('[name="' + name + '"]');
+      if (control) control.required = motorised;
+      var label = form.querySelector('label[for="gs-reg-' + name + '"]');
+      if (label) label.innerHTML = label.textContent.replace(/\s*\*\s*$/, "") + (motorised ? ' <span aria-hidden="true">*</span>' : '');
+    });
+  }
 }
 
 function validateStep(form, step) {
@@ -391,8 +482,110 @@ function showStep(form, step) {
     else item.removeAttribute("aria-current");
   });
   var heading = form.querySelector('[data-gs-reg-step-panel="' + current + '"] h3');
-  if (heading) heading.setAttribute("tabindex", "-1"), heading.focus({ preventScroll: true });
-  form.scrollIntoView({ behavior:"smooth", block:"start" });
+  if (heading) {
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
+  }
+  var mobile = window.matchMedia && window.matchMedia("(max-width: 600px)").matches;
+  var stickyHeader = document.querySelector(".site-header");
+  var stickyHeight = stickyHeader ? stickyHeader.getBoundingClientRect().height : 0;
+  var activeAction = current === max ? submit : next;
+  if (activeAction) {
+    activeAction.scrollIntoView({ behavior: mobile ? "auto" : "smooth", block: "center", inline: "nearest" });
+    var actionRect = activeAction.getBoundingClientRect();
+    var safeTop = stickyHeight + 14;
+    if (actionRect.top < safeTop) {
+      window.scrollBy({ top: actionRect.top - safeTop, behavior: "auto" });
+    }
+  } else {
+    var scrollTarget = form.closest(".gs-reg-wizard-wrap") || form;
+    scrollTarget.scrollIntoView({ behavior: mobile ? "auto" : "smooth", block: "center" });
+  }
+}
+
+function maskEmail(value) {
+  var text = String(value || "");
+  var at = text.indexOf("@");
+  if (at < 1) return text ? "••••" : "नहीं दिया";
+  var local = text.slice(0, at);
+  return local.slice(0,1) + "•••@" + text.slice(at + 1);
+}
+function maskPhone(value) {
+  var digits = String(value || "").replace(/\D/g, "");
+  return digits ? "••••••" + digits.slice(-4) : "नहीं दिया";
+}
+function buildPreviewPayload(data, kind) {
+  var applicationTypes = {producer:"PRODUCER",seller:"SELLER",partner:"PARTNER",delivery:"DELIVERY",franchise:"FRANCHISE"};
+  var sharedApplicant = ["applicant_type","representative_name","representative_role","contact_email","contact_phone","whatsapp_phone","preferred_contact"];
+  var sharedOrganisation = ["organisation_type","public_name","legal_name","business_stage","public_reference_url"];
+  var sharedSite = ["site_name","village","gram_panchayat","block_or_tehsil","district","state","pincode","site_address_summary"];
+  var excluded = new Set(sharedApplicant.concat(sharedOrganisation,sharedSite,["documents_available","documents_pending_notes","compliance_questions","consent_application_processing","consent_accuracy_declaration","consent_approval_boundary","consent_contact_followup","consent_public_profile","notice_version"]));
+  var numericKeys = new Set(["production_capacity","sites_count","sku_count","daily_dispatch_capacity","team_size","daily_capacity","vehicle_count","max_route_km","daily_deliveries","shift_hours","premises_area_sqft","experience_years"]);
+  var profile = {};
+  Object.keys(data).forEach(function (key) {
+    if (excluded.has(key)) return;
+    var value = data[key];
+    if (numericKeys.has(key)) {
+      var parsed = value === "" || value == null ? null : Number(value);
+      profile[key] = parsed == null || Number.isNaN(parsed) ? null : parsed;
+    } else {
+      profile[key] = value;
+    }
+  });
+  var docs = data.documents_available || [];
+  if (!Array.isArray(docs)) docs = [docs];
+  return {
+    schema_version:"gramsetu-registration/1.1",
+    application_type:applicationTypes[kind] || "PRODUCER",
+    client_state:"DRAFT_PREVIEW_ONLY",
+    organisation:{
+      organisation_type:data.organisation_type || null,
+      public_name:data.public_name || null,
+      legal_name:data.legal_name || null,
+      business_stage:data.business_stage || null,
+      public_reference_url:data.public_reference_url || null
+    },
+    applicant:{
+      applicant_type:data.applicant_type || null,
+      representative_name:data.representative_name || null,
+      representative_role:data.representative_role || null,
+      contact_email_masked:maskEmail(data.contact_email),
+      contact_phone_masked:maskPhone(data.contact_phone),
+      whatsapp_phone_masked:maskPhone(data.whatsapp_phone),
+      preferred_contact:data.preferred_contact || null
+    },
+    operating_site:{
+      site_name:data.site_name || null,
+      address_summary:data.site_address_summary || null,
+      village:data.village || null,
+      gram_panchayat:data.gram_panchayat || null,
+      block_or_tehsil:data.block_or_tehsil || null,
+      district:data.district || null,
+      state:data.state || null,
+      pincode:data.pincode || null
+    },
+    profile:profile,
+    evidence:{
+      available_document_types:docs,
+      pending_notes:data.documents_pending_notes || null,
+      compliance_questions:data.compliance_questions || null,
+      upload_status:"NOT_ENABLED_SECURE_PORTAL_REQUIRED"
+    },
+    consent:{
+      notice_version:data.notice_version || "GRAMSETU-REGISTRATION-DEMO-1.1",
+      application_processing:data.consent_application_processing === "GRANTED",
+      accuracy_declaration:data.consent_accuracy_declaration === "GRANTED",
+      approval_boundary_acknowledged:data.consent_approval_boundary === "ACKNOWLEDGED",
+      contact_followup_optional:data.consent_contact_followup === "GRANTED",
+      public_profile_optional:data.consent_public_profile === "GRANTED"
+    },
+    database_mapping:{
+      initial_intake:"marketplace.registration_intakes",
+      state:"PROPOSED_NOT_CREATED_OR_APPLIED",
+      role_tables:"Populate only after authenticated intake, operations review and role-specific approval"
+    },
+    submission_note:"No network request was sent. No application was stored. This is a masked, in-memory frontend preview only."
+  };
 }
 
 function makeReview(data, kind, form) {
@@ -415,8 +608,8 @@ function makeReview(data, kind, form) {
         var legend = group ? group.querySelector("legend") : null;
         label = legend ? legend.textContent.replace(/\s*\*\s*$/, "").trim() : key;
         var checked = group ? Array.from(group.querySelectorAll('input[type="checkbox"]:checked')).map(function (node) {
-          var text = node.closest(".gs-reg-choice");
-          return text ? text.querySelector("span").textContent.trim() : node.value;
+          var choice = node.closest(".gs-reg-choice");
+          return choice ? choice.querySelector("span").textContent.trim() : node.value;
         }) : [];
         value = checked.length ? checked.join(" · ") : "कुछ नहीं चुना";
       } else if (element.type === "checkbox") {
@@ -430,17 +623,15 @@ function makeReview(data, kind, form) {
           var selected = Array.from(element.selectedOptions || []).filter(function (option) { return option.value; });
           value = selected.length ? selected.map(function (option) { return option.textContent.trim(); }).join(" · ") : "नहीं चुना";
         } else if (element.type === "hidden") {
+          if (key !== "notice_version") return;
+          label = "Form schema version";
           value = element.value;
-          if (key === "notice_version") label = "Form schema version";
         } else {
           value = String(element.value || "").trim() || "नहीं दिया";
         }
-        if (key === "contact_email" && value !== "नहीं दिया") {
-          value = String(data.contact_email || "").replace(/^(.).+(@.*)$/, "$1•••$2");
-        }
-        if (key === "contact_phone" && value !== "नहीं दिया") {
-          value = "••••••" + String(data.contact_phone || "").slice(-4);
-        }
+        if (key === "contact_email" && value !== "नहीं दिया") value = maskEmail(data.contact_email);
+        if (key === "contact_phone" && value !== "नहीं दिया") value = maskPhone(data.contact_phone);
+        if (key === "whatsapp_phone" && value !== "नहीं दिया") value = maskPhone(data.whatsapp_phone);
       }
       rows.push([label, value]);
     });
@@ -448,7 +639,9 @@ function makeReview(data, kind, form) {
       rows.map(function (item) { return '<div><dt>' + esc(item[0]) + '</dt><dd>' + esc(item[1]) + '</dd></div>'; }).join("") +
       '</dl></section>';
   });
-  html += '<div class="gs-reg-note"><b>आगे का workflow:</b> Secure login → application intake → evidence review → site / product verification → human decision → approved role / territory setup. इस preview से इनमें से कोई चरण शुरू नहीं हुआ। ईमेल और मोबाइल को preview में mask किया गया है।</div>';
+  html += '<div class="gs-reg-note"><b>आगे का workflow:</b> Secure login → application intake → evidence review → site / product verification → human decision → approved role / territory setup. इस preview से इनमें से कोई चरण शुरू नहीं हुआ। संपर्क विवरण mask किए गए हैं।</div>';
+  var safePayload = buildPreviewPayload(data, kind);
+  html += '<details class="gs-reg-payload-preview"><summary>पूरा masked data payload / database mapping देखें</summary><pre>' + esc(JSON.stringify(safePayload, null, 2)) + '</pre></details>';
   return html;
 }
 
@@ -486,10 +679,33 @@ export function initRegistrationInteractions() {
   document.addEventListener("change", function (event) {
     var form = event.target.closest("form[data-gs-registration]");
     if (!form) return;
-    if (event.target.name === "territory_type") updateConditionalRequirements(form);
+    if (event.target.name === "territory_type" ||
+        (["delivery","partner"].includes(form.getAttribute("data-gs-registration")) && event.target.closest('[data-gs-reg-choice-group="vehicle_types"]'))) {
+      if (form.getAttribute("data-gs-registration") === "partner") {
+        var vehicleGroup = event.target.closest('[data-gs-reg-choice-group="vehicle_types"]');
+        var selectedVehicle = event.target;
+        var noneOption = vehicleGroup && vehicleGroup.querySelector('input[value="NONE"]');
+        if (noneOption && selectedVehicle.name === "vehicle_types[]" && selectedVehicle.checked) {
+          if (selectedVehicle.value === "NONE") {
+            vehicleGroup.querySelectorAll('input[name="vehicle_types[]"]').forEach(function (input) { if (input !== selectedVehicle) input.checked = false; });
+          } else {
+            noneOption.checked = false;
+          }
+        }
+      }
+      updateConditionalRequirements(form);
+    }
     refreshReview(form);
   });
   document.addEventListener("input", function (event) {
+    var search = event.target.closest("[data-gs-reg-district-search]");
+    if (search) {
+      var group = search.closest("[data-gs-reg-choice-group]");
+      var query = search.value.toLocaleLowerCase();
+      group.querySelectorAll("[data-gs-reg-district-option]").forEach(function (option) {
+        option.hidden = option.getAttribute("data-search").indexOf(query) < 0;
+      });
+    }
     var form = event.target.closest("form[data-gs-registration]");
     if (form) refreshReview(form);
   });

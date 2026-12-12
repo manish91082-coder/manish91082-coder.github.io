@@ -2,7 +2,7 @@ name: GramSetu Marketplace Browser QA
 
 on:
   push:
-    branches: [main, gramsetu-marketplace-experience-v2, gramsetu-marketplace-visual-audit-fix-v1]
+    branches: [main, gramsetu-marketplace-experience-v2, gramsetu-marketplace-visual-audit-fix-v1, gramsetu-frontend-registration-completion-v1, gramsetu-registration-mobile-tap-fix-v1, gramsetu-frontend-finalization-v1]
     paths:
       - "gramsetu/marketplace/**"
       - ".github/workflows/gramsetu-marketplace-browser-e2e.yml"
@@ -24,7 +24,7 @@ jobs:
       options: --ipc=host
     timeout-minutes: 20
     steps:
-      - name: Checkout canonical main
+      - name: Checkout triggering branch ref
         uses: actions/checkout@v4
 
       - name: Install pinned browser test dependencies

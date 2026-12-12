@@ -380,3 +380,61 @@ img,svg{max-width:100%}
  .region-shell .workspace-banner{border-bottom-width:3px}
  .region-shell .region-theme-card{padding:14px}
 }
+
+/* Mobile workspace: prevent grid min-content from widening the viewport and moving taps off-screen. */
+@media(max-width:760px){
+  body,#app-root,#app-main{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+  .page-shell.region-shell{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+  .workspace-layout{
+    display:grid;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+  }
+  .workspace-layout>*,
+  .workspace-side,
+  .workspace-content{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  .workspace-side nav{
+    display:flex;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-x:contain;
+  }
+  .workspace-side nav a{flex:0 0 auto;min-width:max-content}
+  .workspace-banner,.region-theme-card,#gs-workspace-experience,
+  #gs-workspace-experience .gs-ops-shell,
+  #gs-workspace-experience .gs-reg-wizard-wrap,
+  #gs-workspace-experience .gs-reg-form,
+  #gs-workspace-experience .gs-reg-step-panel{
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  #gs-workspace-experience .gs-reg-form-grid,
+  #gs-workspace-experience .gs-reg-form-grid>*,
+  #gs-workspace-experience .gs-reg-choice-group,
+  #gs-workspace-experience .gs-reg-actions{
+    min-width:0;
+    max-width:100%;
+    box-sizing:border-box;
+  }
+  #gs-workspace-experience .gs-reg-field input,
+  #gs-workspace-experience .gs-reg-field select,
+  #gs-workspace-experience .gs-reg-field textarea{
+    min-width:0;
+    max-width:100%;
+    box-sizing:border-box;
+  }
+}

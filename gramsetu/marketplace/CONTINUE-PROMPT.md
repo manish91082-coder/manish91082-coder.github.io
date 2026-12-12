@@ -17,7 +17,11 @@ Repository: `manish91082-coder/manish91082-coder.github.io`
    - `gramsetu/marketplace/EXPERIENCE-V2-RELEASE-PLAN.md`
    - `gramsetu/marketplace/QA-REPORT.md`
    - `gramsetu/marketplace/README.md`
-2. Inspect the active marketplace branch `gramsetu-marketplace-experience-v2` and compare its HEAD/diff against current `main`.
+   - `gramsetu/marketplace/REGISTRATION-FORM-DATA-CONTRACT-v1.0.md`
+   - `gramsetu/marketplace/registration-payload.schema.json`
+   - `gramsetu/marketplace/registrations.js`
+   - `gramsetu/marketplace/db/proposed/0004_registration_intake.sql` (read-only; do not apply without a separate reviewed backend task)
+2. Inspect the active frontend-finalization branch `gramsetu-frontend-finalization-v1` and compare its HEAD/diff against current `main`. Registration code must remain isolated from the legacy image pipeline.
 3. Inspect the latest GitHub Actions run for the branch and read full job logs, not only the green/red badge.
 4. Inspect the latest public URL after a merge/deploy. Do not claim deployment or acceptance without evidence.
 
@@ -72,29 +76,56 @@ Experience v2 adds:
 - Expanded Playwright desktop/mobile coverage for every dashboard tab and the image review gallery.
 - All real transaction endpoints remain disabled.
 
-## Latest verified checkpoint — 11 December 2026
+## Latest verified checkpoint — 12 December 2026
 
-- Canonical main merge commit: `2b10aafef54e438c663d466d459cbc8bd654de33`.
-- PR #2 is merged: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/2
-- GitHub Pages deployment run `48818584412`: success.
-- Main browser run `48818586853`: **22/22 passed** on Desktop Chromium and Mobile Chromium emulation.
-- Evidence artifact ID `16539597322`, expires 25 December 2026.
-- Public fetch after deployment succeeded for `experience.css`, `experience.js` and `image-review-manifest.json`, alongside the marketplace HTML shell.
-- Six role workspaces and every role tab are populated; 58 route matrix (3 divisions + 55 district pages) passes.
-- Operations image-review gallery renders and browser-loads all 28 SKU-matched WebP preview candidates.
-- All 28 images still have `rights_status=PENDING_REVIEW`; human-approved = 0, production-eligible = 0. Preview-only in Operations; do not use them in consumer listings or advertising.
-- `gramsetu/index.html` and the image pipeline status/continuity/workers remain unchanged.
-- The main browser suite ran against a local Pages mirror of the checked-out main commit. The separate GitHub Pages deployment workflow passed; keep those evidence types distinct.
+### Existing published experience
+- Experience v2 + legacy hosted-image visual audit are already on main. The existing marketplace UI, SVG logo, tricolour/approved colour styling, 584 legacy image preview library and 579 exact SKU image matches remain unchanged by the registration frontend branch.
+- Existing live URL: https://manish91082-coder.github.io/gramsetu/marketplace/
+- Old image-operations dashboard `gramsetu/index.html` and image pipeline are a separate workstream and must not be changed.
+
+### Registration frontend finalization
+- Main base when the integration branch was created: `71d932f17615c53ef5f02dec92c41749573e4315`.
+- Current work branch: `gramsetu-frontend-finalization-v1`.
+- Last browser-accepted code SHA: `3e64ac5bd1f70d15ad255d9c1237100b224ce656`.
+- GitHub Actions run: [48952114016](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48952114016), **46/46 passed** across Desktop Chromium and Mobile Chromium emulation.
+- Evidence artifact: [gramsetu-marketplace-browser-qa · ID 16606938575](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48952114016/artifacts/16606938575), retained until 26 December 2026.
+- The latest branch also contains registration documentation updates; rerun CI on the exact docs-inclusive branch HEAD before opening/merging the PR.
+
+### Five registration journeys
+- Producer: `#/apply/producer`
+- Seller / shop / distributor: `#/apply/seller`
+- Local collection / fulfilment partner: `#/apply/partner`
+- Independent delivery rider / fleet: `#/apply/delivery`
+- Franchise / regional operator: `#/apply/franchise`
+
+Each journey is a five-step, Hindi-first wizard with required validation, role-specific fields/capacity, district choices, evidence readiness and consent, a field-by-field review and masked schema 1.1 payload. Join hub and workspace tabs expose all five routes.
+
+### Verified field and interaction coverage
+- Schema: `gramsetu/marketplace/registration-payload.schema.json`, version `gramsetu-registration/1.1`.
+- The 64 role-specific profile properties in the schema are represented in the forms; 87 unique field keys are present across shared and role-specific fields.
+- The browser suite validates actual generated payload values for all five roles, including root keys, nested organisation/applicant/site/evidence/consent/database-mapping groups and required profile values.
+- Email/mobile/WhatsApp are masked in the review/payload preview; no raw contact values are included.
+- Local Partner can select multiple vehicle types. Its payload preserves an array; `NONE` is exclusive.
+- Delivery driving-licence/RC/insurance readiness is conditional on motorised vehicle selection.
+- Franchise territory `PINCODE` makes the visible Step-4 `requested_pincodes` field required. The Step-3 actual operating-site pincode remains independent.
+- The form submits only an in-memory `DRAFT_PREVIEW_ONLY` preview. Browser acceptance confirms no non-GET/HEAD registration requests; there is no document upload.
+
+### Database reality and safety boundary
+- Neon project: `gramsetu-media-catalog`; development branch: `marketplace-schema-dev` (`br-fancy-credit-bitdm3xt`).
+- Schema migration ledger 0001-0003 is present/applied. `registration_intakes` and `registration_review_events` are not yet created.
+- `db/proposed/0004_registration_intake.sql` is proposal-only, with RLS and explicit authenticated SELECT/INSERT grants. It does not grant broad UPDATE/DELETE; future status/withdrawal transitions require narrow server-controlled RPCs.
+- No Neon writes or registration records were created. Do not apply 0004 as part of a frontend-only task.
+- Real contact/identity/bank data and private documents must not be submitted through this demo. Seller activation, origin approval, franchise allocation and delivery assignment remain human-controlled.
 
 ## Immediate next execution sequence
 
-1. Resume from the latest main HEAD and read this prompt, project master continuity/status, release plan and QA report first.
-2. Execute **P2-004**: review Axe output and manually verify screen-reader labels, keyboard focus order, contrast, Devanagari, reduced motion and mobile touch targets.
-3. Obtain owner feedback on the actual public desktop/mobile visual hierarchy, Hindi terms, divisions, localized colours and dashboards; record accepted or deferred v1.1 changes.
-4. Test on physical Android/iOS devices and WebKit/Safari where available. Do not claim Chromium emulation equals physical-device acceptance.
-5. After UX acceptance, proceed to isolated backend/data work: canonical taxonomy, locality/source registry and consent-gated producer onboarding. Keep image pipeline isolated.
-6. Keep real identity documents, bank details, real seller activation, live prices/stock, checkout, payments, courier and AI backend disabled until their own security/privacy/legal/operational gates pass.
-7. Update QA report, release plan, continuation prompt, project master continuity and status with exact commit/test evidence after every milestone. Keep `production_ready=false`.
+1. Fetch the current main SHA and current branch SHA. Inspect the complete diff; it must remain within the marketplace frontend, registration schema/contract/migrations and dedicated browser QA workflow. No image-pipeline or legacy-dashboard edits.
+2. Run the browser suite on the exact docs-inclusive branch HEAD; read the full job log and retain its evidence artifact.
+3. Open a PR from `gramsetu-frontend-finalization-v1` to `main`. Resolve mergeability/checks; do not merge unless branch and PR acceptance are green.
+4. After merge, run main-branch browser acceptance and GitHub Pages deployment. Verify all five public registration routes and links using the published main snapshot; keep workflow evidence distinct from direct URL fetch results.
+5. Update project master continuity/status, QA report, release plan, README and this prompt with the merge SHA, exact test run and Pages deployment run.
+6. Next backend-only phase: authenticated application intake API, identity derived from auth context, RLS, narrow review/status-transition RPCs, append-only reviewer/audit events, private document storage, consent retention/deletion, rate limiting and idempotency. Apply migrations only after separate code review and isolated branch tests.
+7. Preserve human approval for seller/origin/territory activation. Keep `production_ready=false` until legal, privacy, security, fulfilment, payment and production QA gates pass.
 
 ## Canonical links
 
@@ -103,5 +134,8 @@ Experience v2 adds:
 - Master Continuity: https://github.com/manish91082-coder/manish91082-coder.github.io/blob/main/gramsetu/PROJECT-MASTER-CONTINUITY.md
 - Master Status: https://github.com/manish91082-coder/manish91082-coder.github.io/blob/main/gramsetu/PROJECT-MASTER-STATUS.json
 - Image pipeline plan (read-only reference during marketplace work): https://github.com/manish91082-coder/manish91082-coder.github.io/blob/main/gramsetu/NEXT-EXECUTION-1000-IMAGE-PLAN.md
+
+- Registration form / database contract: https://github.com/manish91082-coder/manish91082-coder.github.io/blob/main/gramsetu/marketplace/REGISTRATION-FORM-DATA-CONTRACT-v1.0.md
+- Registration payload schema: https://github.com/manish91082-coder/manish91082-coder.github.io/blob/main/gramsetu/marketplace/registration-payload.schema.json
 
 **Execution principle:** resume from the newest verified GitHub artifact and completed test, not from chat memory or assumptions. No project drift. No false production claims.
