@@ -182,7 +182,7 @@
     }else if(f.type==="textarea"){
       control='<textarea class="gs-reg-control" id="'+id+'" name="'+name+'" rows="3" placeholder="'+esc(f.placeholder||"")+'"'+required+'></textarea>';
     }else if(f.type==="checks"){
-      control='<div class="gs-reg-check-grid" data-reg-group="'+name+'"'+(f.requiredGroup?' data-reg-required-group="true"':"")+'>'+(f.options||[]).map(o=>'<label class="gs-reg-check"><input type="checkbox" name="'+name+'" value="'+esc(o[0])+'"><span>'+esc(o[1])+'</span></label>').join("")+'</div>';
+      control='<div class="gs-reg-check-grid" id="'+id+'" role="group" aria-labelledby="gs-reg-label-'+name+'" data-reg-group="'+name+'"'+(f.requiredGroup?' data-reg-required-group="true"':"")+'>'+(f.options||[]).map(o=>'<label class="gs-reg-check"><input type="checkbox" name="'+name+'" value="'+esc(o[0])+'"><span>'+esc(o[1])+'</span></label>').join("")+'</div>';
     }else if(f.type==="check"){
       control='<label class="gs-reg-consent"><input type="checkbox" id="'+id+'" name="'+name+'" value="true"'+required+'><span>'+label+'</span></label>';
       return '<div class="'+cls+'">'+control+hint+'</div>';
@@ -200,7 +200,8 @@
       if(f.readonly)attrs.push("readonly");
       control='<input class="gs-reg-control" id="'+id+'" name="'+name+'" '+attrs.join(" ")+required+'>';
     }
-    return '<div class="'+cls+'"><label for="'+id+'">'+label+(f.required?' <i aria-hidden="true">*</i>':"")+'</label>'+control+hint+'</div>';
+    const labelMarkup=f.type==="checks" ? '<span class="gs-reg-field-label" id="gs-reg-label-'+name+'">'+label+(f.requiredGroup?' <i aria-hidden="true">*</i>':"")+'</span>' : '<label for="'+id+'">'+label+(f.required?' <i aria-hidden="true">*</i>':"")+'</label>';
+    return '<div class="'+cls+'">'+labelMarkup+control+hint+'</div>';
   }
   function buildFieldset(fields){
     return '<div class="gs-reg-grid">'+fields.map(fieldHTML).join("")+'</div>';
@@ -284,7 +285,8 @@
   function validateAll(form){
     const panels=[...form.querySelectorAll("[data-reg-panel]")];
     for(let i=0;i<panels.length;i++){
-      if(!validatePanel(panels[i])){showStep(form,i);const invalid=panels[i].querySelector(":invalid");if(invalid)invalid.focus();return false;}
+      showStep(form,i);
+      if(!validatePanel(panels[i])){const invalid=panels[i].querySelector(":invalid");if(invalid){invalid.focus();invalid.reportValidity();}return false;}
     }
     return true;
   }
