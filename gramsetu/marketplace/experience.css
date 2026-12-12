@@ -429,3 +429,54 @@
  .gs-reg-actions{scroll-margin-top:132px;scroll-margin-bottom:calc(124px + env(safe-area-inset-bottom))}
  .gs-reg-actions [data-gs-reg-next],.gs-reg-actions [data-gs-reg-prev],.gs-reg-actions [data-gs-reg-submit]{scroll-margin-top:132px;scroll-margin-bottom:calc(124px + env(safe-area-inset-bottom))}
 }
+
+/* P2-004 readability pass: compact density without micro-type. */
+.gs-reg-step-indicator small{font-size:11px;line-height:1.3}
+.gs-reg-step-heading h3{font-size:16px;line-height:1.3}
+.gs-reg-step-heading p{font-size:12px;line-height:1.5}
+.gs-reg-required-note{font-size:11px}
+.gs-reg-field label,.gs-reg-choice-group legend{font-size:12px;line-height:1.4}
+.gs-reg-field input,.gs-reg-field select,.gs-reg-field textarea{min-height:40px;font-size:13px;line-height:1.45}
+.gs-reg-field .gs-reg-error,.gs-reg-error{font-size:11px;line-height:1.4}
+.gs-reg-note{font-size:12px;line-height:1.6}
+.gs-reg-choice{font-size:12px;line-height:1.45;min-height:38px}
+.gs-reg-step-count{font-size:11px}
+.gs-reg-review-heading{font-size:13px}
+.gs-reg-review-heading span{font-size:11px}
+.gs-reg-review-list dt{font-size:11px}
+.gs-reg-review-list dd{font-size:12px;line-height:1.45}
+.gs-reg-consent{font-size:12px;line-height:1.55}
+.gs-reg-result{font-size:13px;line-height:1.6}
+.gs-reg-footnote{font-size:11px;line-height:1.6}
+.gs-reg-district-search{height:38px;font-size:13px}
+.gs-reg-district-options .gs-reg-choice{font-size:12px;min-height:38px}
+.gs-reg-payload-preview summary{font-size:12px}
+.gs-reg-payload-preview pre{font-size:10px;line-height:1.55}
+.gs-reg-review-section h4{font-size:12px}
+.gs-reg-review-section .gs-reg-review-list dd{font-size:11px;line-height:1.5}
+.gs-utility-strip a{font-size:12px}
+.gs-card p,.gs-page-head p{font-size:13px;line-height:1.6}
+.gs-muted{font-size:12px}
+.gs-table{font-size:13px}
+.gs-table th{font-size:12px}
+.gs-pill{font-size:11px}
+.gs-check b{font-size:13px}
+.gs-check small{font-size:12px}
+.gs-sample-item b{font-size:13px}
+.gs-sample-item small{font-size:11px}
+.gs-toolbar input,.gs-toolbar select,.gs-field,.gs-form-grid input,.gs-form-grid select,.gs-form-grid textarea{font-size:13px;min-height:42px}
+.gs-form-field label{font-size:12px}
+.gs-form-note{font-size:12px;line-height:1.6}
+.gs-action{font-size:13px;min-height:40px}
+@media(max-width:600px){
+  .gs-reg-step-indicator small{font-size:10px}
+  .gs-reg-field label,.gs-reg-choice-group legend{font-size:12px}
+  .gs-reg-field input,.gs-reg-field select,.gs-reg-field textarea{font-size:16px;min-height:42px}
+  .gs-reg-choice{font-size:12px;min-height:40px}
+  .gs-reg-required-note,.gs-reg-step-count{font-size:10px}
+  .gs-reg-review-list dt{font-size:11px}
+  .gs-reg-review-list dd{font-size:12px}
+  .gs-reg-district-options .gs-reg-choice{font-size:11px;min-height:38px}
+  .gs-reg-payload-preview pre{font-size:10px}
+  .gs-action{font-size:12px}
+}
