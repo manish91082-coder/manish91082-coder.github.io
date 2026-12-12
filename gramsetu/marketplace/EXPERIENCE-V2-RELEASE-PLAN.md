@@ -206,3 +206,10 @@ The public discovery layer now provides complete pagination, division/district s
 ## P2-006 — catalogue taxonomy and locality semantics
 
 P2-006 is a provenance-first locality correction, not geographic enrichment. The 1,197-row catalogue has 119 raw locality labels, including 775 records with the generic `MP rural clusters` value. Corrected the district-directory typo `Narsingpur` to `Narsinghpur`; added explicit locality scope labels to distinguish exact district matches from cluster, region, multi-locality, confirmation-pending and multi-maker bundle references. District count/filter semantics are explicit; raw source strings are preserved and not auto-assigned. Product source name/evidence note are displayed without fabricating direct source links. Exact-head QA pending.
+
+## P2-006 regression-test locator correction — 12 December 2026
+
+- First exact-head source run [48979091104](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48979091104) and direct live run [48979091102](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/48979091102) both failed only the same new district test on Desktop and Mobile. Result: **56 passed / 2 failed** on each 58-test run.
+- The five-card Narsinghpur district assertion passed. The next assertion `locator('[data-product-id="MP-0031"]')` matched both the product-card article and its nested product-art anchor, causing Playwright strict-mode ambiguity. This was a test selector defect; the product card itself was present and visible.
+- Scoped the selector to `.product-card[data-product-id="MP-0031"]`. No application code or catalogue data behavior changed in this correction.
+- Both source and live Axe artifacts for the failed run were inspected: Desktop and Mobile each audited 12 routes with zero violations. Exact-head source QA, Pages deployment and direct live QA must be repeated on the corrected SHA; the 56/58 runs remain failed evidence, not acceptance.

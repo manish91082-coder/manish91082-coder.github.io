@@ -843,7 +843,7 @@ test("district directory uses the official Narsinghpur spelling and exact-name c
   await expect(page.locator('a[href="#/district?name=Narsingpur"]')).toHaveCount(0);
   await page.evaluate(() => { location.hash = "#/district?name=Narsinghpur"; });
   await expect(page.locator(".product-card")).toHaveCount(5);
-  await expect(page.locator('[data-product-id="MP-0031"]')).toBeVisible();
+  await expect(page.locator('.product-card[data-product-id="MP-0031"]')).toBeVisible();
   await expect(page.locator('[data-product-id="KBR-01-001"]')).toHaveCount(0);
   await expect(page.locator(".locality-coverage-note")).toContainText("exact district-name matches");
 });
