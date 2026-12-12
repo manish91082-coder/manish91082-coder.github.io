@@ -243,7 +243,7 @@ test("operations image review shows 28 SKU-matched previews with rights warnings
   expect(imageState.loaded).toBe(28);
 });
 
-test("workspace registration starts with explicit required choices and district directory", async ({ page }) => {
+test("workspace registration starts with explicit required choices and district directory", async ({ page }, testInfo) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/workspace/producer/application"; });
   const form = page.locator('#gs-workspace-experience form[data-gs-registration="producer"]');
@@ -292,7 +292,11 @@ test("workspace registration starts with explicit required choices and district 
   expect(layoutAudit.overlaps, JSON.stringify(layoutAudit)).toEqual([]);
   expect(layoutAudit.buttonVisible, JSON.stringify(layoutAudit)).toBe(true);
   expect(layoutAudit.topmost, "next button must be the topmost element at its visible tap point: " + JSON.stringify(layoutAudit)).toBe(true);
-  await page.mouse.click(layoutAudit.tapPoint.x, layoutAudit.tapPoint.y);
+  if (testInfo.project.name.includes("mobile")) {
+    await page.touchscreen.tap(layoutAudit.tapPoint.x, layoutAudit.tapPoint.y);
+  } else {
+    await page.mouse.click(layoutAudit.tapPoint.x, layoutAudit.tapPoint.y);
+  }
   await expect(form).toHaveAttribute("data-current-step","2");
   await expect(form.locator('[name="contact_email"]')).toBeVisible();
   await expect(page.locator('[data-gs-registration-wrap="producer"] .gs-reg-footnote')).toContainText("किसी अन्य database में नहीं भेजी जाती");
