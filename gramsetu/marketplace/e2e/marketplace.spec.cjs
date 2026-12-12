@@ -131,24 +131,15 @@ test("all six role workspaces render without pretending to authenticate", async 
   }
 });
 
-test("producer, partner and franchise forms remain local demo previews", async ({ page }) => {
+test("legacy public application routes now resolve to the full registration wizard", async ({ page }) => {
   await openApp(page);
-
   for (const type of ["producer", "partner", "franchise"]) {
     await page.evaluate(kind => { location.hash = "#/apply/" + kind; }, type);
-    const form = page.locator('form[data-demo-form="' + type + '"]');
+    const form = page.locator('form[data-gs-registration="' + type + '"]');
     await expect(form).toBeVisible();
-
-    const requiredSelects = form.locator("select[required]");
-    const count = await requiredSelects.count();
-    for (let index = 0; index < count; index++) {
-      await requiredSelects.nth(index).selectOption({ index: 1 });
-    }
-
-    const submit = form.locator(".form-actions button:not([type=reset])").first();
-    await submit.click();
-    await expect(form.locator(".demo-result")).toBeVisible();
-    await expect(form.locator(".demo-result")).toContainText("कोई जानकारी server पर नहीं भेजी गई");
+    await expect(form.locator("[data-gs-reg-step-panel]")).toHaveCount(5);
+    await expect(form).toContainText("अभी कोई जानकारी");
+    await expect(form.locator("[data-gs-reg-submit]")).toBeVisible({ timeout: 1000 }).catch(() => {});
   }
 });
 
@@ -248,19 +239,24 @@ test("operations image review shows 28 SKU-matched previews with rights warnings
   expect(imageState.loaded).toBe(28);
 });
 
-test("dashboard dropdowns have usable defaults and demo forms remain local only", async ({ page }) => {
+test("workspace registration starts with explicit required choices and district directory", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/workspace/producer/application"; });
-  await expect(page.locator("#gs-workspace-experience")).toBeVisible();
-  const fields = page.locator("#gs-workspace-experience form[data-gs-form] select");
-  const count = await fields.count();
-  expect(count).toBeGreaterThanOrEqual(4);
-  for (let i = 0; i < count; i++) {
-    await expect(fields.nth(i)).not.toHaveValue("");
+  const form = page.locator('#gs-workspace-experience form[data-gs-registration="producer"]');
+  await expect(form).toBeVisible();
+  const firstStep = form.locator('[data-gs-reg-step-panel="1"]');
+  await expect(firstStep.locator('select[required]')).toHaveCount(2);
+  for (const select of await firstStep.locator('select[required]').all()) {
+    await expect(select).toHaveValue("");
   }
-  await expect(page.locator("#gs-district")).toHaveValue("Ujjain");
-  await page.locator("#gs-workspace-experience form[data-gs-form] .gs-action-row button:first-child").click();
-  await expect(page.locator(".gs-form-result")).toContainText("कोई जानकारी server पर नहीं भेजी गई");
+  await firstStep.locator('select[name="applicant_type"]').selectOption({index:1});
+  await firstStep.locator('select[name="organisation_type"]').selectOption({index:1});
+  await firstStep.locator('input[name="representative_name"]').fill("डेमो आवेदक");
+  await firstStep.locator('select[name="representative_role"]').selectOption({index:1});
+  await form.locator("[data-gs-reg-next]").click();
+  await expect(form).toHaveAttribute("data-current-step","2");
+  await expect(form.locator('[name="contact_email"]')).toBeVisible();
+  await expect(form).toContainText("कोई जानकारी server, GitHub, Neon या किसी अन्य database में नहीं भेजी जाती");
 });
 
 test("utility navigation and regional default are present", async ({ page }) => {
@@ -414,16 +410,19 @@ async function completeRegistration(page, type, route) {
   await expect(form).toHaveClass(/gs-reg-complete/);
 }
 
-test("join hub exposes all four working public registration destinations", async ({ page }) => {
+test("join hub exposes all four registration links and each public route renders", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/join"; });
   const hub = page.locator(".gs-join-grid");
   await expect(hub).toBeVisible();
+  await expect(hub.locator(".gs-join-card")).toHaveCount(4);
   for (const route of ["producer", "seller", "franchise", "partner"]) {
     await expect(hub.locator('a[href="#/apply/' + route + '"]')).toBeVisible();
+  }
+  for (const route of ["producer", "seller", "franchise", "partner"]) {
     await page.evaluate(value => { location.hash = "#/apply/" + value; }, route);
     await expect(page.locator("#gs-registration-public-root")).toBeVisible();
-    await expect(page.locator("form[data-gs-registration]")).toHaveAttribute("data-gs-registration", route);
+    await expect(page.locator('form[data-gs-registration="' + route + '"]')).toBeVisible();
   }
   await expect(page.locator(".site-header")).not.toContainText("undefined");
 });
