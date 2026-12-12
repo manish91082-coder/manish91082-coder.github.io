@@ -926,7 +926,7 @@ test("premium homepage uses an editorial three-division catalogue photo stage", 
   await openApp(page);
   const stage = page.locator(".marketplace-photo-stage");
   await expect(stage).toBeVisible();
-  await expect(stage).toContainText("एक प्रदेश · तीन पहचान");
+  await expect(stage).toContainText("तीन discovery divisions");
   await expect(page.locator(".culture-stage")).toHaveCount(0);
   await expect(page.locator(".stage-product")).toHaveCount(0);
   await expect(page.locator(".gs-photo-stage-tile").first()).toBeVisible();
