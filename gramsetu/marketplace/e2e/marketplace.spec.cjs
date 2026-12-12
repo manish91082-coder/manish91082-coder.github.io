@@ -864,3 +864,50 @@ test("catalogue locality scope distinguishes district, cluster, regional, multi-
     await expect(page.locator(".locality-scope--" + scope).first(), id + " locality scope").toContainText(label);
   }
 });
+
+
+test("product detail exposes honest source provenance coverage and image licensing metadata", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/MP-0001"; });
+  const panel = page.locator(".provenance-panel");
+  await expect(panel).toBeVisible();
+  await expect(panel).toContainText("MP-0001");
+  await expect(panel).toContainText("स्रोत URL");
+  await expect(panel).toContainText("उपलब्ध");
+  await expect(panel).toContainText("AI-निर्मित product-family concept");
+  await expect(panel).toContainText("seller की वास्तविक SKU फोटो");
+  await expect(panel).toContainText("GI दावा");
+  await expect(panel.locator('a[href="https://invest.mp.gov.in/export-promotion/"]')).toHaveCount(1);
+  await expect(panel.locator('a[href="https://invest.mp.gov.in/export-promotion/"]')).toHaveAttribute("rel", "noopener noreferrer");
+});
+
+test("product detail makes missing source URLs explicit without suppressing owner-provided evidence", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/LOCAL-0098"; });
+  const panel = page.locator(".provenance-panel");
+  await expect(panel).toBeVisible();
+  await expect(panel).toContainText("Project owner input");
+  await expect(panel).toContainText("Owner-provided local-market lead");
+  await expect(panel).toContainText("सीधा स्रोत लिंक उपलब्ध नहीं");
+  await expect(panel.locator("a")).toHaveCount(0);
+  await expect(panel).toContainText("छवि मिलान / reconciliation लंबित");
+});
+
+test("licensed generic product image is not represented as seller SKU or origin proof", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/KBR-01-001"; });
+  const panel = page.locator(".provenance-panel");
+  await expect(panel).toContainText("लाइसेंस-युक्त सामान्य product-type फोटो");
+  await expect(panel).toContainText("FiveRings");
+  await expect(panel).toContainText("CC BY 3.0");
+  await expect(panel).toContainText("not an MP dairy brand or seller SKU");
+  await expect(panel).toContainText("स्रोत की संस्थागत स्थिति दर्ज नहीं");
+  await expect(panel.locator('a[href="https://commons.wikimedia.org/wiki/File:Milk-bottle.jpg"]')).toHaveCount(1);
+});
+
+test("service-only catalogue reference does not gain a product detail listing", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/MP-0030"; });
+  await expect(page.locator(".provenance-panel")).toBeHidden();
+  await expect(page.locator(".empty-state")).toBeVisible();
+});
