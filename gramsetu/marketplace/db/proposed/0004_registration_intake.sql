@@ -8,7 +8,7 @@ BEGIN;
 CREATE TABLE IF NOT EXISTS marketplace.registration_intakes (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   application_type text NOT NULL CHECK (
-    application_type = ANY (ARRAY['PRODUCER','SELLER','PARTNER','FRANCHISE']::text[])
+    application_type = ANY (ARRAY['PRODUCER','SELLER','PARTNER','DELIVERY','FRANCHISE']::text[])
   ),
   applicant_user_id uuid NOT NULL REFERENCES neon_auth."user"(id) ON DELETE RESTRICT,
   organisation_id uuid NULL REFERENCES marketplace.organisations(id) ON DELETE RESTRICT,
@@ -149,6 +149,6 @@ CREATE POLICY registration_intakes_operations_update
   );
 
 COMMENT ON TABLE marketplace.registration_intakes IS
-  'Authenticated application intake envelope. Payload is versioned and is normalised into producer/seller/partner/franchise domain tables after human review.';
+  'Authenticated application intake envelope. Payload is versioned and is normalised into producer/seller/local-partner/delivery/franchise domain tables after human review.';
 
 COMMIT;
