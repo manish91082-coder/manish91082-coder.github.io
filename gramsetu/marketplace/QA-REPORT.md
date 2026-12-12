@@ -224,3 +224,17 @@ This is an interactive frontend form, not a live registration intake. Browser su
 - Neon `marketplace-schema-dev` was inspected read-only: 0001-0003 are applied; `registration_intakes` and `registration_review_events` are absent. The 0004 migration is **proposed only and was not applied**. No database writes or applicant data were created.
 
 **Release boundary:** frontend registration is complete and browser-accepted; live authentication, secure document upload/storage, server-side intake API, reviewer RPC, organisation normalisation, private evidence verification and real applicant records remain backend/security work. Keep `production_ready=false`.
+
+---
+
+## Five-role registration frontend — merged main QA checkpoint (12 December 2026)
+- PR #4 merged to main at c9f3041e2a127b166bda4fc88d607f46421b7bb1.
+- Main browser run 48954320850: 46/46 passed across Desktop Chromium and Mobile Chromium emulation.
+- Evidence artifact 16608527137; expires 26 December 2026.
+- GitHub Pages deployment run 48954319426: success.
+- Five independent journeys: Producer, Seller, Local Partner, Delivery Partner and Franchise; each uses a five-step wizard.
+- Tests validate 87 unique frontend field keys, required profile fields, nested payload groups, masked contacts, no non-GET/HEAD submit, district search, partner multi-vehicle arrays, conditional Delivery compliance and Franchise PINCODE requirements.
+- JSON Schema gramsetu-registration/1.1; 64 role-specific profile properties.
+- Main browser uses a local Pages mirror of checked-out main; Pages deployment is separate evidence.
+
+Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant data. Migration 0004 remains proposed/unapplied; no applicant records or private document uploads exist.
