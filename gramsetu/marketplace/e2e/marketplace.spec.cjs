@@ -27,7 +27,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   page.on("response", response => {
     const pathname = new URL(response.url()).pathname;
     const file = pathname.split("/").pop();
-    if (["index.html", "styles.css", "experience.css", "app.js", "experience.js", "registrations.js", "catalogue-v0.5.json", "image-review-manifest.json", "legacy-hosted-image-manifest.json", "registration-payload.schema.json", "manifest.webmanifest", "icon.svg", "sw.js"].includes(file)) {
+    if (["index.html", "styles.css", "experience.css", "app.js", "experience.js", "registrations.js", "catalogue-v0.5.json", "image-review-manifest.json", "legacy-hosted-image-manifest.json", "registration-payload.schema.json", "mp-administrative-master-v1.json", "manifest.webmanifest", "icon.svg", "sw.js"].includes(file)) {
       responses.set(file, response.status());
     }
   });
@@ -36,7 +36,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   await page.waitForLoadState("networkidle");
 
   const health = await page.evaluate(async () => {
-    const files = ["./index.html", "./styles.css", "./experience.css", "./app.js", "./experience.js", "./registrations.js", "./catalogue-v0.5.json", "./image-review-manifest.json", "./legacy-hosted-image-manifest.json", "./registration-payload.schema.json", "./manifest.webmanifest", "./icon.svg", "./sw.js"];
+    const files = ["./index.html", "./styles.css", "./experience.css", "./app.js", "./experience.js", "./registrations.js", "./catalogue-v0.5.json", "./image-review-manifest.json", "./legacy-hosted-image-manifest.json", "./registration-payload.schema.json", "./mp-administrative-master-v1.json", "./manifest.webmanifest", "./icon.svg", "./sw.js"];
     const assets = await Promise.all(files.map(async file => {
       try {
         const response = await fetch(file, { cache: "no-store" });
@@ -55,6 +55,15 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
     const legacy = await legacyResponse.json();
     const registrationSchemaResponse = await fetch("./registration-payload.schema.json", { cache: "no-store" });
     const registrationSchema = await registrationSchemaResponse.json();
+    const mpMasterResponse = await fetch("./mp-administrative-master-v1.json", { cache: "no-store" });
+    const mpMaster = await mpMasterResponse.json();
+    const districtCodes = (mpMaster.districts || []).map(item => item.code);
+    const blockCodes = (mpMaster.blocks || []).map(item => item.code);
+    const subdistrictCodes = (mpMaster.subdistricts || []).map(item => item.code);
+    const mappedDistricts = (mpMaster.districts || []).filter(district =>
+      (mpMaster.blocks || []).some(block => block.district_code === district.code) &&
+      (mpMaster.subdistricts || []).some(subdistrict => subdistrict.district_code === district.code)
+    ).length;
     return {
       assets,
       catalogue: {
@@ -67,6 +76,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
       imageReview: { status: imageReviewResponse.status, count: imageReview.assets?.length, allRightsPending: (imageReview.assets || []).every(asset => asset.rights_status === "PENDING_REVIEW"), humanApproved: imageReview.human_approved_count, productionEligible: imageReview.production_eligible_count },
       legacyImages: { status: legacyResponse.status, count: legacy.assets?.length, uniqueSkus: new Set((legacy.assets || []).map(asset => asset.sku)).size, catalogueMatches: legacy.summary?.exact_matches_to_marketplace_catalogue, unmatched: legacy.summary?.unmatched_legacy_skus, allFilesHosted: legacy.assets?.every(asset => !!asset.github_repo_path) },
       registrationSchema: { status: registrationSchemaResponse.status, version: registrationSchema.properties?.schema_version?.const, applicationTypes: registrationSchema.properties?.application_type?.enum, roleRules: registrationSchema.allOf?.length },
+      administrativeMaster: { status: mpMasterResponse.status, version: mpMaster.schema_version, stateCode: mpMaster.state?.code, districts: mpMaster.districts?.length, uniqueDistricts: new Set(districtCodes).size, blocks: mpMaster.blocks?.length, uniqueBlocks: new Set(blockCodes).size, subdistricts: mpMaster.subdistricts?.length, uniqueSubdistricts: new Set(subdistrictCodes).size, mappedDistricts, sourceDate: mpMaster.snapshot?.source_date },
       serviceWorkerSupported: "serviceWorker" in navigator
     };
   });
@@ -80,6 +90,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   expect(health.imageReview).toEqual({ status: 200, count: 28, allRightsPending: true, humanApproved: 0, productionEligible: 0 });
   expect(health.legacyImages).toEqual({ status: 200, count: 584, uniqueSkus: 584, catalogueMatches: 579, unmatched: 5, allFilesHosted: true });
   expect(health.registrationSchema).toEqual({ status: 200, version: "gramsetu-registration/1.1", applicationTypes: ["PRODUCER","SELLER","PARTNER","DELIVERY","FRANCHISE"], roleRules: 5 });
+  expect(health.administrativeMaster).toEqual({ status:200, version:"gramsetu-mp-administrative-master/1.0", stateCode:"23", districts:55, uniqueDistricts:55, blocks:313, uniqueBlocks:313, subdistricts:445, uniqueSubdistricts:445, mappedDistricts:55, sourceDate:"07Dec2026" });
   expect(health.serviceWorkerSupported).toBeTruthy();
 
   await page.waitForFunction(async () => {
@@ -191,6 +202,8 @@ test("accessibility audit evidence covers home, join, all five registration jour
     { name:"seller-workspace", hash:"#/workspace/seller/application" },
     { name:"partner-workspace", hash:"#/workspace/partner/application" },
     { name:"franchise-workspace", hash:"#/workspace/franchise/application" },
+    { name:"ops-admin-master-directory", hash:"#/workspace/ops/system" },
+    { name:"franchise-territory-directory", hash:"#/workspace/franchise/territories" },
     { name:"product-detail-source", hash:"#/product/MP-0001" },
     { name:"product-detail-owner-lead", hash:"#/product/LOCAL-0098" },
     { name:"product-detail-licensed-image", hash:"#/product/KBR-01-001" }
@@ -222,10 +235,9 @@ test("accessibility audit evidence covers home, join, all five registration jour
     contentType:"application/json"
   });
   expect(reports).toHaveLength(routes.length);
-  const seriousOrCritical = reports.flatMap(report => report.violations
-    .filter(item => item.impact === "critical" || item.impact === "serious")
+  const allViolations = reports.flatMap(report => report.violations
     .map(item => ({ route:report.route, id:item.id, impact:item.impact, nodes:item.nodes, targets:item.targets })));
-  expect(seriousOrCritical, JSON.stringify(seriousOrCritical, null, 2)).toEqual([]);
+  expect(allViolations, JSON.stringify(allViolations, null, 2)).toEqual([]);
 });
 
 test("visible product and division images have valid sources and useful alternative text", async ({ page }) => {
@@ -283,6 +295,246 @@ test("every role tab opens a populated product-style screen", async ({ page }) =
       const text = await screen.innerText();
       expect(text.length, role + "/" + tab + " should not render a blank placeholder").toBeGreaterThan(120);
     }
+  }
+});
+
+
+
+test("MP LGD master loads with complete district, development-block and sub-district mappings", async ({ page }) => {
+  await openApp(page);
+  await page.waitForLoadState("networkidle");
+  const master = await page.evaluate(async () => {
+    const response = await fetch("./mp-administrative-master-v1.json", { cache:"no-store" });
+    const data = await response.json();
+    const catalogueResponse = await fetch("./catalogue-v0.5.json", { cache:"no-store" });
+    const catalogue = await catalogueResponse.json();
+    const districtCodes = new Set(data.districts.map(item => item.code));
+    const blockCodes = new Set(data.blocks.map(item => item.code));
+    const subdistrictCodes = new Set(data.subdistricts.map(item => item.code));
+    return {
+      status:response.status,
+      catalogueStatus:catalogueResponse.status,
+      summary:data.summary,
+      uniqueDistricts:districtCodes.size,
+      uniqueBlocks:blockCodes.size,
+      uniqueSubdistricts:subdistrictCodes.size,
+      missingBlockDistricts:data.districts.filter(d => !data.blocks.some(b => b.district_code === d.code)).map(d => d.ui_name),
+      missingSubdistrictDistricts:data.districts.filter(d => !data.subdistricts.some(t => t.district_code === d.code)).map(d => d.ui_name),
+      orphanBlocks:data.blocks.filter(b => !districtCodes.has(b.district_code)).length,
+      orphanSubdistricts:data.subdistricts.filter(t => !districtCodes.has(t.district_code)).length,
+      districtCountMismatches:data.districts.filter(d =>
+        d.block_count !== data.blocks.filter(b => b.district_code === d.code).length ||
+        d.subdistrict_count !== data.subdistricts.filter(t => t.district_code === d.code).length
+      ).map(d => d.ui_name),
+      catalogueDistrictMismatch:(() => {
+        const names = rows => rows.map(x => typeof x === "string" ? x : x.district).sort();
+        return JSON.stringify(names(data.districts.map(d => ({district:d.ui_name})))) !== JSON.stringify(names(catalogue.district_directory));
+      })()
+    };
+  });
+  expect(master).toEqual({
+    status:200,
+    catalogueStatus:200,
+    summary:{districts:55,blocks:313,subdistricts:445},
+    uniqueDistricts:55,
+    uniqueBlocks:313,
+    uniqueSubdistricts:445,
+    missingBlockDistricts:[],
+    missingSubdistrictDistricts:[],
+    orphanBlocks:0,
+    orphanSubdistricts:0,
+    districtCountMismatches:[],
+    catalogueDistrictMismatch:false
+  });
+});
+
+test("all five registration journeys load MP districts and dependent block/tehsil master data", async ({ page }) => {
+  await openApp(page);
+  for (const type of ["producer","seller","partner","delivery","franchise"]) {
+    await page.evaluate(kind => { location.hash = "#/apply/" + kind; }, type);
+    const form = page.locator('form[data-gs-registration="' + type + '"]');
+    await expect(form).toBeVisible();
+    for (const step of [1,2]) {
+      await fillRegistrationStep(form,step);
+      await form.locator("[data-gs-reg-next]").click();
+    }
+    const location = form.locator('[data-gs-reg-step-panel="3"]');
+    const district = location.locator("[data-gs-mp-district]");
+    const blocks = location.locator('[data-gs-mp-child="blocks"]');
+    const tehsils = location.locator('[data-gs-mp-child="subdistricts"]');
+    await expect(district, type + " district default").toHaveValue("Ujjain");
+    await expect(district.locator("option")).toHaveCount(56);
+    await expect(blocks.locator("option")).toHaveCount(7);
+    await expect(tehsils.locator("option")).toHaveCount(13);
+    await expect(location.locator('select[name="state"]')).toHaveValue("Madhya Pradesh");
+    await district.selectOption("Indore");
+    await expect(blocks.locator("option")).toHaveCount(5);
+    await expect(tehsils.locator("option")).toHaveCount(11);
+    await blocks.selectOption({index:1});
+    await tehsils.selectOption({index:1});
+    await expect(blocks).not.toHaveValue("");
+    await expect(tehsils).not.toHaveValue("");
+    // Re-enter the route to avoid cross-form state leaking between independent journeys.
+  }
+});
+
+test("every customer, producer, seller, partner and franchise workspace receives MP locality defaults", async ({ page }) => {
+  await openApp(page);
+  const screens = [
+    ["customer","customer/overview"],
+    ["customer","customer/addresses"],
+    ["producer","producer/overview"],
+    ["producer","producer/profile"],
+    ["seller","seller/overview"],
+    ["seller","seller/service-area"],
+    ["partner","partner/overview"],
+    ["partner","partner/coverage"],
+    ["franchise","franchise/overview"],
+    ["franchise","franchise/territories"]
+  ];
+  for (const [role, route] of screens) {
+    await page.evaluate(path => { location.hash = "#/workspace/" + path; }, route);
+    const workspace = page.locator('[data-role-demo="' + role + '"]');
+    await expect(workspace, route).toBeVisible();
+    const district = workspace.locator('[data-role-district="' + role + '"]');
+    const blocks = workspace.locator('[data-gs-mp-child="blocks"]');
+    const tehsils = workspace.locator('[data-gs-mp-child="subdistricts"]');
+    await expect(district, route + " defaults to the configured MP district").toHaveValue("Ujjain");
+    await expect(district.locator("option")).toHaveCount(56);
+    await expect(blocks.locator("option"), route + " Ujjain block list").toHaveCount(7);
+    await expect(tehsils.locator("option"), route + " Ujjain tehsil list").toHaveCount(13);
+    await district.selectOption("Indore");
+    await expect(blocks.locator("option"), route + " Indore block list").toHaveCount(5);
+    await expect(tehsils.locator("option"), route + " Indore tehsil list").toHaveCount(11);
+  }
+});
+
+test("owner admin master directory and franchise territory dashboards are populated and interactive", async ({ page }, testInfo) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/ops/system"; });
+  const owner = page.locator('[data-testid="mp-admin-master"]');
+  await expect(page.locator('[data-ops-page="system"] .gs-page-head h2').first()).toContainText("मध्य प्रदेश Master Directory");
+  await expect(owner).toBeVisible();
+  await owner.scrollIntoViewIfNeeded();
+  await expect(owner.locator("[data-gs-mp-master-row]")).toHaveCount(55);
+  await expect(owner.locator(".gs-mp-master-metrics")).toContainText("313");
+  await expect(owner.locator(".gs-mp-master-metrics")).toContainText("445");
+  await expect(owner).toContainText("07Dec2026");
+  fs.mkdirSync(path.join(process.cwd(), "artifacts"), { recursive: true });
+  await page.screenshot({path:path.join(process.cwd(), "artifacts", "mp-owner-master-" + testInfo.project.name + ".png"), fullPage:false});
+  await owner.locator("[data-gs-mp-master-district]").selectOption("Indore");
+  await expect(owner.locator("[data-gs-mp-master-detail]")).toContainText("Indore");
+  await expect(owner.locator("[data-gs-mp-master-detail]")).toContainText("4 विकासखंड");
+  await expect(owner.locator("[data-gs-mp-master-detail]")).toContainText("10 तहसील");
+  await owner.locator("[data-gs-mp-master-search]").fill("Dhar");
+  await expect(owner.locator("[data-gs-mp-master-row]:not([hidden])")).toHaveCount(1);
+  await expect(owner.locator("[data-gs-mp-master-row]:not([hidden])")).toContainText("Dhar");
+
+  await page.evaluate(() => { location.hash = "#/workspace/franchise/territories"; });
+  const franchise = page.locator('[data-role-demo="franchise"]');
+  const district = franchise.locator('[data-role-district="franchise"]');
+  const blocks = franchise.locator('[data-gs-mp-child="blocks"]');
+  const subdistricts = franchise.locator('[data-gs-mp-child="subdistricts"]');
+  await expect(district).toHaveValue("Ujjain");
+  await expect(blocks.locator("option")).toHaveCount(7);
+  await expect(subdistricts.locator("option")).toHaveCount(13);
+  await district.selectOption("Indore");
+  await expect(blocks.locator("option")).toHaveCount(5);
+  await expect(subdistricts.locator("option")).toHaveCount(11);
+  await blocks.selectOption({index:1});
+  await subdistricts.selectOption({index:1});
+  await franchise.locator("#gs-franchise-capacity").selectOption("LOW_PREVIEW");
+  await franchise.locator('[data-gs-action="ws-territory-save"]').click();
+  await expect(franchise).toContainText("TERRITORY_REQUEST_PREVIEW");
+  await expect(franchise).toContainText("Indore");
+  await franchise.locator(".gs-mp-master-detail").scrollIntoViewIfNeeded();
+  await page.screenshot({path:path.join(process.cwd(), "artifacts", "mp-franchise-territory-" + testInfo.project.name + ".png"), fullPage:false});
+});
+
+test("all 55 MP districts cascade exact LGD block and sub-district records in owner and franchise dashboards", async ({ page }) => {
+  await openApp(page);
+  await page.waitForLoadState("networkidle");
+  const expected = await page.evaluate(async () => {
+    const response = await fetch("./mp-administrative-master-v1.json", { cache:"no-store" });
+    const data = await response.json();
+    return data.districts.map(district => ({
+      name:district.ui_name,
+      blocks:data.blocks.filter(item => item.district_code === district.code).map(item => item.name).sort((a,b) => a.localeCompare(b,"en")),
+      subdistricts:data.subdistricts.filter(item => item.district_code === district.code).map(item => item.name).sort((a,b) => a.localeCompare(b,"en"))
+    })).sort((a,b) => a.name.localeCompare(b.name,"en"));
+  });
+  expect(expected).toHaveLength(55);
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/system"; });
+  const owner = page.locator('[data-testid="mp-admin-master"]');
+  await expect(owner.locator("[data-gs-mp-master-row]")).toHaveCount(55);
+  for (const district of expected) {
+    await owner.locator("[data-gs-mp-master-district]").selectOption(district.name);
+    const detail = owner.locator("[data-gs-mp-master-detail]");
+    const blockNames = await detail.locator(".gs-mp-detail-columns section").nth(0).locator("li span").allTextContents();
+    const subdistrictNames = await detail.locator(".gs-mp-detail-columns section").nth(1).locator("li span").allTextContents();
+    expect(blockNames, district.name + " owner block directory").toEqual(district.blocks);
+    expect(subdistrictNames, district.name + " owner sub-district directory").toEqual(district.subdistricts);
+  }
+
+  await page.evaluate(() => { location.hash = "#/workspace/franchise/territories"; });
+  const franchise = page.locator('[data-role-demo="franchise"]');
+  const districtSelect = franchise.locator('[data-role-district="franchise"]');
+  const blockSelect = franchise.locator('[data-gs-mp-child="blocks"]');
+  const subdistrictSelect = franchise.locator('[data-gs-mp-child="subdistricts"]');
+  for (const district of expected) {
+    await districtSelect.selectOption(district.name);
+    const blockValues = await blockSelect.locator("option").evaluateAll(options => options.slice(1).map(option => option.value));
+    const subdistrictValues = await subdistrictSelect.locator("option").evaluateAll(options => options.slice(1).map(option => option.value));
+    expect(blockValues, district.name + " franchise block selector").toEqual(district.blocks);
+    expect(subdistrictValues, district.name + " franchise sub-district selector").toEqual(district.subdistricts);
+  }
+});
+
+test("mobile preview feedback remains clear of the fixed bottom navigation", async ({ page }, testInfo) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/franchise/territories"; });
+  const franchise = page.locator('[data-role-demo="franchise"]');
+  await franchise.locator("#gs-franchise-capacity").selectOption("LOW_PREVIEW");
+  await franchise.locator('[data-gs-action="ws-territory-save"]').click();
+  const toast = page.locator(".gs-toast");
+  await expect(toast).toBeVisible();
+  if (testInfo.project.name.toLowerCase().includes("mobile")) {
+    const layout = await page.evaluate(() => {
+      const toast = document.querySelector(".gs-toast");
+      const nav = document.querySelector(".mobile-bottom-nav");
+      return { toastBottom:toast.getBoundingClientRect().bottom, navTop:nav.getBoundingClientRect().top, navVisible:getComputedStyle(nav).display !== "none" };
+    });
+    expect(layout.navVisible).toBeTruthy();
+    expect(layout.toastBottom, JSON.stringify(layout)).toBeLessThanOrEqual(layout.navTop - 8);
+  }
+});
+
+test("compact owner dashboard keeps card density and avoids horizontal overflow", async ({ page }, testInfo) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/ops/system"; });
+  const owner = page.locator('[data-testid="mp-admin-master"]');
+  await expect(owner).toBeVisible();
+  const metrics = await page.evaluate(() => {
+    const card = document.querySelector(".gs-card");
+    const head = document.querySelector(".gs-page-head h2");
+    return {
+      documentOverflow:document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      cardPadding:card ? parseFloat(getComputedStyle(card).paddingTop) : null,
+      headingSize:head ? parseFloat(getComputedStyle(head).fontSize) : null,
+      minimumMasterTextSize:Math.min(...Array.from(document.querySelectorAll(".gs-mp-directory-table th,.gs-mp-directory-table td,.gs-mp-detail-columns li,.gs-mp-code,.gs-mp-detail-head small")).map(el=>parseFloat(getComputedStyle(el).fontSize))),
+      masterRows:document.querySelectorAll("[data-gs-mp-master-row]").length
+    };
+  });
+  expect(metrics.documentOverflow).toBeLessThanOrEqual(1);
+  expect(metrics.cardPadding).toBeLessThanOrEqual(12);
+  expect(metrics.headingSize).toBeLessThanOrEqual(24);
+  expect(metrics.minimumMasterTextSize).toBeGreaterThanOrEqual(9.5);
+  expect(metrics.masterRows).toBe(55);
+  if (testInfo.project.name.toLowerCase().includes("mobile")) {
+    const scopeWidth = await owner.evaluate(el => el.getBoundingClientRect().width);
+    const viewport = await page.evaluate(() => document.documentElement.clientWidth);
+    expect(scopeWidth).toBeLessThanOrEqual(viewport);
   }
 });
 

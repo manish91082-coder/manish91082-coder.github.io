@@ -458,3 +458,37 @@ Both final artifacts were downloaded and inspected:
 The released frontend includes three discovery divisions, search/filter/pagination and 55-district navigation; 1,197 reference catalogue rows; five five-step registration journeys; read-only selected-product context in Producer/Seller application flow; six workspaces and 46 tabs; and 12 Ops/Admin modules with tested session-only actions.
 
 The release is still a frontend simulation. production_ready=false. Authentication, real application intake, private document uploads, human identity/origin/seller approval, live listings/price/stock/serviceability, checkout, payments, orders, fulfilment, payouts and production AI remain backend/release gates. Rights-cleared, seller-photo-verified and production-eligible image counts remain zero. Proposed migration 0004 remains unapplied. Physical Android/iOS, WebKit/Safari and manual screen-reader/owner UX review remain separate manual acceptance gates.
+
+## MP LGD master data and role-dashboard completeness — feature-branch acceptance, 13 December 2026
+
+**Feature branch:** `gramsetu-mp-master-data-compact-dashboard-v1`  
+**Exact tested SHA:** `e1209fb8fba980297c1b8f59eeabccf8efd38f83`  
+**GitHub Actions:** [run 49125151666](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49125151666) — **106/106 PASS** (Desktop + Mobile Chromium).  
+**Artifact:** 16680668496 — source browser report, mobile/desktop screenshots and Axe JSON.
+
+### Administrative master integrity
+- Versioned asset: `mp-administrative-master-v1.json`, schema `gramsetu-mp-administrative-master/1.0`.
+- State: Madhya Pradesh (LGD state code 23).
+- Snapshot date: 07 December 2026; extracted 13 December 2026.
+- Source attribution: Ministry of Panchayati Raj, Local Government Directory (LGD), `https://lgdirectory.gov.in/`; data licence metadata: GODL-India.
+- 55 districts, 313 development blocks and 445 sub-districts/tehsils.
+- Integrity: no missing required fields, duplicate LGD codes, duplicate block/tehsil names within a district, orphan relationships or district-count mismatches.
+- District names and codes are versioned; block and sub-district selectors are independently scoped by district, consistent with the LGD administrative levels.
+
+### Integrated screens and defaults
+- Ops/Admin Master Directory: searchable 55-district directory, block/tehsil counts, LGD identifiers, district detail panels and source/date attribution; Ops control room displays master counts and a direct quick link.
+- Franchise overview and territory request: district → block and district → sub-district dependent selectors, plus district detail.
+- Producer overview/profile; Seller/Product Owner overview/service-area; Partner overview/coverage; Customer area preference.
+- All five registration journeys (Producer, Seller, Partner, Delivery and Franchise) use the MP administrative master.
+- District default is Ujjain; the registration state defaults to Madhya Pradesh. Block and sub-district option lists populate for the selected district but remain unselected until the applicant chooses the accurate location. No person's address, producer origin, territory or serviceability is inferred.
+
+### Browser and accessibility evidence
+- Source Playwright suite: 106/106 passed on the exact SHA.
+- New coverage compares the exact blocks and sub-district names for every one of the 55 districts in both Owner/Admin and Franchise selectors.
+- Registration coverage checks all five journeys; dashboard default coverage checks Customer, Producer, Seller, Partner and Franchise location surfaces.
+- Mobile toast spacing test passes; mobile navigation overlap guard is enforced.
+- Axe JSON inspected: Desktop 19 routes / 0 violations; Mobile 19 routes / 0 violations.
+- This is feature-branch source QA. PR merge, GitHub Pages deployment and live-public-site browser QA must still run on the exact post-merge SHA.
+
+### Release boundary
+The administrative master is a static, versioned reference dataset. It is not live serviceability, village origin verification or franchise territory allocation. Workspaces and dashboard actions remain session-only; real authentication, backend writes, verified profiles, live price/stock/orders/payments and secure RBAC/RLS remain unimplemented. `production_ready=false`.

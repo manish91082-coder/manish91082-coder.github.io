@@ -622,3 +622,35 @@ Three division storefront, discovery/search/filter/pagination, 55-district direc
 Manual owner UX, physical Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target validation. Backend authentication, intake API, server-side schema validation, RLS/RBAC, private evidence storage/retention, reviewer audit and real commerce/fulfilment integrations remain separate work. No live seller activation, order, payment, payout or AI runtime is enabled. Rights-cleared/seller-photo-verified/production-eligible media counts remain zero; proposed migration 0004 remains unapplied.
 
 Image-pipeline/V7 files and gramsetu/index.html remain separate and unchanged. Production readiness remains false.
+
+## 20. MP LGD administrative master and dashboard-default integration — 13 December 2026
+
+Feature branch: `gramsetu-mp-master-data-compact-dashboard-v1`  
+Accepted source SHA: `e1209fb8fba980297c1b8f59eeabccf8efd38f83`  
+Browser QA run: [49125151666](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49125151666) — 106/106 Desktop + Mobile Chromium executions passed. Artifact: 16680668496.
+
+### Master-data contract
+`gramsetu/marketplace/mp-administrative-master-v1.json` uses schema `gramsetu-mp-administrative-master/1.0` and state code 23. It contains the LGD snapshot for Madhya Pradesh: 55 districts, 313 development blocks and 445 sub-districts/tehsils. Snapshot date is 07Dec2026; extracted_at is 2026-12-13. Source attribution: Ministry of Panchayati Raj, Local Government Directory (LGD), https://lgdirectory.gov.in/. Licence metadata: GODL-India.
+
+Integrity checks: unique LGD codes for each level, no missing required fields, no duplicate district UI names, no duplicate block/sub-district names within a district, zero orphan child records and zero district-level count drift.
+
+### Dashboard and form integration
+- Ops/Admin: Master Directory table/search, district detail, block/tehsil counts and LGD codes; control-room metrics and direct link.
+- Franchise: overview and territory request with district-dependent block/sub-district selectors and district detail.
+- Producer: overview and profile use MP locality selectors.
+- Seller/Product Owner: overview and service-area use MP locality selectors.
+- Partner/Delivery: overview and coverage use MP locality selectors.
+- Customer: area/address preference uses MP locality selectors.
+- All five public registration journeys use master-backed district, block and sub-district controls.
+
+Ujjain is the default district and Madhya Pradesh is the default state. Block and tehsil options populate, but remain unselected until the user chooses the accurate location. A district/block selection does not verify origin, seller, service capacity or franchise entitlement.
+
+### Acceptance evidence
+- Run 49125151666: 106/106 pass on exact feature SHA.
+- All 55 districts and their exact block/sub-district names were compared in Owner/Admin and Franchise selectors.
+- All five registration forms and dashboard locality defaults were browser-tested.
+- Axe: 19 Desktop routes / zero violations; 19 Mobile routes / zero violations.
+- Mobile toast is above the fixed bottom navigation with a passing minimum separation check.
+
+### State and next gate
+This is accepted source-branch work pending PR review/merge, exact-SHA GitHub Pages deployment and a distinct live Pages browser/Axe run. It remains a frontend simulation: no authentication, server persistence, real producer/seller profile, verified origin, serviceability, territory assignment, checkout, orders or payments. The separate legacy image dashboard and V7 pipeline are unchanged. `production_ready=false`.

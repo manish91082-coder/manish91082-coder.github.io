@@ -81,7 +81,7 @@
       "priority": "P0",
       "area": "Role dashboards",
       "status": "IMPLEMENTED_SESSION_ONLY",
-      "gap": "Six workspaces and 46 role tabs render with task-centric sample states and role-specific in-memory actions; no backend identity or real operations.",
+      "gap": "Six workspaces / 46 tabs remain session-only. MP LGD geography defaults are now integrated across Customer, Producer, Seller/Product Owner, Partner/Delivery and Franchise workspace location surfaces; Ops/Admin has the full searchable master directory. Branch QA accepted; no live backend state.",
       "required": "Every tab has coherent task-centric content, working preview actions, filter/detail/state/undo/reset where appropriate, explicit DEMO labels."
     },
     {
@@ -89,7 +89,7 @@
       "priority": "P0",
       "area": "Operations/Admin",
       "status": "IMPLEMENTED_SESSION_ONLY",
-      "gap": "Ops/Admin includes 12 tabs with searchable verification/catalogue work, order/logistics exception previews, finance/partner/AI dispositions, audit and reset; core actions are browser-tested.",
+      "gap": "Ops/Admin has 12 modules and an MP Administrative Master Directory with 55 districts, 313 blocks and 445 sub-districts, search, district details, LGD codes, control-room metrics and navigation. Session-only preview actions; branch QA accepted.",
       "required": "Searchable review inbox, record detail, simulated decisions, state timeline, catalogue review, logistics exceptions, finance readiness and session-only audit."
     },
     {
@@ -137,7 +137,7 @@
       "priority": "P1",
       "area": "Seller workspace",
       "status": "IMPLEMENTED_SESSION_ONLY",
-      "gap": "Seller product draft, synthetic stock increment/decrement, order progression/exception, service-area and billing readiness are interactive; no listing or commercial activation.",
+      "gap": "Seller/product-owner overview and service-area now expose district/block/sub-district defaults; product draft, synthetic stock and order/finance readiness remain session-only.",
       "required": "Draft SKU builder, specification fields, inventory movement preview, authorised price placeholder and order-state walkthrough."
     },
     {
@@ -145,7 +145,7 @@
       "priority": "P1",
       "area": "Producer workspace",
       "status": "IMPLEMENTED_SESSION_ONLY",
-      "gap": "Producer public-profile preview, product draft, verification/evidence checklist and settlement readiness are interactive; no origin or seller approval.",
+      "gap": "Producer overview and profile expose district/block/sub-district defaults; product draft, verification/evidence checklist and settlement readiness remain session-only.",
       "required": "Site/activity/origin claim draft, evidence readiness, product draft lifecycle and review history simulation."
     },
     {
@@ -161,7 +161,7 @@
       "priority": "P1",
       "area": "Franchise workspace",
       "status": "IMPLEMENTED_SESSION_ONLY",
-      "gap": "Franchise district/capacity request, operations checklist, training and commercial/legal gates are interactive; no territory assignment or fee/ROI promise.",
+      "gap": "Franchise overview and territory request expose LGD district/block/sub-district selectors and district detail; no actual territory allocation, agreement or commercial promise.",
       "required": "Requested territory builder, service model, capability/capacity, application progress and contract gate; no fee/ROI/exclusivity claims."
     },
     {
@@ -187,9 +187,18 @@
       "status": "MAIN_AND_LIVE_PAGES_QA_ACCEPTED",
       "gap": "Main deployment and live Desktop/Mobile browser QA are accepted on the exact merge SHA.",
       "required": "Maintain exact-SHA deployment/source/live QA for future releases; capture maintained desktop/mobile screenshots only when approved."
+    },
+    {
+      "id": "FE-018",
+      "priority": "P0",
+      "area": "Madhya Pradesh administrative master data",
+      "status": "IMPLEMENTED_FEATURE_BRANCH_BROWSER_ACCEPTED_PENDING_MAIN_DEPLOYMENT",
+      "gap": "LGD snapshot with 55 district rows, 313 development blocks and 445 sub-districts integrated into Owner/Admin Master, franchise, producer, seller/product-owner, partner/customer location controls and all five registration journeys. All 55 district mappings are browser-tested in Owner and Franchise. Source is a static versioned reference snapshot, not a live serviceability or territory API.",
+      "required": "Keep attribution/source date and exact LGD codes; refresh only from verified source snapshots; bind any production location decision to authenticated backend territory/serviceability rules; never infer producer origin or approval from an administrative selection."
     }
   ],
   "execution_order": [
+    "P2-008 MP LGD administrative master + compact role dashboard defaults — feature branch QA accepted; PR/main/live Pages verification pending",
     "P2-007 provenance and contrast acceptance",
     "F1 design system and homepage refresh",
     "F2 public discovery/product journey",
@@ -259,7 +268,8 @@
   "release_gates_remaining": [
     "Manual owner UX acceptance and physical Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target review",
     "Separate backend design/security approval for authentication, authenticated intake, RLS/RBAC, private evidence upload/retention and reviewer workflow",
-    "Seller/origin/product compliance approvals, seller-authorised price/stock, serviceability and commerce integrations before any live order/payment launch"
+    "Seller/origin/product compliance approvals, seller-authorised price/stock, serviceability and commerce integrations before any live order/payment launch",
+    "Merge the MP master feature branch and verify exact-SHA Pages deployment plus live Desktop/Mobile Playwright/Axe suite."
   ],
   "latest_main_release": {
     "main_sha": "7da83efd0471475074e4451a0374ac9b8d872d29",
@@ -272,6 +282,59 @@
     "executions": 92,
     "axe_routes_each_viewport": 17,
     "violations_each_viewport": 0,
+    "production_ready": false
+  },
+  "pending_frontend_release": {
+    "branch": "gramsetu-mp-master-data-compact-dashboard-v1",
+    "tested_sha": "e1209fb8fba980297c1b8f59eeabccf8efd38f83",
+    "browser_qa_run": 49125151666,
+    "browser_qa_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49125151666",
+    "browser_qa_result": "106_PASSED_0_FAILED",
+    "artifact_id": 16680668496,
+    "desktop_axe": {
+      "routes": 19,
+      "violations": 0
+    },
+    "mobile_axe": {
+      "routes": 19,
+      "violations": 0
+    },
+    "lgd": {
+      "state": "Madhya Pradesh",
+      "state_code": "23",
+      "source": "Ministry of Panchayati Raj — Local Government Directory",
+      "source_url": "https://lgdirectory.gov.in/",
+      "source_snapshot_date": "07Dec2026",
+      "extracted_at": "2026-12-13",
+      "data_license": "GODL-India",
+      "districts": 55,
+      "development_blocks": 313,
+      "subdistricts": 445
+    },
+    "data_integrity": {
+      "unique_district_codes": 55,
+      "unique_block_codes": 313,
+      "unique_subdistrict_codes": 445,
+      "missing_required_fields": 0,
+      "orphan_blocks": 0,
+      "orphan_subdistricts": 0,
+      "duplicate_codes": 0,
+      "duplicate_block_names_within_district": 0,
+      "duplicate_subdistrict_names_within_district": 0,
+      "district_count_mismatches": 0
+    },
+    "integrated_surfaces": [
+      "Ops/Admin Master Directory",
+      "Ops control-room master metrics and quick link",
+      "Franchise overview and territory request",
+      "Producer overview and profile",
+      "Seller/product-owner overview and service area",
+      "Partner overview and coverage",
+      "Customer area preference",
+      "All five registration journeys (Producer, Seller, Partner, Delivery, Franchise)"
+    ],
+    "default_policy": "District defaults to Ujjain; Madhya Pradesh state defaults in registration. Block and sub-district lists are populated and district-dependent but are not auto-selected, avoiding invented applicant/site data.",
+    "publication_state": "FEATURE_BRANCH_QA_ACCEPTED_PENDING_PR_AND_MAIN_DEPLOYMENT",
     "production_ready": false
   }
 }

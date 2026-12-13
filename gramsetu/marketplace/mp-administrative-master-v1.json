@@ -1,0 +1,4210 @@
+{
+  "schema_version": "gramsetu-mp-administrative-master/1.0",
+  "state": {
+    "code": "23",
+    "name": "Madhya Pradesh",
+    "name_local": "मध्य प्रदेश"
+  },
+  "snapshot": {
+    "source_date": "07Dec2026",
+    "ingested_at": "2026-12-07T12:34:37.592Z",
+    "extracted_at": "2026-12-13",
+    "source": "Ministry of Panchayati Raj — Local Government Directory (LGD)",
+    "authority_url": "https://lgdirectory.gov.in/",
+    "mirror_url": "https://github.com/shrinivas-sn/india-lgd-index-api",
+    "source_mirror_repository": "shrinivas-sn/india-lgd-index-api",
+    "data_license": "GODL-India",
+    "attribution": "LGD data of the Ministry of Panchayati Raj, Government of India; mirrored independently. Administrative directory only, not proof of operational coverage."
+  },
+  "summary": {
+    "districts": 55,
+    "blocks": 313,
+    "subdistricts": 445
+  },
+  "notes": [
+    "LGD development blocks and sub-districts/tehsils are separate levels and are not interchangeable.",
+    "District/block/tehsil selection is reference geography only; it does not allocate a franchise, establish serviceability, verify a producer, or establish product origin.",
+    "Catalogue display-name aliases preserve existing GramSetu public routes; LGD name and unique code remain in this master."
+  ],
+  "districts": [
+    {
+      "code": "667",
+      "name": "Agar-Malwa",
+      "ui_name": "Agar Malwa",
+      "block_count": 4,
+      "subdistrict_count": 5
+    },
+    {
+      "code": "639",
+      "name": "Alirajpur",
+      "ui_name": "Alirajpur",
+      "block_count": 6,
+      "subdistrict_count": 5
+    },
+    {
+      "code": "390",
+      "name": "Anuppur",
+      "ui_name": "Anuppur",
+      "block_count": 4,
+      "subdistrict_count": 4
+    },
+    {
+      "code": "391",
+      "name": "Ashoknagar",
+      "ui_name": "Ashoknagar",
+      "block_count": 4,
+      "subdistrict_count": 8
+    },
+    {
+      "code": "392",
+      "name": "Balaghat",
+      "ui_name": "Balaghat",
+      "block_count": 10,
+      "subdistrict_count": 12
+    },
+    {
+      "code": "393",
+      "name": "Barwani",
+      "ui_name": "Barwani",
+      "block_count": 7,
+      "subdistrict_count": 9
+    },
+    {
+      "code": "394",
+      "name": "Betul",
+      "ui_name": "Betul",
+      "block_count": 10,
+      "subdistrict_count": 11
+    },
+    {
+      "code": "395",
+      "name": "Bhind",
+      "ui_name": "Bhind",
+      "block_count": 6,
+      "subdistrict_count": 10
+    },
+    {
+      "code": "396",
+      "name": "Bhopal",
+      "ui_name": "Bhopal",
+      "block_count": 2,
+      "subdistrict_count": 3
+    },
+    {
+      "code": "397",
+      "name": "Burhanpur",
+      "ui_name": "Burhanpur",
+      "block_count": 2,
+      "subdistrict_count": 5
+    },
+    {
+      "code": "398",
+      "name": "Chhatarpur",
+      "ui_name": "Chhatarpur",
+      "block_count": 8,
+      "subdistrict_count": 13
+    },
+    {
+      "code": "399",
+      "name": "Chhindwara",
+      "ui_name": "Chhindwara",
+      "block_count": 9,
+      "subdistrict_count": 12
+    },
+    {
+      "code": "400",
+      "name": "Damoh",
+      "ui_name": "Damoh",
+      "block_count": 7,
+      "subdistrict_count": 8
+    },
+    {
+      "code": "401",
+      "name": "Datia",
+      "ui_name": "Datia",
+      "block_count": 3,
+      "subdistrict_count": 6
+    },
+    {
+      "code": "402",
+      "name": "Dewas",
+      "ui_name": "Dewas",
+      "block_count": 6,
+      "subdistrict_count": 10
+    },
+    {
+      "code": "403",
+      "name": "Dhar",
+      "ui_name": "Dhar",
+      "block_count": 13,
+      "subdistrict_count": 9
+    },
+    {
+      "code": "404",
+      "name": "Dindori",
+      "ui_name": "Dindori",
+      "block_count": 7,
+      "subdistrict_count": 3
+    },
+    {
+      "code": "406",
+      "name": "Guna",
+      "ui_name": "Guna",
+      "block_count": 5,
+      "subdistrict_count": 8
+    },
+    {
+      "code": "407",
+      "name": "Gwalior",
+      "ui_name": "Gwalior",
+      "block_count": 4,
+      "subdistrict_count": 10
+    },
+    {
+      "code": "408",
+      "name": "Harda",
+      "ui_name": "Harda",
+      "block_count": 3,
+      "subdistrict_count": 6
+    },
+    {
+      "code": "410",
+      "name": "Indore",
+      "ui_name": "Indore",
+      "block_count": 4,
+      "subdistrict_count": 10
+    },
+    {
+      "code": "411",
+      "name": "Jabalpur",
+      "ui_name": "Jabalpur",
+      "block_count": 7,
+      "subdistrict_count": 12
+    },
+    {
+      "code": "412",
+      "name": "Jhabua",
+      "ui_name": "Jhabua",
+      "block_count": 6,
+      "subdistrict_count": 6
+    },
+    {
+      "code": "413",
+      "name": "Katni",
+      "ui_name": "Katni",
+      "block_count": 6,
+      "subdistrict_count": 9
+    },
+    {
+      "code": "405",
+      "name": "Khandwa (East Nimar)",
+      "ui_name": "Khandwa",
+      "block_count": 7,
+      "subdistrict_count": 9
+    },
+    {
+      "code": "414",
+      "name": "Khargone (West Nimar)",
+      "ui_name": "Khargone",
+      "block_count": 9,
+      "subdistrict_count": 11
+    },
+    {
+      "code": "784",
+      "name": "Maihar",
+      "ui_name": "Maihar",
+      "block_count": 3,
+      "subdistrict_count": 3
+    },
+    {
+      "code": "415",
+      "name": "Mandla",
+      "ui_name": "Mandla",
+      "block_count": 9,
+      "subdistrict_count": 6
+    },
+    {
+      "code": "416",
+      "name": "Mandsaur",
+      "ui_name": "Mandsaur",
+      "block_count": 5,
+      "subdistrict_count": 9
+    },
+    {
+      "code": "766",
+      "name": "MAUGANJ",
+      "ui_name": "Mauganj",
+      "block_count": 3,
+      "subdistrict_count": 3
+    },
+    {
+      "code": "417",
+      "name": "Morena",
+      "ui_name": "Morena",
+      "block_count": 7,
+      "subdistrict_count": 8
+    },
+    {
+      "code": "409",
+      "name": "Narmadapuram",
+      "ui_name": "Narmadapuram",
+      "block_count": 7,
+      "subdistrict_count": 10
+    },
+    {
+      "code": "418",
+      "name": "Narsimhapur",
+      "ui_name": "Narsinghpur",
+      "block_count": 6,
+      "subdistrict_count": 6
+    },
+    {
+      "code": "419",
+      "name": "Neemuch",
+      "ui_name": "Neemuch",
+      "block_count": 3,
+      "subdistrict_count": 7
+    },
+    {
+      "code": "722",
+      "name": "Niwari",
+      "ui_name": "Niwari",
+      "block_count": 2,
+      "subdistrict_count": 3
+    },
+    {
+      "code": "785",
+      "name": "Pandhurna",
+      "ui_name": "Pandhurna",
+      "block_count": 2,
+      "subdistrict_count": 2
+    },
+    {
+      "code": "420",
+      "name": "Panna",
+      "ui_name": "Panna",
+      "block_count": 5,
+      "subdistrict_count": 9
+    },
+    {
+      "code": "421",
+      "name": "Raisen",
+      "ui_name": "Raisen",
+      "block_count": 7,
+      "subdistrict_count": 12
+    },
+    {
+      "code": "422",
+      "name": "Rajgarh",
+      "ui_name": "Rajgarh",
+      "block_count": 6,
+      "subdistrict_count": 9
+    },
+    {
+      "code": "423",
+      "name": "Ratlam",
+      "ui_name": "Ratlam",
+      "block_count": 6,
+      "subdistrict_count": 9
+    },
+    {
+      "code": "424",
+      "name": "Rewa",
+      "ui_name": "Rewa",
+      "block_count": 6,
+      "subdistrict_count": 9
+    },
+    {
+      "code": "425",
+      "name": "Sagar",
+      "ui_name": "Sagar",
+      "block_count": 11,
+      "subdistrict_count": 14
+    },
+    {
+      "code": "426",
+      "name": "Satna",
+      "ui_name": "Satna",
+      "block_count": 5,
+      "subdistrict_count": 8
+    },
+    {
+      "code": "427",
+      "name": "Sehore",
+      "ui_name": "Sehore",
+      "block_count": 5,
+      "subdistrict_count": 10
+    },
+    {
+      "code": "428",
+      "name": "Seoni",
+      "ui_name": "Seoni",
+      "block_count": 8,
+      "subdistrict_count": 9
+    },
+    {
+      "code": "429",
+      "name": "Shahdol",
+      "ui_name": "Shahdol",
+      "block_count": 5,
+      "subdistrict_count": 6
+    },
+    {
+      "code": "430",
+      "name": "Shajapur",
+      "ui_name": "Shajapur",
+      "block_count": 4,
+      "subdistrict_count": 7
+    },
+    {
+      "code": "431",
+      "name": "Sheopur",
+      "ui_name": "Sheopur",
+      "block_count": 3,
+      "subdistrict_count": 5
+    },
+    {
+      "code": "432",
+      "name": "Shivpuri",
+      "ui_name": "Shivpuri",
+      "block_count": 8,
+      "subdistrict_count": 11
+    },
+    {
+      "code": "433",
+      "name": "Sidhi",
+      "ui_name": "Sidhi",
+      "block_count": 5,
+      "subdistrict_count": 8
+    },
+    {
+      "code": "638",
+      "name": "Singrauli",
+      "ui_name": "Singrauli",
+      "block_count": 3,
+      "subdistrict_count": 8
+    },
+    {
+      "code": "434",
+      "name": "Tikamgarh",
+      "ui_name": "Tikamgarh",
+      "block_count": 4,
+      "subdistrict_count": 9
+    },
+    {
+      "code": "435",
+      "name": "Ujjain",
+      "ui_name": "Ujjain",
+      "block_count": 6,
+      "subdistrict_count": 12
+    },
+    {
+      "code": "436",
+      "name": "Umaria",
+      "ui_name": "Umaria",
+      "block_count": 3,
+      "subdistrict_count": 7
+    },
+    {
+      "code": "437",
+      "name": "Vidisha",
+      "ui_name": "Vidisha",
+      "block_count": 7,
+      "subdistrict_count": 12
+    }
+  ],
+  "blocks": [
+    {
+      "code": "3736",
+      "name": "Anuppur",
+      "district_code": "390"
+    },
+    {
+      "code": "3737",
+      "name": "Jaithari",
+      "district_code": "390"
+    },
+    {
+      "code": "3738",
+      "name": "Kotma",
+      "district_code": "390"
+    },
+    {
+      "code": "3739",
+      "name": "Pushprajgarh",
+      "district_code": "390"
+    },
+    {
+      "code": "3740",
+      "name": "Ashoknagar",
+      "district_code": "391"
+    },
+    {
+      "code": "3741",
+      "name": "Chanderi",
+      "district_code": "391"
+    },
+    {
+      "code": "3742",
+      "name": "Isagarh",
+      "district_code": "391"
+    },
+    {
+      "code": "3743",
+      "name": "Mungaoli",
+      "district_code": "391"
+    },
+    {
+      "code": "3744",
+      "name": "Baihar",
+      "district_code": "392"
+    },
+    {
+      "code": "3745",
+      "name": "Balaghat",
+      "district_code": "392"
+    },
+    {
+      "code": "3746",
+      "name": "Birsa",
+      "district_code": "392"
+    },
+    {
+      "code": "3747",
+      "name": "Katangi",
+      "district_code": "392"
+    },
+    {
+      "code": "3748",
+      "name": "Khairlanji",
+      "district_code": "392"
+    },
+    {
+      "code": "3749",
+      "name": "Kirnapur",
+      "district_code": "392"
+    },
+    {
+      "code": "3750",
+      "name": "Lalbarra",
+      "district_code": "392"
+    },
+    {
+      "code": "3751",
+      "name": "Lanji",
+      "district_code": "392"
+    },
+    {
+      "code": "3752",
+      "name": "Paraswada",
+      "district_code": "392"
+    },
+    {
+      "code": "3753",
+      "name": "Waraseoni",
+      "district_code": "392"
+    },
+    {
+      "code": "3754",
+      "name": "Barwani",
+      "district_code": "393"
+    },
+    {
+      "code": "3755",
+      "name": "Newali",
+      "district_code": "393"
+    },
+    {
+      "code": "3756",
+      "name": "Pansemal",
+      "district_code": "393"
+    },
+    {
+      "code": "3757",
+      "name": "Pati",
+      "district_code": "393"
+    },
+    {
+      "code": "3758",
+      "name": "Rajpur",
+      "district_code": "393"
+    },
+    {
+      "code": "3759",
+      "name": "Sendhawa",
+      "district_code": "393"
+    },
+    {
+      "code": "3760",
+      "name": "Thikri",
+      "district_code": "393"
+    },
+    {
+      "code": "3761",
+      "name": "Amla",
+      "district_code": "394"
+    },
+    {
+      "code": "3762",
+      "name": "Athner",
+      "district_code": "394"
+    },
+    {
+      "code": "3763",
+      "name": "Betul",
+      "district_code": "394"
+    },
+    {
+      "code": "3764",
+      "name": "Bhainsdehi",
+      "district_code": "394"
+    },
+    {
+      "code": "3765",
+      "name": "Bhimpur",
+      "district_code": "394"
+    },
+    {
+      "code": "3766",
+      "name": "Chicholi",
+      "district_code": "394"
+    },
+    {
+      "code": "3767",
+      "name": "Ghoradongri",
+      "district_code": "394"
+    },
+    {
+      "code": "3768",
+      "name": "Multai",
+      "district_code": "394"
+    },
+    {
+      "code": "3769",
+      "name": "Prabhat Pattan",
+      "district_code": "394"
+    },
+    {
+      "code": "3770",
+      "name": "Shahpur",
+      "district_code": "394"
+    },
+    {
+      "code": "3771",
+      "name": "Ater",
+      "district_code": "395"
+    },
+    {
+      "code": "3772",
+      "name": "Bhind",
+      "district_code": "395"
+    },
+    {
+      "code": "3773",
+      "name": "Gohad",
+      "district_code": "395"
+    },
+    {
+      "code": "3774",
+      "name": "Lahar",
+      "district_code": "395"
+    },
+    {
+      "code": "3775",
+      "name": "Mehgaon",
+      "district_code": "395"
+    },
+    {
+      "code": "3776",
+      "name": "Raon",
+      "district_code": "395"
+    },
+    {
+      "code": "3777",
+      "name": "Berasia",
+      "district_code": "396"
+    },
+    {
+      "code": "3778",
+      "name": "Phanda",
+      "district_code": "396"
+    },
+    {
+      "code": "3779",
+      "name": "Burhanpur",
+      "district_code": "397"
+    },
+    {
+      "code": "3780",
+      "name": "Khaknar",
+      "district_code": "397"
+    },
+    {
+      "code": "3781",
+      "name": "Bada Malehara",
+      "district_code": "398"
+    },
+    {
+      "code": "3782",
+      "name": "Barigarh",
+      "district_code": "398"
+    },
+    {
+      "code": "3783",
+      "name": "Bijawar",
+      "district_code": "398"
+    },
+    {
+      "code": "3784",
+      "name": "Buxwaha",
+      "district_code": "398"
+    },
+    {
+      "code": "3785",
+      "name": "Chhatarpur",
+      "district_code": "398"
+    },
+    {
+      "code": "3786",
+      "name": "Lavkush Nagar",
+      "district_code": "398"
+    },
+    {
+      "code": "3787",
+      "name": "Nowgong",
+      "district_code": "398"
+    },
+    {
+      "code": "3788",
+      "name": "Rajnagar",
+      "district_code": "398"
+    },
+    {
+      "code": "3789",
+      "name": "Amarwara",
+      "district_code": "399"
+    },
+    {
+      "code": "3790",
+      "name": "Bichhua",
+      "district_code": "399"
+    },
+    {
+      "code": "3791",
+      "name": "Chaurai",
+      "district_code": "399"
+    },
+    {
+      "code": "3792",
+      "name": "Chhindwara",
+      "district_code": "399"
+    },
+    {
+      "code": "3793",
+      "name": "Harrai",
+      "district_code": "399"
+    },
+    {
+      "code": "3794",
+      "name": "Jamai",
+      "district_code": "399"
+    },
+    {
+      "code": "3795",
+      "name": "Mohkhed",
+      "district_code": "399"
+    },
+    {
+      "code": "3797",
+      "name": "Parasia",
+      "district_code": "399"
+    },
+    {
+      "code": "3799",
+      "name": "Tamia",
+      "district_code": "399"
+    },
+    {
+      "code": "3800",
+      "name": "Batiyagarh",
+      "district_code": "400"
+    },
+    {
+      "code": "3801",
+      "name": "Damoh",
+      "district_code": "400"
+    },
+    {
+      "code": "3802",
+      "name": "Hatta",
+      "district_code": "400"
+    },
+    {
+      "code": "3803",
+      "name": "Jabera",
+      "district_code": "400"
+    },
+    {
+      "code": "3804",
+      "name": "Patera",
+      "district_code": "400"
+    },
+    {
+      "code": "3805",
+      "name": "Pathariya",
+      "district_code": "400"
+    },
+    {
+      "code": "3806",
+      "name": "Tendukheda",
+      "district_code": "400"
+    },
+    {
+      "code": "3807",
+      "name": "Bhander",
+      "district_code": "401"
+    },
+    {
+      "code": "3808",
+      "name": "Datia",
+      "district_code": "401"
+    },
+    {
+      "code": "3809",
+      "name": "Seondha",
+      "district_code": "401"
+    },
+    {
+      "code": "3810",
+      "name": "Bagli",
+      "district_code": "402"
+    },
+    {
+      "code": "3811",
+      "name": "Dewas",
+      "district_code": "402"
+    },
+    {
+      "code": "3812",
+      "name": "Kannod",
+      "district_code": "402"
+    },
+    {
+      "code": "3813",
+      "name": "Khategaon",
+      "district_code": "402"
+    },
+    {
+      "code": "3814",
+      "name": "Sonkatch",
+      "district_code": "402"
+    },
+    {
+      "code": "3815",
+      "name": "Tonk Khurd",
+      "district_code": "402"
+    },
+    {
+      "code": "3816",
+      "name": "Badnawar",
+      "district_code": "403"
+    },
+    {
+      "code": "3817",
+      "name": "Bagh",
+      "district_code": "403"
+    },
+    {
+      "code": "3818",
+      "name": "Dahi",
+      "district_code": "403"
+    },
+    {
+      "code": "3819",
+      "name": "Dhar",
+      "district_code": "403"
+    },
+    {
+      "code": "3820",
+      "name": "Dharampuri",
+      "district_code": "403"
+    },
+    {
+      "code": "3821",
+      "name": "Gandhwani",
+      "district_code": "403"
+    },
+    {
+      "code": "3822",
+      "name": "Kukshi",
+      "district_code": "403"
+    },
+    {
+      "code": "3823",
+      "name": "Manawar",
+      "district_code": "403"
+    },
+    {
+      "code": "3824",
+      "name": "Nalchha",
+      "district_code": "403"
+    },
+    {
+      "code": "3825",
+      "name": "Nisarpur",
+      "district_code": "403"
+    },
+    {
+      "code": "3826",
+      "name": "Sardarpur",
+      "district_code": "403"
+    },
+    {
+      "code": "3827",
+      "name": "Tirla",
+      "district_code": "403"
+    },
+    {
+      "code": "3828",
+      "name": "Umarban",
+      "district_code": "403"
+    },
+    {
+      "code": "3829",
+      "name": "Amarpur",
+      "district_code": "404"
+    },
+    {
+      "code": "3830",
+      "name": "Bajag",
+      "district_code": "404"
+    },
+    {
+      "code": "3831",
+      "name": "Dindori",
+      "district_code": "404"
+    },
+    {
+      "code": "3832",
+      "name": "Karanjiya",
+      "district_code": "404"
+    },
+    {
+      "code": "3833",
+      "name": "Mehandwani",
+      "district_code": "404"
+    },
+    {
+      "code": "3834",
+      "name": "Samnapur",
+      "district_code": "404"
+    },
+    {
+      "code": "3835",
+      "name": "Shahpura",
+      "district_code": "404"
+    },
+    {
+      "code": "3836",
+      "name": "Baladi",
+      "district_code": "405"
+    },
+    {
+      "code": "3837",
+      "name": "Chhaigaon Makhan",
+      "district_code": "405"
+    },
+    {
+      "code": "3838",
+      "name": "Harsud",
+      "district_code": "405"
+    },
+    {
+      "code": "3839",
+      "name": "Khalwa",
+      "district_code": "405"
+    },
+    {
+      "code": "3840",
+      "name": "Khandwa",
+      "district_code": "405"
+    },
+    {
+      "code": "3841",
+      "name": "Pandhana",
+      "district_code": "405"
+    },
+    {
+      "code": "3842",
+      "name": "Punasa",
+      "district_code": "405"
+    },
+    {
+      "code": "3843",
+      "name": "Aron",
+      "district_code": "406"
+    },
+    {
+      "code": "3844",
+      "name": "Bamori",
+      "district_code": "406"
+    },
+    {
+      "code": "3845",
+      "name": "Chanchoda",
+      "district_code": "406"
+    },
+    {
+      "code": "3846",
+      "name": "Guna",
+      "district_code": "406"
+    },
+    {
+      "code": "3847",
+      "name": "Raghogarh",
+      "district_code": "406"
+    },
+    {
+      "code": "3848",
+      "name": "Bhitarwar",
+      "district_code": "407"
+    },
+    {
+      "code": "3849",
+      "name": "Dabra",
+      "district_code": "407"
+    },
+    {
+      "code": "3850",
+      "name": "Ghatigaon",
+      "district_code": "407"
+    },
+    {
+      "code": "3851",
+      "name": "Morar",
+      "district_code": "407"
+    },
+    {
+      "code": "3852",
+      "name": "Harda",
+      "district_code": "408"
+    },
+    {
+      "code": "3853",
+      "name": "Khirkiya",
+      "district_code": "408"
+    },
+    {
+      "code": "3854",
+      "name": "Timarni",
+      "district_code": "408"
+    },
+    {
+      "code": "3856",
+      "name": "Bankhedi",
+      "district_code": "409"
+    },
+    {
+      "code": "3858",
+      "name": "Kesla",
+      "district_code": "409"
+    },
+    {
+      "code": "3855",
+      "name": "Makhan Nagar",
+      "district_code": "409"
+    },
+    {
+      "code": "3857",
+      "name": "Narmadapuram",
+      "district_code": "409"
+    },
+    {
+      "code": "3859",
+      "name": "Pipariya",
+      "district_code": "409"
+    },
+    {
+      "code": "3860",
+      "name": "Seoni Malwa",
+      "district_code": "409"
+    },
+    {
+      "code": "3861",
+      "name": "Sohagpur",
+      "district_code": "409"
+    },
+    {
+      "code": "3862",
+      "name": "Depalpur",
+      "district_code": "410"
+    },
+    {
+      "code": "3863",
+      "name": "Indore",
+      "district_code": "410"
+    },
+    {
+      "code": "3864",
+      "name": "Mhow",
+      "district_code": "410"
+    },
+    {
+      "code": "3865",
+      "name": "Sanwer",
+      "district_code": "410"
+    },
+    {
+      "code": "3866",
+      "name": "Jabalpur",
+      "district_code": "411"
+    },
+    {
+      "code": "3867",
+      "name": "Kundam",
+      "district_code": "411"
+    },
+    {
+      "code": "3868",
+      "name": "Majhouli",
+      "district_code": "411"
+    },
+    {
+      "code": "3869",
+      "name": "Panagar",
+      "district_code": "411"
+    },
+    {
+      "code": "3870",
+      "name": "Patan",
+      "district_code": "411"
+    },
+    {
+      "code": "3871",
+      "name": "Shahpura",
+      "district_code": "411"
+    },
+    {
+      "code": "3872",
+      "name": "Sihora",
+      "district_code": "411"
+    },
+    {
+      "code": "3875",
+      "name": "Jhabua",
+      "district_code": "412"
+    },
+    {
+      "code": "3878",
+      "name": "Meghnagar",
+      "district_code": "412"
+    },
+    {
+      "code": "3879",
+      "name": "Petlawad",
+      "district_code": "412"
+    },
+    {
+      "code": "3880",
+      "name": "Rama",
+      "district_code": "412"
+    },
+    {
+      "code": "3881",
+      "name": "Ranapur",
+      "district_code": "412"
+    },
+    {
+      "code": "3883",
+      "name": "Thandla",
+      "district_code": "412"
+    },
+    {
+      "code": "3885",
+      "name": "Badwara",
+      "district_code": "413"
+    },
+    {
+      "code": "3886",
+      "name": "Bahoriband",
+      "district_code": "413"
+    },
+    {
+      "code": "3887",
+      "name": "Dheemerkheda",
+      "district_code": "413"
+    },
+    {
+      "code": "3888",
+      "name": "Katni",
+      "district_code": "413"
+    },
+    {
+      "code": "3889",
+      "name": "Rithi",
+      "district_code": "413"
+    },
+    {
+      "code": "3890",
+      "name": "Vijayraghavgarh",
+      "district_code": "413"
+    },
+    {
+      "code": "3891",
+      "name": "Barwah",
+      "district_code": "414"
+    },
+    {
+      "code": "3892",
+      "name": "Bhagvanpura",
+      "district_code": "414"
+    },
+    {
+      "code": "3893",
+      "name": "Bhikangaon",
+      "district_code": "414"
+    },
+    {
+      "code": "3894",
+      "name": "Gogawan",
+      "district_code": "414"
+    },
+    {
+      "code": "3895",
+      "name": "Kasrawad",
+      "district_code": "414"
+    },
+    {
+      "code": "3896",
+      "name": "Khargone",
+      "district_code": "414"
+    },
+    {
+      "code": "3897",
+      "name": "Maheshwar",
+      "district_code": "414"
+    },
+    {
+      "code": "3898",
+      "name": "Segaon",
+      "district_code": "414"
+    },
+    {
+      "code": "3899",
+      "name": "Ziranya",
+      "district_code": "414"
+    },
+    {
+      "code": "3900",
+      "name": "Bichhiya",
+      "district_code": "415"
+    },
+    {
+      "code": "3901",
+      "name": "Bijadandi",
+      "district_code": "415"
+    },
+    {
+      "code": "3902",
+      "name": "Ghughri",
+      "district_code": "415"
+    },
+    {
+      "code": "3903",
+      "name": "Mandla",
+      "district_code": "415"
+    },
+    {
+      "code": "3904",
+      "name": "Mawai",
+      "district_code": "415"
+    },
+    {
+      "code": "3905",
+      "name": "Mohgaon",
+      "district_code": "415"
+    },
+    {
+      "code": "3906",
+      "name": "Nainpur",
+      "district_code": "415"
+    },
+    {
+      "code": "3907",
+      "name": "Narayanganj",
+      "district_code": "415"
+    },
+    {
+      "code": "3908",
+      "name": "Niwas",
+      "district_code": "415"
+    },
+    {
+      "code": "3909",
+      "name": "Bhanpura",
+      "district_code": "416"
+    },
+    {
+      "code": "3910",
+      "name": "Garoth",
+      "district_code": "416"
+    },
+    {
+      "code": "3911",
+      "name": "Malhargarh",
+      "district_code": "416"
+    },
+    {
+      "code": "3912",
+      "name": "Mandsaur",
+      "district_code": "416"
+    },
+    {
+      "code": "3913",
+      "name": "Sitamau",
+      "district_code": "416"
+    },
+    {
+      "code": "3914",
+      "name": "Ambah",
+      "district_code": "417"
+    },
+    {
+      "code": "3915",
+      "name": "Joura",
+      "district_code": "417"
+    },
+    {
+      "code": "3916",
+      "name": "Kailaras",
+      "district_code": "417"
+    },
+    {
+      "code": "3917",
+      "name": "Morena",
+      "district_code": "417"
+    },
+    {
+      "code": "3918",
+      "name": "Pahadgarh",
+      "district_code": "417"
+    },
+    {
+      "code": "3919",
+      "name": "Porsa",
+      "district_code": "417"
+    },
+    {
+      "code": "3920",
+      "name": "Sabalgarh",
+      "district_code": "417"
+    },
+    {
+      "code": "3921",
+      "name": "Babai Chichali",
+      "district_code": "418"
+    },
+    {
+      "code": "3922",
+      "name": "Chawarpatha",
+      "district_code": "418"
+    },
+    {
+      "code": "3923",
+      "name": "Gotegaon",
+      "district_code": "418"
+    },
+    {
+      "code": "3924",
+      "name": "Kareli",
+      "district_code": "418"
+    },
+    {
+      "code": "3925",
+      "name": "Narsimhapur",
+      "district_code": "418"
+    },
+    {
+      "code": "3926",
+      "name": "Sainkheda",
+      "district_code": "418"
+    },
+    {
+      "code": "3927",
+      "name": "Jawad",
+      "district_code": "419"
+    },
+    {
+      "code": "3928",
+      "name": "Manasa",
+      "district_code": "419"
+    },
+    {
+      "code": "3929",
+      "name": "Neemuch",
+      "district_code": "419"
+    },
+    {
+      "code": "3930",
+      "name": "Ajaigarh",
+      "district_code": "420"
+    },
+    {
+      "code": "3931",
+      "name": "Gunour",
+      "district_code": "420"
+    },
+    {
+      "code": "3932",
+      "name": "Panna",
+      "district_code": "420"
+    },
+    {
+      "code": "3933",
+      "name": "Pawai",
+      "district_code": "420"
+    },
+    {
+      "code": "3934",
+      "name": "Shahnagar",
+      "district_code": "420"
+    },
+    {
+      "code": "3935",
+      "name": "Badi",
+      "district_code": "421"
+    },
+    {
+      "code": "3936",
+      "name": "Begamganj",
+      "district_code": "421"
+    },
+    {
+      "code": "3937",
+      "name": "Gairatganj",
+      "district_code": "421"
+    },
+    {
+      "code": "3938",
+      "name": "Obaidallaganj",
+      "district_code": "421"
+    },
+    {
+      "code": "3939",
+      "name": "Sanchi",
+      "district_code": "421"
+    },
+    {
+      "code": "3940",
+      "name": "Silwani",
+      "district_code": "421"
+    },
+    {
+      "code": "3941",
+      "name": "Udaipura",
+      "district_code": "421"
+    },
+    {
+      "code": "3942",
+      "name": "Biaora",
+      "district_code": "422"
+    },
+    {
+      "code": "3943",
+      "name": "Khilchipur",
+      "district_code": "422"
+    },
+    {
+      "code": "3944",
+      "name": "Narsinghgarh",
+      "district_code": "422"
+    },
+    {
+      "code": "3945",
+      "name": "Rajgarh",
+      "district_code": "422"
+    },
+    {
+      "code": "3946",
+      "name": "Sarangpur",
+      "district_code": "422"
+    },
+    {
+      "code": "3947",
+      "name": "Zirapur",
+      "district_code": "422"
+    },
+    {
+      "code": "3948",
+      "name": "Alot",
+      "district_code": "423"
+    },
+    {
+      "code": "3949",
+      "name": "Bajna",
+      "district_code": "423"
+    },
+    {
+      "code": "3950",
+      "name": "Jaora",
+      "district_code": "423"
+    },
+    {
+      "code": "3951",
+      "name": "Piploda",
+      "district_code": "423"
+    },
+    {
+      "code": "3952",
+      "name": "Ratlam",
+      "district_code": "423"
+    },
+    {
+      "code": "3953",
+      "name": "Sailana",
+      "district_code": "423"
+    },
+    {
+      "code": "3954",
+      "name": "Gangev",
+      "district_code": "424"
+    },
+    {
+      "code": "3956",
+      "name": "Jawa",
+      "district_code": "424"
+    },
+    {
+      "code": "3959",
+      "name": "Raipur Karchuliyan",
+      "district_code": "424"
+    },
+    {
+      "code": "3960",
+      "name": "Rewa",
+      "district_code": "424"
+    },
+    {
+      "code": "3961",
+      "name": "Sirmour",
+      "district_code": "424"
+    },
+    {
+      "code": "3962",
+      "name": "Teonthar",
+      "district_code": "424"
+    },
+    {
+      "code": "3963",
+      "name": "Banda",
+      "district_code": "425"
+    },
+    {
+      "code": "3964",
+      "name": "Bina",
+      "district_code": "425"
+    },
+    {
+      "code": "3965",
+      "name": "Deori",
+      "district_code": "425"
+    },
+    {
+      "code": "3966",
+      "name": "Jaisinagar",
+      "district_code": "425"
+    },
+    {
+      "code": "3967",
+      "name": "Kesli",
+      "district_code": "425"
+    },
+    {
+      "code": "3968",
+      "name": "Khurai",
+      "district_code": "425"
+    },
+    {
+      "code": "3969",
+      "name": "Malthone",
+      "district_code": "425"
+    },
+    {
+      "code": "3970",
+      "name": "Rahatgarh",
+      "district_code": "425"
+    },
+    {
+      "code": "3971",
+      "name": "Rehli",
+      "district_code": "425"
+    },
+    {
+      "code": "3972",
+      "name": "Sagar",
+      "district_code": "425"
+    },
+    {
+      "code": "3973",
+      "name": "Shahgarh",
+      "district_code": "425"
+    },
+    {
+      "code": "3976",
+      "name": "Majhgawan",
+      "district_code": "426"
+    },
+    {
+      "code": "3977",
+      "name": "Nagod",
+      "district_code": "426"
+    },
+    {
+      "code": "3979",
+      "name": "Rampur Baghelan",
+      "district_code": "426"
+    },
+    {
+      "code": "3980",
+      "name": "Sohawal",
+      "district_code": "426"
+    },
+    {
+      "code": "3981",
+      "name": "Unchahara",
+      "district_code": "426"
+    },
+    {
+      "code": "3982",
+      "name": "Ashta",
+      "district_code": "427"
+    },
+    {
+      "code": "3983",
+      "name": "Budni",
+      "district_code": "427"
+    },
+    {
+      "code": "3984",
+      "name": "Ichhawar",
+      "district_code": "427"
+    },
+    {
+      "code": "3985",
+      "name": "Nasrullaganj",
+      "district_code": "427"
+    },
+    {
+      "code": "3986",
+      "name": "Sehore",
+      "district_code": "427"
+    },
+    {
+      "code": "3987",
+      "name": "Barghat",
+      "district_code": "428"
+    },
+    {
+      "code": "3988",
+      "name": "Chhapara",
+      "district_code": "428"
+    },
+    {
+      "code": "3989",
+      "name": "Dhanaura",
+      "district_code": "428"
+    },
+    {
+      "code": "3990",
+      "name": "Kahnapas(Ghansaur)",
+      "district_code": "428"
+    },
+    {
+      "code": "3991",
+      "name": "Keolari",
+      "district_code": "428"
+    },
+    {
+      "code": "3992",
+      "name": "Kurai",
+      "district_code": "428"
+    },
+    {
+      "code": "3993",
+      "name": "Lakhnadon",
+      "district_code": "428"
+    },
+    {
+      "code": "3994",
+      "name": "Seoni",
+      "district_code": "428"
+    },
+    {
+      "code": "3995",
+      "name": "Beohari",
+      "district_code": "429"
+    },
+    {
+      "code": "3996",
+      "name": "Burhar",
+      "district_code": "429"
+    },
+    {
+      "code": "3997",
+      "name": "Gohparu",
+      "district_code": "429"
+    },
+    {
+      "code": "3998",
+      "name": "Jaisinghnagar",
+      "district_code": "429"
+    },
+    {
+      "code": "3999",
+      "name": "Sohagpur",
+      "district_code": "429"
+    },
+    {
+      "code": "4002",
+      "name": "Kalapipal",
+      "district_code": "430"
+    },
+    {
+      "code": "4003",
+      "name": "Moman Badodia",
+      "district_code": "430"
+    },
+    {
+      "code": "4005",
+      "name": "Shajapur",
+      "district_code": "430"
+    },
+    {
+      "code": "4006",
+      "name": "Shujalpur",
+      "district_code": "430"
+    },
+    {
+      "code": "4008",
+      "name": "Karahal",
+      "district_code": "431"
+    },
+    {
+      "code": "4009",
+      "name": "Sheopur",
+      "district_code": "431"
+    },
+    {
+      "code": "4010",
+      "name": "Vijaypur",
+      "district_code": "431"
+    },
+    {
+      "code": "4011",
+      "name": "Badarwas",
+      "district_code": "432"
+    },
+    {
+      "code": "4012",
+      "name": "Karera",
+      "district_code": "432"
+    },
+    {
+      "code": "4013",
+      "name": "Khaniadhana",
+      "district_code": "432"
+    },
+    {
+      "code": "4014",
+      "name": "Kolaras",
+      "district_code": "432"
+    },
+    {
+      "code": "4015",
+      "name": "Narwar",
+      "district_code": "432"
+    },
+    {
+      "code": "4016",
+      "name": "Pichhore",
+      "district_code": "432"
+    },
+    {
+      "code": "4017",
+      "name": "Pohri",
+      "district_code": "432"
+    },
+    {
+      "code": "4018",
+      "name": "Shivpuri",
+      "district_code": "432"
+    },
+    {
+      "code": "4021",
+      "name": "Kusmi",
+      "district_code": "433"
+    },
+    {
+      "code": "4022",
+      "name": "Majhauli",
+      "district_code": "433"
+    },
+    {
+      "code": "4023",
+      "name": "Rampur Naikin",
+      "district_code": "433"
+    },
+    {
+      "code": "4024",
+      "name": "Sidhi",
+      "district_code": "433"
+    },
+    {
+      "code": "4025",
+      "name": "Sihawal",
+      "district_code": "433"
+    },
+    {
+      "code": "4027",
+      "name": "Baldeogarh",
+      "district_code": "434"
+    },
+    {
+      "code": "4028",
+      "name": "Jatara",
+      "district_code": "434"
+    },
+    {
+      "code": "4030",
+      "name": "Palera",
+      "district_code": "434"
+    },
+    {
+      "code": "4032",
+      "name": "Tikamgarh",
+      "district_code": "434"
+    },
+    {
+      "code": "4033",
+      "name": "Badnagar",
+      "district_code": "435"
+    },
+    {
+      "code": "4034",
+      "name": "Ghatiya",
+      "district_code": "435"
+    },
+    {
+      "code": "4035",
+      "name": "Khacharod",
+      "district_code": "435"
+    },
+    {
+      "code": "4036",
+      "name": "Mahidpur",
+      "district_code": "435"
+    },
+    {
+      "code": "4037",
+      "name": "Tarana",
+      "district_code": "435"
+    },
+    {
+      "code": "4038",
+      "name": "Ujjain",
+      "district_code": "435"
+    },
+    {
+      "code": "4039",
+      "name": "Karkeli",
+      "district_code": "436"
+    },
+    {
+      "code": "4040",
+      "name": "Manpur",
+      "district_code": "436"
+    },
+    {
+      "code": "4041",
+      "name": "Pali",
+      "district_code": "436"
+    },
+    {
+      "code": "4042",
+      "name": "Basoda",
+      "district_code": "437"
+    },
+    {
+      "code": "4043",
+      "name": "Gyaraspur",
+      "district_code": "437"
+    },
+    {
+      "code": "4044",
+      "name": "Kurwai",
+      "district_code": "437"
+    },
+    {
+      "code": "4045",
+      "name": "Lateri",
+      "district_code": "437"
+    },
+    {
+      "code": "4046",
+      "name": "Nateran",
+      "district_code": "437"
+    },
+    {
+      "code": "4047",
+      "name": "Sironj",
+      "district_code": "437"
+    },
+    {
+      "code": "4048",
+      "name": "Vidisha",
+      "district_code": "437"
+    },
+    {
+      "code": "4026",
+      "name": "Baidhan",
+      "district_code": "638"
+    },
+    {
+      "code": "4019",
+      "name": "Chitrangi",
+      "district_code": "638"
+    },
+    {
+      "code": "4020",
+      "name": "Devsar",
+      "district_code": "638"
+    },
+    {
+      "code": "3873",
+      "name": "Alirajpur",
+      "district_code": "639"
+    },
+    {
+      "code": "3874",
+      "name": "Bhabra",
+      "district_code": "639"
+    },
+    {
+      "code": "3876",
+      "name": "Jobat",
+      "district_code": "639"
+    },
+    {
+      "code": "3877",
+      "name": "Katthiwada",
+      "district_code": "639"
+    },
+    {
+      "code": "3882",
+      "name": "Sondwa",
+      "district_code": "639"
+    },
+    {
+      "code": "3884",
+      "name": "Udaigarh",
+      "district_code": "639"
+    },
+    {
+      "code": "4000",
+      "name": "Agar",
+      "district_code": "667"
+    },
+    {
+      "code": "4001",
+      "name": "Barod",
+      "district_code": "667"
+    },
+    {
+      "code": "4004",
+      "name": "Nalkheda",
+      "district_code": "667"
+    },
+    {
+      "code": "4007",
+      "name": "Susner",
+      "district_code": "667"
+    },
+    {
+      "code": "4029",
+      "name": "Niwari",
+      "district_code": "722"
+    },
+    {
+      "code": "4031",
+      "name": "Prithvipur",
+      "district_code": "722"
+    },
+    {
+      "code": "3955",
+      "name": "Hanumana",
+      "district_code": "766"
+    },
+    {
+      "code": "3957",
+      "name": "Mauganj",
+      "district_code": "766"
+    },
+    {
+      "code": "3958",
+      "name": "Naigarhi",
+      "district_code": "766"
+    },
+    {
+      "code": "3974",
+      "name": "Amarpatan",
+      "district_code": "784"
+    },
+    {
+      "code": "3975",
+      "name": "Maihar",
+      "district_code": "784"
+    },
+    {
+      "code": "3978",
+      "name": "Ramnagar",
+      "district_code": "784"
+    },
+    {
+      "code": "3796",
+      "name": "Pandhurna",
+      "district_code": "785"
+    },
+    {
+      "code": "3798",
+      "name": "Sausar",
+      "district_code": "785"
+    }
+  ],
+  "subdistricts": [
+    {
+      "code": "3694",
+      "name": "Anuppur",
+      "district_code": "390"
+    },
+    {
+      "code": "3695",
+      "name": "Jaithari",
+      "district_code": "390"
+    },
+    {
+      "code": "3693",
+      "name": "Kotma",
+      "district_code": "390"
+    },
+    {
+      "code": "3696",
+      "name": "Pushparajgarh",
+      "district_code": "390"
+    },
+    {
+      "code": "3686",
+      "name": "Ashoknagar",
+      "district_code": "391"
+    },
+    {
+      "code": "6978",
+      "name": "Bahadurpur",
+      "district_code": "391"
+    },
+    {
+      "code": "3685",
+      "name": "Chanderi",
+      "district_code": "391"
+    },
+    {
+      "code": "3684",
+      "name": "Isagarh",
+      "district_code": "391"
+    },
+    {
+      "code": "3688",
+      "name": "Mungaoli",
+      "district_code": "391"
+    },
+    {
+      "code": "6973",
+      "name": "Nai Sarai",
+      "district_code": "391"
+    },
+    {
+      "code": "7036",
+      "name": "Piprai",
+      "district_code": "391"
+    },
+    {
+      "code": "3687",
+      "name": "Shadhora",
+      "district_code": "391"
+    },
+    {
+      "code": "3674",
+      "name": "Baihar",
+      "district_code": "392"
+    },
+    {
+      "code": "3672",
+      "name": "Balaghat",
+      "district_code": "392"
+    },
+    {
+      "code": "7033",
+      "name": "Birsa",
+      "district_code": "392"
+    },
+    {
+      "code": "3667",
+      "name": "Katangi",
+      "district_code": "392"
+    },
+    {
+      "code": "3670",
+      "name": "Khairlanji",
+      "district_code": "392"
+    },
+    {
+      "code": "3673",
+      "name": "Kirnapur",
+      "district_code": "392"
+    },
+    {
+      "code": "3671",
+      "name": "Lalbarra",
+      "district_code": "392"
+    },
+    {
+      "code": "7399",
+      "name": "Lamta",
+      "district_code": "392"
+    },
+    {
+      "code": "3676",
+      "name": "Lanji",
+      "district_code": "392"
+    },
+    {
+      "code": "3675",
+      "name": "Paraswada",
+      "district_code": "392"
+    },
+    {
+      "code": "3668",
+      "name": "Tirodi",
+      "district_code": "392"
+    },
+    {
+      "code": "3669",
+      "name": "Waraseoni",
+      "district_code": "392"
+    },
+    {
+      "code": "3557",
+      "name": "Anjad",
+      "district_code": "393"
+    },
+    {
+      "code": "3554",
+      "name": "Barwani",
+      "district_code": "393"
+    },
+    {
+      "code": "3560",
+      "name": "Niwali",
+      "district_code": "393"
+    },
+    {
+      "code": "3559",
+      "name": "Pansemal",
+      "district_code": "393"
+    },
+    {
+      "code": "3555",
+      "name": "Pati",
+      "district_code": "393"
+    },
+    {
+      "code": "3558",
+      "name": "Rajpur",
+      "district_code": "393"
+    },
+    {
+      "code": "3561",
+      "name": "Sendhwa",
+      "district_code": "393"
+    },
+    {
+      "code": "3556",
+      "name": "Thikri",
+      "district_code": "393"
+    },
+    {
+      "code": "3562",
+      "name": "Varla",
+      "district_code": "393"
+    },
+    {
+      "code": "3605",
+      "name": "Amla",
+      "district_code": "394"
+    },
+    {
+      "code": "3599",
+      "name": "Athner",
+      "district_code": "394"
+    },
+    {
+      "code": "3600",
+      "name": "Betul",
+      "district_code": "394"
+    },
+    {
+      "code": "6989",
+      "name": "Betul Nagar",
+      "district_code": "394"
+    },
+    {
+      "code": "3598",
+      "name": "Bhainsdehi",
+      "district_code": "394"
+    },
+    {
+      "code": "7027",
+      "name": "Bhimpur",
+      "district_code": "394"
+    },
+    {
+      "code": "3601",
+      "name": "Chicholi",
+      "district_code": "394"
+    },
+    {
+      "code": "3602",
+      "name": "Ghoda Dongri",
+      "district_code": "394"
+    },
+    {
+      "code": "3604",
+      "name": "Multai",
+      "district_code": "394"
+    },
+    {
+      "code": "7022",
+      "name": "Prabhatpttan",
+      "district_code": "394"
+    },
+    {
+      "code": "3603",
+      "name": "Shahpur",
+      "district_code": "394"
+    },
+    {
+      "code": "3391",
+      "name": "Ater",
+      "district_code": "395"
+    },
+    {
+      "code": "3392",
+      "name": "Bhind",
+      "district_code": "395"
+    },
+    {
+      "code": "6994",
+      "name": "Bhind Nagar",
+      "district_code": "395"
+    },
+    {
+      "code": "3395",
+      "name": "Gohad",
+      "district_code": "395"
+    },
+    {
+      "code": "3394",
+      "name": "Gormi",
+      "district_code": "395"
+    },
+    {
+      "code": "3398",
+      "name": "Lahar",
+      "district_code": "395"
+    },
+    {
+      "code": "7000",
+      "name": "Mau",
+      "district_code": "395"
+    },
+    {
+      "code": "3393",
+      "name": "Mehgaon",
+      "district_code": "395"
+    },
+    {
+      "code": "3397",
+      "name": "Mihona",
+      "district_code": "395"
+    },
+    {
+      "code": "3396",
+      "name": "Ron",
+      "district_code": "395"
+    },
+    {
+      "code": "3580",
+      "name": "Berasia",
+      "district_code": "396"
+    },
+    {
+      "code": "3581",
+      "name": "Huzur",
+      "district_code": "396"
+    },
+    {
+      "code": "7034",
+      "name": "Kolar",
+      "district_code": "396"
+    },
+    {
+      "code": "3719",
+      "name": "Burhanpur",
+      "district_code": "397"
+    },
+    {
+      "code": "6972",
+      "name": "Burhanpur Nagar",
+      "district_code": "397"
+    },
+    {
+      "code": "7402",
+      "name": "Dhulcot",
+      "district_code": "397"
+    },
+    {
+      "code": "3720",
+      "name": "Khaknar",
+      "district_code": "397"
+    },
+    {
+      "code": "3721",
+      "name": "Nepanagar",
+      "district_code": "397"
+    },
+    {
+      "code": "3431",
+      "name": "Bada Malhera",
+      "district_code": "398"
+    },
+    {
+      "code": "3433",
+      "name": "Bijawar",
+      "district_code": "398"
+    },
+    {
+      "code": "3434",
+      "name": "Buxwaha",
+      "district_code": "398"
+    },
+    {
+      "code": "3426",
+      "name": "Chandla",
+      "district_code": "398"
+    },
+    {
+      "code": "3429",
+      "name": "Chhatarpur",
+      "district_code": "398"
+    },
+    {
+      "code": "7006",
+      "name": "Chhatarpur Nagar",
+      "district_code": "398"
+    },
+    {
+      "code": "3424",
+      "name": "Gaurihar",
+      "district_code": "398"
+    },
+    {
+      "code": "3432",
+      "name": "Ghuwara",
+      "district_code": "398"
+    },
+    {
+      "code": "3425",
+      "name": "Lavkush Nagar",
+      "district_code": "398"
+    },
+    {
+      "code": "3428",
+      "name": "Maharajpur",
+      "district_code": "398"
+    },
+    {
+      "code": "3427",
+      "name": "Nowgong",
+      "district_code": "398"
+    },
+    {
+      "code": "3430",
+      "name": "Rajnagar",
+      "district_code": "398"
+    },
+    {
+      "code": "7397",
+      "name": "Satai",
+      "district_code": "398"
+    },
+    {
+      "code": "3648",
+      "name": "Amarwara",
+      "district_code": "399"
+    },
+    {
+      "code": "3657",
+      "name": "Bichhua",
+      "district_code": "399"
+    },
+    {
+      "code": "6996",
+      "name": "Chand",
+      "district_code": "399"
+    },
+    {
+      "code": "3650",
+      "name": "Chaurai",
+      "district_code": "399"
+    },
+    {
+      "code": "3654",
+      "name": "Chhindwara",
+      "district_code": "399"
+    },
+    {
+      "code": "7020",
+      "name": "Chhindwara Nagar",
+      "district_code": "399"
+    },
+    {
+      "code": "3649",
+      "name": "Harrai",
+      "district_code": "399"
+    },
+    {
+      "code": "3651",
+      "name": "Jamai (Junnardeo)",
+      "district_code": "399"
+    },
+    {
+      "code": "3655",
+      "name": "Mohkhed",
+      "district_code": "399"
+    },
+    {
+      "code": "3652",
+      "name": "Parasia",
+      "district_code": "399"
+    },
+    {
+      "code": "3647",
+      "name": "Tamia",
+      "district_code": "399"
+    },
+    {
+      "code": "3653",
+      "name": "Umreth",
+      "district_code": "399"
+    },
+    {
+      "code": "3456",
+      "name": "Batiyagarh",
+      "district_code": "400"
+    },
+    {
+      "code": "3458",
+      "name": "Damoh",
+      "district_code": "400"
+    },
+    {
+      "code": "6999",
+      "name": "Damyanti Nagar",
+      "district_code": "400"
+    },
+    {
+      "code": "3454",
+      "name": "Hatta",
+      "district_code": "400"
+    },
+    {
+      "code": "3459",
+      "name": "Jabera",
+      "district_code": "400"
+    },
+    {
+      "code": "3455",
+      "name": "Patera",
+      "district_code": "400"
+    },
+    {
+      "code": "3457",
+      "name": "Patharia",
+      "district_code": "400"
+    },
+    {
+      "code": "3460",
+      "name": "Tendukheda",
+      "district_code": "400"
+    },
+    {
+      "code": "7001",
+      "name": "Baroni",
+      "district_code": "401"
+    },
+    {
+      "code": "3406",
+      "name": "Bhander",
+      "district_code": "401"
+    },
+    {
+      "code": "3405",
+      "name": "Datia",
+      "district_code": "401"
+    },
+    {
+      "code": "6991",
+      "name": "Datia Nagar",
+      "district_code": "401"
+    },
+    {
+      "code": "3404",
+      "name": "Indergarh",
+      "district_code": "401"
+    },
+    {
+      "code": "3403",
+      "name": "Seondha",
+      "district_code": "401"
+    },
+    {
+      "code": "3529",
+      "name": "Bagli",
+      "district_code": "402"
+    },
+    {
+      "code": "3526",
+      "name": "Dewas",
+      "district_code": "402"
+    },
+    {
+      "code": "7031",
+      "name": "Dewas Nagar",
+      "district_code": "402"
+    },
+    {
+      "code": "3530",
+      "name": "Hatpiplya",
+      "district_code": "402"
+    },
+    {
+      "code": "3527",
+      "name": "Kannod",
+      "district_code": "402"
+    },
+    {
+      "code": "3531",
+      "name": "Khategaon",
+      "district_code": "402"
+    },
+    {
+      "code": "3528",
+      "name": "Satwas",
+      "district_code": "402"
+    },
+    {
+      "code": "3525",
+      "name": "Sonkatch",
+      "district_code": "402"
+    },
+    {
+      "code": "3524",
+      "name": "Tonk Khurd",
+      "district_code": "402"
+    },
+    {
+      "code": "6535",
+      "name": "Udaynagar",
+      "district_code": "402"
+    },
+    {
+      "code": "3532",
+      "name": "Badnawar",
+      "district_code": "403"
+    },
+    {
+      "code": "3537",
+      "name": "Dahi",
+      "district_code": "403"
+    },
+    {
+      "code": "3534",
+      "name": "Dhar",
+      "district_code": "403"
+    },
+    {
+      "code": "3539",
+      "name": "Dharampuri",
+      "district_code": "403"
+    },
+    {
+      "code": "3535",
+      "name": "Gandhwani",
+      "district_code": "403"
+    },
+    {
+      "code": "3536",
+      "name": "Kukshi",
+      "district_code": "403"
+    },
+    {
+      "code": "3538",
+      "name": "Manawar",
+      "district_code": "403"
+    },
+    {
+      "code": "7042",
+      "name": "Pithampur",
+      "district_code": "403"
+    },
+    {
+      "code": "3533",
+      "name": "Sardarpur",
+      "district_code": "403"
+    },
+    {
+      "code": "6071",
+      "name": "Bajag",
+      "district_code": "404"
+    },
+    {
+      "code": "3640",
+      "name": "Dindori",
+      "district_code": "404"
+    },
+    {
+      "code": "3639",
+      "name": "Shahpura",
+      "district_code": "404"
+    },
+    {
+      "code": "7424",
+      "name": "Chhaigaon Makhan",
+      "district_code": "405"
+    },
+    {
+      "code": "3714",
+      "name": "Harsud",
+      "district_code": "405"
+    },
+    {
+      "code": "3715",
+      "name": "Khalwa",
+      "district_code": "405"
+    },
+    {
+      "code": "3716",
+      "name": "Khandwa",
+      "district_code": "405"
+    },
+    {
+      "code": "7019",
+      "name": "Khandwa Nagar",
+      "district_code": "405"
+    },
+    {
+      "code": "7396",
+      "name": "Killod",
+      "district_code": "405"
+    },
+    {
+      "code": "7411",
+      "name": "Mundi",
+      "district_code": "405"
+    },
+    {
+      "code": "3718",
+      "name": "Pandhana",
+      "district_code": "405"
+    },
+    {
+      "code": "3717",
+      "name": "Punasa",
+      "district_code": "405"
+    },
+    {
+      "code": "3682",
+      "name": "Aron",
+      "district_code": "406"
+    },
+    {
+      "code": "3678",
+      "name": "Bamori",
+      "district_code": "406"
+    },
+    {
+      "code": "3683",
+      "name": "Chachaura",
+      "district_code": "406"
+    },
+    {
+      "code": "3677",
+      "name": "Guna",
+      "district_code": "406"
+    },
+    {
+      "code": "6609",
+      "name": "Guna Nagar",
+      "district_code": "406"
+    },
+    {
+      "code": "3681",
+      "name": "Kumbhraj",
+      "district_code": "406"
+    },
+    {
+      "code": "3680",
+      "name": "Maksoodangarh",
+      "district_code": "406"
+    },
+    {
+      "code": "3679",
+      "name": "Raghogarh",
+      "district_code": "406"
+    },
+    {
+      "code": "3401",
+      "name": "Bhitarwar",
+      "district_code": "407"
+    },
+    {
+      "code": "3402",
+      "name": "Chinour",
+      "district_code": "407"
+    },
+    {
+      "code": "7039",
+      "name": "City Center",
+      "district_code": "407"
+    },
+    {
+      "code": "3400",
+      "name": "Dabra",
+      "district_code": "407"
+    },
+    {
+      "code": "7026",
+      "name": "Ghatigaon",
+      "district_code": "407"
+    },
+    {
+      "code": "3399",
+      "name": "Gird",
+      "district_code": "407"
+    },
+    {
+      "code": "7395",
+      "name": "Gwalior Gramin",
+      "district_code": "407"
+    },
+    {
+      "code": "7038",
+      "name": "Morar",
+      "district_code": "407"
+    },
+    {
+      "code": "7412",
+      "name": "Pichhor",
+      "district_code": "407"
+    },
+    {
+      "code": "7037",
+      "name": "Tansen",
+      "district_code": "407"
+    },
+    {
+      "code": "3609",
+      "name": "Handiya",
+      "district_code": "408"
+    },
+    {
+      "code": "3608",
+      "name": "Harda",
+      "district_code": "408"
+    },
+    {
+      "code": "3606",
+      "name": "Khirkiya",
+      "district_code": "408"
+    },
+    {
+      "code": "3611",
+      "name": "Rehatgaon",
+      "district_code": "408"
+    },
+    {
+      "code": "3607",
+      "name": "Sirali",
+      "district_code": "408"
+    },
+    {
+      "code": "3610",
+      "name": "Timarni",
+      "district_code": "408"
+    },
+    {
+      "code": "3619",
+      "name": "Bankhedi",
+      "district_code": "409"
+    },
+    {
+      "code": "3615",
+      "name": "Dolariya",
+      "district_code": "409"
+    },
+    {
+      "code": "3614",
+      "name": "Hoshangabad",
+      "district_code": "409"
+    },
+    {
+      "code": "7045",
+      "name": "Hoshangabad Nagar",
+      "district_code": "409"
+    },
+    {
+      "code": "3613",
+      "name": "Itarsi",
+      "district_code": "409"
+    },
+    {
+      "code": "3616",
+      "name": "Makhan Nagar",
+      "district_code": "409"
+    },
+    {
+      "code": "3618",
+      "name": "Pipariya",
+      "district_code": "409"
+    },
+    {
+      "code": "3612",
+      "name": "Seoni Malwa",
+      "district_code": "409"
+    },
+    {
+      "code": "7565",
+      "name": "Shivpur",
+      "district_code": "409"
+    },
+    {
+      "code": "3617",
+      "name": "Sohagpur",
+      "district_code": "409"
+    },
+    {
+      "code": "7013",
+      "name": "Bicholi Hapsi",
+      "district_code": "410"
+    },
+    {
+      "code": "3540",
+      "name": "Depalpur",
+      "district_code": "410"
+    },
+    {
+      "code": "3544",
+      "name": "Dr. Ambedkar Nagar Mhow",
+      "district_code": "410"
+    },
+    {
+      "code": "3541",
+      "name": "Hatod",
+      "district_code": "410"
+    },
+    {
+      "code": "3543",
+      "name": "Juni Indore",
+      "district_code": "410"
+    },
+    {
+      "code": "7012",
+      "name": "Kanadia",
+      "district_code": "410"
+    },
+    {
+      "code": "7015",
+      "name": "Khudel",
+      "district_code": "410"
+    },
+    {
+      "code": "7014",
+      "name": "Malharganj",
+      "district_code": "410"
+    },
+    {
+      "code": "7016",
+      "name": "Rau",
+      "district_code": "410"
+    },
+    {
+      "code": "3542",
+      "name": "Sanwer",
+      "district_code": "410"
+    },
+    {
+      "code": "7024",
+      "name": "Adhartal",
+      "district_code": "411"
+    },
+    {
+      "code": "7011",
+      "name": "Gorakhpur",
+      "district_code": "411"
+    },
+    {
+      "code": "3631",
+      "name": "Jabalpur",
+      "district_code": "411"
+    },
+    {
+      "code": "7567",
+      "name": "Katngi",
+      "district_code": "411"
+    },
+    {
+      "code": "3633",
+      "name": "Kundam",
+      "district_code": "411"
+    },
+    {
+      "code": "3628",
+      "name": "Majholi",
+      "district_code": "411"
+    },
+    {
+      "code": "3632",
+      "name": "Panagar",
+      "district_code": "411"
+    },
+    {
+      "code": "3629",
+      "name": "Patan",
+      "district_code": "411"
+    },
+    {
+      "code": "7568",
+      "name": "Pounda",
+      "district_code": "411"
+    },
+    {
+      "code": "7025",
+      "name": "Ranjhi",
+      "district_code": "411"
+    },
+    {
+      "code": "3630",
+      "name": "Shahpura",
+      "district_code": "411"
+    },
+    {
+      "code": "3627",
+      "name": "Sihora",
+      "district_code": "411"
+    },
+    {
+      "code": "3709",
+      "name": "Jhabua",
+      "district_code": "412"
+    },
+    {
+      "code": "3708",
+      "name": "Meghnagar",
+      "district_code": "412"
+    },
+    {
+      "code": "3707",
+      "name": "Petlawad",
+      "district_code": "412"
+    },
+    {
+      "code": "7004",
+      "name": "Rama",
+      "district_code": "412"
+    },
+    {
+      "code": "3710",
+      "name": "Ranapur",
+      "district_code": "412"
+    },
+    {
+      "code": "3706",
+      "name": "Thandla",
+      "district_code": "412"
+    },
+    {
+      "code": "3623",
+      "name": "Badwara",
+      "district_code": "413"
+    },
+    {
+      "code": "3625",
+      "name": "Bahoriband",
+      "district_code": "413"
+    },
+    {
+      "code": "3622",
+      "name": "Barhi",
+      "district_code": "413"
+    },
+    {
+      "code": "3626",
+      "name": "Dhimarkheda",
+      "district_code": "413"
+    },
+    {
+      "code": "7028",
+      "name": "Katni Nagar",
+      "district_code": "413"
+    },
+    {
+      "code": "3620",
+      "name": "Murwara Or Katni",
+      "district_code": "413"
+    },
+    {
+      "code": "3621",
+      "name": "Rithi",
+      "district_code": "413"
+    },
+    {
+      "code": "6977",
+      "name": "Sleemnabad",
+      "district_code": "413"
+    },
+    {
+      "code": "3624",
+      "name": "Vijayraghavgarh",
+      "district_code": "413"
+    },
+    {
+      "code": "3545",
+      "name": "Barwaha",
+      "district_code": "414"
+    },
+    {
+      "code": "3552",
+      "name": "Bhagwanpura",
+      "district_code": "414"
+    },
+    {
+      "code": "3549",
+      "name": "Bhikangaon",
+      "district_code": "414"
+    },
+    {
+      "code": "3551",
+      "name": "Gogaon",
+      "district_code": "414"
+    },
+    {
+      "code": "3553",
+      "name": "Jhiranya",
+      "district_code": "414"
+    },
+    {
+      "code": "3547",
+      "name": "Kasrawad",
+      "district_code": "414"
+    },
+    {
+      "code": "3550",
+      "name": "Khargone",
+      "district_code": "414"
+    },
+    {
+      "code": "7029",
+      "name": "Khargone Nagar",
+      "district_code": "414"
+    },
+    {
+      "code": "3546",
+      "name": "Maheshwar",
+      "district_code": "414"
+    },
+    {
+      "code": "6997",
+      "name": "Sanawad",
+      "district_code": "414"
+    },
+    {
+      "code": "3548",
+      "name": "Segaon",
+      "district_code": "414"
+    },
+    {
+      "code": "3645",
+      "name": "Bichhiya",
+      "district_code": "415"
+    },
+    {
+      "code": "3644",
+      "name": "Ghughari",
+      "district_code": "415"
+    },
+    {
+      "code": "3643",
+      "name": "Mandla",
+      "district_code": "415"
+    },
+    {
+      "code": "3646",
+      "name": "Nainpur",
+      "district_code": "415"
+    },
+    {
+      "code": "3642",
+      "name": "Narayanganj",
+      "district_code": "415"
+    },
+    {
+      "code": "3641",
+      "name": "Niwas",
+      "district_code": "415"
+    },
+    {
+      "code": "3492",
+      "name": "Bhanpura",
+      "district_code": "416"
+    },
+    {
+      "code": "3497",
+      "name": "Daloda",
+      "district_code": "416"
+    },
+    {
+      "code": "3494",
+      "name": "Garoth",
+      "district_code": "416"
+    },
+    {
+      "code": "3493",
+      "name": "Malhargarh",
+      "district_code": "416"
+    },
+    {
+      "code": "3496",
+      "name": "Mandsaur",
+      "district_code": "416"
+    },
+    {
+      "code": "7005",
+      "name": "Mandsaur Nagar",
+      "district_code": "416"
+    },
+    {
+      "code": "3495",
+      "name": "Shamgarh",
+      "district_code": "416"
+    },
+    {
+      "code": "3498",
+      "name": "Sitamau",
+      "district_code": "416"
+    },
+    {
+      "code": "3499",
+      "name": "Suwasara",
+      "district_code": "416"
+    },
+    {
+      "code": "3385",
+      "name": "Ambah",
+      "district_code": "417"
+    },
+    {
+      "code": "7112",
+      "name": "Bamor",
+      "district_code": "417"
+    },
+    {
+      "code": "3388",
+      "name": "Joura",
+      "district_code": "417"
+    },
+    {
+      "code": "3389",
+      "name": "Kailaras",
+      "district_code": "417"
+    },
+    {
+      "code": "3387",
+      "name": "Morena",
+      "district_code": "417"
+    },
+    {
+      "code": "7047",
+      "name": "Morena Nagar",
+      "district_code": "417"
+    },
+    {
+      "code": "3386",
+      "name": "Porsa",
+      "district_code": "417"
+    },
+    {
+      "code": "3390",
+      "name": "Sabalgarh",
+      "district_code": "417"
+    },
+    {
+      "code": "3635",
+      "name": "Gadarwara",
+      "district_code": "418"
+    },
+    {
+      "code": "3634",
+      "name": "Gotegaon",
+      "district_code": "418"
+    },
+    {
+      "code": "3637",
+      "name": "Kareli",
+      "district_code": "418"
+    },
+    {
+      "code": "3636",
+      "name": "Narsimhapur",
+      "district_code": "418"
+    },
+    {
+      "code": "7003",
+      "name": "Saikheda",
+      "district_code": "418"
+    },
+    {
+      "code": "3638",
+      "name": "Tendukheda",
+      "district_code": "418"
+    },
+    {
+      "code": "3487",
+      "name": "Jawad",
+      "district_code": "419"
+    },
+    {
+      "code": "3490",
+      "name": "Jiran",
+      "district_code": "419"
+    },
+    {
+      "code": "3491",
+      "name": "Manasa",
+      "district_code": "419"
+    },
+    {
+      "code": "3489",
+      "name": "Neemuch",
+      "district_code": "419"
+    },
+    {
+      "code": "7035",
+      "name": "Neemuch Nagar",
+      "district_code": "419"
+    },
+    {
+      "code": "7032",
+      "name": "Rampura",
+      "district_code": "419"
+    },
+    {
+      "code": "3488",
+      "name": "Singoli",
+      "district_code": "419"
+    },
+    {
+      "code": "3435",
+      "name": "Ajaygarh",
+      "district_code": "420"
+    },
+    {
+      "code": "3439",
+      "name": "Amanganj",
+      "district_code": "420"
+    },
+    {
+      "code": "3437",
+      "name": "Devendranagar",
+      "district_code": "420"
+    },
+    {
+      "code": "3438",
+      "name": "Gunnor",
+      "district_code": "420"
+    },
+    {
+      "code": "3436",
+      "name": "Panna",
+      "district_code": "420"
+    },
+    {
+      "code": "3440",
+      "name": "Pawai",
+      "district_code": "420"
+    },
+    {
+      "code": "3442",
+      "name": "Raipura",
+      "district_code": "420"
+    },
+    {
+      "code": "3441",
+      "name": "Shahnagar",
+      "district_code": "420"
+    },
+    {
+      "code": "6975",
+      "name": "Simaria",
+      "district_code": "420"
+    },
+    {
+      "code": "3595",
+      "name": "Badi",
+      "district_code": "421"
+    },
+    {
+      "code": "7564",
+      "name": "Bamhori",
+      "district_code": "421"
+    },
+    {
+      "code": "3594",
+      "name": "Baraily",
+      "district_code": "421"
+    },
+    {
+      "code": "3592",
+      "name": "Begamganj",
+      "district_code": "421"
+    },
+    {
+      "code": "7010",
+      "name": "Deori",
+      "district_code": "421"
+    },
+    {
+      "code": "3591",
+      "name": "Gairatganj",
+      "district_code": "421"
+    },
+    {
+      "code": "3593",
+      "name": "Goharganj",
+      "district_code": "421"
+    },
+    {
+      "code": "3590",
+      "name": "Raisen",
+      "district_code": "421"
+    },
+    {
+      "code": "3596",
+      "name": "Silwani",
+      "district_code": "421"
+    },
+    {
+      "code": "7566",
+      "name": "Sultan-Ganj",
+      "district_code": "421"
+    },
+    {
+      "code": "6532",
+      "name": "Sultanpur",
+      "district_code": "421"
+    },
+    {
+      "code": "3597",
+      "name": "Udaipura",
+      "district_code": "421"
+    },
+    {
+      "code": "3566",
+      "name": "Biaora",
+      "district_code": "422"
+    },
+    {
+      "code": "3563",
+      "name": "Jeerapur",
+      "district_code": "422"
+    },
+    {
+      "code": "3564",
+      "name": "Khilchipur",
+      "district_code": "422"
+    },
+    {
+      "code": "6993",
+      "name": "Khujner",
+      "district_code": "422"
+    },
+    {
+      "code": "3568",
+      "name": "Narsinghgarh",
+      "district_code": "422"
+    },
+    {
+      "code": "3569",
+      "name": "Pachore",
+      "district_code": "422"
+    },
+    {
+      "code": "3565",
+      "name": "Rajgarh",
+      "district_code": "422"
+    },
+    {
+      "code": "3567",
+      "name": "Sarangpur",
+      "district_code": "422"
+    },
+    {
+      "code": "6992",
+      "name": "Suthaliya",
+      "district_code": "422"
+    },
+    {
+      "code": "3502",
+      "name": "Alot",
+      "district_code": "423"
+    },
+    {
+      "code": "3505",
+      "name": "Bajna",
+      "district_code": "423"
+    },
+    {
+      "code": "3501",
+      "name": "Jaora",
+      "district_code": "423"
+    },
+    {
+      "code": "3500",
+      "name": "Piploda",
+      "district_code": "423"
+    },
+    {
+      "code": "3506",
+      "name": "Raoti",
+      "district_code": "423"
+    },
+    {
+      "code": "3507",
+      "name": "Ratlam",
+      "district_code": "423"
+    },
+    {
+      "code": "7009",
+      "name": "Ratlam Nagar",
+      "district_code": "423"
+    },
+    {
+      "code": "3504",
+      "name": "Sailana",
+      "district_code": "423"
+    },
+    {
+      "code": "3503",
+      "name": "Tal",
+      "district_code": "423"
+    },
+    {
+      "code": "3481",
+      "name": "Gurh",
+      "district_code": "424"
+    },
+    {
+      "code": "3479",
+      "name": "Huzur",
+      "district_code": "424"
+    },
+    {
+      "code": "7041",
+      "name": "Huzur Nagar",
+      "district_code": "424"
+    },
+    {
+      "code": "3472",
+      "name": "Jawa",
+      "district_code": "424"
+    },
+    {
+      "code": "3474",
+      "name": "Mangawan",
+      "district_code": "424"
+    },
+    {
+      "code": "3480",
+      "name": "Raipur Karchuliyan",
+      "district_code": "424"
+    },
+    {
+      "code": "3475",
+      "name": "Semaria",
+      "district_code": "424"
+    },
+    {
+      "code": "3473",
+      "name": "Sirmour",
+      "district_code": "424"
+    },
+    {
+      "code": "3471",
+      "name": "Teonthar",
+      "district_code": "424"
+    },
+    {
+      "code": "3446",
+      "name": "Banda",
+      "district_code": "425"
+    },
+    {
+      "code": "7420",
+      "name": "Bandari",
+      "district_code": "425"
+    },
+    {
+      "code": "3443",
+      "name": "Bina",
+      "district_code": "425"
+    },
+    {
+      "code": "3453",
+      "name": "Deori",
+      "district_code": "425"
+    },
+    {
+      "code": "3450",
+      "name": "Garhakota",
+      "district_code": "425"
+    },
+    {
+      "code": "6984",
+      "name": "Jaisinagar",
+      "district_code": "425"
+    },
+    {
+      "code": "3452",
+      "name": "Kesli",
+      "district_code": "425"
+    },
+    {
+      "code": "3444",
+      "name": "Khurai",
+      "district_code": "425"
+    },
+    {
+      "code": "3445",
+      "name": "Malthon",
+      "district_code": "425"
+    },
+    {
+      "code": "3448",
+      "name": "Rahatgarh",
+      "district_code": "425"
+    },
+    {
+      "code": "3451",
+      "name": "Rehli",
+      "district_code": "425"
+    },
+    {
+      "code": "3449",
+      "name": "Sagar",
+      "district_code": "425"
+    },
+    {
+      "code": "7030",
+      "name": "Sagar Nagar",
+      "district_code": "425"
+    },
+    {
+      "code": "3447",
+      "name": "Shahgarh",
+      "district_code": "425"
+    },
+    {
+      "code": "3463",
+      "name": "Birsinghpur",
+      "district_code": "426"
+    },
+    {
+      "code": "3467",
+      "name": "Kotar",
+      "district_code": "426"
+    },
+    {
+      "code": "3461",
+      "name": "Kothi",
+      "district_code": "426"
+    },
+    {
+      "code": "3462",
+      "name": "Majhgawan",
+      "district_code": "426"
+    },
+    {
+      "code": "3464",
+      "name": "Nagod",
+      "district_code": "426"
+    },
+    {
+      "code": "7111",
+      "name": "Raghurajnagar (Nagriya)",
+      "district_code": "426"
+    },
+    {
+      "code": "3466",
+      "name": "Rampur Baghelan",
+      "district_code": "426"
+    },
+    {
+      "code": "3465",
+      "name": "Unchehara",
+      "district_code": "426"
+    },
+    {
+      "code": "3584",
+      "name": "Ashta",
+      "district_code": "427"
+    },
+    {
+      "code": "3587",
+      "name": "Bhairunda",
+      "district_code": "427"
+    },
+    {
+      "code": "3588",
+      "name": "Budni",
+      "district_code": "427"
+    },
+    {
+      "code": "7422",
+      "name": "Doraha",
+      "district_code": "427"
+    },
+    {
+      "code": "3586",
+      "name": "Ichhawar",
+      "district_code": "427"
+    },
+    {
+      "code": "3585",
+      "name": "Jawar",
+      "district_code": "427"
+    },
+    {
+      "code": "3589",
+      "name": "Rehti",
+      "district_code": "427"
+    },
+    {
+      "code": "3582",
+      "name": "Sehore",
+      "district_code": "427"
+    },
+    {
+      "code": "7008",
+      "name": "Sehore Nagar",
+      "district_code": "427"
+    },
+    {
+      "code": "3583",
+      "name": "Shyampur",
+      "district_code": "427"
+    },
+    {
+      "code": "3665",
+      "name": "Barghat",
+      "district_code": "428"
+    },
+    {
+      "code": "3660",
+      "name": "Chhapara",
+      "district_code": "428"
+    },
+    {
+      "code": "3662",
+      "name": "Dhanora",
+      "district_code": "428"
+    },
+    {
+      "code": "3661",
+      "name": "Ghansaur",
+      "district_code": "428"
+    },
+    {
+      "code": "3663",
+      "name": "Keolari",
+      "district_code": "428"
+    },
+    {
+      "code": "3666",
+      "name": "Kurai",
+      "district_code": "428"
+    },
+    {
+      "code": "3659",
+      "name": "Lakhnadon",
+      "district_code": "428"
+    },
+    {
+      "code": "3664",
+      "name": "Seoni",
+      "district_code": "428"
+    },
+    {
+      "code": "7018",
+      "name": "Seoni Nagar",
+      "district_code": "428"
+    },
+    {
+      "code": "3689",
+      "name": "Beohari",
+      "district_code": "429"
+    },
+    {
+      "code": "6988",
+      "name": "Burhar",
+      "district_code": "429"
+    },
+    {
+      "code": "6979",
+      "name": "Gohparu",
+      "district_code": "429"
+    },
+    {
+      "code": "3690",
+      "name": "Jaisinghnagar",
+      "district_code": "429"
+    },
+    {
+      "code": "3692",
+      "name": "Jaitpur",
+      "district_code": "429"
+    },
+    {
+      "code": "3691",
+      "name": "Sohagpur",
+      "district_code": "429"
+    },
+    {
+      "code": "6510",
+      "name": "Avantipur Barodia",
+      "district_code": "430"
+    },
+    {
+      "code": "3520",
+      "name": "Gulana",
+      "district_code": "430"
+    },
+    {
+      "code": "3523",
+      "name": "Kalapipal",
+      "district_code": "430"
+    },
+    {
+      "code": "3521",
+      "name": "Moman Badodiya",
+      "district_code": "430"
+    },
+    {
+      "code": "6511",
+      "name": "Polaykala",
+      "district_code": "430"
+    },
+    {
+      "code": "3519",
+      "name": "Shajapur",
+      "district_code": "430"
+    },
+    {
+      "code": "3522",
+      "name": "Shujalpur",
+      "district_code": "430"
+    },
+    {
+      "code": "3383",
+      "name": "Badoda",
+      "district_code": "431"
+    },
+    {
+      "code": "3381",
+      "name": "Beerpur",
+      "district_code": "431"
+    },
+    {
+      "code": "3384",
+      "name": "Karahal",
+      "district_code": "431"
+    },
+    {
+      "code": "3382",
+      "name": "Sheopur",
+      "district_code": "431"
+    },
+    {
+      "code": "3380",
+      "name": "Vijaypur",
+      "district_code": "431"
+    },
+    {
+      "code": "3412",
+      "name": "Badarwas",
+      "district_code": "432"
+    },
+    {
+      "code": "6534",
+      "name": "Bairad",
+      "district_code": "432"
+    },
+    {
+      "code": "3410",
+      "name": "Karera",
+      "district_code": "432"
+    },
+    {
+      "code": "3414",
+      "name": "Khaniyadhana",
+      "district_code": "432"
+    },
+    {
+      "code": "3411",
+      "name": "Kolaras",
+      "district_code": "432"
+    },
+    {
+      "code": "3409",
+      "name": "Narwar",
+      "district_code": "432"
+    },
+    {
+      "code": "3413",
+      "name": "Pichhore",
+      "district_code": "432"
+    },
+    {
+      "code": "3407",
+      "name": "Pohri",
+      "district_code": "432"
+    },
+    {
+      "code": "6976",
+      "name": "Rannod",
+      "district_code": "432"
+    },
+    {
+      "code": "3408",
+      "name": "Shivpuri",
+      "district_code": "432"
+    },
+    {
+      "code": "7044",
+      "name": "Shivpuri Nagar",
+      "district_code": "432"
+    },
+    {
+      "code": "6072",
+      "name": "Bahari",
+      "district_code": "433"
+    },
+    {
+      "code": "3698",
+      "name": "Churhat",
+      "district_code": "433"
+    },
+    {
+      "code": "3699",
+      "name": "Gopadbanas",
+      "district_code": "433"
+    },
+    {
+      "code": "3702",
+      "name": "Kusmi",
+      "district_code": "433"
+    },
+    {
+      "code": "7410",
+      "name": "Madwas",
+      "district_code": "433"
+    },
+    {
+      "code": "3701",
+      "name": "Majhauli",
+      "district_code": "433"
+    },
+    {
+      "code": "3697",
+      "name": "Rampur Naikin",
+      "district_code": "433"
+    },
+    {
+      "code": "3700",
+      "name": "Sihawal",
+      "district_code": "433"
+    },
+    {
+      "code": "6998",
+      "name": "Badagaon (Dhasan)",
+      "district_code": "434"
+    },
+    {
+      "code": "3421",
+      "name": "Baldeogarh",
+      "district_code": "434"
+    },
+    {
+      "code": "7394",
+      "name": "Dighora",
+      "district_code": "434"
+    },
+    {
+      "code": "3418",
+      "name": "Jatara",
+      "district_code": "434"
+    },
+    {
+      "code": "3422",
+      "name": "Khargapur",
+      "district_code": "434"
+    },
+    {
+      "code": "6536",
+      "name": "Lidhora",
+      "district_code": "434"
+    },
+    {
+      "code": "3419",
+      "name": "Mohangarh",
+      "district_code": "434"
+    },
+    {
+      "code": "3420",
+      "name": "Palera",
+      "district_code": "434"
+    },
+    {
+      "code": "3423",
+      "name": "Tikamgarh",
+      "district_code": "434"
+    },
+    {
+      "code": "3514",
+      "name": "Badnagar",
+      "district_code": "435"
+    },
+    {
+      "code": "3511",
+      "name": "Ghatiya",
+      "district_code": "435"
+    },
+    {
+      "code": "6983",
+      "name": "Jharda",
+      "district_code": "435"
+    },
+    {
+      "code": "3508",
+      "name": "Khacharod",
+      "district_code": "435"
+    },
+    {
+      "code": "7007",
+      "name": "Kothi Mahal",
+      "district_code": "435"
+    },
+    {
+      "code": "3510",
+      "name": "Mahidpur",
+      "district_code": "435"
+    },
+    {
+      "code": "6995",
+      "name": "Makdon",
+      "district_code": "435"
+    },
+    {
+      "code": "3509",
+      "name": "Nagda",
+      "district_code": "435"
+    },
+    {
+      "code": "3512",
+      "name": "Tarana",
+      "district_code": "435"
+    },
+    {
+      "code": "3513",
+      "name": "Ujjain",
+      "district_code": "435"
+    },
+    {
+      "code": "7046",
+      "name": "Ujjain Nagar",
+      "district_code": "435"
+    },
+    {
+      "code": "7434",
+      "name": "Unhel",
+      "district_code": "435"
+    },
+    {
+      "code": "3482",
+      "name": "Bandhavgarh",
+      "district_code": "436"
+    },
+    {
+      "code": "6974",
+      "name": "Bilaspur",
+      "district_code": "436"
+    },
+    {
+      "code": "3483",
+      "name": "Chandia",
+      "district_code": "436"
+    },
+    {
+      "code": "6533",
+      "name": "Karkeli",
+      "district_code": "436"
+    },
+    {
+      "code": "3484",
+      "name": "Manpur",
+      "district_code": "436"
+    },
+    {
+      "code": "3486",
+      "name": "Nowrozabad",
+      "district_code": "436"
+    },
+    {
+      "code": "3485",
+      "name": "Pali",
+      "district_code": "436"
+    },
+    {
+      "code": "3573",
+      "name": "Basoda",
+      "district_code": "437"
+    },
+    {
+      "code": "3578",
+      "name": "Gulabganj",
+      "district_code": "437"
+    },
+    {
+      "code": "3577",
+      "name": "Gyaraspur",
+      "district_code": "437"
+    },
+    {
+      "code": "3572",
+      "name": "Kurwai",
+      "district_code": "437"
+    },
+    {
+      "code": "3570",
+      "name": "Lateri",
+      "district_code": "437"
+    },
+    {
+      "code": "3575",
+      "name": "Nateran",
+      "district_code": "437"
+    },
+    {
+      "code": "6971",
+      "name": "Pathari",
+      "district_code": "437"
+    },
+    {
+      "code": "3576",
+      "name": "Shamshabad",
+      "district_code": "437"
+    },
+    {
+      "code": "3571",
+      "name": "Sironj",
+      "district_code": "437"
+    },
+    {
+      "code": "3574",
+      "name": "Tyonda",
+      "district_code": "437"
+    },
+    {
+      "code": "3579",
+      "name": "Vidisha",
+      "district_code": "437"
+    },
+    {
+      "code": "7017",
+      "name": "Vidisha Nagar",
+      "district_code": "437"
+    },
+    {
+      "code": "7423",
+      "name": "Bargawan",
+      "district_code": "638"
+    },
+    {
+      "code": "3703",
+      "name": "Chitrangi",
+      "district_code": "638"
+    },
+    {
+      "code": "3704",
+      "name": "Deosar",
+      "district_code": "638"
+    },
+    {
+      "code": "7419",
+      "name": "Dudhamania",
+      "district_code": "638"
+    },
+    {
+      "code": "6987",
+      "name": "Mada",
+      "district_code": "638"
+    },
+    {
+      "code": "6986",
+      "name": "Sarai",
+      "district_code": "638"
+    },
+    {
+      "code": "3705",
+      "name": "Singrauli",
+      "district_code": "638"
+    },
+    {
+      "code": "7040",
+      "name": "Singrauli Nagar",
+      "district_code": "638"
+    },
+    {
+      "code": "3713",
+      "name": "Alirajpur",
+      "district_code": "639"
+    },
+    {
+      "code": "3711",
+      "name": "Chandra Shekhar Azad Nagar",
+      "district_code": "639"
+    },
+    {
+      "code": "3712",
+      "name": "Jobat",
+      "district_code": "639"
+    },
+    {
+      "code": "6980",
+      "name": "Katthiwara",
+      "district_code": "639"
+    },
+    {
+      "code": "6981",
+      "name": "Sondawa",
+      "district_code": "639"
+    },
+    {
+      "code": "3518",
+      "name": "Agar",
+      "district_code": "667"
+    },
+    {
+      "code": "3517",
+      "name": "Badod",
+      "district_code": "667"
+    },
+    {
+      "code": "3516",
+      "name": "Nalkheda",
+      "district_code": "667"
+    },
+    {
+      "code": "7421",
+      "name": "Soyatkala",
+      "district_code": "667"
+    },
+    {
+      "code": "3515",
+      "name": "Susner",
+      "district_code": "667"
+    },
+    {
+      "code": "3415",
+      "name": "Niwari",
+      "district_code": "722"
+    },
+    {
+      "code": "3416",
+      "name": "Orchha",
+      "district_code": "722"
+    },
+    {
+      "code": "3417",
+      "name": "Prithvipur",
+      "district_code": "722"
+    },
+    {
+      "code": "3476",
+      "name": "Hanumana",
+      "district_code": "766"
+    },
+    {
+      "code": "3477",
+      "name": "Mauganj",
+      "district_code": "766"
+    },
+    {
+      "code": "3478",
+      "name": "Naigarhi",
+      "district_code": "766"
+    },
+    {
+      "code": "3468",
+      "name": "Amarpatan",
+      "district_code": "784"
+    },
+    {
+      "code": "3470",
+      "name": "Maihar",
+      "district_code": "784"
+    },
+    {
+      "code": "3469",
+      "name": "Ramnagar",
+      "district_code": "784"
+    },
+    {
+      "code": "3658",
+      "name": "Pandhurna",
+      "district_code": "785"
+    },
+    {
+      "code": "3656",
+      "name": "Sausar",
+      "district_code": "785"
+    }
+  ]
+}
