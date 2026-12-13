@@ -756,9 +756,11 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     if (!node || !record || node.querySelector(".gs-product-photo,.gs-category-photo")) return;
     var img = document.createElement("img");
     img.className = className || "gs-product-photo";
-    img.alt = record.image_type === "SKU_FILE_CANDIDATE"
+    var decorativeImage = className === "gs-category-photo" || className === "gs-division-product-photo";
+    img.setAttribute("data-image-decorative", decorativeImage ? "true" : "false");
+    img.alt = decorativeImage ? "" : (record.image_type === "SKU_FILE_CANDIDATE"
       ? (record.name + " का संदर्भ चित्र; SKU फ़ाइल नाम मेल खाता है, विक्रेता फोटो और अधिकार समीक्षा बाकी")
-      : (record.category + " की श्रेणी संदर्भ छवि; इस SKU की सही फोटो लंबित");
+      : (record.category + " की श्रेणी संदर्भ छवि; इस SKU की सही फोटो लंबित"));
     img.loading = "lazy";
     img.decoding = "async";
     img.setAttribute("data-image-record-id", record.id || "");
@@ -781,7 +783,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       img.onerror = null;
       img.src = categoryImageSvg(record);
       img.setAttribute("data-image-current-type", "GENERATED_CATEGORY_ILLUSTRATION");
-      img.alt = record.category + " का चित्रात्मक संकेत; वास्तविक उत्पाद फोटो उपलब्ध नहीं";
+      img.alt = img.getAttribute("data-image-decorative") === "true" ? "" : record.category + " का चित्रात्मक संकेत; वास्तविक उत्पाद फोटो उपलब्ध नहीं";
       var finalBadge = node.querySelector(".gs-image-reference-label");
       if (finalBadge) finalBadge.textContent = "चित्रात्मक संकेत · SKU फोटो उपलब्ध नहीं";
     });
