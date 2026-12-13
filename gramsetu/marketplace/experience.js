@@ -757,8 +757,8 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var img = document.createElement("img");
     img.className = className || "gs-product-photo";
     img.alt = record.image_type === "SKU_FILE_CANDIDATE"
-      ? (record.name + " · SKU filename match candidate; seller photo and rights pending")
-      : (record.category + " category reference · exact SKU image pending");
+      ? (record.name + " का संदर्भ चित्र; SKU फ़ाइल नाम मेल खाता है, विक्रेता फोटो और अधिकार समीक्षा बाकी")
+      : (record.category + " की श्रेणी संदर्भ छवि; इस SKU की सही फोटो लंबित");
     img.loading = "lazy";
     img.decoding = "async";
     img.setAttribute("data-image-record-id", record.id || "");
@@ -774,7 +774,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
           node.setAttribute("data-image-match-type", "CATEGORY_REFERENCE");
           node.classList.remove("gs-has-legacy-photo");
           var label = node.querySelector(".gs-image-reference-label");
-          if (label) label.textContent = "श्रेणी संदर्भ · सही SKU फोटो बाकी";
+          if (label) label.textContent = "श्रेणी चित्र · SKU फोटो बाकी";
         }
         return;
       }
@@ -800,7 +800,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var badge = document.createElement("span");
     badge.className = "gs-photo-preview-label gs-image-reference-label";
     badge.textContent = record.image_type === "SKU_FILE_CANDIDATE"
-      ? "SKU image candidate · review pending"
+      ? "SKU match · समीक्षा बाकी"
       : "श्रेणी संदर्भ · सही SKU फोटो बाकी";
     node.appendChild(badge);
     if (record.image_type === "SKU_FILE_CANDIDATE") node.classList.add("gs-has-legacy-photo");
@@ -818,7 +818,10 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
         ? state.catalogueImageIndex.category_group_fallbacks[group] : [];
       if (!picks || !picks.length) return;
       var record = {id:"category-"+group,name:group,category:group,image_type:"CATEGORY_REFERENCE",sources:picks.map(function(x){return {src:x.src,kind:"CATEGORY_REFERENCE",source_sku:x.source_sku};})};
-      appendCatalogueImage(node.querySelector(".cat-icon"),record,"gs-category-photo");
+      var iconHolder = node.querySelector(".cat-icon");
+      if (!iconHolder) return;
+      iconHolder.textContent = "";
+      appendCatalogueImage(iconHolder,record,"gs-category-photo");
     });
     document.querySelectorAll(".division-card[data-division]").forEach(function (node) {
       if (node.querySelector(".gs-division-photo")) return;
