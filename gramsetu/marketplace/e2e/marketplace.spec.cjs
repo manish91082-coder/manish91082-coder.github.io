@@ -202,6 +202,8 @@ test("accessibility audit evidence covers home, join, all five registration jour
     { name:"seller-workspace", hash:"#/workspace/seller/application" },
     { name:"partner-workspace", hash:"#/workspace/partner/application" },
     { name:"franchise-workspace", hash:"#/workspace/franchise/application" },
+    { name:"ops-admin-master-directory", hash:"#/workspace/ops/system" },
+    { name:"franchise-territory-directory", hash:"#/workspace/franchise/territories" },
     { name:"product-detail-source", hash:"#/product/MP-0001" },
     { name:"product-detail-owner-lead", hash:"#/product/LOCAL-0098" },
     { name:"product-detail-licensed-image", hash:"#/product/KBR-01-001" }
@@ -233,10 +235,9 @@ test("accessibility audit evidence covers home, join, all five registration jour
     contentType:"application/json"
   });
   expect(reports).toHaveLength(routes.length);
-  const seriousOrCritical = reports.flatMap(report => report.violations
-    .filter(item => item.impact === "critical" || item.impact === "serious")
+  const allViolations = reports.flatMap(report => report.violations
     .map(item => ({ route:report.route, id:item.id, impact:item.impact, nodes:item.nodes, targets:item.targets })));
-  expect(seriousOrCritical, JSON.stringify(seriousOrCritical, null, 2)).toEqual([]);
+  expect(allViolations, JSON.stringify(allViolations, null, 2)).toEqual([]);
 });
 
 test("visible product and division images have valid sources and useful alternative text", async ({ page }) => {
@@ -317,7 +318,15 @@ test("MP LGD master loads with complete district, development-block and sub-dist
       missingBlockDistricts:data.districts.filter(d => !data.blocks.some(b => b.district_code === d.code)).map(d => d.ui_name),
       missingSubdistrictDistricts:data.districts.filter(d => !data.subdistricts.some(t => t.district_code === d.code)).map(d => d.ui_name),
       orphanBlocks:data.blocks.filter(b => !districtCodes.has(b.district_code)).length,
-      orphanSubdistricts:data.subdistricts.filter(t => !districtCodes.has(t.district_code)).length
+      orphanSubdistricts:data.subdistricts.filter(t => !districtCodes.has(t.district_code)).length,
+      districtCountMismatches:data.districts.filter(d =>
+        d.block_count !== data.blocks.filter(b => b.district_code === d.code).length ||
+        d.subdistrict_count !== data.subdistricts.filter(t => t.district_code === d.code).length
+      ).map(d => d.ui_name),
+      catalogueDistrictMismatch:(() => {
+        const names = rows => rows.map(x => typeof x === "string" ? x : x.district).sort();
+        return JSON.stringify(names(data.districts.map(d => ({district:d.ui_name})))) !== JSON.stringify(names(catalogue.district_directory));
+      })()
     };
   });
   expect(master).toEqual({
@@ -329,42 +338,82 @@ test("MP LGD master loads with complete district, development-block and sub-dist
     missingBlockDistricts:[],
     missingSubdistrictDistricts:[],
     orphanBlocks:0,
-    orphanSubdistricts:0
+    orphanSubdistricts:0,
+    districtCountMismatches:[],
+    catalogueDistrictMismatch:false
   });
 });
 
-test("registration location selects default to Ujjain and change block/tehsil options with district", async ({ page }) => {
+test("all five registration journeys load MP districts and dependent block/tehsil master data", async ({ page }) => {
   await openApp(page);
-  await page.evaluate(() => { location.hash = "#/apply/partner"; });
-  const form = page.locator('form[data-gs-registration="partner"]');
-  await expect(form).toBeVisible();
-  for (const step of [1,2]) {
-    await fillRegistrationStep(form,step);
-    await form.locator("[data-gs-reg-next]").click();
+  for (const type of ["producer","seller","partner","delivery","franchise"]) {
+    await page.evaluate(kind => { location.hash = "#/apply/" + kind; }, type);
+    const form = page.locator('form[data-gs-registration="' + type + '"]');
+    await expect(form).toBeVisible();
+    for (const step of [1,2]) {
+      await fillRegistrationStep(form,step);
+      await form.locator("[data-gs-reg-next]").click();
+    }
+    const location = form.locator('[data-gs-reg-step-panel="3"]');
+    const district = location.locator("[data-gs-mp-district]");
+    const blocks = location.locator('[data-gs-mp-child="blocks"]');
+    const tehsils = location.locator('[data-gs-mp-child="subdistricts"]');
+    await expect(district, type + " district default").toHaveValue("Ujjain");
+    await expect(district.locator("option")).toHaveCount(56);
+    await expect(blocks.locator("option")).toHaveCount(7);
+    await expect(tehsils.locator("option")).toHaveCount(13);
+    await expect(location.locator('select[name="state"]')).toHaveValue("Madhya Pradesh");
+    await district.selectOption("Indore");
+    await expect(blocks.locator("option")).toHaveCount(5);
+    await expect(tehsils.locator("option")).toHaveCount(11);
+    await blocks.selectOption({index:1});
+    await tehsils.selectOption({index:1});
+    await expect(blocks).not.toHaveValue("");
+    await expect(tehsils).not.toHaveValue("");
+    // Re-enter the route to avoid cross-form state leaking between independent journeys.
   }
-  const location = form.locator('[data-gs-reg-step-panel="3"]');
-  const district = location.locator('select[name="district"]');
-  const blocks = location.locator('select[name="block_or_tehsil"]');
-  const tehsils = location.locator('select[name="subdistrict"]');
-  await expect(district).toHaveValue("Ujjain");
-  await expect(blocks.locator("option")).toHaveCount(7);
-  await expect(tehsils.locator("option")).toHaveCount(13);
-  await district.selectOption("Indore");
-  await expect(blocks.locator("option")).toHaveCount(5);
-  await expect(tehsils.locator("option")).toHaveCount(11);
-  await blocks.selectOption({index:1});
-  await tehsils.selectOption({index:1});
-  await expect(blocks).not.toHaveValue("");
-  await expect(tehsils).not.toHaveValue("");
 });
 
-test("owner admin master directory and franchise territory dashboards are populated and interactive", async ({ page }) => {
+test("every customer, producer, seller, partner and franchise workspace receives MP locality defaults", async ({ page }) => {
+  await openApp(page);
+  const screens = [
+    ["customer","customer/overview"],
+    ["customer","customer/addresses"],
+    ["producer","producer/profile"],
+    ["seller","seller/service-area"],
+    ["partner","partner/overview"],
+    ["partner","partner/coverage"],
+    ["franchise","franchise/overview"],
+    ["franchise","franchise/territories"]
+  ];
+  for (const [role, route] of screens) {
+    await page.evaluate(path => { location.hash = "#/workspace/" + path; }, route);
+    const workspace = page.locator('[data-role-demo="' + role + '"]');
+    await expect(workspace, route).toBeVisible();
+    const district = workspace.locator('[data-role-district="' + role + '"]');
+    const blocks = workspace.locator('[data-gs-mp-child="blocks"]');
+    const tehsils = workspace.locator('[data-gs-mp-child="subdistricts"]');
+    await expect(district, route + " defaults to the configured MP district").toHaveValue("Ujjain");
+    await expect(district.locator("option")).toHaveCount(56);
+    await expect(blocks.locator("option"), route + " Ujjain block list").toHaveCount(7);
+    await expect(tehsils.locator("option"), route + " Ujjain tehsil list").toHaveCount(13);
+    await district.selectOption("Indore");
+    await expect(blocks.locator("option"), route + " Indore block list").toHaveCount(5);
+    await expect(tehsils.locator("option"), route + " Indore tehsil list").toHaveCount(11);
+  }
+});
+
+test("owner admin master directory and franchise territory dashboards are populated and interactive", async ({ page }, testInfo) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/workspace/ops/system"; });
   const owner = page.locator('[data-testid="mp-admin-master"]');
   await expect(owner).toBeVisible();
   await expect(owner.locator("[data-gs-mp-master-row]")).toHaveCount(55);
   await expect(owner.locator(".gs-mp-master-metrics")).toContainText("313");
+  await expect(owner.locator(".gs-mp-master-metrics")).toContainText("445");
+  await expect(owner).toContainText("07Dec2026");
+  fs.mkdirSync(path.join(process.cwd(), "artifacts"), { recursive: true });
+  await page.screenshot({path:path.join(process.cwd(), "artifacts", "mp-owner-master-" + testInfo.project.name + ".png"), fullPage:true});
   await owner.locator("[data-gs-mp-master-district]").selectOption("Indore");
   await expect(owner.locator("[data-gs-mp-master-detail]")).toContainText("Indore");
   await expect(owner.locator("[data-gs-mp-master-detail]")).toContainText("4 विकासखंड");
@@ -390,6 +439,7 @@ test("owner admin master directory and franchise territory dashboards are popula
   await franchise.locator('[data-gs-action="ws-territory-save"]').click();
   await expect(franchise).toContainText("TERRITORY_REQUEST_PREVIEW");
   await expect(franchise).toContainText("Indore");
+  await page.screenshot({path:path.join(process.cwd(), "artifacts", "mp-franchise-territory-" + testInfo.project.name + ".png"), fullPage:true});
 });
 
 test("compact owner dashboard keeps card density and avoids horizontal overflow", async ({ page }, testInfo) => {
@@ -404,12 +454,14 @@ test("compact owner dashboard keeps card density and avoids horizontal overflow"
       documentOverflow:document.documentElement.scrollWidth - document.documentElement.clientWidth,
       cardPadding:card ? parseFloat(getComputedStyle(card).paddingTop) : null,
       headingSize:head ? parseFloat(getComputedStyle(head).fontSize) : null,
+      minimumMasterTextSize:Math.min(...Array.from(document.querySelectorAll(".gs-mp-directory-table th,.gs-mp-directory-table td,.gs-mp-detail-columns li,.gs-mp-code,.gs-mp-detail-head small")).map(el=>parseFloat(getComputedStyle(el).fontSize))),
       masterRows:document.querySelectorAll("[data-gs-mp-master-row]").length
     };
   });
   expect(metrics.documentOverflow).toBeLessThanOrEqual(1);
   expect(metrics.cardPadding).toBeLessThanOrEqual(12);
   expect(metrics.headingSize).toBeLessThanOrEqual(24);
+  expect(metrics.minimumMasterTextSize).toBeGreaterThanOrEqual(9.5);
   expect(metrics.masterRows).toBe(55);
   if (testInfo.project.name.toLowerCase().includes("mobile")) {
     const scopeWidth = await owner.evaluate(el => el.getBoundingClientRect().width);

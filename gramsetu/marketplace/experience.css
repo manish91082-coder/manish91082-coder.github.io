@@ -687,3 +687,42 @@
  .gs-mp-master-toolbar{gap:6px}
  .gs-ops-page .gs-action,.gs-role-demo .gs-action{min-height:38px}
 }
+
+
+/* P2.1 compactness calibration: dense dashboards, readable Hindi labels, visible administrative codes. */
+.gs-page-head h2{font-size:clamp(18px,1.55vw,21px)}
+.gs-page-head p{font-size:11.5px;line-height:1.5}
+.gs-kicker{font-size:10px;letter-spacing:.65px}
+.gs-experience-banner,.gs-ops-simulation-banner,.gs-role-simulation-note{font-size:10.5px;line-height:1.48}
+.gs-card p,.gs-ops-note,.gs-ops-record-head p{font-size:11px;line-height:1.48}
+.gs-metric small{font-size:10px;line-height:1.35}
+.gs-action{font-size:11px}
+.gs-ops-page .gs-action,.gs-role-demo .gs-action{font-size:11px}
+.gs-pill{font-size:10px}
+.gs-table th{font-size:10.5px}
+.gs-table td{font-size:10.5px;line-height:1.4}
+.gs-form-field label,.gs-mp-field label{font-size:10.5px}
+.gs-form-field input,.gs-form-field select,.gs-form-field textarea{font-size:11.5px}
+.gs-check small{font-size:10px;line-height:1.45}
+.gs-ops-quick-link h3{font-size:12.5px}
+.gs-ops-quick-link p,.gs-ops-quick-link>span{font-size:10.5px;line-height:1.45}
+.workspace-side a{font-size:11px}
+.workspace-banner p{font-size:11px;line-height:1.5}
+.workspace-banner .region-tag{font-size:10px}
+.region-theme-card p{font-size:10.5px;line-height:1.48}
+.gs-role-demo-footer{font-size:10px}
+.gs-mp-scope-head h3{font-size:13.5px}
+.gs-mp-scope-head p,.gs-mp-note{font-size:10.5px!important;line-height:1.48!important}
+.gs-mp-master-metrics span{font-size:10px}
+.gs-mp-directory-table th,.gs-mp-directory-table td{font-size:10.5px;padding:6px 7px}
+.gs-mp-directory-table .gs-action{min-height:28px;font-size:10px;padding:4px 7px}
+.gs-mp-code{font-size:10px}
+.gs-mp-detail-head small,.gs-mp-detail-head span{font-size:10px}
+.gs-mp-detail-columns h4{font-size:10.5px}
+.gs-mp-detail-columns li{font-size:10px;line-height:1.4}
+.gs-mp-detail-columns li small{font-size:9.5px}
+@media(max-width:760px){
+  .gs-ops-page .gs-action,.gs-role-demo .gs-action{min-height:40px}
+  .gs-mp-directory-table th,.gs-mp-directory-table td{font-size:10px;padding:6px}
+  .gs-mp-code,.gs-mp-detail-head small,.gs-mp-detail-head span{font-size:9.5px}
+}

@@ -611,3 +611,56 @@ img,svg{max-width:100%}
  .product-info h3{font-size:14px}
  .mobile-bottom-nav a,.mobile-bottom-nav button{font-size:10px}
 }
+
+
+/* P2-compact storefront pass: use the viewport efficiently without shrinking core reading or tap targets. */
+@media(min-width:761px){
+  .header-main{min-height:66px;padding-top:7px;padding-bottom:7px;gap:18px}
+  .brand-emblem{width:40px;height:40px;border-radius:11px}
+  .brand-emblem b{font-size:21px}
+  .brand-copy strong{font-size:20px}
+  .header-search input{height:40px;font-size:13px}
+  .header-search button{height:30px;width:30px}
+  .tool-button,.icon-button{height:38px;min-width:38px;padding-inline:10px}
+  .nav-row .main-nav{min-height:40px}
+  .main-nav a{font-size:12.5px;padding:7px 11px}
+  .page-shell{padding-top:18px;padding-bottom:50px}
+  .page-header{margin:7px 0 18px;gap:16px}
+  .page-header h1{font-size:clamp(25px,3vw,36px);line-height:1.2;margin:4px 0 7px}
+  .page-header p{font-size:13.5px;line-height:1.55}
+  .section-title{font-size:clamp(21px,2.4vw,29px);line-height:1.24}
+  .section-intro{font-size:13.5px;line-height:1.6}
+  .hero{padding:23px clamp(16px,3vw,42px) 17px;gap:26px}
+  .hero-copy{padding:10px 0}
+  .hero h1{font-size:clamp(32px,4vw,54px);line-height:1.12;margin:15px 0 11px}
+  .hero-lead{font-size:15px;line-height:1.65}
+  .hero-actions{gap:8px;margin-top:17px}
+  .hero-meta{gap:13px;margin-top:17px;font-size:11.5px}
+  .culture-stage,.marketplace-photo-stage,.gs-photo-stage-placeholder{min-height:350px}
+  .division-section,.content-section{padding-top:40px;padding-bottom:40px}
+  .division-card{min-height:190px;padding:17px;border-radius:14px}
+  .division-card h3{font-size:19px}
+  .division-card p{font-size:12.5px;line-height:1.55}
+  .trust-strip{margin-bottom:18px}
+  .trust-item{padding:11px 10px}
+  .product-grid{gap:12px}
+  .product-art{height:154px}
+  .product-info{padding:12px}
+  .product-info h3{font-size:14px}
+  .product-info p{font-size:11.5px}
+  .field,.filter-select{min-height:40px}
+  .primary-button,.secondary-button,.soft-button{min-height:40px;padding:8px 14px}
+}
+@media(max-width:760px){
+  .page-shell{padding-top:14px;padding-bottom:36px}
+  .page-header{margin:5px 0 14px}
+  .page-header h1{font-size:26px}
+  .hero{padding:18px 14px 14px;gap:14px}
+  .hero h1{font-size:clamp(30px,8vw,38px);line-height:1.13;margin:12px 0 10px}
+  .hero-actions{gap:8px;margin-top:15px}
+  .hero-meta{margin-top:14px}
+  .culture-stage,.marketplace-photo-stage,.gs-photo-stage-placeholder{min-height:260px}
+  .division-section,.content-section{padding-top:27px;padding-bottom:27px}
+  .division-card{min-height:165px;padding:14px}
+  .product-art{height:126px}
+}
