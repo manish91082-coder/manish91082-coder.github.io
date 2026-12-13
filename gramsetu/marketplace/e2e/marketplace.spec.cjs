@@ -411,7 +411,9 @@ test("owner admin master directory and franchise territory dashboards are popula
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/workspace/ops/system"; });
   const owner = page.locator('[data-testid="mp-admin-master"]');
+  await expect(page.locator('[data-ops-page="system"] .gs-page-head h2').first()).toContainText("मध्य प्रदेश Master Directory");
   await expect(owner).toBeVisible();
+  await owner.scrollIntoViewIfNeeded();
   await expect(owner.locator("[data-gs-mp-master-row]")).toHaveCount(55);
   await expect(owner.locator(".gs-mp-master-metrics")).toContainText("313");
   await expect(owner.locator(".gs-mp-master-metrics")).toContainText("445");
@@ -443,6 +445,7 @@ test("owner admin master directory and franchise territory dashboards are popula
   await franchise.locator('[data-gs-action="ws-territory-save"]').click();
   await expect(franchise).toContainText("TERRITORY_REQUEST_PREVIEW");
   await expect(franchise).toContainText("Indore");
+  await franchise.locator("[data-gs-mp-master-detail]").scrollIntoViewIfNeeded();
   await page.screenshot({path:path.join(process.cwd(), "artifacts", "mp-franchise-territory-" + testInfo.project.name + ".png"), fullPage:false});
 });
 
