@@ -262,6 +262,12 @@ test("visible product and division images have valid sources and useful alternat
   expect(imageAudit.length, "the product division should display visual product references").toBeGreaterThan(0);
   expect(imageAudit.filter(img => !img.loaded || img.naturalWidth === 0), JSON.stringify(imageAudit.filter(img => !img.loaded || img.naturalWidth === 0), null, 2)).toEqual([]);
 
+  const categoryTiles = await page.locator("#app-main .category-tile").evaluateAll(nodes =>
+    nodes.map(node => ({ title:node.innerText, hasImage:!!node.querySelector("img.gs-category-photo") }))
+  );
+  expect(categoryTiles.length).toBeGreaterThan(0);
+  expect(categoryTiles.filter(tile => !tile.hasImage).map(tile => tile.title)).toEqual([]);
+
   const productCards = await page.locator("#app-main .product-art[data-product-id]").evaluateAll(nodes =>
     nodes.map(node => ({ id:node.getAttribute("data-product-id"), hasImage:!!node.querySelector("img.gs-product-photo"), match:node.getAttribute("data-image-match-type") }))
   );
