@@ -821,6 +821,13 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       var group = node.getAttribute("data-category-group");
       var picks = state.catalogueImageIndex && state.catalogueImageIndex.category_group_fallbacks
         ? state.catalogueImageIndex.category_group_fallbacks[group] : [];
+      if (!picks || !picks.length) {
+        var categoryHref = node.getAttribute("href") || "";
+        var fallbackDivision = categoryHref.indexOf("browse/arts-crafts") >= 0 ? "arts-crafts"
+          : categoryHref.indexOf("browse/local-food") >= 0 ? "local-food" : "village-origin";
+        picks = state.catalogueImageIndex && state.catalogueImageIndex.division_fallbacks
+          ? state.catalogueImageIndex.division_fallbacks[fallbackDivision] : [];
+      }
       if (!picks || !picks.length) return;
       var record = {id:"category-"+group,name:group,category:group,image_type:"CATEGORY_REFERENCE",sources:picks.map(function(x){return {src:x.src,kind:"CATEGORY_REFERENCE",source_sku:x.source_sku};})};
       var iconHolder = node.querySelector(".cat-icon");
@@ -1015,7 +1022,6 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       renderPublicRegistration();
       syncLegacyPaginationPortal();
       decorateCatalogueProductImages();
-      decorateLegacyProductImages();
       decorateHomePhotoStage();
       decoratePublicPage();
     });
@@ -1184,7 +1190,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     fetch("./image-review-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("image manifest " + r.status); return r.json(); }),
     fetch("./legacy-hosted-image-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("legacy image manifest " + r.status); return r.json(); }),
     fetch("./mp-administrative-master-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("MP administrative master " + r.status); return r.json(); }).catch(function (error) { console.warn("MP administrative master unavailable:", error); return null; }),
-    fetch("./catalogue-image-index-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("catalogue image index " + r.status); return r.json(); })
+    fetch("./catalogue-image-index-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("catalogue image index " + r.status); return r.json(); }).catch(function (error) { console.warn("Catalogue image index unavailable:", error); return null; })
   ]).then(function (data) {
     state.catalogue = data[0];
     state.images = Array.isArray(data[1].assets) ? data[1].assets : [];
