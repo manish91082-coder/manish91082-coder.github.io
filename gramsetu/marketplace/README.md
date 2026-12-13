@@ -265,3 +265,11 @@ Database boundary: migration sources 0001-0003 match the Neon development ledger
 - Source and live Axe reports: 12 Desktop routes / zero violations and 12 Mobile routes / zero violations.
 - Narsinghpur spelling corrected in district directory; 55 entries retained. Locality scope is explicit without rewriting raw product location or inferring origin.
 - Production boundaries unchanged: `production_ready=false`.
+
+## Madhya Pradesh administrative master data — feature-branch acceptance
+
+The feature branch `gramsetu-mp-master-data-compact-dashboard-v1` adds `mp-administrative-master-v1.json` (LGD snapshot 07Dec2026): 55 districts, 313 development blocks and 445 sub-districts/tehsils. It is connected to Ops/Admin Master Directory, Franchise, Producer, Seller/Product Owner, Partner, Customer and all five registration journeys.
+
+Exact-head source QA: run [49125151666](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49125151666), 106/106 Desktop + Mobile pass; Axe 19 routes per viewport / zero violations. All 55 district-to-block/tehsil mappings are browser-compared in Owner/Admin and Franchise. Ujjain and Madhya Pradesh are defaults; child lists are populated but not preselected. No origin, territory or serviceability claim follows from location selection.
+
+This is feature-branch acceptance, pending PR merge and exact-SHA live Pages verification. It remains a preview with session-only dashboard actions, no authenticated backend or production transactions.

@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.7",
+  "status_version": "0.5.8",
   "status_date": "2026-12-13",
-  "overall_status": "WORLD_CLASS_MARKETPLACE_FRONTEND_MERGED_MAIN_PAGES_DEPLOYED_SOURCE_AND_LIVE_92_OF_92_PASS_AXE_17_PER_VIEWPORT_ZERO; PRODUCTION_READINESS_BLOCKED",
+  "overall_status": "MP_LGD_MASTER_55_DISTRICTS_313_BLOCKS_445_SUBDISTRICTS_INTEGRATED; FEATURE_BRANCH_SOURCE_QA_106_OF_106_PASS; AXE_19_ROUTES_PER_VIEWPORT_ZERO; PENDING_PR_AND_MAIN_LIVE_DEPLOYMENT; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -36,7 +36,8 @@
         "legacy-hosted-image-manifest.json",
         "image-review-manifest.json",
         "registration-payload.schema.json",
-        "e2e/marketplace.spec.cjs"
+        "e2e/marketplace.spec.cjs",
+        "mp-administrative-master-v1.json"
       ],
       "support_docs": [
         "gramsetu/marketplace/README.md",
@@ -190,9 +191,9 @@
     {
       "id": "WS-PRODUCT",
       "name": "Consumer marketplace and product experience",
-      "status": "WORLD_CLASS_MARKETPLACE_FRONTEND_MERGED_MAIN; PAGES_DEPLOYED; SOURCE_AND_LIVE_CHROMIUM_92_OF_92_PASS; AXE_17_ROUTES_PER_VIEWPORT_ZERO; LIVE_COMMERCE_BACKEND_NOT_CONNECTED",
-      "current_phase": "FRONTEND_ACCEPTED",
-      "next_action": "Manual owner UX and physical-device/WebKit/accessibility review; then separately approved authenticated backend intake, RLS and reviewer workflow."
+      "status": "THREE_DIVISION_FRONTEND_MAIN_RELEASED; MP_LGD_ADMIN_MASTER_55_313_445_FEATURE_BRANCH_QA_106_OF_106; LIVE_PAGES_DEPLOYMENT_PENDING",
+      "current_phase": "MP_MASTER_AND_ROLE_DASHBOARD_RELEASE",
+      "next_action": "Merge the accepted feature branch through PR, verify exact-SHA Pages deployment and live browser suite, then complete manual owner/device acceptance."
     },
     {
       "id": "WS-PLATFORM",
@@ -204,16 +205,16 @@
     {
       "id": "WS-PRODUCER",
       "name": "Producer, seller and product verification",
-      "status": "PRODUCER_REGISTRATION_FRONTEND_COMPLETE_AND_MAIN_ACCEPTED; AUTHENTICATED_INTAKE_AND_VERIFICATION_BACKEND_NOT_IMPLEMENTED",
+      "status": "FIVE_ROLE_REGISTRATION_FORMS_AND_PRODUCER_OVERVIEW_PROFILE_HAVE_MP_LGD_DISTRICT_BLOCK_SUBDISTRICT_SELECTORS; BRANCH_QA_ACCEPTED; LIVE_INTAKE_DISABLED",
       "current_phase": "P1/P4",
-      "next_action": "After P2-004, build authenticated intake API and reviewer pipeline; no producer profile/origin approval before human verification."
+      "next_action": "After main/live release, complete manual UX review, then separately approved secure backend intake and human producer/origin verification."
     },
     {
       "id": "WS-FRANCHISE",
       "name": "Territorial franchise and local fulfilment network",
-      "status": "FRANCHISE_APPLICATION_FRONTEND_COMPLETE_AND_MAIN_ACCEPTED; NO_TERRITORY_ALLOCATION_OR_COMMERCIAL_TERMS_ENABLED",
+      "status": "FRANCHISE_OVERVIEW_AND_TERRITORY_WORKSPACE_HAVE_MP_LGD_DEPENDENT_SELECTORS; 55_DISTRICT_DIRECTORY; BRANCH_QA_ACCEPTED; NO_TERRITORY_ALLOCATION",
       "current_phase": "P1/P6",
-      "next_action": "After P2-004, define server-side territory review; no fee/ROI/exclusivity promise."
+      "next_action": "After main/live release, complete territory-owner UX acceptance and separately design verified, secure territory review. No fee/ROI/assignment."
     },
     {
       "id": "WS-IMAGE",
@@ -232,9 +233,9 @@
     {
       "id": "WS-RELEASE",
       "name": "Security, QA, pilot and production deployment",
-      "status": "PR9_MERGED_MAIN; EXACT_SHA_PAGES_DEPLOYMENT_SUCCESS; MAIN_AND_LIVE_BROWSER_92_OF_92_PASS; AXE_17_PER_VIEWPORT_ZERO; MANUAL_AND_BACKEND_GATES_OPEN",
+      "status": "PR9_MAIN_DEPLOYMENT_ACCEPTED; MP_MASTER_FEATURE_BRANCH_106_OF_106_PASS; AXE_19_PER_VIEWPORT_ZERO; PR_AND_LIVE_PAGES_GATES_PENDING",
       "current_phase": "P2_004_MANUAL_ACCEPTANCE",
-      "next_action": "Record owner UX, physical Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target review; no production transactions before backend/security/legal/operational gates."
+      "next_action": "Create/review PR for accepted MP master branch, merge, verify exact-SHA Pages deployment and live Playwright/Axe evidence; physical-device and backend gates remain open."
     },
     {
       "id": "WS-DATA",
@@ -244,7 +245,7 @@
     },
     {
       "id": "WS-REGISTRATION",
-      "status": "FIVE_ROLE_REGISTRATION_FRONTEND_AND_PRODUCT_REFERENCE_HANDOFF_MERGED_MAIN; 92_OF_92_BROWSER_ACCEPTANCE; LIVE_SUBMISSION_DISABLED",
+      "status": "FIVE_REGISTRATION_JOURNEYS_INCLUDE_MP_LGD_DISTRICT_BLOCK_AND_SUBDISTRICT_SELECTORS; FEATURE_BRANCH_QA_106_OF_106; LIVE_SUBMISSION_DISABLED",
       "next_action": "Manual UX/accessibility/device review, then separate backend R1 for authenticated registration intake, server-side schema validation, idempotency, RLS, reviewer events, private document storage and retention/deletion.",
       "guardrails": [
         "No real registration data through current UI",
@@ -363,7 +364,8 @@
     "11 Dec 2026: main browser QA run 48818586853 passed 22/22 across Desktop Chromium and Mobile Chromium emulation. Artifact ID 16539597322 (expires 25 Dec 2026). Coverage includes all 58 route matrix, six role workspaces/every tab, defaults/forms, and 28/28 Operations preview images.",
     "11 Dec 2026: public fetch after Pages deploy succeeded for marketplace Experience v2 CSS/JS and image-review manifest. Main browser QA uses checked-out main via local Pages mirror; Pages workflow independently confirms deployment.",
     "11 Dec 2026: 28 visual QA image candidates remain PENDING_REVIEW for rights, human-approved 0, production-eligible 0; Operations preview only.",
-    "11 Dec 2026: legacy image-operations dashboard SHA 41821316795ecbf3a7d82af4286c28c212b26043 unchanged; image pipeline workstream remains isolated and unmodified."
+    "11 Dec 2026: legacy image-operations dashboard SHA 41821316795ecbf3a7d82af4286c28c212b26043 unchanged; image pipeline workstream remains isolated and unmodified.",
+    "13 Dec 2026: MP administrative master and compact dashboard update validated on feature branch e1209fb8fba980297c1b8f59eeabccf8efd38f83 with Playwright 106/106 and Axe 19 Desktop + 19 Mobile routes / zero violations. PR and live Pages checks remain pending; no production readiness claim."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
@@ -510,7 +512,8 @@
       "legacy-hosted-image-manifest.json",
       "icon.svg",
       "sw.js",
-      "e2e/marketplace.spec.cjs"
+      "e2e/marketplace.spec.cjs",
+      "mp-administrative-master-v1.json"
     ],
     "ui_features": [
       "Hindi-first responsive premium storefront with Constitution Blue / Forest Green / Saffron / Ivory palette",
@@ -522,7 +525,8 @@
       "Six role workspaces and 46 tabs with session-only Customer, Producer, Seller, Partner and Franchise preview workflows",
       "Twelve Ops/Admin tabs with session-only verification, catalogue moderation, image review, orders, logistics, finance, partners, AI, audit and system tools",
       "Core role and Ops/Admin actions including exception paths, evidence request, audit clear and reset browser-tested",
-      "17-route Axe scan on Desktop and Mobile, zero violations on source and live Pages"
+      "17-route Axe scan on Desktop and Mobile, zero violations on source and live Pages",
+      "LGD master directory: 55 districts, 313 blocks and 445 sub-districts, with district-dependent selectors in all five registration journeys and role dashboards."
     ],
     "explicitly_not_implemented": [
       "real accounts/authentication",
@@ -629,6 +633,59 @@
       "axe_desktop": "17_ROUTES_ZERO_VIOLATIONS",
       "axe_mobile": "17_ROUTES_ZERO_VIOLATIONS",
       "production_ready": false
+    },
+    "pending_feature_branch": {
+      "branch": "gramsetu-mp-master-data-compact-dashboard-v1",
+      "tested_sha": "e1209fb8fba980297c1b8f59eeabccf8efd38f83",
+      "browser_qa_run": 49125151666,
+      "browser_qa_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49125151666",
+      "browser_qa_result": "106_PASSED_0_FAILED",
+      "artifact_id": 16680668496,
+      "desktop_axe": {
+        "routes": 19,
+        "violations": 0
+      },
+      "mobile_axe": {
+        "routes": 19,
+        "violations": 0
+      },
+      "lgd": {
+        "state": "Madhya Pradesh",
+        "state_code": "23",
+        "source": "Ministry of Panchayati Raj — Local Government Directory",
+        "source_url": "https://lgdirectory.gov.in/",
+        "source_snapshot_date": "07Dec2026",
+        "extracted_at": "2026-12-13",
+        "data_license": "GODL-India",
+        "districts": 55,
+        "development_blocks": 313,
+        "subdistricts": 445
+      },
+      "data_integrity": {
+        "unique_district_codes": 55,
+        "unique_block_codes": 313,
+        "unique_subdistrict_codes": 445,
+        "missing_required_fields": 0,
+        "orphan_blocks": 0,
+        "orphan_subdistricts": 0,
+        "duplicate_codes": 0,
+        "duplicate_block_names_within_district": 0,
+        "duplicate_subdistrict_names_within_district": 0,
+        "district_count_mismatches": 0
+      },
+      "integrated_surfaces": [
+        "Ops/Admin Master Directory",
+        "Ops control-room master metrics and quick link",
+        "Franchise overview and territory request",
+        "Producer overview and profile",
+        "Seller/product-owner overview and service area",
+        "Partner overview and coverage",
+        "Customer area preference",
+        "All five registration journeys (Producer, Seller, Partner, Delivery, Franchise)"
+      ],
+      "default_policy": "District defaults to Ujjain; Madhya Pradesh state defaults in registration. Block and sub-district lists are populated and district-dependent but are not auto-selected, avoiding invented applicant/site data.",
+      "publication_state": "FEATURE_BRANCH_QA_ACCEPTED_PENDING_PR_AND_MAIN_DEPLOYMENT",
+      "production_ready": false
     }
   },
   "latest_qa": {
@@ -648,7 +705,7 @@
       "production_security_load_backup_restore": "NOT_RUN",
       "manual_physical_device_webkit_screen_reader": "PENDING"
     },
-    "conclusion": "PR9_WORLD_CLASS_MARKETPLACE_FRONTEND_MERGED_MAIN; PAGES_DEPLOYED; SOURCE_AND_LIVE_92_OF_92_PASS; AXE_17_ROUTES_PER_VIEWPORT_ZERO; PRODUCTION_READY_FALSE",
+    "conclusion": "MAIN_PR9_RELEASE_REMAINS_LIVE; MP_LGD_MASTER_BRANCH_QA_ACCEPTED_ON_FEATURE_BRANCH; PR_AND_EXACT_SHA_LIVE_PAGES_VERIFICATION_PENDING; PRODUCTION_READY_FALSE",
     "browser_run_id": 49104655683,
     "browser_test_commit": "7da83efd0471475074e4451a0374ac9b8d872d29",
     "browser_result": "92_PASSED_0_FAILED",
@@ -657,7 +714,60 @@
     "deployment_result": "SUCCESS",
     "live_browser_run_id": 49104655719,
     "live_browser_result": "92_PASSED_0_FAILED",
-    "live_browser_artifact_id": 16672017727
+    "live_browser_artifact_id": 16672017727,
+    "pending_feature_branch": {
+      "branch": "gramsetu-mp-master-data-compact-dashboard-v1",
+      "tested_sha": "e1209fb8fba980297c1b8f59eeabccf8efd38f83",
+      "browser_qa_run": 49125151666,
+      "browser_qa_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49125151666",
+      "browser_qa_result": "106_PASSED_0_FAILED",
+      "artifact_id": 16680668496,
+      "desktop_axe": {
+        "routes": 19,
+        "violations": 0
+      },
+      "mobile_axe": {
+        "routes": 19,
+        "violations": 0
+      },
+      "lgd": {
+        "state": "Madhya Pradesh",
+        "state_code": "23",
+        "source": "Ministry of Panchayati Raj — Local Government Directory",
+        "source_url": "https://lgdirectory.gov.in/",
+        "source_snapshot_date": "07Dec2026",
+        "extracted_at": "2026-12-13",
+        "data_license": "GODL-India",
+        "districts": 55,
+        "development_blocks": 313,
+        "subdistricts": 445
+      },
+      "data_integrity": {
+        "unique_district_codes": 55,
+        "unique_block_codes": 313,
+        "unique_subdistrict_codes": 445,
+        "missing_required_fields": 0,
+        "orphan_blocks": 0,
+        "orphan_subdistricts": 0,
+        "duplicate_codes": 0,
+        "duplicate_block_names_within_district": 0,
+        "duplicate_subdistrict_names_within_district": 0,
+        "district_count_mismatches": 0
+      },
+      "integrated_surfaces": [
+        "Ops/Admin Master Directory",
+        "Ops control-room master metrics and quick link",
+        "Franchise overview and territory request",
+        "Producer overview and profile",
+        "Seller/product-owner overview and service area",
+        "Partner overview and coverage",
+        "Customer area preference",
+        "All five registration journeys (Producer, Seller, Partner, Delivery, Franchise)"
+      ],
+      "default_policy": "District defaults to Ujjain; Madhya Pradesh state defaults in registration. Block and sub-district lists are populated and district-dependent but are not auto-selected, avoiding invented applicant/site data.",
+      "publication_state": "FEATURE_BRANCH_QA_ACCEPTED_PENDING_PR_AND_MAIN_DEPLOYMENT",
+      "production_ready": false
+    }
   },
   "workstream_governance": {
     "model": "ONE_CENTRAL_DELIVERY_LEAD_TWO_ISOLATED_ENGINEERING_STREAMS_WITH_DATA_INTAKE_FEEDER",
@@ -1029,7 +1139,15 @@
       },
       "defaults": {
         "district": "Ujjain",
-        "dropdowns": "USABLE_DEFAULT_SELECTION"
+        "dropdowns": "USABLE_DEFAULT_SELECTION",
+        "mp_administrative_master": {
+          "districts": 55,
+          "blocks": 313,
+          "subdistricts": 445,
+          "default_district": "Ujjain",
+          "default_state": "Madhya Pradesh",
+          "dependent_selectors": true
+        }
       },
       "forms": "LOCAL_PREVIEW_ONLY_NO_SERVER_SUBMISSION",
       "accessibility": {
@@ -1120,6 +1238,59 @@
         "mobile_violations": 0
       },
       "production_ready": false
+    },
+    "mp_administrative_master": {
+      "branch": "gramsetu-mp-master-data-compact-dashboard-v1",
+      "tested_sha": "e1209fb8fba980297c1b8f59eeabccf8efd38f83",
+      "browser_qa_run": 49125151666,
+      "browser_qa_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49125151666",
+      "browser_qa_result": "106_PASSED_0_FAILED",
+      "artifact_id": 16680668496,
+      "desktop_axe": {
+        "routes": 19,
+        "violations": 0
+      },
+      "mobile_axe": {
+        "routes": 19,
+        "violations": 0
+      },
+      "lgd": {
+        "state": "Madhya Pradesh",
+        "state_code": "23",
+        "source": "Ministry of Panchayati Raj — Local Government Directory",
+        "source_url": "https://lgdirectory.gov.in/",
+        "source_snapshot_date": "07Dec2026",
+        "extracted_at": "2026-12-13",
+        "data_license": "GODL-India",
+        "districts": 55,
+        "development_blocks": 313,
+        "subdistricts": 445
+      },
+      "data_integrity": {
+        "unique_district_codes": 55,
+        "unique_block_codes": 313,
+        "unique_subdistrict_codes": 445,
+        "missing_required_fields": 0,
+        "orphan_blocks": 0,
+        "orphan_subdistricts": 0,
+        "duplicate_codes": 0,
+        "duplicate_block_names_within_district": 0,
+        "duplicate_subdistrict_names_within_district": 0,
+        "district_count_mismatches": 0
+      },
+      "integrated_surfaces": [
+        "Ops/Admin Master Directory",
+        "Ops control-room master metrics and quick link",
+        "Franchise overview and territory request",
+        "Producer overview and profile",
+        "Seller/product-owner overview and service area",
+        "Partner overview and coverage",
+        "Customer area preference",
+        "All five registration journeys (Producer, Seller, Partner, Delivery, Franchise)"
+      ],
+      "default_policy": "District defaults to Ujjain; Madhya Pradesh state defaults in registration. Block and sub-district lists are populated and district-dependent but are not auto-selected, avoiding invented applicant/site data.",
+      "publication_state": "FEATURE_BRANCH_QA_ACCEPTED_PENDING_PR_AND_MAIN_DEPLOYMENT",
+      "production_ready": false
     }
   },
   "last_updated": "2026-12-13",
@@ -1140,5 +1311,58 @@
       "Backend/security/legal/commercial phases receive separate approval and exact test evidence.",
       "production_ready remains false until live commerce gates are independently accepted."
     ]
+  },
+  "pending_frontend_release": {
+    "branch": "gramsetu-mp-master-data-compact-dashboard-v1",
+    "tested_sha": "e1209fb8fba980297c1b8f59eeabccf8efd38f83",
+    "browser_qa_run": 49125151666,
+    "browser_qa_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49125151666",
+    "browser_qa_result": "106_PASSED_0_FAILED",
+    "artifact_id": 16680668496,
+    "desktop_axe": {
+      "routes": 19,
+      "violations": 0
+    },
+    "mobile_axe": {
+      "routes": 19,
+      "violations": 0
+    },
+    "lgd": {
+      "state": "Madhya Pradesh",
+      "state_code": "23",
+      "source": "Ministry of Panchayati Raj — Local Government Directory",
+      "source_url": "https://lgdirectory.gov.in/",
+      "source_snapshot_date": "07Dec2026",
+      "extracted_at": "2026-12-13",
+      "data_license": "GODL-India",
+      "districts": 55,
+      "development_blocks": 313,
+      "subdistricts": 445
+    },
+    "data_integrity": {
+      "unique_district_codes": 55,
+      "unique_block_codes": 313,
+      "unique_subdistrict_codes": 445,
+      "missing_required_fields": 0,
+      "orphan_blocks": 0,
+      "orphan_subdistricts": 0,
+      "duplicate_codes": 0,
+      "duplicate_block_names_within_district": 0,
+      "duplicate_subdistrict_names_within_district": 0,
+      "district_count_mismatches": 0
+    },
+    "integrated_surfaces": [
+      "Ops/Admin Master Directory",
+      "Ops control-room master metrics and quick link",
+      "Franchise overview and territory request",
+      "Producer overview and profile",
+      "Seller/product-owner overview and service area",
+      "Partner overview and coverage",
+      "Customer area preference",
+      "All five registration journeys (Producer, Seller, Partner, Delivery, Franchise)"
+    ],
+    "default_policy": "District defaults to Ujjain; Madhya Pradesh state defaults in registration. Block and sub-district lists are populated and district-dependent but are not auto-selected, avoiding invented applicant/site data.",
+    "publication_state": "FEATURE_BRANCH_QA_ACCEPTED_PENDING_PR_AND_MAIN_DEPLOYMENT",
+    "production_ready": false
   }
 }

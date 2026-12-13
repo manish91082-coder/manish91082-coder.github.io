@@ -295,3 +295,30 @@ Three discovery divisions; global search/filters/pagination; 55-district directo
 3. Keep actual commerce disabled until seller/origin approval, price/stock/serviceability, payment, fulfilment, support and legal gates are satisfied.
 
 No live registration, DB writes, real seller activation, payments, orders, courier, payouts or AI provider is enabled. Rights-cleared/seller-photo-verified/production-eligible images remain zero. Migration 0004 remains proposed and unapplied. Never merge the V7 image pipeline or alter gramsetu/index.html from this marketplace stream. production_ready=false.
+
+## Latest accepted feature-branch checkpoint — MP LGD + dashboard defaults, 13 December 2026
+
+**Branch:** `gramsetu-mp-master-data-compact-dashboard-v1`  
+**Exact tested SHA:** `e1209fb8fba980297c1b8f59eeabccf8efd38f83`  
+**Source Browser QA:** [run 49125151666](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49125151666) — 106/106 Desktop + Mobile Chromium executions passed.  
+**Artifact:** 16680668496. Axe inspected: Desktop 19 routes / 0 violations; Mobile 19 routes / 0 violations.
+
+### Added and verified
+- MP LGD master JSON: 55 districts, 313 development blocks and 445 sub-districts/tehsils; state code 23; snapshot date 07Dec2026.
+- District → block and district → sub-district selectors are integrated with the Ops/Admin Master Directory, Franchise, Producer, Seller/Product Owner, Partner, Customer and all five registration journeys.
+- Ujjain district and Madhya Pradesh state defaults are set. Child lists populate for the selected district and are not automatically assigned to a person or organisation.
+- Every district's exact block/tehsil list passes comparison in Owner/Admin and Franchise browser tests.
+- Compact layout and mobile toast spacing fixes are tested.
+
+### Release state
+This is feature-branch source acceptance only. PR merge, exact-SHA Pages deployment and a separate live Pages Playwright/Axe run remain pending. The existing public main site is not updated by this branch yet.
+
+### Immediate next actions
+1. Create/review PR from `gramsetu-mp-master-data-compact-dashboard-v1` into `main`; preserve the exact tested application SHA and inspect the full diff.
+2. Merge only after the docs-inclusive branch head passes its own exact-head source QA.
+3. Verify the resulting main SHA has a successful GitHub Pages deployment and live Pages Desktop/Mobile browser suite; inspect live Axe artifacts.
+4. Update project status/continuity with the merge SHA and exact deployment/live run IDs.
+5. Continue manual owner UX, physical-device Android/iOS, WebKit/Safari and manual assistive-technology checks.
+6. Keep backend R1 separate: no anonymous DB writes, no migration 0004, no live registration, no serviceability, no live territory assignment, no commerce launch.
+
+Guardrails unchanged: never edit `gramsetu/index.html`, V7 image-pipeline workflows/manifests/workers, `gramsetu/CONTINUITY.md`, `gramsetu/status.json`, or Neon orchestration from this marketplace branch. No TinyFish or paid browser runner. `production_ready=false`.

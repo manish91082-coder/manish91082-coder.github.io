@@ -328,3 +328,13 @@ Main merge SHA: 7da83efd0471475074e4451a0374ac9b8d872d29
 - Both source and live Axe reports: Desktop 17 routes / 0 violations; Mobile 17 routes / 0 violations.
 
 F1–F6 browser-only frontend simulation is now merged and deployed. Remaining manual release work is owner UX acceptance, physical Android/iOS, WebKit/Safari, screen-reader/keyboard/reduced-motion and touch-target review. Backend authentication, secure applicant intake, RLS/RBAC, private document storage, human approval, real offers/inventory/serviceability, checkout/payment and fulfilment remain a separate phase. production_ready=false.
+
+## 12. MP administrative master data and role-dashboard defaults — 13 December 2026
+
+Accepted feature branch `gramsetu-mp-master-data-compact-dashboard-v1`, exact tested SHA `e1209fb8fba980297c1b8f59eeabccf8efd38f83`; Playwright run [49125151666](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49125151666), 106/106 Desktop + Mobile executions passed.
+
+The versioned MP LGD reference asset covers 55 districts, 313 development blocks and 445 sub-districts/tehsils (state code 23, snapshot 07Dec2026, extracted 13Dec2026). It feeds the searchable Ops/Admin master directory, Franchise territory views, Producer/Seller/Partner/Customer locality controls, and all five registration journeys. Ujjain and Madhya Pradesh are interface defaults; dependent block/tehsil options are populated, not preselected as facts about an applicant.
+
+All 55 districts were browser-tested against exact child records in Owner/Admin and Franchise. Desktop and Mobile Axe audits each cover 19 routes with zero violations. Compact card density, master-data readability and mobile toast/nav clearance are included in the test suite.
+
+**Deployment state:** source-branch acceptance only. Merge, exact-SHA Pages deployment and live public-site QA remain release gates. The dataset is not a live territory/serviceability API; dashboards remain session-only preview, and production readiness remains false.
