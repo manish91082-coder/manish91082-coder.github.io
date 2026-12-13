@@ -54,10 +54,10 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       return '<option value="' + esc(x.name) + '"' + (x.name === selected ? " selected" : "") + ' data-lgd-code="' + esc(x.code) + '">' + esc(x.name) + '</option>';
     }).join("");
   }
-  function mpDistrictSelect(label, name, value, required) {
+  function mpDistrictSelect(label, name, value, required, role) {
     var selected = value && mpDistrictRecord(value) ? value : (mpDistrictRecord(selectedDistrict()) ? selectedDistrict() : "Ujjain");
     var options = districts().map(function (x) { return '<option value="' + esc(x) + '"' + (x === selected ? " selected" : "") + '>' + esc(x) + '</option>'; }).join("");
-    return '<div class="gs-mp-field"><label>' + esc(label) + (required ? ' <span aria-hidden="true">*</span>' : '') + '</label><select class="gs-field" name="' + esc(name) + '" data-gs-mp-district="true" aria-label="' + esc(label) + '"' + (required ? " required" : "") + '><option value="">जिला चुनें</option>' + options + '</select></div>';
+    return '<div class="gs-mp-field"><label>' + esc(label) + (required ? ' <span aria-hidden="true">*</span>' : '') + '</label><select class="gs-field" name="' + esc(name) + '" data-gs-mp-district="true" data-role-district="' + esc(role || "") + '" aria-label="' + esc(label) + '"' + (required ? " required" : "") + '><option value="">जिला चुनें</option>' + options + '</select></div>';
   }
   function mpChildSelect(label, name, level, parent, districtName, selected, required) {
     var items = mpChildRecords(level, districtName || selectedDistrict());
@@ -87,10 +87,10 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     });
     initializeRegistrationDefaults(root);
   }
-  function mpScopeSelector(district, title, includeBlock, includeSubdistrict) {
+  function mpScopeSelector(district, title, includeBlock, includeSubdistrict, role) {
     if (!state.mpMaster) return '<div class="gs-mp-scope" data-testid="mp-geography-scope"><b>' + esc(title) + '</b><p>प्रशासनिक master data लोड हो रहा है।</p></div>';
     var html = '<section class="gs-mp-scope" data-gs-mp-scope><div class="gs-mp-scope-head"><div><p class="gs-kicker">MP ADMINISTRATIVE DIRECTORY</p><h3>' + esc(title) + '</h3></div><span class="gs-pill info">REFERENCE ONLY</span></div><div class="gs-mp-scope-fields">';
-    html += mpDistrictSelect("जिला", "district", district, true);
+    html += mpDistrictSelect("जिला", "district", district, true, role);
     if (includeSubdistrict) html += mpChildSelect("तहसील / उप-जिला", "subdistrict", "subdistricts", "district", district, "", false);
     if (includeBlock) html += mpChildSelect("विकासखंड / ब्लॉक", "block", "blocks", "district", district, "", false);
     html += '</div><p class="gs-mp-note">यह LGD प्रशासनिक directory है। चयन से franchise allocation, serviceability, producer verification या product origin प्रमाणित नहीं होता।</p></section>';
