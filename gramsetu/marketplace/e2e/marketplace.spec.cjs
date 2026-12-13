@@ -1029,7 +1029,8 @@ test("producer profile, product draft and verification checklist are interactive
   await profile.locator("#gs-producer-public-name").fill("Demo Producer Collective");
   await profile.locator("#gs-producer-summary").fill("Non-sensitive public profile preview");
   await profile.locator('[data-gs-action="ws-profile-save"]').click();
-  await expect(profile).toContainText("Demo Producer Collective");
+  await expect(profile.locator("#gs-producer-public-name")).toHaveValue("Demo Producer Collective");
+  await expect(profile.locator("#gs-producer-summary")).toHaveValue("Non-sensitive public profile preview");
   await page.evaluate(() => { location.hash = "#/workspace/producer/products"; });
   const products=page.locator('[data-role-demo="producer"]');
   await products.locator('[data-gs-action="ws-product-create"]').click();
