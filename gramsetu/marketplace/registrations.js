@@ -1,5 +1,61 @@
 const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
 
+let MP_ADMIN_MASTER = null;
+
+export function setMpAdministrativeMaster(master) {
+  MP_ADMIN_MASTER = master && master.schema_version === "gramsetu-mp-administrative-master/1.0" ? master : null;
+}
+function mpDistrictItems(fallback) {
+  if (MP_ADMIN_MASTER && Array.isArray(MP_ADMIN_MASTER.districts)) {
+    return MP_ADMIN_MASTER.districts.map(item => [item.ui_name, item.ui_name]).sort((a,b) => a[1].localeCompare(b[1], "en"));
+  }
+  return (fallback || []).map(item => [item, item]);
+}
+function mpDistrictRecord(name) {
+  if (!MP_ADMIN_MASTER) return null;
+  return MP_ADMIN_MASTER.districts.find(item => item.ui_name === name || item.name === name) || null;
+}
+function mpChildItems(level, districtName) {
+  var district = mpDistrictRecord(districtName || "Ujjain");
+  if (!district || !MP_ADMIN_MASTER) return [];
+  return (MP_ADMIN_MASTER[level] || []).filter(item => item.district_code === district.code)
+    .map(item => [item.name, item.name]).sort((a,b) => a[1].localeCompare(b[1], "en"));
+}
+function mpDistrictField(label, name, fallback, required, extra) {
+  return field(label, name, "select", mpDistrictItems(fallback), "", required,
+    'data-gs-mp-district="true" ' + (extra || ""));
+}
+function mpChildField(label, name, level, parentName, required) {
+  return field(label, name, "select", mpChildItems(level, "Ujjain"), "", required,
+    'data-gs-mp-child="' + esc(level) + '" data-gs-mp-parent="' + esc(parentName) + '"');
+}
+function updateMpDependentSelections(form, parentName) {
+  if (!MP_ADMIN_MASTER || !form) return;
+  var parent = form.querySelector('[name="' + parentName + '"]');
+  if (!parent) return;
+  var districtName = parent.value || "Ujjain";
+  form.querySelectorAll('[data-gs-mp-parent="' + parentName + '"]').forEach(function (select) {
+    var oldValue = select.value;
+    var level = select.getAttribute("data-gs-mp-child");
+    var label = level === "blocks" ? "विकासखंड / ब्लॉक चुनें" : "तहसील / उप-जिला चुनें";
+    var items = mpChildItems(level, districtName);
+    select.innerHTML = selectOptions(items, label);
+    if (items.some(function (item) { return item[0] === oldValue; })) select.value = oldValue;
+  });
+}
+export function initializeRegistrationDefaults(root) {
+  if (!root || !MP_ADMIN_MASTER) return;
+  root.querySelectorAll("form[data-gs-registration]").forEach(function (form) {
+    form.querySelectorAll("select[data-gs-mp-district]").forEach(function (select) {
+      if (!select.value || !mpDistrictRecord(select.value)) select.value = "Ujjain";
+      updateMpDependentSelections(form, select.name);
+    });
+    var state = form.querySelector('select[name="state"]');
+    if (state && !state.value) state.value = "Madhya Pradesh";
+  });
+}
+
+
 const DIVISIONS = [
   ["VILLAGE_ORIGIN","गाँव में उगा / बना उत्पाद"],
   ["LOCAL_SPECIAL_FOOD","मध्य प्रदेश का स्थानीय स्वाद"],
@@ -165,7 +221,7 @@ function field(label, name, type, options, placeholder, required, extra) {
   var attrs = extra || "";
   var html = '<div class="gs-reg-field"><label for="gs-reg-' + esc(name) + '">' + esc(label) + (required ? ' <span aria-hidden="true">*</span>' : '') + '</label>';
   if (type === "select") {
-    html += '<select id="gs-reg-' + esc(name) + '" name="' + esc(name) + '"' + req + '>' + selectOptions(options || [], "विकल्प चुनें") + '</select>';
+    html += '<select id="gs-reg-' + esc(name) + '" name="' + esc(name) + '"' + req + ' ' + attrs + '>' + selectOptions(options || [], "विकल्प चुनें") + '</select>';
   } else if (type === "textarea") {
     html += '<textarea id="gs-reg-' + esc(name) + '" name="' + esc(name) + '" rows="3" placeholder="' + esc(placeholder || "") + '"' + req + ' ' + attrs + '></textarea>';
   } else {
@@ -235,8 +291,9 @@ function locationStep(kind, districts) {
   return field(siteLabel, "site_name", "text", null, "स्थल / इकाई का नाम", siteRequired, 'maxlength="160"') +
     field(villageLabel, "village", "text", null, "गाँव, वार्ड या कस्बा", true, 'maxlength="120"') +
     field("ग्राम पंचायत / वार्ड", "gram_panchayat", "text", null, "जहाँ लागू हो", false, 'maxlength="120"') +
-    field("ब्लॉक / तहसील", "block_or_tehsil", "text", null, "ब्लॉक / तहसील", true, 'maxlength="120"') +
-    field("जिला", "district", "select", (districts || []).map(function (d) { return [d,d]; }), "", true) +
+    mpDistrictField("जिला", "district", districts, true) +
+    mpChildField("विकासखंड / ब्लॉक (LGD)", "block_or_tehsil", "blocks", "district", true) +
+    mpChildField("तहसील / उप-जिला (LGD)", "subdistrict", "subdistricts", "district", false) +
     field("राज्य", "state", "select", [["Madhya Pradesh","मध्य प्रदेश"]], "", true) +
     field("पिनकोड", "pincode", "text", null, "6 अंकों का Demo पिनकोड", addressRequired, 'inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" data-gs-reg-conditional-pincode') +
     field("पूरा स्थल / Pickup पता (Demo placeholder)", "site_address_summary", "textarea", null, "केवल काल्पनिक पता; वास्तविक निजी पता न लिखें", addressRequired, 'maxlength="500"') +
@@ -327,8 +384,9 @@ function operatingStep(kind, districts) {
   }
   return field("प्रस्तावित क्षेत्र का प्रकार", "territory_type", "select", TERRITORY_TYPES, "", true) +
     field("प्रस्तावित क्षेत्र / जिला / locality का नाम", "requested_territory_name", "text", null, "क्षेत्र का नाम; यह अभी allocation नहीं है", true, 'maxlength="180"') +
-    field("प्रस्तावित जिला", "requested_district", "select", (districts || []).map(function (d) { return [d,d]; }), "", true) +
-    field("प्रस्तावित ब्लॉक / तहसील", "requested_block", "text", null, "जहाँ लागू हो", false, 'maxlength="120"') +
+    mpDistrictField("प्रस्तावित जिला", "requested_district", districts, true) +
+    mpChildField("प्रस्तावित विकासखंड / ब्लॉक", "requested_block", "blocks", "requested_district", false) +
+    mpChildField("प्रस्तावित तहसील / उप-जिला", "requested_subdistrict", "subdistricts", "requested_district", false) +
     field("प्रस्तावित PIN Code क्षेत्र", "requested_pincodes", "textarea", null, "एक या अधिक PIN code; optional", false, 'maxlength="1000"') +
     field("प्रस्तावित सेवा मॉडल", "service_model", "select", [["STATE_OPERATIONS","राज्य संचालन समन्वय"],["REGIONAL_COORDINATION","क्षेत्र / डिवीजन संचालन"],["DISTRICT_OPERATIONS","जिला संचालन"],["BLOCK_FULFILMENT","ब्लॉक / तहसील Fulfilment"],["VILLAGE_STORE","गाँव / वार्ड / स्थानीय स्टोर"],["COLLECTION_NETWORK","कलेक्शन नेटवर्क"],["DELIVERY_NETWORK","डिलीवरी नेटवर्क"],["MIXED_SERVICES","एक से अधिक सेवाएँ"]], "", true) +
     choiceGroup("आप कौन-सी जिम्मेदारियाँ सँभाल सकते हैं?", "franchise_services", [["PRODUCER_COORDINATION","उत्पादक / विक्रेता समन्वय"],["COLLECTION","कलेक्शन"],["STORAGE","भंडारण"],["PACKING","पैकिंग"],["FULFILMENT","Fulfilment"],["LOCAL_DELIVERY","स्थानीय डिलीवरी"],["CUSTOMER_SUPPORT","ग्राहक सहायता"],["LOCAL_TRAINING","स्थानीय प्रशिक्षण"]], true) +
@@ -365,12 +423,7 @@ function reviewStep() {
 }
 
 function buildStepFields(kind, districts) {
-  var districtField = '<div class="gs-reg-field"><label for="gs-reg-district">जिला <span aria-hidden="true">*</span></label><select id="gs-reg-district" name="district" required><option value="">जिला चुनें</option>' +
-    (districts || []).map(function (d) { return '<option value="' + esc(d) + '">' + esc(d) + '</option>'; }).join("") + '</select><small class="gs-reg-error" data-gs-reg-error-for="district"></small></div>';
-  var location = locationStep(kind, districts).replace(
-    field("जिला", "district", "select", (districts || []).map(function (d) { return [d,d]; }), "", true),
-    districtField
-  );
+  var location = locationStep(kind, districts);
   return [
     stepPanel(1, "आवेदक का प्रकार", "किसकी ओर से और किस भूमिका में आवेदन है, यह स्पष्ट करें।", applicantStep(CONFIG[kind])),
     stepPanel(2, "व्यवसाय / संस्था और संपर्क", "सार्वजनिक नाम, कानूनी नाम और authorised representative की जानकारी।", organisationStep(kind, CONFIG[kind])),
@@ -526,7 +579,7 @@ function buildPreviewPayload(data, kind) {
   var applicationTypes = {producer:"PRODUCER",seller:"SELLER",partner:"PARTNER",delivery:"DELIVERY",franchise:"FRANCHISE"};
   var sharedApplicant = ["applicant_type","representative_name","representative_role","contact_email","contact_phone","whatsapp_phone","preferred_contact"];
   var sharedOrganisation = ["organisation_type","public_name","legal_name","business_stage","public_reference_url"];
-  var sharedSite = ["site_name","village","gram_panchayat","block_or_tehsil","district","state","pincode","site_address_summary"];
+  var sharedSite = ["site_name","village","gram_panchayat","block_or_tehsil","subdistrict","district","state","pincode","site_address_summary"];
   var excluded = new Set(sharedApplicant.concat(sharedOrganisation,sharedSite,["documents_available","documents_pending_notes","compliance_questions","consent_application_processing","consent_accuracy_declaration","consent_approval_boundary","consent_contact_followup","consent_public_profile","notice_version"]));
   var numericKeys = new Set(["production_capacity","sites_count","sku_count","daily_dispatch_capacity","team_size","daily_capacity","vehicle_count","max_route_km","daily_deliveries","shift_hours","premises_area_sqft","experience_years"]);
   var profile = {};
@@ -568,6 +621,7 @@ function buildPreviewPayload(data, kind) {
       village:data.village || null,
       gram_panchayat:data.gram_panchayat || null,
       block_or_tehsil:data.block_or_tehsil || null,
+      subdistrict:data.subdistrict || null,
       district:data.district || null,
       state:data.state || null,
       pincode:data.pincode || null
@@ -687,6 +741,9 @@ export function initRegistrationInteractions() {
   document.addEventListener("change", function (event) {
     var form = event.target.closest("form[data-gs-registration]");
     if (!form) return;
+    if (event.target.matches("[data-gs-mp-district]")) {
+      updateMpDependentSelections(form, event.target.name);
+    }
     if (event.target.name === "territory_type" ||
         (["delivery","partner"].includes(form.getAttribute("data-gs-registration")) && event.target.closest('[data-gs-reg-choice-group="vehicle_types"]'))) {
       if (form.getAttribute("data-gs-registration") === "partner") {
