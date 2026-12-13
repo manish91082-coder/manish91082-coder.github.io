@@ -679,3 +679,34 @@ This is accepted source-branch work pending PR review/merge, exact-SHA GitHub Pa
 
 ### Remaining gates and boundaries
 Physical Android/iOS, WebKit/Safari and manual screen-reader/keyboard/reduced-motion/touch-target/owner UX review remain open. This is still a static reference-data and session-only frontend preview: no authenticated backend persistence, live registration intake, seller/origin approval, serviceability, territory assignment, checkout, orders, payments, payouts or production AI. Keep `production_ready=false`. Do not change `gramsetu/index.html`, V7 image-pipeline workflows/manifests/workers, Neon orchestration or migration 0004 within this frontend stream.
+
+
+## 22. Execution audit and next hand-off — 13 December 2026
+
+### Canonical main verification
+- Repository: `manish91082-coder/manish91082-coder.github.io`, default branch `main`.
+- Audited main SHA: `3ee4371122b9e2740c764469bf4231ec80130c54`.
+- Commit: `docs(gramsetu): sync MP master release and live QA evidence`.
+- No open pull requests at audit time.
+- Exact-SHA Pages deployment run [49130657993](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49130657993): success.
+- Exact-SHA source Playwright run [49130659949](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49130659949): success.
+- Exact-SHA live Pages Playwright run [49130659859](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49130659859): success.
+- These are automated Chromium workflow results; they do not certify physical Android/iOS, Safari/WebKit, screen-reader, keyboard, reduced-motion or physical touch-target behavior.
+
+### Separate V7 dispatcher failure
+- Retry dispatcher run [49127602981](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49127602981) failed in the step `Require green preflight for the checked-out main SHA`.
+- It checked out `de804b37b552df716ab504d3154279592b9b7f7d` and found no successful completed `GramSetu V7 Code Preflight` run for that exact SHA (`matching_runs=[]`).
+- The workflow correctly stopped before syntax validation, bounded retry manifest construction, queue commit or V7 dispatch. Therefore no new image batch was started by this run.
+- Do not bypass or weaken this fail-closed gate. Determine the intended V7 source SHA, run/verify code preflight on that exact SHA, then retry the bounded dispatcher.
+
+### P2-004 / backend hand-off
+- P2-004 remains a manual acceptance gate: owner UX review, physical Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target review.
+- The registration payload schema explicitly describes a draft-preview contract, not a server submission contract. Frontend form submission remains preview-only; do not represent it as real registration intake.
+- Production backend work remains a separate phase requiring auth, server-side schema validation, RBAC/RLS, idempotent registration intake, private evidence storage/retention, reviewer audit trail and explicit security review.
+- No change to the legacy image operations dashboard `gramsetu/index.html`, V7 manifests/workers, Neon orchestration or migration 0004 in this checkpoint.
+- Production remains `production_ready=false`.
+
+### Next execution order
+1. Complete and document owner-led P2-004 manual acceptance; unresolved human/device checks remain open until actually performed.
+2. Independently resolve the V7 exact-SHA preflight gate and then dispatch only a bounded, policy-compliant retry wave.
+3. Prepare backend threat model and isolated implementation design; only proceed to implementation once the frontend/manual acceptance boundary is accepted.
