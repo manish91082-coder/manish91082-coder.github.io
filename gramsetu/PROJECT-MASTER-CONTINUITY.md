@@ -577,3 +577,30 @@ The main Playwright suite uses a local Pages mirror of the checked-out main snap
 All forms remain DRAFT_PREVIEW_ONLY: no POST, localStorage write, database write, authentication, applicant record, document upload or role/territory assignment. This is frontend registration, not live application intake.
 
 Next: P2-004 manual accessibility, owner UX and physical-device/WebKit review. Then a separate backend phase for authenticated intake, server validation, RLS, review events/RPCs, private document storage and retention/deletion. Keep production_ready=false.
+
+
+## 18. Marketplace frontend delivery checkpoint — 13 December 2026
+
+The marketplace frontend continues as an isolated workstream under `gramsetu/marketplace/`. The current branch is `gramsetu-world-class-frontend-f1-ops-v1b`; draft PR [#9](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/9). The current latest tested application commit is `9e9974c89ab205ebf888b44c8553d0b525da6ecc`.
+
+### Accepted source evidence
+
+- Source Browser QA [49103449490](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49103449490): SUCCESS, 46 Playwright scenarios / **92 Desktop + Mobile Chromium executions passed**.
+- Artifact [16672076295](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49103449490/artifacts/16672076295) inspected: Desktop 17 Axe routes / 0 violations; Mobile 17 Axe routes / 0 violations.
+- The two newly scanned routes are Producer and Seller product-context registration screens; each still has explicit reference-only state and no prefilled applicant declaration.
+- Product-detail producer/seller CTAs preserve the selected catalogue `product_id` into the five-step registration wizard. The wizard shows read-only catalogue ID/name/division/locality; the applicant must independently declare their actual role and evidence.
+- Six workspaces, 46 role tabs, and 12 Ops/Admin tabs are implemented as session-only demonstrations. Core actions include moderation/review, exceptions, partner and AI human dispositions, audit clearing and reset.
+- Catalogue: 1,197 source/reference rows, 16 categories, 55 districts, three divisions with 921/100/175 counts. Service-only records remain excluded from product browse.
+- Registration schema remains `gramsetu-registration/1.1`; five journeys, five steps each.
+
+### Milestone history
+- [49101370130](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49101370130): 90/90 pass, Axe 15+15 zero.
+- [49101969427](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49101969427): 90/90 pass, product-reference handoff accepted.
+- [49102977642](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49102977642): 92/92 pass, Ops/Admin hardening accepted.
+- [49103449490](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49103449490): 92/92 pass, final 17-route Axe matrix zero violations.
+
+### Current release boundary
+
+PR #9 is still a draft branch release, not yet main or live Pages. Next gates are documentation-inclusive source QA, PR review/merge, exact-main Pages deployment, and the separate live Pages asset/browser QA. Physical-device, WebKit/Safari, manual screen-reader, keyboard/reduced-motion and owner UX review remain manual gates.
+
+Production remains blocked by design: no live auth/registration API, private uploads, KYC/origin/seller approvals, live offers/stock/serviceability, checkout/payment/order/fulfilment/payout or production AI. Image rights clearance remains zero. Proposed migration 0004 remains unapplied. No change is made to `gramsetu/index.html`, V7 image-pipeline workflows/manifests/workers or Neon orchestration. `production_ready=false`.

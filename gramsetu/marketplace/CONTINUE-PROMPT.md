@@ -229,3 +229,48 @@ Next milestone: P2-007, product detail and source/provenance completeness audit,
 - Strict boundary: no live seller activation, registration POST, database write, payment, checkout, order, fulfilment or real approval. `production_ready=false`; media rights-cleared 0, seller-photo verified 0, production-eligible 0.
 - No TinyFish, paid services, metered browser tools, Neon/database mutations, migration 0004, V7 image pipeline or `gramsetu/index.html` changes.
 - Next frontend delivery after release gate: F1 professional visual system/homepage, followed by public discovery/product journey, full five-form context hand-off, all role dashboards and functional Ops/Admin simulation per `FRONTEND-WORLD-CLASS-COMPLETION-PLAN-v1.0.md`.
+
+
+## Latest exact frontend checkpoint — 13 December 2026
+
+Continue from the latest verified GitHub branch and exact commit, not from the older main-only snapshots above.
+
+- Repository: https://github.com/manish91082-coder/manish91082-coder.github.io
+- Branch: `gramsetu-world-class-frontend-f1-ops-v1b`
+- Draft PR: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/9
+- Latest tested application SHA: `9e9974c89ab205ebf888b44c8553d0b525da6ecc`
+- Source Browser QA: [49103449490](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49103449490), SUCCESS, 92/92 Desktop + Mobile Chromium executions.
+- Artifact: [16672076295](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49103449490/artifacts/16672076295).
+- Axe JSON was inspected: Desktop 17 routes / 0 violations; Mobile 17 routes / 0 violations, including Producer and Seller product-context registrations.
+
+### Current completed frontend scope
+
+1. Three consumer divisions, premium responsive Hindi-first home, global search, division/district/locality discovery, filters and pagination.
+2. 1,197 reference catalogue records with product provenance, transparent missing-evidence labels, non-orderable/quote-pending states and service-only exclusion.
+3. Five separate 5-step registration journeys under schema `gramsetu-registration/1.1`.
+4. Product detail CTAs preserve the selected product ID into Producer/Seller registration. The form displays a read-only reference card; no ownership, origin, identity or seller fields are auto-populated.
+5. Six workspaces, 46 tabs, role-specific session-only interactive demonstrations.
+6. Twelve Ops/Admin tabs with session-only review, moderation, fulfilment, finance-readiness, partner, AI, audit and system controls.
+7. 46 Playwright scenarios / 92 Desktop+Mobile executions all pass on exact application SHA. Axe is zero on the 17-route matrix in both viewports.
+
+### Last source QA sequence
+
+- `ae44a9894df7b91b6da8d1da66383727e46f435f`: run 49101370130, 90/90; Axe 15+15, zero.
+- `e0dd35eaacbd7e86e9d13ba45c599fca298c743a`: run 49101969427, 90/90; product registration context passes.
+- `f94a34f01d51760f8eb2824bb7b6fab5e0d2ca7c`: run 49102977642, 92/92; Ops action hardening passes.
+- `9e9974c89ab205ebf888b44c8553d0b525da6ecc`: run 49103449490, 92/92; Axe 17+17 zero violations.
+
+### Next execution, in order
+
+1. Commit this QA/continuity/gap/plan documentation update on this branch.
+2. Wait for and inspect the docs-inclusive exact-head Browser QA run. It must be green and its Axe artifact inspected.
+3. Review all PR #9 files and update the stale PR body; only then mark it ready and merge.
+4. Verify exact main Pages deployment and the distinct live Pages Browser QA, including static asset HTTP 200 and live-site Desktop/Mobile run.
+5. Update `PROJECT-MASTER-STATUS.json` on main with actual merge/deployment/live-QA IDs and retain `production_ready=false`.
+6. Do not merge until exact-head source QA, docs-inclusive QA, and post-merge Pages evidence are green.
+
+### Still not production-enabled
+
+Registration is preview-only: no POST, localStorage, database write, auth, applicant record or private document upload. No live seller activation, price, stock, serviceability, checkout, payment, orders, courier, payouts or AI provider. Rights-cleared/seller-verified/production-eligible images remain zero. Manual physical-device/WebKit/screen-reader QA and backend security/release gates remain open.
+
+**Isolation:** never change `gramsetu/index.html`, legacy image pipeline workflows/manifests, V7 workers, Neon orchestration or proposed migration 0004 during this marketplace frontend stream. No TinyFish or paid resources.
