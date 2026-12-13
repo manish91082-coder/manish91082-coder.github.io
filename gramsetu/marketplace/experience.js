@@ -1,11 +1,11 @@
 import "./app.js";
-import { renderRegistrationWizard, initRegistrationInteractions } from "./registrations.js";
+import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministrativeMaster, initializeRegistrationDefaults } from "./registrations.js";
 
 (function () {
   "use strict";
 
   var root = document.getElementById("app-root");
-  var state = { catalogue: null, images: [], legacyImages: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null };
+  var state = { catalogue: null, mpMaster: null, images: [], legacyImages: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null };
   var regionByDistrict = {
     "Agar Malwa":"मालवा","Dewas":"मालवा","Dhar":"मालवा","Indore":"मालवा","Jhabua":"मालवा","Mandsaur":"मालवा","Neemuch":"मालवा","Ratlam":"मालवा","Shajapur":"मालवा","Ujjain":"मालवा",
     "Barwani":"निमाड़","Burhanpur":"निमाड़","Khargone":"निमाड़","Khandwa":"निमाड़",
@@ -28,6 +28,7 @@ import { renderRegistrationWizard, initRegistrationInteractions } from "./regist
     try { return localStorage.getItem("gs-district") || "Ujjain"; } catch (e) { return "Ujjain"; }
   }
   function districts() {
+    if (state.mpMaster && Array.isArray(state.mpMaster.districts)) return state.mpMaster.districts.map(function (x) { return x.ui_name; }).filter(Boolean).sort();
     if (!state.catalogue || !Array.isArray(state.catalogue.district_directory)) return ["Ujjain"];
     return state.catalogue.district_directory.map(function (x) { return typeof x === "string" ? x : x.district; }).filter(Boolean).sort();
   }
@@ -37,6 +38,83 @@ import { renderRegistrationWizard, initRegistrationInteractions } from "./regist
       return '<option value="' + esc(d) + '"' + (d === selected ? " selected" : "") + '>' + esc(d) + '</option>';
     }).join("");
   }
+
+  function mpDistrictRecord(name) {
+    if (!state.mpMaster) return null;
+    return state.mpMaster.districts.find(function (x) { return x.ui_name === name || x.name === name; }) || null;
+  }
+  function mpChildRecords(level, name) {
+    var district = mpDistrictRecord(name || selectedDistrict());
+    if (!district || !state.mpMaster) return [];
+    return (state.mpMaster[level] || []).filter(function (x) { return x.district_code === district.code; })
+      .sort(function (a,b) { return a.name.localeCompare(b.name, "en"); });
+  }
+  function mpSelectOptions(items, selected, placeholder) {
+    return '<option value="">' + esc(placeholder || "चुनें") + '</option>' + items.map(function (x) {
+      return '<option value="' + esc(x.name) + '"' + (x.name === selected ? " selected" : "") + ' data-lgd-code="' + esc(x.code) + '">' + esc(x.name) + '</option>';
+    }).join("");
+  }
+  function mpDistrictSelect(label, name, value, required) {
+    var selected = value && mpDistrictRecord(value) ? value : (mpDistrictRecord(selectedDistrict()) ? selectedDistrict() : "Ujjain");
+    var options = districts().map(function (x) { return '<option value="' + esc(x) + '"' + (x === selected ? " selected" : "") + '>' + esc(x) + '</option>'; }).join("");
+    return '<div class="gs-mp-field"><label>' + esc(label) + (required ? ' <span aria-hidden="true">*</span>' : '') + '</label><select class="gs-field" name="' + esc(name) + '" data-gs-mp-district="true" aria-label="' + esc(label) + '"' + (required ? " required" : "") + '><option value="">जिला चुनें</option>' + options + '</select></div>';
+  }
+  function mpChildSelect(label, name, level, parent, districtName, selected, required) {
+    var items = mpChildRecords(level, districtName || selectedDistrict());
+    var value = items.some(function (x) { return x.name === selected; }) ? selected : "";
+    var placeholder = level === "blocks" ? "विकासखंड / ब्लॉक चुनें" : "तहसील / उप-जिला चुनें";
+    return '<div class="gs-mp-field"><label>' + esc(label) + (required ? ' <span aria-hidden="true">*</span>' : '') + '</label><select class="gs-field" name="' + esc(name) + '" data-gs-mp-child="' + esc(level) + '" data-gs-mp-parent="' + esc(parent) + '" aria-label="' + esc(label) + '"' + (required ? " required" : "") + '>' + mpSelectOptions(items, value, placeholder) + '</select></div>';
+  }
+  function refreshMpDependentSelectors(root, parentName) {
+    if (!root || !state.mpMaster) return;
+    var parent = root.querySelector('[name="' + parentName + '"]');
+    if (!parent) return;
+    var districtName = parent.value || "Ujjain";
+    root.querySelectorAll('[data-gs-mp-parent="' + parentName + '"]').forEach(function (select) {
+      var oldValue = select.value, level = select.getAttribute("data-gs-mp-child");
+      var label = level === "blocks" ? "विकासखंड / ब्लॉक चुनें" : "तहसील / उप-जिला चुनें";
+      var items = mpChildRecords(level, districtName);
+      select.innerHTML = mpSelectOptions(items, "", label);
+      if (items.some(function (x) { return x.name === oldValue; })) select.value = oldValue;
+    });
+  }
+  function initializeMpSelectors(root) {
+    if (!root || !state.mpMaster) return;
+    root.querySelectorAll("[data-gs-mp-district]").forEach(function (select) {
+      if (!select.value || !mpDistrictRecord(select.value)) select.value = "Ujjain";
+      var host = select.closest("[data-gs-mp-scope]") || select.closest("form") || root;
+      refreshMpDependentSelectors(host, select.name);
+    });
+    initializeRegistrationDefaults(root);
+  }
+  function mpScopeSelector(district, title, includeBlock, includeSubdistrict) {
+    if (!state.mpMaster) return '<div class="gs-mp-scope" data-testid="mp-geography-scope"><b>' + esc(title) + '</b><p>प्रशासनिक master data लोड हो रहा है।</p></div>';
+    var html = '<section class="gs-mp-scope" data-gs-mp-scope><div class="gs-mp-scope-head"><div><p class="gs-kicker">MP ADMINISTRATIVE DIRECTORY</p><h3>' + esc(title) + '</h3></div><span class="gs-pill info">REFERENCE ONLY</span></div><div class="gs-mp-scope-fields">';
+    html += mpDistrictSelect("जिला", "district", district, true);
+    if (includeSubdistrict) html += mpChildSelect("तहसील / उप-जिला", "subdistrict", "subdistricts", "district", district, "", false);
+    if (includeBlock) html += mpChildSelect("विकासखंड / ब्लॉक", "block", "blocks", "district", district, "", false);
+    html += '</div><p class="gs-mp-note">यह LGD प्रशासनिक directory है। चयन से franchise allocation, serviceability, producer verification या product origin प्रमाणित नहीं होता।</p></section>';
+    return html;
+  }
+  function mpMasterDetail(districtName) {
+    if (!state.mpMaster) return '<p class="gs-muted">MP master data उपलब्ध नहीं।</p>';
+    var district = mpDistrictRecord(districtName || "Ujjain") || mpDistrictRecord("Ujjain");
+    if (!district) return '<p class="gs-muted">District reference नहीं मिला।</p>';
+    var blocks = mpChildRecords("blocks", district.ui_name), subs = mpChildRecords("subdistricts", district.ui_name);
+    return '<div class="gs-mp-master-detail"><div class="gs-mp-detail-head"><div><b>' + esc(district.ui_name) + '</b><small>LGD district code: ' + esc(district.code) + '</small></div><div><span>' + blocks.length + ' विकासखंड</span><span>' + subs.length + ' तहसील</span></div></div><div class="gs-mp-detail-columns"><section><h4>विकासखंड / Blocks</h4><ul>' + blocks.map(function (x) { return '<li><span>' + esc(x.name) + '</span><small>LGD ' + esc(x.code) + '</small></li>'; }).join("") + '</ul></section><section><h4>तहसील / Sub-districts</h4><ul>' + subs.map(function (x) { return '<li><span>' + esc(x.name) + '</span><small>LGD ' + esc(x.code) + '</small></li>'; }).join("") + '</ul></section></div></div>';
+  }
+  function mpMasterPanel(districtName) {
+    if (!state.mpMaster) return '<section class="gs-card" data-testid="mp-admin-master"><h3>MP Administrative Master</h3><p>Master data अभी उपलब्ध नहीं है।</p></section>';
+    var master = state.mpMaster, selected = mpDistrictRecord(districtName || selectedDistrict()) || mpDistrictRecord("Ujjain");
+    var rows = master.districts.slice().sort(function (a,b) { return a.ui_name.localeCompare(b.ui_name, "en"); }).map(function (x) {
+      return '<tr data-gs-mp-master-row data-search="' + esc(x.ui_name.toLowerCase()) + '"><td><b>' + esc(x.ui_name) + '</b><small class="gs-mp-code">LGD ' + esc(x.code) + '</small></td><td>' + x.block_count + '</td><td>' + x.subdistrict_count + '</td><td><button class="gs-action ghost" type="button" data-gs-mp-master-pick="' + esc(x.ui_name) + '">देखें</button></td></tr>';
+    }).join("");
+    var districtOptionsHtml = master.districts.slice().sort(function (a,b) { return a.ui_name.localeCompare(b.ui_name, "en"); }).map(function (x) {
+      return '<option value="' + esc(x.ui_name) + '"' + (x.ui_name === selected.ui_name ? " selected" : "") + '>' + esc(x.ui_name) + '</option>';
+    }).join("");
+    return '<section class="gs-card gs-mp-master" data-testid="mp-admin-master"><div class="gs-mp-scope-head"><div><p class="gs-kicker">OWNER / ADMIN CONTROL ROOM</p><h3>मध्य प्रदेश प्रशासनिक Master Directory</h3><p>पूरे राज्य का verified district, development-block और tehsil reference data.</p></div><span class="gs-pill info">LGD · ' + esc(master.snapshot.source_date) + '</span></div><div class="gs-mp-master-metrics"><div><b>' + master.summary.districts + '</b><span>जिले</span></div><div><b>' + master.summary.blocks + '</b><span>विकासखंड / ब्लॉक</span></div><div><b>' + master.summary.subdistricts + '</b><span>तहसील / उप-जिला</span></div></div><div class="gs-toolbar gs-mp-master-toolbar"><input type="search" class="gs-field" data-gs-mp-master-search placeholder="जिला खोजें…" aria-label="MP district directory search"><select class="gs-field" data-gs-mp-master-district aria-label="विस्तृत district चुनें">' + districtOptionsHtml + '</select></div><div class="gs-mp-master-layout"><div class="gs-table-wrap"><table class="gs-table gs-mp-directory-table"><thead><tr><th>जिला</th><th>ब्लॉक</th><th>तहसील</th><th>विवरण</th></tr></thead><tbody>' + rows + '</tbody></table></div><div data-gs-mp-master-detail>' + mpMasterDetail(selected.ui_name) + '</div></div><p class="gs-mp-note">Source: ' + esc(master.snapshot.source) + ' · snapshot ' + esc(master.snapshot.source_date) + ' · <a href="' + esc(master.snapshot.authority_url) + '" target="_blank" rel="noopener">Official LGD</a> · <a href="' + esc(master.snapshot.mirror_url) + '" target="_blank" rel="noopener">Open data mirror</a>. Development block और sub-district अलग प्रशासनिक स्तर हैं।</p></section>';
+  }
+
   function chip(label, kind) {
     return '<span class="gs-pill ' + (kind || "") + '">' + esc(label) + '</span>';
   }
