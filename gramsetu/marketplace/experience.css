@@ -794,3 +794,5 @@
   .product-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
   .product-art{height:145px}
 }
+
+.category-tile .cat-icon{position:relative}
