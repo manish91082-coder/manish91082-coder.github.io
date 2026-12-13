@@ -1028,6 +1028,62 @@ test("operations finance and AI panels require human preview dispositions and sh
 });
 
 
+test("operations review queues, exception paths, human dispositions, audit clear and reset are clickable", async ({ page }) => {
+  await openApp(page);
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/catalogue"; });
+  const catalogue=page.locator('.gs-ops-page[data-ops-page="catalogue"]');
+  await catalogue.locator('[data-gs-action="ops-catalogue-evidence"]').first().click();
+  await expect(catalogue.locator("[data-ops-record]").first()).toContainText("EVIDENCE_REQUESTED_PREVIEW");
+  await catalogue.locator('[data-gs-action="ops-catalogue-next"]').click();
+  await expect(catalogue).toContainText("Page 2 /");
+  await catalogue.locator('[data-gs-action="ops-catalogue-prev"]').click();
+  await expect(catalogue).toContainText("Page 1 /");
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/verification"; });
+  const verification=page.locator('.gs-ops-page[data-ops-page="verification"]');
+  await verification.locator('[data-gs-action="ops-verification-reviewed"]').first().click();
+  await expect(verification.locator("[data-ops-record]").first()).toContainText("REVIEWED_IN_DEMO");
+  await verification.locator('[data-gs-action="ops-verification-hold"]').nth(1).click();
+  await expect(verification.locator("[data-ops-record]").nth(1)).toContainText("ON_HOLD_PREVIEW");
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/orders"; });
+  const opsOrders=page.locator('.gs-ops-page[data-ops-page="orders"]');
+  await opsOrders.locator('[data-gs-action="ops-order-exception"]').first().click();
+  await expect(opsOrders.locator("[data-ops-record]").first()).toContainText("EXCEPTION_PREVIEW");
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/logistics"; });
+  const logistics=page.locator('.gs-ops-page[data-ops-page="logistics"]');
+  await logistics.locator('[data-gs-action="ops-task-handover"]').first().click();
+  await expect(logistics.locator("[data-ops-record]").first()).toContainText("HANDOVER_PREVIEW");
+  await logistics.locator('[data-gs-action="ops-task-exception"]').nth(1).click();
+  await expect(logistics.locator("[data-ops-record]").nth(1)).toContainText("EXCEPTION_PREVIEW");
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/partners"; });
+  const partners=page.locator('.gs-ops-page[data-ops-page="partners"]');
+  await partners.locator('[data-gs-action="ops-partner-needs-info"]').first().click();
+  await expect(partners.locator("[data-ops-record]").first()).toContainText("EVIDENCE_PENDING");
+  await partners.locator('[data-gs-action="ops-partner-reviewed"]').nth(1).click();
+  await expect(partners.locator("[data-ops-record]").nth(1)).toContainText("CAPABILITY_REVIEWED_DEMO");
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/ai"; });
+  const ai=page.locator('.gs-ops-page[data-ops-page="ai"]');
+  await ai.locator('[data-gs-action="ops-ai-dismiss"]').nth(1).click();
+  await expect(ai.locator("[data-ops-record]").nth(1)).toContainText("DISMISSED_IN_DEMO");
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/audit"; });
+  const audit=page.locator('.gs-ops-page[data-ops-page="audit"]');
+  await expect(audit).toContainText("Session events");
+  await audit.locator('[data-gs-action="ops-audit-clear"]').click();
+  await expect(audit).toContainText("इस session में अभी कोई demo activity नहीं");
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/system"; });
+  const system=page.locator('.gs-ops-page[data-ops-page="system"]');
+  await system.locator('[data-gs-action="ops-demo-reset"]').click();
+  await system.locator('[data-gs-action="go-home"]').click();
+  await expect(page.locator(".hero h1")).toBeVisible();
+});
+
 test("customer workspace wishlist and support previews update only session state", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/workspace/customer/wishlist"; });
@@ -1075,10 +1131,14 @@ test("seller product draft, synthetic inventory and order state transitions are 
   await expect(stock).toContainText("Available: 24");
   await stock.locator('[data-gs-action="ws-stock-up"]').click();
   await expect(stock).toContainText("Available: 25");
+  await stock.locator('[data-gs-action="ws-stock-down"]').click();
+  await expect(stock).toContainText("Available: 24");
   await page.evaluate(() => { location.hash = "#/workspace/seller/orders"; });
   const orders=page.locator('[data-role-demo="seller"]');
   await orders.locator('[data-gs-action="ws-order-next"]').click();
   await expect(orders).toContainText("PACKING_PREVIEW");
+  await orders.locator('[data-gs-action="ws-order-exception"]').first().click();
+  await expect(orders).toContainText("EXCEPTION_PREVIEW");
 });
 
 test("partner task lifecycle, proposed coverage and delivery handover checklist work in preview", async ({ page }) => {
@@ -1087,6 +1147,8 @@ test("partner task lifecycle, proposed coverage and delivery handover checklist 
   const tasks=page.locator('[data-role-demo="partner"]');
   await tasks.locator('[data-gs-action="ws-task-next"]').first().click();
   await expect(tasks).toContainText("ASSIGNED_PREVIEW");
+  await tasks.locator('[data-gs-action="ws-task-exception"]').nth(1).click();
+  await expect(tasks.locator(".gs-role-record").nth(1)).toContainText("EXCEPTION_PREVIEW");
   await page.evaluate(() => { location.hash = "#/workspace/partner/coverage"; });
   await page.locator('[data-role-demo="partner"] [data-gs-action="ws-area-save"]').click();
   await expect(page.locator('[data-role-demo="partner"]')).toContainText("REQUEST_PREVIEW_ONLY");
