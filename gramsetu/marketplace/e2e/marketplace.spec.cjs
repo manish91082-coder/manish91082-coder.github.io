@@ -322,7 +322,7 @@ test("desktop and mobile layouts use the viewport efficiently without horizontal
   await page.evaluate(() => { location.hash = "#/browse/village-origin"; });
   await page.setViewportSize({width:1366,height:768});
   const desktop = await page.evaluate(() => ({
-    columns:getComputedStyle(document.querySelector(".product-grid")).gridTemplateColumns.trim().split(/\\s+/).length,
+    columns:getComputedStyle(document.querySelector(".product-grid")).gridTemplateColumns.trim().split(/\s+/).length,
     headerHeight:Math.round(document.querySelector(".site-header").getBoundingClientRect().height),
     imageHeight:Math.round(document.querySelector(".product-art").getBoundingClientRect().height),
     overflow:document.documentElement.scrollWidth > innerWidth
@@ -334,7 +334,7 @@ test("desktop and mobile layouts use the viewport efficiently without horizontal
   expect(desktop.overflow).toBe(false);
   await page.setViewportSize({width:390,height:844});
   const mobile = await page.evaluate(() => ({
-    columns:getComputedStyle(document.querySelector(".product-grid")).gridTemplateColumns.trim().split(/\\s+/).length,
+    columns:getComputedStyle(document.querySelector(".product-grid")).gridTemplateColumns.trim().split(/\s+/).length,
     overflow:document.documentElement.scrollWidth > innerWidth,
     imageHeight:Math.round(document.querySelector(".product-art").getBoundingClientRect().height)
   }));
