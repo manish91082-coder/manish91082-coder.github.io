@@ -177,16 +177,16 @@
       "priority": "P1",
       "area": "Accessibility and responsiveness",
       "status": "AUTOMATED_CHROMIUM_ACCEPTED_MANUAL_PENDING",
-      "gap": "Axe Desktop 17 routes and Mobile 17 routes each show zero violations; physical Android/iOS, WebKit/Safari, screen-reader and owner manual review remain.",
-      "required": "15+ Axe routes, no critical/serious issues, keyboard/focus/reduced-motion/Devanagari/touch audits; physical devices tracked separately."
+      "gap": "Axe source and live reports cover 17 routes on Desktop and 17 on Mobile, all with zero violations; physical-device/WebKit and manual assistive-technology review are not certified.",
+      "required": "Complete manual screen-reader, keyboard/focus, Devanagari, contrast, reduced-motion, touch-target, Android/iOS and WebKit/Safari review."
     },
     {
       "id": "FE-017",
       "priority": "P1",
       "area": "Published-site evidence",
-      "status": "SOURCE_QA_ACCEPTED_LIVE_PENDING",
-      "gap": "Latest exact source run passes; Pages deployment and direct live Pages Browser QA remain pending until PR #9 merges.",
-      "required": "Capture named desktop/mobile screenshots of home, division, product, join, forms, workspaces and admin on real Pages URL."
+      "status": "MAIN_AND_LIVE_PAGES_QA_ACCEPTED",
+      "gap": "Main deployment and live Desktop/Mobile browser QA are accepted on the exact merge SHA.",
+      "required": "Maintain exact-SHA deployment/source/live QA for future releases; capture maintained desktop/mobile screenshots only when approved."
     }
   ],
   "execution_order": [
@@ -211,13 +211,23 @@
     "production_ready": false
   },
   "latest_frontend_checkpoint": {
-    "branch": "gramsetu-world-class-frontend-f1-ops-v1b",
+    "branch": "main",
+    "feature_branch": "gramsetu-world-class-frontend-f1-ops-v1b",
     "pr": 9,
     "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/9",
-    "latest_tested_application_sha": "9e9974c89ab205ebf888b44c8553d0b525da6ecc",
-    "latest_source_qa_run": 49103449490,
-    "latest_source_qa_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49103449490",
+    "pr_state": "MERGED",
+    "main_merge_sha": "7da83efd0471475074e4451a0374ac9b8d872d29",
+    "latest_tested_application_sha": "7da83efd0471475074e4451a0374ac9b8d872d29",
+    "source_qa_run": 49104655683,
+    "source_qa_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49104655683",
     "source_qa_status": "SUCCESS",
+    "source_artifact_id": 16672560898,
+    "live_pages_qa_run": 49104655719,
+    "live_pages_qa_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49104655719",
+    "live_pages_qa_status": "SUCCESS",
+    "live_artifact_id": 16672017727,
+    "pages_deployment_run": 49104654110,
+    "pages_deployment_status": "SUCCESS",
     "playwright_scenarios": 46,
     "desktop_mobile_executions": 92,
     "desktop_axe": {
@@ -228,7 +238,14 @@
       "routes": 17,
       "violations": 0
     },
-    "artifact_id": 16672076295,
+    "live_desktop_axe": {
+      "routes": 17,
+      "violations": 0
+    },
+    "live_mobile_axe": {
+      "routes": 17,
+      "violations": 0
+    },
     "product_registration_context": "IMPLEMENTED_AND_BROWSER_ACCEPTED_PRODUCER_AND_SELLER",
     "workspaces": 6,
     "role_tabs": 46,
@@ -236,16 +253,25 @@
     "registration_journeys": 5,
     "registration_steps_each": 5,
     "registration_schema": "gramsetu-registration/1.1",
-    "deployment_status": "PENDING_PR_MERGE",
-    "live_pages_qa_status": "PENDING_PR_MERGE",
+    "deployment_status": "MAIN_PAGES_DEPLOYED",
     "production_ready": false
   },
   "release_gates_remaining": [
-    "Documentation-inclusive exact-head source QA and artifact inspection",
-    "PR #9 final diff review, ready-for-review and merge",
-    "Exact-main GitHub Pages deployment verification",
-    "Separate direct live Pages asset smoke and Desktop/Mobile browser QA",
-    "Manual owner UX, physical Android/iOS, WebKit/Safari, screen-reader, keyboard and reduced-motion review",
-    "Separate backend security/privacy/authentication/RLS/intake/upload and commerce release gates"
-  ]
+    "Manual owner UX acceptance and physical Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target review",
+    "Separate backend design/security approval for authentication, authenticated intake, RLS/RBAC, private evidence upload/retention and reviewer workflow",
+    "Seller/origin/product compliance approvals, seller-authorised price/stock, serviceability and commerce integrations before any live order/payment launch"
+  ],
+  "latest_main_release": {
+    "main_sha": "7da83efd0471475074e4451a0374ac9b8d872d29",
+    "pr": 9,
+    "pages_deployment_run": 49104654110,
+    "source_browser_run": 49104655683,
+    "live_pages_browser_run": 49104655719,
+    "source_artifact_id": 16672560898,
+    "live_artifact_id": 16672017727,
+    "executions": 92,
+    "axe_routes_each_viewport": 17,
+    "violations_each_viewport": 0,
+    "production_ready": false
+  }
 }

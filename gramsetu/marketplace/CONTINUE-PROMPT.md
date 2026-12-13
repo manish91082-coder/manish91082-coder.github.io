@@ -274,3 +274,24 @@ Continue from the latest verified GitHub branch and exact commit, not from the o
 Registration is preview-only: no POST, localStorage, database write, auth, applicant record or private document upload. No live seller activation, price, stock, serviceability, checkout, payment, orders, courier, payouts or AI provider. Rights-cleared/seller-verified/production-eligible images remain zero. Manual physical-device/WebKit/screen-reader QA and backend security/release gates remain open.
 
 **Isolation:** never change `gramsetu/index.html`, legacy image pipeline workflows/manifests, V7 workers, Neon orchestration or proposed migration 0004 during this marketplace frontend stream. No TinyFish or paid resources.
+
+## Latest released main checkpoint — 13 December 2026
+
+Repository: https://github.com/manish91082-coder/manish91082-coder.github.io
+Main SHA: 7da83efd0471475074e4451a0374ac9b8d872d29
+Release PR: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/9 (merged).
+Pages deployment: run 49104654110 SUCCESS on exact main SHA.
+Main source Browser QA: run 49104655683, 92/92 Desktop + Mobile Chromium executions passed.
+Live Pages Browser QA: run 49104655719, 92/92 Desktop + Mobile Chromium executions passed. Exact deployment SHA check and public asset smoke passed.
+Source/live artifacts: 16672560898 and 16672017727.
+Both source and live Axe JSON reports inspected: Desktop 17 routes / 0 violations; Mobile 17 routes / 0 violations.
+
+### Frontend scope now merged and deployed
+Three discovery divisions; global search/filters/pagination; 55-district directory; provenance-aware catalogue detail; five five-step registration journeys; selected-product reference handoff for Producer/Seller applications; six workspaces and 46 tabs; 12 Ops/Admin modules with core session-only review, evidence, exception, AI human-disposition, audit and reset actions.
+
+### Next work, separate from frontend release
+1. Manual owner UX review, physical Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target acceptance.
+2. Only after separate backend phase approval, start backend R1: authentication, server-validated intake, RLS/RBAC, private evidence storage/retention, reviewer event workflow and consent.
+3. Keep actual commerce disabled until seller/origin approval, price/stock/serviceability, payment, fulfilment, support and legal gates are satisfied.
+
+No live registration, DB writes, real seller activation, payments, orders, courier, payouts or AI provider is enabled. Rights-cleared/seller-photo-verified/production-eligible images remain zero. Migration 0004 remains proposed and unapplied. Never merge the V7 image pipeline or alter gramsetu/index.html from this marketplace stream. production_ready=false.

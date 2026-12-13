@@ -442,3 +442,19 @@ A preceding hardening attempt [49102439410](https://github.com/manish91082-coder
 - Legacy and candidate imagery remain preview-only: rights-cleared 0, seller-photo verified 0, production-eligible 0.
 
 **No-drift:** no TinyFish/paid resources, no browser DB writes, no Neon migration 0004, no edits to `gramsetu/index.html` or V7 image-pipeline files. `production_ready=false`.
+
+## Post-merge release acceptance — 13 December 2026
+
+PR #9 was merged to main. Merge commit: 7da83efd0471475074e4451a0374ac9b8d872d29.
+GitHub Pages deployment: [run 49104654110](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49104654110) — SUCCESS on the exact merge SHA.
+Main source Browser QA: [run 49104655683](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49104655683) — 92/92 Desktop + Mobile Chromium executions passed; artifact 16672560898.
+Live Pages Browser QA: [run 49104655719](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49104655719) — 92/92 Desktop + Mobile executions passed; artifact 16672017727. The live job verified the exact Pages deployment SHA and public assets before running the browser suite.
+
+Both final artifacts were downloaded and inspected:
+- Main source: Desktop Axe 17 routes / 0 violations; Mobile Axe 17 routes / 0 violations.
+- Live published Pages: Desktop Axe 17 routes / 0 violations; Mobile Axe 17 routes / 0 violations.
+- Both source and live Playwright logs report 92/92 executions passed.
+
+The released frontend includes three discovery divisions, search/filter/pagination and 55-district navigation; 1,197 reference catalogue rows; five five-step registration journeys; read-only selected-product context in Producer/Seller application flow; six workspaces and 46 tabs; and 12 Ops/Admin modules with tested session-only actions.
+
+The release is still a frontend simulation. production_ready=false. Authentication, real application intake, private document uploads, human identity/origin/seller approval, live listings/price/stock/serviceability, checkout, payments, orders, fulfilment, payouts and production AI remain backend/release gates. Rights-cleared, seller-photo-verified and production-eligible image counts remain zero. Proposed migration 0004 remains unapplied. Physical Android/iOS, WebKit/Safari and manual screen-reader/owner UX review remain separate manual acceptance gates.

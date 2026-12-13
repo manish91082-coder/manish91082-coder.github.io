@@ -604,3 +604,21 @@ The marketplace frontend continues as an isolated workstream under `gramsetu/mar
 PR #9 is still a draft branch release, not yet main or live Pages. Next gates are documentation-inclusive source QA, PR review/merge, exact-main Pages deployment, and the separate live Pages asset/browser QA. Physical-device, WebKit/Safari, manual screen-reader, keyboard/reduced-motion and owner UX review remain manual gates.
 
 Production remains blocked by design: no live auth/registration API, private uploads, KYC/origin/seller approvals, live offers/stock/serviceability, checkout/payment/order/fulfilment/payout or production AI. Image rights clearance remains zero. Proposed migration 0004 remains unapplied. No change is made to `gramsetu/index.html`, V7 image-pipeline workflows/manifests/workers or Neon orchestration. `production_ready=false`.
+
+## 19. Marketplace frontend merged and live Pages accepted — 13 December 2026
+
+PR #9: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/9 — merged.
+Main merge SHA: 7da83efd0471475074e4451a0374ac9b8d872d29
+GitHub Pages deployment run 49104654110 — SUCCESS on exact SHA.
+Main source Browser QA run 49104655683 — 92/92 Desktop + Mobile executions passed; artifact 16672560898.
+Live Pages Browser QA run 49104655719 — 92/92 Desktop + Mobile executions passed; artifact 16672017727. Exact deployment SHA and public asset smoke checks passed before test execution.
+
+Both source and live artifact Axe JSON reports were downloaded and inspected: Desktop 17 routes / 0 violations; Mobile 17 routes / 0 violations.
+
+### Released frontend capabilities
+Three division storefront, discovery/search/filter/pagination, 55-district directory, catalogue provenance and honest orderability boundaries; five five-step registration wizards under gramsetu-registration/1.1; selected product-reference handoff in Producer/Seller application route; six workspaces and 46 tabs; twelve Ops/Admin tabs and tested session-only review, evidence, order/logistics exception, finance/partner/AI disposition, audit and reset actions.
+
+### Remaining workstream gates
+Manual owner UX, physical Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target validation. Backend authentication, intake API, server-side schema validation, RLS/RBAC, private evidence storage/retention, reviewer audit and real commerce/fulfilment integrations remain separate work. No live seller activation, order, payment, payout or AI runtime is enabled. Rights-cleared/seller-photo-verified/production-eligible media counts remain zero; proposed migration 0004 remains unapplied.
+
+Image-pipeline/V7 files and gramsetu/index.html remain separate and unchanged. Production readiness remains false.

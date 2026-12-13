@@ -316,3 +316,15 @@ Recent acceptance sequence:
 Current PR branch work is not yet released to main. Required next release gates: documentation-inclusive exact-head QA, PR review/merge, exact-SHA GitHub Pages deployment, distinct live Pages asset/browser QA, then main continuity/status sync. Physical Android/iOS, WebKit/Safari and manual screen-reader/owner acceptance remain separate.
 
 **Production readiness remains false.** Registration remains preview-only; no authentication, applicant POST, private upload, seller/origin approval, live price/stock/serviceability, checkout, payment, order, courier, payout or production AI provider is enabled. Rights-cleared, seller-photo verified and production-eligible image counts remain zero. Image-pipeline/V7 paths and migration 0004 remain untouched.
+
+## 11. Main release and live-site acceptance — 13 December 2026
+
+Merged PR: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/9
+Main merge SHA: 7da83efd0471475074e4451a0374ac9b8d872d29
+
+- Pages deployment run 49104654110 succeeded for the exact merge SHA.
+- Main source Browser QA run 49104655683 passed 92/92 Desktop + Mobile Chromium executions; artifact 16672560898.
+- Live Pages Browser QA run 49104655719 passed 92/92 Desktop + Mobile executions after exact-deployment-SHA verification and public asset smoke; artifact 16672017727.
+- Both source and live Axe reports: Desktop 17 routes / 0 violations; Mobile 17 routes / 0 violations.
+
+F1–F6 browser-only frontend simulation is now merged and deployed. Remaining manual release work is owner UX acceptance, physical Android/iOS, WebKit/Safari, screen-reader/keyboard/reduced-motion and touch-target review. Backend authentication, secure applicant intake, RLS/RBAC, private document storage, human approval, real offers/inventory/serviceability, checkout/payment and fulfilment remain a separate phase. production_ready=false.
