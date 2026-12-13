@@ -291,3 +291,28 @@ Never connect the current static frontend directly to a privileged database URL.
 - `CONTINUE-PROMPT.md` must name the latest exact branch head, latest exact QA run, remaining blockers and next action.
 - The marketplace must not edit `gramsetu/index.html`, image pipeline jobs/manifests, V7 database or batch workers.
 - The image stream may supply a rights-reviewed crosswalk later; it does not block F1–F6 frontend work.
+
+
+## 10. Verified implementation checkpoint — 13 December 2026
+
+The F1 marketplace frontend and role-workspace/Ops implementation is delivered on branch `gramsetu-world-class-frontend-f1-ops-v1b` in draft PR [#9](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/9).
+
+Latest tested application head: `9e9974c89ab205ebf888b44c8553d0b525da6ecc`. Source QA [run 49103449490](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49103449490) passed **92/92** Desktop + Mobile Chromium executions (46 Playwright scenarios). Evidence artifact [16672076295](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49103449490/artifacts/16672076295) was inspected: Axe Desktop 17 routes / 0 violations; Mobile 17 routes / 0 violations.
+
+The accepted frontend includes:
+- All three divisions, 1,197 catalogue reference records, 55-district discovery, filters/pagination and product-source transparency.
+- Five separate five-step registration journeys, schema `gramsetu-registration/1.1`.
+- Producer/Seller product-detail CTAs carry the selected `product_id`; the registration wizard displays a read-only `REFERENCE ONLY` panel and does not auto-fill applicant ownership or declaration fields.
+- Six workspaces and 46 tabs, with session-only Customer, Producer, Seller, Partner and Franchise workflows.
+- Twelve Ops/Admin tabs with session-only verification, catalogue moderation, order/logistics scenarios, finance/partner readiness, AI human-disposition, audit and reset controls.
+- Core role actions and exception paths are browser-tested. No real backend state is created.
+
+Recent acceptance sequence:
+- run 49101370130 — 90/90; Axe 15+15, zero.
+- run 49101969427 — 90/90; product-context handoff added and accepted.
+- run 49102977642 — 92/92; Ops/admin action hardening accepted.
+- run 49103449490 — 92/92; Axe expanded to 17 routes per viewport, zero violations.
+
+Current PR branch work is not yet released to main. Required next release gates: documentation-inclusive exact-head QA, PR review/merge, exact-SHA GitHub Pages deployment, distinct live Pages asset/browser QA, then main continuity/status sync. Physical Android/iOS, WebKit/Safari and manual screen-reader/owner acceptance remain separate.
+
+**Production readiness remains false.** Registration remains preview-only; no authentication, applicant POST, private upload, seller/origin approval, live price/stock/serviceability, checkout, payment, order, courier, payout or production AI provider is enabled. Rights-cleared, seller-photo verified and production-eligible image counts remain zero. Image-pipeline/V7 paths and migration 0004 remain untouched.

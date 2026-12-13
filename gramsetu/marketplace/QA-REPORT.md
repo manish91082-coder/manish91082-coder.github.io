@@ -401,3 +401,44 @@ Important: forms remain DRAFT_PREVIEW_ONLY and do not store or send applicant da
 - Corrected the Not Found route test and retained exact exclusion of service-only record MP-0030.
 - P2-007 source QA accepted. PR #7 review/merge and exact-SHA Pages deployment plus live Pages QA remain pending.
 - Production remains preview-only: `production_ready=false`; no registration POST, live listing, order, payment or seller activation. Media rights-cleared = 0; seller-photo verified = 0; production-eligible = 0.
+
+
+## Marketplace frontend completion checkpoint — 13 December 2026
+
+**Feature branch:** `gramsetu-world-class-frontend-f1-ops-v1b`  
+**Draft release PR:** [#9 — Role workspaces, premium storefront and Ops/Admin](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/9)  
+**Latest tested application commit:** `9e9974c89ab205ebf888b44c8553d0b525da6ecc`  
+**Latest exact-head source QA:** [run 49103449490](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49103449490) — **SUCCESS**  
+**Browser evidence artifact:** [16672076295](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49103449490/artifacts/16672076295)  
+**Result:** 46 Playwright scenarios, **92/92 Desktop + Mobile Chromium executions passed**.  
+**Axe:** Desktop **17 routes / 0 violations**; Mobile **17 routes / 0 violations**. Both JSON reports were downloaded and independently inspected.
+
+### Delivered frontend scope
+
+- Premium Hindi-first marketplace home and the three discovery divisions: Village Origin, MP Local Special Foods, and Arts/Crafts/Handloom.
+- Search, filters, district/locality browsing, 1,197 catalogue references, honest product provenance and non-orderable/quote-pending states.
+- Five separate five-step registration journeys: Producer, Seller, Local Partner, Delivery Partner and Franchise, mapped to `gramsetu-registration/1.1`.
+- Product detail producer/seller CTAs preserve the selected `product_id` through the application URL. The wizard displays a **read-only REFERENCE ONLY** card with catalogue ID, name, division and locality. No applicant ownership/origin/seller declaration is auto-filled.
+- Six role workspaces and 46 tabs, with session-only Customer, Producer, Seller, Partner and Franchise workflows.
+- Twelve Ops/Admin tabs, including verification, catalogue moderation, legacy images, media QA, orders, logistics, finance, partners, AI oversight, audit and system controls.
+- Core actions are exercised in the browser suite, including review/hold, evidence request, pagination, order/logistics exceptions, partner review, AI disposition, audit clear/reset, inventory increment/decrement and role-specific state changes.
+- All simulated records and actions remain in browser memory. No API, database write, real approval, money movement or live commerce operation is enabled.
+
+### Verified milestone history
+
+- [49101370130](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49101370130), exact head `ae44a9894df7b91b6da8d1da66383727e46f435f`: **90/90 passed**, Axe 15 Desktop + 15 Mobile routes, zero violations.
+- [49101969427](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49101969427), exact head `e0dd35eaacbd7e86e9d13ba45c599fca298c743a`: **90/90 passed**; product-to-registration context flow passed on both viewports.
+- [49102977642](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49102977642), exact head `f94a34f01d51760f8eb2824bb7b6fab5e0d2ca7c`: **92/92 passed**; Ops review/exception/reset action coverage passed.
+- [49103449490](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49103449490), exact head `9e9974c89ab205ebf888b44c8553d0b525da6ecc`: **92/92 passed**; 17-route Desktop and 17-route Mobile Axe reports each show zero violations, including the new product-context registration routes.
+
+A preceding hardening attempt [49102439410](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49102439410) had 90/92 passes because the test incorrectly expected a `go-home` control on Ops/System. The test was corrected to verify the actual post-reset empty audit state; run 49102977642 and the latest run 49103449490 are green on their exact heads.
+
+### Release gates still open
+
+- Documentation-inclusive exact-head source QA must pass after this checkpoint is committed.
+- PR #9 remains Draft until that run and the branch diff are reviewed. After merge, verify the exact Pages deployment SHA and run the separate live Pages asset/browser QA.
+- Physical Android/iOS, WebKit/Safari and manual screen-reader/keyboard/reduced-motion review are not certified by Chromium emulation/Axe alone.
+- Backend identity/authentication, authenticated intake, RLS/RBAC, private evidence upload, human approval, live seller/price/stock/serviceability, checkout/payment, order/fulfilment and production AI remain separate future release gates.
+- Legacy and candidate imagery remain preview-only: rights-cleared 0, seller-photo verified 0, production-eligible 0.
+
+**No-drift:** no TinyFish/paid resources, no browser DB writes, no Neon migration 0004, no edits to `gramsetu/index.html` or V7 image-pipeline files. `production_ready=false`.

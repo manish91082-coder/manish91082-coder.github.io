@@ -184,6 +184,8 @@ test("accessibility audit evidence covers home, join, all five registration jour
     { name:"partner", hash:"#/apply/partner" },
     { name:"delivery", hash:"#/apply/delivery" },
     { name:"franchise", hash:"#/apply/franchise" },
+    { name:"producer-product-context", hash:"#/apply/producer?product_id=MP-0001", productContext:true },
+    { name:"seller-product-context", hash:"#/apply/seller?product_id=MP-0001", productContext:true },
     { name:"customer-workspace", hash:"#/workspace/customer" },
     { name:"producer-workspace", hash:"#/workspace/producer/application" },
     { name:"seller-workspace", hash:"#/workspace/seller/application" },
@@ -197,6 +199,7 @@ test("accessibility audit evidence covers home, join, all five registration jour
   for (const route of routes) {
     await page.evaluate(value => { location.hash = value; }, route.hash);
     await expect(page.locator("#app-main").first()).toBeVisible();
+    if (route.productContext) await expect(page.locator("[data-gs-product-context]")).toBeVisible();
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     reports.push({
       route:route.name,
@@ -869,6 +872,27 @@ test("catalogue locality scope distinguishes district, cluster, regional, multi-
 });
 
 
+test("product detail application CTAs preserve the selected reference without asserting ownership", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/MP-0001"; });
+  await page.locator('.hero-actions a[href*="/apply/producer"]').click();
+  const producerContext = page.locator("[data-gs-product-context]");
+  await expect(producerContext).toBeVisible();
+  await expect(producerContext).toContainText("MP-0001");
+  await expect(producerContext).toContainText("REFERENCE ONLY");
+  await expect(producerContext).toContainText("आपका ownership");
+  await expect(page.locator('form[data-gs-registration="producer"]')).toBeVisible();
+  await expect(page.locator('form[data-gs-registration="producer"] textarea[name="product_examples"]')).toBeEmpty();
+
+  await page.evaluate(() => { location.hash = "#/product/MP-0001"; });
+  await page.locator('.hero-actions a[href*="/apply/seller"]').click();
+  const sellerContext = page.locator("[data-gs-product-context]");
+  await expect(sellerContext).toBeVisible();
+  await expect(sellerContext).toContainText("MP-0001");
+  await expect(page.locator('form[data-gs-registration="seller"]')).toBeVisible();
+  await expect(page.locator('form[data-gs-registration="seller"] textarea[name="primary_products"]')).toBeEmpty();
+});
+
 test("product detail exposes honest source provenance coverage and image licensing metadata", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/product/MP-0001"; });
@@ -919,4 +943,237 @@ test("service-only catalogue reference does not gain a product detail listing", 
   await page.evaluate(() => { location.hash = "#/product/MP-0030"; });
   await expect(page.locator(".provenance-panel")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "यह रास्ता अभी उपलब्ध नहीं है" })).toBeVisible();
+});
+
+
+test("premium homepage uses an editorial three-division catalogue photo stage", async ({ page }) => {
+  await openApp(page);
+  const stage = page.locator(".marketplace-photo-stage");
+  await expect(stage).toBeVisible();
+  await expect(stage).toContainText("तीन discovery divisions");
+  await expect(page.locator(".culture-stage")).toHaveCount(0);
+  await expect(page.locator(".stage-product")).toHaveCount(0);
+  await expect(page.locator(".gs-photo-stage-tile").first()).toBeVisible();
+  await expect(stage).toContainText("RIGHTS REVIEW PENDING");
+  await expect(page.locator(".division-symbol")).toHaveText(["01", "02", "03"]);
+});
+
+test("mobile masthead exposes search and retail typography remains readable", async ({ page }) => {
+  await page.setViewportSize({ width:390, height:844 });
+  await openApp(page);
+  const search = page.locator("#global-search");
+  await expect(search).toBeVisible();
+  expect(await search.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(14);
+  const navText = page.locator(".main-nav a").first();
+  expect(await navText.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(12);
+  await page.evaluate(() => { location.hash = "#/browse/village-origin"; });
+  const productTitle = page.locator(".product-info h3").first();
+  await expect(productTitle).toBeVisible();
+  expect(await productTitle.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(14);
+});
+
+test("operations verification queue supports safe session-only review actions and audit events", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/ops/verification"; });
+  const row = page.locator('.gs-ops-record[data-ops-record="DEMO-APP-001"]');
+  await expect(row).toBeVisible();
+  await expect(row).toContainText("SUBMITTED");
+  await row.locator('[data-gs-action="ops-verification-needs-info"]').click();
+  await expect(row).toContainText("NEEDS_INFORMATION");
+  await page.evaluate(() => { location.hash = "#/workspace/ops/audit"; });
+  await expect(page.locator(".gs-ops-page")).toContainText("NEEDS_INFORMATION");
+  await expect(page.locator(".gs-ops-page")).toContainText("DEMO-APP-001");
+});
+
+test("operations catalogue moderation searches source references and adds a preview hold without editing source data", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/ops/catalogue"; });
+  const pageRoot = page.locator('.gs-ops-page[data-ops-page="catalogue"]');
+  await expect(pageRoot).toBeVisible();
+  const first = pageRoot.locator(".gs-ops-record").first();
+  await expect(first).toBeVisible();
+  const recordId = await first.getAttribute("data-ops-record");
+  await first.locator('[data-gs-action="ops-catalogue-hold"]').click();
+  await expect(pageRoot.locator('.gs-ops-record[data-ops-record="' + recordId + '"]')).toContainText("HOLD_PREVIEW");
+  await expect(pageRoot).toContainText("1,197");
+  await pageRoot.locator('[data-gs-action="ops-catalogue-next"]').click();
+  await expect(pageRoot).toContainText("Page 2");
+});
+
+test("operations order and logistics scenarios support preview-only state transitions", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/ops/orders"; });
+  const order = page.locator('.gs-ops-record[data-ops-record="DEMO-ORDER-001"]');
+  await expect(order).toBeVisible();
+  await order.locator('[data-gs-action="ops-order-next"]').click();
+  await expect(order).toContainText("PACKING_PREVIEW");
+  await page.evaluate(() => { location.hash = "#/workspace/ops/logistics"; });
+  const task = page.locator('.gs-ops-record[data-ops-record="DEMO-TASK-001"]');
+  await expect(task).toBeVisible();
+  await task.locator('[data-gs-action="ops-task-assign"]').click();
+  await expect(task).toContainText("ASSIGNED_PREVIEW");
+});
+
+test("operations finance and AI panels require human preview dispositions and show no fabricated amounts", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/ops/finance"; });
+  const finance = page.locator('.gs-ops-page[data-ops-page="finance"]');
+  await expect(finance).toContainText("No financial values are fabricated");
+  await finance.locator('[data-gs-action="ops-finance-reviewed"]').click();
+  await expect(finance).toContainText("Checklist reviewed in demo");
+  await page.evaluate(() => { location.hash = "#/workspace/ops/ai"; });
+  const ai = page.locator('.gs-ops-page[data-ops-page="ai"]');
+  const suggestion = ai.locator('.gs-ops-record[data-ops-record="DEMO-AI-001"]');
+  await expect(suggestion).toBeVisible();
+  await suggestion.locator('[data-gs-action="ops-ai-keep"]').click();
+  await expect(suggestion).toContainText("KEPT_FOR_HUMAN_REVIEW");
+  await expect(ai).toContainText("किसी seller, origin, compliance, money या franchise decision को यह स्वचालित रूप से approve नहीं करेगा");
+});
+
+
+test("operations review queues, exception paths, human dispositions, audit clear and reset are clickable", async ({ page }) => {
+  await openApp(page);
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/catalogue"; });
+  const catalogue=page.locator('.gs-ops-page[data-ops-page="catalogue"]');
+  await catalogue.locator('[data-gs-action="ops-catalogue-evidence"]').first().click();
+  await expect(catalogue.locator("[data-ops-record]").first()).toContainText("EVIDENCE_REQUESTED_PREVIEW");
+  await catalogue.locator('[data-gs-action="ops-catalogue-next"]').click();
+  await expect(catalogue).toContainText("Page 2 /");
+  await catalogue.locator('[data-gs-action="ops-catalogue-prev"]').click();
+  await expect(catalogue).toContainText("Page 1 /");
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/verification"; });
+  const verification=page.locator('.gs-ops-page[data-ops-page="verification"]');
+  await verification.locator('[data-gs-action="ops-verification-reviewed"]').first().click();
+  await expect(verification.locator("[data-ops-record]").first()).toContainText("REVIEWED_IN_DEMO");
+  await verification.locator('[data-gs-action="ops-verification-hold"]').nth(1).click();
+  await expect(verification.locator("[data-ops-record]").nth(1)).toContainText("ON_HOLD_PREVIEW");
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/orders"; });
+  const opsOrders=page.locator('.gs-ops-page[data-ops-page="orders"]');
+  await opsOrders.locator('[data-gs-action="ops-order-exception"]').first().click();
+  await expect(opsOrders.locator("[data-ops-record]").first()).toContainText("EXCEPTION_PREVIEW");
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/logistics"; });
+  const logistics=page.locator('.gs-ops-page[data-ops-page="logistics"]');
+  await logistics.locator('[data-gs-action="ops-task-handover"]').first().click();
+  await expect(logistics.locator("[data-ops-record]").first()).toContainText("HANDOVER_PREVIEW");
+  await logistics.locator('[data-gs-action="ops-task-exception"]').nth(1).click();
+  await expect(logistics.locator("[data-ops-record]").nth(1)).toContainText("EXCEPTION_PREVIEW");
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/partners"; });
+  const partners=page.locator('.gs-ops-page[data-ops-page="partners"]');
+  await partners.locator('[data-gs-action="ops-partner-needs-info"]').first().click();
+  await expect(partners.locator("[data-ops-record]").first()).toContainText("EVIDENCE_PENDING");
+  await partners.locator('[data-gs-action="ops-partner-reviewed"]').nth(1).click();
+  await expect(partners.locator("[data-ops-record]").nth(1)).toContainText("CAPABILITY_REVIEWED_DEMO");
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/ai"; });
+  const ai=page.locator('.gs-ops-page[data-ops-page="ai"]');
+  await ai.locator('[data-gs-action="ops-ai-dismiss"]').nth(1).click();
+  await expect(ai.locator("[data-ops-record]").nth(1)).toContainText("DISMISSED_IN_DEMO");
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/audit"; });
+  const audit=page.locator('.gs-ops-page[data-ops-page="audit"]');
+  await expect(audit).toContainText("Session events");
+  await audit.locator('[data-gs-action="ops-audit-clear"]').click();
+  await expect(audit).toContainText("इस session में अभी कोई demo activity नहीं");
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/system"; });
+  const system=page.locator('.gs-ops-page[data-ops-page="system"]');
+  await system.locator('[data-gs-action="ops-demo-reset"]').click();
+  await expect(system).toBeVisible();
+  await page.evaluate(() => { location.hash = "#/workspace/ops/audit"; });
+  const resetAudit=page.locator('.gs-ops-page[data-ops-page="audit"]');
+  await expect(resetAudit).toContainText("इस session में अभी कोई demo activity नहीं");
+});
+
+test("customer workspace wishlist and support previews update only session state", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/customer/wishlist"; });
+  const wishlist=page.locator('[data-role-demo="customer"]');
+  await expect(wishlist).toBeVisible();
+  await wishlist.locator('[data-gs-action="ws-save-item"]').click();
+  await expect(wishlist).toContainText("SAVED_IN_SESSION");
+  const saved=wishlist.locator(".gs-role-record").first();
+  await saved.locator('[data-gs-action="ws-remove-item"]').click();
+  await expect(wishlist).toContainText("session wishlist खाली");
+  await page.evaluate(() => { location.hash = "#/workspace/customer/support"; });
+  await page.locator('[data-gs-action="ws-support-preview"]').click();
+  await expect(page.locator('[data-role-demo="customer"]')).toContainText("DEMO-SUPPORT-001");
+});
+
+test("producer profile, product draft and verification checklist are interactive without approval", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/producer/profile"; });
+  const profile=page.locator('[data-role-demo="producer"]');
+  await profile.locator("#gs-producer-public-name").fill("Demo Producer Collective");
+  await profile.locator("#gs-producer-summary").fill("Non-sensitive public profile preview");
+  await profile.locator('[data-gs-action="ws-profile-save"]').click();
+  await expect(profile.locator("#gs-producer-public-name")).toHaveValue("Demo Producer Collective");
+  await expect(profile.locator("#gs-producer-summary")).toHaveValue("Non-sensitive public profile preview");
+  await page.evaluate(() => { location.hash = "#/workspace/producer/products"; });
+  const products=page.locator('[data-role-demo="producer"]');
+  await products.locator('[data-gs-action="ws-product-create"]').click();
+  await expect(products).toContainText("DEMO-PRODUCER-DRAFT-002");
+  await page.evaluate(() => { location.hash = "#/workspace/producer/verification"; });
+  const checks=page.locator('[data-role-demo="producer"]');
+  await checks.locator('[data-gs-action="ws-toggle-check"]').first().click();
+  await expect(checks.locator(".gs-check").first()).toContainText("फिर खोलें");
+});
+
+test("seller product draft, synthetic inventory and order state transitions are clickable", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/seller/add-product"; });
+  const add=page.locator('[data-role-demo="seller"]');
+  await add.locator("#gs-seller-product-name").fill("Demo Millet Pack");
+  await add.locator('[data-gs-action="ws-product-create"]').click();
+  await page.evaluate(() => { location.hash = "#/workspace/seller/products"; });
+  await expect(page.locator('[data-role-demo="seller"]')).toContainText("Demo Millet Pack");
+  await page.evaluate(() => { location.hash = "#/workspace/seller/inventory"; });
+  const stock=page.locator('[data-role-demo="seller"]');
+  await expect(stock).toContainText("Available: 24");
+  await stock.locator('[data-gs-action="ws-stock-up"]').click();
+  await expect(stock).toContainText("Available: 25");
+  await stock.locator('[data-gs-action="ws-stock-down"]').click();
+  await expect(stock).toContainText("Available: 24");
+  await page.evaluate(() => { location.hash = "#/workspace/seller/orders"; });
+  const orders=page.locator('[data-role-demo="seller"]');
+  await orders.locator('[data-gs-action="ws-order-next"]').click();
+  await expect(orders).toContainText("PACKING_PREVIEW");
+  await orders.locator('[data-gs-action="ws-order-exception"]').first().click();
+  await expect(orders).toContainText("EXCEPTION_PREVIEW");
+});
+
+test("partner task lifecycle, proposed coverage and delivery handover checklist work in preview", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/partner/tasks"; });
+  const tasks=page.locator('[data-role-demo="partner"]');
+  await tasks.locator('[data-gs-action="ws-task-next"]').first().click();
+  await expect(tasks).toContainText("ASSIGNED_PREVIEW");
+  await tasks.locator('[data-gs-action="ws-task-exception"]').nth(1).click();
+  await expect(tasks.locator(".gs-role-record").nth(1)).toContainText("EXCEPTION_PREVIEW");
+  await page.evaluate(() => { location.hash = "#/workspace/partner/coverage"; });
+  await page.locator('[data-role-demo="partner"] [data-gs-action="ws-area-save"]').click();
+  await expect(page.locator('[data-role-demo="partner"]')).toContainText("REQUEST_PREVIEW_ONLY");
+  await page.evaluate(() => { location.hash = "#/workspace/partner/deliveries"; });
+  const deliveries=page.locator('[data-role-demo="partner"]');
+  await deliveries.locator('[data-gs-action="ws-delivery-proof"]').click();
+  await expect(deliveries).toContainText("HANDOVER_CHECKLIST_REVIEWED_PREVIEW");
+});
+
+test("franchise territory request and training progress never grant territory or commercial rights", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/franchise/territories"; });
+  const territory=page.locator('[data-role-demo="franchise"]');
+  await territory.locator("#gs-franchise-capacity").selectOption("LOW_PREVIEW");
+  await territory.locator('[data-gs-action="ws-territory-save"]').click();
+  await expect(territory).toContainText("TERRITORY_REQUEST_PREVIEW");
+  await page.evaluate(() => { location.hash = "#/workspace/franchise/training"; });
+  const training=page.locator('[data-role-demo="franchise"]');
+  await training.locator('[data-gs-action="ws-toggle-check"]').first().click();
+  await expect(training.locator(".gs-check").first()).toContainText("फिर खोलें");
+  await page.evaluate(() => { location.hash = "#/workspace/franchise/billing"; });
+  await expect(page.locator('[data-role-demo="franchise"]')).toContainText("कोई राशि या return promise प्रदर्शित नहीं होगी");
 });

@@ -380,11 +380,15 @@ function buildStepFields(kind, districts) {
   ];
 }
 
-export function renderRegistrationWizard(kind, districts, mode) {
+export function renderRegistrationWizard(kind, districts, mode, productContext) {
   var config = CONFIG[kind] || CONFIG.producer;
   var id = "gs-registration-" + kind;
+  var productContextMarkup = productContext && productContext.id
+    ? '<section class="gs-reg-product-context" data-gs-product-context><div><p class="gs-kicker">SELECTED CATALOGUE REFERENCE</p><h3>' + esc(productContext.name) + '</h3><p><b>' + esc(productContext.id) + '</b> · ' + esc(productContext.division || "विभाग दर्ज नहीं") + ' · ' + esc(productContext.locality || "स्थान दर्ज नहीं") + '</p></div><div><span class="gs-reg-demo-tag">REFERENCE ONLY</span><p class="gs-reg-note">यह केवल चुना हुआ catalogue संदर्भ है। इससे आपका ownership, production, seller authority, origin, verification या listing सिद्ध नहीं होता। आवेदन में केवल वही जानकारी दें जो आपकी वास्तविक भूमिका और प्रमाणों से मेल खाती हो।</p><a class="gs-action" href="#/product/' + encodeURIComponent(productContext.id) + '">उत्पाद संदर्भ फिर देखें ↗</a></div></section>'
+    : "";
   return '<div class="gs-reg-wizard-wrap" data-gs-registration-wrap="' + esc(kind) + '">' +
     '<div class="gs-reg-topline"><div><p class="gs-kicker">REGISTRATION / ' + esc(config.code) + '</p><h2>' + esc(config.title) + '</h2><p>' + esc(config.subtitle) + '</p></div><span class="gs-reg-demo-tag">केवल सुरक्षित UI preview</span></div>' +
+    productContextMarkup +
     '<div class="gs-reg-steps" aria-label="Registration progress">' + config.steps.map(function (label, i) { return '<div class="gs-reg-step-indicator' + (i === 0 ? ' active' : '') + '" data-gs-reg-step-indicator="' + (i + 1) + '"><span>' + (i + 1) + '</span><small>' + esc(label) + '</small></div>'; }).join("") + '</div>' +
     '<div class="gs-reg-progress"><span data-gs-reg-progress style="width:20%"></span></div>' +
     '<form class="gs-reg-form" id="' + id + '" data-gs-registration="' + esc(kind) + '" data-current-step="1" data-mode="' + esc(mode || "public") + '" novalidate>' +
