@@ -266,13 +266,14 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     html+='<div class="gs-ops-simulation-banner"><b>SIMULATION ONLY</b><span>यहाँ के records और actions केवल इस browser session में हैं। कोई seller approve, listing publish, order dispatch या payment execute नहीं होता।</span></div>';
     if(sub==="overview") {
       html+=opsModuleHead("CONTROL ROOM","संचालन नियंत्रण कक्ष","Review queues, catalogue integrity, fulfilment exceptions और human-review tasks का एक ही दृश्य।");
-      html+='<div class="gs-grid"><div data-testid="ops-open-reviews">'+metric("खुले आवेदन",String(demo.applicants.filter(x=>["SUBMITTED","UNDER_REVIEW","NEEDS_INFORMATION"].includes(x.status)).length),"केवल synthetic review queue","▤")+'</div>'+metric("Catalogue references",number(catalogue.length),"Seed references, orderable products नहीं","◫")+metric("Demo order scenarios",String(demo.orders.length),"कोई वास्तविक ग्राहक order नहीं","▣")+metric("Session audit events",String(demo.events.length),"केवल इस tab/session में","◷")+'</div>';
+      html+='<div class="gs-grid"><div data-testid="ops-open-reviews">'+metric("खुले आवेदन",String(demo.applicants.filter(x=>["SUBMITTED","UNDER_REVIEW","NEEDS_INFORMATION"].includes(x.status)).length),"केवल synthetic review queue","▤")+'</div>'+metric("Catalogue references",number(catalogue.length),"Seed references, orderable products नहीं","◫")+metric("Demo order scenarios",String(demo.orders.length),"कोई वास्तविक ग्राहक order नहीं","▣")+metric("Session audit events",String(demo.events.length),"केवल इस tab/session में","◷")+metric("MP districts",String(state.mpMaster ? state.mpMaster.summary.districts : 0),"LGD reference master","⌖")+metric("Blocks / tehsils",String(state.mpMaster ? state.mpMaster.summary.blocks + " / " + state.mpMaster.summary.subdistricts : "0 / 0"),"Distinct administrative levels","▦")+'</div>';
       html+='<div class="gs-ops-quick-grid">'+[
         ["आवेदन समीक्षा","Identity, organisation, site और evidence checklist","verification"],
         ["Catalogue moderation","Source reference, locality और evidence gaps","catalogue"],
         ["Order / fulfilment","Packing, handover और exception scenarios","orders"],
         ["Partner network","Capability और territory request review","partners"],
         ["AI suggestions","Evidence-linked सुझाव, human disposition","ai"],
+        ["MP territory master","55 districts, 313 blocks, 445 sub-districts","system"],
         ["Audit trail","इस session के preview actions","audit"]
       ].map(x=>'<a class="gs-card gs-ops-quick-link" href="#/workspace/ops/'+x[2]+'"><p class="gs-kicker">OPS MODULE</p><h3>'+x[0]+'</h3><p>'+x[1]+'</p><span>खोलें →</span></a>').join("")+'</div>';
       html+='<div class="gs-card"><h3>Release guardrails</h3>'+checks([{title:"Public marketplace pages",note:"Catalogue/source information only",done:true},{title:"Seller and origin verification",note:"Server-side evidence and reviewer decision required",done:false},{title:"Media rights and exact-SKU match",note:"All existing images remain preview-only until cleared",done:false},{title:"Price, stock and serviceability",note:"No checkout before authorised data is connected",done:false},{title:"Authenticated intake and RBAC/RLS",note:"Backend release gate, not a browser-only control",done:false}])+'</div>';
@@ -320,6 +321,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     } else if(sub==="system") {
       html+=opsModuleHead("DESIGN & SYSTEM","Design tokens, region और demo controls","Brand tokens read-only हैं। Region selection visual preference है, origin या serviceability proof नहीं।");
       html+='<div class="gs-grid two"><div class="gs-card"><h3>Brand palette</h3><div class="gs-swatch-grid">'+[["Constitution Blue","#173F6B"],["Forest Green","#176B45"],["Leaf Green","#55A66B"],["Saffron","#E99A32"],["Ivory","#FFFDF7"],["Soft Neutral","#F3F6F4"],["Charcoal","#1C2B31"],["Food Accent","#B85B35"],["Craft Accent","#7656A5"]].map(x=>'<div class="gs-swatch"><i style="background:'+x[1]+'"></i><span>'+x[0]+'<small>'+x[1]+'</small></span></div>').join("")+'</div></div><div class="gs-card"><h3>Regional preference</h3><div class="gs-form-field"><label>जिला</label><select class="gs-field" data-action="district" aria-label="जिला चुनें">'+districtOptions(district)+'</select></div><p class="gs-muted">चुना जिला '+esc(district)+' · '+esc(region)+'; केवल theme preference।</p><div class="gs-action-row">'+opsAction("Reset demo session","ops-demo-reset","")+' '+link("Project policies","#/policies","ghost")+'</div></div></div>';
+      html+=mpMasterPanel(district);
     } else {
       html+=empty("Module route not found","इस Operations tab का frontend अभी उपलब्ध नहीं है।","▤");
     }
