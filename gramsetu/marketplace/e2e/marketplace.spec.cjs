@@ -330,7 +330,7 @@ test("desktop and mobile layouts use the viewport efficiently without horizontal
     overflow:document.documentElement.scrollWidth > innerWidth
   }));
   expect(desktop.columns).toBe(6);
-  expect(desktop.headerHeight).toBeLessThanOrEqual(125);
+  expect(desktop.headerHeight).toBeLessThanOrEqual(115);
   expect(desktop.imageHeight).toBeGreaterThanOrEqual(120);
   expect(desktop.imageHeight).toBeLessThanOrEqual(145);
   expect(desktop.overflow).toBe(false);
