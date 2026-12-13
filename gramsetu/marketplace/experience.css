@@ -577,3 +577,9 @@
  .gs-role-demo .gs-ops-record-head{display:grid}
  .gs-role-demo .gs-action{min-height:42px}
 }
+
+.gs-reg-product-context{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);gap:16px;align-items:start;margin:14px 0 18px;padding:16px 18px;border:1px solid rgba(23,63,107,.2);border-left:4px solid #173f6b;border-radius:14px;background:#f6f8f7}
+.gs-reg-product-context h3{margin:4px 0 6px;color:#1c2b31;font-size:18px}
+.gs-reg-product-context p{margin:4px 0;color:#34464b;font-size:14px;line-height:1.55}
+.gs-reg-product-context .gs-reg-note{margin:8px 0 10px}
+@media(max-width:680px){.gs-reg-product-context{grid-template-columns:1fr;gap:8px;padding:14px}}

@@ -183,7 +183,7 @@ function product(id){
  <div class="split-section" style="align-items:start"><div class="product-art ${m.tone}" data-product-id="${esc(p.id)}" style="min-height:310px;border-radius:24px"><span class="art-icon" style="font-size:88px">${ico(p)}</span><span class="ref-label">seller photo verified नहीं</span></div>
  <div><p class="eyebrow ${m.tone}">${m.name}</p><h1 style="color:var(--blue);font-size:34px;margin:8px 0 14px">${esc(p.name)}</h1><div class="product-meta"><span>${esc(p.id)}</span>${localityMarkup(p.district,true)}</div><span class="status-pending" style="margin:14px 0">विक्रेता पुष्टि बाकी</span><p style="color:var(--muted)">${esc(p.description||"इस रिकॉर्ड का विवरण उपलब्ध नहीं।")}</p>
  ${notice("यह खरीदने योग्य listing नहीं है। seller, exact item, origin, अनुपालन, कीमत, stock और delivery की पुष्टि बाकी है।")}
- <div class="hero-actions"><a class="primary-button" href="#/apply/producer">मैं यह उत्पाद बनाता/बनाती हूँ</a><a class="secondary-button" href="#/apply/seller">मैं इसे बेचता/बेचती हूँ</a><button class="secondary-button" data-action="interest">इसमें रुचि है</button></div></div></div>
+ <div class="hero-actions"><a class="primary-button" href="#/apply/producer?product_id=${encodeURIComponent(p.id)}">मैं यह उत्पाद बनाता/बनाती हूँ</a><a class="secondary-button" href="#/apply/seller?product_id=${encodeURIComponent(p.id)}">मैं इसे बेचता/बेचती हूँ</a><button class="secondary-button" data-action="interest">इसमें रुचि है</button></div></div></div>
  <section class="panel provenance-panel" aria-labelledby="provenance-heading" data-product-id="${esc(p.id)}">
   <div class="panel-head"><h3 id="provenance-heading">स्रोत और प्रमाण की पारदर्शिता</h3><span class="pill pending">मानव समीक्षा बाकी</span></div>
   <p class="provenance-intro">यह पैनल उपलब्ध catalogue metadata दिखाता है। किसी स्रोत का नाम या URL अपने-आप उत्पाद की वास्तविक उत्पत्ति, वर्तमान उपलब्धता, विक्रेता या प्रमाणित दावे को सिद्ध नहीं करता।</p>
@@ -307,7 +307,8 @@ function applyPage(r){
   delivery:["डिलीवरी पार्टनर पंजीकरण","Rider, bicycle / EV / वाहन और last-mile delivery fleet के लिए।"],
   franchise:["फ्रेंचाइज़ / क्षेत्रीय संचालन आवेदन","क्षेत्र, सेवा मॉडल, टीम, परिसर और क्षमता के प्रस्ताव के लिए।"]
  }[k]||["आवेदन",""];
- return `<div class="page-shell">${header("JOIN GRAMSETU",cfg[0],cfg[1])}<div id="gs-registration-public-root" data-registration-type="${esc(k)}"></div></div>`;
+ const productId=r.params.get("product_id")||"";
+ return `<div class="page-shell">${header("JOIN GRAMSETU",cfg[0],cfg[1])}<div id="gs-registration-public-root" data-registration-type="${esc(k)}" data-product-id="${esc(productId)}"></div></div>`;
 }
 function joinPage(){
  const cards=[

@@ -767,9 +767,20 @@ import { renderRegistrationWizard, initRegistrationInteractions } from "./regist
     var host = document.getElementById("gs-registration-public-root");
     if (!host || !state.catalogue) return;
     var kind = host.getAttribute("data-registration-type") || "producer";
-    if (host.getAttribute("data-rendered") === kind) return;
-    host.innerHTML = renderRegistrationWizard(kind, districts(), "public");
-    host.setAttribute("data-rendered", kind);
+    var productId = host.getAttribute("data-product-id") || "";
+    var record = productId && Array.isArray(state.catalogue.records)
+      ? state.catalogue.records.find(function (item) { return String(item.id) === productId; })
+      : null;
+    var productContext = record ? {
+      id: record.id,
+      name: record.name || "उत्पाद नाम दर्ज नहीं",
+      division: record.category_group || "विभाग दर्ज नहीं",
+      locality: record.district || "स्थान दर्ज नहीं"
+    } : null;
+    var renderedKey = kind + "|" + (productContext ? productContext.id : "");
+    if (host.getAttribute("data-rendered") === renderedKey) return;
+    host.innerHTML = renderRegistrationWizard(kind, districts(), "public", productContext);
+    host.setAttribute("data-rendered", renderedKey);
   }
   function decorateHeader() {
     var header = document.querySelector(".site-header");

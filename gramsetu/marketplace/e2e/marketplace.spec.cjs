@@ -869,6 +869,27 @@ test("catalogue locality scope distinguishes district, cluster, regional, multi-
 });
 
 
+test("product detail application CTAs preserve the selected reference without asserting ownership", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/MP-0001"; });
+  await page.locator('.hero-actions a[href*="/apply/producer"]').click();
+  const producerContext = page.locator("[data-gs-product-context]");
+  await expect(producerContext).toBeVisible();
+  await expect(producerContext).toContainText("MP-0001");
+  await expect(producerContext).toContainText("REFERENCE ONLY");
+  await expect(producerContext).toContainText("आपका ownership");
+  await expect(page.locator('form[data-gs-registration="producer"]')).toBeVisible();
+  await expect(page.locator('form[data-gs-registration="producer"] textarea[name="product_examples"]')).toBeEmpty();
+
+  await page.evaluate(() => { location.hash = "#/product/MP-0001"; });
+  await page.locator('.hero-actions a[href*="/apply/seller"]').click();
+  const sellerContext = page.locator("[data-gs-product-context]");
+  await expect(sellerContext).toBeVisible();
+  await expect(sellerContext).toContainText("MP-0001");
+  await expect(page.locator('form[data-gs-registration="seller"]')).toBeVisible();
+  await expect(page.locator('form[data-gs-registration="seller"] textarea[name="primary_products"]')).toBeEmpty();
+});
+
 test("product detail exposes honest source provenance coverage and image licensing metadata", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/product/MP-0001"; });
