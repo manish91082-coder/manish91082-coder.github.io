@@ -243,7 +243,7 @@ test("accessibility audit evidence covers home, join, all five registration jour
 test("visible product and division images have valid sources and useful alternative text", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/browse/village-origin"; });
-  await expect(page.locator("#app-main")).toBeVisible();
+  await expect(page.locator(".product-grid")).toBeVisible();
 
   // Product cards use native lazy loading. Force eager loading in this audit,
   // then await decode() so the test measures broken assets, not viewport timing.
