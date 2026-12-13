@@ -383,7 +383,9 @@ test("every customer, producer, seller, partner and franchise workspace receives
   const screens = [
     ["customer","customer/overview"],
     ["customer","customer/addresses"],
+    ["producer","producer/overview"],
     ["producer","producer/profile"],
+    ["seller","seller/overview"],
     ["seller","seller/service-area"],
     ["partner","partner/overview"],
     ["partner","partner/coverage"],
