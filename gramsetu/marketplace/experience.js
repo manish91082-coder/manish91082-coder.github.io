@@ -25,7 +25,9 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   function number(value) { return Number(value || 0).toLocaleString("en-IN"); }
   function hashPath() { return decodeURIComponent((location.hash || "#/").replace(/^#\/?/, "").split("?")[0]); }
   function selectedDistrict() {
-    try { return localStorage.getItem("gs-district") || "Ujjain"; } catch (e) { return "Ujjain"; }
+    var candidate = "Ujjain";
+    try { candidate = localStorage.getItem("gs-district") || "Ujjain"; } catch (e) {}
+    return state.mpMaster && !mpDistrictRecord(candidate) ? "Ujjain" : candidate;
   }
   function districts() {
     if (state.mpMaster && Array.isArray(state.mpMaster.districts)) return state.mpMaster.districts.map(function (x) { return x.ui_name; }).filter(Boolean).sort();
@@ -846,6 +848,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
         '<div class="gs-action-row"><a class="gs-action" href="#/workspace/ops/overview">Operations overview पर लौटें</a><a class="gs-action" href="#/help">सहायता</a></div>';
     }
     content.appendChild(host);
+    initializeMpSelectors(host);
   }
   function renderPublicRegistration() {
     var host = document.getElementById("gs-registration-public-root");
@@ -865,6 +868,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     if (host.getAttribute("data-rendered") === renderedKey) return;
     host.innerHTML = renderRegistrationWizard(kind, districts(), "public", productContext);
     host.setAttribute("data-rendered", renderedKey);
+    initializeMpSelectors(host);
   }
   function decorateHeader() {
     var header = document.querySelector(".site-header");
@@ -906,6 +910,16 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   initRegistrationInteractions();
 
   document.addEventListener("click", function (event) {
+    var masterPick = event.target.closest("[data-gs-mp-master-pick]");
+    if (masterPick) {
+      var masterSelect = document.querySelector("[data-gs-mp-master-district]");
+      if (masterSelect) {
+        masterSelect.value = masterPick.getAttribute("data-gs-mp-master-pick");
+        var detail = document.querySelector("[data-gs-mp-master-detail]");
+        if (detail) detail.innerHTML = mpMasterDetail(masterSelect.value);
+      }
+      return;
+    }
     var btn = event.target.closest("[data-gs-action]");
     if (!btn) {
       if (event.target.matches("[data-gs-close]") || event.target.closest("[data-gs-close]")) {
@@ -936,7 +950,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       function findRow(list,record){return (list||[]).find(function(x){return x.id===record;});}
       if(key==="ws-save-item"){var sel=document.getElementById("gs-customer-save-select"),sku=sel&&sel.value;if(sku&&demo.saved.indexOf(sku)<0)demo.saved.push(sku);roleDemoLog(role,sku||"NONE","SAVED_REFERENCE_PREVIEW");note="Reference wishlist में session-only जोड़ा गया।";}
       else if(key==="ws-remove-item"){demo.saved=demo.saved.filter(function(x){return x!==id;});roleDemoLog(role,id,"REMOVED_FROM_SESSION_WISHLIST");note="Reference wishlist से हटाया गया।";}
-      else if(key==="ws-area-save"){var ds=document.querySelector('[data-role-district="'+role+'"]'),chosen=ds?ds.value:selectedDistrict();if(role==="customer")demo.area={district:chosen,status:"PREFERENCE_SAVED_IN_SESSION"};if(role==="seller")demo.serviceArea={district:chosen,status:"PREFERENCE_SAVED_IN_SESSION"};if(role==="partner"){var srv=document.getElementById("gs-partner-service");demo.coverage={district:chosen,service:srv?srv.value:"COLLECTION_PREVIEW",status:"REQUEST_PREVIEW_ONLY"};}roleDemoLog(role,chosen,"AREA_PREFERENCE_PREVIEW");note="क्षेत्र preference सहेजी गई; serviceability प्रमाणित नहीं।";}
+      else if(key==="ws-area-save"){var ds=document.querySelector('[data-role-district="'+role+'"]'),chosen=ds?ds.value:selectedDistrict(),scope=ds?ds.closest("[data-gs-mp-scope]"):null,block=scope&&scope.querySelector('[data-gs-mp-child="blocks"]'),subdistrict=scope&&scope.querySelector('[data-gs-mp-child="subdistricts"]');if(role==="customer")demo.area={district:chosen,status:"PREFERENCE_SAVED_IN_SESSION"};if(role==="seller")demo.serviceArea={district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",status:"PREFERENCE_SAVED_IN_SESSION"};if(role==="partner"){var srv=document.getElementById("gs-partner-service");demo.coverage={district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",service:srv?srv.value:"COLLECTION_PREVIEW",status:"REQUEST_PREVIEW_ONLY"};}roleDemoLog(role,chosen,"AREA_PREFERENCE_PREVIEW");note="क्षेत्र preference सहेजी गई; serviceability प्रमाणित नहीं।";}
       else if(key==="ws-support-preview"){var topic=document.getElementById("gs-customer-support-topic"),ref=document.getElementById("gs-customer-support-reference"),ticket={id:"DEMO-SUPPORT-"+String(demo.support.length+1).padStart(3,"0"),topic:topic?topic.value:"General",reference:ref?ref.value:""};demo.support.unshift(ticket);roleDemoLog(role,ticket.id,"SUPPORT_PREVIEW_CREATED");note="Support preview बना; server ticket नहीं।";}
       else if(key==="ws-product-create"){var nm=btn.getAttribute("data-name-input"),input=nm?document.getElementById(nm):null,rec="DEMO-"+role.toUpperCase()+"-DRAFT-"+String(demo.products.length+1).padStart(3,"0");demo.products.unshift({id:rec,name:(input&&input.value.trim())||(role==="seller"?"Seller product draft example":"Producer product draft example"),status:"DRAFT_PREVIEW"});roleDemoLog(role,rec,"PRODUCT_DRAFT_CREATED_IN_SESSION");note="Product draft केवल इस session में बनाया गया।";}
       else if(key==="ws-toggle-check"){demo.checks[id]=!demo.checks[id];roleDemoLog(role,id,demo.checks[id]?"CHECKED_IN_DEMO":"REOPENED_IN_DEMO");note="Checklist state session में बदली गई; approval नहीं।";}
@@ -944,7 +958,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       else if(key==="ws-order-next"||key==="ws-order-exception"){var order=findRow(demo.orders,id);if(order){order.status=key==="ws-order-exception"?"EXCEPTION_PREVIEW":order.status==="SELLER_REVIEW_PREVIEW"?"PACKING_PREVIEW":order.status==="PACKING_PREVIEW"?"HANDOVER_PREVIEW":"DISPATCH_PREVIEW";roleDemoLog(role,id,order.status);}note="Synthetic order scenario update हुआ; real customer order नहीं।";}
       else if(key==="ws-task-next"||key==="ws-task-exception"){var task=findRow(demo.tasks,id);if(task){task.status=key==="ws-task-exception"?"EXCEPTION_PREVIEW":task.status==="QUEUED_PREVIEW"?"ASSIGNED_PREVIEW":task.status==="ASSIGNED_PREVIEW"?"IN_PROGRESS_PREVIEW":task.status==="IN_PROGRESS_PREVIEW"?"HANDOVER_PREVIEW":"COMPLETED_PREVIEW";roleDemoLog(role,id,task.status);}note="Synthetic task lifecycle आगे बढ़ा।";}
       else if(key==="ws-delivery-proof"){var delivery=findRow(demo.deliveries,id);if(delivery){delivery.proof=!delivery.proof;delivery.status=delivery.proof?"HANDOVER_CHECKLIST_REVIEWED_PREVIEW":"READY_FOR_HANDOVER_PREVIEW";roleDemoLog(role,id,delivery.status);}note="Handover checklist बदली; parcel deliver नहीं हुआ।";}
-      else if(key==="ws-territory-save"){var dsel=document.querySelector('[data-role-district="franchise"]'),cap=document.getElementById("gs-franchise-capacity");demo.territory={district:dsel?dsel.value:selectedDistrict(),capacity:cap?cap.value:"",status:"TERRITORY_REQUEST_PREVIEW"};roleDemoLog(role,demo.territory.district,"TERRITORY_REQUEST_PREVIEW_ONLY");note="Territory request preview बना; कोई real territory ID या assignment नहीं।";}
+      else if(key==="ws-territory-save"){var dsel=document.querySelector('[data-role-district="franchise"]'),cap=document.getElementById("gs-franchise-capacity"),scope=dsel?dsel.closest("[data-gs-mp-scope]"):null,block=scope&&scope.querySelector('[data-gs-mp-child="blocks"]'),subdistrict=scope&&scope.querySelector('[data-gs-mp-child="subdistricts"]');demo.territory={district:dsel?dsel.value:selectedDistrict(),block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",capacity:cap?cap.value:"",status:"TERRITORY_REQUEST_PREVIEW"};roleDemoLog(role,demo.territory.district,"TERRITORY_REQUEST_PREVIEW_ONLY");note="Territory request preview बना; कोई real territory ID या assignment नहीं।";}
       else if(key==="ws-profile-save"){var name=document.getElementById("gs-producer-public-name"),kind=document.getElementById("gs-producer-kind"),dist=document.getElementById("gs-producer-district"),summary=document.getElementById("gs-producer-summary");demo.profile={name:name?name.value:"",kind:kind?kind.value:"",district:dist?dist.value:selectedDistrict(),summary:summary?summary.value:""};roleDemoLog(role,"PROFILE","PUBLIC_PROFILE_PREVIEW_SAVED");note="Public profile preview session में सहेजा गया।";}
       renderWorkspace();showToast(note);
     } else if (key.indexOf("ops-") === 0) {
@@ -984,6 +998,12 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     showToast("डेमो फ़ॉर्म पूरा हुआ · server पर कुछ जमा नहीं हुआ।");
   });
   document.addEventListener("input", function (event) {
+    if (event.target.matches("[data-gs-mp-master-search]")) {
+      var districtQuery = event.target.value.toLocaleLowerCase().trim();
+      document.querySelectorAll("[data-gs-mp-master-row]").forEach(function (row) {
+        row.hidden = row.getAttribute("data-search").indexOf(districtQuery) < 0;
+      });
+    }
     if (event.target.matches("[data-gs-image-search]")) {
       var q = event.target.value.toLowerCase();
       document.querySelectorAll("[data-gs-image-card]").forEach(function (item) {
@@ -1008,6 +1028,14 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     }
   });
   document.addEventListener("change", function (event) {
+    if (event.target.matches("[data-gs-mp-district]")) {
+      var scope = event.target.closest("[data-gs-mp-scope]") || event.target.closest("form[data-gs-registration]") || document;
+      refreshMpDependentSelectors(scope, event.target.name);
+    }
+    if (event.target.matches("[data-gs-mp-master-district]")) {
+      var masterDetail = document.querySelector("[data-gs-mp-master-detail]");
+      if (masterDetail) masterDetail.innerHTML = mpMasterDetail(event.target.value);
+    }
     if (event.target.matches("[data-gs-image-filter]")) {
       var v = event.target.value;
       document.querySelectorAll("[data-gs-image-card]").forEach(function (item) {
@@ -1040,11 +1068,14 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   Promise.all([
     fetch("./catalogue-v0.5.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("catalogue " + r.status); return r.json(); }),
     fetch("./image-review-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("image manifest " + r.status); return r.json(); }),
-    fetch("./legacy-hosted-image-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("legacy image manifest " + r.status); return r.json(); })
+    fetch("./legacy-hosted-image-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("legacy image manifest " + r.status); return r.json(); }),
+    fetch("./mp-administrative-master-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("MP administrative master " + r.status); return r.json(); }).catch(function (error) { console.warn("MP administrative master unavailable:", error); return null; })
   ]).then(function (data) {
     state.catalogue = data[0];
     state.images = Array.isArray(data[1].assets) ? data[1].assets : [];
     state.legacyImages = Array.isArray(data[2].assets) ? data[2].assets : [];
+    state.mpMaster = data[3] && data[3].schema_version === "gramsetu-mp-administrative-master/1.0" ? data[3] : null;
+    setMpAdministrativeMaster(state.mpMaster);
     state.legacyImageBySku = Object.fromEntries(state.legacyImages.filter(function (x) { return x.catalogue_match; }).map(function (x) { return [x.sku, x]; }));
     scheduleRender();
   }).catch(function (error) {
