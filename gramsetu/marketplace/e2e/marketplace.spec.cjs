@@ -1080,8 +1080,10 @@ test("operations review queues, exception paths, human dispositions, audit clear
   await page.evaluate(() => { location.hash = "#/workspace/ops/system"; });
   const system=page.locator('.gs-ops-page[data-ops-page="system"]');
   await system.locator('[data-gs-action="ops-demo-reset"]').click();
-  await system.locator('[data-gs-action="go-home"]').click();
-  await expect(page.locator(".hero h1")).toBeVisible();
+  await expect(system).toBeVisible();
+  await page.evaluate(() => { location.hash = "#/workspace/ops/audit"; });
+  const resetAudit=page.locator('.gs-ops-page[data-ops-page="audit"]');
+  await expect(resetAudit).toContainText("इस session में अभी कोई demo activity नहीं");
 });
 
 test("customer workspace wishlist and support previews update only session state", async ({ page }) => {
