@@ -417,7 +417,7 @@ test("owner admin master directory and franchise territory dashboards are popula
   await expect(owner.locator(".gs-mp-master-metrics")).toContainText("445");
   await expect(owner).toContainText("07Dec2026");
   fs.mkdirSync(path.join(process.cwd(), "artifacts"), { recursive: true });
-  await page.screenshot({path:path.join(process.cwd(), "artifacts", "mp-owner-master-" + testInfo.project.name + ".png"), fullPage:true});
+  await page.screenshot({path:path.join(process.cwd(), "artifacts", "mp-owner-master-" + testInfo.project.name + ".png"), fullPage:false});
   await owner.locator("[data-gs-mp-master-district]").selectOption("Indore");
   await expect(owner.locator("[data-gs-mp-master-detail]")).toContainText("Indore");
   await expect(owner.locator("[data-gs-mp-master-detail]")).toContainText("4 विकासखंड");
@@ -443,7 +443,7 @@ test("owner admin master directory and franchise territory dashboards are popula
   await franchise.locator('[data-gs-action="ws-territory-save"]').click();
   await expect(franchise).toContainText("TERRITORY_REQUEST_PREVIEW");
   await expect(franchise).toContainText("Indore");
-  await page.screenshot({path:path.join(process.cwd(), "artifacts", "mp-franchise-territory-" + testInfo.project.name + ".png"), fullPage:true});
+  await page.screenshot({path:path.join(process.cwd(), "artifacts", "mp-franchise-territory-" + testInfo.project.name + ".png"), fullPage:false});
 });
 
 test("compact owner dashboard keeps card density and avoids horizontal overflow", async ({ page }, testInfo) => {

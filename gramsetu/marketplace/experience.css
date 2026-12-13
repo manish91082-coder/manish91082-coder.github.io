@@ -726,3 +726,7 @@
   .gs-mp-directory-table th,.gs-mp-directory-table td{font-size:10px;padding:6px}
   .gs-mp-code,.gs-mp-detail-head small,.gs-mp-detail-head span{font-size:9.5px}
 }
+
+
+/* Contrast-safe note text inside white workspace cards. */
+.gs-card .gs-form-note{color:#55421F!important}
