@@ -742,5 +742,5 @@
 .gs-mp-detail-columns li{font-size:10px;line-height:1.45}
 .gs-mp-detail-columns li small{font-size:9px}
 @media(max-width:760px){
-  .gs-toast{right:12px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}
+  .gs-toast{right:12px;bottom:calc(94px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}
 }
