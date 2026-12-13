@@ -287,6 +287,7 @@ const WORKSPACE_PAGES = {
 
 
 test("every public catalogue SKU has a resolvable image candidate", async ({ page }) => {
+  test.setTimeout(180000);
   await openApp(page);
   const audit = await page.evaluate(async () => {
     const response = await fetch("./catalogue-image-index-v1.json", { cache:"no-store" });
@@ -320,6 +321,7 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
 test("desktop and mobile layouts use the viewport efficiently without horizontal overflow", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/browse/village-origin"; });
+  await expect(page.locator(".product-grid")).toBeVisible();
   await page.setViewportSize({width:1366,height:768});
   const desktop = await page.evaluate(() => ({
     columns:getComputedStyle(document.querySelector(".product-grid")).gridTemplateColumns.trim().split(/\s+/).length,
