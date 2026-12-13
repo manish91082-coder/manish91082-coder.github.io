@@ -445,7 +445,7 @@ test("owner admin master directory and franchise territory dashboards are popula
   await franchise.locator('[data-gs-action="ws-territory-save"]').click();
   await expect(franchise).toContainText("TERRITORY_REQUEST_PREVIEW");
   await expect(franchise).toContainText("Indore");
-  await franchise.locator("[data-gs-mp-master-detail]").scrollIntoViewIfNeeded();
+  await franchise.locator(".gs-mp-master-detail").scrollIntoViewIfNeeded();
   await page.screenshot({path:path.join(process.cwd(), "artifacts", "mp-franchise-territory-" + testInfo.project.name + ".png"), fullPage:false});
 });
 
