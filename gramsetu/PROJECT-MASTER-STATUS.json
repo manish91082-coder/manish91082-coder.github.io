@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.9",
+  "status_version": "0.5.10",
   "status_date": "2026-12-13",
-  "overall_status": "MP_LGD_MASTER_AND_COMPACT_DASHBOARDS_MERGED_MAIN_AND_LIVE; 55_DISTRICTS_313_BLOCKS_445_SUBDISTRICTS; SOURCE_AND_LIVE_106_OF_106_PASS; AXE_19_ROUTES_PER_VIEWPORT_ZERO; PRODUCTION_READY_FALSE",
+  "overall_status": "MP_LGD_RELEASE_LIVE_AND_QA_GREEN_ON_3EE4371; FRONTEND_SIMULATION_ONLY; P2_004_MANUAL_ACCEPTANCE_PENDING; BACKEND_NOT_CONNECTED; V7_RETRY_DISPATCHER_BLOCKED_BY_MISSING_EXACT_SHA_PREFLIGHT; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -141,7 +141,8 @@
     },
     "latest_main_sha_after_world_class_frontend_release": "7da83efd0471475074e4451a0374ac9b8d872d29",
     "latest_main_sha_after_mp_master_dashboard_release": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
-    "latest_mp_master_dashboard_release_pr": 10
+    "latest_mp_master_dashboard_release_pr": 10,
+    "latest_main_sha_after_execution_audit": "3ee4371122b9e2740c764469bf4231ec80130c54"
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -314,46 +315,17 @@
     "launch": "No public production transaction launch until security, privacy, legal, payment, fulfilment, support and E2E gates pass."
   },
   "current_blockers": [
-    "Marketplace source and catalogue seed are recovered, but the self-contained 16 MB reference remains demo-only and is not used as production application code.",
-    "No commerce API, production authentication, seller KYC/origin evidence workflow, RBAC/RLS or private seller document flow is implemented.",
-    "All 1,197 v0.5 seed records are seller-unverified and quote-pending; no record is eligible for live checkout.",
-    "Exact seller/SKU product photographs verified: 0; generated/categorical visuals must not be represented as seller product photos.",
-    "No live inventory, serviceability, cart, checkout, payment/COD, order, courier, return, refund, settlement or support operations.",
-    "Franchise levels are a proposed operational design only; no public fees, ROI or earnings claims are approved.",
-    "AI recommendations and automations are architecture requirements only; no production AI runtime is connected.",
-    "No production authentication, API, seller KYC/origin evidence workflow, behavioural RBAC/RLS or private seller document flow is implemented.",
-    "No security/penetration, load, backup/restore or end-to-end business transaction test has passed.",
-    "The 28 SKU-matched image candidates are Operations preview-only; all rights remain PENDING_REVIEW, human-approved 0, production-eligible 0. No consumer listing/advertisement use is permitted.",
-    "No production authentication, server-side applications, seller KYC/origin evidence, behavioural RBAC/RLS or private seller document flow is implemented.",
-    "No live seller-authorized price, inventory, serviceability, cart, checkout, payment/COD, order, courier, return, refund, settlement or customer-support operations.",
-    "No production AI runtime is connected; frontend AI screens remain interface demonstrations.",
-    "No production security/penetration, load, backup/restore or end-to-end live business transaction test has passed.",
-    "The 584 legacy HTML/GitHub-hosted image previews are a visual catalogue recovery set only; exact hosting and SKU match do not establish seller-photo authenticity or licensing. Seller-photo-verified = 0; rights-cleared = 0; consumer publishing remains gated.",
-    "Registration forms create only masked in-memory DRAFT_PREVIEW_ONLY payloads; no HTTP submit, local persistence, database write or document upload.",
-    "Migration 0004_registration_intake.sql is unapplied; migrations 0001-0003 match the Neon dev ledger exactly, but registration intake/review tables do not exist.",
-    "The main and live Pages frontend suite passes 92/92 Desktop+Mobile executions; Axe reports cover 17 routes per viewport with zero violations. Manual screen-reader/keyboard/contrast/reduced-motion and physical-device/WebKit review remains open.",
-    "The marketplace remains a browser-only frontend simulation: no authenticated intake API, applicant storage, private evidence upload, seller/origin approval or live commerce integration.",
-    "No verified seller/orderable SKU, seller-authorised price, stock, serviceability, payment, courier, fulfilment or customer transaction is currently enabled.",
-    "Legacy/QA images remain preview-only; rights-cleared 0, seller-photo verified 0 and production-eligible 0.",
-    "Proposed migration 0004 remains unapplied; backend RLS/RBAC, privacy/security, load, backup/restore and end-to-end transaction testing remain future gates."
+    "P2-004 owner-led manual acceptance remains pending: physical Android/iOS, WebKit/Safari, screen reader, keyboard/focus, reduced motion and touch-target review.",
+    "Production backend is not connected: auth, server-side registration intake, RBAC/RLS, private evidence storage and audit lifecycle remain unimplemented.",
+    "GramSetu V7 retry dispatcher run 49127602981 failed closed because no successful exact-SHA code preflight was found for checked-out SHA de804b37b552df716ab504d3154279592b9b7f7d. No retry batch was dispatched.",
+    "Image rights-cleared, seller-photo-verified and production-eligible image counts remain zero as recorded in existing project governance."
   ],
-  "next_execution": {
-    "step_id": "P2-004",
-    "title": "Manual owner UX, physical-device and assistive-technology acceptance; then separately approved backend R1",
-    "actions": [
-      "Review the merged MP Master Directory and compact storefront/dashboard hierarchy with the project owner.",
-      "Complete manual keyboard/focus, screen-reader, Devanagari readability, contrast, reduced-motion and touch-target checks.",
-      "Test physical Android/iOS and WebKit/Safari; keep Chromium emulation distinct from physical-device evidence.",
-      "Only after separate backend phase approval, design authenticated intake, server-side schema validation, idempotency, strict RLS/RBAC, reviewer events and private evidence storage/retention.",
-      "Keep live applicant submission, seller/origin approvals, inventory, serviceability, territory assignment, checkout, payments and fulfilment disabled until separate security/legal/operational gates pass."
-    ],
-    "done_when": [
-      "Owner UX and manual accessibility findings are recorded with fixes/deferrals.",
-      "Physical-device and WebKit/Safari evidence is completed or explicitly tracked.",
-      "Backend/security/legal/commercial phases receive separate approval and exact test evidence.",
-      "production_ready remains false until live-commerce gates are independently accepted."
-    ]
-  },
+  "next_execution": [
+    "P2-004: perform owner-led manual UX acceptance on real Android/iOS and Safari/WebKit with keyboard, screen reader, focus, reduced-motion and touch-target checklist; record findings as manual evidence, never synthetic pass.",
+    "V7: resolve exact-SHA preflight dependency safely; confirm the intended current main SHA, run the required V7 Code Preflight on that exact SHA, inspect result, then re-run bounded zero-cost retry dispatcher. Keep 20-worker cap and existing review-only media policy.",
+    "Backend: after P2-004 scope acceptance, prepare isolated backend implementation plan and security threat model; do not connect frontend writes until auth, RLS/RBAC, server validation, idempotency, audit and private evidence policies are implemented and reviewed.",
+    "Preserve boundaries: do not modify gramsetu/index.html, V7 manifests/workers, Neon orchestration, migration 0004 or frontend design palette during this audit checkpoint."
+  ],
   "decisions": [
     {
       "id": "D-001",
@@ -478,7 +450,35 @@
       "customer_data": false,
       "purpose": "isolated future commerce schema and policy development"
     },
-    "production_assessment": "NOT_READY: no commerce tables, no order/payment/fulfilment flow; auth verification and tenant policies require design and testing before production."
+    "production_assessment": "NOT_READY: no commerce tables, no order/payment/fulfilment flow; auth verification and tenant policies require design and testing before production.",
+    "execution_audit_date": "2026-12-13",
+    "audited_main_sha": "3ee4371122b9e2740c764469bf4231ec80130c54",
+    "main_sha_commit": "docs(gramsetu): sync MP master release and live QA evidence",
+    "latest_exact_sha_workflows": {
+      "pages_deployment": {
+        "run_id": 49130657993,
+        "conclusion": "success"
+      },
+      "source_browser_qa": {
+        "run_id": 49130659949,
+        "conclusion": "success"
+      },
+      "live_pages_browser_qa": {
+        "run_id": 49130659859,
+        "conclusion": "success"
+      }
+    },
+    "open_pull_requests": 0,
+    "frontend_acceptance": "AUTOMATED_CHROMIUM_SOURCE_AND_LIVE_QA_SUCCESS; MANUAL_DEVICE_AND_ASSISTIVE_TECH_REVIEW_PENDING",
+    "production_boundary": "FRONTEND_SIMULATION_ONLY_NO_AUTH_OR_API_OR_PERSISTENT_REGISTRATION_OR_LIVE_COMMERCE",
+    "retry_dispatcher": {
+      "run_id": 49127602981,
+      "conclusion": "failure",
+      "failed_step": "Require green preflight for the checked-out main SHA",
+      "checked_out_sha": "de804b37b552df716ab504d3154279592b9b7f7d",
+      "reason": "No completed successful GramSetu V7 Code Preflight run matched that exact SHA (matching_runs=[]). Dispatcher failed closed before syntax validation, retry-manifest construction, commit, or dispatch.",
+      "action": "Do not bypass the gate. First produce/verify the required exact-SHA V7 code-preflight success, then re-run dispatcher against its current main SHA."
+    }
   },
   "marketplace_source_recovery": {
     "recovered_at": "2026-12-11",
