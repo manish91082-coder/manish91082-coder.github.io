@@ -796,3 +796,23 @@
 }
 
 .category-tile .cat-icon{position:relative}
+
+
+/* v2.2: final masthead geometry. Specific selectors override the earlier P2 header lock. */
+.site-header{padding-top:2px!important}
+.site-header .header-main{min-height:54px!important;padding:5px clamp(12px,1.8vw,26px)!important;gap:12px!important}
+.site-header .nav-row .main-nav{min-height:34px!important;padding:0 clamp(12px,1.8vw,26px)!important;gap:3px!important}
+.site-header .main-nav a{font-size:12px!important;padding:5px 9px!important}
+.site-header .header-search input{height:37px!important;font-size:13px!important}
+.site-header .header-search button{height:29px!important;width:29px!important;top:4px!important;right:4px!important}
+@media(max-width:760px){
+  .site-header .header-main{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;min-height:92px!important;padding:6px 10px 7px!important;gap:6px 8px!important}
+  .site-header .header-search{display:block!important;grid-column:1/-1!important;grid-row:2!important;max-width:none!important;width:100%!important;min-width:0!important}
+  .site-header .header-search input{height:39px!important;font-size:14px!important;padding-inline:12px 42px!important}
+  .site-header .header-tools{gap:4px!important}
+  .site-header .tool-button,.site-header .icon-button{height:34px!important;min-width:34px!important;padding:0 7px!important}
+  .site-header .nav-row .main-nav{min-height:35px!important;padding:0 7px!important;gap:2px!important}
+  .site-header .main-nav a{font-size:12px!important;padding:5px 8px!important}
+  .product-info h3{font-size:14px!important;line-height:1.35!important}
+  .product-info p{font-size:10.5px!important;line-height:1.4!important}
+}
