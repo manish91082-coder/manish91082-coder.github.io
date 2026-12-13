@@ -758,8 +758,8 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     img.className = className || "gs-product-photo";
     var decorativeImage = className === "gs-category-photo" || className === "gs-division-product-photo";
     img.setAttribute("data-image-decorative", decorativeImage ? "true" : "false");
-    img.alt = decorativeImage ? "" : (record.image_type === "SKU_FILE_CANDIDATE"
-      ? (record.name + " का संदर्भ चित्र; SKU फ़ाइल नाम मेल खाता है, विक्रेता फोटो और अधिकार समीक्षा बाकी")
+    img.alt = decorativeImage ? "" : (record.image_type === "SKU_QA_PASS_PREVIEW"
+      ? (record.name + " का दृश्य preview; brand और product-form QA पास, अधिकार लंबित, विक्रेता फोटो सत्यापित नहीं")
       : (record.category + " की श्रेणी संदर्भ छवि; इस SKU की सही फोटो लंबित"));
     img.loading = "lazy";
     img.decoding = "async";
@@ -776,7 +776,8 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
           node.setAttribute("data-image-match-type", "CATEGORY_REFERENCE");
           node.classList.remove("gs-has-legacy-photo");
           var label = node.querySelector(".gs-image-reference-label");
-          if (label) label.textContent = "श्रेणी चित्र · SKU फोटो बाकी";
+          if (label) label.textContent = "श्रेणी संदर्भ · SKU फोटो बाकी";
+          img.alt = img.getAttribute("data-image-decorative") === "true" ? "" : record.category + " की श्रेणी संदर्भ छवि; इस SKU की सही फोटो लंबित";
         }
         return;
       }
@@ -799,13 +800,15 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     node.classList.add("gs-has-product-photo");
     node.setAttribute("data-image-match-type", record.image_type || "CATEGORY_REFERENCE");
     node.insertBefore(img, node.firstChild);
-    var badge = document.createElement("span");
-    badge.className = "gs-photo-preview-label gs-image-reference-label";
-    badge.textContent = record.image_type === "SKU_FILE_CANDIDATE"
-      ? "SKU match · समीक्षा बाकी"
-      : "श्रेणी संदर्भ · सही SKU फोटो बाकी";
-    node.appendChild(badge);
-    if (record.image_type === "SKU_FILE_CANDIDATE") node.classList.add("gs-has-legacy-photo");
+    if (!decorativeImage) {
+      var badge = document.createElement("span");
+      badge.className = "gs-photo-preview-label gs-image-reference-label";
+      badge.textContent = record.image_type === "SKU_QA_PASS_PREVIEW"
+        ? "SKU preview · अधिकार लंबित"
+        : "श्रेणी संदर्भ · SKU फोटो बाकी";
+      node.appendChild(badge);
+    }
+    if (record.image_type === "SKU_QA_PASS_PREVIEW") node.classList.add("gs-has-legacy-photo");
   }
   function decorateCatalogueProductImages() {
     if (!state.catalogueImageBySku) return;
