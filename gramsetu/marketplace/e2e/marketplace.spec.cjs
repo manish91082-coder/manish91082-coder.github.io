@@ -449,6 +449,65 @@ test("owner admin master directory and franchise territory dashboards are popula
   await page.screenshot({path:path.join(process.cwd(), "artifacts", "mp-franchise-territory-" + testInfo.project.name + ".png"), fullPage:false});
 });
 
+test("all 55 MP districts cascade exact LGD block and sub-district records in owner and franchise dashboards", async ({ page }) => {
+  await openApp(page);
+  await page.waitForLoadState("networkidle");
+  const expected = await page.evaluate(async () => {
+    const response = await fetch("./mp-administrative-master-v1.json", { cache:"no-store" });
+    const data = await response.json();
+    return data.districts.map(district => ({
+      name:district.ui_name,
+      blocks:data.blocks.filter(item => item.district_code === district.code).map(item => item.name).sort((a,b) => a.localeCompare(b,"en")),
+      subdistricts:data.subdistricts.filter(item => item.district_code === district.code).map(item => item.name).sort((a,b) => a.localeCompare(b,"en"))
+    })).sort((a,b) => a.name.localeCompare(b.name,"en"));
+  });
+  expect(expected).toHaveLength(55);
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/system"; });
+  const owner = page.locator('[data-testid="mp-admin-master"]');
+  await expect(owner.locator("[data-gs-mp-master-row]")).toHaveCount(55);
+  for (const district of expected) {
+    await owner.locator("[data-gs-mp-master-district]").selectOption(district.name);
+    const detail = owner.locator("[data-gs-mp-master-detail]");
+    const blockNames = await detail.locator(".gs-mp-detail-columns section").nth(0).locator("li span").allTextContents();
+    const subdistrictNames = await detail.locator(".gs-mp-detail-columns section").nth(1).locator("li span").allTextContents();
+    expect(blockNames, district.name + " owner block directory").toEqual(district.blocks);
+    expect(subdistrictNames, district.name + " owner sub-district directory").toEqual(district.subdistricts);
+  }
+
+  await page.evaluate(() => { location.hash = "#/workspace/franchise/territories"; });
+  const franchise = page.locator('[data-role-demo="franchise"]');
+  const districtSelect = franchise.locator('[data-role-district="franchise"]');
+  const blockSelect = franchise.locator('[data-gs-mp-child="blocks"]');
+  const subdistrictSelect = franchise.locator('[data-gs-mp-child="subdistricts"]');
+  for (const district of expected) {
+    await districtSelect.selectOption(district.name);
+    const blockValues = await blockSelect.locator("option").evaluateAll(options => options.slice(1).map(option => option.value));
+    const subdistrictValues = await subdistrictSelect.locator("option").evaluateAll(options => options.slice(1).map(option => option.value));
+    expect(blockValues, district.name + " franchise block selector").toEqual(district.blocks);
+    expect(subdistrictValues, district.name + " franchise sub-district selector").toEqual(district.subdistricts);
+  }
+});
+
+test("mobile preview feedback remains clear of the fixed bottom navigation", async ({ page }, testInfo) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/franchise/territories"; });
+  const franchise = page.locator('[data-role-demo="franchise"]');
+  await franchise.locator("#gs-franchise-capacity").selectOption("LOW_PREVIEW");
+  await franchise.locator('[data-gs-action="ws-territory-save"]').click();
+  const toast = page.locator(".gs-toast");
+  await expect(toast).toBeVisible();
+  if (testInfo.project.name.toLowerCase().includes("mobile")) {
+    const layout = await page.evaluate(() => {
+      const toast = document.querySelector(".gs-toast");
+      const nav = document.querySelector(".mobile-bottom-nav");
+      return { toastBottom:toast.getBoundingClientRect().bottom, navTop:nav.getBoundingClientRect().top, navVisible:getComputedStyle(nav).display !== "none" };
+    });
+    expect(layout.navVisible).toBeTruthy();
+    expect(layout.toastBottom, JSON.stringify(layout)).toBeLessThanOrEqual(layout.navTop - 8);
+  }
+});
+
 test("compact owner dashboard keeps card density and avoids horizontal overflow", async ({ page }, testInfo) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/workspace/ops/system"; });

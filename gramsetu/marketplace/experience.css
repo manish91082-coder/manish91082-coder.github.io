@@ -730,3 +730,17 @@
 
 /* Contrast-safe note text inside white workspace cards. */
 .gs-card .gs-form-note{color:#55421F!important}
+
+
+/* MP master directory: readable compact labels and safe-area-aware feedback. */
+.gs-mp-note{font-size:10px!important;line-height:1.5!important}
+.gs-mp-master-metrics span{font-size:10px}
+.gs-mp-directory-table th,.gs-mp-directory-table td{font-size:10.5px;line-height:1.4}
+.gs-mp-directory-table .gs-action{font-size:10px}
+.gs-mp-code{font-size:9.5px}
+.gs-mp-detail-head small,.gs-mp-detail-head span{font-size:9.5px}
+.gs-mp-detail-columns li{font-size:10px;line-height:1.45}
+.gs-mp-detail-columns li small{font-size:9px}
+@media(max-width:760px){
+  .gs-toast{right:12px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}
+}
