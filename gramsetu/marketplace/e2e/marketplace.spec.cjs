@@ -370,8 +370,8 @@ test("owner admin master directory and franchise territory dashboards are popula
   await expect(owner.locator("[data-gs-mp-master-detail]")).toContainText("4 विकासखंड");
   await expect(owner.locator("[data-gs-mp-master-detail]")).toContainText("10 तहसील");
   await owner.locator("[data-gs-mp-master-search]").fill("Dhar");
-  await expect(owner.locator("[data-gs-mp-master-row:visible]")).toHaveCount(1);
-  await expect(owner.locator("[data-gs-mp-master-row:visible]")).toContainText("Dhar");
+  await expect(owner.locator("[data-gs-mp-master-row]:not([hidden])")).toHaveCount(1);
+  await expect(owner.locator("[data-gs-mp-master-row]:not([hidden])")).toContainText("Dhar");
 
   await page.evaluate(() => { location.hash = "#/workspace/franchise/territories"; });
   const franchise = page.locator('[data-role-demo="franchise"]');
