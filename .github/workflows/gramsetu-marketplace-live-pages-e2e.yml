@@ -92,7 +92,7 @@ jobs:
           done
           grep -q 'lang="hi"' /tmp/gramsetu-live-index.html
           grep -q 'experience.js' /tmp/gramsetu-live-index.html
-          for asset in styles.css experience.css app.js experience.js registrations.js catalogue-v0.5.json image-review-manifest.json legacy-hosted-image-manifest.json registration-payload.schema.json manifest.webmanifest icon.svg sw.js; do
+          for asset in styles.css experience.css app.js experience.js registrations.js catalogue-v0.5.json image-review-manifest.json legacy-hosted-image-manifest.json registration-payload.schema.json mp-administrative-master-v1.json manifest.webmanifest icon.svg sw.js; do
             status="$(curl --silent --show-error -o /dev/null -w '%{http_code}' "${GRAMSETU_BASE_URL}${asset}")"
             if [ "$status" != "200" ]; then
               echo "Live asset ${asset} returned HTTP ${status}"
