@@ -306,11 +306,14 @@ test("MP LGD master loads with complete district, development-block and sub-dist
   const master = await page.evaluate(async () => {
     const response = await fetch("./mp-administrative-master-v1.json", { cache:"no-store" });
     const data = await response.json();
+    const catalogueResponse = await fetch("./catalogue-v0.5.json", { cache:"no-store" });
+    const catalogue = await catalogueResponse.json();
     const districtCodes = new Set(data.districts.map(item => item.code));
     const blockCodes = new Set(data.blocks.map(item => item.code));
     const subdistrictCodes = new Set(data.subdistricts.map(item => item.code));
     return {
       status:response.status,
+      catalogueStatus:catalogueResponse.status,
       summary:data.summary,
       uniqueDistricts:districtCodes.size,
       uniqueBlocks:blockCodes.size,
@@ -331,6 +334,7 @@ test("MP LGD master loads with complete district, development-block and sub-dist
   });
   expect(master).toEqual({
     status:200,
+    catalogueStatus:200,
     summary:{districts:55,blocks:313,subdistricts:445},
     uniqueDistricts:55,
     uniqueBlocks:313,
