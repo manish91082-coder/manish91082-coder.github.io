@@ -184,6 +184,8 @@ test("accessibility audit evidence covers home, join, all five registration jour
     { name:"partner", hash:"#/apply/partner" },
     { name:"delivery", hash:"#/apply/delivery" },
     { name:"franchise", hash:"#/apply/franchise" },
+    { name:"producer-product-context", hash:"#/apply/producer?product_id=MP-0001", productContext:true },
+    { name:"seller-product-context", hash:"#/apply/seller?product_id=MP-0001", productContext:true },
     { name:"customer-workspace", hash:"#/workspace/customer" },
     { name:"producer-workspace", hash:"#/workspace/producer/application" },
     { name:"seller-workspace", hash:"#/workspace/seller/application" },
@@ -197,6 +199,7 @@ test("accessibility audit evidence covers home, join, all five registration jour
   for (const route of routes) {
     await page.evaluate(value => { location.hash = value; }, route.hash);
     await expect(page.locator("#app-main").first()).toBeVisible();
+    if (route.productContext) await expect(page.locator("[data-gs-product-context]")).toBeVisible();
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     reports.push({
       route:route.name,
