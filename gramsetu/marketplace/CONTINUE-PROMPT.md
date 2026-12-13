@@ -296,29 +296,34 @@ Three discovery divisions; global search/filters/pagination; 55-district directo
 
 No live registration, DB writes, real seller activation, payments, orders, courier, payouts or AI provider is enabled. Rights-cleared/seller-photo-verified/production-eligible images remain zero. Migration 0004 remains proposed and unapplied. Never merge the V7 image pipeline or alter gramsetu/index.html from this marketplace stream. production_ready=false.
 
-## Latest accepted feature-branch checkpoint — MP LGD + dashboard defaults, 13 December 2026
+## Latest verified GramSetu checkpoint — MP LGD + compact dashboards merged and live, 13 December 2026
 
-**Branch:** `gramsetu-mp-master-data-compact-dashboard-v1`  
-**Exact tested SHA:** `e1209fb8fba980297c1b8f59eeabccf8efd38f83`  
-**Source Browser QA:** [run 49125151666](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49125151666) — 106/106 Desktop + Mobile Chromium executions passed.  
-**Artifact:** 16680668496. Axe inspected: Desktop 19 routes / 0 violations; Mobile 19 routes / 0 violations.
+- Repository: https://github.com/manish91082-coder/manish91082-coder.github.io
+- Main branch; PR [#10 merged](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/10).
+- Application merge SHA: `1dfc82031e7ea0f4858e00f09c220df2efc1b5a1`.
+- Public marketplace: https://manish91082-coder.github.io/gramsetu/marketplace/
+- Pages deployment [49129511615](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129511615): SUCCESS on exact merge SHA.
+- Main source Playwright [49129512941](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129512941): 106/106 Desktop + Mobile Chromium executions passed; artifact 16683035900.
+- Live Pages Playwright [49129512862](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129512862): 106/106 passed against the deployed public URL after exact-SHA and HTTP 200 asset checks; artifact 16682682612.
+- Both source and live Axe: 19 Desktop routes / 0 violations; 19 Mobile routes / 0 violations.
 
-### Added and verified
-- MP LGD master JSON: 55 districts, 313 development blocks and 445 sub-districts/tehsils; state code 23; snapshot date 07Dec2026.
-- District → block and district → sub-district selectors are integrated with the Ops/Admin Master Directory, Franchise, Producer, Seller/Product Owner, Partner, Customer and all five registration journeys.
-- Ujjain district and Madhya Pradesh state defaults are set. Child lists populate for the selected district and are not automatically assigned to a person or organisation.
-- Every district's exact block/tehsil list passes comparison in Owner/Admin and Franchise browser tests.
-- Compact layout and mobile toast spacing fixes are tested.
+### MP administrative master
 
-### Release state
-This is feature-branch source acceptance only. PR merge, exact-SHA Pages deployment and a separate live Pages Playwright/Axe run remain pending. The existing public main site is not updated by this branch yet.
+- Asset: `gramsetu/marketplace/mp-administrative-master-v1.json`.
+- State code 23; 55 districts, 313 development blocks and 445 sub-districts/tehsils. Snapshot 07Dec2026; extracted 13Dec2026; official LGD authority and independent mirror attribution are recorded.
+- Data checks: 55/55 catalogue district names match, codes are unique, no duplicate UI names, no missing required fields, no orphan children and no per-district count drift.
+- Integrated into Ops/Admin Master Directory, Franchise, Producer, Seller/Product Owner, Partner/Delivery, Customer and all five registration journeys.
+- Default state: Madhya Pradesh. Default initial district: Ujjain. Block/tehsil lists are fully populated per district but left unselected until the user chooses the correct location.
 
-### Immediate next actions
-1. Create/review PR from `gramsetu-mp-master-data-compact-dashboard-v1` into `main`; preserve the exact tested application SHA and inspect the full diff.
-2. Merge only after the docs-inclusive branch head passes its own exact-head source QA.
-3. Verify the resulting main SHA has a successful GitHub Pages deployment and live Pages Desktop/Mobile browser suite; inspect live Axe artifacts.
-4. Update project status/continuity with the merge SHA and exact deployment/live run IDs.
-5. Continue manual owner UX, physical-device Android/iOS, WebKit/Safari and manual assistive-technology checks.
-6. Keep backend R1 separate: no anonymous DB writes, no migration 0004, no live registration, no serviceability, no live territory assignment, no commerce launch.
+### Frontend and dashboards
 
-Guardrails unchanged: never edit `gramsetu/index.html`, V7 image-pipeline workflows/manifests/workers, `gramsetu/CONTINUITY.md`, `gramsetu/status.json`, or Neon orchestration from this marketplace branch. No TinyFish or paid browser runner. `production_ready=false`.
+The 3-division storefront, search/filter/pagination, 55-district discovery, five 5-step registration journeys, six workspaces/46 tabs, 12 Ops/Admin modules, provenance/preview boundaries and compact responsive dashboard layout remain merged. Master directory and franchise screenshots plus both Axe route JSON files were inspected from the final live artifact.
+
+### Next execution
+
+1. Complete manual owner UX review and record accepted/deferred visual changes.
+2. Complete physical Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target validation. Automated Chromium emulation is not physical-device certification.
+3. Only after separate backend phase approval, plan secure authentication, server-side registration intake, schema validation, idempotency, RLS/RBAC, reviewer audit events and private evidence storage/retention.
+4. Keep production commerce, live seller activation, origin approval, serviceability, territory assignment, payments, orders and payout disabled until separate gates pass.
+
+Guardrails: no TinyFish or paid browser service; no Neon writes or migration 0004 in this frontend phase; do not edit `gramsetu/index.html` or the V7 image pipeline, `gramsetu/CONTINUITY.md`, `gramsetu/status.json` or `NEXT-EXECUTION-1000-IMAGE-PLAN.md`. `production_ready=false`.

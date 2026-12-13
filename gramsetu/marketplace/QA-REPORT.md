@@ -492,3 +492,27 @@ The release is still a frontend simulation. production_ready=false. Authenticati
 
 ### Release boundary
 The administrative master is a static, versioned reference dataset. It is not live serviceability, village origin verification or franchise territory allocation. Workspaces and dashboard actions remain session-only; real authentication, backend writes, verified profiles, live price/stock/orders/payments and secure RBAC/RLS remain unimplemented. `production_ready=false`.
+
+
+## MP LGD administrative master + compact dashboards — main and live acceptance, 13 December 2026
+
+**PR:** [#10 merged](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/10)  
+**Main merge SHA:** `1dfc82031e7ea0f4858e00f09c220df2efc1b5a1`  
+**Pages deployment:** [49129511615](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129511615) — SUCCESS on exact SHA.
+
+### Playwright results
+- Main source suite [49129512941](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129512941): **106 passed / 0 failed** (53 scenarios × Desktop + Mobile Chromium); artifact [16683035900](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129512941/artifacts/16683035900).
+- Live public Pages suite [49129512862](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129512862): **106 passed / 0 failed** (same suite against the deployed URL); artifact [16682682612](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129512862/artifacts/16682682612).
+- The live workflow verified a successful Pages deployment for the exact SHA and HTTP 200 for the storefront shell, all static app assets and the MP administrative master JSON before browser tests.
+- Source and live Axe reports each cover 19 routes on Desktop and 19 on Mobile; **zero violations** in all four reports. Both artifacts were downloaded; route-level JSON and dashboard screenshots were inspected.
+
+### Master data integrity and UI coverage
+- MP master snapshot: state code 23; 55 districts, 313 development blocks, 445 sub-districts/tehsils; snapshot 07Dec2026; official LGD attribution with independent mirror identified.
+- Static integrity: exact catalogue district match 55/55; 55 unique district codes, 313 unique block codes, 445 unique sub-district codes; zero duplicate UI names/codes, missing required fields, orphan blocks/sub-districts or district count drift.
+- All 55 districts' exact block and sub-district name arrays are compared in both Ops/Admin and Franchise views.
+- All five registration journeys verify Madhya Pradesh and Ujjain defaults, all 55 district options and district-dependent child lists. Customer, Producer, Seller, Partner and Franchise dashboard location surfaces verify locality defaults and dependent selectors.
+- Operations coverage includes a searchable Owner/Admin Master Directory; per-district LGD codes, block/tehsil counts, detail panels; franchise territory selectors; compact owner dashboard checks and fixed-mobile-navigation toast separation.
+- Compactness checks enforce no horizontal overflow, bounded card padding and dashboard heading size while preserving minimum master-data text size.
+
+### Release boundary
+The master is a static, dated LGD reference snapshot, not a live government API. Workspaces and actions remain session-only demonstrations; no authenticated persistence, application intake, verified producer/seller, origin proof, serviceability, territory assignment, checkout, orders, payment or AI runtime is enabled. Physical Android/iOS, WebKit/Safari and manual assistive-technology review remain open. `production_ready=false`.

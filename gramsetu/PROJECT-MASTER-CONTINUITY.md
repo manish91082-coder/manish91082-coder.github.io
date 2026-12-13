@@ -4,7 +4,7 @@
 **Product scope:** Madhya Pradesh 3-division B2C commerce (Village-Origin, MP Local Special Foods, MP Arts/Crafts/Handloom) + producer network + territorial franchise/last-mile ecosystem + AI-assisted operations  
 **Owner:** Project owner  
 **Delivery lead:** ChatGPT project execution lead  
-**Status date:** 11 December 2026  
+**Status date:** 13 December 2026  
 **Canonical repository:** \`manish91082-coder/manish91082-coder.github.io\`  
 **Canonical project directory:** \`/gramsetu/\`  
 **Production target URL (existing image-operations site):** https://manish91082-coder.github.io/gramsetu/  
@@ -654,3 +654,28 @@ Ujjain is the default district and Madhya Pradesh is the default state. Block an
 
 ### State and next gate
 This is accepted source-branch work pending PR review/merge, exact-SHA GitHub Pages deployment and a distinct live Pages browser/Axe run. It remains a frontend simulation: no authentication, server persistence, real producer/seller profile, verified origin, serviceability, territory assignment, checkout, orders or payments. The separate legacy image dashboard and V7 pipeline are unchanged. `production_ready=false`.
+
+
+## 21. MP LGD Master + compact role dashboards merged and live — 13 December 2026
+
+**Merged PR:** [#10](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/10)  
+**Feature branch:** `gramsetu-mp-master-data-compact-dashboard-v1`  
+**Main merge SHA:** `1dfc82031e7ea0f4858e00f09c220df2efc1b5a1`  
+**Public marketplace:** https://manish91082-coder.github.io/gramsetu/marketplace/
+
+### Deployment and browser acceptance
+- GitHub Pages deployment [49129511615](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129511615): SUCCESS on exact merge SHA.
+- Main source Playwright [49129512941](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129512941): **106/106 passed**, Desktop + Mobile Chromium; artifact [16683035900](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129512941/artifacts/16683035900).
+- Live GitHub Pages Playwright [49129512862](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129512862): **106/106 passed**, after exact-deployment SHA check and HTTP 200 asset smoke including `mp-administrative-master-v1.json`; artifact [16682682612](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129512862/artifacts/16682682612).
+- Both source and live Axe evidence: 19 Desktop routes / 0 violations; 19 Mobile routes / 0 violations. Live screenshots for Owner/Admin Master Directory and Franchise territory surfaces were downloaded and inspected.
+
+### Administrative master and defaults
+- LGD-sourced static reference snapshot: Madhya Pradesh state code 23, **55 districts, 313 development blocks and 445 sub-districts/tehsils**; snapshot date 07Dec2026, extracted 13Dec2026, GODL-India metadata. The app identifies the official LGD authority and the independent data mirror.
+- Reconciliation: 55/55 catalogue district UI names match; unique district/block/sub-district codes; zero duplicate codes, orphan children, missing required fields or per-district count mismatches.
+- Ops/Admin Owner Control Room: searchable 55-district directory, LGD codes, block/tehsil counts and district detail.
+- Franchise, Producer, Seller/Product Owner, Partner/Delivery, Customer and all five registration journeys use the master-backed dependent district → block and district → sub-district controls.
+- State default is Madhya Pradesh; initial district is Ujjain. Dependent block/tehsil options populate but remain unselected until the applicant/operator chooses the real location. A locality selection does not establish origin, identity, serviceability or franchise entitlement.
+- Dashboard/table density was tightened; mobile overflow and toast separation from the fixed bottom navigation are tested.
+
+### Remaining gates and boundaries
+Physical Android/iOS, WebKit/Safari and manual screen-reader/keyboard/reduced-motion/touch-target/owner UX review remain open. This is still a static reference-data and session-only frontend preview: no authenticated backend persistence, live registration intake, seller/origin approval, serviceability, territory assignment, checkout, orders, payments, payouts or production AI. Keep `production_ready=false`. Do not change `gramsetu/index.html`, V7 image-pipeline workflows/manifests/workers, Neon orchestration or migration 0004 within this frontend stream.

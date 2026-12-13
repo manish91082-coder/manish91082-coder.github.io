@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.8",
+  "status_version": "0.5.9",
   "status_date": "2026-12-13",
-  "overall_status": "MP_LGD_MASTER_55_DISTRICTS_313_BLOCKS_445_SUBDISTRICTS_INTEGRATED; FEATURE_BRANCH_SOURCE_QA_106_OF_106_PASS; AXE_19_ROUTES_PER_VIEWPORT_ZERO; PENDING_PR_AND_MAIN_LIVE_DEPLOYMENT; PRODUCTION_READY_FALSE",
+  "overall_status": "MP_LGD_MASTER_AND_COMPACT_DASHBOARDS_MERGED_MAIN_AND_LIVE; 55_DISTRICTS_313_BLOCKS_445_SUBDISTRICTS; SOURCE_AND_LIVE_106_OF_106_PASS; AXE_19_ROUTES_PER_VIEWPORT_ZERO; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -20,7 +20,7 @@
       "path": "gramsetu/marketplace/",
       "expected_url": "https://manish91082-coder.github.io/gramsetu/marketplace/",
       "source_branch": "main",
-      "source_commit": "7da83efd0471475074e4451a0374ac9b8d872d29",
+      "source_commit": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
       "release_type": "WORLD_CLASS_THREE_DIVISION_MARKETPLACE_FIVE_REGISTRATION_JOURNEYS_SIX_WORKSPACES_OPS_ADMIN; FRONTEND_SIMULATION_ONLY_NOT_LIVE_COMMERCE",
       "static_files": [
         "index.html",
@@ -44,7 +44,7 @@
         "gramsetu/marketplace/QA-REPORT.md",
         "gramsetu/marketplace/FRONTEND-IMPLEMENTATION-REPORT-v1.0.md"
       ],
-      "public_http_status": "PAGES_DEPLOYMENT_SUCCESS_49104654110; MAIN_SOURCE_BROWSER_QA_49104655683_92_OF_92; LIVE_PAGES_BROWSER_QA_49104655719_92_OF_92; AXE_DESKTOP_17_AND_MOBILE_17_ZERO_VIOLATIONS",
+      "public_http_status": "PAGES_DEPLOYMENT_SUCCESS_49129511615; MAIN_SOURCE_BROWSER_QA_49129512941_106_OF_106; LIVE_PAGES_BROWSER_QA_49129512862_106_OF_106; AXE_19_DESKTOP_AND_19_MOBILE_ZERO_VIOLATIONS",
       "published_to_main": true,
       "checkout_enabled": false,
       "auth_enabled": false,
@@ -54,31 +54,78 @@
       "courier_enabled": false,
       "production_state": "FRONTEND_SIMULATION_ONLY_NOT_PRODUCTION_READY",
       "latest_release": {
-        "pr": 9,
-        "merge_sha": "7da83efd0471475074e4451a0374ac9b8d872d29",
-        "pages_deployment_run": 49104654110,
-        "source_browser_run": 49104655683,
-        "source_artifact_id": 16672560898,
-        "live_pages_browser_run": 49104655719,
-        "live_artifact_id": 16672017727,
-        "executions": 92,
+        "pr": 10,
+        "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/10",
+        "merge_sha": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
+        "feature_branch": "gramsetu-mp-master-data-compact-dashboard-v1",
+        "pages_deployment_run": 49129511615,
+        "source_browser_run": 49129512941,
+        "source_browser_result": "106_PASSED_0_FAILED",
+        "source_artifact_id": 16683035900,
+        "live_pages_browser_run": 49129512862,
+        "live_browser_result": "106_PASSED_0_FAILED",
+        "live_artifact_id": 16682682612,
+        "playwright_scenarios": 53,
+        "executions_per_environment": 106,
         "axe": {
-          "desktop_routes": 17,
+          "desktop_routes": 19,
           "desktop_violations": 0,
-          "mobile_routes": 17,
+          "mobile_routes": 19,
           "mobile_violations": 0
         },
         "live_axe": {
-          "desktop_routes": 17,
+          "desktop_routes": 19,
           "desktop_violations": 0,
-          "mobile_routes": 17,
+          "mobile_routes": 19,
           "mobile_violations": 0
-        }
+        },
+        "lgd": {
+          "source": "Ministry of Panchayati Raj — Local Government Directory",
+          "source_url": "https://lgdirectory.gov.in/",
+          "mirror_url": "https://github.com/shrinivas-sn/india-lgd-index-api",
+          "snapshot_date": "07Dec2026",
+          "extracted_at": "2026-12-13",
+          "licence": "GODL-India",
+          "state": "Madhya Pradesh",
+          "state_code": "23",
+          "districts": 55,
+          "blocks": 313,
+          "subdistricts": 445
+        },
+        "data_integrity": {
+          "catalogue_district_match": 55,
+          "unique_district_codes": 55,
+          "unique_block_codes": 313,
+          "unique_subdistrict_codes": 445,
+          "duplicate_district_names": 0,
+          "duplicate_codes": 0,
+          "orphan_blocks": 0,
+          "orphan_subdistricts": 0,
+          "district_count_mismatches": 0,
+          "missing_required_fields": 0
+        },
+        "integrated_surfaces": [
+          "Ops/Admin Owner Control Room Master Directory",
+          "Franchise overview and territory",
+          "Producer overview and profile",
+          "Seller/Product Owner overview and service area",
+          "Partner/Delivery overview and coverage",
+          "Customer area preference",
+          "All five registration journeys"
+        ],
+        "defaults": {
+          "state": "Madhya Pradesh",
+          "district": "Ujjain",
+          "block": "Populated for selected district; not auto-selected",
+          "subdistrict": "Populated for selected district; not auto-selected"
+        },
+        "preview_boundary": "Session-only frontend simulation. No authentication, server persistence, verified seller/origin, serviceability, territory assignment, checkout, orders, payments or production AI.",
+        "production_ready": false
       }
     },
     "latest_main_sha_after_frontend_preview": "2b10aafef54e438c663d466d459cbc8bd654de33",
     "existing_image_operations_dashboard_blob_sha": "41821316795ecbf3a7d82af4286c28c212b26043",
-    "latest_main_sha_before_this_status_update": "7da83efd0471475074e4451a0374ac9b8d872d29",
+    "latest_main_sha_before_this_status_update": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
     "latest_main_sha_after_visual_audit": "edb45796851a8b39ddd5b77fcc8add189a03236c",
     "latest_main_sha_before_registration_docs": "c9f3041e2a127b166bda4fc88d607f46421b7bb1",
     "latest_main_sha_after_registration_merge": "c9f3041e2a127b166bda4fc88d607f46421b7bb1",
@@ -92,7 +139,9 @@
       "master_continuity_commit": "1c053bf4def29e81e618c32f761feb3bf1e36f0c",
       "documentation_checkpoint_main_sha": "90dd6fc6a3b48a495b2c9a154695b251713eabf3"
     },
-    "latest_main_sha_after_world_class_frontend_release": "7da83efd0471475074e4451a0374ac9b8d872d29"
+    "latest_main_sha_after_world_class_frontend_release": "7da83efd0471475074e4451a0374ac9b8d872d29",
+    "latest_main_sha_after_mp_master_dashboard_release": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
+    "latest_mp_master_dashboard_release_pr": 10
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -191,9 +240,9 @@
     {
       "id": "WS-PRODUCT",
       "name": "Consumer marketplace and product experience",
-      "status": "THREE_DIVISION_FRONTEND_MAIN_RELEASED; MP_LGD_ADMIN_MASTER_55_313_445_FEATURE_BRANCH_QA_106_OF_106; LIVE_PAGES_DEPLOYMENT_PENDING",
-      "current_phase": "MP_MASTER_AND_ROLE_DASHBOARD_RELEASE",
-      "next_action": "Merge the accepted feature branch through PR, verify exact-SHA Pages deployment and live browser suite, then complete manual owner/device acceptance."
+      "status": "THREE_DIVISION_MARKETPLACE_PLUS_MP_LGD_MASTER_55_313_445_MERGED_MAIN; PAGES_DEPLOYED; SOURCE_AND_LIVE_106_OF_106_PASS; AXE_19_PER_VIEWPORT_ZERO; BACKEND_NOT_CONNECTED",
+      "current_phase": "FRONTEND_RELEASE_ACCEPTED_MANUAL_OWNER_REVIEW_NEXT",
+      "next_action": "Complete manual owner UX, physical Android/iOS, WebKit/Safari and assistive-technology review; backend remains a separate approval-gated phase."
     },
     {
       "id": "WS-PLATFORM",
@@ -205,16 +254,16 @@
     {
       "id": "WS-PRODUCER",
       "name": "Producer, seller and product verification",
-      "status": "FIVE_ROLE_REGISTRATION_FORMS_AND_PRODUCER_OVERVIEW_PROFILE_HAVE_MP_LGD_DISTRICT_BLOCK_SUBDISTRICT_SELECTORS; BRANCH_QA_ACCEPTED; LIVE_INTAKE_DISABLED",
+      "status": "PRODUCER_AND_SELLER_ROLE_DASHBOARDS_AND_ALL_FIVE_REGISTRATIONS_USE_MP_LGD_MASTER; MAIN_AND_LIVE_106_OF_106_PASS; LIVE_INTAKE_DISABLED",
       "current_phase": "P1/P4",
-      "next_action": "After main/live release, complete manual UX review, then separately approved secure backend intake and human producer/origin verification."
+      "next_action": "Manual UX acceptance, then separately approved secure authenticated intake and human producer/origin verification."
     },
     {
       "id": "WS-FRANCHISE",
       "name": "Territorial franchise and local fulfilment network",
-      "status": "FRANCHISE_OVERVIEW_AND_TERRITORY_WORKSPACE_HAVE_MP_LGD_DEPENDENT_SELECTORS; 55_DISTRICT_DIRECTORY; BRANCH_QA_ACCEPTED; NO_TERRITORY_ALLOCATION",
+      "status": "FRANCHISE_TERRITORY_DASHBOARD_HAS_55_DISTRICT_DEPENDENT_BLOCK_AND_SUBDISTRICT_DIRECTORY; MAIN_AND_LIVE_QA_ACCEPTED; NO_TERRITORY_ASSIGNMENT",
       "current_phase": "P1/P6",
-      "next_action": "After main/live release, complete territory-owner UX acceptance and separately design verified, secure territory review. No fee/ROI/assignment."
+      "next_action": "Complete franchise-owner manual UX acceptance; then design secure, human-reviewed territory approval separately. No fee/ROI/exclusivity promise."
     },
     {
       "id": "WS-IMAGE",
@@ -233,9 +282,9 @@
     {
       "id": "WS-RELEASE",
       "name": "Security, QA, pilot and production deployment",
-      "status": "PR9_MAIN_DEPLOYMENT_ACCEPTED; MP_MASTER_FEATURE_BRANCH_106_OF_106_PASS; AXE_19_PER_VIEWPORT_ZERO; PR_AND_LIVE_PAGES_GATES_PENDING",
-      "current_phase": "P2_004_MANUAL_ACCEPTANCE",
-      "next_action": "Create/review PR for accepted MP master branch, merge, verify exact-SHA Pages deployment and live Playwright/Axe evidence; physical-device and backend gates remain open."
+      "status": "PR10_MERGED_MAIN_1DFC820; PAGES_DEPLOYMENT_SUCCESS_49129511615; SOURCE_AND_LIVE_106_OF_106_PASS; AXE_19_ROUTES_ZERO; MANUAL_AND_BACKEND_GATES_OPEN",
+      "current_phase": "P2_004_MANUAL_OWNER_AND_DEVICE_ACCEPTANCE",
+      "next_action": "Record owner UX, physical Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target review; keep production transactions disabled."
     },
     {
       "id": "WS-DATA",
@@ -245,8 +294,8 @@
     },
     {
       "id": "WS-REGISTRATION",
-      "status": "FIVE_REGISTRATION_JOURNEYS_INCLUDE_MP_LGD_DISTRICT_BLOCK_AND_SUBDISTRICT_SELECTORS; FEATURE_BRANCH_QA_106_OF_106; LIVE_SUBMISSION_DISABLED",
-      "next_action": "Manual UX/accessibility/device review, then separate backend R1 for authenticated registration intake, server-side schema validation, idempotency, RLS, reviewer events, private document storage and retention/deletion.",
+      "status": "FIVE_REGISTRATION_JOURNEYS_HAVE_MP_LGD_DISTRICT_BLOCK_SUBDISTRICT_SELECTORS; MAIN_AND_LIVE_106_OF_106_PASS; LIVE_SUBMISSION_DISABLED",
+      "next_action": "Manual UX/accessibility/device review; then separate backend R1 for authenticated intake, server validation, idempotency, RLS, reviewer events and private evidence retention.",
       "guardrails": [
         "No real registration data through current UI",
         "No public/anonymous database insert",
@@ -290,22 +339,19 @@
   ],
   "next_execution": {
     "step_id": "P2-004",
-    "title": "Manual accessibility acceptance, owner UX review and physical-device validation",
+    "title": "Manual owner UX, physical-device and assistive-technology acceptance; then separately approved backend R1",
     "actions": [
-      "Review Axe findings and fix or track every high-impact issue.",
-      "Manually validate screen-reader labels, keyboard focus, colour contrast, Devanagari legibility, reduced motion and touch targets across Home, Join hub, five forms and workspaces.",
-      "Collect owner UX feedback on Hindi labels, division/category hierarchy, compact font/spacing, form wording and registration entry points.",
-      "Validate physical Android/iOS devices and WebKit/Safari where available.",
-      "After P2-004, plan backend R1: authenticated intake API, auth-derived identity, server-side JSON Schema validation, idempotency, RLS, reviewer events, narrow status/withdrawal RPCs, private document storage and retention/deletion controls.",
-      "Keep live submissions, approvals, territory assignments, payments and production operations disabled until separate gates pass."
+      "Review the merged MP Master Directory and compact storefront/dashboard hierarchy with the project owner.",
+      "Complete manual keyboard/focus, screen-reader, Devanagari readability, contrast, reduced-motion and touch-target checks.",
+      "Test physical Android/iOS and WebKit/Safari; keep Chromium emulation distinct from physical-device evidence.",
+      "Only after separate backend phase approval, design authenticated intake, server-side schema validation, idempotency, strict RLS/RBAC, reviewer events and private evidence storage/retention.",
+      "Keep live applicant submission, seller/origin approvals, inventory, serviceability, territory assignment, checkout, payments and fulfilment disabled until separate security/legal/operational gates pass."
     ],
     "done_when": [
-      "Axe findings reviewed and high-impact issues fixed or tracked.",
-      "Manual keyboard/screen-reader/contrast/Devanagari/reduced-motion/touch-target audit recorded.",
-      "Owner UX feedback and accepted/deferred changes recorded.",
-      "Physical-device and WebKit evidence completed or tracked.",
-      "Backend and migration receive separate design/security review and development-branch tests before application.",
-      "production_ready remains false."
+      "Owner UX and manual accessibility findings are recorded with fixes/deferrals.",
+      "Physical-device and WebKit/Safari evidence is completed or explicitly tracked.",
+      "Backend/security/legal/commercial phases receive separate approval and exact test evidence.",
+      "production_ready remains false until live-commerce gates are independently accepted."
     ]
   },
   "decisions": [
@@ -365,7 +411,8 @@
     "11 Dec 2026: public fetch after Pages deploy succeeded for marketplace Experience v2 CSS/JS and image-review manifest. Main browser QA uses checked-out main via local Pages mirror; Pages workflow independently confirms deployment.",
     "11 Dec 2026: 28 visual QA image candidates remain PENDING_REVIEW for rights, human-approved 0, production-eligible 0; Operations preview only.",
     "11 Dec 2026: legacy image-operations dashboard SHA 41821316795ecbf3a7d82af4286c28c212b26043 unchanged; image pipeline workstream remains isolated and unmodified.",
-    "13 Dec 2026: MP administrative master and compact dashboard update validated on feature branch e1209fb8fba980297c1b8f59eeabccf8efd38f83 with Playwright 106/106 and Axe 19 Desktop + 19 Mobile routes / zero violations. PR and live Pages checks remain pending; no production readiness claim."
+    "13 Dec 2026: MP administrative master and compact dashboard update validated on feature branch e1209fb8fba980297c1b8f59eeabccf8efd38f83 with Playwright 106/106 and Axe 19 Desktop + 19 Mobile routes / zero violations. PR and live Pages checks remain pending; no production readiness claim.",
+    "13 Dec 2026: PR #10 merged MP LGD master and compact role dashboards as 1dfc82031e7ea0f4858e00f09c220df2efc1b5a1. Pages deployment 49129511615 succeeded; source QA 49129512941 and live Pages QA 49129512862 both passed 106/106; artifacts 16683035900 / 16682682612; source and live Axe 19 Desktop + 19 Mobile routes, zero violations."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
@@ -494,7 +541,7 @@
   "marketplace_development": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
     "branch": "main",
-    "latest_verified_head": "7da83efd0471475074e4451a0374ac9b8d872d29",
+    "latest_verified_head": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
     "merged_to_main": true,
     "deployed": true,
     "workspace": "gramsetu/marketplace/",
@@ -619,72 +666,143 @@
       "auth": "NOT_CONNECTED",
       "live_intake": "NOT_ENABLED"
     },
-    "release_pr": 9,
+    "release_pr": 10,
     "latest_release": {
-      "merge_sha": "7da83efd0471475074e4451a0374ac9b8d872d29",
-      "pr": 9,
-      "pages_deployment_run": 49104654110,
-      "source_browser_run": 49104655683,
-      "source_browser_result": "92_PASSED_0_FAILED",
-      "source_artifact_id": 16672560898,
-      "live_browser_run": 49104655719,
-      "live_browser_result": "92_PASSED_0_FAILED",
-      "live_artifact_id": 16672017727,
-      "axe_desktop": "17_ROUTES_ZERO_VIOLATIONS",
-      "axe_mobile": "17_ROUTES_ZERO_VIOLATIONS",
-      "production_ready": false
-    },
-    "pending_feature_branch": {
-      "branch": "gramsetu-mp-master-data-compact-dashboard-v1",
-      "tested_sha": "e1209fb8fba980297c1b8f59eeabccf8efd38f83",
-      "browser_qa_run": 49125151666,
-      "browser_qa_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49125151666",
-      "browser_qa_result": "106_PASSED_0_FAILED",
-      "artifact_id": 16680668496,
-      "desktop_axe": {
-        "routes": 19,
-        "violations": 0
+      "pr": 10,
+      "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/10",
+      "merge_sha": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
+      "feature_branch": "gramsetu-mp-master-data-compact-dashboard-v1",
+      "pages_deployment_run": 49129511615,
+      "source_browser_run": 49129512941,
+      "source_browser_result": "106_PASSED_0_FAILED",
+      "source_artifact_id": 16683035900,
+      "live_pages_browser_run": 49129512862,
+      "live_browser_result": "106_PASSED_0_FAILED",
+      "live_artifact_id": 16682682612,
+      "playwright_scenarios": 53,
+      "executions_per_environment": 106,
+      "axe": {
+        "desktop_routes": 19,
+        "desktop_violations": 0,
+        "mobile_routes": 19,
+        "mobile_violations": 0
       },
-      "mobile_axe": {
-        "routes": 19,
-        "violations": 0
+      "live_axe": {
+        "desktop_routes": 19,
+        "desktop_violations": 0,
+        "mobile_routes": 19,
+        "mobile_violations": 0
       },
       "lgd": {
-        "state": "Madhya Pradesh",
-        "state_code": "23",
         "source": "Ministry of Panchayati Raj — Local Government Directory",
         "source_url": "https://lgdirectory.gov.in/",
-        "source_snapshot_date": "07Dec2026",
+        "mirror_url": "https://github.com/shrinivas-sn/india-lgd-index-api",
+        "snapshot_date": "07Dec2026",
         "extracted_at": "2026-12-13",
-        "data_license": "GODL-India",
+        "licence": "GODL-India",
+        "state": "Madhya Pradesh",
+        "state_code": "23",
         "districts": 55,
-        "development_blocks": 313,
+        "blocks": 313,
         "subdistricts": 445
       },
       "data_integrity": {
+        "catalogue_district_match": 55,
         "unique_district_codes": 55,
         "unique_block_codes": 313,
         "unique_subdistrict_codes": 445,
-        "missing_required_fields": 0,
+        "duplicate_district_names": 0,
+        "duplicate_codes": 0,
         "orphan_blocks": 0,
         "orphan_subdistricts": 0,
-        "duplicate_codes": 0,
-        "duplicate_block_names_within_district": 0,
-        "duplicate_subdistrict_names_within_district": 0,
-        "district_count_mismatches": 0
+        "district_count_mismatches": 0,
+        "missing_required_fields": 0
       },
       "integrated_surfaces": [
-        "Ops/Admin Master Directory",
-        "Ops control-room master metrics and quick link",
-        "Franchise overview and territory request",
+        "Ops/Admin Owner Control Room Master Directory",
+        "Franchise overview and territory",
         "Producer overview and profile",
-        "Seller/product-owner overview and service area",
-        "Partner overview and coverage",
+        "Seller/Product Owner overview and service area",
+        "Partner/Delivery overview and coverage",
         "Customer area preference",
-        "All five registration journeys (Producer, Seller, Partner, Delivery, Franchise)"
+        "All five registration journeys"
       ],
-      "default_policy": "District defaults to Ujjain; Madhya Pradesh state defaults in registration. Block and sub-district lists are populated and district-dependent but are not auto-selected, avoiding invented applicant/site data.",
-      "publication_state": "FEATURE_BRANCH_QA_ACCEPTED_PENDING_PR_AND_MAIN_DEPLOYMENT",
+      "defaults": {
+        "state": "Madhya Pradesh",
+        "district": "Ujjain",
+        "block": "Populated for selected district; not auto-selected",
+        "subdistrict": "Populated for selected district; not auto-selected"
+      },
+      "preview_boundary": "Session-only frontend simulation. No authentication, server persistence, verified seller/origin, serviceability, territory assignment, checkout, orders, payments or production AI.",
+      "production_ready": false
+    },
+    "mp_master_dashboard_release": {
+      "pr": 10,
+      "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/10",
+      "merge_sha": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
+      "feature_branch": "gramsetu-mp-master-data-compact-dashboard-v1",
+      "pages_deployment_run": 49129511615,
+      "source_browser_run": 49129512941,
+      "source_browser_result": "106_PASSED_0_FAILED",
+      "source_artifact_id": 16683035900,
+      "live_pages_browser_run": 49129512862,
+      "live_browser_result": "106_PASSED_0_FAILED",
+      "live_artifact_id": 16682682612,
+      "playwright_scenarios": 53,
+      "executions_per_environment": 106,
+      "axe": {
+        "desktop_routes": 19,
+        "desktop_violations": 0,
+        "mobile_routes": 19,
+        "mobile_violations": 0
+      },
+      "live_axe": {
+        "desktop_routes": 19,
+        "desktop_violations": 0,
+        "mobile_routes": 19,
+        "mobile_violations": 0
+      },
+      "lgd": {
+        "source": "Ministry of Panchayati Raj — Local Government Directory",
+        "source_url": "https://lgdirectory.gov.in/",
+        "mirror_url": "https://github.com/shrinivas-sn/india-lgd-index-api",
+        "snapshot_date": "07Dec2026",
+        "extracted_at": "2026-12-13",
+        "licence": "GODL-India",
+        "state": "Madhya Pradesh",
+        "state_code": "23",
+        "districts": 55,
+        "blocks": 313,
+        "subdistricts": 445
+      },
+      "data_integrity": {
+        "catalogue_district_match": 55,
+        "unique_district_codes": 55,
+        "unique_block_codes": 313,
+        "unique_subdistrict_codes": 445,
+        "duplicate_district_names": 0,
+        "duplicate_codes": 0,
+        "orphan_blocks": 0,
+        "orphan_subdistricts": 0,
+        "district_count_mismatches": 0,
+        "missing_required_fields": 0
+      },
+      "integrated_surfaces": [
+        "Ops/Admin Owner Control Room Master Directory",
+        "Franchise overview and territory",
+        "Producer overview and profile",
+        "Seller/Product Owner overview and service area",
+        "Partner/Delivery overview and coverage",
+        "Customer area preference",
+        "All five registration journeys"
+      ],
+      "defaults": {
+        "state": "Madhya Pradesh",
+        "district": "Ujjain",
+        "block": "Populated for selected district; not auto-selected",
+        "subdistrict": "Populated for selected district; not auto-selected"
+      },
+      "preview_boundary": "Session-only frontend simulation. No authentication, server persistence, verified seller/origin, serviceability, territory assignment, checkout, orders, payments or production AI.",
       "production_ready": false
     }
   },
@@ -695,26 +813,26 @@
       "javascript_syntax": "PASS",
       "css_brace_balance": "PASS",
       "catalogue_and_registration_schema": "PASS",
-      "source_browser": "92_PASSED_0_FAILED_ON_MAIN_SHA",
-      "live_pages_browser": "92_PASSED_0_FAILED_ON_EXACT_DEPLOYED_MAIN_SHA",
-      "axe_source": "DESKTOP_17_ROUTES_ZERO_VIOLATIONS; MOBILE_17_ROUTES_ZERO_VIOLATIONS",
-      "axe_live": "DESKTOP_17_ROUTES_ZERO_VIOLATIONS; MOBILE_17_ROUTES_ZERO_VIOLATIONS",
-      "pages_deployment": "SUCCESS",
-      "live_public_assets": "HTTP_200_SMOKE_SUCCESS",
+      "source_browser": "106_PASSED_0_FAILED_ON_EXACT_MAIN_MERGE_SHA",
+      "live_pages_browser": "106_PASSED_0_FAILED_ON_EXACT_DEPLOYED_MAIN_SHA",
+      "axe_source": "DESKTOP_19_ROUTES_ZERO_VIOLATIONS; MOBILE_19_ROUTES_ZERO_VIOLATIONS",
+      "axe_live": "DESKTOP_19_ROUTES_ZERO_VIOLATIONS; MOBILE_19_ROUTES_ZERO_VIOLATIONS",
+      "pages_deployment": "SUCCESS_ON_EXACT_MERGE_SHA",
+      "live_public_assets": "HTTP_200_SMOKE_SUCCESS_INCLUDING_MP_ADMINISTRATIVE_MASTER",
       "backend_integration": "NOT_CONNECTED",
       "production_security_load_backup_restore": "NOT_RUN",
       "manual_physical_device_webkit_screen_reader": "PENDING"
     },
-    "conclusion": "MAIN_PR9_RELEASE_REMAINS_LIVE; MP_LGD_MASTER_BRANCH_QA_ACCEPTED_ON_FEATURE_BRANCH; PR_AND_EXACT_SHA_LIVE_PAGES_VERIFICATION_PENDING; PRODUCTION_READY_FALSE",
-    "browser_run_id": 49104655683,
-    "browser_test_commit": "7da83efd0471475074e4451a0374ac9b8d872d29",
-    "browser_result": "92_PASSED_0_FAILED",
-    "browser_artifact_id": 16672560898,
-    "deployment_run_id": 49104654110,
+    "conclusion": "PR10_MP_LGD_MASTER_AND_COMPACT_ROLE_DASHBOARDS_MERGED_MAIN; EXACT_SHA_PAGES_DEPLOYED; SOURCE_AND_LIVE_106_OF_106_PASS; AXE_19_ROUTES_PER_VIEWPORT_ZERO; PRODUCTION_READY_FALSE",
+    "browser_run_id": 49129512941,
+    "browser_test_commit": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
+    "browser_result": "106_PASSED_0_FAILED",
+    "browser_artifact_id": 16683035900,
+    "deployment_run_id": 49129511615,
     "deployment_result": "SUCCESS",
-    "live_browser_run_id": 49104655719,
-    "live_browser_result": "92_PASSED_0_FAILED",
-    "live_browser_artifact_id": 16672017727,
+    "live_browser_run_id": 49129512862,
+    "live_browser_result": "106_PASSED_0_FAILED",
+    "live_browser_artifact_id": 16682682612,
     "pending_feature_branch": {
       "branch": "gramsetu-mp-master-data-compact-dashboard-v1",
       "tested_sha": "e1209fb8fba980297c1b8f59eeabccf8efd38f83",
@@ -766,6 +884,144 @@
       ],
       "default_policy": "District defaults to Ujjain; Madhya Pradesh state defaults in registration. Block and sub-district lists are populated and district-dependent but are not auto-selected, avoiding invented applicant/site data.",
       "publication_state": "FEATURE_BRANCH_QA_ACCEPTED_PENDING_PR_AND_MAIN_DEPLOYMENT",
+      "production_ready": false
+    },
+    "latest_release": {
+      "pr": 10,
+      "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/10",
+      "merge_sha": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
+      "feature_branch": "gramsetu-mp-master-data-compact-dashboard-v1",
+      "pages_deployment_run": 49129511615,
+      "source_browser_run": 49129512941,
+      "source_browser_result": "106_PASSED_0_FAILED",
+      "source_artifact_id": 16683035900,
+      "live_pages_browser_run": 49129512862,
+      "live_browser_result": "106_PASSED_0_FAILED",
+      "live_artifact_id": 16682682612,
+      "playwright_scenarios": 53,
+      "executions_per_environment": 106,
+      "axe": {
+        "desktop_routes": 19,
+        "desktop_violations": 0,
+        "mobile_routes": 19,
+        "mobile_violations": 0
+      },
+      "live_axe": {
+        "desktop_routes": 19,
+        "desktop_violations": 0,
+        "mobile_routes": 19,
+        "mobile_violations": 0
+      },
+      "lgd": {
+        "source": "Ministry of Panchayati Raj — Local Government Directory",
+        "source_url": "https://lgdirectory.gov.in/",
+        "mirror_url": "https://github.com/shrinivas-sn/india-lgd-index-api",
+        "snapshot_date": "07Dec2026",
+        "extracted_at": "2026-12-13",
+        "licence": "GODL-India",
+        "state": "Madhya Pradesh",
+        "state_code": "23",
+        "districts": 55,
+        "blocks": 313,
+        "subdistricts": 445
+      },
+      "data_integrity": {
+        "catalogue_district_match": 55,
+        "unique_district_codes": 55,
+        "unique_block_codes": 313,
+        "unique_subdistrict_codes": 445,
+        "duplicate_district_names": 0,
+        "duplicate_codes": 0,
+        "orphan_blocks": 0,
+        "orphan_subdistricts": 0,
+        "district_count_mismatches": 0,
+        "missing_required_fields": 0
+      },
+      "integrated_surfaces": [
+        "Ops/Admin Owner Control Room Master Directory",
+        "Franchise overview and territory",
+        "Producer overview and profile",
+        "Seller/Product Owner overview and service area",
+        "Partner/Delivery overview and coverage",
+        "Customer area preference",
+        "All five registration journeys"
+      ],
+      "defaults": {
+        "state": "Madhya Pradesh",
+        "district": "Ujjain",
+        "block": "Populated for selected district; not auto-selected",
+        "subdistrict": "Populated for selected district; not auto-selected"
+      },
+      "preview_boundary": "Session-only frontend simulation. No authentication, server persistence, verified seller/origin, serviceability, territory assignment, checkout, orders, payments or production AI.",
+      "production_ready": false
+    },
+    "mp_master_release": {
+      "pr": 10,
+      "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/10",
+      "merge_sha": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
+      "feature_branch": "gramsetu-mp-master-data-compact-dashboard-v1",
+      "pages_deployment_run": 49129511615,
+      "source_browser_run": 49129512941,
+      "source_browser_result": "106_PASSED_0_FAILED",
+      "source_artifact_id": 16683035900,
+      "live_pages_browser_run": 49129512862,
+      "live_browser_result": "106_PASSED_0_FAILED",
+      "live_artifact_id": 16682682612,
+      "playwright_scenarios": 53,
+      "executions_per_environment": 106,
+      "axe": {
+        "desktop_routes": 19,
+        "desktop_violations": 0,
+        "mobile_routes": 19,
+        "mobile_violations": 0
+      },
+      "live_axe": {
+        "desktop_routes": 19,
+        "desktop_violations": 0,
+        "mobile_routes": 19,
+        "mobile_violations": 0
+      },
+      "lgd": {
+        "source": "Ministry of Panchayati Raj — Local Government Directory",
+        "source_url": "https://lgdirectory.gov.in/",
+        "mirror_url": "https://github.com/shrinivas-sn/india-lgd-index-api",
+        "snapshot_date": "07Dec2026",
+        "extracted_at": "2026-12-13",
+        "licence": "GODL-India",
+        "state": "Madhya Pradesh",
+        "state_code": "23",
+        "districts": 55,
+        "blocks": 313,
+        "subdistricts": 445
+      },
+      "data_integrity": {
+        "catalogue_district_match": 55,
+        "unique_district_codes": 55,
+        "unique_block_codes": 313,
+        "unique_subdistrict_codes": 445,
+        "duplicate_district_names": 0,
+        "duplicate_codes": 0,
+        "orphan_blocks": 0,
+        "orphan_subdistricts": 0,
+        "district_count_mismatches": 0,
+        "missing_required_fields": 0
+      },
+      "integrated_surfaces": [
+        "Ops/Admin Owner Control Room Master Directory",
+        "Franchise overview and territory",
+        "Producer overview and profile",
+        "Seller/Product Owner overview and service area",
+        "Partner/Delivery overview and coverage",
+        "Customer area preference",
+        "All five registration journeys"
+      ],
+      "defaults": {
+        "state": "Madhya Pradesh",
+        "district": "Ujjain",
+        "block": "Populated for selected district; not auto-selected",
+        "subdistrict": "Populated for selected district; not auto-selected"
+      },
+      "preview_boundary": "Session-only frontend simulation. No authentication, server persistence, verified seller/origin, serviceability, territory assignment, checkout, orders, payments or production AI.",
       "production_ready": false
     }
   },
@@ -944,7 +1200,7 @@
   "frontend_implementation": {
     "version": "1.0.0",
     "branch": "main",
-    "latest_commit": "7da83efd0471475074e4451a0374ac9b8d872d29",
+    "latest_commit": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
     "report_path": "gramsetu/marketplace/FRONTEND-IMPLEMENTATION-REPORT-v1.0.md",
     "qa_path": "gramsetu/marketplace/QA-REPORT.md",
     "stack": [
@@ -1028,9 +1284,9 @@
       "manifest_json": "PASS",
       "service_worker_registration": "PRESENT"
     },
-    "browser_e2e": "MAIN_AND_LIVE_DESKTOP_MOBILE_CHROMIUM_92_OF_92_PASS",
-    "accessibility_audit": "AXE_SOURCE_AND_LIVE_17_ROUTES_DESKTOP_AND_17_MOBILE_ZERO_VIOLATIONS; MANUAL_SCREEN_READER_PHYSICAL_DEVICE_AND_WEBKIT_REVIEW_PENDING",
-    "public_http_smoke": "PAGES_DEPLOYMENT_SUCCESS_49104654110; LIVE_PUBLIC_ASSET_SMOKE_SUCCESS; LIVE_BROWSER_QA_49104655719_92_OF_92",
+    "browser_e2e": "MAIN_AND_LIVE_DESKTOP_MOBILE_CHROMIUM_106_OF_106_PASS",
+    "accessibility_audit": "AXE_SOURCE_AND_LIVE_19_ROUTES_DESKTOP_AND_19_MOBILE_ZERO_VIOLATIONS; PHYSICAL_DEVICE_WEBKIT_AND_MANUAL_SCREEN_READER_REVIEW_PENDING",
+    "public_http_smoke": "PAGES_DEPLOYMENT_SUCCESS_49129511615; LIVE_MASTER_ASSET_HTTP_200; LIVE_BROWSER_QA_49129512862_106_OF_106",
     "browser_qa": {
       "workflow_path": ".github/workflows/gramsetu-marketplace-browser-e2e.yml",
       "test_path": "gramsetu/marketplace/e2e/",
@@ -1209,26 +1465,26 @@
       "latest_pages_status": "SUCCESS"
     },
     "world_class_frontend_release": {
-      "pull_request": 9,
+      "pull_request": 10,
       "merged": true,
-      "merge_commit": "7da83efd0471475074e4451a0374ac9b8d872d29",
+      "merge_commit": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
       "feature_branch": "gramsetu-world-class-frontend-f1-ops-v1b",
       "five_registration_journeys": true,
       "product_reference_context_handoff": true,
       "workspaces": 6,
       "role_tabs": 46,
       "ops_admin_tabs": 12,
-      "playwright_scenarios": 46,
-      "desktop_mobile_executions": 92,
-      "pages_deployment_run": 49104654110,
-      "source_browser_run": 49104655683,
-      "source_artifact_id": 16672560898,
-      "live_pages_browser_run": 49104655719,
-      "live_artifact_id": 16672017727,
+      "playwright_scenarios": 53,
+      "desktop_mobile_executions": 106,
+      "pages_deployment_run": 49129511615,
+      "source_browser_run": 49129512941,
+      "source_artifact_id": 16683035900,
+      "live_pages_browser_run": 49129512862,
+      "live_artifact_id": 16682682612,
       "axe": {
-        "desktop_routes": 17,
+        "desktop_routes": 19,
         "desktop_violations": 0,
-        "mobile_routes": 17,
+        "mobile_routes": 19,
         "mobile_violations": 0
       },
       "live_axe": {
@@ -1237,59 +1493,90 @@
         "mobile_routes": 17,
         "mobile_violations": 0
       },
-      "production_ready": false
+      "production_ready": false,
+      "source_browser_result": "106_PASSED_0_FAILED",
+      "live_browser_result": "106_PASSED_0_FAILED"
     },
     "mp_administrative_master": {
-      "branch": "gramsetu-mp-master-data-compact-dashboard-v1",
-      "tested_sha": "e1209fb8fba980297c1b8f59eeabccf8efd38f83",
-      "browser_qa_run": 49125151666,
-      "browser_qa_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49125151666",
-      "browser_qa_result": "106_PASSED_0_FAILED",
-      "artifact_id": 16680668496,
-      "desktop_axe": {
-        "routes": 19,
-        "violations": 0
+      "source": "Ministry of Panchayati Raj — Local Government Directory",
+      "source_url": "https://lgdirectory.gov.in/",
+      "mirror_url": "https://github.com/shrinivas-sn/india-lgd-index-api",
+      "snapshot_date": "07Dec2026",
+      "extracted_at": "2026-12-13",
+      "licence": "GODL-India",
+      "state": "Madhya Pradesh",
+      "state_code": "23",
+      "districts": 55,
+      "blocks": 313,
+      "subdistricts": 445
+    },
+    "mp_master_dashboard_release": {
+      "pr": 10,
+      "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/10",
+      "merge_sha": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
+      "feature_branch": "gramsetu-mp-master-data-compact-dashboard-v1",
+      "pages_deployment_run": 49129511615,
+      "source_browser_run": 49129512941,
+      "source_browser_result": "106_PASSED_0_FAILED",
+      "source_artifact_id": 16683035900,
+      "live_pages_browser_run": 49129512862,
+      "live_browser_result": "106_PASSED_0_FAILED",
+      "live_artifact_id": 16682682612,
+      "playwright_scenarios": 53,
+      "executions_per_environment": 106,
+      "axe": {
+        "desktop_routes": 19,
+        "desktop_violations": 0,
+        "mobile_routes": 19,
+        "mobile_violations": 0
       },
-      "mobile_axe": {
-        "routes": 19,
-        "violations": 0
+      "live_axe": {
+        "desktop_routes": 19,
+        "desktop_violations": 0,
+        "mobile_routes": 19,
+        "mobile_violations": 0
       },
       "lgd": {
-        "state": "Madhya Pradesh",
-        "state_code": "23",
         "source": "Ministry of Panchayati Raj — Local Government Directory",
         "source_url": "https://lgdirectory.gov.in/",
-        "source_snapshot_date": "07Dec2026",
+        "mirror_url": "https://github.com/shrinivas-sn/india-lgd-index-api",
+        "snapshot_date": "07Dec2026",
         "extracted_at": "2026-12-13",
-        "data_license": "GODL-India",
+        "licence": "GODL-India",
+        "state": "Madhya Pradesh",
+        "state_code": "23",
         "districts": 55,
-        "development_blocks": 313,
+        "blocks": 313,
         "subdistricts": 445
       },
       "data_integrity": {
+        "catalogue_district_match": 55,
         "unique_district_codes": 55,
         "unique_block_codes": 313,
         "unique_subdistrict_codes": 445,
-        "missing_required_fields": 0,
+        "duplicate_district_names": 0,
+        "duplicate_codes": 0,
         "orphan_blocks": 0,
         "orphan_subdistricts": 0,
-        "duplicate_codes": 0,
-        "duplicate_block_names_within_district": 0,
-        "duplicate_subdistrict_names_within_district": 0,
-        "district_count_mismatches": 0
+        "district_count_mismatches": 0,
+        "missing_required_fields": 0
       },
       "integrated_surfaces": [
-        "Ops/Admin Master Directory",
-        "Ops control-room master metrics and quick link",
-        "Franchise overview and territory request",
+        "Ops/Admin Owner Control Room Master Directory",
+        "Franchise overview and territory",
         "Producer overview and profile",
-        "Seller/product-owner overview and service area",
-        "Partner overview and coverage",
+        "Seller/Product Owner overview and service area",
+        "Partner/Delivery overview and coverage",
         "Customer area preference",
-        "All five registration journeys (Producer, Seller, Partner, Delivery, Franchise)"
+        "All five registration journeys"
       ],
-      "default_policy": "District defaults to Ujjain; Madhya Pradesh state defaults in registration. Block and sub-district lists are populated and district-dependent but are not auto-selected, avoiding invented applicant/site data.",
-      "publication_state": "FEATURE_BRANCH_QA_ACCEPTED_PENDING_PR_AND_MAIN_DEPLOYMENT",
+      "defaults": {
+        "state": "Madhya Pradesh",
+        "district": "Ujjain",
+        "block": "Populated for selected district; not auto-selected",
+        "subdistrict": "Populated for selected district; not auto-selected"
+      },
+      "preview_boundary": "Session-only frontend simulation. No authentication, server persistence, verified seller/origin, serviceability, territory assignment, checkout, orders, payments or production AI.",
       "production_ready": false
     }
   },
@@ -1313,56 +1600,74 @@
     ]
   },
   "pending_frontend_release": {
-    "branch": "gramsetu-mp-master-data-compact-dashboard-v1",
-    "tested_sha": "e1209fb8fba980297c1b8f59eeabccf8efd38f83",
-    "browser_qa_run": 49125151666,
-    "browser_qa_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49125151666",
-    "browser_qa_result": "106_PASSED_0_FAILED",
-    "artifact_id": 16680668496,
-    "desktop_axe": {
-      "routes": 19,
-      "violations": 0
+    "pr": 10,
+    "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/10",
+    "merge_sha": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
+    "feature_branch": "gramsetu-mp-master-data-compact-dashboard-v1",
+    "pages_deployment_run": 49129511615,
+    "source_browser_run": 49129512941,
+    "source_browser_result": "106_PASSED_0_FAILED",
+    "source_artifact_id": 16683035900,
+    "live_pages_browser_run": 49129512862,
+    "live_browser_result": "106_PASSED_0_FAILED",
+    "live_artifact_id": 16682682612,
+    "playwright_scenarios": 53,
+    "executions_per_environment": 106,
+    "axe": {
+      "desktop_routes": 19,
+      "desktop_violations": 0,
+      "mobile_routes": 19,
+      "mobile_violations": 0
     },
-    "mobile_axe": {
-      "routes": 19,
-      "violations": 0
+    "live_axe": {
+      "desktop_routes": 19,
+      "desktop_violations": 0,
+      "mobile_routes": 19,
+      "mobile_violations": 0
     },
     "lgd": {
-      "state": "Madhya Pradesh",
-      "state_code": "23",
       "source": "Ministry of Panchayati Raj — Local Government Directory",
       "source_url": "https://lgdirectory.gov.in/",
-      "source_snapshot_date": "07Dec2026",
+      "mirror_url": "https://github.com/shrinivas-sn/india-lgd-index-api",
+      "snapshot_date": "07Dec2026",
       "extracted_at": "2026-12-13",
-      "data_license": "GODL-India",
+      "licence": "GODL-India",
+      "state": "Madhya Pradesh",
+      "state_code": "23",
       "districts": 55,
-      "development_blocks": 313,
+      "blocks": 313,
       "subdistricts": 445
     },
     "data_integrity": {
+      "catalogue_district_match": 55,
       "unique_district_codes": 55,
       "unique_block_codes": 313,
       "unique_subdistrict_codes": 445,
-      "missing_required_fields": 0,
+      "duplicate_district_names": 0,
+      "duplicate_codes": 0,
       "orphan_blocks": 0,
       "orphan_subdistricts": 0,
-      "duplicate_codes": 0,
-      "duplicate_block_names_within_district": 0,
-      "duplicate_subdistrict_names_within_district": 0,
-      "district_count_mismatches": 0
+      "district_count_mismatches": 0,
+      "missing_required_fields": 0
     },
     "integrated_surfaces": [
-      "Ops/Admin Master Directory",
-      "Ops control-room master metrics and quick link",
-      "Franchise overview and territory request",
+      "Ops/Admin Owner Control Room Master Directory",
+      "Franchise overview and territory",
       "Producer overview and profile",
-      "Seller/product-owner overview and service area",
-      "Partner overview and coverage",
+      "Seller/Product Owner overview and service area",
+      "Partner/Delivery overview and coverage",
       "Customer area preference",
-      "All five registration journeys (Producer, Seller, Partner, Delivery, Franchise)"
+      "All five registration journeys"
     ],
-    "default_policy": "District defaults to Ujjain; Madhya Pradesh state defaults in registration. Block and sub-district lists are populated and district-dependent but are not auto-selected, avoiding invented applicant/site data.",
-    "publication_state": "FEATURE_BRANCH_QA_ACCEPTED_PENDING_PR_AND_MAIN_DEPLOYMENT",
-    "production_ready": false
+    "defaults": {
+      "state": "Madhya Pradesh",
+      "district": "Ujjain",
+      "block": "Populated for selected district; not auto-selected",
+      "subdistrict": "Populated for selected district; not auto-selected"
+    },
+    "preview_boundary": "Session-only frontend simulation. No authentication, server persistence, verified seller/origin, serviceability, territory assignment, checkout, orders, payments or production AI.",
+    "production_ready": false,
+    "pending": false,
+    "publication_state": "MERGED_TO_MAIN_AND_LIVE_PAGES_VERIFIED"
   }
 }

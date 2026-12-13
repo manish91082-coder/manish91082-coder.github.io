@@ -81,7 +81,7 @@
       "priority": "P0",
       "area": "Role dashboards",
       "status": "IMPLEMENTED_SESSION_ONLY",
-      "gap": "Six workspaces / 46 tabs remain session-only. MP LGD geography defaults are now integrated across Customer, Producer, Seller/Product Owner, Partner/Delivery and Franchise workspace location surfaces; Ops/Admin has the full searchable master directory. Branch QA accepted; no live backend state.",
+      "gap": "Six workspaces / 46 tabs remain session-only. MP LGD defaults are integrated across Customer, Producer, Seller/Product Owner, Partner/Delivery and Franchise; Ops/Admin has the searchable Master Directory. PR #10 merged; exact-main source and live Pages QA each pass 106/106; no live backend state.",
       "required": "Every tab has coherent task-centric content, working preview actions, filter/detail/state/undo/reset where appropriate, explicit DEMO labels."
     },
     {
@@ -89,7 +89,7 @@
       "priority": "P0",
       "area": "Operations/Admin",
       "status": "IMPLEMENTED_SESSION_ONLY",
-      "gap": "Ops/Admin has 12 modules and an MP Administrative Master Directory with 55 districts, 313 blocks and 445 sub-districts, search, district details, LGD codes, control-room metrics and navigation. Session-only preview actions; branch QA accepted.",
+      "gap": "Ops/Admin has 12 modules and the merged MP Administrative Master Directory with 55 districts, 313 blocks and 445 sub-districts, search, LGD codes, per-district details, metrics and navigation. Main/live QA 106/106; session-only actions remain preview.",
       "required": "Searchable review inbox, record detail, simulated decisions, state timeline, catalogue review, logistics exceptions, finance readiness and session-only audit."
     },
     {
@@ -177,7 +177,7 @@
       "priority": "P1",
       "area": "Accessibility and responsiveness",
       "status": "AUTOMATED_CHROMIUM_ACCEPTED_MANUAL_PENDING",
-      "gap": "Axe source and live reports cover 17 routes on Desktop and 17 on Mobile, all with zero violations; physical-device/WebKit and manual assistive-technology review are not certified.",
+      "gap": "Source and exact live Pages Axe reports cover 19 routes on Desktop and 19 on Mobile, zero violations in each viewport. Physical Android/iOS, WebKit/Safari, screen-reader and manual touch/focus review are not certified.",
       "required": "Complete manual screen-reader, keyboard/focus, Devanagari, contrast, reduced-motion, touch-target, Android/iOS and WebKit/Safari review."
     },
     {
@@ -185,7 +185,7 @@
       "priority": "P1",
       "area": "Published-site evidence",
       "status": "MAIN_AND_LIVE_PAGES_QA_ACCEPTED",
-      "gap": "Main deployment and live Desktop/Mobile browser QA are accepted on the exact merge SHA.",
+      "gap": "PR #10 release deployed to GitHub Pages on exact merge SHA 1dfc82031e7ea0f4858e00f09c220df2efc1b5a1. Source run 49129512941 and live run 49129512862 each passed 106/106; deployed master JSON and all assets returned HTTP 200.",
       "required": "Maintain exact-SHA deployment/source/live QA for future releases; capture maintained desktop/mobile screenshots only when approved."
     },
     {
@@ -221,47 +221,47 @@
   },
   "latest_frontend_checkpoint": {
     "branch": "main",
-    "feature_branch": "gramsetu-world-class-frontend-f1-ops-v1b",
-    "pr": 9,
-    "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/9",
+    "feature_branch": "gramsetu-mp-master-data-compact-dashboard-v1",
+    "pr": 10,
+    "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/10",
     "pr_state": "MERGED",
-    "main_merge_sha": "7da83efd0471475074e4451a0374ac9b8d872d29",
-    "latest_tested_application_sha": "7da83efd0471475074e4451a0374ac9b8d872d29",
-    "source_qa_run": 49104655683,
-    "source_qa_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49104655683",
+    "main_merge_sha": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
+    "latest_tested_application_sha": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
+    "source_qa_run": 49129512941,
     "source_qa_status": "SUCCESS",
-    "source_artifact_id": 16672560898,
-    "live_pages_qa_run": 49104655719,
-    "live_pages_qa_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49104655719",
+    "source_artifact_id": 16683035900,
+    "live_pages_qa_run": 49129512862,
     "live_pages_qa_status": "SUCCESS",
-    "live_artifact_id": 16672017727,
-    "pages_deployment_run": 49104654110,
+    "live_artifact_id": 16682682612,
+    "pages_deployment_run": 49129511615,
     "pages_deployment_status": "SUCCESS",
-    "playwright_scenarios": 46,
-    "desktop_mobile_executions": 92,
-    "desktop_axe": {
-      "routes": 17,
-      "violations": 0
-    },
-    "mobile_axe": {
-      "routes": 17,
-      "violations": 0
-    },
-    "live_desktop_axe": {
-      "routes": 17,
-      "violations": 0
-    },
-    "live_mobile_axe": {
-      "routes": 17,
-      "violations": 0
-    },
-    "product_registration_context": "IMPLEMENTED_AND_BROWSER_ACCEPTED_PRODUCER_AND_SELLER",
+    "playwright_scenarios": 53,
+    "desktop_mobile_executions": 106,
     "workspaces": 6,
     "role_tabs": 46,
     "ops_admin_tabs": 12,
     "registration_journeys": 5,
     "registration_steps_each": 5,
     "registration_schema": "gramsetu-registration/1.1",
+    "mp_lgd": {
+      "districts": 55,
+      "blocks": 313,
+      "subdistricts": 445,
+      "default_state": "Madhya Pradesh",
+      "default_district": "Ujjain"
+    },
+    "axe": {
+      "desktop_routes": 19,
+      "desktop_violations": 0,
+      "mobile_routes": 19,
+      "mobile_violations": 0
+    },
+    "live_axe": {
+      "desktop_routes": 19,
+      "desktop_violations": 0,
+      "mobile_routes": 19,
+      "mobile_violations": 0
+    },
     "deployment_status": "MAIN_PAGES_DEPLOYED",
     "production_ready": false
   },
@@ -272,16 +272,29 @@
     "Merge the MP master feature branch and verify exact-SHA Pages deployment plus live Desktop/Mobile Playwright/Axe suite."
   ],
   "latest_main_release": {
-    "main_sha": "7da83efd0471475074e4451a0374ac9b8d872d29",
-    "pr": 9,
-    "pages_deployment_run": 49104654110,
-    "source_browser_run": 49104655683,
-    "live_pages_browser_run": 49104655719,
-    "source_artifact_id": 16672560898,
-    "live_artifact_id": 16672017727,
-    "executions": 92,
-    "axe_routes_each_viewport": 17,
-    "violations_each_viewport": 0,
+    "pr": 10,
+    "merge_sha": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
+    "pages_deployment_run": 49129511615,
+    "source_browser_run": 49129512941,
+    "source_result": "106_PASSED_0_FAILED",
+    "source_artifact_id": 16683035900,
+    "live_browser_run": 49129512862,
+    "live_result": "106_PASSED_0_FAILED",
+    "live_artifact_id": 16682682612,
+    "axe_desktop": {
+      "routes": 19,
+      "violations": 0
+    },
+    "axe_mobile": {
+      "routes": 19,
+      "violations": 0
+    },
+    "lgd": {
+      "districts": 55,
+      "blocks": 313,
+      "subdistricts": 445,
+      "snapshot_date": "07Dec2026"
+    },
     "production_ready": false
   },
   "pending_frontend_release": {

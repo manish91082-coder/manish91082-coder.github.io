@@ -273,3 +273,16 @@ The feature branch `gramsetu-mp-master-data-compact-dashboard-v1` adds `mp-admin
 Exact-head source QA: run [49125151666](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49125151666), 106/106 Desktop + Mobile pass; Axe 19 routes per viewport / zero violations. All 55 district-to-block/tehsil mappings are browser-compared in Owner/Admin and Franchise. Ujjain and Madhya Pradesh are defaults; child lists are populated but not preselected. No origin, territory or serviceability claim follows from location selection.
 
 This is feature-branch acceptance, pending PR merge and exact-SHA live Pages verification. It remains a preview with session-only dashboard actions, no authenticated backend or production transactions.
+
+
+## MP administrative master and compact role dashboards — live release
+
+PR [#10](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/10) merged as `1dfc82031e7ea0f4858e00f09c220df2efc1b5a1` and is live at https://manish91082-coder.github.io/gramsetu/marketplace/.
+
+- Versioned LGD snapshot: 55 Madhya Pradesh districts, 313 development blocks and 445 sub-districts/tehsils (state code 23; snapshot 07Dec2026).
+- Connected to Ops/Admin Master Directory, Franchise, Producer, Seller/Product Owner, Partner/Delivery, Customer and all five registration journeys.
+- Madhya Pradesh and Ujjain are safe initial defaults; child lists populate from the selected district but are not auto-selected as the applicant's personal or business location.
+- Compact role dashboard and public layout checks include responsive overflow, readable minimum master-table text, card/heading density and mobile toast/navigation separation.
+- Main source [49129512941](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129512941) and live Pages [49129512862](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129512862): 106/106 Desktop + Mobile Chromium executions each; Axe 19 routes per viewport / zero violations. Pages deployment [49129511615](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129511615) succeeded on the merge SHA.
+
+This remains a static reference-data, session-only frontend preview. It does not make seller/origin claims, serviceability or territory allocations and does not create real applications, orders or payments. `production_ready=false`.

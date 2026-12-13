@@ -338,3 +338,12 @@ The versioned MP LGD reference asset covers 55 districts, 313 development blocks
 All 55 districts were browser-tested against exact child records in Owner/Admin and Franchise. Desktop and Mobile Axe audits each cover 19 routes with zero violations. Compact card density, master-data readability and mobile toast/nav clearance are included in the test suite.
 
 **Deployment state:** source-branch acceptance only. Merge, exact-SHA Pages deployment and live public-site QA remain release gates. The dataset is not a live territory/serviceability API; dashboards remain session-only preview, and production readiness remains false.
+
+
+## MP LGD administrative master and compact dashboard release — 13 December 2026
+
+PR #10 merged to main as `1dfc82031e7ea0f4858e00f09c220df2efc1b5a1`. Pages deployment 49129511615 succeeded on the exact merge SHA. Source Browser QA 49129512941 and live Pages Browser QA 49129512862 each passed 106/106 Desktop + Mobile Chromium executions. Both source and live Axe reports cover 19 routes per viewport with zero violations; artifacts 16683035900 and 16682682612 were downloaded and inspected.
+
+The MP master provides 55 districts, 313 development blocks and 445 sub-districts/tehsils; it is integrated into Owner/Admin, Franchise, Producer, Seller/Product Owner, Partner/Delivery, Customer and all five registrations. Ujjain and Madhya Pradesh are initial defaults; child selectors populate from district without auto-assuming an applicant location. The compactness pass constrains dashboard card padding/heading size, preserves minimum directory text size, checks mobile overflow and positions feedback clear of mobile navigation.
+
+Remaining manual acceptance: owner UX, physical Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target review. Backend authentication, persistence, verified origin/seller, territory allocation, real serviceability and commerce remain separate approval gates. `production_ready=false`.
