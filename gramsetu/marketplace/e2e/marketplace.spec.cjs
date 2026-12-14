@@ -1197,6 +1197,32 @@ test("workspace registration tabs open the same complete application wizards", a
   }
 });
 
+test("browse keeps applied filters visible and exposes a compact sticky search toolbar", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(()=>{location.hash="#/browse/village-origin?district=Ujjain&q=KBR";});
+  const toolbar=page.locator(".product-toolbar");
+  await expect(toolbar).toBeVisible();
+  const chips=page.locator(".applied-filter-chip");
+  await expect(chips).toHaveCount(2);
+  await expect(chips).toContainText("जिला: Ujjain");
+  await expect(chips).toContainText("खोज: KBR");
+  await expect(page.locator("#browse-search")).toBeVisible();
+  await expect(page.locator("#division-district")).toHaveValue("Ujjain");
+  const sticky=await toolbar.evaluate(node=>({position:getComputedStyle(node).position,top:getComputedStyle(node).top}));
+  expect(sticky).toEqual({position:"sticky",top:"114px"});
+  await page.evaluate(()=>window.scrollTo(0,900));
+  const geometry=await page.evaluate(()=>{
+    const header=document.querySelector(".site-header").getBoundingClientRect();
+    const toolbar=document.querySelector(".product-toolbar").getBoundingClientRect();
+    return {headerBottom:Math.round(header.bottom),toolbarTop:Math.round(toolbar.top)};
+  });
+  expect(geometry.toolbarTop).toBeGreaterThanOrEqual(geometry.headerBottom-2);
+  await chips.filter({hasText:"खोज: KBR"}).click();
+  await expect(page.locator(".applied-filter-chip")).toHaveCount(1);
+  await expect(page.locator(".applied-filter-chip")).toContainText("जिला: Ujjain");
+  await expect(page.locator("#browse-search input")).toHaveValue("");
+});
+
 test("homepage desktop and mobile use compact space without shrinking critical imagery or type", async ({ page }) => {
   await openApp(page);
   await expect(page.locator(".gs-photo-stage-tile").first()).toBeVisible();
