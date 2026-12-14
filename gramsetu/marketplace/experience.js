@@ -664,11 +664,12 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     return '<div class="gs-grid three">' + levels.map(function (x) { return '<div class="gs-card soft"><p class="gs-kicker">स्तर ' + x[0] + '</p><h3>' + x[1] + '</h3><p>' + x[2] + '</p>' + chip("प्रस्तावित सेवा मॉडल","info") + '</div>'; }).join("") + '</div>';
   }
   function imageCard(asset) {
-    return '<article class="gs-image-card" data-gs-image-card data-sku="' + esc(asset.sku) + '" data-group="' + esc((asset.sku.split("-")[0] || "").toUpperCase()) + '" data-search="' + esc((asset.name + " " + asset.sku + " " + asset.district).toLowerCase()) + '">' +
+    var fallback = asset.image_display_status === "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE";
+    return '<article class="gs-image-card" data-gs-image-card data-sku="' + esc(asset.sku) + '" data-image-display-status="' + esc(asset.image_display_status || "ORIGINAL_PREVIEW") + '" data-group="' + esc((asset.sku.split("-")[0] || "").toUpperCase()) + '" data-search="' + esc((asset.name + " " + asset.sku + " " + asset.district).toLowerCase()) + '">' +
       '<button type="button" data-gs-action="image-preview" data-sku="' + esc(asset.sku) + '" style="display:block;border:0;background:none;padding:0;width:100%;cursor:zoom-in" aria-label="' + esc(asset.name) + ' image preview">' +
-      '<img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + ' · visual QA preview only" loading="lazy" decoding="async"></button>' +
+      '<img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + (fallback ? ' · category reference fallback; original image failed decode' : ' · visual QA preview only') + '" loading="lazy" decoding="async"></button>' +
       '<div class="gs-image-info"><b>' + esc(asset.name) + '</b><small>' + esc(asset.sku) + ' · ' + esc(asset.district || "MP reference") + '</small><small>' + esc(asset.width) + ' × ' + esc(asset.height) + ' · ' + esc(asset.batch) + '</small>' +
-      chip("Rights pending", "warn") + '</div></article>';
+      (fallback ? chip("Category reference fallback · exact photo unavailable", "warn") : chip("Rights pending", "warn")) + '</div></article>';
   }
   function v26ImageCard(asset) {
     var tone = ["info","warn","danger","good"].indexOf(asset.decision_tone) >= 0 ? asset.decision_tone : "warn";
@@ -880,22 +881,6 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       iconHolder.textContent = "";
       appendCatalogueImage(iconHolder,record,"gs-category-photo");
     });
-    document.querySelectorAll(".division-card[data-division]").forEach(function (node) {
-      if (node.querySelector(".gs-division-photo")) return;
-      var division = node.getAttribute("data-division");
-      var picks = state.catalogueImageIndex && state.catalogueImageIndex.division_fallbacks
-        ? state.catalogueImageIndex.division_fallbacks[division] : [];
-      if (!picks || !picks.length) return;
-      var holder = document.createElement("div");
-      holder.className = "gs-division-photo";
-      node.insertBefore(holder,node.firstChild);
-      appendCatalogueImage(holder,{id:"division-"+division,name:division,category:division,image_type:"CATEGORY_REFERENCE",sources:picks.map(function(x){return {src:x.src,kind:"CATEGORY_REFERENCE",source_sku:x.source_sku};})},"gs-division-product-photo");
-      var image = holder.querySelector("img");
-      if (image) image.alt = "";
-      var label = holder.querySelector(".gs-image-reference-label");
-      if (label) label.remove();
-      if (image) image.classList.add("gs-division-photo-image");
-    });
   }
 
   function decorateLegacyProductImages() {
@@ -934,23 +919,6 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       img.decoding = "async";
       holder.appendChild(img);
     });
-    document.querySelectorAll(".division-card[data-division]").forEach(function (node) {
-      if (node.querySelector(".gs-division-photo")) return;
-      var asset = pickLegacyImage(node.getAttribute("data-division"));
-      if (!asset) return;
-      var photo = document.createElement("div");
-      photo.className = "gs-division-photo";
-      var img = document.createElement("img");
-      img.src = asset.image_path;
-      img.alt = "";
-      img.loading = "lazy";
-      img.decoding = "async";
-      photo.appendChild(img);
-      var tag = document.createElement("span");
-      tag.textContent = "GitHub preview";
-      photo.appendChild(tag);
-      node.insertBefore(photo, node.firstChild);
-    });
   }
   function decorateHomePhotoStage() {
     var stage = document.querySelector("[data-gs-home-photo-stage]");
@@ -981,7 +949,17 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   }
   function showImage(asset) {
     var modalRoot = document.getElementById("modal-root") || document.body;
-    modalRoot.innerHTML = '<div class="gs-modal-backdrop" data-gs-close><section class="gs-modal" role="dialog" aria-modal="true" aria-label="Image review details"><div class="gs-modal-head"><div><p class="gs-kicker">VISUAL QA PREVIEW ONLY</p><h3>' + esc(asset.name) + '</h3></div><button class="gs-action" type="button" data-gs-close>बंद करें ×</button></div><img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + '"><div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Batch</small><b>' + esc(asset.batch) + '</b></div><div><small>Resolution</small><b>' + esc(asset.width) + ' × ' + esc(asset.height) + '</b></div><div><small>Rights</small><b style="color:#98601a">PENDING_REVIEW</b></div></div><p class="gs-form-note" style="margin-top:12px">यह image visual / brand / product-form preview है। Source licence और rights clearance अलग से pending है। Human approval के बिना इसे consumer listing या advertisement में उपयोग नहीं किया जाएगा।</p><small class="gs-muted">SHA-256: ' + esc(asset.sha256) + '</small></section></div>';
+    var fallback = asset.image_display_status === "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE";
+    var provenance = fallback
+      ? '<div><small>Original failed source</small><b>' + esc(asset.original_file) + '</b></div><div><small>Displayed source</small><b>Category reference · ' + esc(asset.display_source_sku || "category") + '</b></div>'
+      : '';
+    var note = fallback
+      ? 'मूल WebP browser में decode नहीं हुई। अभी दिखाई गई तस्वीर केवल category reference fallback है, इस SKU की प्रमाणित product photo नहीं। '
+      : 'यह visual QA preview है। ';
+    modalRoot.innerHTML = '<div class="gs-modal-backdrop" data-gs-close><section class="gs-modal" role="dialog" aria-modal="true" aria-label="Image review details"><div class="gs-modal-head"><div><p class="gs-kicker">VISUAL QA PREVIEW ONLY</p><h3>' + esc(asset.name) + '</h3></div><button class="gs-action" type="button" data-gs-close>बंद करें ×</button></div>' +
+      '<img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + (fallback ? ' · category reference fallback' : '') + '">' +
+      '<div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Batch</small><b>' + esc(asset.batch) + '</b></div><div><small>Resolution</small><b>' + esc(asset.width) + ' × ' + esc(asset.height) + '</b></div><div><small>Rights</small><b style="color:#98601a">PENDING_REVIEW</b></div>' + provenance + '</div>' +
+      '<p class="gs-form-note" style="margin-top:12px">' + note + 'Source licence और rights clearance pending हैं। Human approval के बिना इसे consumer listing या advertisement में उपयोग नहीं किया जाएगा।</p><small class="gs-muted">SHA-256: ' + esc(asset.sha256) + '</small></section></div>';
   }
   function showV26Image(asset) {
     var modalRoot = document.getElementById("modal-root") || document.body;
