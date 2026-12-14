@@ -504,9 +504,9 @@
   "decode_rejected_sources": 22,
   "generated_category_illustration_records": 0,
   "summary": {
-    "decode_rejected_image_sources": 6,
-    "category_reference_fallbacks": 6,
-    "original_undecodable_source_paths_preserved": 6,
+    "decode_rejected_image_sources": 12,
+    "category_reference_fallbacks": 12,
+    "original_undecodable_source_paths_preserved": 12,
     "unique_display_image_paths": 17
   }
 }
