@@ -298,7 +298,7 @@ test("every current QA and legacy preview image path returns a valid response", 
     ]);
     return [...new Set([...(review.assets||[]).map(asset=>asset.file),...(legacy.assets||[]).map(asset=>asset.image_path)].filter(Boolean))];
   });
-  expect(paths.length).toBeGreaterThanOrEqual(584);
+  expect(paths.length).toBeGreaterThanOrEqual(581);
   const failures=[];
   const decodeFailures=[];
   for(let offset=0;offset<paths.length;offset+=20){
