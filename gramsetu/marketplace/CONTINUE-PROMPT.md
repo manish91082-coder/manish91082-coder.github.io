@@ -351,3 +351,23 @@ Active branch `gramsetu-front-end-space-efficiency-final-v2`; exact head `8305cc
 Current image counts: 117 exact-SKU QA previews + 4 manual relevance previews + 1,067 category refs + 8 generated = 1,196; 123 active index paths; 30 quarantined originals; legacy 584/554/29; QA 28/20/9; V2.6 12; union 559. Rights cleared 0, seller-photo verified 0, production eligible 0.
 
 **First action:** inspect Actions run 49317023772 and ensure its SHA equals the exact active branch head. Diagnose the queue if still pending; then fix genuine tests without lowering targets. Source Desktop + Mobile pass -> PR -> expected-head merge -> exact Pages deploy -> separate live Desktop + Mobile QA. No merge or production claim before these steps. Do not use TinyFish or change V7, Neon, backend, payments, orders or seller verification. Keep `production_ready=false`.
+
+
+## Latest exact resume point — 14 December 2026, 22:10 IST
+
+The owner reopened the interrupted `gram setu new 8` thread and asked to resume the final whole-frontend space-efficiency work, not to propose another redesign. The supplied ChatGPT screenshots show the previous response stuck during generation; the actual repo execution checkpoint was recovered from GitHub.
+
+**Active branch:** `gramsetu-front-end-space-efficiency-final-v2`  
+**Exact code/test SHA:** `62cfa2a752689e1f7b7501310e63b53c2c68a727`  
+**Source Browser QA:** [49320395426](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49320395426) — **122 passed / 0 failed**, Desktop + Mobile Chromium.  
+**Evidence artifact:** [16772556035](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49320395426/artifacts/16772556035).
+
+The branch is 31 commits ahead of main and 0 behind at this checkpoint. The public site still serves old main because final-v2 has not been merged/deployed. Draft PR #13 is a diverged proposal; its 30-image quarantine and product-scope fixes are already reconciled into final-v2. Do not merge PR #13 or create a second competing release. Open one consolidated PR from final-v2, close PR #13 as superseded, merge with an expected-head SHA guard, deploy, then run separate exact-SHA main-source and live Pages Desktop + Mobile QA.
+
+**Homepage layout contract:** compact searchable header; one 3-division editorial photo row; text-first division navigation cards with duplicate photos removed; compact trust strip; category grid; six real product references visible early; locality/district and narrative sections below. Keep product cards readable. Do not add fake ratings, price, stock, shipping, seller verification or checkout claims.
+
+**Density acceptance:** header <=115px, hero <=275px, image stage <=245px, trust strip <=76px, division cards <=160px; 6/8/9 desktop product columns at 1366/1920/2560, minimum 180px card width at 2560; two mobile columns at 390/360; mobile search visible; no horizontal overflow; image and typography readability preserved.
+
+**Image inventory:** 1,196 public products = 117 exact-SKU QA previews + 4 manual visual-relevance previews + 1,067 category references + 8 generated category illustrations. Candidate gaps 0. Active index 123 paths; 30 undecodable originals quarantined and retained as audit evidence. Legacy gallery 584 rows / 554 display paths / 29 fallbacks / one generated; QA gallery 28 rows / 20 paths / 9 fallbacks; V2.6 gallery 12 records with 4 manual previews, 2 provisional, 1 hold, 5 rejected; CRAFT-0038 is not published. Combined display-path union 559. Rights-cleared 0; seller-photo-verified 0; production eligible 0.
+
+**First action in a new chat:** verify latest main/branch/PR/Actions, then open the consolidated PR. Read `gramsetu/marketplace/FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md` before any code changes. Do not touch `gramsetu/index.html`, V7 discovery/dispatcher/workers, Neon, database/migrations, TinyFish or backend. Keep `production_ready=false`.
