@@ -199,13 +199,19 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "district": "MP rural clusters",
       "batch": "BATCH55",
-      "file": "../qa-pass-images/KBR-06-012.webp",
-      "width": 800,
-      "height": 600,
-      "bytes": 127132,
-      "sha256": "0861c272008b8e16081e38d5ebd0325b50171823b621f8d7e50547403f4d9ebb",
+      "file": "../qa-pass-images/KBR-06-001.webp",
+      "width": 893,
+      "height": 999,
+      "bytes": 252046,
+      "sha256": "0c5e0edf9e0ab980e06e9312dde9945b4b61c052a03ed5b97fe6555721a4361d",
       "rights_status": "PENDING_REVIEW",
-      "review_status": "VISUAL_QA_PREVIEW_ONLY"
+      "review_status": "VISUAL_QA_PREVIEW_ONLY",
+      "original_file": "../qa-pass-images/KBR-06-012.webp",
+      "image_display_status": "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE",
+      "display_source_sku": "KBR-06-001",
+      "display_image_is_exact_sku": false,
+      "image_display_note": "Original WebP failed browser image.decode(); displayed file is a category reference fallback, not this SKU's exact photograph.",
+      "original_decode_failure": "BROWSER_IMAGE_DECODE_ENCODING_ERROR"
     },
     {
       "sku": "KBR-06-013",
@@ -213,13 +219,19 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "district": "MP rural clusters",
       "batch": "BATCH49",
-      "file": "../qa-pass-images/KBR-06-013.webp",
-      "width": 990,
-      "height": 820,
-      "bytes": 58822,
-      "sha256": "b2cb55206d2f714e4639dc88ecb6c7fe99593d3b78bc549dd21ac789ea2df89f",
+      "file": "../qa-pass-images/KBR-06-001.webp",
+      "width": 893,
+      "height": 999,
+      "bytes": 252046,
+      "sha256": "0c5e0edf9e0ab980e06e9312dde9945b4b61c052a03ed5b97fe6555721a4361d",
       "rights_status": "PENDING_REVIEW",
-      "review_status": "VISUAL_QA_PREVIEW_ONLY"
+      "review_status": "VISUAL_QA_PREVIEW_ONLY",
+      "original_file": "../qa-pass-images/KBR-06-013.webp",
+      "image_display_status": "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE",
+      "display_source_sku": "KBR-06-001",
+      "display_image_is_exact_sku": false,
+      "image_display_note": "Original WebP failed browser image.decode(); displayed file is a category reference fallback, not this SKU's exact photograph.",
+      "original_decode_failure": "BROWSER_IMAGE_DECODE_ENCODING_ERROR"
     },
     {
       "sku": "KBR-06-014",
@@ -227,13 +239,19 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "district": "MP rural clusters",
       "batch": "BATCH49",
-      "file": "../qa-pass-images/KBR-06-014.webp",
-      "width": 1500,
-      "height": 1500,
-      "bytes": 181010,
-      "sha256": "73f5e8e1cf49207ab61457149337576178dbe25ed776bb90d2824167b81ae477",
+      "file": "../qa-pass-images/KBR-06-001.webp",
+      "width": 893,
+      "height": 999,
+      "bytes": 252046,
+      "sha256": "0c5e0edf9e0ab980e06e9312dde9945b4b61c052a03ed5b97fe6555721a4361d",
       "rights_status": "PENDING_REVIEW",
-      "review_status": "VISUAL_QA_PREVIEW_ONLY"
+      "review_status": "VISUAL_QA_PREVIEW_ONLY",
+      "original_file": "../qa-pass-images/KBR-06-014.webp",
+      "image_display_status": "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE",
+      "display_source_sku": "KBR-06-001",
+      "display_image_is_exact_sku": false,
+      "image_display_note": "Original WebP failed browser image.decode(); displayed file is a category reference fallback, not this SKU's exact photograph.",
+      "original_decode_failure": "BROWSER_IMAGE_DECODE_ENCODING_ERROR"
     },
     {
       "sku": "KBR-06-015",
@@ -466,5 +484,10 @@
   "display_fallback_records": 6,
   "display_fallback_policy": "Operations review must visibly label category-reference fallback images and preserve the original failed source path; never present fallback as exact SKU photography.",
   "decode_rejected_sources": 22,
-  "generated_category_illustration_records": 0
+  "generated_category_illustration_records": 0,
+  "summary": {
+    "decode_rejected_image_sources": 3,
+    "category_reference_fallbacks": 3,
+    "original_undecodable_source_paths_preserved": 3
+  }
 }
