@@ -348,17 +348,33 @@ test("catalogue images are precached and remain available offline outside the ma
   });
   expect(audit.total).toBe(149);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
+  const offlineContract=await page.evaluate(async()=>{
+    const source=await fetch("./sw.js",{cache:"no-store"}).then(response=>response.text());
+    const start=source.indexOf('if(url.pathname.endsWith("/catalogue-v0.5.json"))');
+    const end=source.indexOf("event.respondWith((async()=>{",start);
+    const branch=start>=0&&end>start?source.slice(start,end):"";
+    return {
+      networkFirst:branch.indexOf("fetch(event.request)")>=0&&branch.indexOf("fetch(event.request)")<branch.indexOf("caches.match(event.request)"),
+      refreshCache:branch.includes("cache.put(event.request,response.clone())"),
+      offlineFallback:branch.includes("caches.match(event.request)")
+    };
+  });
+  expect(offlineContract).toEqual({networkFirst:true,refreshCache:true,offlineFallback:true});
+
   await page.context().setOffline(true);
   let offline;
   try {
-    offline=await page.evaluate(async url=>{
-      const response=await fetch(url);
-      return {ok:response.ok,status:response.status,contentType:response.headers.get("content-type")||""};
-    },audit.probe);
+    offline=await page.evaluate(async urls=>{
+      const results=await Promise.all(urls.map(async url=>{
+        const response=await fetch(url);
+        return {url,ok:response.ok,status:response.status,contentType:response.headers.get("content-type")||""};
+      }));
+      return results;
+    },[audit.probe,new URL("./catalogue-v0.5.json",location.href).href]);
   } finally {
     await page.context().setOffline(false);
   }
-  expect(offline.ok, "a catalogue image outside /marketplace/ must load from cache offline").toBe(true);
+  expect(offline.every(result=>result.ok), "catalogue image and latest cached catalogue must remain available offline: "+JSON.stringify(offline)).toBe(true);
 });
 
 test("desktop and mobile layouts use the viewport efficiently without horizontal overflow", async ({ page }) => {

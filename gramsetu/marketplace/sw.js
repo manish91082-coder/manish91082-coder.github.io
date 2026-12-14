@@ -45,18 +45,36 @@ self.addEventListener("fetch",event=>{
   if(event.request.method!=="GET")return;
   const url=new URL(event.request.url);
   if(url.origin!==self.location.origin)return;
+
+  // Catalogue data must stay network-first so a data-only publish is visible
+  // without waiting for a service-worker code/version change.
+  if(url.pathname.endsWith("/catalogue-v0.5.json")){
+    event.respondWith((async()=>{
+      try{
+        const response=await fetch(event.request);
+        if(response.ok){
+          const cache=await caches.open(CACHE);
+          await cache.put(event.request,response.clone());
+        }
+        return response;
+      }catch(error){
+        const cached=await caches.match(event.request);
+        if(cached)return cached;
+        throw error;
+      }
+    })());
+    return;
+  }
+
+  // Static shell and reviewed catalogue images are cache-first after install.
   event.respondWith((async()=>{
     const cached=await caches.match(event.request);
     if(cached)return cached;
-    try{
-      const response=await fetch(event.request);
-      if(response.ok&&(/\.(?:webp|svg|png|jpe?g)$/i.test(url.pathname)||url.pathname.includes("/marketplace/"))){
-        const cache=await caches.open(CACHE);
-        await cache.put(event.request,response.clone());
-      }
-      return response;
-    }catch(error){
-      throw error;
+    const response=await fetch(event.request);
+    if(response.ok&&(/\.(?:webp|svg|png|jpe?g)$/i.test(url.pathname)||url.pathname.includes("/marketplace/"))){
+      const cache=await caches.open(CACHE);
+      await cache.put(event.request,response.clone());
     }
+    return response;
   })());
 });
