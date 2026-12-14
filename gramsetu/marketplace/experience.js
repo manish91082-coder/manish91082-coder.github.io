@@ -664,11 +664,13 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     return '<div class="gs-grid three">' + levels.map(function (x) { return '<div class="gs-card soft"><p class="gs-kicker">स्तर ' + x[0] + '</p><h3>' + x[1] + '</h3><p>' + x[2] + '</p>' + chip("प्रस्तावित सेवा मॉडल","info") + '</div>'; }).join("") + '</div>';
   }
   function imageCard(asset) {
-    return '<article class="gs-image-card" data-gs-image-card data-sku="' + esc(asset.sku) + '" data-group="' + esc((asset.sku.split("-")[0] || "").toUpperCase()) + '" data-search="' + esc((asset.name + " " + asset.sku + " " + asset.district).toLowerCase()) + '">' +
-      '<button type="button" data-gs-action="image-preview" data-sku="' + esc(asset.sku) + '" style="display:block;border:0;background:none;padding:0;width:100%;cursor:zoom-in" aria-label="' + esc(asset.name) + ' image preview">' +
-      '<img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + ' · visual QA preview only" loading="lazy" decoding="async"></button>' +
+    var preview = asset.file
+      ? '<img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + ' · visual QA preview only" loading="lazy" decoding="async">'
+      : '<span class="gs-image-unavailable" role="img" aria-label="' + esc(asset.name) + ' · clean product image not available">साफ़ product image उपलब्ध नहीं · category cue only</span>';
+    return '<article class="gs-image-card" data-gs-image-card data-sku="' + esc(asset.sku) + '" data-image-display-status="' + esc(asset.image_display_status || "SOURCE_PREVIEW") + '" data-group="' + esc((asset.sku.split("-")[0] || "").toUpperCase()) + '" data-search="' + esc((asset.name + " " + asset.sku + " " + asset.district).toLowerCase()) + '">' +
+      '<button type="button" data-gs-action="image-preview" data-sku="' + esc(asset.sku) + '" style="display:block;border:0;background:none;padding:0;width:100%;cursor:zoom-in" aria-label="' + esc(asset.name) + ' image preview">' + preview + '</button>' +
       '<div class="gs-image-info"><b>' + esc(asset.name) + '</b><small>' + esc(asset.sku) + ' · ' + esc(asset.district || "MP reference") + '</small><small>' + esc(asset.width) + ' × ' + esc(asset.height) + ' · ' + esc(asset.batch) + '</small>' +
-      chip("Rights pending", "warn") + '</div></article>';
+      (asset.image_display_status === "GENERATED_CATEGORY_ILLUSTRATION_NO_CLEAN_MATCH" ? chip("Generated cue · no exact image","info") : chip("Rights pending", "warn")) + '</div></article>';
   }
   function v26ImageCard(asset) {
     var tone = ["info","warn","danger","good"].indexOf(asset.decision_tone) >= 0 ? asset.decision_tone : "warn";
@@ -695,11 +697,16 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var match = asset.catalogue_match ? "SKU match" : "Catalogue match नहीं";
     var group = asset.category_group || "unmatched";
     var fallback = asset.image_display_status === "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE";
-    return '<article class="gs-image-card gs-legacy-image-card" data-gs-legacy-image-card data-sku="' + esc(asset.sku) + '" data-division="' + esc(division) + '" data-group="' + esc(group) + '" data-qa="' + esc(qa) + '" data-search="' + esc((name + " " + asset.sku + " " + rights + " " + group).toLowerCase()) + '">' +
-      '<button type="button" data-gs-action="legacy-image-preview" data-sku="' + esc(asset.sku) + '" style="display:block;border:0;background:none;padding:0;width:100%;cursor:zoom-in" aria-label="' + esc(name) + ' legacy image preview">' +
-      '<img src="' + esc(asset.image_path) + '" alt="' + esc(name) + (fallback ? ' · category reference fallback; original image failed decode' : ' · legacy GitHub preview only') + '" loading="lazy" decoding="async"></button>' +
+    var generated = asset.image_display_status === "GENERATED_CATEGORY_ILLUSTRATION_NO_CLEAN_MATCH";
+    var preview = asset.image_path
+      ? '<img src="' + esc(asset.image_path) + '" alt="' + esc(name) + (fallback ? ' · category reference fallback; original image failed decode' : ' · legacy GitHub preview only') + '" loading="lazy" decoding="async">'
+      : '<span class="gs-image-unavailable" role="img" aria-label="' + esc(name) + ' · no clean product image">साफ़ फोटो उपलब्ध नहीं · illustrative category cue</span>';
+    var stateChip = fallback ? chip("Category reference fallback · original undecodable", "warn")
+      : generated ? chip("Generated cue · original undecodable", "info") : chip("पुराना GitHub preview", "info");
+    return '<article class="gs-image-card gs-legacy-image-card" data-gs-legacy-image-card data-sku="' + esc(asset.sku) + '" data-image-display-status="' + esc(asset.image_display_status || "LEGACY_PREVIEW") + '" data-division="' + esc(division) + '" data-group="' + esc(group) + '" data-qa="' + esc(qa) + '" data-search="' + esc((name + " " + asset.sku + " " + rights + " " + group).toLowerCase()) + '">' +
+      '<button type="button" data-gs-action="legacy-image-preview" data-sku="' + esc(asset.sku) + '" style="display:block;border:0;background:none;padding:0;width:100%;cursor:zoom-in" aria-label="' + esc(name) + ' legacy image preview">' + preview + '</button>' +
       '<div class="gs-image-info"><b>' + esc(name) + '</b><small>' + esc(asset.sku) + ' · ' + esc(match) + '</small><small>Brand QA: ' + esc(asset.brand_qa) + ' · Product form: ' + esc(asset.product_form_qa) + '</small>' +
-      (fallback ? chip("Category reference fallback · original undecodable", "warn") : chip("पुराना GitHub preview", "info")) + chip(rights, "warn") + '</div></article>';
+      stateChip + chip(rights, "warn") + '</div></article>';
   }
   function renderLegacyGallery() {
     var grid = document.getElementById("gs-legacy-image-grid");
@@ -756,15 +763,25 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var modalRoot = document.getElementById("modal-root") || document.body;
     var name = asset.catalogue_name || asset.title || asset.sku;
     var fallback = asset.image_display_status === "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE";
-    var details = fallback ? '<div><small>Original failed image</small><b>' + esc(asset.original_image_path) + '</b></div><div><small>Displayed image type</small><b>Category reference fallback · not exact SKU photo</b></div>' : '';
-    var note = fallback ? 'मूल WebP image browser में decode नहीं हुई। अभी दिख रही तस्वीर केवल category reference fallback है, इस SKU की सही product photo नहीं। Original failed path evidence के लिए सुरक्षित रखा है। ' : 'यह तस्वीर पुराने GramSetu HTML में मौजूद और GitHub पर hosted होने के आधार पर जोड़ी गई है। ';
+    var generated = asset.image_display_status === "GENERATED_CATEGORY_ILLUSTRATION_NO_CLEAN_MATCH";
+    var details = asset.original_image_path ? '<div><small>Original failed image</small><b>' + esc(asset.original_image_path) + '</b></div>' : '';
+    if (fallback) details += '<div><small>Displayed image type</small><b>Category reference fallback · not exact SKU photo</b></div>';
+    if (generated) details += '<div><small>Displayed image type</small><b>Generated category cue · no product photo</b></div>';
+    var preview = asset.image_path
+      ? '<img src="' + esc(asset.image_path) + '" alt="' + esc(name) + (fallback ? ' · category reference fallback' : ' · legacy hosted preview') + '">'
+      : '<span class="gs-image-unavailable gs-image-unavailable--modal" role="img" aria-label="' + esc(name) + ' · no clean product image">साफ़ product photo उपलब्ध नहीं · generated category cue only</span>';
+    var note = fallback
+      ? 'मूल WebP image browser में decode नहीं हुई। अभी दिख रही तस्वीर केवल category reference fallback है, इस SKU की सही product photo नहीं। Original failed path evidence के लिए सुरक्षित रखा है। '
+      : generated
+        ? 'मूल WebP image browser में decode नहीं हुई। इस category के लिए उपयुक्त clean product image उपलब्ध नहीं मिली, इसलिए कोई दूसरी category की फोटो नहीं लगाई गई। दिखाया गया संकेत वास्तविक product photo नहीं है। '
+        : 'यह तस्वीर पुराने GramSetu HTML में मौजूद और GitHub पर hosted होने के आधार पर जोड़ी गई है। ';
     modalRoot.innerHTML = '<div class="gs-modal-backdrop" data-gs-close><section class="gs-modal" role="dialog" aria-modal="true" aria-label="Legacy image review"><div class="gs-modal-head"><div><p class="gs-kicker">LEGACY GITHUB PREVIEW · REVIEW ONLY</p><h3>' + esc(name) + '</h3></div><button class="gs-action" type="button" data-gs-close>बंद करें ×</button></div>' +
-      '<img src="' + esc(asset.image_path) + '" alt="' + esc(name) + (fallback ? ' · category reference fallback' : ' · legacy hosted preview') + '">' +
+      preview +
       '<div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Current catalogue match</small><b>' + (asset.catalogue_match ? "हाँ" : "नहीं") + '</b></div><div><small>Brand QA (source HTML)</small><b>' + esc(asset.brand_qa) + '</b></div><div><small>Product form QA (source HTML)</small><b>' + esc(asset.product_form_qa) + '</b></div><div><small>Rights</small><b style="color:#98601a">' + esc(asset.rights_note) + '</b></div><div><small>Seller photo verified</small><b>नहीं</b></div>' + details + '</div>' +
       '<p class="gs-form-note" style="margin-top:12px">' + note + 'Source HTML में rights UNKNOWN / PREVIEW ONLY हैं। इसे verified seller photo या rights-cleared commercial asset न समझें।</p><small class="gs-muted">' + esc(asset.github_repo_path) + '</small></section></div>';
   }
   function pickLegacyImage(division) {
-    var matches = state.legacyImages.filter(function (asset) { return asset.catalogue_match && asset.division === division; });
+    var matches = state.legacyImages.filter(function (asset) { return asset.catalogue_match && asset.division === division && !!asset.image_path; });
     matches.sort(function (a, b) {
       var score = function (x) { return (x.brand_qa === "PASS" ? 2 : 0) + (x.product_form_qa === "PASS" ? 2 : 0) + (x.legacy_index_html_hosted ? 1 : 0); };
       return score(b) - score(a);
@@ -788,7 +805,9 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       ? (record.name + " का SKU preview; brand और product-form QA पास, अधिकार लंबित, seller photo सत्यापित नहीं")
       : record.image_type === "SKU_MANUAL_REVIEW_PREVIEW"
         ? (record.name + " का manually visually-relevant SKU preview; अधिकार लंबित, seller photo सत्यापित नहीं")
-        : (record.category + " की श्रेणी संदर्भ छवि; इस SKU की सही फोटो लंबित"));
+        : record.image_type === "GENERATED_CATEGORY_ILLUSTRATION"
+          ? (record.name + " का illustrative category cue; वास्तविक product photo उपलब्ध नहीं")
+          : (record.category + " की श्रेणी संदर्भ छवि; इस SKU की सही फोटो लंबित"));
     img.loading = "lazy";
     img.decoding = "async";
     img.setAttribute("data-image-record-id", record.id || "");
@@ -850,7 +869,9 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
         ? "SKU preview · अधिकार लंबित"
         : record.image_type === "SKU_MANUAL_REVIEW_PREVIEW"
           ? "दृश्य-जाँचा SKU preview · अधिकार लंबित"
-          : "श्रेणी संदर्भ · SKU फोटो बाकी";
+          : record.image_type === "GENERATED_CATEGORY_ILLUSTRATION"
+            ? "विषय चित्र · वास्तविक photo उपलब्ध नहीं"
+            : "श्रेणी संदर्भ · SKU फोटो बाकी";
       node.appendChild(badge);
     }
     if (record.image_type === "SKU_QA_PASS_PREVIEW" || record.image_type === "SKU_MANUAL_REVIEW_PREVIEW") node.classList.add("gs-has-legacy-photo");
@@ -981,7 +1002,14 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   }
   function showImage(asset) {
     var modalRoot = document.getElementById("modal-root") || document.body;
-    modalRoot.innerHTML = '<div class="gs-modal-backdrop" data-gs-close><section class="gs-modal" role="dialog" aria-modal="true" aria-label="Image review details"><div class="gs-modal-head"><div><p class="gs-kicker">VISUAL QA PREVIEW ONLY</p><h3>' + esc(asset.name) + '</h3></div><button class="gs-action" type="button" data-gs-close>बंद करें ×</button></div><img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + '"><div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Batch</small><b>' + esc(asset.batch) + '</b></div><div><small>Resolution</small><b>' + esc(asset.width) + ' × ' + esc(asset.height) + '</b></div><div><small>Rights</small><b style="color:#98601a">PENDING_REVIEW</b></div></div><p class="gs-form-note" style="margin-top:12px">यह image visual / brand / product-form preview है। Source licence और rights clearance अलग से pending है। Human approval के बिना इसे consumer listing या advertisement में उपयोग नहीं किया जाएगा।</p><small class="gs-muted">SHA-256: ' + esc(asset.sha256) + '</small></section></div>';
+    var preview = asset.file
+      ? '<img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + '">'
+      : '<span class="gs-image-unavailable gs-image-unavailable--modal" role="img" aria-label="' + esc(asset.name) + ' · no clean image">साफ़ image source उपलब्ध नहीं · category illustration only</span>';
+    var disposition = asset.image_display_status === "GENERATED_CATEGORY_ILLUSTRATION_NO_CLEAN_MATCH"
+      ? "Generated category cue · original WebP undecodable"
+      : "Visual QA preview · rights pending";
+    modalRoot.innerHTML = '<div class="gs-modal-backdrop" data-gs-close><section class="gs-modal" role="dialog" aria-modal="true" aria-label="Image review details"><div class="gs-modal-head"><div><p class="gs-kicker">VISUAL QA PREVIEW ONLY</p><h3>' + esc(asset.name) + '</h3></div><button class="gs-action" type="button" data-gs-close>बंद करें ×</button></div>' + preview +
+      '<div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Batch</small><b>' + esc(asset.batch) + '</b></div><div><small>Resolution</small><b>' + esc(asset.width) + ' × ' + esc(asset.height) + '</b></div><div><small>Display</small><b>' + esc(disposition) + '</b></div><div><small>Rights</small><b style="color:#98601a">PENDING_REVIEW</b></div></div><p class="gs-form-note" style="margin-top:12px">यह image visual / brand / product-form preview है। Source licence और rights clearance अलग से pending है। Human approval के बिना इसे consumer listing या advertisement में उपयोग नहीं किया जाएगा।</p><small class="gs-muted">SHA-256: ' + esc(asset.sha256) + '</small></section></div>';
   }
   function showV26Image(asset) {
     var modalRoot = document.getElementById("modal-root") || document.body;
