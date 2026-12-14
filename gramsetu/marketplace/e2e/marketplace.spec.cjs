@@ -308,7 +308,7 @@ test("every current QA and legacy preview image path returns a valid response", 
   expect(paths.reviewRows).toBe(28);
   expect(paths.generatedLegacy).toContain("FRD-050");
   expect(paths.generatedReview).toContain("FRD-050");
-  expect(paths.paths.length).toBe(572);
+  expect(paths.paths.length).toBe(565);
   const failures=[];
   const decodeFailures=[];
   for(let offset=0;offset<paths.paths.length;offset+=20){
@@ -414,18 +414,17 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
     };
   });
   expect(audit.recordCount).toBe(1196);
-  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(134);
-  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1042);
-  expect(audit.summary.decode_rejected_image_sources).toBe(13);
+  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(127);
+  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1049);
+  expect(audit.summary.decode_rejected_image_sources).toBe(20);
   expect(audit.summary.generated_category_illustrations).toBe(16);
-  expect(audit.summary.decode_rejected_exact_sku_photo_sources).toBe(10);
+  expect(audit.summary.decode_rejected_exact_sku_photo_sources).toBe(17);
   expect(audit.summary.public_products_with_manual_visual_review_sku_preview).toBe(4);
   expect(audit.summary.public_products_without_any_candidate).toBe(0);
   expect(audit.summary.rights_cleared).toBe(0);
   expect(audit.summary.seller_photo_verified).toBe(0);
   expect(audit.summary.production_eligible).toBe(0);
-  expect(audit.summary.decode_rejected_exact_sku_photo_sources).toBe(10);
-  expect(audit.summary.public_products_without_any_candidate).toBe(0);
+  expect(audit.summary.decode_rejected_exact_sku_photo_sources).toBe(17);
   expect(audit.missing).toEqual([]);
   const integrity=await page.evaluate(async()=>{
     const index=await fetch("./catalogue-image-index-v1.json",{cache:"no-store"}).then(response=>response.json());
@@ -433,7 +432,14 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
       "../qa-pass-images/KBR-06-005.webp","../qa-pass-images/KBR-06-006.webp","../batch60-review-images/KBR-06-008.webp",
       "../qa-pass-images/KBR-06-010.webp","../qa-pass-images/KBR-06-011.webp","../batch60-review-images/CRAFT-0010.webp",
       "../batch60-review-images/CRAFT-0011.webp","../batch60-review-images/KBR-05-035.webp","../qa-pass-images/FRD-050.webp",
-      "../parallel-image-factory-v3/runs/47893554762/gallery/images/OPP-0092.webp"
+      "../parallel-image-factory-v3/runs/47893554762/gallery/images/OPP-0092.webp",
+      "../qa-pass-images/MP-0165.webp",
+      "../parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-02-026.webp",
+      "../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-02-027.webp",
+      "../batch60-review-images/CRAFT-0004.webp",
+      "../batch60-review-images/CRAFT-0005.webp",
+      "../parallel-image-factory-v3/runs/48708943255/gallery/images/CRAFT-0006.webp",
+      "../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0014.webp"
     ];
     const remaining=index.records.flatMap(record=>(record.sources||[]).map(source=>source.src)).filter(source=>rejected.includes(source));
     const generated=(index.records||[]).filter(record=>record.image_type==="GENERATED_CATEGORY_ILLUSTRATION").map(record=>record.id);
@@ -498,7 +504,7 @@ test("catalogue images are precached and remain available offline outside the ma
       catalogueUrl:new URL("./catalogue-v0.5.json",location.href).href
     };
   });
-  expect(audit.total).toBe(140);
+  expect(audit.total).toBe(133);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
@@ -1223,15 +1229,23 @@ test("browse keeps applied filters visible and exposes a compact sticky search t
   await expect(page.locator("#browse-search input")).toHaveValue("");
 });
 
+test("FRD-050 home-care product uses an honest generated category cue when no clean product photo exists", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(()=>{location.hash="#/browse/village-origin?q=FRD-050";});
+  const card=page.locator('.product-card[data-product-id="FRD-050"]');
+  await expect(card).toBeVisible();
+  const image=card.locator(".product-art .gs-product-photo");
+  await expect(image).toBeVisible();
+  await expect(image).toHaveAttribute("data-image-current-type","GENERATED_CATEGORY_ILLUSTRATION");
+  await expect(image).toHaveJSProperty("complete",true);
+  await expect.poll(()=>image.evaluate(node=>node.naturalWidth)).toBeGreaterThan(0);
+  await expect(card.locator(".gs-image-reference-label")).toContainText("वास्तविक photo उपलब्ध नहीं");
+});
+
 test("homepage desktop and mobile use compact space without shrinking critical imagery or type", async ({ page }) => {
   await openApp(page);
   await expect(page.locator(".gs-photo-stage-tile").first()).toBeVisible();
   await expect(page.locator(".division-card .gs-division-photo").first()).toBeVisible();
-  const homecareTile=page.locator('.category-tile[data-category-group="homecare"]');
-  await expect(homecareTile).toBeVisible();
-  await expect(homecareTile.locator(".gs-category-photo")).toHaveAttribute("data-image-current-type","GENERATED_CATEGORY_ILLUSTRATION");
-  await expect(homecareTile.locator(".gs-category-photo")).toHaveJSProperty("complete",true);
-  await expect.poll(()=>homecareTile.locator(".gs-category-photo").evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
   await page.setViewportSize({width:1366,height:768});
   const desktop=await page.evaluate(()=>{
     const box=selector=>{const node=document.querySelector(selector);if(!node)return null;const r=node.getBoundingClientRect();return {top:Math.round(r.top),height:Math.round(r.height),width:Math.round(r.width)};};
