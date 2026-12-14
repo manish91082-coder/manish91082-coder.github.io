@@ -363,3 +363,13 @@ Image rights remain unapproved: rights-cleared = 0, seller-photo-verified = 0 an
 
 **Frontend publication gate:** source QA, deployment and live Pages QA are complete for PR #11.  
 **Remaining gates:** P2-004 owner-led manual UX/accessibility and physical Android/iOS + WebKit/Safari acceptance; separate secure backend/RBAC/RLS and commerce work; separate V7 image-pipeline exact-SHA preflight. Do not enable real listings, seller approval, stock, checkout, payment or fulfilment. `production_ready=false`.
+
+## 14. Homepage space-efficiency and full-storefront density rework — 14 December 2026
+
+Owner screenshots identified duplicate three-division photos and excessive vertical space. Canonical design/continuity: `gramsetu/marketplace/FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md`.
+
+Current feature branch: `gramsetu-front-end-space-efficiency-v1`, latest recorded head `23afc5553bf4f8a02bd85d261b458534ee9fb2ae`. It is not merged or deployed. A source browser run [49282732297](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49282732297) was triggered; inspect the exact run and logs before proceeding.
+
+Implemented but awaiting source/browser acceptance: one editorial hero photo stage; text-first division cards; categories and six source-backed product cards higher in homepage order; compact responsive geometry; 13 undecodable source paths quarantined; 584 legacy rows retained with explicit fallback metadata; 28 QA records retained; full asset decode tests and homepage 1366 × 768 geometry tests.
+
+Do not treat this feature branch as released. Continue through source QA → PR → exact-SHA merge → Pages deployment → live Desktop/Mobile QA. No backend, V7 image discovery, Neon or `gramsetu/index.html` changes. `production_ready=false`.
