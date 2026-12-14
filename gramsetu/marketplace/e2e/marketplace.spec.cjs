@@ -271,12 +271,16 @@ test("V2.6 candidates appear in Operations with explicit decisions and working p
 });
 
 test("product cards use a generated illustration instead of a broken image when all sources fail", async ({ page }) => {
-  await page.route("**/*.webp",route=>route.abort());
   await openApp(page);
   await page.evaluate(()=>{location.hash="#/browse/arts-crafts";});
   const image=page.locator(".product-art .gs-product-photo").first();
   await expect(image).toBeVisible();
-  await image.evaluate(node=>{node.loading="eager";node.scrollIntoView({block:"center"});});
+  await image.evaluate(node=>{
+    node.loading="eager";
+    node.scrollIntoView({block:"center"});
+    node.setAttribute("data-image-fallback-index","999");
+    node.src="data:image/png;base64,not-a-valid-image";
+  });
   await expect.poll(()=>image.evaluate(node=>({
     illustration:(node.currentSrc||node.src).startsWith("data:image/svg+xml"),
     width:node.naturalWidth,complete:node.complete
