@@ -344,7 +344,13 @@ test("catalogue images are precached and remain available offline outside the ma
     const cache=await caches.open("gramsetu-ui-v7-offline-catalogue");
     const missing=[];
     for(const url of urls){if(!await cache.match(url))missing.push(url);}
-    return {total:urls.length,cached:urls.length-missing.length,missing,probe:urls[0]};
+    return {
+      total:urls.length,
+      cached:urls.length-missing.length,
+      missing,
+      probe:urls[0],
+      catalogueUrl:new URL("./catalogue-v0.5.json",location.href).href
+    };
   });
   expect(audit.total).toBe(149);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
@@ -370,7 +376,7 @@ test("catalogue images are precached and remain available offline outside the ma
         return {url,ok:response.ok,status:response.status,contentType:response.headers.get("content-type")||""};
       }));
       return results;
-    },[audit.probe,new URL("./catalogue-v0.5.json",location.href).href]);
+    },[audit.probe,audit.catalogueUrl]);
   } finally {
     await page.context().setOffline(false);
   }
@@ -1366,8 +1372,9 @@ test("mobile homepage keeps all three discovery images in one compact readable s
       return {
         height:Math.round(rect.height),
         width:Math.round(rect.width),
-        columns:getComputedStyle(grid).gridTemplateColumns.trim().split(/\\s+/).length,
+        columns:getComputedStyle(grid).gridTemplateColumns.trim().split(" ").filter(Boolean).length,
         tileWidths:tiles.map(tile=>Math.round(tile.getBoundingClientRect().width)),
+        tileTops:tiles.map(tile=>Math.round(tile.getBoundingClientRect().top)),
         imageCount:tiles.filter(tile=>tile.querySelector("img")).length,
         footerVisible:!!node.querySelector(".gs-photo-stage-foot")
       };
@@ -1375,6 +1382,7 @@ test("mobile homepage keeps all three discovery images in one compact readable s
     expect(metrics.columns, "three division cards at "+viewport.width+"px").toBe(3);
     expect(metrics.height, "compact homepage image stage at "+viewport.width+"px").toBeLessThanOrEqual(245);
     expect(metrics.tileWidths.every(width=>width>=96), "division cards remain usable at "+viewport.width+"px").toBe(true);
+    expect(new Set(metrics.tileTops).size, "all three division images share one row at "+viewport.width+"px").toBe(1);
     expect(metrics.imageCount).toBe(3);
     expect(metrics.footerVisible).toBe(true);
     await page.waitForFunction(()=>

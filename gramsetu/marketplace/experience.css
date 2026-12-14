@@ -876,6 +876,7 @@
     min-height:108px!important;
     border-radius:8px!important;
   }
+  .gs-photo-stage-tile.tile-1{grid-column:auto!important;min-height:108px!important}
   .gs-photo-stage-tile span{font-size:9px!important;line-height:1.2!important;margin:0 4px!important}
   .gs-photo-stage-tile small{font-size:7px!important;line-height:1.2!important;margin:2px 4px 4px!important}
   .gs-photo-stage-tile em{display:none!important}
@@ -884,4 +885,5 @@
 @media(max-width:420px){
   .gs-photo-stage-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important}
   .gs-photo-stage-tile{height:104px!important;min-height:104px!important}
+  .gs-photo-stage-tile.tile-1{grid-column:auto!important;height:104px!important;min-height:104px!important}
 }
