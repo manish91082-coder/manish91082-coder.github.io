@@ -318,11 +318,11 @@ test("all public, legacy, QA and V2.6 image assets are reachable and browser-dec
     };
   });
   expect(inventory.counts).toEqual({
-    publicCatalogueRows:1196,catalogueUniquePaths:128,
-    legacyRows:584,legacyUniquePaths:559,legacyCategoryFallbacks:24,
+    publicCatalogueRows:1196,catalogueUniquePaths:123,
+    legacyRows:584,legacyUniquePaths:554,legacyCategoryFallbacks:29,
     legacyGeneratedIllustrations:1,legacyUndisplayable:0,
-    qaRows:28,qaUniquePaths:23,qaCategoryFallbacks:6,
-    v26Rows:12,v26UniquePaths:12,unionUniquePaths:564
+    qaRows:28,qaUniquePaths:20,qaCategoryFallbacks:9,
+    v26Rows:12,v26UniquePaths:12,unionUniquePaths:559
   });
   const paths=inventory.paths;
   const failures=[],decodeFailures=[];
@@ -344,6 +344,24 @@ test("all public, legacy, QA and V2.6 image assets are reachable and browser-dec
   }
   expect(failures,JSON.stringify(failures.slice(0,50),null,2)).toEqual([]);
   expect(decodeFailures,JSON.stringify(decodeFailures.slice(0,50),null,2)).toEqual([]);
+  const fallbackStatus=await page.evaluate(async()=>{
+    const [legacy,review]=await Promise.all([
+      fetch("./legacy-hosted-image-manifest.json",{cache:"no-store"}).then(r=>r.json()),
+      fetch("./image-review-manifest.json",{cache:"no-store"}).then(r=>r.json())
+    ]);
+    return {
+      legacy:["KBR-06-012","KBR-06-013","KBR-06-014","CRAFT-0019","CRAFT-0020"].map(sku=>{
+        const x=(legacy.assets||[]).find(a=>a.sku===sku);
+        return x&&{sku,path:x.image_path,original:x.original_image_path,status:x.image_display_status,sourceSku:x.display_source_sku};
+      }),
+      review:["KBR-06-012","KBR-06-013","KBR-06-014"].map(sku=>{
+        const x=(review.assets||[]).find(a=>a.sku===sku);
+        return x&&{sku,path:x.file,original:x.original_file,status:x.image_display_status,sourceSku:x.display_source_sku};
+      })
+    };
+  });
+  expect(fallbackStatus.legacy.every(x=>x&&x.status==="CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE"&&x.original&&x.original!==x.path&&x.sourceSku)).toBe(true);
+  expect(fallbackStatus.review.every(x=>x&&x.status==="CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE"&&x.original&&x.original!==x.path&&x.sourceSku==="KBR-06-001")).toBe(true);
 });
 
 test("visible product and division images have valid sources and useful alternative text", async ({ page }) => {
@@ -424,13 +442,13 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
     };
   });
   expect(audit.recordCount).toBe(1196);
-  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(122);
-  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1062);
+  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(117);
+  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1067);
   expect(audit.summary.public_products_using_generated_category_illustration).toBe(8);
-  expect(audit.summary.decode_rejected_image_sources).toBe(25);
-  expect(audit.summary.decode_rejected_exact_sku_previews).toBe(25);
-  expect(audit.summary.decode_fallback_records).toBe(174);
-  expect(audit.summary.indexed_unique_image_paths).toBe(128);
+  expect(audit.summary.decode_rejected_image_sources).toBe(30);
+  expect(audit.summary.decode_rejected_exact_sku_previews).toBe(30);
+  expect(audit.summary.decode_fallback_records).toBe(181);
+  expect(audit.summary.indexed_unique_image_paths).toBe(123);
   expect(audit.summary.public_products_with_manual_visual_review_sku_preview).toBe(4);
   expect(audit.summary.public_products_without_any_candidate).toBe(0);
   expect(audit.summary.rights_cleared).toBe(0);
@@ -439,8 +457,11 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
   expect(audit.generatedIllustrations).toHaveLength(8);
   expect(audit.generatedIllustrations.every(record => record.sourceCount > 0 && !!record.reason)).toBe(true);
   expect(audit.generatedIllustrations.map(record => record.id).sort()).toEqual(["FRD-042","FRD-043","FRD-044","FRD-045","FRD-046","FRD-047","FRD-048","FRD-049"]);
-  expect(audit.quarantinedPaths).toHaveLength(25);
+  expect(audit.quarantinedPaths).toHaveLength(30);
   expect(audit.uniqueSources.some(path => audit.quarantinedPaths.includes(path))).toBe(false);
+  const fiveAdditionalRejected=["../qa-pass-images/KBR-06-012.webp","../qa-pass-images/KBR-06-013.webp","../qa-pass-images/KBR-06-014.webp","../batch60-review-images/CRAFT-0019.webp","../batch60-review-images/CRAFT-0020.webp"];
+  expect(audit.quarantinedPaths).toEqual(expect.arrayContaining(fiveAdditionalRejected));
+  expect(audit.uniqueSources.some(path=>fiveAdditionalRejected.includes(path))).toBe(false);
   expect(audit.missing).toEqual([]);
   const failures = [];
   for (let offset = 0; offset < audit.uniqueSources.length; offset += 16) {
