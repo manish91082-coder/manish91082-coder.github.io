@@ -812,7 +812,7 @@ test("operations image review shows 28 SKU-matched previews with rights warnings
     await expect(cards.nth(i).locator("img")).toHaveJSProperty("complete", true);
     await expect.poll(() => cards.nth(i).locator("img").evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   }
-  const imageState = await page.locator("[data-gs-image-card] img").evaluateAll(images => ({
+  const imageState = await page.locator("#gs-image-grid [data-gs-image-card] img").evaluateAll(images => ({
     count: images.length,
     loaded: images.filter(img => img.complete && img.naturalWidth > 0).length
   }));
