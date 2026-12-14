@@ -36,7 +36,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   await page.waitForLoadState("networkidle");
 
   const health = await page.evaluate(async () => {
-    const files = ["./index.html", "./styles.css", "./experience.css", "./app.js", "./experience.js", "./registrations.js", "./catalogue-v0.5.json", "./image-review-manifest.json", "./legacy-hosted-image-manifest.json", "./catalogue-image-index-v1.json", "./registration-payload.schema.json", "./mp-administrative-master-v1.json", "./manifest.webmanifest", "./icon.svg", "./sw.js"];
+    const files = ["./index.html", "./styles.css", "./experience.css", "./app.js", "./experience.js", "./registrations.js", "./catalogue-v0.5.json", "./image-review-manifest.json", "./legacy-hosted-image-manifest.json", "./catalogue-image-index-v1.json", "./v26-image-candidates.json", "./registration-payload.schema.json", "./mp-administrative-master-v1.json", "./manifest.webmanifest", "./icon.svg", "./sw.js"];
     const assets = await Promise.all(files.map(async file => {
       try {
         const response = await fetch(file, { cache: "no-store" });
@@ -288,21 +288,27 @@ test("product cards use a generated illustration instead of a broken image when 
   await expect.poll(()=>image.evaluate(node=>node.naturalWidth)).toBeGreaterThan(0);
 });
 
-test("every current QA and legacy preview image path returns a valid response", async ({ page }) => {
-  test.setTimeout(180000);
+test("all public, legacy, QA and V2.6 image assets are reachable and browser-decodable", async ({ page }) => {
+  test.setTimeout(240000);
   await openApp(page);
   const paths=await page.evaluate(async()=>{
-    const [review,legacy]=await Promise.all([
+    const [review,legacy,v26,index]=await Promise.all([
       fetch("./image-review-manifest.json",{cache:"no-store"}).then(response=>response.json()),
-      fetch("./legacy-hosted-image-manifest.json",{cache:"no-store"}).then(response=>response.json())
+      fetch("./legacy-hosted-image-manifest.json",{cache:"no-store"}).then(response=>response.json()),
+      fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json()),
+      fetch("./catalogue-image-index-v1.json",{cache:"no-store"}).then(response=>response.json())
     ]);
-    return [...new Set([...(review.assets||[]).map(asset=>asset.file),...(legacy.assets||[]).map(asset=>asset.image_path)].filter(Boolean))];
+    return [...new Set([
+      ...(review.assets||[]).map(asset=>asset.file),
+      ...(legacy.assets||[]).map(asset=>asset.image_path),
+      ...(v26.assets||[]).map(asset=>asset.file),
+      ...(index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src))
+    ].filter(Boolean))];
   });
-  expect(paths.length).toBeGreaterThanOrEqual(581);
-  const failures=[];
-  const decodeFailures=[];
-  for(let offset=0;offset<paths.length;offset+=20){
-    const batch=paths.slice(offset,offset+20);
+  expect(paths.length).toBeGreaterThanOrEqual(570);
+  const failures=[],decodeFailures=[];
+  for(let offset=0;offset<paths.length;offset+=16){
+    const batch=paths.slice(offset,offset+16);
     await Promise.all(batch.map(async path=>{
       const url=new URL(path,page.url()).toString();
       try{
@@ -392,9 +398,9 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
     };
   });
   expect(audit.recordCount).toBe(1196);
-  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(144);
-  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1048);
-  expect(audit.summary.decode_rejected_image_sources).toBe(3);
+  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(134);
+  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1058);
+  expect(audit.summary.decode_rejected_image_sources).toBe(13);
   expect(audit.summary.public_products_with_manual_visual_review_sku_preview).toBe(4);
   expect(audit.summary.public_products_without_any_candidate).toBe(0);
   expect(audit.summary.rights_cleared).toBe(0);
@@ -447,7 +453,7 @@ test("catalogue images are precached and remain available offline outside the ma
     const index=await indexResponse.json();
     const urls=[...new Set((index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src)).filter(Boolean))]
       .map(source=>new URL(source,location.href).href);
-    const cache=await caches.open("gramsetu-ui-v8-v26-review-and-catalogue");
+    const cache=await caches.open("gramsetu-ui-v9-space-efficiency-image-audit");
     const missing=[];
     for(const url of urls){if(!await cache.match(url))missing.push(url);}
     return {
@@ -458,11 +464,11 @@ test("catalogue images are precached and remain available offline outside the ma
       catalogueUrl:new URL("./catalogue-v0.5.json",location.href).href
     };
   });
-  expect(audit.total).toBe(150);
+  expect(audit.total).toBe(140);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
-    const cache=await caches.open("gramsetu-ui-v8-v26-review-and-catalogue");
+    const cache=await caches.open("gramsetu-ui-v9-space-efficiency-image-audit");
     const urls=(manifest.assets||[]).map(asset=>new URL(asset.file,location.href).href);
     const missing=[];
     for(const url of urls)if(!await cache.match(url))missing.push(url);
@@ -930,7 +936,7 @@ test("GramSetu brand logo, approved palette and product photography appear on th
     await expect(img).toHaveJSProperty("complete", true);
     await expect.poll(() => img.evaluate(node => node.naturalWidth)).toBeGreaterThan(0);
   }
-  await expect(page.locator(".division-card .gs-division-photo img")).toHaveCount(3);
+  await expect(page.locator(".division-card .gs-division-photo img")).toHaveCount(0);
 
   for (const division of ["village-origin", "local-food", "arts-crafts"]) {
     await page.evaluate(id => { location.hash = "#/browse/" + id; }, division);
@@ -988,6 +994,14 @@ test("legacy 584-image Operations library searches, paginates and preserves unma
   await expect(page.locator(".gs-modal")).toContainText("Rights");
   await expect(page.locator(".gs-modal")).toContainText("UNKNOWN");
   await expect(page.locator(".gs-modal")).toContainText("Seller photo verified");
+  await screen.locator("[data-gs-legacy-search]").fill("KBR-06-005");
+  const fallbackCard=screen.locator("[data-gs-legacy-image-card]");
+  await expect(fallbackCard).toHaveCount(1);
+  await expect(fallbackCard).toHaveAttribute("data-image-display-status","CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE");
+  await expect(fallbackCard).toContainText("Category reference fallback");
+  await fallbackCard.locator('[data-gs-action="legacy-image-preview"]').click();
+  await expect(page.locator(".gs-modal")).toContainText("Original failed image");
+  await expect(page.locator(".gs-modal")).toContainText("Category reference fallback");
 });
 
 
@@ -1461,6 +1475,41 @@ test("service-only catalogue reference does not gain a product detail listing", 
   await expect(page.getByRole("heading", { name: "यह रास्ता अभी उपलब्ध नहीं है" })).toBeVisible();
 });
 
+
+test("desktop homepage uses space efficiently and reveals category/product discovery earlier", async ({ page }) => {
+  await page.setViewportSize({width:1366,height:768});
+  await openApp(page);
+  await expect.poll(() => page.locator(".marketplace-photo-stage .gs-photo-stage-tile img").count(), {timeout:15000}).toBe(3);
+  const metrics=await page.evaluate(()=>{
+    const box=selector=>{
+      const node=document.querySelector(selector);
+      if(!node)return null;
+      const rect=node.getBoundingClientRect();
+      return {top:Math.round(rect.top),height:Math.round(rect.height)};
+    };
+    return {
+      header:box(".site-header"),hero:box(".hero"),stage:box(".marketplace-photo-stage"),
+      trust:box(".trust-strip"),
+      divisionCards:[...document.querySelectorAll(".division-card")].map(node=>Math.round(node.getBoundingClientRect().height)),
+      duplicateDivisionPhotos:document.querySelectorAll(".division-card .gs-division-photo img").length,
+      stageImages:document.querySelectorAll(".marketplace-photo-stage .gs-photo-stage-tile img").length,
+      categoryTop:box(".home-category-discovery")?.top,
+      productCards:document.querySelectorAll(".home-product-discovery .product-card").length
+    };
+  });
+  expect(metrics.header.height,"compact sticky header").toBeLessThanOrEqual(115);
+  expect(metrics.hero.height,"compact hero row").toBeLessThanOrEqual(275);
+  expect(metrics.stage.height,"single editorial image surface").toBeLessThanOrEqual(245);
+  expect(metrics.trust.height,"compact trust row").toBeLessThanOrEqual(76);
+  expect(metrics.divisionCards).toHaveLength(3);
+  expect(Math.max(...metrics.divisionCards),"text-first division cards").toBeLessThanOrEqual(160);
+  expect(metrics.duplicateDivisionPhotos).toBe(0);
+  expect(metrics.stageImages).toBe(3);
+  expect(metrics.categoryTop,"category discovery starts within the first viewport").toBeLessThanOrEqual(740);
+  expect(metrics.productCards,"homepage shows source catalogue examples").toBe(6);
+  await expect(page.locator(".home-product-discovery")).toContainText("verified seller listings");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
 
 test("premium homepage uses an editorial three-division catalogue photo stage", async ({ page }) => {
   await openApp(page);
