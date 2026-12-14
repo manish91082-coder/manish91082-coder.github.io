@@ -5,7 +5,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   "use strict";
 
   var root = document.getElementById("app-root");
-  var state = { catalogue: null, mpMaster: null, images: [], legacyImages: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null };
+  var state = { catalogue: null, mpMaster: null, images: [], legacyImages: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), legacyVisibleCount: 48, scheduled: false, toastTimer: null };
   var regionByDistrict = {
     "Agar Malwa":"मालवा","Dewas":"मालवा","Dhar":"मालवा","Indore":"मालवा","Jhabua":"मालवा","Mandsaur":"मालवा","Neemuch":"मालवा","Ratlam":"मालवा","Shajapur":"मालवा","Ujjain":"मालवा",
     "Barwani":"निमाड़","Burhanpur":"निमाड़","Khargone":"निमाड़","Khandwa":"निमाड़",
@@ -745,6 +745,114 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     });
     return matches[0] || null;
   }
+
+  function categoryImageSvg(record) {
+    var label = String(record.category || "उत्पाद संदर्भ").slice(0, 28);
+    var title = String(record.name || record.id || "GramSetu").slice(0, 30);
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7ef"/><stop offset="1" stop-color="#f7ead9"/></linearGradient></defs><rect width="720" height="520" fill="url(#g)"/><circle cx="360" cy="205" r="132" fill="#fff" fill-opacity=".6" stroke="#176b45" stroke-opacity=".22" stroke-width="3"/><path d="M240 245 Q360 80 480 245" fill="none" stroke="#176b45" stroke-width="10" stroke-linecap="round"/><path d="M290 270 Q360 205 430 270" fill="none" stroke="#e99a32" stroke-width="12" stroke-linecap="round"/><text x="360" y="430" text-anchor="middle" font-family="sans-serif" font-size="25" font-weight="700" fill="#173f6b">' + esc(label) + '</text><text x="360" y="468" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#52666b">' + esc(title) + '</text></svg>';
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+  function appendCatalogueImage(node, record, className) {
+    if (!node || !record || node.querySelector(".gs-product-photo,.gs-category-photo")) return;
+    var img = document.createElement("img");
+    img.className = className || "gs-product-photo";
+    var decorativeImage = className === "gs-category-photo" || className === "gs-division-product-photo";
+    img.setAttribute("data-image-decorative", decorativeImage ? "true" : "false");
+    img.alt = decorativeImage ? "" : (record.image_type === "SKU_QA_PASS_PREVIEW"
+      ? (record.name + " का दृश्य preview; brand और product-form QA पास, अधिकार लंबित, विक्रेता फोटो सत्यापित नहीं")
+      : (record.category + " की श्रेणी संदर्भ छवि; इस SKU की सही फोटो लंबित"));
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.setAttribute("data-image-record-id", record.id || "");
+    img.addEventListener("error", function () {
+      var candidates = Array.isArray(record.sources) ? record.sources : [];
+      var next = Number(img.getAttribute("data-image-fallback-index") || "0");
+      if (next < candidates.length) {
+        var candidate = candidates[next];
+        img.setAttribute("data-image-fallback-index", String(next + 1));
+        img.src = candidate.src;
+        img.setAttribute("data-image-current-type", candidate.kind);
+        if (candidate.kind === "CATEGORY_REFERENCE") {
+          node.setAttribute("data-image-match-type", "CATEGORY_REFERENCE");
+          node.classList.remove("gs-has-legacy-photo");
+          var label = node.querySelector(".gs-image-reference-label");
+          if (label) label.textContent = "श्रेणी संदर्भ · SKU फोटो बाकी";
+          img.alt = img.getAttribute("data-image-decorative") === "true" ? "" : record.category + " की श्रेणी संदर्भ छवि; इस SKU की सही फोटो लंबित";
+        }
+        return;
+      }
+      img.onerror = null;
+      img.src = categoryImageSvg(record);
+      img.setAttribute("data-image-current-type", "GENERATED_CATEGORY_ILLUSTRATION");
+      img.alt = img.getAttribute("data-image-decorative") === "true" ? "" : record.category + " का चित्रात्मक संकेत; वास्तविक उत्पाद फोटो उपलब्ध नहीं";
+      var finalBadge = node.querySelector(".gs-image-reference-label");
+      if (finalBadge) finalBadge.textContent = "चित्रात्मक संकेत · SKU फोटो उपलब्ध नहीं";
+    });
+    var first = Array.isArray(record.sources) ? record.sources[0] : null;
+    if (first) {
+      img.src = first.src;
+      img.setAttribute("data-image-current-type", first.kind);
+      img.setAttribute("data-image-fallback-index", "1");
+    } else {
+      img.src = categoryImageSvg(record);
+      img.setAttribute("data-image-current-type", "GENERATED_CATEGORY_ILLUSTRATION");
+    }
+    node.classList.add("gs-has-product-photo");
+    node.setAttribute("data-image-match-type", record.image_type || "CATEGORY_REFERENCE");
+    node.insertBefore(img, node.firstChild);
+    if (!decorativeImage) {
+      var badge = document.createElement("span");
+      badge.className = "gs-photo-preview-label gs-image-reference-label";
+      badge.textContent = record.image_type === "SKU_QA_PASS_PREVIEW"
+        ? "SKU preview · अधिकार लंबित"
+        : "श्रेणी संदर्भ · SKU फोटो बाकी";
+      node.appendChild(badge);
+    }
+    if (record.image_type === "SKU_QA_PASS_PREVIEW") node.classList.add("gs-has-legacy-photo");
+  }
+  function decorateCatalogueProductImages() {
+    if (!state.catalogueImageBySku) return;
+    document.querySelectorAll(".product-art[data-product-id]").forEach(function (node) {
+      var record = state.catalogueImageBySku[node.getAttribute("data-product-id")];
+      if (record) appendCatalogueImage(node, record, "gs-product-photo");
+    });
+    document.querySelectorAll(".category-tile[data-category-group]").forEach(function (node) {
+      if (node.querySelector(".gs-category-photo")) return;
+      var group = node.getAttribute("data-category-group");
+      var picks = state.catalogueImageIndex && state.catalogueImageIndex.category_group_fallbacks
+        ? state.catalogueImageIndex.category_group_fallbacks[group] : [];
+      if (!picks || !picks.length) {
+        var categoryHref = node.getAttribute("href") || "";
+        var fallbackDivision = categoryHref.indexOf("browse/arts-crafts") >= 0 ? "arts-crafts"
+          : categoryHref.indexOf("browse/local-food") >= 0 ? "local-food" : "village-origin";
+        picks = state.catalogueImageIndex && state.catalogueImageIndex.division_fallbacks
+          ? state.catalogueImageIndex.division_fallbacks[fallbackDivision] : [];
+      }
+      if (!picks || !picks.length) return;
+      var record = {id:"category-"+group,name:group,category:group,image_type:"CATEGORY_REFERENCE",sources:picks.map(function(x){return {src:x.src,kind:"CATEGORY_REFERENCE",source_sku:x.source_sku};})};
+      var iconHolder = node.querySelector(".cat-icon");
+      if (!iconHolder) return;
+      iconHolder.textContent = "";
+      appendCatalogueImage(iconHolder,record,"gs-category-photo");
+    });
+    document.querySelectorAll(".division-card[data-division]").forEach(function (node) {
+      if (node.querySelector(".gs-division-photo")) return;
+      var division = node.getAttribute("data-division");
+      var picks = state.catalogueImageIndex && state.catalogueImageIndex.division_fallbacks
+        ? state.catalogueImageIndex.division_fallbacks[division] : [];
+      if (!picks || !picks.length) return;
+      var holder = document.createElement("div");
+      holder.className = "gs-division-photo";
+      node.insertBefore(holder,node.firstChild);
+      appendCatalogueImage(holder,{id:"division-"+division,name:division,category:division,image_type:"CATEGORY_REFERENCE",sources:picks.map(function(x){return {src:x.src,kind:"CATEGORY_REFERENCE",source_sku:x.source_sku};})},"gs-division-product-photo");
+      var image = holder.querySelector("img");
+      if (image) image.alt = "";
+      var label = holder.querySelector(".gs-image-reference-label");
+      if (label) label.remove();
+      if (image) image.classList.add("gs-division-photo-image");
+    });
+  }
+
   function decorateLegacyProductImages() {
     if (!state.legacyImages.length) return;
     document.querySelectorAll(".product-art[data-product-id]").forEach(function (node) {
@@ -913,7 +1021,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       renderWorkspace();
       renderPublicRegistration();
       syncLegacyPaginationPortal();
-      decorateLegacyProductImages();
+      decorateCatalogueProductImages();
       decorateHomePhotoStage();
       decoratePublicPage();
     });
@@ -1081,12 +1189,15 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     fetch("./catalogue-v0.5.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("catalogue " + r.status); return r.json(); }),
     fetch("./image-review-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("image manifest " + r.status); return r.json(); }),
     fetch("./legacy-hosted-image-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("legacy image manifest " + r.status); return r.json(); }),
-    fetch("./mp-administrative-master-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("MP administrative master " + r.status); return r.json(); }).catch(function (error) { console.warn("MP administrative master unavailable:", error); return null; })
+    fetch("./mp-administrative-master-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("MP administrative master " + r.status); return r.json(); }).catch(function (error) { console.warn("MP administrative master unavailable:", error); return null; }),
+    fetch("./catalogue-image-index-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("catalogue image index " + r.status); return r.json(); }).catch(function (error) { console.warn("Catalogue image index unavailable:", error); return null; })
   ]).then(function (data) {
     state.catalogue = data[0];
     state.images = Array.isArray(data[1].assets) ? data[1].assets : [];
     state.legacyImages = Array.isArray(data[2].assets) ? data[2].assets : [];
     state.mpMaster = data[3] && data[3].schema_version === "gramsetu-mp-administrative-master/1.0" ? data[3] : null;
+    state.catalogueImageIndex = data[4] && data[4].schema_version === "gramsetu-catalogue-image-index/1.0" ? data[4] : null;
+    state.catalogueImageBySku = Object.fromEntries((state.catalogueImageIndex && Array.isArray(state.catalogueImageIndex.records) ? state.catalogueImageIndex.records : []).map(function (x) { return [String(x.id), x]; }));
     setMpAdministrativeMaster(state.mpMaster);
     state.legacyImageBySku = Object.fromEntries(state.legacyImages.filter(function (x) { return x.catalogue_match; }).map(function (x) { return [x.sku, x]; }));
     scheduleRender();
