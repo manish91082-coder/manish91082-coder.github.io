@@ -694,11 +694,12 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var rights = asset.rights_note || "UNKNOWN · PREVIEW ONLY";
     var match = asset.catalogue_match ? "SKU match" : "Catalogue match नहीं";
     var group = asset.category_group || "unmatched";
+    var fallback = asset.image_display_status === "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE";
     return '<article class="gs-image-card gs-legacy-image-card" data-gs-legacy-image-card data-sku="' + esc(asset.sku) + '" data-division="' + esc(division) + '" data-group="' + esc(group) + '" data-qa="' + esc(qa) + '" data-search="' + esc((name + " " + asset.sku + " " + rights + " " + group).toLowerCase()) + '">' +
       '<button type="button" data-gs-action="legacy-image-preview" data-sku="' + esc(asset.sku) + '" style="display:block;border:0;background:none;padding:0;width:100%;cursor:zoom-in" aria-label="' + esc(name) + ' legacy image preview">' +
-      '<img src="' + esc(asset.image_path) + '" alt="' + esc(name) + ' · legacy GitHub preview only" loading="lazy" decoding="async"></button>' +
+      '<img src="' + esc(asset.image_path) + '" alt="' + esc(name) + (fallback ? ' · category reference fallback; original image failed decode' : ' · legacy GitHub preview only') + '" loading="lazy" decoding="async"></button>' +
       '<div class="gs-image-info"><b>' + esc(name) + '</b><small>' + esc(asset.sku) + ' · ' + esc(match) + '</small><small>Brand QA: ' + esc(asset.brand_qa) + ' · Product form: ' + esc(asset.product_form_qa) + '</small>' +
-      chip("पुराना GitHub preview", "info") + chip(rights, "warn") + '</div></article>';
+      (fallback ? chip("Category reference fallback · original undecodable", "warn") : chip("पुराना GitHub preview", "info")) + chip(rights, "warn") + '</div></article>';
   }
   function renderLegacyGallery() {
     var grid = document.getElementById("gs-legacy-image-grid");
@@ -754,10 +755,13 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   function showLegacyImage(asset) {
     var modalRoot = document.getElementById("modal-root") || document.body;
     var name = asset.catalogue_name || asset.title || asset.sku;
+    var fallback = asset.image_display_status === "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE";
+    var details = fallback ? '<div><small>Original failed image</small><b>' + esc(asset.original_image_path) + '</b></div><div><small>Displayed image type</small><b>Category reference fallback · not exact SKU photo</b></div>' : '';
+    var note = fallback ? 'मूल WebP image browser में decode नहीं हुई। अभी दिख रही तस्वीर केवल category reference fallback है, इस SKU की सही product photo नहीं। Original failed path evidence के लिए सुरक्षित रखा है। ' : 'यह तस्वीर पुराने GramSetu HTML में मौजूद और GitHub पर hosted होने के आधार पर जोड़ी गई है। ';
     modalRoot.innerHTML = '<div class="gs-modal-backdrop" data-gs-close><section class="gs-modal" role="dialog" aria-modal="true" aria-label="Legacy image review"><div class="gs-modal-head"><div><p class="gs-kicker">LEGACY GITHUB PREVIEW · REVIEW ONLY</p><h3>' + esc(name) + '</h3></div><button class="gs-action" type="button" data-gs-close>बंद करें ×</button></div>' +
-      '<img src="' + esc(asset.image_path) + '" alt="' + esc(name) + ' · legacy hosted preview">' +
-      '<div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Current catalogue match</small><b>' + (asset.catalogue_match ? "हाँ" : "नहीं") + '</b></div><div><small>Brand QA (source HTML)</small><b>' + esc(asset.brand_qa) + '</b></div><div><small>Product form QA (source HTML)</small><b>' + esc(asset.product_form_qa) + '</b></div><div><small>Rights</small><b style="color:#98601a">' + esc(asset.rights_note) + '</b></div><div><small>Seller photo verified</small><b>नहीं</b></div></div>' +
-      '<p class="gs-form-note" style="margin-top:12px">यह तस्वीर पुराने GramSetu HTML में मौजूद और GitHub पर hosted होने के आधार पर जोड़ी गई है। Source HTML में rights UNKNOWN / PREVIEW ONLY हैं। इसलिए इसे verified seller photo या rights-cleared commercial asset न समझें।</p><small class="gs-muted">' + esc(asset.github_repo_path) + '</small></section></div>';
+      '<img src="' + esc(asset.image_path) + '" alt="' + esc(name) + (fallback ? ' · category reference fallback' : ' · legacy hosted preview') + '">' +
+      '<div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Current catalogue match</small><b>' + (asset.catalogue_match ? "हाँ" : "नहीं") + '</b></div><div><small>Brand QA (source HTML)</small><b>' + esc(asset.brand_qa) + '</b></div><div><small>Product form QA (source HTML)</small><b>' + esc(asset.product_form_qa) + '</b></div><div><small>Rights</small><b style="color:#98601a">' + esc(asset.rights_note) + '</b></div><div><small>Seller photo verified</small><b>नहीं</b></div>' + details + '</div>' +
+      '<p class="gs-form-note" style="margin-top:12px">' + note + 'Source HTML में rights UNKNOWN / PREVIEW ONLY हैं। इसे verified seller photo या rights-cleared commercial asset न समझें।</p><small class="gs-muted">' + esc(asset.github_repo_path) + '</small></section></div>';
   }
   function pickLegacyImage(division) {
     var matches = state.legacyImages.filter(function (asset) { return asset.catalogue_match && asset.division === division; });
