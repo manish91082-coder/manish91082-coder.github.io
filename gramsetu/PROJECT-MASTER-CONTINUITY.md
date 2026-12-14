@@ -744,3 +744,44 @@ Physical Android/iOS, WebKit/Safari and manual screen-reader/keyboard/reduced-mo
 - Owner-led P2-004 acceptance on physical Android/iOS, WebKit/Safari, screen reader, keyboard/focus, reduced-motion and touch targets remains pending. The separate V7 exact-SHA preflight/dispatcher gate also remains fail-closed and must not be bypassed.
 - `gramsetu/index.html`, the legacy image Operations dashboard, V7 image-pipeline manifests/workers, Neon orchestration and migration 0004 were not changed in this frontend release.
 - `production_ready=false` remains mandatory.
+
+## 24. Frontend space-efficiency and execution-continuity release — 14 December 2026
+
+**Canonical design/continuity document:** `gramsetu/marketplace/FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md` (GRAMSETU-MP-FRONTEND-CONTINUITY-002 v1.0.0). Read this file first when resuming this design stream; it contains the owner-intent ledger, design contract, no-drift boundaries, exact image truth, current checkpoint and copy-ready new-chat prompt.
+
+### Owner request and design decision
+- The owner supplied two 1366 × 768 live-site screenshots and identified excessive space consumed by image-led objects, poor viewport utilization and delayed product discovery.
+- Root cause confirmed in source: the homepage presents three division images in the hero and the experience layer inserts the same division imagery again inside the following three division cards. The previous header/hero/card vertical geometry adds additional wasted space.
+- Design direction: search-led discovery and scannable category/product lists informed by major marketplace patterns; no brand clone. Keep the three-division photo stage once, make division cards text-first, place categories and six source-backed product examples earlier, compact list/product cards and retain clear filter/locality/evidence states.
+- All source-catalogue examples remain reference-only. No fake ratings, prices, stock, seller verification, orders or checkout.
+
+### Exact active execution checkpoint
+- Main baseline: PR #12 merge SHA `31bba74f74300858e69f295c5ea30edc08dead1c`.
+- Active feature branch: `gramsetu-front-end-space-efficiency-v1`.
+- Latest recorded feature head at this continuity write: `23afc5553bf4f8a02bd85d261b458534ee9fb2ae`.
+- Source Browser QA run [49282732297](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49282732297) was triggered for the recorded branch head; status must be checked live before treating it as evidence.
+- No PR for this branch is open yet. No Pages deployment for this branch has been performed. Do not describe the design changes as live or release-accepted.
+
+### Implemented in the feature branch
+- `app.js`: compact homepage; six real product examples from `productRecords()`; `MP-0030` service-only record excluded; categories and products promoted earlier in homepage order.
+- `experience.js`: removed duplicate photo insertion in both the catalogue-index and legacy image decoration loops. Division cards now remain text-first. Operations QA image cards/modal visibly label category-reference fallbacks and preserve failed-source provenance.
+- `experience.css`: F1 space-efficiency system for header, hero stage, trust strip, division cards, category tiles, product cards and mobile breakpoints. Product grid density remains 6/8/9 desktop and 2 mobile.
+- `catalogue-image-index-v1.json`: 13 undecodable paths removed from active resolver. Ten additional exact-SKU rows downgraded to category references. Current counts: 134 prior QA-pass SKU previews + 4 manual visual relevance previews + 1,058 category references = 1,196 public records; zero missing candidates; 140 indexed active image paths.
+- `legacy-hosted-image-manifest.json`: 584 rows retained; 13 entries use explicit category-reference fallback; original paths preserved.
+- `image-review-manifest.json`: all 28 rows retained; five display fallbacks are explicit and preserve their original paths.
+- `e2e/marketplace.spec.cjs`: full-source/legacy/QA/V2.6 path and browser-decode audit; 13-path quarantine assertions; homepage 1366 × 768 geometry, early product/category visibility and no duplicated division imagery; legacy fallback modal assertion.
+- Source browser workflow branch allowlist includes this branch; live smoke-check includes `v26-image-candidates.json`.
+- New canonical document: `gramsetu/marketplace/FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md`.
+
+### Image audit details
+PR #12 had already surfaced four V2.6 craft preview-only images on the public resolver and a 12-item Operations gallery. The latest main-source run then exposed ten further browser-undecodable files beyond the three previously known files. All thirteen original paths are now enumerated in `decode_rejected_source_paths`; they must never be re-added without a fresh image.decode() test. Rights-cleared, seller-photo-verified and production-eligible counts remain zero.
+
+### Next deterministic action
+1. Check run 49282732297 and its job logs for exact branch head `23afc5553bf4f8a02bd85d261b458534ee9fb2ae`.
+2. If any test fails, read the failing assertion/log, fix the actual UI/asset issue and let the exact new commit run again. Do not relax tests to manufacture a green run.
+3. Once source QA succeeds on the final branch head, inspect the PR diff, create the release PR and update this document with its number/head SHA.
+4. Merge only with expected-head SHA after source QA passes; verify Pages deployment for the exact merge SHA and then run a distinct live Pages Desktop + Mobile suite.
+5. Synchronize main continuity/status and QA report with exact source/live results. Maintain `production_ready=false`.
+
+### Scope boundary unchanged
+Frontend marketplace only. Do not modify `gramsetu/index.html`, V7 discovery/dispatcher/worker files, Neon, database/migrations, TinyFish or backend integration. No authentication, server persistence, verified seller/origin, price/stock, serviceability, checkout, orders, payments or fulfilment.
