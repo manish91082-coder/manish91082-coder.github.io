@@ -1095,7 +1095,7 @@
 /* FINAL SPACE-EFFICIENCY RELEASE: compact hierarchy, preserved retail legibility. */
 @media(min-width:761px){
   .site-header{padding-top:4px!important}
-  .site-header .header-main{min-height:52px!important}
+  .site-header .header-main{min-height:50px!important}
   .site-header .nav-row{min-height:32px!important}
   .site-header .nav-row .main-nav{min-height:32px!important}
   .hero.hero-compact{padding-top:12px!important;padding-bottom:7px!important;gap:14px!important}
