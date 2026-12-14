@@ -348,7 +348,7 @@ test("catalogue images are precached and remain available offline outside the ma
   });
   expect(audit.total).toBe(149);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
-  await page.setOffline(true);
+  await page.context().setOffline(true);
   let offline;
   try {
     offline=await page.evaluate(async url=>{
@@ -356,7 +356,7 @@ test("catalogue images are precached and remain available offline outside the ma
       return {ok:response.ok,status:response.status,contentType:response.headers.get("content-type")||""};
     },audit.probe);
   } finally {
-    await page.setOffline(false);
+    await page.context().setOffline(false);
   }
   expect(offline.ok, "a catalogue image outside /marketplace/ must load from cache offline").toBe(true);
 });
