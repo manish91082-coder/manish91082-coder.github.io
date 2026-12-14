@@ -595,3 +595,61 @@ Source browser run [49282732297](https://github.com/manish91082-coder/manish9108
 - No PR, Pages deployment or live browser QA yet exists for final-v2.
 
 Next: exact-head source Desktop + Mobile QA -> fix genuine failures without weakening tests -> scoped PR -> expected-head merge -> exact-SHA Pages deployment -> separate live Desktop + Mobile QA. Keep `production_ready=false`.
+
+
+## Frontend space-efficiency final-v2 — latest source and image-integrity checkpoint, 14 December 2026
+
+**Status: SOURCE QA PENDING on exact branch head. Not merged, deployed or live-accepted.**
+
+### Owner requirement and layout architecture
+The owner supplied published-storefront screenshots showing repeated hero/division image surfaces and excessive vertical spacing. The requested correction is a world-class marketplace discovery architecture informed by Amazon/Alibaba-style principles without cloning:
+- compact utility/header/navigation with prominent search;
+- one three-division editorial image row;
+- text-first division cards with repeated photos removed;
+- compact trust/evidence strip;
+- category grid and six real catalogue examples moved forward;
+- locality/district discovery after product discovery;
+- readable product cards and responsive density, without fake ratings, stock, prices or seller claims.
+
+### Implemented space-efficiency changes
+- Homepage retains one three-image editorial stage; duplicate division and category photos are suppressed.
+- Division cards are navigation cards without repeated large images.
+- Category grid and six real catalogue examples appear earlier; service-only MP-0030 remains excluded from product listings.
+- CSS final desktop masthead row is now 50px; acceptance remains measured outer header <=115px at 1366px.
+- Responsive contract remains 6/8/9 desktop product columns at 1366/1920/2560, >=180px card at 2560, two mobile columns at 360/390, visible search and zero horizontal overflow.
+- Text/card/image-size acceptance thresholds remain unchanged.
+
+### Browser-discovered image failures and corrections
+Run [49310314873](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49310314873) on SHA `d09d3ba3763e2b9fab5e45ec0a86c3c27690d2e6` completed with 117 passed / 5 failed. It found five additional WebP sources returning HTTP responses but failing Chromium `Image.decode()`:
+- `KBR-06-012.webp`, `KBR-06-013.webp`, `KBR-06-014.webp`
+- `CRAFT-0019.webp`, `CRAFT-0020.webp`
+
+The current branch quarantines these five alongside the prior 25 rejected originals. Original paths remain in audit evidence. Public/Operations displays use existing category references, never a false exact-SKU photo. CRAFT-0017 and CRAFT-0018 no longer use the failed CRAFT-0019 image as a secondary reference. Legacy and QA manifests preserve original failed paths and carry explicit fallback labels/source-SKU metadata.
+
+### Reconciled catalogue and image inventory
+- Public catalogue: 1,196 records.
+- 117 prior exact-SKU QA previews still browser-decodable.
+- 4 manual visual relevance previews; rights and seller provenance pending.
+- 1,067 category references.
+- 8 generated category illustrations.
+- Zero candidate gaps.
+- Active image index: 123 distinct paths.
+- Undecodable originals quarantined: 30.
+- Legacy Operations gallery: 584 records, 554 unique display paths, 29 category-reference fallbacks and one generated illustration.
+- QA review gallery: 28 records, 20 unique display paths and 9 fallbacks.
+- V2.6 review gallery: 12 aggregate-published paths; four manual relevance previews, two provisional, one product-form hold and five rejected.
+- Combined display-path union: 559.
+- Rights-cleared 0; seller-photo-verified 0; production-eligible 0.
+
+### Current source QA state
+- Active branch: `gramsetu-front-end-space-efficiency-final-v2`.
+- Exact branch head: `8305cc28cd5309a084b122d5317c321e52e89e83`.
+- Latest exact-head source run [49317023772](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49317023772): PENDING at the time of this report update.
+- Intermediate run [49316999755](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49316999755) was in progress on an earlier manifest-only SHA and exposed no job steps/logs; it is not acceptance evidence.
+- Earlier failures remain recorded; do not turn an in-progress/pending status into a pass.
+
+### Next action
+Inspect run 49317023772 and confirm its SHA equals the exact current branch head. If it completes, inspect every failure and browser artifact. If runner/concurrency remains stuck without job logs, record that blocker and diagnose Actions queue state. Only after exact-head source Desktop + Mobile success should a non-draft PR be opened, merged with expected-head SHA, deployed to Pages and checked in a separate live Desktop + Mobile workflow.
+
+### Boundaries
+Marketplace frontend only. No changes to the separate `gramsetu/index.html` dashboard, V7 discovery/dispatcher/workers, Neon, migrations, TinyFish, authentication, backend, registration writes, checkout, orders, payments or seller verification. Keep `production_ready=false`. Physical Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target review remain owner-led manual gates.

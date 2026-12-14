@@ -340,3 +340,14 @@ Owner intent: finish the whole frontend with efficient use of space, no duplicat
 Image inventory: 1,196 public products = 125 QA-pass + 4 manual preview-only + 1,059 category references + 8 generated category illustrations. Active index 131 paths; 22 corrupt originals quarantined. Legacy 584 rows / 562 display paths / 21 fallbacks / one generated; QA 28 rows / 23 paths / six fallbacks; V2.6 12 paths; combined union 567. Rights cleared 0; seller photo verified 0; production eligible 0.
 
 Run exact-SHA Desktop + Mobile source QA, inspect logs/artifacts and fix real failures without weakening assertions. Then PR, expected-head merge, Pages deployment and separate live Desktop/Mobile QA. Update continuity/status/QA/prompt after every material checkpoint. Do not touch `gramsetu/index.html`, V7 pipeline, Neon, DB/migrations, TinyFish or backend. Keep `production_ready=false`.
+
+
+## Latest exact resume point — 14 December 2026
+
+Read `gramsetu/marketplace/FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md`, then `gramsetu/PROJECT-MASTER-CONTINUITY.md`, `gramsetu/PROJECT-MASTER-STATUS.json` and `gramsetu/marketplace/QA-REPORT.md`.
+
+Active branch `gramsetu-front-end-space-efficiency-final-v2`; exact head `8305cc28cd5309a084b122d5317c321e52e89e83`; source run `49317023772` pending at the last checkpoint. Earlier run `49310314873` had 117 passed / 5 failed and found five additional undecodable images plus the 117px measured masthead. Those sources are now quarantined; CSS row min-height is 50px instead of 52px; exact-head tests must prove the result.
+
+Current image counts: 117 exact-SKU QA previews + 4 manual relevance previews + 1,067 category refs + 8 generated = 1,196; 123 active index paths; 30 quarantined originals; legacy 584/554/29; QA 28/20/9; V2.6 12; union 559. Rights cleared 0, seller-photo verified 0, production eligible 0.
+
+**First action:** inspect Actions run 49317023772 and ensure its SHA equals the exact active branch head. Diagnose the queue if still pending; then fix genuine tests without lowering targets. Source Desktop + Mobile pass -> PR -> expected-head merge -> exact Pages deploy -> separate live Desktop + Mobile QA. No merge or production claim before these steps. Do not use TinyFish or change V7, Neon, backend, payments, orders or seller verification. Keep `production_ready=false`.

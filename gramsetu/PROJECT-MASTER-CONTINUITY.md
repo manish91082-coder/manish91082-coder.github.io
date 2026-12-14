@@ -791,3 +791,38 @@ The final-v2 branch carries changes in marketplace `app.js`, `experience.js`, `e
 ### Guardrails
 Frontend only. Do not modify `gramsetu/index.html`, V7 discovery/dispatcher/workers, Neon, migrations, TinyFish, backend/authentication, checkout, orders or payments. Physical-device Android/iOS, WebKit/Safari, screen reader, keyboard/focus, reduced-motion and touch-target review remain pending.
 
+
+
+## 25. GramSetu frontend space-efficiency final-v2 — current resume checkpoint, 14 December 2026
+
+**Status: exact-head source QA pending. No PR, merge, Pages deployment or live-site acceptance for this release yet.**
+
+### Owner request and implementation
+The owner supplied published-page screenshots showing repeated hero/division imagery and excessive vertical spacing. The requested architecture is one compact editorial three-division photo row, text-first division navigation cards, visible category discovery and six real catalogue products early in the page. The Amazon/Alibaba reference is limited to marketplace discovery principles such as prominent search, category navigation, compact product lists and clear provenance, not brand cloning.
+
+### Active code
+- Repository: https://github.com/manish91082-coder/manish91082-coder.github.io
+- Main base: `abd602ee4834669058288a5ee26a1bbae0b6a21d`
+- Branch: `gramsetu-front-end-space-efficiency-final-v2`
+- Exact current head: `8305cc28cd5309a084b122d5317c321e52e89e83`
+- Latest exact-head source run: [49317023772](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49317023772), pending when this checkpoint was recorded.
+- Earlier final-v2 test run [49310314873](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49310314873) completed 117 passed / 5 failed. It exposed five more HTTP-200 but Chromium-undecodable WebP files and a 117px masthead against the 115px ceiling. The current branch has a 50px desktop masthead row and the five additional originals quarantined; exact-head revalidation is pending.
+
+### Current image truth
+1,196 public products = 117 prior exact-SKU QA previews + 4 manual visual relevance previews + 1,067 category references + 8 generated category illustrations; zero candidate gaps. Active index 123 paths; 30 undecodable original paths quarantined. Legacy Operations gallery: 584 rows / 554 unique display paths / 29 category-reference fallbacks / one generated illustration. QA review gallery: 28 rows / 20 unique paths / nine fallbacks. V2.6 review: 12 aggregate-published paths. Combined unique display-path union: 559. Rights-cleared 0; seller-photo-verified 0; production-eligible 0.
+
+Five newly quarantined image originals: KBR-06-012, KBR-06-013, KBR-06-014, CRAFT-0019 and CRAFT-0020. Their original paths remain in decode-audit fields; affected product cards and Operations galleries show labelled existing category references. CRAFT-0017/0018 no longer use the failed CRAFT-0019 image as a secondary reference.
+
+### Design and acceptance
+- One 3-photo editorial strip; no duplicate homepage division/category photos.
+- Text-first division cards, compact trust strip, category grid and six source-backed products moved earlier.
+- Header <=115px; hero <=275px; stage <=245px; division cards <=160px.
+- Desktop product columns 6/8/9 at 1366/1920/2560, minimum 180px card at 2560.
+- Mobile product columns 2 at 360/390; visible search; no horizontal overflow.
+- All active catalogue, legacy, QA and V2.6 images must HTTP-load and Chromium-decode. All 30 rejected originals must remain absent from active source arrays.
+
+### Next action
+Inspect Actions run 49317023772 and verify its head equals 8305cc28cd5309a084b122d5317c321e52e89e83. If queued/stalled, diagnose Actions concurrency/runner state. If tests fail, inspect logs/artifacts and fix the real cause without relaxing assertions. After exact-head source Desktop + Mobile success, open a scoped PR, merge with expected-head SHA, verify exact-SHA Pages deployment and run separate live Desktop + Mobile QA. Keep production_ready=false.
+
+### Scope lock
+Marketplace frontend only. No change to `gramsetu/index.html`, V7 discovery/dispatcher/workers, Neon, DB/migrations, TinyFish, backend/authentication, registration writes, checkout, payments, orders or seller activation. Physical Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target acceptance remain manual owner gates.
