@@ -9,18 +9,18 @@
     "repository_image_files": 1602,
     "unique_sku_filename_matches": 747,
     "legacy_brand_and_product_form_pass": 149,
-    "public_products_with_qa_pass_sku_preview": 127,
-    "public_products_using_qa_pass_category_reference": 1065,
+    "public_products_with_qa_pass_sku_preview": 125,
+    "public_products_using_qa_pass_category_reference": 1059,
     "public_products_without_any_candidate": 0,
     "rights_cleared": 0,
     "seller_photo_verified": 0,
     "production_eligible": 0,
     "public_products_with_manual_visual_review_sku_preview": 4,
-    "indexed_unique_image_paths": 133,
-    "decode_rejected_image_sources": 20,
-    "decode_rejected_exact_sku_previews": 20,
-    "decode_fallback_records": 156,
-    "public_products_using_generated_category_illustration": 0
+    "indexed_unique_image_paths": 131,
+    "decode_rejected_image_sources": 22,
+    "decode_rejected_exact_sku_previews": 22,
+    "decode_fallback_records": 169,
+    "public_products_using_generated_category_illustration": 8
   },
   "policy": "Exact SKU previews are included only where the legacy image manifest records BOTH brand_qa=PASS and product_form_qa=PASS. All rights_status values remain UNKNOWN; this is visual preview screening only, not seller-photo authentication. Rights-cleared, seller-photo-verified and production-eligible counts are zero. Category references are drawn only from this same QA-passed preview library and are labelled as references, not exact SKU photos.",
   "division_fallbacks": {
@@ -5167,20 +5167,11 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": "village-origin",
-      "image_type": "SKU_QA_PASS_PREVIEW",
-      "exact_sku_file_match": true,
-      "primary_src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/MP-0168.webp",
-      "primary_source_sku": "MP-0168",
+      "image_type": "CATEGORY_REFERENCE",
+      "exact_sku_file_match": false,
+      "primary_src": "../parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0054.webp",
+      "primary_source_sku": "MP-0054",
       "sources": [
-        {
-          "src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/MP-0168.webp",
-          "kind": "SKU_QA_PASS_PREVIEW",
-          "source_sku": "MP-0168",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "rights_status": "UNKNOWN",
-          "seller_photo_verified": false
-        },
         {
           "src": "../parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0054.webp",
           "kind": "CATEGORY_REFERENCE",
@@ -5195,7 +5186,12 @@
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "source_count": 2,
+      "decode_rejected_sources": [
+        "../parallel-image-factory-v3/runs/48024111745/gallery/images/MP-0168.webp"
+      ],
+      "image_decode_audit_status": "SAFE_FALLBACK_SELECTED"
     },
     {
       "id": "MP-0169",
@@ -6239,15 +6235,13 @@
           "source_sku": "MP-0264",
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
-        },
-        {
-          "src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "FRD-044",
-          "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
-          "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "source_count": 1,
+      "decode_rejected_sources": [
+        "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp"
+      ],
+      "image_decode_audit_status": "SAFE_FALLBACK_SELECTED"
     },
     {
       "id": "MP-0263",
@@ -6329,15 +6323,13 @@
           "source_sku": "MP-0264",
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
-        },
-        {
-          "src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "FRD-044",
-          "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
-          "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "source_count": 1,
+      "decode_rejected_sources": [
+        "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp"
+      ],
+      "image_decode_audit_status": "SAFE_FALLBACK_SELECTED"
     },
     {
       "id": "MP-0266",
@@ -6356,15 +6348,13 @@
           "source_sku": "MP-0264",
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
-        },
-        {
-          "src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "FRD-044",
-          "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
-          "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "source_count": 1,
+      "decode_rejected_sources": [
+        "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp"
+      ],
+      "image_decode_audit_status": "SAFE_FALLBACK_SELECTED"
     },
     {
       "id": "MP-0267",
@@ -6464,15 +6454,13 @@
           "source_sku": "MP-0264",
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
-        },
-        {
-          "src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "FRD-044",
-          "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
-          "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "source_count": 1,
+      "decode_rejected_sources": [
+        "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp"
+      ],
+      "image_decode_audit_status": "SAFE_FALLBACK_SELECTED"
     },
     {
       "id": "LOCAL-0001",
@@ -27249,18 +27237,11 @@
       "category": "खाद्य तेल एवं घी",
       "category_group": "dairy",
       "division": "village-origin",
-      "image_type": "CATEGORY_REFERENCE",
+      "image_type": "GENERATED_CATEGORY_ILLUSTRATION",
       "exact_sku_file_match": false,
-      "primary_src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-      "primary_source_sku": "FRD-044",
+      "primary_src": null,
+      "primary_source_sku": null,
       "sources": [
-        {
-          "src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "FRD-044",
-          "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
-          "rights_status": "UNKNOWN"
-        },
         {
           "src": "../parallel-image-factory-v3/runs/47896660909/gallery/images/KBR-01-002.webp",
           "kind": "CATEGORY_REFERENCE",
@@ -27268,7 +27249,13 @@
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "generated_illustration_reason": "All available family references were dairy-product imagery, not a defensible oil-product visual; use an explicitly labelled category illustration rather than a false exact/family photo.",
+      "source_count": 1,
+      "decode_rejected_sources": [
+        "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp"
+      ],
+      "image_decode_audit_status": "GENERATED_CATEGORY_ILLUSTRATION_REQUIRED"
     },
     {
       "id": "FRD-043",
@@ -27276,18 +27263,11 @@
       "category": "खाद्य तेल एवं घी",
       "category_group": "dairy",
       "division": "village-origin",
-      "image_type": "CATEGORY_REFERENCE",
+      "image_type": "GENERATED_CATEGORY_ILLUSTRATION",
       "exact_sku_file_match": false,
-      "primary_src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-      "primary_source_sku": "FRD-044",
+      "primary_src": null,
+      "primary_source_sku": null,
       "sources": [
-        {
-          "src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "FRD-044",
-          "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
-          "rights_status": "UNKNOWN"
-        },
         {
           "src": "../parallel-image-factory-v3/runs/47896660909/gallery/images/KBR-01-002.webp",
           "kind": "CATEGORY_REFERENCE",
@@ -27295,7 +27275,13 @@
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "generated_illustration_reason": "All available family references were dairy-product imagery, not a defensible oil-product visual; use an explicitly labelled category illustration rather than a false exact/family photo.",
+      "source_count": 1,
+      "decode_rejected_sources": [
+        "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp"
+      ],
+      "image_decode_audit_status": "GENERATED_CATEGORY_ILLUSTRATION_REQUIRED"
     },
     {
       "id": "FRD-044",
@@ -27303,20 +27289,11 @@
       "category": "खाद्य तेल एवं घी",
       "category_group": "dairy",
       "division": "village-origin",
-      "image_type": "SKU_QA_PASS_PREVIEW",
-      "exact_sku_file_match": true,
-      "primary_src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-      "primary_source_sku": "FRD-044",
+      "image_type": "GENERATED_CATEGORY_ILLUSTRATION",
+      "exact_sku_file_match": false,
+      "primary_src": null,
+      "primary_source_sku": null,
       "sources": [
-        {
-          "src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-          "kind": "SKU_QA_PASS_PREVIEW",
-          "source_sku": "FRD-044",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "rights_status": "UNKNOWN",
-          "seller_photo_verified": false
-        },
         {
           "src": "../parallel-image-factory-v3/runs/47896660909/gallery/images/KBR-01-002.webp",
           "kind": "CATEGORY_REFERENCE",
@@ -27331,7 +27308,13 @@
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "generated_illustration_reason": "All available family references were dairy-product imagery, not a defensible oil-product visual; use an explicitly labelled category illustration rather than a false exact/family photo.",
+      "source_count": 2,
+      "decode_rejected_sources": [
+        "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp"
+      ],
+      "image_decode_audit_status": "GENERATED_CATEGORY_ILLUSTRATION_REQUIRED"
     },
     {
       "id": "FRD-045",
@@ -27339,18 +27322,11 @@
       "category": "खाद्य तेल एवं घी",
       "category_group": "dairy",
       "division": "village-origin",
-      "image_type": "CATEGORY_REFERENCE",
+      "image_type": "GENERATED_CATEGORY_ILLUSTRATION",
       "exact_sku_file_match": false,
-      "primary_src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-      "primary_source_sku": "FRD-044",
+      "primary_src": null,
+      "primary_source_sku": null,
       "sources": [
-        {
-          "src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "FRD-044",
-          "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
-          "rights_status": "UNKNOWN"
-        },
         {
           "src": "../parallel-image-factory-v3/runs/47896660909/gallery/images/KBR-01-002.webp",
           "kind": "CATEGORY_REFERENCE",
@@ -27358,7 +27334,13 @@
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "generated_illustration_reason": "All available family references were dairy-product imagery, not a defensible oil-product visual; use an explicitly labelled category illustration rather than a false exact/family photo.",
+      "source_count": 1,
+      "decode_rejected_sources": [
+        "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp"
+      ],
+      "image_decode_audit_status": "GENERATED_CATEGORY_ILLUSTRATION_REQUIRED"
     },
     {
       "id": "FRD-046",
@@ -27366,18 +27348,11 @@
       "category": "खाद्य तेल एवं घी",
       "category_group": "dairy",
       "division": "village-origin",
-      "image_type": "CATEGORY_REFERENCE",
+      "image_type": "GENERATED_CATEGORY_ILLUSTRATION",
       "exact_sku_file_match": false,
-      "primary_src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-      "primary_source_sku": "FRD-044",
+      "primary_src": null,
+      "primary_source_sku": null,
       "sources": [
-        {
-          "src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "FRD-044",
-          "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
-          "rights_status": "UNKNOWN"
-        },
         {
           "src": "../parallel-image-factory-v3/runs/47896660909/gallery/images/KBR-01-002.webp",
           "kind": "CATEGORY_REFERENCE",
@@ -27385,7 +27360,13 @@
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "generated_illustration_reason": "All available family references were dairy-product imagery, not a defensible oil-product visual; use an explicitly labelled category illustration rather than a false exact/family photo.",
+      "source_count": 1,
+      "decode_rejected_sources": [
+        "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp"
+      ],
+      "image_decode_audit_status": "GENERATED_CATEGORY_ILLUSTRATION_REQUIRED"
     },
     {
       "id": "FRD-047",
@@ -27393,18 +27374,11 @@
       "category": "खाद्य तेल एवं घी",
       "category_group": "dairy",
       "division": "village-origin",
-      "image_type": "CATEGORY_REFERENCE",
+      "image_type": "GENERATED_CATEGORY_ILLUSTRATION",
       "exact_sku_file_match": false,
-      "primary_src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-      "primary_source_sku": "FRD-044",
+      "primary_src": null,
+      "primary_source_sku": null,
       "sources": [
-        {
-          "src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "FRD-044",
-          "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
-          "rights_status": "UNKNOWN"
-        },
         {
           "src": "../parallel-image-factory-v3/runs/47896660909/gallery/images/KBR-01-002.webp",
           "kind": "CATEGORY_REFERENCE",
@@ -27412,7 +27386,13 @@
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "generated_illustration_reason": "All available family references were dairy-product imagery, not a defensible oil-product visual; use an explicitly labelled category illustration rather than a false exact/family photo.",
+      "source_count": 1,
+      "decode_rejected_sources": [
+        "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp"
+      ],
+      "image_decode_audit_status": "GENERATED_CATEGORY_ILLUSTRATION_REQUIRED"
     },
     {
       "id": "FRD-048",
@@ -27420,18 +27400,11 @@
       "category": "खाद्य तेल एवं घी",
       "category_group": "dairy",
       "division": "village-origin",
-      "image_type": "CATEGORY_REFERENCE",
+      "image_type": "GENERATED_CATEGORY_ILLUSTRATION",
       "exact_sku_file_match": false,
-      "primary_src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-      "primary_source_sku": "FRD-044",
+      "primary_src": null,
+      "primary_source_sku": null,
       "sources": [
-        {
-          "src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "FRD-044",
-          "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
-          "rights_status": "UNKNOWN"
-        },
         {
           "src": "../parallel-image-factory-v3/runs/47896660909/gallery/images/KBR-01-002.webp",
           "kind": "CATEGORY_REFERENCE",
@@ -27439,7 +27412,13 @@
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "generated_illustration_reason": "All available family references were dairy-product imagery, not a defensible oil-product visual; use an explicitly labelled category illustration rather than a false exact/family photo.",
+      "source_count": 1,
+      "decode_rejected_sources": [
+        "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp"
+      ],
+      "image_decode_audit_status": "GENERATED_CATEGORY_ILLUSTRATION_REQUIRED"
     },
     {
       "id": "FRD-049",
@@ -27447,18 +27426,11 @@
       "category": "खाद्य तेल एवं घी",
       "category_group": "dairy",
       "division": "village-origin",
-      "image_type": "CATEGORY_REFERENCE",
+      "image_type": "GENERATED_CATEGORY_ILLUSTRATION",
       "exact_sku_file_match": false,
-      "primary_src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-      "primary_source_sku": "FRD-044",
+      "primary_src": null,
+      "primary_source_sku": null,
       "sources": [
-        {
-          "src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "FRD-044",
-          "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
-          "rights_status": "UNKNOWN"
-        },
         {
           "src": "../parallel-image-factory-v3/runs/47896660909/gallery/images/KBR-01-002.webp",
           "kind": "CATEGORY_REFERENCE",
@@ -27466,7 +27438,13 @@
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "generated_illustration_reason": "All available family references were dairy-product imagery, not a defensible oil-product visual; use an explicitly labelled category illustration rather than a false exact/family photo.",
+      "source_count": 1,
+      "decode_rejected_sources": [
+        "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp"
+      ],
+      "image_decode_audit_status": "GENERATED_CATEGORY_ILLUSTRATION_REQUIRED"
     },
     {
       "id": "FRD-050",
@@ -33768,7 +33746,7 @@
       ]
     }
   ],
-  "update_note": "20 browser-undecodable image sources are excluded from active resolver after cross-audit of both concurrent front-end branches. Original failures remain preserved in review manifests. Each of 1,196 public product records retains a decoded candidate or an explicit family/category reference.",
+  "update_note": "22 browser-undecodable source images quarantined. FRD oil group uses generated category illustrations because remaining candidate photos are dairy items and would be misleading. All 1,196 catalogue records retain a visual candidate or explicit category illustration.",
   "decode_rejected_source_paths": [
     "../batch64-review-images/MP-0180.webp",
     "../batch64-review-images/MP-0169.webp",
@@ -33789,7 +33767,9 @@
     "../batch60-review-images/CRAFT-0004.webp",
     "../batch60-review-images/CRAFT-0005.webp",
     "../parallel-image-factory-v3/runs/48708943255/gallery/images/CRAFT-0006.webp",
-    "../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0014.webp"
+    "../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0014.webp",
+    "../parallel-image-factory-v3/runs/48024111745/gallery/images/MP-0168.webp",
+    "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp"
   ],
-  "decode_replacement_policy": "Only pre-existing category/division references attached to the same record or product family are used; exact-SKU label is downgraded whenever original exact binary fails browser image.decode()."
+  "decode_replacement_policy": "Use only pre-existing same-family/category references. When none is defensible, use an explicit generated category illustration and label it as non-photographic; never represent it as an exact SKU photo."
 }
