@@ -653,3 +653,32 @@ Inspect run 49317023772 and confirm its SHA equals the exact current branch head
 
 ### Boundaries
 Marketplace frontend only. No changes to the separate `gramsetu/index.html` dashboard, V7 discovery/dispatcher/workers, Neon, migrations, TinyFish, authentication, backend, registration writes, checkout, orders, payments or seller verification. Keep `production_ready=false`. Physical Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target review remain owner-led manual gates.
+
+
+---
+
+## Final-v2 homepage space-efficiency and image-integrity source acceptance — 14 December 2026
+
+**Branch:** `gramsetu-front-end-space-efficiency-final-v2`  
+**Exact code/test SHA:** `62cfa2a752689e1f7b7501310e63b53c2c68a727`  
+**Source browser run:** [49320395426](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49320395426) — **122 passed / 0 failed** across Desktop Chromium + Mobile Chromium.  
+**Artifact:** [16772556035](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49320395426/artifacts/16772556035).
+
+### Homepage and marketplace density delivered on tested branch
+- One editorial stage with the three division photos. No duplicate division photos in text-first division cards; homepage category-tile photos are also suppressed.
+- Compact trust/evidence strip; three text-first division navigation cards; category discovery and six source-backed product examples moved forward, followed by district/locality and supporting story sections.
+- Header <=115px, hero <=275px, image stage <=245px, trust strip <=76px and division cards <=160px at the 1366×768 acceptance viewport.
+- Product grid: 6/8/9 columns at 1366/1920/2560; >=180px card width at 2560; 2 columns at mobile 390/360; visible search and no horizontal overflow.
+- Existing routes, five registration journeys, six workspaces and Operations modules remain covered by the 122-test suite.
+
+### Image integrity on tested branch
+- 1,196 public products: 117 browser-decodable exact-SKU QA previews + 4 manual visual-relevance previews + 1,067 category references + 8 generated category illustrations; zero missing candidates.
+- Active catalogue index: 123 image paths; 30 undecodable originals quarantined and retained only as audit evidence.
+- Legacy Operations gallery: 584 rows / 554 unique display paths / 29 labelled category-reference fallbacks / 1 generated illustration.
+- QA review gallery: 28 rows / 20 display paths / 9 labelled fallbacks.
+- V2.6 gallery: 12 aggregate-published candidates; 4 manual preview-only, 2 provisional, 1 product-form hold, 5 rejected; CRAFT-0038 remains a shard-only aggregation exception.
+- Combined display-path union 559; service-worker cache `gramsetu-ui-v9-space-efficiency-image-audit`.
+- Rights-cleared 0; seller-photo-verified 0; production-eligible 0.
+
+### Release state
+This is source-branch acceptance, not main or live Pages acceptance. No PR or deployment exists yet for final-v2. Main still serves the prior website layout. Next gates: one consolidated PR, expected-head merge, exact-SHA Pages deployment, separate main-source and live Pages Desktop + Mobile QA. Physical devices, WebKit/Safari and manual assistive-technology review remain owner-led. `production_ready=false`.
