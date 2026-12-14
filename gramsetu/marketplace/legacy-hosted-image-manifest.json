@@ -16,9 +16,9 @@
     "rights_unknown_or_pending": 584,
     "all_previews_only": true,
     "seller_photo_verified": 0,
-    "decode_rejected_legacy_image_sources": 7,
-    "legacy_gallery_display_fallbacks": 7,
-    "original_undecodable_source_paths_preserved": 7,
+    "decode_rejected_legacy_image_sources": 10,
+    "legacy_gallery_display_fallbacks": 10,
+    "original_undecodable_source_paths_preserved": 10,
     "rights_cleared": 0,
     "latest_browser_decode_audit_run_id": 49265036117
   },
@@ -11839,6 +11839,30 @@
       "fallback_source_sku": "CRAFT-0013",
       "reason": "Chromium EncodingError: The source image cannot be decoded.",
       "workflow_run_id": 49265036117
+    },
+    {
+      "sku": "MP-0169",
+      "source_path": "../batch64-review-images/MP-0169.webp",
+      "fallback_path": "../parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0054.webp",
+      "fallback_source_sku": "MP-0054",
+      "reason": "Previously recorded decode-rejected source; existing legacy gallery fallback metadata preserved.",
+      "evidence_source": "pre-existing legacy-hosted-image-manifest.json fallback record"
+    },
+    {
+      "sku": "MP-0179",
+      "source_path": "../parallel-image-factory-v3/runs/48708943255/gallery/images/MP-0179.webp",
+      "fallback_path": "../parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0072.webp",
+      "fallback_source_sku": "MP-0072",
+      "reason": "Previously recorded decode-rejected source; existing legacy gallery fallback metadata preserved.",
+      "evidence_source": "pre-existing legacy-hosted-image-manifest.json fallback record"
+    },
+    {
+      "sku": "MP-0180",
+      "source_path": "../batch64-review-images/MP-0180.webp",
+      "fallback_path": "../parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0072.webp",
+      "fallback_source_sku": "MP-0072",
+      "reason": "Previously recorded decode-rejected source; existing legacy gallery fallback metadata preserved.",
+      "evidence_source": "pre-existing legacy-hosted-image-manifest.json fallback record"
     }
   ]
 }
