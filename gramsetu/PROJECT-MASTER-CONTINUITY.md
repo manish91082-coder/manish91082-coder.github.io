@@ -4,7 +4,7 @@
 **Product scope:** Madhya Pradesh 3-division B2C commerce (Village-Origin, MP Local Special Foods, MP Arts/Crafts/Handloom) + producer network + territorial franchise/last-mile ecosystem + AI-assisted operations  
 **Owner:** Project owner  
 **Delivery lead:** ChatGPT project execution lead  
-**Status date:** 13 December 2026  
+**Status date:** 14 December 2026  
 **Canonical repository:** \`manish91082-coder/manish91082-coder.github.io\`  
 **Canonical project directory:** \`/gramsetu/\`  
 **Production target URL (existing image-operations site):** https://manish91082-coder.github.io/gramsetu/  
@@ -16,14 +16,18 @@
 
 ## 1. Product mission
 
-Build GramSetu as a trustworthy, mobile-first marketplace that connects consumers with genuine products originating in villages of Madhya Pradesh. Eligible sources may include farmers, farmer groups/FPOs, women self-help groups, village-based food makers, small manufacturers, artisans, weavers, home-based enterprises and individuals operating from villages.
+Build GramSetu as a trustworthy, Hindi-first, mobile-first, MP-first **three-division B2C marketplace with connected producer/seller, local fulfilment/franchise and central-operations capabilities**.
 
-The marketplace may cover food, farm produce, processed foods, grains and millets, spices, dairy, household products, handicrafts, art, textiles and other lawful local products. The defining promise is **verified Madhya Pradesh village origin and accountable producer/seller identity**, not simply a rural-looking brand or a generic marketplace.
+The consumer marketplace has three distinct product divisions. **Village-Origin Products** covers eligible goods genuinely grown, made, manufactured, processed, assembled or packed in an Madhya Pradesh village. **MP Local Special Foods** covers evidenced locality-associated foods and beverages from Madhya Pradesh villages, towns and cities; village origin is not required. **MP Arts, Crafts & Handloom** covers artisan-made, craft and handloom goods from across Madhya Pradesh; village origin is not required. A product's division and its origin/locality claims must be evidence-backed and must not be inferred from a regional listing or seller address.
 
-The public platform will be B2C first. It will also support producer onboarding, local selling/fulfilment partners and a territorial franchise network. These are connected operating channels under one brand, not unrelated websites.
+One shared product identity, seller/producer identity, SKU/listing, inventory, order, fulfilment and settlement model supports all three divisions. Producer, farmer/FPO/SHG, artisan, maker and seller applications; local store/reseller/collection/delivery roles; territorial franchise; customer support; verification; central operations; and bounded AI assistance are connected operating channels of the same platform, not unrelated projects or separate storefronts.
+
+The defining promise is **discoverability of genuine Madhya Pradesh products, accountable seller/maker identity, evidenced origin or locality claims where applicable, and reliable availability and fulfilment**. GramSetu is not merely a village-origin catalogue, a generic rural ERP, a static franchise lead site or an image gallery.
+
+The public platform is B2C-first while enabling a multi-sided supply and fulfilment network. Seed records, discovery leads, applications and image previews are not live seller offers. A public sale requires verified seller authority, product evidence, applicable compliance, seller-authorised current price/stock, serviceability and operational approval.
 
 ### Primary customer action
-Discover an eligible product, understand who made/packed it and where it came from, confirm price/availability/delivery to the customer's location, and place and track a real order.
+Discover a product in one of the three MP divisions; inspect its maker/seller, product details and evidenced origin/locality or craft context; confirm seller-authorised price, stock and delivery availability; then place and track an order only when the live commerce gates are enabled.
 
 ### Secondary actions
 - A producer applies to sell and manages approved listings, stock and orders.
@@ -744,3 +748,29 @@ Physical Android/iOS, WebKit/Safari and manual screen-reader/keyboard/reduced-mo
 - Owner-led P2-004 acceptance on physical Android/iOS, WebKit/Safari, screen reader, keyboard/focus, reduced-motion and touch targets remains pending. The separate V7 exact-SHA preflight/dispatcher gate also remains fail-closed and must not be bypassed.
 - `gramsetu/index.html`, the legacy image Operations dashboard, V7 image-pipeline manifests/workers, Neon orchestration and migration 0004 were not changed in this frontend release.
 - `production_ready=false` remains mandatory.
+
+
+
+## 24. E-commerce 1–4 scope reconciliation and V2.6 image-integrity continuation — 14 December 2026
+
+### Controlling product goal
+This checkpoint reaffirms the owner-approved `GRAMSETU Product Architecture v1.0.0` as the product-scope authority. GramSetu is an MP-first, Hindi-first, three-division B2C marketplace connected to producer/seller onboarding, local fulfilment/franchise and central operations. The three consumer divisions are Village-Origin Products, MP Local Special Foods and MP Arts, Crafts & Handloom. Village origin is compulsory only for the first division; locality evidence is required for local-speciality claims; artisan/craft identity and provenance are required for the third division. All three divisions share product/SKU, seller, inventory, order and fulfilment identity. This supersedes the narrow village-origin-only wording in the original §1 mission text. It does not expand GramSetu into a generic rural ERP.
+
+### E-commerce 4 recovered main checkpoint
+- The latest fully merged and deployed marketplace release remains PR [#11](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/11), merge SHA `36218cdd2bf87068f0d0e3a1d2b81f826e887d24`.
+- Subsequent V2.6 work was added to main at `31bba74f74300858e69f295c5ea30edc08dead1c`. Its review-gallery and source-image decode QA correctly exposed an asset-integrity defect. Source Browser QA [49265036117](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49265036117) failed because seven WebP paths returned successful HTTP responses but Chromium could not decode them. Live Pages QA [49265036323](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49265036323) did not replace the failing source acceptance evidence.
+- The defect was not solved by weakening/removing the decode test. Seven newly detected paths were removed from the active image resolver and mapped to decode-verified category references. The original failed paths and reasons remain in audit metadata; affected records explicitly stop claiming exact-SKU photographs.
+- Three older image-source fallbacks already existed in the legacy gallery. Cumulative evidence is therefore **10 known rejected paths** (7 found by run 49265036117 + 3 prior documented paths).
+
+### Current fix branch and acceptance gate
+- Feature branch: `gramsetu-v26-image-surfacing-and-qa-v3`.
+- Latest source checkpoint after manifest reconciliation: `cde85f21fdbe4d713dd4ba0c1333c67e7474881d`.
+- Latest branch Browser QA run: [49280711654](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49280711654), status was pending at this continuity update. Do not mark the source fix accepted until this exact-SHA run completes green.
+- The branch updates the catalogue image index, QA and legacy manifests, fallback disclosure in the Operations gallery, service-worker cache version and strict Playwright decode/cache expectations. It does not modify the separate legacy root dashboard, V7 dispatch workflow/manifests, Neon orchestration, or production backend.
+- Reconciled catalogue: 1,196 public products, zero with no image candidate, 143 distinct active image paths; 137 SKU QA-pass previews, 1,055 category references and 4 manually visually relevant preview-only assets. The 10 rejected historical/current source paths are retained as audit evidence and excluded from the active resolver.
+- Image rights-cleared = 0, seller-photo-verified = 0, production-eligible = 0. All current media remains preview/reference-only.
+
+### Next exact execution
+1. Wait for and inspect Browser QA run 49280711654 on exact SHA `cde85f21fdbe4d713dd4ba0c1333c67e7474881d`. If it fails, read job logs and fix the specific failure while retaining strict decode, no-missing-image and offline-cache acceptance tests.
+2. When source QA is green, open/review a PR to main. Do not publish this candidate to the live Pages site or describe it as released until the merge SHA has an exact-SHA Pages deployment and separate live Desktop/Mobile Chromium acceptance.
+3. Continue the pre-existing P2-004 manual owner/device/accessibility acceptance and the separately governed backend phase. Keep `production_ready=false`.
