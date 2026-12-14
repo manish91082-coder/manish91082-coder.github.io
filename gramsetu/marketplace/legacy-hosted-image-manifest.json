@@ -15,7 +15,11 @@
     "source_html_both_brand_and_form_pass": 149,
     "rights_unknown_or_pending": 584,
     "all_previews_only": true,
-    "seller_photo_verified": 0
+    "seller_photo_verified": 0,
+    "decode_rejected_legacy_image_sources": 3,
+    "legacy_gallery_display_fallbacks": 3,
+    "original_undecodable_source_paths_preserved": 3,
+    "rights_cleared": 0
   },
   "sources": {
     "legacy_operations_html": "gramsetu/index.html",
@@ -10037,9 +10041,9 @@
       "catalogue_match": true,
       "category_group": "produce",
       "division": "village-origin",
-      "image_path": "../batch64-review-images/MP-0169.webp",
-      "github_repo_path": "gramsetu/batch64-review-images/MP-0169.webp",
-      "public_url": "https://manish91082-coder.github.io/gramsetu/batch64-review-images/MP-0169.webp",
+      "image_path": "../parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0054.webp",
+      "github_repo_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0054.webp",
+      "public_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0054.webp",
       "legacy_index_html_hosted": false,
       "candidate_gallery_html_hosted": true,
       "source_html_path": "gramsetu/candidate-preview-catalogue.html",
@@ -10048,7 +10052,13 @@
       "rights_status": "UNKNOWN",
       "rights_note": "UNKNOWN · PREVIEW ONLY",
       "publication_policy": "VISUAL_PREVIEW_ONLY",
-      "seller_photo_verified": false
+      "seller_photo_verified": false,
+      "original_image_path": "../batch64-review-images/MP-0169.webp",
+      "image_display_status": "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE",
+      "image_display_note": "Original WebP fails browser decode; displayed file is a category reference only, not this SKU's verified product photograph.",
+      "original_source_sha_recorded": true,
+      "display_source_sku": "MP-0054",
+      "original_decode_failure": "BROWSER_IMAGE_DECODE_ENCODING_ERROR"
     },
     {
       "sku": "MP-0170",
@@ -10197,9 +10207,9 @@
       "catalogue_match": true,
       "category_group": "spices",
       "division": "village-origin",
-      "image_path": "../parallel-image-factory-v3/runs/48708943255/gallery/images/MP-0179.webp",
-      "github_repo_path": "gramsetu/parallel-image-factory-v3/runs/48708943255/gallery/images/MP-0179.webp",
-      "public_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48708943255/gallery/images/MP-0179.webp",
+      "image_path": "../parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0072.webp",
+      "github_repo_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0072.webp",
+      "public_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0072.webp",
       "legacy_index_html_hosted": false,
       "candidate_gallery_html_hosted": true,
       "source_html_path": "gramsetu/candidate-preview-catalogue.html",
@@ -10208,7 +10218,13 @@
       "rights_status": "UNKNOWN",
       "rights_note": "UNKNOWN · PREVIEW ONLY",
       "publication_policy": "VISUAL_PREVIEW_ONLY",
-      "seller_photo_verified": false
+      "seller_photo_verified": false,
+      "original_image_path": "../parallel-image-factory-v3/runs/48708943255/gallery/images/MP-0179.webp",
+      "image_display_status": "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE",
+      "image_display_note": "Original WebP fails browser decode; displayed file is a category reference only, not this SKU's verified product photograph.",
+      "original_source_sha_recorded": true,
+      "display_source_sku": "MP-0072",
+      "original_decode_failure": "BROWSER_IMAGE_DECODE_ENCODING_ERROR"
     },
     {
       "sku": "MP-0180",
@@ -10217,9 +10233,9 @@
       "catalogue_match": true,
       "category_group": "spices",
       "division": "village-origin",
-      "image_path": "../batch64-review-images/MP-0180.webp",
-      "github_repo_path": "gramsetu/batch64-review-images/MP-0180.webp",
-      "public_url": "https://manish91082-coder.github.io/gramsetu/batch64-review-images/MP-0180.webp",
+      "image_path": "../parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0072.webp",
+      "github_repo_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0072.webp",
+      "public_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0072.webp",
       "legacy_index_html_hosted": false,
       "candidate_gallery_html_hosted": true,
       "source_html_path": "gramsetu/candidate-preview-catalogue.html",
@@ -10228,7 +10244,13 @@
       "rights_status": "UNKNOWN",
       "rights_note": "UNKNOWN · PREVIEW ONLY",
       "publication_policy": "VISUAL_PREVIEW_ONLY",
-      "seller_photo_verified": false
+      "seller_photo_verified": false,
+      "original_image_path": "../batch64-review-images/MP-0180.webp",
+      "image_display_status": "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE",
+      "image_display_note": "Original WebP fails browser decode; displayed file is a category reference only, not this SKU's verified product photograph.",
+      "original_source_sha_recorded": true,
+      "display_source_sku": "MP-0072",
+      "original_decode_failure": "BROWSER_IMAGE_DECODE_ENCODING_ERROR"
     },
     {
       "sku": "MP-0181",
