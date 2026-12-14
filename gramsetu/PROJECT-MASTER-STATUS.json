@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.11",
+  "status_version": "0.5.12",
   "status_date": "2026-12-14",
-  "overall_status": "PR11_IMAGE_COVERAGE_AND_DENSITY_RELEASE_MERGED_AND_LIVE; SOURCE_AND_LIVE_114_OF_114_PASS; AXE_19_DESKTOP_AND_19_MOBILE_ZERO_VIOLATIONS; FRONTEND_SIMULATION_ONLY; P2_004_MANUAL_ACCEPTANCE_PENDING; BACKEND_NOT_CONNECTED; V7_RETRY_DISPATCHER_FAILS_CLOSED_PENDING_EXACT_SHA_PREFLIGHT; PRODUCTION_READY_FALSE",
+  "overall_status": "PR11_IMAGE_COVERAGE_AND_DENSITY_RELEASE_MERGED_AND_LIVE; V2_6_IMAGE_DECODE_INTEGRITY_FIX_ON_FEATURE_BRANCH; SOURCE_BROWSER_QA_PENDING_EXACT_SHA; FRONTEND_SIMULATION_ONLY; P2_004_MANUAL_ACCEPTANCE_PENDING; BACKEND_NOT_CONNECTED; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -151,40 +151,45 @@
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
     "primary_user": "general public / consumers",
-    "product_scope": "B2C marketplace for verified products originating in Madhya Pradesh villages",
-    "eligible_producer_types": [
-      "farmers",
-      "farmer groups and FPOs",
-      "women self-help groups",
-      "village-based food makers",
-      "small village manufacturers",
-      "artisans and weavers",
-      "home-based village enterprises",
-      "individual village producers"
+    "product_scope": "MP-first, Hindi-first, three-division B2C marketplace (Village-Origin Products; MP Local Special Foods; MP Arts, Crafts & Handloom) with connected producer/seller onboarding, local fulfilment/franchise and central operations.",
+    "divisions": [
+      {
+        "code": "VILLAGE_ORIGIN",
+        "name": "Village-Origin Products",
+        "eligibility": "The product is genuinely grown, made, manufactured, processed, assembled or packed in an MP village; actual activity stage and location require evidence."
+      },
+      {
+        "code": "LOCAL_SPECIAL_FOOD",
+        "name": "MP Local Special Foods",
+        "eligibility": "Locality-associated foods and beverages from MP villages, towns or cities; village origin is not required; speciality/locality claims require evidence."
+      },
+      {
+        "code": "MP_ARTS_CRAFTS_HANDLOOM",
+        "name": "MP Arts, Crafts & Handloom",
+        "eligibility": "Artisan-made, craft and handloom products from anywhere in Madhya Pradesh; village origin is not required; maker, material, craft and provenance evidence apply."
+      }
     ],
-    "commerce_categories": [
-      "food and local specialities",
-      "grains and millets",
-      "pulses and flour",
-      "spices and oils",
-      "jaggery, honey and pantry",
-      "fruits and vegetables",
-      "dairy",
-      "farm and bio-resource products",
-      "home care",
-      "handicrafts and art",
-      "handloom and textiles",
-      "other lawful village-origin products"
+    "shared_identity": "One canonical product, seller/producer, SKU/listing, inventory, order, fulfilment and settlement identity across all three divisions and discovery channels.",
+    "connected_operating_channels": [
+      "producer and seller onboarding",
+      "farmer/FPO/SHG/maker/artisan applications",
+      "local stores/resellers/collection/delivery",
+      "territorial franchise",
+      "central verification and operations",
+      "bounded AI assistance with human approval"
     ],
-    "primary_customer_action": "Discover an eligible product, verify its producer and village origin, check availability and delivery, then place and track an order.",
+    "primary_customer_action": "Discover an eligible product in one of the three MP divisions, inspect maker/seller and evidenced locality/origin/craft data, confirm seller-authorised current price/stock/serviceability, and order/track only when live commerce gates are enabled.",
     "operating_principles": [
-      "MP village-origin evidence before origin claims",
-      "verified seller and product before public sale",
-      "seller-authorized price and stock only",
-      "no invented claims, testimonials, ratings, partners or earnings",
-      "no AI-only legal, KYC, payment or product approval",
-      "franchise tiers must represent real territorial services, not recruitment commissions"
-    ]
+      "Village-origin proof applies to VILLAGE_ORIGIN, not as a blanket eligibility rule for the other two divisions.",
+      "Local-speciality and craft/provenance claims require evidence.",
+      "Verified seller authority and product/compliance evidence before live listing.",
+      "Seller-authorised current price, stock and confirmed serviceability only.",
+      "Seed data, discovery leads, applications and media previews are not live offers.",
+      "No fabricated price, stock, review, certification, locality/origin claim, capacity or delivery promise.",
+      "No AI-only KYC, compliance, listing, refund, payout or franchise approval.",
+      "Territorial roles represent real service responsibilities, not recruitment/downline commissions."
+    ],
+    "scope_authority": "gramsetu/GRAMSETU-PRODUCT-ARCHITECTURE-AND-EXECUTION-PLAN-v1.0.md"
   },
   "recovered_baseline": {
     "consumer_demo": {
@@ -245,9 +250,9 @@
     {
       "id": "WS-PRODUCT",
       "name": "Consumer marketplace and product experience",
-      "status": "THREE_DIVISION_MARKETPLACE_PLUS_MP_LGD_MASTER_55_313_445_MERGED_MAIN; PAGES_DEPLOYED; SOURCE_AND_LIVE_106_OF_106_PASS; AXE_19_PER_VIEWPORT_ZERO; BACKEND_NOT_CONNECTED",
+      "status": "PR11_THREE_DIVISION_MARKETPLACE_MERGED_AND_LIVE; V2_6_IMAGE_DECODE_INTEGRITY_FIX_ON_FEATURE_BRANCH; SOURCE_QA_PENDING_EXACT_SHA; FRONTEND_SIMULATION_ONLY; NO_LIVE_COMMERCE",
       "current_phase": "FRONTEND_RELEASE_ACCEPTED_MANUAL_OWNER_REVIEW_NEXT",
-      "next_action": "Complete manual owner UX, physical Android/iOS, WebKit/Safari and assistive-technology review; backend remains a separate approval-gated phase."
+      "next_action": "Complete exact-SHA source browser QA for the V2.6 image-integrity repair; review/open PR only after green, then require exact-merge Pages deployment and live browser QA. P2-004 manual owner/device review remains open."
     },
     {
       "id": "WS-PLATFORM",
@@ -322,9 +327,11 @@
     "P2-004 owner-led manual acceptance remains pending: physical Android/iOS, WebKit/Safari, screen reader, keyboard/focus, reduced motion and touch-target review.",
     "Production backend is not connected: auth, server-side registration intake, RBAC/RLS, private evidence storage and audit lifecycle remain unimplemented.",
     "GramSetu V7 retry dispatcher run 49127602981 failed closed because no successful exact-SHA code preflight was found for checked-out SHA de804b37b552df716ab504d3154279592b9b7f7d. No retry batch was dispatched.",
-    "Image rights-cleared, seller-photo-verified and production-eligible image counts remain zero as recorded in existing project governance."
+    "Image rights-cleared, seller-photo-verified and production-eligible image counts remain zero as recorded in existing project governance.",
+    "V2.6 image-integrity repair is on feature branch gramsetu-v26-image-surfacing-and-qa-v3 at exact SHA cde85f21fdbe4d713dd4ba0c1333c67e7474881d; source Browser QA run 49280711654 was pending at the latest check. Do not treat as released before green QA, PR merge, exact-SHA Pages deployment and live QA."
   ],
   "next_execution": [
+    "V2.6 image integrity: inspect exact-SHA branch Browser QA run 49280711654 on cde85f21fdbe4d713dd4ba0c1333c67e7474881d; preserve strict decode/cache tests; after green source QA, open/review PR and require exact-SHA Pages deployment plus live Desktop/Mobile QA.",
     "P2-004: perform owner-led manual UX acceptance on real Android/iOS and Safari/WebKit with keyboard, screen reader, focus, reduced-motion and touch-target checklist; record findings as manual evidence, never synthetic pass.",
     "V7: resolve exact-SHA preflight dependency safely; confirm the intended current main SHA, run the required V7 Code Preflight on that exact SHA, inspect result, then re-run bounded zero-cost retry dispatcher. Keep 20-worker cap and existing review-only media policy.",
     "Backend: after P2-004 scope acceptance, prepare isolated backend implementation plan and security threat model; do not connect frontend writes until auth, RLS/RBAC, server validation, idempotency, audit and private evidence policies are implemented and reviewed.",
@@ -389,7 +396,9 @@
     "11 Dec 2026: legacy image-operations dashboard SHA 41821316795ecbf3a7d82af4286c28c212b26043 unchanged; image pipeline workstream remains isolated and unmodified.",
     "13 Dec 2026: MP administrative master and compact dashboard update validated on feature branch e1209fb8fba980297c1b8f59eeabccf8efd38f83 with Playwright 106/106 and Axe 19 Desktop + 19 Mobile routes / zero violations. PR and live Pages checks remain pending; no production readiness claim.",
     "13 Dec 2026: PR #10 merged MP LGD master and compact role dashboards as 1dfc82031e7ea0f4858e00f09c220df2efc1b5a1. Pages deployment 49129511615 succeeded; source QA 49129512941 and live Pages QA 49129512862 both passed 106/106; artifacts 16683035900 / 16682682612; source and live Axe 19 Desktop + 19 Mobile routes, zero violations.",
-    "14 Dec 2026: PR #11 image coverage + responsive information-density release merged to main at 36218cdd2bf87068f0d0e3a1d2b81f826e887d24. Pages deployment 49245405262 succeeded; source 49245407594 and live Pages 49245407674 each passed 114/114; source/live Axe audits each report 19 Desktop + 19 Mobile routes with zero violations. 1,196/1,196 public products have an image candidate (149 exact-SKU previews + 1,047 category references); 149/149 image paths precached offline. Image rights/seller verification/production eligibility remain zero. P2-004, backend and separate V7 exact-SHA preflight gates remain open."
+    "14 Dec 2026: PR #11 image coverage + responsive information-density release merged to main at 36218cdd2bf87068f0d0e3a1d2b81f826e887d24. Pages deployment 49245405262 succeeded; source 49245407594 and live Pages 49245407674 each passed 114/114; source/live Axe audits each report 19 Desktop + 19 Mobile routes with zero violations. 1,196/1,196 public products have an image candidate (149 exact-SKU previews + 1,047 category references); 149/149 image paths precached offline. Image rights/seller verification/production eligibility remain zero. P2-004, backend and separate V7 exact-SHA preflight gates remain open.",
+    "Product-scope reconciliation 14Dec2026: three consumer divisions remain authoritative; village origin is only the first division. See GRAMSETU Product Architecture v1.0 and continuity §24.",
+    "V2.6 image-decode repair status tracked separately from the older legacy V7 image-pipeline dispatcher; do not merge these workstreams."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
@@ -1721,6 +1730,40 @@
       "Preserve network-first catalogue refreshes"
     ],
     "preview_boundary": "All visuals remain preview-only. The 1,047 category references are not exact SKU photographs. No checkout, orders, payments, authenticated onboarding or production backend is enabled.",
+    "production_ready": false
+  },
+  "latest_marketplace_image_integrity": {
+    "baseline_main_sha": "31bba74f74300858e69f295c5ea30edc08dead1c",
+    "baseline_source_qa_run": 49265036117,
+    "baseline_source_qa_result": "FAILED_SEVEN_WEBP_PATHS_HTTP_OK_BUT_CHROMIUM_DECODE_ERROR",
+    "baseline_live_pages_qa_run": 49265036323,
+    "feature_branch": "gramsetu-v26-image-surfacing-and-qa-v3",
+    "exact_candidate_sha": "cde85f21fdbe4d713dd4ba0c1333c67e7474881d",
+    "latest_source_qa_run": 49280711654,
+    "latest_source_qa_status": "PENDING_AT_2026-12-14_CHECKPOINT",
+    "image_index_summary": {
+      "catalogue_records": 1197,
+      "service_records_excluded": 1,
+      "public_product_records": 1196,
+      "sku_qa_pass_preview": 137,
+      "category_reference": 1055,
+      "manual_visual_review_preview": 4,
+      "public_products_without_any_candidate": 0,
+      "active_unique_image_paths": 143,
+      "cumulative_decode_rejected_paths": 10,
+      "rights_cleared": 0,
+      "seller_photo_verified": 0,
+      "production_eligible": 0
+    },
+    "modified_paths": [
+      "gramsetu/marketplace/catalogue-image-index-v1.json",
+      "gramsetu/marketplace/image-review-manifest.json",
+      "gramsetu/marketplace/legacy-hosted-image-manifest.json",
+      "gramsetu/marketplace/experience.js",
+      "gramsetu/marketplace/sw.js",
+      "gramsetu/marketplace/e2e/marketplace.spec.cjs"
+    ],
+    "release_state": "FEATURE_BRANCH_ONLY_NOT_MERGED_OR_DEPLOYED",
     "production_ready": false
   }
 }
