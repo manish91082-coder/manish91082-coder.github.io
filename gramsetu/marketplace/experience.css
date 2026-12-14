@@ -918,7 +918,7 @@
 #app-root .site-header .gs-utility-strip a{font-size:9.5px!important;line-height:1.1!important}
 #app-root .site-header .gs-location-chip{font-size:9.5px!important;padding:2px 7px!important;line-height:1.1!important}
 #app-root .site-header .gs-utility-left .gs-muted{font-size:9.5px!important;white-space:nowrap!important}
-#app-main .page-shell{max-width:1680px;padding:13px clamp(12px,1.8vw,28px) 42px}
+#app-main .page-shell{max-width:1840px;padding:13px clamp(12px,1.8vw,28px) 42px}
 #app-main .page-header{margin:5px 0 11px}
 #app-main .page-header h1{font-size:clamp(23px,2vw,31px);line-height:1.18;margin:3px 0 5px}
 #app-main .page-header p{font-size:12px;line-height:1.4}
