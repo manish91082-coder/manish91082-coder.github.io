@@ -1513,8 +1513,10 @@ test("desktop homepage uses space efficiently and reveals category/product disco
       trust:box(".trust-strip"),
       divisionCards:[...document.querySelectorAll(".division-card")].map(node=>Math.round(node.getBoundingClientRect().height)),
       duplicateDivisionPhotos:document.querySelectorAll(".division-card .gs-division-photo img").length,
+      duplicateCategoryPhotos:document.querySelectorAll(".home-category-discovery .gs-category-photo").length,
       stageImages:document.querySelectorAll(".marketplace-photo-stage .gs-photo-stage-tile img").length,
       categoryTop:box(".home-category-discovery")?.top,
+      productTop:box(".home-product-discovery")?.top,
       productCards:document.querySelectorAll(".home-product-discovery .product-card").length
     };
   });
@@ -1525,8 +1527,10 @@ test("desktop homepage uses space efficiently and reveals category/product disco
   expect(metrics.divisionCards).toHaveLength(3);
   expect(Math.max(...metrics.divisionCards),"text-first division cards").toBeLessThanOrEqual(160);
   expect(metrics.duplicateDivisionPhotos).toBe(0);
+  expect(metrics.duplicateCategoryPhotos).toBe(0);
   expect(metrics.stageImages).toBe(3);
   expect(metrics.categoryTop,"category discovery starts within the first viewport").toBeLessThanOrEqual(740);
+  expect(metrics.productTop,"source catalogue examples appear early after category discovery").toBeLessThanOrEqual(1100);
   expect(metrics.productCards,"homepage shows source catalogue examples").toBe(6);
   await expect(page.locator(".home-product-discovery")).toContainText("verified seller listings");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
