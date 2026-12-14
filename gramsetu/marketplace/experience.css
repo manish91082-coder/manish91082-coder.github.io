@@ -1095,8 +1095,9 @@
 /* FINAL SPACE-EFFICIENCY RELEASE: compact hierarchy, preserved retail legibility. */
 @media(min-width:761px){
   .site-header{padding-top:4px!important}
-  .site-header .header-main{min-height:57px!important}
-  .nav-row,.nav-row .main-nav{min-height:34px!important}
+  .site-header .header-main{min-height:52px!important}
+  .site-header .nav-row{min-height:32px!important}
+  .site-header .nav-row .main-nav{min-height:32px!important}
   .hero.hero-compact{padding-top:12px!important;padding-bottom:7px!important;gap:14px!important}
   .hero.hero-compact .hero-copy{padding:0!important}
   .hero.hero-compact h1{margin-top:8px!important;margin-bottom:6px!important}
@@ -1109,7 +1110,7 @@
   .division-section .section-head-row{margin-bottom:6px!important}
   .division-card{min-height:116px!important;padding:10px!important}
   .home-category-discovery{padding-top:14px!important}
-  .gs-catalogue-scope-note{max-width:1680px;margin:4px auto 0;padding:0 4px;color:var(--muted);font-size:10px;line-height:1.35}
+  .gs-catalogue-scope-note{max-width:1680px;margin:4px auto 0;padding:5px 10px;color:#173f6b;background:#edf4ef;border:1px solid #d3e3d8;border-radius:8px;font-size:10px;line-height:1.35}
 }
 @media(min-width:1680px){
   .page-shell{max-width:1840px!important}
@@ -1120,5 +1121,5 @@
   .page-shell .product-grid{grid-template-columns:repeat(9,minmax(180px,1fr))!important;gap:12px!important}
 }
 @media(max-width:760px){
-  .gs-catalogue-scope-note{margin:4px 10px 0;padding:0 4px;color:var(--muted);font-size:9px;line-height:1.35}
+  .gs-catalogue-scope-note{margin:4px 10px 0;padding:5px 8px;color:#173f6b;background:#edf4ef;border:1px solid #d3e3d8;border-radius:8px;font-size:9.5px;line-height:1.35}
 }
