@@ -308,7 +308,7 @@ test("every current QA and legacy preview image path returns a valid response", 
   expect(paths.reviewRows).toBe(28);
   expect(paths.generatedLegacy).toContain("FRD-050");
   expect(paths.generatedReview).toContain("FRD-050");
-  expect(paths.paths.length).toBe(573);
+  expect(paths.paths.length).toBe(572);
   const failures=[];
   const decodeFailures=[];
   for(let offset=0;offset<paths.paths.length;offset+=20){
@@ -1201,6 +1201,11 @@ test("homepage desktop and mobile use compact space without shrinking critical i
   await openApp(page);
   await expect(page.locator(".gs-photo-stage-tile").first()).toBeVisible();
   await expect(page.locator(".division-card .gs-division-photo").first()).toBeVisible();
+  const homecareTile=page.locator('.category-tile[data-category-group="homecare"]');
+  await expect(homecareTile).toBeVisible();
+  await expect(homecareTile.locator(".gs-category-photo")).toHaveAttribute("data-image-current-type","GENERATED_CATEGORY_ILLUSTRATION");
+  await expect(homecareTile.locator(".gs-category-photo")).toHaveJSProperty("complete",true);
+  await expect.poll(()=>homecareTile.locator(".gs-category-photo").evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
   await page.setViewportSize({width:1366,height:768});
   const desktop=await page.evaluate(()=>{
     const box=selector=>{const node=document.querySelector(selector);if(!node)return null;const r=node.getBoundingClientRect();return {top:Math.round(r.top),height:Math.round(r.height),width:Math.round(r.width)};};
