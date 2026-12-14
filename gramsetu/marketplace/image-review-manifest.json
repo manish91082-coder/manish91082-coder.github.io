@@ -438,7 +438,7 @@
       "review_status": "VISUAL_QA_PREVIEW_ONLY"
     }
   ],
-  "decode_rejected_image_sources": 20,
+  "decode_rejected_image_sources": 22,
   "decode_rejected_source_paths": [
     "../batch64-review-images/MP-0180.webp",
     "../batch64-review-images/MP-0169.webp",
@@ -459,9 +459,12 @@
     "../batch60-review-images/CRAFT-0004.webp",
     "../batch60-review-images/CRAFT-0005.webp",
     "../parallel-image-factory-v3/runs/48708943255/gallery/images/CRAFT-0006.webp",
-    "../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0014.webp"
+    "../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0014.webp",
+    "../parallel-image-factory-v3/runs/48024111745/gallery/images/MP-0168.webp",
+    "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp"
   ],
   "display_fallback_records": 6,
   "display_fallback_policy": "Operations review must visibly label category-reference fallback images and preserve the original failed source path; never present fallback as exact SKU photography.",
-  "decode_rejected_sources": 20
+  "decode_rejected_sources": 22,
+  "generated_category_illustration_records": 0
 }
