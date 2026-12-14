@@ -300,14 +300,25 @@ test("every current QA and legacy preview image path returns a valid response", 
   });
   expect(paths.length).toBeGreaterThanOrEqual(584);
   const failures=[];
-  for(let offset=0;offset<paths.length;offset+=24){
-    await Promise.all(paths.slice(offset,offset+24).map(async path=>{
+  const decodeFailures=[];
+  for(let offset=0;offset<paths.length;offset+=20){
+    const batch=paths.slice(offset,offset+20);
+    await Promise.all(batch.map(async path=>{
       const url=new URL(path,page.url()).toString();
-      try{const response=await page.request.head(url);if(!response.ok())failures.push({url,status:response.status()});}
-      catch(error){failures.push({url,error:String(error)});}
+      try{
+        const response=await page.request.head(url);
+        if(!response.ok()){failures.push({url,status:response.status()});return;}
+        const decoded=await page.evaluate(async href=>{
+          const image=new Image();image.decoding="async";image.src=href;
+          try{await image.decode();return image.naturalWidth>0?null:"zero naturalWidth";}
+          catch(error){return String(error);}
+        },url);
+        if(decoded)decodeFailures.push({url,error:decoded});
+      }catch(error){failures.push({url,error:String(error)});}
     }));
   }
   expect(failures,JSON.stringify(failures.slice(0,50),null,2)).toEqual([]);
+  expect(decodeFailures,JSON.stringify(decodeFailures.slice(0,50),null,2)).toEqual([]);
 });
 
 test("visible product and division images have valid sources and useful alternative text", async ({ page }) => {
@@ -378,8 +389,9 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
     };
   });
   expect(audit.recordCount).toBe(1196);
-  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(147);
-  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1045);
+  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(144);
+  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1048);
+  expect(audit.summary.decode_rejected_image_sources).toBe(3);
   expect(audit.summary.public_products_with_manual_visual_review_sku_preview).toBe(4);
   expect(audit.summary.public_products_without_any_candidate).toBe(0);
   expect(audit.summary.rights_cleared).toBe(0);
@@ -443,7 +455,7 @@ test("catalogue images are precached and remain available offline outside the ma
       catalogueUrl:new URL("./catalogue-v0.5.json",location.href).href
     };
   });
-  expect(audit.total).toBe(153);
+  expect(audit.total).toBe(150);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
@@ -792,7 +804,7 @@ test("operations image review shows 28 SKU-matched previews with rights warnings
   await page.evaluate(() => { location.hash = "#/workspace/ops/media-review"; });
   await expect(page.locator("#gs-workspace-experience")).toBeVisible();
   await expect(page.locator("#gs-workspace-experience")).toContainText("PENDING_REVIEW");
-  const cards = page.locator("[data-gs-image-card]");
+  const cards = page.locator("#gs-image-grid [data-gs-image-card]");
   await expect(cards).toHaveCount(28);
   await expect(page.locator(".gs-image-warning")).toContainText("Human approval");
   for (let i = 0; i < 28; i++) {
