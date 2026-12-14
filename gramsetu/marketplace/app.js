@@ -130,11 +130,23 @@ function browse(r){
  let list=records(id);if(cat)list=list.filter(p=>p.category_group===cat);if(dist)list=list.filter(p=>p.district===dist);
  if(q)list=list.filter(p=>[p.name,p.district,p.category,p.description,p.id].join(" ").toLowerCase().includes(q.toLowerCase()));
  const cats=S.cats.filter(c=>c.id!=="women"&&GROUP[c.group||c.id]?.[2]===id);
+ const filterHref=omit=>{
+  const params=new URLSearchParams();
+  if(cat&&omit!=="category")params.set("category",cat);
+  if(dist&&omit!=="district")params.set("district",dist);
+  if(q&&omit!=="q")params.set("q",q);
+  return "#/browse/"+id+(params.toString()?"?"+params.toString():"");
+ };
+ const appliedFilters=[
+  cat?'<a class="applied-filter-chip" href="'+esc(filterHref("category"))+'" aria-label="श्रेणी फ़िल्टर हटाएँ">श्रेणी: '+esc(GROUP[cat]?.[0]||cat)+' <span aria-hidden="true">×</span></a>':"",
+  dist?'<a class="applied-filter-chip" href="'+esc(filterHref("district"))+'" aria-label="जिला फ़िल्टर हटाएँ">जिला: '+esc(dist)+' <span aria-hidden="true">×</span></a>':"",
+  q?'<a class="applied-filter-chip" href="'+esc(filterHref("q"))+'" aria-label="खोज फ़िल्टर हटाएँ">खोज: '+esc(q)+' <span aria-hidden="true">×</span></a>':""
+ ].filter(Boolean).join("");
  return `<div class="page-shell">${header(meta.short||meta.name,meta.name,meta.desc,`<a class="secondary-button" href="#/districts">📍 जिला चुनें</a>`)}
  <div class="region-theme-card region-${theme()}"><b>${meta.icon} ${meta.short}</b><p>${fmt(records(id).length)} source references · verified sellers नहीं</p><div class="local-theme-note">आपका चुना क्षेत्र: ${esc(S.district)} · ${esc(RNAME[theme()]||RNAME.other)}</div></div>
  <div class="category-grid">${cats.map(tile).join("")}</div>
  <div class="product-toolbar"><div><p class="eyebrow ${meta.tone}">CATALOGUE DISCOVERY</p><h2>${cat?esc(GROUP[cat]?.[0]||cat):"उत्पाद और स्थानीय संदर्भ"}</h2><p>${fmt(list.length)} खोज-संदर्भ · लाइव ऑफर नहीं</p></div><div class="filter-tools"><form id="browse-search" class="search-field"><input class="field" name="q" value="${esc(q)}" placeholder="नाम, उत्पाद या जगह खोजें…"><button>⌕</button></form><select class="field filter-select" id="division-district" aria-label="जिला फ़िल्टर"><option value="">सभी जिले</option>${S.districts.map(d=>`<option value="${esc(d)}" ${dist===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div></div>
- <div class="result-line"><span>${fmt(list.length)} उत्पाद-संदर्भ मिले</span><a href="#/browse/${id}">फ़िल्टर साफ़ करें</a></div><p class="locality-coverage-note">जिला फ़िल्टर केवल जिले के नाम से exact-match वाले रिकॉर्ड दिखाता है। क्लस्टर, क्षेत्रीय, बहु-स्थान और स्थान-पुष्टि लंबित रिकॉर्ड स्वतः किसी जिले में नहीं जोड़े जाते।</p>${catalogueResults(list,"browse/"+id,r.params)}
+ <div class="result-line"><span>${fmt(list.length)} उत्पाद-संदर्भ मिले</span><div class="applied-filter-list" aria-label="लागू फ़िल्टर">${appliedFilters}</div><a href="#/browse/${id}">सभी फ़िल्टर साफ़ करें</a></div><p class="locality-coverage-note">जिला फ़िल्टर केवल जिले के नाम से exact-match वाले रिकॉर्ड दिखाता है। क्लस्टर, क्षेत्रीय, बहु-स्थान और स्थान-पुष्टि लंबित रिकॉर्ड स्वतः किसी जिले में नहीं जोड़े जाते।</p>${catalogueResults(list,"browse/"+id,r.params)}
  ${notice("इस record में seller, exact SKU, कीमत, stock, compliance और serviceability की पुष्टि बाकी है। इसलिए अभी cart और payment नहीं हैं।")}</div>`;
 }
 function product(id){
