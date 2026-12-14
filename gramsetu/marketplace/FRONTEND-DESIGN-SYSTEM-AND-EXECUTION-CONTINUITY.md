@@ -320,3 +320,53 @@ The last run with completed test evidence, [49310314873](https://github.com/mani
 Current image counts: 117 + 4 + 1,067 + 8 = 1,196; 123 active index paths; 30 quarantined originals; legacy 584/554/29 fallbacks; QA 28/20/9; V2.6 12; union 559.
 
 Next chat must inspect run 49317023772 first, match its head SHA, then fix actual failures or diagnose a stalled runner. Do not repeat discovery, weaken tests, or mark pending work complete.
+
+
+## 11. Owner continuation after interrupted chat — 14 December 2026, 22:10 IST
+
+### Owner prompt and interpretation
+The owner reopened the interrupted `gram setu new 8` thread, supplied screenshots showing the assistant response stuck at “Continuing the implementation”, and asked to continue from the last actual execution point. The instruction reiterated that the **whole published frontend** must use space efficiently, with world-class marketplace information architecture informed by Amazon/Alibaba patterns, and that each material prompt/interpretation/checkpoint must be persisted for reliable new-chat continuation.
+
+The owner did not ask for another redesign proposal. The correct action is to continue the already implemented and source-tested final-v2 branch, reconcile its latest status with main/PR history, record this prompt and its interpretation, then take the exact branch through PR, deployment and live QA. Do not create competing branches or repeat image discovery.
+
+### Current repository truth
+- Repository: `manish91082-coder/manish91082-coder.github.io`; public URL: https://manish91082-coder.github.io/gramsetu/marketplace/.
+- Main SHA when resumed: `abd602ee4834669058288a5ee26a1bbae0b6a21d`.
+- Active final release branch: `gramsetu-front-end-space-efficiency-final-v2`.
+- Exact current code + test SHA: `62cfa2a752689e1f7b7501310e63b53c2c68a727`.
+- The branch is 31 commits ahead of main and 0 commits behind at the time of inspection.
+- Source Browser QA [49320395426](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49320395426): **122 passed / 0 failed** on the exact code/test SHA, Desktop Chromium + Mobile Chromium; duration 3.9 minutes. Evidence artifact [16772556035](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49320395426/artifacts/16772556035).
+- This is source-branch acceptance only. There is not yet a PR, merge, Pages deployment or live-site QA for final-v2. The public site still serves main until those release gates pass.
+- Draft PR #13 (`gramsetu-marketplace-image-integrity-repair-v1`) is a separate, diverged image-integrity proposal. Its quarantine/scope corrections are already reconciled into final-v2 (30 rejected source paths, 123 active index paths, full compact UI). Do not merge PR #13 separately or create a second image-fix release. Close it as superseded after the consolidated final-v2 PR is opened, and reference the replacement PR in its body/comment.
+
+### What is implemented and accepted on the tested branch
+- Homepage: one three-division editorial photo stage; duplicate division photos hidden from the following three navigation cards; homepage category thumbnails suppressed to avoid repeating the same visual row; text-first division cards; compact trust/evidence strip; category discovery; six source-backed catalogue examples early; district and storytelling sections lower on the page.
+- The six homepage examples use real public catalogue product references; service-only record MP-0030 remains excluded. The UI continues to state that records are not verified sellers or orderable stock.
+- Full page architecture retains the existing search, filter, result count, pagination and role navigation. The branch also applies the compact design system across category/list/product/workspace/Operations surfaces rather than only changing the hero.
+- Acceptance contract verified in the source suite: header <=115px at 1366px; hero <=275px; single photo stage <=245px; trust strip <=76px; division cards <=160px; 6/8/9 desktop columns at 1366/1920/2560; minimum 180px card width at 2560; two mobile columns at 390/360; search visible; no horizontal overflow; readable product imagery and text.
+- The screenshot root cause was duplication: the hero already displayed the three division photos, and the following division cards received another large photo each. The current design displays the division-level imagery once and changes the next row to compact text-first navigation cards.
+
+### Image integrity and evidence counts on final-v2
+- Public catalogue records: 1,196; service-only records excluded from product browse: 1.
+- 117 prior exact-SKU QA previews remain browser-decodable; 4 manual visual-relevance previews remain explicitly preview-only; 1,067 category references; 8 generated category illustrations. Sum: 1,196; candidate gaps: 0.
+- Active catalogue image index: 123 unique source paths. Thirty browser-undecodable originals are quarantined and preserved in audit evidence; they are not active resolver sources.
+- Legacy Operations gallery: 584 rows, 554 unique display image paths, 29 labelled category-reference fallbacks and one generated illustration.
+- QA Operations gallery: 28 rows, 20 unique display paths and 9 labelled fallbacks.
+- V2.6 gallery: 12 aggregate-published candidate paths; 4 manually relevant preview-only, 2 provisional, 1 product-form hold, 5 rejected; CRAFT-0038 remains a non-published aggregation exception.
+- Combined distinct display-path union: 559. Service-worker cache: `gramsetu-ui-v9-space-efficiency-image-audit`.
+- Rights-cleared = 0; seller-photo-verified = 0; production-eligible = 0. Do not promote any preview or category reference to seller-authentic product photography.
+
+### Project boundary and release state
+- Marketplace frontend only. No TinyFish; do not edit `gramsetu/index.html`, V7 image discovery/dispatcher/workers/queues/manifests, Neon, DB/migrations, authentication, backend, registrations POST, checkout, orders, payments, fulfilment or seller activation.
+- Keep `production_ready=false`. Physical Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion, touch-target and owner-led UX review remain manual gates, not inferred from Chromium.
+
+### Exact next execution
+1. Open one consolidated non-draft PR from `gramsetu-front-end-space-efficiency-final-v2` to `main`, recording the exact 122/122 source run and the image-count invariants. Do not merge the separate PR #13.
+2. Close PR #13 as superseded by the consolidated final-v2 release, referencing the replacement PR.
+3. Merge the consolidated PR only with the expected final-v2 head SHA guard.
+4. Verify GitHub Pages deployment succeeded for the exact merge SHA.
+5. Run and inspect separate main-source and live Pages Desktop + Mobile Chromium suites; the live workflow must verify exact deployment SHA and public static assets before browser tests.
+6. Append the exact PR/merge/deploy/source/live run IDs and results to this document, Project Master Continuity/Status, QA report and Continue Prompt. Do not mark source QA as live acceptance.
+
+### Copy-ready resume instruction for a new chat
+> Continue GramSetu marketplace frontend from `gramsetu-front-end-space-efficiency-final-v2`. Read this design/continuity file first, then `gramsetu/PROJECT-MASTER-CONTINUITY.md`, `gramsetu/PROJECT-MASTER-STATUS.json`, `gramsetu/marketplace/QA-REPORT.md` and `gramsetu/marketplace/CONTINUE-PROMPT.md`. Verify main, open PRs and latest Actions before editing. Exact tested code/test SHA: `62cfa2a752689e1f7b7501310e63b53c2c68a727`; source QA run `49320395426` passed 122/122 Desktop + Mobile Chromium; artifact `16772556035`. Active branch is 31 commits ahead of main. Open one consolidated PR, close draft PR #13 as superseded, merge with expected-head SHA, deploy exact merge SHA and pass distinct live Desktop + Mobile QA. The published main site remains old until deployment. Preserve the single three-photo hero, text-first division cards, early category/six-product discovery, compact density contract, 1,196 product image invariant and 30 quarantined originals. Never use TinyFish or touch `gramsetu/index.html`, V7 pipeline, Neon, DB, backend or live commerce. Keep `production_ready=false`.
