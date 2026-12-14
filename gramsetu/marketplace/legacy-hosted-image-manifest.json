@@ -16,10 +16,11 @@
     "rights_unknown_or_pending": 584,
     "all_previews_only": true,
     "seller_photo_verified": 0,
-    "decode_rejected_legacy_image_sources": 3,
-    "legacy_gallery_display_fallbacks": 3,
-    "original_undecodable_source_paths_preserved": 3,
-    "rights_cleared": 0
+    "decode_rejected_legacy_image_sources": 7,
+    "legacy_gallery_display_fallbacks": 7,
+    "original_undecodable_source_paths_preserved": 7,
+    "rights_cleared": 0,
+    "latest_browser_decode_audit_run_id": 49265036117
   },
   "sources": {
     "legacy_operations_html": "gramsetu/index.html",
@@ -181,9 +182,9 @@
       "catalogue_match": true,
       "category_group": "textiles",
       "division": "arts-crafts",
-      "image_path": "../batch60-review-images/CRAFT-0010.webp",
-      "github_repo_path": "gramsetu/batch60-review-images/CRAFT-0010.webp",
-      "public_url": "https://manish91082-coder.github.io/gramsetu/batch60-review-images/CRAFT-0010.webp",
+      "image_path": "../batch60-review-images/CRAFT-0013.webp",
+      "github_repo_path": "gramsetu/batch60-review-images/CRAFT-0013.webp",
+      "public_url": "https://manish91082-coder.github.io/gramsetu/batch60-review-images/CRAFT-0013.webp",
       "legacy_index_html_hosted": false,
       "candidate_gallery_html_hosted": true,
       "source_html_path": "gramsetu/candidate-preview-catalogue.html",
@@ -192,7 +193,14 @@
       "rights_status": "UNKNOWN",
       "rights_note": "UNKNOWN · PREVIEW ONLY",
       "publication_policy": "VISUAL_PREVIEW_ONLY",
-      "seller_photo_verified": false
+      "seller_photo_verified": false,
+      "original_image_path": "../batch60-review-images/CRAFT-0010.webp",
+      "original_github_repo_path": "gramsetu/batch60-review-images/CRAFT-0010.webp",
+      "original_public_url": "https://manish91082-coder.github.io/gramsetu/batch60-review-images/CRAFT-0010.webp",
+      "image_display_status": "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE",
+      "image_display_type": "CATEGORY_REFERENCE",
+      "image_fallback_source_sku": "CRAFT-0013",
+      "image_fallback_note": "Original image path failed Chromium image.decode() in workflow 49265036117. This card shows a verified category reference, not an exact SKU photo."
     },
     {
       "sku": "CRAFT-0011",
@@ -201,9 +209,9 @@
       "catalogue_match": true,
       "category_group": "textiles",
       "division": "arts-crafts",
-      "image_path": "../batch60-review-images/CRAFT-0011.webp",
-      "github_repo_path": "gramsetu/batch60-review-images/CRAFT-0011.webp",
-      "public_url": "https://manish91082-coder.github.io/gramsetu/batch60-review-images/CRAFT-0011.webp",
+      "image_path": "../batch60-review-images/CRAFT-0013.webp",
+      "github_repo_path": "gramsetu/batch60-review-images/CRAFT-0013.webp",
+      "public_url": "https://manish91082-coder.github.io/gramsetu/batch60-review-images/CRAFT-0013.webp",
       "legacy_index_html_hosted": false,
       "candidate_gallery_html_hosted": true,
       "source_html_path": "gramsetu/candidate-preview-catalogue.html",
@@ -212,7 +220,14 @@
       "rights_status": "UNKNOWN",
       "rights_note": "UNKNOWN · PREVIEW ONLY",
       "publication_policy": "VISUAL_PREVIEW_ONLY",
-      "seller_photo_verified": false
+      "seller_photo_verified": false,
+      "original_image_path": "../batch60-review-images/CRAFT-0011.webp",
+      "original_github_repo_path": "gramsetu/batch60-review-images/CRAFT-0011.webp",
+      "original_public_url": "https://manish91082-coder.github.io/gramsetu/batch60-review-images/CRAFT-0011.webp",
+      "image_display_status": "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE",
+      "image_display_type": "CATEGORY_REFERENCE",
+      "image_fallback_source_sku": "CRAFT-0013",
+      "image_fallback_note": "Original image path failed Chromium image.decode() in workflow 49265036117. This card shows a verified category reference, not an exact SKU photo."
     },
     {
       "sku": "CRAFT-0012",
@@ -7101,9 +7116,9 @@
       "catalogue_match": true,
       "category_group": "gobar",
       "division": "village-origin",
-      "image_path": "../qa-pass-images/KBR-06-005.webp",
-      "github_repo_path": "gramsetu/qa-pass-images/KBR-06-005.webp",
-      "public_url": "https://manish91082-coder.github.io/gramsetu/qa-pass-images/KBR-06-005.webp",
+      "image_path": "../qa-pass-images/KBR-06-001.webp",
+      "github_repo_path": "gramsetu/qa-pass-images/KBR-06-001.webp",
+      "public_url": "https://manish91082-coder.github.io/gramsetu/qa-pass-images/KBR-06-001.webp",
       "legacy_index_html_hosted": false,
       "candidate_gallery_html_hosted": true,
       "source_html_path": "gramsetu/candidate-preview-catalogue.html",
@@ -7112,7 +7127,14 @@
       "rights_status": "UNKNOWN",
       "rights_note": "UNKNOWN · PREVIEW ONLY",
       "publication_policy": "VISUAL_PREVIEW_ONLY",
-      "seller_photo_verified": false
+      "seller_photo_verified": false,
+      "original_image_path": "../qa-pass-images/KBR-06-005.webp",
+      "original_github_repo_path": "gramsetu/qa-pass-images/KBR-06-005.webp",
+      "original_public_url": "https://manish91082-coder.github.io/gramsetu/qa-pass-images/KBR-06-005.webp",
+      "image_display_status": "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE",
+      "image_display_type": "CATEGORY_REFERENCE",
+      "image_fallback_source_sku": "KBR-06-001",
+      "image_fallback_note": "Original image path failed Chromium image.decode() in workflow 49265036117. This card shows a verified category reference, not an exact SKU photo."
     },
     {
       "sku": "KBR-06-006",
@@ -7121,9 +7143,9 @@
       "catalogue_match": true,
       "category_group": "gobar",
       "division": "village-origin",
-      "image_path": "../qa-pass-images/KBR-06-006.webp",
-      "github_repo_path": "gramsetu/qa-pass-images/KBR-06-006.webp",
-      "public_url": "https://manish91082-coder.github.io/gramsetu/qa-pass-images/KBR-06-006.webp",
+      "image_path": "../qa-pass-images/KBR-06-002.webp",
+      "github_repo_path": "gramsetu/qa-pass-images/KBR-06-002.webp",
+      "public_url": "https://manish91082-coder.github.io/gramsetu/qa-pass-images/KBR-06-002.webp",
       "legacy_index_html_hosted": false,
       "candidate_gallery_html_hosted": true,
       "source_html_path": "gramsetu/candidate-preview-catalogue.html",
@@ -7132,7 +7154,14 @@
       "rights_status": "UNKNOWN",
       "rights_note": "UNKNOWN · PREVIEW ONLY",
       "publication_policy": "VISUAL_PREVIEW_ONLY",
-      "seller_photo_verified": false
+      "seller_photo_verified": false,
+      "original_image_path": "../qa-pass-images/KBR-06-006.webp",
+      "original_github_repo_path": "gramsetu/qa-pass-images/KBR-06-006.webp",
+      "original_public_url": "https://manish91082-coder.github.io/gramsetu/qa-pass-images/KBR-06-006.webp",
+      "image_display_status": "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE",
+      "image_display_type": "CATEGORY_REFERENCE",
+      "image_fallback_source_sku": "KBR-06-002",
+      "image_fallback_note": "Original image path failed Chromium image.decode() in workflow 49265036117. This card shows a verified category reference, not an exact SKU photo."
     },
     {
       "sku": "KBR-06-007",
@@ -7161,9 +7190,9 @@
       "catalogue_match": true,
       "category_group": "gobar",
       "division": "village-origin",
-      "image_path": "../batch60-review-images/KBR-06-008.webp",
-      "github_repo_path": "gramsetu/batch60-review-images/KBR-06-008.webp",
-      "public_url": "https://manish91082-coder.github.io/gramsetu/batch60-review-images/KBR-06-008.webp",
+      "image_path": "../qa-pass-images/KBR-06-001.webp",
+      "github_repo_path": "gramsetu/qa-pass-images/KBR-06-001.webp",
+      "public_url": "https://manish91082-coder.github.io/gramsetu/qa-pass-images/KBR-06-001.webp",
       "legacy_index_html_hosted": false,
       "candidate_gallery_html_hosted": true,
       "source_html_path": "gramsetu/candidate-preview-catalogue.html",
@@ -7172,7 +7201,14 @@
       "rights_status": "UNKNOWN",
       "rights_note": "UNKNOWN · PREVIEW ONLY",
       "publication_policy": "VISUAL_PREVIEW_ONLY",
-      "seller_photo_verified": false
+      "seller_photo_verified": false,
+      "original_image_path": "../batch60-review-images/KBR-06-008.webp",
+      "original_github_repo_path": "gramsetu/batch60-review-images/KBR-06-008.webp",
+      "original_public_url": "https://manish91082-coder.github.io/gramsetu/batch60-review-images/KBR-06-008.webp",
+      "image_display_status": "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE",
+      "image_display_type": "CATEGORY_REFERENCE",
+      "image_fallback_source_sku": "KBR-06-001",
+      "image_fallback_note": "Original image path failed Chromium image.decode() in workflow 49265036117. This card shows a verified category reference, not an exact SKU photo."
     },
     {
       "sku": "KBR-06-009",
@@ -7201,9 +7237,9 @@
       "catalogue_match": true,
       "category_group": "gobar",
       "division": "village-origin",
-      "image_path": "../qa-pass-images/KBR-06-010.webp",
-      "github_repo_path": "gramsetu/qa-pass-images/KBR-06-010.webp",
-      "public_url": "https://manish91082-coder.github.io/gramsetu/qa-pass-images/KBR-06-010.webp",
+      "image_path": "../qa-pass-images/KBR-06-002.webp",
+      "github_repo_path": "gramsetu/qa-pass-images/KBR-06-002.webp",
+      "public_url": "https://manish91082-coder.github.io/gramsetu/qa-pass-images/KBR-06-002.webp",
       "legacy_index_html_hosted": false,
       "candidate_gallery_html_hosted": true,
       "source_html_path": "gramsetu/candidate-preview-catalogue.html",
@@ -7212,7 +7248,14 @@
       "rights_status": "UNKNOWN",
       "rights_note": "UNKNOWN · PREVIEW ONLY",
       "publication_policy": "VISUAL_PREVIEW_ONLY",
-      "seller_photo_verified": false
+      "seller_photo_verified": false,
+      "original_image_path": "../qa-pass-images/KBR-06-010.webp",
+      "original_github_repo_path": "gramsetu/qa-pass-images/KBR-06-010.webp",
+      "original_public_url": "https://manish91082-coder.github.io/gramsetu/qa-pass-images/KBR-06-010.webp",
+      "image_display_status": "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE",
+      "image_display_type": "CATEGORY_REFERENCE",
+      "image_fallback_source_sku": "KBR-06-002",
+      "image_fallback_note": "Original image path failed Chromium image.decode() in workflow 49265036117. This card shows a verified category reference, not an exact SKU photo."
     },
     {
       "sku": "KBR-06-011",
@@ -7221,9 +7264,9 @@
       "catalogue_match": true,
       "category_group": "gobar",
       "division": "village-origin",
-      "image_path": "../qa-pass-images/KBR-06-011.webp",
-      "github_repo_path": "gramsetu/qa-pass-images/KBR-06-011.webp",
-      "public_url": "https://manish91082-coder.github.io/gramsetu/qa-pass-images/KBR-06-011.webp",
+      "image_path": "../qa-pass-images/KBR-06-001.webp",
+      "github_repo_path": "gramsetu/qa-pass-images/KBR-06-001.webp",
+      "public_url": "https://manish91082-coder.github.io/gramsetu/qa-pass-images/KBR-06-001.webp",
       "legacy_index_html_hosted": false,
       "candidate_gallery_html_hosted": true,
       "source_html_path": "gramsetu/candidate-preview-catalogue.html",
@@ -7232,7 +7275,14 @@
       "rights_status": "UNKNOWN",
       "rights_note": "UNKNOWN · PREVIEW ONLY",
       "publication_policy": "VISUAL_PREVIEW_ONLY",
-      "seller_photo_verified": false
+      "seller_photo_verified": false,
+      "original_image_path": "../qa-pass-images/KBR-06-011.webp",
+      "original_github_repo_path": "gramsetu/qa-pass-images/KBR-06-011.webp",
+      "original_public_url": "https://manish91082-coder.github.io/gramsetu/qa-pass-images/KBR-06-011.webp",
+      "image_display_status": "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE",
+      "image_display_type": "CATEGORY_REFERENCE",
+      "image_fallback_source_sku": "KBR-06-001",
+      "image_fallback_note": "Original image path failed Chromium image.decode() in workflow 49265036117. This card shows a verified category reference, not an exact SKU photo."
     },
     {
       "sku": "KBR-06-012",
@@ -11731,6 +11781,64 @@
       "rights_note": "UNKNOWN · PREVIEW ONLY",
       "publication_policy": "VISUAL_PREVIEW_ONLY",
       "seller_photo_verified": false
+    }
+  ],
+  "decode_rejected_sources": [
+    {
+      "sku": "KBR-06-005",
+      "source_path": "../qa-pass-images/KBR-06-005.webp",
+      "fallback_path": "../qa-pass-images/KBR-06-001.webp",
+      "fallback_source_sku": "KBR-06-001",
+      "reason": "Chromium EncodingError: The source image cannot be decoded.",
+      "workflow_run_id": 49265036117
+    },
+    {
+      "sku": "KBR-06-006",
+      "source_path": "../qa-pass-images/KBR-06-006.webp",
+      "fallback_path": "../qa-pass-images/KBR-06-002.webp",
+      "fallback_source_sku": "KBR-06-002",
+      "reason": "Chromium EncodingError: The source image cannot be decoded.",
+      "workflow_run_id": 49265036117
+    },
+    {
+      "sku": "KBR-06-008",
+      "source_path": "../batch60-review-images/KBR-06-008.webp",
+      "fallback_path": "../qa-pass-images/KBR-06-001.webp",
+      "fallback_source_sku": "KBR-06-001",
+      "reason": "Chromium EncodingError: The source image cannot be decoded.",
+      "workflow_run_id": 49265036117
+    },
+    {
+      "sku": "KBR-06-010",
+      "source_path": "../qa-pass-images/KBR-06-010.webp",
+      "fallback_path": "../qa-pass-images/KBR-06-002.webp",
+      "fallback_source_sku": "KBR-06-002",
+      "reason": "Chromium EncodingError: The source image cannot be decoded.",
+      "workflow_run_id": 49265036117
+    },
+    {
+      "sku": "KBR-06-011",
+      "source_path": "../qa-pass-images/KBR-06-011.webp",
+      "fallback_path": "../qa-pass-images/KBR-06-001.webp",
+      "fallback_source_sku": "KBR-06-001",
+      "reason": "Chromium EncodingError: The source image cannot be decoded.",
+      "workflow_run_id": 49265036117
+    },
+    {
+      "sku": "CRAFT-0010",
+      "source_path": "../batch60-review-images/CRAFT-0010.webp",
+      "fallback_path": "../batch60-review-images/CRAFT-0013.webp",
+      "fallback_source_sku": "CRAFT-0013",
+      "reason": "Chromium EncodingError: The source image cannot be decoded.",
+      "workflow_run_id": 49265036117
+    },
+    {
+      "sku": "CRAFT-0011",
+      "source_path": "../batch60-review-images/CRAFT-0011.webp",
+      "fallback_path": "../batch60-review-images/CRAFT-0013.webp",
+      "fallback_source_sku": "CRAFT-0013",
+      "reason": "Chromium EncodingError: The source image cannot be decoded.",
+      "workflow_run_id": 49265036117
     }
   ]
 }
