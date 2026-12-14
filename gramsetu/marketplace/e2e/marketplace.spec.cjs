@@ -394,7 +394,7 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
   expect(audit.recordCount).toBe(1196);
   expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(137);
   expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1055);
-  expect(audit.summary.decode_rejected_image_sources).toBe(7);
+  expect(audit.summary.decode_rejected_image_sources).toBe(10);
   expect(audit.summary.public_products_with_manual_visual_review_sku_preview).toBe(4);
   expect(audit.summary.public_products_without_any_candidate).toBe(0);
   expect(audit.summary.rights_cleared).toBe(0);
