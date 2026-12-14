@@ -744,3 +744,50 @@ Physical Android/iOS, WebKit/Safari and manual screen-reader/keyboard/reduced-mo
 - Owner-led P2-004 acceptance on physical Android/iOS, WebKit/Safari, screen reader, keyboard/focus, reduced-motion and touch targets remains pending. The separate V7 exact-SHA preflight/dispatcher gate also remains fail-closed and must not be bypassed.
 - `gramsetu/index.html`, the legacy image Operations dashboard, V7 image-pipeline manifests/workers, Neon orchestration and migration 0004 were not changed in this frontend release.
 - `production_ready=false` remains mandatory.
+
+## 24. Marketplace frontend space-efficiency final-v2 — canonical checkpoint, 14 December 2026
+
+### Owner request and screenshot interpretation
+The owner requested continuation from GramSetu New 6/New 7 and supplied published-site screenshots. The screenshots show a tall header/hero stack, the same three division images repeated in large division cards, and category/product discovery pushed down. The owner asked for Amazon/Alibaba-informed world-class marketplace information architecture, more effective space utilization, early product discovery and continuity across chat threads. This is design-pattern adoption, not a brand clone.
+
+### Locked information architecture
+1. Compact utility/header/navigation with prominent search.
+2. Compact two-column hero with one three-division editorial photo strip.
+3. Compact trust/evidence strip.
+4. Three text-first division cards; no duplicate large division images.
+5. Compact category grid.
+6. Six source-backed catalogue examples; service-only MP-0030 stays excluded.
+7. District/locality discovery.
+8. Producer onboarding and secondary storytelling.
+Responsive contract: 6/8/9 product columns at 1366/1920/2560; minimum 180px card at 2560; two mobile columns at 360/390; visible search; no horizontal overflow; header <=115px, hero <=275px, editorial stage <=245px, text-first division cards <=160px.
+
+### Canonical image inventory
+- 1,196 public products = 125 prior QA-pass exact-SKU previews + 4 manually relevant preview-only candidates + 1,059 category references + 8 generated category illustrations; missing candidate 0.
+- Active catalogue index: 131 paths.
+- Legacy Operations gallery: 584 rows / 562 unique display paths / 21 category-reference fallbacks / 1 generated illustration.
+- Separate QA preview gallery: 28 rows / 23 unique display paths / 6 fallbacks.
+- V2.6 review gallery: 12 aggregate-published candidates. Four are manual relevance previews, two provisional, one hold and five rejected. CRAFT-0038 remains a non-published shard/aggregation exception.
+- Total current display path union: 567. 22 undecodable originals are quarantined and preserved.
+- Rights-cleared 0; seller-photo-verified 0; production-eligible 0.
+
+### Active branch and source QA hand-off
+- Main baseline used for the clean branch: `abd602ee4834669058288a5ee26a1bbae0b6a21d`.
+- Active release branch: `gramsetu-front-end-space-efficiency-final-v2`.
+- Latest code checkpoint: `a5b18cd9ba044461616ca7d367f3347c481b4454`.
+- Canonical design document was first added at `99938aa4fa4429b811eb834e3db72f65c9cdd933`; run `49291386764` tested the pre-consolidation doc head. Run `49290463525` was cancelled after the first continuity-document change; neither cancellation is a test failure.
+- This consolidated docs commit creates a new branch head. Inspect the newest Actions run and confirm the exact current branch SHA before accepting any result.
+- No PR, merge, Pages deployment or live QA exists yet for final-v2. PR #12 remains the prior merged/live release with live QA 120/120; the main-source audit exposed further decode-failed originals and prompted the 22-path quarantine.
+
+### Files and key implementation
+The final-v2 branch carries changes in marketplace `app.js`, `experience.js`, `experience.css`, image index/manifests, V26 review manifest, service worker, Playwright tests and marketplace-specific workflows. The homepage repeats no category-tile photos after the hero; product images remain on product cards. Legacy fallback cards and modals expose display type and preserve original failed-source provenance. Blank FRD-044 receives an explicit generated illustration, never a blank image or false product photo.
+
+### Next execution
+1. Inspect newest source browser run and match exact branch head.
+2. On failure, read logs/artifacts and fix actual code/asset issue; do not lower thresholds.
+3. After exact-head source Desktop + Mobile pass, inspect complete diff and open a scoped PR.
+4. Merge with expected-head SHA only after source pass; verify Pages deployment and separate live Desktop/Mobile QA on exact deployed SHA.
+5. Update canonical design, project master continuity/status, QA report and continue prompt with real evidence. Keep `production_ready=false`.
+
+### Guardrails
+Frontend only. Do not modify `gramsetu/index.html`, V7 discovery/dispatcher/workers, Neon, migrations, TinyFish, backend/authentication, checkout, orders or payments. Physical-device Android/iOS, WebKit/Safari, screen reader, keyboard/focus, reduced-motion and touch-target review remain pending.
+

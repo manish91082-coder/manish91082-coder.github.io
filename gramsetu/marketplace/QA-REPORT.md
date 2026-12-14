@@ -570,3 +570,28 @@ The storefront is published as a frontend simulation only. No authentication, se
 
 ### Pending
 Source browser run [49282732297](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49282732297) must be inspected for exact final head, all Desktop/Mobile results and artifacts. Do not claim acceptance until it completes successfully. PR, Pages deployment and live Pages QA are not yet done for this branch.
+
+
+## Final-v2 frontend space-efficiency — consolidated clean branch checkpoint · 14 December 2026
+
+**Status: SOURCE QA PENDING — not merged or deployed.** Canonical design and resume contract: `gramsetu/marketplace/FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md`.
+
+### Design and scope
+- Active clean branch: `gramsetu-front-end-space-efficiency-final-v2`; base main `abd602ee4834669058288a5ee26a1bbae0b6a21d`.
+- One three-division editorial photo stage; text-first division cards; no repeated homepage category photos; compact header/hero; early category and six source-backed products; service-only MP-0030 remains excluded.
+- Density contract: 6/8/9 desktop columns at 1366/1920/2560, minimum 180px at 2560, two mobile columns at 360/390, no horizontal overflow.
+
+### Source image truth
+- 1,196 public products: 125 QA-pass SKU previews + 4 manually relevant preview-only SKU candidates + 1,059 category references + 8 generated category illustrations; zero missing candidates.
+- Active image index 131 paths; 22 undecodable original paths quarantined.
+- Legacy Operations gallery 584 rows / 562 unique display paths / 21 category-reference fallbacks / one generated illustration.
+- QA review gallery 28 rows / 23 unique paths / six fallbacks. V2.6 gallery 12 published candidate paths. Total combined unique display-path union 567.
+- Rights-cleared 0; seller-photo-verified 0; production-eligible 0.
+
+### Current branch runs
+- Code checkpoint `a5b18cd9ba044461616ca7d367f3347c481b4454`; first design-document commit `99938aa4fa4429b811eb834e3db72f65c9cdd933`.
+- Run `49290463525` was cancelled after continuity docs changed the branch; it is not a failure.
+- Run `49291386764` started on the pre-consolidation doc head and is superseded by this consolidated documentation commit. Inspect the newest Actions run and verify its SHA equals the current branch head; do not claim acceptance until it completes.
+- No PR, Pages deployment or live browser QA yet exists for final-v2.
+
+Next: exact-head source Desktop + Mobile QA -> fix genuine failures without weakening tests -> scoped PR -> expected-head merge -> exact-SHA Pages deployment -> separate live Desktop + Mobile QA. Keep `production_ready=false`.

@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.11",
+  "status_version": "0.5.12",
   "status_date": "2026-12-14",
-  "overall_status": "PR11_IMAGE_COVERAGE_AND_DENSITY_RELEASE_MERGED_AND_LIVE; SOURCE_AND_LIVE_114_OF_114_PASS; AXE_19_DESKTOP_AND_19_MOBILE_ZERO_VIOLATIONS; FRONTEND_SIMULATION_ONLY; P2_004_MANUAL_ACCEPTANCE_PENDING; BACKEND_NOT_CONNECTED; V7_RETRY_DISPATCHER_FAILS_CLOSED_PENDING_EXACT_SHA_PREFLIGHT; PRODUCTION_READY_FALSE",
+  "overall_status": "PR12_IMAGE_SURFACING_MERGED_AND_LIVE_120_OF_120; FRONTEND_SPACE_EFFICIENCY_FINAL_V2_SOURCE_QA_PENDING_AFTER_CONTINUITY_SYNC; 22_UNDECODABLE_ORIGINALS_QUARANTINED; BACKEND_NOT_CONNECTED; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -322,13 +322,15 @@
     "P2-004 owner-led manual acceptance remains pending: physical Android/iOS, WebKit/Safari, screen reader, keyboard/focus, reduced motion and touch-target review.",
     "Production backend is not connected: auth, server-side registration intake, RBAC/RLS, private evidence storage and audit lifecycle remain unimplemented.",
     "GramSetu V7 retry dispatcher run 49127602981 failed closed because no successful exact-SHA code preflight was found for checked-out SHA de804b37b552df716ab504d3154279592b9b7f7d. No retry batch was dispatched.",
-    "Image rights-cleared, seller-photo-verified and production-eligible image counts remain zero as recorded in existing project governance."
+    "Image rights-cleared, seller-photo-verified and production-eligible image counts remain zero as recorded in existing project governance.",
+    "Final-v2 frontend space-efficiency branch is not merged. Source browser QA must pass on the exact consolidated branch head; PR, deployment and live QA are pending."
   ],
   "next_execution": [
     "P2-004: perform owner-led manual UX acceptance on real Android/iOS and Safari/WebKit with keyboard, screen reader, focus, reduced-motion and touch-target checklist; record findings as manual evidence, never synthetic pass.",
     "V7: resolve exact-SHA preflight dependency safely; confirm the intended current main SHA, run the required V7 Code Preflight on that exact SHA, inspect result, then re-run bounded zero-cost retry dispatcher. Keep 20-worker cap and existing review-only media policy.",
     "Backend: after P2-004 scope acceptance, prepare isolated backend implementation plan and security threat model; do not connect frontend writes until auth, RLS/RBAC, server validation, idempotency, audit and private evidence policies are implemented and reviewed.",
-    "Preserve boundaries: do not modify gramsetu/index.html, V7 manifests/workers, Neon orchestration, migration 0004 or frontend design palette during this audit checkpoint."
+    "Preserve boundaries: do not modify gramsetu/index.html, V7 manifests/workers, Neon orchestration, migration 0004 or frontend design palette during this audit checkpoint.",
+    "GramSetu final-v2: inspect the newest exact-head Desktop + Mobile source browser run for gramsetu-front-end-space-efficiency-final-v2; fix actual failures, then PR / expected-head merge / Pages deploy / live QA."
   ],
   "decisions": [
     {
@@ -1721,6 +1723,76 @@
       "Preserve network-first catalogue refreshes"
     ],
     "preview_boundary": "All visuals remain preview-only. The 1,047 category references are not exact SKU photographs. No checkout, orders, payments, authenticated onboarding or production backend is enabled.",
+    "production_ready": false
+  },
+  "frontend_space_efficiency_release": {
+    "date": "2026-12-14",
+    "status": "IN_PROGRESS_SOURCE_QA_PENDING_AFTER_CONTINUITY_SYNC",
+    "canonical_document": "gramsetu/marketplace/FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md",
+    "active_branch": "gramsetu-front-end-space-efficiency-final-v2",
+    "main_base_sha": "abd602ee4834669058288a5ee26a1bbae0b6a21d",
+    "latest_code_checkpoint_sha": "a5b18cd9ba044461616ca7d367f3347c481b4454",
+    "first_design_doc_commit": "99938aa4fa4429b811eb834e3db72f65c9cdd933",
+    "superseded_source_runs": [
+      49290463525,
+      49291386764
+    ],
+    "source_browser_run_id": null,
+    "source_browser_status": "PENDING_NEWEST_RUN_FOR_CONSOLIDATED_DOCUMENT_HEAD",
+    "pull_request": null,
+    "pages_deployment": null,
+    "live_browser_run": null,
+    "design_goals": [
+      "One three-division editorial strip; text-first division cards; no duplicate homepage category/division imagery.",
+      "Bring category and six source-backed catalogue examples forward.",
+      "Compact readable header, hero, lists and product cards.",
+      "6/8/9 desktop columns at 1366/1920/2560 with >=180px cards at 2560; two mobile columns at 360/390; no horizontal overflow.",
+      "Preserve five registration journeys, six workspaces, 12 Operations tabs and existing routes."
+    ],
+    "image_coverage": {
+      "catalogue_records": 1197,
+      "service_records_excluded": 1,
+      "public_products": 1196,
+      "qa_pass_sku_preview": 125,
+      "manual_visual_relevance_preview": 4,
+      "category_reference": 1059,
+      "generated_category_illustration": 8,
+      "missing_candidate": 0,
+      "active_catalogue_index_paths": 131,
+      "undecodable_original_sources_quarantined": 22,
+      "legacy_gallery_records": 584,
+      "legacy_unique_display_paths": 562,
+      "legacy_category_fallbacks": 21,
+      "legacy_generated_illustrations": 1,
+      "qa_gallery_records": 28,
+      "qa_unique_display_paths": 23,
+      "qa_gallery_fallbacks": 6,
+      "v26_gallery_candidates": 12,
+      "v26_published_paths": 12,
+      "combined_unique_display_paths": 567,
+      "rights_cleared": 0,
+      "seller_photo_verified": 0,
+      "production_eligible": 0
+    },
+    "changed_files": [
+      "gramsetu/marketplace/FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md",
+      "gramsetu/marketplace/app.js",
+      "gramsetu/marketplace/experience.js",
+      "gramsetu/marketplace/experience.css",
+      "gramsetu/marketplace/catalogue-image-index-v1.json",
+      "gramsetu/marketplace/legacy-hosted-image-manifest.json",
+      "gramsetu/marketplace/image-review-manifest.json",
+      "gramsetu/marketplace/v26-image-candidates.json",
+      "gramsetu/marketplace/sw.js",
+      "gramsetu/marketplace/e2e/marketplace.spec.cjs",
+      ".github/workflows/gramsetu-marketplace-browser-e2e.yml",
+      ".github/workflows/gramsetu-marketplace-live-pages-e2e.yml",
+      "gramsetu/PROJECT-MASTER-CONTINUITY.md",
+      "gramsetu/PROJECT-MASTER-STATUS.json",
+      "gramsetu/marketplace/QA-REPORT.md",
+      "gramsetu/marketplace/CONTINUE-PROMPT.md"
+    ],
+    "next_action": "After the consolidated docs commit, inspect newest branch Actions run and verify exact branch SHA match. Fix genuine failures; source Desktop/Mobile pass -> scoped PR -> expected-head merge -> exact-SHA Pages deploy -> separate live Desktop/Mobile QA.",
     "production_ready": false
   }
 }

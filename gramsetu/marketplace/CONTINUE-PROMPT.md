@@ -327,3 +327,16 @@ The 3-division storefront, search/filter/pagination, 55-district discovery, five
 4. Keep production commerce, live seller activation, origin approval, serviceability, territory assignment, payments, orders and payout disabled until separate gates pass.
 
 Guardrails: no TinyFish or paid browser service; no Neon writes or migration 0004 in this frontend phase; do not edit `gramsetu/index.html` or the V7 image pipeline, `gramsetu/CONTINUITY.md`, `gramsetu/status.json` or `NEXT-EXECUTION-1000-IMAGE-PLAN.md`. `production_ready=false`.
+
+
+## Canonical resume point — GramSetu frontend space-efficiency final-v2 — 14 December 2026
+
+Read first: `gramsetu/marketplace/FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md`; then read `gramsetu/PROJECT-MASTER-CONTINUITY.md`, `gramsetu/PROJECT-MASTER-STATUS.json` and `gramsetu/marketplace/QA-REPORT.md`.
+
+Active branch: `gramsetu-front-end-space-efficiency-final-v2`, based on main `abd602ee4834669058288a5ee26a1bbae0b6a21d`. Code checkpoint `a5b18cd9ba044461616ca7d367f3347c481b4454`; first canonical design document commit `99938aa4fa4429b811eb834e3db72f65c9cdd933`. Runs `49290463525` and `49291386764` were cancelled/superseded by documentation commits, not browser-test failures. First action: fetch current branch head and newest Actions run; confirm exact SHA match.
+
+Owner intent: finish the whole frontend with efficient use of space, no duplicate homepage imagery, early category/product discovery, world-class marketplace information architecture without cloning brands, readable cards and complete responsive behavior. Follow the design contract in the canonical document.
+
+Image inventory: 1,196 public products = 125 QA-pass + 4 manual preview-only + 1,059 category references + 8 generated category illustrations. Active index 131 paths; 22 corrupt originals quarantined. Legacy 584 rows / 562 display paths / 21 fallbacks / one generated; QA 28 rows / 23 paths / six fallbacks; V2.6 12 paths; combined union 567. Rights cleared 0; seller photo verified 0; production eligible 0.
+
+Run exact-SHA Desktop + Mobile source QA, inspect logs/artifacts and fix real failures without weakening assertions. Then PR, expected-head merge, Pages deployment and separate live Desktop/Mobile QA. Update continuity/status/QA/prompt after every material checkpoint. Do not touch `gramsetu/index.html`, V7 pipeline, Neon, DB/migrations, TinyFish or backend. Keep `production_ready=false`.
