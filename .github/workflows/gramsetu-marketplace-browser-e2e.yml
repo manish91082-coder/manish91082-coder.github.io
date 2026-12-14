@@ -4,7 +4,11 @@ on:
   push:
     branches: [main, gramsetu-world-class-frontend-f1-ops-v1b, gramsetu-marketplace-p2-007-provenance-v1, gramsetu-marketplace-experience-v2, gramsetu-marketplace-visual-audit-fix-v1, gramsetu-frontend-registration-completion-v1, gramsetu-registration-mobile-tap-fix-v1, gramsetu-frontend-finalization-v1, gramsetu-single-choice-array-fix-v1, gramsetu-frontend-p2-004-audit-v1, gramsetu-mp-master-data-compact-dashboard-v1, gramsetu-marketplace-image-coverage-density-v2, gramsetu-v26-image-surfacing-and-qa-v3, gramsetu-front-end-space-efficiency-v1, gramsetu-front-end-space-efficiency-final-v2]
     paths:
-      - "gramsetu/marketplace/**"
+      - "gramsetu/marketplace/**/*.html"
+      - "gramsetu/marketplace/**/*.css"
+      - "gramsetu/marketplace/**/*.js"
+      - "gramsetu/marketplace/**/*.json"
+      - "gramsetu/marketplace/e2e/**"
       - ".github/workflows/gramsetu-marketplace-browser-e2e.yml"
   workflow_dispatch:
 
