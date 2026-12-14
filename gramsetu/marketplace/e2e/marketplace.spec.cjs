@@ -377,6 +377,69 @@ test("all public, legacy, QA and V2.6 image assets are reachable and browser-dec
   expect(fallbackStatus.review.every(x=>x&&x.status==="CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE"&&x.original&&x.original!==x.path&&x.sourceSku==="KBR-06-001")).toBe(true);
 });
 
+test("all quarantined originals remain audit-only and every fallback retains display provenance", async ({ page }) => {
+  await openApp(page);
+  const audit = await page.evaluate(async () => {
+    const [index,legacy,review,v26] = await Promise.all([
+      fetch("./catalogue-image-index-v1.json",{cache:"no-store"}).then(response=>response.json()),
+      fetch("./legacy-hosted-image-manifest.json",{cache:"no-store"}).then(response=>response.json()),
+      fetch("./image-review-manifest.json",{cache:"no-store"}).then(response=>response.json()),
+      fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json())
+    ]);
+    const quarantined = index.decode_rejected_source_paths || [];
+    const active = new Set((index.records || []).flatMap(record=>(record.sources || []).map(source=>source.src).filter(Boolean)));
+    const legacyFallbacks = (legacy.assets || []).filter(asset=>String(asset.image_display_status || "").startsWith("CATEGORY_REFERENCE_FALLBACK_"));
+    const legacyGenerated = (legacy.assets || []).filter(asset=>asset.image_display_status === "GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE");
+    const qaFallbacks = (review.assets || []).filter(asset=>asset.image_display_status === "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE");
+    const v26Fallbacks = (v26.assets || []).filter(asset=>asset.decision === "SOURCE_IMAGE_UNDECODABLE_PRIOR_QA_PREVIEW_FALLBACK");
+    return {
+      quarantineCount:quarantined.length,
+      quarantineUnique:new Set(quarantined).size,
+      activeQuarantineOverlap:quarantined.filter(path=>active.has(path)),
+      legacyFallbacks:legacyFallbacks.map(asset=>({
+        sku:asset.sku,path:asset.image_path,original:asset.original_image_path,
+        sourceSku:asset.display_source_sku,status:asset.image_display_status
+      })),
+      legacyGenerated:legacyGenerated.map(asset=>({
+        sku:asset.sku,path:asset.image_path,original:asset.original_image_path,
+        status:asset.image_display_status
+      })),
+      qaFallbacks:qaFallbacks.map(asset=>({
+        sku:asset.sku,path:asset.file,original:asset.original_file,
+        sourceSku:asset.display_source_sku,status:asset.image_display_status
+      })),
+      v26Fallbacks:v26Fallbacks.map(asset=>({
+        sku:asset.sku,path:asset.file,original:asset.original_file,
+        sourceSku:asset.display_source_sku,status:asset.image_display_status,
+        customer:asset.customer_listing_preview_eligible
+      })),
+      indexRecordCount:(index.records || []).length,
+      missingProducts:index.summary && index.summary.public_products_without_any_candidate
+    };
+  });
+  expect(audit.quarantineCount).toBe(41);
+  expect(audit.quarantineUnique).toBe(41);
+  expect(audit.activeQuarantineOverlap).toEqual([]);
+  expect(audit.legacyFallbacks).toHaveLength(40);
+  expect(audit.legacyFallbacks.every(row=>row.path && row.original && row.path!==row.original && row.sourceSku && row.status.startsWith("CATEGORY_REFERENCE_FALLBACK_"))).toBe(true);
+  expect(audit.legacyGenerated).toEqual([expect.objectContaining({
+    sku:"FRD-044",path:"",status:"GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE"
+  })]);
+  expect(audit.legacyGenerated[0].original).toBeTruthy();
+  expect(audit.qaFallbacks).toHaveLength(12);
+  expect(audit.qaFallbacks.every(row=>row.path && row.original && row.path!==row.original && row.sourceSku && row.status==="CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE")).toBe(true);
+  expect(audit.v26Fallbacks).toEqual([expect.objectContaining({
+    sku:"CRAFT-0040",
+    original:"../parallel-image-factory-v3/runs/48779340844/gallery/images/CRAFT-0040.webp",
+    status:"PRIOR_QA_PREVIEW_FALLBACK_V2_6_SOURCE_UNDECODABLE",
+    customer:false
+  })]);
+  expect(audit.v26Fallbacks[0].path).toContain("48024111745");
+  expect(audit.v26Fallbacks[0].sourceSku).toBe("CRAFT-0040");
+  expect(audit.indexRecordCount).toBe(1196);
+  expect(audit.missingProducts).toBe(0);
+});
+
 test("visible product and division images have valid sources and useful alternative text", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/browse/village-origin"; });
