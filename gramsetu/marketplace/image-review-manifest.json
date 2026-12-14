@@ -390,13 +390,18 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "district": "Shajapur",
       "batch": "BATCH48",
-      "file": "../qa-pass-images/MP-0165.webp",
+      "file": "../parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0054.webp",
       "width": 1800,
       "height": 1800,
       "bytes": 222622,
       "sha256": "9e66edd668ccdc76e7b341204cfedb95fa823ffa53f65979be1fd640250dc298",
       "rights_status": "PENDING_REVIEW",
-      "review_status": "VISUAL_QA_PREVIEW_ONLY"
+      "review_status": "VISUAL_QA_PREVIEW_ONLY",
+      "original_file": "../qa-pass-images/MP-0165.webp",
+      "original_decode_failure": "BROWSER_IMAGE_DECODE_ENCODING_ERROR",
+      "display_source_sku": "MP-0054",
+      "image_display_status": "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE",
+      "image_display_note": "Original image failed Chromium decode; only the category-reference preview is displayed."
     },
     {
       "sku": "MP-0167",
@@ -428,9 +433,10 @@
     }
   ],
   "summary": {
-    "decode_rejected_sources": 5,
+    "decode_rejected_sources": 12,
     "generated_placeholders": 1,
-    "category_reference_fallbacks": 4,
-    "display_rights_status_unchanged": true
+    "category_reference_fallbacks": 11,
+    "display_rights_status_unchanged": true,
+    "decode_validation_status": "PENDING_BROWSER_E2E"
   }
 }
