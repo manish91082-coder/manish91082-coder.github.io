@@ -1305,3 +1305,6 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   });
   scheduleRender();
 })();
+
+// GRAMSETU_CANONICAL_RESUME_CHECKPOINT_2026-12-14
+// PR14 compact marketplace and PR15 image-integrity releases are merged and live. See RESUME-HANDOFF.md and ../PROJECT-MASTER-CONTINUITY.md for the canonical resume state.

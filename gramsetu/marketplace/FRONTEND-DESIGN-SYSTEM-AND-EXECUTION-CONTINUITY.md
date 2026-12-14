@@ -370,3 +370,14 @@ The owner did not ask for another redesign proposal. The correct action is to co
 
 ### Copy-ready resume instruction for a new chat
 > Continue GramSetu marketplace frontend from `gramsetu-front-end-space-efficiency-final-v2`. Read this design/continuity file first, then `gramsetu/PROJECT-MASTER-CONTINUITY.md`, `gramsetu/PROJECT-MASTER-STATUS.json`, `gramsetu/marketplace/QA-REPORT.md` and `gramsetu/marketplace/CONTINUE-PROMPT.md`. Verify main, open PRs and latest Actions before editing. Exact tested code/test SHA: `62cfa2a752689e1f7b7501310e63b53c2c68a727`; source QA run `49320395426` passed 122/122 Desktop + Mobile Chromium; artifact `16772556035`. Active branch is 31 commits ahead of main. Open one consolidated PR, close draft PR #13 as superseded, merge with expected-head SHA, deploy exact merge SHA and pass distinct live Desktop + Mobile QA. The published main site remains old until deployment. Preserve the single three-photo hero, text-first division cards, early category/six-product discovery, compact density contract, 1,196 product image invariant and 30 quarantined originals. Never use TinyFish or touch `gramsetu/index.html`, V7 pipeline, Neon, DB, backend or live commerce. Keep `production_ready=false`.
+
+
+## Final-v2 space-efficiency release and image-integrity — merged/live — 14 December 2026
+
+Main SHA `b46ea5c551e20f3f8f86062573dc4233ffdbcc35`; PR #14 compact marketplace architecture and PR #15 image-integrity quarantine are merged. Exact Pages deployment 49354413731 succeeded. Main-source QA 49354418360 and direct live Pages QA 49354418428 each passed 124/124 Desktop + Mobile. Axe audit: 19 Desktop routes and 19 Mobile routes, zero violations in both source and live.
+
+Design acceptance: one three-division editorial photo stage, no repeated large photos in text-first division navigation, compact trust strip, early category/six-product discovery; header <=115px, hero <=275px, image stage <=245px, trust <=76px, division cards <=160px; 6/8/9 Desktop product grid at 1366/1920/2560, 2 Mobile at 360/390, visible search, readable Hindi and no horizontal overflow.
+
+Image integrity: 1,196 public products = 104 exact-SKU QA previews + 3 manual visual-relevance previews + 1,081 category references + 8 generated category illustrations; zero gaps. Active index 108 paths; 45 originals quarantined; legacy 584 rows/539 unique display paths/44 fallbacks/1 generated; QA 28 rows/17 paths/12 fallbacks; V2.6 12 candidates; combined union 543. Rights-cleared 0, seller-photo-verified 0, production-eligible 0. Cache `gramsetu-ui-v11-live-image-decode-quarantine`.
+
+Automated Chromium release is complete; P2-004 owner-led device/accessibility acceptance and separate backend/commerce approvals remain. Keep `production_ready=false`.

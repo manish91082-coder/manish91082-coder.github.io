@@ -866,3 +866,28 @@ The owner reopened the interrupted `gram setu new 8` thread and supplied screens
 
 ### Scope boundary
 Marketplace frontend only. Do not touch `gramsetu/index.html`, V7 discovery/dispatcher/workers/manifests/queues, Neon, DB/migrations, TinyFish, authentication/backend, registration writes, checkout, orders, payments, fulfilment or seller activation. Manual Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target review remain separate owner-led gates. Keep `production_ready=false`.
+
+
+## 26. Final-v2 compact marketplace and image-integrity release — 14 December 2026
+
+**Latest main SHA:** `b46ea5c551e20f3f8f86062573dc4233ffdbcc35`  
+**PR #14:** full marketplace space-efficiency redesign merged as `f5f8fe1b65ae93757aa21b679022f722fe6ed39a`.  
+**PR #15:** final image-integrity quarantine merged as `b46ea5c551e20f3f8f86062573dc4233ffdbcc35`.
+
+### Owner request and interpretation saved
+The owner asked to resume the interrupted `gram setu new 8` conversation and finish the complete published frontend. Screenshots identified oversized/repeated images, inefficient vertical space use and product discovery appearing too low. The owner explicitly asked for Amazon/Alibaba and other world-class ecommerce patterns as architectural references and asked that material prompts/interpretations/execution checkpoints be saved for new-chat continuity. The implemented interpretation is search-first discovery, compact hierarchy, text-first division cards, less duplicate imagery, early category/product examples and responsive density without cloning other brands or reducing Hindi readability.
+
+### Exact final release evidence
+- Pages deployment [49354413731](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49354413731): SUCCESS on the exact main SHA.
+- Main-source Desktop + Mobile Chromium [49354418360](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49354418360): **124 passed / 0 failed**; artifact [16791543760](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49354418360/artifacts/16791543760).
+- Direct live Pages Desktop + Mobile Chromium [49354418428](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49354418428): **124 passed / 0 failed**; artifact [16789509565](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49354418428/artifacts/16789509565).
+- Source and live Axe audits cover 19 routes on Desktop and 19 routes on Mobile: zero violations in all four viewport sets.
+
+### Layout delivered across the marketplace
+One editorial three-division image stage; no repeated large imagery in adjacent text-first navigation cards; compact trust strip and nav; categories and six source-backed product examples moved earlier. At 1366×768, header <=115px, hero <=275px, image stage <=245px, trust strip <=76px and division cards <=160px. Product grid 6/8/9 columns at 1366/1920/2560; 2 columns at 390/360 mobile; search visible; no horizontal overflow. Hindi readability remains protected. Existing routes, five registration journeys, six workspaces and 12 Operations tabs remain covered.
+
+### Final image ledger
+1,196 public products = 104 exact-SKU QA previews + 3 manual visual relevance previews + 1,081 category references + 8 generated illustrations; zero gaps. Active catalogue index 108 paths; 45 undecodable originals quarantined. Legacy Operations gallery 584 rows / 539 unique display paths / 44 category fallbacks / 1 generated illustration. QA gallery 28 rows / 17 unique paths / 12 fallbacks. V2.6 review gallery 12 records; CRAFT-0038 remains a shard-only exception, not published. Combined display path union 543. Cache `gramsetu-ui-v11-live-image-decode-quarantine`. Rights-cleared, seller-photo-verified and production-eligible remain zero.
+
+### Next checkpoint and boundaries
+Automated frontend release acceptance is complete. Next is owner-led P2-004 physical Android/iOS, Safari/WebKit, screen-reader, keyboard/focus, Hindi readability, contrast, reduced-motion and touch-target review. Backend/auth, private evidence, seller/origin approval, serviceability, price/stock and commerce remain separate phases. V7 needs exact-main-SHA Code Preflight before dispatch. No TinyFish; do not alter `gramsetu/index.html`, Neon or DB migrations. Keep `production_ready=false`. New chats start at `gramsetu/marketplace/RESUME-HANDOFF.md`.

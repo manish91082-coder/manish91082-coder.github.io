@@ -106,3 +106,12 @@ The public catalogue has 1,196 product records (one service-only record is exclu
 The storefront now uses six/eight/nine product columns at 1366/1920/2560px, two product columns at 390/360px, a compact mobile three-image discovery strip, visible mobile search and no horizontal overflow. These are Chromium browser results; physical-device and Safari/WebKit acceptance remains separate.
 
 Image licensing boundary is unchanged: rights-cleared = 0, seller-photo-verified = 0, production-eligible = 0. Category references are not exact SKU photos. Frontend forms/workspaces remain previews; no authentication, server persistence, checkout, payments or fulfilment is connected. `production_ready=false`.
+
+
+## Final marketplace space-efficiency and image-integrity release — 14 December 2026
+
+PR #14 delivered the compact whole-marketplace hierarchy and PR #15 delivered the final image-decode quarantine. Main SHA `b46ea5c551e20f3f8f86062573dc4233ffdbcc35`; Pages deployment 49354413731 SUCCESS; main-source QA 49354418360 124/124; live Pages QA 49354418428 124/124. Axe: 19 routes on Desktop and Mobile in both environments, zero violations.
+
+The final layout uses one editorial three-division image stage, text-first division cards, compact trust/navigation and category plus six source-backed product discovery earlier; 6/8/9 desktop grid columns and 2 mobile columns, visible search and no horizontal overflow. Public catalogue: 1,196 records = 104 exact-SKU QA previews + 3 manual relevance previews + 1,081 category references + 8 generated illustrations; zero image candidate gaps. 108 active image paths and 45 quarantined decode-failed originals. Rights-cleared, seller-photo-verified and production-eligible remain zero.
+
+Automated frontend release is complete. Remaining: owner-led P2-004 device/WebKit/accessibility review. Backend/authentication/secure intake, seller verification and live commerce are not connected. `production_ready=false`.

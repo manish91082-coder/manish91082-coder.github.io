@@ -363,3 +363,14 @@ Image rights remain unapproved: rights-cleared = 0, seller-photo-verified = 0 an
 
 **Frontend publication gate:** source QA, deployment and live Pages QA are complete for PR #11.  
 **Remaining gates:** P2-004 owner-led manual UX/accessibility and physical Android/iOS + WebKit/Safari acceptance; separate secure backend/RBAC/RLS and commerce work; separate V7 image-pipeline exact-SHA preflight. Do not enable real listings, seller approval, stock, checkout, payment or fulfilment. `production_ready=false`.
+
+
+## 14. Final-v2 compact marketplace and image-integrity release — 14 December 2026
+
+PR #14 completed the owner-requested whole-marketplace space-efficiency architecture; PR #15 quarantined remaining browser-undecodable image originals and repaired display fallbacks. Main SHA: `b46ea5c551e20f3f8f86062573dc4233ffdbcc35`. Pages deployment 49354413731 succeeded. Main-source QA 49354418360 passed 124/124; live Pages QA 49354418428 passed 124/124. Axe audits cover 19 Desktop and 19 Mobile routes in each environment, zero violations.
+
+Delivered: a single three-division editorial photo stage; no repeated large images in text-first division cards; compact trust/navigation; categories and six source-backed product examples earlier; readable Hindi; 6/8/9 Desktop grid columns, 2 Mobile columns, visible search and no horizontal overflow. Geometry limits are header <=115px, hero <=275px, photo stage <=245px, trust strip <=76px and division cards <=160px at 1366×768.
+
+Final public image inventory: 1,196 products = 104 exact-SKU QA previews + 3 manual relevance previews + 1,081 category references + 8 generated illustrations; zero missing candidates. Active catalogue image paths 108; 45 undecodable originals quarantined; legacy 584 rows / 539 display paths / 44 category fallbacks / 1 generated; QA 28 rows / 17 paths / 12 fallbacks; V2.6 gallery 12 candidates; union 543. Rights-cleared, seller-photo-verified and production-eligible remain zero.
+
+**Automated publication gates are complete.** Next work: owner-led P2-004 physical Android/iOS, Safari/WebKit and manual screen-reader/keyboard/focus/contrast/reduced-motion/touch-target acceptance. Backend/auth/security/commerce are separate approval phases. Keep `production_ready=false`.

@@ -682,3 +682,32 @@ Marketplace frontend only. No changes to the separate `gramsetu/index.html` dash
 
 ### Release state
 This is source-branch acceptance, not main or live Pages acceptance. No PR or deployment exists yet for final-v2. Main still serves the prior website layout. Next gates: one consolidated PR, expected-head merge, exact-SHA Pages deployment, separate main-source and live Pages Desktop + Mobile QA. Physical devices, WebKit/Safari and manual assistive-technology review remain owner-led. `production_ready=false`.
+
+
+## Final-v2 space efficiency + PR15 image integrity — merged and live — 14 December 2026
+
+**Main SHA:** `b46ea5c551e20f3f8f86062573dc4233ffdbcc35`  
+**PR #14:** compact marketplace architecture merged as `f5f8fe1b65ae93757aa21b679022f722fe6ed39a`.  
+**PR #15:** final image decode quarantine merged as `b46ea5c551e20f3f8f86062573dc4233ffdbcc35`.  
+**Pages deployment:** [49354413731](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49354413731) — SUCCESS.  
+**Main-source QA:** [49354418360](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49354418360) — **124 passed / 0 failed**; artifact [16791543760](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49354418360/artifacts/16791543760).  
+**Live Pages QA:** [49354418428](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49354418428) — **124 passed / 0 failed**; artifact [16789509565](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49354418428/artifacts/16789509565).
+
+### Whole-marketplace space-efficiency delivered
+- Single editorial three-division image stage; duplicate large division/category photos removed from adjacent text-first cards.
+- Compact trust strip/navigation; category discovery and six source-backed catalogue examples moved earlier.
+- Header <=115px, hero <=275px, image stage <=245px, trust strip <=76px and division cards <=160px at 1366×768.
+- 6/8/9 Desktop product columns at 1366/1920/2560; 2 Mobile columns at 390/360; visible search; no horizontal overflow. Hindi readability is retained.
+- Existing routes, five registration journeys, six workspaces and Operations surfaces remain covered.
+
+### Final image integrity
+- 1,196 public products: 104 exact-SKU QA previews + 3 manual relevance previews + 1,081 category references + 8 generated category illustrations; zero gaps.
+- 108 active catalogue image paths; 45 undecodable originals quarantined from active resolver sources and preserved in the audit ledger.
+- Legacy Operations: 584 rows / 539 unique display paths / 44 category-reference fallbacks / one generated illustration.
+- QA review: 28 rows / 17 unique paths / 12 labelled fallbacks.
+- V2.6 Operations: 12 aggregate-published candidates; 3 manual relevance, 2 provisional, 1 hold, 5 rejected and 1 prior-source decode fallback. CRAFT-0038 remains shard-only, not published.
+- Combined display-path union: 543; service-worker cache `gramsetu-ui-v11-live-image-decode-quarantine`.
+- Rights-cleared 0; seller-photo-verified 0; production-eligible 0. Category references are not exact product photographs.
+
+### Accessibility and remaining gates
+Automated Axe audits: 19 Desktop and 19 Mobile routes in source; the same 19+19 in live Pages; zero violations. This is Chromium automation only. Physical Android/iOS, Safari/WebKit, screen-reader, keyboard/focus, Hindi readability, contrast, reduced-motion and touch-target review remain owner-led P2-004 gates. Backend/authentication, secure intake, seller verification, live serviceability/pricing/stock, checkout, payment and fulfilment remain unimplemented. `production_ready=false`.

@@ -286,3 +286,16 @@ PR [#10](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/1
 - Main source [49129512941](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129512941) and live Pages [49129512862](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129512862): 106/106 Desktop + Mobile Chromium executions each; Axe 19 routes per viewport / zero violations. Pages deployment [49129511615](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49129511615) succeeded on the merge SHA.
 
 This remains a static reference-data, session-only frontend preview. It does not make seller/origin claims, serviceability or territory allocations and does not create real applications, orders or payments. `production_ready=false`.
+
+
+## Final compact marketplace + image-integrity release — 14 December 2026
+
+Published storefront: https://manish91082-coder.github.io/gramsetu/marketplace/
+
+PR #14 merged the whole-marketplace space-efficiency design; PR #15 merged the final image-decode quarantine. Main SHA: `b46ea5c551e20f3f8f86062573dc4233ffdbcc35`. Pages deployment [49354413731](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49354413731) succeeded. Main-source [49354418360](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49354418360) and live Pages [49354418428](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49354418428) each passed 124/124 Desktop + Mobile Chromium tests. Axe: 19 routes per viewport, zero violations in source and live.
+
+The homepage now uses a single editorial three-division image stage, text-first division cards, compact trust/nav, category discovery and six source-backed product examples earlier. Product grid density is 6/8/9 Desktop columns and 2 Mobile columns; search is visible and horizontal overflow is absent.
+
+Image ledger: 1,196 public products = 104 exact-SKU QA previews + 3 manual relevance previews + 1,081 category references + 8 generated illustrations; 45 undecodable originals quarantined; 108 active catalogue paths; zero missing candidates. Rights-cleared, seller-photo-verified and production-eligible remain zero.
+
+Next: owner-led P2-004 real Android/iOS, Safari/WebKit and manual accessibility acceptance. This remains a preview frontend; no live commerce. `production_ready=false`.

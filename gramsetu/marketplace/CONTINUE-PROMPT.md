@@ -371,3 +371,14 @@ The branch is 31 commits ahead of main and 0 behind at this checkpoint. The publ
 **Image inventory:** 1,196 public products = 117 exact-SKU QA previews + 4 manual visual-relevance previews + 1,067 category references + 8 generated category illustrations. Candidate gaps 0. Active index 123 paths; 30 undecodable originals quarantined and retained as audit evidence. Legacy gallery 584 rows / 554 display paths / 29 fallbacks / one generated; QA gallery 28 rows / 20 paths / 9 fallbacks; V2.6 gallery 12 records with 4 manual previews, 2 provisional, 1 hold, 5 rejected; CRAFT-0038 is not published. Combined display-path union 559. Rights-cleared 0; seller-photo-verified 0; production eligible 0.
 
 **First action in a new chat:** verify latest main/branch/PR/Actions, then open the consolidated PR. Read `gramsetu/marketplace/FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md` before any code changes. Do not touch `gramsetu/index.html`, V7 discovery/dispatcher/workers, Neon, database/migrations, TinyFish or backend. Keep `production_ready=false`.
+
+
+## Latest exact resume checkpoint — 14 December 2026
+
+Owner's latest instruction was to continue from the interrupted `gram setu new 8` execution and finish the complete frontend, not restart discovery or ask for repeated requirements. The screenshots highlighted oversized/repeated image blocks, poor space utilization and product examples appearing too low. The accepted interpretation is compact ecommerce discovery patterns (search-first, text-first division/category navigation, early products, careful image reuse and responsive grids), inspired by world-class marketplaces without cloning another brand or making Hindi unreadable.
+
+**Main SHA:** `b46ea5c551e20f3f8f86062573dc4233ffdbcc35`. PR #14 compact layout and PR #15 image-integrity hotfix are merged. Pages deployment 49354413731 succeeded. Main-source run 49354418360 and live Pages run 49354418428 each passed 124/124 Desktop + Mobile; Axe 19 routes per viewport / zero violations. Source artifact 16791543760; live artifact 16789509565.
+
+Frontend implementation and automated publication acceptance are complete. Next is owner-led P2-004 physical-device/WebKit/screen-reader/keyboard/focus/Hindi-readability/contrast/reduced-motion/touch-target review. No auth, backend, seller verification, live price/stock, checkout or payment is enabled. V7 remains separate behind exact-main-SHA preflight. No TinyFish. Keep `production_ready=false`.
+
+For a new chat, read `gramsetu/marketplace/RESUME-HANDOFF.md` first. Verify current main, open PRs and workflows; do not ask the owner to repeat known requirements or restart the frontend redesign.
