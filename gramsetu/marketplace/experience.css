@@ -1068,3 +1068,25 @@
  .gs-home-photo-stage .gs-photo-stage-tile{height:108px!important;min-height:108px!important}
 }
 @media(prefers-reduced-motion:reduce){.division-card,.product-card,.gs-photo-stage-tile img{transition:none!important}}
+
+
+/* Final readability floor: compact spacing must never shrink primary retail text. */
+@media(max-width:760px){
+ .site-header .header-search input{font-size:14px!important}
+ .site-header .main-nav a{font-size:12px!important}
+ .hero.hero-compact .hero-meta{font-size:10.5px!important}
+ .gs-home-photo-stage .gs-photo-stage-tile span{font-size:10.5px!important}
+ .gs-home-photo-stage .gs-photo-stage-tile small{font-size:8.5px!important}
+ .trust-item b{font-size:11px!important}
+ .trust-item small{font-size:10px!important}
+ .division-card h3{font-size:13px!important}
+ .division-card p{font-size:10.5px!important;line-height:1.4!important}
+ .category-tile b{font-size:11.5px!important}
+ .category-tile small{font-size:10px!important}
+ .product-info h3{font-size:14px!important;line-height:1.3!important}
+ .product-info p{font-size:11px!important;line-height:1.4!important}
+ .product-meta{font-size:10px!important}
+ .status-pending{font-size:9.5px!important}
+ .product-actions small{font-size:10px!important}
+ .product-actions a{font-size:10.5px!important}
+}
