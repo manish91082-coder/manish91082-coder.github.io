@@ -701,7 +701,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var displaySrc = asset.image_path || categoryImageSvg({category:group,name:name});
     var displayLabel = fallback ? "Category reference fallback · exact SKU photo unavailable" : generated ? "Generated category illustration · exact SKU photo unavailable" : "पुराना GitHub preview";
     var alt = fallback ? "category reference fallback; original image failed browser decode" : generated ? "generated category illustration; exact SKU photograph unavailable" : "legacy GitHub preview only";
-    return '<article class="gs-image-card gs-legacy-image-card" data-gs-legacy-image-card data-sku="' + esc(asset.sku) + '" data-image-display-status="' + esc(displayStatus) + '" data-display-source-sku="' + esc(asset.display_source_sku || "") + '" data-division="' + esc(division) + '" data-group="' + esc(group) + '" data-qa="' + esc(qa) + '" data-search="' + esc((name + " " + asset.sku + " " + rights + " " + group).toLowerCase()) + '">' +
+    return '<article class="gs-image-card gs-legacy-image-card" data-gs-legacy-image-card data-sku="' + esc(asset.sku) + '" data-image-display-status="' + esc(displayStatus) + '" data-original-image-path="' + esc(asset.original_image_path || "") + '" data-display-source-sku="' + esc(asset.display_source_sku || "") + '" data-division="' + esc(division) + '" data-group="' + esc(group) + '" data-qa="' + esc(qa) + '" data-search="' + esc((name + " " + asset.sku + " " + rights + " " + group).toLowerCase()) + '">' +
       '<button type="button" data-gs-action="legacy-image-preview" data-sku="' + esc(asset.sku) + '" style="display:block;border:0;background:none;padding:0;width:100%;cursor:zoom-in" aria-label="' + esc(name) + ' legacy image preview">' +
       '<img src="' + esc(displaySrc) + '" alt="' + esc(name) + ' · ' + esc(alt) + '" loading="lazy" decoding="async"></button>' +
       '<div class="gs-image-info"><b>' + esc(name) + '</b><small>' + esc(asset.sku) + ' · ' + esc(match) + '</small><small>Brand QA: ' + esc(asset.brand_qa) + ' · Product form: ' + esc(asset.product_form_qa) + '</small>' +
@@ -766,7 +766,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var displaySrc = asset.image_path || categoryImageSvg({category:asset.category_group || "उत्पाद संदर्भ",name:name});
     var provenance = fallback
       ? '<div><small>Original failed image</small><b>' + esc(asset.original_image_path) + '</b></div><div><small>Displayed image type</small><b>Category reference fallback · not exact SKU photo</b></div><div><small>Displayed source SKU</small><b>' + esc(asset.display_source_sku || "category") + '</b></div>'
-      : generated ? '<div><small>Displayed image type</small><b>Generated category illustration · not exact SKU photo</b></div>' : '';
+      : generated ? '<div><small>Original failed image</small><b>' + esc(asset.original_image_path || "Original source path not recorded") + '</b></div><div><small>Displayed image type</small><b>Generated category illustration · not exact SKU photo</b></div>' : '';
     var note = fallback
       ? 'मूल WebP image browser में decode नहीं हुई। अभी दिख रही तस्वीर केवल category reference fallback है, इस SKU की सही product photo नहीं। Original failed path evidence के लिए सुरक्षित रखा है। '
       : generated ? 'इस SKU के लिए कोई browser-decodable preview उपलब्ध नहीं है। यह generated category illustration है, product photograph नहीं। '
@@ -923,6 +923,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       badge.textContent = fallback ? "Category reference · exact photo बाकी" : generated ? "Illustration · exact photo बाकी" : "पुराना hosted preview · rights review बाकी";
       node.appendChild(badge);
       node.setAttribute("data-image-display-status", fallback ? "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE" : generated ? "GENERATED_CATEGORY_ILLUSTRATION" : "ORIGINAL_PREVIEW");
+      node.setAttribute("data-original-image-path", asset.original_image_path || "");
       node.setAttribute("data-legacy-image-qa", asset.brand_qa + "/" + asset.product_form_qa);
     });
     if (hashPath() === "/" || hashPath() === "") return;
