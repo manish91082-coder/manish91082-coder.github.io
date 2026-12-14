@@ -1336,6 +1336,43 @@ test("premium homepage uses an editorial three-division catalogue photo stage", 
   await expect(page.locator(".division-symbol")).toHaveText(["01", "02", "03"]);
 });
 
+test("mobile homepage keeps all three discovery images in one compact readable strip", async ({ page }) => {
+  await openApp(page);
+  const stage=page.locator(".marketplace-photo-stage");
+  await expect(stage).toBeVisible();
+  await expect(stage.locator(".gs-photo-stage-tile")).toHaveCount(3);
+  for (const viewport of [{width:390,height:844},{width:360,height:800}]) {
+    await page.setViewportSize(viewport);
+    const metrics=await stage.evaluate(node=>{
+      const grid=node.querySelector(".gs-photo-stage-grid");
+      const tiles=[...node.querySelectorAll(".gs-photo-stage-tile")];
+      const rect=node.getBoundingClientRect();
+      return {
+        height:Math.round(rect.height),
+        width:Math.round(rect.width),
+        columns:getComputedStyle(grid).gridTemplateColumns.trim().split(/\\s+/).length,
+        tileWidths:tiles.map(tile=>Math.round(tile.getBoundingClientRect().width)),
+        imageCount:tiles.filter(tile=>tile.querySelector("img")).length,
+        footerVisible:!!node.querySelector(".gs-photo-stage-foot")
+      };
+    });
+    expect(metrics.columns, "three division cards at "+viewport.width+"px").toBe(3);
+    expect(metrics.height, "compact homepage image stage at "+viewport.width+"px").toBeLessThanOrEqual(245);
+    expect(metrics.tileWidths.every(width=>width>=96), "division cards remain usable at "+viewport.width+"px").toBe(true);
+    expect(metrics.imageCount).toBe(3);
+    expect(metrics.footerVisible).toBe(true);
+    await page.waitForFunction(()=>
+      [...document.querySelectorAll(".marketplace-photo-stage .gs-photo-stage-tile img")]
+        .length===3 &&
+      [...document.querySelectorAll(".marketplace-photo-stage .gs-photo-stage-tile img")]
+        .every(img=>img.complete&&img.naturalWidth>0),
+      null,{timeout:15000}
+    );
+    const noOverflow=await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
+    expect(noOverflow, "no horizontal overflow at "+viewport.width+"px").toBe(true);
+  }
+});
+
 test("mobile masthead exposes search and retail typography remains readable", async ({ page }) => {
   await page.setViewportSize({ width:390, height:844 });
   await openApp(page);
