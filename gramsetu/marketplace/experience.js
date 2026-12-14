@@ -696,11 +696,16 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var match = asset.catalogue_match ? "SKU match" : "Catalogue match नहीं";
     var group = asset.category_group || "unmatched";
     var fallback = asset.image_display_status === "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE";
-    return '<article class="gs-image-card gs-legacy-image-card" data-gs-legacy-image-card data-sku="' + esc(asset.sku) + '" data-division="' + esc(division) + '" data-group="' + esc(group) + '" data-qa="' + esc(qa) + '" data-search="' + esc((name + " " + asset.sku + " " + rights + " " + group).toLowerCase()) + '">' +
+    var generated = !asset.image_path || asset.image_display_status === "GENERATED_CATEGORY_ILLUSTRATION";
+    var displayStatus = fallback ? "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE" : generated ? "GENERATED_CATEGORY_ILLUSTRATION" : (asset.image_display_status || "ORIGINAL_PREVIEW");
+    var displaySrc = asset.image_path || categoryImageSvg({category:group,name:name});
+    var displayLabel = fallback ? "Category reference fallback · exact SKU photo unavailable" : generated ? "Generated category illustration · exact SKU photo unavailable" : "पुराना GitHub preview";
+    var alt = fallback ? "category reference fallback; original image failed browser decode" : generated ? "generated category illustration; exact SKU photograph unavailable" : "legacy GitHub preview only";
+    return '<article class="gs-image-card gs-legacy-image-card" data-gs-legacy-image-card data-sku="' + esc(asset.sku) + '" data-image-display-status="' + esc(displayStatus) + '" data-display-source-sku="' + esc(asset.display_source_sku || "") + '" data-division="' + esc(division) + '" data-group="' + esc(group) + '" data-qa="' + esc(qa) + '" data-search="' + esc((name + " " + asset.sku + " " + rights + " " + group).toLowerCase()) + '">' +
       '<button type="button" data-gs-action="legacy-image-preview" data-sku="' + esc(asset.sku) + '" style="display:block;border:0;background:none;padding:0;width:100%;cursor:zoom-in" aria-label="' + esc(name) + ' legacy image preview">' +
-      '<img src="' + esc(asset.image_path) + '" alt="' + esc(name) + (fallback ? ' · category reference fallback; original image failed decode' : ' · legacy GitHub preview only') + '" loading="lazy" decoding="async"></button>' +
+      '<img src="' + esc(displaySrc) + '" alt="' + esc(name) + ' · ' + esc(alt) + '" loading="lazy" decoding="async"></button>' +
       '<div class="gs-image-info"><b>' + esc(name) + '</b><small>' + esc(asset.sku) + ' · ' + esc(match) + '</small><small>Brand QA: ' + esc(asset.brand_qa) + ' · Product form: ' + esc(asset.product_form_qa) + '</small>' +
-      (fallback ? chip("Category reference fallback · original undecodable", "warn") : chip("पुराना GitHub preview", "info")) + chip(rights, "warn") + '</div></article>';
+      chip(displayLabel, fallback || generated ? "warn" : "info") + chip(rights, "warn") + '</div></article>';
   }
   function renderLegacyGallery() {
     var grid = document.getElementById("gs-legacy-image-grid");
@@ -757,15 +762,26 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var modalRoot = document.getElementById("modal-root") || document.body;
     var name = asset.catalogue_name || asset.title || asset.sku;
     var fallback = asset.image_display_status === "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE";
-    var details = fallback ? '<div><small>Original failed image</small><b>' + esc(asset.original_image_path) + '</b></div><div><small>Displayed image type</small><b>Category reference fallback · not exact SKU photo</b></div>' : '';
-    var note = fallback ? 'मूल WebP image browser में decode नहीं हुई। अभी दिख रही तस्वीर केवल category reference fallback है, इस SKU की सही product photo नहीं। Original failed path evidence के लिए सुरक्षित रखा है। ' : 'यह तस्वीर पुराने GramSetu HTML में मौजूद और GitHub पर hosted होने के आधार पर जोड़ी गई है। ';
+    var generated = !asset.image_path || asset.image_display_status === "GENERATED_CATEGORY_ILLUSTRATION";
+    var displaySrc = asset.image_path || categoryImageSvg({category:asset.category_group || "उत्पाद संदर्भ",name:name});
+    var provenance = fallback
+      ? '<div><small>Original failed image</small><b>' + esc(asset.original_image_path) + '</b></div><div><small>Displayed image type</small><b>Category reference fallback · not exact SKU photo</b></div><div><small>Displayed source SKU</small><b>' + esc(asset.display_source_sku || "category") + '</b></div>'
+      : generated ? '<div><small>Displayed image type</small><b>Generated category illustration · not exact SKU photo</b></div>' : '';
+    var note = fallback
+      ? 'मूल WebP image browser में decode नहीं हुई। अभी दिख रही तस्वीर केवल category reference fallback है, इस SKU की सही product photo नहीं। Original failed path evidence के लिए सुरक्षित रखा है। '
+      : generated ? 'इस SKU के लिए कोई browser-decodable preview उपलब्ध नहीं है। यह generated category illustration है, product photograph नहीं। '
+      : 'यह तस्वीर पुराने GramSetu HTML में मौजूद और GitHub पर hosted होने के आधार पर जोड़ी गई है। ';
     modalRoot.innerHTML = '<div class="gs-modal-backdrop" data-gs-close><section class="gs-modal" role="dialog" aria-modal="true" aria-label="Legacy image review"><div class="gs-modal-head"><div><p class="gs-kicker">LEGACY GITHUB PREVIEW · REVIEW ONLY</p><h3>' + esc(name) + '</h3></div><button class="gs-action" type="button" data-gs-close>बंद करें ×</button></div>' +
-      '<img src="' + esc(asset.image_path) + '" alt="' + esc(name) + (fallback ? ' · category reference fallback' : ' · legacy hosted preview') + '">' +
-      '<div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Current catalogue match</small><b>' + (asset.catalogue_match ? "हाँ" : "नहीं") + '</b></div><div><small>Brand QA (source HTML)</small><b>' + esc(asset.brand_qa) + '</b></div><div><small>Product form QA (source HTML)</small><b>' + esc(asset.product_form_qa) + '</b></div><div><small>Rights</small><b style="color:#98601a">' + esc(asset.rights_note) + '</b></div><div><small>Seller photo verified</small><b>नहीं</b></div>' + details + '</div>' +
-      '<p class="gs-form-note" style="margin-top:12px">' + note + 'Source HTML में rights UNKNOWN / PREVIEW ONLY हैं। इसे verified seller photo या rights-cleared commercial asset न समझें।</p><small class="gs-muted">' + esc(asset.github_repo_path) + '</small></section></div>';
+      '<img src="' + esc(displaySrc) + '" alt="' + esc(name) + (fallback ? ' · category reference fallback' : generated ? ' · generated category illustration' : ' · legacy hosted preview') + '">' +
+      '<div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Current catalogue match</small><b>' + (asset.catalogue_match ? "हाँ" : "नहीं") + '</b></div><div><small>Brand QA (source HTML)</small><b>' + esc(asset.brand_qa) + '</b></div><div><small>Product form QA (source HTML)</small><b>' + esc(asset.product_form_qa) + '</b></div><div><small>Rights</small><b style="color:#98601a">' + esc(asset.rights_note) + '</b></div><div><small>Seller photo verified</small><b>नहीं</b></div>' + provenance + '</div>' +
+      '<p class="gs-form-note" style="margin-top:12px">' + note + 'Source HTML में rights UNKNOWN / PREVIEW ONLY हैं। इसे verified seller photo या rights-cleared commercial asset न समझें।</p><small class="gs-muted">' + esc(asset.github_repo_path || asset.original_image_path || "Generated category illustration") + '</small></section></div>';
   }
   function pickLegacyImage(division) {
-    var matches = state.legacyImages.filter(function (asset) { return asset.catalogue_match && asset.division === division; });
+    var matches = state.legacyImages.filter(function (asset) {
+      return asset.catalogue_match && asset.division === division && !!asset.image_path &&
+        asset.image_display_status !== "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE" &&
+        asset.image_display_status !== "GENERATED_CATEGORY_ILLUSTRATION";
+    });
     matches.sort(function (a, b) {
       var score = function (x) { return (x.brand_qa === "PASS" ? 2 : 0) + (x.product_form_qa === "PASS" ? 2 : 0) + (x.legacy_index_html_hosted ? 1 : 0); };
       return score(b) - score(a);
@@ -862,6 +878,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       var record = state.catalogueImageBySku[node.getAttribute("data-product-id")];
       if (record) appendCatalogueImage(node, record, "gs-product-photo");
     });
+    if (hashPath() === "/" || hashPath() === "") return;
     document.querySelectorAll(".category-tile[data-category-group]").forEach(function (node) {
       if (node.querySelector(".gs-category-photo")) return;
       var group = node.getAttribute("data-category-group");
@@ -889,20 +906,26 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       var sku = node.getAttribute("data-product-id");
       var asset = state.legacyImages.find(function (item) { return item.sku === sku && item.catalogue_match; });
       if (!asset || node.querySelector(".gs-product-photo")) return;
+      var fallback = asset.image_display_status === "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE";
+      var generated = !asset.image_path || asset.image_display_status === "GENERATED_CATEGORY_ILLUSTRATION";
       node.classList.add("gs-has-legacy-photo");
+      if (fallback) node.setAttribute("data-image-match-type","CATEGORY_REFERENCE");
+      if (generated) node.setAttribute("data-image-match-type","GENERATED_CATEGORY_ILLUSTRATION");
       var img = document.createElement("img");
       img.className = "gs-product-photo";
-      img.src = asset.image_path;
-      img.alt = (asset.catalogue_name || asset.title || sku) + " · पुराना GitHub-hosted preview";
+      img.src = asset.image_path || categoryImageSvg({category:asset.category_group || "उत्पाद संदर्भ",name:asset.catalogue_name || asset.title || sku});
+      img.alt = (asset.catalogue_name || asset.title || sku) + (fallback ? " · category reference fallback; exact SKU photo unavailable" : generated ? " · generated category illustration; exact SKU photo unavailable" : " · पुराना GitHub-hosted preview");
       img.loading = "lazy";
       img.decoding = "async";
       node.insertBefore(img, node.firstChild);
       var badge = document.createElement("span");
       badge.className = "gs-photo-preview-label";
-      badge.textContent = "पुराना hosted preview · rights review बाकी";
+      badge.textContent = fallback ? "Category reference · exact photo बाकी" : generated ? "Illustration · exact photo बाकी" : "पुराना hosted preview · rights review बाकी";
       node.appendChild(badge);
+      node.setAttribute("data-image-display-status", fallback ? "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE" : generated ? "GENERATED_CATEGORY_ILLUSTRATION" : "ORIGINAL_PREVIEW");
       node.setAttribute("data-legacy-image-qa", asset.brand_qa + "/" + asset.product_form_qa);
     });
+    if (hashPath() === "/" || hashPath() === "") return;
     document.querySelectorAll(".category-tile[data-category-group]").forEach(function (node) {
       if (node.querySelector(".gs-category-photo")) return;
       var group = node.getAttribute("data-category-group");
