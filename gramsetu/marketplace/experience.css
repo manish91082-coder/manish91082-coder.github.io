@@ -829,7 +829,7 @@
 .site-header .nav-row{min-height:30px!important}
 .site-header .nav-row .main-nav{min-height:30px!important;padding:0 clamp(12px,1.8vw,26px)!important;gap:3px!important}
 .site-header .main-nav a{font-size:12px!important;padding:4px 8px!important}
-.gs-utility-strip{min-height:22px!important;padding:1px clamp(12px,1.8vw,26px)!important;gap:8px!important;flex-wrap:nowrap!important;line-height:1.2!important}
+.gs-utility-strip{min-height:20px!important;padding:0 clamp(12px,1.8vw,26px)!important;gap:8px!important;flex-wrap:nowrap!important;line-height:1.2!important}
 .gs-utility-left,.gs-utility-links{align-items:center!important;gap:8px!important;flex-wrap:nowrap!important;white-space:nowrap!important;min-width:0}
 .gs-utility-strip a{font-size:10px!important;line-height:1.2!important}
 .gs-location-chip{font-size:10px!important;padding:2px 7px!important}

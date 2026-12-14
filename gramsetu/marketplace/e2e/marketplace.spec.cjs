@@ -318,11 +318,11 @@ test("all public, legacy, QA and V2.6 image assets are reachable and browser-dec
     };
   });
   expect(inventory.counts).toEqual({
-    publicCatalogueRows:1196,catalogueUniquePaths:131,
-    legacyRows:584,legacyUniquePaths:562,legacyCategoryFallbacks:21,
+    publicCatalogueRows:1196,catalogueUniquePaths:128,
+    legacyRows:584,legacyUniquePaths:559,legacyCategoryFallbacks:24,
     legacyGeneratedIllustrations:1,legacyUndisplayable:0,
     qaRows:28,qaUniquePaths:23,qaCategoryFallbacks:6,
-    v26Rows:12,v26UniquePaths:12,unionUniquePaths:567
+    v26Rows:12,v26UniquePaths:12,unionUniquePaths:564
   });
   const paths=inventory.paths;
   const failures=[],decodeFailures=[];
@@ -412,6 +412,7 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
     const generated = records.filter(record => record.image_type === "GENERATED_CATEGORY_ILLUSTRATION");
     return {
       summary:index.summary,
+      quarantinedPaths:index.decode_rejected_source_paths || [],
       recordCount:records.length,
       missing:records.filter(record => {
         const hasSources = Array.isArray(record.sources) && record.sources.some(source => !!source.src);
@@ -423,11 +424,13 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
     };
   });
   expect(audit.recordCount).toBe(1196);
-  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(125);
-  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1059);
+  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(122);
+  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1062);
   expect(audit.summary.public_products_using_generated_category_illustration).toBe(8);
-  expect(audit.summary.decode_rejected_image_sources).toBe(22);
-  expect(audit.summary.indexed_unique_image_paths).toBe(131);
+  expect(audit.summary.decode_rejected_image_sources).toBe(25);
+  expect(audit.summary.decode_rejected_exact_sku_previews).toBe(25);
+  expect(audit.summary.decode_fallback_records).toBe(174);
+  expect(audit.summary.indexed_unique_image_paths).toBe(128);
   expect(audit.summary.public_products_with_manual_visual_review_sku_preview).toBe(4);
   expect(audit.summary.public_products_without_any_candidate).toBe(0);
   expect(audit.summary.rights_cleared).toBe(0);
@@ -436,6 +439,8 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
   expect(audit.generatedIllustrations).toHaveLength(8);
   expect(audit.generatedIllustrations.every(record => record.sourceCount > 0 && !!record.reason)).toBe(true);
   expect(audit.generatedIllustrations.map(record => record.id).sort()).toEqual(["FRD-042","FRD-043","FRD-044","FRD-045","FRD-046","FRD-047","FRD-048","FRD-049"]);
+  expect(audit.quarantinedPaths).toHaveLength(25);
+  expect(audit.uniqueSources.some(path => audit.quarantinedPaths.includes(path))).toBe(false);
   expect(audit.missing).toEqual([]);
   const failures = [];
   for (let offset = 0; offset < audit.uniqueSources.length; offset += 16) {
@@ -494,7 +499,7 @@ test("catalogue images are precached and remain available offline outside the ma
       catalogueUrl:new URL("./catalogue-v0.5.json",location.href).href
     };
   });
-  expect(audit.total).toBe(131);
+  expect(audit.total).toBe(128);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
@@ -1034,6 +1039,15 @@ test("legacy 584-image Operations library searches, paginates and preserves unma
   await fallbackCard.locator('[data-gs-action="legacy-image-preview"]').click();
   await expect(page.locator(".gs-modal")).toContainText("Original failed image");
   await expect(page.locator(".gs-modal")).toContainText("Category reference fallback");
+  await page.locator(".gs-modal [data-gs-close]").click();
+  for (const sku of ["KBR-01-086","OPP-0096","CRAFT-0003"]) {
+    await screen.locator("[data-gs-legacy-search]").fill(sku);
+    const quarantinedCard=screen.locator("[data-gs-legacy-image-card]");
+    await expect(quarantinedCard).toHaveCount(1);
+    await expect(quarantinedCard).toHaveAttribute("data-image-display-status","CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE");
+    await expect(quarantinedCard).toContainText("Category reference fallback");
+    await expect(quarantinedCard.locator("img")).toHaveAttribute("src",new RegExp("KBR-01-002|KBR-02-013|CRAFT-0001"));
+  }
 });
 
 
