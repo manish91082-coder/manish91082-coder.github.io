@@ -1,5 +1,5 @@
-const CACHE="gramsetu-ui-v7-offline-catalogue";
-const CORE=["./","./index.html","./styles.css","./experience.css","./app.js","./experience.js","./registrations.js","./registration-payload.schema.json","./catalogue-v0.5.json","./mp-administrative-master-v1.json","./image-review-manifest.json","./legacy-hosted-image-manifest.json","./catalogue-image-index-v1.json","./manifest.webmanifest","./icon.svg"];
+const CACHE="gramsetu-ui-v8-v26-review-and-catalogue";
+const CORE=["./","./index.html","./styles.css","./experience.css","./app.js","./experience.js","./registrations.js","./registration-payload.schema.json","./catalogue-v0.5.json","./mp-administrative-master-v1.json","./image-review-manifest.json","./legacy-hosted-image-manifest.json","./catalogue-image-index-v1.json","./v26-image-candidates.json","./manifest.webmanifest","./icon.svg"];
 
 async function cacheCatalogueImages(cache){
   const indexResponse=await cache.match("./catalogue-image-index-v1.json");
@@ -15,6 +15,17 @@ async function cacheCatalogueImages(cache){
       }catch(error){}
     });
   });
+  const reviewResponse=await cache.match("./v26-image-candidates.json");
+  if(reviewResponse&&reviewResponse.ok){
+    const review=await reviewResponse.json();
+    (review.assets||[]).forEach(asset=>{
+      if(!asset||!asset.file)return;
+      try{
+        const url=new URL(asset.file,self.location.href);
+        if(url.origin===self.location.origin&&/\.(?:webp|svg|png|jpe?g)$/i.test(url.pathname))imageUrls.add(url.href);
+      }catch(error){}
+    });
+  }
   const results=await Promise.all(Array.from(imageUrls).map(async href=>{
     try{
       const request=new Request(href,{method:"GET",credentials:"same-origin"});
