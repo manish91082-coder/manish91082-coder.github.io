@@ -291,21 +291,40 @@ test("product cards use a generated illustration instead of a broken image when 
 test("all public, legacy, QA and V2.6 image assets are reachable and browser-decodable", async ({ page }) => {
   test.setTimeout(240000);
   await openApp(page);
-  const paths=await page.evaluate(async()=>{
+  const inventory=await page.evaluate(async()=>{
     const [review,legacy,v26,index]=await Promise.all([
       fetch("./image-review-manifest.json",{cache:"no-store"}).then(response=>response.json()),
       fetch("./legacy-hosted-image-manifest.json",{cache:"no-store"}).then(response=>response.json()),
       fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json()),
       fetch("./catalogue-image-index-v1.json",{cache:"no-store"}).then(response=>response.json())
     ]);
-    return [...new Set([
-      ...(review.assets||[]).map(asset=>asset.file),
-      ...(legacy.assets||[]).map(asset=>asset.image_path),
-      ...(v26.assets||[]).map(asset=>asset.file),
-      ...(index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src))
-    ].filter(Boolean))];
+    const cataloguePaths=[...new Set((index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src)).filter(Boolean))];
+    const legacyPaths=[...new Set((legacy.assets||[]).map(asset=>asset.image_path).filter(Boolean))];
+    const reviewPaths=[...new Set((review.assets||[]).map(asset=>asset.file).filter(Boolean))];
+    const v26Paths=[...new Set((v26.assets||[]).map(asset=>asset.file).filter(Boolean))];
+    const paths=[...new Set([...cataloguePaths,...legacyPaths,...reviewPaths,...v26Paths])];
+    return {
+      paths,
+      counts:{
+        publicCatalogueRows:(index.records||[]).length,catalogueUniquePaths:cataloguePaths.length,
+        legacyRows:(legacy.assets||[]).length,legacyUniquePaths:legacyPaths.length,
+        legacyCategoryFallbacks:(legacy.assets||[]).filter(asset=>asset.image_display_status==="CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE").length,
+        legacyGeneratedIllustrations:(legacy.assets||[]).filter(asset=>!asset.image_path||asset.image_display_status==="GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE").length,
+        legacyUndisplayable:(legacy.assets||[]).filter(asset=>!asset.image_path&&asset.image_display_status!=="GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE").length,
+        qaRows:(review.assets||[]).length,qaUniquePaths:reviewPaths.length,
+        qaCategoryFallbacks:(review.assets||[]).filter(asset=>asset.image_display_status==="CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE").length,
+        v26Rows:(v26.assets||[]).length,v26UniquePaths:v26Paths.length,unionUniquePaths:paths.length
+      }
+    };
   });
-  expect(paths.length).toBeGreaterThanOrEqual(570);
+  expect(inventory.counts).toEqual({
+    publicCatalogueRows:1196,catalogueUniquePaths:131,
+    legacyRows:584,legacyUniquePaths:562,legacyCategoryFallbacks:21,
+    legacyGeneratedIllustrations:1,legacyUndisplayable:0,
+    qaRows:28,qaUniquePaths:23,qaCategoryFallbacks:6,
+    v26Rows:12,v26UniquePaths:12,unionUniquePaths:567
+  });
+  const paths=inventory.paths;
   const failures=[],decodeFailures=[];
   for(let offset=0;offset<paths.length;offset+=16){
     const batch=paths.slice(offset,offset+16);
@@ -398,9 +417,11 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
     };
   });
   expect(audit.recordCount).toBe(1196);
-  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(134);
-  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1058);
-  expect(audit.summary.decode_rejected_image_sources).toBe(13);
+  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(125);
+  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1059);
+  expect(audit.summary.public_products_using_generated_category_illustration).toBe(8);
+  expect(audit.summary.decode_rejected_image_sources).toBe(22);
+  expect(audit.summary.indexed_unique_image_paths).toBe(131);
   expect(audit.summary.public_products_with_manual_visual_review_sku_preview).toBe(4);
   expect(audit.summary.public_products_without_any_candidate).toBe(0);
   expect(audit.summary.rights_cleared).toBe(0);
@@ -464,7 +485,7 @@ test("catalogue images are precached and remain available offline outside the ma
       catalogueUrl:new URL("./catalogue-v0.5.json",location.href).href
     };
   });
-  expect(audit.total).toBe(140);
+  expect(audit.total).toBe(131);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
