@@ -17,7 +17,7 @@
     "production_eligible": 0,
     "public_products_with_manual_visual_review_sku_preview": 4,
     "indexed_unique_image_paths": 143,
-    "decode_rejected_image_sources": 7
+    "decode_rejected_image_sources": 10
   },
   "policy": "Exact SKU previews are included only where the legacy image manifest records BOTH brand_qa=PASS and product_form_qa=PASS. All rights_status values remain UNKNOWN; this is visual preview screening only, not seller-photo authentication. Rights-cleared, seller-photo-verified and production-eligible counts are zero. Category references are drawn only from this same QA-passed preview library and are labelled as references, not exact SKU photos.",
   "division_fallbacks": {
@@ -34329,7 +34329,7 @@
       ]
     }
   ],
-  "update_note": "V2.6 four craft preview mappings plus browser-detected undecodable prior WebP sources removed from resolver; three affected SKUs use alternate category-reference candidates. All public product records retain an image candidate. Browser decode audit 49265036117 identified seven undecodable WebP paths. All seven removed from active resolver and replaced by decode-verified category references; original paths and failure evidence retained. Seven SKU mappings no longer claim exact-SKU photography; rights-cleared, seller-photo-verified and production-eligible remain zero.",
+  "update_note": "V2.6 four craft preview mappings plus browser-detected undecodable prior WebP sources removed from resolver; three affected SKUs use alternate category-reference candidates. All public product records retain an image candidate. Browser decode audit 49265036117 identified seven undecodable WebP paths. All seven removed from active resolver and replaced by decode-verified category references; original paths and failure evidence retained. Seven SKU mappings no longer claim exact-SKU photography; rights-cleared, seller-photo-verified and production-eligible remain zero. Cumulative count reconciled with three older decode-rejected sources already held as category fallbacks in legacy gallery. Total documented rejected paths = 10 (7 found in run 49265036117 + 3 previously recorded). Active resolver remains 143 unique decode-verified paths.",
   "decode_rejected_sources": [
     {
       "source_path": "../qa-pass-images/KBR-06-005.webp",
@@ -34386,12 +34386,40 @@
       "failure": "Chromium EncodingError: The source image cannot be decoded.",
       "observed_workflow_run_id": 49265036117,
       "excluded_from_active_resolver": true
+    },
+    {
+      "sku": "MP-0169",
+      "source_path": "../batch64-review-images/MP-0169.webp",
+      "replacement_path": "../parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0054.webp",
+      "replacement_source_sku": "MP-0054",
+      "failure": "Previously recorded decode-rejected source; existing legacy gallery fallback metadata preserved.",
+      "evidence_source": "pre-existing legacy-hosted-image-manifest.json fallback record",
+      "excluded_from_active_resolver": true
+    },
+    {
+      "sku": "MP-0179",
+      "source_path": "../parallel-image-factory-v3/runs/48708943255/gallery/images/MP-0179.webp",
+      "replacement_path": "../parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0072.webp",
+      "replacement_source_sku": "MP-0072",
+      "failure": "Previously recorded decode-rejected source; existing legacy gallery fallback metadata preserved.",
+      "evidence_source": "pre-existing legacy-hosted-image-manifest.json fallback record",
+      "excluded_from_active_resolver": true
+    },
+    {
+      "sku": "MP-0180",
+      "source_path": "../batch64-review-images/MP-0180.webp",
+      "replacement_path": "../parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0072.webp",
+      "replacement_source_sku": "MP-0072",
+      "failure": "Previously recorded decode-rejected source; existing legacy gallery fallback metadata preserved.",
+      "evidence_source": "pre-existing legacy-hosted-image-manifest.json fallback record",
+      "excluded_from_active_resolver": true
     }
   ],
   "last_browser_decode_audit": {
     "workflow_run_id": 49265036117,
     "commit_sha": "31bba74f74300858e69f295c5ea30edc08dead1c",
     "date": "2026-12-14",
-    "result": "7_SOURCE_PATHS_REJECTED_AND_REPLACED_WITH_DECODE_VERIFIED_CATEGORY_REFERENCES"
+    "result": "7_SOURCE_PATHS_REJECTED_AND_REPLACED_WITH_DECODE_VERIFIED_CATEGORY_REFERENCES",
+    "total_known_rejected_paths": 10
   }
 }
