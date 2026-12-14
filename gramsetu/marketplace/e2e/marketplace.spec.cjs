@@ -27,7 +27,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   page.on("response", response => {
     const pathname = new URL(response.url()).pathname;
     const file = pathname.split("/").pop();
-    if (["index.html", "styles.css", "experience.css", "app.js", "experience.js", "registrations.js", "catalogue-v0.5.json", "image-review-manifest.json", "legacy-hosted-image-manifest.json", "catalogue-image-index-v1.json", "registration-payload.schema.json", "mp-administrative-master-v1.json", "manifest.webmanifest", "icon.svg", "sw.js"].includes(file)) {
+    if (["index.html", "styles.css", "experience.css", "app.js", "experience.js", "registrations.js", "catalogue-v0.5.json", "image-review-manifest.json", "legacy-hosted-image-manifest.json", "catalogue-image-index-v1.json", "v26-image-candidates.json", "registration-payload.schema.json", "mp-administrative-master-v1.json", "manifest.webmanifest", "icon.svg", "sw.js"].includes(file)) {
       responses.set(file, response.status());
     }
   });
@@ -325,9 +325,12 @@ test("visible product and division images have valid sources and useful alternat
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/browse/village-origin"; });
   await expect(page.locator(".product-grid")).toBeVisible();
+  const productPhotoSelector = "#app-main .product-art[data-product-id] img.gs-product-photo";
+  await expect.poll(() => page.locator(productPhotoSelector).count(), { timeout:15000 }).toBeGreaterThan(0);
+  await expect(page.locator(productPhotoSelector).first()).toBeVisible();
 
-  // Product cards use native lazy loading. Force eager loading in this audit,
-  // then await decode() so the test measures broken assets, not viewport timing.
+  // The route shell renders before experience.js hydrates the product photo nodes.
+  // Wait for actual photo hydration, then force eager loading and decode every visible image.
   const imageAudit = await page.locator("#app-main img").evaluateAll(async images => {
     const candidates = Array.from(images).filter(img => img.getClientRects().length);
     for (const img of candidates) img.loading = "eager";
