@@ -826,3 +826,43 @@ Inspect Actions run 49317023772 and verify its head equals 8305cc28cd5309a084b12
 
 ### Scope lock
 Marketplace frontend only. No change to `gramsetu/index.html`, V7 discovery/dispatcher/workers, Neon, DB/migrations, TinyFish, backend/authentication, registration writes, checkout, payments, orders or seller activation. Physical Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target acceptance remain manual owner gates.
+
+
+## 25. Marketplace frontend space-efficiency final-v2 — owner resume and source acceptance · 14 December 2026
+
+### Owner request recovered from interrupted chat
+The owner reopened the interrupted `gram setu new 8` thread and supplied screenshots showing the prior assistant response stuck during generation. The request was to continue from the last actual GitHub execution, finish the entire published marketplace frontend's space utilization, use world-class marketplace discovery principles informed by Amazon/Alibaba without cloning, and save each material prompt/interpretation/execution checkpoint so another chat can resume without drift. The preceding 1366×768 storefront screenshots had already identified duplicated three-division photos in the hero and division cards and category/product discovery pushed below the first viewport.
+
+### Interpretation and delivered source scope
+- This is an execution continuation, not a request to start another branch or redesign from zero.
+- The final-v2 implementation uses one three-division editorial photo row; division navigation cards are text-first; duplicate homepage category imagery is suppressed; the trust strip and top-of-page geometry are compact; category discovery and six source-backed catalogue product examples appear earlier.
+- The same density contract applies across catalogue/list/category/product/workspace/Operations surfaces: 6/8/9 product columns at desktop 1366/1920/2560; two columns on 390/360 mobile; header <=115px; hero <=275px; photo stage <=245px; trust strip <=76px; division cards <=160px; no horizontal overflow; preserve image utility and readable text.
+- No fake ratings, popularity, prices, stock, seller verification, availability, shipping, orders or purchase capability is introduced.
+
+### Canonical GitHub checkpoint
+- Repository: `manish91082-coder/manish91082-coder.github.io`; application: `gramsetu/marketplace/`.
+- Main baseline at continuation: `abd602ee4834669058288a5ee26a1bbae0b6a21d`.
+- Active branch: `gramsetu-front-end-space-efficiency-final-v2`.
+- Exact tested code/test head: `62cfa2a752689e1f7b7501310e63b53c2c68a727`.
+- Source Browser QA [49320395426](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49320395426): **122 passed / 0 failed**, Desktop + Mobile Chromium; artifact [16772556035](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49320395426/artifacts/16772556035).
+- The branch was 31 commits ahead of main and zero behind at inspection. It is source-accepted but not merged or deployed; the live public site still uses main.
+- Draft PR #13 is a diverged image-integrity/scope proposal. Its image quarantine/product-scope work is already reconciled into final-v2. Do not merge it separately. Open one consolidated final-v2 PR and then close #13 as superseded.
+
+### Image inventory and honesty rules
+- 1,196 public products = 117 exact-SKU QA previews + 4 manual visual-relevance previews + 1,067 category references + 8 generated category illustrations; zero candidate gaps.
+- Active catalogue image index: 123 paths; 30 browser-undecodable originals quarantined and preserved for audit, not active source paths.
+- Legacy Operations gallery: 584 rows / 554 unique display paths / 29 category-reference fallbacks / one generated illustration.
+- QA gallery: 28 records / 20 paths / 9 labelled fallbacks. V2.6 gallery: 12 aggregate-published candidates (4 manual preview-only, 2 provisional, 1 hold, 5 rejected); CRAFT-0038 remains non-published.
+- Combined distinct display paths: 559. Service-worker cache: `gramsetu-ui-v9-space-efficiency-image-audit`.
+- Rights-cleared = 0; seller-photo-verified = 0; production-eligible = 0. Never infer seller authenticity or commercial permission from preview/image availability.
+
+### Next deterministic release sequence
+1. Open one consolidated non-draft PR from `gramsetu-front-end-space-efficiency-final-v2` to main. Include the exact source QA SHA/run and current 1,196-product/image inventory invariants.
+2. Close draft PR #13 as superseded by that consolidated PR; do not merge both.
+3. Merge only with an expected-head SHA guard.
+4. Verify Pages deployment for the exact merge SHA.
+5. Run separate main-source and deployed-live Desktop + Mobile Chromium QA; the live workflow must first verify the exact deployment SHA and static-asset smoke checks.
+6. Append PR, merge, deployment and live QA IDs/results to this master continuity, master status, frontend design continuity, QA report and continuation prompt.
+
+### Scope boundary
+Marketplace frontend only. Do not touch `gramsetu/index.html`, V7 discovery/dispatcher/workers/manifests/queues, Neon, DB/migrations, TinyFish, authentication/backend, registration writes, checkout, orders, payments, fulfilment or seller activation. Manual Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target review remain separate owner-led gates. Keep `production_ready=false`.
