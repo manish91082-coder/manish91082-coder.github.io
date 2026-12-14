@@ -549,3 +549,34 @@ The master is a static, dated LGD reference snapshot, not a live government API.
 
 ### Release boundary
 The storefront is published as a frontend simulation only. No authentication, server-side onboarding, verified seller/origin, live price/stock, serviceability, checkout, orders, payments, fulfilment or production AI is connected. Keep `production_ready=false`.
+
+
+## V2.6 image decode-integrity repair candidate — 14 December 2026
+
+### Finding and correction
+- Main baseline commit: `31bba74f74300858e69f295c5ea30edc08dead1c`.
+- Source Browser QA run [49265036117](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49265036117) exposed seven distinct WebP paths which returned HTTP success but failed Chromium `image.decode()`. The live Pages QA run [49265036323](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49265036323) is not substituted for this source-level integrity failure.
+- The seven failed paths were removed from the active catalogue resolver and replaced by decode-verified category references. Their original paths and error evidence remain recorded in the manifests; affected records are explicitly classified as category references rather than exact-SKU photographs.
+- Three older decode-failed image sources were already represented as category fallbacks in the legacy manifest. Cumulative documented rejects: **10**.
+
+### Candidate image accounting
+- Public catalogue products: **1,196 / 1,196** have at least one active image candidate.
+- Active image sources: **143 distinct paths**, with zero of the seven newly rejected paths remaining in active image resolution.
+- Current classification: **137 SKU QA-pass previews**, **1,055 category references**, and **4 manual visual-review previews**.
+- Legacy hosted preview library: 584 cards; 10 cumulative source fallbacks are explicitly marked and their original failed paths retained.
+- Rights-cleared: 0; seller-photo-verified: 0; production-eligible: 0. All assets remain preview/reference-only.
+
+### Changed files
+- `catalogue-image-index-v1.json`
+- `image-review-manifest.json`
+- `legacy-hosted-image-manifest.json`
+- `experience.js` — disclose category fallback and preserve failed-source path in gallery cards
+- `sw.js` — new cache version `gramsetu-ui-v9-image-decode-integrity`
+- `e2e/marketplace.spec.cjs` — retain strict decode tests; update 137/1,055/10 counts and 143-image cache assertion
+
+### Acceptance state
+- Fix branch: `gramsetu-v26-image-surfacing-and-qa-v3`.
+- Source candidate commit before this report refresh: `cde85f21fdbe4d713dd4ba0c1333c67e7474881d`.
+- Its Browser QA run [49280711654](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49280711654) was pending at the time of the audit; no green result is claimed here.
+- This is a feature-branch candidate only. It is not merged or deployed to the live Pages site. Require green exact-SHA source QA, PR review/merge, exact-merge Pages deployment and separate live Desktop/Mobile browser acceptance before release.
+- `production_ready=false`.
