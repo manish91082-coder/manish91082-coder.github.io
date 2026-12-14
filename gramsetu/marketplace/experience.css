@@ -1090,3 +1090,35 @@
  .product-actions small{font-size:10px!important}
  .product-actions a{font-size:10.5px!important}
 }
+
+
+/* FINAL SPACE-EFFICIENCY RELEASE: compact hierarchy, preserved retail legibility. */
+@media(min-width:761px){
+  .site-header{padding-top:4px!important}
+  .site-header .header-main{min-height:57px!important}
+  .nav-row,.nav-row .main-nav{min-height:34px!important}
+  .hero.hero-compact{padding-top:12px!important;padding-bottom:7px!important;gap:14px!important}
+  .hero.hero-compact .hero-copy{padding:0!important}
+  .hero.hero-compact h1{margin-top:8px!important;margin-bottom:6px!important}
+  .hero.hero-compact .hero-actions{margin-top:10px!important}
+  .hero.hero-compact .hero-meta{margin-top:9px!important}
+  .gs-home-photo-stage{height:222px!important;min-height:222px!important;padding:11px!important;gap:7px!important}
+  .gs-home-photo-stage .gs-photo-stage-tile{height:137px!important;min-height:137px!important}
+  .trust-strip{margin-bottom:4px!important}
+  .division-section{padding-top:10px!important;padding-bottom:8px!important}
+  .division-section .section-head-row{margin-bottom:6px!important}
+  .division-card{min-height:116px!important;padding:10px!important}
+  .home-category-discovery{padding-top:14px!important}
+  .gs-catalogue-scope-note{max-width:1680px;margin:4px auto 0;padding:0 4px;color:var(--muted);font-size:10px;line-height:1.35}
+}
+@media(min-width:1680px){
+  .page-shell{max-width:1840px!important}
+  .page-shell .product-grid{width:100%;max-width:none}
+}
+@media(min-width:2400px){
+  .page-shell{max-width:2360px!important}
+  .page-shell .product-grid{grid-template-columns:repeat(9,minmax(180px,1fr))!important;gap:12px!important}
+}
+@media(max-width:760px){
+  .gs-catalogue-scope-note{margin:4px 10px 0;padding:0 4px;color:var(--muted);font-size:9px;line-height:1.35}
+}
