@@ -392,9 +392,9 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
     };
   });
   expect(audit.recordCount).toBe(1196);
-  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(144);
-  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1048);
-  expect(audit.summary.decode_rejected_image_sources).toBe(3);
+  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(137);
+  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1055);
+  expect(audit.summary.decode_rejected_image_sources).toBe(7);
   expect(audit.summary.public_products_with_manual_visual_review_sku_preview).toBe(4);
   expect(audit.summary.public_products_without_any_candidate).toBe(0);
   expect(audit.summary.rights_cleared).toBe(0);
@@ -447,7 +447,7 @@ test("catalogue images are precached and remain available offline outside the ma
     const index=await indexResponse.json();
     const urls=[...new Set((index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src)).filter(Boolean))]
       .map(source=>new URL(source,location.href).href);
-    const cache=await caches.open("gramsetu-ui-v8-v26-review-and-catalogue");
+    const cache=await caches.open("gramsetu-ui-v9-image-decode-integrity");
     const missing=[];
     for(const url of urls){if(!await cache.match(url))missing.push(url);}
     return {
@@ -458,11 +458,11 @@ test("catalogue images are precached and remain available offline outside the ma
       catalogueUrl:new URL("./catalogue-v0.5.json",location.href).href
     };
   });
-  expect(audit.total).toBe(150);
+  expect(audit.total).toBe(143);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
-    const cache=await caches.open("gramsetu-ui-v8-v26-review-and-catalogue");
+    const cache=await caches.open("gramsetu-ui-v9-image-decode-integrity");
     const urls=(manifest.assets||[]).map(asset=>new URL(asset.file,location.href).href);
     const missing=[];
     for(const url of urls)if(!await cache.match(url))missing.push(url);
