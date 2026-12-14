@@ -2,7 +2,7 @@
   "project_id": "GRAMSETU",
   "status_version": "0.5.11",
   "status_date": "2026-12-14",
-  "overall_status": "PR11_IMAGE_COVERAGE_AND_DENSITY_RELEASE_MERGED_AND_LIVE; SOURCE_AND_LIVE_114_OF_114_PASS; AXE_19_DESKTOP_AND_19_MOBILE_ZERO_VIOLATIONS; FRONTEND_SIMULATION_ONLY; P2_004_MANUAL_ACCEPTANCE_PENDING; BACKEND_NOT_CONNECTED; V7_RETRY_DISPATCHER_FAILS_CLOSED_PENDING_EXACT_SHA_PREFLIGHT; PRODUCTION_READY_FALSE",
+  "overall_status": "PR12_IMAGE_SURFACING_MERGED_AND_LIVE_120_OF_120; MAIN_SOURCE_AUDIT_FOUND_10_ADDITIONAL_UNDECODABLE_WEBP; FRONTEND_SPACE_EFFICIENCY_BRANCH_IN_PROGRESS; EXACT_HEAD_SOURCE_QA_PENDING; BACKEND_NOT_CONNECTED; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -319,6 +319,12 @@
     "launch": "No public production transaction launch until security, privacy, legal, payment, fulfilment, support and E2E gates pass."
   },
   "current_blockers": [
+    "P2-004 owner-led manual acceptance remains pending: physical Android/iOS, WebKit/Safari, screen reader, keyboard/focus, reduced motion and touch-target review.",
+    "Production backend is not connected: auth, server-side registration intake, RBAC/RLS, private evidence storage and audit lifecycle remain unimplemented.",
+    "GramSetu V7 retry dispatcher run 49127602981 failed closed because no successful exact-SHA code preflight was found for checked-out SHA de804b37b552df716ab504d3154279592b9b7f7d. No retry batch was dispatched.",
+    "Image rights-cleared, seller-photo-verified and production-eligible image counts remain zero as recorded in existing project governance.",
+    "Frontend space-efficiency branch gramsetu-front-end-space-efficiency-v1 is in progress; run 49282732297 must be checked on exact feature head before PR/merge.",
+    "Source image audit quarantined 13 browser-undecodable image paths; verify every active index/legacy/QA/V2.6 display path decodes before release.",
     "P2-004 owner-led manual acceptance remains pending: physical Android/iOS, WebKit/Safari, screen reader, keyboard/focus, reduced motion and touch-target review.",
     "Production backend is not connected: auth, server-side registration intake, RBAC/RLS, private evidence storage and audit lifecycle remain unimplemented.",
     "GramSetu V7 retry dispatcher run 49127602981 failed closed because no successful exact-SHA code preflight was found for checked-out SHA de804b37b552df716ab504d3154279592b9b7f7d. No retry batch was dispatched.",
@@ -891,82 +897,22 @@
   "latest_qa": {
     "date": "2026-12-14",
     "report_path": "gramsetu/marketplace/QA-REPORT.md",
-    "conclusion": "PR11_MERGED; EXACT_SHA_PAGES_DEPLOYMENT_SUCCESS; SOURCE_AND_LIVE_114_OF_114_PASS; 149_OF_149_DISTINCT_IMAGES_OFFLINE; 1196_OF_1196_PUBLIC_SKUS_HAVE_IMAGE_CANDIDATES; AXE_SOURCE_AND_LIVE_19_ROUTES_PER_VIEWPORT_ZERO; PRODUCTION_READY_FALSE",
-    "test_types": {
-      "javascript_syntax": "PASS",
-      "service_worker_syntax": "PASS",
-      "catalogue_image_candidates": "1196_PUBLIC_PRODUCTS_ALL_HAVE_IMAGE_CANDIDATES; 149_EXACT_SKU_PREVIEW; 1047_CATEGORY_REFERENCES; ZERO_MISSING",
-      "source_browser": "114_PASSED_0_FAILED_ON_EXACT_MAIN_MERGE_SHA",
-      "live_pages_browser": "114_PASSED_0_FAILED_ON_EXACT_DEPLOYED_MAIN_SHA",
-      "offline_images": "149_OF_149_PRECACHED_AND_FETCHABLE_OFFLINE",
-      "catalogue_refresh": "NETWORK_FIRST_CACHE_REFRESH_WITH_OFFLINE_FALLBACK",
-      "responsive_density": "DESKTOP_6_8_9_COLUMNS; MOBILE_2_COLUMNS_AND_THREE_IMAGE_HOME_ROW; NO_HORIZONTAL_OVERFLOW",
-      "axe_source": "DESKTOP_19_ROUTES_ZERO_VIOLATIONS; MOBILE_19_ROUTES_ZERO_VIOLATIONS",
-      "axe_live": "DESKTOP_19_ROUTES_ZERO_VIOLATIONS; MOBILE_19_ROUTES_ZERO_VIOLATIONS",
-      "pages_deployment": "SUCCESS_ON_EXACT_MERGE_SHA",
-      "backend_integration": "NOT_CONNECTED",
-      "production_security_load_backup_restore": "NOT_RUN",
-      "manual_physical_device_webkit_screen_reader": "PENDING"
-    },
-    "browser_run_id": 49245407594,
-    "browser_test_commit": "36218cdd2bf87068f0d0e3a1d2b81f826e887d24",
-    "browser_result": "114_PASSED_0_FAILED",
-    "browser_artifact_id": 16731835689,
-    "deployment_run_id": 49245405262,
-    "deployment_result": "SUCCESS",
-    "live_browser_run_id": 49245407674,
-    "live_browser_result": "114_PASSED_0_FAILED",
-    "live_browser_artifact_id": 16732045955,
-    "playwright_scenarios": 57,
-    "executions_per_environment": 114,
-    "image_coverage": {
-      "catalogue_records": 1197,
-      "service_records_excluded": 1,
-      "public_product_records": 1196,
-      "repository_image_files": 1602,
-      "unique_sku_filename_matches": 747,
-      "exact_sku_preview_candidates": 149,
-      "category_reference_candidates": 1047,
-      "public_products_without_any_candidate": 0,
-      "distinct_indexed_source_paths": 149,
-      "all_indexed_assets_precached": true,
-      "rights_cleared": 0,
-      "seller_photo_verified": 0,
-      "production_eligible": 0
-    },
-    "responsive_density": {
-      "desktop": {
-        "viewport_1366_columns": 6,
-        "viewport_1920_columns": 8,
-        "viewport_2560_columns": 9,
-        "header_max_height_px": 115
-      },
-      "mobile": {
-        "viewport_390_product_columns": 2,
-        "viewport_360_product_columns": 2,
-        "search_visible": true,
-        "homepage_discovery_images_in_one_row": 3
-      },
-      "horizontal_overflow": false
-    },
-    "offline_delivery": {
-      "cache_version": "gramsetu-ui-v7-offline-catalogue",
-      "distinct_images_precached": 149,
-      "image_paths_outside_worker_scope_supported": true,
-      "catalogue_refresh": "NETWORK_FIRST_CACHE_REFRESH_WITH_OFFLINE_FALLBACK"
-    },
-    "axe_source": {
-      "desktop_routes": 19,
-      "desktop_violations": 0,
-      "mobile_routes": 19,
-      "mobile_violations": 0
-    },
-    "axe_live": {
-      "desktop_routes": 19,
-      "desktop_violations": 0,
-      "mobile_routes": 19,
-      "mobile_violations": 0
-    },
+    "conclusion": "PR12_MERGED_AND_LIVE_120_OF_120; MAIN_SOURCE_RUN_49265036117_FOUND_10_ADDITIONAL_UNDECODABLE_WEBP; SPACE_EFFICIENCY_FEATURE_BRANCH_IN_PROGRESS; SOURCE_RUN_49282732297_PENDING; NOT_RELEASED; PRODUCTION_READY_FALSE",
+    "main_merge_sha": "31bba74f74300858e69f295c5ea30edc08dead1c",
+    "main_pages_deployment_run_id": 49265032958,
+    "main_pages_deployment_result": "SUCCESS",
+    "main_live_browser_run_id": 49265036323,
+    "main_live_browser_result": "120_PASSED_0_FAILED",
+    "main_source_browser_run_id": 49265036117,
+    "main_source_browser_result": "117_PASSED_2_FAILED_1_FLAKY",
+    "latest_feature_branch": "gramsetu-front-end-space-efficiency-v1",
+    "latest_feature_branch_head_at_status": "23afc5553bf4f8a02bd85d261b458534ee9fb2ae",
+    "latest_feature_source_browser_run_id": 49282732297,
+    "latest_feature_source_browser_status": "PENDING",
+    "latest_feature_pr": null,
+    "latest_feature_deployment": null,
+    "latest_feature_live_browser": null,
+    "manual_physical_device_webkit_screen_reader": "PENDING",
     "production_ready": false
   },
   "workstream_governance": {
@@ -1721,6 +1667,56 @@
       "Preserve network-first catalogue refreshes"
     ],
     "preview_boundary": "All visuals remain preview-only. The 1,047 category references are not exact SKU photographs. No checkout, orders, payments, authenticated onboarding or production backend is enabled.",
+    "production_ready": false
+  },
+  "frontend_space_efficiency_release": {
+    "date": "2026-12-14",
+    "status": "IN_PROGRESS_SOURCE_QA_PENDING",
+    "canonical_document": "gramsetu/marketplace/FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md",
+    "active_branch": "gramsetu-front-end-space-efficiency-v1",
+    "branch_head_at_status_write": "23afc5553bf4f8a02bd85d261b458534ee9fb2ae",
+    "main_base_sha": "31bba74f74300858e69f295c5ea30edc08dead1c",
+    "source_browser_run_id": 49282732297,
+    "source_browser_status": "PENDING",
+    "pull_request": null,
+    "pages_deployment": null,
+    "live_browser_run": null,
+    "design_goals": [
+      "Remove duplicate hero/division-card images.",
+      "Use one three-division hero photo stage and text-first division cards.",
+      "Bring category discovery and six source-backed catalogue records earlier.",
+      "Compact header, hero, category tiles and product cards with responsive 6/8/9 desktop and 2 mobile columns.",
+      "Persist every material prompt interpretation and execution checkpoint."
+    ],
+    "image_coverage": {
+      "public_products": 1196,
+      "qa_pass_sku_preview": 134,
+      "manual_visual_relevance_preview": 4,
+      "category_reference": 1058,
+      "missing_candidate": 0,
+      "active_index_paths": 140,
+      "undecodable_source_paths_quarantined": 13,
+      "legacy_gallery_records_retained": 584,
+      "legacy_fallback_records": 13,
+      "qa_gallery_records_retained": 28,
+      "qa_gallery_fallback_records": 5,
+      "rights_cleared": 0,
+      "seller_photo_verified": 0,
+      "production_eligible": 0
+    },
+    "changed_files": [
+      "gramsetu/marketplace/app.js",
+      "gramsetu/marketplace/experience.js",
+      "gramsetu/marketplace/experience.css",
+      "gramsetu/marketplace/e2e/marketplace.spec.cjs",
+      "gramsetu/marketplace/catalogue-image-index-v1.json",
+      "gramsetu/marketplace/legacy-hosted-image-manifest.json",
+      "gramsetu/marketplace/image-review-manifest.json",
+      ".github/workflows/gramsetu-marketplace-browser-e2e.yml",
+      ".github/workflows/gramsetu-marketplace-live-pages-e2e.yml",
+      "gramsetu/marketplace/FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md"
+    ],
+    "next_action": "Inspect run 49282732297 and fix actual failures. Do not merge before exact-head source pass; then PR, merge, Pages deployment, live Desktop/Mobile QA and canonical status sync.",
     "production_ready": false
   }
 }
