@@ -1803,5 +1803,81 @@
       "Prior run 49310314873 measured header 117px against the 115px cap; current CSS row min-height reduced from 52px to 50px; exact-head remeasurement pending.",
       "Prior run 49310314873 found five HTTP-200 WebP sources that failed Chromium Image.decode(); all five originals are now quarantined and fallback manifests updated."
     ]
+  },
+  "final_v2_frontend_release": {
+    "status": "SOURCE_QA_PASS_PR_PENDING",
+    "repository": "manish91082-coder/manish91082-coder.github.io",
+    "main_base_sha": "abd602ee4834669058288a5ee26a1bbae0b6a21d",
+    "branch": "gramsetu-front-end-space-efficiency-final-v2",
+    "exact_tested_sha": "62cfa2a752689e1f7b7501310e63b53c2c68a727",
+    "source_browser_run": 49320395426,
+    "source_browser_result": "122_PASSED_0_FAILED",
+    "source_browser_artifact_id": 16772556035,
+    "branch_ahead_of_main": 31,
+    "branch_behind_main": 0,
+    "pr": null,
+    "pages_deployment_run": null,
+    "live_browser_run": null,
+    "publication_state": "NOT_MERGED_NOT_DEPLOYED_MAIN_STILL_SERVES_PREVIOUS_LAYOUT",
+    "homepage_space_efficiency": {
+      "one_three_division_photo_stage": true,
+      "duplicate_division_photos": 0,
+      "duplicate_home_category_photos": 0,
+      "text_first_division_cards": true,
+      "category_and_six_product_examples_moved_earlier": true,
+      "header_max_height_px": 115,
+      "hero_max_height_px": 275,
+      "image_stage_max_height_px": 245,
+      "trust_strip_max_height_px": 76,
+      "division_card_max_height_px": 160,
+      "desktop_product_columns": {
+        "1366": 6,
+        "1920": 8,
+        "2560": 9
+      },
+      "mobile_product_columns": {
+        "360": 2,
+        "390": 2
+      },
+      "mobile_search_visible": true,
+      "horizontal_overflow": false
+    },
+    "catalogue_images": {
+      "public_products": 1196,
+      "exact_sku_qa_previews": 117,
+      "manual_visual_relevance_previews": 4,
+      "category_references": 1067,
+      "generated_category_illustrations": 8,
+      "missing_candidates": 0,
+      "active_index_paths": 123,
+      "undecodable_originals_quarantined": 30,
+      "legacy_gallery_rows": 584,
+      "legacy_unique_display_paths": 554,
+      "legacy_category_reference_fallbacks": 29,
+      "legacy_generated_illustrations": 1,
+      "qa_gallery_rows": 28,
+      "qa_unique_display_paths": 20,
+      "qa_fallbacks": 9,
+      "v26_gallery_candidates": 12,
+      "v26_manual_relevant_preview_only": 4,
+      "v26_provisional": 2,
+      "v26_hold": 1,
+      "v26_rejected": 5,
+      "combined_unique_display_path_union": 559,
+      "service_worker_cache": "gramsetu-ui-v9-space-efficiency-image-audit",
+      "rights_cleared": 0,
+      "seller_photo_verified": 0,
+      "production_eligible": 0
+    },
+    "superseded_draft_pr": 13,
+    "next_actions": [
+      "Open one consolidated final-v2 PR to main.",
+      "Close draft PR #13 as superseded; do not merge it separately.",
+      "Merge with expected-head SHA.",
+      "Verify exact-SHA GitHub Pages deployment.",
+      "Pass separate main-source and live Pages Desktop + Mobile Chromium QA.",
+      "Update continuity/status/QA/continue-prompt with final release evidence."
+    ],
+    "production_ready": false
   }
 }
