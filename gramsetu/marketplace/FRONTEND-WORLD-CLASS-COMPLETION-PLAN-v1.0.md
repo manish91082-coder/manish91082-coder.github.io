@@ -347,3 +347,19 @@ PR #10 merged to main as `1dfc82031e7ea0f4858e00f09c220df2efc1b5a1`. Pages deplo
 The MP master provides 55 districts, 313 development blocks and 445 sub-districts/tehsils; it is integrated into Owner/Admin, Franchise, Producer, Seller/Product Owner, Partner/Delivery, Customer and all five registrations. Ujjain and Madhya Pradesh are initial defaults; child selectors populate from district without auto-assuming an applicant location. The compactness pass constrains dashboard card padding/heading size, preserves minimum directory text size, checks mobile overflow and positions feedback clear of mobile navigation.
 
 Remaining manual acceptance: owner UX, physical Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target review. Backend authentication, persistence, verified origin/seller, territory allocation, real serviceability and commerce remain separate approval gates. `production_ready=false`.
+
+
+## 13. Image coverage and high-density storefront release — 14 December 2026
+
+PR #11 merged to main at `36218cdd2bf87068f0d0e3a1d2b81f826e887d24` and the exact-SHA GitHub Pages deployment succeeded (run 49245405262). The exact main-source browser run 49245407594 and live Pages browser run 49245407674 both passed **114/114** Desktop + Mobile Chromium executions (57 scenarios per environment).
+
+Delivered:
+- Complete public SKU visual-candidate coverage: 1,196 public products; 149 exact-SKU preview candidates and 1,047 labelled category/division references; zero missing candidates.
+- Responsive density: 6/8/9 desktop columns at 1366/1920/2560px; two product columns at 390/360px; three compact discovery images in one mobile hero row; visible mobile search; no horizontal overflow.
+- Offline reliability: 149/149 distinct image assets precached and fetchable offline; catalogue remains network-first with cache refresh and offline fallback.
+- Source and live Axe audits: 19 Desktop routes and 19 Mobile routes each, zero violations.
+
+Image rights remain unapproved: rights-cleared = 0, seller-photo-verified = 0 and production-eligible = 0. The 1,047 category-reference images are not exact product photographs. All visuals remain previews.
+
+**Frontend publication gate:** source QA, deployment and live Pages QA are complete for PR #11.  
+**Remaining gates:** P2-004 owner-led manual UX/accessibility and physical Android/iOS + WebKit/Safari acceptance; separate secure backend/RBAC/RLS and commerce work; separate V7 image-pipeline exact-SHA preflight. Do not enable real listings, seller approval, stock, checkout, payment or fulfilment. `production_ready=false`.

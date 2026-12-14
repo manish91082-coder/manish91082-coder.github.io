@@ -710,3 +710,37 @@ Physical Android/iOS, WebKit/Safari and manual screen-reader/keyboard/reduced-mo
 1. Complete and document owner-led P2-004 manual acceptance; unresolved human/device checks remain open until actually performed.
 2. Independently resolve the V7 exact-SHA preflight gate and then dispatch only a bounded, policy-compliant retry wave.
 3. Prepare backend threat model and isolated implementation design; only proceed to implementation once the frontend/manual acceptance boundary is accepted.
+
+
+## 23. Marketplace image coverage and information-density release — 14 December 2026
+
+### Canonical release identity
+- Repository: `manish91082-coder/manish91082-coder.github.io`, branch `main`.
+- PR [#11](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/11) merged as `36218cdd2bf87068f0d0e3a1d2b81f826e887d24`.
+- Feature branch: `gramsetu-marketplace-image-coverage-density-v2`; final feature head `1ad19bcfe59e2a321fa4646b497187e932efb14b`.
+- Exact-SHA GitHub Pages deployment [49245405262](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49245405262): **SUCCESS**.
+- Main-source Chromium Desktop + Mobile browser run [49245407594](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49245407594): **114 passed / 0 failed**.
+- Live GitHub Pages Chromium Desktop + Mobile browser run [49245407674](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49245407674): **114 passed / 0 failed**.
+- Both suites contain 57 scenarios executed across Desktop Chromium and Mobile Chromium. Source artifact: 16731835689. Live artifact: 16732045955.
+
+### Image coverage audit and honest provenance
+- Catalogue source contains 1,197 records; one service-only record is excluded from public product search, leaving **1,196 public products**.
+- Repository asset inventory: 1,602 image files; 747 unique SKU filename matches.
+- Each of the 1,196 public products now resolves to a visible image candidate: **149 exact-SKU preview candidates** with the recorded brand and product-form QA gates passed, plus **1,047 clearly labelled category/division reference images**.
+- Public products with no image candidate: **0**. Distinct indexed source paths: 149; all 149 were precached and verified fetchable offline.
+- No category reference is presented as an exact photograph of the specific SKU. Rights-cleared = 0; seller-photo-verified = 0; production-eligible = 0. Images remain preview-only.
+
+### Responsive density and image delivery
+- Desktop product grid: 6 columns at 1366px, 8 at 1920px and 9 at 2560px; compact masthead target is at most 115px at the 1366px acceptance viewport.
+- Mobile product grid: 2 readable columns at 390px and 360px; search remains visible. The three homepage discovery divisions appear in one compact three-image row on mobile.
+- Browser checks enforce no horizontal overflow, visible image sources/natural dimensions, useful alt text, card image coverage and desktop/mobile layout geometry.
+- Service worker `gramsetu-ui-v7-offline-catalogue` precaches all 149 image assets, including source paths outside its own URL scope. Catalogue JSON keeps network-first refresh, updates the cache on success and uses the cached copy when offline.
+- Both previous P2 review threads were resolved: image precaching outside worker scope and preservation of network-first catalogue refresh.
+
+### Accessibility and release boundary
+- Source Axe audit: Desktop 19 routes / 0 violations; Mobile 19 routes / 0 violations.
+- Live Pages Axe audit: Desktop 19 routes / 0 violations; Mobile 19 routes / 0 violations.
+- This is a published frontend preview release, not production commerce. Authentication, server persistence, verified seller/origin, live prices/stock, serviceability, territory allocation, checkout, orders, payments and production AI remain disconnected.
+- Owner-led P2-004 acceptance on physical Android/iOS, WebKit/Safari, screen reader, keyboard/focus, reduced-motion and touch targets remains pending. The separate V7 exact-SHA preflight/dispatcher gate also remains fail-closed and must not be bypassed.
+- `gramsetu/index.html`, the legacy image Operations dashboard, V7 image-pipeline manifests/workers, Neon orchestration and migration 0004 were not changed in this frontend release.
+- `production_ready=false` remains mandatory.

@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.10",
-  "status_date": "2026-12-13",
-  "overall_status": "MP_LGD_RELEASE_LIVE_AND_QA_GREEN_ON_3EE4371; FRONTEND_SIMULATION_ONLY; P2_004_MANUAL_ACCEPTANCE_PENDING; BACKEND_NOT_CONNECTED; V7_RETRY_DISPATCHER_BLOCKED_BY_MISSING_EXACT_SHA_PREFLIGHT; PRODUCTION_READY_FALSE",
+  "status_version": "0.5.11",
+  "status_date": "2026-12-14",
+  "overall_status": "PR11_IMAGE_COVERAGE_AND_DENSITY_RELEASE_MERGED_AND_LIVE; SOURCE_AND_LIVE_114_OF_114_PASS; AXE_19_DESKTOP_AND_19_MOBILE_ZERO_VIOLATIONS; FRONTEND_SIMULATION_ONLY; P2_004_MANUAL_ACCEPTANCE_PENDING; BACKEND_NOT_CONNECTED; V7_RETRY_DISPATCHER_FAILS_CLOSED_PENDING_EXACT_SHA_PREFLIGHT; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -20,7 +20,7 @@
       "path": "gramsetu/marketplace/",
       "expected_url": "https://manish91082-coder.github.io/gramsetu/marketplace/",
       "source_branch": "main",
-      "source_commit": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
+      "source_commit": "36218cdd2bf87068f0d0e3a1d2b81f826e887d24",
       "release_type": "WORLD_CLASS_THREE_DIVISION_MARKETPLACE_FIVE_REGISTRATION_JOURNEYS_SIX_WORKSPACES_OPS_ADMIN; FRONTEND_SIMULATION_ONLY_NOT_LIVE_COMMERCE",
       "static_files": [
         "index.html",
@@ -37,14 +37,15 @@
         "image-review-manifest.json",
         "registration-payload.schema.json",
         "e2e/marketplace.spec.cjs",
-        "mp-administrative-master-v1.json"
+        "mp-administrative-master-v1.json",
+        "catalogue-image-index-v1.json"
       ],
       "support_docs": [
         "gramsetu/marketplace/README.md",
         "gramsetu/marketplace/QA-REPORT.md",
         "gramsetu/marketplace/FRONTEND-IMPLEMENTATION-REPORT-v1.0.md"
       ],
-      "public_http_status": "PAGES_DEPLOYMENT_SUCCESS_49129511615; MAIN_SOURCE_BROWSER_QA_49129512941_106_OF_106; LIVE_PAGES_BROWSER_QA_49129512862_106_OF_106; AXE_19_DESKTOP_AND_19_MOBILE_ZERO_VIOLATIONS",
+      "public_http_status": "PAGES_DEPLOYMENT_SUCCESS_49245405262; MAIN_SOURCE_BROWSER_QA_49245407594_114_OF_114; LIVE_PAGES_BROWSER_QA_49245407674_114_OF_114; AXE_SOURCE_AND_LIVE_19_DESKTOP_AND_19_MOBILE_ZERO_VIOLATIONS",
       "published_to_main": true,
       "checkout_enabled": false,
       "auth_enabled": false,
@@ -54,72 +55,75 @@
       "courier_enabled": false,
       "production_state": "FRONTEND_SIMULATION_ONLY_NOT_PRODUCTION_READY",
       "latest_release": {
-        "pr": 10,
-        "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/10",
-        "merge_sha": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
-        "feature_branch": "gramsetu-mp-master-data-compact-dashboard-v1",
-        "pages_deployment_run": 49129511615,
-        "source_browser_run": 49129512941,
-        "source_browser_result": "106_PASSED_0_FAILED",
-        "source_artifact_id": 16683035900,
-        "live_pages_browser_run": 49129512862,
-        "live_browser_result": "106_PASSED_0_FAILED",
-        "live_artifact_id": 16682682612,
-        "playwright_scenarios": 53,
-        "executions_per_environment": 106,
-        "axe": {
+        "pr": 11,
+        "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/11",
+        "merged": true,
+        "feature_branch": "gramsetu-marketplace-image-coverage-density-v2",
+        "feature_head_sha": "1ad19bcfe59e2a321fa4646b497187e932efb14b",
+        "merge_sha": "36218cdd2bf87068f0d0e3a1d2b81f826e887d24",
+        "pages_deployment_run": 49245405262,
+        "pages_deployment_result": "SUCCESS",
+        "source_browser_run": 49245407594,
+        "source_browser_result": "114_PASSED_0_FAILED",
+        "source_artifact_id": 16731835689,
+        "live_pages_browser_run": 49245407674,
+        "live_browser_result": "114_PASSED_0_FAILED",
+        "live_artifact_id": 16732045955,
+        "playwright_scenarios": 57,
+        "executions_per_environment": 114,
+        "axe_source": {
           "desktop_routes": 19,
           "desktop_violations": 0,
           "mobile_routes": 19,
           "mobile_violations": 0
         },
-        "live_axe": {
+        "axe_live": {
           "desktop_routes": 19,
           "desktop_violations": 0,
           "mobile_routes": 19,
           "mobile_violations": 0
         },
-        "lgd": {
-          "source": "Ministry of Panchayati Raj — Local Government Directory",
-          "source_url": "https://lgdirectory.gov.in/",
-          "mirror_url": "https://github.com/shrinivas-sn/india-lgd-index-api",
-          "snapshot_date": "07Dec2026",
-          "extracted_at": "2026-12-13",
-          "licence": "GODL-India",
-          "state": "Madhya Pradesh",
-          "state_code": "23",
-          "districts": 55,
-          "blocks": 313,
-          "subdistricts": 445
+        "catalogue_images": {
+          "catalogue_records": 1197,
+          "service_records_excluded": 1,
+          "public_product_records": 1196,
+          "repository_image_files": 1602,
+          "unique_sku_filename_matches": 747,
+          "exact_sku_preview_candidates": 149,
+          "category_reference_candidates": 1047,
+          "public_products_without_any_candidate": 0,
+          "distinct_indexed_source_paths": 149,
+          "all_indexed_assets_precached": true,
+          "rights_cleared": 0,
+          "seller_photo_verified": 0,
+          "production_eligible": 0
         },
-        "data_integrity": {
-          "catalogue_district_match": 55,
-          "unique_district_codes": 55,
-          "unique_block_codes": 313,
-          "unique_subdistrict_codes": 445,
-          "duplicate_district_names": 0,
-          "duplicate_codes": 0,
-          "orphan_blocks": 0,
-          "orphan_subdistricts": 0,
-          "district_count_mismatches": 0,
-          "missing_required_fields": 0
+        "responsive_density": {
+          "desktop": {
+            "viewport_1366_columns": 6,
+            "viewport_1920_columns": 8,
+            "viewport_2560_columns": 9,
+            "header_max_height_px": 115
+          },
+          "mobile": {
+            "viewport_390_product_columns": 2,
+            "viewport_360_product_columns": 2,
+            "search_visible": true,
+            "homepage_discovery_images_in_one_row": 3
+          },
+          "horizontal_overflow": false
         },
-        "integrated_surfaces": [
-          "Ops/Admin Owner Control Room Master Directory",
-          "Franchise overview and territory",
-          "Producer overview and profile",
-          "Seller/Product Owner overview and service area",
-          "Partner/Delivery overview and coverage",
-          "Customer area preference",
-          "All five registration journeys"
+        "service_worker": {
+          "cache_version": "gramsetu-ui-v7-offline-catalogue",
+          "distinct_images_precached": 149,
+          "image_paths_outside_worker_scope_supported": true,
+          "catalogue_refresh": "NETWORK_FIRST_CACHE_REFRESH_WITH_OFFLINE_FALLBACK"
+        },
+        "review_threads_resolved": [
+          "Keep catalogue images within the service worker scope",
+          "Preserve network-first catalogue refreshes"
         ],
-        "defaults": {
-          "state": "Madhya Pradesh",
-          "district": "Ujjain",
-          "block": "Populated for selected district; not auto-selected",
-          "subdistrict": "Populated for selected district; not auto-selected"
-        },
-        "preview_boundary": "Session-only frontend simulation. No authentication, server persistence, verified seller/origin, serviceability, territory assignment, checkout, orders, payments or production AI.",
+        "preview_boundary": "All visuals remain preview-only. The 1,047 category references are not exact SKU photographs. No checkout, orders, payments, authenticated onboarding or production backend is enabled.",
         "production_ready": false
       }
     },
@@ -384,7 +388,8 @@
     "11 Dec 2026: 28 visual QA image candidates remain PENDING_REVIEW for rights, human-approved 0, production-eligible 0; Operations preview only.",
     "11 Dec 2026: legacy image-operations dashboard SHA 41821316795ecbf3a7d82af4286c28c212b26043 unchanged; image pipeline workstream remains isolated and unmodified.",
     "13 Dec 2026: MP administrative master and compact dashboard update validated on feature branch e1209fb8fba980297c1b8f59eeabccf8efd38f83 with Playwright 106/106 and Axe 19 Desktop + 19 Mobile routes / zero violations. PR and live Pages checks remain pending; no production readiness claim.",
-    "13 Dec 2026: PR #10 merged MP LGD master and compact role dashboards as 1dfc82031e7ea0f4858e00f09c220df2efc1b5a1. Pages deployment 49129511615 succeeded; source QA 49129512941 and live Pages QA 49129512862 both passed 106/106; artifacts 16683035900 / 16682682612; source and live Axe 19 Desktop + 19 Mobile routes, zero violations."
+    "13 Dec 2026: PR #10 merged MP LGD master and compact role dashboards as 1dfc82031e7ea0f4858e00f09c220df2efc1b5a1. Pages deployment 49129511615 succeeded; source QA 49129512941 and live Pages QA 49129512862 both passed 106/106; artifacts 16683035900 / 16682682612; source and live Axe 19 Desktop + 19 Mobile routes, zero violations.",
+    "14 Dec 2026: PR #11 image coverage + responsive information-density release merged to main at 36218cdd2bf87068f0d0e3a1d2b81f826e887d24. Pages deployment 49245405262 succeeded; source 49245407594 and live Pages 49245407674 each passed 114/114; source/live Axe audits each report 19 Desktop + 19 Mobile routes with zero violations. 1,196/1,196 public products have an image candidate (149 exact-SKU previews + 1,047 category references); 149/149 image paths precached offline. Image rights/seller verification/production eligibility remain zero. P2-004, backend and separate V7 exact-SHA preflight gates remain open."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
@@ -541,7 +546,7 @@
   "marketplace_development": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
     "branch": "main",
-    "latest_verified_head": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
+    "latest_verified_head": "36218cdd2bf87068f0d0e3a1d2b81f826e887d24",
     "merged_to_main": true,
     "deployed": true,
     "workspace": "gramsetu/marketplace/",
@@ -560,7 +565,8 @@
       "icon.svg",
       "sw.js",
       "e2e/marketplace.spec.cjs",
-      "mp-administrative-master-v1.json"
+      "mp-administrative-master-v1.json",
+      "catalogue-image-index-v1.json"
     ],
     "ui_features": [
       "Hindi-first responsive premium storefront with Constitution Blue / Forest Green / Saffron / Ivory palette",
@@ -573,7 +579,10 @@
       "Twelve Ops/Admin tabs with session-only verification, catalogue moderation, image review, orders, logistics, finance, partners, AI, audit and system tools",
       "Core role and Ops/Admin actions including exception paths, evidence request, audit clear and reset browser-tested",
       "17-route Axe scan on Desktop and Mobile, zero violations on source and live Pages",
-      "LGD master directory: 55 districts, 313 blocks and 445 sub-districts, with district-dependent selectors in all five registration journeys and role dashboards."
+      "LGD master directory: 55 districts, 313 blocks and 445 sub-districts, with district-dependent selectors in all five registration journeys and role dashboards.",
+      "Complete image-candidate coverage for all 1,196 public catalogue products: 149 exact-SKU previews and 1,047 labelled category/division references; no missing candidate.",
+      "Compact density: 6/8/9 desktop columns at 1366/1920/2560px; two product columns on 390/360px mobile; three-image compact mobile discovery strip; visible mobile search.",
+      "Offline image caching for all 149 distinct indexed source paths and network-first catalogue refresh with cached offline fallback."
     ],
     "explicitly_not_implemented": [
       "real accounts/authentication",
@@ -804,226 +813,161 @@
       },
       "preview_boundary": "Session-only frontend simulation. No authentication, server persistence, verified seller/origin, serviceability, territory assignment, checkout, orders, payments or production AI.",
       "production_ready": false
-    }
+    },
+    "image_coverage_density_release": {
+      "pr": 11,
+      "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/11",
+      "merged": true,
+      "feature_branch": "gramsetu-marketplace-image-coverage-density-v2",
+      "feature_head_sha": "1ad19bcfe59e2a321fa4646b497187e932efb14b",
+      "merge_sha": "36218cdd2bf87068f0d0e3a1d2b81f826e887d24",
+      "pages_deployment_run": 49245405262,
+      "pages_deployment_result": "SUCCESS",
+      "source_browser_run": 49245407594,
+      "source_browser_result": "114_PASSED_0_FAILED",
+      "source_artifact_id": 16731835689,
+      "live_pages_browser_run": 49245407674,
+      "live_browser_result": "114_PASSED_0_FAILED",
+      "live_artifact_id": 16732045955,
+      "playwright_scenarios": 57,
+      "executions_per_environment": 114,
+      "axe_source": {
+        "desktop_routes": 19,
+        "desktop_violations": 0,
+        "mobile_routes": 19,
+        "mobile_violations": 0
+      },
+      "axe_live": {
+        "desktop_routes": 19,
+        "desktop_violations": 0,
+        "mobile_routes": 19,
+        "mobile_violations": 0
+      },
+      "catalogue_images": {
+        "catalogue_records": 1197,
+        "service_records_excluded": 1,
+        "public_product_records": 1196,
+        "repository_image_files": 1602,
+        "unique_sku_filename_matches": 747,
+        "exact_sku_preview_candidates": 149,
+        "category_reference_candidates": 1047,
+        "public_products_without_any_candidate": 0,
+        "distinct_indexed_source_paths": 149,
+        "all_indexed_assets_precached": true,
+        "rights_cleared": 0,
+        "seller_photo_verified": 0,
+        "production_eligible": 0
+      },
+      "responsive_density": {
+        "desktop": {
+          "viewport_1366_columns": 6,
+          "viewport_1920_columns": 8,
+          "viewport_2560_columns": 9,
+          "header_max_height_px": 115
+        },
+        "mobile": {
+          "viewport_390_product_columns": 2,
+          "viewport_360_product_columns": 2,
+          "search_visible": true,
+          "homepage_discovery_images_in_one_row": 3
+        },
+        "horizontal_overflow": false
+      },
+      "service_worker": {
+        "cache_version": "gramsetu-ui-v7-offline-catalogue",
+        "distinct_images_precached": 149,
+        "image_paths_outside_worker_scope_supported": true,
+        "catalogue_refresh": "NETWORK_FIRST_CACHE_REFRESH_WITH_OFFLINE_FALLBACK"
+      },
+      "review_threads_resolved": [
+        "Keep catalogue images within the service worker scope",
+        "Preserve network-first catalogue refreshes"
+      ],
+      "preview_boundary": "All visuals remain preview-only. The 1,047 category references are not exact SKU photographs. No checkout, orders, payments, authenticated onboarding or production backend is enabled.",
+      "production_ready": false
+    },
+    "production_ready": false
   },
   "latest_qa": {
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "report_path": "gramsetu/marketplace/QA-REPORT.md",
+    "conclusion": "PR11_MERGED; EXACT_SHA_PAGES_DEPLOYMENT_SUCCESS; SOURCE_AND_LIVE_114_OF_114_PASS; 149_OF_149_DISTINCT_IMAGES_OFFLINE; 1196_OF_1196_PUBLIC_SKUS_HAVE_IMAGE_CANDIDATES; AXE_SOURCE_AND_LIVE_19_ROUTES_PER_VIEWPORT_ZERO; PRODUCTION_READY_FALSE",
     "test_types": {
       "javascript_syntax": "PASS",
-      "css_brace_balance": "PASS",
-      "catalogue_and_registration_schema": "PASS",
-      "source_browser": "106_PASSED_0_FAILED_ON_EXACT_MAIN_MERGE_SHA",
-      "live_pages_browser": "106_PASSED_0_FAILED_ON_EXACT_DEPLOYED_MAIN_SHA",
+      "service_worker_syntax": "PASS",
+      "catalogue_image_candidates": "1196_PUBLIC_PRODUCTS_ALL_HAVE_IMAGE_CANDIDATES; 149_EXACT_SKU_PREVIEW; 1047_CATEGORY_REFERENCES; ZERO_MISSING",
+      "source_browser": "114_PASSED_0_FAILED_ON_EXACT_MAIN_MERGE_SHA",
+      "live_pages_browser": "114_PASSED_0_FAILED_ON_EXACT_DEPLOYED_MAIN_SHA",
+      "offline_images": "149_OF_149_PRECACHED_AND_FETCHABLE_OFFLINE",
+      "catalogue_refresh": "NETWORK_FIRST_CACHE_REFRESH_WITH_OFFLINE_FALLBACK",
+      "responsive_density": "DESKTOP_6_8_9_COLUMNS; MOBILE_2_COLUMNS_AND_THREE_IMAGE_HOME_ROW; NO_HORIZONTAL_OVERFLOW",
       "axe_source": "DESKTOP_19_ROUTES_ZERO_VIOLATIONS; MOBILE_19_ROUTES_ZERO_VIOLATIONS",
       "axe_live": "DESKTOP_19_ROUTES_ZERO_VIOLATIONS; MOBILE_19_ROUTES_ZERO_VIOLATIONS",
       "pages_deployment": "SUCCESS_ON_EXACT_MERGE_SHA",
-      "live_public_assets": "HTTP_200_SMOKE_SUCCESS_INCLUDING_MP_ADMINISTRATIVE_MASTER",
       "backend_integration": "NOT_CONNECTED",
       "production_security_load_backup_restore": "NOT_RUN",
       "manual_physical_device_webkit_screen_reader": "PENDING"
     },
-    "conclusion": "PR10_MP_LGD_MASTER_AND_COMPACT_ROLE_DASHBOARDS_MERGED_MAIN; EXACT_SHA_PAGES_DEPLOYED; SOURCE_AND_LIVE_106_OF_106_PASS; AXE_19_ROUTES_PER_VIEWPORT_ZERO; PRODUCTION_READY_FALSE",
-    "browser_run_id": 49129512941,
-    "browser_test_commit": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
-    "browser_result": "106_PASSED_0_FAILED",
-    "browser_artifact_id": 16683035900,
-    "deployment_run_id": 49129511615,
+    "browser_run_id": 49245407594,
+    "browser_test_commit": "36218cdd2bf87068f0d0e3a1d2b81f826e887d24",
+    "browser_result": "114_PASSED_0_FAILED",
+    "browser_artifact_id": 16731835689,
+    "deployment_run_id": 49245405262,
     "deployment_result": "SUCCESS",
-    "live_browser_run_id": 49129512862,
-    "live_browser_result": "106_PASSED_0_FAILED",
-    "live_browser_artifact_id": 16682682612,
-    "pending_feature_branch": {
-      "branch": "gramsetu-mp-master-data-compact-dashboard-v1",
-      "tested_sha": "e1209fb8fba980297c1b8f59eeabccf8efd38f83",
-      "browser_qa_run": 49125151666,
-      "browser_qa_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49125151666",
-      "browser_qa_result": "106_PASSED_0_FAILED",
-      "artifact_id": 16680668496,
-      "desktop_axe": {
-        "routes": 19,
-        "violations": 0
-      },
-      "mobile_axe": {
-        "routes": 19,
-        "violations": 0
-      },
-      "lgd": {
-        "state": "Madhya Pradesh",
-        "state_code": "23",
-        "source": "Ministry of Panchayati Raj — Local Government Directory",
-        "source_url": "https://lgdirectory.gov.in/",
-        "source_snapshot_date": "07Dec2026",
-        "extracted_at": "2026-12-13",
-        "data_license": "GODL-India",
-        "districts": 55,
-        "development_blocks": 313,
-        "subdistricts": 445
-      },
-      "data_integrity": {
-        "unique_district_codes": 55,
-        "unique_block_codes": 313,
-        "unique_subdistrict_codes": 445,
-        "missing_required_fields": 0,
-        "orphan_blocks": 0,
-        "orphan_subdistricts": 0,
-        "duplicate_codes": 0,
-        "duplicate_block_names_within_district": 0,
-        "duplicate_subdistrict_names_within_district": 0,
-        "district_count_mismatches": 0
-      },
-      "integrated_surfaces": [
-        "Ops/Admin Master Directory",
-        "Ops control-room master metrics and quick link",
-        "Franchise overview and territory request",
-        "Producer overview and profile",
-        "Seller/product-owner overview and service area",
-        "Partner overview and coverage",
-        "Customer area preference",
-        "All five registration journeys (Producer, Seller, Partner, Delivery, Franchise)"
-      ],
-      "default_policy": "District defaults to Ujjain; Madhya Pradesh state defaults in registration. Block and sub-district lists are populated and district-dependent but are not auto-selected, avoiding invented applicant/site data.",
-      "publication_state": "FEATURE_BRANCH_QA_ACCEPTED_PENDING_PR_AND_MAIN_DEPLOYMENT",
-      "production_ready": false
+    "live_browser_run_id": 49245407674,
+    "live_browser_result": "114_PASSED_0_FAILED",
+    "live_browser_artifact_id": 16732045955,
+    "playwright_scenarios": 57,
+    "executions_per_environment": 114,
+    "image_coverage": {
+      "catalogue_records": 1197,
+      "service_records_excluded": 1,
+      "public_product_records": 1196,
+      "repository_image_files": 1602,
+      "unique_sku_filename_matches": 747,
+      "exact_sku_preview_candidates": 149,
+      "category_reference_candidates": 1047,
+      "public_products_without_any_candidate": 0,
+      "distinct_indexed_source_paths": 149,
+      "all_indexed_assets_precached": true,
+      "rights_cleared": 0,
+      "seller_photo_verified": 0,
+      "production_eligible": 0
     },
-    "latest_release": {
-      "pr": 10,
-      "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/10",
-      "merge_sha": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
-      "feature_branch": "gramsetu-mp-master-data-compact-dashboard-v1",
-      "pages_deployment_run": 49129511615,
-      "source_browser_run": 49129512941,
-      "source_browser_result": "106_PASSED_0_FAILED",
-      "source_artifact_id": 16683035900,
-      "live_pages_browser_run": 49129512862,
-      "live_browser_result": "106_PASSED_0_FAILED",
-      "live_artifact_id": 16682682612,
-      "playwright_scenarios": 53,
-      "executions_per_environment": 106,
-      "axe": {
-        "desktop_routes": 19,
-        "desktop_violations": 0,
-        "mobile_routes": 19,
-        "mobile_violations": 0
+    "responsive_density": {
+      "desktop": {
+        "viewport_1366_columns": 6,
+        "viewport_1920_columns": 8,
+        "viewport_2560_columns": 9,
+        "header_max_height_px": 115
       },
-      "live_axe": {
-        "desktop_routes": 19,
-        "desktop_violations": 0,
-        "mobile_routes": 19,
-        "mobile_violations": 0
+      "mobile": {
+        "viewport_390_product_columns": 2,
+        "viewport_360_product_columns": 2,
+        "search_visible": true,
+        "homepage_discovery_images_in_one_row": 3
       },
-      "lgd": {
-        "source": "Ministry of Panchayati Raj — Local Government Directory",
-        "source_url": "https://lgdirectory.gov.in/",
-        "mirror_url": "https://github.com/shrinivas-sn/india-lgd-index-api",
-        "snapshot_date": "07Dec2026",
-        "extracted_at": "2026-12-13",
-        "licence": "GODL-India",
-        "state": "Madhya Pradesh",
-        "state_code": "23",
-        "districts": 55,
-        "blocks": 313,
-        "subdistricts": 445
-      },
-      "data_integrity": {
-        "catalogue_district_match": 55,
-        "unique_district_codes": 55,
-        "unique_block_codes": 313,
-        "unique_subdistrict_codes": 445,
-        "duplicate_district_names": 0,
-        "duplicate_codes": 0,
-        "orphan_blocks": 0,
-        "orphan_subdistricts": 0,
-        "district_count_mismatches": 0,
-        "missing_required_fields": 0
-      },
-      "integrated_surfaces": [
-        "Ops/Admin Owner Control Room Master Directory",
-        "Franchise overview and territory",
-        "Producer overview and profile",
-        "Seller/Product Owner overview and service area",
-        "Partner/Delivery overview and coverage",
-        "Customer area preference",
-        "All five registration journeys"
-      ],
-      "defaults": {
-        "state": "Madhya Pradesh",
-        "district": "Ujjain",
-        "block": "Populated for selected district; not auto-selected",
-        "subdistrict": "Populated for selected district; not auto-selected"
-      },
-      "preview_boundary": "Session-only frontend simulation. No authentication, server persistence, verified seller/origin, serviceability, territory assignment, checkout, orders, payments or production AI.",
-      "production_ready": false
+      "horizontal_overflow": false
     },
-    "mp_master_release": {
-      "pr": 10,
-      "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/10",
-      "merge_sha": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
-      "feature_branch": "gramsetu-mp-master-data-compact-dashboard-v1",
-      "pages_deployment_run": 49129511615,
-      "source_browser_run": 49129512941,
-      "source_browser_result": "106_PASSED_0_FAILED",
-      "source_artifact_id": 16683035900,
-      "live_pages_browser_run": 49129512862,
-      "live_browser_result": "106_PASSED_0_FAILED",
-      "live_artifact_id": 16682682612,
-      "playwright_scenarios": 53,
-      "executions_per_environment": 106,
-      "axe": {
-        "desktop_routes": 19,
-        "desktop_violations": 0,
-        "mobile_routes": 19,
-        "mobile_violations": 0
-      },
-      "live_axe": {
-        "desktop_routes": 19,
-        "desktop_violations": 0,
-        "mobile_routes": 19,
-        "mobile_violations": 0
-      },
-      "lgd": {
-        "source": "Ministry of Panchayati Raj — Local Government Directory",
-        "source_url": "https://lgdirectory.gov.in/",
-        "mirror_url": "https://github.com/shrinivas-sn/india-lgd-index-api",
-        "snapshot_date": "07Dec2026",
-        "extracted_at": "2026-12-13",
-        "licence": "GODL-India",
-        "state": "Madhya Pradesh",
-        "state_code": "23",
-        "districts": 55,
-        "blocks": 313,
-        "subdistricts": 445
-      },
-      "data_integrity": {
-        "catalogue_district_match": 55,
-        "unique_district_codes": 55,
-        "unique_block_codes": 313,
-        "unique_subdistrict_codes": 445,
-        "duplicate_district_names": 0,
-        "duplicate_codes": 0,
-        "orphan_blocks": 0,
-        "orphan_subdistricts": 0,
-        "district_count_mismatches": 0,
-        "missing_required_fields": 0
-      },
-      "integrated_surfaces": [
-        "Ops/Admin Owner Control Room Master Directory",
-        "Franchise overview and territory",
-        "Producer overview and profile",
-        "Seller/Product Owner overview and service area",
-        "Partner/Delivery overview and coverage",
-        "Customer area preference",
-        "All five registration journeys"
-      ],
-      "defaults": {
-        "state": "Madhya Pradesh",
-        "district": "Ujjain",
-        "block": "Populated for selected district; not auto-selected",
-        "subdistrict": "Populated for selected district; not auto-selected"
-      },
-      "preview_boundary": "Session-only frontend simulation. No authentication, server persistence, verified seller/origin, serviceability, territory assignment, checkout, orders, payments or production AI.",
-      "production_ready": false
-    }
+    "offline_delivery": {
+      "cache_version": "gramsetu-ui-v7-offline-catalogue",
+      "distinct_images_precached": 149,
+      "image_paths_outside_worker_scope_supported": true,
+      "catalogue_refresh": "NETWORK_FIRST_CACHE_REFRESH_WITH_OFFLINE_FALLBACK"
+    },
+    "axe_source": {
+      "desktop_routes": 19,
+      "desktop_violations": 0,
+      "mobile_routes": 19,
+      "mobile_violations": 0
+    },
+    "axe_live": {
+      "desktop_routes": 19,
+      "desktop_violations": 0,
+      "mobile_routes": 19,
+      "mobile_violations": 0
+    },
+    "production_ready": false
   },
   "workstream_governance": {
     "model": "ONE_CENTRAL_DELIVERY_LEAD_TWO_ISOLATED_ENGINEERING_STREAMS_WITH_DATA_INTAKE_FEEDER",
@@ -1200,7 +1144,7 @@
   "frontend_implementation": {
     "version": "1.0.0",
     "branch": "main",
-    "latest_commit": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
+    "latest_commit": "36218cdd2bf87068f0d0e3a1d2b81f826e887d24",
     "report_path": "gramsetu/marketplace/FRONTEND-IMPLEMENTATION-REPORT-v1.0.md",
     "qa_path": "gramsetu/marketplace/QA-REPORT.md",
     "stack": [
@@ -1284,7 +1228,7 @@
       "manifest_json": "PASS",
       "service_worker_registration": "PRESENT"
     },
-    "browser_e2e": "MAIN_AND_LIVE_DESKTOP_MOBILE_CHROMIUM_106_OF_106_PASS",
+    "browser_e2e": "MAIN_AND_LIVE_DESKTOP_MOBILE_CHROMIUM_114_OF_114_PASS",
     "accessibility_audit": "AXE_SOURCE_AND_LIVE_19_ROUTES_DESKTOP_AND_19_MOBILE_ZERO_VIOLATIONS; PHYSICAL_DEVICE_WEBKIT_AND_MANUAL_SCREEN_READER_REVIEW_PENDING",
     "public_http_smoke": "PAGES_DEPLOYMENT_SUCCESS_49129511615; LIVE_MASTER_ASSET_HTTP_200; LIVE_BROWSER_QA_49129512862_106_OF_106",
     "browser_qa": {
@@ -1578,9 +1522,46 @@
       },
       "preview_boundary": "Session-only frontend simulation. No authentication, server persistence, verified seller/origin, serviceability, territory assignment, checkout, orders, payments or production AI.",
       "production_ready": false
-    }
+    },
+    "image_coverage": {
+      "catalogue_records": 1197,
+      "service_records_excluded": 1,
+      "public_product_records": 1196,
+      "repository_image_files": 1602,
+      "unique_sku_filename_matches": 747,
+      "exact_sku_preview_candidates": 149,
+      "category_reference_candidates": 1047,
+      "public_products_without_any_candidate": 0,
+      "distinct_indexed_source_paths": 149,
+      "all_indexed_assets_precached": true,
+      "rights_cleared": 0,
+      "seller_photo_verified": 0,
+      "production_eligible": 0
+    },
+    "responsive_density": {
+      "desktop": {
+        "viewport_1366_columns": 6,
+        "viewport_1920_columns": 8,
+        "viewport_2560_columns": 9,
+        "header_max_height_px": 115
+      },
+      "mobile": {
+        "viewport_390_product_columns": 2,
+        "viewport_360_product_columns": 2,
+        "search_visible": true,
+        "homepage_discovery_images_in_one_row": 3
+      },
+      "horizontal_overflow": false
+    },
+    "offline_delivery": {
+      "cache_version": "gramsetu-ui-v7-offline-catalogue",
+      "distinct_images_precached": 149,
+      "image_paths_outside_worker_scope_supported": true,
+      "catalogue_refresh": "NETWORK_FIRST_CACHE_REFRESH_WITH_OFFLINE_FALLBACK"
+    },
+    "production_ready": false
   },
-  "last_updated": "2026-12-13",
+  "last_updated": "2026-12-14",
   "next": {
     "step_id": "P2-004",
     "title": "Manual owner UX, accessibility and physical-device acceptance; then separately scoped secure backend R1",
@@ -1600,17 +1581,17 @@
     ]
   },
   "pending_frontend_release": {
-    "pr": 10,
-    "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/10",
-    "merge_sha": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
-    "feature_branch": "gramsetu-mp-master-data-compact-dashboard-v1",
-    "pages_deployment_run": 49129511615,
-    "source_browser_run": 49129512941,
-    "source_browser_result": "106_PASSED_0_FAILED",
-    "source_artifact_id": 16683035900,
-    "live_pages_browser_run": 49129512862,
-    "live_browser_result": "106_PASSED_0_FAILED",
-    "live_artifact_id": 16682682612,
+    "pr": 11,
+    "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/11",
+    "merge_sha": "36218cdd2bf87068f0d0e3a1d2b81f826e887d24",
+    "feature_branch": "gramsetu-marketplace-image-coverage-density-v2",
+    "pages_deployment_run": 49245405262,
+    "source_browser_run": 49245407594,
+    "source_browser_result": "114_PASSED_0_FAILED",
+    "source_artifact_id": 16731835689,
+    "live_pages_browser_run": 49245407674,
+    "live_browser_result": "114_PASSED_0_FAILED",
+    "live_artifact_id": 16732045955,
     "playwright_scenarios": 53,
     "executions_per_environment": 106,
     "axe": {
@@ -1668,6 +1649,78 @@
     "preview_boundary": "Session-only frontend simulation. No authentication, server persistence, verified seller/origin, serviceability, territory assignment, checkout, orders, payments or production AI.",
     "production_ready": false,
     "pending": false,
-    "publication_state": "MERGED_TO_MAIN_AND_LIVE_PAGES_VERIFIED"
+    "publication_state": "PR11_MERGED_TO_MAIN_AND_LIVE_PAGES_VERIFIED"
+  },
+  "marketplace_image_coverage_density_release": {
+    "pr": 11,
+    "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/11",
+    "merged": true,
+    "feature_branch": "gramsetu-marketplace-image-coverage-density-v2",
+    "feature_head_sha": "1ad19bcfe59e2a321fa4646b497187e932efb14b",
+    "merge_sha": "36218cdd2bf87068f0d0e3a1d2b81f826e887d24",
+    "pages_deployment_run": 49245405262,
+    "pages_deployment_result": "SUCCESS",
+    "source_browser_run": 49245407594,
+    "source_browser_result": "114_PASSED_0_FAILED",
+    "source_artifact_id": 16731835689,
+    "live_pages_browser_run": 49245407674,
+    "live_browser_result": "114_PASSED_0_FAILED",
+    "live_artifact_id": 16732045955,
+    "playwright_scenarios": 57,
+    "executions_per_environment": 114,
+    "axe_source": {
+      "desktop_routes": 19,
+      "desktop_violations": 0,
+      "mobile_routes": 19,
+      "mobile_violations": 0
+    },
+    "axe_live": {
+      "desktop_routes": 19,
+      "desktop_violations": 0,
+      "mobile_routes": 19,
+      "mobile_violations": 0
+    },
+    "catalogue_images": {
+      "catalogue_records": 1197,
+      "service_records_excluded": 1,
+      "public_product_records": 1196,
+      "repository_image_files": 1602,
+      "unique_sku_filename_matches": 747,
+      "exact_sku_preview_candidates": 149,
+      "category_reference_candidates": 1047,
+      "public_products_without_any_candidate": 0,
+      "distinct_indexed_source_paths": 149,
+      "all_indexed_assets_precached": true,
+      "rights_cleared": 0,
+      "seller_photo_verified": 0,
+      "production_eligible": 0
+    },
+    "responsive_density": {
+      "desktop": {
+        "viewport_1366_columns": 6,
+        "viewport_1920_columns": 8,
+        "viewport_2560_columns": 9,
+        "header_max_height_px": 115
+      },
+      "mobile": {
+        "viewport_390_product_columns": 2,
+        "viewport_360_product_columns": 2,
+        "search_visible": true,
+        "homepage_discovery_images_in_one_row": 3
+      },
+      "horizontal_overflow": false
+    },
+    "service_worker": {
+      "cache_version": "gramsetu-ui-v7-offline-catalogue",
+      "distinct_images_precached": 149,
+      "image_paths_outside_worker_scope_supported": true,
+      "catalogue_refresh": "NETWORK_FIRST_CACHE_REFRESH_WITH_OFFLINE_FALLBACK"
+    },
+    "review_threads_resolved": [
+      "Keep catalogue images within the service worker scope",
+      "Preserve network-first catalogue refreshes"
+    ],
+    "preview_boundary": "All visuals remain preview-only. The 1,047 category references are not exact SKU photographs. No checkout, orders, payments, authenticated onboarding or production backend is enabled.",
+    "production_ready": false
   }
 }

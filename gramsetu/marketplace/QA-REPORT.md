@@ -516,3 +516,36 @@ The administrative master is a static, versioned reference dataset. It is not li
 
 ### Release boundary
 The master is a static, dated LGD reference snapshot, not a live government API. Workspaces and actions remain session-only demonstrations; no authenticated persistence, application intake, verified producer/seller, origin proof, serviceability, territory assignment, checkout, orders, payment or AI runtime is enabled. Physical Android/iOS, WebKit/Safari and manual assistive-technology review remain open. `production_ready=false`.
+
+
+## Marketplace image coverage + compact density release — 14 December 2026
+
+**PR #11:** https://github.com/manish91082-coder/manish91082-coder.github.io/pull/11  
+**Merge SHA:** `36218cdd2bf87068f0d0e3a1d2b81f826e887d24`  
+**Pages deployment:** [49245405262](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49245405262) — SUCCESS on the exact merge SHA.
+
+### Main-source and live Pages acceptance
+- Main source browser QA [49245407594](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49245407594): **114 passed / 0 failed** across 57 scenarios × Desktop Chromium + Mobile Chromium.
+- Live deployed Pages QA [49245407674](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49245407674): **114 passed / 0 failed** against `https://manish91082-coder.github.io/gramsetu/marketplace/`.
+- The live workflow verified deployment success for the same merge SHA before checking public static assets and executing the browser suite.
+- Source artifact: [16731835689](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49245407594/artifacts/16731835689). Live artifact: [16732045955](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49245407674/artifacts/16732045955).
+
+### Image coverage and correctness
+- 1,197 total catalogue records = 1,196 public product records + 1 service-only record excluded from product search.
+- Every public product has a resolvable candidate: 149 exact-SKU previews with recorded brand + product-form QA PASS; 1,047 category/division references; zero products without a candidate.
+- 149 distinct image source paths are precached. Source and live tests verify candidate availability, source paths, visible image natural dimensions, useful alternative text and offline retrieval.
+- Category references are visually useful fallbacks, not exact SKU proof. Rights-cleared, seller-photo-verified and production-eligible images remain zero.
+
+### Responsive and service-worker checks
+- Desktop grid: 6 columns at 1366px, 8 at 1920px, 9 at 2560px; compact masthead and no horizontal overflow.
+- Mobile grid: 2 product columns at 390px and 360px, mobile search visible, all three homepage discovery images on one compact row.
+- All 149 indexed images remain available offline, including image URLs outside the marketplace service-worker scope.
+- Catalogue refresh is network-first, refreshes cache on successful network response and falls back to the cached catalogue offline.
+
+### Accessibility
+- Source Axe: Desktop 19 routes / zero violations; Mobile 19 routes / zero violations.
+- Live Axe: Desktop 19 routes / zero violations; Mobile 19 routes / zero violations.
+- Physical-device Android/iOS, WebKit/Safari and manual assistive-technology checks remain pending; Chromium results do not substitute for them.
+
+### Release boundary
+The storefront is published as a frontend simulation only. No authentication, server-side onboarding, verified seller/origin, live price/stock, serviceability, checkout, orders, payments, fulfilment or production AI is connected. Keep `production_ready=false`.

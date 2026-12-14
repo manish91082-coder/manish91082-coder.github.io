@@ -95,3 +95,14 @@ The preview must not accept real personal documents, real payment details or rea
 4. Update the data dictionary and isolated migration 0005 for product division, discovery channels, locality scope, source registry and consent states.
 5. Implement authenticated producer/seller onboarding and verifier API.
 6. Continue through one secure order-to-fulfilment vertical slice; keep checkout disabled until all safety, legal and operational gates pass.
+
+
+## Published image coverage and information-density release — 14 December 2026
+
+PR #11 merged to main as `36218cdd2bf87068f0d0e3a1d2b81f826e887d24`. GitHub Pages deployment 49245405262 succeeded. Exact main-source browser QA 49245407594 and live Pages browser QA 49245407674 each passed 114/114 Desktop + Mobile Chromium executions (57 scenarios per environment). Source and live Axe audits each covered 19 routes on Desktop and 19 on Mobile with zero violations.
+
+The public catalogue has 1,196 product records (one service-only record is excluded from product search). Every public product now has a visible image candidate: 149 exact-SKU preview candidates with brand and product-form metadata QA PASS, and 1,047 category/division reference images. There are zero products without an image candidate. All 149 distinct indexed image assets are precached and available offline; catalogue JSON refresh remains network-first with offline fallback.
+
+The storefront now uses six/eight/nine product columns at 1366/1920/2560px, two product columns at 390/360px, a compact mobile three-image discovery strip, visible mobile search and no horizontal overflow. These are Chromium browser results; physical-device and Safari/WebKit acceptance remains separate.
+
+Image licensing boundary is unchanged: rights-cleared = 0, seller-photo-verified = 0, production-eligible = 0. Category references are not exact SKU photos. Frontend forms/workspaces remain previews; no authentication, server persistence, checkout, payments or fulfilment is connected. `production_ready=false`.
