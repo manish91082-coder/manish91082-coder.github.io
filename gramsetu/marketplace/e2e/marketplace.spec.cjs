@@ -329,31 +329,82 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
   expect(failures, JSON.stringify(failures.slice(0,30), null, 2)).toEqual([]);
 });
 
+test("catalogue images are precached and remain available offline outside the marketplace path", async ({ page }) => {
+  test.setTimeout(180000);
+  await openApp(page);
+  await page.waitForLoadState("networkidle");
+  await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
+  const audit = await page.evaluate(async () => {
+    const registration=await navigator.serviceWorker.ready;
+    if(!registration.active)throw new Error("Marketplace service worker did not activate.");
+    const indexResponse=await fetch("./catalogue-image-index-v1.json",{cache:"no-store"});
+    const index=await indexResponse.json();
+    const urls=[...new Set((index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src)).filter(Boolean))]
+      .map(source=>new URL(source,location.href).href);
+    const cache=await caches.open("gramsetu-ui-v7-offline-catalogue");
+    const missing=[];
+    for(const url of urls){if(!await cache.match(url))missing.push(url);}
+    return {total:urls.length,cached:urls.length-missing.length,missing,probe:urls[0]};
+  });
+  expect(audit.total).toBe(149);
+  expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
+  await page.setOffline(true);
+  let offline;
+  try {
+    offline=await page.evaluate(async url=>{
+      const response=await fetch(url);
+      return {ok:response.ok,status:response.status,contentType:response.headers.get("content-type")||""};
+    },audit.probe);
+  } finally {
+    await page.setOffline(false);
+  }
+  expect(offline.ok, "a catalogue image outside /marketplace/ must load from cache offline").toBe(true);
+});
+
 test("desktop and mobile layouts use the viewport efficiently without horizontal overflow", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/browse/village-origin"; });
   await expect(page.locator(".product-grid")).toBeVisible();
-  await page.setViewportSize({width:1366,height:768});
-  const desktop = await page.evaluate(() => ({
-    columns:getComputedStyle(document.querySelector(".product-grid")).gridTemplateColumns.trim().split(/\s+/).length,
-    headerHeight:Math.round(document.querySelector(".site-header").getBoundingClientRect().height),
-    imageHeight:Math.round(document.querySelector(".product-art").getBoundingClientRect().height),
-    overflow:document.documentElement.scrollWidth > innerWidth
-  }));
-  expect(desktop.columns).toBe(6);
-  expect(desktop.headerHeight).toBeLessThanOrEqual(115);
-  expect(desktop.imageHeight).toBeGreaterThanOrEqual(120);
-  expect(desktop.imageHeight).toBeLessThanOrEqual(145);
-  expect(desktop.overflow).toBe(false);
-  await page.setViewportSize({width:390,height:844});
-  const mobile = await page.evaluate(() => ({
-    columns:getComputedStyle(document.querySelector(".product-grid")).gridTemplateColumns.trim().split(/\s+/).length,
-    overflow:document.documentElement.scrollWidth > innerWidth,
-    imageHeight:Math.round(document.querySelector(".product-art").getBoundingClientRect().height)
-  }));
-  expect(mobile.columns).toBe(2);
-  expect(mobile.overflow).toBe(false);
-  expect(mobile.imageHeight).toBeGreaterThanOrEqual(108);
+
+  const desktopProfiles = [
+    {width:1366,height:768,columns:6},
+    {width:1920,height:1080,columns:8},
+    {width:2560,height:1440,columns:9}
+  ];
+  for (const profile of desktopProfiles) {
+    await page.setViewportSize({width:profile.width,height:profile.height});
+    const desktop = await page.evaluate(() => {
+      const grid=document.querySelector(".product-grid");
+      const card=document.querySelector(".product-card");
+      return {
+        columns:getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length,
+        headerHeight:Math.round(document.querySelector(".site-header").getBoundingClientRect().height),
+        imageHeight:Math.round(document.querySelector(".product-art").getBoundingClientRect().height),
+        cardWidth:Math.round(card.getBoundingClientRect().width),
+        overflow:document.documentElement.scrollWidth > innerWidth
+      };
+    });
+    expect(desktop.columns, "desktop grid columns at "+profile.width+"px").toBe(profile.columns);
+    expect(desktop.headerHeight, "compact masthead at "+profile.width+"px").toBeLessThanOrEqual(115);
+    expect(desktop.imageHeight, "product image remains useful at "+profile.width+"px").toBeGreaterThanOrEqual(120);
+    expect(desktop.imageHeight, "product image remains bounded at "+profile.width+"px").toBeLessThanOrEqual(155);
+    expect(desktop.cardWidth, "product card remains readable at "+profile.width+"px").toBeGreaterThanOrEqual(180);
+    expect(desktop.overflow, "no horizontal overflow at "+profile.width+"px").toBe(false);
+  }
+
+  for (const profile of [{width:390,height:844},{width:360,height:800}]) {
+    await page.setViewportSize(profile);
+    const mobile = await page.evaluate(() => ({
+      columns:getComputedStyle(document.querySelector(".product-grid")).gridTemplateColumns.trim().split(/\s+/).length,
+      overflow:document.documentElement.scrollWidth > innerWidth,
+      imageHeight:Math.round(document.querySelector(".product-art").getBoundingClientRect().height),
+      searchVisible:getComputedStyle(document.querySelector(".site-header .header-search")).display!=="none"
+    }));
+    expect(mobile.columns, "two readable product columns at "+profile.width+"px").toBe(2);
+    expect(mobile.overflow, "no horizontal overflow at "+profile.width+"px").toBe(false);
+    expect(mobile.imageHeight, "product image size at "+profile.width+"px").toBeGreaterThanOrEqual(108);
+    expect(mobile.searchVisible, "search remains visible at "+profile.width+"px").toBe(true);
+  }
 });
 
 test("every role tab opens a populated product-style screen", async ({ page }) => {
