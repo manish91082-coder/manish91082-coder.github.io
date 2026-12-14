@@ -351,7 +351,7 @@ test("catalogue images are precached and remain available offline outside the ma
   const offlineContract=await page.evaluate(async()=>{
     const source=await fetch("./sw.js",{cache:"no-store"}).then(response=>response.text());
     const start=source.indexOf('if(url.pathname.endsWith("/catalogue-v0.5.json"))');
-    const end=source.indexOf("event.respondWith((async()=>{",start);
+    const end=source.indexOf("// Static shell and reviewed catalogue images",start);
     const branch=start>=0&&end>start?source.slice(start,end):"";
     return {
       networkFirst:branch.indexOf("fetch(event.request)")>=0&&branch.indexOf("fetch(event.request)")<branch.indexOf("caches.match(event.request)"),
