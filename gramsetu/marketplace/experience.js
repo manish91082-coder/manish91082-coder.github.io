@@ -887,15 +887,20 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       var group = node.getAttribute("data-category-group");
       var picks = state.catalogueImageIndex && state.catalogueImageIndex.category_group_fallbacks
         ? state.catalogueImageIndex.category_group_fallbacks[group] : [];
-      if (!picks || !picks.length) {
+      if ((!picks || !picks.length) && group !== "homecare") {
         var categoryHref = node.getAttribute("href") || "";
         var fallbackDivision = categoryHref.indexOf("browse/arts-crafts") >= 0 ? "arts-crafts"
           : categoryHref.indexOf("browse/local-food") >= 0 ? "local-food" : "village-origin";
         picks = state.catalogueImageIndex && state.catalogueImageIndex.division_fallbacks
           ? state.catalogueImageIndex.division_fallbacks[fallbackDivision] : [];
       }
-      if (!picks || !picks.length) return;
-      var record = {id:"category-"+group,name:group,category:group,image_type:"CATEGORY_REFERENCE",sources:picks.map(function(x){return {src:x.src,kind:"CATEGORY_REFERENCE",source_sku:x.source_sku};})};
+      var hasCategorySource = !!(picks && picks.length);
+      if (!hasCategorySource && group !== "homecare") return;
+      var record = {
+        id:"category-"+group,name:group,category:group,
+        image_type:hasCategorySource?"CATEGORY_REFERENCE":"GENERATED_CATEGORY_ILLUSTRATION",
+        sources:hasCategorySource?picks.map(function(x){return {src:x.src,kind:"CATEGORY_REFERENCE",source_sku:x.source_sku};}):[]
+      };
       var iconHolder = node.querySelector(".cat-icon");
       if (!iconHolder) return;
       iconHolder.textContent = "";
