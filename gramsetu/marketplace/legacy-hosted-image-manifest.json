@@ -16,12 +16,13 @@
     "rights_unknown_or_pending": 584,
     "all_previews_only": true,
     "seller_photo_verified": 0,
-    "decode_rejected_legacy_image_sources": 20,
-    "legacy_gallery_display_fallbacks": 20,
-    "original_undecodable_source_paths_preserved": 20,
+    "decode_rejected_legacy_image_sources": 22,
+    "legacy_gallery_display_fallbacks": 22,
+    "original_undecodable_source_paths_preserved": 22,
     "rights_cleared": 0,
-    "decode_rejected_image_sources": 20,
-    "display_fallback_note": "Category references are not exact SKU photos. Original failed image paths are retained in this manifest for provenance and QA auditing."
+    "decode_rejected_image_sources": 22,
+    "display_fallback_note": "Category references and generated category illustrations are not exact SKU photos. Original failed source paths remain preserved as evidence.",
+    "legacy_generated_category_illustrations": 1
   },
   "sources": {
     "legacy_operations_html": "gramsetu/index.html",
@@ -2259,7 +2260,7 @@
       "catalogue_match": true,
       "category_group": "dairy",
       "division": "village-origin",
-      "image_path": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
+      "image_path": "",
       "github_repo_path": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
       "public_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
       "legacy_index_html_hosted": false,
@@ -2270,7 +2271,13 @@
       "rights_status": "UNKNOWN",
       "rights_note": "UNKNOWN · PREVIEW ONLY",
       "publication_policy": "VISUAL_PREVIEW_ONLY",
-      "seller_photo_verified": false
+      "seller_photo_verified": false,
+      "original_image_path": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
+      "image_display_status": "GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE",
+      "image_display_note": "Original WebP failed browser image.decode(). Remaining source references are dairy photos and are not a defensible sesame-oil visual; Operations displays a generated category illustration, not an exact product image.",
+      "display_source_sku": null,
+      "display_image_is_exact_sku": false,
+      "original_decode_failure": "BROWSER_IMAGE_DECODE_ENCODING_ERROR"
     },
     {
       "sku": "FRD-047",
@@ -10119,9 +10126,9 @@
       "catalogue_match": true,
       "category_group": "produce",
       "division": "village-origin",
-      "image_path": "../parallel-image-factory-v3/runs/48024111745/gallery/images/MP-0168.webp",
-      "github_repo_path": "gramsetu/parallel-image-factory-v3/runs/48024111745/gallery/images/MP-0168.webp",
-      "public_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48024111745/gallery/images/MP-0168.webp",
+      "image_path": "../parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0054.webp",
+      "github_repo_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0054.webp",
+      "public_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0054.webp",
       "legacy_index_html_hosted": true,
       "candidate_gallery_html_hosted": true,
       "source_html_path": "gramsetu/candidate-preview-catalogue.html",
@@ -10130,7 +10137,13 @@
       "rights_status": "UNKNOWN",
       "rights_note": "UNKNOWN · PREVIEW ONLY",
       "publication_policy": "VISUAL_PREVIEW_ONLY",
-      "seller_photo_verified": false
+      "seller_photo_verified": false,
+      "original_image_path": "../parallel-image-factory-v3/runs/48024111745/gallery/images/MP-0168.webp",
+      "image_display_status": "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE",
+      "image_display_note": "Original WebP failed browser image.decode(); displayed image is a category reference only, not the exact guava leather product photograph.",
+      "display_source_sku": "MP-0054",
+      "display_image_is_exact_sku": false,
+      "original_decode_failure": "BROWSER_IMAGE_DECODE_ENCODING_ERROR"
     },
     {
       "sku": "MP-0169",
