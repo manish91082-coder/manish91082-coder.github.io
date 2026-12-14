@@ -36,7 +36,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   await page.waitForLoadState("networkidle");
 
   const health = await page.evaluate(async () => {
-    const files = ["./index.html", "./styles.css", "./experience.css", "./app.js", "./experience.js", "./registrations.js", "./catalogue-v0.5.json", "./image-review-manifest.json", "./legacy-hosted-image-manifest.json", "./catalogue-image-index-v1.json", "./registration-payload.schema.json", "./mp-administrative-master-v1.json", "./manifest.webmanifest", "./icon.svg", "./sw.js"];
+    const files = ["./index.html", "./styles.css", "./experience.css", "./app.js", "./experience.js", "./registrations.js", "./catalogue-v0.5.json", "./image-review-manifest.json", "./legacy-hosted-image-manifest.json", "./catalogue-image-index-v1.json", "./v26-image-candidates.json", "./registration-payload.schema.json", "./mp-administrative-master-v1.json", "./manifest.webmanifest", "./icon.svg", "./sw.js"];
     const assets = await Promise.all(files.map(async file => {
       try {
         const response = await fetch(file, { cache: "no-store" });
@@ -1479,6 +1479,7 @@ test("service-only catalogue reference does not gain a product detail listing", 
 test("desktop homepage uses space efficiently and reveals category/product discovery earlier", async ({ page }) => {
   await page.setViewportSize({width:1366,height:768});
   await openApp(page);
+  await expect.poll(() => page.locator(".marketplace-photo-stage .gs-photo-stage-tile img").count(), {timeout:15000}).toBe(3);
   const metrics=await page.evaluate(()=>{
     const box=selector=>{
       const node=document.querySelector(selector);
