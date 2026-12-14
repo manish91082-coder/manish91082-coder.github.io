@@ -409,10 +409,16 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
     if (!response.ok) throw new Error("image index HTTP " + response.status);
     const index = await response.json();
     const records = index.records || [];
+    const generated = records.filter(record => record.image_type === "GENERATED_CATEGORY_ILLUSTRATION");
     return {
       summary:index.summary,
       recordCount:records.length,
-      missing:records.filter(record => !record.primary_src || !Array.isArray(record.sources) || !record.sources.length).map(record => record.id),
+      missing:records.filter(record => {
+        const hasSources = Array.isArray(record.sources) && record.sources.some(source => !!source.src);
+        const usesGeneratedIllustration = record.image_type === "GENERATED_CATEGORY_ILLUSTRATION" && hasSources;
+        return !usesGeneratedIllustration && (!record.primary_src || !hasSources);
+      }).map(record => record.id),
+      generatedIllustrations:generated.map(record => ({id:record.id,sourceCount:(record.sources||[]).length,reason:record.generated_illustration_reason})),
       uniqueSources:[...new Set(records.flatMap(record => (record.sources || []).map(source => source.src)).filter(Boolean))]
     };
   });
@@ -427,6 +433,9 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
   expect(audit.summary.rights_cleared).toBe(0);
   expect(audit.summary.seller_photo_verified).toBe(0);
   expect(audit.summary.production_eligible).toBe(0);
+  expect(audit.generatedIllustrations).toHaveLength(8);
+  expect(audit.generatedIllustrations.every(record => record.sourceCount > 0 && !!record.reason)).toBe(true);
+  expect(audit.generatedIllustrations.map(record => record.id).sort()).toEqual(["FRD-042","FRD-043","FRD-044","FRD-045","FRD-046","FRD-047","FRD-048","FRD-049"]);
   expect(audit.missing).toEqual([]);
   const failures = [];
   for (let offset = 0; offset < audit.uniqueSources.length; offset += 16) {
@@ -1015,6 +1024,8 @@ test("legacy 584-image Operations library searches, paginates and preserves unma
   await expect(page.locator(".gs-modal")).toContainText("Rights");
   await expect(page.locator(".gs-modal")).toContainText("UNKNOWN");
   await expect(page.locator(".gs-modal")).toContainText("Seller photo verified");
+  await page.locator(".gs-modal [data-gs-close]").click();
+  await expect(page.locator(".gs-modal")).toHaveCount(0);
   await screen.locator("[data-gs-legacy-search]").fill("KBR-06-005");
   const fallbackCard=screen.locator("[data-gs-legacy-image-card]");
   await expect(fallbackCard).toHaveCount(1);
@@ -1195,7 +1206,7 @@ test("workspace registration tabs open the same complete application wizards", a
 test("compact marketplace layout restores tricolour stripe and five registration entry points", async ({ page }) => {
   await openApp(page);
   await expect(page.locator(".gs-utility-strip")).toBeVisible();
-  await expect(page.locator(".site-header")).toHaveCSS("padding-top", "4px");
+  await expect.poll(() => page.locator(".site-header").evaluate(node => getComputedStyle(node, "::before").height)).toBe("3px");
   await expect(page.locator('a[href="#/join"]').first()).toBeVisible();
   await expect(page.locator(".hero h1")).toBeVisible();
   const metrics = await page.locator(".hero h1").evaluate(node => ({
