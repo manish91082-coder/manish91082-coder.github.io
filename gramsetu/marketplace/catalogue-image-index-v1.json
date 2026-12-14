@@ -9,17 +9,18 @@
     "repository_image_files": 1602,
     "unique_sku_filename_matches": 747,
     "legacy_brand_and_product_form_pass": 149,
-    "public_products_with_qa_pass_sku_preview": 134,
-    "public_products_using_qa_pass_category_reference": 1058,
+    "public_products_with_qa_pass_sku_preview": 127,
+    "public_products_using_qa_pass_category_reference": 1065,
     "public_products_without_any_candidate": 0,
     "rights_cleared": 0,
     "seller_photo_verified": 0,
     "production_eligible": 0,
     "public_products_with_manual_visual_review_sku_preview": 4,
-    "indexed_unique_image_paths": 140,
-    "decode_rejected_image_sources": 13,
-    "decode_rejected_exact_sku_previews": 13,
-    "decode_fallback_records": 149
+    "indexed_unique_image_paths": 133,
+    "decode_rejected_image_sources": 20,
+    "decode_rejected_exact_sku_previews": 20,
+    "decode_fallback_records": 156,
+    "public_products_using_generated_category_illustration": 0
   },
   "policy": "Exact SKU previews are included only where the legacy image manifest records BOTH brand_qa=PASS and product_form_qa=PASS. All rights_status values remain UNKNOWN; this is visual preview screening only, not seller-photo authentication. Rights-cleared, seller-photo-verified and production-eligible counts are zero. Category references are drawn only from this same QA-passed preview library and are labelled as references, not exact SKU photos.",
   "division_fallbacks": {
@@ -5061,20 +5062,11 @@
       "category": "स्थानीय खाद्य एवं प्रोसेस्ड उत्पाद",
       "category_group": "produce",
       "division": "village-origin",
-      "image_type": "SKU_QA_PASS_PREVIEW",
-      "exact_sku_file_match": true,
-      "primary_src": "../qa-pass-images/MP-0165.webp",
-      "primary_source_sku": "MP-0165",
+      "image_type": "CATEGORY_REFERENCE",
+      "exact_sku_file_match": false,
+      "primary_src": "../parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0054.webp",
+      "primary_source_sku": "MP-0054",
       "sources": [
-        {
-          "src": "../qa-pass-images/MP-0165.webp",
-          "kind": "SKU_QA_PASS_PREVIEW",
-          "source_sku": "MP-0165",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "rights_status": "UNKNOWN",
-          "seller_photo_verified": false
-        },
         {
           "src": "../parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0054.webp",
           "kind": "CATEGORY_REFERENCE",
@@ -5089,7 +5081,13 @@
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "source_count": 2,
+      "decode_rejected_sources": [
+        "../qa-pass-images/MP-0165.webp"
+      ],
+      "image_decode_audit_status": "SAFE_FALLBACK_SELECTED",
+      "image_decode_audit_checkpoint": "2026-12-14-parallel-branch-cross-audit"
     },
     {
       "id": "MP-0166",
@@ -12800,20 +12798,11 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": "village-origin",
-      "image_type": "SKU_QA_PASS_PREVIEW",
-      "exact_sku_file_match": true,
-      "primary_src": "../parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-02-026.webp",
-      "primary_source_sku": "KBR-02-026",
+      "image_type": "CATEGORY_REFERENCE",
+      "exact_sku_file_match": false,
+      "primary_src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-02-013.webp",
+      "primary_source_sku": "KBR-02-013",
       "sources": [
-        {
-          "src": "../parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-02-026.webp",
-          "kind": "SKU_QA_PASS_PREVIEW",
-          "source_sku": "KBR-02-026",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "rights_status": "UNKNOWN",
-          "seller_photo_verified": false
-        },
         {
           "src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-02-013.webp",
           "kind": "CATEGORY_REFERENCE",
@@ -12828,7 +12817,13 @@
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "source_count": 2,
+      "decode_rejected_sources": [
+        "../parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-02-026.webp"
+      ],
+      "image_decode_audit_status": "SAFE_FALLBACK_SELECTED",
+      "image_decode_audit_checkpoint": "2026-12-14-parallel-branch-cross-audit"
     },
     {
       "id": "KBR-02-027",
@@ -12836,20 +12831,11 @@
       "category": "गोबर आधारित उत्पाद",
       "category_group": "gobar",
       "division": "village-origin",
-      "image_type": "SKU_QA_PASS_PREVIEW",
-      "exact_sku_file_match": true,
-      "primary_src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-02-027.webp",
-      "primary_source_sku": "KBR-02-027",
+      "image_type": "CATEGORY_REFERENCE",
+      "exact_sku_file_match": false,
+      "primary_src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-02-013.webp",
+      "primary_source_sku": "KBR-02-013",
       "sources": [
-        {
-          "src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-02-027.webp",
-          "kind": "SKU_QA_PASS_PREVIEW",
-          "source_sku": "KBR-02-027",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "rights_status": "UNKNOWN",
-          "seller_photo_verified": false
-        },
         {
           "src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-02-013.webp",
           "kind": "CATEGORY_REFERENCE",
@@ -12864,7 +12850,13 @@
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "source_count": 2,
+      "decode_rejected_sources": [
+        "../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-02-027.webp"
+      ],
+      "image_decode_audit_status": "SAFE_FALLBACK_SELECTED",
+      "image_decode_audit_checkpoint": "2026-12-14-parallel-branch-cross-audit"
     },
     {
       "id": "KBR-02-028",
@@ -31006,20 +30998,11 @@
       "category": "लोक एवं जनजातीय चित्रकला",
       "category_group": "crafts",
       "division": "arts-crafts",
-      "image_type": "SKU_QA_PASS_PREVIEW",
-      "exact_sku_file_match": true,
-      "primary_src": "../batch60-review-images/CRAFT-0004.webp",
-      "primary_source_sku": "CRAFT-0004",
+      "image_type": "CATEGORY_REFERENCE",
+      "exact_sku_file_match": false,
+      "primary_src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0001.webp",
+      "primary_source_sku": "CRAFT-0001",
       "sources": [
-        {
-          "src": "../batch60-review-images/CRAFT-0004.webp",
-          "kind": "SKU_QA_PASS_PREVIEW",
-          "source_sku": "CRAFT-0004",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "rights_status": "UNKNOWN",
-          "seller_photo_verified": false
-        },
         {
           "src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0001.webp",
           "kind": "CATEGORY_REFERENCE",
@@ -31034,7 +31017,13 @@
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "source_count": 2,
+      "decode_rejected_sources": [
+        "../batch60-review-images/CRAFT-0004.webp"
+      ],
+      "image_decode_audit_status": "SAFE_FALLBACK_SELECTED",
+      "image_decode_audit_checkpoint": "2026-12-14-parallel-branch-cross-audit"
     },
     {
       "id": "CRAFT-0005",
@@ -31042,20 +31031,11 @@
       "category": "लोक एवं जनजातीय चित्रकला",
       "category_group": "crafts",
       "division": "arts-crafts",
-      "image_type": "SKU_QA_PASS_PREVIEW",
-      "exact_sku_file_match": true,
-      "primary_src": "../batch60-review-images/CRAFT-0005.webp",
-      "primary_source_sku": "CRAFT-0005",
+      "image_type": "CATEGORY_REFERENCE",
+      "exact_sku_file_match": false,
+      "primary_src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0001.webp",
+      "primary_source_sku": "CRAFT-0001",
       "sources": [
-        {
-          "src": "../batch60-review-images/CRAFT-0005.webp",
-          "kind": "SKU_QA_PASS_PREVIEW",
-          "source_sku": "CRAFT-0005",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "rights_status": "UNKNOWN",
-          "seller_photo_verified": false
-        },
         {
           "src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0001.webp",
           "kind": "CATEGORY_REFERENCE",
@@ -31070,7 +31050,13 @@
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "source_count": 2,
+      "decode_rejected_sources": [
+        "../batch60-review-images/CRAFT-0005.webp"
+      ],
+      "image_decode_audit_status": "SAFE_FALLBACK_SELECTED",
+      "image_decode_audit_checkpoint": "2026-12-14-parallel-branch-cross-audit"
     },
     {
       "id": "CRAFT-0006",
@@ -31078,20 +31064,11 @@
       "category": "लोक एवं जनजातीय चित्रकला",
       "category_group": "crafts",
       "division": "arts-crafts",
-      "image_type": "SKU_QA_PASS_PREVIEW",
-      "exact_sku_file_match": true,
-      "primary_src": "../parallel-image-factory-v3/runs/48708943255/gallery/images/CRAFT-0006.webp",
-      "primary_source_sku": "CRAFT-0006",
+      "image_type": "CATEGORY_REFERENCE",
+      "exact_sku_file_match": false,
+      "primary_src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0001.webp",
+      "primary_source_sku": "CRAFT-0001",
       "sources": [
-        {
-          "src": "../parallel-image-factory-v3/runs/48708943255/gallery/images/CRAFT-0006.webp",
-          "kind": "SKU_QA_PASS_PREVIEW",
-          "source_sku": "CRAFT-0006",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "rights_status": "UNKNOWN",
-          "seller_photo_verified": false
-        },
         {
           "src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0001.webp",
           "kind": "CATEGORY_REFERENCE",
@@ -31106,7 +31083,13 @@
           "source_qa": "BRAND_AND_PRODUCT_FORM_PASS",
           "rights_status": "UNKNOWN"
         }
-      ]
+      ],
+      "source_count": 2,
+      "decode_rejected_sources": [
+        "../parallel-image-factory-v3/runs/48708943255/gallery/images/CRAFT-0006.webp"
+      ],
+      "image_decode_audit_status": "SAFE_FALLBACK_SELECTED",
+      "image_decode_audit_checkpoint": "2026-12-14-parallel-branch-cross-audit"
     },
     {
       "id": "CRAFT-0007",
@@ -31294,27 +31277,26 @@
       "category": "ब्लॉक प्रिंट एवं रंगाई",
       "category_group": "textiles",
       "division": "arts-crafts",
-      "image_type": "SKU_QA_PASS_PREVIEW",
-      "exact_sku_file_match": true,
-      "primary_src": "../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0014.webp",
-      "primary_source_sku": "CRAFT-0014",
+      "image_type": "CATEGORY_REFERENCE",
+      "exact_sku_file_match": false,
+      "primary_src": "../batch60-review-images/CRAFT-0013.webp",
+      "primary_source_sku": "CRAFT-0013",
       "sources": [
         {
-          "src": "../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0014.webp",
-          "kind": "SKU_QA_PASS_PREVIEW",
-          "source_sku": "CRAFT-0014",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "rights_status": "UNKNOWN",
-          "seller_photo_verified": false
+          "src": "../batch60-review-images/CRAFT-0013.webp",
+          "kind": "CATEGORY_REFERENCE",
+          "source_sku": "CRAFT-0013",
+          "decode_fallback": true
         }
       ],
       "source_count": 1,
       "decode_rejected_sources": [
         "../batch60-review-images/CRAFT-0010.webp",
-        "../batch60-review-images/CRAFT-0011.webp"
+        "../batch60-review-images/CRAFT-0011.webp",
+        "../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0014.webp"
       ],
-      "image_decode_audit_status": "SAFE_FALLBACK_SELECTED"
+      "image_decode_audit_status": "SAFE_FALLBACK_SELECTED",
+      "image_decode_audit_checkpoint": "2026-12-14-parallel-branch-cross-audit"
     },
     {
       "id": "CRAFT-0015",
@@ -33786,7 +33768,7 @@
       ]
     }
   ],
-  "update_note": "Thirteen browser-undecodable image sources are excluded from the active resolver. Original failed paths remain in the legacy/review manifests for audit. All 1,196 public product records retain a candidate.",
+  "update_note": "20 browser-undecodable image sources are excluded from active resolver after cross-audit of both concurrent front-end branches. Original failures remain preserved in review manifests. Each of 1,196 public product records retains a decoded candidate or an explicit family/category reference.",
   "decode_rejected_source_paths": [
     "../batch64-review-images/MP-0180.webp",
     "../batch64-review-images/MP-0169.webp",
@@ -33800,7 +33782,14 @@
     "../batch60-review-images/CRAFT-0011.webp",
     "../batch60-review-images/KBR-05-035.webp",
     "../qa-pass-images/FRD-050.webp",
-    "../parallel-image-factory-v3/runs/47893554762/gallery/images/OPP-0092.webp"
+    "../parallel-image-factory-v3/runs/47893554762/gallery/images/OPP-0092.webp",
+    "../qa-pass-images/MP-0165.webp",
+    "../parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-02-026.webp",
+    "../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-02-027.webp",
+    "../batch60-review-images/CRAFT-0004.webp",
+    "../batch60-review-images/CRAFT-0005.webp",
+    "../parallel-image-factory-v3/runs/48708943255/gallery/images/CRAFT-0006.webp",
+    "../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0014.webp"
   ],
-  "decode_replacement_policy": "Only pre-existing category-reference sources from the same record or product family are used. Whenever an exact image fails browser decode, its exact-SKU preview status is downgraded."
+  "decode_replacement_policy": "Only pre-existing category/division references attached to the same record or product family are used; exact-SKU label is downgraded whenever original exact binary fails browser image.decode()."
 }
