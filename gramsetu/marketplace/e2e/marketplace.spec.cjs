@@ -36,7 +36,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   await page.waitForLoadState("networkidle");
 
   const health = await page.evaluate(async () => {
-    const files = ["./index.html", "./styles.css", "./experience.css", "./app.js", "./experience.js", "./registrations.js", "./catalogue-v0.5.json", "./image-review-manifest.json", "./legacy-hosted-image-manifest.json", "./catalogue-image-index-v1.json", "./registration-payload.schema.json", "./mp-administrative-master-v1.json", "./manifest.webmanifest", "./icon.svg", "./sw.js"];
+    const files = ["./index.html", "./styles.css", "./experience.css", "./app.js", "./experience.js", "./registrations.js", "./catalogue-v0.5.json", "./image-review-manifest.json", "./legacy-hosted-image-manifest.json", "./catalogue-image-index-v1.json", "./v26-image-candidates.json", "./registration-payload.schema.json", "./mp-administrative-master-v1.json", "./manifest.webmanifest", "./icon.svg", "./sw.js"];
     const assets = await Promise.all(files.map(async file => {
       try {
         const response = await fetch(file, { cache: "no-store" });
@@ -74,7 +74,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
       },
       manifest: { status: manifestResponse.status, name: manifest.name },
       imageReview: { status: imageReviewResponse.status, count: imageReview.assets?.length, allRightsPending: (imageReview.assets || []).every(asset => asset.rights_status === "PENDING_REVIEW"), humanApproved: imageReview.human_approved_count, productionEligible: imageReview.production_eligible_count },
-      legacyImages: { status: legacyResponse.status, count: legacy.assets?.length, uniqueSkus: new Set((legacy.assets || []).map(asset => asset.sku)).size, catalogueMatches: legacy.summary?.exact_matches_to_marketplace_catalogue, unmatched: legacy.summary?.unmatched_legacy_skus, allFilesHosted: legacy.assets?.every(asset => !!asset.github_repo_path) },
+      legacyImages: { status: legacyResponse.status, count: legacy.assets?.length, uniqueSkus: new Set((legacy.assets || []).map(asset => asset.sku)).size, catalogueMatches: legacy.summary?.exact_matches_to_marketplace_catalogue, unmatched: legacy.summary?.unmatched_legacy_skus, allFilesHosted: legacy.assets?.every(asset => !!asset.github_repo_path || asset.image_display_status === "GENERATED_CATEGORY_ILLUSTRATION_NO_CLEAN_MATCH") },
       registrationSchema: { status: registrationSchemaResponse.status, version: registrationSchema.properties?.schema_version?.const, applicationTypes: registrationSchema.properties?.application_type?.enum, roleRules: registrationSchema.allOf?.length },
       administrativeMaster: { status: mpMasterResponse.status, version: mpMaster.schema_version, stateCode: mpMaster.state?.code, districts: mpMaster.districts?.length, uniqueDistricts: new Set(districtCodes).size, blocks: mpMaster.blocks?.length, uniqueBlocks: new Set(blockCodes).size, subdistricts: mpMaster.subdistricts?.length, uniqueSubdistricts: new Set(subdistrictCodes).size, mappedDistricts, sourceDate: mpMaster.snapshot?.source_date },
       serviceWorkerSupported: "serviceWorker" in navigator
@@ -1199,6 +1199,8 @@ test("workspace registration tabs open the same complete application wizards", a
 
 test("homepage desktop and mobile use compact space without shrinking critical imagery or type", async ({ page }) => {
   await openApp(page);
+  await expect(page.locator(".gs-photo-stage-tile").first()).toBeVisible();
+  await expect(page.locator(".division-card .gs-division-photo").first()).toBeVisible();
   await page.setViewportSize({width:1366,height:768});
   const desktop=await page.evaluate(()=>{
     const box=selector=>{const node=document.querySelector(selector);if(!node)return null;const r=node.getBoundingClientRect();return {top:Math.round(r.top),height:Math.round(r.height),width:Math.round(r.width)};};
@@ -1210,7 +1212,7 @@ test("homepage desktop and mobile use compact space without shrinking critical i
       division:box("#app-main .division-section"),divisionCard:box("#app-main .division-card"),
       divisionPhoto:box("#app-main .division-card .gs-division-photo"),
       divisionTitle:style("#app-main .division-card h3"),divisionCopy:style("#app-main .division-card p"),
-      columns:getComputedStyle(document.querySelector("#app-main .division-grid")).gridTemplateColumns.trim().split(/\\s+/).length,
+      columns:getComputedStyle(document.querySelector("#app-main .division-grid")).gridTemplateColumns.trim().split(/\s+/).length,
       overflow:document.documentElement.scrollWidth>innerWidth
     };
   });
@@ -1235,7 +1237,7 @@ test("homepage desktop and mobile use compact space without shrinking critical i
         searchVisible:getComputedStyle(document.querySelector(".site-header .header-search")).display!=="none",
         stage:box(".marketplace-photo-stage.gs-home-photo-stage"),
         tiles:[...document.querySelectorAll(".gs-photo-stage-tile")].map(node=>Math.round(node.getBoundingClientRect().height)),
-        divisionColumns:getComputedStyle(document.querySelector(".division-grid")).gridTemplateColumns.trim().split(/\\s+/).length,
+        divisionColumns:getComputedStyle(document.querySelector(".division-grid")).gridTemplateColumns.trim().split(/\s+/).length,
         divisionPhoto:box(".division-card .gs-division-photo"),
         overflow:document.documentElement.scrollWidth>innerWidth
       };
@@ -1254,7 +1256,7 @@ test("homepage desktop and mobile use compact space without shrinking critical i
 test("compact marketplace layout restores tricolour stripe and five registration entry points", async ({ page }) => {
   await openApp(page);
   await expect(page.locator(".gs-utility-strip")).toBeVisible();
-  await expect(page.locator(".site-header")).toHaveCSS("padding-top", "4px");
+  await expect(page.locator(".site-header")).toHaveCSS("padding-top", "2px");
   await expect(page.locator('a[href="#/join"]').first()).toBeVisible();
   await expect(page.locator(".hero h1")).toBeVisible();
   const metrics = await page.locator(".hero h1").evaluate(node => ({
