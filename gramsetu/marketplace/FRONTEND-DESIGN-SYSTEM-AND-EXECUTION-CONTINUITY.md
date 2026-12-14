@@ -139,7 +139,8 @@ The current source branch's image index is authoritative for storefront product 
 | Prior exact-SKU QA previews still decodable | 125 | SKU-specific visual preview only; rights pending |
 | Manual visual relevance previews | 4 | SKU-specific visual preview only; source rights and seller provenance pending |
 | Category references | 1,059 | Product-family/category reference, not exact SKU photography |
-| Generated category illustrations | 8 | Generated fallback, not product photography |\n| Public product records | 1,196 | All have an image candidate |
+| Generated category illustrations | 8 | Generated fallback, not product photography |
+| Public product records | 1,196 | All have an image candidate |
 | Products with no candidate | 0 | — |
 | Browser-undecodable source paths quarantined | 22 | Original paths retained for audit; not active in resolver |
 | Rights-cleared | 0 | Not approved for commercial publishing |
