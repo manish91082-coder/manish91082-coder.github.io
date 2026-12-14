@@ -327,3 +327,47 @@ The 3-division storefront, search/filter/pagination, 55-district discovery, five
 4. Keep production commerce, live seller activation, origin approval, serviceability, territory assignment, payments, orders and payout disabled until separate gates pass.
 
 Guardrails: no TinyFish or paid browser service; no Neon writes or migration 0004 in this frontend phase; do not edit `gramsetu/index.html` or the V7 image pipeline, `gramsetu/CONTINUITY.md`, `gramsetu/status.json` or `NEXT-EXECUTION-1000-IMAGE-PLAN.md`. `production_ready=false`.
+
+
+## Canonical resume point — GramSetu frontend space-efficiency final-v2 — 14 December 2026
+
+Read first: `gramsetu/marketplace/FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md`; then read `gramsetu/PROJECT-MASTER-CONTINUITY.md`, `gramsetu/PROJECT-MASTER-STATUS.json` and `gramsetu/marketplace/QA-REPORT.md`.
+
+Active branch: `gramsetu-front-end-space-efficiency-final-v2`, based on main `abd602ee4834669058288a5ee26a1bbae0b6a21d`. Code checkpoint `a5b18cd9ba044461616ca7d367f3347c481b4454`; first canonical design document commit `99938aa4fa4429b811eb834e3db72f65c9cdd933`. Runs `49290463525` and `49291386764` were cancelled/superseded by documentation commits, not browser-test failures. First action: fetch current branch head and newest Actions run; confirm exact SHA match.
+
+Owner intent: finish the whole frontend with efficient use of space, no duplicate homepage imagery, early category/product discovery, world-class marketplace information architecture without cloning brands, readable cards and complete responsive behavior. Follow the design contract in the canonical document.
+
+Image inventory: 1,196 public products = 125 QA-pass + 4 manual preview-only + 1,059 category references + 8 generated category illustrations. Active index 131 paths; 22 corrupt originals quarantined. Legacy 584 rows / 562 display paths / 21 fallbacks / one generated; QA 28 rows / 23 paths / six fallbacks; V2.6 12 paths; combined union 567. Rights cleared 0; seller photo verified 0; production eligible 0.
+
+Run exact-SHA Desktop + Mobile source QA, inspect logs/artifacts and fix real failures without weakening assertions. Then PR, expected-head merge, Pages deployment and separate live Desktop/Mobile QA. Update continuity/status/QA/prompt after every material checkpoint. Do not touch `gramsetu/index.html`, V7 pipeline, Neon, DB/migrations, TinyFish or backend. Keep `production_ready=false`.
+
+
+## Latest exact resume point — 14 December 2026
+
+Read `gramsetu/marketplace/FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md`, then `gramsetu/PROJECT-MASTER-CONTINUITY.md`, `gramsetu/PROJECT-MASTER-STATUS.json` and `gramsetu/marketplace/QA-REPORT.md`.
+
+Active branch `gramsetu-front-end-space-efficiency-final-v2`; exact head `8305cc28cd5309a084b122d5317c321e52e89e83`; source run `49317023772` pending at the last checkpoint. Earlier run `49310314873` had 117 passed / 5 failed and found five additional undecodable images plus the 117px measured masthead. Those sources are now quarantined; CSS row min-height is 50px instead of 52px; exact-head tests must prove the result.
+
+Current image counts: 117 exact-SKU QA previews + 4 manual relevance previews + 1,067 category refs + 8 generated = 1,196; 123 active index paths; 30 quarantined originals; legacy 584/554/29; QA 28/20/9; V2.6 12; union 559. Rights cleared 0, seller-photo verified 0, production eligible 0.
+
+**First action:** inspect Actions run 49317023772 and ensure its SHA equals the exact active branch head. Diagnose the queue if still pending; then fix genuine tests without lowering targets. Source Desktop + Mobile pass -> PR -> expected-head merge -> exact Pages deploy -> separate live Desktop + Mobile QA. No merge or production claim before these steps. Do not use TinyFish or change V7, Neon, backend, payments, orders or seller verification. Keep `production_ready=false`.
+
+
+## Latest exact resume point — 14 December 2026, 22:10 IST
+
+The owner reopened the interrupted `gram setu new 8` thread and asked to resume the final whole-frontend space-efficiency work, not to propose another redesign. The supplied ChatGPT screenshots show the previous response stuck during generation; the actual repo execution checkpoint was recovered from GitHub.
+
+**Active branch:** `gramsetu-front-end-space-efficiency-final-v2`  
+**Exact code/test SHA:** `62cfa2a752689e1f7b7501310e63b53c2c68a727`  
+**Source Browser QA:** [49320395426](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49320395426) — **122 passed / 0 failed**, Desktop + Mobile Chromium.  
+**Evidence artifact:** [16772556035](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49320395426/artifacts/16772556035).
+
+The branch is 31 commits ahead of main and 0 behind at this checkpoint. The public site still serves old main because final-v2 has not been merged/deployed. Draft PR #13 is a diverged proposal; its 30-image quarantine and product-scope fixes are already reconciled into final-v2. Do not merge PR #13 or create a second competing release. Open one consolidated PR from final-v2, close PR #13 as superseded, merge with an expected-head SHA guard, deploy, then run separate exact-SHA main-source and live Pages Desktop + Mobile QA.
+
+**Homepage layout contract:** compact searchable header; one 3-division editorial photo row; text-first division navigation cards with duplicate photos removed; compact trust strip; category grid; six real product references visible early; locality/district and narrative sections below. Keep product cards readable. Do not add fake ratings, price, stock, shipping, seller verification or checkout claims.
+
+**Density acceptance:** header <=115px, hero <=275px, image stage <=245px, trust strip <=76px, division cards <=160px; 6/8/9 desktop product columns at 1366/1920/2560, minimum 180px card width at 2560; two mobile columns at 390/360; mobile search visible; no horizontal overflow; image and typography readability preserved.
+
+**Image inventory:** 1,196 public products = 117 exact-SKU QA previews + 4 manual visual-relevance previews + 1,067 category references + 8 generated category illustrations. Candidate gaps 0. Active index 123 paths; 30 undecodable originals quarantined and retained as audit evidence. Legacy gallery 584 rows / 554 display paths / 29 fallbacks / one generated; QA gallery 28 rows / 20 paths / 9 fallbacks; V2.6 gallery 12 records with 4 manual previews, 2 provisional, 1 hold, 5 rejected; CRAFT-0038 is not published. Combined display-path union 559. Rights-cleared 0; seller-photo-verified 0; production eligible 0.
+
+**First action in a new chat:** verify latest main/branch/PR/Actions, then open the consolidated PR. Read `gramsetu/marketplace/FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md` before any code changes. Do not touch `gramsetu/index.html`, V7 discovery/dispatcher/workers, Neon, database/migrations, TinyFish or backend. Keep `production_ready=false`.

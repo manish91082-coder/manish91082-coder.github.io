@@ -36,7 +36,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   await page.waitForLoadState("networkidle");
 
   const health = await page.evaluate(async () => {
-    const files = ["./index.html", "./styles.css", "./experience.css", "./app.js", "./experience.js", "./registrations.js", "./catalogue-v0.5.json", "./image-review-manifest.json", "./legacy-hosted-image-manifest.json", "./catalogue-image-index-v1.json", "./registration-payload.schema.json", "./mp-administrative-master-v1.json", "./manifest.webmanifest", "./icon.svg", "./sw.js"];
+    const files = ["./index.html", "./styles.css", "./experience.css", "./app.js", "./experience.js", "./registrations.js", "./catalogue-v0.5.json", "./image-review-manifest.json", "./legacy-hosted-image-manifest.json", "./catalogue-image-index-v1.json", "./v26-image-candidates.json", "./registration-payload.schema.json", "./mp-administrative-master-v1.json", "./manifest.webmanifest", "./icon.svg", "./sw.js"];
     const assets = await Promise.all(files.map(async file => {
       try {
         const response = await fetch(file, { cache: "no-store" });
@@ -288,21 +288,46 @@ test("product cards use a generated illustration instead of a broken image when 
   await expect.poll(()=>image.evaluate(node=>node.naturalWidth)).toBeGreaterThan(0);
 });
 
-test("every current QA and legacy preview image path returns a valid response", async ({ page }) => {
-  test.setTimeout(180000);
+test("all public, legacy, QA and V2.6 image assets are reachable and browser-decodable", async ({ page }) => {
+  test.setTimeout(240000);
   await openApp(page);
-  const paths=await page.evaluate(async()=>{
-    const [review,legacy]=await Promise.all([
+  const inventory=await page.evaluate(async()=>{
+    const [review,legacy,v26,index]=await Promise.all([
       fetch("./image-review-manifest.json",{cache:"no-store"}).then(response=>response.json()),
-      fetch("./legacy-hosted-image-manifest.json",{cache:"no-store"}).then(response=>response.json())
+      fetch("./legacy-hosted-image-manifest.json",{cache:"no-store"}).then(response=>response.json()),
+      fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json()),
+      fetch("./catalogue-image-index-v1.json",{cache:"no-store"}).then(response=>response.json())
     ]);
-    return [...new Set([...(review.assets||[]).map(asset=>asset.file),...(legacy.assets||[]).map(asset=>asset.image_path)].filter(Boolean))];
+    const cataloguePaths=[...new Set((index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src)).filter(Boolean))];
+    const legacyPaths=[...new Set((legacy.assets||[]).map(asset=>asset.image_path).filter(Boolean))];
+    const reviewPaths=[...new Set((review.assets||[]).map(asset=>asset.file).filter(Boolean))];
+    const v26Paths=[...new Set((v26.assets||[]).map(asset=>asset.file).filter(Boolean))];
+    const paths=[...new Set([...cataloguePaths,...legacyPaths,...reviewPaths,...v26Paths])];
+    return {
+      paths,
+      counts:{
+        publicCatalogueRows:(index.records||[]).length,catalogueUniquePaths:cataloguePaths.length,
+        legacyRows:(legacy.assets||[]).length,legacyUniquePaths:legacyPaths.length,
+        legacyCategoryFallbacks:(legacy.assets||[]).filter(asset=>asset.image_display_status==="CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE").length,
+        legacyGeneratedIllustrations:(legacy.assets||[]).filter(asset=>!asset.image_path||asset.image_display_status==="GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE").length,
+        legacyUndisplayable:(legacy.assets||[]).filter(asset=>!asset.image_path&&asset.image_display_status!=="GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE").length,
+        qaRows:(review.assets||[]).length,qaUniquePaths:reviewPaths.length,
+        qaCategoryFallbacks:(review.assets||[]).filter(asset=>asset.image_display_status==="CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE").length,
+        v26Rows:(v26.assets||[]).length,v26UniquePaths:v26Paths.length,unionUniquePaths:paths.length
+      }
+    };
   });
-  expect(paths.length).toBeGreaterThanOrEqual(581);
-  const failures=[];
-  const decodeFailures=[];
-  for(let offset=0;offset<paths.length;offset+=20){
-    const batch=paths.slice(offset,offset+20);
+  expect(inventory.counts).toEqual({
+    publicCatalogueRows:1196,catalogueUniquePaths:123,
+    legacyRows:584,legacyUniquePaths:554,legacyCategoryFallbacks:29,
+    legacyGeneratedIllustrations:1,legacyUndisplayable:0,
+    qaRows:28,qaUniquePaths:20,qaCategoryFallbacks:9,
+    v26Rows:12,v26UniquePaths:12,unionUniquePaths:559
+  });
+  const paths=inventory.paths;
+  const failures=[],decodeFailures=[];
+  for(let offset=0;offset<paths.length;offset+=16){
+    const batch=paths.slice(offset,offset+16);
     await Promise.all(batch.map(async path=>{
       const url=new URL(path,page.url()).toString();
       try{
@@ -319,6 +344,24 @@ test("every current QA and legacy preview image path returns a valid response", 
   }
   expect(failures,JSON.stringify(failures.slice(0,50),null,2)).toEqual([]);
   expect(decodeFailures,JSON.stringify(decodeFailures.slice(0,50),null,2)).toEqual([]);
+  const fallbackStatus=await page.evaluate(async()=>{
+    const [legacy,review]=await Promise.all([
+      fetch("./legacy-hosted-image-manifest.json",{cache:"no-store"}).then(r=>r.json()),
+      fetch("./image-review-manifest.json",{cache:"no-store"}).then(r=>r.json())
+    ]);
+    return {
+      legacy:["KBR-06-012","KBR-06-013","KBR-06-014","CRAFT-0019","CRAFT-0020"].map(sku=>{
+        const x=(legacy.assets||[]).find(a=>a.sku===sku);
+        return x&&{sku,path:x.image_path,original:x.original_image_path,status:x.image_display_status,sourceSku:x.display_source_sku};
+      }),
+      review:["KBR-06-012","KBR-06-013","KBR-06-014"].map(sku=>{
+        const x=(review.assets||[]).find(a=>a.sku===sku);
+        return x&&{sku,path:x.file,original:x.original_file,status:x.image_display_status,sourceSku:x.display_source_sku};
+      })
+    };
+  });
+  expect(fallbackStatus.legacy.every(x=>x&&x.status==="CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE"&&x.original&&x.original!==x.path&&x.sourceSku)).toBe(true);
+  expect(fallbackStatus.review.every(x=>x&&x.status==="CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE"&&x.original&&x.original!==x.path&&x.sourceSku==="KBR-06-001")).toBe(true);
 });
 
 test("visible product and division images have valid sources and useful alternative text", async ({ page }) => {
@@ -384,22 +427,41 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
     if (!response.ok) throw new Error("image index HTTP " + response.status);
     const index = await response.json();
     const records = index.records || [];
+    const generated = records.filter(record => record.image_type === "GENERATED_CATEGORY_ILLUSTRATION");
     return {
       summary:index.summary,
+      quarantinedPaths:index.decode_rejected_source_paths || [],
       recordCount:records.length,
-      missing:records.filter(record => !record.primary_src || !Array.isArray(record.sources) || !record.sources.length).map(record => record.id),
+      missing:records.filter(record => {
+        const hasSources = Array.isArray(record.sources) && record.sources.some(source => !!source.src);
+        const usesGeneratedIllustration = record.image_type === "GENERATED_CATEGORY_ILLUSTRATION" && hasSources;
+        return !usesGeneratedIllustration && (!record.primary_src || !hasSources);
+      }).map(record => record.id),
+      generatedIllustrations:generated.map(record => ({id:record.id,sourceCount:(record.sources||[]).length,reason:record.generated_illustration_reason})),
       uniqueSources:[...new Set(records.flatMap(record => (record.sources || []).map(source => source.src)).filter(Boolean))]
     };
   });
   expect(audit.recordCount).toBe(1196);
-  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(144);
-  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1048);
-  expect(audit.summary.decode_rejected_image_sources).toBe(3);
+  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(117);
+  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1067);
+  expect(audit.summary.public_products_using_generated_category_illustration).toBe(8);
+  expect(audit.summary.decode_rejected_image_sources).toBe(30);
+  expect(audit.summary.decode_rejected_exact_sku_previews).toBe(30);
+  expect(audit.summary.decode_fallback_records).toBe(181);
+  expect(audit.summary.indexed_unique_image_paths).toBe(123);
   expect(audit.summary.public_products_with_manual_visual_review_sku_preview).toBe(4);
   expect(audit.summary.public_products_without_any_candidate).toBe(0);
   expect(audit.summary.rights_cleared).toBe(0);
   expect(audit.summary.seller_photo_verified).toBe(0);
   expect(audit.summary.production_eligible).toBe(0);
+  expect(audit.generatedIllustrations).toHaveLength(8);
+  expect(audit.generatedIllustrations.every(record => record.sourceCount > 0 && !!record.reason)).toBe(true);
+  expect(audit.generatedIllustrations.map(record => record.id).sort()).toEqual(["FRD-042","FRD-043","FRD-044","FRD-045","FRD-046","FRD-047","FRD-048","FRD-049"]);
+  expect(audit.quarantinedPaths).toHaveLength(30);
+  expect(audit.uniqueSources.some(path => audit.quarantinedPaths.includes(path))).toBe(false);
+  const fiveAdditionalRejected=["../qa-pass-images/KBR-06-012.webp","../qa-pass-images/KBR-06-013.webp","../qa-pass-images/KBR-06-014.webp","../batch60-review-images/CRAFT-0019.webp","../batch60-review-images/CRAFT-0020.webp"];
+  expect(audit.quarantinedPaths).toEqual(expect.arrayContaining(fiveAdditionalRejected));
+  expect(audit.uniqueSources.some(path=>fiveAdditionalRejected.includes(path))).toBe(false);
   expect(audit.missing).toEqual([]);
   const failures = [];
   for (let offset = 0; offset < audit.uniqueSources.length; offset += 16) {
@@ -447,7 +509,7 @@ test("catalogue images are precached and remain available offline outside the ma
     const index=await indexResponse.json();
     const urls=[...new Set((index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src)).filter(Boolean))]
       .map(source=>new URL(source,location.href).href);
-    const cache=await caches.open("gramsetu-ui-v8-v26-review-and-catalogue");
+    const cache=await caches.open("gramsetu-ui-v9-space-efficiency-image-audit");
     const missing=[];
     for(const url of urls){if(!await cache.match(url))missing.push(url);}
     return {
@@ -458,11 +520,11 @@ test("catalogue images are precached and remain available offline outside the ma
       catalogueUrl:new URL("./catalogue-v0.5.json",location.href).href
     };
   });
-  expect(audit.total).toBe(150);
+  expect(audit.total).toBe(123);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
-    const cache=await caches.open("gramsetu-ui-v8-v26-review-and-catalogue");
+    const cache=await caches.open("gramsetu-ui-v9-space-efficiency-image-audit");
     const urls=(manifest.assets||[]).map(asset=>new URL(asset.file,location.href).href);
     const missing=[];
     for(const url of urls)if(!await cache.match(url))missing.push(url);
@@ -930,7 +992,7 @@ test("GramSetu brand logo, approved palette and product photography appear on th
     await expect(img).toHaveJSProperty("complete", true);
     await expect.poll(() => img.evaluate(node => node.naturalWidth)).toBeGreaterThan(0);
   }
-  await expect(page.locator(".division-card .gs-division-photo img")).toHaveCount(3);
+  await expect(page.locator(".division-card .gs-division-photo img")).toHaveCount(0);
 
   for (const division of ["village-origin", "local-food", "arts-crafts"]) {
     await page.evaluate(id => { location.hash = "#/browse/" + id; }, division);
@@ -988,6 +1050,25 @@ test("legacy 584-image Operations library searches, paginates and preserves unma
   await expect(page.locator(".gs-modal")).toContainText("Rights");
   await expect(page.locator(".gs-modal")).toContainText("UNKNOWN");
   await expect(page.locator(".gs-modal")).toContainText("Seller photo verified");
+  await page.locator(".gs-modal [data-gs-close]").click();
+  await expect(page.locator(".gs-modal")).toHaveCount(0);
+  await screen.locator("[data-gs-legacy-search]").fill("KBR-06-005");
+  const fallbackCard=screen.locator("[data-gs-legacy-image-card]");
+  await expect(fallbackCard).toHaveCount(1);
+  await expect(fallbackCard).toHaveAttribute("data-image-display-status","CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE");
+  await expect(fallbackCard).toContainText("Category reference fallback");
+  await fallbackCard.locator('[data-gs-action="legacy-image-preview"]').click();
+  await expect(page.locator(".gs-modal")).toContainText("Original failed image");
+  await expect(page.locator(".gs-modal")).toContainText("Category reference fallback");
+  await page.locator(".gs-modal [data-gs-close]").click();
+  for (const sku of ["KBR-01-086","OPP-0096","CRAFT-0003"]) {
+    await screen.locator("[data-gs-legacy-search]").fill(sku);
+    const quarantinedCard=screen.locator("[data-gs-legacy-image-card]");
+    await expect(quarantinedCard).toHaveCount(1);
+    await expect(quarantinedCard).toHaveAttribute("data-image-display-status","CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE");
+    await expect(quarantinedCard).toContainText("Category reference fallback");
+    await expect(quarantinedCard.locator("img")).toHaveAttribute("src",new RegExp("KBR-01-002|KBR-02-013|CRAFT-0001"));
+  }
 });
 
 
@@ -1160,7 +1241,7 @@ test("workspace registration tabs open the same complete application wizards", a
 test("compact marketplace layout restores tricolour stripe and five registration entry points", async ({ page }) => {
   await openApp(page);
   await expect(page.locator(".gs-utility-strip")).toBeVisible();
-  await expect(page.locator(".site-header")).toHaveCSS("padding-top", "4px");
+  await expect.poll(() => page.locator(".site-header").evaluate(node => getComputedStyle(node, "::before").height)).toBe("3px");
   await expect(page.locator('a[href="#/join"]').first()).toBeVisible();
   await expect(page.locator(".hero h1")).toBeVisible();
   const metrics = await page.locator(".hero h1").evaluate(node => ({
@@ -1461,6 +1542,45 @@ test("service-only catalogue reference does not gain a product detail listing", 
   await expect(page.getByRole("heading", { name: "यह रास्ता अभी उपलब्ध नहीं है" })).toBeVisible();
 });
 
+
+test("desktop homepage uses space efficiently and reveals category/product discovery earlier", async ({ page }) => {
+  await page.setViewportSize({width:1366,height:768});
+  await openApp(page);
+  await expect.poll(() => page.locator(".marketplace-photo-stage .gs-photo-stage-tile img").count(), {timeout:15000}).toBe(3);
+  const metrics=await page.evaluate(()=>{
+    const box=selector=>{
+      const node=document.querySelector(selector);
+      if(!node)return null;
+      const rect=node.getBoundingClientRect();
+      return {top:Math.round(rect.top),height:Math.round(rect.height)};
+    };
+    return {
+      header:box(".site-header"),hero:box(".hero"),stage:box(".marketplace-photo-stage"),
+      trust:box(".trust-strip"),
+      divisionCards:[...document.querySelectorAll(".division-card")].map(node=>Math.round(node.getBoundingClientRect().height)),
+      duplicateDivisionPhotos:document.querySelectorAll(".division-card .gs-division-photo img").length,
+      duplicateCategoryPhotos:document.querySelectorAll(".home-category-discovery .gs-category-photo").length,
+      stageImages:document.querySelectorAll(".marketplace-photo-stage .gs-photo-stage-tile img").length,
+      categoryTop:box(".home-category-discovery")?.top,
+      productTop:box(".home-product-discovery")?.top,
+      productCards:document.querySelectorAll(".home-product-discovery .product-card").length
+    };
+  });
+  expect(metrics.header.height,"compact sticky header").toBeLessThanOrEqual(115);
+  expect(metrics.hero.height,"compact hero row").toBeLessThanOrEqual(275);
+  expect(metrics.stage.height,"single editorial image surface").toBeLessThanOrEqual(245);
+  expect(metrics.trust.height,"compact trust row").toBeLessThanOrEqual(76);
+  expect(metrics.divisionCards).toHaveLength(3);
+  expect(Math.max(...metrics.divisionCards),"text-first division cards").toBeLessThanOrEqual(160);
+  expect(metrics.duplicateDivisionPhotos).toBe(0);
+  expect(metrics.duplicateCategoryPhotos).toBe(0);
+  expect(metrics.stageImages).toBe(3);
+  expect(metrics.categoryTop,"category discovery starts within the first viewport").toBeLessThanOrEqual(740);
+  expect(metrics.productTop,"source catalogue examples appear early after category discovery").toBeLessThanOrEqual(1100);
+  expect(metrics.productCards,"homepage shows source catalogue examples").toBe(6);
+  await expect(page.locator(".home-product-discovery")).toContainText("verified seller listings");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
 
 test("premium homepage uses an editorial three-division catalogue photo stage", async ({ page }) => {
   await openApp(page);

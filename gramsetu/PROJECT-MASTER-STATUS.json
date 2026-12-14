@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.11",
+  "status_version": "0.5.13",
   "status_date": "2026-12-14",
-  "overall_status": "PR11_IMAGE_COVERAGE_AND_DENSITY_RELEASE_MERGED_AND_LIVE; SOURCE_AND_LIVE_114_OF_114_PASS; AXE_19_DESKTOP_AND_19_MOBILE_ZERO_VIOLATIONS; FRONTEND_SIMULATION_ONLY; P2_004_MANUAL_ACCEPTANCE_PENDING; BACKEND_NOT_CONNECTED; V7_RETRY_DISPATCHER_FAILS_CLOSED_PENDING_EXACT_SHA_PREFLIGHT; PRODUCTION_READY_FALSE",
+  "overall_status": "PR12_IMAGE_SURFACING_MERGED_AND_LIVE_120_OF_120; FRONTEND_SPACE_EFFICIENCY_FINAL_V2_EXACT_HEAD_8305CC28_SOURCE_QA_PENDING; 30_UNDECODABLE_ORIGINALS_QUARANTINED; BACKEND_NOT_CONNECTED; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -322,13 +322,15 @@
     "P2-004 owner-led manual acceptance remains pending: physical Android/iOS, WebKit/Safari, screen reader, keyboard/focus, reduced motion and touch-target review.",
     "Production backend is not connected: auth, server-side registration intake, RBAC/RLS, private evidence storage and audit lifecycle remain unimplemented.",
     "GramSetu V7 retry dispatcher run 49127602981 failed closed because no successful exact-SHA code preflight was found for checked-out SHA de804b37b552df716ab504d3154279592b9b7f7d. No retry batch was dispatched.",
-    "Image rights-cleared, seller-photo-verified and production-eligible image counts remain zero as recorded in existing project governance."
+    "Image rights-cleared, seller-photo-verified and production-eligible image counts remain zero as recorded in existing project governance.",
+    "Final-v2 frontend exact-head source Desktop + Mobile QA remains pending/queued on SHA 8305cc28cd5309a084b122d5317c321e52e89e83; no PR, merge, deployment or live acceptance exists for this branch."
   ],
   "next_execution": [
     "P2-004: perform owner-led manual UX acceptance on real Android/iOS and Safari/WebKit with keyboard, screen reader, focus, reduced-motion and touch-target checklist; record findings as manual evidence, never synthetic pass.",
     "V7: resolve exact-SHA preflight dependency safely; confirm the intended current main SHA, run the required V7 Code Preflight on that exact SHA, inspect result, then re-run bounded zero-cost retry dispatcher. Keep 20-worker cap and existing review-only media policy.",
     "Backend: after P2-004 scope acceptance, prepare isolated backend implementation plan and security threat model; do not connect frontend writes until auth, RLS/RBAC, server validation, idempotency, audit and private evidence policies are implemented and reviewed.",
-    "Preserve boundaries: do not modify gramsetu/index.html, V7 manifests/workers, Neon orchestration, migration 0004 or frontend design palette during this audit checkpoint."
+    "Preserve boundaries: do not modify gramsetu/index.html, V7 manifests/workers, Neon orchestration, migration 0004 or frontend design palette during this audit checkpoint.",
+    "GramSetu final-v2: inspect exact-head browser run 49317023772; resolve runner/queue or genuine test failures without weakening thresholds; after source pass create PR, merge using expected-head SHA, verify exact-SHA Pages deployment and separate live Desktop + Mobile QA."
   ],
   "decisions": [
     {
@@ -389,7 +391,8 @@
     "11 Dec 2026: legacy image-operations dashboard SHA 41821316795ecbf3a7d82af4286c28c212b26043 unchanged; image pipeline workstream remains isolated and unmodified.",
     "13 Dec 2026: MP administrative master and compact dashboard update validated on feature branch e1209fb8fba980297c1b8f59eeabccf8efd38f83 with Playwright 106/106 and Axe 19 Desktop + 19 Mobile routes / zero violations. PR and live Pages checks remain pending; no production readiness claim.",
     "13 Dec 2026: PR #10 merged MP LGD master and compact role dashboards as 1dfc82031e7ea0f4858e00f09c220df2efc1b5a1. Pages deployment 49129511615 succeeded; source QA 49129512941 and live Pages QA 49129512862 both passed 106/106; artifacts 16683035900 / 16682682612; source and live Axe 19 Desktop + 19 Mobile routes, zero violations.",
-    "14 Dec 2026: PR #11 image coverage + responsive information-density release merged to main at 36218cdd2bf87068f0d0e3a1d2b81f826e887d24. Pages deployment 49245405262 succeeded; source 49245407594 and live Pages 49245407674 each passed 114/114; source/live Axe audits each report 19 Desktop + 19 Mobile routes with zero violations. 1,196/1,196 public products have an image candidate (149 exact-SKU previews + 1,047 category references); 149/149 image paths precached offline. Image rights/seller verification/production eligibility remain zero. P2-004, backend and separate V7 exact-SHA preflight gates remain open."
+    "14 Dec 2026: PR #11 image coverage + responsive information-density release merged to main at 36218cdd2bf87068f0d0e3a1d2b81f826e887d24. Pages deployment 49245405262 succeeded; source 49245407594 and live Pages 49245407674 each passed 114/114; source/live Axe audits each report 19 Desktop + 19 Mobile routes with zero violations. 1,196/1,196 public products have an image candidate (149 exact-SKU previews + 1,047 category references); 149/149 image paths precached offline. Image rights/seller verification/production eligibility remain zero. P2-004, backend and separate V7 exact-SHA preflight gates remain open.",
+    "14 Dec 2026 final-v2 frontend: current feature head 8305cc28cd5309a084b122d5317c321e52e89e83; source run 49317023772 pending at documentation checkpoint. Five additional decode-failed originals quarantined; total 30. Current image counts: 117 QA-pass exact SKU + 4 manual previews + 1,067 category refs + 8 generated = 1,196; index 123 paths; legacy 584/554/29 fallbacks; QA 28/20/9; V2.6 12; union 559. Desktop masthead CSS row reduced 52px->50px to target outer header <=115px; exact browser measurement pending. No PR/deployment/live QA for this release; production_ready=false."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
@@ -1721,6 +1724,160 @@
       "Preserve network-first catalogue refreshes"
     ],
     "preview_boundary": "All visuals remain preview-only. The 1,047 category references are not exact SKU photographs. No checkout, orders, payments, authenticated onboarding or production backend is enabled.",
+    "production_ready": false
+  },
+  "frontend_space_efficiency_release": {
+    "date": "2026-12-14",
+    "status": "EXACT_HEAD_SOURCE_QA_PENDING",
+    "canonical_document": "gramsetu/marketplace/FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md",
+    "active_branch": "gramsetu-front-end-space-efficiency-final-v2",
+    "main_base_sha": "abd602ee4834669058288a5ee26a1bbae0b6a21d",
+    "latest_code_checkpoint_sha": "8305cc28cd5309a084b122d5317c321e52e89e83",
+    "first_design_doc_commit": "99938aa4fa4429b811eb834e3db72f65c9cdd933",
+    "superseded_source_runs": [
+      49290463525,
+      49291386764
+    ],
+    "source_browser_run_id": 49317023772,
+    "source_browser_status": "PENDING_QUEUED_ON_EXACT_HEAD",
+    "pull_request": null,
+    "pages_deployment": null,
+    "live_browser_run": null,
+    "design_goals": [
+      "One three-division editorial strip; text-first division cards; no duplicate homepage category/division imagery.",
+      "Bring category and six source-backed catalogue examples forward.",
+      "Compact readable header, hero, lists and product cards.",
+      "6/8/9 desktop columns at 1366/1920/2560 with >=180px cards at 2560; two mobile columns at 360/390; no horizontal overflow.",
+      "Preserve five registration journeys, six workspaces, 12 Operations tabs and existing routes."
+    ],
+    "image_coverage": {
+      "catalogue_records": 1197,
+      "service_records_excluded": 1,
+      "public_products": 1196,
+      "qa_pass_sku_preview": 117,
+      "manual_visual_relevance_preview": 4,
+      "category_reference": 1067,
+      "generated_category_illustration": 8,
+      "missing_candidate": 0,
+      "active_catalogue_index_paths": 123,
+      "undecodable_original_sources_quarantined": 30,
+      "legacy_gallery_records": 584,
+      "legacy_unique_display_paths": 554,
+      "legacy_category_fallbacks": 29,
+      "legacy_generated_illustrations": 1,
+      "qa_gallery_records": 28,
+      "qa_unique_display_paths": 20,
+      "qa_gallery_fallbacks": 9,
+      "v26_gallery_candidates": 12,
+      "v26_published_paths": 12,
+      "combined_unique_display_paths": 559,
+      "rights_cleared": 0,
+      "seller_photo_verified": 0,
+      "production_eligible": 0
+    },
+    "changed_files": [
+      "gramsetu/marketplace/FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md",
+      "gramsetu/marketplace/app.js",
+      "gramsetu/marketplace/experience.js",
+      "gramsetu/marketplace/experience.css",
+      "gramsetu/marketplace/catalogue-image-index-v1.json",
+      "gramsetu/marketplace/legacy-hosted-image-manifest.json",
+      "gramsetu/marketplace/image-review-manifest.json",
+      "gramsetu/marketplace/v26-image-candidates.json",
+      "gramsetu/marketplace/sw.js",
+      "gramsetu/marketplace/e2e/marketplace.spec.cjs",
+      ".github/workflows/gramsetu-marketplace-browser-e2e.yml",
+      ".github/workflows/gramsetu-marketplace-live-pages-e2e.yml",
+      "gramsetu/PROJECT-MASTER-CONTINUITY.md",
+      "gramsetu/PROJECT-MASTER-STATUS.json",
+      "gramsetu/marketplace/QA-REPORT.md",
+      "gramsetu/marketplace/CONTINUE-PROMPT.md"
+    ],
+    "next_action": "Inspect source run 49317023772 against exact head 8305cc28cd5309a084b122d5317c321e52e89e83; diagnose queue or genuine test failures. Only after source Desktop+Mobile pass create scoped PR, merge with expected-head SHA, deploy Pages and run separate live QA.",
+    "production_ready": false,
+    "previous_intermediate_source_run_id": 49316999755,
+    "previous_intermediate_source_run_status": "IN_PROGRESS_WITH_NO_JOB_LOGS_RETURNED",
+    "previous_completed_source_run_id": 49310314873,
+    "previous_completed_source_result": "117_PASSED_5_FAILED",
+    "current_test_failures": [
+      "Prior run 49310314873 measured header 117px against the 115px cap; current CSS row min-height reduced from 52px to 50px; exact-head remeasurement pending.",
+      "Prior run 49310314873 found five HTTP-200 WebP sources that failed Chromium Image.decode(); all five originals are now quarantined and fallback manifests updated."
+    ]
+  },
+  "final_v2_frontend_release": {
+    "status": "SOURCE_QA_PASS_PR_PENDING",
+    "repository": "manish91082-coder/manish91082-coder.github.io",
+    "main_base_sha": "abd602ee4834669058288a5ee26a1bbae0b6a21d",
+    "branch": "gramsetu-front-end-space-efficiency-final-v2",
+    "exact_tested_sha": "62cfa2a752689e1f7b7501310e63b53c2c68a727",
+    "source_browser_run": 49320395426,
+    "source_browser_result": "122_PASSED_0_FAILED",
+    "source_browser_artifact_id": 16772556035,
+    "branch_ahead_of_main": 31,
+    "branch_behind_main": 0,
+    "pr": null,
+    "pages_deployment_run": null,
+    "live_browser_run": null,
+    "publication_state": "NOT_MERGED_NOT_DEPLOYED_MAIN_STILL_SERVES_PREVIOUS_LAYOUT",
+    "homepage_space_efficiency": {
+      "one_three_division_photo_stage": true,
+      "duplicate_division_photos": 0,
+      "duplicate_home_category_photos": 0,
+      "text_first_division_cards": true,
+      "category_and_six_product_examples_moved_earlier": true,
+      "header_max_height_px": 115,
+      "hero_max_height_px": 275,
+      "image_stage_max_height_px": 245,
+      "trust_strip_max_height_px": 76,
+      "division_card_max_height_px": 160,
+      "desktop_product_columns": {
+        "1366": 6,
+        "1920": 8,
+        "2560": 9
+      },
+      "mobile_product_columns": {
+        "360": 2,
+        "390": 2
+      },
+      "mobile_search_visible": true,
+      "horizontal_overflow": false
+    },
+    "catalogue_images": {
+      "public_products": 1196,
+      "exact_sku_qa_previews": 117,
+      "manual_visual_relevance_previews": 4,
+      "category_references": 1067,
+      "generated_category_illustrations": 8,
+      "missing_candidates": 0,
+      "active_index_paths": 123,
+      "undecodable_originals_quarantined": 30,
+      "legacy_gallery_rows": 584,
+      "legacy_unique_display_paths": 554,
+      "legacy_category_reference_fallbacks": 29,
+      "legacy_generated_illustrations": 1,
+      "qa_gallery_rows": 28,
+      "qa_unique_display_paths": 20,
+      "qa_fallbacks": 9,
+      "v26_gallery_candidates": 12,
+      "v26_manual_relevant_preview_only": 4,
+      "v26_provisional": 2,
+      "v26_hold": 1,
+      "v26_rejected": 5,
+      "combined_unique_display_path_union": 559,
+      "service_worker_cache": "gramsetu-ui-v9-space-efficiency-image-audit",
+      "rights_cleared": 0,
+      "seller_photo_verified": 0,
+      "production_eligible": 0
+    },
+    "superseded_draft_pr": 13,
+    "next_actions": [
+      "Open one consolidated final-v2 PR to main.",
+      "Close draft PR #13 as superseded; do not merge it separately.",
+      "Merge with expected-head SHA.",
+      "Verify exact-SHA GitHub Pages deployment.",
+      "Pass separate main-source and live Pages Desktop + Mobile Chromium QA.",
+      "Update continuity/status/QA/continue-prompt with final release evidence."
+    ],
     "production_ready": false
   }
 }

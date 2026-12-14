@@ -570,3 +570,115 @@ The storefront is published as a frontend simulation only. No authentication, se
 
 ### Pending
 Source browser run [49282732297](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49282732297) must be inspected for exact final head, all Desktop/Mobile results and artifacts. Do not claim acceptance until it completes successfully. PR, Pages deployment and live Pages QA are not yet done for this branch.
+
+
+## Final-v2 frontend space-efficiency — consolidated clean branch checkpoint · 14 December 2026
+
+**Status: SOURCE QA PENDING — not merged or deployed.** Canonical design and resume contract: `gramsetu/marketplace/FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md`.
+
+### Design and scope
+- Active clean branch: `gramsetu-front-end-space-efficiency-final-v2`; base main `abd602ee4834669058288a5ee26a1bbae0b6a21d`.
+- One three-division editorial photo stage; text-first division cards; no repeated homepage category photos; compact header/hero; early category and six source-backed products; service-only MP-0030 remains excluded.
+- Density contract: 6/8/9 desktop columns at 1366/1920/2560, minimum 180px at 2560, two mobile columns at 360/390, no horizontal overflow.
+
+### Source image truth
+- 1,196 public products: 125 QA-pass SKU previews + 4 manually relevant preview-only SKU candidates + 1,059 category references + 8 generated category illustrations; zero missing candidates.
+- Active image index 131 paths; 22 undecodable original paths quarantined.
+- Legacy Operations gallery 584 rows / 562 unique display paths / 21 category-reference fallbacks / one generated illustration.
+- QA review gallery 28 rows / 23 unique paths / six fallbacks. V2.6 gallery 12 published candidate paths. Total combined unique display-path union 567.
+- Rights-cleared 0; seller-photo-verified 0; production-eligible 0.
+
+### Current branch runs
+- Code checkpoint `a5b18cd9ba044461616ca7d367f3347c481b4454`; first design-document commit `99938aa4fa4429b811eb834e3db72f65c9cdd933`.
+- Run `49290463525` was cancelled after continuity docs changed the branch; it is not a failure.
+- Run `49291386764` started on the pre-consolidation doc head and is superseded by this consolidated documentation commit. Inspect the newest Actions run and verify its SHA equals the current branch head; do not claim acceptance until it completes.
+- No PR, Pages deployment or live browser QA yet exists for final-v2.
+
+Next: exact-head source Desktop + Mobile QA -> fix genuine failures without weakening tests -> scoped PR -> expected-head merge -> exact-SHA Pages deployment -> separate live Desktop + Mobile QA. Keep `production_ready=false`.
+
+
+## Frontend space-efficiency final-v2 — latest source and image-integrity checkpoint, 14 December 2026
+
+**Status: SOURCE QA PENDING on exact branch head. Not merged, deployed or live-accepted.**
+
+### Owner requirement and layout architecture
+The owner supplied published-storefront screenshots showing repeated hero/division image surfaces and excessive vertical spacing. The requested correction is a world-class marketplace discovery architecture informed by Amazon/Alibaba-style principles without cloning:
+- compact utility/header/navigation with prominent search;
+- one three-division editorial image row;
+- text-first division cards with repeated photos removed;
+- compact trust/evidence strip;
+- category grid and six real catalogue examples moved forward;
+- locality/district discovery after product discovery;
+- readable product cards and responsive density, without fake ratings, stock, prices or seller claims.
+
+### Implemented space-efficiency changes
+- Homepage retains one three-image editorial stage; duplicate division and category photos are suppressed.
+- Division cards are navigation cards without repeated large images.
+- Category grid and six real catalogue examples appear earlier; service-only MP-0030 remains excluded from product listings.
+- CSS final desktop masthead row is now 50px; acceptance remains measured outer header <=115px at 1366px.
+- Responsive contract remains 6/8/9 desktop product columns at 1366/1920/2560, >=180px card at 2560, two mobile columns at 360/390, visible search and zero horizontal overflow.
+- Text/card/image-size acceptance thresholds remain unchanged.
+
+### Browser-discovered image failures and corrections
+Run [49310314873](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49310314873) on SHA `d09d3ba3763e2b9fab5e45ec0a86c3c27690d2e6` completed with 117 passed / 5 failed. It found five additional WebP sources returning HTTP responses but failing Chromium `Image.decode()`:
+- `KBR-06-012.webp`, `KBR-06-013.webp`, `KBR-06-014.webp`
+- `CRAFT-0019.webp`, `CRAFT-0020.webp`
+
+The current branch quarantines these five alongside the prior 25 rejected originals. Original paths remain in audit evidence. Public/Operations displays use existing category references, never a false exact-SKU photo. CRAFT-0017 and CRAFT-0018 no longer use the failed CRAFT-0019 image as a secondary reference. Legacy and QA manifests preserve original failed paths and carry explicit fallback labels/source-SKU metadata.
+
+### Reconciled catalogue and image inventory
+- Public catalogue: 1,196 records.
+- 117 prior exact-SKU QA previews still browser-decodable.
+- 4 manual visual relevance previews; rights and seller provenance pending.
+- 1,067 category references.
+- 8 generated category illustrations.
+- Zero candidate gaps.
+- Active image index: 123 distinct paths.
+- Undecodable originals quarantined: 30.
+- Legacy Operations gallery: 584 records, 554 unique display paths, 29 category-reference fallbacks and one generated illustration.
+- QA review gallery: 28 records, 20 unique display paths and 9 fallbacks.
+- V2.6 review gallery: 12 aggregate-published paths; four manual relevance previews, two provisional, one product-form hold and five rejected.
+- Combined display-path union: 559.
+- Rights-cleared 0; seller-photo-verified 0; production-eligible 0.
+
+### Current source QA state
+- Active branch: `gramsetu-front-end-space-efficiency-final-v2`.
+- Exact branch head: `8305cc28cd5309a084b122d5317c321e52e89e83`.
+- Latest exact-head source run [49317023772](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49317023772): PENDING at the time of this report update.
+- Intermediate run [49316999755](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49316999755) was in progress on an earlier manifest-only SHA and exposed no job steps/logs; it is not acceptance evidence.
+- Earlier failures remain recorded; do not turn an in-progress/pending status into a pass.
+
+### Next action
+Inspect run 49317023772 and confirm its SHA equals the exact current branch head. If it completes, inspect every failure and browser artifact. If runner/concurrency remains stuck without job logs, record that blocker and diagnose Actions queue state. Only after exact-head source Desktop + Mobile success should a non-draft PR be opened, merged with expected-head SHA, deployed to Pages and checked in a separate live Desktop + Mobile workflow.
+
+### Boundaries
+Marketplace frontend only. No changes to the separate `gramsetu/index.html` dashboard, V7 discovery/dispatcher/workers, Neon, migrations, TinyFish, authentication, backend, registration writes, checkout, orders, payments or seller verification. Keep `production_ready=false`. Physical Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target review remain owner-led manual gates.
+
+
+---
+
+## Final-v2 homepage space-efficiency and image-integrity source acceptance — 14 December 2026
+
+**Branch:** `gramsetu-front-end-space-efficiency-final-v2`  
+**Exact code/test SHA:** `62cfa2a752689e1f7b7501310e63b53c2c68a727`  
+**Source browser run:** [49320395426](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49320395426) — **122 passed / 0 failed** across Desktop Chromium + Mobile Chromium.  
+**Artifact:** [16772556035](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49320395426/artifacts/16772556035).
+
+### Homepage and marketplace density delivered on tested branch
+- One editorial stage with the three division photos. No duplicate division photos in text-first division cards; homepage category-tile photos are also suppressed.
+- Compact trust/evidence strip; three text-first division navigation cards; category discovery and six source-backed product examples moved forward, followed by district/locality and supporting story sections.
+- Header <=115px, hero <=275px, image stage <=245px, trust strip <=76px and division cards <=160px at the 1366×768 acceptance viewport.
+- Product grid: 6/8/9 columns at 1366/1920/2560; >=180px card width at 2560; 2 columns at mobile 390/360; visible search and no horizontal overflow.
+- Existing routes, five registration journeys, six workspaces and Operations modules remain covered by the 122-test suite.
+
+### Image integrity on tested branch
+- 1,196 public products: 117 browser-decodable exact-SKU QA previews + 4 manual visual-relevance previews + 1,067 category references + 8 generated category illustrations; zero missing candidates.
+- Active catalogue index: 123 image paths; 30 undecodable originals quarantined and retained only as audit evidence.
+- Legacy Operations gallery: 584 rows / 554 unique display paths / 29 labelled category-reference fallbacks / 1 generated illustration.
+- QA review gallery: 28 rows / 20 display paths / 9 labelled fallbacks.
+- V2.6 gallery: 12 aggregate-published candidates; 4 manual preview-only, 2 provisional, 1 product-form hold, 5 rejected; CRAFT-0038 remains a shard-only aggregation exception.
+- Combined display-path union 559; service-worker cache `gramsetu-ui-v9-space-efficiency-image-audit`.
+- Rights-cleared 0; seller-photo-verified 0; production-eligible 0.
+
+### Release state
+This is source-branch acceptance, not main or live Pages acceptance. No PR or deployment exists yet for final-v2. Main still serves the prior website layout. Next gates: one consolidated PR, expected-head merge, exact-SHA Pages deployment, separate main-source and live Pages Desktop + Mobile QA. Physical devices, WebKit/Safari and manual assistive-technology review remain owner-led. `production_ready=false`.
