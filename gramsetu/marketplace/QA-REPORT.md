@@ -549,3 +549,24 @@ The master is a static, dated LGD reference snapshot, not a live government API.
 
 ### Release boundary
 The storefront is published as a frontend simulation only. No authentication, server-side onboarding, verified seller/origin, live price/stock, serviceability, checkout, orders, payments, fulfilment or production AI is connected. Keep `production_ready=false`.
+
+## Frontend space-efficiency release audit — 14 December 2026
+
+**Status: IN PROGRESS — not merged or deployed.** See `FRONTEND-DESIGN-SYSTEM-AND-EXECUTION-CONTINUITY.md` and Project Master Continuity section 24.
+
+### Main evidence before this branch
+- PR #12 main SHA: `31bba74f74300858e69f295c5ea30edc08dead1c`.
+- Pages deployment [49265032958](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49265032958): SUCCESS.
+- Live Pages browser run [49265036323](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49265036323): 120/120 Desktop + Mobile passed.
+- Main-source browser run [49265036117](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49265036117): 117 passed, 2 failed, 1 flaky. Its exhaustive decode check exposed ten additional HTTP-200 WebP files that fail browser decode, on top of the three already known.
+
+### Current feature-branch changes
+- Branch: `gramsetu-front-end-space-efficiency-v1`; latest recorded head at this report append: `23afc5553bf4f8a02bd85d261b458534ee9fb2ae`.
+- 13 undecodable original source paths are excluded from active index sources; original paths are retained in manifests for audit.
+- 1,196 public records remain covered: 134 QA-pass SKU previews + 4 manual visual relevance previews + 1,058 category references; no candidate gaps. Rights-cleared 0, seller-photo-verified 0, production eligible 0.
+- 584 legacy gallery rows remain; 13 are explicit category-reference fallbacks. The 28-item QA gallery remains; five display entries use explicit fallbacks.
+- Homepage duplicate division imagery is removed; hero keeps one 3-photo editorial stage. Homepage includes six source-backed catalogue examples; category and product discovery moves earlier.
+- Desktop/mobile density, homepage compactness, all-manifest image path HTTP/decode and fallback-provenance tests have been added/updated.
+
+### Pending
+Source browser run [49282732297](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49282732297) must be inspected for exact final head, all Desktop/Mobile results and artifacts. Do not claim acceptance until it completes successfully. PR, Pages deployment and live Pages QA are not yet done for this branch.
