@@ -384,11 +384,20 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
     if (!response.ok) throw new Error("image index HTTP " + response.status);
     const index = await response.json();
     const records = index.records || [];
+    const uniqueSources=[...new Set(records.flatMap(record => (record.sources || []).map(source => source.src)).filter(Boolean))];
+    const rejectedPaths=(index.decode_rejected_sources||[]).map(item=>item.source_path).filter(Boolean);
+    const decodeFallbackIds=["KBR-06-005","KBR-06-006","KBR-06-008","KBR-06-010","KBR-06-011","CRAFT-0010","CRAFT-0011"];
     return {
       summary:index.summary,
       recordCount:records.length,
       missing:records.filter(record => !record.primary_src || !Array.isArray(record.sources) || !record.sources.length).map(record => record.id),
-      uniqueSources:[...new Set(records.flatMap(record => (record.sources || []).map(source => source.src)).filter(Boolean))]
+      uniqueSources,
+      rejectedPaths,
+      activeRejectedSources:uniqueSources.filter(source=>rejectedPaths.includes(source)),
+      decodeFallbackRecords:decodeFallbackIds.map(id=>records.find(record=>record.id===id)).filter(Boolean).map(record=>({
+        id:record.id,imageType:record.image_type,exactSku:record.exact_sku_file_match,
+        displayStatus:record.image_display_status,primary:record.primary_src
+      }))
     };
   });
   expect(audit.recordCount).toBe(1196);
@@ -401,6 +410,10 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
   expect(audit.summary.seller_photo_verified).toBe(0);
   expect(audit.summary.production_eligible).toBe(0);
   expect(audit.missing).toEqual([]);
+  expect(audit.rejectedPaths).toHaveLength(10);
+  expect(audit.activeRejectedSources).toEqual([]);
+  expect(audit.decodeFallbackRecords.map(record=>record.id)).toEqual(["KBR-06-005","KBR-06-006","KBR-06-008","KBR-06-010","KBR-06-011","CRAFT-0010","CRAFT-0011"]);
+  expect(audit.decodeFallbackRecords.every(record=>record.imageType==="CATEGORY_REFERENCE"&&record.exactSku===false&&record.displayStatus==="CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE"&&!!record.primary)).toBe(true);
   const failures = [];
   for (let offset = 0; offset < audit.uniqueSources.length; offset += 16) {
     const batch = audit.uniqueSources.slice(offset, offset + 16);
