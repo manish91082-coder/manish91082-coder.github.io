@@ -251,7 +251,9 @@ test("V2.6 candidates appear in Operations with explicit decisions and working p
     const key=node.getAttribute("data-review-disposition");acc[key]=(acc[key]||0)+1;return acc;
   },{}));
   expect(dispositions).toEqual({
-    MANUALLY_RELEVANT_PREVIEW_ONLY:4,PROVISIONAL_REFERENCE_ONLY:2,
+    MANUALLY_RELEVANT_PREVIEW_ONLY:3,
+    SOURCE_IMAGE_UNDECODABLE_PRIOR_QA_PREVIEW_FALLBACK:1,
+    PROVISIONAL_REFERENCE_ONLY:2,
     HOLD_PRODUCT_FORM_VERIFICATION:1,REJECTED_BRAND_OR_PACKAGING_MISMATCH:4,
     REJECTED_PACKAGING_FORM_MISMATCH:1
   });
@@ -267,7 +269,9 @@ test("V2.6 candidates appear in Operations with explicit decisions and working p
   await page.locator("[data-gs-v26-candidate][data-sku='CRAFT-0040'] button").click();
   await expect(page.locator(".gs-modal")).toContainText("48779340844");
   await expect(page.locator(".gs-modal")).toContainText("PENDING");
-  await expect(page.locator(".gs-modal")).toContainText("62d2343b8b4bd20a49b86f95123cfdb97fd74f48620ee3449aa691ee8d7fbdcc");
+  await expect(page.locator(".gs-modal")).toContainText("SOURCE_IMAGE_UNDECODABLE_PRIOR_QA_PREVIEW_FALLBACK");
+  await expect(page.locator(".gs-modal")).toContainText("Original failed V2.6 image");
+  await expect(page.locator(".gs-modal")).toContainText("48024111745");
 });
 
 test("product cards use a generated illustration instead of a broken image when all sources fail", async ({ page }) => {
@@ -308,21 +312,29 @@ test("all public, legacy, QA and V2.6 image assets are reachable and browser-dec
       counts:{
         publicCatalogueRows:(index.records||[]).length,catalogueUniquePaths:cataloguePaths.length,
         legacyRows:(legacy.assets||[]).length,legacyUniquePaths:legacyPaths.length,
-        legacyCategoryFallbacks:(legacy.assets||[]).filter(asset=>asset.image_display_status==="CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE").length,
+        legacyCategoryFallbacks:(legacy.assets||[]).filter(asset=>String(asset.image_display_status||"").startsWith("CATEGORY_REFERENCE_FALLBACK_")).length,
         legacyGeneratedIllustrations:(legacy.assets||[]).filter(asset=>!asset.image_path||asset.image_display_status==="GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE").length,
         legacyUndisplayable:(legacy.assets||[]).filter(asset=>!asset.image_path&&asset.image_display_status!=="GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE").length,
         qaRows:(review.assets||[]).length,qaUniquePaths:reviewPaths.length,
-        qaCategoryFallbacks:(review.assets||[]).filter(asset=>asset.image_display_status==="CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE").length,
+        qaCategoryFallbacks:(review.assets||[]).filter(asset=>String(asset.image_display_status||"").startsWith("CATEGORY_REFERENCE_FALLBACK_")).length,
         v26Rows:(v26.assets||[]).length,v26UniquePaths:v26Paths.length,unionUniquePaths:paths.length
       }
     };
   });
   expect(inventory.counts).toEqual({
-    publicCatalogueRows:1196,catalogueUniquePaths:123,
-    legacyRows:584,legacyUniquePaths:554,legacyCategoryFallbacks:29,
-    legacyGeneratedIllustrations:1,legacyUndisplayable:0,
-    qaRows:28,qaUniquePaths:20,qaCategoryFallbacks:9,
-    v26Rows:12,v26UniquePaths:12,unionUniquePaths:559
+    "publicCatalogueRows": 1196,
+    "catalogueUniquePaths": 108,
+    "legacyRows": 584,
+    "legacyUniquePaths": 539,
+    "legacyCategoryFallbacks": 44,
+    "legacyGeneratedIllustrations": 1,
+    "legacyUndisplayable": 0,
+    "qaRows": 28,
+    "qaUniquePaths": 17,
+    "qaCategoryFallbacks": 12,
+    "v26Rows": 12,
+    "v26UniquePaths": 12,
+    "unionUniquePaths": 543
   });
   const paths=inventory.paths;
   const failures=[],decodeFailures=[];
@@ -350,18 +362,82 @@ test("all public, legacy, QA and V2.6 image assets are reachable and browser-dec
       fetch("./image-review-manifest.json",{cache:"no-store"}).then(r=>r.json())
     ]);
     return {
-      legacy:["KBR-06-012","KBR-06-013","KBR-06-014","CRAFT-0019","CRAFT-0020"].map(sku=>{
+      legacy:["KBR-06-012","KBR-06-013","KBR-06-014","CRAFT-0019","CRAFT-0020","KBR-06-002","KBR-06-017","KBR-06-019","KBR-01-061","KBR-02-017","CRAFT-0029","CRAFT-0033","CRAFT-0034","CRAFT-0035","CRAFT-0043","KBR-06-058","CRAFT-0028","CRAFT-0036","CRAFT-0039","LOCAL-0026"].map(sku=>{
         const x=(legacy.assets||[]).find(a=>a.sku===sku);
-        return x&&{sku,path:x.image_path,original:x.original_image_path,status:x.image_display_status,sourceSku:x.display_source_sku};
+        return x&&{sku,path:x.image_path,original:x.original_image_path,status:x.image_display_status,sourceSku:x.display_source_sku,failureType:x.image_failure_type};
       }),
-      review:["KBR-06-012","KBR-06-013","KBR-06-014"].map(sku=>{
+      review:["KBR-06-012","KBR-06-013","KBR-06-014","KBR-06-002","KBR-06-017","KBR-06-019"].map(sku=>{
         const x=(review.assets||[]).find(a=>a.sku===sku);
         return x&&{sku,path:x.file,original:x.original_file,status:x.image_display_status,sourceSku:x.display_source_sku};
       })
     };
   });
-  expect(fallbackStatus.legacy.every(x=>x&&x.status==="CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE"&&x.original&&x.original!==x.path&&x.sourceSku)).toBe(true);
+  expect(fallbackStatus.legacy.every(x=>x&&x.status.startsWith("CATEGORY_REFERENCE_FALLBACK_")&&x.original&&x.original!==x.path&&x.sourceSku)).toBe(true);
+  expect(fallbackStatus.legacy.find(x=>x.sku==="KBR-06-058").failureType).toBe("HTTP_503");
   expect(fallbackStatus.review.every(x=>x&&x.status==="CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE"&&x.original&&x.original!==x.path&&x.sourceSku==="KBR-06-001")).toBe(true);
+});
+
+test("all quarantined originals remain audit-only and every fallback retains display provenance", async ({ page }) => {
+  await openApp(page);
+  const audit = await page.evaluate(async () => {
+    const [index,legacy,review,v26] = await Promise.all([
+      fetch("./catalogue-image-index-v1.json",{cache:"no-store"}).then(response=>response.json()),
+      fetch("./legacy-hosted-image-manifest.json",{cache:"no-store"}).then(response=>response.json()),
+      fetch("./image-review-manifest.json",{cache:"no-store"}).then(response=>response.json()),
+      fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json())
+    ]);
+    const quarantined = index.decode_rejected_source_paths || [];
+    const active = new Set((index.records || []).flatMap(record=>(record.sources || []).map(source=>source.src).filter(Boolean)));
+    const legacyFallbacks = (legacy.assets || []).filter(asset=>String(asset.image_display_status || "").startsWith("CATEGORY_REFERENCE_FALLBACK_"));
+    const legacyGenerated = (legacy.assets || []).filter(asset=>asset.image_display_status === "GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE");
+    const qaFallbacks = (review.assets || []).filter(asset=>asset.image_display_status === "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE");
+    const v26Fallbacks = (v26.assets || []).filter(asset=>asset.decision === "SOURCE_IMAGE_UNDECODABLE_PRIOR_QA_PREVIEW_FALLBACK");
+    return {
+      quarantineCount:quarantined.length,
+      quarantineUnique:new Set(quarantined).size,
+      activeQuarantineOverlap:quarantined.filter(path=>active.has(path)),
+      legacyFallbacks:legacyFallbacks.map(asset=>({
+        sku:asset.sku,path:asset.image_path,original:asset.original_image_path,
+        sourceSku:asset.display_source_sku,status:asset.image_display_status
+      })),
+      legacyGenerated:legacyGenerated.map(asset=>({
+        sku:asset.sku,path:asset.image_path,original:asset.original_image_path,
+        status:asset.image_display_status
+      })),
+      qaFallbacks:qaFallbacks.map(asset=>({
+        sku:asset.sku,path:asset.file,original:asset.original_file,
+        sourceSku:asset.display_source_sku,status:asset.image_display_status
+      })),
+      v26Fallbacks:v26Fallbacks.map(asset=>({
+        sku:asset.sku,path:asset.file,original:asset.original_file,
+        sourceSku:asset.display_source_sku,status:asset.image_display_status,
+        customer:asset.customer_listing_preview_eligible
+      })),
+      indexRecordCount:(index.records || []).length,
+      missingProducts:index.summary && index.summary.public_products_without_any_candidate
+    };
+  });
+  expect(audit.quarantineCount).toBe(45);
+  expect(audit.quarantineUnique).toBe(45);
+  expect(audit.activeQuarantineOverlap).toEqual([]);
+  expect(audit.legacyFallbacks).toHaveLength(44);
+  expect(audit.legacyFallbacks.every(row=>row.path && row.original && row.path!==row.original && row.sourceSku && row.status.startsWith("CATEGORY_REFERENCE_FALLBACK_"))).toBe(true);
+  expect(audit.legacyGenerated).toEqual([expect.objectContaining({
+    sku:"FRD-044",path:"",status:"GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE"
+  })]);
+  expect(audit.legacyGenerated[0].original).toBeTruthy();
+  expect(audit.qaFallbacks).toHaveLength(12);
+  expect(audit.qaFallbacks.every(row=>row.path && row.original && row.path!==row.original && row.sourceSku && row.status==="CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE")).toBe(true);
+  expect(audit.v26Fallbacks).toEqual([expect.objectContaining({
+    sku:"CRAFT-0040",
+    original:"../parallel-image-factory-v3/runs/48779340844/gallery/images/CRAFT-0040.webp",
+    status:"PRIOR_QA_PREVIEW_FALLBACK_V2_6_SOURCE_UNDECODABLE",
+    customer:false
+  })]);
+  expect(audit.v26Fallbacks[0].path).toContain("48024111745");
+  expect(audit.v26Fallbacks[0].sourceSku).toBe("CRAFT-0040");
+  expect(audit.indexRecordCount).toBe(1196);
+  expect(audit.missingProducts).toBe(0);
 });
 
 test("visible product and division images have valid sources and useful alternative text", async ({ page }) => {
@@ -442,14 +518,14 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
     };
   });
   expect(audit.recordCount).toBe(1196);
-  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(117);
-  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1067);
+  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(104);
+  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1081);
   expect(audit.summary.public_products_using_generated_category_illustration).toBe(8);
-  expect(audit.summary.decode_rejected_image_sources).toBe(30);
-  expect(audit.summary.decode_rejected_exact_sku_previews).toBe(30);
-  expect(audit.summary.decode_fallback_records).toBe(181);
-  expect(audit.summary.indexed_unique_image_paths).toBe(123);
-  expect(audit.summary.public_products_with_manual_visual_review_sku_preview).toBe(4);
+  expect(audit.summary.decode_rejected_image_sources).toBe(45);
+  expect(audit.summary.decode_rejected_exact_sku_previews).toBe(44);
+  expect(audit.summary.decode_fallback_records).toBe(441);
+  expect(audit.summary.indexed_unique_image_paths).toBe(108);
+  expect(audit.summary.public_products_with_manual_visual_review_sku_preview).toBe(3);
   expect(audit.summary.public_products_without_any_candidate).toBe(0);
   expect(audit.summary.rights_cleared).toBe(0);
   expect(audit.summary.seller_photo_verified).toBe(0);
@@ -457,11 +533,12 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
   expect(audit.generatedIllustrations).toHaveLength(8);
   expect(audit.generatedIllustrations.every(record => record.sourceCount > 0 && !!record.reason)).toBe(true);
   expect(audit.generatedIllustrations.map(record => record.id).sort()).toEqual(["FRD-042","FRD-043","FRD-044","FRD-045","FRD-046","FRD-047","FRD-048","FRD-049"]);
-  expect(audit.quarantinedPaths).toHaveLength(30);
+  expect(audit.quarantinedPaths).toHaveLength(45);
   expect(audit.uniqueSources.some(path => audit.quarantinedPaths.includes(path))).toBe(false);
-  const fiveAdditionalRejected=["../qa-pass-images/KBR-06-012.webp","../qa-pass-images/KBR-06-013.webp","../qa-pass-images/KBR-06-014.webp","../batch60-review-images/CRAFT-0019.webp","../batch60-review-images/CRAFT-0020.webp"];
-  expect(audit.quarantinedPaths).toEqual(expect.arrayContaining(fiveAdditionalRejected));
-  expect(audit.uniqueSources.some(path=>fiveAdditionalRejected.includes(path))).toBe(false);
+  const previouslyRejected=["../qa-pass-images/KBR-06-012.webp","../qa-pass-images/KBR-06-013.webp","../qa-pass-images/KBR-06-014.webp","../batch60-review-images/CRAFT-0019.webp","../batch60-review-images/CRAFT-0020.webp"];
+  const liveDecodeRejected=["../qa-pass-images/KBR-06-002.webp","../qa-pass-images/KBR-06-017.webp","../qa-pass-images/KBR-06-019.webp","../parallel-image-factory-v3/runs/48051639120/gallery/images/KBR-01-061.webp","../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-02-017.webp","../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0029.webp","../batch60-review-images/CRAFT-0033.webp","../batch60-review-images/CRAFT-0034.webp","../batch60-review-images/CRAFT-0035.webp","../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0043.webp","../parallel-image-factory-v3/runs/48779340844/gallery/images/CRAFT-0040.webp","../parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0028.webp","../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0036.webp","../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0039.webp","../parallel-image-factory-v3/runs/48708943255/gallery/images/LOCAL-0026.webp"];
+  expect(audit.quarantinedPaths).toEqual(expect.arrayContaining([...previouslyRejected,...liveDecodeRejected]));
+  expect(audit.uniqueSources.some(path=>[...previouslyRejected,...liveDecodeRejected].includes(path))).toBe(false);
   expect(audit.missing).toEqual([]);
   const failures = [];
   for (let offset = 0; offset < audit.uniqueSources.length; offset += 16) {
@@ -488,13 +565,35 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
   expect(decodeFailures, JSON.stringify(decodeFailures, null, 2)).toEqual([]);
   const manualRecords = await page.evaluate(async () => {
     const index = await fetch("./catalogue-image-index-v1.json",{cache:"no-store"}).then(response=>response.json());
-    return ["CRAFT-0023","CRAFT-0032","CRAFT-0040","CRAFT-0052"].map(id => {
+    return ["CRAFT-0023","CRAFT-0032","CRAFT-0052"].map(id => {
       const record=(index.records||[]).find(item=>item.id===id);
       return {id,imageType:record&&record.image_type,firstSource:record&&record.sources&&record.sources[0]&&record.sources[0].src,manualStatus:record&&record.manual_visual_review_status,rights:record&&record.rights_status,sellerPhotoVerified:record&&record.seller_photo_verified};
     });
   });
-  expect(manualRecords.map(item=>item.id)).toEqual(["CRAFT-0023","CRAFT-0032","CRAFT-0040","CRAFT-0052"]);
+  expect(manualRecords.map(item=>item.id)).toEqual(["CRAFT-0023","CRAFT-0032","CRAFT-0052"]);
   expect(manualRecords.every(item=>item.imageType==="SKU_MANUAL_REVIEW_PREVIEW"&&item.firstSource.includes("48779340844")&&item.manualStatus==="RELEVANT_PREVIEW_ONLY"&&item.rights==="UNKNOWN_PREVIEW_ONLY"&&item.sellerPhotoVerified===false)).toBe(true);
+  const craft0040Fallback=await page.evaluate(async()=>{
+    const index=await fetch("./catalogue-image-index-v1.json",{cache:"no-store"}).then(r=>r.json());
+    const record=(index.records||[]).find(item=>item.id==="CRAFT-0040");
+    return record&&{imageType:record.image_type,firstSource:record.sources&&record.sources[0]&&record.sources[0].src,failedV26:record.v26_original_failed_source,sellerPhotoVerified:record.seller_photo_verified};
+  });
+  expect(craft0040Fallback.imageType).toBe("SKU_QA_PASS_PREVIEW");
+  expect(craft0040Fallback.firstSource).toContain("48024111745");
+  expect(craft0040Fallback.failedV26).toContain("48779340844");
+  expect(craft0040Fallback.sellerPhotoVerified).toBe(false);
+  const newlyQuarantined=await page.evaluate(async()=>{
+    const index=await fetch("./catalogue-image-index-v1.json",{cache:"no-store"}).then(r=>r.json());
+    return [
+      ["CRAFT-0028","../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0030.webp"],
+      ["CRAFT-0036","../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0038.webp"],
+      ["CRAFT-0039","../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0040.webp"],
+      ["LOCAL-0026","../parallel-image-factory-v3/runs/48708943255/gallery/images/LOCAL-0017.webp"]
+    ].map(([id,expected])=>{
+      const record=(index.records||[]).find(x=>x.id===id);
+      return {id,type:record&&record.image_type,primary:record&&record.primary_src,failed:record&&record.decode_rejected_source_paths,expected};
+    });
+  });
+  expect(newlyQuarantined.every(x=>x.type==="CATEGORY_REFERENCE"&&x.primary===x.expected&&x.failed&&x.failed.length>0)).toBe(true);
 });
 
 test("catalogue images are precached and remain available offline outside the marketplace path", async ({ page }) => {
@@ -509,7 +608,7 @@ test("catalogue images are precached and remain available offline outside the ma
     const index=await indexResponse.json();
     const urls=[...new Set((index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src)).filter(Boolean))]
       .map(source=>new URL(source,location.href).href);
-    const cache=await caches.open("gramsetu-ui-v9-space-efficiency-image-audit");
+    const cache=await caches.open("gramsetu-ui-v11-live-image-decode-quarantine");
     const missing=[];
     for(const url of urls){if(!await cache.match(url))missing.push(url);}
     return {
@@ -520,11 +619,11 @@ test("catalogue images are precached and remain available offline outside the ma
       catalogueUrl:new URL("./catalogue-v0.5.json",location.href).href
     };
   });
-  expect(audit.total).toBe(123);
+  expect(audit.total).toBe(108);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
-    const cache=await caches.open("gramsetu-ui-v9-space-efficiency-image-audit");
+    const cache=await caches.open("gramsetu-ui-v11-live-image-decode-quarantine");
     const urls=(manifest.assets||[]).map(asset=>new URL(asset.file,location.href).href);
     const missing=[];
     for(const url of urls)if(!await cache.match(url))missing.push(url);

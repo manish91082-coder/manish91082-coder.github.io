@@ -663,8 +663,11 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     ];
     return '<div class="gs-grid three">' + levels.map(function (x) { return '<div class="gs-card soft"><p class="gs-kicker">स्तर ' + x[0] + '</p><h3>' + x[1] + '</h3><p>' + x[2] + '</p>' + chip("प्रस्तावित सेवा मॉडल","info") + '</div>'; }).join("") + '</div>';
   }
+  function isCategoryReferenceFallback(asset) {
+    return !!(asset && typeof asset.image_display_status === "string" && asset.image_display_status.indexOf("CATEGORY_REFERENCE_FALLBACK_") === 0);
+  }
   function imageCard(asset) {
-    var fallback = asset.image_display_status === "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE";
+    var fallback = isCategoryReferenceFallback(asset);
     return '<article class="gs-image-card" data-gs-image-card data-sku="' + esc(asset.sku) + '" data-image-display-status="' + esc(asset.image_display_status || "ORIGINAL_PREVIEW") + '" data-group="' + esc((asset.sku.split("-")[0] || "").toUpperCase()) + '" data-search="' + esc((asset.name + " " + asset.sku + " " + asset.district).toLowerCase()) + '">' +
       '<button type="button" data-gs-action="image-preview" data-sku="' + esc(asset.sku) + '" style="display:block;border:0;background:none;padding:0;width:100%;cursor:zoom-in" aria-label="' + esc(asset.name) + ' image preview">' +
       '<img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + (fallback ? ' · category reference fallback; original image failed decode' : ' · visual QA preview only') + '" loading="lazy" decoding="async"></button>' +
@@ -673,11 +676,13 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   }
   function v26ImageCard(asset) {
     var tone = ["info","warn","danger","good"].indexOf(asset.decision_tone) >= 0 ? asset.decision_tone : "warn";
-    return '<article class="gs-image-card gs-v26-image-card" data-gs-image-card data-gs-v26-candidate data-sku="' + esc(asset.sku) + '" data-group="' + esc((asset.sku.split("-")[0] || "").toUpperCase()) + '" data-review-disposition="' + esc(asset.decision) + '" data-search="' + esc((asset.name + " " + asset.sku + " " + asset.source_title + " " + asset.decision_label).toLowerCase()) + '">' +
+    var imageFallback = asset.image_display_status === "PRIOR_QA_PREVIEW_FALLBACK_V2_6_SOURCE_UNDECODABLE";
+    return '<article class="gs-image-card gs-v26-image-card" data-gs-image-card data-gs-v26-candidate data-sku="' + esc(asset.sku) + '" data-image-display-status="' + esc(asset.image_display_status || "ORIGINAL_V26_PREVIEW") + '" data-group="' + esc((asset.sku.split("-")[0] || "").toUpperCase()) + '" data-review-disposition="' + esc(asset.decision) + '" data-search="' + esc((asset.name + " " + asset.sku + " " + asset.source_title + " " + asset.decision_label).toLowerCase()) + '">' +
       '<button type="button" data-gs-action="v26-image-preview" data-sku="' + esc(asset.sku) + '" style="display:block;border:0;background:none;padding:0;width:100%;cursor:zoom-in" aria-label="' + esc(asset.name) + ' V2.6 candidate preview">' +
-      '<img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + ' · V2.6 operations review only; rights pending" loading="lazy" decoding="async"></button>' +
+      '<img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + (imageFallback ? ' · V2.6 source failed decode; earlier QA preview shown' : ' · V2.6 operations review only; rights pending') + '" loading="lazy" decoding="async"></button>' +
       '<div class="gs-image-info"><b>' + esc(asset.name) + '</b><small>' + esc(asset.sku) + ' · ' + esc(asset.width) + ' × ' + esc(asset.height) + ' · V2.6</small><small>' + esc(asset.source_title) + '</small>' +
-      chip(asset.decision_label, tone) +
+      (imageFallback ? chip("Prior QA preview fallback · V2.6 image failed", "warn") : chip(asset.decision_label, tone)) +
+      (imageFallback ? '<small>Original V2.6 source: ' + esc(asset.original_file || "not recorded") + '</small>' : '') +
       (asset.source_page_url ? '<small><a href="' + esc(asset.source_page_url) + '" target="_blank" rel="noopener noreferrer">मूल source page देखें ↗</a></small>' : '') +
       '</div></article>';
   }
@@ -695,12 +700,12 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var rights = asset.rights_note || "UNKNOWN · PREVIEW ONLY";
     var match = asset.catalogue_match ? "SKU match" : "Catalogue match नहीं";
     var group = asset.category_group || "unmatched";
-    var fallback = asset.image_display_status === "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE";
+    var fallback = isCategoryReferenceFallback(asset);
     var generated = !asset.image_path || asset.image_display_status === "GENERATED_CATEGORY_ILLUSTRATION";
-    var displayStatus = fallback ? "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE" : generated ? "GENERATED_CATEGORY_ILLUSTRATION" : (asset.image_display_status || "ORIGINAL_PREVIEW");
+    var displayStatus = fallback ? asset.image_display_status : generated ? "GENERATED_CATEGORY_ILLUSTRATION" : (asset.image_display_status || "ORIGINAL_PREVIEW");
     var displaySrc = asset.image_path || categoryImageSvg({category:group,name:name});
-    var displayLabel = fallback ? "Category reference fallback · exact SKU photo unavailable" : generated ? "Generated category illustration · exact SKU photo unavailable" : "पुराना GitHub preview";
-    var alt = fallback ? "category reference fallback; original image failed browser decode" : generated ? "generated category illustration; exact SKU photograph unavailable" : "legacy GitHub preview only";
+    var displayLabel = fallback ? (asset.image_failure_type === "HTTP_503" ? "Category reference fallback · original HTTP 503" : "Category reference fallback · original undecodable") : generated ? "Generated category illustration · exact SKU photo unavailable" : "पुराना GitHub preview";
+    var alt = fallback ? "category reference fallback; original image unavailable or undecodable" : generated ? "generated category illustration; exact SKU photograph unavailable" : "legacy GitHub preview only";
     return '<article class="gs-image-card gs-legacy-image-card" data-gs-legacy-image-card data-sku="' + esc(asset.sku) + '" data-image-display-status="' + esc(displayStatus) + '" data-original-image-path="' + esc(asset.original_image_path || "") + '" data-display-source-sku="' + esc(asset.display_source_sku || "") + '" data-division="' + esc(division) + '" data-group="' + esc(group) + '" data-qa="' + esc(qa) + '" data-search="' + esc((name + " " + asset.sku + " " + rights + " " + group).toLowerCase()) + '">' +
       '<button type="button" data-gs-action="legacy-image-preview" data-sku="' + esc(asset.sku) + '" style="display:block;border:0;background:none;padding:0;width:100%;cursor:zoom-in" aria-label="' + esc(name) + ' legacy image preview">' +
       '<img src="' + esc(displaySrc) + '" alt="' + esc(name) + ' · ' + esc(alt) + '" loading="lazy" decoding="async"></button>' +
@@ -761,14 +766,16 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   function showLegacyImage(asset) {
     var modalRoot = document.getElementById("modal-root") || document.body;
     var name = asset.catalogue_name || asset.title || asset.sku;
-    var fallback = asset.image_display_status === "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE";
+    var fallback = isCategoryReferenceFallback(asset);
     var generated = !asset.image_path || asset.image_display_status === "GENERATED_CATEGORY_ILLUSTRATION";
     var displaySrc = asset.image_path || categoryImageSvg({category:asset.category_group || "उत्पाद संदर्भ",name:name});
     var provenance = fallback
       ? '<div><small>Original failed image</small><b>' + esc(asset.original_image_path) + '</b></div><div><small>Displayed image type</small><b>Category reference fallback · not exact SKU photo</b></div><div><small>Displayed source SKU</small><b>' + esc(asset.display_source_sku || "category") + '</b></div>'
       : generated ? '<div><small>Original failed image</small><b>' + esc(asset.original_image_path || "Original source path not recorded") + '</b></div><div><small>Displayed image type</small><b>Generated category illustration · not exact SKU photo</b></div>' : '';
     var note = fallback
-      ? 'मूल WebP image browser में decode नहीं हुई। अभी दिख रही तस्वीर केवल category reference fallback है, इस SKU की सही product photo नहीं। Original failed path evidence के लिए सुरक्षित रखा है। '
+      ? (asset.image_failure_type === "HTTP_503"
+        ? 'मूल image path ने HTTP 503 लौटाया। अभी दिख रही तस्वीर केवल category reference fallback है, इस SKU की सही product photo नहीं। Original failed path evidence के लिए सुरक्षित रखा है। '
+        : 'मूल WebP image browser में decode नहीं हुई। अभी दिख रही तस्वीर केवल category reference fallback है, इस SKU की सही product photo नहीं। Original failed path evidence के लिए सुरक्षित रखा है। ')
       : generated ? 'इस SKU के लिए कोई browser-decodable preview उपलब्ध नहीं है। यह generated category illustration है, product photograph नहीं। '
       : 'यह तस्वीर पुराने GramSetu HTML में मौजूद और GitHub पर hosted होने के आधार पर जोड़ी गई है। ';
     modalRoot.innerHTML = '<div class="gs-modal-backdrop" data-gs-close><section class="gs-modal" role="dialog" aria-modal="true" aria-label="Legacy image review"><div class="gs-modal-head"><div><p class="gs-kicker">LEGACY GITHUB PREVIEW · REVIEW ONLY</p><h3>' + esc(name) + '</h3></div><button class="gs-action" type="button" data-gs-close>बंद करें ×</button></div>' +
@@ -779,7 +786,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   function pickLegacyImage(division) {
     var matches = state.legacyImages.filter(function (asset) {
       return asset.catalogue_match && asset.division === division && !!asset.image_path &&
-        asset.image_display_status !== "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE" &&
+        !isCategoryReferenceFallback(asset) &&
         asset.image_display_status !== "GENERATED_CATEGORY_ILLUSTRATION";
     });
     matches.sort(function (a, b) {
@@ -906,7 +913,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       var sku = node.getAttribute("data-product-id");
       var asset = state.legacyImages.find(function (item) { return item.sku === sku && item.catalogue_match; });
       if (!asset || node.querySelector(".gs-product-photo")) return;
-      var fallback = asset.image_display_status === "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE";
+      var fallback = isCategoryReferenceFallback(asset);
       var generated = !asset.image_path || asset.image_display_status === "GENERATED_CATEGORY_ILLUSTRATION";
       node.classList.add("gs-has-legacy-photo");
       if (fallback) node.setAttribute("data-image-match-type","CATEGORY_REFERENCE");
@@ -973,7 +980,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   }
   function showImage(asset) {
     var modalRoot = document.getElementById("modal-root") || document.body;
-    var fallback = asset.image_display_status === "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE";
+    var fallback = isCategoryReferenceFallback(asset);
     var provenance = fallback
       ? '<div><small>Original failed source</small><b>' + esc(asset.original_file) + '</b></div><div><small>Displayed source</small><b>Category reference · ' + esc(asset.display_source_sku || "category") + '</b></div>'
       : '';
@@ -988,11 +995,18 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   function showV26Image(asset) {
     var modalRoot = document.getElementById("modal-root") || document.body;
     var source = asset.source_page_url ? '<a href="' + esc(asset.source_page_url) + '" target="_blank" rel="noopener noreferrer">मूल source page खोलें ↗</a>' : "Source page उपलब्ध नहीं";
+    var imageFallback = asset.image_display_status === "PRIOR_QA_PREVIEW_FALLBACK_V2_6_SOURCE_UNDECODABLE";
+    var fallbackDetails = imageFallback
+      ? '<div><small>Original failed V2.6 image</small><b>' + esc(asset.original_file || "not recorded") + '</b></div><div><small>Displayed fallback</small><b>' + esc(asset.file) + '</b></div><div><small>Fallback type</small><b>Earlier QA SKU preview · rights pending</b></div>'
+      : '';
+    var digest = imageFallback
+      ? 'Displayed image SHA-256: ' + esc(asset.displayed_sha256 || "not recorded") + ' · Failed V2.6 SHA-256: ' + esc(asset.sha256)
+      : 'V2.6 SHA-256: ' + esc(asset.sha256);
     modalRoot.innerHTML = '<div class="gs-modal-backdrop" data-gs-close><section class="gs-modal" role="dialog" aria-modal="true" aria-label="V2.6 image candidate review"><div class="gs-modal-head"><div><p class="gs-kicker">V2.6 · OPERATIONS REVIEW ONLY</p><h3>' + esc(asset.name) + '</h3></div><button class="gs-action" type="button" data-gs-close>बंद करें ×</button></div>' +
-      '<img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + ' · V2.6 review only">' +
-      '<div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Disposition</small><b>' + esc(asset.decision) + '</b></div><div><small>Source title</small><b>' + esc(asset.source_title) + '</b></div><div><small>Resolution</small><b>' + esc(asset.width) + ' × ' + esc(asset.height) + '</b></div><div><small>Rights / licence</small><b>' + esc(asset.license_name || "UNKNOWN · PENDING") + '</b></div><div><small>Seller photo verified</small><b>नहीं</b></div><div><small>Human approved</small><b>नहीं</b></div><div><small>Production eligible</small><b>नहीं</b></div></div>' +
+      '<img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + (imageFallback ? ' · earlier QA preview fallback' : ' · V2.6 review only') + '">' +
+      '<div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Disposition</small><b>' + esc(asset.decision) + '</b></div><div><small>Source title</small><b>' + esc(asset.source_title) + '</b></div><div><small>Resolution</small><b>' + esc(asset.width) + ' × ' + esc(asset.height) + '</b></div><div><small>Rights / licence</small><b>' + esc(asset.license_name || "UNKNOWN · PENDING") + '</b></div><div><small>Seller photo verified</small><b>नहीं</b></div><div><small>Human approved</small><b>नहीं</b></div><div><small>Production eligible</small><b>नहीं</b></div>' + fallbackDetails + '</div>' +
       '<p class="gs-form-note" style="margin-top:12px">' + esc(asset.decision_note) + ' यह candidate preview-only है; human approval, rights clearance और seller-photo verification नहीं हुआ है।</p>' +
-      '<p class="gs-action-row">' + source + '</p><small class="gs-muted">Run 48779340844 · SHA-256: ' + esc(asset.sha256) + '</small></section></div>';
+      '<p class="gs-action-row">' + source + '</p><small class="gs-muted">Run 48779340844 · ' + digest + '</small></section></div>';
   }
   function titleMapFallback(role, sub) {
     var names = {customer:"ग्राहक कार्यक्षेत्र",producer:"उत्पादक कार्यक्षेत्र",seller:"विक्रेता संचालन",partner:"स्थानीय सेवा केंद्र",franchise:"क्षेत्रीय संचालन",ops:"केंद्रीय संचालन"};

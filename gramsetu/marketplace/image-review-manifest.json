@@ -77,13 +77,19 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "district": "MP rural clusters",
       "batch": "BATCH52",
-      "file": "../qa-pass-images/KBR-06-002.webp",
+      "file": "../qa-pass-images/KBR-06-001.webp",
       "width": 1946,
       "height": 2767,
       "bytes": 313880,
       "sha256": "d4ed7056df47ea08d728dbbe58ccc6d60d1e14937b005396830aa6c54420572d",
       "rights_status": "PENDING_REVIEW",
-      "review_status": "VISUAL_QA_PREVIEW_ONLY"
+      "review_status": "VISUAL_QA_PREVIEW_ONLY",
+      "original_file": "../qa-pass-images/KBR-06-002.webp",
+      "display_source_sku": "KBR-06-001",
+      "displayed_sha256": null,
+      "image_display_status": "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE",
+      "image_failure_type": "BROWSER_IMAGE_DECODE_ERROR",
+      "image_display_note": "Original preview failed Chromium image decoding; displaying KBR-06-001 category reference."
     },
     {
       "sku": "KBR-06-005",
@@ -287,13 +293,19 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "district": "MP rural clusters",
       "batch": "BATCH52",
-      "file": "../qa-pass-images/KBR-06-017.webp",
+      "file": "../qa-pass-images/KBR-06-001.webp",
       "width": 1536,
       "height": 1024,
       "bytes": 247462,
       "sha256": "ee20804cbbbc17b9ff65282d0401019c5f7e40a4319c6e98a5b8e1376b9e12d6",
       "rights_status": "PENDING_REVIEW",
-      "review_status": "VISUAL_QA_PREVIEW_ONLY"
+      "review_status": "VISUAL_QA_PREVIEW_ONLY",
+      "original_file": "../qa-pass-images/KBR-06-017.webp",
+      "display_source_sku": "KBR-06-001",
+      "displayed_sha256": null,
+      "image_display_status": "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE",
+      "image_failure_type": "BROWSER_IMAGE_DECODE_ERROR",
+      "image_display_note": "Original preview failed Chromium image decoding; displaying KBR-06-001 category reference."
     },
     {
       "sku": "KBR-06-019",
@@ -301,13 +313,19 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "district": "MP rural clusters",
       "batch": "BATCH52",
-      "file": "../qa-pass-images/KBR-06-019.webp",
+      "file": "../qa-pass-images/KBR-06-001.webp",
       "width": 1930,
       "height": 1472,
       "bytes": 470822,
       "sha256": "deac9e54ca60b476ee048886e0ef00e536e177159a15416e7613c2aa19823ff2",
       "rights_status": "PENDING_REVIEW",
-      "review_status": "VISUAL_QA_PREVIEW_ONLY"
+      "review_status": "VISUAL_QA_PREVIEW_ONLY",
+      "original_file": "../qa-pass-images/KBR-06-019.webp",
+      "display_source_sku": "KBR-06-001",
+      "displayed_sha256": null,
+      "image_display_status": "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE",
+      "image_failure_type": "BROWSER_IMAGE_DECODE_ERROR",
+      "image_display_note": "Original preview failed Chromium image decoding; displaying KBR-06-001 category reference."
     },
     {
       "sku": "KBR-06-020",
@@ -486,8 +504,9 @@
   "decode_rejected_sources": 22,
   "generated_category_illustration_records": 0,
   "summary": {
-    "decode_rejected_image_sources": 3,
-    "category_reference_fallbacks": 3,
-    "original_undecodable_source_paths_preserved": 3
+    "decode_rejected_image_sources": 12,
+    "category_reference_fallbacks": 12,
+    "original_undecodable_source_paths_preserved": 12,
+    "unique_display_image_paths": 17
   }
 }
