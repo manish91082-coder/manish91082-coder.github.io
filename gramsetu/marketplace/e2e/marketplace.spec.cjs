@@ -2570,6 +2570,21 @@ test("Producer product-family draft and Seller review share one stable catalogue
   await producerEditor.locator('[data-gs-action="ws-shared-draft-save"]').click();
   await expect(producerPanel).toContainText("DRAFT_INCOMPLETE_PREVIEW");
 
+  // The legacy PR23 cross-role button must not bypass the new Producer readiness gate.
+  await producerPanel.locator('[data-gs-action="xj-producer-draft"]').click();
+  await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toHaveAttribute("data-stage", "PRODUCER_DRAFT_PREVIEW");
+  await page.evaluate(() => { location.hash = "#/workspace/seller/products"; });
+  await expect(page.locator('[data-gs-action="xj-seller-listing"]')).toBeVisible();
+  await page.locator('[data-gs-action="xj-seller-listing"]').click();
+  await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toHaveAttribute("data-stage", "PRODUCER_DRAFT_PREVIEW");
+  const blockedDraft = await page.evaluate(() => {
+    const journey = JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null");
+    return journey.product_drafts[0];
+  });
+  expect(blockedDraft.producer_draft_status).toBe("DRAFT_INCOMPLETE_PREVIEW");
+  expect(blockedDraft.seller_review.status).toBe("PENDING_SELLER_REVIEW");
+  await page.evaluate(() => { location.hash = "#/workspace/producer/products"; });
+
   await producerEditor.locator("#gs-producer-draft-family").fill("Agar Malwa Orange · working family");
   await producerEditor.locator("#gs-producer-draft-form").fill("Fresh whole fruit");
   await producerEditor.locator("#gs-producer-draft-variant").fill("Grade A · proposed");
@@ -2591,8 +2606,13 @@ test("Producer product-family draft and Seller review share one stable catalogue
   expect(await page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]').getAttribute("data-stage")).toBe("PRODUCER_DRAFT_PREVIEW");
   await expect(producerPanel).toContainText("REFERENCE_PROVIDED_NOT_VERIFIED");
 
-  // The Seller sees the same shared draft and can record only a preview disposition.
+  // The legacy transition is allowed only after all required draft fields and evidence references are present.
   await page.evaluate(() => { location.hash = "#/workspace/seller/products"; });
+  await expect(page.locator('[data-gs-action="xj-seller-listing"]')).toBeVisible();
+  await page.locator('[data-gs-action="xj-seller-listing"]').click();
+  await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toHaveAttribute("data-stage", "SELLER_LISTING_DRAFT_PREVIEW");
+
+  // The Seller sees the same shared draft and can record only a preview disposition.
   const sellerPanel = page.locator('[data-testid="seller-shared-draft-panel"]');
   await expect(sellerPanel).toBeVisible();
   await expect(sellerPanel).toContainText(draftId);
@@ -2620,6 +2640,17 @@ test("Producer product-family draft and Seller review share one stable catalogue
   await expect(page.locator("#gs-producer-draft-variant")).toHaveValue("Grade A · proposed");
   await expect(page.locator('[data-testid="shared-product-draft-summary"]')).toContainText(draftId);
 
+  // A Producer edit after Seller review invalidates the Seller disposition and rewinds Operations.
+  await producerEditor.locator("#gs-producer-draft-specifications").fill("Updated proposed grade and handling specification; review must be repeated.");
+  await producerEditor.locator('[data-gs-action="ws-shared-draft-save"]').click();
+  const afterProducerEdit = await page.evaluate(() => JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null"));
+  expect(afterProducerEdit.stage).toBe("PRODUCER_DRAFT_PREVIEW");
+  expect(afterProducerEdit.product_drafts[0].seller_review.status).toBe("PENDING_SELLER_REVIEW");
+  expect(afterProducerEdit.events.some(event => event.action === "SELLER_REVIEW_INVALIDATED_AFTER_PRODUCER_EDIT")).toBeTruthy();
+  await page.evaluate(() => { location.hash = "#/workspace/ops/catalogue"; });
+  await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toHaveAttribute("data-stage", "PRODUCER_DRAFT_PREVIEW");
+  await expect(page.locator('[data-gs-action="xj-ops-review"]')).toHaveCount(0);
+
   const stored = await page.evaluate(() => JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null"));
   expect(stored.schema_version).toBe("gramsetu-cross-role-demo/1.2");
   expect(stored.product_drafts).toHaveLength(1);
@@ -2628,6 +2659,7 @@ test("Producer product-family draft and Seller review share one stable catalogue
   expect(stored.product_drafts[0].listing_readiness.publication).toBe("NOT_PUBLISHED");
   expect(stored.product_drafts[0].listing_readiness.authorised_price).toBe("QUOTE_PENDING");
   expect(stored.product_drafts[0].listing_readiness.inventory).toBe("NOT_RECORDED");
+  expect(stored.product_drafts[0].seller_review.status).toBe("PENDING_SELLER_REVIEW");
 });
 
 test("partner task lifecycle, proposed coverage and delivery handover checklist work in preview", async ({ page }) => {
