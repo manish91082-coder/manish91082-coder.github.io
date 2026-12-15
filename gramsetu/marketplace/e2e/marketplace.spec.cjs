@@ -252,6 +252,10 @@ test("one demo journey connects producer, seller, operations, customer, partner 
   await expect(sharedProducerPanel).toContainText("DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW");
   await expect(sharedProducerPanel).toContainText("REFERENCE_PROVIDED_NOT_VERIFIED");
   await advance("seller", "products", "xj-seller-listing", "SELLER_LISTING_DRAFT_PREVIEW");
+  const sellerReviewPanel = page.locator('[data-testid="seller-shared-draft-panel"]');
+  await expect(sellerReviewPanel).toContainText("DEMO cross-role product family");
+  await sellerReviewPanel.locator('[data-gs-action="ws-shared-draft-review"]').click();
+  await expect(sellerReviewPanel).toContainText("REVIEWED_IN_DEMO_NOT_APPROVED");
   await advance("ops", "catalogue", "xj-ops-review", "OPS_EVIDENCE_REVIEW_PREVIEW");
 
   await visit("franchise", "territories");
@@ -2388,7 +2392,12 @@ test("customer cart preview attaches to one cross-role demo lifecycle with read-
   for (const [index, [route, action]] of transitions.entries()) {
     await page.evaluate(value => { location.hash = value; }, route);
     await page.locator('[data-gs-action="' + action + '"]').click();
-    if (index === 3) {
+    if (index === 0) {
+      const sellerPanel = page.locator('[data-testid="seller-shared-draft-panel"]');
+      await sellerPanel.locator('[data-gs-action="ws-shared-draft-review"]').click();
+      await expect(sellerPanel).toContainText("REVIEWED_IN_DEMO_NOT_APPROVED");
+    }
+    if (index === 2) {
       await expect(page.locator('[data-testid="customer-order-timeline"] [data-gs-action="xj-customer-cancel-preview"]')).toBeEnabled();
       await page.locator('[data-testid="customer-order-timeline"] [data-gs-action="xj-customer-cancel-preview"]').click();
       await expect(page.locator('[data-testid="cancel-preview-state"]')).toContainText("CANCELLATION_REQUEST_PREVIEW_NOT_SUBMITTED");
