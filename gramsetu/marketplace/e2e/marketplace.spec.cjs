@@ -2580,6 +2580,7 @@ test("Producer product-family draft and Seller review share one stable catalogue
   await producerEditor.locator('[data-gs-action="ws-shared-draft-save"]').click();
   await expect(producerPanel).toContainText("DRAFT_INCOMPLETE_PREVIEW");
   await expect(producerPanel).toContainText("NOT_PROVIDED");
+  expect(await page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]').getAttribute("data-stage")).toBe("REFERENCE_SELECTED");
   await producerEditor.locator("#gs-producer-evidence-authority").fill("DEMO-AUTHORITY-REF-001");
   await producerEditor.locator("#gs-producer-evidence-origin").fill("DEMO-ORIGIN-REF-001");
   await producerEditor.locator("#gs-producer-evidence-identity").fill("DEMO-PRODUCT-REF-001");
@@ -2587,6 +2588,7 @@ test("Producer product-family draft and Seller review share one stable catalogue
   await producerEditor.locator("#gs-producer-evidence-media").fill("DEMO-MEDIA-RIGHTS-REF-001");
   await producerEditor.locator('[data-gs-action="ws-shared-draft-save"]').click();
   await expect(producerPanel).toContainText("DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW");
+  expect(await page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]').getAttribute("data-stage")).toBe("PRODUCER_DRAFT_PREVIEW");
   await expect(producerPanel).toContainText("REFERENCE_PROVIDED_NOT_VERIFIED");
 
   // The Seller sees the same shared draft and can record only a preview disposition.
@@ -2601,9 +2603,11 @@ test("Producer product-family draft and Seller review share one stable catalogue
   await sellerPanel.locator("#gs-seller-draft-review-note").fill("Please inspect producer authority, origin, exact variant and media-rights references.");
   await sellerPanel.locator('[data-gs-action="ws-shared-draft-request-evidence"]').click();
   await expect(sellerPanel).toContainText("NEEDS_INFORMATION_PREVIEW");
+  expect(await page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]').getAttribute("data-stage")).toBe("PRODUCER_DRAFT_PREVIEW");
   await sellerPanel.locator("#gs-seller-draft-review-note").fill("Reviewed in demo only. All claims remain independently unverified.");
   await sellerPanel.locator('[data-gs-action="ws-shared-draft-review"]').click();
   await expect(sellerPanel).toContainText("REVIEWED_IN_DEMO_NOT_APPROVED");
+  expect(await page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]').getAttribute("data-stage")).toBe("SELLER_LISTING_DRAFT_PREVIEW");
   await expect(sellerPanel).toContainText("NOT_PUBLISHED");
   await expect(sellerPanel).toContainText("NOT_ISSUED");
 
