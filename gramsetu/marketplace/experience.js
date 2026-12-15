@@ -760,6 +760,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     }
     var family = read("gs-producer-draft-family", 180) || draft.source_reference.name;
     var previousReview = draft.seller_review && draft.seller_review.status;
+    var sellerReviewNeedsReset = !!(previousReview && previousReview !== "PENDING_SELLER_REVIEW");
     draft.product_family = {
       name: family,
       product_form: read("gs-producer-draft-form", 120),
@@ -787,10 +788,23 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var minimumFieldsPresent = requiredFieldsPresent && requiredEvidenceReferencesPresent;
     draft.producer_draft_status = minimumFieldsPresent ? "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" : "DRAFT_INCOMPLETE_PREVIEW";
     draft.listing_readiness.status = minimumFieldsPresent ? "SELLER_REVIEW_CAN_START_PREVIEW" : "NOT_READY_FOR_LISTING";
-    if (previousReview && previousReview !== "PENDING_SELLER_REVIEW") {
+    if (sellerReviewNeedsReset) {
       draft.seller_review.status = "PENDING_SELLER_REVIEW";
       draft.seller_review.note = "";
       draft.seller_review.updated_at = null;
+      var sellerStageIndex = CROSS_ROLE_JOURNEY_STEPS.findIndex(function (step) { return step[0] === "SELLER_LISTING_DRAFT_PREVIEW"; });
+      var currentStageIndex = CROSS_ROLE_JOURNEY_STEPS.findIndex(function (step) { return step[0] === journey.stage; });
+      if (sellerStageIndex >= 0 && currentStageIndex >= sellerStageIndex) {
+        var invalidatedStage = journey.stage;
+        journey.stage = minimumFieldsPresent ? "PRODUCER_DRAFT_PREVIEW" : "REFERENCE_SELECTED";
+        addCrossRoleJourneyEvent(
+          journey,
+          "PRODUCER_WORKSPACE",
+          "SELLER_REVIEW_INVALIDATED_AFTER_PRODUCER_EDIT",
+          "PENDING_SELLER_REVIEW",
+          "Producer edited shared draft " + draft.id + " after Seller review had started. The previous Seller disposition is stale; journey rewound from " + invalidatedStage + " to " + journey.stage + " so Seller must review the updated version again."
+        );
+      }
     }
     if (minimumFieldsPresent && journey.stage === "REFERENCE_SELECTED") {
       journey.stage = "PRODUCER_DRAFT_PREVIEW";
@@ -1011,6 +1025,22 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     if (journey.stage !== transition.from) {
       return "अभी अगला उपयुक्त चरण: " + crossRoleJourneyNextRole(journey.stage) + " workspace.";
     }
+
+    var linkedDraft = null;
+    if (action === "xj-seller-listing") {
+      var drafts = Array.isArray(journey.product_drafts) ? journey.product_drafts : [];
+      var sourceProductId = journey.product && String(journey.product.id || "");
+      linkedDraft = drafts.find(function (draft) {
+        return draft && draft.source_reference && String(draft.source_reference.product_id) === sourceProductId;
+      }) || drafts[0] || null;
+      if (!linkedDraft) {
+        return "Seller listing preview शुरू नहीं हुई। पहले Producer workspace में इसी catalogue reference का shared product draft बनाएं।";
+      }
+      if (linkedDraft.producer_draft_status !== "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW") {
+        return "Producer draft अभी incomplete है। Required product fields और सभी पाँच evidence-reference locators पूरे होने तक Seller transition बंद है।";
+      }
+    }
+
     journey.stage = transition.to;
     if (action === "xj-customer-request") {
       journey.request_id = "DEMO-REQUEST-001";
@@ -1020,12 +1050,11 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       var producerDraftResult = createOrOpenSharedProductDraft(journey.product.id);
       if (producerDraftResult.ok) transition.note += " Shared draft: " + producerDraftResult.draft.id + " · exact SKU NOT_ISSUED.";
     }
-    if (action === "xj-seller-listing" && Array.isArray(journey.product_drafts) && journey.product_drafts.length) {
-      var linkedDraft = journey.product_drafts[0];
+    if (action === "xj-seller-listing" && linkedDraft) {
       linkedDraft.seller_review = linkedDraft.seller_review || { status: "PENDING_SELLER_REVIEW", note: "", updated_at: null };
       if (linkedDraft.seller_review.status === "PENDING_SELLER_REVIEW") linkedDraft.seller_review.status = "LISTING_REVIEW_STARTED_PREVIEW_NOT_APPROVED";
       linkedDraft.updated_at = new Date().toISOString();
-      transition.note += " Shared draft: " + linkedDraft.id + " · no approval or publication.";
+      transition.note += " Shared draft: " + linkedDraft.id + " · producer readiness checked · no approval or publication.";
     }
     addCrossRoleJourneyEvent(journey, transition.actor, transition.label, transition.to, transition.note);
     return transition.note;
