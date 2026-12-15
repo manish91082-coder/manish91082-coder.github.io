@@ -5,7 +5,7 @@ Checkpoint: 15 December 2026, Asia/Kolkata.
 Repository: https://github.com/manish91082-coder/manish91082-coder.github.io  
 Canonical app path: `gramsetu/marketplace/`  
 Published app: https://manish91082-coder.github.io/gramsetu/marketplace/  
-Verified main HEAD: `a56aaa893afedbce991e2d6847661b04d1c37fbd` (latest commits after the UX v3 merge update continuity/QA documentation only; the deployed code SHA remains `8691cc7f9e7272984f8aa0acfa8e8d6a84c6437d`).
+Verified UX v3 code/deployment SHA: `8691cc7f9e7272984f8aa0acfa8e8d6a84c6437d`. Later main commits update continuity documents only; always re-read the current main HEAD before making new changes.
 
 ## Owner's latest request, preserved
 
