@@ -711,3 +711,49 @@ This is source-branch acceptance, not main or live Pages acceptance. No PR or de
 
 ### Accessibility and remaining gates
 Automated Axe audits: 19 Desktop and 19 Mobile routes in source; the same 19+19 in live Pages; zero violations. This is Chromium automation only. Physical Android/iOS, Safari/WebKit, screen-reader, keyboard/focus, Hindi readability, contrast, reduced-motion and touch-target review remain owner-led P2-004 gates. Backend/authentication, secure intake, seller verification, live serviceability/pricing/stock, checkout, payment and fulfilment remain unimplemented. `production_ready=false`.
+
+---
+
+## 15 December 2026 — UX v3 full-marketplace release (merged and live)
+
+**Release commit:** `8691cc7f9e7272984f8aa0acfa8e8d6a84c6437d`  
+**PR:** [#16](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/16)  
+**Published URL:** https://manish91082-coder.github.io/gramsetu/marketplace/
+
+### Exact release gates
+
+| Gate | Result |
+|---|---|
+| GitHub Pages build/deploy | SUCCESS — [49499877862](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49499877862) |
+| Main-source Desktop + Mobile | 128/128 passed — [49499880284](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49499880284) |
+| Direct live Pages Desktop + Mobile | 126 passed, 2 transient retries, 0 terminal failures; overall SUCCESS — [49499880238](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49499880238) |
+| Axe WCAG 2.1 A/AA | 19 Desktop routes + 19 Mobile routes; zero violations in both projects |
+
+Live-run transient retries were caused by `ECONNRESET` on static-file HEAD requests. Both tests passed on retry and the full live workflow concluded SUCCESS. The workflow first verified deployment for the exact merge SHA and smoke-checked public Pages assets, then ran the full Desktop/Mobile suite against the deployed site.
+
+### Full-marketplace UX corrections
+- Public catalogue cards no longer present a reused category-reference photograph as the exact photo of another SKU.
+- Exact-SKU QA/manual preview images remain distinct from category-reference tiles and generated category artwork. Cards without an exact photo show a clear category identity state and “SKU photo pending”.
+- Category tiles avoid image paths already shown in product cards. Homepage editorial images do not reuse visible product-example images.
+- The 584-row legacy Operations archive and 28-row QA gallery display shared fallback imagery once at the source SKU; linked rows use source-SKU shared-reference markers, preserving original failed paths and evidence metadata.
+- Product-detail image dimensions and page information density are more compact. Critical Hindi labels, product titles, descriptions, status and evidence metadata are more readable without losing the two-column mobile grid.
+- Service-worker cache: `gramsetu-ui-v12-world-class-frontend-ux`.
+
+### Current truthful image inventory
+- Public product records: 1,196.
+- Exact-SKU QA previews: 98.
+- Manual visual-review SKU previews: 3.
+- Category-reference candidates: 1,077.
+- Generated category illustrations: 18.
+- Records without display candidates: 0.
+- Active catalogue image paths: 102.
+- Quarantined undecodable originals: 51; zero remain in active record sources or category/division fallback maps.
+- Legacy Operations: 584 rows / 533 unique displayed paths / 48 category-reference fallbacks / 3 generated illustrations.
+- QA review: 28 rows / 17 unique paths / 12 labelled fallback records.
+- V2.6 published candidates: 12.
+- Rights-cleared 0; seller-photo-verified 0; production-eligible 0.
+
+### Remaining limits
+Automated tests use Chromium. Physical Android/iOS, Safari/WebKit, human screen-reader/keyboard review and device-level touch-target validation remain uncompleted P2-004 owner-led gates. Backend authentication, seller verification, live prices/stock/serviceability, payments, checkout, orders, fulfilment and production AI remain out of scope. `production_ready=false`.
+
+
