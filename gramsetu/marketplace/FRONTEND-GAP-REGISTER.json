@@ -2,7 +2,7 @@
   "project": "GRAMSETU",
   "document_version": "frontend-gap-register/1.0",
   "as_of": "2026-12-15",
-  "main_baseline_sha": "b1fa5364c75021d5f5fa02bfc4feb9075dd0d125",
+  "main_baseline_sha": "c71ad0254b046865a89aa829fc7aebe2ef5e1c78",
   "p2_007_branch": "gramsetu-marketplace-p2-007-provenance-v1",
   "p2_007_pr": 7,
   "p2_007_tested_head": "1c1d724c50e27ced261848632cdd963bcd04a3a4",
@@ -216,7 +216,7 @@
       "id": "FE-021",
       "priority": "P0",
       "area": "Service-worker manifest freshness",
-      "status": "SOURCE_AUDIT_CONFIRMED_FIX_PENDING",
+      "status": "MERGED_MAIN_PR19_SOURCE_QA_GREEN_LIVE_QA_PENDING",
       "gap": "The page requests the image index with cache:no-cache, but a service-worker cache-first handler can still return a stale response for mutable JSON manifests.",
       "required": "Network-first or explicit revalidation/versioning for mutable JSON manifests with offline fallback; regression test must publish a changed manifest and prove the browser observes the new revision after activation."
     },
@@ -227,6 +227,38 @@
       "status": "AUDIT_REQUIRED",
       "gap": "Current automated suites cover a substantial route set, but a complete inventory of every primary and secondary control across all 46 workspace tabs and public flows has not been certified against the new frontend-first completion charter.",
       "required": "Create a route × role × control × expected-result matrix; every control must act or be explicitly disabled with dependency reason; test every required user journey at Desktop and Mobile widths."
+    },
+    {
+      "id": "FE-023",
+      "priority": "P0",
+      "area": "Workspace rendering ownership",
+      "status": "SOURCE_AUDIT_CONFIRMED_DUPLICATE_RENDERERS",
+      "gap": "app.js defines workspaceContent() and experience.js defines rolePage()/renderWorkspace(); the latter appends a second renderer and hides prior workspace children. Two render ownership paths exist for the same role routes.",
+      "required": "Converge to one canonical renderer only after parity tests cover all 46 workspace tabs, route state, unique DOM IDs, forms and role actions in Desktop and Mobile."
+    },
+    {
+      "id": "FE-024",
+      "priority": "P0",
+      "area": "Cross-role demo entity and event state",
+      "status": "SOURCE_AUDIT_CONFIRMED_ROLE_OPS_STATE_SPLIT",
+      "gap": "Role previews mutate state.roleDemo while Operations previews mutate separate state.opsDemo. A single customer→seller→Operations→partner→customer business journey is not represented as one shared state.",
+      "required": "Create canonical non-sensitive demo entities and one event stream with stable IDs; each role's task, queue, timeline and customer tracking must reflect the same scenario. Provide explicit reset/replay."
+    },
+    {
+      "id": "FE-025",
+      "priority": "P0",
+      "area": "Customer cart and checkout preview",
+      "status": "ABSENT_IN_AUDITED_SOURCE",
+      "gap": "Customer has a session wishlist and explanatory empty orders view; product detail says cart/payment are disabled and no cart-to-checkout preview route/state is implemented.",
+      "required": "Add session-only cart separate from wishlist, distinguish reference vs active offer, locality/serviceability review, checkout review, DEMO ORDER PREVIEW (NOT SUBMITTED), tracking and cancellation/return/support journey. Do not reserve actual inventory or process payment."
+    },
+    {
+      "id": "FE-026",
+      "priority": "P0",
+      "area": "Route and control acceptance matrix",
+      "status": "SOURCE_INVENTORY_SAVED_CONTROL_ACCEPTANCE_OPEN",
+      "gap": "The source-backed inventory maps 17 public/dynamic route families and all 46 workspace tabs, but every clickable control still needs a verified expected-result, disabled reason, state transition and test evidence.",
+      "required": "Complete route×role×component×control×expected-result matrix; every primary/secondary control must act, navigate or state why unavailable. Validate all five registration journeys, desktop/mobile, empty/error/recovery states."
     }
   ],
   "execution_order": [
@@ -383,6 +415,7 @@
     "production_ready": false
   },
   "frontend_first_completion_charter": "gramsetu/marketplace/FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md",
-  "active_execution_branch": "gramsetu-frontend-first-completion-v1",
-  "execution_state": "FE-00_ACTIVE; CHARTER_MERGED_MAIN_PR18; FRONTEND_COMPLETION_NOT_ACCEPTED; BACKEND_PHASE_BLOCKED_UNTIL_FE-G01_TO_FE-G14"
+  "active_execution_branch": "gramsetu-fe-route-control-audit-v2",
+  "execution_state": "FE-01_ACTIVE; PR19_MERGED; SOURCE_QA_GREEN; FRONTEND_COMPLETION_NOT_ACCEPTED; BACKEND_BLOCKED_UNTIL_FE_GATES",
+  "route_action_inventory": "gramsetu/marketplace/FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md"
 }
