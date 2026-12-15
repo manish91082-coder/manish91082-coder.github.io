@@ -438,6 +438,64 @@ test("all quarantined originals remain audit-only and every fallback retains dis
   expect(audit.missingProducts).toBe(0);
 });
 
+test("SKU-pending artwork is deterministic and visually distinct per catalogue record", async ({ page }) => {
+  await openApp(page);
+  // Generated village-origin placeholders first occur on later result pages.
+  // Page 1 has no generated illustrations, so select a page known to include them.
+  await page.evaluate(() => { location.hash = "#/browse/village-origin?page=5"; });
+  await expect(page.locator(".product-grid")).toBeVisible();
+  await page.waitForLoadState("networkidle");
+
+  const audit = await page.locator("#app-main .product-art[data-product-id]").evaluateAll(nodes => {
+    const cards = nodes.map(node => {
+      const image = node.querySelector("img.gs-product-photo");
+      const src = image && (image.getAttribute("src") || image.currentSrc || image.src);
+      let visualSignature = "";
+      if (src && src.startsWith("data:image/svg+xml")) {
+        const encoded = src.slice(src.indexOf(",") + 1);
+        const svgText = decodeURIComponent(encoded);
+        const svg = new DOMParser().parseFromString(svgText, "image/svg+xml");
+        const artwork = svg.querySelector("g");
+        if (artwork) {
+          const circles = Array.from(artwork.querySelectorAll("circle")).map(el => [
+            el.getAttribute("r"), el.getAttribute("cx"), el.getAttribute("cy"),
+            el.getAttribute("stroke-dasharray"), el.getAttribute("stroke"), el.getAttribute("fill")
+          ].join(":"));
+          const paths = Array.from(artwork.querySelectorAll("path")).map(el => [
+            el.getAttribute("d"), el.getAttribute("fill"), el.getAttribute("stroke")
+          ].join(":"));
+          // Compare non-text artwork geometry and visual treatment, not only the
+          // complete SVG URL (which can differ merely because product text differs).
+          visualSignature = [
+            artwork.getAttribute("transform") || "",
+            circles.join(";"),
+            paths.join(";")
+          ].join("|");
+        }
+      }
+      return {
+        id: node.getAttribute("data-product-id"),
+        type: image && image.getAttribute("data-image-current-type"),
+        src,
+        visualSignature,
+        badge: (node.querySelector(".gs-image-reference-label") || {}).textContent || ""
+      };
+    });
+    const pending = cards.filter(card => card.type === "GENERATED_CATEGORY_ILLUSTRATION");
+    const signatures = pending.map(card => card.visualSignature);
+    return {
+      pending,
+      duplicateVisuals: signatures.filter((signature, index) => !signature || signatures.indexOf(signature) !== index),
+      missingBadge: pending.filter(card => !card.badge.includes("चित्रात्मक संकेत")).map(card => card.id)
+    };
+  });
+
+  expect(audit.pending.length).toBeGreaterThan(0);
+  expect(audit.duplicateVisuals, "SKU-pending artwork must vary in non-text geometry/treatment per catalogue record").toEqual([]);
+  expect(audit.missingBadge).toEqual([]);
+  expect(audit.pending.every(card => card.src && card.src.startsWith("data:image/svg+xml"))).toBe(true);
+});
+
 test("consumer listings use exact SKU photos only and never repeat category-reference photos", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/browse/village-origin"; });
