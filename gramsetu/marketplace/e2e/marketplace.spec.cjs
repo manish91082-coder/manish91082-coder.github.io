@@ -216,7 +216,7 @@ test("all 47 workspace tabs expose named controls and explicit action contracts"
     ["ops", ["overview", "verification", "catalogue", "legacy-images", "orders", "logistics", "finance", "partners", "ai", "audit", "media-review", "system"]]
   ];
   const auditFailures = [];
-  const minActionSize = testInfo.project.name === "mobile-chromium" ? 40 : 36;
+  const minActionSize = testInfo.project.name === "mobile-chromium" ? 44 : 36;
   for (const [role, tabs] of workspaceTabs) {
     for (const tab of tabs) {
       await page.evaluate(({ role, tab }) => {
@@ -1183,6 +1183,41 @@ test("catalogue images are precached and remain available offline outside the ma
     await page.context().setOffline(false);
   }
   expect(offline.every(result=>result.ok), "catalogue image and latest cached catalogue must remain available offline: "+JSON.stringify(offline)).toBe(true);
+});
+
+test("all five public registration journeys use mobile-readable inputs and 44px choice targets", async ({ page }, testInfo) => {
+  await openApp(page);
+  const types = ["producer", "seller", "partner", "delivery", "franchise"];
+  for (const type of types) {
+    await page.evaluate(value => { location.hash = "#/apply/" + value; }, type);
+    const root = page.locator("#gs-registration-public-root");
+    await expect(root).toBeVisible();
+    const controls = await root.locator("input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, textarea").evaluateAll(nodes =>
+      nodes.filter(node => {
+        const rect=node.getBoundingClientRect();
+        const style=getComputedStyle(node);
+        return rect.width>0 && rect.height>0 && style.display!=="none" && style.visibility!=="hidden";
+      }).map(node => ({
+        id:node.id,
+        tag:node.tagName.toLowerCase(),
+        fontSize:parseFloat(getComputedStyle(node).fontSize),
+        height:node.getBoundingClientRect().height
+      }))
+    );
+    expect(controls.length, type + " should expose usable form controls").toBeGreaterThan(0);
+    if (testInfo.project.name === "mobile-chromium") {
+      const undersized=controls.filter(item => item.fontSize<16 || item.height<44);
+      expect(undersized, type + " mobile input sizing: " + JSON.stringify(undersized)).toEqual([]);
+      const choices=await root.locator(".gs-reg-choice").evaluateAll(nodes =>
+        nodes.filter(node => {
+          const rect=node.getBoundingClientRect();
+          const style=getComputedStyle(node);
+          return rect.width>0 && rect.height>0 && style.display!=="none";
+        }).map(node => ({ text:(node.innerText||"").trim().slice(0,70), height:node.getBoundingClientRect().height }))
+      );
+      expect(choices.filter(item=>item.height<44), type + " mobile choice targets").toEqual([]);
+    }
+  }
 });
 
 test("offline workspace navigation keeps cached catalogue and MP reference data usable", async ({ page }) => {
