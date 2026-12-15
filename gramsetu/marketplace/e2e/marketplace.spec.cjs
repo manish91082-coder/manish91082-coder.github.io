@@ -721,6 +721,44 @@ test("desktop and mobile layouts use the viewport efficiently without horizontal
 });
 
 
+test("Operations image galleries show a shared fallback thumbnail once per source SKU", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/ops/legacy-images"; });
+  const legacyGrid=page.locator("#gs-legacy-image-grid");
+  await expect(legacyGrid).toBeVisible();
+  await expect.poll(() => legacyGrid.locator("[data-gs-legacy-image-card]").count()).toBeGreaterThan(0);
+  const legacy=await legacyGrid.locator("[data-gs-legacy-image-card]").evaluateAll(cards=>cards.map(card=>({
+    sku:card.getAttribute("data-sku"),
+    sourceSku:card.getAttribute("data-display-source-sku"),
+    status:card.getAttribute("data-image-display-status"),
+    hasImage:!!card.querySelector("img"),
+    hasSharedMarker:!!card.querySelector(".gs-shared-image-reference"),
+    src:(card.querySelector("img")||{}).getAttribute?.("src")||""
+  })));
+  const legacyShared=legacy.filter(row=>String(row.status||"").startsWith("CATEGORY_REFERENCE_FALLBACK_")&&row.sourceSku&&row.sourceSku!==row.sku);
+  expect(legacyShared.length).toBeGreaterThan(0);
+  expect(legacyShared.filter(row=>row.hasImage||!row.hasSharedMarker)).toEqual([]);
+  const legacyVisiblePhotoPaths=legacy.filter(row=>row.hasImage).map(row=>row.src);
+  expect(legacyVisiblePhotoPaths.filter((src,index)=>legacyVisiblePhotoPaths.indexOf(src)!==index)).toEqual([]);
+
+  await page.evaluate(() => { location.hash = "#/workspace/ops/media-review"; });
+  const reviewGrid=page.locator("#gs-image-grid");
+  await expect(reviewGrid).toBeVisible();
+  const review=await reviewGrid.locator("[data-gs-image-card]").evaluateAll(cards=>cards.map(card=>({
+    sku:card.getAttribute("data-sku"),
+    sourceSku:card.getAttribute("data-display-source-sku"),
+    status:card.getAttribute("data-image-display-status"),
+    hasImage:!!card.querySelector("img"),
+    hasSharedMarker:!!card.querySelector(".gs-shared-image-reference"),
+    src:(card.querySelector("img")||{}).getAttribute?.("src")||""
+  })));
+  const reviewShared=review.filter(row=>String(row.status||"").startsWith("CATEGORY_REFERENCE_FALLBACK_")&&row.sourceSku&&row.sourceSku!==row.sku);
+  expect(reviewShared.length).toBeGreaterThan(0);
+  expect(reviewShared.filter(row=>row.hasImage||!row.hasSharedMarker)).toEqual([]);
+  const reviewVisiblePhotoPaths=review.filter(row=>row.hasImage).map(row=>row.src);
+  expect(reviewVisiblePhotoPaths.filter((src,index)=>reviewVisiblePhotoPaths.indexOf(src)!==index)).toEqual([]);
+});
+
 test("marketplace card information remains readable at desktop and mobile densities", async ({ page }) => {
   for (const viewport of [{width:1366,height:900},{width:390,height:844},{width:360,height:800}]) {
     await page.setViewportSize(viewport);
