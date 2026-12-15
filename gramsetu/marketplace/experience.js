@@ -1492,9 +1492,14 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     if (role === "customer" && journey.stage === "OPS_EVIDENCE_REVIEW_PREVIEW") action = crossRoleJourneyButton("Demo request preview बनाएँ", "xj-customer-request");
     if (role === "seller" && journey.stage === "CUSTOMER_REQUEST_PREVIEW_NOT_SUBMITTED") action = crossRoleJourneyButton("Pick / pack / handover preview", "xj-seller-fulfil");
     if (role === "partner" && journey.stage === "SELLER_FULFILMENT_PREVIEW") action = crossRoleJourneyButton("Demo task स्वीकार करें", "xj-partner-accept");
-    if (role === "partner" && journey.stage === "PARTNER_TASK_ACCEPTED_PREVIEW") action = crossRoleJourneyButton("Delivery completion preview", "xj-partner-deliver");
+    if (role === "partner" && journey.stage === "PARTNER_TASK_ACCEPTED_PREVIEW") action = "";
     if (role === "customer" && journey.stage === "DELIVERY_COMPLETED_PREVIEW") action = crossRoleJourneyButton("Tracking timeline देखी", "xj-customer-track");
-    if (role === "franchise" && !journey.territory_review_recorded) action = crossRoleJourneyButton("Proposed territory review दर्ज करें", "xj-franchise-territory", "secondary");
+    if (role === "franchise" && !journey.territory_review_recorded) {
+      var franchiseState = ensureFranchiseReview(journey);
+      action = franchiseState.status === "REQUEST_PREVIEW_NOT_SUBMITTED"
+        ? crossRoleJourneyButton("Proposed territory scope review दर्ज करें", "xj-franchise-territory", "secondary")
+        : '<button type="button" class="secondary-button" data-gs-action="xj-franchise-territory" disabled title="पहले Franchise workspace में shared territory request save करें।">Territory review · request save होने के बाद</button>';
+    }
 
     var progress = CROSS_ROLE_JOURNEY_STEPS.map(function (step, index) {
       var stateClass = index < currentIndex ? "complete" : index === currentIndex ? "current" : "pending";
@@ -1505,7 +1510,10 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       try { time = new Date(event.at).toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" }); } catch (error) {}
       return '<li><span class="gs-cross-role-event-actor">' + esc(event.actor || "DEMO") + '</span><b>' + esc(event.action || "") + '</b><small>' + esc(event.note || "") + '</small><time>' + esc(time) + '</time></li>';
     }).join("");
-    var territory = journey.territory_review_recorded ? '<span class="gs-cross-role-territory">Territory scope review preview दर्ज · no allocation</span>' : "";
+    var franchiseStateSummary = ensureFranchiseReview(journey);
+    var territory = journey.territory_review_recorded ? '<span class="gs-cross-role-territory">Territory scope review preview दर्ज · no allocation · ' + esc(franchiseStateSummary.scope_review_status) + '</span>' : "";
+    var partnerState = ensurePartnerExecution(journey);
+    var partnerTaskSummary = '<p class="gs-cross-role-request">Partner task: <b>' + esc(partnerState.task_id) + '</b> · ' + esc(partnerState.status) + ' · coverage: ' + esc(partnerState.coverage.status) + '</p>';
     var cartPreview = journey.cart_preview ? '<div class="gs-shared-cart-preview" data-testid="shared-cart-preview"><div class="gs-shared-cart-heading"><b>' + esc(journey.cart_preview.id) + '</b><span>NOT SUBMITTED</span><small>' + esc(journey.cart_preview.reference_count) + ' references · ' + esc(journey.cart_preview.quantity_total) + ' units</small></div><ul>' + (journey.cart_preview.items || []).map(function (item) { return '<li><span>' + esc(item.name) + ' <small>' + esc(item.product_id) + '</small></span><b>× ' + esc(item.quantity) + '</b></li>'; }).join("") + '</ul></div>' : "";
     var sharedDraftPreview = (journey.product_drafts || []).length ? '<div class="gs-shared-cart-preview gs-shared-product-draft-summary" data-testid="shared-product-draft-summary"><div class="gs-shared-cart-heading"><b>SHARED PRODUCT DRAFTS</b><span>SESSION ONLY</span><small>' + journey.product_drafts.length + ' draft(s) · same IDs across workspaces</small></div><ul>' + journey.product_drafts.slice(0, 4).map(function (draft) { return '<li><span>' + esc(draft.product_family && draft.product_family.name || draft.source_reference.name) + '<small>' + esc(draft.id) + ' · ' + esc(draft.source_reference.product_id) + '</small></span><b>' + esc(draft.producer_draft_status || "DRAFT_PREVIEW") + '</b></li>'; }).join("") + '</ul></div>' : "";
     var request = journey.request_id ? '<p class="gs-cross-role-request">Request reference: <b>' + esc(journey.request_id) + '</b> · NOT SUBMITTED</p>' : "";
@@ -1515,6 +1523,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       '<div class="gs-cross-role-heading"><div><small>CONNECTED DEMO SCENARIO · ' + esc(journey.id) + '</small><h3>एक shared cart scenario · सभी workspaces</h3></div>' + chip("DEMO ONLY", "warn") + '</div>' +
       '<div class="gs-cross-role-item"><div><b>' + esc(journey.product.name) + '</b><small>' + esc(journey.product.id) + ' · ' + esc(journey.product.category) + '</small></div><span>Price: Quote pending<br>Stock: Not verified</span></div>' + cartPreview + sharedDraftPreview +
       '<div class="gs-cross-role-meta"><span>Area preference: ' + esc(journey.locality.district) + ' · preference only</span><span>Seller: Not verified</span><span>Payment: Disabled</span></div>' +
+      (role === "partner" ? partnerTaskSummary : "") +
       '<div class="gs-cross-role-progress">' + progress + '</div>' + request +
       (action ? '<div class="gs-cross-role-actions">' + action + '</div>' : '<p class="gs-cross-role-next">अगला चरण: ' + esc(crossRoleJourneyNextRole(journey.stage)) + ' workspace · ' + esc(CROSS_ROLE_JOURNEY_STEPS[currentIndex] ? CROSS_ROLE_JOURNEY_STEPS[currentIndex][1] : journey.stage) + '</p>') +
       '<div class="gs-cross-role-footer">' + linkMarkup + (role === "franchise" && journey.territory_review_recorded ? territory : "") + reset + '</div>' +
@@ -1694,6 +1703,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
     };
     html+=pageHead(role.toUpperCase()+" / "+sub,titles[role][sub]||"कार्य पृष्ठ","चुना क्षेत्र: "+district+" · "+region+". Session-only simulation; कोई live account, order, stock, payment, assignment या approval नहीं।",chip("DEMO ONLY","warn"));
     html+='<div class="gs-role-simulation-note"><b>SIMULATION ONLY</b><span>सभी IDs synthetic हैं। Actions केवल इस browser session में रहेंगे; कोई backend call या real transaction नहीं होगा।</span></div>';
+    if (role === "partner" && ["tasks", "coverage", "deliveries"].indexOf(sub) >= 0) html += renderSharedPartnerExecutionPanel(sub);
+    if (role === "franchise") html += renderSharedFranchiseRequestPanel(sub);
     if(role==="customer") {
       if(sub==="overview") {
         html+='<div class="gs-grid">'+metric("Live orders","0","कोई वास्तविक order record नहीं","▣")+metric("Saved references",String(demo.saved.length),"Session-only पसंद सूची","♡")+metric("Area preference",esc(demo.area.district),"Delivery availability नहीं","⌖")+metric("Support previews",String(demo.support.length),"कोई live ticket नहीं","?")+'</div>';
