@@ -5,7 +5,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   "use strict";
 
   var root = document.getElementById("app-root");
-  var state = { catalogue: null, mpMaster: null, images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null };
+  var state = { catalogue: null, mpMaster: null, images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null };
   document.addEventListener("gramsetu:catalogue-ready", function (event) {
     var catalogue = event.detail && event.detail.catalogue;
     if (catalogue && Array.isArray(catalogue.records)) {
@@ -378,7 +378,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       try {
         var raw = window.sessionStorage.getItem(CROSS_ROLE_JOURNEY_KEY);
         var saved = raw ? JSON.parse(raw) : null;
-        if (saved && ["gramsetu-cross-role-demo/1.0", "gramsetu-cross-role-demo/1.1"].indexOf(saved.schema_version) >= 0 &&
+        if (saved && ["gramsetu-cross-role-demo/1.0", "gramsetu-cross-role-demo/1.1", "gramsetu-cross-role-demo/1.2"].indexOf(saved.schema_version) >= 0 &&
             saved.id === "DEMO-JOURNEY-001" && saved.product &&
             typeof saved.product.id === "string" && Array.isArray(saved.events)) {
           state.crossRoleJourney = saved;
@@ -423,7 +423,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     });
     if (!product) return null;
     state.crossRoleJourney = {
-      schema_version: "gramsetu-cross-role-demo/1.0",
+      schema_version: "gramsetu-cross-role-demo/1.2",
       id: "DEMO-JOURNEY-001",
       stage: "REFERENCE_SELECTED",
       started_at: new Date().toISOString(),
@@ -452,6 +452,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       },
       request_id: null,
       territory_review_recorded: false,
+      product_drafts: [],
       events: []
     };
     addCrossRoleJourneyEvent(
@@ -621,6 +622,324 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       (lifecycle.support_preview ? '<p class="gs-image-warning" data-testid="support-preview-state">' + esc(lifecycle.support_preview.status) + ' · ' + esc(lifecycle.support_preview.topic) + '</p>' : '') +
       '<details class="gs-customer-lifecycle-events" open><summary>Shared journey event timeline · ' + (journey.events || []).length + '</summary><ol>' + events + '</ol></details>' +
       '<p class="gs-form-note">यह synthetic browser-session preview है। कोई actual order, seller communication, cancellation, return, support ticket, refund, parcel, payment या personal customer data नहीं बनाया/भेजा गया।</p></section>';
+  }
+
+
+  function cleanSharedDraftText(value, limit) {
+    return String(value == null ? "" : value).replace(/\s+/g, " ").trim().slice(0, limit || 240);
+  }
+
+  function sharedDraftSourceOptions(recs) {
+    var list = [];
+    var seen = Object.create(null);
+    function add(record) {
+      if (!record || !record.id || record.kind === "service" || record.category_group === "services" || seen[record.id]) return;
+      seen[record.id] = true;
+      list.push(record);
+    }
+    (recs || []).slice(0, 24).forEach(add);
+    var journey = getCrossRoleJourney();
+    if (journey && journey.product) add(cartProductRecord(journey.product.id));
+    if (journey && journey.cart_preview) (journey.cart_preview.items || []).forEach(function (item) { add(cartProductRecord(item.product_id)); });
+    (state.catalogue && state.catalogue.records || []).slice(0, 36).forEach(add);
+    return list.slice(0, 48);
+  }
+
+  function sharedProductDraftId(productId) {
+    return "DEMO-PRODUCT-DRAFT-" + String(productId || "").replace(/[^A-Za-z0-9_-]/g, "-");
+  }
+
+  function ensureSharedProductDraftJourney(productId) {
+    var record = cartProductRecord(productId);
+    if (!record) return { ok: false, message: "यह catalogue source reference उपलब्ध नहीं है या product record नहीं है।" };
+    var journey = getCrossRoleJourney();
+    if (!journey) journey = startCrossRoleJourney(String(record.id));
+    if (!journey) return { ok: false, message: "Shared demo journey शुरू नहीं हो सकी; कोई product draft नहीं बनाया गया।" };
+    if (!Array.isArray(journey.product_drafts)) journey.product_drafts = [];
+    journey.schema_version = "gramsetu-cross-role-demo/1.2";
+    return { ok: true, journey: journey, source: record };
+  }
+
+  function getSharedProductDraft(draftId, journey) {
+    journey = journey || getCrossRoleJourney();
+    if (!journey || !Array.isArray(journey.product_drafts)) return null;
+    return journey.product_drafts.find(function (draft) { return draft && draft.id === draftId; }) || null;
+  }
+
+  function createOrOpenSharedProductDraft(productId) {
+    var result = ensureSharedProductDraftJourney(productId);
+    if (!result.ok) return result;
+    var journey = result.journey;
+    var record = result.source;
+    var draftId = sharedProductDraftId(record.id);
+    var draft = getSharedProductDraft(draftId, journey);
+    var created = !draft;
+    if (!draft) {
+      draft = {
+        id: draftId,
+        entity_type: "DEMO_PRODUCT_DRAFT",
+        source_reference: {
+          product_id: String(record.id),
+          name: String(record.name || ""),
+          category: String(record.category || ""),
+          division: String(record.category_group || ""),
+          record_type: String(record.record_type || ""),
+          source_url: String(record.source_url || ""),
+          catalogue_image_state: String(record.image_evidence && record.image_evidence.match_status || "NOT_RECORDED"),
+          meaning: "CATALOGUE_REFERENCE_ONLY_NOT_SELLER_OWNERSHIP_OR_ORIGIN_PROOF"
+        },
+        product_family: {
+          name: String(record.name || ""),
+          product_form: "",
+          variant_or_grade: "",
+          pack_or_unit: "",
+          material_or_ingredients: "",
+          specifications: "",
+          activity_stage_claim: "NOT_STATED"
+        },
+        producer_evidence_references: {
+          authority: "",
+          origin_activity: "",
+          product_identity: "",
+          compliance: "",
+          media_rights: ""
+        },
+        evidence_status: {
+          authority: "NOT_PROVIDED",
+          origin_activity: "NOT_PROVIDED",
+          product_identity: "NOT_PROVIDED",
+          compliance: "NOT_PROVIDED",
+          media_rights: "NOT_PROVIDED"
+        },
+        producer_draft_status: "DRAFT_INCOMPLETE_PREVIEW",
+        seller_review: {
+          status: "PENDING_SELLER_REVIEW",
+          note: "",
+          updated_at: null
+        },
+        listing_readiness: {
+          status: "NOT_READY_FOR_LISTING",
+          exact_sku: "NOT_ISSUED",
+          authorised_price: "QUOTE_PENDING",
+          inventory: "NOT_RECORDED",
+          serviceability: "NOT_VERIFIED",
+          publication: "NOT_PUBLISHED"
+        },
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString()
+      };
+      journey.product_drafts.unshift(draft);
+      addCrossRoleJourneyEvent(
+        journey,
+        "PRODUCER_WORKSPACE",
+        "SHARED_PRODUCT_DRAFT_CREATED",
+        "DRAFT_INCOMPLETE_PREVIEW",
+        "Synthetic draft " + draftId + " created from catalogue reference " + record.id + "; producer ownership, origin, exact SKU, evidence, seller authority, price and stock remain unverified."
+      );
+    }
+    state.activeProductDraftId = draftId;
+    persistCrossRoleJourney();
+    return {
+      ok: true,
+      journey: journey,
+      draft: draft,
+      created: created,
+      message: created
+        ? "Shared draft " + draftId + " बनाया गया। Catalogue reference ownership, origin, exact SKU या seller approval का प्रमाण नहीं है."
+        : "Shared draft " + draftId + " पहले से मौजूद है; वही stable draft खोला गया। कोई duplicate नहीं बनाया गया."
+    };
+  }
+
+  function updateSharedProductDraftFromForm(draftId) {
+    var journey = getCrossRoleJourney();
+    var draft = getSharedProductDraft(draftId, journey);
+    if (!draft) return { ok: false, message: "Shared product draft नहीं मिला; कोई data save नहीं हुआ।" };
+    function read(id, limit) {
+      var node = document.getElementById(id);
+      return cleanSharedDraftText(node && node.value, limit);
+    }
+    var family = read("gs-producer-draft-family", 180) || draft.source_reference.name;
+    var previousReview = draft.seller_review && draft.seller_review.status;
+    draft.product_family = {
+      name: family,
+      product_form: read("gs-producer-draft-form", 120),
+      variant_or_grade: read("gs-producer-draft-variant", 120),
+      pack_or_unit: read("gs-producer-draft-pack", 100),
+      material_or_ingredients: read("gs-producer-draft-materials", 240),
+      specifications: read("gs-producer-draft-specifications", 500),
+      activity_stage_claim: read("gs-producer-draft-activity-stage", 40) || "NOT_STATED"
+    };
+    draft.producer_evidence_references = {
+      authority: read("gs-producer-evidence-authority", 180),
+      origin_activity: read("gs-producer-evidence-origin", 180),
+      product_identity: read("gs-producer-evidence-identity", 180),
+      compliance: read("gs-producer-evidence-compliance", 180),
+      media_rights: read("gs-producer-evidence-media", 180)
+    };
+    Object.keys(draft.evidence_status).forEach(function (key) {
+      draft.evidence_status[key] = draft.producer_evidence_references[key]
+        ? "REFERENCE_PROVIDED_NOT_VERIFIED"
+        : "NOT_PROVIDED";
+    });
+    var familyData = draft.product_family;
+    var minimumFieldsPresent = !!(familyData.name && familyData.product_form && familyData.variant_or_grade && familyData.pack_or_unit && familyData.specifications);
+    draft.producer_draft_status = minimumFieldsPresent ? "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" : "DRAFT_INCOMPLETE_PREVIEW";
+    draft.listing_readiness.status = minimumFieldsPresent ? "SELLER_REVIEW_CAN_START_PREVIEW" : "NOT_READY_FOR_LISTING";
+    if (previousReview && previousReview !== "PENDING_SELLER_REVIEW") {
+      draft.seller_review.status = "PENDING_SELLER_REVIEW";
+      draft.seller_review.note = "";
+      draft.seller_review.updated_at = null;
+    }
+    draft.updated_at = new Date().toISOString();
+    addCrossRoleJourneyEvent(
+      journey,
+      "PRODUCER_WORKSPACE",
+      "SHARED_PRODUCT_DRAFT_SAVED",
+      draft.producer_draft_status,
+      "Draft " + draft.id + " fields saved in this browser session. Entered evidence references are not verified; no exact SKU, origin approval, compliance approval, price, stock or public listing was created."
+    );
+    return {
+      ok: true,
+      draft: draft,
+      message: draft.producer_draft_status + " · " + draft.id + " · evidence references are not verified."
+    };
+  }
+
+  function updateSharedProductDraftSellerReview(draftId, decision) {
+    var journey = getCrossRoleJourney();
+    var draft = getSharedProductDraft(draftId, journey);
+    if (!draft) return { ok: false, message: "Seller review के लिए shared draft नहीं मिला।" };
+    var noteNode = document.getElementById("gs-seller-draft-review-note");
+    var note = cleanSharedDraftText(noteNode && noteNode.value, 300);
+    draft.seller_review = draft.seller_review || { status: "PENDING_SELLER_REVIEW", note: "", updated_at: null };
+    if (decision === "request-evidence") {
+      draft.seller_review.status = "NEEDS_INFORMATION_PREVIEW";
+      draft.seller_review.note = note || "अतिरिक्त source/evidence references की मानवीय जाँच आवश्यक है।";
+    } else {
+      draft.seller_review.status = "REVIEWED_IN_DEMO_NOT_APPROVED";
+      draft.seller_review.note = note || "Preview review दर्ज; यह listing approval या publication नहीं है।";
+    }
+    draft.seller_review.updated_at = new Date().toISOString();
+    draft.listing_readiness.publication = "NOT_PUBLISHED";
+    draft.listing_readiness.authorised_price = "QUOTE_PENDING";
+    draft.listing_readiness.inventory = "NOT_RECORDED";
+    draft.updated_at = new Date().toISOString();
+    addCrossRoleJourneyEvent(
+      journey,
+      "SELLER_WORKSPACE",
+      decision === "request-evidence" ? "SELLER_REQUESTED_MORE_EVIDENCE_PREVIEW" : "SELLER_REVIEWED_DRAFT_IN_DEMO",
+      draft.seller_review.status,
+      "Draft " + draft.id + " reviewed in a session-only preview; no seller approval, listing publication, SKU issuance, price, stock, reservation or serviceability decision."
+    );
+    return {
+      ok: true,
+      draft: draft,
+      message: draft.seller_review.status + " · " + draft.id + " · no listing was approved or published."
+    };
+  }
+
+  function sharedDraftInput(label, id, value, placeholder, maxLength) {
+    return '<label class="gs-shared-draft-field" for="' + esc(id) + '"><span>' + esc(label) + '</span><input class="gs-field" type="text" id="' + esc(id) + '" maxlength="' + String(maxLength || 180) + '" value="' + esc(value || "") + '" placeholder="' + esc(placeholder || "") + '"></label>';
+  }
+
+  function sharedDraftTextarea(label, id, value, placeholder, maxLength) {
+    return '<label class="gs-shared-draft-field gs-shared-draft-field-wide" for="' + esc(id) + '"><span>' + esc(label) + '</span><textarea class="gs-field" id="' + esc(id) + '" rows="3" maxlength="' + String(maxLength || 500) + '" placeholder="' + esc(placeholder || "") + '">' + esc(value || "") + '</textarea></label>';
+  }
+
+  function renderProducerSharedProductDraftPanel(recs) {
+    var journey = getCrossRoleJourney();
+    var drafts = journey && Array.isArray(journey.product_drafts) ? journey.product_drafts : [];
+    var sources = sharedDraftSourceOptions(recs);
+    if (!sources.length) return '<section class="gs-card" data-testid="producer-shared-draft-panel"><h3>Shared Product Draft</h3><p>Catalogue references अभी उपलब्ध नहीं हैं। Catalogue load होने पर source reference चुनें।</p></section>';
+    var selectedSourceId = journey && journey.product ? journey.product.id : sources[0].id;
+    var selectedDraft = drafts.find(function (draft) { return draft.id === state.activeProductDraftId; }) || drafts[0] || null;
+    if (selectedDraft) selectedSourceId = selectedDraft.source_reference.product_id;
+    var sourceOptions = sources.map(function (record) {
+      return '<option value="' + esc(record.id) + '"' + (String(record.id) === String(selectedSourceId) ? " selected" : "") + '>' + esc(record.id + " · " + record.name) + '</option>';
+    }).join("");
+    var draftCards = drafts.map(function (draft) {
+      return '<article class="gs-shared-draft-row" data-testid="shared-product-draft" data-draft-id="' + esc(draft.id) + '"><div><b>' + esc(draft.product_family && draft.product_family.name || draft.source_reference.name) + '</b><small>' + esc(draft.id) + ' · Source ' + esc(draft.source_reference.product_id) + '</small></div><div>' + chip(draft.producer_draft_status || "DRAFT_PREVIEW", "warn") + '</div>' + action("Open in Producer", "ws-shared-draft-open", "ghost", 'data-draft-id="' + esc(draft.id) + '"') + '</article>';
+    }).join("");
+    var editor = "";
+    if (selectedDraft) {
+      var p = selectedDraft.product_family || {};
+      var e = selectedDraft.producer_evidence_references || {};
+      editor =
+        '<section class="gs-shared-draft-editor" data-testid="producer-shared-draft-editor" data-draft-id="' + esc(selectedDraft.id) + '">' +
+          '<div class="gs-shared-draft-heading"><div><p class="gs-kicker">PRODUCER · SESSION DRAFT</p><h4>' + esc(selectedDraft.id) + '</h4><small>Source reference: ' + esc(selectedDraft.source_reference.product_id) + ' · ' + esc(selectedDraft.source_reference.name) + '</small></div>' + chip(selectedDraft.producer_draft_status || "DRAFT_INCOMPLETE_PREVIEW", "warn") + '</div>' +
+          '<p class="gs-form-note">Catalogue reference केवल discovery/source context है। यह producer ownership, maker identity, product origin, exact sellable SKU या image rights प्रमाणित नहीं करता।</p>' +
+          '<div class="gs-form-grid">' +
+            sharedDraftInput("Product family / working name", "gs-producer-draft-family", p.name, "Source name से prefilled; editable", 180) +
+            sharedDraftInput("Product form / physical form", "gs-producer-draft-form", p.product_form, "जैसे whole, flour, pouch, woven stole", 120) +
+            sharedDraftInput("Proposed variant / grade", "gs-producer-draft-variant", p.variant_or_grade, "जैसे grade, size, weave, flavour", 120) +
+            sharedDraftInput("Pack / unit description", "gs-producer-draft-pack", p.pack_or_unit, "जैसे 500 g pouch / one piece", 100) +
+            '<label class="gs-shared-draft-field" for="gs-producer-draft-activity-stage"><span>Producer activity-stage claim</span><select class="gs-field" id="gs-producer-draft-activity-stage">' +
+              ["NOT_STATED", "GROWN", "MADE", "PROCESSED", "PACKED"].map(function (stage) { return '<option value="' + stage + '"' + (String(p.activity_stage_claim || "NOT_STATED") === stage ? " selected" : "") + '>' + stage + '</option>'; }).join("") +
+            '</select></label>' +
+            sharedDraftTextarea("Materials / ingredients / construction", "gs-producer-draft-materials", p.material_or_ingredients, "Category-appropriate non-sensitive description", 240) +
+            sharedDraftTextarea("Specifications / attributes", "gs-producer-draft-specifications", p.specifications, "Dimensions, grade, material, shelf-life or other relevant specs", 500) +
+          '</div>' +
+          '<h4>Evidence reference checklist</h4><p class="gs-form-note">यहाँ केवल reference ID या non-sensitive source URL/locator दें। File upload, private identity documents और verification इस phase में enabled नहीं हैं। Any entered reference remains UNVERIFIED.</p>' +
+          '<div class="gs-form-grid">' +
+            sharedDraftInput("Producer / organisation authority reference", "gs-producer-evidence-authority", e.authority, "Reference ID or public URL only", 180) +
+            sharedDraftInput("Origin / activity evidence reference", "gs-producer-evidence-origin", e.origin_activity, "Reference ID or public URL only", 180) +
+            sharedDraftInput("Product identity / specification reference", "gs-producer-evidence-identity", e.product_identity, "Reference ID or public URL only", 180) +
+            sharedDraftInput("Category compliance / label reference", "gs-producer-evidence-compliance", e.compliance, "Reference ID or public URL only", 180) +
+            sharedDraftInput("Media source / rights permission reference", "gs-producer-evidence-media", e.media_rights, "Reference ID or public URL only", 180) +
+          '</div>' +
+          '<div class="gs-shared-draft-gates"><span>Exact sellable SKU · NOT ISSUED</span><span>Producer authority · NOT VERIFIED</span><span>Origin / activity · NOT VERIFIED</span><span>Compliance · NOT APPROVED</span><span>Media rights · NOT CLEARED</span><span>Seller listing · NOT PUBLISHED</span></div>' +
+          '<div class="gs-action-row">' + action("Save Producer draft preview", "ws-shared-draft-save", "primary", 'data-draft-id="' + esc(selectedDraft.id) + '"') + '</div>' +
+        '</section>';
+    }
+    return '<section class="gs-card gs-shared-draft-workspace" data-testid="producer-shared-draft-panel">' +
+      '<div class="gs-section-title"><div><p class="gs-kicker">CONNECTED PRODUCER → SELLER WORKFLOW</p><h3>Product family & exact-form draft</h3></div>' + chip("SESSION ONLY", "warn") + '</div>' +
+      '<p>एक catalogue reference चुनें। Product family, physical form, variant, unit और specifications का editable draft बनेगा; exact SKU और ownership अभी issue/verify नहीं होते।</p>' +
+      '<div class="gs-shared-draft-source"><label for="gs-producer-source-reference">Catalogue source reference</label><select class="gs-field" id="gs-producer-source-reference">' + sourceOptions + '</select>' +
+        action("Create / open shared draft", "ws-shared-draft-create", "primary") +
+      '</div>' +
+      (draftCards ? '<h4>Shared drafts</h4><div class="gs-shared-draft-list">' + draftCards + '</div>' : empty("अभी कोई shared Producer draft नहीं", "Source reference चुनकर draft बनाएं; वही ID Seller review में दिखेगी।", "▤")) +
+      editor +
+    '</section>';
+  }
+
+  function renderSellerSharedProductDraftPanel() {
+    var journey = getCrossRoleJourney();
+    var drafts = journey && Array.isArray(journey.product_drafts) ? journey.product_drafts : [];
+    if (!drafts.length) {
+      return '<section class="gs-card gs-shared-draft-workspace" data-testid="seller-shared-draft-panel"><div class="gs-section-title"><div><p class="gs-kicker">SELLER · SHARED SOURCE REVIEW</p><h3>Producer draft review</h3></div>' + chip("NO SHARED DRAFT", "info") + '</div><p>Producer workspace से किसी catalogue reference का session-only product draft बनने पर वही stable ID यहाँ दिखाई देगी।</p>' + link("Producer drafts खोलें", "#/workspace/producer/products", "primary") + '</section>';
+    }
+    var active = drafts.find(function (draft) { return draft.id === state.activeProductDraftId; }) || drafts[0];
+    state.activeProductDraftId = active.id;
+    var rows = drafts.map(function (draft) {
+      return '<article class="gs-shared-draft-row" data-testid="seller-shared-draft-row" data-draft-id="' + esc(draft.id) + '"><div><b>' + esc(draft.product_family && draft.product_family.name || draft.source_reference.name) + '</b><small>' + esc(draft.id) + ' · Source ' + esc(draft.source_reference.product_id) + '</small></div>' + chip(draft.seller_review && draft.seller_review.status || "PENDING_SELLER_REVIEW", "warn") + action("Review this draft", "ws-shared-draft-review-open", "ghost", 'data-draft-id="' + esc(draft.id) + '"') + '</article>';
+    }).join("");
+    var review = active.seller_review || {};
+    var family = active.product_family || {};
+    var evidence = active.evidence_status || {};
+    return '<section class="gs-card gs-shared-draft-workspace" data-testid="seller-shared-draft-panel">' +
+      '<div class="gs-section-title"><div><p class="gs-kicker">SELLER · SHARED PRODUCER HANDOFF</p><h3>Listing-readiness review</h3></div>' + chip("NOT PUBLISHED", "warn") + '</div>' +
+      '<p>यह Producer के उसी shared draft ID का review है। Seller review action approval, authorisation, price, stock या public listing नहीं बनाता।</p>' +
+      '<div class="gs-shared-draft-list">' + rows + '</div>' +
+      '<section class="gs-shared-draft-editor" data-testid="seller-shared-draft-review" data-draft-id="' + esc(active.id) + '">' +
+        '<div class="gs-shared-draft-heading"><div><p class="gs-kicker">SHARED DRAFT · ' + esc(active.id) + '</p><h4>' + esc(family.name || active.source_reference.name) + '</h4><small>Catalogue source: ' + esc(active.source_reference.product_id) + ' · ' + esc(active.source_reference.category) + '</small></div>' + chip(review.status || "PENDING_SELLER_REVIEW", "warn") + '</div>' +
+        '<div class="gs-shared-draft-summary"><span>Form <b>' + esc(family.product_form || "NOT ENTERED") + '</b></span><span>Variant <b>' + esc(family.variant_or_grade || "NOT ENTERED") + '</b></span><span>Pack / unit <b>' + esc(family.pack_or_unit || "NOT ENTERED") + '</b></span><span>Specifications <b>' + (family.specifications ? "DRAFTED" : "MISSING") + '</b></span></div>' +
+        '<div class="gs-shared-draft-gates"><span>Producer authority · NOT VERIFIED (' + esc(evidence.authority || "NOT_PROVIDED") + ')</span><span>Origin / activity · NOT VERIFIED (' + esc(evidence.origin_activity || "NOT_PROVIDED") + ')</span><span>Product identity · NOT VERIFIED (' + esc(evidence.product_identity || "NOT_PROVIDED") + ')</span><span>Compliance · NOT APPROVED (' + esc(evidence.compliance || "NOT_PROVIDED") + ')</span><span>Media rights · NOT CLEARED (' + esc(evidence.media_rights || "NOT_PROVIDED") + ')</span><span>Authorised price · QUOTE_PENDING</span><span>Inventory / batches · NOT_RECORDED</span><span>Serviceability · NOT_VERIFIED</span><span>Exact sellable SKU · NOT_ISSUED</span><span>Publication · NOT_PUBLISHED</span></div>' +
+        '<label class="gs-shared-draft-field gs-shared-draft-field-wide" for="gs-seller-draft-review-note"><span>Seller review note (non-sensitive)</span><textarea class="gs-field" id="gs-seller-draft-review-note" rows="2" maxlength="300" placeholder="कौन-सा source/evidence या clarification आवश्यक है?">' + esc(review.note || "") + '</textarea></label>' +
+        '<p class="gs-form-note">Current disposition: ' + esc(review.status || "PENDING_SELLER_REVIEW") + ' · यह मानवीय review simulation है, approval नहीं।</p>' +
+        '<div class="gs-action-row">' + action("Request more evidence preview", "ws-shared-draft-request-evidence", "ghost", 'data-draft-id="' + esc(active.id) + '"') + action("Mark reviewed in demo · not approved", "ws-shared-draft-review", "primary", 'data-draft-id="' + esc(active.id) + '"') + '</div>' +
+      '</section>' +
+    '</section>';
+  }
+
+  function renderSharedDraftInventoryReadinessPanel() {
+    var journey = getCrossRoleJourney();
+    var drafts = journey && Array.isArray(journey.product_drafts) ? journey.product_drafts : [];
+    if (!drafts.length) return "";
+    return '<section class="gs-card gs-shared-draft-workspace" data-testid="seller-shared-inventory-readiness"><div class="gs-section-title"><div><p class="gs-kicker">SHARED DRAFT · INVENTORY READINESS</p><h3>Stock / batch readiness</h3></div>' + chip("NO INVENTORY WRITE", "warn") + '</div>' +
+      drafts.map(function (draft) {
+        return '<div class="gs-shared-draft-row"><div><b>' + esc(draft.product_family && draft.product_family.name || draft.source_reference.name) + '</b><small>' + esc(draft.id) + '</small></div><div class="gs-shared-draft-gates"><span>Seller-authorised stock · NOT_RECORDED</span><span>Batch / expiry · NOT_RECORDED</span><span>Reserved quantity · NONE</span><span>Price / quote · QUOTE_PENDING</span><span>Listing · NOT_PUBLISHED</span></div></div>';
+      }).join("") +
+      '<p class="gs-form-note">Current legacy inventory sample is independent and synthetic; it is not linked to these shared drafts. No stock quantities are asserted for this product.</p></section>';
   }
 
   var CROSS_ROLE_JOURNEY_STEPS = [
