@@ -604,10 +604,10 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       return '<li><span>' + esc(event.actor || "DEMO") + '</span><div><b>' + esc(event.action || "") + '</b><small>' + esc(event.status || "") + ' · ' + esc(event.note || "") + '</small></div></li>';
     }).join("");
     var cancelButton = lifecycle.cancellation_preview
-      ? '<button type="button" class="secondary-button" disabled>Cancellation preview पहले दर्ज हो चुका है</button>'
+      ? '<button type="button" class="secondary-button" data-gs-action="xj-customer-cancel-preview" disabled>Cancellation preview पहले दर्ज हो चुका है</button>'
       : (journey.request_id && stageIndex >= requestIndex && stageIndex < fulfilIndex
         ? crossRoleJourneyButton("Cancellation preview दर्ज करें", "xj-customer-cancel-preview", "secondary")
-        : '<button type="button" class="secondary-button" disabled title="पहले Customer request preview बनाएं; fulfilment के बाद cancellation preview बंद हो जाता है।">Cancellation preview · request के बाद</button>');
+        : '<button type="button" class="secondary-button" data-gs-action="xj-customer-cancel-preview" disabled title="पहले Customer request preview बनाएं; fulfilment के बाद cancellation preview बंद हो जाता है।">Cancellation preview · request के बाद</button>');
     var returnButton = stageIndex >= deliveryIndex
       ? crossRoleJourneyButton("Return request preview", "xj-customer-return-preview", "secondary")
       : '<button type="button" class="secondary-button" disabled title="Return preview delivery milestone के बाद ही उपलब्ध है।">Return preview · delivery के बाद</button>';
