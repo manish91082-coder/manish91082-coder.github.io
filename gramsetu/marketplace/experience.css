@@ -1269,3 +1269,11 @@
 @media(max-width:390px){
   .product-info h3{font-size:14px!important;line-height:1.35!important}
 }
+
+
+/* A real/generated image replaces the text glyph; a no-photo card keeps its category icon. */
+.product-art.gs-has-product-photo .art-icon{display:none!important}
+.product-art.gs-has-product-photo:before{display:none!important}
+.product-art.gs-category-reference-only:not(.gs-has-product-photo) .art-icon{
+  display:grid!important;place-items:center!important;z-index:1!important
+}
