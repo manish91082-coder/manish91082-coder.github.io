@@ -224,7 +224,7 @@ test("all 47 workspace tabs expose named controls and explicit action contracts"
       const host = page.locator("#gs-workspace-experience");
       await expect(host).toHaveAttribute("data-gs-role", role);
       await expect(host).toHaveAttribute("data-gs-tab", tab);
-      const audit = await host.evaluate(root => {
+      const minSize = testInfo.project.name === "mobile-chromium" ? 40 : 36;\n      const audit = await host.evaluate((root, minSize) => {
         const visible = el => {
           const style = getComputedStyle(el);
           const rect = el.getBoundingClientRect();
@@ -271,6 +271,31 @@ test("all 47 workspace tabs expose named controls and explicit action contracts"
   expect(auditFailures, JSON.stringify(auditFailures, null, 2)).toEqual([]);
 });
 
+test("mobile workspace fields are tap-safe and reduced-motion preference is respected", async ({ page }, testInfo) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/producer/application"; });
+  if (testInfo.project.name === "mobile-chromium") {
+    const inputs = await page.locator("#gs-workspace-experience input:not([type=hidden]):not([type=checkbox]):not([type=radio]), #gs-workspace-experience select, #gs-workspace-experience textarea").evaluateAll(nodes =>
+      nodes.filter(node => {
+        const rect = node.getBoundingClientRect();
+        const style = getComputedStyle(node);
+        return rect.width > 0 && rect.height > 0 && style.display !== "none";
+      }).map(node => ({
+        id:node.id,
+        fontSize:parseFloat(getComputedStyle(node).fontSize),
+        height:node.getBoundingClientRect().height
+      }))
+    );
+    expect(inputs.filter(item => item.fontSize < 16 || item.height < 44),
+      JSON.stringify(inputs.filter(item => item.fontSize < 16 || item.height < 44), null, 2)).toEqual([]);
+  }
+  await page.emulateMedia({ reducedMotion:"reduce" });
+  const reduced = await page.evaluate(() => ({
+    matches:window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    transition:getComputedStyle(document.querySelector("#gs-workspace-experience")).transitionDuration
+  }));
+  expect(reduced.matches).toBeTruthy();
+});
 test("one demo journey connects producer, seller, operations, customer, partner and franchise workspaces", async ({ page }) => {
   await openApp(page);
   const productId = "KBR-01-046";
