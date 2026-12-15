@@ -2784,6 +2784,53 @@ test("a ready draft for another catalogue source cannot satisfy the active journ
   expect(stored.stage).toBe("PRODUCER_DRAFT_PREVIEW");
 });
 
+
+test("an unrelated incomplete Producer draft cannot rewind another product's Seller-reviewed journey", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/MP-0001"; });
+  await page.locator('[data-gs-action="xj-start"]').click();
+  await page.evaluate(() => { location.hash = "#/workspace/producer/products"; });
+  await page.locator('[data-gs-action="xj-producer-draft"]').click();
+
+  const producerPanel = page.locator('[data-testid="producer-shared-draft-panel"]');
+  const editorA = page.locator('[data-testid="producer-shared-draft-editor"]');
+  await expect(editorA).toContainText("DEMO-PRODUCT-DRAFT-MP-0001");
+  await editorA.locator("#gs-producer-draft-family").fill("Active journey A · ready family");
+  await editorA.locator("#gs-producer-draft-form").fill("Product A form");
+  await editorA.locator("#gs-producer-draft-variant").fill("Product A variant");
+  await editorA.locator("#gs-producer-draft-pack").fill("Product A unit");
+  await editorA.locator("#gs-producer-draft-specifications").fill("Product A specifications");
+  await editorA.locator("#gs-producer-evidence-authority").fill("A-AUTHORITY");
+  await editorA.locator("#gs-producer-evidence-origin").fill("A-ORIGIN");
+  await editorA.locator("#gs-producer-evidence-identity").fill("A-IDENTITY");
+  await editorA.locator("#gs-producer-evidence-compliance").fill("A-COMPLIANCE");
+  await editorA.locator("#gs-producer-evidence-media").fill("A-MEDIA-RIGHTS");
+  await editorA.locator('[data-gs-action="ws-shared-draft-save"]').click();
+  await expect(producerPanel).toContainText("DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW");
+
+  await page.evaluate(() => { location.hash = "#/workspace/seller/products"; });
+  await expect(page.locator('[data-gs-action="xj-seller-listing"]')).toBeEnabled();
+  await page.locator('[data-gs-action="xj-seller-listing"]').click();
+  const sellerPanel = page.locator('[data-testid="seller-shared-draft-panel"]');
+  await sellerPanel.locator('[data-gs-action="ws-shared-draft-review"]').click();
+  await expect(sellerPanel).toContainText("REVIEWED_IN_DEMO_NOT_APPROVED");
+  await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toHaveAttribute("data-stage", "SELLER_LISTING_DRAFT_PREVIEW");
+
+  await page.evaluate(() => { location.hash = "#/workspace/producer/products"; });
+  await producerPanel.locator("#gs-producer-source-reference").selectOption("MP-0002");
+  await producerPanel.locator('[data-gs-action="ws-shared-draft-create"]').click();
+  const editorB = page.locator('[data-testid="producer-shared-draft-editor"]');
+  await expect(editorB).toContainText("DEMO-PRODUCT-DRAFT-MP-0002");
+  await editorB.locator('[data-gs-action="ws-shared-draft-save"]').click();
+
+  const afterUnrelatedSave = await page.evaluate(() => JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null"));
+  expect(afterUnrelatedSave.product.id).toBe("MP-0001");
+  expect(afterUnrelatedSave.stage).toBe("SELLER_LISTING_DRAFT_PREVIEW");
+  expect(afterUnrelatedSave.product_drafts.find(draft => draft.source_reference.product_id === "MP-0001").seller_review.status).toBe("REVIEWED_IN_DEMO_NOT_APPROVED");
+  expect(afterUnrelatedSave.product_drafts.find(draft => draft.source_reference.product_id === "MP-0002").producer_draft_status).toBe("DRAFT_INCOMPLETE_PREVIEW");
+  expect(afterUnrelatedSave.product_drafts.find(draft => draft.source_reference.product_id === "MP-0002").local_events).toHaveLength(1);
+});
+
 test("partner task lifecycle, proposed coverage and delivery handover checklist work in preview", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/workspace/partner/tasks"; });
