@@ -95,7 +95,7 @@ One canonical SKU/listing may surface in multiple approved discovery channels, b
 - Source JSON remains a reference dataset, not a live product or offer API.
 
 ### Demo and safety boundary
-- Login/authentication, data submission, seller verification, live prices, stock, cart/checkout, payments, COD, order, delivery, notifications, franchise contracting and AI model APIs are not connected.
+- Login/authentication, real data submission, seller verification, live prices/stock/serviceability, payment/COD, actual order, delivery/dispatch, notifications, franchise contracting and production AI APIs are not connected. The cart and checkout review are browser-session previews only; they do not submit orders or reserve inventory.
 - Application forms are local visual demonstrations and do not submit or store entered personal information. Do not enter real identity, bank, phone or confidential documents.
 - No verified seller/product photo is implied by an illustration or a source record.
 - The old \`gramsetu/index.html\` image-operations dashboard remains a separate application and must not be overwritten.
@@ -316,7 +316,7 @@ Current phase: **FE-00 — scope lock and repository reconciliation**. Complete 
 - PR #19 merged: service worker cache `gramsetu-ui-v13-json-network-first`, mutable marketplace JSON revalidation and offline fallback.
 - Source Desktop + Mobile Chromium run [49513649859](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49513649859): SUCCESS, 130 total test passes; artifact [16865463089](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49513649859/artifacts/16865463089).
 - Live Pages exact-merge-SHA QA [49514653053](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49514653053) must be checked before claiming public release verification.
-- Six workspaces / 46 tabs exist, but duplicate workspace renderer ownership, disconnected role/Operations demo state, missing cart/checkout preview and incomplete control-by-control acceptance remain P0.
+- Six workspaces / 47 tabs now exist; the single renderer, shared cart/customer lifecycle and cart hotfix are merged. Role-specific task queues still use separate generic role/Operations demo stores outside the shared scenario; control-by-control acceptance and owner physical-device/WebKit checks remain open P0.
 - Current image index is 1,196 public references: 98 exact-SKU QA previews, 3 manual-review previews, 1,077 category-reference candidates and 18 generated illustrations; 102 active paths, 51 decode-rejected originals quarantined. Rights-cleared = 0, seller-photo-verified = 0 and production-eligible = 0.
 - Backend, database, auth and live commerce are deliberately sequenced after frontend acceptance; `production_ready=false`.
 
@@ -338,3 +338,19 @@ This section supersedes older execution notes that predate the shared journey an
 - **Cart boundary:** catalogue reference IDs + requested quantities + district/block/sub-district preference only, in browser `sessionStorage`; separate from wishlist; no authorised offer/price/live stock/serviceability, no reservation, no actual order or payment. Review is explicitly `DEMO ORDER PREVIEW · NOT SUBMITTED`.
 - **Next execution:** connect cart references into the PR23 shared session-only journey; implement Customer event timeline/tracking/cancel/return/support; then complete Producer/Seller and Partner/Franchise/Operations workflows and all-controls matrix.
 - **Never enable:** backend/API/DB writes, authentication, real registration/KYC intake, live price/stock/serviceability, checkout/payment, actual order, payout/refund, courier, notification or production AI in this frontend phase. Keep `production_ready=false`.
+
+
+
+## Latest authoritative checkpoint — 15 December 2026 (PR #25 + PR #27)
+
+- Canonical repository: `manish91082-coder/manish91082-coder.github.io`; app: `gramsetu/marketplace/`; current main SHA: `1909e7564a2ef9921f1126c4289e52790528bc7c`.
+- PR #25 cart hotfix merged: [PR #25](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/25), merge SHA `a6d3ef0ad0a754a106145c7f8caca1c4758a4e95`. Exact-head run [49528431457](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49528431457) passed 140/140; artifact [16872104099](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49528431457/artifacts/16872104099).
+- PR #27 shared cart lifecycle merged: [PR #27](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/27), merge SHA `1909e7564a2ef9921f1126c4289e52790528bc7c`. Exact-head run [49531125125](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531125125) passed **142/142** Desktop + Mobile Chromium; artifact [16873612789](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531125125/artifacts/16873612789).
+- Exact merge-SHA Pages deployment: [run 49531935488](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531935488), SUCCESS.
+- Exact-main source QA: [run 49531945410](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945410), SUCCESS, **142 passed / 0 failed**; artifact [16876480518](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945410/artifacts/16876480518).
+- Exact deployed live Pages QA: [run 49531945527](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945527), workflow SUCCESS; **141 passed, 1 flaky first-attempt failure that passed on retry**. The transient failure was HTTP 503 for legacy image `KBR-01-064.webp` under the separate V7 image pipeline. Artifact [16877780364](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945527/artifacts/16877780364). This pipeline was not modified.
+- Frontend surface: 6 workspaces / 47 tabs; 17 public/dynamic route families; 5 five-step registration journeys; MP master 55 districts / 313 blocks / 445 sub-districts.
+- Customer cart: browser-session product references, quantities, remove, MP locality preference, exact-index artwork re-render and non-submitted review. PR #27 links this cart to `DEMO-JOURNEY-001` / `DEMO-ORDER-PREVIEW-001`; Customer timeline includes request-gated cancellation, delivery-gated return and selected-topic support.
+- Every journey and cart state is still a **session-only preview**. No real order, live offer, price, stock reservation, payment, refund, seller notification, courier or dispatch.
+- **Next implementation:** role-specific projections of the same shared IDs/event stream into Producer product/order/verification queues, Seller listing/order queues, Operations review/case/logistics/audit and Partner tasks/deliveries. The generic `roleDemo` / `opsDemo` fixtures remain separate outside the shared journey.
+- **Frontend remains incomplete and `production_ready=false`.** Full route/control acceptance plus owner physical-device, WebKit and assistive-technology checks remain outstanding. Backend/database/auth/production commerce are still excluded until FE-G01..FE-G14 acceptance.
