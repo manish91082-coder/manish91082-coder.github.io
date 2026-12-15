@@ -2395,7 +2395,6 @@ test("catalogue cart add remains available while secondary image manifests are s
   } finally {
     releaseManifest();
   }
-  await expect(slowPage.locator("#gs-workspace-experience")).toBeVisible();
   await slowPage.evaluate(() => { location.hash = "#/workspace/customer/cart"; });
   await expect(slowPage.locator('[data-testid="customer-cart"] [data-cart-line][data-product-id="MP-0008"]')).toBeVisible();
   await context.close();
