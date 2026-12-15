@@ -378,7 +378,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       try {
         var raw = window.sessionStorage.getItem(CROSS_ROLE_JOURNEY_KEY);
         var saved = raw ? JSON.parse(raw) : null;
-        if (saved && ["gramsetu-cross-role-demo/1.0", "gramsetu-cross-role-demo/1.1", "gramsetu-cross-role-demo/1.2"].indexOf(saved.schema_version) >= 0 &&
+        if (saved && ["gramsetu-cross-role-demo/1.0", "gramsetu-cross-role-demo/1.1", "gramsetu-cross-role-demo/1.2", "gramsetu-cross-role-demo/1.3"].indexOf(saved.schema_version) >= 0 &&
             saved.id === "DEMO-JOURNEY-001" && saved.product &&
             typeof saved.product.id === "string" && Array.isArray(saved.events)) {
           state.crossRoleJourney = saved;
@@ -413,8 +413,151 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       note: note,
       at: new Date().toISOString()
     });
+    journey.schema_version = "gramsetu-cross-role-demo/1.3";
     journey.updated_at = new Date().toISOString();
     persistCrossRoleJourney();
+  }
+
+
+  function ensurePartnerExecution(journey) {
+    if (!journey) return null;
+    if (!journey.partner_execution || typeof journey.partner_execution !== "object") journey.partner_execution = {};
+    var execution = journey.partner_execution;
+    if (!execution.task_id) execution.task_id = "DEMO-PARTNER-TASK-001";
+    if (!execution.status) execution.status = "NOT_STARTED";
+    if (!execution.coverage || typeof execution.coverage !== "object") {
+      execution.coverage = {
+        district: journey.locality && journey.locality.district || selectedDistrict(),
+        block: "", subdistrict: "", service: "DELIVERY_PREVIEW",
+        capacity: "NOT_RECORDED", status: "NOT_PROPOSED"
+      };
+    }
+    if (!execution.collection_status) execution.collection_status = "PENDING";
+    if (!execution.handover_status) execution.handover_status = "PENDING";
+    if (!execution.proof_status) execution.proof_status = "PENDING";
+    if (!execution.exception_status) execution.exception_status = "NONE";
+    return execution;
+  }
+
+  function ensureFranchiseReview(journey) {
+    if (!journey) return null;
+    if (!journey.franchise_review || typeof journey.franchise_review !== "object") journey.franchise_review = {};
+    var review = journey.franchise_review;
+    if (!review.request_id) review.request_id = "DEMO-TERRITORY-REQUEST-001";
+    if (!review.status) review.status = "NOT_REQUESTED";
+    if (!review.scope || typeof review.scope !== "object") {
+      review.scope = { level: "NOT_SELECTED", district: journey.locality && journey.locality.district || selectedDistrict(), block: "", subdistrict: "" };
+    }
+    if (!review.service_model) review.service_model = "NOT_SELECTED";
+    if (!review.capacity) review.capacity = "NOT_SELECTED";
+    if (!review.scope_review_status) review.scope_review_status = "NOT_REVIEWED";
+    if (!review.agreement_status) review.agreement_status = "NOT_ISSUED";
+    if (review.territory_allocated !== false) review.territory_allocated = false;
+    if (!review.review_gates || typeof review.review_gates !== "object") {
+      review.review_gates = { boundary: "PENDING_HUMAN_REVIEW", capacity: "PENDING_HUMAN_REVIEW", service_model: "PENDING_HUMAN_REVIEW", legal: "NOT_ISSUED", commercial: "PENDING_APPROVED_TERMS" };
+    }
+    return review;
+  }
+
+  function saveSharedFranchiseRequestFromForm() {
+    var journey = getCrossRoleJourney();
+    if (!journey) return { ok: false, message: "पहले Customer catalogue से shared demo journey शुरू करें।" };
+    var districtNode = document.querySelector('[data-role-district="franchise"]');
+    var scopeNode = districtNode && districtNode.closest("[data-gs-mp-scope]");
+    var blockNode = scopeNode && scopeNode.querySelector('[data-gs-mp-child="blocks"]');
+    var subdistrictNode = scopeNode && scopeNode.querySelector('[data-gs-mp-child="subdistricts"]');
+    var levelNode = document.getElementById("gs-franchise-level");
+    var serviceNode = document.getElementById("gs-franchise-service");
+    var capacityNode = document.getElementById("gs-franchise-capacity");
+    if (!levelNode || !levelNode.value || !serviceNode || !serviceNode.value || !capacityNode || !capacityNode.value) {
+      return { ok: false, message: "Territory level, service model और proposed capacity चुनना आवश्यक है।" };
+    }
+    var requested = {
+      level: levelNode.value,
+      district: districtNode ? districtNode.value : (journey.locality && journey.locality.district || selectedDistrict()),
+      block: blockNode ? blockNode.value : "",
+      subdistrict: subdistrictNode ? subdistrictNode.value : ""
+    };
+    var review = ensureFranchiseReview(journey);
+    review.revision = Math.max(0, Number(review.revision) || 0) + 1;
+    review.status = "REQUEST_PREVIEW_NOT_SUBMITTED";
+    review.scope = requested;
+    review.service_model = serviceNode.value;
+    review.capacity = capacityNode.value;
+    review.scope_review_status = "PENDING_SCOPE_REVIEW";
+    review.agreement_status = "NOT_ISSUED";
+    review.territory_allocated = false;
+    review.review_gates = {
+      boundary: "PENDING_HUMAN_REVIEW", capacity: "PENDING_HUMAN_REVIEW",
+      service_model: "PENDING_HUMAN_REVIEW", legal: "NOT_ISSUED",
+      commercial: "PENDING_APPROVED_TERMS"
+    };
+    journey.territory_review_recorded = false;
+    var localDemo = getRoleDemo().franchise;
+    localDemo.territory = {
+      district: requested.district, block: requested.block, subdistrict: requested.subdistrict,
+      capacity: review.capacity, status: "TERRITORY_REQUEST_PREVIEW"
+    };
+    roleDemoLog("franchise", review.request_id, "SHARED_TERRITORY_REQUEST_PREVIEW_SAVED");
+    addCrossRoleJourneyEvent(journey, "FRANCHISE_WORKSPACE", "SHARED_TERRITORY_REQUEST_PREVIEW_SAVED", review.status,
+      "Proposed " + requested.level + " scope for " + requested.district + "; service and capacity are unverified; no territory assigned, agreement or commercial terms issued.");
+    return { ok: true, message: "Shared territory request preview DEMO-TERRITORY-REQUEST-001 सहेजा गया। कोई territory allocate या agreement execute नहीं हुआ।" };
+  }
+
+  function recordSharedFranchiseReview() {
+    var journey = getCrossRoleJourney();
+    if (!journey) return "पहले shared demo journey शुरू करें।";
+    var review = ensureFranchiseReview(journey);
+    if (review.status !== "REQUEST_PREVIEW_NOT_SUBMITTED") return "पहले Franchise workspace में proposed territory request का preview save करें।";
+    if (review.scope_review_status === "REVIEWED_IN_DEMO_NOT_APPROVED") return "Territory scope review पहले ही दर्ज है; final approval और allocation अभी pending हैं।";
+    review.scope_review_status = "REVIEWED_IN_DEMO_NOT_APPROVED";
+    review.review_gates.boundary = "REVIEWED_IN_DEMO_NOT_APPROVED";
+    journey.territory_review_recorded = true;
+    addCrossRoleJourneyEvent(journey, "FRANCHISE_WORKSPACE", "PROPOSED_TERRITORY_SCOPE_REVIEWED", review.scope_review_status,
+      "Scope reviewed in demo only; " + review.scope.district + " / " + (review.scope.block || "block pending") + ". No boundary approval, exclusivity, agreement or allocation.");
+    return "Territory scope review preview दर्ज हुआ; legal, capacity और owner approval pending हैं, कोई वास्तविक territory allocate नहीं हुई।";
+  }
+
+  function updateSharedPartnerExecution(action) {
+    var journey = getCrossRoleJourney();
+    if (!journey) return "पहले Customer catalogue से shared demo journey शुरू करें।";
+    if (journey.stage !== "PARTNER_TASK_ACCEPTED_PREVIEW") return "Partner checklist तभी उपलब्ध है जब shared demo task स्वीकार हो चुका हो।";
+    var execution = ensurePartnerExecution(journey);
+    var message = "";
+    var label = "";
+    if (action === "xj-partner-pickup") {
+      if (execution.collection_status === "COLLECTION_CHECKLIST_REVIEWED_PREVIEW") return "Collection checklist पहले ही review की गई है।";
+      execution.collection_status = "COLLECTION_CHECKLIST_REVIEWED_PREVIEW";
+      label = "PARTNER_COLLECTION_CHECKLIST_REVIEWED";
+      message = "Collection/pickup checklist preview दर्ज हुई; कोई वास्तविक parcel collect नहीं हुआ।";
+    } else if (action === "xj-partner-handover") {
+      if (execution.collection_status !== "COLLECTION_CHECKLIST_REVIEWED_PREVIEW") return "Handover checklist से पहले collection/pickup checklist पूरा करें।";
+      if (execution.handover_status === "HANDOVER_CHECKLIST_REVIEWED_PREVIEW") return "Handover checklist पहले ही review की गई है।";
+      execution.handover_status = "HANDOVER_CHECKLIST_REVIEWED_PREVIEW";
+      label = "PARTNER_HANDOVER_CHECKLIST_REVIEWED";
+      message = "Handover checklist preview दर्ज हुई; कोई recipient या parcel handover नहीं हुआ।";
+    } else if (action === "xj-partner-proof") {
+      if (execution.handover_status !== "HANDOVER_CHECKLIST_REVIEWED_PREVIEW") return "Delivery evidence checklist से पहले handover checklist पूरा करें।";
+      if (execution.proof_status === "DELIVERY_CHECKLIST_REVIEWED_PREVIEW") return "Delivery checklist पहले ही review की गई है।";
+      execution.proof_status = "DELIVERY_CHECKLIST_REVIEWED_PREVIEW";
+      label = "PARTNER_DELIVERY_CHECKLIST_REVIEWED";
+      message = "Delivery evidence checklist preview दर्ज हुई; कोई photo, signature या real proof-of-delivery संग्रहित नहीं हुआ।";
+    } else if (action === "xj-partner-exception") {
+      if (execution.exception_status === "OPEN_PREVIEW") return "इस demo task की exception पहले से खुली है।";
+      execution.exception_status = "OPEN_PREVIEW";
+      label = "PARTNER_EXCEPTION_OPENED_PREVIEW";
+      message = "Partner exception preview खुला; delivery completion blocked रहेगी जब तक इसे demo में resolve न किया जाए।";
+    } else if (action === "xj-partner-exception-resolve") {
+      if (execution.exception_status !== "OPEN_PREVIEW") return "कोई खुली demo exception नहीं है।";
+      execution.exception_status = "RESOLVED_IN_DEMO";
+      label = "PARTNER_EXCEPTION_RESOLVED_IN_DEMO";
+      message = "Exception demo में resolve हुई; real customer, parcel या service case नहीं बदला।";
+    } else {
+      return "अज्ञात Partner workflow action.";
+    }
+    addCrossRoleJourneyEvent(journey, "PARTNER_WORKSPACE", label, execution.status,
+      message + " Task: " + execution.task_id + " · Request: " + (journey.request_id || "NOT_CREATED") + ".");
+    return message;
   }
 
   function startCrossRoleJourney(productId) {
@@ -423,7 +566,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     });
     if (!product) return null;
     state.crossRoleJourney = {
-      schema_version: "gramsetu-cross-role-demo/1.2",
+      schema_version: "gramsetu-cross-role-demo/1.3",
       id: "DEMO-JOURNEY-001",
       stage: "REFERENCE_SELECTED",
       started_at: new Date().toISOString(),
@@ -452,6 +595,18 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       },
       request_id: null,
       territory_review_recorded: false,
+      partner_execution: {
+        task_id: "DEMO-PARTNER-TASK-001", status: "NOT_STARTED",
+        coverage: { district: selectedDistrict(), block: "", subdistrict: "", service: "DELIVERY_PREVIEW", capacity: "NOT_RECORDED", status: "NOT_PROPOSED" },
+        collection_status: "PENDING", handover_status: "PENDING", proof_status: "PENDING", exception_status: "NONE"
+      },
+      franchise_review: {
+        request_id: "DEMO-TERRITORY-REQUEST-001", status: "NOT_REQUESTED",
+        scope: { level: "NOT_SELECTED", district: selectedDistrict(), block: "", subdistrict: "" },
+        service_model: "NOT_SELECTED", capacity: "NOT_SELECTED", scope_review_status: "NOT_REVIEWED",
+        agreement_status: "NOT_ISSUED", territory_allocated: false,
+        review_gates: { boundary: "PENDING_HUMAN_REVIEW", capacity: "PENDING_HUMAN_REVIEW", service_model: "PENDING_HUMAN_REVIEW", legal: "NOT_ISSUED", commercial: "PENDING_APPROVED_TERMS" }
+      },
       product_drafts: [],
       events: []
     };
@@ -1210,6 +1365,13 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     if (journey.stage !== transition.from) {
       return "अभी अगला उपयुक्त चरण: " + crossRoleJourneyNextRole(journey.stage) + " workspace.";
     }
+    if (action === "xj-partner-deliver") {
+      var partnerGate = ensurePartnerExecution(journey);
+      if (partnerGate.collection_status !== "COLLECTION_CHECKLIST_REVIEWED_PREVIEW" || partnerGate.handover_status !== "HANDOVER_CHECKLIST_REVIEWED_PREVIEW" || partnerGate.proof_status !== "DELIVERY_CHECKLIST_REVIEWED_PREVIEW") {
+        return "Delivery completion बंद है। पहले Partner task में collection, handover और delivery-evidence checklist पूरे करें।";
+      }
+      if (partnerGate.exception_status === "OPEN_PREVIEW") return "Delivery completion बंद है। पहले खुली Partner exception को review करके demo में resolve करें।";
+    }
 
     var linkedDraft = null;
     if (action === "xj-seller-listing") {
@@ -1236,6 +1398,15 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     }
 
     journey.stage = transition.to;
+    if (action === "xj-partner-accept") {
+      var acceptedPartnerTask = ensurePartnerExecution(journey);
+      acceptedPartnerTask.status = "TASK_ACCEPTED_PREVIEW";
+      acceptedPartnerTask.collection_status = "PENDING";
+      acceptedPartnerTask.handover_status = "PENDING";
+      acceptedPartnerTask.proof_status = "PENDING";
+      acceptedPartnerTask.exception_status = "NONE";
+    }
+    if (action === "xj-partner-deliver") ensurePartnerExecution(journey).status = "DELIVERY_COMPLETED_PREVIEW";
     if (action === "xj-customer-request") {
       journey.request_id = "DEMO-REQUEST-001";
       journey.commercial.order_submission = "NOT_SUBMITTED";
@@ -1321,9 +1492,14 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     if (role === "customer" && journey.stage === "OPS_EVIDENCE_REVIEW_PREVIEW") action = crossRoleJourneyButton("Demo request preview बनाएँ", "xj-customer-request");
     if (role === "seller" && journey.stage === "CUSTOMER_REQUEST_PREVIEW_NOT_SUBMITTED") action = crossRoleJourneyButton("Pick / pack / handover preview", "xj-seller-fulfil");
     if (role === "partner" && journey.stage === "SELLER_FULFILMENT_PREVIEW") action = crossRoleJourneyButton("Demo task स्वीकार करें", "xj-partner-accept");
-    if (role === "partner" && journey.stage === "PARTNER_TASK_ACCEPTED_PREVIEW") action = crossRoleJourneyButton("Delivery completion preview", "xj-partner-deliver");
+    if (role === "partner" && journey.stage === "PARTNER_TASK_ACCEPTED_PREVIEW") action = "";
     if (role === "customer" && journey.stage === "DELIVERY_COMPLETED_PREVIEW") action = crossRoleJourneyButton("Tracking timeline देखी", "xj-customer-track");
-    if (role === "franchise" && !journey.territory_review_recorded) action = crossRoleJourneyButton("Proposed territory review दर्ज करें", "xj-franchise-territory", "secondary");
+    if (role === "franchise" && !journey.territory_review_recorded) {
+      var franchiseState = ensureFranchiseReview(journey);
+      action = franchiseState.status === "REQUEST_PREVIEW_NOT_SUBMITTED"
+        ? crossRoleJourneyButton("Proposed territory scope review दर्ज करें", "xj-franchise-territory", "secondary")
+        : '<button type="button" class="secondary-button" data-gs-action="xj-franchise-territory" disabled title="पहले Franchise workspace में shared territory request save करें।">Territory review · request save होने के बाद</button>';
+    }
 
     var progress = CROSS_ROLE_JOURNEY_STEPS.map(function (step, index) {
       var stateClass = index < currentIndex ? "complete" : index === currentIndex ? "current" : "pending";
@@ -1334,7 +1510,10 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       try { time = new Date(event.at).toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" }); } catch (error) {}
       return '<li><span class="gs-cross-role-event-actor">' + esc(event.actor || "DEMO") + '</span><b>' + esc(event.action || "") + '</b><small>' + esc(event.note || "") + '</small><time>' + esc(time) + '</time></li>';
     }).join("");
-    var territory = journey.territory_review_recorded ? '<span class="gs-cross-role-territory">Territory scope review preview दर्ज · no allocation</span>' : "";
+    var franchiseStateSummary = ensureFranchiseReview(journey);
+    var territory = journey.territory_review_recorded ? '<span class="gs-cross-role-territory">Territory scope review preview दर्ज · no allocation · ' + esc(franchiseStateSummary.scope_review_status) + '</span>' : "";
+    var partnerState = ensurePartnerExecution(journey);
+    var partnerTaskSummary = '<p class="gs-cross-role-request">Partner task: <b>' + esc(partnerState.task_id) + '</b> · ' + esc(partnerState.status) + ' · coverage: ' + esc(partnerState.coverage.status) + '</p>';
     var cartPreview = journey.cart_preview ? '<div class="gs-shared-cart-preview" data-testid="shared-cart-preview"><div class="gs-shared-cart-heading"><b>' + esc(journey.cart_preview.id) + '</b><span>NOT SUBMITTED</span><small>' + esc(journey.cart_preview.reference_count) + ' references · ' + esc(journey.cart_preview.quantity_total) + ' units</small></div><ul>' + (journey.cart_preview.items || []).map(function (item) { return '<li><span>' + esc(item.name) + ' <small>' + esc(item.product_id) + '</small></span><b>× ' + esc(item.quantity) + '</b></li>'; }).join("") + '</ul></div>' : "";
     var sharedDraftPreview = (journey.product_drafts || []).length ? '<div class="gs-shared-cart-preview gs-shared-product-draft-summary" data-testid="shared-product-draft-summary"><div class="gs-shared-cart-heading"><b>SHARED PRODUCT DRAFTS</b><span>SESSION ONLY</span><small>' + journey.product_drafts.length + ' draft(s) · same IDs across workspaces</small></div><ul>' + journey.product_drafts.slice(0, 4).map(function (draft) { return '<li><span>' + esc(draft.product_family && draft.product_family.name || draft.source_reference.name) + '<small>' + esc(draft.id) + ' · ' + esc(draft.source_reference.product_id) + '</small></span><b>' + esc(draft.producer_draft_status || "DRAFT_PREVIEW") + '</b></li>'; }).join("") + '</ul></div>' : "";
     var request = journey.request_id ? '<p class="gs-cross-role-request">Request reference: <b>' + esc(journey.request_id) + '</b> · NOT SUBMITTED</p>' : "";
@@ -1344,6 +1523,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       '<div class="gs-cross-role-heading"><div><small>CONNECTED DEMO SCENARIO · ' + esc(journey.id) + '</small><h3>एक shared cart scenario · सभी workspaces</h3></div>' + chip("DEMO ONLY", "warn") + '</div>' +
       '<div class="gs-cross-role-item"><div><b>' + esc(journey.product.name) + '</b><small>' + esc(journey.product.id) + ' · ' + esc(journey.product.category) + '</small></div><span>Price: Quote pending<br>Stock: Not verified</span></div>' + cartPreview + sharedDraftPreview +
       '<div class="gs-cross-role-meta"><span>Area preference: ' + esc(journey.locality.district) + ' · preference only</span><span>Seller: Not verified</span><span>Payment: Disabled</span></div>' +
+      (role === "partner" ? partnerTaskSummary : "") +
       '<div class="gs-cross-role-progress">' + progress + '</div>' + request +
       (action ? '<div class="gs-cross-role-actions">' + action + '</div>' : '<p class="gs-cross-role-next">अगला चरण: ' + esc(crossRoleJourneyNextRole(journey.stage)) + ' workspace · ' + esc(CROSS_ROLE_JOURNEY_STEPS[currentIndex] ? CROSS_ROLE_JOURNEY_STEPS[currentIndex][1] : journey.stage) + '</p>') +
       '<div class="gs-cross-role-footer">' + linkMarkup + (role === "franchise" && journey.territory_review_recorded ? territory : "") + reset + '</div>' +
@@ -1352,6 +1532,55 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       '</section>';
   }
 
+
+
+  function renderSharedPartnerExecutionPanel(sub) {
+    var journey = getCrossRoleJourney();
+    if (!journey) return "";
+    var execution = ensurePartnerExecution(journey);
+    var coverage = execution.coverage || {};
+    var html = '<section class="gs-card gs-shared-actor-panel" data-testid="shared-partner-execution" data-task-id="' + esc(execution.task_id) + '">';
+    html += '<div class="gs-section-title"><div><p class="gs-kicker">SHARED JOURNEY · PARTNER / DELIVERY</p><h3>एक ही request से जुड़ा Partner task</h3></div>' + chip("SESSION ONLY", "warn") + '</div>';
+    html += '<div class="gs-grid three"><div><small>Request</small><b>' + esc(journey.request_id || "NOT_CREATED") + '</b></div><div><small>Partner task</small><b>' + esc(execution.task_id) + '</b></div><div><small>Task state</small><b>' + esc(execution.status) + '</b></div></div>';
+    if (sub === "coverage") {
+      html += '<div class="gs-shared-actor-detail"><b>Proposed coverage only</b><span>' + esc(coverage.district || "NOT_SELECTED") + ' · ' + esc(coverage.block || "Block pending") + ' · ' + esc(coverage.subdistrict || "Tehsil pending") + '</span><span>Service: ' + esc(coverage.service || "NOT_SELECTED") + ' · Capacity: ' + esc(coverage.capacity || "NOT_RECORDED") + '</span><small>' + esc(coverage.status || "NOT_PROPOSED") + ' · यह verified serviceability, active territory या SLA नहीं है।</small></div>';
+    } else if (sub === "tasks") {
+      html += '<div class="gs-grid three"><div><small>Collection</small><b>' + esc(execution.collection_status) + '</b></div><div><small>Handover checklist</small><b>' + esc(execution.handover_status) + '</b></div><div><small>Delivery evidence</small><b>' + esc(execution.proof_status) + '</b></div></div>';
+      html += '<div class="gs-shared-actor-detail"><b>Exception state</b><span>' + esc(execution.exception_status) + '</span></div>';
+      if (journey.stage === "PARTNER_TASK_ACCEPTED_PREVIEW") {
+        html += '<div class="gs-action-row">';
+        html += execution.collection_status === "COLLECTION_CHECKLIST_REVIEWED_PREVIEW" ? chip("Collection checked", "good") : crossRoleJourneyButton("Collection / pickup checklist", "xj-partner-pickup", "secondary");
+        html += execution.handover_status === "HANDOVER_CHECKLIST_REVIEWED_PREVIEW" ? chip("Handover checked", "good") : crossRoleJourneyButton("Handover checklist", "xj-partner-handover", "secondary");
+        html += execution.proof_status === "DELIVERY_CHECKLIST_REVIEWED_PREVIEW" ? chip("Delivery checklist checked", "good") : crossRoleJourneyButton("Delivery evidence checklist", "xj-partner-proof", "secondary");
+        html += execution.exception_status === "OPEN_PREVIEW"
+          ? crossRoleJourneyButton("Resolve demo exception", "xj-partner-exception-resolve", "secondary")
+          : crossRoleJourneyButton("Record exception", "xj-partner-exception", "secondary");
+        html += '</div>';
+        var deliveryReady = execution.collection_status === "COLLECTION_CHECKLIST_REVIEWED_PREVIEW" && execution.handover_status === "HANDOVER_CHECKLIST_REVIEWED_PREVIEW" && execution.proof_status === "DELIVERY_CHECKLIST_REVIEWED_PREVIEW" && execution.exception_status !== "OPEN_PREVIEW";
+        html += deliveryReady
+          ? '<div class="gs-action-row">' + crossRoleJourneyButton("Delivery completion preview", "xj-partner-deliver") + '</div>'
+          : '<p class="gs-form-note">Delivery preview अभी बंद है। सभी तीन checklists पूरी करें और कोई खुली exception resolve करें।</p>';
+      } else {
+        html += '<p class="gs-form-note">Shared Partner task केवल Seller fulfilment के बाद स्वीकार होगा। वर्तमान shared journey stage: ' + esc(journey.stage) + '.</p>';
+      }
+    } else {
+      html += '<div class="gs-shared-actor-detail"><b>Delivery handover state</b><span>' + esc(execution.collection_status) + ' → ' + esc(execution.handover_status) + ' → ' + esc(execution.proof_status) + '</span><small>यह checklist evidence है, वास्तविक parcel, recipient या proof-of-delivery नहीं।</small></div>';
+    }
+    html += '<p class="gs-image-warning">सभी task IDs synthetic हैं। Coverage प्रस्ताव है, serviceability नहीं। कोई parcel, customer notification, payment या courier dispatch नहीं हुआ।</p></section>';
+    return html;
+  }
+
+  function renderSharedFranchiseRequestPanel(sub) {
+    var journey = getCrossRoleJourney();
+    if (!journey) return "";
+    var review = ensureFranchiseReview(journey);
+    var scope = review.scope || {};
+    return '<section class="gs-card gs-shared-actor-panel" data-testid="shared-franchise-request">' +
+      '<div class="gs-section-title"><div><p class="gs-kicker">SHARED JOURNEY · FRANCHISE</p><h3>Territory request और agreement readiness</h3></div>' + chip("NO ALLOCATION", "warn") + '</div>' +
+      '<div class="gs-grid three"><div><small>Request ID</small><b>' + esc(review.request_id) + '</b></div><div><small>Request state</small><b>' + esc(review.status) + '</b></div><div><small>Scope review</small><b>' + esc(review.scope_review_status) + '</b></div></div>' +
+      '<div class="gs-shared-actor-detail"><b>Proposed scope</b><span>' + esc(scope.level || "NOT_SELECTED") + ' · ' + esc(scope.district || "District pending") + ' · ' + esc(scope.block || "Block pending") + ' · ' + esc(scope.subdistrict || "Tehsil pending") + '</span><span>Service: ' + esc(review.service_model) + ' · Capacity: ' + esc(review.capacity) + '</span><small>Boundary: ' + esc(review.review_gates.boundary) + ' · Capacity: ' + esc(review.review_gates.capacity) + ' · Service: ' + esc(review.review_gates.service_model) + '</small><small>Agreement: ' + esc(review.agreement_status) + ' · Commercial terms: ' + esc(review.review_gates.commercial) + '</small></div>' +
+      '<p class="gs-image-warning">Territory request एक non-submitted preview है। इससे territory ID, exclusivity, franchise agreement, fee, royalty, ROI या operating authorisation नहीं बनता।</p></section>';
+  }
 
   var CART_PREVIEW_KEY = "gramsetu.cart-preview.v1";
   function cartProductRecord(productId) {
@@ -1475,6 +1704,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
     };
     html+=pageHead(role.toUpperCase()+" / "+sub,titles[role][sub]||"कार्य पृष्ठ","चुना क्षेत्र: "+district+" · "+region+". Session-only simulation; कोई live account, order, stock, payment, assignment या approval नहीं।",chip("DEMO ONLY","warn"));
     html+='<div class="gs-role-simulation-note"><b>SIMULATION ONLY</b><span>सभी IDs synthetic हैं। Actions केवल इस browser session में रहेंगे; कोई backend call या real transaction नहीं होगा।</span></div>';
+    if (role === "partner" && ["tasks", "coverage", "deliveries"].indexOf(sub) >= 0) html += renderSharedPartnerExecutionPanel(sub);
+    if (role === "franchise") html += renderSharedFranchiseRequestPanel(sub);
     if(role==="customer") {
       if(sub==="overview") {
         html+='<div class="gs-grid">'+metric("Live orders","0","कोई वास्तविक order record नहीं","▣")+metric("Saved references",String(demo.saved.length),"Session-only पसंद सूची","♡")+metric("Area preference",esc(demo.area.district),"Delivery availability नहीं","⌖")+metric("Support previews",String(demo.support.length),"कोई live ticket नहीं","?")+'</div>';
@@ -1549,7 +1780,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
         html+='<div class="gs-grid three">'+metric("Queued",String(demo.tasks.filter(x=>x.status==="QUEUED_PREVIEW").length),"Demo queue","▣")+metric("Assigned",String(demo.tasks.filter(x=>x.status==="ASSIGNED_PREVIEW").length),"No actual assignment","◎")+metric("Exceptions",String(demo.tasks.filter(x=>x.status==="EXCEPTION_PREVIEW").length),"Preview only","!")+'</div><div class="gs-grid two">'+demo.tasks.map(t=>roleDemoRecord(t.id,t.district+" · "+t.id,t.id,t.status,"Synthetic task only. Confirm capacity before real assignment.",roleDemoButton("अगला task चरण","ws-task-next","partner",t.id)+" "+roleDemoButton("Exception","ws-task-exception","partner",t.id))).join("")+'</div>';
       } else if(sub==="coverage") {
         html+=mpScopeSelector(demo.coverage.district,"Partner का प्रस्तावित सेवा क्षेत्र",true,true,"partner");
-        html+='<div class="gs-card"><div class="gs-form-field"><label>Service capability</label><select class="gs-field" id="gs-partner-service" aria-label="पार्टनर सेवा क्षमता चुनें"><option value="COLLECTION_PREVIEW">Collection</option><option value="STORE_PREVIEW">Local store</option><option value="FULFILMENT_PREVIEW">Packing / fulfilment</option><option value="DELIVERY_PREVIEW">Delivery</option></select></div><div class="gs-action-row">'+roleDemoButton("Coverage request preview","ws-area-save","partner","","primary")+'</div><p class="gs-form-note">'+esc(demo.coverage.status)+" · "+esc(demo.coverage.district)+'</p></div>'+roleDemoChecklist(role,[{id:"partner-territory",title:"Territory overlap review",note:"No exclusivity or assignment until approval"},{id:"partner-capability-proof",title:"Capability evidence",note:"Vehicle/facility/staff evidence"},{id:"partner-sla",title:"SLA and escalation",note:"Service hours and exception path"}]);
+        html+='<div class="gs-card"><div class="gs-form-field"><label>Service capability</label><select class="gs-field" id="gs-partner-service" aria-label="पार्टनर सेवा क्षमता चुनें"><option value="COLLECTION_PREVIEW">Collection</option><option value="STORE_PREVIEW">Local store</option><option value="FULFILMENT_PREVIEW">Packing / fulfilment</option><option value="DELIVERY_PREVIEW">Delivery</option></select></div><div class="gs-form-field"><label>Proposed team / operating capacity</label><select class="gs-field" id="gs-partner-capacity" aria-label="Proposed partner capacity चुनें"><option value="INTEREST_ONLY_PREVIEW">अभी केवल रुचि</option><option value="LOCAL_TEAM_PREVIEW">Local team proposed</option><option value="FACILITY_PREVIEW">Facility / collection point proposed</option><option value="VEHICLE_PREVIEW">Vehicle / delivery capability proposed</option></select></div><div class="gs-action-row">'+roleDemoButton("Coverage request preview","ws-area-save","partner","","primary")+'</div><p class="gs-form-note">'+esc(demo.coverage.status)+" · "+esc(demo.coverage.district)+'</p></div>'+roleDemoChecklist(role,[{id:"partner-territory",title:"Territory overlap review",note:"No exclusivity or assignment until approval"},{id:"partner-capability-proof",title:"Capability evidence",note:"Vehicle/facility/staff evidence"},{id:"partner-sla",title:"SLA and escalation",note:"Service hours and exception path"}]);
       } else if(sub==="deliveries") {
         html+='<div class="gs-grid two">'+demo.deliveries.map(d=>roleDemoRecord(d.id,"Synthetic parcel handover",d.id,d.status,d.proof?"Handover checklist reviewed in this session.":"No real route, customer or parcel exists.",roleDemoButton(d.proof?"Proof checked":"Handover checklist","ws-delivery-proof","partner",d.id))).join("")+'</div><div class="gs-image-warning">यह action वास्तविक parcel dispatch या proof of delivery नहीं बनाता।</div>';
       } else if(sub==="settlement") {
@@ -1565,7 +1796,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
         html+='<div class="gs-grid two">'+card("Territory approval gates","Request से assignment नहीं बनता",roleDemoChecklist(role,[{id:"franchise-boundary",title:"Territory boundary",note:"Real territory master and overlap check"},{id:"franchise-capacity",title:"Local service capacity",note:"Store, collection, fulfilment and support"},{id:"franchise-unit-economics",title:"Unit economics",note:"Verified cost and demand"},{id:"franchise-legal",title:"Legal agreement",note:"Owner review and signatures"}]))+card("Explore model","Operating levels",'<div class="gs-action-row">'+link("Territory request","#/workspace/franchise/territories","primary")+link("Operations","#/workspace/franchise/operations")+'</div>')+'</div>';
       } else if(sub==="territories") {
         html+=mpScopeSelector(demo.territory.district,"Franchise territory request preview",true,true,"franchise");
-        html+='<div class="gs-card"><div class="gs-form-field"><label>Proposed capacity (sample only)</label><select class="gs-field" id="gs-franchise-capacity" aria-label="प्रस्तावित फ्रेंचाइज़ क्षमता चुनें"><option value="">चुनें</option><option value="LOW_PREVIEW">Small pilot</option><option value="MEDIUM_PREVIEW">District pilot</option><option value="HIGH_PREVIEW">Multi-location review</option></select></div><div class="gs-action-row">'+roleDemoButton("Request preview save करें","ws-territory-save","franchise","","primary")+'</div><p class="gs-form-note">'+esc(demo.territory.status)+" · "+esc(demo.territory.district)+'</p></div>'+mpMasterDetail(demo.territory.district)+territoryCards();
+        html+='<div class="gs-card"><div class="gs-form-field"><label>Requested territory level</label><select class="gs-field" id="gs-franchise-level" aria-label="Requested territory level चुनें"><option value="">चुनें</option><option value="STATE">राज्य</option><option value="DIVISION">डिवीजन / क्षेत्र</option><option value="DISTRICT">जिला</option><option value="BLOCK">तहसील / ब्लॉक</option><option value="VILLAGE">गाँव / वार्ड / स्टोर</option><option value="COLLECTION_DELIVERY">कलेक्शन / डिलीवरी सहयोग</option></select></div><div class="gs-form-field"><label>Proposed service model</label><select class="gs-field" id="gs-franchise-service" aria-label="Proposed franchise service model चुनें"><option value="">चुनें</option><option value="OPERATIONS_COORDINATION">Operations coordination</option><option value="COLLECTION">Product collection</option><option value="LOCAL_FULFILMENT">Local fulfilment</option><option value="DELIVERY_NETWORK">Delivery network</option><option value="TRAINING_SUPPORT">Training / support</option><option value="MULTI_SERVICE">Multi-service proposal</option></select></div><div class="gs-form-field"><label>Proposed capacity (sample only)</label><select class="gs-field" id="gs-franchise-capacity" aria-label="प्रस्तावित फ्रेंचाइज़ क्षमता चुनें"><option value="">चुनें</option><option value="LOW_PREVIEW">Small pilot</option><option value="MEDIUM_PREVIEW">District pilot</option><option value="HIGH_PREVIEW">Multi-location review</option></select></div><div class="gs-action-row">'+roleDemoButton("Request preview save करें","ws-territory-save","franchise","","primary")+'</div><p class="gs-form-note">'+esc(demo.territory.status)+" · "+esc(demo.territory.district)+'</p></div>'+mpMasterDetail(demo.territory.district)+territoryCards();
       } else if(sub==="operations") {
         html+=roleDemoChecklist(role,[{id:"franchise-ops-serviceability",title:"Service-area validation",note:"Pincode and operational capacity"},{id:"franchise-ops-producer",title:"Producer / seller network",note:"Approved members only"},{id:"franchise-ops-collection",title:"Collection and storage",note:"Handling, inventory and safety"},{id:"franchise-ops-partner",title:"Local partner capacity",note:"Non-overlapping coverage"},{id:"franchise-ops-grievance",title:"Customer grievance",note:"Escalation and response"},{id:"franchise-ops-recon",title:"Daily reconciliation",note:"Ledger and audit"}]);
       } else if(sub==="billing") {
@@ -2417,13 +2648,13 @@ function renderRoleDemo(role,sub,district,region,recs) {
         state.crossRoleJourneyLoaded = true;
         persistCrossRoleJourney();
         journeyFeedback = "केवल session demo journey reset हुई; कोई वास्तविक record प्रभावित नहीं हुआ।";
+      } else if (key === "xj-franchise-save") {
+        var franchiseSaveResult = saveSharedFranchiseRequestFromForm();
+        journeyFeedback = franchiseSaveResult.message;
       } else if (key === "xj-franchise-territory") {
-        var franchiseJourney = getCrossRoleJourney();
-        if (franchiseJourney && !franchiseJourney.territory_review_recorded) {
-          franchiseJourney.territory_review_recorded = true;
-          addCrossRoleJourneyEvent(franchiseJourney, "FRANCHISE_WORKSPACE", "PROPOSED_TERRITORY_SCOPE_REVIEWED", franchiseJourney.stage, "Territory scope preview only; कोई territory ID, exclusivity या allocation नहीं।");
-          journeyFeedback = "Territory scope review preview दर्ज हुआ; कोई वास्तविक territory allocate नहीं हुई।";
-        }
+        journeyFeedback = recordSharedFranchiseReview();
+      } else if (key === "xj-partner-pickup" || key === "xj-partner-handover" || key === "xj-partner-proof" || key === "xj-partner-exception" || key === "xj-partner-exception-resolve") {
+        journeyFeedback = updateSharedPartnerExecution(key);
       } else {
         journeyFeedback = advanceCrossRoleJourney(key);
       }
@@ -2434,7 +2665,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       function findRow(list,record){return (list||[]).find(function(x){return x.id===record;});}
       if(key==="ws-save-item"){var sel=document.getElementById("gs-customer-save-select"),sku=sel&&sel.value;if(sku&&demo.saved.indexOf(sku)<0)demo.saved.push(sku);roleDemoLog(role,sku||"NONE","SAVED_REFERENCE_PREVIEW");note="Reference wishlist में session-only जोड़ा गया।";}
       else if(key==="ws-remove-item"){demo.saved=demo.saved.filter(function(x){return x!==id;});roleDemoLog(role,id,"REMOVED_FROM_SESSION_WISHLIST");note="Reference wishlist से हटाया गया।";}
-      else if(key==="ws-area-save"){var ds=document.querySelector('[data-role-district="'+role+'"]'),chosen=ds?ds.value:selectedDistrict(),scope=ds?ds.closest("[data-gs-mp-scope]"):null,block=scope&&scope.querySelector('[data-gs-mp-child="blocks"]'),subdistrict=scope&&scope.querySelector('[data-gs-mp-child="subdistricts"]');if(role==="customer")demo.area={district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",status:"PREFERENCE_SAVED_IN_SESSION"};if(role==="producer")demo.profile={...demo.profile,district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:""};if(role==="seller")demo.serviceArea={district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",status:"PREFERENCE_SAVED_IN_SESSION"};if(role==="partner"){var srv=document.getElementById("gs-partner-service");demo.coverage={district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",service:srv?srv.value:"COLLECTION_PREVIEW",status:"REQUEST_PREVIEW_ONLY"};}roleDemoLog(role,chosen,"AREA_PREFERENCE_PREVIEW");note="क्षेत्र preference सहेजी गई; serviceability प्रमाणित नहीं।";}
+      else if(key==="ws-area-save"){var ds=document.querySelector('[data-role-district="'+role+'"]'),chosen=ds?ds.value:selectedDistrict(),scope=ds?ds.closest("[data-gs-mp-scope]"):null,block=scope&&scope.querySelector('[data-gs-mp-child="blocks"]'),subdistrict=scope&&scope.querySelector('[data-gs-mp-child="subdistricts"]');if(role==="customer")demo.area={district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",status:"PREFERENCE_SAVED_IN_SESSION"};if(role==="producer")demo.profile={...demo.profile,district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:""};if(role==="seller")demo.serviceArea={district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",status:"PREFERENCE_SAVED_IN_SESSION"};if(role==="partner"){var srv=document.getElementById("gs-partner-service"),capacityNode=document.getElementById("gs-partner-capacity");demo.coverage={district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",service:srv?srv.value:"COLLECTION_PREVIEW",capacity:capacityNode?capacityNode.value:"INTEREST_ONLY_PREVIEW",status:"REQUEST_PREVIEW_ONLY"};var sharedPartnerJourney=getCrossRoleJourney();if(sharedPartnerJourney){var sharedExecution=ensurePartnerExecution(sharedPartnerJourney);sharedExecution.coverage={district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",service:srv?srv.value:"COLLECTION_PREVIEW",capacity:capacityNode?capacityNode.value:"INTEREST_ONLY_PREVIEW",status:"PROPOSED_COVERAGE_ONLY"};addCrossRoleJourneyEvent(sharedPartnerJourney,"PARTNER_WORKSPACE","PARTNER_COVERAGE_PROPOSAL_SAVED","PROPOSED_COVERAGE_ONLY","Proposed scope: "+chosen+"; capability and capacity are unverified; no serviceability or territory assignment.");}}roleDemoLog(role,chosen,"AREA_PREFERENCE_PREVIEW");note="क्षेत्र preference सहेजी गई; serviceability प्रमाणित नहीं।";}
       else if(key==="ws-support-preview"){var topic=document.getElementById("gs-customer-support-topic"),ref=document.getElementById("gs-customer-support-reference"),ticket={id:"DEMO-SUPPORT-"+String(demo.support.length+1).padStart(3,"0"),topic:topic?topic.value:"General",reference:ref?ref.value:""};demo.support.unshift(ticket);roleDemoLog(role,ticket.id,"SUPPORT_PREVIEW_CREATED");note="Support preview बना; server ticket नहीं।";}
       else if(key==="ws-shared-draft-search"){var searchNode=document.getElementById("gs-producer-source-search");state.producerSourceQuery=String(searchNode&&searchNode.value||"").trim().slice(0,120);state.producerSourceLimit=48;note="पूरा catalogue search किया गया: "+state.producerSourceQuery+".";}else if(key==="ws-shared-draft-search-reset"){state.producerSourceQuery="";state.producerSourceLimit=48;note="पूरा catalogue source picker reset किया गया।";}else if(key==="ws-shared-draft-more"){state.producerSourceLimit=Math.min(240,(Number(state.producerSourceLimit)||48)+48);note="अगले source references दिखाए जा रहे हैं।";}else if(key==="ws-shared-draft-create"){var sourceNode=document.getElementById("gs-producer-source-reference"),sourceId=sourceNode&&sourceNode.value;var sharedDraftCreated=createOrOpenSharedProductDraft(sourceId);note=sharedDraftCreated.message;}
       else if(key==="ws-shared-draft-open"||key==="ws-shared-draft-review-open"){state.activeProductDraftId=btn.getAttribute("data-draft-id")||id;note="Shared draft "+state.activeProductDraftId+" इसी stable ID से खोला गया।";}
@@ -2446,7 +2677,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       else if(key==="ws-order-next"||key==="ws-order-exception"){var order=findRow(demo.orders,id);if(order){order.status=key==="ws-order-exception"?"EXCEPTION_PREVIEW":order.status==="SELLER_REVIEW_PREVIEW"?"PACKING_PREVIEW":order.status==="PACKING_PREVIEW"?"HANDOVER_PREVIEW":"DISPATCH_PREVIEW";roleDemoLog(role,id,order.status);}note="Synthetic order scenario update हुआ; real customer order नहीं।";}
       else if(key==="ws-task-next"||key==="ws-task-exception"){var task=findRow(demo.tasks,id);if(task){task.status=key==="ws-task-exception"?"EXCEPTION_PREVIEW":task.status==="QUEUED_PREVIEW"?"ASSIGNED_PREVIEW":task.status==="ASSIGNED_PREVIEW"?"IN_PROGRESS_PREVIEW":task.status==="IN_PROGRESS_PREVIEW"?"HANDOVER_PREVIEW":"COMPLETED_PREVIEW";roleDemoLog(role,id,task.status);}note="Synthetic task lifecycle आगे बढ़ा।";}
       else if(key==="ws-delivery-proof"){var delivery=findRow(demo.deliveries,id);if(delivery){delivery.proof=!delivery.proof;delivery.status=delivery.proof?"HANDOVER_CHECKLIST_REVIEWED_PREVIEW":"READY_FOR_HANDOVER_PREVIEW";roleDemoLog(role,id,delivery.status);}note="Handover checklist बदली; parcel deliver नहीं हुआ।";}
-      else if(key==="ws-territory-save"){var dsel=document.querySelector('[data-role-district="franchise"]'),cap=document.getElementById("gs-franchise-capacity"),scope=dsel?dsel.closest("[data-gs-mp-scope]"):null,block=scope&&scope.querySelector('[data-gs-mp-child="blocks"]'),subdistrict=scope&&scope.querySelector('[data-gs-mp-child="subdistricts"]');demo.territory={district:dsel?dsel.value:selectedDistrict(),block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",capacity:cap?cap.value:"",status:"TERRITORY_REQUEST_PREVIEW"};roleDemoLog(role,demo.territory.district,"TERRITORY_REQUEST_PREVIEW_ONLY");note="Territory request preview बना; कोई real territory ID या assignment नहीं।";}
+      else if(key==="ws-territory-save"){var dsel=document.querySelector('[data-role-district="franchise"]'),cap=document.getElementById("gs-franchise-capacity"),scope=dsel?dsel.closest("[data-gs-mp-scope]"):null,block=scope&&scope.querySelector('[data-gs-mp-child="blocks"]'),subdistrict=scope&&scope.querySelector('[data-gs-mp-child="subdistricts"]');demo.territory={district:dsel?dsel.value:selectedDistrict(),block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",capacity:cap?cap.value:"",status:"TERRITORY_REQUEST_PREVIEW"};roleDemoLog(role,demo.territory.district,"TERRITORY_REQUEST_PREVIEW_ONLY");var activeFranchiseJourney=getCrossRoleJourney();if(activeFranchiseJourney){var sharedRequestResult=saveSharedFranchiseRequestFromForm();note=sharedRequestResult.message;}else note="Territory request preview बना; कोई real territory ID या assignment नहीं।";}
       else if(key==="ws-profile-save"){var name=document.getElementById("gs-producer-public-name"),kind=document.getElementById("gs-producer-kind"),summary=document.getElementById("gs-producer-summary"),dist=document.querySelector('[data-role-district="producer"]'),scope=dist?dist.closest("[data-gs-mp-scope]"):null,block=scope&&scope.querySelector('[data-gs-mp-child="blocks"]'),subdistrict=scope&&scope.querySelector('[data-gs-mp-child="subdistricts"]');demo.profile={name:name?name.value:"",kind:kind?kind.value:"",district:dist?dist.value:selectedDistrict(),block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",summary:summary?summary.value:""};roleDemoLog(role,"PROFILE","PUBLIC_PROFILE_PREVIEW_SAVED");note="Public profile preview session में सहेजा गया।";}
       renderWorkspace();showToast(note);
     } else if (key.indexOf("ops-") === 0) {
