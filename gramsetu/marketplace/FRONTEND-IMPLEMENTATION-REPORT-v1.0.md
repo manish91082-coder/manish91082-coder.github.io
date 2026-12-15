@@ -115,3 +115,12 @@ PR #14 delivered the compact whole-marketplace hierarchy and PR #15 delivered th
 The final layout uses one editorial three-division image stage, text-first division cards, compact trust/navigation and category plus six source-backed product discovery earlier; 6/8/9 desktop grid columns and 2 mobile columns, visible search and no horizontal overflow. Public catalogue: 1,196 records = 104 exact-SKU QA previews + 3 manual relevance previews + 1,081 category references + 8 generated illustrations; zero image candidate gaps. 108 active image paths and 45 quarantined decode-failed originals. Rights-cleared, seller-photo-verified and production-eligible remain zero.
 
 Automated frontend release is complete. Remaining: owner-led P2-004 device/WebKit/accessibility review. Backend/authentication/secure intake, seller verification and live commerce are not connected. `production_ready=false`.
+
+
+## Frontend continuation checkpoint — 15 December 2026
+
+Main is now `2442febc23d3faffbe119134ab8e2f9a9b3cc92f` after PR #32. Exact main source QA run 49570945076 passed 150/150 Desktop + Mobile tests (artifact 16896600117); Pages deployment run 49570939644 succeeded; exact deployed Live Pages run 49570945079 passed 18/18 critical-path tests (artifact 16896012333).
+
+FE-04 Producer/Seller is merged in PR #30. FE-05 Partner/Delivery + Franchise is merged in PR #32. FE-06 Operations/Admin shared journey is the active feature-branch increment: schema 1.4, shared review ID DEMO-OPS-REVIEW-001, evidence request / human hold / reviewed-not-approved actions, audit timeline, explicit Operations gate, and stale review invalidation after Producer edits. It remains branch-only pending exact-head QA, PR merge and deployment verification.
+
+FE-06 does not complete the full frontend. FE-07 route/control certification (17 routes, 47 tabs, five registration journeys), FE-08 accessibility/real-world conditions and FE-09 owner acceptance remain open. No backend or real transaction work is authorised; `production_ready=false`.
