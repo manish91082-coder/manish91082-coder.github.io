@@ -25,7 +25,7 @@ The branch adds:
 - Mobile workspace form controls with 16px text and 44px minimum height; larger touch-safe workspace actions.
 - Visible keyboard-focus treatment, reduced-motion handling and readable task-critical text without replacing the existing compact marketplace layout.
 
-**Current branch checkpoint:** `68cba70d1336fef3d30146505f6a7d5a225faeb5` before the continuation/handoff documentation updates; fetch actual branch HEAD after later commits. FE-07 exact-head QA has not yet run. Do not describe it as passed, merged or live.
+**Current FE-07 functional test checkpoint:** `bbe75f26c97ca4c989e9d394946c3e06b7aaf228`; following commits update continuity documents only. FE-07 exact-head QA has not yet run. Do not describe it as passed, merged or live.
 
 ### Immediate execution sequence
 
