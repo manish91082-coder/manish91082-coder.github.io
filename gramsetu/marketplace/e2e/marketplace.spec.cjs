@@ -455,7 +455,7 @@ test("consumer listings use exact SKU photos only and never repeat category-refe
         placeholder:node.classList.contains("gs-category-reference-only"),
         match:node.getAttribute("data-image-match-type"),
         currentType:image && image.getAttribute("data-image-current-type"),
-        src:image && (image.currentSrc || image.src),
+        src:image && (image.getAttribute("src") || image.currentSrc || image.src),
         alt:image && (image.getAttribute("alt") || ""),
         badge:(node.querySelector(".gs-image-reference-label") || {}).textContent || "",
         iconVisible:!!node.querySelector(".art-icon") && getComputedStyle(node.querySelector(".art-icon")).display!=="none"
