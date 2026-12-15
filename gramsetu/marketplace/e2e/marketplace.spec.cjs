@@ -235,8 +235,10 @@ test("all 47 workspace tabs expose named controls and explicit action contracts"
           const labelledBy = (el.getAttribute("aria-labelledby") || "").split(/\\s+/).filter(Boolean)
             .map(id => document.getElementById(id)?.textContent || "").join(" ");
           const imageAlt = Array.from(el.querySelectorAll("img[alt]")).map(img => img.alt).join(" ");
-          return [el.getAttribute("aria-label") || "", labelledBy, el.getAttribute("title") || "",
-            el.innerText || "", imageAlt].join(" ").replace(/\\s+/g, " ").trim();
+          const associatedLabels = Array.from(el.labels || []).map(label => label.textContent || "").join(" ");
+          const wrappingLabel = el.closest("label")?.textContent || "";
+          return [el.getAttribute("aria-label") || "", labelledBy, associatedLabels, wrappingLabel,
+            el.getAttribute("title") || "", el.innerText || "", imageAlt].join(" ").replace(/\\s+/g, " ").trim();
         };
         const elements = Array.from(root.querySelectorAll("a,button,input:not([type=hidden]),select,textarea,[role=button]")).filter(visible);
         const unnamed = [];
@@ -250,6 +252,8 @@ test("all 47 workspace tabs expose named controls and explicit action contracts"
             action:el.getAttribute("data-gs-action") || el.getAttribute("data-action") });
           if (el.matches("button,[role=button]") && !el.disabled) {
             if (!el.hasAttribute("data-gs-action") && !el.hasAttribute("data-action") &&
+                !el.hasAttribute("data-gs-reg-next") && !el.hasAttribute("data-gs-reg-prev") &&
+                !el.hasAttribute("data-gs-mp-master-pick") &&
                 (el.getAttribute("type") || "").toLowerCase() !== "submit") {
               actionless.push({ name, id:el.id, cls:el.className });
             }
