@@ -1,12 +1,12 @@
 # GramSetu Marketplace — Frontend Design System & Execution Continuity
 
 **Document ID:** GRAMSETU-MP-FRONTEND-CONTINUITY-002  
-**Version:** 1.0.0  
-**Date:** 14 December 2026  
-**Status:** ACTIVE · FINAL-V2 SOURCE QA IN PROGRESS  
+**Version:** 1.1.0  
+**Date:** 15 December 2026  
+**Status:** ACTIVE · UX V3 MERGED / PUBLISHED / AUTOMATED QA PASSED  
 **Canonical repository:** `manish91082-coder/manish91082-coder.github.io`  
 **Application root:** `gramsetu/marketplace/`  
-**Active branch:** `gramsetu-front-end-space-efficiency-final-v2`  
+**Active branch:** `main`  
 **Main baseline at branch creation:** `abd602ee4834669058288a5ee26a1bbae0b6a21d`  
 **Published marketplace:** https://manish91082-coder.github.io/gramsetu/marketplace/
 
@@ -381,3 +381,33 @@ Design acceptance: one three-division editorial photo stage, no repeated large p
 Image integrity: 1,196 public products = 104 exact-SKU QA previews + 3 manual visual-relevance previews + 1,081 category references + 8 generated category illustrations; zero gaps. Active index 108 paths; 45 originals quarantined; legacy 584 rows/539 unique display paths/44 fallbacks/1 generated; QA 28 rows/17 paths/12 fallbacks; V2.6 12 candidates; combined union 543. Rights-cleared 0, seller-photo-verified 0, production-eligible 0. Cache `gramsetu-ui-v11-live-image-decode-quarantine`.
 
 Automated Chromium release is complete; P2-004 owner-led device/accessibility acceptance and separate backend/commerce approvals remain. Keep `production_ready=false`.
+
+ 
+## UX v3 full-marketplace release — merged/live — 15 December 2026
+
+**Main SHA:** `8691cc7f9e7272984f8aa0acfa8e8d6a84c6437d`  
+**PR:** [#16](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/16)  
+**Deployment:** [Pages run 49499877862](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49499877862) — success  
+**Source QA:** [run 49499880284](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49499880284) — 128/128 passed  
+**Live QA:** [run 49499880238](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49499880238) — 126 passed, 2 transient HEAD-request retries, zero terminal failures; workflow success.
+
+### Decisions now locked
+1. Public product cards may display an image as an exact SKU preview only when its image index record has `SKU_QA_PASS_PREVIEW` or `SKU_MANUAL_REVIEW_PREVIEW` evidence. Category-reference photos do not masquerade as exact SKU photos.
+2. Generated category artwork is not a photograph. Category/reference placeholders carry the explicit “SKU photo pending” state.
+3. Category tiles and editorial-stage imagery reserve image paths already used by the same page's public product cards.
+4. Operations review galleries display shared fallback photos once at the source SKU. Linked rows use a shared-reference marker; original failed path, source SKU, QA and rights provenance remain recorded.
+5. Keep typography legible while preserving the 2-column mobile product grid and responsive desktop density. Avoid shrinking Hindi labels to solve layout overflow.
+6. Browser-decode failures must be quarantined from active image arrays and fallback maps. No failed original is silently treated as valid.
+
+### Verified image ledger
+1,196 public products = 98 exact-SKU QA previews + 3 manual visual-review previews + 1,077 category references + 18 generated illustrations. Active index: 102 unique paths. Quarantined originals: 51. Zero product gaps. Legacy gallery: 584 rows / 533 unique display paths / 48 category fallbacks / 3 generated illustrations. QA gallery: 28 rows / 17 unique paths / 12 fallbacks. V2.6 aggregate: 12 published candidate records. Rights-cleared 0; seller-photo-verified 0; production-eligible 0.
+
+### QA evidence
+- Source main-commit QA: 128 desktop/mobile test cases passed, no failures.
+- Direct live GitHub Pages QA: 126 passed; two desktop tests initially encountered transient `ECONNRESET` during static-file HEAD checks and passed on retry. No terminal failures; workflow succeeded.
+- AxeBuilder WCAG 2.1 A/AA audit: 19 routes on each browser project, with zero violations (asserted in the passing test suite).
+- Artifacts: [source](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49499880284/artifacts/16859208365) · [live](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49499880238/artifacts/16859638638).
+
+### Next approved gate
+P2-004 owner-led manual acceptance remains: real Android/iOS, Safari/WebKit, screen reader, keyboard/focus, Hindi readability, contrast, reduced motion and touch targets. Record only actual findings. Backend/authentication, seller verification, live prices/stock/serviceability, checkout, payments, orders, fulfilment and production AI remain separate scope and are not activated. Never change `production_ready=false`.
+
