@@ -1123,3 +1123,83 @@
 @media(max-width:760px){
   .gs-catalogue-scope-note{margin:4px 10px 0;padding:5px 8px;color:#173f6b;background:#edf4ef;border:1px solid #d3e3d8;border-radius:8px;font-size:9.5px;line-height:1.35}
 }
+
+
+/* F3 world-class marketplace UX audit: truthful imagery, compact cards, readable Hindi. */
+.product-grid{align-items:stretch!important;grid-auto-rows:1fr!important}
+.product-card{min-width:0!important;display:flex!important;flex-direction:column!important}
+.product-art{flex:none!important;position:relative!important;overflow:hidden!important}
+.product-art.gs-category-reference-only{
+  background:linear-gradient(145deg,#eff5ed 0%,#f8f0e3 58%,#edf1f5 100%)!important;
+  border-bottom:1px solid rgba(23,63,107,.08)!important;
+}
+.product-art.gs-category-reference-only:before{
+  width:clamp(74px,5.6vw,112px)!important;height:clamp(74px,5.6vw,112px)!important;
+  border-color:rgba(23,63,107,.16)!important;
+  box-shadow:0 0 0 10px rgba(255,255,255,.2),0 0 0 21px rgba(255,255,255,.13)!important;
+}
+.product-art.gs-category-reference-only .art-icon{display:grid!important;place-items:center!important;z-index:1!important}
+.product-art.gs-category-reference-only .gs-category-reference-label{
+  top:7px!important;left:7px!important;right:auto!important;bottom:auto!important;
+  max-width:calc(100% - 14px)!important;font-size:9px!important;line-height:1.25!important;
+  padding:4px 6px!important;background:rgba(255,253,247,.94)!important;color:#405c51!important;
+  border:1px solid rgba(23,107,69,.16)!important;box-shadow:none!important;
+}
+.product-art .gs-product-photo[data-image-current-type="GENERATED_CATEGORY_ILLUSTRATION"]{
+  object-fit:contain!important;padding:13px!important;background:linear-gradient(145deg,#f4f7ef,#f7ead9)!important;
+}
+.product-art .gs-photo-preview-label{font-size:9px!important;line-height:1.25!important;max-width:calc(100% - 14px)!important}
+.product-meta{font-size:10px!important;line-height:1.35!important}
+.product-info h3{font-size:13.5px!important;line-height:1.36!important;margin:5px 0 5px!important}
+.product-info p{font-size:11.5px!important;line-height:1.45!important;margin:0 0 7px!important}
+.status-pending{font-size:9.5px!important;line-height:1.25!important;padding:4px 7px!important}
+.product-actions{gap:7px!important;padding-top:7px!important;margin-top:7px!important}
+.product-actions small{font-size:10px!important;line-height:1.35!important}
+.product-actions a{font-size:11px!important}
+.product-toolbar p{font-size:11.5px!important;line-height:1.4!important}
+.result-line{font-size:11px!important;line-height:1.4!important}
+.locality-coverage-note{font-size:11px!important;line-height:1.5!important}
+.category-tile b{font-size:12px!important;line-height:1.35!important}
+.category-tile small{font-size:10px!important;line-height:1.4!important}
+.product-detail-hero{grid-template-columns:minmax(230px,.78fr) minmax(0,1.22fr)!important;gap:20px!important}
+.product-detail-art{min-height:260px!important;max-height:340px!important;border-radius:18px!important}
+.product-detail-art .art-icon{font-size:72px!important}
+.product-detail-hero h1{font-size:clamp(26px,2.5vw,36px)!important;line-height:1.2!important}
+@media(max-width:760px){
+  .product-info{padding:9px!important}
+  .product-meta{font-size:10px!important;line-height:1.4!important}
+  .product-info h3{font-size:14px!important;line-height:1.35!important;min-height:2.65em!important}
+  .product-info p{font-size:11.5px!important;line-height:1.45!important;min-height:2.8em!important}
+  .status-pending{font-size:9.5px!important;padding:4px 6px!important}
+  .product-actions small{font-size:10px!important;line-height:1.35!important}
+  .product-actions a{font-size:10.5px!important}
+  .product-toolbar p,.result-line{font-size:11px!important}
+  .locality-coverage-note{font-size:11px!important;line-height:1.45!important}
+  .field,.select-field{font-size:13px!important;min-height:40px!important}
+  .product-art .art-label{font-size:9px!important}
+  .product-art .ref-label{font-size:9px!important}
+  .product-art .gs-photo-preview-label{font-size:8.5px!important}
+  .product-art.gs-category-reference-only .gs-category-reference-label{font-size:8.5px!important}
+  .category-tile b{font-size:11.5px!important}
+  .category-tile small{font-size:9.5px!important}
+  .division-card h3{font-size:11.5px!important;line-height:1.3!important}
+  .division-card p{font-size:9.5px!important;line-height:1.4!important}
+  .trust-item b{font-size:10.5px!important}
+  .trust-item small{font-size:9px!important;line-height:1.35!important}
+  .section-title{font-size:20px!important}
+  .section-intro{font-size:11.5px!important;line-height:1.5!important}
+  .gs-photo-stage-tile span{font-size:10px!important}
+  .gs-photo-stage-tile small{font-size:8.5px!important}
+  .gs-photo-stage-foot{font-size:8.5px!important;line-height:1.4!important}
+  .product-detail-hero{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  .product-detail-art{min-height:178px!important;max-height:210px!important;border-radius:14px!important}
+  .product-detail-art .art-icon{font-size:58px!important}
+  .product-detail-hero h1{font-size:25px!important;line-height:1.25!important;margin:5px 0 9px!important}
+}
+@media(max-width:390px){
+  .product-info h3{font-size:13.5px!important}
+  .product-info p{font-size:11px!important;line-height:1.45!important}
+  .product-actions small{font-size:9.5px!important}
+  .product-actions a{font-size:10px!important}
+  .product-art.gs-category-reference-only .gs-category-reference-label{font-size:8px!important}
+}
