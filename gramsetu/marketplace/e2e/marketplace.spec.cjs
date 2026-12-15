@@ -235,6 +235,22 @@ test("one demo journey connects producer, seller, operations, customer, partner 
   }
 
   await advance("producer", "products", "xj-producer-draft", "PRODUCER_DRAFT_PREVIEW");
+  const sharedProducerPanel = page.locator('[data-testid="producer-shared-draft-panel"]');
+  const sharedProducerEditor = page.locator('[data-testid="producer-shared-draft-editor"]');
+  await expect(sharedProducerEditor).toBeVisible();
+  await sharedProducerEditor.locator("#gs-producer-draft-family").fill("DEMO cross-role product family");
+  await sharedProducerEditor.locator("#gs-producer-draft-form").fill("Reference-only product form");
+  await sharedProducerEditor.locator("#gs-producer-draft-variant").fill("Proposed demo variant; not verified");
+  await sharedProducerEditor.locator("#gs-producer-draft-pack").fill("Demo unit reference");
+  await sharedProducerEditor.locator("#gs-producer-draft-specifications").fill("Synthetic test specifications; source validation pending");
+  await sharedProducerEditor.locator("#gs-producer-evidence-authority").fill("DEMO-AUTHORITY-REF-001");
+  await sharedProducerEditor.locator("#gs-producer-evidence-origin").fill("DEMO-ORIGIN-REF-001");
+  await sharedProducerEditor.locator("#gs-producer-evidence-identity").fill("DEMO-PRODUCT-REF-001");
+  await sharedProducerEditor.locator("#gs-producer-evidence-compliance").fill("DEMO-COMPLIANCE-REF-001");
+  await sharedProducerEditor.locator("#gs-producer-evidence-media").fill("DEMO-MEDIA-RIGHTS-REF-001");
+  await sharedProducerEditor.locator('[data-gs-action="ws-shared-draft-save"]').click();
+  await expect(sharedProducerPanel).toContainText("DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW");
+  await expect(sharedProducerPanel).toContainText("REFERENCE_PROVIDED_NOT_VERIFIED");
   await advance("seller", "products", "xj-seller-listing", "SELLER_LISTING_DRAFT_PREVIEW");
   await advance("ops", "catalogue", "xj-ops-review", "OPS_EVIDENCE_REVIEW_PREVIEW");
 
@@ -2341,8 +2357,26 @@ test("customer cart preview attaches to one cross-role demo lifecycle with read-
 
   await expect(page.locator('[data-testid="customer-order-timeline"] [data-gs-action="xj-customer-cancel-preview"]')).toBeDisabled();
 
+  // Complete the same session-only Producer draft before the legacy Seller handoff.
+  await page.evaluate(() => { location.hash = "#/workspace/producer/products"; });
+  await page.locator('[data-gs-action="xj-producer-draft"]').click();
+  const sharedProducerPanel = page.locator('[data-testid="producer-shared-draft-panel"]');
+  const sharedProducerEditor = page.locator('[data-testid="producer-shared-draft-editor"]');
+  await expect(sharedProducerEditor).toBeVisible();
+  await sharedProducerEditor.locator("#gs-producer-draft-family").fill("DEMO cross-role product family");
+  await sharedProducerEditor.locator("#gs-producer-draft-form").fill("Reference-only product form");
+  await sharedProducerEditor.locator("#gs-producer-draft-variant").fill("Proposed demo variant; not verified");
+  await sharedProducerEditor.locator("#gs-producer-draft-pack").fill("Demo unit reference");
+  await sharedProducerEditor.locator("#gs-producer-draft-specifications").fill("Synthetic test specifications; source validation pending");
+  await sharedProducerEditor.locator("#gs-producer-evidence-authority").fill("DEMO-AUTHORITY-REF-001");
+  await sharedProducerEditor.locator("#gs-producer-evidence-origin").fill("DEMO-ORIGIN-REF-001");
+  await sharedProducerEditor.locator("#gs-producer-evidence-identity").fill("DEMO-PRODUCT-REF-001");
+  await sharedProducerEditor.locator("#gs-producer-evidence-compliance").fill("DEMO-COMPLIANCE-REF-001");
+  await sharedProducerEditor.locator("#gs-producer-evidence-media").fill("DEMO-MEDIA-RIGHTS-REF-001");
+  await sharedProducerEditor.locator('[data-gs-action="ws-shared-draft-save"]').click();
+  await expect(sharedProducerPanel).toContainText("DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW");
+  await expect(sharedProducerPanel).toContainText("REFERENCE_PROVIDED_NOT_VERIFIED");
   const transitions = [
-    ["#/workspace/producer/products", "xj-producer-draft"],
     ["#/workspace/seller/products", "xj-seller-listing"],
     ["#/workspace/ops/catalogue", "xj-ops-review"],
     ["#/workspace/customer/orders", "xj-customer-request"],
@@ -2624,6 +2658,7 @@ test("Producer product-family draft and Seller review share one stable catalogue
   await sellerPanel.locator('[data-gs-action="ws-shared-draft-request-evidence"]').click();
   await expect(sellerPanel).toContainText("NEEDS_INFORMATION_PREVIEW");
   expect(await page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]').getAttribute("data-stage")).toBe("PRODUCER_DRAFT_PREVIEW");
+  await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toContainText("PRODUCER_REVISION_REQUESTED_PREVIEW");
   await sellerPanel.locator("#gs-seller-draft-review-note").fill("Reviewed in demo only. All claims remain independently unverified.");
   await sellerPanel.locator('[data-gs-action="ws-shared-draft-review"]').click();
   await expect(sellerPanel).toContainText("REVIEWED_IN_DEMO_NOT_APPROVED");
