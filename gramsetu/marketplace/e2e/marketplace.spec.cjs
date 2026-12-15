@@ -686,7 +686,8 @@ test("mutable marketplace JSON manifests revalidate network-first and fall back 
   }, { cacheName, probeUrl });
 
   let networkRequestObserved = false;
-  const probeRoute = /\/catalogue-image-index-v1\.json\?qa=network-first$/;\n  await page.route(probeRoute, async route => {
+  const probeRoute = /\/catalogue-image-index-v1\.json\?qa=network-first$/;
+  await page.route(probeRoute, async route => {
     networkRequestObserved = true;
     await route.fulfill({
       status: 200,
