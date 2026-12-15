@@ -184,9 +184,9 @@
       "id": "FE-017",
       "priority": "P1",
       "area": "Published-site evidence",
-      "status": "PR24_MAIN_PAGES_DEPLOYED_SOURCE_AND_LIVE_QA_RUNNING",
-      "gap": "PR24 merged at c2072f79626242a0964fec35c44621b341982f60. Pages deployment 49526329518 SUCCESS. Exact-deployed live run 49526332646 verified deployment and public asset smoke-check, then began Desktop/Mobile acceptance; main source run 49526332487 is also running. PR24 branch run 49525193777 passed 138/138; artifact 16871980193.",
-      "required": "Close exact-main source and exact-deployed-live browser/Axe workflows, inspect evidence and retain exact-SHA run/artifact links."
+      "status": "PR24_MAIN_SOURCE_AND_LIVE_PAGES_QA_SUCCESS_138_OF_138",
+      "gap": "PR24 merged at exact main SHA c2072f79626242a0964fec35c44621b341982f60. Pages deployment 49526329518 SUCCESS; main source run 49526332487 SUCCESS with 138/138 passed and artifact 16870899790; exact-deployed live Pages run 49526332646 SUCCESS with 138/138 passed and artifact 16872890172. No failed tests reported.",
+      "required": "Preserve exact-SHA source and live Pages browser evidence for future releases; repeat both workflows whenever application assets change."
     },
     {
       "id": "FE-018",
@@ -301,9 +301,9 @@
     "pages_deployment_run": 49526329518,
     "pages_deployment_status": "SUCCESS",
     "main_source_qa_run": 49526332487,
-    "main_source_qa_status": "IN_PROGRESS_AT_SNAPSHOT",
+    "main_source_qa_status": "SUCCESS_138_PASSED_0_FAILED",
     "live_pages_qa_run": 49526332646,
-    "live_pages_qa_status": "IN_PROGRESS_AFTER_EXACT_SHA_DEPLOYMENT_AND_ASSET_SMOKE_CHECK",
+    "live_pages_qa_status": "SUCCESS_138_PASSED_0_FAILED",
     "workspaces": 6,
     "role_tabs": 47,
     "role_tab_counts": {
@@ -321,7 +321,9 @@
       "blocks": 313,
       "subdistricts": 445
     },
-    "production_ready": false
+    "production_ready": false,
+    "main_source_qa_artifact_id": 16870899790,
+    "live_pages_qa_artifact_id": 16872890172
   },
   "release_gates_remaining": [
     "Finish Customer cart-to-shared-demo handoff, tracking timeline, cancellation/return and support preview; all explicitly not submitted.",
@@ -341,11 +343,13 @@
     "pages_deployment_run": 49526329518,
     "pages_deployment_status": "SUCCESS",
     "source_browser_run": 49526332487,
-    "source_browser_status": "IN_PROGRESS_AT_SNAPSHOT",
+    "source_browser_status": "SUCCESS_138_PASSED_0_FAILED",
     "live_pages_browser_run": 49526332646,
-    "live_pages_browser_status": "IN_PROGRESS_AT_SNAPSHOT",
+    "live_pages_browser_status": "SUCCESS_138_PASSED_0_FAILED",
     "role_tabs": 47,
-    "production_ready": false
+    "production_ready": false,
+    "source_browser_artifact_id": 16870899790,
+    "live_pages_browser_artifact_id": 16872890172
   },
   "pending_frontend_release": {
     "branch": "gramsetu-mp-master-data-compact-dashboard-v1",
@@ -402,6 +406,6 @@
   },
   "frontend_first_completion_charter": "gramsetu/marketplace/FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md",
   "active_execution_branch": "main",
-  "execution_state": "FE_FIRST_ACTIVE_PR23_SHARED_JOURNEY_MERGED_PR24_CART_MERGED_MAIN_PAGES_DEPLOYED_SOURCE_AND_LIVE_QA_RUNNING_BACKEND_BLOCKED_UNTIL_FE_GATES",
+  "execution_state": "FE_FIRST_ACTIVE_PR23_SHARED_JOURNEY_MERGED_PR24_CART_MERGED_EXACT_MAIN_SOURCE_AND_LIVE_PAGES_QA_SUCCESS_138_OF_138_BACKEND_BLOCKED_UNTIL_FE_GATES",
   "route_action_inventory": "gramsetu/marketplace/FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md"
 }
