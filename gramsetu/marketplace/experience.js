@@ -731,6 +731,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     out += pageHead(role.toUpperCase() + " / " + sub, title, "चुना क्षेत्र: " + district + " · " + region + ". यह स्क्रीन वास्तविक उत्पाद-प्रवाह का डेमो है; कोई लाइव account या लेन-देन नहीं।", chip("UI Simulation", "info"));
     out += banner("तालिकाएँ, फ़ॉर्म, फ़िल्टर और पृष्ठ-नेविगेशन वास्तविक उत्पाद की तरह चलेंगे। नमूना डेटा को वास्तविक ग्राहक, विक्रेता, स्टॉक या ऑर्डर न समझें।");
     out += renderCrossRoleJourneyPanel(role, sub, recs);
+    out += renderCrossRoleJourneyPanel(role, sub, recs);
 
     var roleDemoPages = {customer:["overview","orders","wishlist","addresses","support"],producer:["overview","profile","products","orders","settlements","verification"],seller:["overview","products","add-product","inventory","orders","service-area","billing"],partner:["overview","tasks","coverage","deliveries","settlement","training"],franchise:["overview","territories","operations","billing","training"]};
     if (roleDemoPages[role] && roleDemoPages[role].indexOf(sub) >= 0) {
@@ -1464,6 +1465,39 @@ function renderRoleDemo(role,sub,district,region,recs) {
     } else if (key === "training-step") {
       btn.textContent = btn.textContent.indexOf("✓") >= 0 ? "जाँचें" : "✓ देखा";
       showToast("यह केवल इस browser session का training preview है।");
+    } else if (key.indexOf("xj-") === 0) {
+      var journeyFeedback = "";
+      if (key === "xj-start") {
+        var productSelect = document.getElementById("gs-cross-role-product");
+        var productId = btn.getAttribute("data-gs-product-id") || (productSelect && productSelect.value) || "";
+        var createdJourney = startCrossRoleJourney(productId);
+        if (!createdJourney) {
+          journeyFeedback = "चुना गया record उपलब्ध नहीं है या product reference नहीं है।";
+        } else {
+          journeyFeedback = "DEMO basket में catalogue reference जुड़ा। अब Producer workspace में draft preview आगे बढ़ाएँ।";
+          if (hashPath().indexOf("workspace/") !== 0) {
+            showToast(journeyFeedback);
+            location.hash = "#/workspace/customer/overview";
+            return;
+          }
+        }
+      } else if (key === "xj-reset") {
+        state.crossRoleJourney = null;
+        state.crossRoleJourneyLoaded = true;
+        persistCrossRoleJourney();
+        journeyFeedback = "केवल session demo journey reset हुई; कोई वास्तविक record प्रभावित नहीं हुआ।";
+      } else if (key === "xj-franchise-territory") {
+        var franchiseJourney = getCrossRoleJourney();
+        if (franchiseJourney && !franchiseJourney.territory_review_recorded) {
+          franchiseJourney.territory_review_recorded = true;
+          addCrossRoleJourneyEvent(franchiseJourney, "FRANCHISE_WORKSPACE", "PROPOSED_TERRITORY_SCOPE_REVIEWED", franchiseJourney.stage, "Territory scope preview only; कोई territory ID, exclusivity या allocation नहीं।");
+          journeyFeedback = "Territory scope review preview दर्ज हुआ; कोई वास्तविक territory allocate नहीं हुई।";
+        }
+      } else {
+        journeyFeedback = advanceCrossRoleJourney(key);
+      }
+      renderWorkspace();
+      showToast(journeyFeedback);
     } else if (key.indexOf("xj-") === 0) {
       var journeyFeedback = "";
       if (key === "xj-start") {
