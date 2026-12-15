@@ -204,7 +204,7 @@ test("all 47 workspace tabs use one canonical experience renderer", async ({ pag
   }
 });
 
-test("all 47 workspace tabs expose named controls and explicit action contracts", async ({ page }) => {
+test("all 47 workspace tabs expose named controls and explicit action contracts", async ({ page }, testInfo) => {
   test.setTimeout(180000);
   await openApp(page);
   const workspaceTabs = [
@@ -216,6 +216,7 @@ test("all 47 workspace tabs expose named controls and explicit action contracts"
     ["ops", ["overview", "verification", "catalogue", "legacy-images", "orders", "logistics", "finance", "partners", "ai", "audit", "media-review", "system"]]
   ];
   const auditFailures = [];
+  const minActionSize = testInfo.project.name === "mobile-chromium" ? 40 : 36;
   for (const [role, tabs] of workspaceTabs) {
     for (const tab of tabs) {
       await page.evaluate(({ role, tab }) => {
@@ -224,32 +225,38 @@ test("all 47 workspace tabs expose named controls and explicit action contracts"
       const host = page.locator("#gs-workspace-experience");
       await expect(host).toHaveAttribute("data-gs-role", role);
       await expect(host).toHaveAttribute("data-gs-tab", tab);
-      const minSize = testInfo.project.name === "mobile-chromium" ? 40 : 36;\n      const audit = await host.evaluate((root, minSize) => {
+      const audit = await host.evaluate((root, minSize) => {
         const visible = el => {
           const style = getComputedStyle(el);
           const rect = el.getBoundingClientRect();
           return style.display !== "none" && style.visibility !== "hidden" && rect.width > 0 && rect.height > 0;
         };
         const textFor = el => {
-          const labelledBy = (el.getAttribute("aria-labelledby") || "").split(/\s+/).filter(Boolean)
+          const labelledBy = (el.getAttribute("aria-labelledby") || "").split(/\\s+/).filter(Boolean)
             .map(id => document.getElementById(id)?.textContent || "").join(" ");
           const imageAlt = Array.from(el.querySelectorAll("img[alt]")).map(img => img.alt).join(" ");
           return [el.getAttribute("aria-label") || "", labelledBy, el.getAttribute("title") || "",
-            el.innerText || "", imageAlt].join(" ").replace(/\s+/g, " ").trim();
+            el.innerText || "", imageAlt].join(" ").replace(/\\s+/g, " ").trim();
         };
         const elements = Array.from(root.querySelectorAll("a,button,input:not([type=hidden]),select,textarea,[role=button]")).filter(visible);
         const unnamed = [];
         const actionless = [];
+        const undersizedActions = [];
         const brokenLinks = [];
         const unlabeledFields = [];
         for (const el of elements) {
           const name = textFor(el);
           if (!name) unnamed.push({ tag:el.tagName.toLowerCase(), type:el.getAttribute("type"), id:el.id,
             action:el.getAttribute("data-gs-action") || el.getAttribute("data-action") });
-          if (el.matches("button,[role=button]") && !el.disabled &&
-              !el.hasAttribute("data-gs-action") && !el.hasAttribute("data-action") &&
-              (el.getAttribute("type") || "").toLowerCase() !== "submit") {
-            actionless.push({ name, id:el.id, cls:el.className });
+          if (el.matches("button,[role=button]") && !el.disabled) {
+            if (!el.hasAttribute("data-gs-action") && !el.hasAttribute("data-action") &&
+                (el.getAttribute("type") || "").toLowerCase() !== "submit") {
+              actionless.push({ name, id:el.id, cls:el.className });
+            }
+            const rect = el.getBoundingClientRect();
+            if (rect.width < minSize || rect.height < minSize) {
+              undersizedActions.push({ name, width:Math.round(rect.width), height:Math.round(rect.height), id:el.id });
+            }
           }
           if (el.matches("a")) {
             const href = (el.getAttribute("href") || "").trim();
@@ -262,9 +269,11 @@ test("all 47 workspace tabs expose named controls and explicit action contracts"
           }
         }
         return { controls:elements.length, unnamed:unnamed.slice(0,20), actionless:actionless.slice(0,20),
-          brokenLinks:brokenLinks.slice(0,20), unlabeledFields:unlabeledFields.slice(0,20) };
-      });
-      const failed = audit.unnamed.length || audit.actionless.length || audit.brokenLinks.length || audit.unlabeledFields.length;
+          undersizedActions:undersizedActions.slice(0,20), brokenLinks:brokenLinks.slice(0,20),
+          unlabeledFields:unlabeledFields.slice(0,20) };
+      }, minActionSize);
+      const failed = audit.unnamed.length || audit.actionless.length || audit.undersizedActions.length ||
+        audit.brokenLinks.length || audit.unlabeledFields.length;
       if (failed) auditFailures.push({ route:role + "/" + tab, ...audit });
     }
   }
