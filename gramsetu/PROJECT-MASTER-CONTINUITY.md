@@ -933,3 +933,43 @@ Automated frontend release acceptance is complete. Next is owner-led P2-004 phys
   2. Service worker `gramsetu-ui-v12-world-class-frontend-ux` handles only `catalogue-v0.5.json` as network-first; other JSON manifests remain cache-first. A page-level `cache: "no-cache"` request does not defeat a cache-first service-worker response. Next code fix: network-first/revalidate all mutable same-origin marketplace JSON, update cache on success and preserve offline fallback; add an explicit browser regression test.
 - Current phase remains FE-00 / FE-01 route-action-state inventory and FE-02 image/cache correctness. All subsequent changes must be small, scoped, exact-SHA tested and recorded.
 - No backend, Neon schema/policy, migration, auth, payment, real order, notification, courier or V7 pipeline work was performed under this frontend-first checkpoint.
+
+
+## 30. Frontend-first execution: PR #19 passed source QA; FE-01 route inventory and continuity reset — 15 December 2026
+
+**Owner directive:** the entire human-usable frontend is the first delivery goal. Older resume statements that the frontend is complete or that P2-004 is the immediate next task are superseded by the canonical charter and the current Resume Handoff / Continue Prompt.
+
+### Canonical direction
+- Charter: `gramsetu/marketplace/FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md`, PR #18 merged at `b1fa5364c75021d5f5fa02bfc4feb9075dd0d125`.
+- Current main baseline: `c71ad0254b046865a89aa829fc7aebe2ef5e1c78`.
+- Frontend acceptance FE-G01..FE-G14 remains unaccepted; `production_ready=false`.
+- Application remains `gramsetu/marketplace/`; preserve `gramsetu/index.html` as the separate image-operations dashboard.
+
+### PR #19 — service-worker JSON freshness defect corrected
+- PR #19 merged at `c71ad0254b046865a89aa829fc7aebe2ef5e1c78`.
+- Worker cache is now `gramsetu-ui-v13-json-network-first`.
+- All same-origin JSON under marketplace path are network-first with cache revalidation; successful responses refresh cache; last successful response remains offline fallback.
+- Exact source QA run [49513649859](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49513649859) SUCCESS, 130 total tests passed across Desktop + Mobile Chromium; artifact [16865463089](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49513649859/artifacts/16865463089).
+- Live exact-merge-SHA Pages run [49514653053](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49514653053) must be checked for final conclusion and deployment SHA before marking public release verified.
+
+### FE-01 source inventory
+- [`FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md`](marketplace/FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md) maps 17 public/dynamic route families and exactly 46 workspace tabs across Customer (5), Producer (7), Seller (8), Partner (8), Franchise (6), and Operations/Admin (12).
+- It captures safe default/reference data, current action behavior, every tab's required completion and P0 implementation order. It is a source inventory, not proof all controls already pass.
+- Application source audit SHA was `0e781b7f3e3ae1fe980d95586e44637143090d92`; PR #19 did not modify `app.js` or `experience.js`, so those findings remain current at main `c71ad0254b046865a89aa829fc7aebe2ef5e1c78`.
+- Audit is being brought to canonical main on `gramsetu-fe-route-control-audit-v2`; source inventory commit `b9c76e373ee3d6e72daad1189e3104e9560af78b`.
+
+### Source-confirmed P0 gaps and order
+1. `app.js` and `experience.js` both render workspaces. Converge to one owner only after 46-tab route and behavior parity is evidenced.
+2. Role preview state `roleDemo` and Operations preview state `opsDemo` are independent. Create one non-sensitive shared demo entity/event graph for customer → seller → Operations → partner → customer tracking.
+3. A customer wishlist exists, but a cart/checkout-preview/order-tracking path is not present. Add session-only cart, locality/serviceability review, checkout review, clearly-not-submitted demo order, tracking, cancellation/return/support. Never reserve actual inventory or collect payment.
+4. Complete selector/action/expected-result inventory for every control and test the five registrations through all steps, back/forward, validation and error recovery.
+5. Revalidate PR #17's corrected generated-illustration visual regression at exact head before merge.
+6. Keep image provenance truthful: 98 exact-SKU QA previews, 3 manual review previews, 1,077 category references, 18 generated illustrations, 102 active index paths, 51 decode-rejected sources quarantined; rights-cleared 0, seller-photo-verified 0, production-eligible 0.
+
+### Updated resume files
+- `marketplace/RESUME-HANDOFF.md` and `marketplace/CONTINUE-PROMPT.md` explicitly supersede stale “frontend complete / P2-004 next” notes.
+- `marketplace/README.md` and `marketplace/QA-REPORT.md` distinguish previous release QA from the newly defined FE-G01..FE-G14 frontend acceptance.
+- Next user-visible feature is the shared customer→seller→Operations→partner→customer demo journey and safe cart/checkout preview, not another homepage redesign.
+
+### Strict first-phase boundary
+No backend runtime, Neon/database migrations or policies, authentication, real registration/KYC writes, live price/stock/serviceability, actual checkout/order/payment/refund/payout, courier/dispatch, email/WhatsApp/SMS delivery or production AI until frontend acceptance. Do not use TinyFish or change V7 image pipeline. All demo states must remain unmistakably synthetic.
