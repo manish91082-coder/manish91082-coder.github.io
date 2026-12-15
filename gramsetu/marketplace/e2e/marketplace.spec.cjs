@@ -1185,6 +1185,121 @@ test("catalogue images are precached and remain available offline outside the ma
   expect(offline.every(result=>result.ok), "catalogue image and latest cached catalogue must remain available offline: "+JSON.stringify(offline)).toBe(true);
 });
 
+test("offline workspace navigation keeps cached catalogue and MP reference data usable", async ({ page }) => {
+  await openApp(page);
+  await page.waitForLoadState("networkidle");
+  await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
+  await page.context().setOffline(true);
+  try {
+    for (const [role, tab] of [
+      ["customer", "cart"],
+      ["producer", "profile"],
+      ["seller", "products"],
+      ["ops", "system"]
+    ]) {
+      await page.evaluate(({ role, tab }) => { location.hash = "#/workspace/" + role + "/" + tab; }, { role, tab });
+      await expect(page.locator("#gs-workspace-experience")).toHaveAttribute("data-gs-role", role);
+      await expect(page.locator("#gs-workspace-experience .gs-page-head h2").first()).toBeVisible();
+      await expect(page.locator("#gs-workspace-experience [data-gs-render-error]")).toHaveCount(0);
+    }
+    const districtRows = await page.locator("#gs-workspace-experience [data-gs-mp-master-row]").count();
+    expect(districtRows).toBeGreaterThan(0);
+  } finally {
+    await page.context().setOffline(false);
+  }
+});
+
+test("slow first-load network keeps navigation and a clear loading state visible", async ({ browser }, testInfo) => {
+  const use = testInfo.project.use || {};
+  const context = await browser.newContext({
+    serviceWorkers:"block",
+    viewport:use.viewport,
+    deviceScaleFactor:use.deviceScaleFactor,
+    isMobile:use.isMobile,
+    hasTouch:use.hasTouch
+  });
+  const page = await context.newPage();
+  let delayedJsonResponses = 0;
+  await page.route("**/*.json", async route => {
+    delayedJsonResponses += 1;
+    await new Promise(resolve => setTimeout(resolve, 900));
+    await route.continue();
+  });
+  try {
+    await page.goto("./#/workspace/producer/application", { waitUntil:"domcontentloaded" });
+    await expect(page.locator(".site-header")).toBeVisible();
+    await expect(page.locator("#global-search")).toBeVisible();
+    await expect(page.locator(".workspace-loading")).toBeVisible();
+    await expect(page.locator("#gs-workspace-experience")).toHaveCount(1, { timeout:30000 });
+    await expect(page.locator("#gs-workspace-experience .gs-page-head h2").first()).toBeVisible();
+    expect(delayedJsonResponses).toBeGreaterThan(0);
+  } finally {
+    await context.close();
+  }
+});
+
+test("failed first catalogue load offers a persistent retry and recovers after refresh", async ({ browser }, testInfo) => {
+  const use = testInfo.project.use || {};
+  const context = await browser.newContext({
+    serviceWorkers:"block",
+    viewport:use.viewport,
+    deviceScaleFactor:use.deviceScaleFactor,
+    isMobile:use.isMobile,
+    hasTouch:use.hasTouch
+  });
+  const page = await context.newPage();
+  let catalogueRequests = 0;
+  await page.route("**/catalogue-v0.5.json", async route => {
+    catalogueRequests += 1;
+    if (catalogueRequests <= 2) {
+      await route.fulfill({
+        status:503,
+        contentType:"application/json",
+        body:JSON.stringify({ error:"temporary unavailable" })
+      });
+      return;
+    }
+    await route.continue();
+  });
+  try {
+    await page.goto("./#/browse/village-origin", { waitUntil:"domcontentloaded" });
+    const recovery = page.locator('[data-testid="catalogue-recovery-panel"]');
+    await expect(recovery).toBeVisible({ timeout:30000 });
+    await expect(recovery).toContainText("फिर से कोशिश करें");
+    await recovery.locator('[data-action="retry-catalogue"]').click();
+    await expect(page.locator(".site-header")).toBeVisible();
+    await expect.poll(async () => page.locator(".product-card").count(), { timeout:30000 }).toBeGreaterThan(0);
+    expect(catalogueRequests).toBeGreaterThanOrEqual(3);
+  } finally {
+    await context.close();
+  }
+});
+
+test("optional image manifest failures do not block a usable Operations workspace", async ({ browser }, testInfo) => {
+  const use = testInfo.project.use || {};
+  const context = await browser.newContext({
+    serviceWorkers:"block",
+    viewport:use.viewport,
+    deviceScaleFactor:use.deviceScaleFactor,
+    isMobile:use.isMobile,
+    hasTouch:use.hasTouch
+  });
+  const page = await context.newPage();
+  await page.route("**/image-review-manifest.json", route =>
+    route.fulfill({ status:503, contentType:"application/json", body:JSON.stringify({ error:"temporarily unavailable" }) }));
+  await page.route("**/legacy-hosted-image-manifest.json", route =>
+    route.fulfill({ status:503, contentType:"application/json", body:JSON.stringify({ error:"temporarily unavailable" }) }));
+  try {
+    await page.goto("./#/workspace/ops/legacy-images", { waitUntil:"domcontentloaded" });
+    await expect(page.locator("#gs-workspace-experience")).toHaveAttribute("data-gs-role", "ops", { timeout:30000 });
+    await expect(page.locator('[data-testid="workspace-data-warning"]')).toBeVisible();
+    await expect(page.locator("#gs-workspace-experience [data-gs-render-error]")).toHaveCount(0);
+    await expect(page.locator("#gs-workspace-experience .gs-page-head h2").first()).toBeVisible();
+  } finally {
+    await context.close();
+  }
+});
+
 test("desktop and mobile layouts use the viewport efficiently without horizontal overflow", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/browse/village-origin"; });
