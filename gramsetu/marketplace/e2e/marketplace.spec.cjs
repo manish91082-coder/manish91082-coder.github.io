@@ -2761,6 +2761,7 @@ test("a ready draft for another catalogue source cannot satisfy the active journ
   const editor = panel.locator('[data-testid="producer-shared-draft-editor"]');
   await expect(editor).toContainText("DEMO-PRODUCT-DRAFT-MP-0002");
   await expect(editor).toHaveAttribute("data-draft-id", "DEMO-PRODUCT-DRAFT-MP-0002");
+  await expect(editor.locator('[data-gs-action="ws-shared-draft-save"]')).toHaveAttribute("data-draft-id", "DEMO-PRODUCT-DRAFT-MP-0002");
   await editor.locator("#gs-producer-draft-family").fill("Unrelated source B · test draft");
   await editor.locator("#gs-producer-draft-form").fill("Reference-only product form B");
   await editor.locator("#gs-producer-draft-variant").fill("Proposed B variant");
