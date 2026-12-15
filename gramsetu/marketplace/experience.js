@@ -668,11 +668,16 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   }
   function imageCard(asset) {
     var fallback = isCategoryReferenceFallback(asset);
-    return '<article class="gs-image-card" data-gs-image-card data-sku="' + esc(asset.sku) + '" data-image-display-status="' + esc(asset.image_display_status || "ORIGINAL_PREVIEW") + '" data-group="' + esc((asset.sku.split("-")[0] || "").toUpperCase()) + '" data-search="' + esc((asset.name + " " + asset.sku + " " + asset.district).toLowerCase()) + '">' +
+    var displaySourceSku = asset.display_source_sku || "";
+    var sharedFallback = fallback && !!displaySourceSku && displaySourceSku !== asset.sku;
+    var thumbnail = sharedFallback
+      ? '<span class="gs-shared-image-reference" role="img" aria-label="' + esc(asset.name) + ' · shared category reference; source SKU ' + esc(displaySourceSku) + '"><b>साझा श्रेणी-संदर्भ</b><small>फोटो source SKU पर एक बार दिखाई गई है</small><small>Source SKU: ' + esc(displaySourceSku) + '</small></span>'
+      : '<img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + (fallback ? ' · category reference fallback; original image failed decode' : ' · visual QA preview only') + '" loading="lazy" decoding="async">';
+    return '<article class="gs-image-card" data-gs-image-card data-sku="' + esc(asset.sku) + '" data-display-source-sku="' + esc(displaySourceSku) + '" data-image-display-status="' + esc(asset.image_display_status || "ORIGINAL_PREVIEW") + '" data-group="' + esc((asset.sku.split("-")[0] || "").toUpperCase()) + '" data-search="' + esc((asset.name + " " + asset.sku + " " + asset.district).toLowerCase()) + '">' +
       '<button type="button" data-gs-action="image-preview" data-sku="' + esc(asset.sku) + '" style="display:block;border:0;background:none;padding:0;width:100%;cursor:zoom-in" aria-label="' + esc(asset.name) + ' image preview">' +
-      '<img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + (fallback ? ' · category reference fallback; original image failed decode' : ' · visual QA preview only') + '" loading="lazy" decoding="async"></button>' +
+      thumbnail + '</button>' +
       '<div class="gs-image-info"><b>' + esc(asset.name) + '</b><small>' + esc(asset.sku) + ' · ' + esc(asset.district || "MP reference") + '</small><small>' + esc(asset.width) + ' × ' + esc(asset.height) + ' · ' + esc(asset.batch) + '</small>' +
-      (fallback ? chip("Category reference fallback · exact photo unavailable", "warn") : chip("Rights pending", "warn")) + '</div></article>';
+      (sharedFallback ? chip("Shared category reference · source preview opens on click", "warn") : fallback ? chip("Category reference fallback · exact photo unavailable", "warn") : chip("Rights pending", "warn")) + '</div></article>';
   }
   function v26ImageCard(asset) {
     var tone = ["info","warn","danger","good"].indexOf(asset.decision_tone) >= 0 ? asset.decision_tone : "warn";
@@ -700,15 +705,23 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var rights = asset.rights_note || "UNKNOWN · PREVIEW ONLY";
     var match = asset.catalogue_match ? "SKU match" : "Catalogue match नहीं";
     var group = asset.category_group || "unmatched";
+    var displaySourceSku = asset.display_source_sku || "";
     var fallback = isCategoryReferenceFallback(asset);
+    var sharedFallback = fallback && !!displaySourceSku && displaySourceSku !== asset.sku;
     var generated = !asset.image_path || asset.image_display_status === "GENERATED_CATEGORY_ILLUSTRATION";
     var displayStatus = fallback ? asset.image_display_status : generated ? "GENERATED_CATEGORY_ILLUSTRATION" : (asset.image_display_status || "ORIGINAL_PREVIEW");
     var displaySrc = asset.image_path || categoryImageSvg({category:group,name:name});
-    var displayLabel = fallback ? (asset.image_failure_type === "HTTP_503" ? "Category reference fallback · original HTTP 503" : "Category reference fallback · original undecodable") : generated ? "Generated category illustration · exact SKU photo unavailable" : "पुराना GitHub preview";
+    var displayLabel = sharedFallback
+      ? "Shared category reference · original image shown once for source SKU"
+      : fallback ? (asset.image_failure_type === "HTTP_503" ? "Category reference fallback · original HTTP 503" : "Category reference fallback · original undecodable")
+      : generated ? "Generated category illustration · exact SKU photo unavailable" : "पुराना GitHub preview";
     var alt = fallback ? "category reference fallback; original image unavailable or undecodable" : generated ? "generated category illustration; exact SKU photograph unavailable" : "legacy GitHub preview only";
-    return '<article class="gs-image-card gs-legacy-image-card" data-gs-legacy-image-card data-sku="' + esc(asset.sku) + '" data-image-display-status="' + esc(displayStatus) + '" data-original-image-path="' + esc(asset.original_image_path || "") + '" data-display-source-sku="' + esc(asset.display_source_sku || "") + '" data-division="' + esc(division) + '" data-group="' + esc(group) + '" data-qa="' + esc(qa) + '" data-search="' + esc((name + " " + asset.sku + " " + rights + " " + group).toLowerCase()) + '">' +
+    var thumbnail = sharedFallback
+      ? '<span class="gs-shared-image-reference" role="img" aria-label="' + esc(name) + ' · shared category reference; source SKU ' + esc(displaySourceSku) + '"><b>साझा श्रेणी-संदर्भ</b><small>फोटो source SKU पर एक बार दिखाई गई है</small><small>Source SKU: ' + esc(displaySourceSku) + '</small></span>'
+      : '<img src="' + esc(displaySrc) + '" alt="' + esc(name) + ' · ' + esc(alt) + '" loading="lazy" decoding="async">';
+    return '<article class="gs-image-card gs-legacy-image-card" data-gs-legacy-image-card data-sku="' + esc(asset.sku) + '" data-display-source-sku="' + esc(displaySourceSku) + '" data-image-display-status="' + esc(displayStatus) + '" data-original-image-path="' + esc(asset.original_image_path || "") + '" data-display-source-sku="' + esc(displaySourceSku) + '" data-division="' + esc(division) + '" data-group="' + esc(group) + '" data-qa="' + esc(qa) + '" data-search="' + esc((name + " " + asset.sku + " " + rights + " " + group).toLowerCase()) + '">' +
       '<button type="button" data-gs-action="legacy-image-preview" data-sku="' + esc(asset.sku) + '" style="display:block;border:0;background:none;padding:0;width:100%;cursor:zoom-in" aria-label="' + esc(name) + ' legacy image preview">' +
-      '<img src="' + esc(displaySrc) + '" alt="' + esc(name) + ' · ' + esc(alt) + '" loading="lazy" decoding="async"></button>' +
+      thumbnail + '</button>' +
       '<div class="gs-image-info"><b>' + esc(name) + '</b><small>' + esc(asset.sku) + ' · ' + esc(match) + '</small><small>Brand QA: ' + esc(asset.brand_qa) + ' · Product form: ' + esc(asset.product_form_qa) + '</small>' +
       chip(displayLabel, fallback || generated ? "warn" : "info") + chip(rights, "warn") + '</div></article>';
   }
