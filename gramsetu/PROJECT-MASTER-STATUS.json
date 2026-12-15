@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.19",
+  "status_version": "0.5.20",
   "status_date": "2026-12-15",
-  "overall_status": "PR23_SHARED_JOURNEY_MERGED; PR24_CUSTOMER_CART_PREVIEW_MERGED; EXACT_MAIN_SOURCE_AND_LIVE_PAGES_QA_SUCCESS_138_OF_138; FRONTEND_COMPLETION_NOT_ACCEPTED; BACKEND_NOT_CONNECTED; PRODUCTION_READY_FALSE",
+  "overall_status": "PR25_CART_HOTFIX_MERGED; PR27_SHARED_CART_LIFECYCLE_MERGED; MAIN_PAGES_DEPLOYMENT_SUCCESS; EXACT_MAIN_SOURCE_QA_142_OF_142; LIVE_PAGES_QA_SUCCESS_141_PASSED_1_FLAKY_RETRIED; FRONTEND_COMPLETION_NOT_ACCEPTED; BACKEND_NOT_CONNECTED; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -388,12 +388,10 @@
     "Rights-cleared images 0; seller-photo-verified images 0; production-eligible images 0."
   ],
   "next_execution": [
-    "FE-04: connect PR24 cart references to the PR23 shared session-only journey; add Customer non-submitted timeline/tracking/cancel/return/support.",
-    "FE-05: complete Producer product-family/exact-SKU/specification/media/listing and Seller review/inventory-readiness previews using shared reference IDs.",
-    "FE-06: complete Partner/Delivery tasks/coverage/handover/exceptions and Franchise territory/capacity/agreement-readiness previews.",
-    "FE-07: complete Operations/Admin queues, linked cases, reviewer rationale, timelines, logistics/finance readiness and audit/reset.",
-    "FE-08: finish route × role × control × expected-result matrix, five registrations, errors/empty/recovery/offline/slow network and Desktop/Mobile acceptance.",
-    "FE-09: owner-led physical Android/iOS, Safari/WebKit, screen-reader/keyboard/focus and Hindi/Devanagari usability review; only then propose the separate backend phase."
+    "FE-06 role-specific queues and task/audit projections from the shared DEMO-JOURNEY-001 across Producer/Seller/Operations/Partner/Customer",
+    "FE-07 full route/action/control matrix and five registration journeys",
+    "FE-08 physical-condition, offline/slow-network, accessibility and responsive acceptance",
+    "FE-09 owner-led physical device/WebKit/screen-reader sign-off; backend phase remains blocked until FE-G01..FE-G14 accepted"
   ],
   "decisions": [
     {
@@ -619,7 +617,7 @@
   "marketplace_development": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
     "branch": "main",
-    "latest_verified_head": "b46ea5c551e20f3f8f86062573dc4233ffdbcc35",
+    "latest_verified_head": "1909e7564a2ef9921f1126c4289e52790528bc7c",
     "merged_to_main": true,
     "deployed": true,
     "workspace": "gramsetu/marketplace/",
@@ -648,26 +646,29 @@
       "Source/provenance-aware product details and honest non-orderable/quote-pending states; service-only record excluded from product search",
       "Five separate five-step registration journeys under gramsetu-registration/1.1",
       "Producer/Seller product detail CTAs preserve selected product_id into read-only REFERENCE ONLY application context",
-      "Six role workspaces and 46 tabs with session-only Customer, Producer, Seller, Partner and Franchise preview workflows",
+      "Six role workspaces and 47 tabs; 17 public/dynamic route families; 5 five-step registration journeys; one shared session-only customer cart/lifecycle preview.",
       "Twelve Ops/Admin tabs with session-only verification, catalogue moderation, image review, orders, logistics, finance, partners, AI, audit and system tools",
       "Core role and Ops/Admin actions including exception paths, evidence request, audit clear and reset browser-tested",
       "17-route Axe scan on Desktop and Mobile, zero violations on source and live Pages",
       "LGD master directory: 55 districts, 313 blocks and 445 sub-districts, with district-dependent selectors in all five registration journeys and role dashboards.",
       "Complete image-candidate coverage for all 1,196 public catalogue products: 149 exact-SKU previews and 1,047 labelled category/division references; no missing candidate.",
       "Compact density: 6/8/9 desktop columns at 1366/1920/2560px; two product columns on 390/360px mobile; three-image compact mobile discovery strip; visible mobile search.",
-      "Offline image caching for all 149 distinct indexed source paths and network-first catalogue refresh with cached offline fallback."
+      "Offline image caching for all 149 distinct indexed source paths and network-first catalogue refresh with cached offline fallback.",
+      "PR27 shared customer cart → DEMO-ORDER-PREVIEW-001 lifecycle; Customer tracking, request-gated cancellation, delivery-gated return and contextual support preview are connected to DEMO-JOURNEY-001 across workspace shared panels.",
+      "PR25 cart hotfix is preserved: indexed SKU artwork re-renders, district/block/sub-district preference persists, app catalogue-ready event is consumed by experience layer.",
+      "Main merge 1909e7564a2ef9921f1126c4289e52790528bc7c is deployed; exact-main source QA 142/142 passed; live Pages suite succeeded with one transient image HTTP 503 that passed on retry."
     ],
     "explicitly_not_implemented": [
       "real accounts/authentication",
       "seller/producer application submission",
       "verified product publishing",
       "live seller pricing and inventory",
-      "cart/checkout/payment/COD",
-      "orders/returns/refunds",
       "courier and partner assignment",
       "franchise contracts and payments",
       "AI runtime or live automation",
-      "production APIs"
+      "production APIs",
+      "real order submission, active-offer checkout, payment/COD, inventory reservation, seller notification and courier/dispatch",
+      "role-specific task queue projections using shared DEMO-JOURNEY-001 IDs beyond the common journey panel and Customer lifecycle; these remain the next frontend milestone"
     ],
     "critical_rule": "Do not replace gramsetu/index.html; that path remains the existing image-operations dashboard.",
     "visual_audit_v1": {
@@ -1008,14 +1009,14 @@
   "latest_qa": {
     "date": "2026-12-15",
     "report_path": "gramsetu/marketplace/QA-REPORT.md",
-    "conclusion": "PR23_SHARED_JOURNEY_MERGED; PR24_CART_PREVIEW_MERGED; MAIN_SOURCE_AND_LIVE_PAGES_QA_SUCCESS_138_OF_138; EXACT_SHA_DEPLOYMENT_SUCCESS; PRODUCTION_READY_FALSE",
+    "conclusion": "PR25_CART_HOTFIX_AND_PR27_SHARED_CART_LIFECYCLE_MERGED; EXACT_MAIN_SHA_DEPLOYED; SOURCE_BROWSER_142_OF_142; LIVE_PAGES_BROWSER_SUCCESS_141_PASSED_1_FLAKY_RETRIED; PRODUCTION_READY_FALSE",
     "test_types": {
       "javascript_syntax": "PASS",
       "service_worker_syntax": "PASS",
       "catalogue_image_candidates": "1196_PUBLIC_PRODUCTS_ALL_HAVE_IMAGE_CANDIDATES; 104_EXACT_SKU_QA_PREVIEW; 3_MANUAL_PREVIEW; 1081_CATEGORY_REFERENCE; 8_GENERATED_CATEGORY_ILLUSTRATION; ZERO_MISSING",
       "image_decode_integrity": "108_ACTIVE_CATALOGUE_PATHS; 45_UNDECODABLE_ORIGINALS_QUARANTINED; ALL_ACTIVE_CATALOGUE_LEGACY_QA_V26_DISPLAY_PATHS_BROWSER_DECODED",
-      "source_browser": "124_PASSED_0_FAILED_ON_EXACT_MAIN_SHA",
-      "live_pages_browser": "124_PASSED_0_FAILED_ON_EXACT_DEPLOYED_MAIN_SHA",
+      "source_browser": "142_PASSED_0_FAILED_ON_EXACT_MAIN_SHA",
+      "live_pages_browser": "SUCCESS_141_PASSED_1_FLAKY_RETRIED; ONE_LEGACY_IMAGE_HTTP_503_ON_FIRST_ATTEMPT; RETRY_PASSED",
       "axe_source": "DESKTOP_19_ROUTES_ZERO_VIOLATIONS; MOBILE_19_ROUTES_ZERO_VIOLATIONS",
       "axe_live": "DESKTOP_19_ROUTES_ZERO_VIOLATIONS; MOBILE_19_ROUTES_ZERO_VIOLATIONS",
       "pages_deployment": "SUCCESS_ON_EXACT_MAIN_SHA",
@@ -1025,17 +1026,17 @@
       "production_security_load_backup_restore": "NOT_RUN",
       "manual_physical_device_webkit_screen_reader": "PENDING"
     },
-    "browser_run_id": 49525193777,
-    "browser_test_commit": "b43962e49c7549a351ca38e416284f5f47a96679",
-    "browser_result": "138_PASSED_0_FAILED_ON_PR24_EXACT_HEAD_DESKTOP_AND_MOBILE_CHROMIUM",
-    "browser_artifact_id": 16871980193,
-    "deployment_run_id": 49354413731,
-    "deployment_result": "SUCCESS",
-    "live_browser_run_id": 49526332646,
-    "live_browser_result": "124_PASSED_0_FAILED",
-    "live_browser_artifact_id": 16872890172,
-    "playwright_scenarios": 62,
-    "executions_per_environment": 124,
+    "browser_run_id": 49531125125,
+    "browser_test_commit": "2fdbf3d136d6ad8b05ad267b58dde292f08cf514",
+    "browser_result": "142_PASSED_0_FAILED_ON_EXACT_PR27_HEAD_DESKTOP_AND_MOBILE_CHROMIUM",
+    "browser_artifact_id": 16873612789,
+    "deployment_run_id": 49531935488,
+    "deployment_result": "SUCCESS_EXACT_MAIN_MERGE_SHA",
+    "live_browser_run_id": 49531945527,
+    "live_browser_result": "SUCCESS_141_PASSED_1_FLAKY_RETRIED_ON_EXACT_DEPLOYED_SHA; TRANSIENT_503_ON_ONE_LEGACY_IMAGE_ASSET; RETRY_PASSED",
+    "live_browser_artifact_id": 16877780364,
+    "playwright_scenarios": 71,
+    "executions_per_environment": 142,
     "image_coverage": {
       "catalogue_records": 1197,
       "service_records_excluded": 1,
@@ -1108,13 +1109,14 @@
       "mobile_violations": 0
     },
     "production_ready": false,
-    "merge_commit_sha": "c2072f79626242a0964fec35c44621b341982f60",
+    "merge_commit_sha": "1909e7564a2ef9921f1126c4289e52790528bc7c",
     "pages_deployment_run_id": 49526329518,
     "pages_deployment_result": "SUCCESS_EXACT_MERGE_SHA",
-    "main_browser_run_id": 49526332487,
+    "main_browser_run_id": 49531945410,
     "main_browser_status": "SUCCESS_138_PASSED_0_FAILED",
     "live_browser_status": "SUCCESS_138_PASSED_0_FAILED",
-    "main_browser_artifact_id": 16870899790
+    "main_browser_artifact_id": 16876480518,
+    "main_browser_result": "SUCCESS_142_PASSED_0_FAILED_ON_EXACT_MAIN_SHA"
   },
   "workstream_governance": {
     "model": "ONE_CENTRAL_DELIVERY_LEAD_TWO_ISOLATED_ENGINEERING_STREAMS_WITH_DATA_INTAKE_FEEDER",
@@ -1291,7 +1293,7 @@
   "frontend_implementation": {
     "version": "1.0.0",
     "branch": "main",
-    "latest_commit": "c2072f79626242a0964fec35c44621b341982f60",
+    "latest_commit": "1909e7564a2ef9921f1126c4289e52790528bc7c",
     "report_path": "gramsetu/marketplace/FRONTEND-IMPLEMENTATION-REPORT-v1.0.md",
     "qa_path": "gramsetu/marketplace/QA-REPORT.md",
     "stack": [
@@ -1375,22 +1377,22 @@
       "manifest_json": "PASS",
       "service_worker_registration": "PRESENT"
     },
-    "browser_e2e": "PR24_EXACT_HEAD_138_PASSED_DESKTOP_AND_MOBILE; MERGE_SHA_DEPLOYED; MAIN_SOURCE_AND_LIVE_QA_RUNNING",
+    "browser_e2e": "PR27_EXACT_HEAD_142_PASSED; MAIN_SOURCE_142_PASSED; LIVE_PAGES_SUCCESS_141_PASSED_1_FLAKY_RETRIED",
     "accessibility_audit": "AXE_SOURCE_AND_LIVE_19_ROUTES_DESKTOP_AND_19_MOBILE_ZERO_VIOLATIONS; PHYSICAL_DEVICE_WEBKIT_AND_MANUAL_SCREEN_READER_REVIEW_PENDING",
     "public_http_smoke": "PAGES_DEPLOYMENT_SUCCESS_49129511615; LIVE_MASTER_ASSET_HTTP_200; LIVE_BROWSER_QA_49129512862_106_OF_106",
     "browser_qa": {
       "workflow_path": ".github/workflows/gramsetu-marketplace-browser-e2e.yml",
       "test_path": "gramsetu/marketplace/e2e/",
-      "tested_commit": "b46ea5c551e20f3f8f86062573dc4233ffdbcc35",
-      "main_run_id": 49526332487,
+      "tested_commit": "1909e7564a2ef9921f1126c4289e52790528bc7c",
+      "main_run_id": 49531945410,
       "main_run_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49354418360",
-      "main_result": "124_PASSED_0_FAILED",
-      "main_artifact_id": 16870899790,
-      "live_run_id": 49526332646,
+      "main_result": "142_PASSED_0_FAILED",
+      "main_artifact_id": 16876480518,
+      "live_run_id": 49531945527,
       "live_run_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49354418428",
-      "live_result": "124_PASSED_0_FAILED",
-      "live_artifact_id": 16872890172,
-      "pages_deployment_run_id": 49526329518,
+      "live_result": "SUCCESS_141_PASSED_1_FLAKY_RETRIED; FIRST_ATTEMPT_HTTP_503_ON_KBR-01-064_WEBP; RETRY_PASSED",
+      "live_artifact_id": 16877780364,
+      "pages_deployment_run_id": 49531935488,
       "pages_deployment_status": "SUCCESS",
       "axe_routes_per_viewport": 19,
       "axe_desktop_violations": 0,
@@ -1402,7 +1404,13 @@
       "cart_branch_result": "138_PASSED_0_FAILED",
       "cart_branch_artifact_id": 16871980193,
       "main_status": "SUCCESS_138_PASSED_0_FAILED",
-      "live_status": "SUCCESS_138_PASSED_0_FAILED"
+      "live_status": "SUCCESS_138_PASSED_0_FAILED",
+      "pr27": 27,
+      "pr27_merge_sha": "1909e7564a2ef9921f1126c4289e52790528bc7c",
+      "pr27_tested_head": "2fdbf3d136d6ad8b05ad267b58dde292f08cf514",
+      "pr27_run_id": 49531125125,
+      "pr27_test_result": "142_PASSED_0_FAILED",
+      "pr27_artifact_id": 16873612789
     },
     "experience_layer_version": "2.0.0",
     "experience_v2": {
@@ -1691,20 +1699,20 @@
   },
   "last_updated": "2026-12-15",
   "next": {
-    "step_id": "FE-04",
-    "title": "Connect customer cart review to the shared non-submitted cross-role lifecycle, then complete customer tracking and exception/support previews",
+    "step_id": "FE-06",
+    "title": "Project the shared cart lifecycle into real role-specific task queues and operations case/audit views",
     "actions": [
-      "Read current main source, PR23 shared DEMO-JOURNEY-001 and PR24 Cart Preview before changing files.",
-      "Connect cart reference IDs and quantities to one session-only DEMO ORDER PREVIEW visible to Customer, Producer, Seller, Operations and Partner without creating a real order.",
-      "Complete Customer tracking timeline, cancellation/return/support previews and recovery/reset; keep every real-order/payment/dispatch action disabled with its dependency reason.",
-      "Then complete Producer product-family → exact SKU → specifications → media evidence → listing readiness, and Seller review/inventory readiness using the same reference IDs.",
-      "Continue Partner/Delivery, Franchise and Operations/Admin task/queue parity against the same demo IDs; then finish control matrix and human-condition acceptance.",
-      "Keep backend/API/DB/auth, live seller/price/stock/serviceability, order submission, payment, courier and notifications outside scope until FE-G01..FE-G14 are accepted."
+      "Read latest main SHA 1909e7564a2ef9921f1126c4289e52790528bc7c and current PR25/PR27 changes.",
+      "Use shared DEMO-JOURNEY-001 and stable product/reference IDs in Producer product/order/verification, Seller listing/order, Operations verification/catalogue/orders/logistics/audit and Partner tasks/deliveries.",
+      "Keep every transition session-only; do not fabricate producer/seller identity, approval, price, stock, serviceability or dispatch.",
+      "Add role-specific Desktop/Mobile tests for the same journey ID, event stream, locality, reset/replay and idempotency.",
+      "After role queues are accepted, finish all 17 route families, 47 workspace tabs, five registration wizards, offline/error/accessibility and owner device acceptance."
     ],
     "done_when": [
-      "One explicit DEMO ORDER PREVIEW (NOT SUBMITTED) has consistent read-only state across intended workspaces.",
-      "No live order, stock reservation, payment, seller notification, courier task or personal customer data is created.",
-      "Exact-head Desktop/Mobile and published Pages evidence is retained; unresolved manual/WebKit gates remain explicit."
+      "The same DEMO-JOURNEY-001 and DEMO-ORDER-PREVIEW-001 are visible in each intended role-specific queue and timeline with matching reference IDs and stage.",
+      "Role-specific actions update one shared session-only timeline; no split or stale role/Operations state is presented as the same transaction.",
+      "No real order, payment, stock reservation, seller notification, courier/dispatch, backend or database write occurs.",
+      "Exact-head source/live Desktop+Mobile evidence and owner-accessibility gates are retained."
     ]
   },
   "pending_frontend_release": {
@@ -2077,11 +2085,11 @@
     "owner_directive_date": "2026-12-15",
     "goal_id": "FE-FIRST-01",
     "goal": "Complete the full human-usable, responsive, Hindi-first, cross-role GramSetu frontend before backend/database/payment/notification execution.",
-    "branch": "gramsetu-frontend-first-completion-v1",
-    "base_main_sha": "c2072f79626242a0964fec35c44621b341982f60",
+    "branch": "main",
+    "base_main_sha": "1909e7564a2ef9921f1126c4289e52790528bc7c",
     "charter_path": "gramsetu/marketplace/FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md",
-    "phase": "FE-04_CUSTOMER_CART_TO_CROSS_ROLE_PREVIEW",
-    "state": "PR23_SHARED_JOURNEY_MERGED; PR24_CART_PREVIEW_MERGED; MAIN_SOURCE_AND_LIVE_PAGES_QA_SUCCESS_138_OF_138; EXECUTION_ACTIVE",
+    "phase": "FE-06_ROLE_SPECIFIC_SHARED_WORKSPACE_QUEUE_PROJECTIONS",
+    "state": "PR25_CART_HOTFIX_MERGED; PR27_SHARED_CART_LIFECYCLE_MERGED; EXACT_MAIN_DEPLOYMENT_AND_SOURCE_QA_SUCCESS; LIVE_PAGES_QA_SUCCESS_WITH_ONE_RETRIED_LEGACY_IMAGE_503; EXECUTION_ACTIVE",
     "completion_accepted": false,
     "production_ready": false,
     "scope_includes": [
@@ -2110,30 +2118,42 @@
     ],
     "acceptance_gates": "FE-G01 through FE-G14 in the charter",
     "current_known_blockers": [
-      "Frontend first-phase acceptance FE-G01..FE-G14 remains open; this is a working frontend preview, not live commerce.",
-      "PR23 shared cross-role journey is session-only; generic roleDemo and opsDemo stores remain separate outside that journey.",
-      "PR24 cart contains catalogue reference IDs, requested quantities and MP area preference in sessionStorage only; no authorised offer/price, stock, serviceability or production image rights are available.",
-      "Customer order timeline/tracking, cancellation/return and support hand-off still need completion and connection to the shared demo journey.",
-      "Full route × role × control × expected-result matrix across 47 workspace tabs, public routes and five registration journeys remains open.",
-      "Manual physical Android/iOS, Safari/WebKit, screen-reader, keyboard/focus, reduced-motion, touch-target and owner UX acceptance remains outstanding.",
-      "Rights-cleared images 0; seller-photo-verified images 0; production-eligible images 0."
+      "The shared DEMO-JOURNEY-001 session-only scenario now carries the multi-item cart and Customer lifecycle; generic roleDemo and opsDemo remain separate outside this shared scenario.",
+      "Producer/Seller/Operations/Partner role-specific queues and audit/task views are not yet fully projected from the same shared IDs and event stream.",
+      "The complete route × role × control × expected-result matrix across 17 public route families, 47 workspace tabs and five registration journeys remains open.",
+      "Physical Android/iOS, Safari/WebKit, keyboard/focus, screen-reader, reduced-motion, touch-target and owner usability acceptance remain outstanding.",
+      "Rights-cleared images 0; seller-photo-verified images 0; production-eligible images 0.",
+      "Live Pages QA succeeded with one flaky first-attempt 503 for legacy image KBR-01-064.webp; retry passed. Do not alter the separate V7 image pipeline under the marketplace frontend workstream."
     ],
     "next_exact_actions": [
-      "FE-04: connect PR24 cart references to the PR23 shared session-only journey; add Customer non-submitted timeline/tracking/cancel/return/support.",
-      "FE-05: complete Producer product-family/exact-SKU/specification/media/listing and Seller review/inventory-readiness previews using shared reference IDs.",
-      "FE-06: complete Partner/Delivery tasks/coverage/handover/exceptions and Franchise territory/capacity/agreement-readiness previews.",
-      "FE-07: complete Operations/Admin queues, linked cases, reviewer rationale, timelines, logistics/finance readiness and audit/reset.",
-      "FE-08: finish route × role × control × expected-result matrix, five registrations, errors/empty/recovery/offline/slow network and Desktop/Mobile acceptance.",
-      "FE-09: owner-led physical Android/iOS, Safari/WebKit, screen-reader/keyboard/focus and Hindi/Devanagari usability review; only then propose the separate backend phase."
+      "FE-06: project the same DEMO-JOURNEY-001 reference set, stage and event timeline into Producer product/order/verification queues, Seller listing/order queues, Operations verification/catalogue/orders/logistics/audit queues and Partner tasks/deliveries; ensure stable IDs, no fabricated identity/stock/price, session-only transitions, reset/replay and idempotency.",
+      "FE-07: complete all-control route × role × component × expected-result acceptance for 17 public/dynamic route families, all 47 tabs and five registration wizards.",
+      "FE-08: verify empty/error/recovery, offline/slow-network, image degradation, keyboard/focus, Devanagari readability, reduced motion and accessible touch targets on Desktop/Mobile.",
+      "FE-09: owner-led physical Android/iOS, Safari/WebKit and screen-reader/manual UX review; only after FE-G01..FE-G14 acceptance consider a separately approved backend phase."
     ],
-    "pr": 24,
-    "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/24",
-    "merge_commit_sha": "c2072f79626242a0964fec35c44621b341982f60",
+    "pr": 27,
+    "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/27",
+    "merge_commit_sha": "1909e7564a2ef9921f1126c4289e52790528bc7c",
     "current_phase": "FE-04_CUSTOMER_CART_SHARED_ORDER_PREVIEW_AND_TRACKING",
     "route_action_inventory": "gramsetu/marketplace/FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md",
     "route_inventory_branch": "gramsetu-fe-route-control-audit-v2",
     "route_inventory_commit": "b9c76e373ee3d6e72daad1189e3104e9560af78b",
     "route_inventory_audit_application_sha": "c2072f79626242a0964fec35c44621b341982f60",
-    "route_inventory_status": "17_PUBLIC_ROUTE_FAMILIES; 47_WORKSPACE_TABS; CONTROL_BY_CONTROL_ACCEPTANCE_IN_PROGRESS"
+    "route_inventory_status": "17_PUBLIC_ROUTE_FAMILIES; 47_WORKSPACE_TABS; CONTROL_BY_CONTROL_ACCEPTANCE_IN_PROGRESS",
+    "latest_tested_application_sha": "1909e7564a2ef9921f1126c4289e52790528bc7c",
+    "feature_branch": "gramsetu-fe-cart-shared-lifecycle-v1",
+    "feature_head_sha": "2fdbf3d136d6ad8b05ad267b58dde292f08cf514",
+    "source_qa_run": 49531945410,
+    "source_qa_status": "SUCCESS_142_OF_142",
+    "source_artifact_id": 16876480518,
+    "live_pages_qa_run": 49531945527,
+    "live_pages_qa_status": "SUCCESS_141_PASSED_1_FLAKY_RETRIED",
+    "live_artifact_id": 16877780364,
+    "pages_deployment_run": 49531935488,
+    "pages_deployment_status": "SUCCESS",
+    "workspaces": 6,
+    "role_tabs": 47,
+    "registration_journeys": 5,
+    "registration_steps_each": 5
   }
 }
