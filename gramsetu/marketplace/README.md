@@ -299,3 +299,10 @@ The homepage now uses a single editorial three-division image stage, text-first 
 Image ledger: 1,196 public products = 104 exact-SKU QA previews + 3 manual relevance previews + 1,081 category references + 8 generated illustrations; 45 undecodable originals quarantined; 108 active catalogue paths; zero missing candidates. Rights-cleared, seller-photo-verified and production-eligible remain zero.
 
 Next: owner-led P2-004 real Android/iOS, Safari/WebKit and manual accessibility acceptance. This remains a preview frontend; no live commerce. `production_ready=false`.
+
+
+## Current first priority — frontend-first completion
+
+The project owner has explicitly set the complete, human-usable frontend as the first delivery goal. The canonical execution contract is [Frontend-First Completion Charter v1.0](./FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md). It supersedes the earlier suggestion to prioritize backend or procurement-model decisions first.
+
+Current phase: **FE-00 — scope lock and repository reconciliation**. Complete the six connected workspaces, safe source-backed defaults, cross-role preview journeys, correct image states, accessible/responsive behavior and exact-head Desktop/Mobile QA before starting backend execution. The current published UI remains a preview; do not describe it as live commerce. Keep `production_ready=false`.
