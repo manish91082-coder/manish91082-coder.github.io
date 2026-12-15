@@ -1450,3 +1450,24 @@
 .gs-shared-actor-detail span{font-size:13px;overflow-wrap:anywhere}
 .gs-shared-actor-panel .gs-action-row{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:640px){.gs-shared-actor-panel{padding:12px}.gs-shared-actor-panel .gs-grid.three{grid-template-columns:1fr}.gs-shared-actor-panel .gs-action-row>*{max-width:100%;min-height:40px}}
+
+/* FE-07 shared Operations review context */
+.gs-shared-ops-panel{gap:14px;margin:14px 0}
+.gs-shared-ops-panel .gs-section-title small{display:block;max-width:62ch;margin-top:5px;line-height:1.45}
+.gs-shared-ops-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gs-shared-ops-columns>.gs-shared-actor-detail{min-width:0}
+.gs-shared-ops-evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gs-shared-ops-evidence-grid>div{display:grid;gap:4px;min-width:0;padding:8px;border-radius:9px;background:var(--gs-soft,#f3f6f4)}
+.gs-shared-ops-evidence-grid small{font-size:11px;color:var(--gs-muted,#65747b)}
+.gs-shared-ops-evidence-grid b{font-size:12px;overflow-wrap:anywhere}
+.gs-ops-shared-note{margin:0}
+.gs-ops-shared-note label{font-size:12px;font-weight:650}
+.gs-ops-shared-note textarea{min-height:66px}
+.gs-shared-ops-history ol{display:grid;gap:8px;padding-left:22px}
+.gs-shared-ops-history li{display:grid;gap:3px;padding:8px 0;border-bottom:1px solid var(--gs-border,#dbe4df)}
+.gs-shared-ops-history li span{font-size:10px;letter-spacing:.04em;color:var(--gs-muted,#65747b)}
+.gs-shared-ops-history li b{font-size:12px;overflow-wrap:anywhere}
+.gs-shared-ops-history li small{font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+.gs-shared-ops-history li time{font-size:10px;color:var(--gs-muted,#65747b)}
+@media(max-width:760px){.gs-shared-ops-columns{grid-template-columns:1fr}.gs-shared-ops-evidence-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.gs-shared-ops-evidence-grid{grid-template-columns:1fr}}

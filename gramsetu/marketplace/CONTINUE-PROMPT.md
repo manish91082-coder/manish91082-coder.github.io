@@ -1,3 +1,41 @@
+## CURRENT AUTHORITATIVE OVERRIDE — 15 December 2026 (newest verified checkpoint)
+
+**Canonical repository:** `manish91082-coder/manish91082-coder.github.io`  
+**Current main:** `2442febc23d3faffbe119134ab8e2f9a9b3cc92f`  
+**Accepted main release:** PR #32, Partner/Delivery + Franchise shared workflow.  
+**Main source QA:** run [49570945076](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49570945076), 150/150 Desktop + Mobile combined, artifact [16896600117](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49570945076/artifacts/16896600117).  
+**Pages deployment:** run [49570939644](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49570939644), exact main SHA deployed successfully.  
+**Live Pages QA:** run [49570945079](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49570945079), 18/18 critical-path tests passed; artifact [16896012333](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49570945079/artifacts/16896012333).
+
+### Current execution phase: FE-06 Operations/Admin shared journey
+
+The active feature branch is `gramsetu-fe07-ops-shared-journey-v1`, based on the accepted main SHA above. Its current head before PR creation is `303b59f871e3d0e60d72df0370507944646af8d3`. **This branch is not merged; do not treat it as published or accepted.**
+
+FE-06 implementation on the branch:
+- Canonical shared demo schema `gramsetu-cross-role-demo/1.4`, stable Operations record `DEMO-OPS-REVIEW-001` attached to `DEMO-JOURNEY-001`.
+- Operations reads the same product-linked Producer evidence, Seller disposition, Partner task, Franchise territory request and event history.
+- Evidence-request, human-review hold and checklist-reviewed-not-approved actions update the same session-only event stream.
+- Customer request progression is blocked until the explicit Operations checklist disposition is recorded.
+- A later Producer revision invalidates the older Seller and Operations decisions and rewinds the journey for a fresh review.
+- Legacy `roleDemo` / `opsDemo` scenario queues remain labelled synthetic; they are not falsely represented as one production backend queue.
+- No KYC/identity/source verification, seller activation, listing publication, real approval, territory allocation, agreement, notification, order, payment, courier or database write is performed.
+
+### Exact next execution
+1. Inspect the latest feature branch files and confirm current branch HEAD; do not use the stale SHA above if later commits exist.
+2. Run the existing full Desktop + Mobile Chromium workflow on the exact branch head. Read failure logs, fix root causes and rerun the corrected exact head.
+3. Open the FE-06 PR only after source-level tests are understood; merge only the exact fully passing head.
+4. Run source QA on the merged main SHA, exact-SHA Pages deployment, then exact-deployed Live Pages critical path and evidence upload.
+5. Update this handoff, `FRONTEND-GAP-REGISTER.json`, route/action inventory and implementation report with exact run IDs, artifacts and SHAs.
+6. Only after FE-06 acceptance proceed to FE-07 route/control certification across 17 public/dynamic route families, 47 workspace tabs and five registration journeys, then FE-08 accessibility/real-world conditions and FE-09 owner acceptance.
+
+### Correct phase numbering
+The canonical gap register governs milestone numbering: FE-04 Producer/Seller (PR30) is merged; FE-05 Partner/Delivery + Franchise (PR32) is merged; FE-06 is Operations/Admin; FE-07 is route/control certification; FE-08 is accessibility/real-world conditions; FE-09 is owner acceptance. The current branch name contains `fe07` historically, but its actual work is **FE-06 Operations/Admin**, not FE-07.
+
+### Non-negotiable project boundary
+Finish frontend first. Preserve truthful image states: exact-SKU preview, category reference, generated illustration and pending image are distinct. Current verified rights-cleared, seller-photo-verified and production-eligible images remain 0. Do not touch `gramsetu/index.html` or V7 image pipeline; do not use TinyFish, paid browser agents or paid runners; no database/Neon migrations, API writes, auth, real KYC, live inventory, checkout, payment, orders, refunds, dispatch, notifications or production AI until FE-G01 through FE-G14 and owner acceptance are complete. `production_ready=false`.
+
+---
+
 # GramSetu — authoritative continue instruction (15 December 2026)
 
 ## Current authoritative checkpoint — 15 December 2026 (PR #25 + PR #27)

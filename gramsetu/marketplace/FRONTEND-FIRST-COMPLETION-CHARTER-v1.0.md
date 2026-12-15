@@ -319,10 +319,10 @@ All blockers must be reconciled against current GitHub main and active PRs. Do n
 
 ## 14. Next exact execution point
 
-**Current phase:** FE-00 — scope lock and repository reconciliation.  
-**Base main SHA:** `e04faa194e832dd8efb25155d065c9b2758fd199`.  
-**Feature branch:** `gramsetu-frontend-first-completion-v1`.  
-**Immediate action:** publish this charter with the corresponding continuity/status pointers, then execute FE-01 and FE-02 against the exact current marketplace source, including the open PR #17 image-placeholder regression. After that, implement the role/customer journey gaps in dependency order and preserve evidence after every accepted increment.
+**Current phase:** FE-06 Operations/Admin shared journey.  
+**Current accepted main SHA:** `2442febc23d3faffbe119134ab8e2f9a9b3cc92f` (PR #32 merged; 150/150 source QA, deployment success, 18/18 live critical path).  
+**Active branch:** `gramsetu-fe07-ops-shared-journey-v1` (branch naming is historical; canonical milestone is FE-06).  
+**Immediate action:** execute full Desktop + Mobile source QA on the exact active branch head, fix any actual failures, merge only a passing head, then verify exact-main source QA, Pages deployment and Live Pages critical path. After FE-06, execute FE-07 route/control certification, FE-08 accessibility and real-world conditions, then FE-09 owner acceptance.
 
 **Do not start backend/database/payment/notification implementation before FE-G01 through FE-G14 are accepted.** Backend design contracts may be written only where needed to keep the frontend coherent and must not become backend execution.
 

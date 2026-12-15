@@ -1,11 +1,11 @@
 # GramSetu Frontend Route, Workspace and Control Inventory v1.0
 
 **Audit date:** 15 December 2026  
-**Audited application-code baseline:** `1909e7564a2ef9921f1126c4289e52790528bc7c` (main after PR #27).
-**Current main after PR #27:** `1909e7564a2ef9921f1126c4289e52790528bc7c`.
+**Audited application-code baseline:** `2442febc23d3faffbe119134ab8e2f9a9b3cc92f` (main after PR #32).
+**Current main after PR #32:** `2442febc23d3faffbe119134ab8e2f9a9b3cc92f`.
 **Canonical app:** `gramsetu/marketplace/`  
 **First delivery goal:** `FE-FIRST-01` in [Frontend-First Completion Charter](./FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md)  
-**State:** SOURCE INVENTORY UPDATED TO PR #27; CONTROL-BY-CONTROL ACCEPTANCE IN PROGRESS
+**State:** SOURCE INVENTORY UPDATED TO PR #32; FE-06 OPS FEATURE BRANCH QA PENDING; CONTROL-BY-CONTROL ACCEPTANCE OPEN
 **This is not a production-readiness certification.**
 
 ---
@@ -243,3 +243,23 @@ This section supersedes older execution notes that predate the shared journey an
 - Then FE-05 Partner/Delivery + Franchise, FE-06 Operations/Admin, FE-07 route/control matrix, FE-08 accessibility/offline/slow-network and human-condition validation, FE-09 owner acceptance.
 - Five registration journeys; MP LGD 55 districts / 313 blocks / 445 sub-districts; 17 public/dynamic route families. Frontend completion remains unaccepted; `production_ready=false`.
 - Do not start backend/API/database/auth/real KYC/live price/stock/serviceability/orders/payments/refunds/notifications/courier or production AI until FE-G01..FE-G14 are accepted. Preserve `gramsetu/index.html` and V7 image-operations workflows.
+
+
+## FE-06 Operations/Admin shared-journey delta — feature branch only
+
+**Branch:** `gramsetu-fe07-ops-shared-journey-v1`  
+**Base main SHA:** `2442febc23d3faffbe119134ab8e2f9a9b3cc92f`  
+**Status:** Implemented on branch, not yet QA-accepted or merged.
+
+When `DEMO-JOURNEY-001` exists, the same shared record is rendered in all 12 Ops/Admin tabs. The Ops panel reads the linked catalogue reference, Producer draft/evidence placeholders, Seller review disposition, Partner task and checklist statuses, Franchise territory request and the canonical session event stream. The legacy Ops sample queues remain separately synthetic.
+
+| Control | Expected result / dependency | State boundary |
+|---|---|---|
+| `ops-shared-evidence` | Records an additional-evidence request only after the same product-linked Producer draft is ready and Seller review is recorded; a non-sensitive reason is required. | Session-only; no message/notification sent. |
+| `ops-shared-hold` | Records a human-review hold for the same draft; a reason is required. | Session-only; no actual case escalation. |
+| `ops-shared-review` | Records `CHECKLIST_REVIEWED_NOT_APPROVED`; only available after Producer and Seller prerequisites. | Not a verification, approval, activation or publication. |
+| `xj-ops-review` | Advances the shared journey only after the explicit Ops checklist disposition. Direct bypass is blocked. | Preview-only transition. |
+| Producer revision after prior review | Resets Seller review and invalidates Ops disposition; journey rewinds to Producer draft for fresh review. | Existing audit events retained; fresh disposition required. |
+| Ops audit view | Reads the same session event history, including evidence request, hold and reviewed-not-approved events. | No server audit / persistent database. |
+
+E2E coverage includes the six-workspace journey, cart lifecycle, Ops action prerequisites, event visibility and stale Ops invalidation after Producer revision. Exact-head Desktop + Mobile Chromium QA is still pending on this branch. Do not count these controls as merged/live until the branch passes the required source QA, merges, deploys and passes Live Pages verification.

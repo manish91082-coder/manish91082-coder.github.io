@@ -256,7 +256,28 @@ test("one demo journey connects producer, seller, operations, customer, partner 
   await expect(sellerReviewPanel).toContainText("DEMO cross-role product family");
   await sellerReviewPanel.locator('[data-gs-action="ws-shared-draft-review"]').click();
   await expect(sellerReviewPanel).toContainText("REVIEWED_IN_DEMO_NOT_APPROVED");
-  await advance("ops", "catalogue", "xj-ops-review", "OPS_EVIDENCE_REVIEW_PREVIEW");
+  await visit("ops", "catalogue");
+  const sharedOps = page.locator('[data-testid="shared-ops-journey"]');
+  await expect(sharedOps).toBeVisible();
+  await expect(sharedOps).toContainText("DEMO-JOURNEY-001");
+  await expect(sharedOps).toContainText("DEMO-OPS-REVIEW-001");
+  await expect(sharedOps).toContainText("DEMO-PARTNER-TASK-001");
+  await expect(sharedOps).toContainText("DEMO-TERRITORY-REQUEST-001");
+  await expect(sharedOps).toContainText("DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW");
+  await expect(sharedOps).toContainText("REVIEWED_IN_DEMO_NOT_APPROVED");
+  await expect(page.locator('[data-gs-action="xj-ops-review"]')).toBeDisabled();
+  await page.locator("#gs-ops-shared-note").fill("Verify origin and media rights references against primary source evidence.");
+  await page.locator('[data-gs-action="ops-shared-evidence"]').click();
+  await expect(sharedOps).toContainText("EVIDENCE_REQUESTED_PREVIEW");
+  await page.locator("#gs-ops-shared-note").fill("Keep for independent human review before any seller or listing decision.");
+  await page.locator('[data-gs-action="ops-shared-hold"]').click();
+  await expect(sharedOps).toContainText("ON_HOLD_PREVIEW");
+  await page.locator('[data-gs-action="ops-shared-review"]').click();
+  await expect(sharedOps).toContainText("CHECKLIST_REVIEWED_NOT_APPROVED");
+  await expect(sharedOps).toContainText("REVIEWED_IN_DEMO_NOT_APPROVED");
+  await expect(page.locator('[data-gs-action="xj-ops-review"]')).toBeEnabled();
+  await page.locator('[data-gs-action="xj-ops-review"]').click();
+  await expect(journey).toHaveAttribute("data-stage", "OPS_EVIDENCE_REVIEW_PREVIEW");
 
   await visit("franchise", "territories");
   await page.locator("#gs-franchise-level").selectOption("DISTRICT");
@@ -273,6 +294,13 @@ test("one demo journey connects producer, seller, operations, customer, partner 
   await expect(journey).toContainText("no allocation");
   await expect(sharedFranchise).toContainText("REVIEWED_IN_DEMO_NOT_APPROVED");
   await expect(sharedFranchise).toContainText("PENDING_APPROVED_TERMS");
+
+  await visit("ops", "audit");
+  await expect(sharedOps).toContainText("OPS_SHARED_EVIDENCE_REQUESTED_PREVIEW");
+  await expect(sharedOps).toContainText("OPS_SHARED_REVIEW_HELD_FOR_HUMAN");
+  await expect(sharedOps).toContainText("OPS_SHARED_CHECKLIST_REVIEWED_NOT_APPROVED");
+  await expect(sharedOps).toContainText("DEMO-PARTNER-TASK-001");
+  await expect(sharedOps).toContainText("DEMO-TERRITORY-REQUEST-001");
 
   await advance("customer", "orders", "xj-customer-request", "CUSTOMER_REQUEST_PREVIEW_NOT_SUBMITTED");
   await expect(journey).toContainText("DEMO-REQUEST-001");
@@ -310,6 +338,13 @@ test("one demo journey connects producer, seller, operations, customer, partner 
   expect(sharedStateBeforeReload.franchise_review.status).toBe("REQUEST_PREVIEW_NOT_SUBMITTED");
   expect(sharedStateBeforeReload.franchise_review.scope_review_status).toBe("REVIEWED_IN_DEMO_NOT_APPROVED");
   expect(sharedStateBeforeReload.franchise_review.territory_allocated).toBe(false);
+  expect(sharedStateBeforeReload.ops_review.review_id).toBe("DEMO-OPS-REVIEW-001");
+  expect(sharedStateBeforeReload.ops_review.status).toBe("REVIEWED_IN_DEMO_NOT_APPROVED");
+  expect(sharedStateBeforeReload.ops_review.disposition).toBe("CHECKLIST_REVIEWED_NOT_APPROVED");
+  expect(sharedStateBeforeReload.ops_review.requested_evidence).toContain("MEDIA_SOURCE_RIGHTS");
+  expect(sharedStateBeforeReload.events.map(event => event.action)).toContain("OPS_SHARED_EVIDENCE_REQUESTED_PREVIEW");
+  expect(sharedStateBeforeReload.events.map(event => event.action)).toContain("OPS_SHARED_REVIEW_HELD_FOR_HUMAN");
+  expect(sharedStateBeforeReload.events.map(event => event.action)).toContain("OPS_SHARED_CHECKLIST_REVIEWED_NOT_APPROVED");
   expect(sharedStateBeforeReload.commercial.payment).toBe("DISABLED");
 
   // Session-only synthetic workflow survives a page reload, without storing PII.
@@ -2430,6 +2465,18 @@ test("customer cart preview attaches to one cross-role demo lifecycle with read-
   ];
   for (const [index, [route, action]] of transitions.entries()) {
     await page.evaluate(value => { location.hash = value; }, route);
+    if (action === "xj-ops-review") {
+      const sharedOps = page.locator('[data-testid="shared-ops-journey"]');
+      await expect(sharedOps).toBeVisible();
+      await expect(page.locator('[data-gs-action="xj-ops-review"]')).toBeDisabled();
+      await page.locator("#gs-ops-shared-note").fill("Review origin, product identity and media-rights reference locators.");
+      await page.locator('[data-gs-action="ops-shared-evidence"]').click();
+      await page.locator("#gs-ops-shared-note").fill("Keep this draft on hold pending human comparison of source references.");
+      await page.locator('[data-gs-action="ops-shared-hold"]').click();
+      await page.locator('[data-gs-action="ops-shared-review"]').click();
+      await expect(sharedOps).toContainText("CHECKLIST_REVIEWED_NOT_APPROVED");
+      await expect(page.locator('[data-gs-action="xj-ops-review"]')).toBeEnabled();
+    }
     await page.locator('[data-gs-action="' + action + '"]').click();
     if (index === 0) {
       const sellerPanel = page.locator('[data-testid="seller-shared-draft-panel"]');
@@ -2743,6 +2790,17 @@ test("Producer product-family draft and Seller review share one stable catalogue
   await revisedSellerPanel.locator('[data-gs-action="ws-shared-draft-review"]').click();
   await expect(revisedSellerPanel).toContainText("REVIEWED_IN_DEMO_NOT_APPROVED");
   expect(await page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]').getAttribute("data-stage")).toBe("SELLER_LISTING_DRAFT_PREVIEW");
+  await page.evaluate(() => { location.hash = "#/workspace/ops/catalogue"; });
+  const opsReviewPanel = page.locator('[data-testid="shared-ops-journey"]');
+  await expect(opsReviewPanel).toContainText("PENDING_OPERATIONS_REVIEW");
+  await page.locator("#gs-ops-shared-note").fill("Revised origin and media-rights references inspected for regression only.");
+  await page.locator('[data-gs-action="ops-shared-review"]').click();
+  await expect(opsReviewPanel).toContainText("CHECKLIST_REVIEWED_NOT_APPROVED");
+  await page.locator('[data-gs-action="xj-ops-review"]').click();
+  await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toHaveAttribute("data-stage", "OPS_EVIDENCE_REVIEW_PREVIEW");
+  // The Seller review panel is mounted on the Seller workspace, not the Producer route.
+  await page.evaluate(() => { location.hash = "#/workspace/seller/products"; });
+  await expect(sellerPanel).toBeVisible();
   await expect(sellerPanel).toContainText("NOT_PUBLISHED");
   await expect(sellerPanel).toContainText("NOT_ISSUED");
 
@@ -2761,13 +2819,17 @@ test("Producer product-family draft and Seller review share one stable catalogue
   const afterProducerEdit = await page.evaluate(() => JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null"));
   expect(afterProducerEdit.stage).toBe("PRODUCER_DRAFT_PREVIEW");
   expect(afterProducerEdit.product_drafts[0].seller_review.status).toBe("PENDING_SELLER_REVIEW");
+  expect(afterProducerEdit.ops_review.status).toBe("PENDING_OPERATIONS_REVIEW");
+  expect(afterProducerEdit.ops_review.disposition).toBe("INVALIDATED_AFTER_PRODUCER_EDIT");
+  expect(afterProducerEdit.ops_review.reviewed_at).toBeNull();
   expect(afterProducerEdit.events.some(event => event.action === "SELLER_REVIEW_INVALIDATED_AFTER_PRODUCER_EDIT")).toBeTruthy();
+  expect(afterProducerEdit.events.some(event => event.action === "OPS_REVIEW_INVALIDATED_AFTER_PRODUCER_EDIT")).toBeTruthy();
   await page.evaluate(() => { location.hash = "#/workspace/ops/catalogue"; });
   await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toHaveAttribute("data-stage", "PRODUCER_DRAFT_PREVIEW");
   await expect(page.locator('[data-gs-action="xj-ops-review"]')).toHaveCount(0);
 
   const stored = await page.evaluate(() => JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null"));
-  expect(stored.schema_version).toBe("gramsetu-cross-role-demo/1.3");
+  expect(stored.schema_version).toBe("gramsetu-cross-role-demo/1.4");
   expect(stored.product_drafts).toHaveLength(1);
   expect(stored.product_drafts[0].id).toBe(draftId);
   expect(stored.product_drafts[0].listing_readiness.exact_sku).toBe("NOT_ISSUED");

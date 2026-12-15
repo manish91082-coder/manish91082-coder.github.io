@@ -378,7 +378,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       try {
         var raw = window.sessionStorage.getItem(CROSS_ROLE_JOURNEY_KEY);
         var saved = raw ? JSON.parse(raw) : null;
-        if (saved && ["gramsetu-cross-role-demo/1.0", "gramsetu-cross-role-demo/1.1", "gramsetu-cross-role-demo/1.2", "gramsetu-cross-role-demo/1.3"].indexOf(saved.schema_version) >= 0 &&
+        if (saved && ["gramsetu-cross-role-demo/1.0", "gramsetu-cross-role-demo/1.1", "gramsetu-cross-role-demo/1.2", "gramsetu-cross-role-demo/1.3", "gramsetu-cross-role-demo/1.4"].indexOf(saved.schema_version) >= 0 &&
             saved.id === "DEMO-JOURNEY-001" && saved.product &&
             typeof saved.product.id === "string" && Array.isArray(saved.events)) {
           state.crossRoleJourney = saved;
@@ -413,7 +413,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       note: note,
       at: new Date().toISOString()
     });
-    journey.schema_version = "gramsetu-cross-role-demo/1.3";
+    journey.schema_version = "gramsetu-cross-role-demo/1.4";
     journey.updated_at = new Date().toISOString();
     persistCrossRoleJourney();
   }
@@ -457,6 +457,90 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       review.review_gates = { boundary: "PENDING_HUMAN_REVIEW", capacity: "PENDING_HUMAN_REVIEW", service_model: "PENDING_HUMAN_REVIEW", legal: "NOT_ISSUED", commercial: "PENDING_APPROVED_TERMS" };
     }
     return review;
+  }
+
+
+  function ensureOpsJourneyReview(journey) {
+    if (!journey) return null;
+    if (!journey.ops_review || typeof journey.ops_review !== "object") journey.ops_review = {};
+    var review = journey.ops_review;
+    if (!review.review_id) review.review_id = "DEMO-OPS-REVIEW-001";
+    if (!review.status) review.status = "PENDING_OPERATIONS_REVIEW";
+    if (!review.disposition) review.disposition = "NOT_RECORDED";
+    if (typeof review.note !== "string") review.note = "";
+    if (!Array.isArray(review.requested_evidence)) review.requested_evidence = [];
+    if (!review.seller_review_status) review.seller_review_status = "PENDING_SELLER_REVIEW";
+    if (!Object.prototype.hasOwnProperty.call(review, "reviewed_at")) review.reviewed_at = null;
+    if (!Object.prototype.hasOwnProperty.call(review, "held_at")) review.held_at = null;
+    return review;
+  }
+
+  function getJourneyProductDraft(journey) {
+    if (!journey || !Array.isArray(journey.product_drafts)) return null;
+    var sourceId = String(journey.product && journey.product.id || "");
+    return journey.product_drafts.find(function (draft) {
+      return draft && draft.source_reference && String(draft.source_reference.product_id) === sourceId;
+    }) || null;
+  }
+
+  function recordSharedOpsDisposition(action) {
+    var journey = getCrossRoleJourney();
+    if (!journey) return "पहले Customer catalogue से shared demo journey शुरू करें।";
+    if (journey.stage !== "SELLER_LISTING_DRAFT_PREVIEW") return "यह Operations review केवल Seller listing draft stage पर उपलब्ध है। Current stage: " + journey.stage + ".";
+    var draft = getJourneyProductDraft(journey);
+    if (!draft || draft.producer_draft_status !== "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW") {
+      return "Operations review बंद है। पहले इसी source reference का complete Producer draft आवश्यक है।";
+    }
+    var sellerReviewStatus = draft.seller_review && draft.seller_review.status || "PENDING_SELLER_REVIEW";
+    if (sellerReviewStatus !== "REVIEWED_IN_DEMO_NOT_APPROVED") {
+      return "Operations review बंद है। पहले Seller workspace में इसी shared draft का review दर्ज करें।";
+    }
+    var review = ensureOpsJourneyReview(journey);
+    review.seller_review_status = sellerReviewStatus;
+    var noteNode = document.getElementById("gs-ops-shared-note");
+    var note = noteNode ? String(noteNode.value || "").trim().slice(0, 360) : "";
+    if ((action === "ops-shared-evidence" || action === "ops-shared-hold") && !note) {
+      return action === "ops-shared-evidence"
+        ? "Evidence request दर्ज करने से पहले missing evidence / clarification का कारण लिखें।"
+        : "Human-review hold दर्ज करने से पहले कारण लिखें।";
+    }
+    var status = "";
+    var disposition = "";
+    var eventAction = "";
+    var message = "";
+    if (action === "ops-shared-evidence") {
+      status = "EVIDENCE_REQUESTED_PREVIEW";
+      disposition = "REQUEST_ADDITIONAL_EVIDENCE_PREVIEW";
+      eventAction = "OPS_SHARED_EVIDENCE_REQUESTED_PREVIEW";
+      review.requested_evidence = ["PRODUCER_AUTHORITY", "ORIGIN_ACTIVITY", "PRODUCT_IDENTITY", "CATEGORY_COMPLIANCE", "MEDIA_SOURCE_RIGHTS"];
+      message = "अतिरिक्त evidence request का preview उसी shared journey में दर्ज हुआ; कोई वास्तविक notification या applicant communication नहीं भेजी गई।";
+    } else if (action === "ops-shared-hold") {
+      status = "ON_HOLD_PREVIEW";
+      disposition = "HOLD_FOR_HUMAN_REVIEW_PREVIEW";
+      eventAction = "OPS_SHARED_REVIEW_HELD_FOR_HUMAN";
+      review.held_at = new Date().toISOString();
+      message = "Shared draft को human-review hold पर रखा गया; seller approval, listing publication या identity verification नहीं हुई।";
+    } else if (action === "ops-shared-review") {
+      status = "REVIEWED_IN_DEMO_NOT_APPROVED";
+      disposition = "CHECKLIST_REVIEWED_NOT_APPROVED";
+      eventAction = "OPS_SHARED_CHECKLIST_REVIEWED_NOT_APPROVED";
+      review.reviewed_at = new Date().toISOString();
+      message = "Operations checklist review demo में दर्ज हुआ; source references अभी unverified हैं और कोई seller/product approval या listing publication नहीं हुई।";
+    } else {
+      return "अज्ञात shared Operations action.";
+    }
+    review.status = status;
+    review.disposition = disposition;
+    review.note = note || "UI checklist inspected in demo only; all source references remain unverified and human approval is pending.";
+    review.updated_at = new Date().toISOString();
+    addCrossRoleJourneyEvent(
+      journey,
+      "OPERATIONS_WORKSPACE",
+      eventAction,
+      status,
+      review.review_id + " · " + (draft.id || "DRAFT_ID_NOT_RECORDED") + " · " + review.note + " · No verification, activation or publication."
+    );
+    return message;
   }
 
   function saveSharedFranchiseRequestFromForm() {
@@ -566,7 +650,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     });
     if (!product) return null;
     state.crossRoleJourney = {
-      schema_version: "gramsetu-cross-role-demo/1.3",
+      schema_version: "gramsetu-cross-role-demo/1.4",
       id: "DEMO-JOURNEY-001",
       stage: "REFERENCE_SELECTED",
       started_at: new Date().toISOString(),
@@ -606,6 +690,11 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
         service_model: "NOT_SELECTED", capacity: "NOT_SELECTED", scope_review_status: "NOT_REVIEWED",
         agreement_status: "NOT_ISSUED", territory_allocated: false,
         review_gates: { boundary: "PENDING_HUMAN_REVIEW", capacity: "PENDING_HUMAN_REVIEW", service_model: "PENDING_HUMAN_REVIEW", legal: "NOT_ISSUED", commercial: "PENDING_APPROVED_TERMS" }
+      },
+      ops_review: {
+        review_id: "DEMO-OPS-REVIEW-001", status: "PENDING_OPERATIONS_REVIEW",
+        disposition: "NOT_RECORDED", note: "", requested_evidence: [],
+        seller_review_status: "PENDING_SELLER_REVIEW", reviewed_at: null, held_at: null
       },
       product_drafts: [],
       events: []
@@ -1030,6 +1119,23 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       if (isActiveJourneyDraft && sellerStageIndex >= 0 && currentStageIndex >= sellerStageIndex) {
         var invalidatedStage = journey.stage;
         journey.stage = "PRODUCER_DRAFT_PREVIEW";
+        var invalidatedOpsReview = ensureOpsJourneyReview(journey);
+        if (invalidatedOpsReview.status !== "PENDING_OPERATIONS_REVIEW" || invalidatedOpsReview.disposition !== "NOT_RECORDED") {
+          var priorOpsDisposition = invalidatedOpsReview.disposition;
+          invalidatedOpsReview.status = "PENDING_OPERATIONS_REVIEW";
+          invalidatedOpsReview.disposition = "INVALIDATED_AFTER_PRODUCER_EDIT";
+          invalidatedOpsReview.note = "A newer Producer revision invalidated the prior Operations checklist disposition. Fresh Seller and Operations review is required.";
+          invalidatedOpsReview.reviewed_at = null;
+          invalidatedOpsReview.held_at = null;
+          invalidatedOpsReview.updated_at = new Date().toISOString();
+          addCrossRoleJourneyEvent(
+            journey,
+            "OPERATIONS_WORKSPACE",
+            "OPS_REVIEW_INVALIDATED_AFTER_PRODUCER_EDIT",
+            invalidatedOpsReview.status,
+            invalidatedOpsReview.review_id + " · prior disposition " + priorOpsDisposition + " is stale after Producer revision " + draft.producer_revision + "; a fresh Operations checklist is required."
+          );
+        }
         addCrossRoleJourneyEvent(
           journey,
           "PRODUCER_WORKSPACE",
@@ -1389,11 +1495,13 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       }
     }
     if (action === "xj-ops-review") {
-      var opsDrafts = Array.isArray(journey.product_drafts) ? journey.product_drafts : [];
-      var opsSourceId = journey.product && String(journey.product.id || "");
-      var opsDraft = opsDrafts.find(function (draft) { return draft && draft.source_reference && String(draft.source_reference.product_id) === opsSourceId; });
+      var opsDraft = getJourneyProductDraft(journey);
       if (!opsDraft || opsDraft.producer_draft_status !== "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" || !opsDraft.seller_review || opsDraft.seller_review.status !== "REVIEWED_IN_DEMO_NOT_APPROVED") {
         return "Operations review बंद है। पहले इसी source reference का ready Producer draft और explicit Seller review preview पूरा करें।";
+      }
+      var recordedOpsReview = ensureOpsJourneyReview(journey);
+      if (recordedOpsReview.status !== "REVIEWED_IN_DEMO_NOT_APPROVED" || recordedOpsReview.disposition !== "CHECKLIST_REVIEWED_NOT_APPROVED") {
+        return "Operations transition बंद है। पहले Operations workspace में उसी shared draft का checklist review दर्ज करें। Evidence request या hold अपने आप review-complete नहीं होते।";
       }
     }
 
@@ -1484,10 +1592,12 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
         : '<button type="button" class="secondary-button" data-gs-action="xj-seller-listing" disabled title="इसी catalogue reference का पूरा Producer draft और पाँच evidence locators आवश्यक हैं।">Seller review · Producer draft पूरा होने के बाद</button>';
     }
     if (role === "ops" && journey.stage === "SELLER_LISTING_DRAFT_PREVIEW") {
-      var opsDraftForPanel = (journey.product_drafts || []).find(function (draft) { return draft && draft.source_reference && String(draft.source_reference.product_id) === String(journey.product && journey.product.id || ""); });
-      action = opsDraftForPanel && opsDraftForPanel.producer_draft_status === "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" && opsDraftForPanel.seller_review && opsDraftForPanel.seller_review.status === "REVIEWED_IN_DEMO_NOT_APPROVED"
-        ? crossRoleJourneyButton("Evidence checklist review करें", "xj-ops-review")
-        : '<button type="button" class="secondary-button" data-gs-action="xj-ops-review" disabled title="इसी shared draft पर Seller review पूरा होना आवश्यक है।">Operations review · Seller review के बाद</button>';
+      var opsDraftForPanel = getJourneyProductDraft(journey);
+      var opsReviewForPanel = ensureOpsJourneyReview(journey);
+      var sellerReadyForOps = opsDraftForPanel && opsDraftForPanel.producer_draft_status === "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" && opsDraftForPanel.seller_review && opsDraftForPanel.seller_review.status === "REVIEWED_IN_DEMO_NOT_APPROVED";
+      action = sellerReadyForOps && opsReviewForPanel.status === "REVIEWED_IN_DEMO_NOT_APPROVED" && opsReviewForPanel.disposition === "CHECKLIST_REVIEWED_NOT_APPROVED"
+        ? crossRoleJourneyButton("Customer request preview पर आगे बढ़ें", "xj-ops-review")
+        : '<button type="button" class="secondary-button" data-gs-action="xj-ops-review" disabled title="Producer draft, Seller review और shared Operations checklist disposition आवश्यक हैं।">Customer request · Ops checklist review के बाद</button>';
     }
     if (role === "customer" && journey.stage === "OPS_EVIDENCE_REVIEW_PREVIEW") action = crossRoleJourneyButton("Demo request preview बनाएँ", "xj-customer-request");
     if (role === "seller" && journey.stage === "CUSTOMER_REQUEST_PREVIEW_NOT_SUBMITTED") action = crossRoleJourneyButton("Pick / pack / handover preview", "xj-seller-fulfil");
@@ -1580,6 +1690,67 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       '<div class="gs-grid three"><div><small>Request ID</small><b>' + esc(review.request_id) + '</b></div><div><small>Request state</small><b>' + esc(review.status) + '</b></div><div><small>Scope review</small><b>' + esc(review.scope_review_status) + '</b></div></div>' +
       '<div class="gs-shared-actor-detail"><b>Proposed scope</b><span>' + esc(scope.level || "NOT_SELECTED") + ' · ' + esc(scope.district || "District pending") + ' · ' + esc(scope.block || "Block pending") + ' · ' + esc(scope.subdistrict || "Tehsil pending") + '</span><span>Service: ' + esc(review.service_model) + ' · Capacity: ' + esc(review.capacity) + '</span><small>Boundary: ' + esc(review.review_gates.boundary) + ' · Capacity: ' + esc(review.review_gates.capacity) + ' · Service: ' + esc(review.review_gates.service_model) + '</small><small>Agreement: ' + esc(review.agreement_status) + ' · Commercial terms: ' + esc(review.review_gates.commercial) + '</small></div>' +
       '<p class="gs-image-warning">Territory request एक non-submitted preview है। इससे territory ID, exclusivity, franchise agreement, fee, royalty, ROI या operating authorisation नहीं बनता।</p></section>';
+  }
+
+
+  function renderSharedOpsJourneyPanel(sub) {
+    var journey = getCrossRoleJourney();
+    if (!journey) return "";
+    var review = ensureOpsJourneyReview(journey);
+    var draft = getJourneyProductDraft(journey);
+    var sellerStatus = draft && draft.seller_review && draft.seller_review.status || "PENDING_SELLER_REVIEW";
+    review.seller_review_status = sellerStatus;
+    var partner = ensurePartnerExecution(journey);
+    var franchise = ensureFranchiseReview(journey);
+    var producerEvidence = draft && draft.evidence_status || {};
+    var evidenceRows = [
+      ["Producer authority", producerEvidence.authority || "NOT_PROVIDED"],
+      ["Origin / activity", producerEvidence.origin_activity || "NOT_PROVIDED"],
+      ["Product identity", producerEvidence.product_identity || "NOT_PROVIDED"],
+      ["Category compliance", producerEvidence.compliance || "NOT_PROVIDED"],
+      ["Media source / rights", producerEvidence.media_rights || "NOT_PROVIDED"]
+    ].map(function (row) {
+      return '<div><small>' + esc(row[0]) + '</small><b>' + esc(row[1]) + '</b></div>';
+    }).join("");
+    var ready = !!draft &&
+      draft.producer_draft_status === "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" &&
+      sellerStatus === "REVIEWED_IN_DEMO_NOT_APPROVED";
+    var canReview = ready && journey.stage === "SELLER_LISTING_DRAFT_PREVIEW";
+    var actionMarkup = "";
+    if (canReview && review.status !== "REVIEWED_IN_DEMO_NOT_APPROVED") {
+      actionMarkup =
+        '<div class="gs-form-field gs-ops-shared-note"><label for="gs-ops-shared-note">Review note / evidence gap (non-sensitive reference only)</label><textarea class="gs-field" id="gs-ops-shared-note" rows="2" maxlength="360" placeholder="कौन सा source reference / evidence अभी missing या unclear है? Private documents / personal data न डालें।">' + esc(review.note || "") + '</textarea></div>' +
+        '<div class="gs-action-row">' +
+          crossRoleJourneyButton("Evidence माँगने का preview", "ops-shared-evidence", "secondary") +
+          crossRoleJourneyButton("Human-review hold", "ops-shared-hold", "secondary") +
+          crossRoleJourneyButton("Checklist reviewed · not approved", "ops-shared-review") +
+        '</div>';
+    } else if (review.status === "REVIEWED_IN_DEMO_NOT_APPROVED") {
+      actionMarkup = '<p class="gs-form-note">Ops checklist review दर्ज है। अगला shared journey step नीचे वाले workflow control से आगे बढ़ेगा। Approval / activation disabled है।</p>';
+    } else {
+      actionMarkup = '<p class="gs-form-note">Operations disposition बंद है। पहले इसी shared reference का complete Producer draft और Seller review दर्ज होना चाहिए। वर्तमान gate: ' + esc(draft ? draft.producer_draft_status : "PRODUCER_DRAFT_NOT_CREATED") + ' · ' + esc(sellerStatus) + '.</p>';
+    }
+    var events = (journey.events || []).slice(-8).reverse().map(function (event) {
+      var time = "";
+      try { time = new Date(event.at).toLocaleString("hi-IN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "short" }); } catch (error) {}
+      return '<li><span>' + esc(event.actor || "DEMO") + '</span><b>' + esc(event.action || "") + '</b><small>' + esc(event.status || "") + ' · ' + esc(event.note || "") + '</small><time>' + esc(time) + '</time></li>';
+    }).join("");
+    var draftId = draft ? draft.id : "NOT_CREATED";
+    var partnerCoverage = partner.coverage || {};
+    var franchiseScope = franchise.scope || {};
+    var html = '<section class="gs-card gs-shared-actor-panel gs-shared-ops-panel" data-testid="shared-ops-journey" data-review-id="' + esc(review.review_id) + '" data-journey-id="' + esc(journey.id) + '">';
+    html += '<div class="gs-section-title"><div><p class="gs-kicker">CANONICAL SHARED RECORD · OPERATIONS / ADMIN</p><h3>एक ही journey पर सभी workspaces की review स्थिति</h3><small>यह queue अलग opsDemo sample नहीं है। Data उसी session journey और event timeline से पढ़ा जाता है।</small></div>' + chip("SESSION ONLY", "warn") + '</div>';
+    html += '<div class="gs-grid three"><div><small>Journey</small><b>' + esc(journey.id) + '</b></div><div><small>Source reference</small><b>' + esc(journey.product && journey.product.id || "NOT_SELECTED") + '</b></div><div><small>Journey stage</small><b>' + esc(journey.stage) + '</b></div></div>';
+    html += '<div class="gs-grid three"><div><small>Product draft</small><b>' + esc(draftId) + '</b></div><div><small>Producer readiness</small><b>' + esc(draft && draft.producer_draft_status || "NOT_CREATED") + '</b></div><div><small>Seller disposition</small><b>' + esc(sellerStatus) + '</b></div></div>';
+    html += '<div class="gs-grid three"><div><small>Operations review</small><b>' + esc(review.review_id) + '</b></div><div><small>Ops status</small><b>' + esc(review.status) + '</b></div><div><small>Disposition</small><b>' + esc(review.disposition) + '</b></div></div>';
+    html += '<div class="gs-shared-ops-columns"><div class="gs-shared-actor-detail"><b>Producer evidence references · all unverified</b><div class="gs-shared-ops-evidence-grid">' + evidenceRows + '</div></div>';
+    html += '<div class="gs-shared-actor-detail"><b>Partner / delivery</b><span>' + esc(partner.task_id) + ' · ' + esc(partner.status) + '</span><small>Coverage: ' + esc(partnerCoverage.status) + ' · ' + esc(partnerCoverage.district || "District not selected") + ' · ' + esc(partnerCoverage.service || "Service not selected") + ' · ' + esc(partnerCoverage.capacity || "Capacity not recorded") + '</small><small>Collection: ' + esc(partner.collection_status) + ' · Handover: ' + esc(partner.handover_status) + ' · Evidence: ' + esc(partner.proof_status) + ' · Exception: ' + esc(partner.exception_status) + '</small></div>';
+    html += '<div class="gs-shared-actor-detail"><b>Franchise / territory request</b><span>' + esc(franchise.request_id) + ' · ' + esc(franchise.status) + '</span><small>Proposed scope: ' + esc(franchiseScope.level || "NOT_SELECTED") + ' · ' + esc(franchiseScope.district || "District not selected") + ' · ' + esc(franchiseScope.block || "Block not selected") + '</small><small>Scope review: ' + esc(franchise.scope_review_status) + ' · Agreement: ' + esc(franchise.agreement_status) + ' · Territory allocated: ' + (franchise.territory_allocated ? "YES" : "NO") + '</small></div></div>';
+    html += actionMarkup;
+    html += '<p class="gs-image-warning">Operator preview only. No identity/source verification, seller approval, listing publication, territory allocation, franchise agreement, customer notification, payment or order is executed. Legacy Ops sample queues remain separately labelled synthetic scenarios.</p>';
+    html += '<details class="gs-cross-role-history gs-shared-ops-history"><summary>Canonical shared audit events (' + (journey.events || []).length + ')</summary><ol>' + (events || '<li><small>अभी कोई shared event उपलब्ध नहीं।</small></li>') + '</ol></details>';
+    html += '</section>';
+    return html;
   }
 
   var CART_PREVIEW_KEY = "gramsetu.cart-preview.v1";
@@ -1827,6 +1998,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     out += pageHead(role.toUpperCase() + " / " + sub, title, "चुना क्षेत्र: " + district + " · " + region + ". यह स्क्रीन वास्तविक उत्पाद-प्रवाह का डेमो है; कोई लाइव account या लेन-देन नहीं।", chip("UI Simulation", "info"));
     out += banner("तालिकाएँ, फ़ॉर्म, फ़िल्टर और पृष्ठ-नेविगेशन वास्तविक उत्पाद की तरह चलेंगे। नमूना डेटा को वास्तविक ग्राहक, विक्रेता, स्टॉक या ऑर्डर न समझें।");
     out += renderCrossRoleJourneyPanel(role, sub, recs);
+    if (role === "ops") out += renderSharedOpsJourneyPanel(sub);
     if (role === "customer" && sub === "support" && getCrossRoleJourney() && getCrossRoleJourney().cart_preview) out += renderCustomerLifecyclePanel();
 
     var roleDemoPages = {customer:["overview","orders","cart","wishlist","addresses","support"],producer:["overview","profile","products","orders","settlements","verification"],seller:["overview","products","add-product","inventory","orders","service-area","billing"],partner:["overview","tasks","coverage","deliveries","settlement","training"],franchise:["overview","territories","operations","billing","training"]};
@@ -2681,6 +2853,12 @@ function renderRoleDemo(role,sub,district,region,recs) {
       else if(key==="ws-profile-save"){var name=document.getElementById("gs-producer-public-name"),kind=document.getElementById("gs-producer-kind"),summary=document.getElementById("gs-producer-summary"),dist=document.querySelector('[data-role-district="producer"]'),scope=dist?dist.closest("[data-gs-mp-scope]"):null,block=scope&&scope.querySelector('[data-gs-mp-child="blocks"]'),subdistrict=scope&&scope.querySelector('[data-gs-mp-child="subdistricts"]');demo.profile={name:name?name.value:"",kind:kind?kind.value:"",district:dist?dist.value:selectedDistrict(),block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",summary:summary?summary.value:""};roleDemoLog(role,"PROFILE","PUBLIC_PROFILE_PREVIEW_SAVED");note="Public profile preview session में सहेजा गया।";}
       renderWorkspace();showToast(note);
     } else if (key.indexOf("ops-") === 0) {
+      if (["ops-shared-evidence", "ops-shared-hold", "ops-shared-review"].indexOf(key) >= 0) {
+        var sharedOpsFeedback = recordSharedOpsDisposition(key);
+        renderWorkspace();
+        showToast(sharedOpsFeedback);
+        return;
+      }
       var demo = getOpsDemo();
       var recordId = btn.getAttribute("data-ops-id") || "";
       var feedback = "Preview action दर्ज हुआ।";
