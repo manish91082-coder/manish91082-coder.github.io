@@ -1607,3 +1607,48 @@
     transition-duration:0.01ms !important;
   }
 }
+
+
+/* FE-07 mobile registration: keep long district choices in the document flow.
+   Nested scrolling placed the first district option under the fixed mobile nav;
+   the page now owns scrolling and each choice has a practical touch target. */
+@media(max-width:600px) {
+  html,
+  body {
+    scroll-padding-bottom:calc(132px + env(safe-area-inset-bottom));
+  }
+  #gs-workspace-experience .gs-reg-form {
+    padding-bottom:calc(150px + env(safe-area-inset-bottom)) !important;
+  }
+  #gs-workspace-experience .gs-reg-district-options {
+    max-height:none !important;
+    overflow:visible !important;
+    overscroll-behavior:visible;
+    padding-bottom:12px;
+    scroll-margin-bottom:calc(132px + env(safe-area-inset-bottom));
+  }
+  #gs-workspace-experience .gs-reg-choice-group,
+  #gs-workspace-experience .gs-reg-choice,
+  #gs-workspace-experience .gs-reg-choice input {
+    scroll-margin-top:124px;
+    scroll-margin-bottom:calc(132px + env(safe-area-inset-bottom));
+  }
+  #gs-workspace-experience .gs-reg-choice {
+    min-height:44px;
+    align-items:center;
+    padding:8px 9px;
+    font-size:13px;
+    line-height:1.4;
+    box-sizing:border-box;
+  }
+  #gs-workspace-experience .gs-reg-district-options .gs-reg-choice {
+    min-height:44px;
+    padding:8px 9px;
+    font-size:13px;
+  }
+  #gs-workspace-experience .gs-reg-choice input {
+    width:18px;
+    height:18px;
+    flex-basis:18px;
+  }
+}
