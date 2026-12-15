@@ -343,7 +343,7 @@ function catalogueRecoveryPage(){
 }
 function render(){
  const r=route(),p=r.path;let c="";
- if(S.catalogueError && !S.records.length)c=catalogueRecoveryPage();
+ if(S.catalogueError && !S.records.length && p!=="/help")c=catalogueRecoveryPage();
  else if(p==="/")c=home();
  else if(p.startsWith("/browse/"))c=browse(r);
  else if(p==="/search")c=searchPage(r);
