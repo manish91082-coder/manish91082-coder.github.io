@@ -5,7 +5,7 @@ Checkpoint: 15 December 2026, Asia/Kolkata.
 Repository: https://github.com/manish91082-coder/manish91082-coder.github.io  
 Canonical app path: `gramsetu/marketplace/`  
 Published app: https://manish91082-coder.github.io/gramsetu/marketplace/  
-Verified main SHA: `8691cc7f9e7272984f8aa0acfa8e8d6a84c6437d`
+Verified main HEAD: `a56aaa893afedbce991e2d6847661b04d1c37fbd` (latest commits after the UX v3 merge update continuity/QA documentation only; the deployed code SHA remains `8691cc7f9e7272984f8aa0acfa8e8d6a84c6437d`).
 
 ## Owner's latest request, preserved
 
@@ -24,7 +24,7 @@ Implementation interpretation:
 | Gate | Result | Evidence |
 |---|---|---|
 | PR #16 full-marketplace UX v3 | Merged | [PR #16](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/16) |
-| Exact merge/main SHA | `8691cc7f9e7272984f8aa0acfa8e8d6a84c6437d` | [Commit](https://github.com/manish91082-coder/manish91082-coder.github.io/commit/8691cc7f9e7272984f8aa0acfa8e8d6a84c6437d) |
+| Exact UX v3 merge/deployment SHA | `8691cc7f9e7272984f8aa0acfa8e8d6a84c6437d` | [Commit](https://github.com/manish91082-coder/manish91082-coder.github.io/commit/8691cc7f9e7272984f8aa0acfa8e8d6a84c6437d) |
 | GitHub Pages deployment | SUCCESS | [Run 49499877862](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49499877862) |
 | Main-source Desktop + Mobile Chromium | 128/128 passed | [Run 49499880284](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49499880284) · [Artifact 16859208365](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49499880284/artifacts/16859208365) |
 | Direct live Pages Desktop + Mobile Chromium | 126 passed; 2 transient retries; 0 terminal failures | [Run 49499880238](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49499880238) · [Artifact 16859638638](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49499880238/artifacts/16859638638) |
