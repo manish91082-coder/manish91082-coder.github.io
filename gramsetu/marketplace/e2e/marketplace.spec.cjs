@@ -2595,7 +2595,7 @@ test("Producer product-family draft and Seller review share one stable catalogue
   await producerEditor.locator('[data-gs-action="ws-shared-draft-save"]').click();
   await expect(producerPanel).toContainText("DRAFT_INCOMPLETE_PREVIEW");
   await expect(producerPanel).toContainText("NOT_PROVIDED");
-  expect(await page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]').getAttribute("data-stage")).toBe("REFERENCE_SELECTED");
+  expect(await page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]').getAttribute("data-stage")).toBe("PRODUCER_DRAFT_PREVIEW");
   await producerEditor.locator("#gs-producer-evidence-authority").fill("DEMO-AUTHORITY-REF-001");
   await producerEditor.locator("#gs-producer-evidence-origin").fill("DEMO-ORIGIN-REF-001");
   await producerEditor.locator("#gs-producer-evidence-identity").fill("DEMO-PRODUCT-REF-001");
