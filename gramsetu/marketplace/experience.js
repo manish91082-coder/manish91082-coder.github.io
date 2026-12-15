@@ -378,7 +378,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       try {
         var raw = window.sessionStorage.getItem(CROSS_ROLE_JOURNEY_KEY);
         var saved = raw ? JSON.parse(raw) : null;
-        if (saved && saved.schema_version === "gramsetu-cross-role-demo/1.0" &&
+        if (saved && ["gramsetu-cross-role-demo/1.0", "gramsetu-cross-role-demo/1.1"].indexOf(saved.schema_version) >= 0 &&
             saved.id === "DEMO-JOURNEY-001" && saved.product &&
             typeof saved.product.id === "string" && Array.isArray(saved.events)) {
           state.crossRoleJourney = saved;
@@ -462,6 +462,165 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       "कैटलॉग संदर्भ चुना गया; कोई verified offer, price, stock या real order नहीं।"
     );
     return state.crossRoleJourney;
+  }
+
+
+  function cartRowsForJourney(cart) {
+    return (cart.items || []).map(function (line) {
+      var record = cartProductRecord(line.product_id);
+      return record ? {
+        product_id: String(record.id),
+        name: String(record.name || "नाम उपलब्ध नहीं"),
+        category: String(record.category || record.category_group || "दर्ज नहीं"),
+        quantity: line.quantity
+      } : null;
+    }).filter(Boolean);
+  }
+
+  function syncCustomerCartToSharedJourney(cart) {
+    var journey = getCrossRoleJourney();
+    if (!journey || !journey.cart_preview) return;
+    var rows = cartRowsForJourney(cart);
+    var locality = cart.locality || {};
+    var next = {
+      items: rows,
+      reference_count: rows.length,
+      quantity_total: rows.reduce(function (sum, item) { return sum + item.quantity; }, 0),
+      locality: {
+        district: locality.district || selectedDistrict(),
+        block: locality.block || "",
+        subdistrict: locality.subdistrict || ""
+      }
+    };
+    var previous = JSON.stringify({ items: journey.cart_preview.items || [], locality: journey.cart_preview.locality || {} });
+    if (previous === JSON.stringify({ items: next.items, locality: next.locality })) return;
+    Object.assign(journey.cart_preview, next);
+    journey.locality = Object.assign({}, journey.locality || {}, next.locality);
+    addCrossRoleJourneyEvent(journey, "CUSTOMER_WORKSPACE", "CART_PREVIEW_SNAPSHOT_UPDATED", "DEMO_ORDER_PREVIEW_NOT_SUBMITTED", "Cart references, quantities or area preference changed in this session; no live order or stock state changed.");
+  }
+
+  function attachCustomerCartToSharedJourney() {
+    var cart = getCustomerCart();
+    var rows = cartRowsForJourney(cart);
+    if (!rows.length) return { ok: false, message: "पहले cart में कम-से-कम एक catalogue product reference जोड़ें।" };
+    var currentJourney = getCrossRoleJourney();
+    var primary = rows[0];
+    if (currentJourney && currentJourney.product && !rows.some(function (item) { return item.product_id === currentJourney.product.id; })) {
+      return { ok: false, message: "इस browser session में दूसरे product की DEMO journey पहले से सक्रिय है। Cart handoff से पहले उस journey को स्पष्ट रूप से reset करें; मौजूदा journey स्वतः overwrite नहीं की गई।" };
+    }
+    var journey = currentJourney || startCrossRoleJourney(primary.product_id);
+    if (!journey) return { ok: false, message: "मुख्य product reference उपलब्ध नहीं है; Cart Preview सुरक्षित है।" };
+    var locality = cart.locality || {};
+    var nextLocality = {
+      district: locality.district || selectedDistrict(),
+      block: locality.block || "",
+      subdistrict: locality.subdistrict || ""
+    };
+    var previousSnapshot = journey.cart_preview
+      ? JSON.stringify({ items: journey.cart_preview.items || [], locality: journey.cart_preview.locality || {} })
+      : "";
+    var nextSnapshot = JSON.stringify({ items: rows, locality: nextLocality });
+    journey.schema_version = "gramsetu-cross-role-demo/1.1";
+    journey.locality = {
+      district: nextLocality.district,
+      block: nextLocality.block,
+      subdistrict: nextLocality.subdistrict,
+      state: "MP",
+      meaning: "SESSION_PREFERENCE_ONLY_NOT_ADDRESS_OR_SERVICEABILITY"
+    };
+    journey.cart_preview = {
+      id: "DEMO-ORDER-PREVIEW-001",
+      status: "NOT_SUBMITTED",
+      source: "CUSTOMER_CART_SESSION_PREVIEW",
+      items: rows,
+      reference_count: rows.length,
+      quantity_total: rows.reduce(function (sum, item) { return sum + item.quantity; }, 0),
+      locality: nextLocality,
+      price_total: null,
+      stock_reserved: false,
+      real_order_created: false,
+      payment_started: false
+    };
+    journey.customer_lifecycle = journey.customer_lifecycle || { cancellation_preview: null, return_preview: null, support_preview: null };
+    journey.commercial.order_submission = "NOT_SUBMITTED";
+    journey.commercial.payment = "DISABLED";
+    if (previousSnapshot !== nextSnapshot) {
+      addCrossRoleJourneyEvent(journey, "CUSTOMER_WORKSPACE", "CART_PREVIEW_ATTACHED_TO_SHARED_JOURNEY", "DEMO_ORDER_PREVIEW_NOT_SUBMITTED",
+        rows.length + " catalogue references / " + journey.cart_preview.quantity_total + " requested units attached. Area is preference only; no price, stock, reservation, seller notice, real order or payment.");
+    }
+    return { ok: true, journey: journey, message: previousSnapshot === nextSnapshot
+      ? "DEMO-ORDER-PREVIEW-001 पहले से साझा journey से जुड़ा है। Session references और quantities सुरक्षित हैं; कोई वास्तविक order submit नहीं हुआ।"
+      : "DEMO-ORDER-PREVIEW-001 साझा journey से जुड़ा। सभी quantities और references session-only हैं; कोई वास्तविक order submit नहीं हुआ।" };
+  }
+  function recordCustomerLifecyclePreview(action, topic) {
+    var journey = getCrossRoleJourney();
+    if (!journey || !journey.cart_preview) return "पहले Cart Preview को साझा DEMO journey से जोड़ें।";
+    var currentStageIndex = CROSS_ROLE_JOURNEY_STEPS.findIndex(function (step) { return step[0] === journey.stage; });
+    var requestIndex = CROSS_ROLE_JOURNEY_STEPS.findIndex(function (step) { return step[0] === "CUSTOMER_REQUEST_PREVIEW_NOT_SUBMITTED"; });
+    var deliveryIndex = CROSS_ROLE_JOURNEY_STEPS.findIndex(function (step) { return step[0] === "DELIVERY_COMPLETED_PREVIEW"; });
+    var fulfilIndex = CROSS_ROLE_JOURNEY_STEPS.findIndex(function (step) { return step[0] === "SELLER_FULFILMENT_PREVIEW"; });
+    var lifecycle = journey.customer_lifecycle || (journey.customer_lifecycle = { cancellation_preview: null, return_preview: null, support_preview: null });
+    if (action === "xj-customer-cancel-preview") {
+      if (!journey.request_id || currentStageIndex < requestIndex) return "पहले Customer request preview बनाएँ। बिना request reference के cancellation preview उपलब्ध नहीं है.";
+      if (currentStageIndex >= fulfilIndex) return "Fulfilment preview शुरू हो चुका है। Cancellation preview अब उपलब्ध नहीं; support preview देखें। कोई वास्तविक cancellation हुआ ही नहीं।";
+      if (lifecycle.cancellation_preview) return "Cancellation preview पहले ही session timeline में दर्ज है।";
+      lifecycle.cancellation_preview = { status: "CANCELLATION_REQUEST_PREVIEW_NOT_SUBMITTED", created_at: new Date().toISOString() };
+      addCrossRoleJourneyEvent(journey, "CUSTOMER_WORKSPACE", "CANCELLATION_REQUEST_PREVIEW_CREATED", lifecycle.cancellation_preview.status, "Session-only preview; no seller notification, stock release, refund or real cancellation.");
+      return "Cancellation preview timeline में दर्ज हुआ; कोई वास्तविक order या cancellation नहीं हुआ।";
+    }
+    if (action === "xj-customer-return-preview") {
+      if (currentStageIndex < deliveryIndex) return "Return preview delivery milestone के बाद ही उपलब्ध है। पहले demo delivery और tracking timeline पूरा करें।";
+      if (lifecycle.return_preview) return "Return preview पहले ही session timeline में दर्ज है।";
+      lifecycle.return_preview = { status: "RETURN_REQUEST_PREVIEW_NOT_SUBMITTED", created_at: new Date().toISOString() };
+      addCrossRoleJourneyEvent(journey, "CUSTOMER_WORKSPACE", "RETURN_REQUEST_PREVIEW_CREATED", lifecycle.return_preview.status, "Session-only preview; no reverse pickup, refund, replacement or real return.");
+      return "Return preview timeline में दर्ज हुआ; कोई वास्तविक return, pickup या refund नहीं हुआ।";
+    }
+    if (action === "xj-customer-support-preview") {
+      if (lifecycle.support_preview) return "इस demo journey के लिए support preview पहले से दर्ज है।";
+      lifecycle.support_preview = {
+        status: "CUSTOMER_SUPPORT_PREVIEW_NOT_SUBMITTED",
+        topic: String(topic || "General product query").slice(0, 80),
+        created_at: new Date().toISOString()
+      };
+      addCrossRoleJourneyEvent(journey, "CUSTOMER_WORKSPACE", "CUSTOMER_SUPPORT_PREVIEW_CREATED", lifecycle.support_preview.status, "Topic: " + lifecycle.support_preview.topic + ". Preview only; no ticket, message, email, phone number or personal data was sent.");
+      return "Support preview साझा timeline में दर्ज हुआ; कोई वास्तविक ticket या message नहीं भेजा गया।";
+    }
+    return "अज्ञात Customer lifecycle preview action.";
+  }
+
+  function renderCustomerLifecyclePanel() {
+    var journey = getCrossRoleJourney();
+    if (!journey || !journey.cart_preview) return empty("कोई साझा Customer demo order preview नहीं", "Cart Preview को साझा DEMO journey से जोड़ने के बाद यही timeline यहाँ दिखाई देगी।", "▣");
+    var cart = journey.cart_preview;
+    var stageIndex = CROSS_ROLE_JOURNEY_STEPS.findIndex(function (step) { return step[0] === journey.stage; });
+    var fulfilIndex = CROSS_ROLE_JOURNEY_STEPS.findIndex(function (step) { return step[0] === "SELLER_FULFILMENT_PREVIEW"; });
+    var deliveryIndex = CROSS_ROLE_JOURNEY_STEPS.findIndex(function (step) { return step[0] === "DELIVERY_COMPLETED_PREVIEW"; });
+    var requestIndex = CROSS_ROLE_JOURNEY_STEPS.findIndex(function (step) { return step[0] === "CUSTOMER_REQUEST_PREVIEW_NOT_SUBMITTED"; });
+    var lifecycle = journey.customer_lifecycle || {};
+    var items = (cart.items || []).map(function (item) {
+      return '<li><span>' + esc(item.name) + '<small>' + esc(item.product_id) + '</small></span><b>× ' + esc(item.quantity) + '</b></li>';
+    }).join("");
+    var events = (journey.events || []).slice(-12).map(function (event) {
+      return '<li><span>' + esc(event.actor || "DEMO") + '</span><div><b>' + esc(event.action || "") + '</b><small>' + esc(event.status || "") + ' · ' + esc(event.note || "") + '</small></div></li>';
+    }).join("");
+    var cancelButton = lifecycle.cancellation_preview
+      ? '<button type="button" class="secondary-button" data-gs-action="xj-customer-cancel-preview" disabled>Cancellation preview पहले दर्ज हो चुका है</button>'
+      : (journey.request_id && stageIndex >= requestIndex && stageIndex < fulfilIndex
+        ? crossRoleJourneyButton("Cancellation preview दर्ज करें", "xj-customer-cancel-preview", "secondary")
+        : '<button type="button" class="secondary-button" data-gs-action="xj-customer-cancel-preview" disabled title="पहले Customer request preview बनाएं; fulfilment के बाद cancellation preview बंद हो जाता है।">Cancellation preview · request के बाद</button>');
+    var returnButton = stageIndex >= deliveryIndex
+      ? crossRoleJourneyButton("Return request preview", "xj-customer-return-preview", "secondary")
+      : '<button type="button" class="secondary-button" disabled title="Return preview delivery milestone के बाद ही उपलब्ध है।">Return preview · delivery के बाद</button>';
+    return '<section class="gs-card gs-customer-lifecycle" data-testid="customer-order-timeline" data-demo-order-preview="NOT_SUBMITTED">' +
+      '<div class="gs-cross-role-heading"><div><small>CUSTOMER · SHARED DEMO TIMELINE</small><h3>DEMO ORDER PREVIEW · NOT SUBMITTED</h3></div>' + chip("PREVIEW ONLY", "warn") + '</div>' +
+      '<div class="gs-customer-lifecycle-summary"><span><small>Preview ID</small><b>' + esc(cart.id) + '</b></span><span><small>References / units</small><b>' + esc(cart.reference_count) + ' / ' + esc(cart.quantity_total) + '</b></span><span><small>Area preference</small><b>' + esc([cart.locality && cart.locality.district, cart.locality && cart.locality.block, cart.locality && cart.locality.subdistrict].filter(Boolean).join(" · ") || "दर्ज नहीं") + '</b></span><span><small>Price</small><b>Not determined</b></span></div>' +
+      '<div class="gs-customer-lifecycle-columns"><section><h4>चुने गए references</h4><ul class="gs-customer-lifecycle-items">' + items + '</ul></section><section><h4>Lifecycle readiness</h4><div class="gs-customer-lifecycle-gates"><span>Seller · NOT VERIFIED</span><span>Price · QUOTE PENDING</span><span>Stock · NOT RESERVED</span><span>Delivery · DEMO ONLY</span><span>Payment · DISABLED</span></div></section></div>' +
+      '<div class="gs-customer-lifecycle-actions">' + cancelButton + returnButton + '<button type="button" class="secondary-button" data-gs-action="xj-customer-support-preview">Support preview दर्ज करें</button></div>' +
+      (lifecycle.cancellation_preview ? '<p class="gs-image-warning" data-testid="cancel-preview-state">' + esc(lifecycle.cancellation_preview.status) + '</p>' : '') +
+      (lifecycle.return_preview ? '<p class="gs-image-warning" data-testid="return-preview-state">' + esc(lifecycle.return_preview.status) + '</p>' : '') +
+      (lifecycle.support_preview ? '<p class="gs-image-warning" data-testid="support-preview-state">' + esc(lifecycle.support_preview.status) + ' · ' + esc(lifecycle.support_preview.topic) + '</p>' : '') +
+      '<details class="gs-customer-lifecycle-events" open><summary>Shared journey event timeline · ' + (journey.events || []).length + '</summary><ol>' + events + '</ol></details>' +
+      '<p class="gs-form-note">यह synthetic browser-session preview है। कोई actual order, seller communication, cancellation, return, support ticket, refund, parcel, payment या personal customer data नहीं बनाया/भेजा गया।</p></section>';
   }
 
   var CROSS_ROLE_JOURNEY_STEPS = [
@@ -596,12 +755,13 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       return '<li><span class="gs-cross-role-event-actor">' + esc(event.actor || "DEMO") + '</span><b>' + esc(event.action || "") + '</b><small>' + esc(event.note || "") + '</small><time>' + esc(time) + '</time></li>';
     }).join("");
     var territory = journey.territory_review_recorded ? '<span class="gs-cross-role-territory">Territory scope review preview दर्ज · no allocation</span>' : "";
+    var cartPreview = journey.cart_preview ? '<div class="gs-shared-cart-preview" data-testid="shared-cart-preview"><div class="gs-shared-cart-heading"><b>' + esc(journey.cart_preview.id) + '</b><span>NOT SUBMITTED</span><small>' + esc(journey.cart_preview.reference_count) + ' references · ' + esc(journey.cart_preview.quantity_total) + ' units</small></div><ul>' + (journey.cart_preview.items || []).map(function (item) { return '<li><span>' + esc(item.name) + ' <small>' + esc(item.product_id) + '</small></span><b>× ' + esc(item.quantity) + '</b></li>'; }).join("") + '</ul></div>' : "";
     var request = journey.request_id ? '<p class="gs-cross-role-request">Request reference: <b>' + esc(journey.request_id) + '</b> · NOT SUBMITTED</p>' : "";
     var linkMarkup = next ? '<a class="secondary-button" href="#/workspace/' + next[0] + '/' + next[1] + '">' + esc(next[2]) + ' →</a>' : "";
     var reset = crossRoleJourneyButton("Demo reset", "xj-reset", "secondary");
     return '<section class="gs-card gs-cross-role-journey" data-gs-journey-id="' + esc(journey.id) + '" data-stage="' + esc(journey.stage) + '">' +
-      '<div class="gs-cross-role-heading"><div><small>CONNECTED DEMO SCENARIO · ' + esc(journey.id) + '</small><h3>एक ही catalogue reference · सभी workspaces</h3></div>' + chip("DEMO ONLY", "warn") + '</div>' +
-      '<div class="gs-cross-role-item"><div><b>' + esc(journey.product.name) + '</b><small>' + esc(journey.product.id) + ' · ' + esc(journey.product.category) + '</small></div><span>Price: Quote pending<br>Stock: Not verified</span></div>' +
+      '<div class="gs-cross-role-heading"><div><small>CONNECTED DEMO SCENARIO · ' + esc(journey.id) + '</small><h3>एक shared cart scenario · सभी workspaces</h3></div>' + chip("DEMO ONLY", "warn") + '</div>' +
+      '<div class="gs-cross-role-item"><div><b>' + esc(journey.product.name) + '</b><small>' + esc(journey.product.id) + ' · ' + esc(journey.product.category) + '</small></div><span>Price: Quote pending<br>Stock: Not verified</span></div>' + cartPreview +
       '<div class="gs-cross-role-meta"><span>Area preference: ' + esc(journey.locality.district) + ' · preference only</span><span>Seller: Not verified</span><span>Payment: Disabled</span></div>' +
       '<div class="gs-cross-role-progress">' + progress + '</div>' + request +
       (action ? '<div class="gs-cross-role-actions">' + action + '</div>' : '<p class="gs-cross-role-next">अगला चरण: ' + esc(crossRoleJourneyNextRole(journey.stage)) + ' workspace · ' + esc(CROSS_ROLE_JOURNEY_STEPS[currentIndex] ? CROSS_ROLE_JOURNEY_STEPS[currentIndex][1] : journey.stage) + '</p>') +
@@ -652,6 +812,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   function saveCustomerCart() {
     var cart = getCustomerCart();
     try { sessionStorage.setItem(CART_PREVIEW_KEY, JSON.stringify(cart)); } catch (error) {}
+    syncCustomerCartToSharedJourney(cart);
     document.dispatchEvent(new CustomEvent("gramsetu:cart-updated"));
     return cart;
   }
@@ -714,7 +875,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var localityPanel = '<section class="gs-card gs-cart-locality"><div class="gs-section-title"><div><p class="gs-kicker">DELIVERY AREA PREVIEW</p><h3>आप किस क्षेत्र के लिए देख रहे हैं?</h3></div><span class="gs-pill info">REFERENCE ONLY</span></div><p>केवल प्रशासनिक क्षेत्र चुनें। घर का पता, फोन या PIN code यहाँ दर्ज न करें। यह चयन delivery serviceability प्रमाणित नहीं करता।</p>' +
       mpScopeSelector(locality.district, "ग्राहक का जिला / ब्लॉक / तहसील preference", true, true, "customer", locality.block, locality.subdistrict) +
       '<div class="gs-action-row"><button type="button" class="gs-action primary" data-gs-action="cart-save-locality">क्षेत्र preference सहेजें</button><span class="gs-cart-saved-state">' + (cart.locality_saved ? "PREFERENCE_SAVED_IN_SESSION" : "अभी केवल default reference चयन") + '</span></div></section>';
-    var reviewPanel = cart.review_ready ? '<section class="gs-card gs-cart-order-review" data-testid="demo-order-review"><div class="gs-cart-review-head"><span class="gs-pill warn">DEMO · NOT SUBMITTED</span><b>DEMO-ORDER-PREVIEW-001</b></div><h3>DEMO ORDER PREVIEW · NOT SUBMITTED</h3><p>यह केवल इस browser session में तैयार किया गया review snapshot है। कोई वास्तविक order number, reservation, seller notification, payment या courier task नहीं बना।</p><div class="gs-cart-review-summary"><span>Product references <b>' + records.length + '</b></span><span>Quantity <b>' + customerCartQuantity() + '</b></span><span>Selected area <b>' + esc([locality.district, locality.block, locality.subdistrict].filter(Boolean).join(" · ") || "दर्ज नहीं") + '</b></span><span>Price total <b>निर्धारित नहीं</b></span></div><div class="gs-image-warning">Seller, authorised offer, exact sellable SKU, stock, applicable compliance और delivery coverage verify होने तक वास्तविक checkout उपलब्ध नहीं है। Serviceability: NOT VERIFIED.</div><div class="gs-action-row"><button type="button" class="gs-action" data-gs-action="cart-review-reset">Review preview बंद करें</button><button type="button" class="gs-action" disabled aria-disabled="true" title="Live seller, price, stock, serviceability, secure backend और payment review आवश्यक हैं">असली order दर्ज करना उपलब्ध नहीं</button></div></section>' : '';
+    var reviewPanel = cart.review_ready ? '<section class="gs-card gs-cart-order-review" data-testid="demo-order-review"><div class="gs-cart-review-head"><span class="gs-pill warn">DEMO · NOT SUBMITTED</span><b>DEMO-ORDER-PREVIEW-001</b></div><h3>DEMO ORDER PREVIEW · NOT SUBMITTED</h3><p>यह केवल इस browser session में तैयार किया गया review snapshot है। कोई वास्तविक order number, reservation, seller notification, payment या courier task नहीं बना।</p><div class="gs-cart-review-summary"><span>Product references <b>' + records.length + '</b></span><span>Quantity <b>' + customerCartQuantity() + '</b></span><span>Selected area <b>' + esc([locality.district, locality.block, locality.subdistrict].filter(Boolean).join(" · ") || "दर्ज नहीं") + '</b></span><span>Price total <b>निर्धारित नहीं</b></span></div><div class="gs-image-warning">Seller, authorised offer, exact sellable SKU, stock, applicable compliance और delivery coverage verify होने तक वास्तविक checkout उपलब्ध नहीं है। Serviceability: NOT VERIFIED.</div><div class="gs-action-row"><button type="button" class="gs-action" data-gs-action="cart-review-reset">Review preview बंद करें</button><button type="button" class="gs-action primary" data-gs-action="cart-handoff-shared-journey">साझा demo journey से जोड़ें</button><button type="button" class="gs-action" disabled aria-disabled="true" title="Live seller, price, stock, serviceability, secure backend और payment review आवश्यक हैं">असली order दर्ज करना उपलब्ध नहीं</button></div><p class="gs-form-note">Shared handoff केवल references, quantities और area preference साझा करेगा। यह order submission नहीं है।</p></section>' : '';
     var count = customerCartQuantity();
     return '<section class="gs-cart-preview" data-testid="customer-cart" aria-label="कार्ट और checkout review preview">' +
       '<div class="gs-cart-summary-strip"><div><p class="gs-kicker">CUSTOMER · CART PREVIEW</p><h3>आपके चुने हुए product references</h3><p>' + count + ' इकाई · ' + records.length + ' अलग संदर्भ · केवल इस browser session में</p></div><div class="gs-cart-truth-total"><small>कुल कीमत</small><b>अभी निर्धारित नहीं</b><span>सभी offers और prices अप्रमाणित हैं</span></div></div>' +
@@ -742,7 +903,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
         html+='<div class="gs-card"><h3>खोज शुरू करें</h3><p>Product detail पर स्रोत, locality और verification state देखें।</p><div class="gs-action-row">'+link("पूरा catalogue","#/browse/village-origin","primary")+link("सभी पंजीकरण","#/join")+'</div></div>';
       } else if(sub==="orders") {
         html+='<div class="gs-grid two">'+card("Order lifecycle","Checkout अभी बंद है",'<div class="gs-timeline"><div class="active"><b>चयन</b><small>Product reference</small></div><div><b>Offer</b><small>Price + seller</small></div><div><b>Checkout</b><small>Serviceability</small></div><div><b>Fulfil</b><small>Pack / dispatch</small></div><div><b>Close</b><small>Delivery / support</small></div></div>')+card("वास्तविक ऑर्डर","0",'<p class="gs-muted">कोई payment/order engine जुड़ा नहीं।</p><div class="gs-action-row">'+link("Product खोजें","#/browse/village-origin","primary")+'</div>')+'</div>';
-        html+=empty("अभी कोई वास्तविक order नहीं","Seller listing, authorised price, stock और serviceability जुड़ने के बाद ही यहाँ order आएगा।","▣");
+        var customerJourney = getCrossRoleJourney();
+        if (customerJourney && customerJourney.cart_preview) html += renderCustomerLifecyclePanel();
+        else html+=empty("अभी कोई वास्तविक order नहीं","Seller listing, authorised price, stock और serviceability जुड़ने के बाद ही यहाँ वास्तविक order आएगा। Cart का non-submitted demo preview अलग से जोड़ा जा सकता है।","▣");
       } else if(sub==="wishlist") {
         html+='<div class="gs-toolbar"><select class="gs-field" id="gs-customer-save-select" aria-label="पसंद सूची में product reference चुनें">'+(recs.length?recs.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.id+" · "+r.name)+'</option>').join(""):'<option value="">कोई संदर्भ उपलब्ध नहीं</option>')+'</select>'+roleDemoButton("पसंद में जोड़ें","ws-save-item","customer","","primary")+'</div>';
         html+=demo.saved.length?'<div class="gs-grid two">'+demo.saved.map(function(id){var p=(state.catalogue?.records||[]).find(x=>x.id===id);return roleDemoRecord(p?p.name:id,"Product reference only · no offer",id,"SAVED_IN_SESSION","यह browser-session wishlist है, cart या purchase नहीं।",roleDemoButton("हटाएँ","ws-remove-item","customer",id,"ghost"));}).join("")+'</div>':empty("आपकी session wishlist खाली है","ऊपर से कोई catalogue reference चुनकर पसंद सूची में जोड़ें।","♡");
@@ -851,6 +1014,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     out += pageHead(role.toUpperCase() + " / " + sub, title, "चुना क्षेत्र: " + district + " · " + region + ". यह स्क्रीन वास्तविक उत्पाद-प्रवाह का डेमो है; कोई लाइव account या लेन-देन नहीं।", chip("UI Simulation", "info"));
     out += banner("तालिकाएँ, फ़ॉर्म, फ़िल्टर और पृष्ठ-नेविगेशन वास्तविक उत्पाद की तरह चलेंगे। नमूना डेटा को वास्तविक ग्राहक, विक्रेता, स्टॉक या ऑर्डर न समझें।");
     out += renderCrossRoleJourneyPanel(role, sub, recs);
+    if (role === "customer" && sub === "support" && getCrossRoleJourney() && getCrossRoleJourney().cart_preview) out += renderCustomerLifecyclePanel();
 
     var roleDemoPages = {customer:["overview","orders","cart","wishlist","addresses","support"],producer:["overview","profile","products","orders","settlements","verification"],seller:["overview","products","add-product","inventory","orders","service-area","billing"],partner:["overview","tasks","coverage","deliveries","settlement","training"],franchise:["overview","territories","operations","billing","training"]};
     if (roleDemoPages[role] && roleDemoPages[role].indexOf(sub) >= 0) {
@@ -1617,6 +1781,14 @@ function renderRoleDemo(role,sub,district,region,recs) {
       renderWorkspace();
         decorateCatalogueProductImages();
       showToast("Checkout review preview बंद हुआ; cart references सुरक्षित हैं।");
+    } else if (key === "cart-handoff-shared-journey") {
+      var sharedHandoff = attachCustomerCartToSharedJourney();
+      if (sharedHandoff.ok) {
+        renderWorkspace();
+        decorateCatalogueProductImages();
+        showToast(sharedHandoff.message);
+        location.hash = "#/workspace/customer/orders";
+      } else showToast(sharedHandoff.message);
     } else if (key === "image-preview") {
       var sku = btn.getAttribute("data-sku");
       var asset = state.images.find(function (x) { return x.sku === sku; });
@@ -1653,6 +1825,11 @@ function renderRoleDemo(role,sub,district,region,recs) {
             return;
           }
         }
+      } else if (key === "xj-customer-cancel-preview" || key === "xj-customer-return-preview" || key === "xj-customer-support-preview") {
+        var sharedSupportTopic = document.getElementById("gs-customer-support-topic");
+        var customerLifecycleFeedback = recordCustomerLifecyclePreview(key, sharedSupportTopic && sharedSupportTopic.value);
+        showToast(customerLifecycleFeedback);
+        renderWorkspace();
       } else if (key === "xj-reset") {
         state.crossRoleJourney = null;
         state.crossRoleJourneyLoaded = true;
