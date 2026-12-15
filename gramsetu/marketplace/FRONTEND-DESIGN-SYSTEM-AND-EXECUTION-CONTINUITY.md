@@ -386,7 +386,7 @@ Automated Chromium release is complete; P2-004 owner-led device/accessibility ac
 ## UX v3 full-marketplace release — merged/live — 15 December 2026
 
 **UX v3 merge/deployment SHA:** `8691cc7f9e7272984f8aa0acfa8e8d6a84c6437d`  
-**Current main HEAD after documentation sync:** `a56aaa893afedbce991e2d6847661b04d1c37fbd`  
+**Repository note:** follow-on main commits after the UX v3 merge are continuity/QA documentation-only; re-read current main HEAD before starting new work.  
 **PR:** [#16](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/16)  
 **Deployment:** [Pages run 49499877862](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49499877862) — success  
 **Source QA:** [run 49499880284](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49499880284) — 128/128 passed  
