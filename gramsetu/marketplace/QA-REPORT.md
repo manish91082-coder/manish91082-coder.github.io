@@ -1,5 +1,34 @@
 # GramSetu Marketplace UI QA Report
 
+## Current authoritative frontend release — 15 December 2026
+
+**Live application:** https://manish91082-coder.github.io/gramsetu/marketplace/  
+**Current accepted main SHA:** `288f0c66808bea222e4b38cf94735551b7785980`  
+**Merged FE-06:** PR #33, Operations/Admin shared journey.
+
+- PR #33 exact-head Desktop + Mobile Chromium QA: run [49582786906](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49582786906), **150/150 passed**, artifact [16901307425](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49582786906/artifacts/16901307425).
+- Exact-main source QA: run [49584061301](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584061301), **150/150 passed**, artifact [16900463842](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584061301/artifacts/16900463842).
+- Exact-SHA Pages deployment: run [49584057196](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584057196), **SUCCESS**.
+- Exact-deployed Live Pages Desktop + Mobile critical-path QA: run [49584061191](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584061191), **18/18 passed**, artifact [16900552915](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584061191/artifacts/16900552915).
+
+### FE-06 release evidence
+
+PR #33 binds Operations/Admin review `DEMO-OPS-REVIEW-001` to `DEMO-JOURNEY-001`; shared schema 1.4 consumes Producer draft/evidence references, Seller disposition, Partner task/coverage, Franchise territory request and the shared event timeline. Evidence request, human hold and checklist-reviewed-not-approved are session-only review outcomes. Customer progression requires an explicit Operations disposition. Producer edits invalidate stale Seller/Operations decisions and require fresh review. There are no live approvals, KYC, listing, territory allocations, agreements, notifications, database writes, real orders, payments or dispatches.
+
+### FE-07 route/control certification — active and not yet QA-passed
+
+Active branch: `gramsetu-fe07-route-control-cert-v1`; base main: `288f0c66808bea222e4b38cf94735551b7785980`; current functional test checkpoint: `bbe75f26c97ca4c989e9d394946c3e06b7aaf228`. Exact-head QA is pending.
+
+New tests audit all 47 workspace tabs for accessible names, explicit action contracts, valid link targets, labelled form fields and button target dimensions. Axe WCAG 2.1 A/AA scans expand to all 47 tabs plus the existing public, registration and product-context routes. Mobile workspace fields enforce 16px text and 44px height; reduced-motion behavior and visible keyboard focus are included.
+
+The branch also applies targeted readability and touch-target improvements without replacing the compact storefront layout. These changes are not accepted until exact-head Desktop + Mobile QA passes and the resulting main SHA is deployed and verified live.
+
+### Remaining acceptance
+
+FE-08 still requires offline/slow-network, error/recovery, performance, contrast, keyboard/focus, screen-reader, Devanagari, real Android/iOS and Safari/WebKit checks. FE-09 requires owner-led workflow walkthroughs and sign-off against FE-G01..FE-G14. **Frontend acceptance is not yet complete; `production_ready=false`.** Backend, authentication, private intake, payments and real commerce remain blocked.
+
+---
+
 **Date:** 11 December 2026  
 **Branch:** \`gramsetu-marketplace-foundation\`  
 **Scope:** first consumer discovery slice and v0.5 catalogue asset
