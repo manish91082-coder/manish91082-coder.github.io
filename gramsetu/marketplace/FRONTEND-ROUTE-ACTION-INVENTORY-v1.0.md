@@ -1,8 +1,8 @@
 # GramSetu Frontend Route, Workspace and Control Inventory v1.0
 
 **Audit date:** 15 December 2026  
-**Audited application-code baseline:** `c2072f79626242a0964fec35c44621b341982f60` (main after PR #24).
-**Current main after PR #24:** `c2072f79626242a0964fec35c44621b341982f60`.
+**Audited application-code baseline:** `1909e7564a2ef9921f1126c4289e52790528bc7c` (main after PR #27).
+**Current main after PR #27:** `1909e7564a2ef9921f1126c4289e52790528bc7c`.
 **Canonical app:** `gramsetu/marketplace/`  
 **First delivery goal:** `FE-FIRST-01` in [Frontend-First Completion Charter](./FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md)  
 **State:** SOURCE INVENTORY UPDATED TO PR #24; CONTROL-BY-CONTROL ACCEPTANCE IN PROGRESS
@@ -18,12 +18,12 @@ The primary gap is no longer the total absence of a shared journey or cart. PR #
 
 1. PR #23 adds a stable `DEMO-JOURNEY-001` session-only entity/event journey across Customer, Producer, Seller, Operations and Partner; Franchise has a proposed-territory review preview. Generic `roleDemo` and `opsDemo` stores remain separate outside this defined journey.
 2. PR #24 adds a separate multi-item Cart Preview with catalogue reference IDs, quantities, removal, session restore and MP locality preference. It creates no active-offer cart, stock reservation, order or payment.
-3. The cart reference set is not yet handed into the shared demo journey. Customer order timeline/tracking, cancellation/return, support and recovery still need to be wired to that shared entity/event timeline.
-4. PR #22 replaces duplicate rendered workspace presentation with one canonical workspace body. PR #24 carries 47-tab parity in the regression suite.
+3. PR #27 now attaches cart references/quantities and MP area to `DEMO-JOURNEY-001` via `DEMO-ORDER-PREVIEW-001`, adds the Customer tracking/event timeline, request-gated cancellation, delivery-gated return and selected-topic support preview. All remain session-only and explicitly not submitted.
+4. PR #22 replaces duplicate rendered workspace presentation with one canonical workspace body. Current baseline tests all 47 workspace tabs; PR25 cart corrections and PR27 lifecycle are included in the latest 142/142 Desktop+Mobile run.
 5. Forms, stock, task, territory and Operations actions remain session/demo-only and must never be represented as server persistence or actual transactions.
 6. Catalogue media is not production-ready seller photography. Provenance, source rights and exact product-form states remain visible; rights-cleared, seller-photo-verified and production-eligible image counts are zero.
 
-**Execution implication:** preserve the current visual system and working UI. Extend the PR23 shared journey and PR24 cart using the same demo IDs, then retire disconnected preview states only with parity tests. Keep all purchase/dispatch/payment states explicitly non-submitted until their future backend dependencies are approved. Avoid visual-only redesign without a demonstrated usability defect.
+**Execution implication:** preserve the current visual system and working UI. PR27 now connects the cart to the shared Customer lifecycle; next extend the same IDs/event stream into role-specific Producer/Seller/Operations/Partner queues and audit projections. Retire disconnected preview states only with parity tests. Keep all purchase/dispatch/payment states explicitly non-submitted until future backend dependencies are approved. Avoid visual-only redesign without a demonstrated usability defect.
 
 ## 2. Audited route architecture
 
@@ -146,9 +146,9 @@ The categories sum to the 1,196 public product references. A category reference 
 
 ### 4.3 Cart and checkout journey
 
-The current product detail source explicitly says cart/payment are not available until seller, exact item, origin, compliance, price, stock and delivery are confirmed. The audited role tabs include wishlist but no cart tab; the current order tab is an empty real-order state and lifecycle explanation.
+The product detail and Customer Cart Preview now allow reference-only cart additions, quantity/remove, session persistence and a non-submitted review. Seller, exact sellable SKU, origin, compliance, price, stock, serviceability and rights are not verified; no real checkout/order/payment is available.
 
-This is the correct production safety boundary, but it leaves the frontend-first preview journey incomplete. Add a separate demo cart and checkout walkthrough with:
+This remains the correct production safety boundary. PR24/25/27 have implemented the session-only cart, locality review, non-submitted order preview and Customer lifecycle. The next open part is role-specific task/case/audit projection, not real checkout:
 - item-reference vs actual active offer distinction;
 - seller/price/stock/serviceability-pending gates;
 - quantity and line-summary behavior without claiming inventory reservation;
@@ -225,3 +225,18 @@ This section supersedes older execution notes that predate the shared journey an
 - **Cart boundary:** catalogue reference IDs + requested quantities + district/block/sub-district preference only, in browser `sessionStorage`; separate from wishlist; no authorised offer/price/live stock/serviceability, no reservation, no actual order or payment. Review is explicitly `DEMO ORDER PREVIEW · NOT SUBMITTED`.
 - **Next execution:** connect cart references into the PR23 shared session-only journey; implement Customer event timeline/tracking/cancel/return/support; then complete Producer/Seller and Partner/Franchise/Operations workflows and all-controls matrix.
 - **Never enable:** backend/API/DB writes, authentication, real registration/KYC intake, live price/stock/serviceability, checkout/payment, actual order, payout/refund, courier, notification or production AI in this frontend phase. Keep `production_ready=false`.
+
+
+## Authoritative checkpoint — PR #25 hotfix + PR #27 shared cart lifecycle (15 December 2026)
+
+- Main SHA: `1909e7564a2ef9921f1126c4289e52790528bc7c`; PR #27 merged at [1909e756](https://github.com/manish91082-coder/manish91082-coder.github.io/commit/1909e7564a2ef9921f1126c4289e52790528bc7c).
+- PR #25 cart hotfix: [run 49528431457](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49528431457), 140/140 exact-head Desktop + Mobile Chromium; artifact [16872104099](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49528431457/artifacts/16872104099). Main and Pages source QA on the PR25 merge SHA also succeeded; Pages deployment run 49529341856.
+- PR #27 shared lifecycle: [PR](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/27), tested head `2fdbf3d136d6ad8b05ad267b58dde292f08cf514`; exact-head run [49531125125](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531125125) passed 142/142; artifact [16873612789](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531125125/artifacts/16873612789).
+- Main merge deployment: [run 49531935488](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531935488) SUCCESS on exact SHA `1909e7564a2ef9921f1126c4289e52790528bc7c`.
+- Exact-main source QA: [run 49531945410](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945410) SUCCESS, 142 passed / 0 failed; artifact [16876480518](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945410/artifacts/16876480518).
+- Live Pages QA: [run 49531945527](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945527) SUCCESS. The suite recorded 141 passed and one flaky first-attempt HTTP 503 for legacy image `KBR-01-064.webp`; that same desktop test passed on retry. Artifact [16877780364](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945527/artifacts/16877780364).
+- The separate V7 image-operations dashboard/pipeline was not changed. All image rights/seller-authorisation gates remain pending.
+- PR #27 adds cart-to-shared-session lifecycle, Customer timeline/tracking, request-gated cancellation, delivery-gated return, and contextual support. It does not submit a real order, reserve stock, initiate payment, notify a seller or create a dispatch.
+- **Next exact implementation:** project the same shared IDs/events into Producer/Seller/Operations/Partner role-specific queues, Operations case/audit views and linked task detail; generic roleDemo/opsDemo stores remain separate outside the shared journey.
+- Frontend completion is still **not accepted**. All 17 public route families / 47 workspace tabs / five registration journeys still require control-by-control acceptance and owner physical-device/WebKit/accessibility review. Keep backend and production commerce out of scope.
+
