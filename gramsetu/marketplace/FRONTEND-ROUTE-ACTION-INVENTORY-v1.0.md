@@ -1,29 +1,32 @@
-# GramSetu Frontend Route, Workspace and Control Inventory v1.0
+# GramSetu Frontend Route, Workspace and Control Inventory v1.1
 
 **Audit date:** 15 December 2026  
-**Audited application-code baseline:** `2442febc23d3faffbe119134ab8e2f9a9b3cc92f` (main after PR #32).
-**Current main after PR #32:** `2442febc23d3faffbe119134ab8e2f9a9b3cc92f`.
+**Audited application-code baseline:** `288f0c66808bea222e4b38cf94735551b7785980` (main after FE-06 / PR #33).  
+**Current main after FE-06:** `288f0c66808bea222e4b38cf94735551b7785980`.  
 **Canonical app:** `gramsetu/marketplace/`  
 **First delivery goal:** `FE-FIRST-01` in [Frontend-First Completion Charter](./FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md)  
-**State:** SOURCE INVENTORY UPDATED TO PR #32; FE-06 OPS FEATURE BRANCH QA PENDING; CONTROL-BY-CONTROL ACCEPTANCE OPEN
+**State:** FE-06 MERGED AND LIVE-VERIFIED; FE-07 ROUTE/CONTROL CERTIFICATION IN PROGRESS; FE-08 MANUAL ACCESSIBILITY/REAL-WORLD CONDITIONS AND FE-09 OWNER ACCEPTANCE OPEN  
 **This is not a production-readiness certification.**
 
 ---
 
 ## 1. Executive finding
 
-The current application is a substantial working UI preview. Source inspection confirms **6 role workspaces and exactly 47 registered workspace tabs**, with 17 public/dynamic route families, 5 multi-step registration types, an MP administrative master and a catalogue/image reference layer.
+The published frontend contains six role workspaces and exactly 47 registered workspace tabs, 17 public/dynamic route families, five multi-step registration journeys, the MP administrative master and a reference catalogue/image layer.
 
-The primary gap is no longer the total absence of a shared journey or cart. PR #23 establishes one explicitly scoped, session-only cross-role demo journey and PR #24 adds a separate session-only customer cart. The remaining gap is to connect these slices into a complete, replayable, task-complete lifecycle across six workspaces:
+FE-06 is now merged and live-verified. PR #33 connects the Operations/Admin review record to the same session-only `DEMO-JOURNEY-001` used by the existing Producer/Seller, Customer, Partner/Delivery and Franchise previews. The exact PR head passed Desktop + Mobile Chromium QA (150/150); merge SHA `288f0c66808bea222e4b38cf94735551b7785980` passed main-source QA (150/150), GitHub Pages deployment, and Live Pages critical-path QA (18/18). Operations evidence requests, human holds, checklist-reviewed-not-approved disposition, audit timeline and stale-review invalidation remain browser-session previews, not backend transactions.
 
-1. PR #23 adds a stable `DEMO-JOURNEY-001` session-only entity/event journey across Customer, Producer, Seller, Operations and Partner; Franchise has a proposed-territory review preview. Generic `roleDemo` and `opsDemo` stores remain separate outside this defined journey.
-2. PR #24 adds a separate multi-item Cart Preview with catalogue reference IDs, quantities, removal, session restore and MP locality preference. It creates no active-offer cart, stock reservation, order or payment.
-3. The cart reference set is not yet handed into the shared demo journey. Customer order timeline/tracking, cancellation/return, support and recovery still need to be wired to that shared entity/event timeline.
-4. PR #22 replaces duplicate rendered workspace presentation with one canonical workspace body. PR #24 carries 47-tab parity in the regression suite.
-5. Forms, stock, task, territory and Operations actions remain session/demo-only and must never be represented as server persistence or actual transactions.
-6. Catalogue media is not production-ready seller photography. Provenance, source rights and exact product-form states remain visible; rights-cleared, seller-photo-verified and production-eligible image counts are zero.
+The customer cart and order timeline are linked into the shared demo lifecycle. The product-family draft and Seller review share stable catalogue-linked IDs. Partner task/coverage/handover previews and Franchise territory requests are represented in the same shared journey. The six role areas are therefore connected for the defined end-to-end demo journey, with unrelated legacy `roleDemo` / `opsDemo` fixtures still separately marked synthetic.
 
-**Execution implication:** preserve the current visual system and working UI. Extend the PR23 shared journey and PR24 cart using the same demo IDs, then retire disconnected preview states only with parity tests. Keep all purchase/dispatch/payment states explicitly non-submitted until their future backend dependencies are approved. Avoid visual-only redesign without a demonstrated usability defect.
+### Remaining completion sequence
+
+1. **FE-07 — route/control certification (active):** verify all 17 public/dynamic route families, all 47 workspace tabs, all five registration journeys, every visible interactive control, accessible names, explicit action contracts, valid links, form labels and tap-target dimensions. Extend automated Axe coverage to every workspace tab.
+2. **FE-08 — accessibility and real-world conditions:** finish contrast, keyboard/focus, screen-reader and Devanagari checks; offline/slow-network, error/recovery and performance validation; physical Android/iOS and Safari/WebKit.
+3. **FE-09 — owner acceptance:** complete owner-led task walkthroughs against FE-G01..FE-G14 and record acceptance. This step cannot be replaced by automated browser tests.
+
+Truthful image boundary remains unchanged: rights-cleared = 0, seller-photo-verified = 0, production-eligible = 0. Exact-SKU preview, category-reference, generated illustration and pending states must remain distinct. No authentication, secure intake, database write, live price/stock, checkout/payment, actual order, dispatch, settlement or production notification is enabled.
+
+---
 
 ## 2. Audited route architecture
 
@@ -263,3 +266,28 @@ When `DEMO-JOURNEY-001` exists, the same shared record is rendered in all 12 Ops
 | Ops audit view | Reads the same session event history, including evidence request, hold and reviewed-not-approved events. | No server audit / persistent database. |
 
 E2E coverage includes the six-workspace journey, cart lifecycle, Ops action prerequisites, event visibility and stale Ops invalidation after Producer revision. Exact-head Desktop + Mobile Chromium QA is still pending on this branch. Do not count these controls as merged/live until the branch passes the required source QA, merges, deploys and passes Live Pages verification.
+
+
+## 7. FE-07/FE-08 implementation and verification plan — 15 December 2026
+
+### 7.1 Automated control matrix
+
+The active branch `gramsetu-fe07-route-control-cert-v1` adds a control audit across every one of the 47 workspace tabs. For visible links, buttons, inputs, selects and textareas it verifies:
+
+- A non-empty accessible name, including ARIA-labelled controls.
+- Enabled buttons have an explicit delegated action (`data-gs-action` / `data-action`) or a real form-submit contract.
+- Links have a destination and are not empty, placeholder `#` or JavaScript URLs.
+- Inputs, selects and textareas have a programmatic label.
+- Visible action targets satisfy a minimum desktop/mobile dimension check.
+
+The branch also expands the Axe WCAG 2.1 A/AA scan from a representative subset to all 47 workspace tabs plus the existing public, registration and product-context routes. Exact branch QA has not yet run; do not count these added checks as passed until the full Desktop + Mobile workflow is green.
+
+### 7.2 Readability and device affordances under test
+
+The FE-07/FE-08 CSS increment preserves the compact product-grid and information-density design while raising task-critical explanatory text, form labels, tables and workspace actions. Workspace mobile form controls are set to 16px text and at least 44px height; workspace actions use larger mobile touch targets. Visible keyboard focus receives a high-contrast outline, and reduced-motion preferences suppress workspace animations/transitions.
+
+These CSS changes are implementation candidates until the exact branch browser suite proves they preserve layout, form behavior, no-horizontal-overflow and accessibility.
+
+### 7.3 Manual acceptance that remains required
+
+Automated Chromium/Axe cannot certify physical-device ergonomics, screen-reader speech, real assistive technology, Safari/WebKit, low-end Android performance or actual human task clarity. These remain explicit FE-08/FE-09 checks. No server-backed actions are implied by a passing preview workflow.
