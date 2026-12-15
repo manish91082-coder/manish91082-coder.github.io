@@ -2365,14 +2365,21 @@ test("customer cart preview attaches to one cross-role demo lifecycle with read-
   await expect(page.locator('[data-testid="return-preview-state"]')).toContainText("RETURN_REQUEST_PREVIEW_NOT_SUBMITTED");
 
   await page.evaluate(() => { location.hash = "#/workspace/customer/support"; });
+  await page.locator("#gs-customer-support-topic").selectOption("Privacy / policy");
   await page.locator('[data-testid="customer-order-timeline"] [data-gs-action="xj-customer-support-preview"]').click();
   await expect(page.locator('[data-testid="support-preview-state"]')).toContainText("CUSTOMER_SUPPORT_PREVIEW_NOT_SUBMITTED");
+  await expect(page.locator('[data-testid="support-preview-state"]')).toContainText("Privacy / policy");
+
+  await page.evaluate(() => { location.hash = "#/workspace/customer/cart"; });
+  await page.locator(".gs-cart-locality [data-gs-mp-district]").selectOption("Indore");
+  await page.locator('[data-testid="customer-cart"] [data-gs-action="cart-save-locality"]').click();
 
   for (const [role, tab] of [["producer","products"],["seller","products"],["ops","catalogue"],["partner","tasks"]]) {
     await page.evaluate(value => { location.hash = value; }, "#/workspace/" + role + "/" + tab);
     await expect(page.locator('[data-testid="shared-cart-preview"]')).toContainText(products[0].name);
     await expect(page.locator('[data-testid="shared-cart-preview"]')).toContainText(products[1].name);
     await expect(page.locator('[data-testid="shared-cart-preview"]')).toContainText("NOT SUBMITTED");
+    await expect(page.locator(".gs-cross-role-meta")).toContainText("Indore · preference only");
   }
 });
 
