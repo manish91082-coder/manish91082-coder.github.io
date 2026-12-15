@@ -917,3 +917,19 @@ Automated frontend release acceptance is complete. Next is owner-led P2-004 phys
 **Current phase:** FE-00 — scope lock and repository reconciliation.  
 **Next exact action:** inventory every route, workspace tab, action, shared entity and existing browser test; then correct the open image-placeholder regression and mutable-manifest caching before expanding the end-to-end role journeys.  
 **Backend implementation:** sequenced after FE-G01 through FE-G14 acceptance; not active in this phase.
+
+
+## 28. Frontend-first charter merged to canonical main — 15 December 2026
+
+- Owner-approved first delivery goal is now part of canonical main through PR [#18](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/18).
+- Merge commit: `b1fa5364c75021d5f5fa02bfc4feb9075dd0d125`.
+- Charter: `gramsetu/marketplace/FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md`.
+- Main storefront remains `gramsetu/marketplace/`; do not replace the existing separate `gramsetu/index.html` image-operations dashboard.
+- Sequence is locked: finish and accept the complete human-usable frontend across Customer, Producer, Seller, Partner/Delivery, Franchise and Operations/Admin before starting backend/database/auth/payment/production notification execution.
+- FE-G01..FE-G14 define first-phase acceptance; FE-00 is active. Frontend completion is not accepted yet, and `production_ready=false`.
+- Scope/phase boundaries, default-data rules, image truth, connected preview journeys and release evidence requirements are specified in the charter.
+- Immediate technical defects identified during the next frontend audit:
+  1. PR #17's page-one placeholder test selected no generated illustrations; the test was corrected to use village-origin page 5 and to compare non-text SVG artwork geometry. Updated test commit: `6e770eab69689fef5d794deae023a8d108787e15`. Exact-head Desktop/Mobile QA is not yet visible; PR #17 must remain unmerged until green.
+  2. Service worker `gramsetu-ui-v12-world-class-frontend-ux` handles only `catalogue-v0.5.json` as network-first; other JSON manifests remain cache-first. A page-level `cache: "no-cache"` request does not defeat a cache-first service-worker response. Next code fix: network-first/revalidate all mutable same-origin marketplace JSON, update cache on success and preserve offline fallback; add an explicit browser regression test.
+- Current phase remains FE-00 / FE-01 route-action-state inventory and FE-02 image/cache correctness. All subsequent changes must be small, scoped, exact-SHA tested and recorded.
+- No backend, Neon schema/policy, migration, auth, payment, real order, notification, courier or V7 pipeline work was performed under this frontend-first checkpoint.
