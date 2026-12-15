@@ -775,16 +775,16 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     };
   }
 
-  function updateSharedProductDraftFromForm(draftId) {
+  function updateSharedProductDraftFromForm(draftId, editorRoot) {
     var journey = getCrossRoleJourney();
     var draft = getSharedProductDraft(draftId, journey);
     if (!draft) return { ok: false, message: "Shared product draft नहीं मिला; कोई data save नहीं हुआ।" };
     state.activeProductDraftId = draft.id;
     var isActiveJourneyDraft = !!(journey.product && draft.source_reference && String(journey.product.id) === String(draft.source_reference.product_id));
-    var editorRoot = Array.prototype.slice.call(document.querySelectorAll('[data-testid="producer-shared-draft-editor"]')).find(function (node) {
+    editorRoot = editorRoot || Array.prototype.slice.call(document.querySelectorAll('[data-testid="producer-shared-draft-editor"]')).find(function (node) {
       return node.getAttribute("data-draft-id") === String(draft.id);
     });
-    if (!editorRoot) return { ok: false, draft: draft, message: "चुने गए shared draft का exact Producer editor नहीं मिला; गलत draft में कोई field save नहीं की गई।" };
+    if (!editorRoot || editorRoot.getAttribute("data-draft-id") !== String(draft.id)) return { ok: false, draft: draft, message: "चुने गए shared draft की exact Producer editor identity match नहीं हुई; गलत draft में कोई field save नहीं की गई।" };
     function read(id, limit) {
       var node = editorRoot.querySelector("#" + id);
       return cleanSharedDraftText(node && node.value, limit);
@@ -2438,7 +2438,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       else if(key==="ws-support-preview"){var topic=document.getElementById("gs-customer-support-topic"),ref=document.getElementById("gs-customer-support-reference"),ticket={id:"DEMO-SUPPORT-"+String(demo.support.length+1).padStart(3,"0"),topic:topic?topic.value:"General",reference:ref?ref.value:""};demo.support.unshift(ticket);roleDemoLog(role,ticket.id,"SUPPORT_PREVIEW_CREATED");note="Support preview बना; server ticket नहीं।";}
       else if(key==="ws-shared-draft-search"){var searchNode=document.getElementById("gs-producer-source-search");state.producerSourceQuery=String(searchNode&&searchNode.value||"").trim().slice(0,120);state.producerSourceLimit=48;note="पूरा catalogue search किया गया: "+state.producerSourceQuery+".";}else if(key==="ws-shared-draft-search-reset"){state.producerSourceQuery="";state.producerSourceLimit=48;note="पूरा catalogue source picker reset किया गया।";}else if(key==="ws-shared-draft-more"){state.producerSourceLimit=Math.min(240,(Number(state.producerSourceLimit)||48)+48);note="अगले source references दिखाए जा रहे हैं।";}else if(key==="ws-shared-draft-create"){var sourceNode=document.getElementById("gs-producer-source-reference"),sourceId=sourceNode&&sourceNode.value;var sharedDraftCreated=createOrOpenSharedProductDraft(sourceId);note=sharedDraftCreated.message;}
       else if(key==="ws-shared-draft-open"||key==="ws-shared-draft-review-open"){state.activeProductDraftId=btn.getAttribute("data-draft-id")||id;note="Shared draft "+state.activeProductDraftId+" इसी stable ID से खोला गया।";}
-      else if(key==="ws-shared-draft-save"){var savedSharedDraft=updateSharedProductDraftFromForm(btn.getAttribute("data-draft-id")||id);note=savedSharedDraft.message;}
+      else if(key==="ws-shared-draft-save"){var producerEditor=btn.closest('[data-testid="producer-shared-draft-editor"]'),producerDraftId=producerEditor&&producerEditor.getAttribute("data-draft-id")||btn.getAttribute("data-draft-id")||id;var savedSharedDraft=updateSharedProductDraftFromForm(producerDraftId,producerEditor);note=savedSharedDraft.message;}
       else if(key==="ws-shared-draft-request-evidence"||key==="ws-shared-draft-review"){var sharedDraftReview=updateSharedProductDraftSellerReview(btn.getAttribute("data-draft-id")||id,key==="ws-shared-draft-request-evidence"?"request-evidence":"review");note=sharedDraftReview.message;}
       else if(key==="ws-product-create"){var nm=btn.getAttribute("data-name-input"),input=nm?document.getElementById(nm):null,rec="DEMO-"+role.toUpperCase()+"-DRAFT-"+String(demo.products.length+1).padStart(3,"0");demo.products.unshift({id:rec,name:(input&&input.value.trim())||(role==="seller"?"Seller product draft example":"Producer product draft example"),status:"DRAFT_PREVIEW"});roleDemoLog(role,rec,"PRODUCT_DRAFT_CREATED_IN_SESSION");note="Product draft केवल इस session में बनाया गया।";}
       else if(key==="ws-toggle-check"){demo.checks[id]=!demo.checks[id];roleDemoLog(role,id,demo.checks[id]?"CHECKED_IN_DEMO":"REOPENED_IN_DEMO");note="Checklist state session में बदली गई; approval नहीं।";}
