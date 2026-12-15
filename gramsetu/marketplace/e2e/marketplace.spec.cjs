@@ -492,6 +492,24 @@ test("consumer listings use exact SKU photos only and never repeat category-refe
   expect(categoryTiles.filter(tile=>!tile.hasImage&&!tile.hasIcon)).toEqual([]);
   const categorySources=categoryTiles.filter(tile=>tile.hasImage).map(tile=>tile.src);
   expect(categorySources.filter((src,index)=>categorySources.indexOf(src)!==index)).toEqual([]);
+  const productSources=audit.cards.filter(card=>card.hasImage).map(card=>card.src);
+  expect(categorySources.filter(src=>productSources.includes(src)), "category images must not repeat any visible SKU product photo").toEqual([]);
+
+  await page.evaluate(() => { location.hash = "#/"; });
+  const homeStage=page.locator("[data-gs-home-photo-stage]");
+  await expect(homeStage).toBeVisible();
+  await page.waitForFunction(() => {
+    const stage=document.querySelector("[data-gs-home-photo-stage]");
+    return !!stage && stage.getAttribute("data-gs-photo-ready")==="true";
+  });
+  const homeImages=await page.evaluate(() => {
+    const product=Array.from(document.querySelectorAll(".product-art[data-product-id] img.gs-product-photo")).map(img=>img.getAttribute("src")).filter(Boolean);
+    const stage=Array.from(document.querySelectorAll(".gs-photo-stage-tile img")).map(img=>img.getAttribute("src")).filter(Boolean);
+    return {product,stage};
+  });
+  expect(homeImages.stage.length).toBe(3);
+  expect(homeImages.stage.filter((src,index)=>homeImages.stage.indexOf(src)!==index)).toEqual([]);
+  expect(homeImages.stage.filter(src=>homeImages.product.includes(src)), "homepage editorial photos must not repeat a visible product example photo").toEqual([]);
 });
 
 const WORKSPACE_PAGES = {
