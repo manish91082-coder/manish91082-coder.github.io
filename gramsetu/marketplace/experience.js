@@ -1365,6 +1365,13 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     if (journey.stage !== transition.from) {
       return "अभी अगला उपयुक्त चरण: " + crossRoleJourneyNextRole(journey.stage) + " workspace.";
     }
+    if (action === "xj-partner-deliver") {
+      var partnerGate = ensurePartnerExecution(journey);
+      if (partnerGate.collection_status !== "COLLECTION_CHECKLIST_REVIEWED_PREVIEW" || partnerGate.handover_status !== "HANDOVER_CHECKLIST_REVIEWED_PREVIEW" || partnerGate.proof_status !== "DELIVERY_CHECKLIST_REVIEWED_PREVIEW") {
+        return "Delivery completion बंद है। पहले Partner task में collection, handover और delivery-evidence checklist पूरे करें।";
+      }
+      if (partnerGate.exception_status === "OPEN_PREVIEW") return "Delivery completion बंद है। पहले खुली Partner exception को review करके demo में resolve करें।";
+    }
 
     var linkedDraft = null;
     if (action === "xj-seller-listing") {
@@ -1391,6 +1398,15 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     }
 
     journey.stage = transition.to;
+    if (action === "xj-partner-accept") {
+      var acceptedPartnerTask = ensurePartnerExecution(journey);
+      acceptedPartnerTask.status = "TASK_ACCEPTED_PREVIEW";
+      acceptedPartnerTask.collection_status = "PENDING";
+      acceptedPartnerTask.handover_status = "PENDING";
+      acceptedPartnerTask.proof_status = "PENDING";
+      acceptedPartnerTask.exception_status = "NONE";
+    }
+    if (action === "xj-partner-deliver") ensurePartnerExecution(journey).status = "DELIVERY_COMPLETED_PREVIEW";
     if (action === "xj-customer-request") {
       journey.request_id = "DEMO-REQUEST-001";
       journey.commercial.order_submission = "NOT_SUBMITTED";
