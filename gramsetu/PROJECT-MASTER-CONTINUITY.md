@@ -891,3 +891,29 @@ One editorial three-division image stage; no repeated large imagery in adjacent 
 
 ### Next checkpoint and boundaries
 Automated frontend release acceptance is complete. Next is owner-led P2-004 physical Android/iOS, Safari/WebKit, screen-reader, keyboard/focus, Hindi readability, contrast, reduced-motion and touch-target review. Backend/auth, private evidence, seller/origin approval, serviceability, price/stock and commerce remain separate phases. V7 needs exact-main-SHA Code Preflight before dispatch. No TinyFish; do not alter `gramsetu/index.html`, Neon or DB migrations. Keep `production_ready=false`. New chats start at `gramsetu/marketplace/RESUME-HANDOFF.md`.
+
+
+## 27. Frontend-first completion directive — 15 December 2026
+
+**Owner decision:** the entire human-usable frontend is the first delivery goal. The earlier discussion about choosing/locking a hybrid procurement model is not a prerequisite and must not divert the first phase.
+
+- Canonical directive: `gramsetu/marketplace/FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md`.
+- Base main SHA inspected for this work: `e04faa194e832dd8efb25155d065c9b2758fd199`.
+- Execution branch: `gramsetu-frontend-first-completion-v1`.
+- Charter commit: `0cf0189b63969f4d64931927e00ab30eaf833475`.
+- Main storefront path remains `gramsetu/marketplace/`; existing `gramsetu/index.html` remains the separate image-operations dashboard and must not be overwritten.
+- The current marketplace is a substantial published frontend preview, not yet a completed real-world frontend: six workspaces, 46 tabs, five multi-step registrations and the MP administrative reference directory already exist; role operations and registrations remain preview/session-only.
+- The first-phase scope is to complete all six connected workspaces, safe default/reference data, coherent cross-role preview journeys, all controls/forms, correct SKU/image provenance display, responsive/mobile/Hindi usability, accessibility, offline/error states and exact-head source/live browser QA.
+- Safe reference data must be prefilled where project data supports it. MP/Ujjain selector defaults are only navigation/reference defaults and never evidence of a user's address, producer origin, seller location, serviceability or franchise approval.
+- Catalogue discovery references, DEMO fixtures and future LIVE_VERIFIED backend records must remain visibly distinct. Do not invent sellers, prices, ratings, stock, orders, approvals, delivery estimates, payouts or commercial terms.
+- Image correctness is part of frontend acceptance. Exact-SKU candidates, category references, generated illustrations and pending placeholders must not be confused. Rights-cleared, seller-authenticated and production-eligible image states remain distinct from preview availability.
+- All preview journeys must be internally connected and resettable, but no browser-only action may claim a real server save, submission, email, payment, order, dispatch, refund or settlement.
+- No backend/API runtime, Neon migration/policy/schema write, authentication, live registration intake, production email/SMS/WhatsApp, checkout, payment, courier, production AI or V7 image-batch dispatch is part of this first phase. Versioned integration contracts may be drafted only where required to avoid frontend rework.
+- Existing open PR #17 must be revalidated independently. Its last recorded Desktop/Mobile run failed two new placeholder-artwork assertions because the selected test browse route had no matching records; do not merge until the test selects a known fixture/record type and exact-head QA passes.
+- The service worker's JSON freshness behavior must be verified: a page-level `cache: "no-cache"` request is not sufficient if the service worker serves the manifest cache-first.
+- Exact acceptance gates, user journeys, work packages and release protocol are defined in the charter. Do not rebuild already accepted compact marketplace UI without a proven defect.
+- `production_ready=false` remains mandatory until the separate platform, security, compliance, payment, fulfilment, support and operations release gates pass.
+
+**Current phase:** FE-00 — scope lock and repository reconciliation.  
+**Next exact action:** inventory every route, workspace tab, action, shared entity and existing browser test; then correct the open image-placeholder regression and mutable-manifest caching before expanding the end-to-end role journeys.  
+**Backend implementation:** sequenced after FE-G01 through FE-G14 acceptance; not active in this phase.
