@@ -1,4 +1,29 @@
-## CURRENT AUTHORITATIVE OVERRIDE — 15 December 2026 (FE-06 released; FE-07 active)
+## CURRENT AUTHORITATIVE CHECKPOINT — 15 December 2026 (FE-07/FE-08 released; FE-09 active)
+
+**Live marketplace:** https://manish91082-coder.github.io/gramsetu/marketplace/  
+**Current main SHA:** `f74c447a05bfed91966c11ea837a80c094e04a0d`; PR #36 recovery Help-route fix merged.
+
+- FE-07 PR #34 exact-main QA [49600082168](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49600082168): **154/154 Desktop + Mobile passed**; Pages [49600076948](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49600076948) success; Live [49600082236](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49600082236) **18/18 passed**.
+- FE-08 PR #36 exact-head QA [49609794757](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49609794757): **164 Chromium Desktop/Mobile + 6 WebKit Desktop/Mobile passed**, artifact [16914930028](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49609794757/artifacts/16914930028).
+- Current-main full source QA [49611343217](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49611343217): **164 Chromium + 6 WebKit passed**, artifact [16913872881](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49611343217/artifacts/16913872881).
+- Current-main Pages deployment [49611339610](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49611339610): **SUCCESS**. Live Pages [49611343094](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49611343094): **18/18 passed**, artifact [16912483975](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49611343094/artifacts/16912483975).
+
+### FE-07/FE-08 delivered
+47-tab control-name/action/link/form-label/touch audit; Axe WCAG 2.1 A/AA across all 47 tabs and public/registration/product-context routes; WebKit smoke; mobile targets; focus/reduced-motion; offline cached navigation; slow-load shell; catalogue Retry/recovery; optional-manifest degraded mode; and functioning Help navigation during recovery.
+
+### FE-09 remaining
+1. Owner-led physical Android/iOS and actual TalkBack/VoiceOver or equivalent screen-reader walkthroughs; manual focus/contrast/Devanagari and real task clarity.
+2. P1 consent-aware public Producer/Seller profile preview/directory/detail and honest empty states. No verified or consented public profiles currently exist; do not fabricate profiles or verification.
+3. Reconcile/replay older separately labelled roleDemo/opsDemo synthetic fixtures with DEMO-JOURNEY-001 where applicable, or preserve them as separate scenarios with reset/replay.
+4. Image-rights counts remain 0 rights-cleared / 0 seller-photo-verified / 0 production-eligible.
+
+**Boundary:** all workflows remain session-only frontend previews. No backend/API/database/Neon/auth/KYC/real listing/price/stock/order/payment/refund/courier/dispatch/notification/production AI. `production_ready=false`.
+
+---
+
+# Historical continuity retained below
+
+## Historical checkpoint (superseded by authoritative checkpoint above)
 
 **Canonical repository:** `manish91082-coder/manish91082-coder.github.io`  
 **Live application:** https://manish91082-coder.github.io/gramsetu/marketplace/  
