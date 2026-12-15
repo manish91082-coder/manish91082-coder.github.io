@@ -259,18 +259,58 @@ test("one demo journey connects producer, seller, operations, customer, partner 
   await advance("ops", "catalogue", "xj-ops-review", "OPS_EVIDENCE_REVIEW_PREVIEW");
 
   await visit("franchise", "territories");
+  await page.locator("#gs-franchise-level").selectOption("DISTRICT");
+  await page.locator("#gs-franchise-service").selectOption("COLLECTION");
+  await page.locator("#gs-franchise-capacity").selectOption("MEDIUM_PREVIEW");
+  await page.locator('[data-gs-action="xj-franchise-save"]').click();
+  const sharedFranchise = page.locator('[data-testid="shared-franchise-request"]');
+  await expect(sharedFranchise).toContainText("DEMO-TERRITORY-REQUEST-001");
+  await expect(sharedFranchise).toContainText("REQUEST_PREVIEW_NOT_SUBMITTED");
+  await expect(sharedFranchise).toContainText("NOT_ISSUED");
   await page.locator('[data-gs-action="xj-franchise-territory"]').click();
   await expect(journey).toHaveAttribute("data-stage", "OPS_EVIDENCE_REVIEW_PREVIEW");
   await expect(journey).toContainText("Territory scope review preview दर्ज");
   await expect(journey).toContainText("no allocation");
+  await expect(sharedFranchise).toContainText("REVIEWED_IN_DEMO_NOT_APPROVED");
+  await expect(sharedFranchise).toContainText("PENDING_APPROVED_TERMS");
 
   await advance("customer", "orders", "xj-customer-request", "CUSTOMER_REQUEST_PREVIEW_NOT_SUBMITTED");
   await expect(journey).toContainText("DEMO-REQUEST-001");
   await expect(journey).toContainText("NOT SUBMITTED");
   await advance("seller", "orders", "xj-seller-fulfil", "SELLER_FULFILMENT_PREVIEW");
+  await visit("partner", "coverage");
+  await page.locator("#gs-partner-service").selectOption("DELIVERY_PREVIEW");
+  await page.locator("#gs-partner-capacity").selectOption("VEHICLE_PREVIEW");
+  await page.locator('[data-role-demo="partner"] [data-gs-action="ws-area-save"]').click();
+  const sharedPartner = page.locator('[data-testid="shared-partner-execution"]');
+  await expect(sharedPartner).toContainText("PROPOSED_COVERAGE_ONLY");
+  await expect(sharedPartner).toContainText("VEHICLE_PREVIEW");
   await advance("partner", "tasks", "xj-partner-accept", "PARTNER_TASK_ACCEPTED_PREVIEW");
-  await advance("partner", "tasks", "xj-partner-deliver", "DELIVERY_COMPLETED_PREVIEW");
+  await expect(sharedPartner).toContainText("DEMO-PARTNER-TASK-001");
+  await expect(page.locator('[data-gs-action="xj-partner-deliver"]')).toHaveCount(0);
+  await page.locator('[data-gs-action="xj-partner-exception"]').click();
+  await expect(sharedPartner).toContainText("OPEN_PREVIEW");
+  await expect(page.locator('[data-gs-action="xj-partner-deliver"]')).toHaveCount(0);
+  await page.locator('[data-gs-action="xj-partner-exception-resolve"]').click();
+  await page.locator('[data-gs-action="xj-partner-pickup"]').click();
+  await expect(sharedPartner).toContainText("COLLECTION_CHECKLIST_REVIEWED_PREVIEW");
+  await page.locator('[data-gs-action="xj-partner-handover"]').click();
+  await expect(sharedPartner).toContainText("HANDOVER_CHECKLIST_REVIEWED_PREVIEW");
+  await page.locator('[data-gs-action="xj-partner-proof"]').click();
+  await expect(sharedPartner).toContainText("DELIVERY_CHECKLIST_REVIEWED_PREVIEW");
+  await page.locator('[data-gs-action="xj-partner-deliver"]').click();
+  await expect(journey).toHaveAttribute("data-stage", "DELIVERY_COMPLETED_PREVIEW");
+  await expect(sharedPartner).toContainText("DELIVERY_COMPLETED_PREVIEW");
   await advance("customer", "orders", "xj-customer-track", "TRACKING_REVIEWED_PREVIEW");
+
+  const sharedStateBeforeReload = await page.evaluate(() => JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null"));
+  expect(sharedStateBeforeReload.partner_execution.status).toBe("DELIVERY_COMPLETED_PREVIEW");
+  expect(sharedStateBeforeReload.partner_execution.coverage.status).toBe("PROPOSED_COVERAGE_ONLY");
+  expect(sharedStateBeforeReload.partner_execution.exception_status).toBe("RESOLVED_IN_DEMO");
+  expect(sharedStateBeforeReload.franchise_review.status).toBe("REQUEST_PREVIEW_NOT_SUBMITTED");
+  expect(sharedStateBeforeReload.franchise_review.scope_review_status).toBe("REVIEWED_IN_DEMO_NOT_APPROVED");
+  expect(sharedStateBeforeReload.franchise_review.territory_allocated).toBe(false);
+  expect(sharedStateBeforeReload.commercial.payment).toBe("DISABLED");
 
   // Session-only synthetic workflow survives a page reload, without storing PII.
   await page.reload();
