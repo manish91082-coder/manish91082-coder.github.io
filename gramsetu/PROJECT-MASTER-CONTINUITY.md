@@ -993,3 +993,27 @@ This section supersedes older execution notes that predate the shared journey an
 - **Cart boundary:** catalogue reference IDs + requested quantities + district/block/sub-district preference only, in browser `sessionStorage`; separate from wishlist; no authorised offer/price/live stock/serviceability, no reservation, no actual order or payment. Review is explicitly `DEMO ORDER PREVIEW · NOT SUBMITTED`.
 - **Next execution:** connect cart references into the PR23 shared session-only journey; implement Customer event timeline/tracking/cancel/return/support; then complete Producer/Seller and Partner/Franchise/Operations workflows and all-controls matrix.
 - **Never enable:** backend/API/DB writes, authentication, real registration/KYC intake, live price/stock/serviceability, checkout/payment, actual order, payout/refund, courier, notification or production AI in this frontend phase. Keep `production_ready=false`.
+
+
+## 32. PR25 cart hotfix + PR27 shared Customer lifecycle merged and deployed — 15 December 2026
+
+**Canonical main:** `1909e7564a2ef9921f1126c4289e52790528bc7c`. The first delivery goal remains the complete usable frontend; `production_ready=false`.
+
+### Accepted PRs and exact evidence
+- PR #25 cart hotfix: merged at `a6d3ef0ad0a754a106145c7f8caca1c4758a4e95`; exact-head Desktop + Mobile run [49528431457](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49528431457) passed 140/140; artifact [16872104099](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49528431457/artifacts/16872104099).
+- PR #27 shared cart lifecycle: merged at `1909e7564a2ef9921f1126c4289e52790528bc7c`; exact-head Desktop + Mobile run [49531125125](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531125125) passed 142/142; artifact [16873612789](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531125125/artifacts/16873612789).
+- Exact-SHA Pages deployment [49531935488](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531935488): SUCCESS.
+- Exact-main source QA [49531945410](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945410): 142 passed / 0 failed; artifact [16876480518](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945410/artifacts/16876480518).
+- Exact-live Pages QA [49531945527](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945527): workflow SUCCESS; 141 passed and one flaky first attempt (legacy `KBR-01-064.webp` returned HTTP 503) passed on retry; artifact [16877780364](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945527/artifacts/16877780364). The separate image pipeline was not altered.
+
+### What the frontend now does
+- PR25 preserves cart SKU-index artwork after workspace rerender, district/block/sub-district selection through redraw/reload, and app-to-experience catalogue-ready handoff while secondary manifests are delayed.
+- PR27 attaches the multi-item cart reference IDs, quantities and locality to `DEMO-JOURNEY-001` as `DEMO-ORDER-PREVIEW-001` / `NOT_SUBMITTED`.
+- Customer lifecycle shows a shared timeline, request-gated cancellation, delivery-gated return and contextual support topic. Shared locality changes propagate to the cross-role summary.
+- All remain browser-session preview states. No true seller offer, price, stock reservation, serviceability, order submission, payment, seller notification, courier or dispatch is performed.
+
+### Next exact phase — role-specific shared queue projections
+- Common shared journey panel is present, but generic `roleDemo` and `opsDemo` sample stores remain independent outside the shared scenario.
+- Next milestone: derive Producer product/order/verification queue cards, Seller listing/order queue, Operations verification/catalogue/orders/logistics/case/audit projection and Partner task/delivery work from the same shared IDs and event stream. Keep all status labels demo/session-only and ensure reset/replay/idempotency.
+- Then complete route × role × control × expected-result acceptance for 17 public/dynamic route families, 47 workspace tabs and five registration journeys, followed by physical device/WebKit/screen-reader acceptance.
+- No backend/DB/auth/live commerce/payment/notification/courier work is allowed until FE-G01..FE-G14 and owner frontend acceptance are complete.
