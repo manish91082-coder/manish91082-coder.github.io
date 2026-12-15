@@ -364,10 +364,10 @@
       "seller_photo_verified": false,
       "original_image_path": "../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0017.webp",
       "display_source_sku": "",
-      "image_display_status": "GENERATED_CATEGORY_ILLUSTRATION",
+      "image_display_status": "GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE",
       "image_failure_type": "BROWSER_IMAGE_DECODE_ERROR",
       "display_image_is_exact_sku": false,
-      "image_display_note": "The original and its only same-family reference both fail Chromium Image.decode(). The Operations card shows generated category artwork, not a product photo."
+      "image_display_note": "The exact SKU preview and the only same-family candidate failed Chromium Image.decode(). A record-specific category illustration is shown; original source path remains preserved."
     },
     {
       "sku": "CRAFT-0018",
@@ -390,10 +390,10 @@
       "seller_photo_verified": false,
       "original_image_path": "../batch60-review-images/CRAFT-0018.webp",
       "display_source_sku": "",
-      "image_display_status": "GENERATED_CATEGORY_ILLUSTRATION",
+      "image_display_status": "GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE",
       "image_failure_type": "BROWSER_IMAGE_DECODE_ERROR",
       "display_image_is_exact_sku": false,
-      "image_display_note": "The original and its only same-family reference both fail Chromium Image.decode(). The Operations card shows generated category artwork, not a product photo."
+      "image_display_note": "The exact SKU preview and the only same-family candidate failed Chromium Image.decode(). A record-specific category illustration is shown; original source path remains preserved."
     },
     {
       "sku": "CRAFT-0019",
