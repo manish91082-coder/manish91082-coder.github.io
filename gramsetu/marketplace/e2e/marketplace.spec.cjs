@@ -1212,6 +1212,7 @@ test("offline workspace navigation keeps cached catalogue and MP reference data 
 test("slow first-load network keeps navigation and a clear loading state visible", async ({ browser }, testInfo) => {
   const use = testInfo.project.use || {};
   const context = await browser.newContext({
+    baseURL:use.baseURL,
     serviceWorkers:"block",
     viewport:use.viewport,
     deviceScaleFactor:use.deviceScaleFactor,
@@ -1241,6 +1242,7 @@ test("slow first-load network keeps navigation and a clear loading state visible
 test("failed first catalogue load offers a persistent retry and recovers after refresh", async ({ browser }, testInfo) => {
   const use = testInfo.project.use || {};
   const context = await browser.newContext({
+    baseURL:use.baseURL,
     serviceWorkers:"block",
     viewport:use.viewport,
     deviceScaleFactor:use.deviceScaleFactor,
@@ -1278,6 +1280,7 @@ test("failed first catalogue load offers a persistent retry and recovers after r
 test("optional image manifest failures do not block a usable Operations workspace", async ({ browser }, testInfo) => {
   const use = testInfo.project.use || {};
   const context = await browser.newContext({
+    baseURL:use.baseURL,
     serviceWorkers:"block",
     viewport:use.viewport,
     deviceScaleFactor:use.deviceScaleFactor,
