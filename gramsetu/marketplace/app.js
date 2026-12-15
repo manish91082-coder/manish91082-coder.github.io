@@ -403,7 +403,7 @@ function init(){
  window.addEventListener("hashchange",render);
  fetch("./catalogue-v0.5.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("catalogue "+r.status);return r.json()}).then(d=>{
   if(!Array.isArray(d.records)||d.records.length!==1197||d.categories?.length!==16||d.district_directory?.length!==55)throw new Error("catalogue integrity");
-  S.records=d.records;S.cats=d.categories;S.districts=d.district_directory.map(x=>typeof x==="string"?x:x.district).filter(Boolean).sort((a,b)=>a.localeCompare(b));
+  S.records=d.records;S.cats=d.categories;S.districts=d.district_directory.map(x=>typeof x==="string"?x:x.district).filter(Boolean).sort((a,b)=>a.localeCompare(b));document.dispatchEvent(new CustomEvent("gramsetu:catalogue-ready",{detail:{catalogue:d}}));
  }).catch(err=>{console.error(err);toast("Catalogue data अभी नहीं खुला।")}).finally(render);
 }
 init();
