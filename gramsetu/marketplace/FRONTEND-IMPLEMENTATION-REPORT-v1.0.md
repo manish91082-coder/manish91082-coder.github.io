@@ -124,3 +124,18 @@ Main is now `2442febc23d3faffbe119134ab8e2f9a9b3cc92f` after PR #32. Exact main 
 FE-04 Producer/Seller is merged in PR #30. FE-05 Partner/Delivery + Franchise is merged in PR #32. FE-06 Operations/Admin shared journey is the active feature-branch increment: schema 1.4, shared review ID DEMO-OPS-REVIEW-001, evidence request / human hold / reviewed-not-approved actions, audit timeline, explicit Operations gate, and stale review invalidation after Producer edits. It remains branch-only pending exact-head QA, PR merge and deployment verification.
 
 FE-06 does not complete the full frontend. FE-07 route/control certification (17 routes, 47 tabs, five registration journeys), FE-08 accessibility/real-world conditions and FE-09 owner acceptance remain open. No backend or real transaction work is authorised; `production_ready=false`.
+
+
+## FE-06 Operations/Admin shared journey release — 15 December 2026
+
+PR #33 merged to main as `288f0c66808bea222e4b38cf94735551b7785980`. The exact PR head passed 150/150 Desktop + Mobile Chromium tests (run 49582786906; artifact 16901307425). Exact-main source QA passed 150/150 (run 49584061301; artifact 16900463842). GitHub Pages deployment succeeded on the exact merge SHA (run 49584057196). Live Pages Desktop + Mobile critical-path QA passed 18/18 (run 49584061191; artifact 16900552915).
+
+The shared demo journey schema is 1.4. Operations review `DEMO-OPS-REVIEW-001` links to `DEMO-JOURNEY-001` and renders the Producer draft/evidence references, Seller disposition, Partner task/coverage, Franchise request and audit timeline. Evidence request, human hold and checklist-reviewed-not-approved states are session-only. Customer progression is gated on the Operations disposition; Producer revisions invalidate stale Seller/Operations decisions. No production approval, KYC, listing, territory allocation, agreement, notification, database write or real transaction is performed.
+
+## FE-07 route/control certification — active branch
+
+Active branch: `gramsetu-fe07-route-control-cert-v1`, based on main `288f0c66808bea222e4b38cf94735551b7785980`. Added work includes an inspect-all-controls matrix across 47 workspace tabs, Axe WCAG 2.1 A/AA coverage for all 47 tabs plus the existing public/registration/product routes, explicit accessible-name/action/link/form-label checks, mobile form controls at 16px and 44px minimum height, larger mobile actions, focus-visible treatment and reduced-motion behavior. This branch's exact-head QA is pending; no pass is claimed until the full Desktop + Mobile workflow completes.
+
+## Remaining first-milestone gates
+
+FE-08 still requires offline/slow-network, error/recovery, contrast, keyboard/focus, screen-reader, Devanagari, physical Android/iOS and WebKit/Safari acceptance. FE-09 requires owner-led task walkthrough and sign-off against FE-G01..FE-G14. Frontend completion is not yet accepted; `production_ready=false`. Backend, auth, payment and real commerce remain blocked.
