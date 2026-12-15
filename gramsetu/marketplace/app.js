@@ -182,7 +182,7 @@ function product(id){
   ["स्रोत प्रकार/स्थिति",sourceStatus?"उपलब्ध":"अनुपलब्ध"]
  ];
  return `<div class="page-shell"><div class="result-line"><a href="#/browse/${d}">← ${m.short} पर लौटें</a><span class="pill pending">सिर्फ खोज-संदर्भ</span></div>
- <div class="split-section" style="align-items:start"><div class="product-art ${m.tone}" data-product-id="${esc(p.id)}" style="min-height:310px;border-radius:24px"><span class="art-icon" style="font-size:88px">${ico(p)}</span><span class="ref-label">seller photo verified नहीं</span></div>
+ <div class="split-section product-detail-hero" style="align-items:start"><div class="product-art product-detail-art ${m.tone}" data-product-id="${esc(p.id)}"><span class="art-icon">${ico(p)}</span><span class="ref-label">seller photo verified नहीं</span></div>
  <div><p class="eyebrow ${m.tone}">${m.name}</p><h1 style="color:var(--blue);font-size:34px;margin:8px 0 14px">${esc(p.name)}</h1><div class="product-meta"><span>${esc(p.id)}</span>${localityMarkup(p.district,true)}</div><span class="status-pending" style="margin:14px 0">विक्रेता पुष्टि बाकी</span><p style="color:var(--muted)">${esc(p.description||"इस रिकॉर्ड का विवरण उपलब्ध नहीं।")}</p>
  ${notice("यह खरीदने योग्य listing नहीं है। seller, exact item, origin, अनुपालन, कीमत, stock और delivery की पुष्टि बाकी है।")}
  <div class="hero-actions"><a class="primary-button" href="#/apply/producer?product_id=${encodeURIComponent(p.id)}">मैं यह उत्पाद बनाता/बनाती हूँ</a><a class="secondary-button" href="#/apply/seller?product_id=${encodeURIComponent(p.id)}">मैं इसे बेचता/बेचती हूँ</a><button class="secondary-button" data-action="interest">इसमें रुचि है</button></div></div></div>
