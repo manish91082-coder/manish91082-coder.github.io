@@ -893,6 +893,12 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     if (decision !== "review" && decision !== "request-evidence") {
       return { ok: false, message: "अज्ञात Seller review action; draft नहीं बदला गया।" };
     }
+    if (!journey.product || String(journey.product.id) !== String(draft.source_reference.product_id)) {
+      return { ok: false, message: "यह draft active shared journey के catalogue source से match नहीं करता। Seller disposition दर्ज नहीं की गई।" };
+    }
+    if (journey.stage !== "SELLER_LISTING_DRAFT_PREVIEW") {
+      return { ok: false, message: "पहले इसी Producer draft का Seller listing-review preview शुरू करें। दूसरे workflow stage पर Seller disposition उपलब्ध नहीं है।" };
+    }
     if (draft.producer_draft_status !== "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW") {
       return { ok: false, message: "Producer revision अभी Seller review के लिए तैयार नहीं है। Required fields और पाँच evidence-reference locators पूरे होने चाहिए।" };
     }
@@ -1063,14 +1069,20 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       var key = entry[0];
       return '<li><span>' + esc(entry[1]) + '</span><b>' + esc(evidenceRefs[key] || "NOT_PROVIDED") + '</b><small>' + esc(evidence[key] || "NOT_PROVIDED") + '</small></li>';
     }).join("");
-    var canAct = active.producer_draft_status === "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" &&
+    var activeMatchesJourney = !!(journey && journey.product && active.source_reference && String(journey.product.id) === String(active.source_reference.product_id));
+    var canAct = activeMatchesJourney && journey.stage === "SELLER_LISTING_DRAFT_PREVIEW" &&
+      active.producer_draft_status === "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" &&
       review.status !== "NEEDS_INFORMATION_PREVIEW" &&
       review.status !== "REVIEWED_IN_DEMO_NOT_APPROVED";
-    var disabledReason = review.status === "NEEDS_INFORMATION_PREVIEW" || active.producer_draft_status === "PRODUCER_REVISION_REQUIRED_PREVIEW"
-      ? "Producer की वास्तविक revision और resubmission लंबित है।"
-      : review.status === "REVIEWED_IN_DEMO_NOT_APPROVED"
-        ? "नई Seller review से पहले Producer revision आवश्यक है।"
-        : "Producer के सभी required fields और पाँच evidence-reference locators पूरे होने चाहिए।";
+    var disabledReason = !activeMatchesJourney
+      ? "यह draft active journey के source product से match नहीं करता।"
+      : journey.stage !== "SELLER_LISTING_DRAFT_PREVIEW"
+        ? "पहले shared journey में Seller listing-review preview शुरू करें।"
+        : review.status === "NEEDS_INFORMATION_PREVIEW" || active.producer_draft_status === "PRODUCER_REVISION_REQUIRED_PREVIEW"
+          ? "Producer की वास्तविक revision और resubmission लंबित है।"
+          : review.status === "REVIEWED_IN_DEMO_NOT_APPROVED"
+            ? "नई Seller review से पहले Producer revision आवश्यक है।"
+            : "Producer के सभी required fields और पाँच evidence-reference locators पूरे होने चाहिए।";
     return '<section class="gs-card gs-shared-draft-workspace" data-testid="seller-shared-draft-panel">' +
       '<div class="gs-section-title"><div><p class="gs-kicker">SELLER · SHARED PRODUCER HANDOFF</p><h3>Listing-readiness review</h3></div>' + chip("NOT PUBLISHED", "warn") + '</div>' +
       '<p>यह Producer के उसी shared draft ID का review है। Seller review action approval, authorisation, price, stock या public listing नहीं बनाता।</p>' +
