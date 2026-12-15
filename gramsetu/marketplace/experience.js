@@ -6,6 +6,13 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
 
   var root = document.getElementById("app-root");
   var state = { catalogue: null, mpMaster: null, images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null };
+  document.addEventListener("gramsetu:catalogue-ready", function (event) {
+    var catalogue = event.detail && event.detail.catalogue;
+    if (catalogue && Array.isArray(catalogue.records)) {
+      state.catalogue = catalogue;
+      scheduleRender();
+    }
+  });
   var regionByDistrict = {
     "Agar Malwa":"मालवा","Dewas":"मालवा","Dhar":"मालवा","Indore":"मालवा","Jhabua":"मालवा","Mandsaur":"मालवा","Neemuch":"मालवा","Ratlam":"मालवा","Shajapur":"मालवा","Ujjain":"मालवा",
     "Barwani":"निमाड़","Burhanpur":"निमाड़","Khargone":"निमाड़","Khandwa":"निमाड़",
