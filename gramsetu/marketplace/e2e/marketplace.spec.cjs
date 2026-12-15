@@ -2771,6 +2771,9 @@ test("a ready draft for another catalogue source cannot satisfy the active journ
   await editor.locator("#gs-producer-evidence-identity").fill("DEMO-B-IDENTITY");
   await editor.locator("#gs-producer-evidence-compliance").fill("DEMO-B-COMPLIANCE");
   await editor.locator("#gs-producer-evidence-media").fill("DEMO-B-MEDIA-RIGHTS");
+  await expect(editor.locator("#gs-producer-draft-family")).toHaveValue("Unrelated source B · test draft");
+  await expect(editor.locator("#gs-producer-draft-specifications")).toHaveValue("Test specifications for source B only");
+  await expect(editor.locator("#gs-producer-evidence-media")).toHaveValue("DEMO-B-MEDIA-RIGHTS");
   await editor.locator('[data-gs-action="ws-shared-draft-save"]').click();
   await expect(panel).toContainText("DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW");
 
@@ -2782,6 +2785,9 @@ test("a ready draft for another catalogue source cannot satisfy the active journ
   expect(stored.product.id).toBe("MP-0001");
   expect(stored.product_drafts.find(draft => draft.source_reference.product_id === "MP-0001").producer_draft_status).toBe("DRAFT_INCOMPLETE_PREVIEW");
   const unrelatedReadyDraft = stored.product_drafts.find(draft => draft.source_reference.product_id === "MP-0002");
+  expect(unrelatedReadyDraft.readiness_validation.missing_required_fields).toEqual([]);
+  expect(unrelatedReadyDraft.readiness_validation.missing_evidence_references).toEqual([]);
+  expect(unrelatedReadyDraft.readiness_validation.ready_for_seller_review).toBe(true);
   expect(unrelatedReadyDraft.producer_draft_status).toBe("DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW");
   expect(unrelatedReadyDraft.product_family.name).toBe("Unrelated source B · test draft");
   expect(unrelatedReadyDraft.producer_evidence_references.media_rights).toBe("DEMO-B-MEDIA-RIGHTS");
