@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 const root = $("app-root");
-const S = {records:[],cats:[],districts:[],district:localStorage.getItem("gs-district")||"Ujjain",recognition:null,listening:false,submissions:0};
+const S = {records:[],cats:[],districts:[],district:localStorage.getItem("gs-district")||"Ujjain",recognition:null,listening:false,submissions:0,catalogueError:null};
 const DIV = {
  "village-origin":{name:"गाँव में उगा, बना या पैक हुआ",short:"गाँव के उत्पाद",desc:"किसान, FPO, SHG, छोटे निर्माता और ग्रामीण उद्यम। कृषि और गैर-कृषि दोनों उत्पाद, जहाँ काम सच में गाँव में हुआ हो।",icon:"🌾",tone:"village"},
  "local-food":{name:"मध्य प्रदेश के खास स्थानीय स्वाद",short:"खास स्वाद",desc:"गाँव, शहर और कस्बे की मशहूर खाने-पीने की चीज़ें। रतलामी सेव, इंदौर का नमकीन, उज्जैन, सागर, दमोह और हर इलाके की खासियत।",icon:"🍲",tone:"food"},
@@ -329,9 +329,22 @@ function aiPage(){return `<div class="page-shell">${header("AI AND VOICE","GramS
 function helpPage(){return `<div class="page-shell">${header("HELP CENTRE","आपको किस बात में मदद चाहिए?","आम बोलचाल की हिंदी में सहायता।")}<div class="help-grid"><div class="help-card"><h3>🛒 उत्पाद कैसे खोजें?</h3><p>तीन sections में जाएँ या ऊपर search लिखें। माइक से भी खोज सकते हैं।</p></div><div class="help-card"><h3>🌱 उत्पाद कैसे जोड़ें?</h3><p>उत्पादक आवेदन में अपना प्रकार, काम और जिला बताएँ।</p></div><div class="help-card"><h3>🧭 Franchise कैसे लें?</h3><p>पहले सेवा मॉडल और क्षेत्र देखें। फीस बाद में तय होगी।</p></div><div class="help-card"><h3>🎙️ Voice कैसे चलाएँ?</h3><p>बोलकर खोजें दबाएँ और “उज्जैन के खास स्वाद” कहें।</p></div></div><div class="panel"><h3>आम सवाल</h3><details class="accordion"><summary>क्या अभी खरीद सकता हूँ?</summary><p>नहीं। अभी UI preview है। Live seller, stock, price, delivery और payment बाद में जुड़ेंगे।</p></details><details class="accordion"><summary>क्या शहर के उत्पाद भी आएँगे?</summary><p>हाँ। Local Special Foods और Arts/Crafts/Handloom में गाँव, शहर और कस्बे सभी शामिल होंगे।</p></details></div></div>`}
 function infoPage(type){if(type==="verification")return verification();if(type==="franchise")return franchise();if(type==="producers")return producers();if(type==="about")return `<div class="page-shell">${header("हमारी सोच","मध्य प्रदेश की पहचान, उत्पादक के साथ","GramSetu गाँव में बने उत्पाद, स्थान-विशेष खाद्य स्वाद और प्रदेश की कला-कारीगरी को ग्राहक से जोड़ेगा।")}<div class="feature-grid"><div class="feature-card"><span class="feature-icon">🌾</span><h3>गाँव की उपज</h3><p>किसान, SHG और छोटे निर्माता।</p></div><div class="feature-card"><span class="feature-icon">🍲</span><h3>स्थानीय स्वाद</h3><p>शहर, कस्बे और गाँव की खासियत।</p></div><div class="feature-card"><span class="feature-icon">🧵</span><h3>कला और शिल्प</h3><p>कारीगर, बुनकर और कलाकार।</p></div></div></div>`;return `<div class="page-shell">${header("TRUST CENTRE","सुरक्षा और नीतियाँ","सहमति, सत्यापन, निजी जानकारी और AI review के नियम।")}<details class="accordion" open><summary>उत्पादक की सहमति</summary><p>Public directory में नाम होने से कोई active seller नहीं बनेगा। सहमति जरूरी है।</p></details><details class="accordion"><summary>उत्पाद और उत्पत्ति</summary><p>Village origin, local speciality और craft claims अलग प्रमाण से जाँचे जाएँगे।</p></details><details class="accordion"><summary>Payment और private data</summary><p>अभी real payment या private document upload नहीं है।</p></details><details class="accordion"><summary>AI और मानव समीक्षा</summary><p>AI सुझाव देगा। पहचान, compliance और financial approval जिम्मेदार reviewer करेगा।</p></details></div>`}
 function notFound(){return `<div class="page-shell">${header("पेज नहीं मिला","यह रास्ता अभी उपलब्ध नहीं है","होम पर लौटें या product sections में खोजें।")}<a class="primary-button" href="#/">होम पर जाएँ</a></div>`}
+function catalogueRecoveryPage(){
+ return `<div class="page-shell"><section class="notice-panel" data-testid="catalogue-recovery-panel" role="alert" aria-live="assertive">
+  <p class="eyebrow">CONNECTION / DATA RECOVERY</p>
+  <h1>कैटलॉग अभी उपलब्ध नहीं है</h1>
+  <p>मुख्य catalogue data अभी load नहीं हो पाया। यह पेज रुका है; कोई आवेदन या transaction नहीं बना। Internet connection जाँचकर दोबारा कोशिश करें।</p>
+  <div class="hero-actions">
+   <button class="primary-button" type="button" data-action="retry-catalogue">फिर से कोशिश करें</button>
+   <a class="secondary-button" href="#/help">मदद और जानकारी</a>
+  </div>
+  <small class="local-theme-note">अगर आप offline हैं, तो connection लौटने के बाद Retry दबाएँ।</small>
+ </section></div>`;
+}
 function render(){
  const r=route(),p=r.path;let c="";
- if(p==="/")c=home();
+ if(S.catalogueError && !S.records.length)c=catalogueRecoveryPage();
+ else if(p==="/")c=home();
  else if(p.startsWith("/browse/"))c=browse(r);
  else if(p==="/search")c=searchPage(r);
  else if(p==="/districts")c=districts();
@@ -376,6 +389,7 @@ function showShortcuts(){modal("कीबोर्ड से चलाएँ",["
 function modal(title,body){$("modal-root").innerHTML=`<div class="modal-backdrop"><section class="modal-card" role="dialog" aria-modal="true"><div class="modal-head"><div><p class="eyebrow">GRAMSETU</p><h2>${esc(title)}</h2></div><button class="modal-close" data-action="close-modal">×</button></div>${body}</section></div>`}
 function action(key,el){
  if(key==="voice"){voice();return}
+ if(key==="retry-catalogue"){location.reload();return}
  if(key==="close-modal"){$("modal-root").innerHTML="";return}
  if(key==="district"){setDistrict(el.value);return}
  if(key==="ai"){const q=$("ai-query")?.value.trim();if(!q){toast("पहले लिखें या बोलें।");return}if($("ai-result"))$("ai-result").textContent="आपका सवाल: "+q+"। यह demo assistant अभी page खोज/navigation करता है, business AI backend नहीं।";voiceCommand(q);return}
@@ -402,8 +416,9 @@ function init(){
  });
  window.addEventListener("hashchange",render);
  fetch("./catalogue-v0.5.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("catalogue "+r.status);return r.json()}).then(d=>{
+  S.catalogueError=null;
   if(!Array.isArray(d.records)||d.records.length!==1197||d.categories?.length!==16||d.district_directory?.length!==55)throw new Error("catalogue integrity");
   S.records=d.records;S.cats=d.categories;S.districts=d.district_directory.map(x=>typeof x==="string"?x:x.district).filter(Boolean).sort((a,b)=>a.localeCompare(b));document.dispatchEvent(new CustomEvent("gramsetu:catalogue-ready",{detail:{catalogue:d}}));
- }).catch(err=>{console.error(err);toast("Catalogue data अभी नहीं खुला।")}).finally(render);
+ }).catch(err=>{S.catalogueError=err;console.error(err);toast("Catalogue data नहीं खुला। नीचे दिए Retry button से फिर कोशिश करें।")}).finally(render);
 }
 init();
