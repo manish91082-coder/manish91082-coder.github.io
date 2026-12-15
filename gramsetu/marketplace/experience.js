@@ -968,10 +968,11 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var journey = getCrossRoleJourney();
     var drafts = journey && Array.isArray(journey.product_drafts) ? journey.product_drafts : [];
     var sources = sharedDraftSourceOptions(recs);
-    if (!sources.length) return '<section class="gs-card" data-testid="producer-shared-draft-panel"><h3>Shared Product Draft</h3><p>Catalogue references अभी उपलब्ध नहीं हैं। Catalogue load होने पर source reference चुनें।</p></section>';
-    var selectedSourceId = journey && journey.product ? journey.product.id : sources[0].id;
     var selectedDraft = drafts.find(function (draft) { return draft.id === state.activeProductDraftId; }) || drafts[0] || null;
-    if (selectedDraft) selectedSourceId = selectedDraft.source_reference.product_id;
+    var selectedSourceId = selectedDraft ? selectedDraft.source_reference.product_id : (journey && journey.product ? journey.product.id : (sources[0] && sources[0].id || ""));
+    if (!sources.some(function (record) { return String(record.id) === String(selectedSourceId); })) {
+      selectedSourceId = sources.length ? sources[0].id : "";
+    }
     var sourceOptions = sources.map(function (record) {
       return '<option value="' + esc(record.id) + '"' + (String(record.id) === String(selectedSourceId) ? " selected" : "") + '>' + esc(record.id + " · " + record.name) + '</option>';
     }).join("");
@@ -1005,21 +1006,38 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
             sharedDraftInput("Category compliance / label reference", "gs-producer-evidence-compliance", e.compliance, "Reference ID or public URL only", 180) +
             sharedDraftInput("Media source / rights permission reference", "gs-producer-evidence-media", e.media_rights, "Reference ID or public URL only", 180) +
           '</div>' +
-          '<div class="gs-shared-draft-gates"><span>Exact sellable SKU · NOT_ISSUED</span><span>Producer authority · ' + esc(selectedDraft.evidence_status.authority || "NOT_PROVIDED") + '</span><span>Origin / activity · ' + esc(selectedDraft.evidence_status.origin_activity || "NOT_PROVIDED") + '</span><span>Product identity · ' + esc(selectedDraft.evidence_status.product_identity || "NOT_PROVIDED") + '</span><span>Compliance · ' + esc(selectedDraft.evidence_status.compliance || "NOT_PROVIDED") + '</span><span>Media rights · ' + esc(selectedDraft.evidence_status.media_rights || "NOT_PROVIDED") + '</span><span>Seller listing · NOT_PUBLISHED</span></div>' +
+          '<div class="gs-shared-draft-gates"><span>Exact sellable SKU · NOT_ISSUED</span><span>Producer authority · ' + esc(selectedDraft.evidence_status.authority || "NOT_PROVIDED") + '</span><span>Origin / activity · ' + esc(selectedDraft.evidence_status.origin_activity || "NOT_PROVIDED") + '</span><span>Product identity · ' + esc(selectedDraft.evidence_status.product_identity || "NOT_PROVIDED") + '</span><span>Compliance · ' + esc(selectedDraft.evidence_status.compliance || "NOT_PROVIDED") + '</span><span>Media rights · ' + esc(selectedDraft.evidence_status.media_rights || "NOT_PROVIDED") + '</span><span>Seller listing · NOT_PUBLISHED</span><span>Producer revision · ' + esc(selectedDraft.producer_revision || 0) + '</span></div>' +
+          (selectedDraft.seller_review && selectedDraft.seller_review.status === "NEEDS_INFORMATION_PREVIEW"
+            ? '<div class="gs-image-warning" data-testid="producer-revision-required">Seller revision requested: ' + esc(selectedDraft.seller_review.note || "अतिरिक्त evidence आवश्यक") + '. Draft में वास्तविक बदलाव करें और फिर Save करें।</div>'
+            : '') +
           '<div class="gs-action-row">' + action("Save Producer draft preview", "ws-shared-draft-save", "primary", 'data-draft-id="' + esc(selectedDraft.id) + '"') + '</div>' +
         '</section>';
     }
+    var noResults = sources.length ? "" : '<p class="gs-form-note" data-testid="producer-source-empty">इस search में कोई product catalogue reference नहीं मिला। Query बदलें या Reset करें। Service records search results में शामिल नहीं हैं।</p>';
+    var more = sources.length < Number(state.producerSourceMatchCount || 0)
+      ? action("अगले परिणाम", "ws-shared-draft-more", "ghost")
+      : "";
+    var totalRecords = state.catalogue && Array.isArray(state.catalogue.records) ? state.catalogue.records.length : sources.length;
     return '<section class="gs-card gs-shared-draft-workspace" data-testid="producer-shared-draft-panel">' +
       '<div class="gs-section-title"><div><p class="gs-kicker">CONNECTED PRODUCER → SELLER WORKFLOW</p><h3>Product family & exact-form draft</h3></div>' + chip("SESSION ONLY", "warn") + '</div>' +
-      '<p>एक catalogue reference चुनें। Product family, physical form, variant, unit और specifications का editable draft बनेगा; exact SKU और ownership अभी issue/verify नहीं होते।</p>' +
-      '<div class="gs-shared-draft-source"><label for="gs-producer-source-reference">Catalogue source reference</label><select class="gs-field" id="gs-producer-source-reference">' + sourceOptions + '</select>' +
-        action("Create / open shared draft", "ws-shared-draft-create", "primary") +
+      '<p>पूरा catalogue searchable है। Product family, physical form, variant, unit और specifications का editable draft बनेगा; exact SKU और ownership अभी issue/verify नहीं होते।</p>' +
+      '<div class="gs-shared-draft-source">' +
+        '<label for="gs-producer-source-search">पूरे product catalogue में खोजें · ' + esc(totalRecords) + ' total source records</label>' +
+        '<div class="gs-shared-draft-search-row"><input class="gs-field" id="gs-producer-source-search" type="search" maxlength="120" value="' + esc(state.producerSourceQuery || "") + '" placeholder="Product ID, product name या category खोजें"><div class="gs-action-row">' +
+          action("खोजें", "ws-shared-draft-search", "ghost") +
+          action("Reset", "ws-shared-draft-search-reset", "ghost") +
+        '</div></div>' +
+        '<p class="gs-form-note" data-testid="producer-source-count">Showing ' + sources.length + ' of ' + Number(state.producerSourceMatchCount || 0) + ' matching product references. Search covers the complete catalogue; service records are excluded.</p>' +
+        '<label for="gs-producer-source-reference">Catalogue source reference</label><select class="gs-field" id="gs-producer-source-reference">' + (sourceOptions || '<option value="">कोई matching source reference नहीं</option>') + '</select>' +
+        '<div class="gs-action-row">' + action("Create / open shared draft", "ws-shared-draft-create", "primary", sources.length ? "" : 'disabled aria-disabled="true"') + more + '</div>' +
+        noResults +
       '</div>' +
       (draftCards ? '<h4>Shared drafts</h4><div class="gs-shared-draft-list">' + draftCards + '</div>' : empty("अभी कोई shared Producer draft नहीं", "Source reference चुनकर draft बनाएं; वही ID Seller review में दिखेगी।", "▤")) +
       editor +
     '</section>';
   }
 
+  
   function renderSellerSharedProductDraftPanel() {
     var journey = getCrossRoleJourney();
     var drafts = journey && Array.isArray(journey.product_drafts) ? journey.product_drafts : [];
