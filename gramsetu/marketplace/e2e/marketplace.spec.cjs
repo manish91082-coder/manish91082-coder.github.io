@@ -323,10 +323,10 @@ test("all public, legacy, QA and V2.6 image assets are reachable and browser-dec
   });
   expect(inventory.counts).toEqual({
     "publicCatalogueRows": 1196,
-    "catalogueUniquePaths": 108,
+    "catalogueUniquePaths": 104,
     "legacyRows": 584,
-    "legacyUniquePaths": 539,
-    "legacyCategoryFallbacks": 44,
+    "legacyUniquePaths": 535,
+    "legacyCategoryFallbacks": 48,
     "legacyGeneratedIllustrations": 1,
     "legacyUndisplayable": 0,
     "qaRows": 28,
@@ -334,7 +334,7 @@ test("all public, legacy, QA and V2.6 image assets are reachable and browser-dec
     "qaCategoryFallbacks": 12,
     "v26Rows": 12,
     "v26UniquePaths": 12,
-    "unionUniquePaths": 543
+    "unionUniquePaths": 539
   });
   const paths=inventory.paths;
   const failures=[],decodeFailures=[];
@@ -362,7 +362,7 @@ test("all public, legacy, QA and V2.6 image assets are reachable and browser-dec
       fetch("./image-review-manifest.json",{cache:"no-store"}).then(r=>r.json())
     ]);
     return {
-      legacy:["KBR-06-012","KBR-06-013","KBR-06-014","CRAFT-0019","CRAFT-0020","KBR-06-002","KBR-06-017","KBR-06-019","KBR-01-061","KBR-02-017","CRAFT-0029","CRAFT-0033","CRAFT-0034","CRAFT-0035","CRAFT-0043","KBR-06-058","CRAFT-0028","CRAFT-0036","CRAFT-0039","LOCAL-0026"].map(sku=>{
+      legacy:["KBR-06-012","KBR-06-013","KBR-06-014","CRAFT-0019","CRAFT-0020","KBR-06-002","KBR-06-017","KBR-06-019","KBR-01-061","KBR-02-017","CRAFT-0029","CRAFT-0033","CRAFT-0034","CRAFT-0035","CRAFT-0043","KBR-06-058","CRAFT-0028","CRAFT-0036","CRAFT-0039","LOCAL-0026","KBR-01-046","KBR-01-057","KBR-01-059","KBR-02-018"].map(sku=>{
         const x=(legacy.assets||[]).find(a=>a.sku===sku);
         return x&&{sku,path:x.image_path,original:x.original_image_path,status:x.image_display_status,sourceSku:x.display_source_sku,failureType:x.image_failure_type};
       }),
@@ -417,10 +417,10 @@ test("all quarantined originals remain audit-only and every fallback retains dis
       missingProducts:index.summary && index.summary.public_products_without_any_candidate
     };
   });
-  expect(audit.quarantineCount).toBe(45);
-  expect(audit.quarantineUnique).toBe(45);
+  expect(audit.quarantineCount).toBe(49);
+  expect(audit.quarantineUnique).toBe(49);
   expect(audit.activeQuarantineOverlap).toEqual([]);
-  expect(audit.legacyFallbacks).toHaveLength(44);
+  expect(audit.legacyFallbacks).toHaveLength(48);
   expect(audit.legacyFallbacks.every(row=>row.path && row.original && row.path!==row.original && row.sourceSku && row.status.startsWith("CATEGORY_REFERENCE_FALLBACK_"))).toBe(true);
   expect(audit.legacyGenerated).toEqual([expect.objectContaining({
     sku:"FRD-044",path:"",status:"GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE"
@@ -570,6 +570,23 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
   expect(audit.summary.seller_photo_verified).toBe(0);
   expect(audit.summary.production_eligible).toBe(0);
   expect(audit.generatedIllustrations).toHaveLength(12);
+  const newlyDowngradedSkuIds=["KBR-01-046","KBR-01-057","KBR-01-059","KBR-02-018"];
+  const downgraded=await page.evaluate(async()=>{
+    const index=await fetch("./catalogue-image-index-v1.json",{cache:"no-store"}).then(r=>r.json());
+    const ids=["KBR-01-046","KBR-01-057","KBR-01-059","KBR-02-018"];
+    return ids.map(id=>{
+      const record=(index.records||[]).find(x=>x.id===id);
+      return record&&{
+        id:record.id,type:record.image_type,exact:record.exact_sku_file_match,
+        primary:record.primary_src,reason:record.generated_illustration_reason,
+        failedPaths:record.decode_rejected_source_paths||[],
+        sources:(record.sources||[]).map(x=>x.src)
+      };
+    });
+  });
+  expect(downgraded.map(x=>x.id)).toEqual(newlyDowngradedSkuIds);
+  expect(downgraded.every(x=>x.type==="GENERATED_CATEGORY_ILLUSTRATION"&&x.exact===false&&x.primary===null&&!!x.reason&&x.failedPaths.length>0)).toBe(true);
+  expect(downgraded.flatMap(x=>x.sources).some(path=>uxV3DecodeRejected.includes(path))).toBe(false);
   expect(audit.generatedIllustrations.every(record => record.sourceCount > 0 && !!record.reason)).toBe(true);
   expect(audit.generatedIllustrations.map(record => record.id).sort()).toEqual(["FRD-042","FRD-043","FRD-044","FRD-045","FRD-046","FRD-047","FRD-048","FRD-049","KBR-01-046","KBR-01-057","KBR-01-059","KBR-02-018"]);
   expect(audit.quarantinedPaths).toHaveLength(49);
@@ -660,7 +677,7 @@ test("catalogue images are precached and remain available offline outside the ma
       catalogueUrl:new URL("./catalogue-v0.5.json",location.href).href
     };
   });
-  expect(audit.total).toBe(108);
+  expect(audit.total).toBe(104);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
