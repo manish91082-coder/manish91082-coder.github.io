@@ -2465,6 +2465,18 @@ test("customer cart preview attaches to one cross-role demo lifecycle with read-
   ];
   for (const [index, [route, action]] of transitions.entries()) {
     await page.evaluate(value => { location.hash = value; }, route);
+    if (action === "xj-ops-review") {
+      const sharedOps = page.locator('[data-testid="shared-ops-journey"]');
+      await expect(sharedOps).toBeVisible();
+      await expect(page.locator('[data-gs-action="xj-ops-review"]')).toBeDisabled();
+      await page.locator("#gs-ops-shared-note").fill("Review origin, product identity and media-rights reference locators.");
+      await page.locator('[data-gs-action="ops-shared-evidence"]').click();
+      await page.locator("#gs-ops-shared-note").fill("Keep this draft on hold pending human comparison of source references.");
+      await page.locator('[data-gs-action="ops-shared-hold"]').click();
+      await page.locator('[data-gs-action="ops-shared-review"]').click();
+      await expect(sharedOps).toContainText("CHECKLIST_REVIEWED_NOT_APPROVED");
+      await expect(page.locator('[data-gs-action="xj-ops-review"]')).toBeEnabled();
+    }
     await page.locator('[data-gs-action="' + action + '"]').click();
     if (index === 0) {
       const sellerPanel = page.locator('[data-testid="seller-shared-draft-panel"]');
@@ -2778,6 +2790,15 @@ test("Producer product-family draft and Seller review share one stable catalogue
   await revisedSellerPanel.locator('[data-gs-action="ws-shared-draft-review"]').click();
   await expect(revisedSellerPanel).toContainText("REVIEWED_IN_DEMO_NOT_APPROVED");
   expect(await page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]').getAttribute("data-stage")).toBe("SELLER_LISTING_DRAFT_PREVIEW");
+  await page.evaluate(() => { location.hash = "#/workspace/ops/catalogue"; });
+  const opsReviewPanel = page.locator('[data-testid="shared-ops-journey"]');
+  await expect(opsReviewPanel).toContainText("PENDING_OPERATIONS_REVIEW");
+  await page.locator("#gs-ops-shared-note").fill("Revised origin and media-rights references inspected for regression only.");
+  await page.locator('[data-gs-action="ops-shared-review"]').click();
+  await expect(opsReviewPanel).toContainText("CHECKLIST_REVIEWED_NOT_APPROVED");
+  await page.locator('[data-gs-action="xj-ops-review"]').click();
+  await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toHaveAttribute("data-stage", "OPS_EVIDENCE_REVIEW_PREVIEW");
+  await page.evaluate(() => { location.hash = "#/workspace/producer/products"; });
   await expect(sellerPanel).toContainText("NOT_PUBLISHED");
   await expect(sellerPanel).toContainText("NOT_ISSUED");
 
@@ -2796,7 +2817,11 @@ test("Producer product-family draft and Seller review share one stable catalogue
   const afterProducerEdit = await page.evaluate(() => JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null"));
   expect(afterProducerEdit.stage).toBe("PRODUCER_DRAFT_PREVIEW");
   expect(afterProducerEdit.product_drafts[0].seller_review.status).toBe("PENDING_SELLER_REVIEW");
+  expect(afterProducerEdit.ops_review.status).toBe("PENDING_OPERATIONS_REVIEW");
+  expect(afterProducerEdit.ops_review.disposition).toBe("INVALIDATED_AFTER_PRODUCER_EDIT");
+  expect(afterProducerEdit.ops_review.reviewed_at).toBeNull();
   expect(afterProducerEdit.events.some(event => event.action === "SELLER_REVIEW_INVALIDATED_AFTER_PRODUCER_EDIT")).toBeTruthy();
+  expect(afterProducerEdit.events.some(event => event.action === "OPS_REVIEW_INVALIDATED_AFTER_PRODUCER_EDIT")).toBeTruthy();
   await page.evaluate(() => { location.hash = "#/workspace/ops/catalogue"; });
   await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toHaveAttribute("data-stage", "PRODUCER_DRAFT_PREVIEW");
   await expect(page.locator('[data-gs-action="xj-ops-review"]')).toHaveCount(0);
