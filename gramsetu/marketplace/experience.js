@@ -778,6 +778,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var journey = getCrossRoleJourney();
     var draft = getSharedProductDraft(draftId, journey);
     if (!draft) return { ok: false, message: "Shared product draft नहीं मिला; कोई data save नहीं हुआ।" };
+    var isActiveJourneyDraft = !!(journey.product && draft.source_reference && String(journey.product.id) === String(draft.source_reference.product_id));
     function read(id, limit) {
       var node = document.getElementById(id);
       return cleanSharedDraftText(node && node.value, limit);
@@ -845,7 +846,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       draft.seller_review.revision_required = false;
       var sellerStageIndex = CROSS_ROLE_JOURNEY_STEPS.findIndex(function (step) { return step[0] === "SELLER_LISTING_DRAFT_PREVIEW"; });
       var currentStageIndex = CROSS_ROLE_JOURNEY_STEPS.findIndex(function (step) { return step[0] === journey.stage; });
-      if (sellerStageIndex >= 0 && currentStageIndex >= sellerStageIndex) {
+      if (isActiveJourneyDraft && sellerStageIndex >= 0 && currentStageIndex >= sellerStageIndex) {
         var invalidatedStage = journey.stage;
         journey.stage = "PRODUCER_DRAFT_PREVIEW";
         addCrossRoleJourneyEvent(
@@ -855,7 +856,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
           "PENDING_SELLER_REVIEW",
           "Producer edited shared draft " + draft.id + " after Seller disposition. The previous Seller decision is stale; journey rewound from " + invalidatedStage + " to PRODUCER_DRAFT_PREVIEW."
         );
-      } else if (priorReview === "NEEDS_INFORMATION_PREVIEW") {
+      } else if (isActiveJourneyDraft && priorReview === "NEEDS_INFORMATION_PREVIEW") {
         addCrossRoleJourneyEvent(
           journey,
           "PRODUCER_WORKSPACE",
@@ -865,19 +866,23 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
         );
       }
     }
-    if (minimumFieldsPresent && journey.stage === "REFERENCE_SELECTED") {
+    if (isActiveJourneyDraft && minimumFieldsPresent && journey.stage === "REFERENCE_SELECTED") {
       journey.stage = "PRODUCER_DRAFT_PREVIEW";
-    } else if (!minimumFieldsPresent && journey.stage === "SELLER_LISTING_DRAFT_PREVIEW") {
+    } else if (isActiveJourneyDraft && !minimumFieldsPresent && journey.stage === "SELLER_LISTING_DRAFT_PREVIEW") {
+      var incompleteStageBeforeSave = journey.stage;
       journey.stage = "PRODUCER_DRAFT_PREVIEW";
+      addCrossRoleJourneyEvent(journey, "PRODUCER_WORKSPACE", "ACTIVE_PRODUCT_DRAFT_BECAME_INCOMPLETE", "DRAFT_INCOMPLETE_PREVIEW",
+        "Active journey draft " + draft.id + " became incomplete and requires Producer completion before Seller review; stage rewound from " + incompleteStageBeforeSave + ".");
     }
     draft.updated_at = new Date().toISOString();
-    addCrossRoleJourneyEvent(
-      journey,
-      "PRODUCER_WORKSPACE",
-      "SHARED_PRODUCT_DRAFT_SAVED",
-      draft.producer_draft_status,
-      "Draft " + draft.id + " revision " + draft.producer_revision + " saved in this browser session. Evidence locators remain unverified; no exact SKU, price, stock or public listing was created."
-    );
+    var draftSaveNote = "Draft " + draft.id + " revision " + draft.producer_revision + " saved in this browser session. Evidence locators remain unverified; no exact SKU, price, stock or public listing was created.";
+    if (isActiveJourneyDraft) {
+      addCrossRoleJourneyEvent(journey, "PRODUCER_WORKSPACE", "SHARED_PRODUCT_DRAFT_SAVED", draft.producer_draft_status, draftSaveNote);
+    } else {
+      draft.local_events = Array.isArray(draft.local_events) ? draft.local_events : [];
+      draft.local_events.push({ at: draft.updated_at, actor: "PRODUCER_WORKSPACE", action: "SHARED_PRODUCT_DRAFT_SAVED", status: draft.producer_draft_status, note: draftSaveNote });
+      if (draft.local_events.length > 30) draft.local_events = draft.local_events.slice(-30);
+    }
     return {
       ok: true,
       draft: draft,
