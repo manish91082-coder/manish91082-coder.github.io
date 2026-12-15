@@ -1,3 +1,17 @@
+## CURRENT VERIFIED RELEASE — 15 December 2026
+
+**Live:** https://manish91082-coder.github.io/gramsetu/marketplace/  
+**Current main:** `f74c447a05bfed91966c11ea837a80c094e04a0d`
+
+- FE-07 main QA 49600082168 passed 154/154; Pages 49600076948 success; Live 49600082236 passed 18/18.
+- PR #36 FE-08 exact-head QA 49609794757 passed 164 Chromium Desktop/Mobile + 6 WebKit Desktop/Mobile; artifact 16914930028.
+- Current-main full source QA 49611343217 passed 164 Chromium + 6 WebKit; artifact 16913872881.
+- Current-main Pages 49611339610 success; Live Pages 49611343094 passed 18/18, artifact 16912483975.
+
+Automated coverage includes all 47 workspace tabs, visible-control/Axe scans, WebKit smoke, offline navigation, slow-load shell, catalogue retry/recovery, optional-manifest degraded mode and Help during recovery. FE-09 remains open for physical-device/screen-reader/owner acceptance, public consent-aware profiles and legacy demo-queue replay/parity. No backend or live commerce; `production_ready=false`.
+
+---
+
 # GramSetu Marketplace UI QA Report
 
 ## Current authoritative frontend release — 15 December 2026
