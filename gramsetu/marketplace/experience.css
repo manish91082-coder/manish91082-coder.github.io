@@ -1504,17 +1504,18 @@
   font-size:13px;
   line-height:1.4;
 }
-.gs-field,
-.gs-toolbar input,
+.gs-field:not([type=checkbox]):not([type=radio]):not([type=hidden]),
+.gs-toolbar input:not([type=checkbox]):not([type=radio]):not([type=hidden]),
 .gs-toolbar select,
-.gs-form-grid input,
+.gs-form-grid input:not([type=checkbox]):not([type=radio]):not([type=hidden]),
 .gs-form-grid select,
 .gs-form-grid textarea,
-.gs-form-field input,
+.gs-form-field input:not([type=checkbox]):not([type=radio]):not([type=hidden]),
 .gs-form-field select,
 .gs-form-field textarea {
   font-size:14px;
   min-height:40px;
+  box-sizing:border-box;
 }
 .gs-table {
   font-size:12px;
@@ -1569,17 +1570,22 @@
   outline-offset:2px;
 }
 @media(max-width:760px) {
-  #gs-workspace-experience .gs-field,
-  #gs-workspace-experience .gs-toolbar input,
+  #gs-workspace-experience .gs-field:not([type=checkbox]):not([type=radio]):not([type=hidden]),
+  #gs-workspace-experience .gs-toolbar input:not([type=checkbox]):not([type=radio]):not([type=hidden]),
   #gs-workspace-experience .gs-toolbar select,
-  #gs-workspace-experience .gs-form-grid input,
+  #gs-workspace-experience .gs-form-grid input:not([type=checkbox]):not([type=radio]):not([type=hidden]),
   #gs-workspace-experience .gs-form-grid select,
   #gs-workspace-experience .gs-form-grid textarea,
-  #gs-workspace-experience .gs-form-field input,
+  #gs-workspace-experience .gs-form-field input:not([type=checkbox]):not([type=radio]):not([type=hidden]),
   #gs-workspace-experience .gs-form-field select,
-  #gs-workspace-experience .gs-form-field textarea {
+  #gs-workspace-experience .gs-form-field textarea,
+  #gs-workspace-experience .gs-reg-field input:not([type=checkbox]):not([type=radio]):not([type=hidden]),
+  #gs-workspace-experience .gs-reg-field select,
+  #gs-workspace-experience .gs-reg-field textarea,
+  #gs-workspace-experience .gs-reg-district-search {
     min-height:44px;
     font-size:16px;
+    box-sizing:border-box;
   }
   #gs-workspace-experience .gs-action,
   #gs-workspace-experience .gs-ops-page .gs-action,
