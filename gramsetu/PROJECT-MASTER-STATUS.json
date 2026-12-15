@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.15",
+  "status_version": "0.5.16",
   "status_date": "2026-12-15",
-  "overall_status": "FRONTEND_FIRST_COMPLETION_CHARTER_SAVED_ON_FEATURE_BRANCH; FE_00_ACTIVE; CURRENT_FRONTEND_IS_PREVIEW_NOT_COMPLETE; BACKEND_NOT_CONNECTED; PRODUCTION_READY_FALSE",
+  "overall_status": "FRONTEND_FIRST_COMPLETION_CHARTER_MERGED_MAIN_PR18; FE_00_ACTIVE; CURRENT_FRONTEND_IS_PREVIEW_NOT_COMPLETE; BACKEND_NOT_CONNECTED; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -180,10 +180,15 @@
       "branch": "gramsetu-frontend-first-completion-v1",
       "base_main_sha": "e04faa194e832dd8efb25155d065c9b2758fd199",
       "charter_commit": "0cf0189b63969f4d64931927e00ab30eaf833475",
-      "status": "CHARTER_ON_FEATURE_BRANCH_NOT_MERGED; FRONTEND_COMPLETION_NOT_ACCEPTED",
+      "status": "CHARTER_MERGED_MAIN; FRONTEND_COMPLETION_NOT_ACCEPTED",
       "current_phase": "FE-00_SCOPE_LOCK_AND_REPOSITORY_RECONCILIATION",
-      "next_action": "FE-01_ROUTE_COMPONENT_ACTION_AND_STATE_INVENTORY; FE-02_IMAGE_PLACEHOLDER_REGRESSION_AND_SERVICE_WORKER_MANIFEST_FRESHNESS"
-    }
+      "next_action": "FE-01_ROUTE_COMPONENT_ACTION_AND_STATE_INVENTORY; FE-02_IMAGE_PLACEHOLDER_REGRESSION_AND_SERVICE_WORKER_MANIFEST_FRESHNESS",
+      "pr": 18,
+      "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/18",
+      "merge_commit_sha": "b1fa5364c75021d5f5fa02bfc4feb9075dd0d125",
+      "merged_to_main": true
+    },
+    "latest_main_sha_after_frontend_first_charter": "b1fa5364c75021d5f5fa02bfc4feb9075dd0d125"
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -282,9 +287,9 @@
     {
       "id": "WS-PRODUCT",
       "name": "Consumer marketplace and product experience",
-      "status": "FRONTEND_FIRST_CHARTER_SAVED_ON_FEATURE_BRANCH; FE_00_ACTIVE; CURRENT_PUBLISHED_APP_IS_PREVIEW_AND_NOT_YET_COMPLETE",
+      "status": "FRONTEND_FIRST_CHARTER_MERGED_MAIN_PR18; FE_00_ACTIVE; CURRENT_PUBLISHED_APP_IS_PREVIEW_AND_NOT_YET_COMPLETE",
       "current_phase": "FE-00_SCOPE_LOCK_AND_REPOSITORY_RECONCILIATION",
-      "next_action": "Inventory all routes/tabs/actions/shared entities; correct image-placeholder regression and verify manifest freshness; then complete connected cross-role frontend journeys before backend."
+      "next_action": "Inventory all routes/tabs/actions/shared entities; finish the corrected image-placeholder QA and manifest freshness fix; then complete integrated cross-role frontend journeys before backend."
     },
     {
       "id": "WS-PLATFORM",
@@ -356,14 +361,12 @@
     "launch": "No public production transaction launch until security, privacy, legal, payment, fulfilment, support and E2E gates pass."
   },
   "current_blockers": [
-    "P2-004 owner-led manual acceptance remains pending: physical Android/iOS, WebKit/Safari, screen reader, keyboard/focus, reduced motion and touch-target review.",
-    "Production backend is not connected: auth, server-side registration intake, RBAC/RLS, private evidence storage and audit lifecycle remain unimplemented.",
-    "GramSetu V7 retry dispatcher run 49127602981 failed closed because no successful exact-SHA code preflight was found for checked-out SHA de804b37b552df716ab504d3154279592b9b7f7d. No retry batch was dispatched.",
-    "Image rights-cleared, seller-photo-verified and production-eligible image counts remain zero as recorded in existing project governance.",
-    "P2-004 owner-led manual acceptance remains pending: physical Android/iOS, Safari/WebKit, screen reader, keyboard/focus, Hindi readability, contrast, reduced motion and touch-target review.",
-    "Production backend is not connected: authenticated intake, server-side validation, RBAC/RLS, private evidence storage and audit lifecycle remain unimplemented.",
-    "Image rights-cleared, seller-photo-verified and production-eligible counts remain zero. All current visuals remain preview-only.",
-    "V7 retry dispatch remains independently blocked until an exact-main-SHA V7 Code Preflight succeeds; do not dispatch before that gate."
+    "Frontend completion remains unaccepted: all six workspaces need an exhaustive route/control audit and coherent cross-role journey evidence.",
+    "Open PR #17 image-placeholder test was corrected at head 6e770eab69689fef5d794deae023a8d108787e15; no new exact-head Desktop/Mobile QA result is visible yet. Do not merge until green.",
+    "Service-worker handler currently returns most JSON manifests cache-first; image-index data-only publishes may remain stale. FE-021 requires network-first revalidation plus offline cached fallback and browser regression evidence.",
+    "Role dashboards and registrations remain session/demo-only; no authenticated backend or server persistence is active in this first phase.",
+    "Manual Android/iOS, Safari/WebKit, screen-reader, keyboard/focus, reduced-motion, Hindi readability and touch-target acceptance remains outstanding.",
+    "Current catalogue images remain preview-only: rights-cleared, seller-photo-verified and production-eligible states remain zero in the last verified manifest."
   ],
   "next_execution": [
     "P2-004: perform owner-led manual UX acceptance on real Android/iOS and Safari/WebKit with keyboard, screen reader, focus, Devanagari readability, contrast, reduced-motion and touch-target checklist; record real findings, never synthetic pass.",
@@ -2023,7 +2026,7 @@
     "base_main_sha": "e04faa194e832dd8efb25155d065c9b2758fd199",
     "charter_path": "gramsetu/marketplace/FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md",
     "phase": "FE-00",
-    "state": "ACTIVE_ON_FEATURE_BRANCH",
+    "state": "CHARTER_MERGED_MAIN; EXECUTION_ACTIVE",
     "completion_accepted": false,
     "production_ready": false,
     "scope_includes": [
@@ -2060,9 +2063,12 @@
     ],
     "next_exact_actions": [
       "inventory every route, workspace tab, control, shared entity and existing test",
-      "fix the PR #17 test to target records explicitly known to use generated-category-illustration",
-      "test mutable manifest revalidation through the service worker",
+      "revalidate corrected PR #17 image-placeholder test at exact head and merge only after green Desktop/Mobile QA",
+      "fix mutable image/catalogue manifest freshness in the service worker with network-first plus offline fallback and regression tests",
       "implement cross-role end-to-end preview state in dependency order"
-    ]
+    ],
+    "pr": 18,
+    "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/18",
+    "merge_commit_sha": "b1fa5364c75021d5f5fa02bfc4feb9075dd0d125"
   }
 }
