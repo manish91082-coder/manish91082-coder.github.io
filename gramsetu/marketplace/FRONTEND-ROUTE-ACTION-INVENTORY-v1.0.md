@@ -1,18 +1,18 @@
 # GramSetu Frontend Route, Workspace and Control Inventory v1.0
 
 **Audit date:** 15 December 2026  
-**Audited application-code baseline:** `0e781b7f3e3ae1fe980d95586e44637143090d92` (the subsequent PR #19 changed only `sw.js`, browser tests and the QA workflow; `app.js` and `experience.js` were unchanged).  
-**Current main after PR #19:** `c71ad0254b046865a89aa829fc7aebe2ef5e1c78`.  
+**Audited application-code baseline:** `c2072f79626242a0964fec35c44621b341982f60` (main after PR #24).
+**Current main after PR #24:** `c2072f79626242a0964fec35c44621b341982f60`.
 **Canonical app:** `gramsetu/marketplace/`  
 **First delivery goal:** `FE-FIRST-01` in [Frontend-First Completion Charter](./FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md)  
-**State:** SOURCE INVENTORY COMPLETE; HUMAN TASK / CONTROL ACCEPTANCE IN PROGRESS  
+**State:** SOURCE INVENTORY UPDATED TO PR #24; CONTROL-BY-CONTROL ACCEPTANCE IN PROGRESS
 **This is not a production-readiness certification.**
 
 ---
 
 ## 1. Executive finding
 
-The current application is a substantial working UI preview. Source inspection confirms **6 role workspaces and exactly 46 registered workspace tabs**, with 17 public/dynamic route families, 5 multi-step registration types, an MP administrative master and a catalogue/image reference layer.
+The current application is a substantial working UI preview. Source inspection confirms **6 role workspaces and exactly 47 registered workspace tabs**, with 17 public/dynamic route families, 5 multi-step registration types, an MP administrative master and a catalogue/image reference layer.
 
 The primary gap is not a lack of screens. It is the absence of one connected, task-complete user journey across those screens:
 
@@ -52,7 +52,7 @@ The primary gap is not a lack of screens. It is the absence of one connected, ta
 
 Routes containing `:division`, `:id` or `:role/:tab` are parameterised. Their actual values must be tested from the canonical data rather than assumed from a single URL.
 
-### 2.2 Workspace tab inventory — exactly 46 tabs
+### 2.2 Workspace tab inventory — exactly 47 tabs
 
 Current route names and labels are read from the canonical `ROLES` map in `app.js`. The “current interaction” column describes the source implementation, not a production transaction.
 
@@ -60,50 +60,51 @@ Current route names and labels are read from the canonical `ROLES` map in `app.j
 |---:|---|---|---|---|
 | 1 | Customer | `overview` | Discovery links, area preference and saved/support counters | Shared profile preview, recommendations from valid reference data and links into one cart/order journey. |
 | 2 | Customer | `orders` | Empty live-order state and explanatory lifecycle | End-to-end demo order preview and a coherent tracking, cancellation/return and help timeline. |
-| 3 | Customer | `wishlist` | Session-only save/remove of catalogue references | Keep wishlist separate from cart; preserve selected product context, compare and recover after navigation. |
-| 4 | Customer | `addresses` | District/block/tehsil preference selector; no actual address collection | Safe locality selection, explicit serviceability result states and no false delivery promise. |
-| 5 | Customer | `support` | Session-only support-preview record | Contextual issue categories, linked demo order/product, SLA/explanation and Operations hand-off. |
-| 6 | Producer | `overview` | Profile, checklist, product-draft and location summaries | Shared producer profile, onboarding progress, task feed and cross-role product state. |
-| 7 | Producer | `profile` | Producer profile / registration preview | Full producer identity/activity/site draft, consent, evidence checklist and review summary. |
-| 8 | Producer | `application` | Multi-step producer registration wizard | Complete draft/review/validation/return path; explicit non-submission until secure API exists. |
-| 9 | Producer | `products` | Product draft preview and catalogue reference comparison | Product family → exact SKU/form → specification → media evidence → seller/ownership relation. |
-| 10 | Producer | `orders` | Empty real-order feed and attribution explanation | Shared order attribution view after the demo seller order advances; no fabricated producer payee. |
-| 11 | Producer | `settlements` | Readiness checklist, no amounts or payment records | Explain attribution, invoice, deductions, reconciliation and approval without invented amounts. |
-| 12 | Producer | `verification` | Identity, organisation, site, activity, compliance and consent checklist | Evidence matrix, request-more-information state, reviewer rationale and audit preview. |
-| 13 | Seller | `overview` | Listing/inventory/order counters and release checklist | Shared seller workspace dashboard tied to product drafts, listing gates and fulfilment scenario. |
-| 14 | Seller | `application` | Multi-step seller registration wizard | Seller authority, business/site, consent and evidence validation with review summary. |
-| 15 | Seller | `products` | Listing draft/review gate cards | Manage seller-owned product listings, media, approval states and exact SKU relationship. |
-| 16 | Seller | `add-product` | Local product draft form | Guided SKU/specification/variant/media flow, validation and recoverable draft review. |
-| 17 | Seller | `inventory` | Synthetic stock row with local quantity +/- controls | Lot/batch, location, expiry, reserved/available/blocked states, movement reason and audit preview; synthetic quantities always labelled. |
-| 18 | Seller | `orders` | Synthetic order scenario with next-stage/exception actions | Seller acceptance, pick/pack, handover and exceptions linked to one shared order-preview ID. |
-| 19 | Seller | `service-area` | Area preference/serviceability explanation | Proposed service area vs verified coverage, capability/capacity and no false serviceability. |
-| 20 | Seller | `billing` | Invoice/payment/refund/settlement readiness with no live figures | Invoice snapshot and finance workflow preview; no fabricated rates, payable values or tax treatment. |
-| 21 | Partner | `overview` | Service task, coverage and training summaries | Shared assignments and capacity view across logistics/Operations. |
-| 22 | Partner | `application` | Partner registration wizard | Capability, operating site, service model, consent and evidence readiness. |
-| 23 | Partner | `delivery-application` | Delivery-partner registration wizard | Delivery-specific role, vehicle/capacity and compliance checklist; no personal documents in static demo. |
-| 24 | Partner | `tasks` | Session task progression and exception controls | Accept/decline, assign, pickup, in-progress, handover, failed and complete preview linked to order. |
-| 25 | Partner | `coverage` | District/block/tehsil coverage preference and capability | Proposed vs approved service territory, operational capacity and conflict/pending explanation. |
-| 26 | Partner | `deliveries` | Delivery/handover proof checklist preview | Pickup/hand-over events, proof checklist, exception and customer tracking linked to the same demo order. |
-| 27 | Partner | `settlement` | No payment data; service-payment readiness | Explain job completion, partner share/contract, invoice and reconciliation without invented money. |
-| 28 | Partner | `training` | Training checklist toggles | Structured role-specific modules, progress, knowledge checks and safety reminders; preview only. |
-| 29 | Franchise | `overview` | Territory/application/operation metrics with no live allocation | Territory proposal summary, coverage readiness and linked application/task state. |
-| 30 | Franchise | `territories` | Six service-level territory cards | Cascading state/division/district/block/village selection, hierarchy, overlap warnings and approval gate. |
-| 31 | Franchise | `application` | Multi-step franchise application wizard | Applicant, service model, site, team/capacity, requested territory, checklist and review timeline. |
-| 32 | Franchise | `operations` | Operating-model preview | Local collection, storage, fulfilment, delivery, support and SLA task view. |
-| 33 | Franchise | `billing` | Commercial terms not set; no live amount | Explicit pending terms, cost/revenue model placeholders and finance/legal review states; no fee/ROI promises. |
-| 34 | Franchise | `training` | Training preview | Operating standard, territory responsibilities, customer protection and escalation modules. |
-| 35 | Operations | `overview` | Control-room metrics, sample queues and release guardrails | One queue dashboard backed by shared demo entities, filters, ownership and event activity. |
-| 36 | Operations | `verification` | Synthetic producer/seller/delivery applicant review cards | Review individual evidence dimensions, request information, hold and record reviewer rationale. |
-| 37 | Operations | `catalogue` | 24-record page, search/division filter, evidence-request/hold preview | Complete SKU/source reconciliation, moderation, duplicate/merge and listing-readiness review. |
-| 38 | Operations | `legacy-images` | 584 legacy hosted preview gallery with search/filter/load-more | Preserve review-only boundary; show provenance/QA/licence/match and never publish a preview by gallery selection. |
-| 39 | Operations | `orders` | Three synthetic order scenarios, stage and exception actions | Same shared demo order as seller, partner and customer; show sub-orders and all timeline events. |
-| 40 | Operations | `logistics` | Synthetic tasks, assignment/handover/exception | Territory, capacity, task queue, route placeholder, proof and failed-delivery handling. |
-| 41 | Operations | `finance` | No live balances; checklist and session-only review mark | Reconciliation/settlement readiness, exceptions, immutable financial-event preview and approval boundary. |
-| 42 | Operations | `partners` | Synthetic partner capability/evidence review and six-tier model | Linked partner/franchise application, area proposal, capacity and human decision. |
-| 43 | Operations | `ai` | AI assistance capability plan and synthetic suggestions | Evidence-linked suggestion queue, confidence/limitations, human disposition and audit trail. |
-| 44 | Operations | `audit` | Session-only event view/clear in demo state | Shared event timeline with actor/role/entity/action/time and append-only semantics in future backend. |
-| 45 | Operations | `media-review` | 28 existing QA previews + 12 V2.6 candidates, filters and image details | One accurate review model across source, exact-SKU match, product form, decode, rights, seller photo and human decision. |
-| 46 | Operations | `system` | MP administrative reference master, regional theme and settings | Version/source/refresh visibility, data integrity, role/configuration preview and no live permission change. |
+| 3 | Customer | `cart` | Multi-item session-only Cart Preview, unique reference lines, quantity/remove, MP area preference and `DEMO ORDER PREVIEW · NOT SUBMITTED`; no active offer, seller price, stock, serviceability, reservation or payment | Connect its references to the shared demo journey and Customer tracking/cancel/return/support preview. |
+| 4 | Customer | `wishlist` | Session-only save/remove of catalogue references | Keep wishlist separate from cart; preserve selected product context, compare and recover after navigation. |
+| 5 | Customer | `addresses` | District/block/tehsil preference selector; no actual address collection | Safe locality selection, explicit serviceability result states and no false delivery promise. |
+| 6 | Customer | `support` | Session-only support-preview record | Contextual issue categories, linked demo order/product, SLA/explanation and Operations hand-off. |
+| 7 | Producer | `overview` | Profile, checklist, product-draft and location summaries | Shared producer profile, onboarding progress, task feed and cross-role product state. |
+| 8 | Producer | `profile` | Producer profile / registration preview | Full producer identity/activity/site draft, consent, evidence checklist and review summary. |
+| 9 | Producer | `application` | Multi-step producer registration wizard | Complete draft/review/validation/return path; explicit non-submission until secure API exists. |
+| 10 | Producer | `products` | Product draft preview and catalogue reference comparison | Product family → exact SKU/form → specification → media evidence → seller/ownership relation. |
+| 11 | Producer | `orders` | Empty real-order feed and attribution explanation | Shared order attribution view after the demo seller order advances; no fabricated producer payee. |
+| 12 | Producer | `settlements` | Readiness checklist, no amounts or payment records | Explain attribution, invoice, deductions, reconciliation and approval without invented amounts. |
+| 13 | Producer | `verification` | Identity, organisation, site, activity, compliance and consent checklist | Evidence matrix, request-more-information state, reviewer rationale and audit preview. |
+| 14 | Seller | `overview` | Listing/inventory/order counters and release checklist | Shared seller workspace dashboard tied to product drafts, listing gates and fulfilment scenario. |
+| 15 | Seller | `application` | Multi-step seller registration wizard | Seller authority, business/site, consent and evidence validation with review summary. |
+| 16 | Seller | `products` | Listing draft/review gate cards | Manage seller-owned product listings, media, approval states and exact SKU relationship. |
+| 17 | Seller | `add-product` | Local product draft form | Guided SKU/specification/variant/media flow, validation and recoverable draft review. |
+| 18 | Seller | `inventory` | Synthetic stock row with local quantity +/- controls | Lot/batch, location, expiry, reserved/available/blocked states, movement reason and audit preview; synthetic quantities always labelled. |
+| 19 | Seller | `orders` | Synthetic order scenario with next-stage/exception actions | Seller acceptance, pick/pack, handover and exceptions linked to one shared order-preview ID. |
+| 20 | Seller | `service-area` | Area preference/serviceability explanation | Proposed service area vs verified coverage, capability/capacity and no false serviceability. |
+| 21 | Seller | `billing` | Invoice/payment/refund/settlement readiness with no live figures | Invoice snapshot and finance workflow preview; no fabricated rates, payable values or tax treatment. |
+| 22 | Partner | `overview` | Service task, coverage and training summaries | Shared assignments and capacity view across logistics/Operations. |
+| 23 | Partner | `application` | Partner registration wizard | Capability, operating site, service model, consent and evidence readiness. |
+| 24 | Partner | `delivery-application` | Delivery-partner registration wizard | Delivery-specific role, vehicle/capacity and compliance checklist; no personal documents in static demo. |
+| 25 | Partner | `tasks` | Session task progression and exception controls | Accept/decline, assign, pickup, in-progress, handover, failed and complete preview linked to order. |
+| 26 | Partner | `coverage` | District/block/tehsil coverage preference and capability | Proposed vs approved service territory, operational capacity and conflict/pending explanation. |
+| 27 | Partner | `deliveries` | Delivery/handover proof checklist preview | Pickup/hand-over events, proof checklist, exception and customer tracking linked to the same demo order. |
+| 28 | Partner | `settlement` | No payment data; service-payment readiness | Explain job completion, partner share/contract, invoice and reconciliation without invented money. |
+| 29 | Partner | `training` | Training checklist toggles | Structured role-specific modules, progress, knowledge checks and safety reminders; preview only. |
+| 30 | Franchise | `overview` | Territory/application/operation metrics with no live allocation | Territory proposal summary, coverage readiness and linked application/task state. |
+| 31 | Franchise | `territories` | Six service-level territory cards | Cascading state/division/district/block/village selection, hierarchy, overlap warnings and approval gate. |
+| 32 | Franchise | `application` | Multi-step franchise application wizard | Applicant, service model, site, team/capacity, requested territory, checklist and review timeline. |
+| 33 | Franchise | `operations` | Operating-model preview | Local collection, storage, fulfilment, delivery, support and SLA task view. |
+| 34 | Franchise | `billing` | Commercial terms not set; no live amount | Explicit pending terms, cost/revenue model placeholders and finance/legal review states; no fee/ROI promises. |
+| 35 | Franchise | `training` | Training preview | Operating standard, territory responsibilities, customer protection and escalation modules. |
+| 36 | Operations | `overview` | Control-room metrics, sample queues and release guardrails | One queue dashboard backed by shared demo entities, filters, ownership and event activity. |
+| 37 | Operations | `verification` | Synthetic producer/seller/delivery applicant review cards | Review individual evidence dimensions, request information, hold and record reviewer rationale. |
+| 38 | Operations | `catalogue` | 24-record page, search/division filter, evidence-request/hold preview | Complete SKU/source reconciliation, moderation, duplicate/merge and listing-readiness review. |
+| 39 | Operations | `legacy-images` | 584 legacy hosted preview gallery with search/filter/load-more | Preserve review-only boundary; show provenance/QA/licence/match and never publish a preview by gallery selection. |
+| 40 | Operations | `orders` | Three synthetic order scenarios, stage and exception actions | Same shared demo order as seller, partner and customer; show sub-orders and all timeline events. |
+| 41 | Operations | `logistics` | Synthetic tasks, assignment/handover/exception | Territory, capacity, task queue, route placeholder, proof and failed-delivery handling. |
+| 42 | Operations | `finance` | No live balances; checklist and session-only review mark | Reconciliation/settlement readiness, exceptions, immutable financial-event preview and approval boundary. |
+| 43 | Operations | `partners` | Synthetic partner capability/evidence review and six-tier model | Linked partner/franchise application, area proposal, capacity and human decision. |
+| 44 | Operations | `ai` | AI assistance capability plan and synthetic suggestions | Evidence-linked suggestion queue, confidence/limitations, human disposition and audit trail. |
+| 45 | Operations | `audit` | Session-only event view/clear in demo state | Shared event timeline with actor/role/entity/action/time and append-only semantics in future backend. |
+| 46 | Operations | `media-review` | 28 existing QA previews + 12 V2.6 candidates, filters and image details | One accurate review model across source, exact-SKU match, product form, decode, rights, seller photo and human decision. |
+| 47 | Operations | `system` | MP administrative reference master, regional theme and settings | Version/source/refresh visibility, data integrity, role/configuration preview and no live permission change. |
 
 ## 3. Source-backed data already available to prefill
 
@@ -181,22 +182,22 @@ Do not enable payment or create a real order in this frontend-only phase.
 | P1 | FE-01I | Full Safari/WebKit and real Android/iOS use not yet accepted | Manual device testing and WebKit run after Chromium journeys settle | Recorded device/browser findings, closed or explicitly accepted. |
 | P1 | FE-01J | Shared renderer lacks fully evidenced keyboard/screen-reader task journey | Audit focus order, dialogs, table semantics, Hindi readability and touch targets | Axe plus documented manual screen-reader/keyboard checks. |
 
-## 6. Implementation order from this audit
+## 6. Updated implementation order (15 December 2026)
 
-1. **FE-01: lock this inventory and action matrix.** Keep 46 tabs and existing public URLs stable while identifying single ownership for each screen and control.
-2. **FE-02: complete image and data reliability.** Finish PR #17's generated placeholder regression only after exact-head QA; finish service-worker manifest revalidation in PR #19; verify every active image source and fallback.
-3. **FE-03: converge workspace rendering and route state.** Remove the duplicate renderer only after route parity tests cover all 46 tabs.
-4. **FE-04: create one shared demo entity/event model.** Begin with the cross-role product/order/task scenario and wire each role/Operations page to it.
-5. **FE-05: finish customer purchase journey as a safe demo.** Add cart, checkout review, order preview and tracking without live payments or orders.
-6. **FE-06: complete producer and seller listing/product/SKU journeys.**
-7. **FE-07: complete partner/delivery and franchise territory journeys.**
-8. **FE-08: complete Operations/Admin control room with shared queues and linked cases.**
-9. **FE-09: full route/control regression, accessibility, offline and human-condition acceptance.**
-10. **FE-10: exact SHA release verification and owner sign-off.**
+1. **FE-01 foundation (merged):** PR #22 canonical workspace body, PR #23 shared `DEMO-JOURNEY-001`, PR #19 network-first mutable JSON cache and PR #21 truthful record-specific image placeholders.
+2. **FE-02 Customer Cart Preview (merged):** PR #24 separate multi-item session cart and explicitly non-submitted checkout review; exact-head Desktop + Mobile Chromium 138/138 passed.
+3. **FE-03 Customer lifecycle:** connect cart IDs/quantities to the shared demo journey and complete non-submitted event timeline, tracking, cancellation/return, support and recovery.
+4. **FE-04 Producer/Seller:** product family → exact SKU → variant/specification → media evidence → listing draft → seller review/inventory readiness, all demo-only.
+5. **FE-05 Partner/Delivery and Franchise:** shared tasks, coverage/capacity, collection/handover/exception and territory/agreement-readiness previews.
+6. **FE-06 Operations/Admin:** shared queues, linked cases, reviewer rationale, timelines, logistics/finance readiness and audit/reset.
+7. **FE-07 route/control certification:** 17 public/dynamic route families, 47 workspace tabs, five registrations, all primary/secondary controls, errors, empty states and recovery.
+8. **FE-08 real-world conditions:** offline/slow network, performance, keyboard/focus, Hindi/Devanagari, reduced motion, touch, physical devices and WebKit.
+9. **FE-09 owner acceptance and frontend sign-off.** Only after FE-G01..FE-G14 acceptance and a separate approval may backend planning start.
+
 
 ## 7. Definition of audit completion
 
-This document records a source-backed route inventory. It does **not** claim that all 46 tabs, controls, business journeys or production features are complete.
+This document records a source-backed route inventory. It does **not** claim that all 47 tabs, controls, business journeys or production features are complete.
 
 Audit follow-up must add:
 - unique route IDs and owner component for every public page/tab;
@@ -207,3 +208,21 @@ Audit follow-up must add:
 - accessibility and human test evidence.
 
 **Next execution point:** FE-01A through FE-01D, with FE-021 merged through PR #19 (main commit `c71ad0254b046865a89aa829fc7aebe2ef5e1c78`; source run `49513649859`, 130 passed, artifact `16865463089`). Exact live Pages acceptance is still being checked. The next user-visible feature should be a shared customer→seller→Operations→partner→customer scenario, not a visual-only redesign.
+
+
+
+## Authoritative frontend checkpoint — 15 December 2026 (PR #23 + PR #24)
+
+This section supersedes older execution notes that predate the shared journey and customer Cart Preview merges.
+
+- **Canonical repository:** `manish91082-coder/manish91082-coder.github.io`; application `gramsetu/marketplace/`.
+- **Current main SHA:** `c2072f79626242a0964fec35c44621b341982f60`.
+- **PR #23 shared journey:** merged at `4a1c847e78442e919b63e104dc3b604bfffbb858`; exact-head run [49519518946](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49519518946) passed 136/136 Desktop + Mobile Chromium tests; artifact [16867303620](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49519518946/artifacts/16867303620).
+- **PR #24 Customer Cart Preview:** [merged PR](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/24), branch head `b43962e49c7549a351ca38e416284f5f47a96679`, merge SHA `c2072f79626242a0964fec35c44621b341982f60`. Exact-head run [49525193777](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49525193777) passed 138/138; artifact [16871980193](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49525193777/artifacts/16871980193).
+- **Merge-SHA Pages deployment:** [run 49526329518](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526329518) SUCCESS on exact SHA `c2072f79626242a0964fec35c44621b341982f60`.
+- **Exact-main source QA:** [run 49526332487](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332487), in progress when this checkpoint was recorded.
+- **Exact-deployed-live Pages QA:** [run 49526332646](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332646), exact deployment and public asset smoke-check passed; Desktop + Mobile browser suite was in progress when this checkpoint was recorded.
+- **Current frontend surface:** 6 workspaces / 47 tabs (Customer 6, Producer 7, Seller 8, Partner 8, Franchise 6, Operations/Admin 12); 17 public/dynamic route families; 5 five-step registration journeys; MP administrative master 55 districts / 313 blocks / 445 sub-districts.
+- **Cart boundary:** catalogue reference IDs + requested quantities + district/block/sub-district preference only, in browser `sessionStorage`; separate from wishlist; no authorised offer/price/live stock/serviceability, no reservation, no actual order or payment. Review is explicitly `DEMO ORDER PREVIEW · NOT SUBMITTED`.
+- **Next execution:** connect cart references into the PR23 shared session-only journey; implement Customer event timeline/tracking/cancel/return/support; then complete Producer/Seller and Partner/Franchise/Operations workflows and all-controls matrix.
+- **Never enable:** backend/API/DB writes, authentication, real registration/KYC intake, live price/stock/serviceability, checkout/payment, actual order, payout/refund, courier, notification or production AI in this frontend phase. Keep `production_ready=false`.
