@@ -78,7 +78,7 @@ function shell(content,path){
  <footer class="site-footer"><div class="footer-inner">
   <div class="footer-brand"><a class="brand" href="#/"><span class="brand-emblem"><img class="brand-logo-image" src="./icon.svg" alt="" width="48" height="48"></span><span class="brand-copy"><strong style="color:#fff">Gram<span>Setu</span></strong><small style="color:#C8D7D7">मध्य प्रदेश का अपना बाज़ार</small></span></a><p>गाँव, शहर, स्थानीय स्वाद, कला और हुनर को पहचान, प्रमाण और बाज़ार से जोड़ने का मंच।</p></div>
   <div class="footer-col"><b>खोजें</b>${nav("browse/village-origin","गाँव के उत्पाद")}${nav("browse/local-food","खास स्वाद")}${nav("browse/arts-crafts","कला और हैंडलूम")}${nav("districts","जिला निर्देशिका")}</div>
-  <div class="footer-col"><b>जुड़ें</b>${nav("join","सभी पंजीकरण")}${nav("apply/producer","उत्पादक आवेदन")}${nav("apply/seller","विक्रेता आवेदन")}${nav("apply/partner","स्थानीय सेवा पार्टनर")}${nav("apply/delivery","डिलीवरी पार्टनर")}${nav("apply/franchise","फ्रेंचाइज़ आवेदन")}${nav("workspaces","डैशबोर्ड")}</div>
+  <div class="footer-col"><b>जुड़ें</b>${nav("join","सभी पंजीकरण")}${nav("apply/producer","उत्पादक आवेदन")}${nav("apply/seller","विक्रेता आवेदन")}${nav("sellers","विक्रेता निर्देशिका")}${nav("apply/partner","स्थानीय सेवा पार्टनर")}${nav("apply/delivery","डिलीवरी पार्टनर")}${nav("apply/franchise","फ्रेंचाइज़ आवेदन")}${nav("workspaces","डैशबोर्ड")}</div>
   <div class="footer-col"><b>सहायता</b>${nav("verification","सत्यापन")}${nav("about","हमारे बारे में")}${nav("help","मदद केंद्र")}${nav("policies","सुरक्षा और नीतियाँ")}${nav("ai","AI सहायता")}</div>
  </div><div class="footer-bottom"><span>© GramSetu · Madhya Pradesh</span><span>Clickable UI preview · वास्तविक ऑर्डर/भुगतान सक्रिय नहीं</span></div></footer>
  <nav class="mobile-bottom-nav" aria-label="मोबाइल शॉर्टकट"><a href="#/" class="active"><span class="nav-ico">⌂</span>होम</a><a href="#/browse/village-origin"><span class="nav-ico">⌕</span>खोजें</a><button data-action="voice"><span class="nav-ico">🎙️</span>बोलें</button><a href="#/workspaces"><span class="nav-ico">▦</span>डैशबोर्ड</a><a href="#/help"><span class="nav-ico">?</span>मदद</a></nav>`;
@@ -248,7 +248,53 @@ function district(r){
  <p class="locality-coverage-note">यहाँ केवल exact district-name matches हैं। क्षेत्रीय, क्लस्टर, multi-locality और location-to-confirm references को इस जिले में auto-assign नहीं किया गया है। खाली परिणाम का मतलब स्थानीय उत्पादक/उत्पाद का न होना नहीं है।</p>
  ${catalogueResults(list,"district",r.params)}</div>`;
 }
-function producers(){const a=[["🌾","किसान और FPO","खेती, फसल और कृषि आधारित उत्पाद"],["👩🏽‍🌾","महिला SHG","समूह के खाद्य, घरेलू और handmade उत्पाद"],["🏺","कारीगर","कला, मिट्टी, लकड़ी और धातु"],["🧵","बुनकर","हैंडलूम और वस्त्र"],["🏭","छोटे निर्माता","processing और packaging"],["👤","व्यक्तिगत उद्यमी","अपने नाम से काम करने वाले पात्र व्यक्ति"]];return `<div class="page-shell">${header("PRODUCER NETWORK","जो बनाते हैं, वे खुद जुड़ें","कोई भी पात्र व्यक्ति या संगठन आवेदन कर सकता है। आवेदन अपने आप seller approval नहीं है।")}<div class="feature-grid">${a.map(x=>`<div class="feature-card"><span class="feature-icon">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("")}</div><div class="panel"><h3>जुड़ने के चार कदम</h3><div class="steps-grid">${[["01","प्रकार चुनें","व्यक्ति, SHG, FPO या व्यवसाय"],["02","जगह बताएँ","गाँव, शहर और जिला"],["03","काम बताएँ","उगाना, बनाना, प्रोसेस, पैक"],["04","जाँच पूरी करें","प्रमाण और consent review"]].map(x=>`<div class="step-card"><span class="step-number">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p></div>`).join("")}</div><div class="hero-actions"><a class="primary-button" href="#/apply/producer">उत्पादक आवेदन खोलें</a><a class="secondary-button" href="#/verification">जाँच कैसे होगी?</a></div></div>${notice("यह public UI demo है। अभी Aadhaar, बैंक या निजी दस्तावेज़ न दें; server submission सक्रिय नहीं है।")}</div>`}
+function publicProfileDirectoryPage(kind){
+ const producer=kind==="producer";
+ const title=producer?"उत्पादक निर्देशिका":"विक्रेता निर्देशिका";
+ const scope=producer?"किसान, FPO, SHG, कारीगर, बुनकर और निर्माता":"दुकान, उत्पाद-विक्रेता, निर्माता और अधिकृत वितरण से जुड़े व्यवसाय";
+ const route=producer?"producer":"seller";
+ const apply=producer?"apply/producer":"apply/seller";
+ const other=producer?"sellers":"producers";
+ const otherTitle=producer?"विक्रेता निर्देशिका देखें":"उत्पादक निर्देशिका देखें";
+ const count=0;
+ return `<div class="page-shell gs-public-directory" data-testid="${route}-public-directory" data-directory-state="EMPTY_UNTIL_CONSENTED_VERIFIED_RECORDS">
+  ${header(producer?"PRODUCER NETWORK":"SELLER NETWORK",title,scope+" की public profiles तभी दिखाई जाएँगी जब संबंधित व्यक्ति/संस्था स्पष्ट public consent दे और आवश्यक human verification तथा publication review पूरा हो।")}
+  <section class="gs-public-directory-intro">
+   <div class="gs-public-directory-copy">
+    <p class="section-kicker">PUBLIC DIRECTORY · TRUST FIRST</p>
+    <h2>${producer?"जो बनाते हैं, उनकी पहचान प्रमाण के साथ।":"जो बेचते हैं, उनकी पहचान और अधिकार की जाँच के बाद।"}</h2>
+    <p>यह सार्वजनिक निर्देशिका अभी प्रारंभिक अवस्था में है। वर्तमान public dataset में कोई consented और verified ${producer?"producer":"seller"} profile प्रकाशित नहीं है। इसलिए यहाँ काल्पनिक नाम, sample लोग, नकली rating या verified badge नहीं दिखाए जाते।</p>
+    <div class="gs-public-directory-status" role="status">
+     <span><b>0</b><small>प्रकाशित verified profiles</small></span>
+     <span><b>NOT CONNECTED</b><small>सुरक्षित profile publication service</small></span>
+     <span><b>HUMAN REVIEW</b><small>अंतिम verification और publication</small></span>
+    </div>
+   </div>
+   <div class="gs-public-directory-boundary">
+    <span class="gs-public-directory-mark" aria-hidden="true">${producer?"🌾":"🏪"}</span>
+    <b>अभी कोई public profile उपलब्ध नहीं</b>
+    <p>इसका अर्थ यह नहीं कि मध्य प्रदेश में producer या seller नहीं हैं। इसका अर्थ है कि इस frontend में दिखाने योग्य consented, verified और प्रकाशित profile record उपलब्ध नहीं है।</p>
+    <a class="primary-button" href="#/${apply}">${producer?"उत्पादक आवेदन शुरू करें":"विक्रेता आवेदन शुरू करें"}</a>
+    <a class="secondary-button" href="#/${other}">${otherTitle}</a>
+   </div>
+  </section>
+  <section class="gs-public-profile-process">
+   <div class="section-head-row"><div><p class="section-kicker">PROFILE PUBLISHING GATES</p><h2 class="section-title">किसी profile को public कब दिखाया जाएगा?</h2></div></div>
+   <div class="gs-public-profile-gates">
+    ${[
+      ["01","स्वैच्छिक public consent","व्यक्ति/संस्था को अलग से पता हो कि कौन-सी जानकारी सार्वजनिक होगी।"],
+      ["02","पहचान और अधिकार की जाँच","आवेदक और प्रतिनिधि के अधिकार की मानवीय समीक्षा।"],
+      ["03","काम और स्थान के प्रमाण","उत्पादन/व्यवसाय गतिविधि और locality को उपयुक्त प्रमाण से जाँचना।"],
+      ["04","अंतिम public-field review","केवल अनुमत, गैर-संवेदनशील जानकारी प्रकाशित करना; private evidence कभी नहीं।"]
+    ].map(item=>`<article class="gs-public-profile-gate"><span>${item[0]}</span><div><b>${item[1]}</b><p>${item[2]}</p></div></article>`).join("")}
+   </div>
+  </section>
+  <div class="notice-panel"><strong>महत्वपूर्ण सीमा:</strong> आवेदन करना, local profile draft सहेजना या catalogue में product reference होना public profile, identity verification, origin approval, seller activation या publication का प्रमाण नहीं है।</div>
+  <div class="gs-public-directory-actions"><a class="secondary-button" href="#/verification">सत्यापन प्रक्रिया पढ़ें</a><a class="secondary-button" href="#/join">सभी जुड़ने के विकल्प</a></div>
+ </div>`;
+}
+function producers(){return publicProfileDirectoryPage("producer");}
+function sellers(){return publicProfileDirectoryPage("seller");}
 function verification(){return `<div class="page-shell">${header("TRUST AND VERIFICATION","हर उत्पाद की सही पहचान कैसे होगी?","व्यक्ति, उत्पाद, जगह, स्थानीय पहचान और बिक्री की अनुमति अलग-अलग जाँची जाएगी।")}<div class="steps-grid">${[["01","कौन बना रहा है?","व्यक्ति/संगठन की पहचान"],["02","कहाँ काम होता है?","गाँव, शहर या workshop"],["03","क्या काम होता है?","उगाना, बनाना, प्रोसेस, पैक"],["04","उत्पाद कैसा है?","सामग्री, pack, मात्रा, नियम"],["05","तस्वीर किसकी है?","exact product, source और rights"],["06","बेचने की तैयारी?","कीमत, stock और delivery"],["07","किसने जाँचा?","reviewer, प्रमाण और कारण"],["08","कब दोबारा जाँच?","expiry और re-verification"]].map(x=>`<div class="step-card"><span class="step-number">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p></div>`).join("")}</div>${notice("Seller verified होने से हर SKU verified नहीं होता। Locality या नाम से GI claim नहीं बनता। AI मदद करेगा, consequential approvals जिम्मेदार reviewer करेगा।")}</div>`}
 function franchise(){const a=[["01","राज्य स्तर","राज्य समन्वय"],["02","क्षेत्र / डिवीजन","कई जिलों का coordination"],["03","जिला पार्टनर","seller और सेवा नेटवर्क"],["04","तहसील / ब्लॉक","collection और fulfilment"],["05","गाँव / वार्ड / स्टोर","स्थानीय बिक्री और सहायता"],["06","कलेक्शन / डिलीवरी","pickup और last mile"]];return `<div class="page-shell">${header("LOCAL FRANCHISE NETWORK","अपने क्षेत्र में GramSetu का काम सँभालें","फ्रेंचाइज़ मॉडल का आधार असली सेवा, क्षमता और जिम्मेदारी होगी। यह recruitment या downline scheme नहीं है।")}<div class="franchise-hero"><h2>स्थानीय काम · स्पष्ट जिम्मेदारी · सही हिसाब</h2><p>हर क्षेत्र में कौन-सी सेवा होगी, कितनी capacity है और customer support कौन करेगा, यह आवेदन और समीक्षा में तय होगा।</p><div class="hero-actions"><a class="primary-button" href="#/apply/franchise">फ्रेंचाइज़ आवेदन</a><a class="secondary-button" href="#/apply/partner">स्थानीय पार्टनर</a></div></div><div class="territory-grid" style="margin-top:18px">${a.map(x=>`<div class="territory-card"><span class="level">स्तर ${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("")}</div>${notice("Franchise fee, deposit, royalty, commission, exclusivity और income claim अभी तय नहीं। Owner input, unit economics और legal review जरूरी है।")}</div>`}
 function workspaces(){return `<div class="page-shell">${header("एक मंच · अलग काम","आप कौन-सा काम करना चाहते हैं?","हर भूमिका का अपना dashboard और अंदर के pages होंगे। अभी login के बिना केवल UI preview खुलता है।")}<div class="feature-grid">${Object.entries(ROLES).map(([id,r])=>`<a class="feature-card" href="#/workspace/${id}"><span class="feature-icon">${r.icon}</span><h3>${r.title}</h3><p>${r.intro}</p><span class="pill demo">डेमो खोलें →</span></a>`).join("")}</div>${notice("Login अभी जुड़ा नहीं है। ये role screens केवल product UX देखने के लिए हैं।")}</div>`}
@@ -351,6 +397,7 @@ function render(){
  else if(p==="/district")c=district(r);
  else if(p.startsWith("/product/"))c=product(decodeURIComponent(p.split("/")[2]||""));
  else if(p==="/producers")c=producers();
+ else if(p==="/sellers")c=sellers();
  else if(p==="/verification")c=verification();
  else if(p==="/franchise")c=franchise();
  else if(p==="/join")c=joinPage();
