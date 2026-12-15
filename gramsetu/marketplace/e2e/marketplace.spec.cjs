@@ -303,7 +303,8 @@ test("mobile workspace fields are tap-safe and reduced-motion preference is resp
     matches:window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     transition:getComputedStyle(document.querySelector("#gs-workspace-experience .gs-action")).transitionDuration
   }));
-  expect(reduced.matches).toBeTruthy();\n  expect(parseFloat(reduced.transition)).toBeLessThanOrEqual(0.00001);
+  expect(reduced.matches).toBeTruthy();
+  expect(parseFloat(reduced.transition)).toBeLessThanOrEqual(0.00001);
 });
 test("one demo journey connects producer, seller, operations, customer, partner and franchise workspaces", async ({ page }) => {
   await openApp(page);
