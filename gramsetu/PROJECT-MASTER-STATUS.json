@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.16",
+  "status_version": "0.5.17",
   "status_date": "2026-12-15",
-  "overall_status": "FRONTEND_FIRST_COMPLETION_CHARTER_MERGED_MAIN_PR18; FE_00_ACTIVE; CURRENT_FRONTEND_IS_PREVIEW_NOT_COMPLETE; BACKEND_NOT_CONNECTED; PRODUCTION_READY_FALSE",
+  "overall_status": "FRONTEND_FIRST_CHARTER_MERGED_MAIN; ROUTE_ACTION_INVENTORY_ON_FEATURE_BRANCH; FE_01_SOURCE_AUDIT_ACTIVE; FRONTEND_COMPLETION_NOT_ACCEPTED; BACKEND_NOT_CONNECTED; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -287,9 +287,9 @@
     {
       "id": "WS-PRODUCT",
       "name": "Consumer marketplace and product experience",
-      "status": "FRONTEND_FIRST_CHARTER_MERGED_MAIN_PR18; FE_00_ACTIVE; CURRENT_PUBLISHED_APP_IS_PREVIEW_AND_NOT_YET_COMPLETE",
-      "current_phase": "FE-00_SCOPE_LOCK_AND_REPOSITORY_RECONCILIATION",
-      "next_action": "Inventory all routes/tabs/actions/shared entities; finish the corrected image-placeholder QA and manifest freshness fix; then complete integrated cross-role frontend journeys before backend."
+      "status": "FRONTEND_FIRST_ACTIVE; FE_01_ROUTE_AND_STATE_AUDIT_IN_PROGRESS; SIX_WORKSPACES_46_TABS_INVENTORIED; SHARED_CROSS_ROLE_STATE_AND_CART_PREVIEW_GAPS_CONFIRMED",
+      "current_phase": "FE-01_SOURCE_ROUTE_ACTION_AND_STATE_AUDIT",
+      "next_action": "Complete single-renderer ownership, shared demo state, cart/checkout preview and every tab/control acceptance in dependency order. Keep all transactions preview-only."
     },
     {
       "id": "WS-PLATFORM",
@@ -2062,13 +2062,20 @@
       "all current images remain preview-only until independent rights and seller-source gates pass"
     ],
     "next_exact_actions": [
-      "inventory every route, workspace tab, control, shared entity and existing test",
-      "revalidate corrected PR #17 image-placeholder test at exact head and merge only after green Desktop/Mobile QA",
-      "fix mutable image/catalogue manifest freshness in the service worker with network-first plus offline fallback and regression tests",
-      "implement cross-role end-to-end preview state in dependency order"
+      "finish exact-head Desktop/Mobile browser QA for PR #19 JSON manifest freshness",
+      "complete FE-01A single workspace renderer ownership audit and parity plan",
+      "implement FE-01B shared cross-role demo entity and event state",
+      "implement FE-01C customer cart, checkout-review and tracking preview",
+      "continue route-control matrix and five-registration wizard validation"
     ],
     "pr": 18,
     "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/18",
-    "merge_commit_sha": "b1fa5364c75021d5f5fa02bfc4feb9075dd0d125"
+    "merge_commit_sha": "b1fa5364c75021d5f5fa02bfc4feb9075dd0d125",
+    "route_action_inventory": "gramsetu/marketplace/FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md",
+    "route_audit_branch": "gramsetu-fe-route-control-audit-v1",
+    "route_audit_commit": "abc8e124ee50fd34056690e131240778fecfd8c9",
+    "route_audit_baseline_sha": "0e781b7f3e3ae1fe980d95586e44637143090d92",
+    "route_audit_status": "SOURCE_ROUTE_INVENTORY_COMPLETE; ACTION_BY_ACTION_BROWSER_ACCEPTANCE_IN_PROGRESS",
+    "current_phase": "FE-01_SOURCE_ROUTE_ACTION_AND_STATE_AUDIT"
   }
 }
