@@ -4,7 +4,8 @@
   "private": true,
   "description": "Public Chromium desktop/mobile acceptance tests for the GramSetu static marketplace preview.",
   "scripts": {
-    "test": "playwright test --config=playwright.config.cjs"
+    "test": "playwright test --config=playwright.config.cjs",
+    "test:webkit": "playwright test --config=playwright.webkit.config.cjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.10.2",

@@ -5,7 +5,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   "use strict";
 
   var root = document.getElementById("app-root");
-  var state = { catalogue: null, mpMaster: null, images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0 };
+  var state = { catalogue: null, mpMaster: null, images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), dataWarnings: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0 };
   document.addEventListener("gramsetu:catalogue-ready", function (event) {
     var catalogue = event.detail && event.detail.catalogue;
     if (catalogue && Array.isArray(catalogue.records)) {
@@ -2602,7 +2602,10 @@ function renderRoleDemo(role,sub,district,region,recs) {
     host.setAttribute("data-gs-role", role);
     host.setAttribute("data-gs-tab", sub);
     try {
-      host.innerHTML = rolePage(role, sub);
+      var warningMarkup = state.dataWarnings && state.dataWarnings.length
+        ? '<div class="gs-image-warning" data-testid="workspace-data-warning" role="status">कुछ optional reference / image-review data अभी उपलब्ध नहीं है: ' + esc(state.dataWarnings.join(", ")) + '. मुख्य catalogue और बाकी workspace काम जारी है। Connection लौटने पर पेज refresh करें।</div>'
+        : "";
+      host.innerHTML = warningMarkup + rolePage(role, sub);
     } catch (error) {
       window.__gsExperienceRenderErrors = window.__gsExperienceRenderErrors || [];
       window.__gsExperienceRenderErrors.push({ role: role, sub: sub, message: String(error && error.message || error) });
@@ -2964,13 +2967,19 @@ function renderRoleDemo(role,sub,district,region,recs) {
   }
   Promise.all([
     fetch("./catalogue-v0.5.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("catalogue " + r.status); return r.json(); }).then(function (catalogue) { state.catalogue = catalogue; return catalogue; }),
-    fetch("./image-review-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("image manifest " + r.status); return r.json(); }),
-    fetch("./legacy-hosted-image-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("legacy image manifest " + r.status); return r.json(); }),
+    fetch("./image-review-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("image manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("Image review manifest unavailable:", error); return { assets: [], __unavailable: true }; }),
+    fetch("./legacy-hosted-image-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("legacy image manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("Legacy image manifest unavailable:", error); return { assets: [], __unavailable: true }; }),
     fetch("./mp-administrative-master-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("MP administrative master " + r.status); return r.json(); }).catch(function (error) { console.warn("MP administrative master unavailable:", error); return null; }),
     fetch("./catalogue-image-index-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("catalogue image index " + r.status); return r.json(); }).catch(function (error) { console.warn("Catalogue image index unavailable:", error); return null; }),
     fetch("./v26-image-candidates.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("V2.6 image candidate manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("V2.6 image candidate manifest unavailable:", error); return null; })
   ]).then(function (data) {
     state.catalogue = data[0];
+    state.dataWarnings = [];
+    if (data[1].__unavailable) state.dataWarnings.push("Image review manifest");
+    if (data[2].__unavailable) state.dataWarnings.push("Legacy image archive");
+    if (!data[3]) state.dataWarnings.push("MP administrative master");
+    if (!data[4]) state.dataWarnings.push("Catalogue image index");
+    if (!data[5]) state.dataWarnings.push("V2.6 candidate manifest");
     state.images = Array.isArray(data[1].assets) ? data[1].assets : [];
     state.legacyImages = Array.isArray(data[2].assets) ? data[2].assets : [];
     state.mpMaster = data[3] && data[3].schema_version === "gramsetu-mp-administrative-master/1.0" ? data[3] : null;

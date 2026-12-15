@@ -46,9 +46,9 @@ jobs:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
         run: npm install --no-package-lock --no-audit --no-fund
 
-      - name: Verify preinstalled Playwright Chromium
+      - name: Verify preinstalled Playwright Chromium and WebKit
         working-directory: gramsetu/marketplace/e2e
-        run: npx playwright --version && node -e "console.log(require('@playwright/test').chromium.executablePath())"
+        run: npx playwright --version && node -e "console.log(require('@playwright/test').chromium.executablePath()); console.log(require('@playwright/test').webkit.executablePath())"
 
       - name: Run published-site acceptance tests
         working-directory: gramsetu/marketplace/e2e
@@ -63,6 +63,7 @@ jobs:
             sleep 1
           done
           GRAMSETU_BASE_URL=http://127.0.0.1:4173/gramsetu/marketplace/ npm test
+          GRAMSETU_BASE_URL=http://127.0.0.1:4173/gramsetu/marketplace/ npm run test:webkit
 
       - name: Upload browser evidence
         if: always()

@@ -1652,3 +1652,47 @@
     flex-basis:18px;
   }
 }
+
+
+/* FE-08 mobile registration and workspace tap-target acceptance. */
+@media(max-width:760px) {
+  #gs-workspace-experience .gs-mp-directory-table .gs-action,
+  #gs-workspace-experience .gs-cart-quantity .gs-action,
+  #gs-workspace-experience .gs-cart-controls > .gs-action {
+    min-width:44px;
+    min-height:44px;
+    box-sizing:border-box;
+  }
+  #gs-registration-public-root input:not([type=hidden]):not([type=checkbox]):not([type=radio]),
+  #gs-registration-public-root select,
+  #gs-registration-public-root textarea,
+  #gs-registration-public-root .gs-reg-district-search {
+    min-height:44px;
+    font-size:16px;
+    box-sizing:border-box;
+  }
+  #gs-registration-public-root .gs-reg-choice,
+  #gs-registration-public-root .gs-reg-district-options .gs-reg-choice {
+    min-height:44px;
+    padding:8px 9px;
+    font-size:13px;
+    line-height:1.4;
+    box-sizing:border-box;
+  }
+  #gs-registration-public-root .gs-reg-choice input[type=checkbox],
+  #gs-registration-public-root .gs-reg-choice input[type=radio] {
+    width:18px;
+    height:18px;
+    flex:0 0 18px;
+  }
+  #gs-registration-public-root .gs-reg-actions button {
+    min-height:44px;
+  }
+  .header-search input,
+  .field,
+  .filter-select {
+    min-height:44px;
+    font-size:16px;
+    box-sizing:border-box;
+  }
+}

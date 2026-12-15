@@ -2,7 +2,7 @@ const { defineConfig, devices } = require("@playwright/test");
 
 module.exports = defineConfig({
   testDir: ".",
-  testMatch: ["**/*.spec.cjs"],
+  testMatch: ["**/marketplace.spec.cjs"],
   timeout: 60000,
   expect: { timeout: 10000 },
   fullyParallel: true,
