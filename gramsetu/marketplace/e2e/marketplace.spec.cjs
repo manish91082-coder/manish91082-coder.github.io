@@ -673,47 +673,38 @@ test("mutable marketplace JSON manifests revalidate network-first and fall back 
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
   const cacheName = "gramsetu-ui-v13-json-network-first";
-  const probeUrl = new URL("./catalogue-image-index-v1.json?qa=network-first", page.url()).href;
+  const manifestUrl = new URL("./catalogue-image-index-v1.json", page.url()).href;
 
-  // Seed a stale cache entry for a unique query so this test can distinguish
-  // the network response from the service worker's offline copy.
-  await page.evaluate(async ({ cacheName, probeUrl }) => {
+  // Replace the real manifest cache entry with a deliberately stale response.
+  // A cache-first worker would return this sentinel; a network-first worker must
+  // fetch the current 1,196-record index and replace the sentinel.
+  await page.evaluate(async ({ cacheName, manifestUrl }) => {
     const cache = await caches.open(cacheName);
-    await cache.put(probeUrl, new Response(JSON.stringify({ revision: "stale-cache" }), {
+    await cache.put(manifestUrl, new Response(JSON.stringify({ revision: "stale-cache" }), {
       status: 200,
       headers: { "content-type": "application/json" }
     }));
-  }, { cacheName, probeUrl });
-
-  let networkRequestObserved = false;
-  const probeRoute = /\/catalogue-image-index-v1\.json\?qa=network-first$/;
-  await page.route(probeRoute, async route => {
-    networkRequestObserved = true;
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({ revision: "fresh-network" })
-    });
-  });
+  }, { cacheName, manifestUrl });
 
   const fresh = await page.evaluate(async () => {
-    const response = await fetch("./catalogue-image-index-v1.json?qa=network-first", { cache: "no-store" });
-    return { status: response.status, body: await response.json() };
+    const response = await fetch("./catalogue-image-index-v1.json", { cache: "no-store" });
+    const body = await response.json();
+    return { status: response.status, count: body.records && body.records.length, marker: body.revision };
   });
-  await page.unroute(probeRoute);
-  expect(networkRequestObserved, "a cached manifest must still revalidate against the network").toBe(true);
   expect(fresh.status).toBe(200);
-  expect(fresh.body.revision).toBe("fresh-network");
+  expect(fresh.count, "network revalidation must return the published image index, not the stale sentinel").toBe(1196);
+  expect(fresh.marker).toBeUndefined();
 
-  // The successful network revision must replace the stale cached response.
-  const refreshedCache = await page.evaluate(async ({ cacheName, probeUrl }) => {
+  const refreshedCache = await page.evaluate(async ({ cacheName, manifestUrl }) => {
     const cache = await caches.open(cacheName);
-    const response = await cache.match(probeUrl);
-    return response ? response.json() : null;
-  }, { cacheName, probeUrl });
-  expect(refreshedCache).toEqual({ revision: "fresh-network" });
+    const response = await cache.match(manifestUrl);
+    if (!response) return null;
+    const body = await response.json();
+    return { count: body.records && body.records.length, marker: body.revision };
+  }, { cacheName, manifestUrl });
+  expect(refreshedCache).toEqual({ count: 1196, marker: undefined });
 
-  // Verify the actual worker source retains the network-first / cache-refresh /
+  // Verify the actual worker source retains network-first / cache-refresh /
   // offline-fallback ordering for every same-origin JSON manifest.
   const contract = await page.evaluate(async () => {
     const source = await fetch("./sw.js", { cache: "no-store" }).then(response => response.text());
