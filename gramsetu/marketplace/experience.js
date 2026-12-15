@@ -5,7 +5,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   "use strict";
 
   var root = document.getElementById("app-root");
-  var state = { catalogue: null, mpMaster: null, images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null };
+  var state = { catalogue: null, mpMaster: null, images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0 };
   document.addEventListener("gramsetu:catalogue-ready", function (event) {
     var catalogue = event.detail && event.detail.catalogue;
     if (catalogue && Array.isArray(catalogue.records)) {
@@ -630,22 +630,45 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   }
 
   function sharedDraftSourceOptions(recs) {
-    var list = [];
-    var seen = Object.create(null);
-    function add(record) {
-      if (!record || !record.id || record.kind === "service" || record.category_group === "services" || seen[record.id]) return;
-      seen[record.id] = true;
+    var all = state.catalogue && Array.isArray(state.catalogue.records) ? state.catalogue.records : (recs || []);
+    all = all.filter(function (record) {
+      return record && record.id && record.kind !== "service" && record.category_group !== "services";
+    });
+    var query = String(state.producerSourceQuery || "").trim().toLocaleLowerCase("en-IN");
+    var matches = query ? all.filter(function (record) {
+      var haystack = [record.id, record.name, record.category, record.category_group, record.description]
+        .map(function (value) { return String(value || "").toLocaleLowerCase("en-IN"); }).join(" ");
+      return haystack.indexOf(query) >= 0;
+    }) : all;
+    state.producerSourceMatchCount = matches.length;
+    var limit = Math.max(48, Math.min(240, Number(state.producerSourceLimit) || 48));
+    var list = matches.slice(0, limit);
+    function addPinned(productId) {
+      if (!productId || list.some(function (record) { return String(record.id) === String(productId); })) return;
+      var record = all.find(function (candidate) { return String(candidate.id) === String(productId); });
+      if (!record) return;
+      if (query) {
+        var haystack = [record.id, record.name, record.category, record.category_group, record.description]
+          .map(function (value) { return String(value || "").toLocaleLowerCase("en-IN"); }).join(" ");
+        if (haystack.indexOf(query) < 0) return;
+      }
       list.push(record);
     }
-    (recs || []).slice(0, 24).forEach(add);
     var journey = getCrossRoleJourney();
-    if (journey && journey.product) add(cartProductRecord(journey.product.id));
-    if (journey && journey.cart_preview) (journey.cart_preview.items || []).forEach(function (item) { add(cartProductRecord(item.product_id)); });
-    (state.catalogue && state.catalogue.records || []).slice(0, 36).forEach(add);
-    return list.slice(0, 48);
+    if (journey && journey.product) addPinned(journey.product.id);
+    if (journey && journey.cart_preview) (journey.cart_preview.items || []).forEach(function (item) { addPinned(item.product_id); });
+    if (journey && Array.isArray(journey.product_drafts)) journey.product_drafts.forEach(function (draft) {
+      addPinned(draft && draft.source_reference && draft.source_reference.product_id);
+    });
+    if (state.activeProductDraftId) {
+      var activeDraft = getSharedProductDraft(state.activeProductDraftId, journey);
+      if (activeDraft && activeDraft.source_reference) addPinned(activeDraft.source_reference.product_id);
+    }
+    state.producerSourceVisibleCount = list.length;
+    return list;
   }
 
-  function sharedProductDraftId(productId) {
+    function sharedProductDraftId(productId) {
     return "DEMO-PRODUCT-DRAFT-" + String(productId || "").replace(/[^A-Za-z0-9_-]/g, "-");
   }
 
