@@ -89,12 +89,12 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     });
     initializeRegistrationDefaults(root);
   }
-  function mpScopeSelector(district, title, includeBlock, includeSubdistrict, role) {
+  function mpScopeSelector(district, title, includeBlock, includeSubdistrict, role, selectedBlock, selectedSubdistrict) {
     if (!state.mpMaster) return '<div class="gs-mp-scope" data-testid="mp-geography-scope"><b>' + esc(title) + '</b><p>प्रशासनिक master data लोड हो रहा है।</p></div>';
     var html = '<section class="gs-mp-scope" data-gs-mp-scope><div class="gs-mp-scope-head"><div><p class="gs-kicker">MP ADMINISTRATIVE DIRECTORY</p><h3>' + esc(title) + '</h3></div><span class="gs-pill info">REFERENCE ONLY</span></div><div class="gs-mp-scope-fields">';
     html += mpDistrictSelect("जिला", "district", district, true, role);
-    if (includeBlock) html += mpChildSelect("विकासखंड / ब्लॉक", "block", "blocks", "district", district, "", false);
-    if (includeSubdistrict) html += mpChildSelect("तहसील / उप-जिला", "subdistrict", "subdistricts", "district", district, "", false);
+    if (includeBlock) html += mpChildSelect("विकासखंड / ब्लॉक", "block", "blocks", "district", district, selectedBlock || "", false);
+    if (includeSubdistrict) html += mpChildSelect("तहसील / उप-जिला", "subdistrict", "subdistricts", "district", district, selectedSubdistrict || "", false);
     html += '</div><p class="gs-mp-note">यह LGD प्रशासनिक directory है। चयन से franchise allocation, serviceability, producer verification या product origin प्रमाणित नहीं होता।</p></section>';
     return html;
   }
@@ -705,9 +705,9 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var emptyMarkup = '<div class="gs-cart-empty"><div class="gs-cart-empty-icon" aria-hidden="true">🛒</div><h3>आपका cart preview खाली है</h3><p>किसी product reference का विवरण खोलें और “कार्ट preview में जोड़ें” चुनें। अभी कोई product खरीद योग्य listing नहीं है।</p><div class="gs-action-row"><a class="gs-action primary" href="#/browse/village-origin">गाँव के उत्पाद</a><a class="gs-action" href="#/browse/local-food">स्थानीय स्वाद</a><a class="gs-action" href="#/browse/arts-crafts">कला और शिल्प</a></div></div>';
     var locality = cart.locality || { district: selectedDistrict(), block: "", subdistrict: "" };
     var localityPanel = '<section class="gs-card gs-cart-locality"><div class="gs-section-title"><div><p class="gs-kicker">DELIVERY AREA PREVIEW</p><h3>आप किस क्षेत्र के लिए देख रहे हैं?</h3></div><span class="gs-pill info">REFERENCE ONLY</span></div><p>केवल प्रशासनिक क्षेत्र चुनें। घर का पता, फोन या PIN code यहाँ दर्ज न करें। यह चयन delivery serviceability प्रमाणित नहीं करता।</p>' +
-      mpScopeSelector(locality.district, "ग्राहक का जिला / ब्लॉक / तहसील preference", true, true, "customer") +
+      mpScopeSelector(locality.district, "ग्राहक का जिला / ब्लॉक / तहसील preference", true, true, "customer", locality.block, locality.subdistrict) +
       '<div class="gs-action-row"><button type="button" class="gs-action primary" data-gs-action="cart-save-locality">क्षेत्र preference सहेजें</button><span class="gs-cart-saved-state">' + (cart.locality_saved ? "PREFERENCE_SAVED_IN_SESSION" : "अभी केवल default reference चयन") + '</span></div></section>';
-    var reviewPanel = cart.review_ready ? '<section class="gs-card gs-cart-order-review" data-testid="demo-order-review"><div class="gs-cart-review-head"><span class="gs-pill warn">DEMO · NOT SUBMITTED</span><b>DEMO-ORDER-PREVIEW-001</b></div><h3>DEMO ORDER PREVIEW · NOT SUBMITTED</h3><p>यह केवल इस browser session में तैयार किया गया review snapshot है। कोई वास्तविक order number, reservation, seller notification, payment या courier task नहीं बना।</p><div class="gs-cart-review-summary"><span>Product references <b>' + records.length + '</b></span><span>Quantity <b>' + customerCartQuantity() + '</b></span><span>Selected area <b>' + esc(locality.district || "दर्ज नहीं") + '</b></span><span>Price total <b>निर्धारित नहीं</b></span></div><div class="gs-image-warning">Seller, authorised offer, exact sellable SKU, stock, applicable compliance और delivery coverage verify होने तक वास्तविक checkout उपलब्ध नहीं है। Serviceability: NOT VERIFIED.</div><div class="gs-action-row"><button type="button" class="gs-action" data-gs-action="cart-review-reset">Review preview बंद करें</button><button type="button" class="gs-action" disabled aria-disabled="true" title="Live seller, price, stock, serviceability, secure backend और payment review आवश्यक हैं">असली order दर्ज करना उपलब्ध नहीं</button></div></section>' : '';
+    var reviewPanel = cart.review_ready ? '<section class="gs-card gs-cart-order-review" data-testid="demo-order-review"><div class="gs-cart-review-head"><span class="gs-pill warn">DEMO · NOT SUBMITTED</span><b>DEMO-ORDER-PREVIEW-001</b></div><h3>DEMO ORDER PREVIEW · NOT SUBMITTED</h3><p>यह केवल इस browser session में तैयार किया गया review snapshot है। कोई वास्तविक order number, reservation, seller notification, payment या courier task नहीं बना।</p><div class="gs-cart-review-summary"><span>Product references <b>' + records.length + '</b></span><span>Quantity <b>' + customerCartQuantity() + '</b></span><span>Selected area <b>' + esc([locality.district, locality.block, locality.subdistrict].filter(Boolean).join(" · ") || "दर्ज नहीं") + '</b></span><span>Price total <b>निर्धारित नहीं</b></span></div><div class="gs-image-warning">Seller, authorised offer, exact sellable SKU, stock, applicable compliance और delivery coverage verify होने तक वास्तविक checkout उपलब्ध नहीं है। Serviceability: NOT VERIFIED.</div><div class="gs-action-row"><button type="button" class="gs-action" data-gs-action="cart-review-reset">Review preview बंद करें</button><button type="button" class="gs-action" disabled aria-disabled="true" title="Live seller, price, stock, serviceability, secure backend और payment review आवश्यक हैं">असली order दर्ज करना उपलब्ध नहीं</button></div></section>' : '';
     var count = customerCartQuantity();
     return '<section class="gs-cart-preview" data-testid="customer-cart" aria-label="कार्ट और checkout review preview">' +
       '<div class="gs-cart-summary-strip"><div><p class="gs-kicker">CUSTOMER · CART PREVIEW</p><h3>आपके चुने हुए product references</h3><p>' + count + ' इकाई · ' + records.length + ' अलग संदर्भ · केवल इस browser session में</p></div><div class="gs-cart-truth-total"><small>कुल कीमत</small><b>अभी निर्धारित नहीं</b><span>सभी offers और prices अप्रमाणित हैं</span></div></div>' +
@@ -1566,11 +1566,13 @@ function renderRoleDemo(role,sub,district,region,recs) {
       var delta = Number(btn.getAttribute("data-cart-delta") || "0");
       if (currentCartLine && setCustomerCartQuantity(cartId, currentCartLine.quantity + delta)) {
         renderWorkspace();
+        decorateCatalogueProductImages();
         showToast("कार्ट preview मात्रा बदली गई; live stock नहीं बदला।");
       }
     } else if (key === "cart-remove") {
       if (removeCustomerCartReference(btn.getAttribute("data-cart-id") || "")) {
         renderWorkspace();
+        decorateCatalogueProductImages();
         showToast("Product reference cart preview से हटाया गया।");
       }
     } else if (key === "cart-save-locality") {
@@ -1588,6 +1590,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
         cartForLocality.review_ready = false;
         saveCustomerCart();
         renderWorkspace();
+        decorateCatalogueProductImages();
         showToast("केवल क्षेत्र preference इस session में सहेजी गई; serviceability सत्यापित नहीं।");
       }
     } else if (key === "cart-review-open") {
@@ -1598,12 +1601,14 @@ function renderRoleDemo(role,sub,district,region,recs) {
         cartForReview.review_ready = true;
         saveCustomerCart();
         renderWorkspace();
+        decorateCatalogueProductImages();
         showToast("DEMO ORDER PREVIEW तैयार · NOT SUBMITTED.");
       }
     } else if (key === "cart-review-reset") {
       getCustomerCart().review_ready = false;
       saveCustomerCart();
       renderWorkspace();
+        decorateCatalogueProductImages();
       showToast("Checkout review preview बंद हुआ; cart references सुरक्षित हैं।");
     } else if (key === "image-preview") {
       var sku = btn.getAttribute("data-sku");
@@ -1779,7 +1784,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     observer.observe(root, { childList: true });
   }
   Promise.all([
-    fetch("./catalogue-v0.5.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("catalogue " + r.status); return r.json(); }),
+    fetch("./catalogue-v0.5.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("catalogue " + r.status); return r.json(); }).then(function (catalogue) { state.catalogue = catalogue; return catalogue; }),
     fetch("./image-review-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("image manifest " + r.status); return r.json(); }),
     fetch("./legacy-hosted-image-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("legacy image manifest " + r.status); return r.json(); }),
     fetch("./mp-administrative-master-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("MP administrative master " + r.status); return r.json(); }).catch(function (error) { console.warn("MP administrative master unavailable:", error); return null; }),
