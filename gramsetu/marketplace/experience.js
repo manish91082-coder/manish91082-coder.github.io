@@ -1524,6 +1524,54 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   }
 
 
+
+  function renderSharedPartnerExecutionPanel(sub) {
+    var journey = getCrossRoleJourney();
+    if (!journey) return "";
+    var execution = ensurePartnerExecution(journey);
+    var coverage = execution.coverage || {};
+    var html = '<section class="gs-card gs-shared-actor-panel" data-testid="shared-partner-execution" data-task-id="' + esc(execution.task_id) + '">';
+    html += '<div class="gs-section-title"><div><p class="gs-kicker">SHARED JOURNEY · PARTNER / DELIVERY</p><h3>एक ही request से जुड़ा Partner task</h3></div>' + chip("SESSION ONLY", "warn") + '</div>';
+    html += '<div class="gs-grid three"><div><small>Request</small><b>' + esc(journey.request_id || "NOT_CREATED") + '</b></div><div><small>Partner task</small><b>' + esc(execution.task_id) + '</b></div><div><small>Task state</small><b>' + esc(execution.status) + '</b></div></div>';
+    if (sub === "coverage") {
+      html += '<div class="gs-shared-actor-detail"><b>Proposed coverage only</b><span>' + esc(coverage.district || "NOT_SELECTED") + ' · ' + esc(coverage.block || "Block pending") + ' · ' + esc(coverage.subdistrict || "Tehsil pending") + '</span><span>Service: ' + esc(coverage.service || "NOT_SELECTED") + ' · Capacity: ' + esc(coverage.capacity || "NOT_RECORDED") + '</span><small>' + esc(coverage.status || "NOT_PROPOSED") + ' · यह verified serviceability, active territory या SLA नहीं है।</small></div>';
+    } else if (sub === "tasks") {
+      html += '<div class="gs-grid three"><div><small>Collection</small><b>' + esc(execution.collection_status) + '</b></div><div><small>Handover checklist</small><b>' + esc(execution.handover_status) + '</b></div><div><small>Delivery evidence</small><b>' + esc(execution.proof_status) + '</b></div></div>';
+      if (journey.stage === "PARTNER_TASK_ACCEPTED_PREVIEW") {
+        html += '<div class="gs-action-row">';
+        html += execution.collection_status === "COLLECTION_CHECKLIST_REVIEWED_PREVIEW" ? chip("Collection checked", "good") : crossRoleJourneyButton("Collection / pickup checklist", "xj-partner-pickup", "secondary");
+        html += execution.handover_status === "HANDOVER_CHECKLIST_REVIEWED_PREVIEW" ? chip("Handover checked", "good") : crossRoleJourneyButton("Handover checklist", "xj-partner-handover", "secondary");
+        html += execution.proof_status === "DELIVERY_CHECKLIST_REVIEWED_PREVIEW" ? chip("Delivery checklist checked", "good") : crossRoleJourneyButton("Delivery evidence checklist", "xj-partner-proof", "secondary");
+        html += execution.exception_status === "OPEN_PREVIEW"
+          ? crossRoleJourneyButton("Resolve demo exception", "xj-partner-exception-resolve", "secondary")
+          : crossRoleJourneyButton("Record exception", "xj-partner-exception", "secondary");
+        html += '</div>';
+        var deliveryReady = execution.collection_status === "COLLECTION_CHECKLIST_REVIEWED_PREVIEW" && execution.handover_status === "HANDOVER_CHECKLIST_REVIEWED_PREVIEW" && execution.proof_status === "DELIVERY_CHECKLIST_REVIEWED_PREVIEW" && execution.exception_status !== "OPEN_PREVIEW";
+        html += deliveryReady
+          ? '<div class="gs-action-row">' + crossRoleJourneyButton("Delivery completion preview", "xj-partner-deliver") + '</div>'
+          : '<p class="gs-form-note">Delivery preview अभी बंद है। सभी तीन checklists पूरी करें और कोई खुली exception resolve करें।</p>';
+      } else {
+        html += '<p class="gs-form-note">Shared Partner task केवल Seller fulfilment के बाद स्वीकार होगा। वर्तमान shared journey stage: ' + esc(journey.stage) + '.</p>';
+      }
+    } else {
+      html += '<div class="gs-shared-actor-detail"><b>Delivery handover state</b><span>' + esc(execution.collection_status) + ' → ' + esc(execution.handover_status) + ' → ' + esc(execution.proof_status) + '</span><small>यह checklist evidence है, वास्तविक parcel, recipient या proof-of-delivery नहीं।</small></div>';
+    }
+    html += '<p class="gs-image-warning">सभी task IDs synthetic हैं। Coverage प्रस्ताव है, serviceability नहीं। कोई parcel, customer notification, payment या courier dispatch नहीं हुआ।</p></section>';
+    return html;
+  }
+
+  function renderSharedFranchiseRequestPanel(sub) {
+    var journey = getCrossRoleJourney();
+    if (!journey) return "";
+    var review = ensureFranchiseReview(journey);
+    var scope = review.scope || {};
+    return '<section class="gs-card gs-shared-actor-panel" data-testid="shared-franchise-request">' +
+      '<div class="gs-section-title"><div><p class="gs-kicker">SHARED JOURNEY · FRANCHISE</p><h3>Territory request और agreement readiness</h3></div>' + chip("NO ALLOCATION", "warn") + '</div>' +
+      '<div class="gs-grid three"><div><small>Request ID</small><b>' + esc(review.request_id) + '</b></div><div><small>Request state</small><b>' + esc(review.status) + '</b></div><div><small>Scope review</small><b>' + esc(review.scope_review_status) + '</b></div></div>' +
+      '<div class="gs-shared-actor-detail"><b>Proposed scope</b><span>' + esc(scope.level || "NOT_SELECTED") + ' · ' + esc(scope.district || "District pending") + ' · ' + esc(scope.block || "Block pending") + ' · ' + esc(scope.subdistrict || "Tehsil pending") + '</span><span>Service: ' + esc(review.service_model) + ' · Capacity: ' + esc(review.capacity) + '</span><small>Boundary: ' + esc(review.review_gates.boundary) + ' · Capacity: ' + esc(review.review_gates.capacity) + ' · Service: ' + esc(review.review_gates.service_model) + '</small><small>Agreement: ' + esc(review.agreement_status) + ' · Commercial terms: ' + esc(review.review_gates.commercial) + '</small></div>' +
+      '<p class="gs-image-warning">Territory request एक non-submitted preview है। इससे territory ID, exclusivity, franchise agreement, fee, royalty, ROI या operating authorisation नहीं बनता।</p></section>';
+  }
+
   var CART_PREVIEW_KEY = "gramsetu.cart-preview.v1";
   function cartProductRecord(productId) {
     return (state.catalogue && Array.isArray(state.catalogue.records) ? state.catalogue.records : []).find(function (record) {
