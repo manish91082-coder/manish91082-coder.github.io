@@ -1471,3 +1471,133 @@
 .gs-shared-ops-history li time{font-size:10px;color:var(--gs-muted,#65747b)}
 @media(max-width:760px){.gs-shared-ops-columns{grid-template-columns:1fr}.gs-shared-ops-evidence-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.gs-shared-ops-evidence-grid{grid-template-columns:1fr}}
+
+
+/* FE-07 / FE-08: readable task text, explicit focus and touch-safe controls.
+   Compact merchandising is preserved; only decision-critical content is raised. */
+.gs-card p,
+.gs-page-head p,
+.gs-ops-note,
+.gs-ops-record-head p,
+.gs-shared-draft-workspace > p,
+.gs-shared-actor-panel > p {
+  font-size:13px;
+  line-height:1.58;
+}
+.gs-muted,
+.gs-form-note,
+.gs-toolbar-label,
+.gs-ops-note,
+.gs-ops-record-head small,
+.gs-shared-actor-panel .gs-grid small,
+.gs-shared-actor-detail small,
+.gs-shared-ops-evidence-grid small {
+  font-size:12px;
+  line-height:1.55;
+}
+.gs-form-field label,
+.gs-mp-field label,
+.gs-reg-field label,
+.gs-reg-choice-group legend,
+.gs-shared-draft-field > span,
+.gs-ops-shared-note label {
+  font-size:13px;
+  line-height:1.4;
+}
+.gs-field,
+.gs-toolbar input,
+.gs-toolbar select,
+.gs-form-grid input,
+.gs-form-grid select,
+.gs-form-grid textarea,
+.gs-form-field input,
+.gs-form-field select,
+.gs-form-field textarea {
+  font-size:14px;
+  min-height:40px;
+}
+.gs-table {
+  font-size:12px;
+}
+.gs-table th,
+.gs-table td {
+  font-size:12px;
+  line-height:1.45;
+}
+.gs-table th {
+  font-weight:800;
+}
+.gs-action,
+.gs-ops-page .gs-action,
+.gs-role-demo .gs-action {
+  min-height:40px;
+  min-width:40px;
+  font-size:12px;
+  line-height:1.35;
+}
+.gs-mp-directory-table .gs-action {
+  min-height:36px;
+  font-size:11px;
+  padding:6px 8px;
+}
+.gs-shared-draft-field > span,
+.gs-shared-draft-evidence-refs li > span,
+.gs-shared-draft-evidence-refs li > b {
+  font-size:12px;
+  line-height:1.45;
+}
+.gs-shared-draft-evidence-refs li > small,
+.gs-shared-draft-row small,
+.gs-shared-draft-heading small {
+  font-size:11px;
+  line-height:1.5;
+}
+.gs-shared-ops-history li small,
+.gs-shared-ops-history li b {
+  line-height:1.5;
+}
+.gs-action:focus-visible,
+.gs-field:focus-visible,
+.gs-toolbar a:focus-visible,
+.gs-toolbar button:focus-visible,
+#gs-workspace-experience a:focus-visible,
+#gs-workspace-experience button:focus-visible,
+#gs-workspace-experience input:focus-visible,
+#gs-workspace-experience select:focus-visible,
+#gs-workspace-experience textarea:focus-visible {
+  outline:3px solid #2467a7;
+  outline-offset:2px;
+}
+@media(max-width:760px) {
+  #gs-workspace-experience .gs-field,
+  #gs-workspace-experience .gs-toolbar input,
+  #gs-workspace-experience .gs-toolbar select,
+  #gs-workspace-experience .gs-form-grid input,
+  #gs-workspace-experience .gs-form-grid select,
+  #gs-workspace-experience .gs-form-grid textarea,
+  #gs-workspace-experience .gs-form-field input,
+  #gs-workspace-experience .gs-form-field select,
+  #gs-workspace-experience .gs-form-field textarea {
+    min-height:44px;
+    font-size:16px;
+  }
+  #gs-workspace-experience .gs-action,
+  #gs-workspace-experience .gs-ops-page .gs-action,
+  #gs-workspace-experience .gs-role-demo .gs-action {
+    min-height:44px;
+    font-size:13px;
+  }
+  #gs-workspace-experience .gs-mp-directory-table .gs-action {
+    min-height:40px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #gs-workspace-experience *,
+  #gs-workspace-experience *::before,
+  #gs-workspace-experience *::after {
+    scroll-behavior:auto !important;
+    animation-duration:0.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;
+  }
+}
