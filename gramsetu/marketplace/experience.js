@@ -495,6 +495,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var previous = JSON.stringify({ items: journey.cart_preview.items || [], locality: journey.cart_preview.locality || {} });
     if (previous === JSON.stringify({ items: next.items, locality: next.locality })) return;
     Object.assign(journey.cart_preview, next);
+    journey.locality = Object.assign({}, journey.locality || {}, next.locality);
     addCrossRoleJourneyEvent(journey, "CUSTOMER_WORKSPACE", "CART_PREVIEW_SNAPSHOT_UPDATED", "DEMO_ORDER_PREVIEW_NOT_SUBMITTED", "Cart references, quantities or area preference changed in this session; no live order or stock state changed.");
   }
 
@@ -1825,7 +1826,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
           }
         }
       } else if (key === "xj-customer-cancel-preview" || key === "xj-customer-return-preview" || key === "xj-customer-support-preview") {
-        var sharedSupportTopic = document.getElementById("gs-shared-support-topic");
+        var sharedSupportTopic = document.getElementById("gs-customer-support-topic");
         var customerLifecycleFeedback = recordCustomerLifecyclePreview(key, sharedSupportTopic && sharedSupportTopic.value);
         showToast(customerLifecycleFeedback);
         renderWorkspace();
