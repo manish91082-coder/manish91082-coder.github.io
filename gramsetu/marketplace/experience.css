@@ -1347,3 +1347,39 @@
  .gs-cart-controls{gap:7px}
 }
 @media(prefers-reduced-motion:reduce){.gs-cart-preview *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* FE cart-to-shared-journey v1: compact multi-item snapshot and customer lifecycle timeline. */
+.gs-shared-cart-preview{margin:10px 0 12px;padding:10px 12px;border:1px solid var(--gs-line);border-radius:11px;background:#f8fbf8}
+.gs-shared-cart-heading{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gs-shared-cart-heading>b{font-size:12px;color:var(--gs-blue)}
+.gs-shared-cart-heading>span{font-size:10px;font-weight:900;color:#845b1e;background:#fff5dc;border-radius:6px;padding:3px 6px}
+.gs-shared-cart-heading>small{font-size:11px;color:var(--gs-muted)}
+.gs-shared-cart-preview ul{display:grid;gap:5px;margin:8px 0 0;padding:0;list-style:none}
+.gs-shared-cart-preview li{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding-top:5px;border-top:1px solid var(--gs-line)}
+.gs-shared-cart-preview li span{min-width:0;overflow-wrap:anywhere}
+.gs-shared-cart-preview li small{display:block;color:var(--gs-muted);font-size:10px}
+.gs-customer-lifecycle{display:grid;gap:12px;margin-top:12px}
+.gs-customer-lifecycle-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gs-customer-lifecycle-summary>span{display:grid;gap:4px;padding:9px;border:1px solid var(--gs-line);border-radius:9px;background:#fff;min-width:0}
+.gs-customer-lifecycle-summary small{font-size:10px;color:var(--gs-muted)}
+.gs-customer-lifecycle-summary b{font-size:12px;color:var(--gs-blue);overflow-wrap:anywhere}
+.gs-customer-lifecycle-columns{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+.gs-customer-lifecycle-columns>section{padding:12px;border:1px solid var(--gs-line);border-radius:10px;background:#fff}
+.gs-customer-lifecycle-columns h4{font-size:13px;margin:0 0 9px;color:var(--gs-blue)}
+.gs-customer-lifecycle-items{display:grid;gap:7px;list-style:none;margin:0;padding:0}
+.gs-customer-lifecycle-items li{display:flex;justify-content:space-between;gap:8px;font-size:12px;border-bottom:1px solid var(--gs-line);padding-bottom:6px}
+.gs-customer-lifecycle-items li span{min-width:0;overflow-wrap:anywhere}
+.gs-customer-lifecycle-items small{display:block;color:var(--gs-muted);font-size:10px}
+.gs-customer-lifecycle-gates{display:grid;gap:7px}
+.gs-customer-lifecycle-gates span{font-size:11px;color:#72521f;background:#fff8e7;border-radius:6px;padding:6px 8px}
+.gs-customer-lifecycle-actions{display:flex;gap:8px;flex-wrap:wrap}
+.gs-customer-lifecycle-actions button{min-height:40px}
+.gs-customer-lifecycle-events{border-top:1px solid var(--gs-line);padding-top:9px}
+.gs-customer-lifecycle-events summary{font-size:12px;font-weight:850;color:var(--gs-blue);cursor:pointer}
+.gs-customer-lifecycle-events ol{display:grid;gap:8px;margin:9px 0 0;padding-left:20px}
+.gs-customer-lifecycle-events li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;font-size:11px}
+.gs-customer-lifecycle-events li>span{color:var(--gs-green);font-weight:850}
+.gs-customer-lifecycle-events li div{display:grid;gap:2px}
+.gs-customer-lifecycle-events li small{color:var(--gs-muted);line-height:1.45}
+@media(max-width:700px){.gs-customer-lifecycle-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.gs-customer-lifecycle-columns{grid-template-columns:minmax(0,1fr)}.gs-customer-lifecycle-events li{grid-template-columns:1fr;gap:2px}}
