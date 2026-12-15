@@ -60,7 +60,7 @@ self.addEventListener("fetch",event=>{
   // Mutable same-origin marketplace JSON must revalidate on every request.
   // A data-only manifest publish should be visible without a JS/service-worker release.
   // Keep the last successful response as the offline fallback.
-  if(/\\.json$/i.test(url.pathname)&&url.pathname.includes("/marketplace/")){
+  if(/\.json$/i.test(url.pathname)&&url.pathname.includes("/marketplace/")){
     event.respondWith((async()=>{
       const cache=await caches.open(CACHE);
       try{
