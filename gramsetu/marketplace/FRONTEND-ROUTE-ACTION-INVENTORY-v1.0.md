@@ -14,17 +14,16 @@
 
 The current application is a substantial working UI preview. Source inspection confirms **6 role workspaces and exactly 47 registered workspace tabs**, with 17 public/dynamic route families, 5 multi-step registration types, an MP administrative master and a catalogue/image reference layer.
 
-The primary gap is not a lack of screens. It is the absence of one connected, task-complete user journey across those screens:
+The primary gap is no longer the total absence of a shared journey or cart. PR #23 establishes one explicitly scoped, session-only cross-role demo journey and PR #24 adds a separate session-only customer cart. The remaining gap is to connect these slices into a complete, replayable, task-complete lifecycle across six workspaces:
 
-1. The role workspaces store their synthetic records in a role-level `state.roleDemo` object.
-2. Operations uses a separate `state.opsDemo` object.
-3. These stores have separate demo entities and action histories; a customer/producer/seller/partner action is not automatically the same business event that Operations sees.
-4. The public product detail explicitly keeps cart/payment disabled until verified seller, exact item, origin, compliance, price, stock and delivery evidence exist. The current customer workspace has a wishlist, but no implemented cart-to-checkout-preview journey is established in the audited source.
-5. `app.js` defines a `workspaceContent()` renderer, while `experience.js` defines `rolePage()` and `renderWorkspace()`; the latter appends a second workspace layer and hides the existing rendered content. This dual rendering ownership must be rationalised without breaking accepted route coverage.
-6. The existing form, order, stock, task, territory and Operations actions are explicitly session/demo-only. They must never be presented as a server save or an actual transaction.
-7. Catalogue media is not equivalent to production-ready product photography. Image provenance, rights and product-match states must remain visible.
+1. PR #23 adds a stable `DEMO-JOURNEY-001` session-only entity/event journey across Customer, Producer, Seller, Operations and Partner; Franchise has a proposed-territory review preview. Generic `roleDemo` and `opsDemo` stores remain separate outside this defined journey.
+2. PR #24 adds a separate multi-item Cart Preview with catalogue reference IDs, quantities, removal, session restore and MP locality preference. It creates no active-offer cart, stock reservation, order or payment.
+3. The cart reference set is not yet handed into the shared demo journey. Customer order timeline/tracking, cancellation/return, support and recovery still need to be wired to that shared entity/event timeline.
+4. PR #22 replaces duplicate rendered workspace presentation with one canonical workspace body. PR #24 carries 47-tab parity in the regression suite.
+5. Forms, stock, task, territory and Operations actions remain session/demo-only and must never be represented as server persistence or actual transactions.
+6. Catalogue media is not production-ready seller photography. Provenance, source rights and exact product-form states remain visible; rights-cleared, seller-photo-verified and production-eligible image counts are zero.
 
-**Execution implication:** preserve the useful current UI and compact visual work. Complete the missing journey/state contracts and retire duplicate rendering only after exact parity tests exist. Do not redesign working pages without a demonstrated defect.
+**Execution implication:** preserve the current visual system and working UI. Extend the PR23 shared journey and PR24 cart using the same demo IDs, then retire disconnected preview states only with parity tests. Keep all purchase/dispatch/payment states explicitly non-submitted until their future backend dependencies are approved. Avoid visual-only redesign without a demonstrated usability defect.
 
 ## 2. Audited route architecture
 
@@ -37,13 +36,13 @@ The primary gap is not a lack of screens. It is the absence of one connected, ta
 | `#/search?q=...` | Global search | Consistent query semantics, Hindi/English spelling support, filters and no-result recovery. |
 | `#/districts` | Madhya Pradesh district directory | Source/date, administrative hierarchy and accessible search. |
 | `#/district?name=...` | District landing/reference page | Source-backed locality and products only; never infer seller or delivery serviceability. |
-| `#/product/:id` | Product reference detail and provenance | SKU/form detail, source/evidence and image labels; producer/seller hand-off; safe cart/checkout preview. |
+| `#/product/:id` | Product reference detail and provenance | SKU/form detail, source/evidence and image labels; producer/seller hand-off; safe cart preview and non-submitted checkout review. |
 | `#/producers` | Producer information and joining call-to-action | Distinguish a directory/reference from a verified active producer. |
 | `#/verification` | Consumer-facing verification explanation | Clear process, evidence types, decision ownership and pending states. |
 | `#/franchise` | Six-tier territorial operating model | Clear service responsibilities, application path and no invented commercial offer. |
 | `#/join` | Role entry into onboarding | Route users to the correct producer, seller, franchise, partner or delivery flow. |
 | `#/workspaces` | Role/workspace selection | Explain role purpose and preview/login boundary. |
-| `#/workspace/:role/:tab` | 46 role tabs | Full role-specific task completion and shared cross-role entity state. |
+| `#/workspace/:role/:tab` | 47 role tabs | Full role-specific task completion and shared cross-role entity state. |
 | `#/apply/:type` | Registration wizard | Five supported application types, field validation, safe drafts, review summary and explicit no-server-submit state. |
 | `#/ai` | Hindi search/navigation voice preview | Helpful fallbacks; do not imply production AI is connected. |
 | `#/help` | Help and FAQ | Contextual support and useful resolution paths from every core flow. |
