@@ -668,6 +668,89 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
   expect(newlyQuarantined.every(x=>x.type==="CATEGORY_REFERENCE"&&x.primary===x.expected&&x.failed&&x.failed.length>0)).toBe(true);
 });
 
+test("mutable marketplace JSON manifests revalidate network-first and fall back offline", async ({ page }) => {
+  await openApp(page);
+  await page.waitForLoadState("networkidle");
+  await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
+  const cacheName = "gramsetu-ui-v13-json-network-first";
+  const manifestUrl = new URL("./catalogue-image-index-v1.json", page.url()).href;
+
+  // Replace the real manifest cache entry with a deliberately stale response.
+  // A cache-first worker would return this sentinel; a network-first worker must
+  // fetch the current 1,196-record index and replace the sentinel.
+  await page.evaluate(async ({ cacheName, manifestUrl }) => {
+    const cache = await caches.open(cacheName);
+    await cache.put(manifestUrl, new Response(JSON.stringify({ revision: "stale-cache" }), {
+      status: 200,
+      headers: { "content-type": "application/json" }
+    }));
+  }, { cacheName, manifestUrl });
+
+  const fresh = await page.evaluate(async () => {
+    const response = await fetch("./catalogue-image-index-v1.json", { cache: "no-store" });
+    const body = await response.json();
+    return { status: response.status, count: body.records && body.records.length, marker: body.revision };
+  });
+  expect(fresh.status).toBe(200);
+  expect(fresh.count, "network revalidation must return the published image index, not the stale sentinel").toBe(1196);
+  expect(fresh.marker).toBeUndefined();
+
+  const refreshedCache = await page.evaluate(async ({ cacheName, manifestUrl }) => {
+    const cache = await caches.open(cacheName);
+    const response = await cache.match(manifestUrl);
+    if (!response) return null;
+    const body = await response.json();
+    return { count: body.records && body.records.length, marker: body.revision };
+  }, { cacheName, manifestUrl });
+  expect(refreshedCache).toEqual({ count: 1196, marker: undefined });
+
+  // Verify the actual worker source retains network-first / cache-refresh /
+  // offline-fallback ordering for every same-origin JSON manifest.
+  const contract = await page.evaluate(async () => {
+    const source = await fetch("./sw.js", { cache: "no-store" }).then(response => response.text());
+    const start = source.indexOf("if(/\\.json$/i.test(url.pathname)");
+    const end = source.indexOf("// Static shell and reviewed catalogue images", start);
+    const handler = start >= 0 && end > start ? source.slice(start, end) : "";
+    return {
+      allMarketplaceJson: handler.includes('url.pathname.includes("/marketplace/")'),
+      bypassHttpCache: handler.includes('new Request(event.request,{cache:"no-cache"})'),
+      networkBeforeCache: handler.indexOf("fetch(networkRequest)") >= 0 &&
+        handler.indexOf("fetch(networkRequest)") < handler.indexOf("cache.match(event.request)"),
+      refreshOnSuccess: handler.includes("cache.put(event.request,response.clone())"),
+      offlineFallback: handler.includes("cache.match(event.request)")
+    };
+  });
+  expect(contract).toEqual({
+    allMarketplaceJson: true,
+    bypassHttpCache: true,
+    networkBeforeCache: true,
+    refreshOnSuccess: true,
+    offlineFallback: true
+  });
+
+  await page.context().setOffline(true);
+  let offline;
+  try {
+    offline = await page.evaluate(async () => {
+      const urls = [
+        "./catalogue-v0.5.json",
+        "./catalogue-image-index-v1.json",
+        "./image-review-manifest.json",
+        "./legacy-hosted-image-manifest.json",
+        "./mp-administrative-master-v1.json",
+        "./v26-image-candidates.json"
+      ];
+      return Promise.all(urls.map(async url => {
+        const response = await fetch(url, { cache: "no-store" });
+        return { url, ok: response.ok, status: response.status };
+      }));
+    });
+  } finally {
+    await page.context().setOffline(false);
+  }
+  expect(offline.every(result => result.ok), "cached JSON manifests must remain usable offline: " + JSON.stringify(offline)).toBe(true);
+});
+
 test("catalogue images are precached and remain available offline outside the marketplace path", async ({ page }) => {
   test.setTimeout(180000);
   await openApp(page);
@@ -680,7 +763,7 @@ test("catalogue images are precached and remain available offline outside the ma
     const index=await indexResponse.json();
     const urls=[...new Set((index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src)).filter(Boolean))]
       .map(source=>new URL(source,location.href).href);
-    const cache=await caches.open("gramsetu-ui-v12-world-class-frontend-ux");
+    const cache=await caches.open("gramsetu-ui-v13-json-network-first");
     const missing=[];
     for(const url of urls){if(!await cache.match(url))missing.push(url);}
     return {
@@ -695,7 +778,7 @@ test("catalogue images are precached and remain available offline outside the ma
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
-    const cache=await caches.open("gramsetu-ui-v12-world-class-frontend-ux");
+    const cache=await caches.open("gramsetu-ui-v13-json-network-first");
     const urls=(manifest.assets||[]).map(asset=>new URL(asset.file,location.href).href);
     const missing=[];
     for(const url of urls)if(!await cache.match(url))missing.push(url);
@@ -703,19 +786,6 @@ test("catalogue images are precached and remain available offline outside the ma
   });
   expect(reviewCacheCheck.total).toBe(12);
   expect(reviewCacheCheck.missing).toEqual([]);
-  const offlineContract=await page.evaluate(async()=>{
-    const source=await fetch("./sw.js",{cache:"no-store"}).then(response=>response.text());
-    const start=source.indexOf('if(url.pathname.endsWith("/catalogue-v0.5.json"))');
-    const end=source.indexOf("// Static shell and reviewed catalogue images",start);
-    const branch=start>=0&&end>start?source.slice(start,end):"";
-    return {
-      networkFirst:branch.indexOf("fetch(event.request)")>=0&&branch.indexOf("fetch(event.request)")<branch.indexOf("caches.match(event.request)"),
-      refreshCache:branch.includes("cache.put(event.request,response.clone())"),
-      offlineFallback:branch.includes("caches.match(event.request)")
-    };
-  });
-  expect(offlineContract).toEqual({networkFirst:true,refreshCache:true,offlineFallback:true});
-
   await page.context().setOffline(true);
   let offline;
   try {

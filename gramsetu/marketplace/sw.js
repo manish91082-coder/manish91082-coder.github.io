@@ -1,4 +1,4 @@
-const CACHE="gramsetu-ui-v12-world-class-frontend-ux";
+const CACHE="gramsetu-ui-v13-json-network-first";
 const CORE=["./","./index.html","./styles.css","./experience.css","./app.js","./experience.js","./registrations.js","./registration-payload.schema.json","./catalogue-v0.5.json","./mp-administrative-master-v1.json","./image-review-manifest.json","./legacy-hosted-image-manifest.json","./catalogue-image-index-v1.json","./v26-image-candidates.json","./manifest.webmanifest","./icon.svg"];
 
 async function cacheCatalogueImages(cache){
@@ -57,19 +57,23 @@ self.addEventListener("fetch",event=>{
   const url=new URL(event.request.url);
   if(url.origin!==self.location.origin)return;
 
-  // Catalogue data must stay network-first so a data-only publish is visible
-  // without waiting for a service-worker code/version change.
-  if(url.pathname.endsWith("/catalogue-v0.5.json")){
+  // Mutable same-origin marketplace JSON must revalidate on every request.
+  // A data-only manifest publish should be visible without a JS/service-worker release.
+  // Keep the last successful response as the offline fallback.
+  if(/\.json$/i.test(url.pathname)&&url.pathname.includes("/marketplace/")){
     event.respondWith((async()=>{
+      const cache=await caches.open(CACHE);
       try{
-        const response=await fetch(event.request);
+        const networkRequest=new Request(event.request,{cache:"no-cache"});
+        const response=await fetch(networkRequest);
         if(response.ok){
-          const cache=await caches.open(CACHE);
           await cache.put(event.request,response.clone());
+          return response;
         }
-        return response;
+        const cached=await cache.match(event.request);
+        return cached||response;
       }catch(error){
-        const cached=await caches.match(event.request);
+        const cached=await cache.match(event.request);
         if(cached)return cached;
         throw error;
       }
