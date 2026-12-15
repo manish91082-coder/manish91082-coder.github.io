@@ -438,6 +438,37 @@ test("all quarantined originals remain audit-only and every fallback retains dis
   expect(audit.missingProducts).toBe(0);
 });
 
+test("SKU-pending artwork is deterministic and visually distinct per catalogue record", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/browse/village-origin"; });
+  await expect(page.locator(".product-grid")).toBeVisible();
+  await page.waitForLoadState("networkidle");
+
+  const audit = await page.locator("#app-main .product-art[data-product-id]").evaluateAll(nodes => {
+    const cards = nodes.map(node => {
+      const image = node.querySelector("img.gs-product-photo");
+      return {
+        id: node.getAttribute("data-product-id"),
+        type: image && image.getAttribute("data-image-current-type"),
+        src: image && (image.getAttribute("src") || image.currentSrc || image.src),
+        badge: (node.querySelector(".gs-image-reference-label") || {}).textContent || ""
+      };
+    });
+    const pending = cards.filter(card => card.type === "GENERATED_CATEGORY_ILLUSTRATION");
+    const sources = pending.map(card => card.src);
+    return {
+      pending,
+      duplicatePending: sources.filter((src, index) => sources.indexOf(src) !== index),
+      missingBadge: pending.filter(card => !card.badge.includes("चित्रात्मक संकेत")).map(card => card.id)
+    };
+  });
+
+  expect(audit.pending.length).toBeGreaterThan(0);
+  expect(audit.duplicatePending, "missing-photo illustrations must be SKU-specific rather than repeated generic artwork").toEqual([]);
+  expect(audit.missingBadge).toEqual([]);
+  expect(audit.pending.every(card => card.src.startsWith("data:image/svg+xml"))).toBe(true);
+});
+
 test("consumer listings use exact SKU photos only and never repeat category-reference photos", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/browse/village-origin"; });
