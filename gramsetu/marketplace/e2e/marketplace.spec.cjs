@@ -552,7 +552,7 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
   expect(audit.recordCount).toBe(1196);
   expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(100);
   expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1081);
-  expect(audit.summary.public_products_using_generated_category_illustration).toBe(8);
+  expect(audit.summary.public_products_using_generated_category_illustration).toBe(12);
   expect(audit.summary.decode_rejected_image_sources).toBe(49);
   expect(audit.summary.decode_rejected_exact_sku_previews).toBe(48);
   expect(audit.summary.decode_fallback_records).toBe(441);
@@ -1290,7 +1290,7 @@ test("legacy 584-image Operations library searches, paginates and preserves unma
   await expect(page.locator(".gs-modal")).toContainText("Original failed image");
   await expect(page.locator(".gs-modal")).toContainText("Category reference fallback");
   await page.locator(".gs-modal [data-gs-close]").click();
-  for (const sku of ["KBR-01-086","OPP-0096","CRAFT-0003"]) {
+  for (const sku of ["KBR-01-086","OPP-0096","CRAFT-0003","KBR-01-046","KBR-01-057","KBR-01-059","KBR-02-018"]) {
     await screen.locator("[data-gs-legacy-search]").fill(sku);
     const quarantinedCard=screen.locator("[data-gs-legacy-image-card]");
     await expect(quarantinedCard).toHaveCount(1);
