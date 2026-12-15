@@ -801,3 +801,29 @@ This section supersedes older execution notes that predate the shared journey an
 - **Cart boundary:** catalogue reference IDs + requested quantities + district/block/sub-district preference only, in browser `sessionStorage`; separate from wishlist; no authorised offer/price/live stock/serviceability, no reservation, no actual order or payment. Review is explicitly `DEMO ORDER PREVIEW · NOT SUBMITTED`.
 - **Next execution:** connect cart references into the PR23 shared session-only journey; implement Customer event timeline/tracking/cancel/return/support; then complete Producer/Seller and Partner/Franchise/Operations workflows and all-controls matrix.
 - **Never enable:** backend/API/DB writes, authentication, real registration/KYC intake, live price/stock/serviceability, checkout/payment, actual order, payout/refund, courier, notification or production AI in this frontend phase. Keep `production_ready=false`.
+
+
+---
+
+## 15 December 2026 — PR #25 Cart hotfix + PR #27 shared cart lifecycle release
+
+### Merge and deployment
+- PR #25 cart hotfix merged; main baseline before PR27: `a6d3ef0ad0a754a106145c7f8caca1c4758a4e95`.
+- PR #27 shared cart lifecycle merged at main SHA `1909e7564a2ef9921f1126c4289e52790528bc7c`.
+- Exact SHA Pages deployment [49531935488](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531935488): SUCCESS.
+- Exact-main source QA [49531945410](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945410): SUCCESS, **142 passed / 0 failed**, artifact [16876480518](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945410/artifacts/16876480518).
+- Exact deployed live Pages QA [49531945527](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945527): SUCCESS, **141 passed and one flaky retry**. The first desktop attempt received HTTP 503 for legacy image `KBR-01-064.webp`; retry passed. No V7/image-pipeline change was made. Artifact [16877780364](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945527/artifacts/16877780364).
+
+### New frontend behavior
+- Customer multi-item cart remains a separate browser-session reference cart, with quantity controls, remove, session restore and MP district/block/sub-district preference.
+- PR25 hotfix preserves exact-SKU artwork on cart re-render, stores dependent locality selection and lets Add to Cart use the already-loaded app catalogue while secondary manifests are delayed.
+- PR27 attaches the cart reference set and locality preference to shared `DEMO-JOURNEY-001` as `DEMO-ORDER-PREVIEW-001`, explicitly `NOT_SUBMITTED`.
+- Customer timeline now shows the shared journey; cancellation is only available after a Customer request preview and before Seller fulfilment; return is gated after Partner delivery; support preview records the selected topic. Shared locality changes propagate to other role panels.
+- Everything remains session-only. No seller offer, price, stock, serviceability, inventory reservation, real order, payment, refund, courier, dispatch or notification is activated.
+
+### Remaining frontend gaps
+- Generic `roleDemo` and `opsDemo` preview stores remain independent outside the shared journey. The next milestone must project shared IDs/events into Producer/Seller task queues, Operations cases/review/audit and Partner tasks/deliveries.
+- Full route × role × component × control × expected-result matrix remains open for 17 route families, 47 workspace tabs and five registration journeys.
+- Physical Android/iOS, Safari/WebKit, screen-reader, keyboard/focus, reduced-motion, touch-target and owner UX acceptance remain pending.
+- Rights-cleared images 0; seller-photo-verified images 0; production-eligible images 0.
+- `production_ready=false`; backend/database/auth/payment phase remains blocked until FE-G01..FE-G14 and owner frontend acceptance are complete.
