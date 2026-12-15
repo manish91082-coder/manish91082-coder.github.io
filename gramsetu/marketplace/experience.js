@@ -1052,21 +1052,56 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var review = active.seller_review || {};
     var family = active.product_family || {};
     var evidence = active.evidence_status || {};
+    var evidenceRefs = active.producer_evidence_references || {};
+    var evidenceRows = [
+      ["authority", "Producer / organisation authority"],
+      ["origin_activity", "Origin / activity"],
+      ["product_identity", "Product identity / specification"],
+      ["compliance", "Category compliance / label"],
+      ["media_rights", "Media source / rights"]
+    ].map(function (entry) {
+      var key = entry[0];
+      return '<li><span>' + esc(entry[1]) + '</span><b>' + esc(evidenceRefs[key] || "NOT_PROVIDED") + '</b><small>' + esc(evidence[key] || "NOT_PROVIDED") + '</small></li>';
+    }).join("");
+    var canAct = active.producer_draft_status === "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" &&
+      review.status !== "NEEDS_INFORMATION_PREVIEW" &&
+      review.status !== "REVIEWED_IN_DEMO_NOT_APPROVED";
+    var disabledReason = review.status === "NEEDS_INFORMATION_PREVIEW" || active.producer_draft_status === "PRODUCER_REVISION_REQUIRED_PREVIEW"
+      ? "Producer की वास्तविक revision और resubmission लंबित है।"
+      : review.status === "REVIEWED_IN_DEMO_NOT_APPROVED"
+        ? "नई Seller review से पहले Producer revision आवश्यक है।"
+        : "Producer के सभी required fields और पाँच evidence-reference locators पूरे होने चाहिए।";
     return '<section class="gs-card gs-shared-draft-workspace" data-testid="seller-shared-draft-panel">' +
       '<div class="gs-section-title"><div><p class="gs-kicker">SELLER · SHARED PRODUCER HANDOFF</p><h3>Listing-readiness review</h3></div>' + chip("NOT PUBLISHED", "warn") + '</div>' +
       '<p>यह Producer के उसी shared draft ID का review है। Seller review action approval, authorisation, price, stock या public listing नहीं बनाता।</p>' +
       '<div class="gs-shared-draft-list">' + rows + '</div>' +
       '<section class="gs-shared-draft-editor" data-testid="seller-shared-draft-review" data-draft-id="' + esc(active.id) + '">' +
         '<div class="gs-shared-draft-heading"><div><p class="gs-kicker">SHARED DRAFT · ' + esc(active.id) + '</p><h4>' + esc(family.name || active.source_reference.name) + '</h4><small>Catalogue source: ' + esc(active.source_reference.product_id) + ' · ' + esc(active.source_reference.category) + '</small></div>' + chip(review.status || "PENDING_SELLER_REVIEW", "warn") + '</div>' +
-        '<div class="gs-shared-draft-summary"><span>Form <b>' + esc(family.product_form || "NOT ENTERED") + '</b></span><span>Variant <b>' + esc(family.variant_or_grade || "NOT ENTERED") + '</b></span><span>Pack / unit <b>' + esc(family.pack_or_unit || "NOT ENTERED") + '</b></span><span>Specifications <b>' + (family.specifications ? "DRAFTED" : "MISSING") + '</b></span></div>' +
-        '<div class="gs-shared-draft-gates"><span>Producer authority · NOT VERIFIED (' + esc(evidence.authority || "NOT_PROVIDED") + ')</span><span>Origin / activity · NOT VERIFIED (' + esc(evidence.origin_activity || "NOT_PROVIDED") + ')</span><span>Product identity · NOT VERIFIED (' + esc(evidence.product_identity || "NOT_PROVIDED") + ')</span><span>Compliance · NOT APPROVED (' + esc(evidence.compliance || "NOT_PROVIDED") + ')</span><span>Media rights · NOT CLEARED (' + esc(evidence.media_rights || "NOT_PROVIDED") + ')</span><span>Authorised price · QUOTE_PENDING</span><span>Inventory / batches · NOT_RECORDED</span><span>Serviceability · NOT_VERIFIED</span><span>Exact sellable SKU · NOT_ISSUED</span><span>Publication · NOT_PUBLISHED</span></div>' +
+        '<h4>Producer-submitted product claims · review copy</h4>' +
+        '<div class="gs-shared-draft-summary" data-testid="seller-shared-draft-claims">' +
+          '<span>Product family <b>' + esc(family.name || "NOT_ENTERED") + '</b></span>' +
+          '<span>Physical form <b>' + esc(family.product_form || "NOT_ENTERED") + '</b></span>' +
+          '<span>Variant / grade <b>' + esc(family.variant_or_grade || "NOT_ENTERED") + '</b></span>' +
+          '<span>Pack / unit <b>' + esc(family.pack_or_unit || "NOT_ENTERED") + '</b></span>' +
+          '<span>Activity-stage claim <b>' + esc(family.activity_stage_claim || "NOT_STATED") + '</b></span>' +
+          '<span>Materials / ingredients <b>' + esc(family.material_or_ingredients || "NOT_ENTERED") + '</b></span>' +
+          '<span class="gs-shared-draft-field-wide">Specifications / attributes <b>' + esc(family.specifications || "NOT_ENTERED") + '</b></span>' +
+        '</div>' +
+        '<h4>Submitted evidence locators · NOT VERIFIED</h4>' +
+        '<ul class="gs-shared-draft-evidence-refs" data-testid="seller-shared-draft-evidence-references">' + evidenceRows + '</ul>' +
+        '<div class="gs-shared-draft-gates"><span>Producer revision · ' + esc(active.producer_revision || 0) + '</span><span>Exact sellable SKU · NOT_ISSUED</span><span>Producer authority · ' + esc(evidence.authority || "NOT_PROVIDED") + '</span><span>Origin / activity · ' + esc(evidence.origin_activity || "NOT_PROVIDED") + '</span><span>Product identity · ' + esc(evidence.product_identity || "NOT_PROVIDED") + '</span><span>Compliance · ' + esc(evidence.compliance || "NOT_PROVIDED") + '</span><span>Media rights · ' + esc(evidence.media_rights || "NOT_PROVIDED") + '</span><span>Authorised price · QUOTE_PENDING</span><span>Inventory / batches · NOT_RECORDED</span><span>Serviceability · NOT_VERIFIED</span><span>Publication · NOT_PUBLISHED</span></div>' +
         '<label class="gs-shared-draft-field gs-shared-draft-field-wide" for="gs-seller-draft-review-note"><span>Seller review note (non-sensitive)</span><textarea class="gs-field" id="gs-seller-draft-review-note" rows="2" maxlength="300" placeholder="कौन-सा source/evidence या clarification आवश्यक है?">' + esc(review.note || "") + '</textarea></label>' +
         '<p class="gs-form-note">Current disposition: ' + esc(review.status || "PENDING_SELLER_REVIEW") + ' · यह मानवीय review simulation है, approval नहीं।</p>' +
-        '<div class="gs-action-row">' + action("Request more evidence preview", "ws-shared-draft-request-evidence", "ghost", 'data-draft-id="' + esc(active.id) + '"') + action("Mark reviewed in demo · not approved", "ws-shared-draft-review", "primary", 'data-draft-id="' + esc(active.id) + '"') + '</div>' +
+        (!canAct ? '<div class="gs-image-warning" data-testid="seller-review-blocked-reason">' + esc(disabledReason) + '</div>' : '') +
+        '<div class="gs-action-row">' +
+          action("Request more evidence preview", "ws-shared-draft-request-evidence", "ghost", 'data-draft-id="' + esc(active.id) + '"' + (canAct ? "" : ' disabled aria-disabled="true"')) +
+          action("Mark reviewed in demo · not approved", "ws-shared-draft-review", "primary", 'data-draft-id="' + esc(active.id) + '"' + (canAct ? "" : ' disabled aria-disabled="true"')) +
+        '</div>' +
       '</section>' +
     '</section>';
   }
 
+  
   function renderSharedDraftInventoryReadinessPanel() {
     var journey = getCrossRoleJourney();
     var drafts = journey && Array.isArray(journey.product_drafts) ? journey.product_drafts : [];
