@@ -2536,6 +2536,93 @@ test("seller product draft, synthetic inventory and order state transitions are 
   await expect(orders).toContainText("EXCEPTION_PREVIEW");
 });
 
+
+
+test("Producer product-family draft and Seller review share one stable catalogue-linked demo ID", async ({ page }) => {
+  await openApp(page);
+  const source = await page.evaluate(async () => {
+    const data = await fetch("./catalogue-v0.5.json", { cache: "no-store" }).then(response => response.json());
+    const record = data.records.find(item => item && item.id === "MP-0001" && item.kind !== "service" && item.category_group !== "services");
+    return record ? { id: record.id, name: record.name } : null;
+  });
+  expect(source).not.toBeNull();
+
+  await page.evaluate(() => { location.hash = "#/workspace/producer/products"; });
+  const producerPanel = page.locator('[data-testid="producer-shared-draft-panel"]');
+  await expect(producerPanel).toBeVisible();
+  await producerPanel.locator("#gs-producer-source-reference").selectOption(source.id);
+  await producerPanel.locator('[data-gs-action="ws-shared-draft-create"]').click();
+
+  const draftId = "DEMO-PRODUCT-DRAFT-" + source.id;
+  const producerEditor = page.locator('[data-testid="producer-shared-draft-editor"]');
+  await expect(producerEditor).toBeVisible();
+  await expect(producerPanel).toContainText(draftId);
+  await expect(producerPanel).toContainText("NOT_ISSUED");
+  await expect(producerPanel).toContainText("NOT_VERIFIED");
+
+  // Re-selecting the same catalogue reference opens the existing stable draft, never a duplicate.
+  await producerPanel.locator("#gs-producer-source-reference").selectOption(source.id);
+  await producerPanel.locator('[data-gs-action="ws-shared-draft-create"]').click();
+  await expect(producerPanel.locator('[data-testid="shared-product-draft"]')).toHaveCount(1);
+  await expect(producerPanel).toContainText(draftId);
+
+  // An intentionally incomplete save remains an explicit draft, not a silent success.
+  await producerEditor.locator('[data-gs-action="ws-shared-draft-save"]').click();
+  await expect(producerPanel).toContainText("DRAFT_INCOMPLETE_PREVIEW");
+
+  await producerEditor.locator("#gs-producer-draft-family").fill("Agar Malwa Orange · working family");
+  await producerEditor.locator("#gs-producer-draft-form").fill("Fresh whole fruit");
+  await producerEditor.locator("#gs-producer-draft-variant").fill("Grade A · proposed");
+  await producerEditor.locator("#gs-producer-draft-pack").fill("1 kg reference unit");
+  await producerEditor.locator("#gs-producer-draft-activity-stage").selectOption("GROWN");
+  await producerEditor.locator("#gs-producer-draft-materials").fill("Orange fruit; composition and variety evidence pending");
+  await producerEditor.locator("#gs-producer-draft-specifications").fill("Proposed grade, size range and handling requirements; independent evidence not yet checked");
+  await producerEditor.locator("#gs-producer-evidence-authority").fill("DEMO-AUTHORITY-REF-001");
+  await producerEditor.locator("#gs-producer-evidence-origin").fill("DEMO-ORIGIN-REF-001");
+  await producerEditor.locator("#gs-producer-evidence-identity").fill("DEMO-PRODUCT-REF-001");
+  await producerEditor.locator("#gs-producer-evidence-compliance").fill("DEMO-COMPLIANCE-REF-001");
+  await producerEditor.locator("#gs-producer-evidence-media").fill("DEMO-MEDIA-RIGHTS-REF-001");
+  await producerEditor.locator('[data-gs-action="ws-shared-draft-save"]').click();
+  await expect(producerPanel).toContainText("DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW");
+  await expect(producerPanel).toContainText("REFERENCE_PROVIDED_NOT_VERIFIED");
+
+  // The Seller sees the same shared draft and can record only a preview disposition.
+  await page.evaluate(() => { location.hash = "#/workspace/seller/products"; });
+  const sellerPanel = page.locator('[data-testid="seller-shared-draft-panel"]');
+  await expect(sellerPanel).toBeVisible();
+  await expect(sellerPanel).toContainText(draftId);
+  await expect(sellerPanel).toContainText("Agar Malwa Orange · working family");
+  await expect(sellerPanel).toContainText("QUOTE_PENDING");
+  await expect(sellerPanel).toContainText("NOT_RECORDED");
+  await expect(sellerPanel).toContainText("NOT_PUBLISHED");
+  await sellerPanel.locator("#gs-seller-draft-review-note").fill("Please inspect producer authority, origin, exact variant and media-rights references.");
+  await sellerPanel.locator('[data-gs-action="ws-shared-draft-request-evidence"]').click();
+  await expect(sellerPanel).toContainText("NEEDS_INFORMATION_PREVIEW");
+  await sellerPanel.locator("#gs-seller-draft-review-note").fill("Reviewed in demo only. All claims remain independently unverified.");
+  await sellerPanel.locator('[data-gs-action="ws-shared-draft-review"]').click();
+  await expect(sellerPanel).toContainText("REVIEWED_IN_DEMO_NOT_APPROVED");
+  await expect(sellerPanel).toContainText("NOT_PUBLISHED");
+  await expect(sellerPanel).toContainText("NOT_ISSUED");
+
+  // Session reload restores the same ID, values and seller-review state.
+  await page.reload();
+  await expect(page.locator('[data-testid="seller-shared-draft-panel"]')).toContainText(draftId);
+  await expect(page.locator('[data-testid="seller-shared-draft-panel"]')).toContainText("REVIEWED_IN_DEMO_NOT_APPROVED");
+  await page.evaluate(() => { location.hash = "#/workspace/producer/products"; });
+  await expect(page.locator('[data-testid="producer-shared-draft-editor"]')).toContainText(draftId);
+  await expect(page.locator("#gs-producer-draft-variant")).toHaveValue("Grade A · proposed");
+  await expect(page.locator('[data-testid="shared-product-draft-summary"]')).toContainText(draftId);
+
+  const stored = await page.evaluate(() => JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null"));
+  expect(stored.schema_version).toBe("gramsetu-cross-role-demo/1.2");
+  expect(stored.product_drafts).toHaveLength(1);
+  expect(stored.product_drafts[0].id).toBe(draftId);
+  expect(stored.product_drafts[0].listing_readiness.exact_sku).toBe("NOT_ISSUED");
+  expect(stored.product_drafts[0].listing_readiness.publication).toBe("NOT_PUBLISHED");
+  expect(stored.product_drafts[0].listing_readiness.authorised_price).toBe("QUOTE_PENDING");
+  expect(stored.product_drafts[0].listing_readiness.inventory).toBe("NOT_RECORDED");
+});
+
 test("partner task lifecycle, proposed coverage and delivery handover checklist work in preview", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/workspace/partner/tasks"; });
