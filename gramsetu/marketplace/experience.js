@@ -1546,6 +1546,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       html += '<div class="gs-shared-actor-detail"><b>Proposed coverage only</b><span>' + esc(coverage.district || "NOT_SELECTED") + ' · ' + esc(coverage.block || "Block pending") + ' · ' + esc(coverage.subdistrict || "Tehsil pending") + '</span><span>Service: ' + esc(coverage.service || "NOT_SELECTED") + ' · Capacity: ' + esc(coverage.capacity || "NOT_RECORDED") + '</span><small>' + esc(coverage.status || "NOT_PROPOSED") + ' · यह verified serviceability, active territory या SLA नहीं है।</small></div>';
     } else if (sub === "tasks") {
       html += '<div class="gs-grid three"><div><small>Collection</small><b>' + esc(execution.collection_status) + '</b></div><div><small>Handover checklist</small><b>' + esc(execution.handover_status) + '</b></div><div><small>Delivery evidence</small><b>' + esc(execution.proof_status) + '</b></div></div>';
+      html += '<div class="gs-shared-actor-detail"><b>Exception state</b><span>' + esc(execution.exception_status) + '</span></div>';
       if (journey.stage === "PARTNER_TASK_ACCEPTED_PREVIEW") {
         html += '<div class="gs-action-row">';
         html += execution.collection_status === "COLLECTION_CHECKLIST_REVIEWED_PREVIEW" ? chip("Collection checked", "good") : crossRoleJourneyButton("Collection / pickup checklist", "xj-partner-pickup", "secondary");
