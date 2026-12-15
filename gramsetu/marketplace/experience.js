@@ -1671,6 +1671,67 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       '<p class="gs-image-warning">Territory request एक non-submitted preview है। इससे territory ID, exclusivity, franchise agreement, fee, royalty, ROI या operating authorisation नहीं बनता।</p></section>';
   }
 
+
+  function renderSharedOpsJourneyPanel(sub) {
+    var journey = getCrossRoleJourney();
+    if (!journey) return "";
+    var review = ensureOpsJourneyReview(journey);
+    var draft = getJourneyProductDraft(journey);
+    var sellerStatus = draft && draft.seller_review && draft.seller_review.status || "PENDING_SELLER_REVIEW";
+    review.seller_review_status = sellerStatus;
+    var partner = ensurePartnerExecution(journey);
+    var franchise = ensureFranchiseReview(journey);
+    var producerEvidence = draft && draft.evidence_status || {};
+    var evidenceRows = [
+      ["Producer authority", producerEvidence.authority || "NOT_PROVIDED"],
+      ["Origin / activity", producerEvidence.origin_activity || "NOT_PROVIDED"],
+      ["Product identity", producerEvidence.product_identity || "NOT_PROVIDED"],
+      ["Category compliance", producerEvidence.compliance || "NOT_PROVIDED"],
+      ["Media source / rights", producerEvidence.media_rights || "NOT_PROVIDED"]
+    ].map(function (row) {
+      return '<div><small>' + esc(row[0]) + '</small><b>' + esc(row[1]) + '</b></div>';
+    }).join("");
+    var ready = !!draft &&
+      draft.producer_draft_status === "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" &&
+      sellerStatus === "REVIEWED_IN_DEMO_NOT_APPROVED";
+    var canReview = ready && journey.stage === "SELLER_LISTING_DRAFT_PREVIEW";
+    var actionMarkup = "";
+    if (canReview && review.status !== "REVIEWED_IN_DEMO_NOT_APPROVED") {
+      actionMarkup =
+        '<div class="gs-form-field gs-ops-shared-note"><label for="gs-ops-shared-note">Review note / evidence gap (non-sensitive reference only)</label><textarea class="gs-field" id="gs-ops-shared-note" rows="2" maxlength="360" placeholder="कौन सा source reference / evidence अभी missing या unclear है? Private documents / personal data न डालें।">' + esc(review.note || "") + '</textarea></div>' +
+        '<div class="gs-action-row">' +
+          crossRoleJourneyButton("Evidence माँगने का preview", "ops-shared-evidence", "secondary") +
+          crossRoleJourneyButton("Human-review hold", "ops-shared-hold", "secondary") +
+          crossRoleJourneyButton("Checklist reviewed · not approved", "ops-shared-review") +
+        '</div>';
+    } else if (review.status === "REVIEWED_IN_DEMO_NOT_APPROVED") {
+      actionMarkup = '<p class="gs-form-note">Ops checklist review दर्ज है। अगला shared journey step नीचे वाले workflow control से आगे बढ़ेगा। Approval / activation disabled है।</p>';
+    } else {
+      actionMarkup = '<p class="gs-form-note">Operations disposition बंद है। पहले इसी shared reference का complete Producer draft और Seller review दर्ज होना चाहिए। वर्तमान gate: ' + esc(draft ? draft.producer_draft_status : "PRODUCER_DRAFT_NOT_CREATED") + ' · ' + esc(sellerStatus) + '.</p>';
+    }
+    var events = (journey.events || []).slice(-8).reverse().map(function (event) {
+      var time = "";
+      try { time = new Date(event.at).toLocaleString("hi-IN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "short" }); } catch (error) {}
+      return '<li><span>' + esc(event.actor || "DEMO") + '</span><b>' + esc(event.action || "") + '</b><small>' + esc(event.status || "") + ' · ' + esc(event.note || "") + '</small><time>' + esc(time) + '</time></li>';
+    }).join("");
+    var draftId = draft ? draft.id : "NOT_CREATED";
+    var partnerCoverage = partner.coverage || {};
+    var franchiseScope = franchise.scope || {};
+    var html = '<section class="gs-card gs-shared-actor-panel gs-shared-ops-panel" data-testid="shared-ops-journey" data-review-id="' + esc(review.review_id) + '" data-journey-id="' + esc(journey.id) + '">';
+    html += '<div class="gs-section-title"><div><p class="gs-kicker">CANONICAL SHARED RECORD · OPERATIONS / ADMIN</p><h3>एक ही journey पर सभी workspaces की review स्थिति</h3><small>यह queue अलग opsDemo sample नहीं है। Data उसी session journey और event timeline से पढ़ा जाता है।</small></div>' + chip("SESSION ONLY", "warn") + '</div>';
+    html += '<div class="gs-grid three"><div><small>Journey</small><b>' + esc(journey.id) + '</b></div><div><small>Source reference</small><b>' + esc(journey.product && journey.product.id || "NOT_SELECTED") + '</b></div><div><small>Journey stage</small><b>' + esc(journey.stage) + '</b></div></div>';
+    html += '<div class="gs-grid three"><div><small>Product draft</small><b>' + esc(draftId) + '</b></div><div><small>Producer readiness</small><b>' + esc(draft && draft.producer_draft_status || "NOT_CREATED") + '</b></div><div><small>Seller disposition</small><b>' + esc(sellerStatus) + '</b></div></div>';
+    html += '<div class="gs-grid three"><div><small>Operations review</small><b>' + esc(review.review_id) + '</b></div><div><small>Ops status</small><b>' + esc(review.status) + '</b></div><div><small>Disposition</small><b>' + esc(review.disposition) + '</b></div></div>';
+    html += '<div class="gs-shared-ops-columns"><div class="gs-shared-actor-detail"><b>Producer evidence references · all unverified</b><div class="gs-shared-ops-evidence-grid">' + evidenceRows + '</div></div>';
+    html += '<div class="gs-shared-actor-detail"><b>Partner / delivery</b><span>' + esc(partner.task_id) + ' · ' + esc(partner.status) + '</span><small>Coverage: ' + esc(partnerCoverage.status) + ' · ' + esc(partnerCoverage.district || "District not selected") + ' · ' + esc(partnerCoverage.service || "Service not selected") + ' · ' + esc(partnerCoverage.capacity || "Capacity not recorded") + '</small><small>Collection: ' + esc(partner.collection_status) + ' · Handover: ' + esc(partner.handover_status) + ' · Evidence: ' + esc(partner.proof_status) + ' · Exception: ' + esc(partner.exception_status) + '</small></div>';
+    html += '<div class="gs-shared-actor-detail"><b>Franchise / territory request</b><span>' + esc(franchise.request_id) + ' · ' + esc(franchise.status) + '</span><small>Proposed scope: ' + esc(franchiseScope.level || "NOT_SELECTED") + ' · ' + esc(franchiseScope.district || "District not selected") + ' · ' + esc(franchiseScope.block || "Block not selected") + '</small><small>Scope review: ' + esc(franchise.scope_review_status) + ' · Agreement: ' + esc(franchise.agreement_status) + ' · Territory allocated: ' + (franchise.territory_allocated ? "YES" : "NO") + '</small></div></div>';
+    html += actionMarkup;
+    html += '<p class="gs-image-warning">Operator preview only. No identity/source verification, seller approval, listing publication, territory allocation, franchise agreement, customer notification, payment or order is executed. Legacy Ops sample queues remain separately labelled synthetic scenarios.</p>';
+    html += '<details class="gs-cross-role-history gs-shared-ops-history"><summary>Canonical shared audit events (' + (journey.events || []).length + ')</summary><ol>' + (events || '<li><small>अभी कोई shared event उपलब्ध नहीं।</small></li>') + '</ol></details>';
+    html += '</section>';
+    return html;
+  }
+
   var CART_PREVIEW_KEY = "gramsetu.cart-preview.v1";
   function cartProductRecord(productId) {
     return (state.catalogue && Array.isArray(state.catalogue.records) ? state.catalogue.records : []).find(function (record) {
@@ -1916,6 +1977,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     out += pageHead(role.toUpperCase() + " / " + sub, title, "चुना क्षेत्र: " + district + " · " + region + ". यह स्क्रीन वास्तविक उत्पाद-प्रवाह का डेमो है; कोई लाइव account या लेन-देन नहीं।", chip("UI Simulation", "info"));
     out += banner("तालिकाएँ, फ़ॉर्म, फ़िल्टर और पृष्ठ-नेविगेशन वास्तविक उत्पाद की तरह चलेंगे। नमूना डेटा को वास्तविक ग्राहक, विक्रेता, स्टॉक या ऑर्डर न समझें।");
     out += renderCrossRoleJourneyPanel(role, sub, recs);
+    if (role === "ops") out += renderSharedOpsJourneyPanel(sub);
     if (role === "customer" && sub === "support" && getCrossRoleJourney() && getCrossRoleJourney().cart_preview) out += renderCustomerLifecyclePanel();
 
     var roleDemoPages = {customer:["overview","orders","cart","wishlist","addresses","support"],producer:["overview","profile","products","orders","settlements","verification"],seller:["overview","products","add-product","inventory","orders","service-area","billing"],partner:["overview","tasks","coverage","deliveries","settlement","training"],franchise:["overview","territories","operations","billing","training"]};
