@@ -2725,6 +2725,62 @@ test("Producer product-family draft and Seller review share one stable catalogue
   expect(stored.product_drafts[0].seller_review.status).toBe("PENDING_SELLER_REVIEW");
 });
 
+
+test("Producer source picker can find product references across the complete catalogue", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/producer/products"; });
+  const panel = page.locator('[data-testid="producer-shared-draft-panel"]');
+  await expect(panel).toBeVisible();
+  await expect(panel).toContainText("1197 total source records");
+  await expect(panel.locator("#gs-producer-source-reference option")).toHaveCount(48);
+
+  await panel.locator("#gs-producer-source-search").fill("CRAFT-0091");
+  await panel.locator('[data-gs-action="ws-shared-draft-search"]').click();
+  await expect(panel.locator('[data-testid="producer-source-count"]')).toContainText("1 of 1 matching product references");
+  await expect(panel.locator("#gs-producer-source-reference option")).toHaveCount(1);
+  await panel.locator("#gs-producer-source-reference").selectOption("CRAFT-0091");
+  await panel.locator('[data-gs-action="ws-shared-draft-create"]').click();
+  await expect(panel).toContainText("DEMO-PRODUCT-DRAFT-CRAFT-0091");
+  await expect(panel).toContainText("ग्वालियर wooden lacquer-turned toy");
+});
+
+test("a ready draft for another catalogue source cannot satisfy the active journey Seller transition", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/MP-0001"; });
+  await page.locator('[data-gs-action="xj-start"]').click();
+  await page.evaluate(() => { location.hash = "#/workspace/producer/products"; });
+  await page.locator('[data-gs-action="xj-producer-draft"]').click();
+
+  const panel = page.locator('[data-testid="producer-shared-draft-panel"]');
+  await expect(panel.locator('[data-testid="producer-shared-draft-editor"]')).toContainText("DEMO-PRODUCT-DRAFT-MP-0001");
+  await panel.locator("#gs-producer-source-reference").selectOption("MP-0002");
+  await panel.locator('[data-gs-action="ws-shared-draft-create"]').click();
+  const editor = panel.locator('[data-testid="producer-shared-draft-editor"]');
+  await expect(editor).toContainText("DEMO-PRODUCT-DRAFT-MP-0002");
+  await editor.locator("#gs-producer-draft-family").fill("Unrelated source B · test draft");
+  await editor.locator("#gs-producer-draft-form").fill("Reference-only product form B");
+  await editor.locator("#gs-producer-draft-variant").fill("Proposed B variant");
+  await editor.locator("#gs-producer-draft-pack").fill("Demo unit B");
+  await editor.locator("#gs-producer-draft-specifications").fill("Test specifications for source B only");
+  await editor.locator("#gs-producer-evidence-authority").fill("DEMO-B-AUTHORITY");
+  await editor.locator("#gs-producer-evidence-origin").fill("DEMO-B-ORIGIN");
+  await editor.locator("#gs-producer-evidence-identity").fill("DEMO-B-IDENTITY");
+  await editor.locator("#gs-producer-evidence-compliance").fill("DEMO-B-COMPLIANCE");
+  await editor.locator("#gs-producer-evidence-media").fill("DEMO-B-MEDIA-RIGHTS");
+  await editor.locator('[data-gs-action="ws-shared-draft-save"]').click();
+  await expect(panel).toContainText("DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW");
+
+  await page.evaluate(() => { location.hash = "#/workspace/seller/products"; });
+  await expect(page.locator('[data-gs-action="xj-seller-listing"]')).toBeVisible();
+  await page.locator('[data-gs-action="xj-seller-listing"]').click();
+  await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toHaveAttribute("data-stage", "PRODUCER_DRAFT_PREVIEW");
+  const stored = await page.evaluate(() => JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null"));
+  expect(stored.product.id).toBe("MP-0001");
+  expect(stored.product_drafts.find(draft => draft.source_reference.product_id === "MP-0001").producer_draft_status).toBe("DRAFT_INCOMPLETE_PREVIEW");
+  expect(stored.product_drafts.find(draft => draft.source_reference.product_id === "MP-0002").producer_draft_status).toBe("DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW");
+  expect(stored.stage).toBe("PRODUCER_DRAFT_PREVIEW");
+});
+
 test("partner task lifecycle, proposed coverage and delivery handover checklist work in preview", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/workspace/partner/tasks"; });
