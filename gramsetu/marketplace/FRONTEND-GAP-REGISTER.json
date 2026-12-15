@@ -316,7 +316,7 @@
     },
     "current_milestone": "FE-07 route/control certification",
     "active_branch": "gramsetu-fe07-route-control-cert-v1",
-    "active_branch_head": "1a5212f54763fc536937d0067d53ceca83be15f7",
+    "active_branch_head": "bbe75f26c97ca4c989e9d394946c3e06b7aaf228",
     "active_branch_schema": "gramsetu-cross-role-demo/1.4",
     "active_branch_qa_status": "NOT_RUN",
     "active_scope": [
@@ -370,7 +370,7 @@
   "pending_frontend_release": {
     "branch": "gramsetu-fe07-route-control-cert-v1",
     "base_main_sha": "288f0c66808bea222e4b38cf94735551b7785980",
-    "tested_sha": "1a5212f54763fc536937d0067d53ceca83be15f7",
+    "tested_sha": "bbe75f26c97ca4c989e9d394946c3e06b7aaf228",
     "milestone": "FE-07 route/control certification",
     "qa_status": "NOT_RUN",
     "merge_status": "NOT_OPENED",
