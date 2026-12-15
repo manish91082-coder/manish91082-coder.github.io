@@ -486,7 +486,7 @@ test("consumer listings use exact SKU photos only and never repeat category-refe
   const categoryTiles=await page.locator("#app-main .category-tile").evaluateAll(nodes=>nodes.map(node=>({
     hasImage:!!node.querySelector("img.gs-category-photo"),
     hasIcon:!!(node.querySelector(".cat-icon")&&node.querySelector(".cat-icon").textContent.trim()),
-    src:(node.querySelector("img.gs-category-photo")||{}).getAttribute("src")||(node.querySelector("img.gs-category-photo")||{}).currentSrc||""
+    src:(() => { const image=node.querySelector("img.gs-category-photo"); return image ? (image.getAttribute("src") || image.currentSrc || "") : ""; })()
   })));
   expect(categoryTiles.length).toBeGreaterThan(0);
   expect(categoryTiles.filter(tile=>!tile.hasImage&&!tile.hasIcon)).toEqual([]);
@@ -550,27 +550,28 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
     };
   });
   expect(audit.recordCount).toBe(1196);
-  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(104);
+  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(100);
   expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1081);
   expect(audit.summary.public_products_using_generated_category_illustration).toBe(8);
-  expect(audit.summary.decode_rejected_image_sources).toBe(45);
-  expect(audit.summary.decode_rejected_exact_sku_previews).toBe(44);
+  expect(audit.summary.decode_rejected_image_sources).toBe(49);
+  expect(audit.summary.decode_rejected_exact_sku_previews).toBe(48);
   expect(audit.summary.decode_fallback_records).toBe(441);
-  expect(audit.summary.indexed_unique_image_paths).toBe(108);
+  expect(audit.summary.indexed_unique_image_paths).toBe(104);
   expect(audit.summary.public_products_with_manual_visual_review_sku_preview).toBe(3);
   expect(audit.summary.public_products_without_any_candidate).toBe(0);
   expect(audit.summary.rights_cleared).toBe(0);
   expect(audit.summary.seller_photo_verified).toBe(0);
   expect(audit.summary.production_eligible).toBe(0);
-  expect(audit.generatedIllustrations).toHaveLength(8);
+  expect(audit.generatedIllustrations).toHaveLength(12);
   expect(audit.generatedIllustrations.every(record => record.sourceCount > 0 && !!record.reason)).toBe(true);
-  expect(audit.generatedIllustrations.map(record => record.id).sort()).toEqual(["FRD-042","FRD-043","FRD-044","FRD-045","FRD-046","FRD-047","FRD-048","FRD-049"]);
-  expect(audit.quarantinedPaths).toHaveLength(45);
+  expect(audit.generatedIllustrations.map(record => record.id).sort()).toEqual(["FRD-042","FRD-043","FRD-044","FRD-045","FRD-046","FRD-047","FRD-048","FRD-049","KBR-01-046","KBR-01-057","KBR-01-059","KBR-02-018"]);
+  expect(audit.quarantinedPaths).toHaveLength(49);
   expect(audit.uniqueSources.some(path => audit.quarantinedPaths.includes(path))).toBe(false);
   const previouslyRejected=["../qa-pass-images/KBR-06-012.webp","../qa-pass-images/KBR-06-013.webp","../qa-pass-images/KBR-06-014.webp","../batch60-review-images/CRAFT-0019.webp","../batch60-review-images/CRAFT-0020.webp"];
   const liveDecodeRejected=["../qa-pass-images/KBR-06-002.webp","../qa-pass-images/KBR-06-017.webp","../qa-pass-images/KBR-06-019.webp","../parallel-image-factory-v3/runs/48051639120/gallery/images/KBR-01-061.webp","../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-02-017.webp","../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0029.webp","../batch60-review-images/CRAFT-0033.webp","../batch60-review-images/CRAFT-0034.webp","../batch60-review-images/CRAFT-0035.webp","../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0043.webp","../parallel-image-factory-v3/runs/48779340844/gallery/images/CRAFT-0040.webp","../parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0028.webp","../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0036.webp","../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0039.webp","../parallel-image-factory-v3/runs/48708943255/gallery/images/LOCAL-0026.webp"];
-  expect(audit.quarantinedPaths).toEqual(expect.arrayContaining([...previouslyRejected,...liveDecodeRejected]));
-  expect(audit.uniqueSources.some(path=>[...previouslyRejected,...liveDecodeRejected].includes(path))).toBe(false);
+  const uxV3DecodeRejected = ["../parallel-image-factory-v3/runs/48051639120/gallery/images/KBR-01-046.webp","../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-01-057.webp","../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-01-059.webp","../parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-02-018.webp"];
+  expect(audit.quarantinedPaths).toEqual(expect.arrayContaining([...previouslyRejected,...liveDecodeRejected,...uxV3DecodeRejected]));
+  expect(audit.uniqueSources.some(path=>[...previouslyRejected,...liveDecodeRejected,...uxV3DecodeRejected].includes(path))).toBe(false);
   expect(audit.missing).toEqual([]);
   const failures = [];
   for (let offset = 0; offset < audit.uniqueSources.length; offset += 16) {
@@ -1072,7 +1073,7 @@ test("compact owner dashboard keeps card density and avoids horizontal overflow"
   }
 });
 
-test("operations image review shows 28 SKU-matched previews with rights warnings", async ({ page }) => {
+test("operations image review preserves 28 SKU records with unique shared-reference thumbnails", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/workspace/ops/media-review"; });
   await expect(page.locator("#gs-workspace-experience")).toBeVisible();
@@ -1080,17 +1081,37 @@ test("operations image review shows 28 SKU-matched previews with rights warnings
   const cards = page.locator("#gs-image-grid [data-gs-image-card]");
   await expect(cards).toHaveCount(28);
   await expect(page.locator(".gs-image-warning")).toContainText("Human approval");
-  for (let i = 0; i < 28; i++) {
-    await cards.nth(i).scrollIntoViewIfNeeded();
-    await expect(cards.nth(i).locator("img")).toHaveJSProperty("complete", true);
-    await expect.poll(() => cards.nth(i).locator("img").evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
-  }
-  const imageState = await page.locator("#gs-image-grid [data-gs-image-card] img").evaluateAll(images => ({
-    count: images.length,
-    loaded: images.filter(img => img.complete && img.naturalWidth > 0).length
+
+  const cardState = await cards.evaluateAll(nodes => nodes.map(card => {
+    const image=card.querySelector("img");
+    const shared=card.querySelector(".gs-shared-image-reference");
+    return {
+      sku:card.getAttribute("data-sku"),
+      sourceSku:card.getAttribute("data-display-source-sku") || "",
+      hasImage:!!image,
+      imageSrc:image ? (image.getAttribute("src") || "") : "",
+      hasSharedMarker:!!shared,
+      status:card.getAttribute("data-image-display-status") || ""
+    };
   }));
-  expect(imageState.count).toBe(28);
-  expect(imageState.loaded).toBe(28);
+  expect(cardState.length).toBe(28);
+  expect(cardState.filter(x=>!x.hasImage&&!x.hasSharedMarker).map(x=>x.sku)).toEqual([]);
+  expect(cardState.filter(x=>x.hasImage&&x.hasSharedMarker).map(x=>x.sku)).toEqual([]);
+  const shared=cardState.filter(x=>x.hasSharedMarker);
+  expect(shared.length).toBeGreaterThan(0);
+  expect(shared.every(x=>x.sourceSku && x.sourceSku!==x.sku)).toBe(true);
+  const visiblePaths=cardState.filter(x=>x.hasImage).map(x=>x.imageSrc);
+  expect(visiblePaths.filter((src,index)=>visiblePaths.indexOf(src)!==index)).toEqual([]);
+
+  const images=cards.locator("img");
+  for(let i=0;i<await images.count();i++){
+    const image=images.nth(i);
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveJSProperty("complete",true);
+    await expect.poll(()=>image.evaluate(node=>node.naturalWidth)).toBeGreaterThan(0);
+  }
+  const loaded=await images.evaluateAll(nodes=>nodes.filter(img=>img.complete&&img.naturalWidth>0).length);
+  expect(loaded).toBe(await images.count());
 });
 
 test("workspace registration starts with explicit required choices and district directory", async ({ page }, testInfo) => {
@@ -1275,7 +1296,11 @@ test("legacy 584-image Operations library searches, paginates and preserves unma
     await expect(quarantinedCard).toHaveCount(1);
     await expect(quarantinedCard).toHaveAttribute("data-image-display-status","CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE");
     await expect(quarantinedCard).toContainText("Category reference fallback");
-    await expect(quarantinedCard.locator("img")).toHaveAttribute("src",new RegExp("KBR-01-002|KBR-02-013|CRAFT-0001"));
+    const image=quarantinedCard.locator("img");
+    const shared=quarantinedCard.locator(".gs-shared-image-reference");
+    expect((await image.count()) + (await shared.count())).toBe(1);
+    if (await shared.count()) await expect(shared).toContainText("Source SKU");
+    else await expect(image).toHaveAttribute("src",new RegExp("KBR-01-002|KBR-02-013|CRAFT-0001"));
   }
 });
 
