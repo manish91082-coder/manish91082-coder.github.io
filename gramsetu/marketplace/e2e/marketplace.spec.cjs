@@ -2618,7 +2618,7 @@ test("Producer product-family draft and Seller review share one stable catalogue
   await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toHaveAttribute("data-stage", "PRODUCER_DRAFT_PREVIEW");
   await page.evaluate(() => { location.hash = "#/workspace/seller/products"; });
   await expect(page.locator('[data-gs-action="xj-seller-listing"]')).toBeVisible();
-  await page.locator('[data-gs-action="xj-seller-listing"]').click();
+  await expect(page.locator('[data-gs-action="xj-seller-listing"]')).toBeDisabled();
   await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toHaveAttribute("data-stage", "PRODUCER_DRAFT_PREVIEW");
   const blockedDraft = await page.evaluate(() => {
     const journey = JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null");
@@ -2685,6 +2685,9 @@ test("Producer product-family draft and Seller review share one stable catalogue
   expect(afterResubmission.product_drafts[0].seller_review.status).toBe("PENDING_SELLER_REVIEW");
   expect(afterResubmission.product_drafts[0].seller_review.resubmitted_revision).toBe(afterResubmission.product_drafts[0].producer_revision);
   await page.evaluate(() => { location.hash = "#/workspace/seller/products"; });
+  await expect(page.locator('[data-gs-action="xj-seller-listing"]')).toBeEnabled();
+  await page.locator('[data-gs-action="xj-seller-listing"]').click();
+  await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toHaveAttribute("data-stage", "SELLER_LISTING_DRAFT_PREVIEW");
   await expect(page.locator('[data-testid="seller-shared-draft-panel"]')).toContainText("DEMO-ORIGIN-REF-002-REVISED");
   const revisedSellerPanel = page.locator('[data-testid="seller-shared-draft-panel"]');
   await revisedSellerPanel.locator("#gs-seller-draft-review-note").fill("Revised source reference inspected in demo only. Claims remain independently unverified.");
@@ -2772,7 +2775,7 @@ test("a ready draft for another catalogue source cannot satisfy the active journ
 
   await page.evaluate(() => { location.hash = "#/workspace/seller/products"; });
   await expect(page.locator('[data-gs-action="xj-seller-listing"]')).toBeVisible();
-  await page.locator('[data-gs-action="xj-seller-listing"]').click();
+  await expect(page.locator('[data-gs-action="xj-seller-listing"]')).toBeDisabled();
   await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toHaveAttribute("data-stage", "PRODUCER_DRAFT_PREVIEW");
   const stored = await page.evaluate(() => JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null"));
   expect(stored.product.id).toBe("MP-0001");
