@@ -735,6 +735,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
           media_rights: "NOT_PROVIDED"
         },
         producer_draft_status: "DRAFT_INCOMPLETE_PREVIEW",
+        producer_revision: 0,
         seller_review: {
           status: "PENDING_SELLER_REVIEW",
           note: "",
@@ -781,11 +782,16 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       var node = document.getElementById(id);
       return cleanSharedDraftText(node && node.value, limit);
     }
-    var family = read("gs-producer-draft-family", 180) || draft.source_reference.name;
-    var previousReview = draft.seller_review && draft.seller_review.status;
-    var sellerReviewNeedsReset = !!(previousReview && previousReview !== "PENDING_SELLER_REVIEW");
-    draft.product_family = {
-      name: family,
+    var priorReview = draft.seller_review && draft.seller_review.status || "PENDING_SELLER_REVIEW";
+    var requiresProducerRevision = priorReview === "NEEDS_INFORMATION_PREVIEW" ||
+      priorReview === "REVIEWED_IN_DEMO_NOT_APPROVED" ||
+      priorReview === "LISTING_REVIEW_STARTED_PREVIEW_NOT_APPROVED";
+    var previousSnapshot = JSON.stringify({
+      product_family: draft.product_family || {},
+      producer_evidence_references: draft.producer_evidence_references || {}
+    });
+    var nextFamily = {
+      name: read("gs-producer-draft-family", 180) || draft.source_reference.name,
       product_form: read("gs-producer-draft-form", 120),
       variant_or_grade: read("gs-producer-draft-variant", 120),
       pack_or_unit: read("gs-producer-draft-pack", 100),
@@ -793,13 +799,30 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       specifications: read("gs-producer-draft-specifications", 500),
       activity_stage_claim: read("gs-producer-draft-activity-stage", 40) || "NOT_STATED"
     };
-    draft.producer_evidence_references = {
+    var nextEvidence = {
       authority: read("gs-producer-evidence-authority", 180),
       origin_activity: read("gs-producer-evidence-origin", 180),
       product_identity: read("gs-producer-evidence-identity", 180),
       compliance: read("gs-producer-evidence-compliance", 180),
       media_rights: read("gs-producer-evidence-media", 180)
     };
+    var nextSnapshot = JSON.stringify({
+      product_family: nextFamily,
+      producer_evidence_references: nextEvidence
+    });
+    var producerContentChanged = previousSnapshot !== nextSnapshot;
+    if (requiresProducerRevision && !producerContentChanged) {
+      return {
+        ok: false,
+        draft: draft,
+        message: priorReview === "NEEDS_INFORMATION_PREVIEW"
+          ? "Seller ने अतिरिक्त evidence मांगा है। पुनः Seller review से पहले कम-से-कम एक product field या evidence reference वास्तविक रूप से बदलें। बिना बदलाव का Save revision नहीं माना जाएगा।"
+          : "Seller का पिछला review तभी reset होगा जब Producer shared draft में वास्तविक बदलाव करे।"
+      };
+    }
+    draft.product_family = nextFamily;
+    draft.producer_evidence_references = nextEvidence;
+    draft.producer_revision = Math.max(0, Number(draft.producer_revision) || 0) + (producerContentChanged ? 1 : 0);
     Object.keys(draft.evidence_status).forEach(function (key) {
       draft.evidence_status[key] = draft.producer_evidence_references[key]
         ? "REFERENCE_PROVIDED_NOT_VERIFIED"
@@ -807,32 +830,45 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     });
     var familyData = draft.product_family;
     var requiredFieldsPresent = !!(familyData.name && familyData.product_form && familyData.variant_or_grade && familyData.pack_or_unit && familyData.specifications);
-    var requiredEvidenceReferencesPresent = Object.keys(draft.producer_evidence_references).every(function (key) { return !!draft.producer_evidence_references[key]; });
+    var requiredEvidenceReferencesPresent = Object.keys(draft.producer_evidence_references).every(function (key) {
+      return !!draft.producer_evidence_references[key];
+    });
     var minimumFieldsPresent = requiredFieldsPresent && requiredEvidenceReferencesPresent;
     draft.producer_draft_status = minimumFieldsPresent ? "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" : "DRAFT_INCOMPLETE_PREVIEW";
     draft.listing_readiness.status = minimumFieldsPresent ? "SELLER_REVIEW_CAN_START_PREVIEW" : "NOT_READY_FOR_LISTING";
-    if (sellerReviewNeedsReset) {
+    if (requiresProducerRevision) {
+      draft.seller_review = draft.seller_review || { status: "PENDING_SELLER_REVIEW", note: "", updated_at: null };
       draft.seller_review.status = "PENDING_SELLER_REVIEW";
       draft.seller_review.note = "";
       draft.seller_review.updated_at = null;
+      draft.seller_review.resubmitted_revision = draft.producer_revision;
+      draft.seller_review.revision_required = false;
       var sellerStageIndex = CROSS_ROLE_JOURNEY_STEPS.findIndex(function (step) { return step[0] === "SELLER_LISTING_DRAFT_PREVIEW"; });
       var currentStageIndex = CROSS_ROLE_JOURNEY_STEPS.findIndex(function (step) { return step[0] === journey.stage; });
       if (sellerStageIndex >= 0 && currentStageIndex >= sellerStageIndex) {
         var invalidatedStage = journey.stage;
-        journey.stage = minimumFieldsPresent ? "PRODUCER_DRAFT_PREVIEW" : "REFERENCE_SELECTED";
+        journey.stage = "PRODUCER_DRAFT_PREVIEW";
         addCrossRoleJourneyEvent(
           journey,
           "PRODUCER_WORKSPACE",
           "SELLER_REVIEW_INVALIDATED_AFTER_PRODUCER_EDIT",
           "PENDING_SELLER_REVIEW",
-          "Producer edited shared draft " + draft.id + " after Seller review had started. The previous Seller disposition is stale; journey rewound from " + invalidatedStage + " to " + journey.stage + " so Seller must review the updated version again."
+          "Producer edited shared draft " + draft.id + " after Seller disposition. The previous Seller decision is stale; journey rewound from " + invalidatedStage + " to PRODUCER_DRAFT_PREVIEW."
+        );
+      } else if (priorReview === "NEEDS_INFORMATION_PREVIEW") {
+        addCrossRoleJourneyEvent(
+          journey,
+          "PRODUCER_WORKSPACE",
+          "PRODUCER_REVISION_SUBMITTED_AFTER_EVIDENCE_REQUEST",
+          draft.producer_draft_status,
+          "Producer changed shared draft " + draft.id + " after Seller requested more evidence. Revision " + draft.producer_revision + " now awaits a fresh Seller review."
         );
       }
     }
     if (minimumFieldsPresent && journey.stage === "REFERENCE_SELECTED") {
       journey.stage = "PRODUCER_DRAFT_PREVIEW";
     } else if (!minimumFieldsPresent && journey.stage === "SELLER_LISTING_DRAFT_PREVIEW") {
-      journey.stage = "REFERENCE_SELECTED";
+      journey.stage = "PRODUCER_DRAFT_PREVIEW";
     }
     draft.updated_at = new Date().toISOString();
     addCrossRoleJourneyEvent(
@@ -840,15 +876,14 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       "PRODUCER_WORKSPACE",
       "SHARED_PRODUCT_DRAFT_SAVED",
       draft.producer_draft_status,
-      "Draft " + draft.id + " fields saved in this browser session. Entered evidence references are not verified; no exact SKU, origin approval, compliance approval, price, stock or public listing was created."
+      "Draft " + draft.id + " revision " + draft.producer_revision + " saved in this browser session. Evidence locators remain unverified; no exact SKU, price, stock or public listing was created."
     );
     return {
       ok: true,
       draft: draft,
-      message: draft.producer_draft_status + " · " + draft.id + " · evidence references are not verified."
+      message: draft.producer_draft_status + " · revision " + draft.producer_revision + " · " + draft.id + " · evidence references are not verified."
     };
   }
-
   function updateSharedProductDraftSellerReview(draftId, decision) {
     var journey = getCrossRoleJourney();
     var draft = getSharedProductDraft(draftId, journey);
