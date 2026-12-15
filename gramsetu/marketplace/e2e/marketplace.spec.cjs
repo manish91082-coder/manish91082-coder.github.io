@@ -2798,7 +2798,9 @@ test("Producer product-family draft and Seller review share one stable catalogue
   await expect(opsReviewPanel).toContainText("CHECKLIST_REVIEWED_NOT_APPROVED");
   await page.locator('[data-gs-action="xj-ops-review"]').click();
   await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toHaveAttribute("data-stage", "OPS_EVIDENCE_REVIEW_PREVIEW");
-  await page.evaluate(() => { location.hash = "#/workspace/producer/products"; });
+  // The Seller review panel is mounted on the Seller workspace, not the Producer route.
+  await page.evaluate(() => { location.hash = "#/workspace/seller/products"; });
+  await expect(sellerPanel).toBeVisible();
   await expect(sellerPanel).toContainText("NOT_PUBLISHED");
   await expect(sellerPanel).toContainText("NOT_ISSUED");
 
