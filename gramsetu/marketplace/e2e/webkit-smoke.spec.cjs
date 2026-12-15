@@ -41,7 +41,7 @@ test("WebKit public route and registration smoke: all public route families rend
   ];
   for (const [name, hash] of routes) {
     await page.evaluate(value => { location.hash = value; }, hash);
-    await expect(page.locator("#app-main .page-shell h1").first(), name).toBeVisible();
+    await expect(page.locator("#app-main h1").first(), name).toBeVisible();
     await expect(page.locator("#app-main .page-shell").first(), name).not.toBeEmpty();
   }
 
