@@ -2426,7 +2426,6 @@ test("customer cart preview attaches to one cross-role demo lifecycle with read-
     ["#/workspace/customer/orders", "xj-customer-request"],
     ["#/workspace/seller/orders", "xj-seller-fulfil"],
     ["#/workspace/partner/tasks", "xj-partner-accept"],
-    ["#/workspace/partner/tasks", "xj-partner-deliver"],
     ["#/workspace/customer/orders", "xj-customer-track"]
   ];
   for (const [index, [route, action]] of transitions.entries()) {
@@ -2436,6 +2435,16 @@ test("customer cart preview attaches to one cross-role demo lifecycle with read-
       const sellerPanel = page.locator('[data-testid="seller-shared-draft-panel"]');
       await sellerPanel.locator('[data-gs-action="ws-shared-draft-review"]').click();
       await expect(sellerPanel).toContainText("REVIEWED_IN_DEMO_NOT_APPROVED");
+    }
+    if (action === "xj-partner-accept") {
+      const partnerExecution = page.locator('[data-testid="shared-partner-execution"]');
+      await expect(partnerExecution).toContainText("TASK_ACCEPTED_PREVIEW");
+      await page.locator('[data-gs-action="xj-partner-pickup"]').click();
+      await page.locator('[data-gs-action="xj-partner-handover"]').click();
+      await page.locator('[data-gs-action="xj-partner-proof"]').click();
+      await expect(partnerExecution).toContainText("DELIVERY_CHECKLIST_REVIEWED_PREVIEW");
+      await page.locator('[data-gs-action="xj-partner-deliver"]').click();
+      await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toHaveAttribute("data-stage", "DELIVERY_COMPLETED_PREVIEW");
     }
     if (index === 2) {
       await expect(page.locator('[data-testid="customer-order-timeline"] [data-gs-action="xj-customer-cancel-preview"]')).toBeEnabled();
@@ -2758,7 +2767,7 @@ test("Producer product-family draft and Seller review share one stable catalogue
   await expect(page.locator('[data-gs-action="xj-ops-review"]')).toHaveCount(0);
 
   const stored = await page.evaluate(() => JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null"));
-  expect(stored.schema_version).toBe("gramsetu-cross-role-demo/1.2");
+  expect(stored.schema_version).toBe("gramsetu-cross-role-demo/1.3");
   expect(stored.product_drafts).toHaveLength(1);
   expect(stored.product_drafts[0].id).toBe(draftId);
   expect(stored.product_drafts[0].listing_readiness.exact_sku).toBe("NOT_ISSUED");
