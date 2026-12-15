@@ -1219,3 +1219,44 @@
   .gs-shared-image-reference b{font-size:11.5px}
   .gs-shared-image-reference small{font-size:9.5px}
 }
+
+
+/* Global readability floor for important marketplace labels and evidence metadata. */
+.product-art .art-label,.product-art .ref-label,.product-meta,.status-pending,
+.product-actions small,.product-art .gs-photo-preview-label,.gs-photo-preview-label,
+.gs-category-reference-label,.gs-kicker,.gs-metric small,.gs-pill,.gs-table th,
+.gs-check small,.gs-mp-note,.gs-mp-master-metrics span,.gs-mp-code,
+.gs-mp-detail-head small,.gs-mp-detail-columns li small,.gs-reg-required-note,
+.gs-reg-step-count,.gs-timeline small,.gs-role-demo-footer,.district-chip small,
+.pill,.ai-tool small,.stage-title small,.stage-label,.cultural-caption,
+.mobile-bottom-nav a,.mobile-bottom-nav button,.brand-copy small{
+  font-size:10px!important;
+}
+.gs-reg-payload-preview pre{font-size:9.5px!important;line-height:1.5!important}
+.gs-photo-stage-tile span{font-size:10.5px!important;line-height:1.25!important}
+.gs-photo-stage-tile small,.gs-photo-stage-tile em,.gs-photo-stage-foot{font-size:9.5px!important;line-height:1.35!important}
+.trust-item small{font-size:10px!important;line-height:1.35!important}
+.division-card p,.division-bottom{font-size:10px!important;line-height:1.4!important}
+.category-tile small{font-size:10px!important;line-height:1.4!important}
+.gs-image-info small{font-size:10px!important;line-height:1.4!important}
+.gs-shared-image-reference small{font-size:10px!important}
+.product-info h3{font-size:13.5px!important}
+.product-info p{font-size:11.5px!important}
+.product-meta{font-size:10px!important}
+.product-actions small{font-size:10px!important}
+.product-art .gs-photo-preview-label{font-size:9.5px!important;line-height:1.3!important}
+@media(max-width:760px){
+  .product-art .art-label,.product-art .ref-label{font-size:9.5px!important}
+  .product-art .gs-photo-preview-label,.gs-photo-preview-label{font-size:9.5px!important}
+  .gs-category-reference-label{font-size:9.5px!important}
+  .gs-photo-stage-tile span{font-size:10px!important}
+  .gs-photo-stage-tile small,.gs-photo-stage-tile em,.gs-photo-stage-foot{font-size:9.5px!important}
+  .trust-item small{font-size:9.5px!important}
+  .division-card p,.division-bottom{font-size:9.5px!important}
+  .category-tile small{font-size:9.5px!important}
+  .product-meta{font-size:10px!important}
+  .status-pending{font-size:9.5px!important}
+  .product-actions small{font-size:10px!important}
+  .gs-mp-code,.gs-mp-detail-head small,.gs-mp-detail-columns li small{font-size:9.5px!important}
+  .gs-reg-payload-preview pre{font-size:9.5px!important}
+}
