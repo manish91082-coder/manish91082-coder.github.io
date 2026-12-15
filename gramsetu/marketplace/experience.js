@@ -808,7 +808,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   function appendCatalogueImage(node, record, className) {
     if (!node || !record || node.querySelector(".gs-product-photo,.gs-category-photo")) return;
     var decorativeImage = className === "gs-category-photo" || className === "gs-division-product-photo";
-    var productPhotoSurface = className === "gs-product-photo" || className === "gs-division-product-photo";
+    var productPhotoSurface = className === "gs-product-photo";
     var exactSkuPreview = record.image_type === "SKU_QA_PASS_PREVIEW" || record.image_type === "SKU_MANUAL_REVIEW_PREVIEW";
     var generatedIllustration = record.image_type === "GENERATED_CATEGORY_ILLUSTRATION";
 
@@ -968,61 +968,12 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   }
 
   function decorateLegacyProductImages() {
-    if (!state.legacyImages.length) return;
-    document.querySelectorAll(".product-art[data-product-id]").forEach(function (node) {
-      var sku = node.getAttribute("data-product-id");
-      var asset = state.legacyImages.find(function (item) { return item.sku === sku && item.catalogue_match; });
-      if (!asset || node.querySelector(".gs-product-photo")) return;
-      var fallback = isCategoryReferenceFallback(asset);
-      var generated = !asset.image_path || asset.image_display_status === "GENERATED_CATEGORY_ILLUSTRATION";
-      if (fallback || generated || asset.brand_qa !== "PASS" || asset.product_form_qa !== "PASS") {
-        node.classList.add("gs-category-reference-only");
-        node.setAttribute("data-image-match-type", "CATEGORY_REFERENCE");
-        node.setAttribute("data-image-display-status", fallback ? "CATEGORY_REFERENCE_NOT_SKU_PHOTO" : "SKU_PHOTO_NOT_QA_PASSED");
-        if (!node.querySelector(".gs-image-reference-label")) {
-          var referenceBadge = document.createElement("span");
-          referenceBadge.className = "gs-photo-preview-label gs-image-reference-label gs-category-reference-label";
-          referenceBadge.textContent = "श्रेणी संदर्भ · सही SKU फोटो बाकी";
-          node.appendChild(referenceBadge);
-        }
-        return;
-      }
-      node.classList.add("gs-has-legacy-photo");
-      if (fallback) node.setAttribute("data-image-match-type","CATEGORY_REFERENCE");
-      if (generated) node.setAttribute("data-image-match-type","GENERATED_CATEGORY_ILLUSTRATION");
-      var img = document.createElement("img");
-      img.className = "gs-product-photo";
-      img.src = asset.image_path || categoryImageSvg({category:asset.category_group || "उत्पाद संदर्भ",name:asset.catalogue_name || asset.title || sku});
-      img.alt = (asset.catalogue_name || asset.title || sku) + (fallback ? " · category reference fallback; exact SKU photo unavailable" : generated ? " · generated category illustration; exact SKU photo unavailable" : " · पुराना GitHub-hosted preview");
-      img.loading = "lazy";
-      img.decoding = "async";
-      node.insertBefore(img, node.firstChild);
-      var badge = document.createElement("span");
-      badge.className = "gs-photo-preview-label";
-      badge.textContent = fallback ? "Category reference · exact photo बाकी" : generated ? "Illustration · exact photo बाकी" : "पुराना hosted preview · rights review बाकी";
-      node.appendChild(badge);
-      node.setAttribute("data-image-display-status", fallback ? "CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE" : generated ? "GENERATED_CATEGORY_ILLUSTRATION" : "ORIGINAL_PREVIEW");
-      node.setAttribute("data-original-image-path", asset.original_image_path || "");
-      node.setAttribute("data-legacy-image-qa", asset.brand_qa + "/" + asset.product_form_qa);
-    });
-    if (hashPath() === "/" || hashPath() === "") return;
-    document.querySelectorAll(".category-tile[data-category-group]").forEach(function (node) {
-      if (node.querySelector(".gs-category-photo")) return;
-      var group = node.getAttribute("data-category-group");
-      var asset = state.legacyImages.find(function (item) { return item.catalogue_match && item.category_group === group; });
-      if (!asset) return;
-      var holder = node.querySelector(".cat-icon");
-      if (!holder) return;
-      holder.textContent = "";
-      var img = document.createElement("img");
-      img.className = "gs-category-photo";
-      img.src = asset.image_path;
-      img.alt = "";
-      img.loading = "lazy";
-      img.decoding = "async";
-      holder.appendChild(img);
-    });
+    // Legacy image evidence remains available in Operations only. Consumer cards use
+    // the SKU-specific catalogue image index so historical reused paths cannot leak
+    // back into the public grid or masquerade as exact product photographs.
+    return;
   }
+
   function decorateHomePhotoStage() {
     var stage = document.querySelector("[data-gs-home-photo-stage]");
     if (!stage || !state.legacyImages.length || stage.getAttribute("data-gs-photo-ready") === "true") return;
