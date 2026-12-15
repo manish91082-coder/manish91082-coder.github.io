@@ -319,13 +319,15 @@ All blockers must be reconciled against current GitHub main and active PRs. Do n
 
 ## 14. Next exact execution point
 
-**Current phase:** FE-06 Operations/Admin shared journey.  
-**Current accepted main SHA:** `2442febc23d3faffbe119134ab8e2f9a9b3cc92f` (PR #32 merged; 150/150 source QA, deployment success, 18/18 live critical path).  
-**Active branch:** `gramsetu-fe07-ops-shared-journey-v1` (branch naming is historical; canonical milestone is FE-06).  
-**Immediate action:** execute full Desktop + Mobile source QA on the exact active branch head, fix any actual failures, merge only a passing head, then verify exact-main source QA, Pages deployment and Live Pages critical path. After FE-06, execute FE-07 route/control certification, FE-08 accessibility and real-world conditions, then FE-09 owner acceptance.
+**Current accepted phase:** FE-06 Operations/Admin shared journey is merged in PR #33.  
+**Current main SHA:** `288f0c66808bea222e4b38cf94735551b7785980`.  
+**PR #33 exact-head QA:** run [49582786906](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49582786906), 150/150 Desktop + Mobile Chromium tests passed; artifact [16901307425](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49582786906/artifacts/16901307425).  
+**Main source QA:** run [49584061301](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584061301), 150/150 passed; artifact [16900463842](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584061301/artifacts/16900463842).  
+**Pages deployment:** run [49584057196](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584057196), SUCCESS for the exact main SHA.  
+**Live Pages QA:** run [49584061191](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584061191), 18/18 critical-path tests passed; artifact [16900552915](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584061191/artifacts/16900552915).
 
-**Do not start backend/database/payment/notification implementation before FE-G01 through FE-G14 are accepted.** Backend design contracts may be written only where needed to keep the frontend coherent and must not become backend execution.
+**Active phase:** FE-07 route/control certification on branch `gramsetu-fe07-route-control-cert-v1`, based on the accepted main SHA above. The branch adds a 47-tab visible-control audit, Axe scans for all 47 workspace tabs, mobile 16px/44px form targets, explicit reduced-motion behavior, and readable task text/focus treatment. Its current known checkpoint before documentation commits is `68cba70d1336fef3d30146505f6a7d5a225faeb5`; always fetch the actual branch HEAD before testing or merging.
 
----
+**Immediate execution:** finish the FE-07 branch, open a focused PR, run the full exact-head Desktop + Mobile Chromium suite, fix every real control/accessibility/layout finding, and merge only the exact green head. Then verify exact-main source QA, Pages deployment and live critical-path QA. Follow with FE-08 human/device/assistive-technology acceptance and FE-09 owner sign-off.
 
-*This charter is an execution directive and acceptance contract. It does not authorize production data collection, real transactions, payments, seller activation, public origin claims or unreviewed image publication.*
+**Do not start backend/database/payment/notification implementation before FE-G01 through FE-G14 are accepted.** Backend design contracts may be documented only where required to keep the frontend coherent; they must not become backend execution.
