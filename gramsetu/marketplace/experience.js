@@ -1119,6 +1119,23 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       if (isActiveJourneyDraft && sellerStageIndex >= 0 && currentStageIndex >= sellerStageIndex) {
         var invalidatedStage = journey.stage;
         journey.stage = "PRODUCER_DRAFT_PREVIEW";
+        var invalidatedOpsReview = ensureOpsJourneyReview(journey);
+        if (invalidatedOpsReview.status !== "PENDING_OPERATIONS_REVIEW" || invalidatedOpsReview.disposition !== "NOT_RECORDED") {
+          var priorOpsDisposition = invalidatedOpsReview.disposition;
+          invalidatedOpsReview.status = "PENDING_OPERATIONS_REVIEW";
+          invalidatedOpsReview.disposition = "INVALIDATED_AFTER_PRODUCER_EDIT";
+          invalidatedOpsReview.note = "A newer Producer revision invalidated the prior Operations checklist disposition. Fresh Seller and Operations review is required.";
+          invalidatedOpsReview.reviewed_at = null;
+          invalidatedOpsReview.held_at = null;
+          invalidatedOpsReview.updated_at = new Date().toISOString();
+          addCrossRoleJourneyEvent(
+            journey,
+            "OPERATIONS_WORKSPACE",
+            "OPS_REVIEW_INVALIDATED_AFTER_PRODUCER_EDIT",
+            invalidatedOpsReview.status,
+            invalidatedOpsReview.review_id + " · prior disposition " + priorOpsDisposition + " is stale after Producer revision " + draft.producer_revision + "; a fresh Operations checklist is required."
+          );
+        }
         addCrossRoleJourneyEvent(
           journey,
           "PRODUCER_WORKSPACE",
