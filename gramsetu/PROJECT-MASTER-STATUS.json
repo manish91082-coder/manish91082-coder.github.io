@@ -390,12 +390,12 @@
     "Live Pages QA workflow succeeded, but one Desktop legacy-image test was flaky on first attempt due HTTP 503 for KBR-01-064.webp; its Playwright retry passed."
   ],
   "next_execution": [
-    "FE-04: complete Producer product-family → exact-SKU/variant → specifications → source/media evidence → draft readiness, then connect the same stable demo draft ID into Seller review.",
-    "FE-05: complete Seller listing review, synthetic inventory/availability readiness, quote/price readiness and order-state preview against shared Producer reference IDs; no real listing or stock movement.",
-    "FE-06: connect Partner/Delivery tasks, coverage/capacity, collection, handover and exceptions plus Franchise territory/capacity/agreement-readiness previews.",
-    "FE-07: connect Operations/Admin queues, linked cases, reviewer rationale, timelines, logistics/finance readiness and deterministic audit/reset to shared demo IDs.",
-    "FE-08: finish route × role × control × expected-result matrix, five registration journeys, error/empty/recovery/offline/slow-network tests and Desktop/Mobile acceptance.",
-    "FE-09: owner-led physical Android/iOS, Safari/WebKit, screen-reader/keyboard/focus and Hindi/Devanagari usability review; only then propose a separate backend phase."
+    "FE-04: complete the connected Producer + Seller shared draft workflow in one phase: product family, exact sellable form/variant, specifications, source/media evidence, Producer draft validation, Seller review, and synthetic inventory/quote readiness using the same stable draft ID; no real listing, SKU issuance, price or stock movement.",
+    "FE-05: connect Partner/Delivery tasks, coverage/capacity, collection, handover and exceptions plus Franchise territory/capacity/agreement-readiness previews to shared demo IDs.",
+    "FE-06: connect Operations/Admin queues, linked cases, reviewer rationale, timelines, logistics/finance readiness and deterministic audit/reset to shared demo IDs.",
+    "FE-07: finish route × role × control × expected-result matrix, five registration journeys, error/empty/recovery/offline/slow-network tests and Desktop/Mobile acceptance.",
+    "FE-08: complete offline/slow-network, performance, keyboard/focus, screen-reader, reduced-motion, touch-target, Devanagari readability and physical device/WebKit validation.",
+    "FE-09: owner-led acceptance and frontend sign-off; only then propose a separate backend phase."
   ],
   "decisions": [
     {
@@ -1032,10 +1032,10 @@
     "browser_test_commit": "2fdbf3d136d6ad8b05ad267b58dde292f08cf514",
     "browser_result": "142_PASSED_0_FAILED_ON_PR27_EXACT_HEAD_DESKTOP_AND_MOBILE_CHROMIUM",
     "browser_artifact_id": 16873612789,
-    "deployment_run_id": 49354413731,
-    "deployment_result": "SUCCESS",
+    "deployment_run_id": 49531935488,
+    "deployment_result": "SUCCESS_EXACT_MAIN_SHA",
     "live_browser_run_id": 49531945527,
-    "live_browser_result": "124_PASSED_0_FAILED",
+    "live_browser_result": "141_PASSED_1_FLAKY_RETRIED; FIRST_ATTEMPT_HTTP_503_ON_LEGACY_V7_ASSET_KBR-01-064.webp; WORKFLOW_SUCCESS",
     "live_browser_artifact_id": 16877780364,
     "playwright_scenarios": 71,
     "executions_per_environment": 142,
@@ -2089,7 +2089,7 @@
     "base_main_sha": "1909e7564a2ef9921f1126c4289e52790528bc7c",
     "charter_path": "gramsetu/marketplace/FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md",
     "phase": "FE-04_PRODUCER_SELLER_SHARED_DRAFT_WORKFLOWS",
-    "state": "PR23_SHARED_JOURNEY_PR24_CART_PR25_HOTFIX_PR27_CART_TO_SHARED_LIFECYCLE_MERGED; MAIN_SOURCE_QA_142_OF_142; PAGES_DEPLOYED; LIVE_QA_ONE_TRANSIENT_LEGACY_ASSET_503_RETRIED; FE_EXECUTION_ACTIVE",
+    "state": "PR23_SHARED_JOURNEY_PR24_CART_PR25_HOTFIX_PR27_CUSTOMER_LIFECYCLE_MERGED; EXACT_MAIN_SOURCE_QA_142_OF_142; EXACT_PAGES_DEPLOYMENT_SUCCESS; LIVE_QA_141_PASSED_ONE_TRANSIENT_LEGACY_ASSET_503_RETRIED; FE_EXECUTION_ACTIVE",
     "completion_accepted": false,
     "production_ready": false,
     "scope_includes": [
@@ -2129,12 +2129,12 @@
       "Live Pages QA workflow succeeded, but one Desktop legacy-image test was flaky on first attempt due HTTP 503 for KBR-01-064.webp; its Playwright retry passed."
     ],
     "next_exact_actions": [
-      "FE-04: complete Producer product-family → exact-SKU/variant → specifications → source/media evidence → draft readiness, then connect the same stable demo draft ID into Seller review.",
-      "FE-05: complete Seller listing review, synthetic inventory/availability readiness, quote/price readiness and order-state preview against shared Producer reference IDs; no real listing or stock movement.",
-      "FE-06: connect Partner/Delivery tasks, coverage/capacity, collection, handover and exceptions plus Franchise territory/capacity/agreement-readiness previews.",
-      "FE-07: connect Operations/Admin queues, linked cases, reviewer rationale, timelines, logistics/finance readiness and deterministic audit/reset to shared demo IDs.",
-      "FE-08: finish route × role × control × expected-result matrix, five registration journeys, error/empty/recovery/offline/slow-network tests and Desktop/Mobile acceptance.",
-      "FE-09: owner-led physical Android/iOS, Safari/WebKit, screen-reader/keyboard/focus and Hindi/Devanagari usability review; only then propose a separate backend phase."
+      "FE-04: complete the connected Producer + Seller shared draft workflow in one phase: product family, exact sellable form/variant, specifications, source/media evidence, Producer draft validation, Seller review, and synthetic inventory/quote readiness using the same stable draft ID; no real listing, SKU issuance, price or stock movement.",
+      "FE-05: connect Partner/Delivery tasks, coverage/capacity, collection, handover and exceptions plus Franchise territory/capacity/agreement-readiness previews to shared demo IDs.",
+      "FE-06: connect Operations/Admin queues, linked cases, reviewer rationale, timelines, logistics/finance readiness and deterministic audit/reset to shared demo IDs.",
+      "FE-07: finish route × role × control × expected-result matrix, five registration journeys, error/empty/recovery/offline/slow-network tests and Desktop/Mobile acceptance.",
+      "FE-08: complete offline/slow-network, performance, keyboard/focus, screen-reader, reduced-motion, touch-target, Devanagari readability and physical device/WebKit validation.",
+      "FE-09: owner-led acceptance and frontend sign-off; only then propose a separate backend phase."
     ],
     "pr": 27,
     "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/27",
