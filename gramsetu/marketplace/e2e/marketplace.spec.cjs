@@ -457,7 +457,8 @@ test("consumer listings use exact SKU photos only and never repeat category-refe
         currentType:image && image.getAttribute("data-image-current-type"),
         src:image && (image.currentSrc || image.src),
         alt:image && (image.getAttribute("alt") || ""),
-        badge:(node.querySelector(".gs-image-reference-label") || {}).textContent || ""
+        badge:(node.querySelector(".gs-image-reference-label") || {}).textContent || "",
+        iconVisible:!!node.querySelector(".art-icon") && getComputedStyle(node.querySelector(".art-icon")).display!=="none"
       };
     });
     const photoSources=cards.filter(card=>card.hasImage).map(card=>card.src);
@@ -471,6 +472,8 @@ test("consumer listings use exact SKU photos only and never repeat category-refe
   expect(audit.cards.filter(card=>card.placeholder&&card.hasImage&&card.currentType!=="GENERATED_CATEGORY_ILLUSTRATION").map(card=>card.id)).toEqual([]);
   expect(audit.cards.filter(card=>card.hasImage&&!card.alt.trim()).map(card=>card.id)).toEqual([]);
   expect(audit.cards.filter(card=>card.placeholder&&!card.badge).map(card=>card.id)).toEqual([]);
+  expect(audit.cards.filter(card=>card.placeholder&&!card.iconVisible).map(card=>card.id)).toEqual([]);
+  expect(audit.cards.filter(card=>card.hasImage&&card.iconVisible).map(card=>card.id)).toEqual([]);
   expect(audit.duplicateSources, "one visible product photo must not be reused for multiple SKU cards").toEqual([]);
 
   const imageAudit=await page.locator("#app-main img").evaluateAll(async images=>{
