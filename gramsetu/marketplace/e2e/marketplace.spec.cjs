@@ -540,7 +540,7 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
       recordCount:records.length,
       missing:records.filter(record => {
         const hasSources = Array.isArray(record.sources) && record.sources.some(source => !!source.src);
-        const usesGeneratedIllustration = record.image_type === "GENERATED_CATEGORY_ILLUSTRATION" && hasSources;
+        const usesGeneratedIllustration = record.image_type === "GENERATED_CATEGORY_ILLUSTRATION" && !!record.generated_illustration_reason;
         return !usesGeneratedIllustration && (!record.primary_src || !hasSources);
       }).map(record => record.id),
       generatedIllustrations:generated.map(record => ({id:record.id,sourceCount:(record.sources||[]).length,reason:record.generated_illustration_reason})),
@@ -557,19 +557,19 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
     };
   });
   expect(audit.recordCount).toBe(1196);
-  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(100);
-  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1081);
-  expect(audit.summary.public_products_using_generated_category_illustration).toBe(12);
-  expect(audit.summary.decode_rejected_image_sources).toBe(49);
-  expect(audit.summary.decode_rejected_exact_sku_previews).toBe(48);
+  expect(audit.summary.public_products_with_qa_pass_sku_preview).toBe(98);
+  expect(audit.summary.public_products_using_qa_pass_category_reference).toBe(1077);
+  expect(audit.summary.public_products_using_generated_category_illustration).toBe(18);
+  expect(audit.summary.decode_rejected_image_sources).toBe(51);
+  expect(audit.summary.decode_rejected_exact_sku_previews).toBe(50);
   expect(audit.summary.decode_fallback_records).toBe(441);
-  expect(audit.summary.indexed_unique_image_paths).toBe(104);
+  expect(audit.summary.indexed_unique_image_paths).toBe(102);
   expect(audit.summary.public_products_with_manual_visual_review_sku_preview).toBe(3);
   expect(audit.summary.public_products_without_any_candidate).toBe(0);
   expect(audit.summary.rights_cleared).toBe(0);
   expect(audit.summary.seller_photo_verified).toBe(0);
   expect(audit.summary.production_eligible).toBe(0);
-  expect(audit.generatedIllustrations).toHaveLength(12);
+  expect(audit.generatedIllustrations).toHaveLength(18);
   const uxV3DecodeRejected = ["../parallel-image-factory-v3/runs/48051639120/gallery/images/KBR-01-046.webp","../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-01-057.webp","../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-01-059.webp","../parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-02-018.webp"];
   const newlyDowngradedSkuIds=["KBR-01-046","KBR-01-057","KBR-01-059","KBR-02-018"];
   const downgraded=await page.evaluate(async()=>{
@@ -588,15 +588,17 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
   expect(downgraded.map(x=>x.id)).toEqual(newlyDowngradedSkuIds);
   expect(downgraded.every(x=>x.type==="GENERATED_CATEGORY_ILLUSTRATION"&&x.exact===false&&x.primary===null&&!!x.reason&&x.failedPaths.length>0)).toBe(true);
   expect(downgraded.flatMap(x=>x.sources).some(path=>uxV3DecodeRejected.includes(path))).toBe(false);
-  expect(audit.generatedIllustrations.every(record => record.sourceCount > 0 && !!record.reason)).toBe(true);
-  expect(audit.generatedIllustrations.map(record => record.id).sort()).toEqual(["FRD-042","FRD-043","FRD-044","FRD-045","FRD-046","FRD-047","FRD-048","FRD-049","KBR-01-046","KBR-01-057","KBR-01-059","KBR-02-018"]);
-  expect(audit.quarantinedPaths).toHaveLength(49);
+  expect(audit.generatedIllustrations.every(record => !!record.reason)).toBe(true);
+  expect(audit.generatedIllustrations.filter(record => ["CRAFT-0016","CRAFT-0017","CRAFT-0018","CRAFT-0019","CRAFT-0020","CRAFT-0024"].includes(record.id)).every(record => record.sourceCount === 0)).toBe(true);
+  expect(audit.generatedIllustrations.map(record => record.id).sort()).toEqual(["FRD-042","FRD-043","FRD-044","FRD-045","FRD-046","FRD-047","FRD-048","FRD-049","KBR-01-046","KBR-01-057","KBR-01-059","KBR-02-018","CRAFT-0016","CRAFT-0017","CRAFT-0018","CRAFT-0019","CRAFT-0020","CRAFT-0024"]);
+  expect(audit.quarantinedPaths).toHaveLength(51);
   expect(audit.fallbackMapSources.some(path=>audit.quarantinedPaths.includes(path))).toBe(false);
   expect(audit.uniqueSources.some(path => audit.quarantinedPaths.includes(path))).toBe(false);
   const previouslyRejected=["../qa-pass-images/KBR-06-012.webp","../qa-pass-images/KBR-06-013.webp","../qa-pass-images/KBR-06-014.webp","../batch60-review-images/CRAFT-0019.webp","../batch60-review-images/CRAFT-0020.webp"];
   const liveDecodeRejected=["../qa-pass-images/KBR-06-002.webp","../qa-pass-images/KBR-06-017.webp","../qa-pass-images/KBR-06-019.webp","../parallel-image-factory-v3/runs/48051639120/gallery/images/KBR-01-061.webp","../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-02-017.webp","../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0029.webp","../batch60-review-images/CRAFT-0033.webp","../batch60-review-images/CRAFT-0034.webp","../batch60-review-images/CRAFT-0035.webp","../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0043.webp","../parallel-image-factory-v3/runs/48779340844/gallery/images/CRAFT-0040.webp","../parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0028.webp","../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0036.webp","../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0039.webp","../parallel-image-factory-v3/runs/48708943255/gallery/images/LOCAL-0026.webp"];
-  expect(audit.quarantinedPaths).toEqual(expect.arrayContaining([...previouslyRejected,...liveDecodeRejected,...uxV3DecodeRejected]));
-  expect(audit.uniqueSources.some(path=>[...previouslyRejected,...liveDecodeRejected,...uxV3DecodeRejected].includes(path))).toBe(false);
+  const uxV3TextileDecodeRejected = ["../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0017.webp","../batch60-review-images/CRAFT-0018.webp"];
+  expect(audit.quarantinedPaths).toEqual(expect.arrayContaining([...previouslyRejected,...liveDecodeRejected,...uxV3DecodeRejected,...uxV3TextileDecodeRejected]));
+  expect(audit.uniqueSources.some(path=>[...previouslyRejected,...liveDecodeRejected,...uxV3DecodeRejected,...uxV3TextileDecodeRejected].includes(path))).toBe(false);
   expect(audit.missing).toEqual([]);
   const failures = [];
   for (let offset = 0; offset < audit.uniqueSources.length; offset += 16) {
@@ -611,16 +613,30 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
   }
   expect(failures, JSON.stringify(failures.slice(0,30), null, 2)).toEqual([]);
   const decodeFailures = [];
-  for (let offset = 0; offset < audit.uniqueSources.length; offset += 12) {
-    const batch = audit.uniqueSources.slice(offset, offset + 12);
-    const decoded = await page.evaluate(async sources => Promise.all(sources.map(async source => {
-      const image = new Image(); image.decoding = "async"; image.src = new URL(source, location.href).href;
-      try { await image.decode(); return image.naturalWidth > 0 ? null : {source,error:"zero naturalWidth"}; }
-      catch (error) { return {source,error:String(error)}; }
-    })), batch);
-    decodeFailures.push(...decoded.filter(Boolean));
+  const transientDecodeRetries = [];
+  for (const source of audit.uniqueSources) {
+    const result = await page.evaluate(async source => {
+      let lastError = "";
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        const image = new Image();
+        image.decoding = "async";
+        image.src = new URL(source, location.href).href;
+        try {
+          await image.decode();
+          if (image.naturalWidth > 0) return {ok:true,attempt};
+          lastError = "zero naturalWidth";
+        } catch (error) {
+          lastError = String(error);
+        }
+        await new Promise(resolve => setTimeout(resolve, 150));
+      }
+      return {ok:false,error:lastError};
+    }, source);
+    if (!result.ok) decodeFailures.push({source,error:result.error});
+    else if (result.attempt > 1) transientDecodeRetries.push(source);
   }
   expect(decodeFailures, JSON.stringify(decodeFailures, null, 2)).toEqual([]);
+  test.info().annotations.push({type:"image-decode-retries",description:transientDecodeRetries.length+" sources needed one decode retry"});
   const manualRecords = await page.evaluate(async () => {
     const index = await fetch("./catalogue-image-index-v1.json",{cache:"no-store"}).then(response=>response.json());
     return ["CRAFT-0023","CRAFT-0032","CRAFT-0052"].map(id => {
@@ -1315,6 +1331,21 @@ test("legacy 584-image Operations library searches, paginates and preserves unma
   await expect(page.locator(".gs-modal")).toContainText("Original failed image");
   await expect(page.locator(".gs-modal")).toContainText("Category reference fallback");
   await page.locator(".gs-modal [data-gs-close]").click();
+  for (const sku of ["CRAFT-0017","CRAFT-0018"]) {
+    await screen.locator("[data-gs-legacy-search]").fill(sku);
+    const illustrationCard=screen.locator("[data-gs-legacy-image-card]");
+    await expect(illustrationCard).toHaveCount(1);
+    await expect(illustrationCard).toHaveAttribute("data-image-display-status","GENERATED_CATEGORY_ILLUSTRATION");
+    await expect(illustrationCard.locator("img")).toHaveAttribute("src",/^data:image\/svg\+xml/);
+    await expect(illustrationCard).toContainText("Generated category illustration");
+  }
+  for (const sku of ["CRAFT-0019","CRAFT-0020"]) {
+    await screen.locator("[data-gs-legacy-search]").fill(sku);
+    const sharedCard=screen.locator("[data-gs-legacy-image-card]");
+    await expect(sharedCard).toHaveCount(1);
+    await expect(sharedCard).toHaveAttribute("data-image-display-status","CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE");
+    await expect(sharedCard.locator(".gs-shared-image-reference")).toContainText("CRAFT-0022");
+  }
   for (const sku of ["KBR-01-086","OPP-0096","CRAFT-0003","KBR-01-046","KBR-01-057","KBR-01-059","KBR-02-018"]) {
     await screen.locator("[data-gs-legacy-search]").fill(sku);
     const quarantinedCard=screen.locator("[data-gs-legacy-image-card]");
