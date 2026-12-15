@@ -74,7 +74,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
       },
       manifest: { status: manifestResponse.status, name: manifest.name },
       imageReview: { status: imageReviewResponse.status, count: imageReview.assets?.length, allRightsPending: (imageReview.assets || []).every(asset => asset.rights_status === "PENDING_REVIEW"), humanApproved: imageReview.human_approved_count, productionEligible: imageReview.production_eligible_count },
-      legacyImages: { status: legacyResponse.status, count: legacy.assets?.length, uniqueSkus: new Set((legacy.assets || []).map(asset => asset.sku)).size, catalogueMatches: legacy.summary?.exact_matches_to_marketplace_catalogue, unmatched: legacy.summary?.unmatched_legacy_skus, allFilesHosted: legacy.assets?.every(asset => !!asset.github_repo_path) },
+      legacyImages: { status: legacyResponse.status, count: legacy.assets?.length, uniqueSkus: new Set((legacy.assets || []).map(asset => asset.sku)).size, catalogueMatches: legacy.summary?.exact_matches_to_marketplace_catalogue, unmatched: legacy.summary?.unmatched_legacy_skus, allFilesHosted: legacy.assets?.every(asset => !!asset.github_repo_path || (asset.image_display_status === "GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE" && !!asset.original_image_path)) },
       registrationSchema: { status: registrationSchemaResponse.status, version: registrationSchema.properties?.schema_version?.const, applicationTypes: registrationSchema.properties?.application_type?.enum, roleRules: registrationSchema.allOf?.length },
       administrativeMaster: { status: mpMasterResponse.status, version: mpMaster.schema_version, stateCode: mpMaster.state?.code, districts: mpMaster.districts?.length, uniqueDistricts: new Set(districtCodes).size, blocks: mpMaster.blocks?.length, uniqueBlocks: new Set(blockCodes).size, subdistricts: mpMaster.subdistricts?.length, uniqueSubdistricts: new Set(subdistrictCodes).size, mappedDistricts, sourceDate: mpMaster.snapshot?.source_date },
       serviceWorkerSupported: "serviceWorker" in navigator
@@ -323,18 +323,18 @@ test("all public, legacy, QA and V2.6 image assets are reachable and browser-dec
   });
   expect(inventory.counts).toEqual({
     "publicCatalogueRows": 1196,
-    "catalogueUniquePaths": 104,
+    "catalogueUniquePaths": 102,
     "legacyRows": 584,
-    "legacyUniquePaths": 535,
+    "legacyUniquePaths": 533,
     "legacyCategoryFallbacks": 48,
-    "legacyGeneratedIllustrations": 1,
+    "legacyGeneratedIllustrations": 3,
     "legacyUndisplayable": 0,
     "qaRows": 28,
     "qaUniquePaths": 17,
     "qaCategoryFallbacks": 12,
     "v26Rows": 12,
     "v26UniquePaths": 12,
-    "unionUniquePaths": 539
+    "unionUniquePaths": 537
   });
   const paths=inventory.paths;
   const failures=[],decodeFailures=[];
@@ -417,15 +417,13 @@ test("all quarantined originals remain audit-only and every fallback retains dis
       missingProducts:index.summary && index.summary.public_products_without_any_candidate
     };
   });
-  expect(audit.quarantineCount).toBe(49);
-  expect(audit.quarantineUnique).toBe(49);
+  expect(audit.quarantineCount).toBe(51);
+  expect(audit.quarantineUnique).toBe(51);
   expect(audit.activeQuarantineOverlap).toEqual([]);
   expect(audit.legacyFallbacks).toHaveLength(48);
   expect(audit.legacyFallbacks.every(row=>row.path && row.original && row.path!==row.original && row.sourceSku && row.status.startsWith("CATEGORY_REFERENCE_FALLBACK_"))).toBe(true);
-  expect(audit.legacyGenerated).toEqual([expect.objectContaining({
-    sku:"FRD-044",path:"",status:"GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE"
-  })]);
-  expect(audit.legacyGenerated[0].original).toBeTruthy();
+  expect(audit.legacyGenerated.map(row=>row.sku).sort()).toEqual(["CRAFT-0017","CRAFT-0018","FRD-044"]);
+  expect(audit.legacyGenerated.every(row=>row.path==="" && row.status==="GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE" && !!row.original)).toBe(true);
   expect(audit.qaFallbacks).toHaveLength(12);
   expect(audit.qaFallbacks.every(row=>row.path && row.original && row.path!==row.original && row.sourceSku && row.status==="CATEGORY_REFERENCE_FALLBACK_UNDECODABLE_SOURCE")).toBe(true);
   expect(audit.v26Fallbacks).toEqual([expect.objectContaining({
@@ -590,7 +588,7 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
   expect(downgraded.flatMap(x=>x.sources).some(path=>uxV3DecodeRejected.includes(path))).toBe(false);
   expect(audit.generatedIllustrations.every(record => !!record.reason)).toBe(true);
   expect(audit.generatedIllustrations.filter(record => ["CRAFT-0016","CRAFT-0017","CRAFT-0018","CRAFT-0019","CRAFT-0020","CRAFT-0024"].includes(record.id)).every(record => record.sourceCount === 0)).toBe(true);
-  expect(audit.generatedIllustrations.map(record => record.id).sort()).toEqual(["FRD-042","FRD-043","FRD-044","FRD-045","FRD-046","FRD-047","FRD-048","FRD-049","KBR-01-046","KBR-01-057","KBR-01-059","KBR-02-018","CRAFT-0016","CRAFT-0017","CRAFT-0018","CRAFT-0019","CRAFT-0020","CRAFT-0024"]);
+  expect(audit.generatedIllustrations.map(record => record.id).sort()).toEqual(["CRAFT-0016","CRAFT-0017","CRAFT-0018","CRAFT-0019","CRAFT-0020","CRAFT-0024","FRD-042","FRD-043","FRD-044","FRD-045","FRD-046","FRD-047","FRD-048","FRD-049","KBR-01-046","KBR-01-057","KBR-01-059","KBR-02-018"]);
   expect(audit.quarantinedPaths).toHaveLength(51);
   expect(audit.fallbackMapSources.some(path=>audit.quarantinedPaths.includes(path))).toBe(false);
   expect(audit.uniqueSources.some(path => audit.quarantinedPaths.includes(path))).toBe(false);
@@ -693,7 +691,7 @@ test("catalogue images are precached and remain available offline outside the ma
       catalogueUrl:new URL("./catalogue-v0.5.json",location.href).href
     };
   });
-  expect(audit.total).toBe(104);
+  expect(audit.total).toBe(102);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
