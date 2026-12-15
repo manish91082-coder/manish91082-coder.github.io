@@ -946,6 +946,10 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     // Category tiles can use category-reference imagery, but each visible tile receives
     // a different source path. When no distinct source remains, retain its icon.
     var usedCategoryImagePaths = Object.create(null);
+    document.querySelectorAll(".product-art[data-product-id] img.gs-product-photo").forEach(function (img) {
+      var productPath = img.getAttribute("src");
+      if (productPath) usedCategoryImagePaths[productPath] = true;
+    });
     document.querySelectorAll(".category-tile[data-category-group]").forEach(function (node) {
       if (node.querySelector(".gs-category-photo")) return;
       var group = node.getAttribute("data-category-group");
@@ -991,6 +995,10 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var stage = document.querySelector("[data-gs-home-photo-stage]");
     if (!stage || !state.legacyImages.length || stage.getAttribute("data-gs-photo-ready") === "true") return;
     var usedStagePaths = [];
+    document.querySelectorAll(".product-art[data-product-id] img.gs-product-photo").forEach(function (img) {
+      var productPath = img.getAttribute("src");
+      if (productPath) usedStagePaths.push(productPath);
+    });
     var picks = [
       { key:"village-origin", title:"गाँव में उगा और बना", label:"VILLAGE ORIGIN" },
       { key:"local-food", title:"प्रदेश के खास स्वाद", label:"LOCAL SPECIAL FOODS" },
