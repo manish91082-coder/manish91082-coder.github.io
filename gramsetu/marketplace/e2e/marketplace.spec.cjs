@@ -2370,31 +2370,49 @@ test("customer reference cart supports multi-item quantities, session persistenc
 });
 
 
-test("catalogue cart add remains available while secondary image manifests are still loading", async ({ page, browser }) => {
+test("catalogue cart add uses the first app catalogue while the experience catalogue and image manifests remain delayed", async ({ page, browser }) => {
   await openApp(page);
   const current = new URL(page.url());
   const baseURL = current.origin + current.pathname;
   const context = await browser.newContext({ baseURL, viewport: page.viewportSize(), serviceWorkers: "block" });
   const slowPage = await context.newPage();
-  let releaseManifest;
-  let manifestHeld = false;
-  const manifestGate = new Promise(resolve => { releaseManifest = resolve; });
-  await slowPage.route("**/image-review-manifest.json", async route => {
-    manifestHeld = true;
-    await manifestGate;
+  let releaseImageManifest;
+  let releaseExperienceCatalogue;
+  let imageManifestHeld = false;
+  let experienceCatalogueHeld = false;
+  let catalogueRequestCount = 0;
+  const imageManifestGate = new Promise(resolve => { releaseImageManifest = resolve; });
+  const experienceCatalogueGate = new Promise(resolve => { releaseExperienceCatalogue = resolve; });
+
+  await slowPage.route("**/catalogue-v0.5.json", async route => {
+    catalogueRequestCount += 1;
+    if (catalogueRequestCount === 1) {
+      await route.continue();
+      return;
+    }
+    experienceCatalogueHeld = true;
+    await experienceCatalogueGate;
     await route.continue();
   });
+  await slowPage.route("**/image-review-manifest.json", async route => {
+    imageManifestHeld = true;
+    await imageManifestGate;
+    await route.continue();
+  });
+
   try {
     await openApp(slowPage);
-    await expect.poll(() => manifestHeld).toBe(true);
+    await expect.poll(() => imageManifestHeld && experienceCatalogueHeld && catalogueRequestCount >= 2).toBe(true);
     await slowPage.evaluate(() => { location.hash = "#/product/MP-0008"; });
     const add = slowPage.locator('[data-gs-action="cart-add-reference"]');
     await expect(add).toBeVisible();
     await add.click();
     await expect(slowPage.locator("#gs-cart-count")).toHaveText("1");
   } finally {
-    releaseManifest();
+    releaseExperienceCatalogue();
+    releaseImageManifest();
   }
+
   await slowPage.evaluate(() => { location.hash = "#/workspace/customer/cart"; });
   await expect(slowPage.locator('[data-testid="customer-cart"] [data-cart-line][data-product-id="MP-0008"]')).toBeVisible();
   await context.close();
