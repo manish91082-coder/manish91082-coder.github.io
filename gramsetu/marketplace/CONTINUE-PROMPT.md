@@ -1,84 +1,50 @@
-## CURRENT AUTHORITATIVE OVERRIDE — 15 December 2026 (newest verified checkpoint)
+## CURRENT AUTHORITATIVE OVERRIDE — 15 December 2026 (FE-06 released; FE-07 active)
 
 **Canonical repository:** `manish91082-coder/manish91082-coder.github.io`  
-**Current main:** `2442febc23d3faffbe119134ab8e2f9a9b3cc92f`  
-**Accepted main release:** PR #32, Partner/Delivery + Franchise shared workflow.  
-**Main source QA:** run [49570945076](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49570945076), 150/150 Desktop + Mobile combined, artifact [16896600117](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49570945076/artifacts/16896600117).  
-**Pages deployment:** run [49570939644](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49570939644), exact main SHA deployed successfully.  
-**Live Pages QA:** run [49570945079](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49570945079), 18/18 critical-path tests passed; artifact [16896012333](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49570945079/artifacts/16896012333).
+**Live application:** https://manish91082-coder.github.io/gramsetu/marketplace/  
+**Current main SHA:** `288f0c66808bea222e4b38cf94735551b7785980`  
+**Merged FE-06:** PR [#33](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/33), merge SHA `288f0c66808bea222e4b38cf94735551b7785980`.
 
-### Current execution phase: FE-06 Operations/Admin shared journey
+### Exact release evidence
 
-The active feature branch is `gramsetu-fe07-ops-shared-journey-v1`, based on the accepted main SHA above. Its current head before PR creation is `303b59f871e3d0e60d72df0370507944646af8d3`. **This branch is not merged; do not treat it as published or accepted.**
+- PR #33 exact-head Desktop + Mobile Chromium QA: [run 49582786906](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49582786906), **150/150 passed**, artifact [16901307425](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49582786906/artifacts/16901307425).
+- Exact-main source QA: [run 49584061301](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584061301), **150/150 passed**, artifact [16900463842](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584061301/artifacts/16900463842).
+- Exact-SHA GitHub Pages deployment: [run 49584057196](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584057196), **SUCCESS**.
+- Live GitHub Pages Desktop + Mobile critical-path QA: [run 49584061191](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584061191), **18/18 passed**, artifact [16900552915](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584061191/artifacts/16900552915).
 
-FE-06 implementation on the branch:
-- Canonical shared demo schema `gramsetu-cross-role-demo/1.4`, stable Operations record `DEMO-OPS-REVIEW-001` attached to `DEMO-JOURNEY-001`.
-- Operations reads the same product-linked Producer evidence, Seller disposition, Partner task, Franchise territory request and event history.
-- Evidence-request, human-review hold and checklist-reviewed-not-approved actions update the same session-only event stream.
-- Customer request progression is blocked until the explicit Operations checklist disposition is recorded.
-- A later Producer revision invalidates the older Seller and Operations decisions and rewinds the journey for a fresh review.
-- Legacy `roleDemo` / `opsDemo` scenario queues remain labelled synthetic; they are not falsely represented as one production backend queue.
-- No KYC/identity/source verification, seller activation, listing publication, real approval, territory allocation, agreement, notification, order, payment, courier or database write is performed.
+### FE-06 completed and published
 
-### Exact next execution
-1. Inspect the latest feature branch files and confirm current branch HEAD; do not use the stale SHA above if later commits exist.
-2. Run the existing full Desktop + Mobile Chromium workflow on the exact branch head. Read failure logs, fix root causes and rerun the corrected exact head.
-3. Open the FE-06 PR only after source-level tests are understood; merge only the exact fully passing head.
-4. Run source QA on the merged main SHA, exact-SHA Pages deployment, then exact-deployed Live Pages critical path and evidence upload.
-5. Update this handoff, `FRONTEND-GAP-REGISTER.json`, route/action inventory and implementation report with exact run IDs, artifacts and SHAs.
-6. Only after FE-06 acceptance proceed to FE-07 route/control certification across 17 public/dynamic route families, 47 workspace tabs and five registration journeys, then FE-08 accessibility/real-world conditions and FE-09 owner acceptance.
+PR #33 connects Operations/Admin to the shared schema `gramsetu-cross-role-demo/1.4` and shared journey `DEMO-JOURNEY-001`, including stable Operations review `DEMO-OPS-REVIEW-001`, Producer evidence references, Seller disposition, Partner task/coverage, Franchise territory request, event timeline, evidence-request / human-hold / reviewed-not-approved dispositions, explicit gate before Customer request progression and stale-review invalidation after Producer revision. All actions remain session-only previews. No actual identity/source verification, approval, publication, agreement, notification, order, payment, dispatch or database write occurs.
+
+### Current execution phase: FE-07 route/control certification
+
+Active branch: `gramsetu-fe07-route-control-cert-v1`. Base: `288f0c66808bea222e4b38cf94735551b7785980`.  
+The branch adds:
+- Control naming/action/link/label/touch-size inspection for every one of the 47 workspace tabs.
+- Axe WCAG 2.1 A/AA scan across all 47 workspace tabs plus the existing public, registration and product-context routes.
+- Mobile workspace form controls with 16px text and 44px minimum height; larger touch-safe workspace actions.
+- Visible keyboard-focus treatment, reduced-motion handling and readable task-critical text without replacing the existing compact marketplace layout.
+
+**Current branch checkpoint:** `68cba70d1336fef3d30146505f6a7d5a225faeb5` before the continuation/handoff documentation updates; fetch actual branch HEAD after later commits. FE-07 exact-head QA has not yet run. Do not describe it as passed, merged or live.
+
+### Immediate execution sequence
+
+1. Finish/inspect the FE-07 test and CSS changes; update canonical checkpoint docs.
+2. Open the FE-07 PR and run exact-head full Desktop + Mobile Chromium QA, including all-tab control audit and Axe coverage.
+3. Fix root causes, rerun the corrected exact head, and merge only when every required check passes.
+4. Run exact-main source QA, Pages deployment and live Pages critical-path QA for the merged SHA.
+5. Complete FE-08 offline/slow-network, error/recovery, performance, contrast, keyboard/focus, screen-reader, Devanagari and human-device acceptance.
+6. Complete FE-09 owner walkthrough/sign-off against FE-G01..FE-G14.
 
 ### Correct phase numbering
-The canonical gap register governs milestone numbering: FE-04 Producer/Seller (PR30) is merged; FE-05 Partner/Delivery + Franchise (PR32) is merged; FE-06 is Operations/Admin; FE-07 is route/control certification; FE-08 is accessibility/real-world conditions; FE-09 is owner acceptance. The current branch name contains `fe07` historically, but its actual work is **FE-06 Operations/Admin**, not FE-07.
 
-### Non-negotiable project boundary
-Finish frontend first. Preserve truthful image states: exact-SKU preview, category reference, generated illustration and pending image are distinct. Current verified rights-cleared, seller-photo-verified and production-eligible images remain 0. Do not touch `gramsetu/index.html` or V7 image pipeline; do not use TinyFish, paid browser agents or paid runners; no database/Neon migrations, API writes, auth, real KYC, live inventory, checkout, payment, orders, refunds, dispatch, notifications or production AI until FE-G01 through FE-G14 and owner acceptance are complete. `production_ready=false`.
+FE-04 Producer/Seller (PR #30) merged; FE-05 Partner/Delivery + Franchise (PR #32) merged; FE-06 Operations/Admin (PR #33) merged and live-verified; FE-07 route/control certification active; FE-08 accessibility and real-world conditions; FE-09 owner acceptance.
+
+### Strict project boundary
+
+Frontend only until FE-G01 through FE-G14 and owner acceptance are complete. Do not touch `gramsetu/index.html`, the V7 image-pipeline workflows/queues/manifests or Neon image orchestration. No TinyFish. No backend/API/database writes or migrations, authentication, private KYC/evidence intake, production price/stock/serviceability, checkout, actual order, payment/refund/payout, courier/dispatch or transactional notifications. Rights-cleared, seller-photo-verified and production-eligible image counts remain 0. `production_ready=false`.
 
 ---
-
-# GramSetu — authoritative continue instruction (15 December 2026)
-
-## Current authoritative checkpoint — 15 December 2026 (PR #25 + PR #27)
-
-**Current main SHA:** `1909e7564a2ef9921f1126c4289e52790528bc7c`
-
-- PR #25 cart hotfix merged at `a6d3ef0ad0a754a106145c7f8caca1c4758a4e95`; exact-head Desktop + Mobile Chromium 140/140, run [49528431457](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49528431457), artifact [16872104099](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49528431457/artifacts/16872104099).
-- PR #27 cart-to-shared-Customer-lifecycle merged at `1909e7564a2ef9921f1126c4289e52790528bc7c` from exact head `2fdbf3d136d6ad8b05ad267b58dde292f08cf514`; exact-head Desktop + Mobile Chromium 142/142, run [49531125125](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531125125), artifact [16873612789](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531125125/artifacts/16873612789). Both review findings were resolved.
-- Exact main source QA: run [49531945410](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945410), 142/142, artifact [16876480518](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945410/artifacts/16876480518). Exact SHA Pages deployment: [49531935488](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531935488), SUCCESS.
-- Live Pages QA: [49531945527](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945527) workflow SUCCESS. It recorded 141 passed and one flaky Desktop legacy-image reachability test: first attempt returned HTTP 503 for `KBR-01-064.webp` under the old V7 gallery path; Playwright retry passed. Artifact [16877780364](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945527/artifacts/16877780364). Do not call this a clean first-attempt 142/142 live pass.
-- PR #27 attaches cart references, quantities and district/block/sub-district preference to session-only `DEMO-JOURNEY-001` as `DEMO-ORDER-PREVIEW-001`; it adds Customer tracking timeline, request-gated cancellation, delivery-gated return and selected-topic support preview. No actual order, price, stock reservation, payment, seller notification or courier dispatch exists.
-- Generic `roleDemo` and `opsDemo` preview stores remain separate outside the defined shared journey. Six workspaces / 47 tabs exist, but all task queues and every control are not yet fully integrated/certified.
-- Next FE-04: Producer product-family → exact-SKU/variant → specifications → source/media evidence → draft readiness; Seller receives the same stable draft ID for listing review and synthetic inventory/quote readiness. All states remain synthetic and session-only.
-- Then FE-05 Partner/Delivery + Franchise, FE-06 Operations/Admin, FE-07 route/control matrix, FE-08 accessibility/offline/slow-network and human-condition validation, FE-09 owner acceptance.
-- Five registration journeys; MP LGD 55 districts / 313 blocks / 445 sub-districts; 17 public/dynamic route families. Frontend completion remains unaccepted; `production_ready=false`.
-- Do not start backend/API/database/auth/real KYC/live price/stock/serviceability/orders/payments/refunds/notifications/courier or production AI until FE-G01..FE-G14 are accepted. Preserve `gramsetu/index.html` and V7 image-operations workflows.
-
-Continue from canonical GitHub main, not historical chat snippets. Complete the human-usable integrated frontend first; backend only after FE-G01..FE-G14 acceptance.
-
-
-## Authoritative frontend checkpoint — 15 December 2026 (PR #23 + PR #24)
-
-This section supersedes older execution notes that predate the shared journey and customer Cart Preview merges.
-
-- **Canonical repository:** `manish91082-coder/manish91082-coder.github.io`; application `gramsetu/marketplace/`.
-- **Current main SHA:** `c2072f79626242a0964fec35c44621b341982f60`.
-- **PR #23 shared journey:** merged at `4a1c847e78442e919b63e104dc3b604bfffbb858`; exact-head run [49519518946](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49519518946) passed 136/136 Desktop + Mobile Chromium tests; artifact [16867303620](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49519518946/artifacts/16867303620).
-- **PR #24 Customer Cart Preview:** [merged PR](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/24), branch head `b43962e49c7549a351ca38e416284f5f47a96679`, merge SHA `c2072f79626242a0964fec35c44621b341982f60`. Exact-head run [49525193777](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49525193777) passed 138/138; artifact [16871980193](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49525193777/artifacts/16871980193).
-- **Merge-SHA Pages deployment:** [run 49526329518](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526329518) SUCCESS on exact SHA `c2072f79626242a0964fec35c44621b341982f60`.
-- **Exact-main source QA:** [run 49526332487](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332487), SUCCESS with 138/138 passed; artifact [16870899790](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332487/artifacts/16870899790).
-- **Exact-deployed-live Pages QA:** [run 49526332646](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332646), exact deployment and public asset smoke-check passed; Desktop + Mobile browser suite was SUCCESS with 138/138 passed; artifact [16872890172](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332646/artifacts/16872890172).
-- **Current frontend surface:** 6 workspaces / 47 tabs (Customer 6, Producer 7, Seller 8, Partner 8, Franchise 6, Operations/Admin 12); 17 public/dynamic route families; 5 five-step registration journeys; MP administrative master 55 districts / 313 blocks / 445 sub-districts.
-- **Cart boundary:** catalogue reference IDs + requested quantities + district/block/sub-district preference only, in browser `sessionStorage`; separate from wishlist; no authorised offer/price/live stock/serviceability, no reservation, no actual order or payment. Review is explicitly `DEMO ORDER PREVIEW · NOT SUBMITTED`.
-- **Next execution:** connect cart references into the PR23 shared session-only journey; implement Customer event timeline/tracking/cancel/return/support; then complete Producer/Seller and Partner/Franchise/Operations workflows and all-controls matrix.
-- **Never enable:** backend/API/DB writes, authentication, real registration/KYC intake, live price/stock/serviceability, checkout/payment, actual order, payout/refund, courier, notification or production AI in this frontend phase. Keep `production_ready=false`.
-
-## Immediate execution sequence
-
-1. Connect Cart Preview references to PR23 shared session-only demo journey.
-2. Complete Customer timeline/tracking/cancel/return/support preview, all explicitly NOT SUBMITTED.
-3. Complete Producer/Seller, Partner/Delivery, Franchise and Operations/Admin connected workflows.
-4. Finish 17-route × 47-tab × controls matrix, five registration journeys and error/recovery tests.
-5. Complete keyboard/screen-reader, Hindi, physical Android/iOS, Safari/WebKit and owner UX acceptance.
 
 # GramSetu — Canonical Continuation Prompt
 
