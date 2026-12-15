@@ -886,6 +886,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     draft.local_events = Array.isArray(draft.local_events) ? draft.local_events : [];
     draft.local_events.push({ at: draft.updated_at, actor: "PRODUCER_WORKSPACE", action: "SHARED_PRODUCT_DRAFT_SAVED", status: draft.producer_draft_status, revision: draft.producer_revision, note: draftSaveNote });
     if (draft.local_events.length > 30) draft.local_events = draft.local_events.slice(-30);
+    persistCrossRoleJourney();
     if (isActiveJourneyDraft) {
       addCrossRoleJourneyEvent(journey, "PRODUCER_WORKSPACE", "SHARED_PRODUCT_DRAFT_SAVED", draft.producer_draft_status, draftSaveNote);
     }
