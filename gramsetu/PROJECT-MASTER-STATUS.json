@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.14",
-  "status_date": "2026-12-14",
-  "overall_status": "PR14_COMPACT_FRONTEND_MERGED; PR15_IMAGE_INTEGRITY_MERGED; PAGES_DEPLOYMENT_SUCCESS; MAIN_SOURCE_AND_LIVE_124_OF_124; 45_UNDECODABLE_ORIGINALS_QUARANTINED; FRONTEND_AUTOMATED_RELEASE_COMPLETE; P2_004_MANUAL_ACCEPTANCE_PENDING; BACKEND_NOT_CONNECTED; PRODUCTION_READY_FALSE",
+  "status_version": "0.5.15",
+  "status_date": "2026-12-15",
+  "overall_status": "FRONTEND_FIRST_COMPLETION_CHARTER_SAVED_ON_FEATURE_BRANCH; FE_00_ACTIVE; CURRENT_FRONTEND_IS_PREVIEW_NOT_COMPLETE; BACKEND_NOT_CONNECTED; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -173,7 +173,17 @@
     "latest_mp_master_dashboard_release_pr": 10,
     "latest_main_sha_after_execution_audit": "3ee4371122b9e2740c764469bf4231ec80130c54",
     "latest_main_sha_after_final_frontend_release": "b46ea5c551e20f3f8f86062573dc4233ffdbcc35",
-    "latest_main_sha_after_image_integrity_release": "b46ea5c551e20f3f8f86062573dc4233ffdbcc35"
+    "latest_main_sha_after_image_integrity_release": "b46ea5c551e20f3f8f86062573dc4233ffdbcc35",
+    "latest_main_sha_verified_for_frontend_first_completion": "e04faa194e832dd8efb25155d065c9b2758fd199",
+    "frontend_first_completion": {
+      "charter_path": "gramsetu/marketplace/FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md",
+      "branch": "gramsetu-frontend-first-completion-v1",
+      "base_main_sha": "e04faa194e832dd8efb25155d065c9b2758fd199",
+      "charter_commit": "0cf0189b63969f4d64931927e00ab30eaf833475",
+      "status": "CHARTER_ON_FEATURE_BRANCH_NOT_MERGED; FRONTEND_COMPLETION_NOT_ACCEPTED",
+      "current_phase": "FE-00_SCOPE_LOCK_AND_REPOSITORY_RECONCILIATION",
+      "next_action": "FE-01_ROUTE_COMPONENT_ACTION_AND_STATE_INVENTORY; FE-02_IMAGE_PLACEHOLDER_REGRESSION_AND_SERVICE_WORKER_MANIFEST_FRESHNESS"
+    }
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -272,9 +282,9 @@
     {
       "id": "WS-PRODUCT",
       "name": "Consumer marketplace and product experience",
-      "status": "THREE_DIVISION_MARKETPLACE_PLUS_MP_LGD_MASTER_55_313_445_MERGED_MAIN; PAGES_DEPLOYED; SOURCE_AND_LIVE_106_OF_106_PASS; AXE_19_PER_VIEWPORT_ZERO; BACKEND_NOT_CONNECTED",
-      "current_phase": "FRONTEND_RELEASE_ACCEPTED_MANUAL_OWNER_REVIEW_NEXT",
-      "next_action": "Complete manual owner UX, physical Android/iOS, WebKit/Safari and assistive-technology review; backend remains a separate approval-gated phase."
+      "status": "FRONTEND_FIRST_CHARTER_SAVED_ON_FEATURE_BRANCH; FE_00_ACTIVE; CURRENT_PUBLISHED_APP_IS_PREVIEW_AND_NOT_YET_COMPLETE",
+      "current_phase": "FE-00_SCOPE_LOCK_AND_REPOSITORY_RECONCILIATION",
+      "next_action": "Inventory all routes/tabs/actions/shared entities; correct image-placeholder regression and verify manifest freshness; then complete connected cross-role frontend journeys before backend."
     },
     {
       "id": "WS-PLATFORM",
@@ -315,8 +325,8 @@
       "id": "WS-RELEASE",
       "name": "Security, QA, pilot and production deployment",
       "status": "PR14_PR15_MERGED; PAGES_DEPLOYMENT_SUCCESS; MAIN_AND_LIVE_124_OF_124; AXE_19_ROUTES_ZERO; P2_004_MANUAL_GATES_OPEN",
-      "current_phase": "P2_004_MANUAL_OWNER_AND_DEVICE_ACCEPTANCE",
-      "next_action": "Record real owner UX, Android/iOS, Safari/WebKit, screen reader, keyboard/focus, reduced motion, Hindi readability and touch-target findings. Keep production transactions disabled."
+      "current_phase": "FE-00_FRONTEND_FIRST_COMPLETION",
+      "next_action": "Run exact-head source/live Desktop+Mobile QA for each scoped frontend release; complete manual Android/iOS, Safari/WebKit, assistive technology and owner-led workflow acceptance."
     },
     {
       "id": "WS-DATA",
@@ -2004,5 +2014,55 @@
     "live_result": "124_PASSED_0_FAILED",
     "next_action": "P2-004 owner-led real-device/WebKit/accessibility acceptance; no further redesign unless manual review finds a concrete defect.",
     "production_ready": false
+  },
+  "frontend_first_completion": {
+    "owner_directive_date": "2026-12-15",
+    "goal_id": "FE-FIRST-01",
+    "goal": "Complete the full human-usable, responsive, Hindi-first, cross-role GramSetu frontend before backend/database/payment/notification execution.",
+    "branch": "gramsetu-frontend-first-completion-v1",
+    "base_main_sha": "e04faa194e832dd8efb25155d065c9b2758fd199",
+    "charter_path": "gramsetu/marketplace/FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md",
+    "phase": "FE-00",
+    "state": "ACTIVE_ON_FEATURE_BRANCH",
+    "completion_accepted": false,
+    "production_ready": false,
+    "scope_includes": [
+      "consumer marketplace and customer journey",
+      "producer workspace",
+      "seller/product-owner workspace",
+      "local partner/delivery workspace",
+      "franchise/territory workspace",
+      "operations/admin workspace",
+      "safe reference-data prefill and explicit demo fixtures",
+      "cross-role connected frontend state and complete preview journeys",
+      "correct exact-SKU/category/illustration/pending image states",
+      "responsive, Hindi/English, accessibility, performance and offline/error UX",
+      "full route/action/forms/browser QA and owner-led device acceptance"
+    ],
+    "phase_exclusions": [
+      "production backend/API runtime",
+      "Neon migrations, schema or policy writes",
+      "authentication and real registration submissions",
+      "production KYC/document upload",
+      "live checkout, orders, payments, refunds or settlement",
+      "production email/SMS/WhatsApp delivery",
+      "courier booking and live dispatch",
+      "production AI providers",
+      "V7 image-pipeline dispatch or operations-dashboard replacement"
+    ],
+    "acceptance_gates": "FE-G01 through FE-G14 in the charter",
+    "current_known_blockers": [
+      "all six workspaces currently contain session/demo-only operational states",
+      "open PR #17 has a failed new placeholder-artwork test and must be corrected/revalidated before merge",
+      "service-worker JSON manifest freshness must be verified",
+      "manual Android/iOS, Safari/WebKit and assistive-technology acceptance remains outstanding",
+      "all current images remain preview-only until independent rights and seller-source gates pass"
+    ],
+    "next_exact_actions": [
+      "inventory every route, workspace tab, control, shared entity and existing test",
+      "fix the PR #17 test to target records explicitly known to use generated-category-illustration",
+      "test mutable manifest revalidation through the service worker",
+      "implement cross-role end-to-end preview state in dependency order"
+    ]
   }
 }
