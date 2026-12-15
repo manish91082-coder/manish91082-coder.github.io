@@ -1478,11 +1478,13 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       }
     }
     if (action === "xj-ops-review") {
-      var opsDrafts = Array.isArray(journey.product_drafts) ? journey.product_drafts : [];
-      var opsSourceId = journey.product && String(journey.product.id || "");
-      var opsDraft = opsDrafts.find(function (draft) { return draft && draft.source_reference && String(draft.source_reference.product_id) === opsSourceId; });
+      var opsDraft = getJourneyProductDraft(journey);
       if (!opsDraft || opsDraft.producer_draft_status !== "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" || !opsDraft.seller_review || opsDraft.seller_review.status !== "REVIEWED_IN_DEMO_NOT_APPROVED") {
         return "Operations review बंद है। पहले इसी source reference का ready Producer draft और explicit Seller review preview पूरा करें।";
+      }
+      var recordedOpsReview = ensureOpsJourneyReview(journey);
+      if (recordedOpsReview.status !== "REVIEWED_IN_DEMO_NOT_APPROVED" || recordedOpsReview.disposition !== "CHECKLIST_REVIEWED_NOT_APPROVED") {
+        return "Operations transition बंद है। पहले Operations workspace में उसी shared draft का checklist review दर्ज करें। Evidence request या hold अपने आप review-complete नहीं होते।";
       }
     }
 
@@ -1573,10 +1575,12 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
         : '<button type="button" class="secondary-button" data-gs-action="xj-seller-listing" disabled title="इसी catalogue reference का पूरा Producer draft और पाँच evidence locators आवश्यक हैं।">Seller review · Producer draft पूरा होने के बाद</button>';
     }
     if (role === "ops" && journey.stage === "SELLER_LISTING_DRAFT_PREVIEW") {
-      var opsDraftForPanel = (journey.product_drafts || []).find(function (draft) { return draft && draft.source_reference && String(draft.source_reference.product_id) === String(journey.product && journey.product.id || ""); });
-      action = opsDraftForPanel && opsDraftForPanel.producer_draft_status === "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" && opsDraftForPanel.seller_review && opsDraftForPanel.seller_review.status === "REVIEWED_IN_DEMO_NOT_APPROVED"
-        ? crossRoleJourneyButton("Evidence checklist review करें", "xj-ops-review")
-        : '<button type="button" class="secondary-button" data-gs-action="xj-ops-review" disabled title="इसी shared draft पर Seller review पूरा होना आवश्यक है।">Operations review · Seller review के बाद</button>';
+      var opsDraftForPanel = getJourneyProductDraft(journey);
+      var opsReviewForPanel = ensureOpsJourneyReview(journey);
+      var sellerReadyForOps = opsDraftForPanel && opsDraftForPanel.producer_draft_status === "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" && opsDraftForPanel.seller_review && opsDraftForPanel.seller_review.status === "REVIEWED_IN_DEMO_NOT_APPROVED";
+      action = sellerReadyForOps && opsReviewForPanel.status === "REVIEWED_IN_DEMO_NOT_APPROVED" && opsReviewForPanel.disposition === "CHECKLIST_REVIEWED_NOT_APPROVED"
+        ? crossRoleJourneyButton("Customer request preview पर आगे बढ़ें", "xj-ops-review")
+        : '<button type="button" class="secondary-button" data-gs-action="xj-ops-review" disabled title="Producer draft, Seller review और shared Operations checklist disposition आवश्यक हैं।">Customer request · Ops checklist review के बाद</button>';
     }
     if (role === "customer" && journey.stage === "OPS_EVIDENCE_REVIEW_PREVIEW") action = crossRoleJourneyButton("Demo request preview बनाएँ", "xj-customer-request");
     if (role === "seller" && journey.stage === "CUSTOMER_REQUEST_PREVIEW_NOT_SUBMITTED") action = crossRoleJourneyButton("Pick / pack / handover preview", "xj-seller-fulfil");
@@ -2832,6 +2836,12 @@ function renderRoleDemo(role,sub,district,region,recs) {
       else if(key==="ws-profile-save"){var name=document.getElementById("gs-producer-public-name"),kind=document.getElementById("gs-producer-kind"),summary=document.getElementById("gs-producer-summary"),dist=document.querySelector('[data-role-district="producer"]'),scope=dist?dist.closest("[data-gs-mp-scope]"):null,block=scope&&scope.querySelector('[data-gs-mp-child="blocks"]'),subdistrict=scope&&scope.querySelector('[data-gs-mp-child="subdistricts"]');demo.profile={name:name?name.value:"",kind:kind?kind.value:"",district:dist?dist.value:selectedDistrict(),block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",summary:summary?summary.value:""};roleDemoLog(role,"PROFILE","PUBLIC_PROFILE_PREVIEW_SAVED");note="Public profile preview session में सहेजा गया।";}
       renderWorkspace();showToast(note);
     } else if (key.indexOf("ops-") === 0) {
+      if (["ops-shared-evidence", "ops-shared-hold", "ops-shared-review"].indexOf(key) >= 0) {
+        var sharedOpsFeedback = recordSharedOpsDisposition(key);
+        renderWorkspace();
+        showToast(sharedOpsFeedback);
+        return;
+      }
       var demo = getOpsDemo();
       var recordId = btn.getAttribute("data-ops-id") || "";
       var feedback = "Preview action दर्ज हुआ।";
