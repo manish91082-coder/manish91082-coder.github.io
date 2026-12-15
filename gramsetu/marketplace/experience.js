@@ -5,7 +5,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   "use strict";
 
   var root = document.getElementById("app-root");
-  var state = { catalogue: null, mpMaster: null, images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), legacyVisibleCount: 48, scheduled: false, toastTimer: null };
+  var state = { catalogue: null, mpMaster: null, images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null };
   var regionByDistrict = {
     "Agar Malwa":"मालवा","Dewas":"मालवा","Dhar":"मालवा","Indore":"मालवा","Jhabua":"मालवा","Mandsaur":"मालवा","Neemuch":"मालवा","Ratlam":"मालवा","Shajapur":"मालवा","Ujjain":"मालवा",
     "Barwani":"निमाड़","Burhanpur":"निमाड़","Khargone":"निमाड़","Khandwa":"निमाड़",
@@ -362,7 +362,249 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       return '<div class="gs-check"><span class="gs-check-icon">'+(done?"✓":"○")+'</span><div><b>'+esc(item.title)+'</b><small>'+esc(item.note)+'</small></div>'+roleDemoButton(done?"फिर खोलें":"समीक्षा करें","ws-toggle-check",role,item.id,done?"ghost":"primary")+'</div>';
     }).join("")+'</div>';
   }
-  function renderRoleDemo(role,sub,district,region,recs) {
+    var CROSS_ROLE_JOURNEY_KEY = "gramsetu.cross-role-demo-journey.v1";
+
+  function getCrossRoleJourney() {
+    if (!state.crossRoleJourneyLoaded) {
+      state.crossRoleJourneyLoaded = true;
+      state.crossRoleJourney = null;
+      try {
+        var raw = window.sessionStorage.getItem(CROSS_ROLE_JOURNEY_KEY);
+        var saved = raw ? JSON.parse(raw) : null;
+        if (saved && saved.schema_version === "gramsetu-cross-role-demo/1.0" &&
+            saved.id === "DEMO-JOURNEY-001" && saved.product &&
+            typeof saved.product.id === "string" && Array.isArray(saved.events)) {
+          state.crossRoleJourney = saved;
+        }
+      } catch (error) {
+        state.crossRoleJourney = null;
+      }
+    }
+    return state.crossRoleJourney;
+  }
+
+  function persistCrossRoleJourney() {
+    try {
+      if (state.crossRoleJourney) {
+        window.sessionStorage.setItem(CROSS_ROLE_JOURNEY_KEY, JSON.stringify(state.crossRoleJourney));
+      } else {
+        window.sessionStorage.removeItem(CROSS_ROLE_JOURNEY_KEY);
+      }
+    } catch (error) {
+      // The flow remains usable for this page session if browser storage is blocked.
+    }
+  }
+
+  function addCrossRoleJourneyEvent(journey, actor, action, status, note) {
+    if (!journey) return;
+    var sequence = journey.events.length + 1;
+    journey.events.push({
+      id: "DEMO-JOURNEY-EVT-" + String(sequence).padStart(3, "0"),
+      actor: actor,
+      action: action,
+      status: status,
+      note: note,
+      at: new Date().toISOString()
+    });
+    journey.updated_at = new Date().toISOString();
+    persistCrossRoleJourney();
+  }
+
+  function startCrossRoleJourney(productId) {
+    var product = (state.catalogue && state.catalogue.records || []).find(function (item) {
+      return item.id === productId && item.kind !== "service" && item.category_group !== "services";
+    });
+    if (!product) return null;
+    state.crossRoleJourney = {
+      schema_version: "gramsetu-cross-role-demo/1.0",
+      id: "DEMO-JOURNEY-001",
+      stage: "REFERENCE_SELECTED",
+      started_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      product: {
+        id: product.id,
+        name: product.name,
+        category: product.category || "श्रेणी दर्ज नहीं",
+        division: product.category_group || "स्रोत वर्ग दर्ज नहीं",
+        source_type: product.record_type || "दर्ज नहीं",
+        image_state: product.image_evidence && product.image_evidence.match_status || "NOT_RECORDED"
+      },
+      locality: {
+        district: selectedDistrict(),
+        state: "MP",
+        meaning: "SESSION_PREFERENCE_ONLY_NOT_ADDRESS_OR_SERVICEABILITY"
+      },
+      commercial: {
+        seller: "NOT_VERIFIED",
+        price: "QUOTE_PENDING",
+        inventory: "NOT_VERIFIED",
+        serviceability: "NOT_VERIFIED",
+        payment: "DISABLED",
+        order_submission: "NOT_SUBMITTED",
+        amount: null
+      },
+      request_id: null,
+      territory_review_recorded: false,
+      events: []
+    };
+    addCrossRoleJourneyEvent(
+      state.crossRoleJourney,
+      "CUSTOMER_WORKSPACE",
+      "CATALOGUE_REFERENCE_ADDED_TO_DEMO_BASKET",
+      "REFERENCE_SELECTED",
+      "कैटलॉग संदर्भ चुना गया; कोई verified offer, price, stock या real order नहीं।"
+    );
+    return state.crossRoleJourney;
+  }
+
+  var CROSS_ROLE_JOURNEY_STEPS = [
+    ["REFERENCE_SELECTED", "ग्राहक संदर्भ"],
+    ["PRODUCER_DRAFT_PREVIEW", "उत्पादक draft"],
+    ["SELLER_LISTING_DRAFT_PREVIEW", "Seller listing"],
+    ["OPS_EVIDENCE_REVIEW_PREVIEW", "Operations review"],
+    ["CUSTOMER_REQUEST_PREVIEW_NOT_SUBMITTED", "ग्राहक request"],
+    ["SELLER_FULFILMENT_PREVIEW", "Seller fulfilment"],
+    ["PARTNER_TASK_ACCEPTED_PREVIEW", "Partner task"],
+    ["DELIVERY_COMPLETED_PREVIEW", "Delivery preview"],
+    ["TRACKING_REVIEWED_PREVIEW", "ग्राहक tracking"]
+  ];
+
+  function advanceCrossRoleJourney(action) {
+    var journey = getCrossRoleJourney();
+    if (!journey) return "पहले कोई catalogue reference चुनकर demo journey शुरू करें।";
+    var transitions = {
+      "xj-producer-draft": {
+        from: "REFERENCE_SELECTED", to: "PRODUCER_DRAFT_PREVIEW", actor: "PRODUCER_WORKSPACE",
+        label: "PRODUCT_DRAFT_PREVIEW_CREATED", note: "स्रोत reference से product draft preview बना; producer identity और origin अभी verified नहीं।"
+      },
+      "xj-seller-listing": {
+        from: "PRODUCER_DRAFT_PREVIEW", to: "SELLER_LISTING_DRAFT_PREVIEW", actor: "SELLER_WORKSPACE",
+        label: "SELLER_LISTING_DRAFT_PREPARED", note: "Seller listing draft तैयार; seller authorisation, price, stock और publish approval लंबित।"
+      },
+      "xj-ops-review": {
+        from: "SELLER_LISTING_DRAFT_PREVIEW", to: "OPS_EVIDENCE_REVIEW_PREVIEW", actor: "OPERATIONS_WORKSPACE",
+        label: "EVIDENCE_CHECKLIST_REVIEWED_IN_DEMO", note: "Checklist review preview हुआ; कोई product approval या public listing publish नहीं हुई।"
+      },
+      "xj-customer-request": {
+        from: "OPS_EVIDENCE_REVIEW_PREVIEW", to: "CUSTOMER_REQUEST_PREVIEW_NOT_SUBMITTED", actor: "CUSTOMER_WORKSPACE",
+        label: "DEMO_REQUEST_REVIEWED_NOT_SUBMITTED", note: "Demo request preview बनी; server पर order submit नहीं हुआ और कोई payment नहीं लिया गया।"
+      },
+      "xj-seller-fulfil": {
+        from: "CUSTOMER_REQUEST_PREVIEW_NOT_SUBMITTED", to: "SELLER_FULFILMENT_PREVIEW", actor: "SELLER_WORKSPACE",
+        label: "PICK_PACK_HANDOVER_PREVIEW", note: "Pick/pack/handover का frontend simulation; actual stock reserve या parcel handover नहीं।"
+      },
+      "xj-partner-accept": {
+        from: "SELLER_FULFILMENT_PREVIEW", to: "PARTNER_TASK_ACCEPTED_PREVIEW", actor: "PARTNER_WORKSPACE",
+        label: "LOCAL_TASK_ACCEPTED_IN_DEMO", note: "Synthetic local task स्वीकार हुआ; active territory, partner identity या delivery SLA प्रमाणित नहीं।"
+      },
+      "xj-partner-deliver": {
+        from: "PARTNER_TASK_ACCEPTED_PREVIEW", to: "DELIVERY_COMPLETED_PREVIEW", actor: "PARTNER_WORKSPACE",
+        label: "DELIVERY_COMPLETION_PREVIEW", note: "Delivery milestone preview; कोई real parcel, recipient या proof-of-delivery नहीं।"
+      },
+      "xj-customer-track": {
+        from: "DELIVERY_COMPLETED_PREVIEW", to: "TRACKING_REVIEWED_PREVIEW", actor: "CUSTOMER_WORKSPACE",
+        label: "CUSTOMER_TRACKING_REVIEWED", note: "Customer ने demo timeline देखी; यह delivery confirmation या real order closure नहीं।"
+      }
+    };
+    var transition = transitions[action];
+    if (!transition) return "अज्ञात demo action.";
+    if (journey.stage !== transition.from) {
+      return "अभी अगला उपयुक्त चरण: " + crossRoleJourneyNextRole(journey.stage) + " workspace.";
+    }
+    journey.stage = transition.to;
+    if (action === "xj-customer-request") {
+      journey.request_id = "DEMO-REQUEST-001";
+      journey.commercial.order_submission = "NOT_SUBMITTED";
+    }
+    addCrossRoleJourneyEvent(journey, transition.actor, transition.label, transition.to, transition.note);
+    return transition.note;
+  }
+
+  function crossRoleJourneyNextRole(stage) {
+    var next = {
+      REFERENCE_SELECTED: "Producer",
+      PRODUCER_DRAFT_PREVIEW: "Seller",
+      SELLER_LISTING_DRAFT_PREVIEW: "Operations",
+      OPS_EVIDENCE_REVIEW_PREVIEW: "Customer",
+      CUSTOMER_REQUEST_PREVIEW_NOT_SUBMITTED: "Seller",
+      SELLER_FULFILMENT_PREVIEW: "Partner",
+      PARTNER_TASK_ACCEPTED_PREVIEW: "Partner",
+      DELIVERY_COMPLETED_PREVIEW: "Customer",
+      TRACKING_REVIEWED_PREVIEW: "Customer"
+    };
+    return next[stage] || "Customer";
+  }
+
+  function crossRoleJourneyButton(label, action, variant) {
+    return '<button type="button" class="' + (variant || "primary") + '-button" data-gs-action="' + action + '">' + label + '</button>';
+  }
+
+  function renderCrossRoleJourneyPanel(role, sub, recs) {
+    var journey = getCrossRoleJourney();
+    if (!journey) {
+      if (role === "customer") {
+        var options = (recs || []).map(function (item) {
+          return '<option value="' + esc(item.id) + '">' + esc(item.id + " · " + item.name) + '</option>';
+        }).join("");
+        return '<section class="gs-card gs-cross-role-journey gs-cross-role-empty" data-demo-journey-start-panel>' +
+          '<div class="gs-cross-role-heading"><div><small>CONNECTED FRONTEND WALKTHROUGH</small><h3>साझा DEMO journey</h3></div>' + chip("DEMO ONLY", "warn") + '</div>' +
+          '<p>एक catalogue reference चुनकर Producer → Seller → Operations → Customer request → Partner delivery → Customer tracking का पूरा frontend flow देखें। यह वास्तविक खरीद या order नहीं है।</p>' +
+          '<div class="gs-cross-role-controls"><select class="gs-field" id="gs-cross-role-product" aria-label="Demo journey के लिए catalogue reference चुनें">' + (options || '<option value="">कोई catalogue reference उपलब्ध नहीं</option>') + '</select>' +
+          crossRoleJourneyButton("इस reference से demo शुरू करें", "xj-start") + '</div>' +
+          '<small class="gs-cross-role-boundary">सभी actor IDs synthetic हैं। कोई seller, live price, stock, payment, serviceability या server order नहीं बनता।</small></section>';
+      }
+      return '<section class="gs-card gs-cross-role-journey gs-cross-role-empty" data-demo-journey-start-panel><div class="gs-cross-role-heading"><div><small>CONNECTED FRONTEND WALKTHROUGH</small><h3>साझा DEMO journey</h3></div>' + chip("DEMO ONLY", "warn") + '</div><p>पहले ग्राहक catalogue से कोई reference चुनें। फिर वही scenario हर workspace में दिखाई देगा।</p><div class="gs-action-row">' + link("ग्राहक catalogue खोलें", "#/browse/village-origin", "primary") + '</div></section>';
+    }
+
+    var currentIndex = CROSS_ROLE_JOURNEY_STEPS.findIndex(function (step) { return step[0] === journey.stage; });
+    var next = {
+      REFERENCE_SELECTED: ["producer", "products", "Producer workspace खोलें"],
+      PRODUCER_DRAFT_PREVIEW: ["seller", "products", "Seller workspace खोलें"],
+      SELLER_LISTING_DRAFT_PREVIEW: ["ops", "catalogue", "Operations review खोलें"],
+      OPS_EVIDENCE_REVIEW_PREVIEW: ["customer", "orders", "Customer request खोलें"],
+      CUSTOMER_REQUEST_PREVIEW_NOT_SUBMITTED: ["seller", "orders", "Seller fulfilment खोलें"],
+      SELLER_FULFILMENT_PREVIEW: ["partner", "tasks", "Partner task खोलें"],
+      PARTNER_TASK_ACCEPTED_PREVIEW: ["partner", "tasks", "Partner delivery खोलें"],
+      DELIVERY_COMPLETED_PREVIEW: ["customer", "orders", "Customer tracking खोलें"],
+      TRACKING_REVIEWED_PREVIEW: ["customer", "orders", "Timeline पूरी हुई"]
+    }[journey.stage];
+    var action = "";
+    if (role === "producer" && journey.stage === "REFERENCE_SELECTED") action = crossRoleJourneyButton("Producer draft preview बनाएँ", "xj-producer-draft");
+    if (role === "seller" && journey.stage === "PRODUCER_DRAFT_PREVIEW") action = crossRoleJourneyButton("Seller listing draft तैयार करें", "xj-seller-listing");
+    if (role === "ops" && journey.stage === "SELLER_LISTING_DRAFT_PREVIEW") action = crossRoleJourneyButton("Evidence checklist review करें", "xj-ops-review");
+    if (role === "customer" && journey.stage === "OPS_EVIDENCE_REVIEW_PREVIEW") action = crossRoleJourneyButton("Demo request preview बनाएँ", "xj-customer-request");
+    if (role === "seller" && journey.stage === "CUSTOMER_REQUEST_PREVIEW_NOT_SUBMITTED") action = crossRoleJourneyButton("Pick / pack / handover preview", "xj-seller-fulfil");
+    if (role === "partner" && journey.stage === "SELLER_FULFILMENT_PREVIEW") action = crossRoleJourneyButton("Demo task स्वीकार करें", "xj-partner-accept");
+    if (role === "partner" && journey.stage === "PARTNER_TASK_ACCEPTED_PREVIEW") action = crossRoleJourneyButton("Delivery completion preview", "xj-partner-deliver");
+    if (role === "customer" && journey.stage === "DELIVERY_COMPLETED_PREVIEW") action = crossRoleJourneyButton("Tracking timeline देखी", "xj-customer-track");
+    if (role === "franchise" && !journey.territory_review_recorded) action = crossRoleJourneyButton("Proposed territory review दर्ज करें", "xj-franchise-territory", "secondary");
+
+    var progress = CROSS_ROLE_JOURNEY_STEPS.map(function (step, index) {
+      var stateClass = index < currentIndex ? "complete" : index === currentIndex ? "current" : "pending";
+      return '<div class="gs-cross-role-step ' + stateClass + '"><span>' + (index < currentIndex ? "✓" : String(index + 1)) + '</span><small>' + esc(step[1]) + '</small></div>';
+    }).join("");
+    var events = journey.events.slice(-8).map(function (event) {
+      var time = "";
+      try { time = new Date(event.at).toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" }); } catch (error) {}
+      return '<li><span class="gs-cross-role-event-actor">' + esc(event.actor || "DEMO") + '</span><b>' + esc(event.action || "") + '</b><small>' + esc(event.note || "") + '</small><time>' + esc(time) + '</time></li>';
+    }).join("");
+    var territory = journey.territory_review_recorded ? '<span class="gs-cross-role-territory">Territory scope review preview दर्ज · no allocation</span>' : "";
+    var request = journey.request_id ? '<p class="gs-cross-role-request">Request reference: <b>' + esc(journey.request_id) + '</b> · NOT SUBMITTED</p>' : "";
+    var linkMarkup = next ? '<a class="secondary-button" href="#/workspace/' + next[0] + '/' + next[1] + '">' + esc(next[2]) + ' →</a>' : "";
+    var reset = crossRoleJourneyButton("Demo reset", "xj-reset", "secondary");
+    return '<section class="gs-card gs-cross-role-journey" data-gs-journey-id="' + esc(journey.id) + '" data-stage="' + esc(journey.stage) + '">' +
+      '<div class="gs-cross-role-heading"><div><small>CONNECTED DEMO SCENARIO · ' + esc(journey.id) + '</small><h3>एक ही catalogue reference · सभी workspaces</h3></div>' + chip("DEMO ONLY", "warn") + '</div>' +
+      '<div class="gs-cross-role-item"><div><b>' + esc(journey.product.name) + '</b><small>' + esc(journey.product.id) + ' · ' + esc(journey.product.category) + '</small></div><span>Price: Quote pending<br>Stock: Not verified</span></div>' +
+      '<div class="gs-cross-role-meta"><span>Area preference: ' + esc(journey.locality.district) + ' · preference only</span><span>Seller: Not verified</span><span>Payment: Disabled</span></div>' +
+      '<div class="gs-cross-role-progress">' + progress + '</div>' + request +
+      (action ? '<div class="gs-cross-role-actions">' + action + '</div>' : '<p class="gs-cross-role-next">अगला चरण: ' + esc(crossRoleJourneyNextRole(journey.stage)) + ' workspace · ' + esc(CROSS_ROLE_JOURNEY_STEPS[currentIndex] ? CROSS_ROLE_JOURNEY_STEPS[currentIndex][1] : journey.stage) + '</p>') +
+      '<div class="gs-cross-role-footer">' + linkMarkup + (role === "franchise" && journey.territory_review_recorded ? territory : "") + reset + '</div>' +
+      '<details class="gs-cross-role-history"><summary>Demo activity timeline (' + journey.events.length + ')</summary><ol>' + events + '</ol></details>' +
+      '<small class="gs-cross-role-boundary">यह browser-session demo है। यह वास्तविक listing, seller verification, price, inventory reservation, order submission, payment, territory assignment, parcel या delivery proof नहीं बनाता।</small>' +
+      '</section>';
+  }
+
+function renderRoleDemo(role,sub,district,region,recs) {
     var demo=getRoleDemo()[role],html='<div class="gs-role-demo" data-role-demo="'+esc(role)+'" data-role-sub="'+esc(sub)+'">';
     var titles={
       customer:{overview:"आपका ग्राहक कार्यक्षेत्र",orders:"ऑर्डर और उनकी स्थिति",wishlist:"आपकी पसंद की सूची",addresses:"डिलीवरी क्षेत्र",support:"सहायता केंद्र"},
@@ -488,6 +730,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var title = titleMap[role] && titleMap[role][sub] ? titleMap[role][sub] : "कार्य पृष्ठ";
     out += pageHead(role.toUpperCase() + " / " + sub, title, "चुना क्षेत्र: " + district + " · " + region + ". यह स्क्रीन वास्तविक उत्पाद-प्रवाह का डेमो है; कोई लाइव account या लेन-देन नहीं।", chip("UI Simulation", "info"));
     out += banner("तालिकाएँ, फ़ॉर्म, फ़िल्टर और पृष्ठ-नेविगेशन वास्तविक उत्पाद की तरह चलेंगे। नमूना डेटा को वास्तविक ग्राहक, विक्रेता, स्टॉक या ऑर्डर न समझें।");
+    out += renderCrossRoleJourneyPanel(role, sub, recs);
 
     var roleDemoPages = {customer:["overview","orders","wishlist","addresses","support"],producer:["overview","profile","products","orders","settlements","verification"],seller:["overview","products","add-product","inventory","orders","service-area","billing"],partner:["overview","tasks","coverage","deliveries","settlement","training"],franchise:["overview","territories","operations","billing","training"]};
     if (roleDemoPages[role] && roleDemoPages[role].indexOf(sub) >= 0) {
@@ -1221,6 +1464,72 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     } else if (key === "training-step") {
       btn.textContent = btn.textContent.indexOf("✓") >= 0 ? "जाँचें" : "✓ देखा";
       showToast("यह केवल इस browser session का training preview है।");
+    } else if (key.indexOf("xj-") === 0) {
+      var journeyFeedback = "";
+      if (key === "xj-start") {
+        var productSelect = document.getElementById("gs-cross-role-product");
+        var productId = btn.getAttribute("data-gs-product-id") || (productSelect && productSelect.value) || "";
+        var createdJourney = startCrossRoleJourney(productId);
+        if (!createdJourney) {
+          journeyFeedback = "चुना गया record उपलब्ध नहीं है या product reference नहीं है।";
+        } else {
+          journeyFeedback = "DEMO basket में catalogue reference जुड़ा। अब Producer workspace में draft preview आगे बढ़ाएँ।";
+          if (hashPath().indexOf("workspace/") !== 0) {
+            showToast(journeyFeedback);
+            location.hash = "#/workspace/customer/overview";
+            return;
+          }
+        }
+      } else if (key === "xj-reset") {
+        state.crossRoleJourney = null;
+        state.crossRoleJourneyLoaded = true;
+        persistCrossRoleJourney();
+        journeyFeedback = "केवल session demo journey reset हुई; कोई वास्तविक record प्रभावित नहीं हुआ।";
+      } else if (key === "xj-franchise-territory") {
+        var franchiseJourney = getCrossRoleJourney();
+        if (franchiseJourney && !franchiseJourney.territory_review_recorded) {
+          franchiseJourney.territory_review_recorded = true;
+          addCrossRoleJourneyEvent(franchiseJourney, "FRANCHISE_WORKSPACE", "PROPOSED_TERRITORY_SCOPE_REVIEWED", franchiseJourney.stage, "Territory scope preview only; कोई territory ID, exclusivity या allocation नहीं।");
+          journeyFeedback = "Territory scope review preview दर्ज हुआ; कोई वास्तविक territory allocate नहीं हुई।";
+        }
+      } else {
+        journeyFeedback = advanceCrossRoleJourney(key);
+      }
+      renderWorkspace();
+      showToast(journeyFeedback);
+    } else if (key.indexOf("xj-") === 0) {
+      var journeyFeedback = "";
+      if (key === "xj-start") {
+        var productSelect = document.getElementById("gs-cross-role-product");
+        var productId = btn.getAttribute("data-gs-product-id") || (productSelect && productSelect.value) || "";
+        var createdJourney = startCrossRoleJourney(productId);
+        if (!createdJourney) {
+          journeyFeedback = "चुना गया record उपलब्ध नहीं है या product reference नहीं है।";
+        } else {
+          journeyFeedback = "DEMO basket में catalogue reference जुड़ा। अब Producer workspace में draft preview आगे बढ़ाएँ।";
+          if (hashPath().indexOf("workspace/") !== 0) {
+            showToast(journeyFeedback);
+            location.hash = "#/workspace/customer/overview";
+            return;
+          }
+        }
+      } else if (key === "xj-reset") {
+        state.crossRoleJourney = null;
+        state.crossRoleJourneyLoaded = true;
+        persistCrossRoleJourney();
+        journeyFeedback = "केवल session demo journey reset हुई; कोई वास्तविक record प्रभावित नहीं हुआ।";
+      } else if (key === "xj-franchise-territory") {
+        var franchiseJourney = getCrossRoleJourney();
+        if (franchiseJourney && !franchiseJourney.territory_review_recorded) {
+          franchiseJourney.territory_review_recorded = true;
+          addCrossRoleJourneyEvent(franchiseJourney, "FRANCHISE_WORKSPACE", "PROPOSED_TERRITORY_SCOPE_REVIEWED", franchiseJourney.stage, "Territory scope preview only; कोई territory ID, exclusivity या allocation नहीं।");
+          journeyFeedback = "Territory scope review preview दर्ज हुआ; कोई वास्तविक territory allocate नहीं हुई।";
+        }
+      } else {
+        journeyFeedback = advanceCrossRoleJourney(key);
+      }
+      renderWorkspace();
+      showToast(journeyFeedback);
     } else if (key.indexOf("ws-") === 0) {
       var role=btn.getAttribute("data-role")||"customer", id=btn.getAttribute("data-role-id")||"", demo=getRoleDemo()[role], note="Session preview updated.";
       function findRow(list,record){return (list||[]).find(function(x){return x.id===record;});}

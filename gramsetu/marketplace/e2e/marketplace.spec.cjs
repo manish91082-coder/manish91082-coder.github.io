@@ -204,6 +204,65 @@ test("all 46 workspace tabs use one canonical experience renderer", async ({ pag
   }
 });
 
+test("one demo journey connects producer, seller, operations, customer, partner and franchise workspaces", async ({ page }) => {
+  await openApp(page);
+  const productId = "KBR-01-046";
+  await page.evaluate(id => { location.hash = "#/product/" + id; }, productId);
+  await expect(page.locator('[data-gs-action="xj-start"]')).toBeVisible();
+  await page.locator('[data-gs-action="xj-start"]').click();
+
+  const journey = page.locator(".gs-cross-role-journey[data-gs-journey-id='DEMO-JOURNEY-001']");
+  await expect(page.locator("#gs-workspace-experience")).toHaveAttribute("data-gs-role", "customer");
+  await expect(journey).toHaveAttribute("data-stage", "REFERENCE_SELECTED");
+  await expect(journey).toContainText(productId);
+  await expect(journey).toContainText("Quote pending");
+  await expect(journey).toContainText("Stock: Not verified");
+  await expect(journey).toContainText("Payment: Disabled");
+
+  async function visit(role, tab) {
+    await page.evaluate(({ role, tab }) => {
+      location.hash = "#/workspace/" + role + "/" + tab;
+    }, { role, tab });
+    await expect(page.locator("#gs-workspace-experience")).toHaveAttribute("data-gs-role", role);
+    await expect(page.locator("#gs-workspace-experience")).toHaveAttribute("data-gs-tab", tab);
+    await expect(page.locator(".gs-cross-role-journey[data-gs-journey-id='DEMO-JOURNEY-001']")).toBeVisible();
+  }
+
+  async function advance(role, tab, action, stage) {
+    await visit(role, tab);
+    await page.locator('[data-gs-action="' + action + '"]').click();
+    await expect(journey).toHaveAttribute("data-stage", stage);
+  }
+
+  await advance("producer", "products", "xj-producer-draft", "PRODUCER_DRAFT_PREVIEW");
+  await advance("seller", "products", "xj-seller-listing", "SELLER_LISTING_DRAFT_PREVIEW");
+  await advance("ops", "catalogue", "xj-ops-review", "OPS_EVIDENCE_REVIEW_PREVIEW");
+
+  await visit("franchise", "territories");
+  await page.locator('[data-gs-action="xj-franchise-territory"]').click();
+  await expect(journey).toHaveAttribute("data-stage", "OPS_EVIDENCE_REVIEW_PREVIEW");
+  await expect(journey).toContainText("Territory scope review preview दर्ज");
+  await expect(journey).toContainText("no allocation");
+
+  await advance("customer", "orders", "xj-customer-request", "CUSTOMER_REQUEST_PREVIEW_NOT_SUBMITTED");
+  await expect(journey).toContainText("DEMO-REQUEST-001");
+  await expect(journey).toContainText("NOT SUBMITTED");
+  await advance("seller", "orders", "xj-seller-fulfil", "SELLER_FULFILMENT_PREVIEW");
+  await advance("partner", "tasks", "xj-partner-accept", "PARTNER_TASK_ACCEPTED_PREVIEW");
+  await advance("partner", "tasks", "xj-partner-deliver", "DELIVERY_COMPLETED_PREVIEW");
+  await advance("customer", "orders", "xj-customer-track", "TRACKING_REVIEWED_PREVIEW");
+
+  // Session-only synthetic workflow survives a page reload, without storing PII.
+  await page.reload();
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator("#gs-workspace-experience")).toHaveAttribute("data-gs-role", "customer");
+  await expect(page.locator(".gs-cross-role-journey[data-gs-journey-id='DEMO-JOURNEY-001']")).toHaveAttribute("data-stage", "TRACKING_REVIEWED_PREVIEW");
+  await page.locator('[data-gs-action="xj-reset"]').click();
+  await expect(page.locator("[data-demo-journey-start-panel]")).toHaveCount(1);
+  const storageAfterReset = await page.evaluate(() => sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1"));
+  expect(storageAfterReset).toBeNull();
+});
+
 test("legacy public application routes now resolve to the full registration wizard", async ({ page }) => {
   await openApp(page);
   for (const type of ["producer", "seller", "partner", "delivery", "franchise"]) {
