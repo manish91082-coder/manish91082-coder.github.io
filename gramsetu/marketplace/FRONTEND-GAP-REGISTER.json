@@ -2,7 +2,7 @@
   "project": "GRAMSETU",
   "document_version": "frontend-gap-register/1.0",
   "as_of": "2026-12-15",
-  "main_baseline_sha": "b1fa5364c75021d5f5fa02bfc4feb9075dd0d125",
+  "main_baseline_sha": "0e781b7f3e3ae1fe980d95586e44637143090d92",
   "p2_007_branch": "gramsetu-marketplace-p2-007-provenance-v1",
   "p2_007_pr": 7,
   "p2_007_tested_head": "1c1d724c50e27ced261848632cdd963bcd04a3a4",
@@ -227,6 +227,38 @@
       "status": "AUDIT_REQUIRED",
       "gap": "Current automated suites cover a substantial route set, but a complete inventory of every primary and secondary control across all 46 workspace tabs and public flows has not been certified against the new frontend-first completion charter.",
       "required": "Create a route × role × control × expected-result matrix; every control must act or be explicitly disabled with dependency reason; test every required user journey at Desktop and Mobile widths."
+    },
+    {
+      "id": "FE-023",
+      "priority": "P0",
+      "area": "Workspace rendering ownership",
+      "status": "SOURCE_AUDIT_CONFIRMED_DUPLICATE_RENDERERS",
+      "gap": "app.js defines workspaceContent() and experience.js defines rolePage()/renderWorkspace(); the latter appends a second content renderer and hides prior workspace children. This creates two owners for one workspace route.",
+      "required": "Converge to one canonical renderer after route parity tests; maintain all 46 tabs, unique IDs, expected role context and existing accepted actions. No legacy deletion before exact-head regression passes."
+    },
+    {
+      "id": "FE-024",
+      "priority": "P0",
+      "area": "Cross-role state and event graph",
+      "status": "SOURCE_AUDIT_CONFIRMED_DISCONNECTED_ROLE_AND_OPS_STORES",
+      "gap": "Role demo state is stored in state.roleDemo while Operations is stored separately in state.opsDemo. Customer/producer/seller/partner actions do not currently represent one shared business event chain.",
+      "required": "Create canonical non-sensitive demo entities and one event stream with stable IDs; customer product/order → seller fulfilment → Operations queue → partner delivery → customer tracking must reflect the same demo state across all role pages and reset/replay."
+    },
+    {
+      "id": "FE-025",
+      "priority": "P0",
+      "area": "Customer cart and checkout preview",
+      "status": "ABSENT_FROM_AUDITED_CURRENT_FRONTEND",
+      "gap": "Customer has a session wishlist and an empty real-orders explanation; product detail explicitly says cart and payment are unavailable. No cart-to-checkout preview is implemented in the audited source.",
+      "required": "Implement a session-only cart separate from wishlist, item-reference/offer distinctions, safe locality/serviceability gate, checkout review, DEMO ORDER PREVIEW not submitted, tracking and cancellation/return/support preview; never reserve inventory or take payment."
+    },
+    {
+      "id": "FE-026",
+      "priority": "P0",
+      "area": "Route/action control matrix",
+      "status": "SOURCE_INVENTORY_DOCUMENTED_ACTION_ACCEPTANCE_IN_PROGRESS",
+      "gap": "Public route families and all 46 role tabs are now inventoried in FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md, but every primary/secondary control still needs a selector/action contract, expected state transition, disabled reason and browser test.",
+      "required": "Complete the route × role × control × expected-result matrix and test every action at Desktop and Mobile widths; no dead-end, silent no-op or misleading success toast."
     }
   ],
   "execution_order": [
@@ -384,5 +416,7 @@
   },
   "frontend_first_completion_charter": "gramsetu/marketplace/FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md",
   "active_execution_branch": "gramsetu-frontend-first-completion-v1",
-  "execution_state": "FE-00_ACTIVE; CHARTER_MERGED_MAIN_PR18; FRONTEND_COMPLETION_NOT_ACCEPTED; BACKEND_PHASE_BLOCKED_UNTIL_FE-G01_TO_FE-G14"
+  "execution_state": "FE-00_ACTIVE; CHARTER_MERGED_MAIN_PR18; FRONTEND_COMPLETION_NOT_ACCEPTED; BACKEND_PHASE_BLOCKED_UNTIL_FE-G01_TO_FE-G14",
+  "route_action_inventory": "gramsetu/marketplace/FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md",
+  "route_audit_status": "SOURCE_ROUTE_INVENTORY_COMPLETE; ACTION_BY_ACTION_CONTROL_MATRIX_AND_BROWSER_ACCEPTANCE_IN_PROGRESS"
 }
