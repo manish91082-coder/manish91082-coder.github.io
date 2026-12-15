@@ -1,8 +1,8 @@
 {
   "project": "GRAMSETU",
   "document_version": "frontend-gap-register/1.0",
-  "as_of": "2026-12-13",
-  "main_baseline_sha": "ddeead66d44a6aa7be2cba81b76f3ff0136bd070",
+  "as_of": "2026-12-15",
+  "main_baseline_sha": "e04faa194e832dd8efb25155d065c9b2758fd199",
   "p2_007_branch": "gramsetu-marketplace-p2-007-provenance-v1",
   "p2_007_pr": 7,
   "p2_007_tested_head": "1c1d724c50e27ced261848632cdd963bcd04a3a4",
@@ -195,6 +195,38 @@
       "status": "IMPLEMENTED_FEATURE_BRANCH_BROWSER_ACCEPTED_PENDING_MAIN_DEPLOYMENT",
       "gap": "LGD snapshot with 55 district rows, 313 development blocks and 445 sub-districts integrated into Owner/Admin Master, franchise, producer, seller/product-owner, partner/customer location controls and all five registration journeys. All 55 district mappings are browser-tested in Owner and Franchise. Source is a static versioned reference snapshot, not a live serviceability or territory API.",
       "required": "Keep attribution/source date and exact LGD codes; refresh only from verified source snapshots; bind any production location decision to authenticated backend territory/serviceability rules; never infer producer origin or approval from an administrative selection."
+    },
+    {
+      "id": "FE-019",
+      "priority": "P0",
+      "area": "Cross-role connected frontend journeys",
+      "status": "PARTIAL_SESSION_ONLY_NOT_ACCEPTED",
+      "gap": "Six workspaces and 46 tabs exist, but the full customer → seller/producer → operations → partner → customer journey is not yet evidenced as one consistent, replayable frontend state flow.",
+      "required": "Shared non-sensitive demo state, canonical entity references, state transitions, event/timeline visibility and reset/replay across all six workspaces; no claim of server persistence."
+    },
+    {
+      "id": "FE-020",
+      "priority": "P0",
+      "area": "Image-placeholder regression",
+      "status": "OPEN_PR17_TEST_FAILED",
+      "gap": "PR #17 contains a distinct generated-artwork implementation, but its newly added Desktop/Mobile assertions selected a browse route with no generated-placeholder records and failed; existing exact-SKU non-reuse checks passed.",
+      "required": "Use a known explicit generated-illustration fixture/record selector, assert unique artwork per record and visible reference-only labelling, then pass exact-head Desktop and Mobile source QA before merge."
+    },
+    {
+      "id": "FE-021",
+      "priority": "P0",
+      "area": "Service-worker manifest freshness",
+      "status": "REVALIDATION_REQUIRED",
+      "gap": "The page requests the image index with cache:no-cache, but a service-worker cache-first handler can still return a stale response for mutable JSON manifests.",
+      "required": "Network-first or explicit revalidation/versioning for mutable JSON manifests with offline fallback; regression test must publish a changed manifest and prove the browser observes the new revision after activation."
+    },
+    {
+      "id": "FE-022",
+      "priority": "P0",
+      "area": "All-controls and route acceptance inventory",
+      "status": "AUDIT_REQUIRED",
+      "gap": "Current automated suites cover a substantial route set, but a complete inventory of every primary and secondary control across all 46 workspace tabs and public flows has not been certified against the new frontend-first completion charter.",
+      "required": "Create a route × role × control × expected-result matrix; every control must act or be explicitly disabled with dependency reason; test every required user journey at Desktop and Mobile widths."
     }
   ],
   "execution_order": [
@@ -349,5 +381,8 @@
     "default_policy": "District defaults to Ujjain; Madhya Pradesh state defaults in registration. Block and sub-district lists are populated and district-dependent but are not auto-selected, avoiding invented applicant/site data.",
     "publication_state": "FEATURE_BRANCH_QA_ACCEPTED_PENDING_PR_AND_MAIN_DEPLOYMENT",
     "production_ready": false
-  }
+  },
+  "frontend_first_completion_charter": "gramsetu/marketplace/FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md",
+  "active_execution_branch": "gramsetu-frontend-first-completion-v1",
+  "execution_state": "FE-00_ACTIVE; FRONTEND_COMPLETION_NOT_ACCEPTED; BACKEND_PHASE_BLOCKED_UNTIL_FE-G01_TO_FE-G14"
 }
