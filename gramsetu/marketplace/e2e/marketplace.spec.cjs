@@ -262,7 +262,7 @@ test("one demo journey connects producer, seller, operations, customer, partner 
   await page.locator("#gs-franchise-level").selectOption("DISTRICT");
   await page.locator("#gs-franchise-service").selectOption("COLLECTION");
   await page.locator("#gs-franchise-capacity").selectOption("MEDIUM_PREVIEW");
-  await page.locator('[data-gs-action="xj-franchise-save"]').click();
+  await page.locator('[data-role-demo="franchise"] [data-gs-action="ws-territory-save"]').click();
   const sharedFranchise = page.locator('[data-testid="shared-franchise-request"]');
   await expect(sharedFranchise).toContainText("DEMO-TERRITORY-REQUEST-001");
   await expect(sharedFranchise).toContainText("REQUEST_PREVIEW_NOT_SUBMITTED");
