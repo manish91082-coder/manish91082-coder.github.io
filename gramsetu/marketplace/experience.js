@@ -459,6 +459,90 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     return review;
   }
 
+
+  function ensureOpsJourneyReview(journey) {
+    if (!journey) return null;
+    if (!journey.ops_review || typeof journey.ops_review !== "object") journey.ops_review = {};
+    var review = journey.ops_review;
+    if (!review.review_id) review.review_id = "DEMO-OPS-REVIEW-001";
+    if (!review.status) review.status = "PENDING_OPERATIONS_REVIEW";
+    if (!review.disposition) review.disposition = "NOT_RECORDED";
+    if (typeof review.note !== "string") review.note = "";
+    if (!Array.isArray(review.requested_evidence)) review.requested_evidence = [];
+    if (!review.seller_review_status) review.seller_review_status = "PENDING_SELLER_REVIEW";
+    if (!Object.prototype.hasOwnProperty.call(review, "reviewed_at")) review.reviewed_at = null;
+    if (!Object.prototype.hasOwnProperty.call(review, "held_at")) review.held_at = null;
+    return review;
+  }
+
+  function getJourneyProductDraft(journey) {
+    if (!journey || !Array.isArray(journey.product_drafts)) return null;
+    var sourceId = String(journey.product && journey.product.id || "");
+    return journey.product_drafts.find(function (draft) {
+      return draft && draft.source_reference && String(draft.source_reference.product_id) === sourceId;
+    }) || null;
+  }
+
+  function recordSharedOpsDisposition(action) {
+    var journey = getCrossRoleJourney();
+    if (!journey) return "पहले Customer catalogue से shared demo journey शुरू करें।";
+    if (journey.stage !== "SELLER_LISTING_DRAFT_PREVIEW") return "यह Operations review केवल Seller listing draft stage पर उपलब्ध है। Current stage: " + journey.stage + ".";
+    var draft = getJourneyProductDraft(journey);
+    if (!draft || draft.producer_draft_status !== "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW") {
+      return "Operations review बंद है। पहले इसी source reference का complete Producer draft आवश्यक है।";
+    }
+    var sellerReviewStatus = draft.seller_review && draft.seller_review.status || "PENDING_SELLER_REVIEW";
+    if (sellerReviewStatus !== "REVIEWED_IN_DEMO_NOT_APPROVED") {
+      return "Operations review बंद है। पहले Seller workspace में इसी shared draft का review दर्ज करें।";
+    }
+    var review = ensureOpsJourneyReview(journey);
+    review.seller_review_status = sellerReviewStatus;
+    var noteNode = document.getElementById("gs-ops-shared-note");
+    var note = noteNode ? String(noteNode.value || "").trim().slice(0, 360) : "";
+    if ((action === "ops-shared-evidence" || action === "ops-shared-hold") && !note) {
+      return action === "ops-shared-evidence"
+        ? "Evidence request दर्ज करने से पहले missing evidence / clarification का कारण लिखें।"
+        : "Human-review hold दर्ज करने से पहले कारण लिखें।";
+    }
+    var status = "";
+    var disposition = "";
+    var eventAction = "";
+    var message = "";
+    if (action === "ops-shared-evidence") {
+      status = "EVIDENCE_REQUESTED_PREVIEW";
+      disposition = "REQUEST_ADDITIONAL_EVIDENCE_PREVIEW";
+      eventAction = "OPS_SHARED_EVIDENCE_REQUESTED_PREVIEW";
+      review.requested_evidence = ["PRODUCER_AUTHORITY", "ORIGIN_ACTIVITY", "PRODUCT_IDENTITY", "CATEGORY_COMPLIANCE", "MEDIA_SOURCE_RIGHTS"];
+      message = "अतिरिक्त evidence request का preview उसी shared journey में दर्ज हुआ; कोई वास्तविक notification या applicant communication नहीं भेजी गई।";
+    } else if (action === "ops-shared-hold") {
+      status = "ON_HOLD_PREVIEW";
+      disposition = "HOLD_FOR_HUMAN_REVIEW_PREVIEW";
+      eventAction = "OPS_SHARED_REVIEW_HELD_FOR_HUMAN";
+      review.held_at = new Date().toISOString();
+      message = "Shared draft को human-review hold पर रखा गया; seller approval, listing publication या identity verification नहीं हुई।";
+    } else if (action === "ops-shared-review") {
+      status = "REVIEWED_IN_DEMO_NOT_APPROVED";
+      disposition = "CHECKLIST_REVIEWED_NOT_APPROVED";
+      eventAction = "OPS_SHARED_CHECKLIST_REVIEWED_NOT_APPROVED";
+      review.reviewed_at = new Date().toISOString();
+      message = "Operations checklist review demo में दर्ज हुआ; source references अभी unverified हैं और कोई seller/product approval या listing publication नहीं हुई।";
+    } else {
+      return "अज्ञात shared Operations action.";
+    }
+    review.status = status;
+    review.disposition = disposition;
+    review.note = note || "UI checklist inspected in demo only; all source references remain unverified and human approval is pending.";
+    review.updated_at = new Date().toISOString();
+    addCrossRoleJourneyEvent(
+      journey,
+      "OPERATIONS_WORKSPACE",
+      eventAction,
+      status,
+      review.review_id + " · " + (draft.id || "DRAFT_ID_NOT_RECORDED") + " · " + review.note + " · No verification, activation or publication."
+    );
+    return message;
+  }
+
   function saveSharedFranchiseRequestFromForm() {
     var journey = getCrossRoleJourney();
     if (!journey) return { ok: false, message: "पहले Customer catalogue से shared demo journey शुरू करें।" };
