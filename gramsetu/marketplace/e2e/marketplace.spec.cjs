@@ -1303,6 +1303,11 @@ test("failed first catalogue load offers a persistent retry and recovers after r
     const recovery = page.locator('[data-testid="catalogue-recovery-panel"]');
     await expect(recovery).toBeVisible({ timeout:30000 });
     await expect(recovery).toContainText("फिर से कोशिश करें");
+    await recovery.locator('a[href="#/help"]').click();
+    await expect(page.locator("#app-main h1").first()).toContainText("आपको किस बात में मदद चाहिए");
+    await expect(recovery).toHaveCount(0);
+    await page.goBack();
+    await expect(recovery).toBeVisible();
     await recovery.locator('[data-action="retry-catalogue"]').click();
     await expect(page.locator(".site-header")).toBeVisible();
     await expect.poll(async () => page.locator(".product-card").count(), { timeout:30000 }).toBeGreaterThan(0);
