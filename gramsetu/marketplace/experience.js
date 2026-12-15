@@ -1174,12 +1174,20 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       var sourceProductId = journey.product && String(journey.product.id || "");
       linkedDraft = drafts.find(function (draft) {
         return draft && draft.source_reference && String(draft.source_reference.product_id) === sourceProductId;
-      }) || drafts[0] || null;
+      }) || null;
       if (!linkedDraft) {
         return "Seller listing preview शुरू नहीं हुई। पहले Producer workspace में इसी catalogue reference का shared product draft बनाएं।";
       }
-      if (linkedDraft.producer_draft_status !== "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW") {
-        return "Producer draft अभी incomplete है। Required product fields और सभी पाँच evidence-reference locators पूरे होने तक Seller transition बंद है।";
+      if (linkedDraft.producer_draft_status !== "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" || (linkedDraft.seller_review && linkedDraft.seller_review.status === "NEEDS_INFORMATION_PREVIEW")) {
+        return "Producer draft अभी incomplete है या Seller ने revision मांगी है। Required fields और पाँच evidence-reference locators की वास्तविक Producer resubmission तक Seller transition बंद है।";
+      }
+    }
+    if (action === "xj-ops-review") {
+      var opsDrafts = Array.isArray(journey.product_drafts) ? journey.product_drafts : [];
+      var opsSourceId = journey.product && String(journey.product.id || "");
+      var opsDraft = opsDrafts.find(function (draft) { return draft && draft.source_reference && String(draft.source_reference.product_id) === opsSourceId; });
+      if (!opsDraft || opsDraft.producer_draft_status !== "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" || !opsDraft.seller_review || opsDraft.seller_review.status !== "REVIEWED_IN_DEMO_NOT_APPROVED") {
+        return "Operations review बंद है। पहले इसी source reference का ready Producer draft और explicit Seller review preview पूरा करें।";
       }
     }
 
@@ -1253,7 +1261,12 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var action = "";
     if (role === "producer" && journey.stage === "REFERENCE_SELECTED") action = crossRoleJourneyButton("Producer draft preview बनाएँ", "xj-producer-draft");
     if (role === "seller" && journey.stage === "PRODUCER_DRAFT_PREVIEW") action = crossRoleJourneyButton("Seller listing draft तैयार करें", "xj-seller-listing");
-    if (role === "ops" && journey.stage === "SELLER_LISTING_DRAFT_PREVIEW") action = crossRoleJourneyButton("Evidence checklist review करें", "xj-ops-review");
+    if (role === "ops" && journey.stage === "SELLER_LISTING_DRAFT_PREVIEW") {
+      var opsDraftForPanel = (journey.product_drafts || []).find(function (draft) { return draft && draft.source_reference && String(draft.source_reference.product_id) === String(journey.product && journey.product.id || ""); });
+      action = opsDraftForPanel && opsDraftForPanel.producer_draft_status === "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" && opsDraftForPanel.seller_review && opsDraftForPanel.seller_review.status === "REVIEWED_IN_DEMO_NOT_APPROVED"
+        ? crossRoleJourneyButton("Evidence checklist review करें", "xj-ops-review")
+        : '<button type="button" class="secondary-button" data-gs-action="xj-ops-review" disabled title="इसी shared draft पर Seller review पूरा होना आवश्यक है।">Operations review · Seller review के बाद</button>';
+    }
     if (role === "customer" && journey.stage === "OPS_EVIDENCE_REVIEW_PREVIEW") action = crossRoleJourneyButton("Demo request preview बनाएँ", "xj-customer-request");
     if (role === "seller" && journey.stage === "CUSTOMER_REQUEST_PREVIEW_NOT_SUBMITTED") action = crossRoleJourneyButton("Pick / pack / handover preview", "xj-seller-fulfil");
     if (role === "partner" && journey.stage === "SELLER_FULFILMENT_PREVIEW") action = crossRoleJourneyButton("Demo task स्वीकार करें", "xj-partner-accept");
