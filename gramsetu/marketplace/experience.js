@@ -792,6 +792,11 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       draft.seller_review.note = "";
       draft.seller_review.updated_at = null;
     }
+    if (minimumFieldsPresent && journey.stage === "REFERENCE_SELECTED") {
+      journey.stage = "PRODUCER_DRAFT_PREVIEW";
+    } else if (!minimumFieldsPresent && journey.stage === "SELLER_LISTING_DRAFT_PREVIEW") {
+      journey.stage = "REFERENCE_SELECTED";
+    }
     draft.updated_at = new Date().toISOString();
     addCrossRoleJourneyEvent(
       journey,
@@ -811,6 +816,9 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var journey = getCrossRoleJourney();
     var draft = getSharedProductDraft(draftId, journey);
     if (!draft) return { ok: false, message: "Seller review के लिए shared draft नहीं मिला।" };
+    if (decision !== "request-evidence" && draft.producer_draft_status !== "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW") {
+      return { ok: false, message: "Producer draft में आवश्यक product fields और सभी evidence references अभी पूरे नहीं हैं। Seller disposition आगे नहीं बढ़ाई गई।" };
+    }
     var noteNode = document.getElementById("gs-seller-draft-review-note");
     var note = cleanSharedDraftText(noteNode && noteNode.value, 300);
     draft.seller_review = draft.seller_review || { status: "PENDING_SELLER_REVIEW", note: "", updated_at: null };
@@ -822,9 +830,14 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       draft.seller_review.note = note || "Preview review दर्ज; यह listing approval या publication नहीं है।";
     }
     draft.seller_review.updated_at = new Date().toISOString();
+    draft.listing_readiness.status = decision === "request-evidence" ? "NEEDS_MORE_EVIDENCE_PREVIEW" : "REVIEWED_IN_DEMO_NOT_APPROVED";
     draft.listing_readiness.publication = "NOT_PUBLISHED";
     draft.listing_readiness.authorised_price = "QUOTE_PENDING";
     draft.listing_readiness.inventory = "NOT_RECORDED";
+    if (decision === "review") {
+      if (journey.stage === "REFERENCE_SELECTED") journey.stage = "PRODUCER_DRAFT_PREVIEW";
+      if (journey.stage === "PRODUCER_DRAFT_PREVIEW") journey.stage = "SELLER_LISTING_DRAFT_PREVIEW";
+    }
     draft.updated_at = new Date().toISOString();
     addCrossRoleJourneyEvent(
       journey,
