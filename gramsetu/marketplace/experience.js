@@ -677,7 +677,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       '<button type="button" data-gs-action="image-preview" data-sku="' + esc(asset.sku) + '" style="display:block;border:0;background:none;padding:0;width:100%;cursor:zoom-in" aria-label="' + esc(asset.name) + ' image preview">' +
       thumbnail + '</button>' +
       '<div class="gs-image-info"><b>' + esc(asset.name) + '</b><small>' + esc(asset.sku) + ' · ' + esc(asset.district || "MP reference") + '</small><small>' + esc(asset.width) + ' × ' + esc(asset.height) + ' · ' + esc(asset.batch) + '</small>' +
-      (sharedFallback ? chip("Shared category reference fallback · source preview opens on click", "warn") : fallback ? chip("Category reference fallback · exact photo unavailable", "warn") : chip("Rights pending", "warn")) + '</div></article>';
+      (sharedFallback ? chip("Shared Category reference fallback · source preview opens on click", "warn") : fallback ? chip("Category reference fallback · exact photo unavailable", "warn") : chip("Rights pending", "warn")) + '</div></article>';
   }
   function v26ImageCard(asset) {
     var tone = ["info","warn","danger","good"].indexOf(asset.decision_tone) >= 0 ? asset.decision_tone : "warn";
@@ -712,7 +712,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var displayStatus = fallback ? asset.image_display_status : generated ? "GENERATED_CATEGORY_ILLUSTRATION" : (asset.image_display_status || "ORIGINAL_PREVIEW");
     var displaySrc = asset.image_path || categoryImageSvg({category:group,name:name});
     var displayLabel = sharedFallback
-      ? "Shared category reference fallback · original image shown once for source SKU"
+      ? "Shared Category reference fallback · original image shown once for source SKU"
       : fallback ? (asset.image_failure_type === "HTTP_503" ? "Category reference fallback · original HTTP 503" : "Category reference fallback · original undecodable")
       : generated ? "Generated category illustration · exact SKU photo unavailable" : "पुराना GitHub preview";
     var alt = fallback ? "category reference fallback; original image unavailable or undecodable" : generated ? "generated category illustration; exact SKU photograph unavailable" : "legacy GitHub preview only";
