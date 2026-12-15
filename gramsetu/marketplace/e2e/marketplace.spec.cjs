@@ -204,6 +204,112 @@ test("all 47 workspace tabs use one canonical experience renderer", async ({ pag
   }
 });
 
+test("all 47 workspace tabs expose named controls and explicit action contracts", async ({ page }, testInfo) => {
+  test.setTimeout(180000);
+  await openApp(page);
+  const workspaceTabs = [
+    ["customer", ["overview", "orders", "cart", "wishlist", "addresses", "support"]],
+    ["producer", ["overview", "profile", "application", "products", "orders", "settlements", "verification"]],
+    ["seller", ["overview", "application", "products", "add-product", "inventory", "orders", "service-area", "billing"]],
+    ["partner", ["overview", "application", "delivery-application", "tasks", "coverage", "deliveries", "settlement", "training"]],
+    ["franchise", ["overview", "territories", "application", "operations", "billing", "training"]],
+    ["ops", ["overview", "verification", "catalogue", "legacy-images", "orders", "logistics", "finance", "partners", "ai", "audit", "media-review", "system"]]
+  ];
+  const auditFailures = [];
+  const minActionSize = testInfo.project.name === "mobile-chromium" ? 40 : 36;
+  for (const [role, tabs] of workspaceTabs) {
+    for (const tab of tabs) {
+      await page.evaluate(({ role, tab }) => {
+        location.hash = "#/workspace/" + role + "/" + tab;
+      }, { role, tab });
+      const host = page.locator("#gs-workspace-experience");
+      await expect(host).toHaveAttribute("data-gs-role", role);
+      await expect(host).toHaveAttribute("data-gs-tab", tab);
+      const audit = await host.evaluate((root, minSize) => {
+        const visible = el => {
+          const style = getComputedStyle(el);
+          const rect = el.getBoundingClientRect();
+          return style.display !== "none" && style.visibility !== "hidden" && rect.width > 0 && rect.height > 0;
+        };
+        const textFor = el => {
+          const labelledBy = (el.getAttribute("aria-labelledby") || "").split(/\s+/).filter(Boolean)
+            .map(id => document.getElementById(id)?.textContent || "").join(" ");
+          const imageAlt = Array.from(el.querySelectorAll("img[alt]")).map(img => img.alt).join(" ");
+          const associatedLabels = Array.from(el.labels || []).map(label => label.textContent || "").join(" ");
+          const wrappingLabel = el.closest("label")?.textContent || "";
+          return [el.getAttribute("aria-label") || "", labelledBy, associatedLabels, wrappingLabel,
+            el.getAttribute("title") || "", el.innerText || "", imageAlt].join(" ").replace(/\s+/g, " ").trim();
+        };
+        const elements = Array.from(root.querySelectorAll("a,button,input:not([type=hidden]),select,textarea,[role=button]")).filter(visible);
+        const unnamed = [];
+        const actionless = [];
+        const undersizedActions = [];
+        const brokenLinks = [];
+        const unlabeledFields = [];
+        for (const el of elements) {
+          const name = textFor(el);
+          if (!name) unnamed.push({ tag:el.tagName.toLowerCase(), type:el.getAttribute("type"), id:el.id,
+            action:el.getAttribute("data-gs-action") || el.getAttribute("data-action") });
+          if (el.matches("button,[role=button]") && !el.disabled) {
+            if (!el.hasAttribute("data-gs-action") && !el.hasAttribute("data-action") &&
+                !el.hasAttribute("data-gs-reg-next") && !el.hasAttribute("data-gs-reg-prev") &&
+                !el.hasAttribute("data-gs-mp-master-pick") &&
+                (el.getAttribute("type") || "").toLowerCase() !== "submit") {
+              actionless.push({ name, id:el.id, cls:el.className });
+            }
+            const rect = el.getBoundingClientRect();
+            if (rect.width < minSize || rect.height < minSize) {
+              undersizedActions.push({ name, width:Math.round(rect.width), height:Math.round(rect.height), id:el.id });
+            }
+          }
+          if (el.matches("a")) {
+            const href = (el.getAttribute("href") || "").trim();
+            if (!href || href === "#" || /^javascript:/i.test(href)) brokenLinks.push({ name, href });
+          }
+          if (el.matches("input:not([type=hidden]),select,textarea")) {
+            const hasLabel = !!(el.getAttribute("aria-label") || el.getAttribute("aria-labelledby") ||
+              (el.labels && el.labels.length) || el.closest("label"));
+            if (!hasLabel) unlabeledFields.push({ tag:el.tagName.toLowerCase(), id:el.id, name });
+          }
+        }
+        return { controls:elements.length, unnamed:unnamed.slice(0,20), actionless:actionless.slice(0,20),
+          undersizedActions:undersizedActions.slice(0,20), brokenLinks:brokenLinks.slice(0,20),
+          unlabeledFields:unlabeledFields.slice(0,20) };
+      }, minActionSize);
+      const failed = audit.unnamed.length || audit.actionless.length || audit.undersizedActions.length ||
+        audit.brokenLinks.length || audit.unlabeledFields.length;
+      if (failed) auditFailures.push({ route:role + "/" + tab, ...audit });
+    }
+  }
+  expect(auditFailures, JSON.stringify(auditFailures, null, 2)).toEqual([]);
+});
+
+test("mobile workspace fields are tap-safe and reduced-motion preference is respected", async ({ page }, testInfo) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/producer/application"; });
+  if (testInfo.project.name === "mobile-chromium") {
+    const inputs = await page.locator("#gs-workspace-experience input:not([type=hidden]):not([type=checkbox]):not([type=radio]), #gs-workspace-experience select, #gs-workspace-experience textarea").evaluateAll(nodes =>
+      nodes.filter(node => {
+        const rect = node.getBoundingClientRect();
+        const style = getComputedStyle(node);
+        return rect.width > 0 && rect.height > 0 && style.display !== "none";
+      }).map(node => ({
+        id:node.id,
+        fontSize:parseFloat(getComputedStyle(node).fontSize),
+        height:node.getBoundingClientRect().height
+      }))
+    );
+    expect(inputs.filter(item => item.fontSize < 16 || item.height < 44),
+      JSON.stringify(inputs.filter(item => item.fontSize < 16 || item.height < 44), null, 2)).toEqual([]);
+  }
+  await page.emulateMedia({ reducedMotion:"reduce" });
+  const reduced = await page.evaluate(() => ({
+    matches:window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    transition:getComputedStyle(document.querySelector("#gs-workspace-experience .gs-action")).transitionDuration
+  }));
+  expect(reduced.matches).toBeTruthy();
+  expect(parseFloat(reduced.transition)).toBeLessThanOrEqual(0.00001);
+});
 test("one demo journey connects producer, seller, operations, customer, partner and franchise workspaces", async ({ page }) => {
   await openApp(page);
   const productId = "KBR-01-046";
@@ -392,6 +498,7 @@ test("AI assistance, help, policy and verification pages render", async ({ page 
 });
 
 test("accessibility audit evidence covers home, join, all five registration journeys and workspaces", async ({ page }, testInfo) => {
+  test.setTimeout(240000);
   await openApp(page);
 
   const routes = [
@@ -415,6 +522,17 @@ test("accessibility audit evidence covers home, join, all five registration jour
     { name:"product-detail-owner-lead", hash:"#/product/LOCAL-0098" },
     { name:"product-detail-licensed-image", hash:"#/product/KBR-01-001" }
   ];
+  const workspaceTabsForAxe = [
+    ["customer", ["overview", "orders", "cart", "wishlist", "addresses", "support"]],
+    ["producer", ["overview", "profile", "application", "products", "orders", "settlements", "verification"]],
+    ["seller", ["overview", "application", "products", "add-product", "inventory", "orders", "service-area", "billing"]],
+    ["partner", ["overview", "application", "delivery-application", "tasks", "coverage", "deliveries", "settlement", "training"]],
+    ["franchise", ["overview", "territories", "application", "operations", "billing", "training"]],
+    ["ops", ["overview", "verification", "catalogue", "legacy-images", "orders", "logistics", "finance", "partners", "ai", "audit", "media-review", "system"]]
+  ];
+  for (const [role, tabs] of workspaceTabsForAxe) {
+    for (const tab of tabs) routes.push({ name:"workspace-" + role + "-" + tab, hash:"#/workspace/" + role + "/" + tab });
+  }
   const reports = [];
   for (const route of routes) {
     await page.evaluate(value => { location.hash = value; }, route.hash);
