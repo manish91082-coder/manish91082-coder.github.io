@@ -686,7 +686,7 @@ test("mutable marketplace JSON manifests revalidate network-first and fall back 
   }, { cacheName, probeUrl });
 
   let networkRequestObserved = false;
-  await page.route("**/catalogue-image-index-v1.json?qa=network-first", async route => {
+  const probeRoute = /\/catalogue-image-index-v1\.json\?qa=network-first$/;\n  await page.route(probeRoute, async route => {
     networkRequestObserved = true;
     await route.fulfill({
       status: 200,
@@ -699,7 +699,7 @@ test("mutable marketplace JSON manifests revalidate network-first and fall back 
     const response = await fetch("./catalogue-image-index-v1.json?qa=network-first", { cache: "no-store" });
     return { status: response.status, body: await response.json() };
   });
-  await page.unroute("**/catalogue-image-index-v1.json?qa=network-first");
+  await page.unroute(probeRoute);
   expect(networkRequestObserved, "a cached manifest must still revalidate against the network").toBe(true);
   expect(fresh.status).toBe(200);
   expect(fresh.body.revision).toBe("fresh-network");
@@ -716,7 +716,7 @@ test("mutable marketplace JSON manifests revalidate network-first and fall back 
   // offline-fallback ordering for every same-origin JSON manifest.
   const contract = await page.evaluate(async () => {
     const source = await fetch("./sw.js", { cache: "no-store" }).then(response => response.text());
-    const start = source.indexOf("if(/\\\\.json$/i.test(url.pathname)");
+    const start = source.indexOf("if(/\\.json$/i.test(url.pathname)");
     const end = source.indexOf("// Static shell and reviewed catalogue images", start);
     const handler = start >= 0 && end > start ? source.slice(start, end) : "";
     return {
@@ -794,19 +794,6 @@ test("catalogue images are precached and remain available offline outside the ma
   });
   expect(reviewCacheCheck.total).toBe(12);
   expect(reviewCacheCheck.missing).toEqual([]);
-  const offlineContract=await page.evaluate(async()=>{
-    const source=await fetch("./sw.js",{cache:"no-store"}).then(response=>response.text());
-    const start=source.indexOf('if(url.pathname.endsWith("/catalogue-v0.5.json"))');
-    const end=source.indexOf("// Static shell and reviewed catalogue images",start);
-    const branch=start>=0&&end>start?source.slice(start,end):"";
-    return {
-      networkFirst:branch.indexOf("fetch(event.request)")>=0&&branch.indexOf("fetch(event.request)")<branch.indexOf("caches.match(event.request)"),
-      refreshCache:branch.includes("cache.put(event.request,response.clone())"),
-      offlineFallback:branch.includes("caches.match(event.request)")
-    };
-  });
-  expect(offlineContract).toEqual({networkFirst:true,refreshCache:true,offlineFallback:true});
-
   await page.context().setOffline(true);
   let offline;
   try {
