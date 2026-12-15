@@ -933,3 +933,18 @@ Automated frontend release acceptance is complete. Next is owner-led P2-004 phys
   2. Service worker `gramsetu-ui-v12-world-class-frontend-ux` handles only `catalogue-v0.5.json` as network-first; other JSON manifests remain cache-first. A page-level `cache: "no-cache"` request does not defeat a cache-first service-worker response. Next code fix: network-first/revalidate all mutable same-origin marketplace JSON, update cache on success and preserve offline fallback; add an explicit browser regression test.
 - Current phase remains FE-00 / FE-01 route-action-state inventory and FE-02 image/cache correctness. All subsequent changes must be small, scoped, exact-SHA tested and recorded.
 - No backend, Neon schema/policy, migration, auth, payment, real order, notification, courier or V7 pipeline work was performed under this frontend-first checkpoint.
+
+
+## 29. FE-01 source route/action/state inventory — 15 December 2026
+
+- Source-backed inventory document: `gramsetu/marketplace/FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md`.
+- Audit baseline: main SHA `0e781b7f3e3ae1fe980d95586e44637143090d92`.
+- Inventory commit: `abc8e124ee50fd34056690e131240778fecfd8c9`.
+- Confirmed current architecture: 6 workspaces and exactly 46 tabs (Customer 5, Producer 7, Seller 8, Partner 8, Franchise 6, Operations 12); 5 registration wizard types; 55 districts / 313 blocks / 445 sub-districts; 1,197 catalogue records and 1,196 public product references.
+- FE-01 source audit confirms three high-priority integration gaps:
+  1. `app.js` and `experience.js` both render role workspace content. `experience.js` appends a second renderer and hides existing content; consolidate ownership only after parity tests.
+  2. Role preview entities/events live in `state.roleDemo`; Operations entities/events live in separate `state.opsDemo`. The customer→seller→Operations→partner→customer event chain is not yet one shared entity graph.
+  3. Customer has session wishlist and an empty real-orders view, but the audited source explicitly has no cart/checkout path yet; product detail states cart/payment are disabled. Add a clearly labelled demo cart / checkout review / order tracking journey, without enabling real payments/orders.
+- The 46-tab table, public route families, current interaction state and FE-01A..J implementation sequence are documented in the inventory. Source inventory is complete; action-by-action acceptance and human testing remain in progress.
+- Next execution: complete PR #19 browser QA for service-worker JSON freshness, then build a single shared preview entity/event graph and customer demo purchase journey; preserve all demo labels and do not claim server persistence.
+- No backend or production transaction is active. `production_ready=false`.
