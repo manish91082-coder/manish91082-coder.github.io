@@ -784,3 +784,20 @@ The previously recorded UX v3 source/live Chromium runs (128/128 and Axe zero vi
 5. PR #17's generated-artwork test patch remains unaccepted until exact-head Desktop/Mobile QA passes.
 
 Frontend first-phase acceptance remains FE-G01..FE-G14 in the charter. Backend/database/auth/payment/real-order/notification/courier scope must not start before these gates are accepted. Keep `production_ready=false`.
+
+
+## Authoritative frontend checkpoint — 15 December 2026 (PR #23 + PR #24)
+
+This section supersedes older execution notes that predate the shared journey and customer Cart Preview merges.
+
+- **Canonical repository:** `manish91082-coder/manish91082-coder.github.io`; application `gramsetu/marketplace/`.
+- **Current main SHA:** `c2072f79626242a0964fec35c44621b341982f60`.
+- **PR #23 shared journey:** merged at `4a1c847e78442e919b63e104dc3b604bfffbb858`; exact-head run [49519518946](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49519518946) passed 136/136 Desktop + Mobile Chromium tests; artifact [16867303620](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49519518946/artifacts/16867303620).
+- **PR #24 Customer Cart Preview:** [merged PR](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/24), branch head `b43962e49c7549a351ca38e416284f5f47a96679`, merge SHA `c2072f79626242a0964fec35c44621b341982f60`. Exact-head run [49525193777](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49525193777) passed 138/138; artifact [16871980193](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49525193777/artifacts/16871980193).
+- **Merge-SHA Pages deployment:** [run 49526329518](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526329518) SUCCESS on exact SHA `c2072f79626242a0964fec35c44621b341982f60`.
+- **Exact-main source QA:** [run 49526332487](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332487), SUCCESS with 138/138 passed; artifact [16870899790](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332487/artifacts/16870899790).
+- **Exact-deployed-live Pages QA:** [run 49526332646](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332646), exact deployment and public asset smoke-check passed; Desktop + Mobile browser suite was SUCCESS with 138/138 passed; artifact [16872890172](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332646/artifacts/16872890172).
+- **Current frontend surface:** 6 workspaces / 47 tabs (Customer 6, Producer 7, Seller 8, Partner 8, Franchise 6, Operations/Admin 12); 17 public/dynamic route families; 5 five-step registration journeys; MP administrative master 55 districts / 313 blocks / 445 sub-districts.
+- **Cart boundary:** catalogue reference IDs + requested quantities + district/block/sub-district preference only, in browser `sessionStorage`; separate from wishlist; no authorised offer/price/live stock/serviceability, no reservation, no actual order or payment. Review is explicitly `DEMO ORDER PREVIEW · NOT SUBMITTED`.
+- **Next execution:** connect cart references into the PR23 shared session-only journey; implement Customer event timeline/tracking/cancel/return/support; then complete Producer/Seller and Partner/Franchise/Operations workflows and all-controls matrix.
+- **Never enable:** backend/API/DB writes, authentication, real registration/KYC intake, live price/stock/serviceability, checkout/payment, actual order, payout/refund, courier, notification or production AI in this frontend phase. Keep `production_ready=false`.
