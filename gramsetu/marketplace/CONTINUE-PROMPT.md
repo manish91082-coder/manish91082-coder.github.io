@@ -3,21 +3,29 @@
 Continue from canonical GitHub main, not historical chat snippets. Complete the human-usable integrated frontend first; backend only after FE-G01..FE-G14 acceptance.
 
 
-## Authoritative frontend checkpoint — 15 December 2026 (PR #23 + PR #24)
 
-This section supersedes older execution notes that predate the shared journey and customer Cart Preview merges.
+## Latest authoritative checkpoint — 15 December 2026 (PR #25 + PR #27)
 
-- **Canonical repository:** `manish91082-coder/manish91082-coder.github.io`; application `gramsetu/marketplace/`.
-- **Current main SHA:** `c2072f79626242a0964fec35c44621b341982f60`.
-- **PR #23 shared journey:** merged at `4a1c847e78442e919b63e104dc3b604bfffbb858`; exact-head run [49519518946](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49519518946) passed 136/136 Desktop + Mobile Chromium tests; artifact [16867303620](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49519518946/artifacts/16867303620).
-- **PR #24 Customer Cart Preview:** [merged PR](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/24), branch head `b43962e49c7549a351ca38e416284f5f47a96679`, merge SHA `c2072f79626242a0964fec35c44621b341982f60`. Exact-head run [49525193777](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49525193777) passed 138/138; artifact [16871980193](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49525193777/artifacts/16871980193).
-- **Merge-SHA Pages deployment:** [run 49526329518](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526329518) SUCCESS on exact SHA `c2072f79626242a0964fec35c44621b341982f60`.
-- **Exact-main source QA:** [run 49526332487](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332487), SUCCESS with 138/138 passed; artifact [16870899790](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332487/artifacts/16870899790).
-- **Exact-deployed-live Pages QA:** [run 49526332646](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332646), exact deployment and public asset smoke-check passed; Desktop + Mobile browser suite was SUCCESS with 138/138 passed; artifact [16872890172](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332646/artifacts/16872890172).
-- **Current frontend surface:** 6 workspaces / 47 tabs (Customer 6, Producer 7, Seller 8, Partner 8, Franchise 6, Operations/Admin 12); 17 public/dynamic route families; 5 five-step registration journeys; MP administrative master 55 districts / 313 blocks / 445 sub-districts.
-- **Cart boundary:** catalogue reference IDs + requested quantities + district/block/sub-district preference only, in browser `sessionStorage`; separate from wishlist; no authorised offer/price/live stock/serviceability, no reservation, no actual order or payment. Review is explicitly `DEMO ORDER PREVIEW · NOT SUBMITTED`.
-- **Next execution:** connect cart references into the PR23 shared session-only journey; implement Customer event timeline/tracking/cancel/return/support; then complete Producer/Seller and Partner/Franchise/Operations workflows and all-controls matrix.
-- **Never enable:** backend/API/DB writes, authentication, real registration/KYC intake, live price/stock/serviceability, checkout/payment, actual order, payout/refund, courier, notification or production AI in this frontend phase. Keep `production_ready=false`.
+- Canonical repository: `manish91082-coder/manish91082-coder.github.io`; app: `gramsetu/marketplace/`; current main SHA: `1909e7564a2ef9921f1126c4289e52790528bc7c`.
+- PR #25 cart hotfix merged: [PR #25](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/25), merge SHA `a6d3ef0ad0a754a106145c7f8caca1c4758a4e95`. Exact-head run [49528431457](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49528431457) passed 140/140; artifact [16872104099](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49528431457/artifacts/16872104099).
+- PR #27 shared cart lifecycle merged: [PR #27](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/27), merge SHA `1909e7564a2ef9921f1126c4289e52790528bc7c`. Exact-head run [49531125125](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531125125) passed **142/142** Desktop + Mobile Chromium; artifact [16873612789](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531125125/artifacts/16873612789).
+- Exact merge-SHA Pages deployment: [run 49531935488](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531935488), SUCCESS.
+- Exact-main source QA: [run 49531945410](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945410), SUCCESS, **142 passed / 0 failed**; artifact [16876480518](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945410/artifacts/16876480518).
+- Exact deployed live Pages QA: [run 49531945527](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945527), workflow SUCCESS; **141 passed, 1 flaky first-attempt failure that passed on retry**. The transient failure was HTTP 503 for legacy image `KBR-01-064.webp` under the separate V7 image pipeline. Artifact [16877780364](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49531945527/artifacts/16877780364). This pipeline was not modified.
+- Frontend surface: 6 workspaces / 47 tabs; 17 public/dynamic route families; 5 five-step registration journeys; MP master 55 districts / 313 blocks / 445 sub-districts.
+- Customer cart: browser-session product references, quantities, remove, MP locality preference, exact-index artwork re-render and non-submitted review. PR #27 links this cart to `DEMO-JOURNEY-001` / `DEMO-ORDER-PREVIEW-001`; Customer timeline includes request-gated cancellation, delivery-gated return and selected-topic support.
+- Every journey and cart state is still a **session-only preview**. No real order, live offer, price, stock reservation, payment, refund, seller notification, courier or dispatch.
+- **Next implementation:** role-specific projections of the same shared IDs/event stream into Producer product/order/verification queues, Seller listing/order queues, Operations review/case/logistics/audit and Partner tasks/deliveries. The generic `roleDemo` / `opsDemo` fixtures remain separate outside the shared journey.
+- **Frontend remains incomplete and `production_ready=false`.** Full route/control acceptance plus owner physical-device, WebKit and assistive-technology checks remain outstanding. Backend/database/auth/production commerce are still excluded until FE-G01..FE-G14 acceptance.
+
+## Immediate execution sequence
+
+1. Read the current canonical main HEAD and the PR25/PR27 merge+QA evidence above; never resume from earlier PR24 notes below.
+2. Implement role-specific shared journey projections: same `DEMO-JOURNEY-001`, product references, locality, stage and event IDs in Producer products/orders/verification, Seller products/orders, Operations verification/catalogue/orders/logistics/audit and Partner tasks/deliveries.
+3. Add Desktop + Mobile regression tests for cross-role state, idempotency, reset/replay, locality, cancellation/request, return/delivery and support.
+4. Complete all 17 public route families, all 47 tabs and five registration wizards against the control/expected-result matrix.
+5. Complete offline/slow-network, errors/recovery, keyboard/focus, Devanagari, screen-reader, touch-target and physical Android/iOS + WebKit owner acceptance.
+6. Do not start backend/API/DB/auth/payment/production notification until FE-G01..FE-G14 are accepted and the separate backend phase is approved.
 
 ## Immediate execution sequence
 
@@ -44,7 +52,7 @@ Public URL: https://manish91082-coder.github.io/gramsetu/marketplace/
 - Complete Producer, Seller, Local Partner, Delivery Partner and Franchise registration forms. No required field may be omitted; all payloads must match the versioned JSON Schema.
 - Keep live registration, identity collection, payment, checkout and order operations disabled until secure backend gates are implemented.
 
-## Latest verified main checkpoint — 12 December 2026
+## Historical checkpoint — 12 December 2026 (superseded by the authoritative 15 December 2026 checkpoint above)
 - Main SHA: `d7fb8083793a1cd78d18b44e75b420c05683c988`.
 - PR #4 delivered the five-role registration frontend; merge commit `c9f3041e2a127b166bda4fc88d607f46421b7bb1`.
 - PR #5 fixed the single-selected-checkbox array serialization defect; merged as `d7fb8083793a1cd78d18b44e75b420c05683c988`.
