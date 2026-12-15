@@ -491,7 +491,7 @@ test("desktop keyboard search works and mobile viewport has no horizontal overfl
 test("AI assistance, help, policy and verification pages render", async ({ page }) => {
   await openApp(page);
 
-  for (const route of ["ai", "help", "verification", "about", "policies", "workspaces", "producers", "franchise", "districts"]) {
+  for (const route of ["ai", "help", "verification", "about", "policies", "workspaces", "producers", "sellers", "franchise", "districts"]) {
     await page.evaluate(value => { location.hash = "#/" + value; }, route);
     await expect(page.locator("#app-main .page-shell h1").first(), route).toBeVisible();
   }
@@ -504,6 +504,8 @@ test("accessibility audit evidence covers home, join, all five registration jour
   const routes = [
     { name:"home", hash:"#/" },
     { name:"join", hash:"#/join" },
+    { name:"producer-public-directory-empty", hash:"#/producers" },
+    { name:"seller-public-directory-empty", hash:"#/sellers" },
     { name:"producer", hash:"#/apply/producer" },
     { name:"seller", hash:"#/apply/seller" },
     { name:"partner", hash:"#/apply/partner" },
@@ -2926,6 +2928,58 @@ test("producer profile, product draft and verification checklist are interactive
   const checks=page.locator('[data-role-demo="producer"]');
   await checks.locator('[data-gs-action="ws-toggle-check"]').first().click();
   await expect(checks.locator(".gs-check").first()).toContainText("फिर खोलें");
+});
+
+test("public Producer and Seller directories stay empty until consent, verification and publication gates pass", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/producers"; });
+  const producers = page.locator('[data-testid="producer-public-directory"]');
+  await expect(producers).toBeVisible();
+  await expect(producers).toHaveAttribute("data-directory-state", "EMPTY_UNTIL_CONSENTED_VERIFIED_RECORDS");
+  await expect(producers).toContainText("0");
+  await expect(producers).toContainText("कोई consented और verified producer profile प्रकाशित नहीं है");
+  await expect(producers).toContainText("NOT CONNECTED");
+  await expect(producers.locator('a[href="#/apply/producer"]')).toBeVisible();
+  await page.evaluate(() => { location.hash = "#/sellers"; });
+  const sellers = page.locator('[data-testid="seller-public-directory"]');
+  await expect(sellers).toBeVisible();
+  await expect(sellers).toHaveAttribute("data-directory-state", "EMPTY_UNTIL_CONSENTED_VERIFIED_RECORDS");
+  await expect(sellers).toContainText("कोई consented और verified seller profile प्रकाशित नहीं है");
+  await expect(sellers.locator('a[href="#/apply/seller"]')).toBeVisible();
+  await expect(sellers).toContainText("यह frontend में दिखाने योग्य consented, verified और प्रकाशित profile record उपलब्ध नहीं है");
+});
+
+test("Producer and Seller local profile drafts remain unpublished and never appear in public directories", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/producer/profile"; });
+  const producerWorkspace = page.locator('[data-role-demo="producer"]');
+  await producerWorkspace.locator("#gs-producer-public-name").fill("Local Producer Draft Alpha");
+  await producerWorkspace.locator("#gs-producer-kind").selectOption({ label:"किसान / FPO" });
+  await producerWorkspace.locator("#gs-producer-summary").fill("Private tab-only draft description");
+  await producerWorkspace.locator('[data-gs-action="ws-profile-save"]').click();
+  const producerPreview = producerWorkspace.locator('[data-testid="producer-profile-preview"]');
+  await expect(producerPreview).toContainText("Local Producer Draft Alpha");
+  await expect(producerPreview).toContainText("LOCAL_DRAFT_SAVED");
+  await expect(producerPreview).toContainText("NOT_CAPTURED");
+  await expect(producerPreview).toContainText("NOT_VERIFIED");
+  await expect(producerPreview).toContainText("NOT PUBLISHED");
+  await page.evaluate(() => { location.hash = "#/producers"; });
+  await expect(page.locator('[data-testid="producer-public-directory"]')).not.toContainText("Local Producer Draft Alpha");
+
+  await page.evaluate(() => { location.hash = "#/workspace/seller/overview"; });
+  const sellerWorkspace = page.locator('[data-role-demo="seller"]');
+  await sellerWorkspace.locator("#gs-seller-public-name").fill("Local Seller Draft Beta");
+  await sellerWorkspace.locator("#gs-seller-kind").selectOption({ label:"दुकान / Retail seller" });
+  await sellerWorkspace.locator("#gs-seller-summary").fill("Seller profile preview only");
+  await sellerWorkspace.locator('[data-gs-action="ws-seller-profile-save"]').click();
+  const sellerPreview = sellerWorkspace.locator('[data-testid="seller-profile-preview"]');
+  await expect(sellerPreview).toContainText("Local Seller Draft Beta");
+  await expect(sellerPreview).toContainText("LOCAL_DRAFT_SAVED");
+  await expect(sellerPreview).toContainText("NOT_CAPTURED");
+  await expect(sellerPreview).toContainText("NOT_VERIFIED");
+  await expect(sellerPreview).toContainText("NOT PUBLISHED");
+  await page.evaluate(() => { location.hash = "#/sellers"; });
+  await expect(page.locator('[data-testid="seller-public-directory"]')).not.toContainText("Local Seller Draft Beta");
 });
 
 test("seller product draft, synthetic inventory and order state transitions are clickable", async ({ page }) => {
