@@ -521,7 +521,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       ? JSON.stringify({ items: journey.cart_preview.items || [], locality: journey.cart_preview.locality || {} })
       : "";
     var nextSnapshot = JSON.stringify({ items: rows, locality: nextLocality });
-    journey.schema_version = "gramsetu-cross-role-demo/1.1";
+    journey.schema_version = Array.isArray(journey.product_drafts) ? "gramsetu-cross-role-demo/1.2" : "gramsetu-cross-role-demo/1.1";
     journey.locality = {
       district: nextLocality.district,
       block: nextLocality.block,
@@ -782,7 +782,9 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
         : "NOT_PROVIDED";
     });
     var familyData = draft.product_family;
-    var minimumFieldsPresent = !!(familyData.name && familyData.product_form && familyData.variant_or_grade && familyData.pack_or_unit && familyData.specifications);
+    var requiredFieldsPresent = !!(familyData.name && familyData.product_form && familyData.variant_or_grade && familyData.pack_or_unit && familyData.specifications);
+    var requiredEvidenceReferencesPresent = Object.keys(draft.producer_evidence_references).every(function (key) { return !!draft.producer_evidence_references[key]; });
+    var minimumFieldsPresent = requiredFieldsPresent && requiredEvidenceReferencesPresent;
     draft.producer_draft_status = minimumFieldsPresent ? "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" : "DRAFT_INCOMPLETE_PREVIEW";
     draft.listing_readiness.status = minimumFieldsPresent ? "SELLER_REVIEW_CAN_START_PREVIEW" : "NOT_READY_FOR_LISTING";
     if (previousReview && previousReview !== "PENDING_SELLER_REVIEW") {
@@ -887,7 +889,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
             sharedDraftInput("Category compliance / label reference", "gs-producer-evidence-compliance", e.compliance, "Reference ID or public URL only", 180) +
             sharedDraftInput("Media source / rights permission reference", "gs-producer-evidence-media", e.media_rights, "Reference ID or public URL only", 180) +
           '</div>' +
-          '<div class="gs-shared-draft-gates"><span>Exact sellable SKU · NOT ISSUED</span><span>Producer authority · NOT VERIFIED</span><span>Origin / activity · NOT VERIFIED</span><span>Compliance · NOT APPROVED</span><span>Media rights · NOT CLEARED</span><span>Seller listing · NOT PUBLISHED</span></div>' +
+          '<div class="gs-shared-draft-gates"><span>Exact sellable SKU · NOT_ISSUED</span><span>Producer authority · ' + esc(selectedDraft.evidence_status.authority || "NOT_PROVIDED") + '</span><span>Origin / activity · ' + esc(selectedDraft.evidence_status.origin_activity || "NOT_PROVIDED") + '</span><span>Product identity · ' + esc(selectedDraft.evidence_status.product_identity || "NOT_PROVIDED") + '</span><span>Compliance · ' + esc(selectedDraft.evidence_status.compliance || "NOT_PROVIDED") + '</span><span>Media rights · ' + esc(selectedDraft.evidence_status.media_rights || "NOT_PROVIDED") + '</span><span>Seller listing · NOT_PUBLISHED</span></div>' +
           '<div class="gs-action-row">' + action("Save Producer draft preview", "ws-shared-draft-save", "primary", 'data-draft-id="' + esc(selectedDraft.id) + '"') + '</div>' +
         '</section>';
     }
