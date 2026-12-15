@@ -169,7 +169,11 @@ test("all 46 workspace tabs use one canonical experience renderer", async ({ pag
         location.hash = "#/workspace/" + role + "/" + tab;
       }, { role, tab });
       await expect(page.locator(".workspace-content")).toBeVisible();
-      await expect(page.locator("#gs-workspace-experience")).toHaveCount(1);
+      const workspaceHost = page.locator("#gs-workspace-experience");
+      await expect(workspaceHost).toHaveCount(1);
+      await expect(workspaceHost).toHaveAttribute("data-gs-role", role);
+      await expect(workspaceHost).toHaveAttribute("data-gs-tab", tab);
+      await expect(page.locator(".workspace-side nav a.active")).toHaveAttribute("href", "#/workspace/" + role + "/" + tab);
       const audit = await page.evaluate(() => {
         const content = document.querySelector(".workspace-content");
         const host = document.querySelector("#gs-workspace-experience");
