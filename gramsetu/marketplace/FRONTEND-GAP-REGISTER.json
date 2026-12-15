@@ -1,8 +1,8 @@
 {
   "project": "GRAMSETU",
-  "document_version": "frontend-gap-register/1.0",
+  "document_version": "frontend-gap-register/1.1",
   "as_of": "2026-12-15",
-  "main_baseline_sha": "c71ad0254b046865a89aa829fc7aebe2ef5e1c78",
+  "main_baseline_sha": "c2072f79626242a0964fec35c44621b341982f60",
   "p2_007_branch": "gramsetu-marketplace-p2-007-provenance-v1",
   "p2_007_pr": 7,
   "p2_007_tested_head": "1c1d724c50e27ced261848632cdd963bcd04a3a4",
@@ -34,7 +34,7 @@
       "franchise",
       "ops"
     ],
-    "workspace_tabs": 46,
+    "workspace_tabs": 47,
     "legacy_image_previews": 584,
     "legacy_exact_catalogue_matches": 579,
     "legacy_unmatched": 5,
@@ -80,9 +80,9 @@
       "id": "FE-004",
       "priority": "P0",
       "area": "Role dashboards",
-      "status": "IMPLEMENTED_SESSION_ONLY",
-      "gap": "Six workspaces / 46 tabs remain session-only. MP LGD defaults are integrated across Customer, Producer, Seller/Product Owner, Partner/Delivery and Franchise; Ops/Admin has the searchable Master Directory. PR #10 merged; exact-main source and live Pages QA each pass 106/106; no live backend state.",
-      "required": "Every tab has coherent task-centric content, working preview actions, filter/detail/state/undo/reset where appropriate, explicit DEMO labels."
+      "status": "IMPLEMENTED_SESSION_ONLY_47_TABS",
+      "gap": "Six workspaces expose 47 tabs (Customer 6, Producer 7, Seller 8, Partner 8, Franchise 6, Ops/Admin 12). PR22 canonical workspace-body renderer and route parity regression are merged; role operations remain session/demo-only, not server persistence.",
+      "required": "Finish task-complete actions and linked-state behavior on every tab; show empty/loading/error/recovery/disabled states and exact dependency reasons."
     },
     {
       "id": "FE-005",
@@ -112,9 +112,9 @@
       "id": "FE-008",
       "priority": "P0",
       "area": "Clickable control coverage",
-      "status": "CORE_ACTIONS_BROWSER_ACCEPTED",
-      "gap": "46 scenarios / 92 Desktop+Mobile executions pass, covering core role/Ops interactions; manual audit of all secondary links and physical assistive-tech remains.",
-      "required": "Every button/link is actionable or explicitly disabled with reason; test all primary/secondary actions across route matrix."
+      "status": "CORE_ACTIONS_BROWSER_ACCEPTED_CONTROL_MATRIX_OPEN",
+      "gap": "PR24 exact-head Desktop + Mobile Chromium suite passed 138/138 on b43962e; PR23 shared journey passed 136/136. Main source run 49526332487 and exact-deployed live run 49526332646 were running at this status snapshot. Suite totals do not certify every control manually.",
+      "required": "Complete route × role × component × control × expected-result coverage; every control must act or be explicitly disabled with its dependency; verify secondary links and keyboard/touch states."
     },
     {
       "id": "FE-009",
@@ -128,9 +128,9 @@
       "id": "FE-010",
       "priority": "P1",
       "area": "Customer experience",
-      "status": "IMPLEMENTED_SESSION_ONLY",
-      "gap": "Customer wishlist, area preference, support preview and honest order-state walkthrough are session-only and browser-tested.",
-      "required": "Session-only saved items, address form preview, support ticket preview and order lifecycle walkthrough."
+      "status": "PARTIALLY_IMPLEMENTED_SESSION_ONLY_CART_ADDED",
+      "gap": "Customer has separate session wishlist and PR24 multi-item Cart Preview with catalogue reference lines, quantities, remove, session restore, MP area preference and DEMO ORDER PREVIEW · NOT SUBMITTED. Customer order timeline, cancellation/return and support hand-off still need connection to the shared demo journey.",
+      "required": "Complete reference → cart → area preference → non-submitted review → read-only timeline/tracking → cancellation/return/support preview. No real order, inventory reservation, payment or personal contact details."
     },
     {
       "id": "FE-011",
@@ -184,9 +184,9 @@
       "id": "FE-017",
       "priority": "P1",
       "area": "Published-site evidence",
-      "status": "MAIN_AND_LIVE_PAGES_QA_ACCEPTED",
-      "gap": "PR #10 release deployed to GitHub Pages on exact merge SHA 1dfc82031e7ea0f4858e00f09c220df2efc1b5a1. Source run 49129512941 and live run 49129512862 each passed 106/106; deployed master JSON and all assets returned HTTP 200.",
-      "required": "Maintain exact-SHA deployment/source/live QA for future releases; capture maintained desktop/mobile screenshots only when approved."
+      "status": "PR24_MAIN_PAGES_DEPLOYED_SOURCE_AND_LIVE_QA_RUNNING",
+      "gap": "PR24 merged at c2072f79626242a0964fec35c44621b341982f60. Pages deployment 49526329518 SUCCESS. Exact-deployed live run 49526332646 verified deployment and public asset smoke-check, then began Desktop/Mobile acceptance; main source run 49526332487 is also running. PR24 branch run 49525193777 passed 138/138; artifact 16871980193.",
+      "required": "Close exact-main source and exact-deployed-live browser/Axe workflows, inspect evidence and retain exact-SHA run/artifact links."
     },
     {
       "id": "FE-018",
@@ -200,76 +200,77 @@
       "id": "FE-019",
       "priority": "P0",
       "area": "Cross-role connected frontend journeys",
-      "status": "PARTIAL_SESSION_ONLY_NOT_ACCEPTED",
-      "gap": "Six workspaces and 46 tabs exist, but the full customer → seller/producer → operations → partner → customer journey is not yet evidenced as one consistent, replayable frontend state flow.",
-      "required": "Shared non-sensitive demo state, canonical entity references, state transitions, event/timeline visibility and reset/replay across all six workspaces; no claim of server persistence."
+      "status": "PARTIAL_SHARED_DEMO_JOURNEY_SESSION_ONLY_BROWSER_ACCEPTED",
+      "gap": "PR23 merged stable DEMO-JOURNEY-001 session-only entity/event journey across Customer, Producer, Seller, Operations and Partner; Franchise has proposed-territory review preview. Exact-head run 49519518946 passed 136/136. Generic roleDemo and opsDemo stores remain separate outside this journey.",
+      "required": "Expand one shared entity/event model so all six workspaces' task queues, producer attribution, seller fulfilment, Operations cases, partner handover and customer timeline consume shared IDs, with replay/reset."
     },
     {
       "id": "FE-020",
       "priority": "P0",
       "area": "Image-placeholder regression",
-      "status": "TEST_PATCHED_QA_PENDING",
-      "gap": "PR #17 contains a distinct generated-artwork implementation, but its newly added Desktop/Mobile assertions selected a browse route with no generated-placeholder records and failed; existing exact-SKU non-reuse checks passed.",
-      "required": "Use a known explicit generated-illustration fixture/record selector, assert unique artwork per record and visible reference-only labelling, then pass exact-head Desktop and Mobile source QA before merge."
+      "status": "RESOLVED_PR21_MERGED_SOURCE_AND_LIVE_QA_ACCEPTED",
+      "gap": "PR21 merged record-specific generated placeholder illustrations; missing SKU photos no longer reuse one generic image and show SKU IMAGE PENDING · REFERENCE ONLY where no illustration is appropriate. PR21 exact Desktop + Mobile suite passed 130/130 and exact merged Pages SHA was live-verified. Illustrations are not product photographs or rights approval.",
+      "required": "Keep exact-SKU preview, category reference, generated illustration and pending states separate; require seller-authorised source, rights and product-form checks before production eligibility."
     },
     {
       "id": "FE-021",
       "priority": "P0",
       "area": "Service-worker manifest freshness",
-      "status": "MERGED_MAIN_PR19_SOURCE_QA_GREEN_LIVE_QA_PENDING",
-      "gap": "The page requests the image index with cache:no-cache, but a service-worker cache-first handler can still return a stale response for mutable JSON manifests.",
-      "required": "Network-first or explicit revalidation/versioning for mutable JSON manifests with offline fallback; regression test must publish a changed manifest and prove the browser observes the new revision after activation."
+      "status": "MERGED_PR19_NETWORK_FIRST_JSON_AND_EXACT_LIVE_VERIFIED",
+      "gap": "PR19 introduced network-first revalidation for mutable marketplace JSON with offline fallback. Exact main/live QA later completed successfully on PR23 merge SHA 4a1c847e78442e919b63e104dc3b604bfffbb858; PR24 cache correction remains intact.",
+      "required": "Preserve network-first semantics and offline fallback for mutable catalogue/image manifests; add revision-change regression whenever cache policy changes."
     },
     {
       "id": "FE-022",
       "priority": "P0",
       "area": "All-controls and route acceptance inventory",
-      "status": "AUDIT_REQUIRED",
-      "gap": "Current automated suites cover a substantial route set, but a complete inventory of every primary and secondary control across all 46 workspace tabs and public flows has not been certified against the new frontend-first completion charter.",
-      "required": "Create a route × role × control × expected-result matrix; every control must act or be explicitly disabled with dependency reason; test every required user journey at Desktop and Mobile widths."
+      "status": "SOURCE_INVENTORY_47_TABS_CONTROL_ACCEPTANCE_OPEN",
+      "gap": "The source-backed inventory maps 17 public/dynamic route families and 47 workspace tabs after adding Customer Cart. A full selector/action/expected-result matrix for all primary/secondary controls is not yet certified.",
+      "required": "Maintain route × role × component × control × expected-result matrix for 17 route families, 47 tabs and five registration journeys; every control must work, navigate or state its dependency; test error/empty/recovery paths."
     },
     {
       "id": "FE-023",
       "priority": "P0",
       "area": "Workspace rendering ownership",
-      "status": "SOURCE_AUDIT_CONFIRMED_DUPLICATE_RENDERERS",
-      "gap": "app.js defines workspaceContent() and experience.js defines rolePage()/renderWorkspace(); the latter appends a second renderer and hides prior workspace children. Two render ownership paths exist for the same role routes.",
-      "required": "Converge to one canonical renderer only after parity tests cover all 46 workspace tabs, route state, unique DOM IDs, forms and role actions in Desktop and Mobile."
+      "status": "PR22_SINGLE_CANONICAL_WORKSPACE_BODY_MERGED",
+      "gap": "PR22 replaced duplicate rendered workspace presentation with one canonical workspace body; 47-tab parity is carried into PR24. Legacy helper definitions may remain in app.js, but duplicate workspace DOM presentation/IDs were the audited regression and is covered by renderer parity tests.",
+      "required": "Keep one canonical workspace body in the DOM per role/tab, one active route, unique IDs and correct role context; preserve 47-tab parity."
     },
     {
       "id": "FE-024",
       "priority": "P0",
       "area": "Cross-role demo entity and event state",
-      "status": "SOURCE_AUDIT_CONFIRMED_ROLE_OPS_STATE_SPLIT",
-      "gap": "Role previews mutate state.roleDemo while Operations previews mutate separate state.opsDemo. A single customer→seller→Operations→partner→customer business journey is not represented as one shared state.",
-      "required": "Create canonical non-sensitive demo entities and one event stream with stable IDs; each role's task, queue, timeline and customer tracking must reflect the same scenario. Provide explicit reset/replay."
+      "status": "PARTIAL_SHARED_JOURNEY_OVER_GENERIC_ROLE_OPS_STORES",
+      "gap": "PR23 supplies a shared DEMO-JOURNEY-001 entity/event stream for the defined Customer→Producer/Seller→Operations→Partner→Customer path. Generic roleDemo and opsDemo workspaces still own separate independent preview records outside this journey.",
+      "required": "Wire six workspace task queues, summaries and Operations case/event views to stable shared IDs; ensure cross-role transitions update one timeline; add deterministic reset/replay."
     },
     {
       "id": "FE-025",
       "priority": "P0",
       "area": "Customer cart and checkout preview",
-      "status": "ABSENT_IN_AUDITED_SOURCE",
-      "gap": "Customer has a session wishlist and explanatory empty orders view; product detail says cart/payment are disabled and no cart-to-checkout preview route/state is implemented.",
-      "required": "Add session-only cart separate from wishlist, distinguish reference vs active offer, locality/serviceability review, checkout review, DEMO ORDER PREVIEW (NOT SUBMITTED), tracking and cancellation/return/support journey. Do not reserve actual inventory or process payment."
+      "status": "IMPLEMENTED_SESSION_ONLY_CART_AND_NOT_SUBMITTED_REVIEW_PR24_MERGED",
+      "gap": "PR24 adds Customer Cart as a separate sixth Customer tab, product-detail Add to Cart, header count, unique reference lines, quantity +/-/remove, session restore, MP area preference, readiness gates and DEMO ORDER PREVIEW · NOT SUBMITTED. Branch run 49525193777 passed 138/138; artifact 16871980193. This is not an active-offer cart and creates no real order.",
+      "required": "Connect cart references to PR23's shared session-only demo journey; add Customer tracking/event timeline and cancellation/return/support previews; keep real checkout disabled."
     },
     {
       "id": "FE-026",
       "priority": "P0",
       "area": "Route and control acceptance matrix",
-      "status": "SOURCE_INVENTORY_SAVED_CONTROL_ACCEPTANCE_OPEN",
-      "gap": "The source-backed inventory maps 17 public/dynamic route families and all 46 workspace tabs, but every clickable control still needs a verified expected-result, disabled reason, state transition and test evidence.",
-      "required": "Complete route×role×component×control×expected-result matrix; every primary/secondary control must act, navigate or state why unavailable. Validate all five registration journeys, desktop/mobile, empty/error/recovery states."
+      "status": "SOURCE_INVENTORY_17_ROUTES_47_TABS_CONTROL_ACCEPTANCE_OPEN",
+      "gap": "Source inventory maps 17 public/dynamic route families and 47 workspace tabs (Customer 6, Producer 7, Seller 8, Partner 8, Franchise 6, Ops/Admin 12). Selector/control expected-result, keyboard/focus and human-condition acceptance remains incomplete.",
+      "required": "Complete route × role × component × control × expected-result matrix; every action must act or state dependency; validate five registrations, Desktop/Mobile, offline/slow-network, errors/recovery and assistive tech."
     }
   ],
   "execution_order": [
-    "P2-008 MP LGD administrative master + compact role dashboard defaults — feature branch QA accepted; PR/main/live Pages verification pending",
-    "P2-007 provenance and contrast acceptance",
-    "F1 design system and homepage refresh",
-    "F2 public discovery/product journey",
-    "F3 five registrations and context handoff",
-    "F4 six role workspaces including Ops/Admin",
-    "F5 product data model and API handoff",
-    "F6 full source/live browser and accessibility acceptance"
+    "FE-01 foundation — PR22 canonical workspace renderer, PR23 shared DEMO-JOURNEY-001, PR19 JSON network-first cache, PR21 image placeholder truthfulness; merged and browser accepted.",
+    "FE-02 Customer Cart — PR24 multi-item session cart and non-submitted checkout review; merged, exact branch 138/138 passed; exact-main source/live QA pending at this snapshot.",
+    "FE-03 Customer lifecycle — connect cart reference set to shared demo journey and build non-submitted tracking timeline, cancellation/return/support and recovery.",
+    "FE-04 Producer/Seller workflows — product family, exact SKU, variants/specifications, media evidence, listing review, inventory and order readiness using shared IDs.",
+    "FE-05 Partner/Delivery and Franchise — shared tasks, coverage/capacity, collection/handover/exception and territory/agreement-readiness previews.",
+    "FE-06 Operations/Admin — shared review queues, cases, rationale, timeline, exceptions and audit/reset; session-only.",
+    "FE-07 full route/action acceptance — 17 route families, 47 tabs, five registration wizards, all controls, errors, empty states and recovery.",
+    "FE-08 accessibility and real-world conditions — offline/slow network, performance, keyboard/focus, Hindi/Devanagari, reduced motion, touch, physical devices and WebKit.",
+    "FE-09 owner acceptance and frontend sign-off; only after explicit acceptance consider separately approved backend phase."
   ],
   "guardrails": {
     "no_tinyfish": true,
@@ -285,80 +286,65 @@
   },
   "latest_frontend_checkpoint": {
     "branch": "main",
-    "feature_branch": "gramsetu-mp-master-data-compact-dashboard-v1",
-    "pr": 10,
-    "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/10",
-    "pr_state": "MERGED",
-    "main_merge_sha": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
-    "latest_tested_application_sha": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
-    "source_qa_run": 49129512941,
-    "source_qa_status": "SUCCESS",
-    "source_artifact_id": 16683035900,
-    "live_pages_qa_run": 49129512862,
-    "live_pages_qa_status": "SUCCESS",
-    "live_artifact_id": 16682682612,
-    "pages_deployment_run": 49129511615,
+    "shared_journey_pr": 23,
+    "shared_journey_merge_sha": "4a1c847e78442e919b63e104dc3b604bfffbb858",
+    "shared_journey_browser_run": 49519518946,
+    "shared_journey_browser_result": "136_PASSED_0_FAILED",
+    "cart_pr": 24,
+    "cart_pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/24",
+    "cart_feature_branch": "gramsetu-fe-cart-checkout-preview-v1",
+    "cart_feature_sha": "b43962e49c7549a351ca38e416284f5f47a96679",
+    "cart_feature_browser_run": 49525193777,
+    "cart_feature_browser_result": "138_PASSED_0_FAILED_DESKTOP_AND_MOBILE_CHROMIUM",
+    "cart_feature_artifact_id": 16871980193,
+    "main_merge_sha": "c2072f79626242a0964fec35c44621b341982f60",
+    "pages_deployment_run": 49526329518,
     "pages_deployment_status": "SUCCESS",
-    "playwright_scenarios": 53,
-    "desktop_mobile_executions": 106,
+    "main_source_qa_run": 49526332487,
+    "main_source_qa_status": "IN_PROGRESS_AT_SNAPSHOT",
+    "live_pages_qa_run": 49526332646,
+    "live_pages_qa_status": "IN_PROGRESS_AFTER_EXACT_SHA_DEPLOYMENT_AND_ASSET_SMOKE_CHECK",
     "workspaces": 6,
-    "role_tabs": 46,
-    "ops_admin_tabs": 12,
+    "role_tabs": 47,
+    "role_tab_counts": {
+      "customer": 6,
+      "producer": 7,
+      "seller": 8,
+      "partner": 8,
+      "franchise": 6,
+      "ops_admin": 12
+    },
     "registration_journeys": 5,
     "registration_steps_each": 5,
-    "registration_schema": "gramsetu-registration/1.1",
     "mp_lgd": {
       "districts": 55,
       "blocks": 313,
-      "subdistricts": 445,
-      "default_state": "Madhya Pradesh",
-      "default_district": "Ujjain"
+      "subdistricts": 445
     },
-    "axe": {
-      "desktop_routes": 19,
-      "desktop_violations": 0,
-      "mobile_routes": 19,
-      "mobile_violations": 0
-    },
-    "live_axe": {
-      "desktop_routes": 19,
-      "desktop_violations": 0,
-      "mobile_routes": 19,
-      "mobile_violations": 0
-    },
-    "deployment_status": "MAIN_PAGES_DEPLOYED",
     "production_ready": false
   },
   "release_gates_remaining": [
-    "Manual owner UX acceptance and physical Android/iOS, WebKit/Safari, screen-reader, keyboard/focus, reduced-motion and touch-target review",
-    "Separate backend design/security approval for authentication, authenticated intake, RLS/RBAC, private evidence upload/retention and reviewer workflow",
-    "Seller/origin/product compliance approvals, seller-authorised price/stock, serviceability and commerce integrations before any live order/payment launch",
-    "Merge the MP master feature branch and verify exact-SHA Pages deployment plus live Desktop/Mobile Playwright/Axe suite."
+    "Finish Customer cart-to-shared-demo handoff, tracking timeline, cancellation/return and support preview; all explicitly not submitted.",
+    "Complete all 47 tabs and cross-role workflows against one shared demo entity/event model; generic roleDemo and opsDemo remain separate outside the shared journey.",
+    "Complete route × role × control × expected-result matrix and five registration journeys including validation/recovery.",
+    "Close exact-main source run 49526332487 and exact-deployed-live Pages run 49526332646 on merge SHA c2072f79; inspect browser/Axe evidence.",
+    "Manual owner UX, physical Android/iOS, Safari/WebKit, screen-reader, keyboard/focus, reduced-motion and touch-target acceptance.",
+    "Image source/rights/seller authorization and exact product-form review: rights-cleared 0, seller-photo-verified 0, production-eligible 0.",
+    "Separate backend design/security/legal/commercial approval; no API/database/auth/checkout/payment/order/courier/notification enablement during this phase."
   ],
   "latest_main_release": {
-    "pr": 10,
-    "merge_sha": "1dfc82031e7ea0f4858e00f09c220df2efc1b5a1",
-    "pages_deployment_run": 49129511615,
-    "source_browser_run": 49129512941,
-    "source_result": "106_PASSED_0_FAILED",
-    "source_artifact_id": 16683035900,
-    "live_browser_run": 49129512862,
-    "live_result": "106_PASSED_0_FAILED",
-    "live_artifact_id": 16682682612,
-    "axe_desktop": {
-      "routes": 19,
-      "violations": 0
-    },
-    "axe_mobile": {
-      "routes": 19,
-      "violations": 0
-    },
-    "lgd": {
-      "districts": 55,
-      "blocks": 313,
-      "subdistricts": 445,
-      "snapshot_date": "07Dec2026"
-    },
+    "pr": 24,
+    "merge_sha": "c2072f79626242a0964fec35c44621b341982f60",
+    "branch_test_run": 49525193777,
+    "branch_test_result": "138_PASSED_0_FAILED",
+    "branch_artifact_id": 16871980193,
+    "pages_deployment_run": 49526329518,
+    "pages_deployment_status": "SUCCESS",
+    "source_browser_run": 49526332487,
+    "source_browser_status": "IN_PROGRESS_AT_SNAPSHOT",
+    "live_pages_browser_run": 49526332646,
+    "live_pages_browser_status": "IN_PROGRESS_AT_SNAPSHOT",
+    "role_tabs": 47,
     "production_ready": false
   },
   "pending_frontend_release": {
@@ -415,7 +401,7 @@
     "production_ready": false
   },
   "frontend_first_completion_charter": "gramsetu/marketplace/FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md",
-  "active_execution_branch": "gramsetu-fe-route-control-audit-v2",
-  "execution_state": "FE-01_ACTIVE; PR19_MERGED; SOURCE_QA_GREEN; FRONTEND_COMPLETION_NOT_ACCEPTED; BACKEND_BLOCKED_UNTIL_FE_GATES",
+  "active_execution_branch": "main",
+  "execution_state": "FE_FIRST_ACTIVE_PR23_SHARED_JOURNEY_MERGED_PR24_CART_MERGED_MAIN_PAGES_DEPLOYED_SOURCE_AND_LIVE_QA_RUNNING_BACKEND_BLOCKED_UNTIL_FE_GATES",
   "route_action_inventory": "gramsetu/marketplace/FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md"
 }
