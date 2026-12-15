@@ -888,53 +888,74 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var journey = getCrossRoleJourney();
     var draft = getSharedProductDraft(draftId, journey);
     if (!draft) return { ok: false, message: "Seller review के लिए shared draft नहीं मिला।" };
-    if (decision !== "request-evidence" && draft.producer_draft_status !== "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW") {
-      return { ok: false, message: "Producer draft में आवश्यक product fields और सभी evidence references अभी पूरे नहीं हैं। Seller disposition आगे नहीं बढ़ाई गई।" };
+    var review = draft.seller_review || (draft.seller_review = { status: "PENDING_SELLER_REVIEW", note: "", updated_at: null });
+    var priorStatus = review.status || "PENDING_SELLER_REVIEW";
+    if (decision !== "review" && decision !== "request-evidence") {
+      return { ok: false, message: "अज्ञात Seller review action; draft नहीं बदला गया।" };
+    }
+    if (draft.producer_draft_status !== "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW") {
+      return { ok: false, message: "Producer revision अभी Seller review के लिए तैयार नहीं है। Required fields और पाँच evidence-reference locators पूरे होने चाहिए।" };
+    }
+    if (priorStatus === "NEEDS_INFORMATION_PREVIEW") {
+      return { ok: false, message: "Seller ने अतिरिक्त evidence मांगा है। Producer की वास्तविक revision और resubmission के बाद ही Seller दोबारा review कर सकता है।" };
+    }
+    if (priorStatus === "REVIEWED_IN_DEMO_NOT_APPROVED") {
+      return { ok: false, message: "यह Producer revision पहले ही Seller द्वारा review की जा चुकी है। नई समीक्षा से पहले Producer को draft में वास्तविक बदलाव करना होगा।" };
     }
     var noteNode = document.getElementById("gs-seller-draft-review-note");
     var note = cleanSharedDraftText(noteNode && noteNode.value, 300);
-    draft.seller_review = draft.seller_review || { status: "PENDING_SELLER_REVIEW", note: "", updated_at: null };
     if (decision === "request-evidence") {
-      draft.seller_review.status = "NEEDS_INFORMATION_PREVIEW";
-      draft.seller_review.note = note || "अतिरिक्त source/evidence references की मानवीय जाँच आवश्यक है।";
+      review.status = "NEEDS_INFORMATION_PREVIEW";
+      review.note = note || "अतिरिक्त source/evidence references की मानवीय जाँच आवश्यक है।";
+      review.requested_revision = Number(draft.producer_revision) || 0;
+      review.revision_required = true;
+      draft.producer_draft_status = "PRODUCER_REVISION_REQUIRED_PREVIEW";
+      draft.listing_readiness.status = "NEEDS_MORE_EVIDENCE_PREVIEW";
     } else {
-      draft.seller_review.status = "REVIEWED_IN_DEMO_NOT_APPROVED";
-      draft.seller_review.note = note || "Preview review दर्ज; यह listing approval या publication नहीं है।";
+      if (priorStatus !== "PENDING_SELLER_REVIEW" && priorStatus !== "LISTING_REVIEW_STARTED_PREVIEW_NOT_APPROVED") {
+        return { ok: false, message: "Current Seller disposition से नया review action उपलब्ध नहीं है। पहले Producer revision आवश्यक है।" };
+      }
+      review.status = "REVIEWED_IN_DEMO_NOT_APPROVED";
+      review.note = note || "Preview review दर्ज; यह listing approval या publication नहीं है।";
+      review.reviewed_revision = Number(draft.producer_revision) || 0;
+      review.revision_required = false;
+      draft.listing_readiness.status = "REVIEWED_IN_DEMO_NOT_APPROVED";
     }
-    draft.seller_review.updated_at = new Date().toISOString();
-    draft.listing_readiness.status = decision === "request-evidence" ? "NEEDS_MORE_EVIDENCE_PREVIEW" : "REVIEWED_IN_DEMO_NOT_APPROVED";
+    review.updated_at = new Date().toISOString();
     draft.listing_readiness.publication = "NOT_PUBLISHED";
     draft.listing_readiness.authorised_price = "QUOTE_PENDING";
     draft.listing_readiness.inventory = "NOT_RECORDED";
-    if (decision === "request-evidence" && journey.stage === "SELLER_LISTING_DRAFT_PREVIEW") {
-      journey.stage = "PRODUCER_DRAFT_PREVIEW";
-      addCrossRoleJourneyEvent(
-        journey,
-        "SELLER_WORKSPACE",
-        "PRODUCER_REVISION_REQUESTED_PREVIEW",
-        "NEEDS_INFORMATION_PREVIEW",
-        "Seller requested more source/evidence references for shared draft " + draft.id + ". Producer must revise the session-only draft before Seller review can restart."
-      );
-    }
-    if (decision === "review") {
-      if (journey.stage === "REFERENCE_SELECTED") journey.stage = "PRODUCER_DRAFT_PREVIEW";
-      if (journey.stage === "PRODUCER_DRAFT_PREVIEW") journey.stage = "SELLER_LISTING_DRAFT_PREVIEW";
+    if (decision === "request-evidence") {
+      var sellerStageIndex = CROSS_ROLE_JOURNEY_STEPS.findIndex(function (step) { return step[0] === "SELLER_LISTING_DRAFT_PREVIEW"; });
+      var currentStageIndex = CROSS_ROLE_JOURNEY_STEPS.findIndex(function (step) { return step[0] === journey.stage; });
+      if (currentStageIndex >= sellerStageIndex) {
+        var priorStage = journey.stage;
+        journey.stage = "PRODUCER_DRAFT_PREVIEW";
+        addCrossRoleJourneyEvent(
+          journey,
+          "SELLER_WORKSPACE",
+          "PRODUCER_REVISION_REQUESTED_PREVIEW",
+          "NEEDS_INFORMATION_PREVIEW",
+          "Seller requested more source/evidence references for shared draft " + draft.id + " at Producer revision " + (draft.producer_revision || 0) + ". Journey rewound from " + priorStage + "; Producer must submit a changed revision before Seller can review again."
+        );
+      }
+    } else if (journey.stage === "REFERENCE_SELECTED" || journey.stage === "PRODUCER_DRAFT_PREVIEW") {
+      journey.stage = "SELLER_LISTING_DRAFT_PREVIEW";
     }
     draft.updated_at = new Date().toISOString();
     addCrossRoleJourneyEvent(
       journey,
       "SELLER_WORKSPACE",
       decision === "request-evidence" ? "SELLER_REQUESTED_MORE_EVIDENCE_PREVIEW" : "SELLER_REVIEWED_DRAFT_IN_DEMO",
-      draft.seller_review.status,
+      review.status,
       "Draft " + draft.id + " reviewed in a session-only preview; no seller approval, listing publication, SKU issuance, price, stock, reservation or serviceability decision."
     );
     return {
       ok: true,
       draft: draft,
-      message: draft.seller_review.status + " · " + draft.id + " · no listing was approved or published."
+      message: review.status + " · " + draft.id + " · no listing was approved or published."
     };
   }
-
   function sharedDraftInput(label, id, value, placeholder, maxLength) {
     return '<label class="gs-shared-draft-field" for="' + esc(id) + '"><span>' + esc(label) + '</span><input class="gs-field" type="text" id="' + esc(id) + '" maxlength="' + String(maxLength || 180) + '" value="' + esc(value || "") + '" placeholder="' + esc(placeholder || "") + '"></label>';
   }
