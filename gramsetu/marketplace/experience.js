@@ -1001,6 +1001,17 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       journey.request_id = "DEMO-REQUEST-001";
       journey.commercial.order_submission = "NOT_SUBMITTED";
     }
+    if (action === "xj-producer-draft" && journey.product && journey.product.id) {
+      var producerDraftResult = createOrOpenSharedProductDraft(journey.product.id);
+      if (producerDraftResult.ok) transition.note += " Shared draft: " + producerDraftResult.draft.id + " · exact SKU NOT_ISSUED.";
+    }
+    if (action === "xj-seller-listing" && Array.isArray(journey.product_drafts) && journey.product_drafts.length) {
+      var linkedDraft = journey.product_drafts[0];
+      linkedDraft.seller_review = linkedDraft.seller_review || { status: "PENDING_SELLER_REVIEW", note: "", updated_at: null };
+      if (linkedDraft.seller_review.status === "PENDING_SELLER_REVIEW") linkedDraft.seller_review.status = "LISTING_REVIEW_STARTED_PREVIEW_NOT_APPROVED";
+      linkedDraft.updated_at = new Date().toISOString();
+      transition.note += " Shared draft: " + linkedDraft.id + " · no approval or publication.";
+    }
     addCrossRoleJourneyEvent(journey, transition.actor, transition.label, transition.to, transition.note);
     return transition.note;
   }
@@ -1075,12 +1086,13 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     }).join("");
     var territory = journey.territory_review_recorded ? '<span class="gs-cross-role-territory">Territory scope review preview दर्ज · no allocation</span>' : "";
     var cartPreview = journey.cart_preview ? '<div class="gs-shared-cart-preview" data-testid="shared-cart-preview"><div class="gs-shared-cart-heading"><b>' + esc(journey.cart_preview.id) + '</b><span>NOT SUBMITTED</span><small>' + esc(journey.cart_preview.reference_count) + ' references · ' + esc(journey.cart_preview.quantity_total) + ' units</small></div><ul>' + (journey.cart_preview.items || []).map(function (item) { return '<li><span>' + esc(item.name) + ' <small>' + esc(item.product_id) + '</small></span><b>× ' + esc(item.quantity) + '</b></li>'; }).join("") + '</ul></div>' : "";
+    var sharedDraftPreview = (journey.product_drafts || []).length ? '<div class="gs-shared-cart-preview gs-shared-product-draft-summary" data-testid="shared-product-draft-summary"><div class="gs-shared-cart-heading"><b>SHARED PRODUCT DRAFTS</b><span>SESSION ONLY</span><small>' + journey.product_drafts.length + ' draft(s) · same IDs across workspaces</small></div><ul>' + journey.product_drafts.slice(0, 4).map(function (draft) { return '<li><span>' + esc(draft.product_family && draft.product_family.name || draft.source_reference.name) + '<small>' + esc(draft.id) + ' · ' + esc(draft.source_reference.product_id) + '</small></span><b>' + esc(draft.producer_draft_status || "DRAFT_PREVIEW") + '</b></li>'; }).join("") + '</ul></div>' : "";
     var request = journey.request_id ? '<p class="gs-cross-role-request">Request reference: <b>' + esc(journey.request_id) + '</b> · NOT SUBMITTED</p>' : "";
     var linkMarkup = next ? '<a class="secondary-button" href="#/workspace/' + next[0] + '/' + next[1] + '">' + esc(next[2]) + ' →</a>' : "";
     var reset = crossRoleJourneyButton("Demo reset", "xj-reset", "secondary");
     return '<section class="gs-card gs-cross-role-journey" data-gs-journey-id="' + esc(journey.id) + '" data-stage="' + esc(journey.stage) + '">' +
       '<div class="gs-cross-role-heading"><div><small>CONNECTED DEMO SCENARIO · ' + esc(journey.id) + '</small><h3>एक shared cart scenario · सभी workspaces</h3></div>' + chip("DEMO ONLY", "warn") + '</div>' +
-      '<div class="gs-cross-role-item"><div><b>' + esc(journey.product.name) + '</b><small>' + esc(journey.product.id) + ' · ' + esc(journey.product.category) + '</small></div><span>Price: Quote pending<br>Stock: Not verified</span></div>' + cartPreview +
+      '<div class="gs-cross-role-item"><div><b>' + esc(journey.product.name) + '</b><small>' + esc(journey.product.id) + ' · ' + esc(journey.product.category) + '</small></div><span>Price: Quote pending<br>Stock: Not verified</span></div>' + cartPreview + sharedDraftPreview +
       '<div class="gs-cross-role-meta"><span>Area preference: ' + esc(journey.locality.district) + ' · preference only</span><span>Seller: Not verified</span><span>Payment: Disabled</span></div>' +
       '<div class="gs-cross-role-progress">' + progress + '</div>' + request +
       (action ? '<div class="gs-cross-role-actions">' + action + '</div>' : '<p class="gs-cross-role-next">अगला चरण: ' + esc(crossRoleJourneyNextRole(journey.stage)) + ' workspace · ' + esc(CROSS_ROLE_JOURNEY_STEPS[currentIndex] ? CROSS_ROLE_JOURNEY_STEPS[currentIndex][1] : journey.stage) + '</p>') +
