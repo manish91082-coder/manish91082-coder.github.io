@@ -382,3 +382,41 @@ Owner's latest instruction was to continue from the interrupted `gram setu new 8
 Frontend implementation and automated publication acceptance are complete. Next is owner-led P2-004 physical-device/WebKit/screen-reader/keyboard/focus/Hindi-readability/contrast/reduced-motion/touch-target review. No auth, backend, seller verification, live price/stock, checkout or payment is enabled. V7 remains separate behind exact-main-SHA preflight. No TinyFish. Keep `production_ready=false`.
 
 For a new chat, read `gramsetu/marketplace/RESUME-HANDOFF.md` first. Verify current main, open PRs and workflows; do not ask the owner to repeat known requirements or restart the frontend redesign.
+
+
+# CURRENT EXECUTION DIRECTIVE — 15 December 2026 (AUTHORITATIVE; supersedes older next-step notes)
+
+The owner has explicitly directed: **complete the entire human-usable GramSetu frontend first**. Any earlier historical paragraph saying frontend is complete, P2-004 is the next priority, or backend/procurement should be decided before the frontend is finished is superseded by this section and by `FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md`.
+
+## Canonical goal
+
+- FE-FIRST-01: full human-usable, responsive, Hindi-first, source-prefilled frontend across Customer, Producer, Seller, Partner/Delivery, Franchise and Operations/Admin.
+- Charter merged by PR #18; merge SHA `b1fa5364c75021d5f5fa02bfc4feb9075dd0d125`.
+- Current main after PR #19: `c71ad0254b046865a89aa829fc7aebe2ef5e1c78`.
+- Acceptance: FE-G01 through FE-G14. Frontend completion is not accepted; `production_ready=false`.
+
+## Exact code/QA checkpoints
+
+- PR #19 merged: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/19
+  - Merge SHA `c71ad0254b046865a89aa829fc7aebe2ef5e1c78`.
+  - Service worker cache `gramsetu-ui-v13-json-network-first`; all same-origin marketplace JSON is network-first with last-good offline fallback.
+  - Source Browser QA [49513649859](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49513649859): SUCCESS, 130 total tests passed across Desktop + Mobile Chromium; artifact [16865463089](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49513649859/artifacts/16865463089).
+  - Live Pages QA for exact merge SHA: [49514653053](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49514653053); at the moment of this checkpoint it had been created but final result/deployed SHA still needed verification.
+- PR #17 still open, branch `gramsetu-ux-v3-image-review-fix-2026-12-15`, head `6e770eab69689fef5d794deae023a8d108787e15`. Test corrected from page 1 to page 5 and now compares SVG artwork geometry. Prior [49505519117](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49505519117) failed old selector; no newer green exact-head test verified. Never merge red/untested.
+- Route/action/source inventory: [FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md](./FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md). Current source findings: two workspace render owners; role demo and operations demo data in separate stores; customer cart/checkout preview missing; per-control acceptance incomplete.
+- Route audit branch: `gramsetu-fe-route-control-audit-v2`, based on post-PR19 main `c71ad0254b046865a89aa829fc7aebe2ef5e1c78`; route-inventory PR is being prepared.
+
+## Immediate next frontend work
+
+1. Complete single workspace renderer ownership and 46-tab parity without deleting legacy renderer until all routes/tests pass.
+2. Build a single shared non-sensitive demo entity/event state across customer product/order, seller fulfilment, operations queues, partner delivery and customer tracking.
+3. Add separate safe cart + checkout-review + non-submitted demo order + tracking + cancellation/return/support walkthrough. Wishlist remains distinct.
+4. Certify every route, form and primary/secondary control, including the five registration journeys.
+5. Complete image evidence correctness. Exact-SKU QA, category reference, generated illustration and SKU-photo-pending must be visually distinct; no false seller/rights claims.
+6. Finish six workspaces with realistic demo flows, default source-backed MP administrative data, accessibility, slow/offline/error and real-device/WebKit QA.
+
+## Strict first-phase exclusions
+
+No backend runtime, database/Neon writes, migrations, auth, real registration intake, private document/KYC collection, real order, price/stock writes, checkout/payment, refund/payout, courier/dispatch, transactional email/WhatsApp/SMS or production AI until FE-G01..FE-G14 are accepted. Do not touch `gramsetu/index.html`, V7 image dispatcher/workers/manifests or use TinyFish. No demo event may be described as a server transaction. Current image rights-cleared, seller-photo-verified and production-eligible counts remain zero.
+
+**Startup protocol for every new chat:** read this section first, then `RESUME-HANDOFF.md`, the canonical charter, route/action inventory, master continuity, project status, gap register and latest QA report. Verify current GitHub main SHA, open PRs and workflow results; do not ask the owner to repeat the already documented goal. Continue from the latest exact commit/run, not from a historical note above.

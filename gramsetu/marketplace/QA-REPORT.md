@@ -757,3 +757,30 @@ Live-run transient retries were caused by `ECONNRESET` on static-file HEAD reque
 Automated tests use Chromium. Physical Android/iOS, Safari/WebKit, human screen-reader/keyboard review and device-level touch-target validation remain uncompleted P2-004 owner-led gates. Backend authentication, seller verification, live prices/stock/serviceability, payments, checkout, orders, fulfilment and production AI remain out of scope. `production_ready=false`.
 
 
+
+
+---
+
+## 15 December 2026 — frontend-first scope interpretation and cache-freshness regression
+
+The previously recorded UX v3 source/live Chromium runs (128/128 and Axe zero violations over the tested routes) are valid evidence for that UI release. They do **not** certify the newly clarified full real-world frontend-first goal. In particular, they do not by themselves prove one shared customer→seller→Operations→partner→customer journey, a full cart/checkout preview, every control's expected result, one canonical renderer or physical-device/WebKit acceptance.
+
+### PR #19 — mutable JSON freshness, merged
+
+- PR: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/19
+- Merge SHA: `c71ad0254b046865a89aa829fc7aebe2ef5e1c78`
+- Cache: `gramsetu-ui-v13-json-network-first`.
+- All same-origin marketplace JSON requests now revalidate from network first; successful responses refresh the cache and the last successful copy remains available offline.
+- Exact-head source run [49513649859](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49513649859): SUCCESS, 130 total Desktop + Mobile Chromium tests passed, zero failures.
+- Browser artifact [16865463089](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49513649859/artifacts/16865463089).
+- Live exact-merge-SHA Pages run [49514653053](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49514653053): verify final result/deployed SHA in current Actions before marking it accepted.
+
+### Remaining P0 frontend gaps (source confirmed)
+
+1. `app.js` and `experience.js` currently both own workspace route rendering; `experience.js` inserts a second workspace view and hides the earlier one. Converge to one renderer only after 46-tab parity tests.
+2. Role demo data/events are split between `state.roleDemo` and `state.opsDemo`; create one shared non-sensitive preview entity graph/event stream.
+3. Customer wishlist exists but a cart-to-checkout-preview journey does not. Build cart → locality/serviceability review → non-submitted demo order → tracking → return/cancel/support; never capture payment or reserve inventory.
+4. Complete a route × control × expected-result matrix and test each primary/secondary action, five registration journeys, keyboard/touch/mobile and error states.
+5. PR #17's generated-artwork test patch remains unaccepted until exact-head Desktop/Mobile QA passes.
+
+Frontend first-phase acceptance remains FE-G01..FE-G14 in the charter. Backend/database/auth/payment/real-order/notification/courier scope must not start before these gates are accepted. Keep `production_ready=false`.
