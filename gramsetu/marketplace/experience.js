@@ -848,6 +848,16 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     draft.listing_readiness.publication = "NOT_PUBLISHED";
     draft.listing_readiness.authorised_price = "QUOTE_PENDING";
     draft.listing_readiness.inventory = "NOT_RECORDED";
+    if (decision === "request-evidence" && journey.stage === "SELLER_LISTING_DRAFT_PREVIEW") {
+      journey.stage = "PRODUCER_DRAFT_PREVIEW";
+      addCrossRoleJourneyEvent(
+        journey,
+        "SELLER_WORKSPACE",
+        "PRODUCER_REVISION_REQUESTED_PREVIEW",
+        "NEEDS_INFORMATION_PREVIEW",
+        "Seller requested more source/evidence references for shared draft " + draft.id + ". Producer must revise the session-only draft before Seller review can restart."
+      );
+    }
     if (decision === "review") {
       if (journey.stage === "REFERENCE_SELECTED") journey.stage = "PRODUCER_DRAFT_PREVIEW";
       if (journey.stage === "PRODUCER_DRAFT_PREVIEW") journey.stage = "SELLER_LISTING_DRAFT_PREVIEW";
