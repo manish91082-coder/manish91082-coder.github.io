@@ -2,7 +2,7 @@
   "project": "GRAMSETU",
   "document_version": "frontend-gap-register/1.1",
   "as_of": "2026-12-15",
-  "main_baseline_sha": "c2072f79626242a0964fec35c44621b341982f60",
+  "main_baseline_sha": "1909e7564a2ef9921f1126c4289e52790528bc7c",
   "p2_007_branch": "gramsetu-marketplace-p2-007-provenance-v1",
   "p2_007_pr": 7,
   "p2_007_tested_head": "1c1d724c50e27ced261848632cdd963bcd04a3a4",
@@ -200,9 +200,9 @@
       "id": "FE-019",
       "priority": "P0",
       "area": "Cross-role connected frontend journeys",
-      "status": "PARTIAL_SHARED_DEMO_JOURNEY_SESSION_ONLY_BROWSER_ACCEPTED",
-      "gap": "PR23 merged stable DEMO-JOURNEY-001 session-only entity/event journey across Customer, Producer, Seller, Operations and Partner; Franchise has proposed-territory review preview. Exact-head run 49519518946 passed 136/136. Generic roleDemo and opsDemo stores remain separate outside this journey.",
-      "required": "Expand one shared entity/event model so all six workspaces' task queues, producer attribution, seller fulfilment, Operations cases, partner handover and customer timeline consume shared IDs, with replay/reset."
+      "status": "PARTIAL_SHARED_CART_CUSTOMER_LIFECYCLE_SESSION_ONLY; ROLE_QUEUE_PROJECTIONS_OPEN",
+      "gap": "PR23 provides stable DEMO-JOURNEY-001 and PR27 now attaches the session-only multi-item cart, DEMO-ORDER-PREVIEW-001, Customer timeline, request-gated cancellation, delivery-gated return and contextual support. Exact PR27 Desktop/Mobile QA 142/142 passed; merge SHA 1909e7564a2ef9921f1126c4289e52790528bc7c is deployed; main source 142/142 passed; live Pages suite succeeded with one legacy image HTTP 503 flaky attempt passed on retry. Generic roleDemo and opsDemo stores still remain separate outside this shared journey.",
+      "required": "Project the same stable shared IDs and event stream into Producer product/order/verification, Seller listing/order, Operations verification/catalogue/orders/logistics/audit and Partner tasks/deliveries, with consistent locality, idempotent transitions and deterministic reset/replay. Do not claim production persistence."
     },
     {
       "id": "FE-020",
@@ -240,37 +240,44 @@
       "id": "FE-024",
       "priority": "P0",
       "area": "Cross-role demo entity and event state",
-      "status": "PARTIAL_SHARED_JOURNEY_OVER_GENERIC_ROLE_OPS_STORES",
-      "gap": "PR23 supplies a shared DEMO-JOURNEY-001 entity/event stream for the defined Customer→Producer/Seller→Operations→Partner→Customer path. Generic roleDemo and opsDemo workspaces still own separate independent preview records outside this journey.",
-      "required": "Wire six workspace task queues, summaries and Operations case/event views to stable shared IDs; ensure cross-role transitions update one timeline; add deterministic reset/replay."
+      "status": "PARTIAL_SHARED_ENTITY_CART_AND_CUSTOMER_LIFECYCLE; ROLE_SPECIFIC_QUEUES_OPEN",
+      "gap": "Shared cart handoff and Customer lifecycle now use DEMO-JOURNEY-001 / DEMO-ORDER-PREVIEW-001. Operations, Seller, Producer and Partner see the common shared panel, but their task queues and event-specific work lists are not yet all driven from the shared graph; generic roleDemo/opsDemo data remains distinct.",
+      "required": "Wire each relevant role-specific queue, task detail, case, timeline and audit projection to the same stable shared IDs; prove cross-role updates, no stale locality, reset/replay and idempotency."
     },
     {
       "id": "FE-025",
       "priority": "P0",
       "area": "Customer cart and checkout preview",
-      "status": "IMPLEMENTED_SESSION_ONLY_CART_AND_NOT_SUBMITTED_REVIEW_PR24_MERGED",
-      "gap": "PR24 adds Customer Cart as a separate sixth Customer tab, product-detail Add to Cart, header count, unique reference lines, quantity +/-/remove, session restore, MP area preference, readiness gates and DEMO ORDER PREVIEW · NOT SUBMITTED. Branch run 49525193777 passed 138/138; artifact 16871980193. This is not an active-offer cart and creates no real order.",
-      "required": "Connect cart references to PR23's shared session-only demo journey; add Customer tracking/event timeline and cancellation/return/support previews; keep real checkout disabled."
+      "status": "IMPLEMENTED_SESSION_ONLY_CART_AND_CUSTOMER_LIFECYCLE_PREVIEW; NO_LIVE_COMMERCE",
+      "gap": "PR24 added multi-item cart, reference rows, quantity/remove, session restore and locality selector; PR25 fixed exact-SKU artwork rerender, full MP locality persistence and loaded-catalogue race; PR27 attaches cart to DEMO-JOURNEY-001 and adds Customer tracking, request-gated cancellation, delivery-gated return and selected-topic support preview. PR27 exact-head 142/142 passed, main source 142/142 passed, Pages deployment succeeded, live Pages workflow succeeded with one retried legacy image 503. No price, stock, offer, reservation, actual order or payment is created.",
+      "required": "Maintain session-only preview and truthful disabled real-checkout gates. Use the same references in role-specific queues and complete support/recovery states; do not enable real checkout/order/payment until a separate backend phase is approved."
     },
     {
       "id": "FE-026",
       "priority": "P0",
       "area": "Route and control acceptance matrix",
-      "status": "SOURCE_INVENTORY_17_ROUTES_47_TABS_CONTROL_ACCEPTANCE_OPEN",
-      "gap": "Source inventory maps 17 public/dynamic route families and 47 workspace tabs (Customer 6, Producer 7, Seller 8, Partner 8, Franchise 6, Ops/Admin 12). Selector/control expected-result, keyboard/focus and human-condition acceptance remains incomplete.",
-      "required": "Complete route × role × component × control × expected-result matrix; every action must act or state dependency; validate five registrations, Desktop/Mobile, offline/slow-network, errors/recovery and assistive tech."
+      "status": "SOURCE_INVENTORY_17_ROUTES_47_TABS; CONTROL_ACCEPTANCE_OPEN",
+      "gap": "Source inventory still covers 17 public/dynamic route families and 47 workspace tabs (Customer 6, Producer 7, Seller 8, Partner 8, Franchise 6, Ops/Admin 12). Current browser coverage is substantial and exact main/source/live QA passes; selector/control-by-control expected-result acceptance, owner manual testing and assistive-technology/device validation remain open.",
+      "required": "Complete route × role × component × control × expected-result matrix; each action must work or explain its dependency; test all five registrations, Desktop/Mobile, offline/slow-network, errors/recovery, keyboard/focus, screen reader, Android/iOS and WebKit."
+    },
+    {
+      "id": "FE-027",
+      "priority": "P0",
+      "area": "Role-specific shared journey queue projections",
+      "status": "NOT_STARTED_AFTER_PR27_SHARED_CUSTOMER_LIFECYCLE",
+      "gap": "PR27's shared panel exposes the same cart/journey references and Customer lifecycle across workspaces, but Producer/Seller/Operations/Partner task queues and Ops case/audit rows still consume separate generic roleDemo/opsDemo preview stores outside the shared scenario.",
+      "required": "Build role-specific read-only projections from shared DEMO-JOURNEY-001 / DEMO-ORDER-PREVIEW-001 with stable IDs, linked product references, event history, correct action gates, locality, reset/replay and session-only semantics. Verify in Desktop/Mobile."
     }
   ],
   "execution_order": [
-    "FE-01 foundation — PR22 canonical workspace renderer, PR23 shared DEMO-JOURNEY-001, PR19 JSON network-first cache, PR21 image placeholder truthfulness; merged and browser accepted.",
-    "FE-02 Customer Cart — PR24 multi-item session cart and non-submitted checkout review; merged, exact branch 138/138 passed; exact-main source/live QA pending at this snapshot.",
-    "FE-03 Customer lifecycle — connect cart reference set to shared demo journey and build non-submitted tracking timeline, cancellation/return/support and recovery.",
-    "FE-04 Producer/Seller workflows — product family, exact SKU, variants/specifications, media evidence, listing review, inventory and order readiness using shared IDs.",
-    "FE-05 Partner/Delivery and Franchise — shared tasks, coverage/capacity, collection/handover/exception and territory/agreement-readiness previews.",
-    "FE-06 Operations/Admin — shared review queues, cases, rationale, timeline, exceptions and audit/reset; session-only.",
-    "FE-07 full route/action acceptance — 17 route families, 47 tabs, five registration wizards, all controls, errors, empty states and recovery.",
-    "FE-08 accessibility and real-world conditions — offline/slow network, performance, keyboard/focus, Hindi/Devanagari, reduced motion, touch, physical devices and WebKit.",
-    "FE-09 owner acceptance and frontend sign-off; only after explicit acceptance consider separately approved backend phase."
+    "FE-01 foundation — single workspace renderer, source/cache/image truth and route inventory; merged/browser accepted.",
+    "FE-02 Customer Cart Preview — multi-item session-only cart, locality preference and non-submitted checkout review; PR24 merged.",
+    "FE-03 Cart hotfix and data handoff — image rerender, locality persistence, app-to-experience catalogue-ready bridge; PR25 merged and deployed.",
+    "FE-04 Shared customer lifecycle — attach cart to DEMO-JOURNEY-001, Customer tracking, request-gated cancellation, delivery-gated return and support preview; PR27 merged and source/live QA completed.",
+    "FE-05/06 Role-specific shared queue projections — Producer/Seller/Operations/Partner and Franchise views must consume shared IDs and timeline; next.",
+    "FE-07 route/action/control matrix — all 17 route families, 47 workspace tabs and five registration journeys.",
+    "FE-08 resilience/accessibility — offline/slow-network, performance, errors/recovery, keyboard/focus, Hindi/Devanagari, reduced motion, screen reader and touch targets.",
+    "FE-09 owner-led physical Android/iOS, WebKit and frontend sign-off; backend remains blocked until FE-G01..FE-G14 accepted."
   ],
   "guardrails": {
     "no_tinyfish": true,
@@ -407,5 +414,11 @@
   "frontend_first_completion_charter": "gramsetu/marketplace/FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md",
   "active_execution_branch": "main",
   "execution_state": "FE_FIRST_ACTIVE_PR23_SHARED_JOURNEY_MERGED_PR24_CART_MERGED_EXACT_MAIN_SOURCE_AND_LIVE_PAGES_QA_SUCCESS_138_OF_138_BACKEND_BLOCKED_UNTIL_FE_GATES",
-  "route_action_inventory": "gramsetu/marketplace/FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md"
+  "route_action_inventory": "gramsetu/marketplace/FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md",
+  "next_execution": {
+    "phase": "FE-06_ROLE_SPECIFIC_SHARED_WORKSPACE_QUEUE_PROJECTIONS",
+    "main_sha": "1909e7564a2ef9921f1126c4289e52790528bc7c",
+    "next_action": "Wire DEMO-JOURNEY-001 and DEMO-ORDER-PREVIEW-001 into role-specific Producer/Seller/Operations/Partner task queues, Operations cases/audit and Customer tracking; keep all previews session-only.",
+    "acceptance": "Same IDs, references, locality, stages and event stream across all relevant queues; replay/reset/idempotency; Desktop+Mobile exact-head QA."
+  }
 }
