@@ -1260,7 +1260,14 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     }[journey.stage];
     var action = "";
     if (role === "producer" && journey.stage === "REFERENCE_SELECTED") action = crossRoleJourneyButton("Producer draft preview बनाएँ", "xj-producer-draft");
-    if (role === "seller" && journey.stage === "PRODUCER_DRAFT_PREVIEW") action = crossRoleJourneyButton("Seller listing draft तैयार करें", "xj-seller-listing");
+    if (role === "seller" && journey.stage === "PRODUCER_DRAFT_PREVIEW") {
+      var journeySourceIdForSeller = String(journey.product && journey.product.id || "");
+      var producerDraftForSeller = (journey.product_drafts || []).find(function (draft) { return draft && draft.source_reference && String(draft.source_reference.product_id) === journeySourceIdForSeller; });
+      var sellerTransitionReady = !!producerDraftForSeller && producerDraftForSeller.producer_draft_status === "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" && (!producerDraftForSeller.seller_review || producerDraftForSeller.seller_review.status === "PENDING_SELLER_REVIEW");
+      action = sellerTransitionReady
+        ? crossRoleJourneyButton("Seller listing draft तैयार करें", "xj-seller-listing")
+        : '<button type="button" class="secondary-button" data-gs-action="xj-seller-listing" disabled title="इसी catalogue reference का पूरा Producer draft और पाँच evidence locators आवश्यक हैं।">Seller review · Producer draft पूरा होने के बाद</button>';
+    }
     if (role === "ops" && journey.stage === "SELLER_LISTING_DRAFT_PREVIEW") {
       var opsDraftForPanel = (journey.product_drafts || []).find(function (draft) { return draft && draft.source_reference && String(draft.source_reference.product_id) === String(journey.product && journey.product.id || ""); });
       action = opsDraftForPanel && opsDraftForPanel.producer_draft_status === "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" && opsDraftForPanel.seller_review && opsDraftForPanel.seller_review.status === "REVIEWED_IN_DEMO_NOT_APPROVED"
