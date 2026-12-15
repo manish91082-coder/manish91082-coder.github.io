@@ -2571,7 +2571,7 @@ test("Producer product-family draft and Seller review share one stable catalogue
   await expect(producerPanel).toContainText("DRAFT_INCOMPLETE_PREVIEW");
 
   // The legacy PR23 cross-role button must not bypass the new Producer readiness gate.
-  await producerPanel.locator('[data-gs-action="xj-producer-draft"]').click();
+  await page.locator('[data-gs-action="xj-producer-draft"]').click();
   await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toHaveAttribute("data-stage", "PRODUCER_DRAFT_PREVIEW");
   await page.evaluate(() => { location.hash = "#/workspace/seller/products"; });
   await expect(page.locator('[data-gs-action="xj-seller-listing"]')).toBeVisible();
