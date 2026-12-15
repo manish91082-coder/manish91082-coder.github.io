@@ -486,7 +486,7 @@ test("consumer listings use exact SKU photos only and never repeat category-refe
   const categoryTiles=await page.locator("#app-main .category-tile").evaluateAll(nodes=>nodes.map(node=>({
     hasImage:!!node.querySelector("img.gs-category-photo"),
     hasIcon:!!(node.querySelector(".cat-icon")&&node.querySelector(".cat-icon").textContent.trim()),
-    src:(node.querySelector("img.gs-category-photo")||{}).currentSrc||""
+    src:(node.querySelector("img.gs-category-photo")||{}).getAttribute("src")||(node.querySelector("img.gs-category-photo")||{}).currentSrc||""
   })));
   expect(categoryTiles.length).toBeGreaterThan(0);
   expect(categoryTiles.filter(tile=>!tile.hasImage&&!tile.hasIcon)).toEqual([]);
@@ -523,7 +523,12 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
         return !usesGeneratedIllustration && (!record.primary_src || !hasSources);
       }).map(record => record.id),
       generatedIllustrations:generated.map(record => ({id:record.id,sourceCount:(record.sources||[]).length,reason:record.generated_illustration_reason})),
-      uniqueSources:[...new Set(records.flatMap(record => (record.sources || []).map(source => source.src)).filter(Boolean))]
+      uniqueSources:[...new Set(records
+        .filter(record => ["SKU_QA_PASS_PREVIEW","SKU_MANUAL_REVIEW_PREVIEW"].includes(record.image_type))
+        .flatMap(record => (record.sources || [])
+          .filter(source => source.kind === record.image_type)
+          .map(source => source.src))
+        .filter(Boolean))]
     };
   });
   expect(audit.recordCount).toBe(1196);
@@ -617,7 +622,7 @@ test("catalogue images are precached and remain available offline outside the ma
     const index=await indexResponse.json();
     const urls=[...new Set((index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src)).filter(Boolean))]
       .map(source=>new URL(source,location.href).href);
-    const cache=await caches.open("gramsetu-ui-v11-live-image-decode-quarantine");
+    const cache=await caches.open("gramsetu-ui-v12-world-class-frontend-ux");
     const missing=[];
     for(const url of urls){if(!await cache.match(url))missing.push(url);}
     return {
@@ -632,7 +637,7 @@ test("catalogue images are precached and remain available offline outside the ma
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
-    const cache=await caches.open("gramsetu-ui-v11-live-image-decode-quarantine");
+    const cache=await caches.open("gramsetu-ui-v12-world-class-frontend-ux");
     const urls=(manifest.assets||[]).map(asset=>new URL(asset.file,location.href).href);
     const missing=[];
     for(const url of urls)if(!await cache.match(url))missing.push(url);
