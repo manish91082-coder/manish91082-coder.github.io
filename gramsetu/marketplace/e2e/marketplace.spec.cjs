@@ -570,6 +570,7 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
   expect(audit.summary.seller_photo_verified).toBe(0);
   expect(audit.summary.production_eligible).toBe(0);
   expect(audit.generatedIllustrations).toHaveLength(12);
+  const uxV3DecodeRejected = ["../parallel-image-factory-v3/runs/48051639120/gallery/images/KBR-01-046.webp","../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-01-057.webp","../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-01-059.webp","../parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-02-018.webp"];
   const newlyDowngradedSkuIds=["KBR-01-046","KBR-01-057","KBR-01-059","KBR-02-018"];
   const downgraded=await page.evaluate(async()=>{
     const index=await fetch("./catalogue-image-index-v1.json",{cache:"no-store"}).then(r=>r.json());
@@ -594,7 +595,6 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
   expect(audit.uniqueSources.some(path => audit.quarantinedPaths.includes(path))).toBe(false);
   const previouslyRejected=["../qa-pass-images/KBR-06-012.webp","../qa-pass-images/KBR-06-013.webp","../qa-pass-images/KBR-06-014.webp","../batch60-review-images/CRAFT-0019.webp","../batch60-review-images/CRAFT-0020.webp"];
   const liveDecodeRejected=["../qa-pass-images/KBR-06-002.webp","../qa-pass-images/KBR-06-017.webp","../qa-pass-images/KBR-06-019.webp","../parallel-image-factory-v3/runs/48051639120/gallery/images/KBR-01-061.webp","../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-02-017.webp","../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0029.webp","../batch60-review-images/CRAFT-0033.webp","../batch60-review-images/CRAFT-0034.webp","../batch60-review-images/CRAFT-0035.webp","../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0043.webp","../parallel-image-factory-v3/runs/48779340844/gallery/images/CRAFT-0040.webp","../parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0028.webp","../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0036.webp","../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0039.webp","../parallel-image-factory-v3/runs/48708943255/gallery/images/LOCAL-0026.webp"];
-  const uxV3DecodeRejected = ["../parallel-image-factory-v3/runs/48051639120/gallery/images/KBR-01-046.webp","../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-01-057.webp","../parallel-image-factory-v3/runs/48024111745/gallery/images/KBR-01-059.webp","../parallel-image-factory-v3/runs/48008559269/gallery/images/KBR-02-018.webp"];
   expect(audit.quarantinedPaths).toEqual(expect.arrayContaining([...previouslyRejected,...liveDecodeRejected,...uxV3DecodeRejected]));
   expect(audit.uniqueSources.some(path=>[...previouslyRejected,...liveDecodeRejected,...uxV3DecodeRejected].includes(path))).toBe(false);
   expect(audit.missing).toEqual([]);
