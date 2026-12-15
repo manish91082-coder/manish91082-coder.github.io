@@ -813,9 +813,20 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   }
 
   function categoryImageSvg(record) {
-    var label = String(record.category || "उत्पाद संदर्भ").slice(0, 28);
-    var title = String(record.name || record.id || "GramSetu").slice(0, 30);
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7ef"/><stop offset="1" stop-color="#f7ead9"/></linearGradient></defs><rect width="720" height="520" fill="url(#g)"/><circle cx="360" cy="205" r="132" fill="#fff" fill-opacity=".6" stroke="#176b45" stroke-opacity=".22" stroke-width="3"/><path d="M240 245 Q360 80 480 245" fill="none" stroke="#176b45" stroke-width="10" stroke-linecap="round"/><path d="M290 270 Q360 205 430 270" fill="none" stroke="#e99a32" stroke-width="12" stroke-linecap="round"/><text x="360" y="430" text-anchor="middle" font-family="sans-serif" font-size="25" font-weight="700" fill="#173f6b">' + esc(label) + '</text><text x="360" y="468" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#52666b">' + esc(title) + '</text></svg>';
+    // Missing product photographs use deterministic SKU-specific reference artwork,
+    // not the same generic image repeated across unrelated catalogue records.
+    var label = String(record.category || "उत्पाद संदर्भ").slice(0, 30);
+    var title = String(record.name || record.id || "GramSetu").slice(0, 34);
+    var seedText = String(record.id || record.name || label);
+    var seed = 0;
+    for (var si = 0; si < seedText.length; si++) seed = (seed * 31 + seedText.charCodeAt(si)) >>> 0;
+    var hue = [38, 74, 112, 151, 184, 218, 266, 304][seed % 8];
+    var angle = seed % 360;
+    var radius = 74 + (seed % 34);
+    var x = 290 + ((seed >>> 4) % 140);
+    var y = 165 + ((seed >>> 9) % 75);
+    var accent = "hsl(" + hue + " 42% 42%)";
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#edf3eb"/></linearGradient><pattern id="grain" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="' + accent + '" opacity=".12"/></pattern></defs><rect width="720" height="520" fill="url(#bg)"/><rect width="720" height="520" fill="url(#grain)"/><path d="M0 350 Q180 310 360 350 T720 350 V520 H0Z" fill="' + accent + '" opacity=".08"/><g transform="translate(' + x + ' ' + y + ') rotate(' + angle + ')"><circle r="' + radius + '" fill="' + accent + '" opacity=".12"/><circle r="' + (radius - 15) + '" fill="none" stroke="' + accent + '" stroke-width="3" stroke-dasharray="17 11"/><path d="M-82 18 Q-25 -75 50 -18 Q92 28 18 70 Q-52 88 -82 18Z" fill="' + accent + '" opacity=".82"/><path d="M-42 5 Q0 -35 42 8 Q12 48 -28 42Z" fill="#fffdf7" opacity=".76"/></g><text x="360" y="385" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" letter-spacing="2" fill="' + accent + '">SKU IMAGE PENDING</text><text x="360" y="425" text-anchor="middle" font-family="sans-serif" font-size="23" font-weight="700" fill="#173f6b">' + esc(label) + '</text><text x="360" y="463" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#52666b">' + esc(title) + '</text><text x="360" y="494" text-anchor="middle" font-family="sans-serif" font-size="12" letter-spacing="1" fill="#6c7a73">' + esc(seedText.slice(0, 24)) + ' · REFERENCE ONLY</text></svg>';
     return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
   }
   function appendCatalogueImage(node, record, className) {
