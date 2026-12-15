@@ -5,7 +5,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   "use strict";
 
   var root = document.getElementById("app-root");
-  var state = { catalogue: null, mpMaster: null, images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null };
+  var state = { catalogue: null, mpMaster: null, images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null };
   var regionByDistrict = {
     "Agar Malwa":"मालवा","Dewas":"मालवा","Dhar":"मालवा","Indore":"मालवा","Jhabua":"मालवा","Mandsaur":"मालवा","Neemuch":"मालवा","Ratlam":"मालवा","Shajapur":"मालवा","Ujjain":"मालवा",
     "Barwani":"निमाड़","Burhanpur":"निमाड़","Khargone":"निमाड़","Khandwa":"निमाड़",
@@ -604,10 +604,121 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       '</section>';
   }
 
+
+  var CART_PREVIEW_KEY = "gramsetu.cart-preview.v1";
+  function cartProductRecord(productId) {
+    return (state.catalogue && Array.isArray(state.catalogue.records) ? state.catalogue.records : []).find(function (record) {
+      return String(record.id) === String(productId) && record.category_group !== "services" && record.kind !== "service";
+    }) || null;
+  }
+  function getCustomerCart() {
+    if (state.customerCart) return state.customerCart;
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(CART_PREVIEW_KEY) || "null"); } catch (error) {}
+    var valid = Object.create(null);
+    (state.catalogue && Array.isArray(state.catalogue.records) ? state.catalogue.records : []).forEach(function (record) {
+      if (record && record.id && record.category_group !== "services" && record.kind !== "service") valid[String(record.id)] = true;
+    });
+    var quantities = Object.create(null);
+    (saved && saved.version === 1 && Array.isArray(saved.items) ? saved.items : []).forEach(function (item) {
+      var id = String(item && item.product_id || "");
+      if (!valid[id]) return;
+      var quantity = Math.max(1, Math.min(99, Math.floor(Number(item.quantity) || 1)));
+      quantities[id] = Math.min(99, (quantities[id] || 0) + quantity);
+    });
+    var locality = saved && saved.locality && typeof saved.locality === "object" ? saved.locality : {};
+    var knownDistricts = districts();
+    var district = knownDistricts.indexOf(String(locality.district || "")) >= 0 ? String(locality.district) : selectedDistrict();
+    state.customerCart = {
+      version: 1,
+      items: Object.keys(quantities).map(function (id) { return { product_id: id, quantity: quantities[id] }; }),
+      locality: {
+        district: district,
+        block: typeof locality.block === "string" ? locality.block : "",
+        subdistrict: typeof locality.subdistrict === "string" ? locality.subdistrict : ""
+      },
+      locality_saved: !!(saved && saved.locality_saved === true),
+      review_ready: !!(saved && saved.review_ready === true)
+    };
+    return state.customerCart;
+  }
+  function saveCustomerCart() {
+    var cart = getCustomerCart();
+    try { sessionStorage.setItem(CART_PREVIEW_KEY, JSON.stringify(cart)); } catch (error) {}
+    document.dispatchEvent(new CustomEvent("gramsetu:cart-updated"));
+    return cart;
+  }
+  function addCustomerCartReference(productId) {
+    var record = cartProductRecord(productId);
+    if (!record) return { ok: false, message: "यह product reference उपलब्ध नहीं है या product record नहीं है।" };
+    var cart = getCustomerCart();
+    var line = cart.items.find(function (item) { return item.product_id === String(record.id); });
+    if (line) {
+      if (line.quantity >= 99) return { ok: false, message: "एक संदर्भ की अधिकतम preview quantity 99 है।" };
+      line.quantity += 1;
+    } else {
+      cart.items.push({ product_id: String(record.id), quantity: 1 });
+    }
+    cart.review_ready = false;
+    saveCustomerCart();
+    return { ok: true, message: record.name + " कार्ट preview में जुड़ा। कोई stock reserve या order create नहीं हुआ।" };
+  }
+  function setCustomerCartQuantity(productId, quantity) {
+    var cart = getCustomerCart();
+    var line = cart.items.find(function (item) { return item.product_id === String(productId); });
+    if (!line) return false;
+    line.quantity = Math.max(1, Math.min(99, Math.floor(Number(quantity) || 1)));
+    cart.review_ready = false;
+    saveCustomerCart();
+    return true;
+  }
+  function removeCustomerCartReference(productId) {
+    var cart = getCustomerCart();
+    var before = cart.items.length;
+    cart.items = cart.items.filter(function (item) { return item.product_id !== String(productId); });
+    if (cart.items.length === before) return false;
+    cart.review_ready = false;
+    saveCustomerCart();
+    return true;
+  }
+  function customerCartQuantity() {
+    return getCustomerCart().items.reduce(function (sum, item) { return sum + item.quantity; }, 0);
+  }
+  function renderCustomerCart() {
+    var cart = getCustomerCart();
+    var records = cart.items.map(function (item) {
+      var record = cartProductRecord(item.product_id);
+      return record ? { item: item, record: record } : null;
+    }).filter(Boolean);
+    var lineMarkup = records.map(function (entry) {
+      var record = entry.record, item = entry.item;
+      var district = record.district || "स्थान की पुष्टि बाकी";
+      var categoryName = record.category || record.category_group || "कैटलॉग संदर्भ";
+      return '<article class="gs-cart-line" data-cart-line data-product-id="' + esc(record.id) + '">' +
+        '<a class="gs-cart-art-link" href="#/product/' + encodeURIComponent(record.id) + '" aria-label="' + esc(record.name) + ' का product reference खोलें">' +
+          '<div class="product-art gs-cart-product-art" data-product-id="' + esc(record.id) + '"><span class="art-icon">▧</span><span class="ref-label">सिर्फ संदर्भ</span></div></a>' +
+        '<div class="gs-cart-line-body"><div class="gs-cart-line-heading"><div><span class="gs-kicker">CATALOGUE REFERENCE · ' + esc(record.id) + '</span><h3>' + esc(record.name || "नाम उपलब्ध नहीं") + '</h3></div><a class="gs-cart-detail-link" href="#/product/' + encodeURIComponent(record.id) + '">विवरण ↗</a></div>' +
+        '<p class="gs-cart-description">' + esc(String(record.description || "उत्पाद का अतिरिक्त विवरण उपलब्ध नहीं।").slice(0, 180)) + '</p>' +
+        '<div class="gs-cart-status-grid"><span>विक्रेता · पुष्टि बाकी</span><span>कीमत · Quote pending</span><span>स्टॉक · जाँचा नहीं</span><span>स्थान · ' + esc(district) + '</span><span>डिलीवरी · Serviceability pending</span><span>श्रेणी · ' + esc(categoryName) + '</span></div>' +
+        '<div class="gs-cart-controls"><div class="gs-cart-quantity" aria-label="कार्ट preview मात्रा"><button type="button" class="gs-action ghost" data-gs-action="cart-quantity" data-cart-id="' + esc(record.id) + '" data-cart-delta="-1" aria-label="' + esc(record.name) + ' की मात्रा एक कम करें">−</button><output aria-live="polite" data-cart-quantity>' + item.quantity + '</output><button type="button" class="gs-action ghost" data-gs-action="cart-quantity" data-cart-id="' + esc(record.id) + '" data-cart-delta="1" aria-label="' + esc(record.name) + ' की मात्रा एक बढ़ाएँ">+</button></div><button type="button" class="gs-action ghost" data-gs-action="cart-remove" data-cart-id="' + esc(record.id) + '">हटाएँ</button></div></div></article>';
+    }).join("");
+    var emptyMarkup = '<div class="gs-cart-empty"><div class="gs-cart-empty-icon" aria-hidden="true">🛒</div><h3>आपका cart preview खाली है</h3><p>किसी product reference का विवरण खोलें और “कार्ट preview में जोड़ें” चुनें। अभी कोई product खरीद योग्य listing नहीं है।</p><div class="gs-action-row"><a class="gs-action primary" href="#/browse/village-origin">गाँव के उत्पाद</a><a class="gs-action" href="#/browse/local-food">स्थानीय स्वाद</a><a class="gs-action" href="#/browse/arts-crafts">कला और शिल्प</a></div></div>';
+    var locality = cart.locality || { district: selectedDistrict(), block: "", subdistrict: "" };
+    var localityPanel = '<section class="gs-card gs-cart-locality"><div class="gs-section-title"><div><p class="gs-kicker">DELIVERY AREA PREVIEW</p><h3>आप किस क्षेत्र के लिए देख रहे हैं?</h3></div><span class="gs-pill info">REFERENCE ONLY</span></div><p>केवल प्रशासनिक क्षेत्र चुनें। घर का पता, फोन या PIN code यहाँ दर्ज न करें। यह चयन delivery serviceability प्रमाणित नहीं करता।</p>' +
+      mpScopeSelector(locality.district, "ग्राहक का जिला / ब्लॉक / तहसील preference", true, true, "customer") +
+      '<div class="gs-action-row"><button type="button" class="gs-action primary" data-gs-action="cart-save-locality">क्षेत्र preference सहेजें</button><span class="gs-cart-saved-state">' + (cart.locality_saved ? "PREFERENCE_SAVED_IN_SESSION" : "अभी केवल default reference चयन") + '</span></div></section>';
+    var reviewPanel = cart.review_ready ? '<section class="gs-card gs-cart-order-review" data-testid="demo-order-review"><div class="gs-cart-review-head"><span class="gs-pill warn">DEMO · NOT SUBMITTED</span><b>DEMO-ORDER-PREVIEW-001</b></div><h3>DEMO ORDER PREVIEW · NOT SUBMITTED</h3><p>यह केवल इस browser session में तैयार किया गया review snapshot है। कोई वास्तविक order number, reservation, seller notification, payment या courier task नहीं बना।</p><div class="gs-cart-review-summary"><span>Product references <b>' + records.length + '</b></span><span>Quantity <b>' + customerCartQuantity() + '</b></span><span>Selected area <b>' + esc(locality.district || "दर्ज नहीं") + '</b></span><span>Price total <b>निर्धारित नहीं</b></span></div><div class="gs-image-warning">Seller, authorised offer, exact sellable SKU, stock, applicable compliance और delivery coverage verify होने तक वास्तविक checkout उपलब्ध नहीं है। Serviceability: NOT VERIFIED.</div><div class="gs-action-row"><button type="button" class="gs-action" data-gs-action="cart-review-reset">Review preview बंद करें</button><button type="button" class="gs-action" disabled aria-disabled="true" title="Live seller, price, stock, serviceability, secure backend और payment review आवश्यक हैं">असली order दर्ज करना उपलब्ध नहीं</button></div></section>' : '';
+    var count = customerCartQuantity();
+    return '<section class="gs-cart-preview" data-testid="customer-cart" aria-label="कार्ट और checkout review preview">' +
+      '<div class="gs-cart-summary-strip"><div><p class="gs-kicker">CUSTOMER · CART PREVIEW</p><h3>आपके चुने हुए product references</h3><p>' + count + ' इकाई · ' + records.length + ' अलग संदर्भ · केवल इस browser session में</p></div><div class="gs-cart-truth-total"><small>कुल कीमत</small><b>अभी निर्धारित नहीं</b><span>सभी offers और prices अप्रमाणित हैं</span></div></div>' +
+      '<div class="gs-cart-main-grid"><div class="gs-cart-lines">' + (lineMarkup || emptyMarkup) + '</div><aside class="gs-cart-aside"><section class="gs-card"><p class="gs-kicker">CHECKOUT READINESS</p><h3>अभी खरीदारी क्यों बंद है?</h3><ul class="gs-cart-gates"><li><span>Seller identity</span><b>NOT VERIFIED</b></li><li><span>Authorised price</span><b>QUOTE PENDING</b></li><li><span>Live inventory</span><b>NOT CONNECTED</b></li><li><span>Serviceability</span><b>NOT VERIFIED</b></li><li><span>Image rights</span><b>HUMAN REVIEW PENDING</b></li></ul><p>कार्ट का अर्थ केवल product references और requested quantities का preview है। यहाँ कोई stock reserve या financial calculation नहीं होती।</p></section>' + localityPanel +
+      (records.length ? '<section class="gs-card gs-cart-review-action"><h3>अगला सुरक्षित कदम</h3><p>चुने गए references, quantities और क्षेत्र preference की review sheet बनाएं। यह order submit नहीं करेगी।</p><button type="button" class="gs-action primary" data-gs-action="cart-review-open">Checkout review preview तैयार करें</button></section>' : '') + '</aside></div>' + reviewPanel + '</section>';
+  }
+
 function renderRoleDemo(role,sub,district,region,recs) {
     var demo=getRoleDemo()[role],html='<div class="gs-role-demo" data-role-demo="'+esc(role)+'" data-role-sub="'+esc(sub)+'">';
     var titles={
-      customer:{overview:"आपका ग्राहक कार्यक्षेत्र",orders:"ऑर्डर और उनकी स्थिति",wishlist:"आपकी पसंद की सूची",addresses:"डिलीवरी क्षेत्र",support:"सहायता केंद्र"},
+      customer:{overview:"आपका ग्राहक कार्यक्षेत्र",orders:"ऑर्डर और उनकी स्थिति",cart:"कार्ट और checkout review",wishlist:"आपकी पसंद की सूची",addresses:"डिलीवरी क्षेत्र",support:"सहायता केंद्र"},
       producer:{overview:"उत्पादक कार्यक्षेत्र",profile:"उत्पादक परिचय",products:"उत्पाद draft और तैयारी",orders:"ऑर्डर readiness",settlements:"हिसाब और भुगतान readiness",verification:"पहचान और उत्पत्ति जाँच"},
       seller:{overview:"विक्रेता संचालन",products:"Seller listing workspace","add-product":"नया उत्पाद draft",inventory:"स्टॉक और batch readiness",orders:"Seller order desk","service-area":"सेवा क्षेत्र",billing:"बिलिंग और हिसाब readiness"},
       partner:{overview:"स्थानीय सेवा केंद्र",tasks:"कार्य आवंटन और प्रगति",coverage:"क्षेत्र और क्षमता",deliveries:"कलेक्शन और डिलीवरी",settlement:"सेवा भुगतान readiness",training:"काम सीखने का केंद्र"},
@@ -628,6 +739,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
       } else if(sub==="wishlist") {
         html+='<div class="gs-toolbar"><select class="gs-field" id="gs-customer-save-select" aria-label="पसंद सूची में product reference चुनें">'+(recs.length?recs.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.id+" · "+r.name)+'</option>').join(""):'<option value="">कोई संदर्भ उपलब्ध नहीं</option>')+'</select>'+roleDemoButton("पसंद में जोड़ें","ws-save-item","customer","","primary")+'</div>';
         html+=demo.saved.length?'<div class="gs-grid two">'+demo.saved.map(function(id){var p=(state.catalogue?.records||[]).find(x=>x.id===id);return roleDemoRecord(p?p.name:id,"Product reference only · no offer",id,"SAVED_IN_SESSION","यह browser-session wishlist है, cart या purchase नहीं।",roleDemoButton("हटाएँ","ws-remove-item","customer",id,"ghost"));}).join("")+'</div>':empty("आपकी session wishlist खाली है","ऊपर से कोई catalogue reference चुनकर पसंद सूची में जोड़ें।","♡");
+      } else if(sub==="cart") {
+        html += renderCustomerCart();
       } else if(sub==="addresses") {
         html+=mpScopeSelector(demo.area.district,"Area preference preview",true,true,"customer");
         html+='<div class="gs-card"><h3>क्षेत्रीय preference</h3><p class="gs-muted">असली घर का पता, फोन या निजी जानकारी दर्ज न करें।</p><div class="gs-form-field"><label>शहर / कस्बा (नमूना)</label><input class="gs-field" id="gs-customer-area-city" placeholder="जैसे उज्जैन"></div><div class="gs-action-row">'+roleDemoButton("Preference जाँचें","ws-area-save","customer","","primary")+'</div><p class="gs-form-note">'+esc(demo.area.status)+" · "+esc(demo.area.district)+'</p></div><div class="gs-image-warning">यह service-area preference है। इससे delivery coverage या delivery promise नहीं बनता।</div>';
@@ -720,7 +833,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var recs = referenceRecords(6);
     var out = '<div class="gs-ops-shell">';
     var titleMap = {
-      customer:{overview:"आपका ग्राहक कार्यक्षेत्र",orders:"ऑर्डर और उनकी स्थिति",wishlist:"आपकी पसंद की सूची",addresses:"डिलीवरी क्षेत्र",support:"सहायता केंद्र"},
+      customer:{overview:"आपका ग्राहक कार्यक्षेत्र",orders:"ऑर्डर और उनकी स्थिति",cart:"कार्ट और checkout review",wishlist:"आपकी पसंद की सूची",addresses:"डिलीवरी क्षेत्र",support:"सहायता केंद्र"},
       producer:{overview:"उत्पादक कार्यक्षेत्र",profile:"उत्पादक परिचय",application:"जुड़ने का आवेदन",products:"आपके उत्पाद",orders:"उत्पाद ऑर्डर",settlements:"हिसाब और भुगतान",verification:"उत्पत्ति और पहचान जाँच"},
       seller:{overview:"विक्रेता संचालन",products:"उत्पाद सूची", "add-product":"नया उत्पाद तैयार करें",inventory:"स्टॉक और बैच व्यवस्था",orders:"ऑर्डर प्रबंधन","service-area":"सेवा क्षेत्र",billing:"बिलिंग और हिसाब"},
       partner:{overview:"स्थानीय सेवा केंद्र",application:"पार्टनर पंजीकरण","delivery-application":"डिलीवरी पार्टनर पंजीकरण",tasks:"काम और जिम्मेदारियाँ",coverage:"आपका सेवा क्षेत्र",deliveries:"संग्रह और डिलीवरी",settlement:"सेवा भुगतान",training:"काम सीखने का केंद्र"},
@@ -732,7 +845,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     out += banner("तालिकाएँ, फ़ॉर्म, फ़िल्टर और पृष्ठ-नेविगेशन वास्तविक उत्पाद की तरह चलेंगे। नमूना डेटा को वास्तविक ग्राहक, विक्रेता, स्टॉक या ऑर्डर न समझें।");
     out += renderCrossRoleJourneyPanel(role, sub, recs);
 
-    var roleDemoPages = {customer:["overview","orders","wishlist","addresses","support"],producer:["overview","profile","products","orders","settlements","verification"],seller:["overview","products","add-product","inventory","orders","service-area","billing"],partner:["overview","tasks","coverage","deliveries","settlement","training"],franchise:["overview","territories","operations","billing","training"]};
+    var roleDemoPages = {customer:["overview","orders","cart","wishlist","addresses","support"],producer:["overview","profile","products","orders","settlements","verification"],seller:["overview","products","add-product","inventory","orders","service-area","billing"],partner:["overview","tasks","coverage","deliveries","settlement","training"],franchise:["overview","territories","operations","billing","training"]};
     if (roleDemoPages[role] && roleDemoPages[role].indexOf(sub) >= 0) {
       out += renderRoleDemo(role,sub,district,region,recs);
     } else if (role === "ops" && ["overview","verification","catalogue","orders","logistics","finance","partners","ai","audit","system"].indexOf(sub) >= 0) {
@@ -1444,7 +1557,55 @@ function renderRoleDemo(role,sub,district,region,recs) {
       return;
     }
     var key = btn.getAttribute("data-gs-action");
-    if (key === "image-preview") {
+    if (key === "cart-add-reference") {
+      var addResult = addCustomerCartReference(btn.getAttribute("data-gs-product-id") || "");
+      showToast(addResult.message);
+    } else if (key === "cart-quantity") {
+      var cartId = btn.getAttribute("data-cart-id") || "";
+      var currentCartLine = getCustomerCart().items.find(function (item) { return item.product_id === cartId; });
+      var delta = Number(btn.getAttribute("data-cart-delta") || "0");
+      if (currentCartLine && setCustomerCartQuantity(cartId, currentCartLine.quantity + delta)) {
+        renderWorkspace();
+        showToast("कार्ट preview मात्रा बदली गई; live stock नहीं बदला।");
+      }
+    } else if (key === "cart-remove") {
+      if (removeCustomerCartReference(btn.getAttribute("data-cart-id") || "")) {
+        renderWorkspace();
+        showToast("Product reference cart preview से हटाया गया।");
+      }
+    } else if (key === "cart-save-locality") {
+      var localityScope = btn.closest(".gs-cart-locality");
+      var districtControl = localityScope && localityScope.querySelector('[name="district"]');
+      var blockControl = localityScope && localityScope.querySelector('[name="block"]');
+      var subdistrictControl = localityScope && localityScope.querySelector('[name="subdistrict"]');
+      var validDistrict = districtControl && districts().indexOf(districtControl.value) >= 0;
+      if (!validDistrict) {
+        showToast("पहले उपलब्ध MP district चुनें।");
+      } else {
+        var cartForLocality = getCustomerCart();
+        cartForLocality.locality = { district: districtControl.value, block: blockControl ? blockControl.value : "", subdistrict: subdistrictControl ? subdistrictControl.value : "" };
+        cartForLocality.locality_saved = true;
+        cartForLocality.review_ready = false;
+        saveCustomerCart();
+        renderWorkspace();
+        showToast("केवल क्षेत्र preference इस session में सहेजी गई; serviceability सत्यापित नहीं।");
+      }
+    } else if (key === "cart-review-open") {
+      var cartForReview = getCustomerCart();
+      if (!cartForReview.items.length) {
+        showToast("Review से पहले कम-से-कम एक product reference जोड़ें।");
+      } else {
+        cartForReview.review_ready = true;
+        saveCustomerCart();
+        renderWorkspace();
+        showToast("DEMO ORDER PREVIEW तैयार · NOT SUBMITTED.");
+      }
+    } else if (key === "cart-review-reset") {
+      getCustomerCart().review_ready = false;
+      saveCustomerCart();
+      renderWorkspace();
+      showToast("Checkout review preview बंद हुआ; cart references सुरक्षित हैं।");
+    } else if (key === "image-preview") {
       var sku = btn.getAttribute("data-sku");
       var asset = state.images.find(function (x) { return x.sku === sku; });
       if (asset) showImage(asset);
@@ -1464,39 +1625,6 @@ function renderRoleDemo(role,sub,district,region,recs) {
     } else if (key === "training-step") {
       btn.textContent = btn.textContent.indexOf("✓") >= 0 ? "जाँचें" : "✓ देखा";
       showToast("यह केवल इस browser session का training preview है।");
-    } else if (key.indexOf("xj-") === 0) {
-      var journeyFeedback = "";
-      if (key === "xj-start") {
-        var productSelect = document.getElementById("gs-cross-role-product");
-        var productId = btn.getAttribute("data-gs-product-id") || (productSelect && productSelect.value) || "";
-        var createdJourney = startCrossRoleJourney(productId);
-        if (!createdJourney) {
-          journeyFeedback = "चुना गया record उपलब्ध नहीं है या product reference नहीं है।";
-        } else {
-          journeyFeedback = "DEMO basket में catalogue reference जुड़ा। अब Producer workspace में draft preview आगे बढ़ाएँ।";
-          if (hashPath().indexOf("workspace/") !== 0) {
-            showToast(journeyFeedback);
-            location.hash = "#/workspace/customer/overview";
-            return;
-          }
-        }
-      } else if (key === "xj-reset") {
-        state.crossRoleJourney = null;
-        state.crossRoleJourneyLoaded = true;
-        persistCrossRoleJourney();
-        journeyFeedback = "केवल session demo journey reset हुई; कोई वास्तविक record प्रभावित नहीं हुआ।";
-      } else if (key === "xj-franchise-territory") {
-        var franchiseJourney = getCrossRoleJourney();
-        if (franchiseJourney && !franchiseJourney.territory_review_recorded) {
-          franchiseJourney.territory_review_recorded = true;
-          addCrossRoleJourneyEvent(franchiseJourney, "FRANCHISE_WORKSPACE", "PROPOSED_TERRITORY_SCOPE_REVIEWED", franchiseJourney.stage, "Territory scope preview only; कोई territory ID, exclusivity या allocation नहीं।");
-          journeyFeedback = "Territory scope review preview दर्ज हुआ; कोई वास्तविक territory allocate नहीं हुई।";
-        }
-      } else {
-        journeyFeedback = advanceCrossRoleJourney(key);
-      }
-      renderWorkspace();
-      showToast(journeyFeedback);
     } else if (key.indexOf("xj-") === 0) {
       var journeyFeedback = "";
       if (key === "xj-start") {

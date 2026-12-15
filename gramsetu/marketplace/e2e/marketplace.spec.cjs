@@ -151,17 +151,17 @@ test("all six role workspaces render without pretending to authenticate", async 
   }
 });
 
-test("all 46 workspace tabs use one canonical experience renderer", async ({ page }) => {
+test("all 47 workspace tabs use one canonical experience renderer", async ({ page }) => {
   await openApp(page);
   const workspaceTabs = [
-    ["customer", ["overview", "orders", "wishlist", "addresses", "support"]],
+    ["customer", ["overview", "orders", "cart", "wishlist", "addresses", "support"]],
     ["producer", ["overview", "profile", "application", "products", "orders", "settlements", "verification"]],
     ["seller", ["overview", "application", "products", "add-product", "inventory", "orders", "service-area", "billing"]],
     ["partner", ["overview", "application", "delivery-application", "tasks", "coverage", "deliveries", "settlement", "training"]],
     ["franchise", ["overview", "territories", "application", "operations", "billing", "training"]],
     ["ops", ["overview", "verification", "catalogue", "legacy-images", "orders", "logistics", "finance", "partners", "ai", "audit", "media-review", "system"]]
   ];
-  expect(workspaceTabs.reduce((sum, [, tabs]) => sum + tabs.length, 0)).toBe(46);
+  expect(workspaceTabs.reduce((sum, [, tabs]) => sum + tabs.length, 0)).toBe(47);
 
   for (const [role, tabs] of workspaceTabs) {
     for (const tab of tabs) {
@@ -2304,6 +2304,58 @@ test("customer workspace wishlist and support previews update only session state
   await page.evaluate(() => { location.hash = "#/workspace/customer/support"; });
   await page.locator('[data-gs-action="ws-support-preview"]').click();
   await expect(page.locator('[data-role-demo="customer"]')).toContainText("DEMO-SUPPORT-001");
+});
+
+
+test("customer reference cart supports multi-item quantities, session persistence and non-submitted checkout review", async ({ page }) => {
+  await openApp(page);
+  const ids = await page.evaluate(async () => {
+    const data = await fetch("./catalogue-v0.5.json", { cache: "no-store" }).then(response => response.json());
+    return data.records.filter(record => record && record.id && record.category_group !== "services" && record.kind !== "service").slice(0, 2).map(record => record.id);
+  });
+  expect(ids).toHaveLength(2);
+
+  await page.evaluate(id => { location.hash = "#/product/" + encodeURIComponent(id); }, ids[0]);
+  await page.locator('[data-gs-action="cart-add-reference"]').click();
+  await page.locator('[data-gs-action="cart-add-reference"]').click();
+  await expect(page.locator("#gs-cart-count")).toHaveText("2");
+
+  await page.evaluate(id => { location.hash = "#/product/" + encodeURIComponent(id); }, ids[1]);
+  await page.locator('[data-gs-action="cart-add-reference"]').click();
+  await expect(page.locator("#gs-cart-count")).toHaveText("3");
+
+  await page.evaluate(() => { location.hash = "#/workspace/customer/cart"; });
+  const cart = page.locator('[data-testid="customer-cart"]');
+  await expect(cart).toBeVisible();
+  await expect(cart.locator("[data-cart-line]")).toHaveCount(2);
+  const firstLine = page.locator('[data-cart-line][data-product-id="' + ids[0] + '"]');
+  await expect(firstLine.locator("[data-cart-quantity]")).toHaveText("2");
+  await firstLine.locator('[data-gs-action="cart-quantity"][data-cart-delta="1"]').click();
+  await expect(page.locator('[data-cart-line][data-product-id="' + ids[0] + '"] [data-cart-quantity]')).toHaveText("3");
+  await page.locator('[data-cart-line][data-product-id="' + ids[0] + '"] [data-gs-action="cart-quantity"][data-cart-delta="-1"]').click();
+  await expect(page.locator('[data-cart-line][data-product-id="' + ids[0] + '"] [data-cart-quantity]')).toHaveText("2");
+
+  const district = page.locator(".gs-cart-locality [data-gs-mp-district]");
+  await district.selectOption("Sagar");
+  await page.locator('[data-testid="customer-cart"] [data-gs-action="cart-save-locality"]').click();
+  await expect(page.locator('[data-testid="customer-cart"]')).toContainText("PREFERENCE_SAVED_IN_SESSION");
+  await page.locator('[data-gs-action="cart-review-open"]').click();
+  await expect(page.locator('[data-testid="demo-order-review"]')).toContainText("DEMO ORDER PREVIEW");
+  await expect(page.locator('[data-testid="demo-order-review"]')).toContainText("NOT SUBMITTED");
+  await expect(page.locator('[data-testid="demo-order-review"]')).toContainText("NOT VERIFIED");
+  await expect(page.locator('[data-testid="demo-order-review"] button:disabled')).toBeDisabled();
+
+  await page.reload();
+  await expect(page.locator(".site-header")).toBeVisible();
+  await expect(page.locator("#gs-workspace-experience")).toBeVisible();
+  await expect(page.locator('[data-testid="customer-cart"] [data-cart-line]')).toHaveCount(2);
+  await expect(page.locator('[data-testid="customer-cart"]')).toContainText("Sagar");
+  await expect(page.locator('[data-testid="demo-order-review"]')).toBeVisible();
+
+  await page.locator('[data-cart-line][data-product-id="' + ids[1] + '"] [data-gs-action="cart-remove"]').click();
+  await expect(page.locator('[data-testid="customer-cart"] [data-cart-line]')).toHaveCount(1);
+  await expect(page.locator("#gs-cart-count")).toHaveText("2");
+  await expect(page.locator('[data-testid="customer-cart"]')).toContainText("कुल कीमत");
 });
 
 test("producer profile, product draft and verification checklist are interactive without approval", async ({ page }) => {
