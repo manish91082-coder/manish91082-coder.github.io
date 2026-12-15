@@ -2760,6 +2760,7 @@ test("a ready draft for another catalogue source cannot satisfy the active journ
   await panel.locator('[data-gs-action="ws-shared-draft-create"]').click();
   const editor = panel.locator('[data-testid="producer-shared-draft-editor"]');
   await expect(editor).toContainText("DEMO-PRODUCT-DRAFT-MP-0002");
+  await expect(editor).toHaveAttribute("data-draft-id", "DEMO-PRODUCT-DRAFT-MP-0002");
   await editor.locator("#gs-producer-draft-family").fill("Unrelated source B · test draft");
   await editor.locator("#gs-producer-draft-form").fill("Reference-only product form B");
   await editor.locator("#gs-producer-draft-variant").fill("Proposed B variant");
@@ -2780,7 +2781,11 @@ test("a ready draft for another catalogue source cannot satisfy the active journ
   const stored = await page.evaluate(() => JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null"));
   expect(stored.product.id).toBe("MP-0001");
   expect(stored.product_drafts.find(draft => draft.source_reference.product_id === "MP-0001").producer_draft_status).toBe("DRAFT_INCOMPLETE_PREVIEW");
-  expect(stored.product_drafts.find(draft => draft.source_reference.product_id === "MP-0002").producer_draft_status).toBe("DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW");
+  const unrelatedReadyDraft = stored.product_drafts.find(draft => draft.source_reference.product_id === "MP-0002");
+  expect(unrelatedReadyDraft.producer_draft_status).toBe("DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW");
+  expect(unrelatedReadyDraft.product_family.name).toBe("Unrelated source B · test draft");
+  expect(unrelatedReadyDraft.producer_evidence_references.media_rights).toBe("DEMO-B-MEDIA-RIGHTS");
+  expect(unrelatedReadyDraft.local_events).toHaveLength(1);
   expect(stored.stage).toBe("PRODUCER_DRAFT_PREVIEW");
 });
 
@@ -2821,6 +2826,7 @@ test("an unrelated incomplete Producer draft cannot rewind another product's Sel
   await producerPanel.locator('[data-gs-action="ws-shared-draft-create"]').click();
   const editorB = page.locator('[data-testid="producer-shared-draft-editor"]');
   await expect(editorB).toContainText("DEMO-PRODUCT-DRAFT-MP-0002");
+  await expect(editorB).toHaveAttribute("data-draft-id", "DEMO-PRODUCT-DRAFT-MP-0002");
   await editorB.locator('[data-gs-action="ws-shared-draft-save"]').click();
 
   const afterUnrelatedSave = await page.evaluate(() => JSON.parse(sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1") || "null"));
