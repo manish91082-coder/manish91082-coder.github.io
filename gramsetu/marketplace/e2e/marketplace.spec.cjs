@@ -2558,7 +2558,7 @@ test("Producer product-family draft and Seller review share one stable catalogue
   await expect(producerEditor).toBeVisible();
   await expect(producerPanel).toContainText(draftId);
   await expect(producerPanel).toContainText("NOT_ISSUED");
-  await expect(producerPanel).toContainText("NOT_VERIFIED");
+  await expect(producerPanel).toContainText("NOT_PROVIDED");
 
   // Re-selecting the same catalogue reference opens the existing stable draft, never a duplicate.
   await producerPanel.locator("#gs-producer-source-reference").selectOption(source.id);
@@ -2577,6 +2577,9 @@ test("Producer product-family draft and Seller review share one stable catalogue
   await producerEditor.locator("#gs-producer-draft-activity-stage").selectOption("GROWN");
   await producerEditor.locator("#gs-producer-draft-materials").fill("Orange fruit; composition and variety evidence pending");
   await producerEditor.locator("#gs-producer-draft-specifications").fill("Proposed grade, size range and handling requirements; independent evidence not yet checked");
+  await producerEditor.locator('[data-gs-action="ws-shared-draft-save"]').click();
+  await expect(producerPanel).toContainText("DRAFT_INCOMPLETE_PREVIEW");
+  await expect(producerPanel).toContainText("NOT_PROVIDED");
   await producerEditor.locator("#gs-producer-evidence-authority").fill("DEMO-AUTHORITY-REF-001");
   await producerEditor.locator("#gs-producer-evidence-origin").fill("DEMO-ORIGIN-REF-001");
   await producerEditor.locator("#gs-producer-evidence-identity").fill("DEMO-PRODUCT-REF-001");
