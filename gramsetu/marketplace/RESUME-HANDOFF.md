@@ -93,14 +93,49 @@ Do not modify `gramsetu/index.html` or the existing image-operations dashboard; 
 
 Keep `production_ready=false`.
 
-## Next deterministic task
+## Current deterministic execution point — 15 December 2026
 
-The requested frontend implementation and automated source/live publication gates are complete. Do not start another redesign from scratch. The next owner-led work is P2-004:
-1. Inspect the live storefront on real Android/iOS and Safari/WebKit.
-2. Review screen reader, keyboard/focus, Hindi readability, contrast, reduced motion and touch targets.
-3. Record actual findings and fix concrete defects; do not fabricate manual acceptance.
-4. Keep backend/auth/commerce in separate explicitly approved phases.
-5. For V7 image pipeline work, require a successful Code Preflight on the exact current main SHA before dispatch.
+**Authoritative owner decision:** complete the entire human-usable frontend first. The previous line saying “frontend implementation and automated publication gates are complete; next P2-004” is superseded and must not be used as the project next step. The published UI is a substantial preview, not a complete integrated frontend.
+
+### Canonical first-step goal
+
+- Charter: [FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md](./FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md), merged through PR #18, merge SHA `b1fa5364c75021d5f5fa02bfc4feb9075dd0d125`.
+- Acceptance contract: FE-G01 through FE-G14.
+- Current main after PR #19: `c71ad0254b046865a89aa829fc7aebe2ef5e1c78`.
+- Live application: https://manish91082-coder.github.io/gramsetu/marketplace/
+- Six workspaces / 46 tabs; 5 registration types; MP master 55 districts, 313 blocks, 445 sub-districts; catalogue 1,197 rows / 1,196 public product references.
+- Complete frontend acceptance is NOT yet passed. `production_ready=false`.
+
+### Current technical evidence
+
+1. **PR #19 merged**: service worker now uses `gramsetu-ui-v13-json-network-first`; mutable same-origin marketplace JSON is revalidated network-first, cache refreshed after success, last good copy retained offline.
+   - PR: https://github.com/manish91082-coder/manish91082-coder.github.io/pull/19
+   - Merge SHA: `c71ad0254b046865a89aa829fc7aebe2ef5e1c78`.
+   - Exact-head source QA run: [49513649859](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49513649859) — SUCCESS, **130 total tests passed across Desktop + Mobile Chromium**, zero failed.
+   - Artifact: [16865463089](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49513649859/artifacts/16865463089).
+   - Exact merge-SHA live Pages QA: run [49514653053](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49514653053) was created and pending at this checkpoint. Verify its final conclusion and deployment SHA before claiming live acceptance.
+2. **PR #17 image placeholder fix remains open**:
+   - Branch `gramsetu-ux-v3-image-review-fix-2026-12-15`, head `6e770eab69689fef5d794deae023a8d108787e15`.
+   - New test now targets the village-origin page 5 that contains generated illustrations and checks distinct non-text SVG artwork geometry plus reference-only label.
+   - Previous run [49505519117](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49505519117) failed the old page-one test. No new exact-head green run has been verified yet. Do not merge until rerun passes.
+3. **Route/action inventory**:
+   - Document: [FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md](./FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md).
+   - Audit branch source base was `0e781b7f3e3ae1fe980d95586e44637143090d92`; app/experience JS are unchanged by PR #19. Inventory is being carried into current main through route-audit PR.
+   - Source findings: duplicate workspace render ownership in `app.js` and `experience.js`; separate `roleDemo` and `opsDemo` state; no customer cart-to-checkout preview journey; every tab/control still needs expected-result certification.
+   - Route inventory is source-backed; action-by-action acceptance and human/device acceptance remain open.
+
+### Next implementation sequence
+
+- **FE-01A:** create/verify route × role × component ownership matrix; converge the duplicate workspace renderer only after exact parity tests.
+- **FE-01B:** build one shared, non-sensitive demo entity/event graph for Customer → Seller → Operations → Partner → Customer tracking, with stable demo IDs and reset/replay.
+- **FE-01C:** add the safe session-only customer cart → locality/serviceability review → checkout review → DEMO ORDER PREVIEW (not submitted) → order timeline/tracking → return/cancellation/support journey. Wishlist remains separate. Never reserve stock or initiate payment.
+- **FE-01D:** certify all primary/secondary controls and 5 registration journeys; no dead clicks, silent no-ops or success-like false confirmations.
+- **FE-02:** finish PR #17's image visual regression; verify exact-SKU/reference/illustration/pending image presentation and decoding.
+- **FE-03 onward:** finish producer/seller, partner/franchise, Operations/Admin end-to-end journey integration, accessibility, slow/offline behavior, desktop/mobile and physical device/WebKit acceptance.
+
+### Strict boundaries
+
+Do not touch `gramsetu/index.html` or the V7 image-operations workflows/manifests/queues, Neon schema/policies/migrations, authentication, production KYC, real registration submission, real prices/stock/serviceability, payments, orders, refunds, courier, email/SMS/WhatsApp or production AI during this frontend-first stage. Do not use TinyFish. Keep every demo record explicitly synthetic. Preserve the current compact layout; change it only where a tested task/usability defect proves necessary.
 
 ## New-chat startup instruction
 
