@@ -1383,3 +1383,59 @@
 .gs-customer-lifecycle-events li div{display:grid;gap:2px}
 .gs-customer-lifecycle-events li small{color:var(--gs-muted);line-height:1.45}
 @media(max-width:700px){.gs-customer-lifecycle-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.gs-customer-lifecycle-columns{grid-template-columns:minmax(0,1fr)}.gs-customer-lifecycle-events li{grid-template-columns:1fr;gap:2px}}
+
+
+/* FE-04 shared Producer → Seller draft workspace. */
+.gs-shared-draft-workspace{display:grid;gap:12px;margin-top:14px}
+.gs-shared-draft-workspace>p{font-size:12px;line-height:1.55;color:var(--gs-muted);margin:0}
+.gs-shared-draft-source{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;padding:10px;border:1px solid var(--gs-line);border-radius:10px;background:#f8fbf8}
+.gs-shared-draft-source label{grid-column:1/-1;font-size:11px;font-weight:800;color:var(--gs-blue)}
+.gs-shared-draft-source select{min-width:0}
+.gs-shared-draft-list{display:grid;gap:8px}
+.gs-shared-draft-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:9px;align-items:center;padding:10px;border:1px solid var(--gs-line);border-radius:10px;background:#fff;min-width:0}
+.gs-shared-draft-row>div:first-child{display:grid;gap:3px;min-width:0}
+.gs-shared-draft-row>div:first-child b{font-size:12px;color:var(--gs-ink);overflow-wrap:anywhere}
+.gs-shared-draft-row small{font-size:10px;color:var(--gs-muted);overflow-wrap:anywhere}
+.gs-shared-draft-editor{display:grid;gap:11px;padding:12px;border:1px solid var(--gs-line);border-radius:11px;background:#fbfcfb;min-width:0}
+.gs-shared-draft-editor h4{margin:0;font-size:13px;color:var(--gs-blue)}
+.gs-shared-draft-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.gs-shared-draft-heading>div{display:grid;gap:4px;min-width:0}
+.gs-shared-draft-heading small{font-size:10px;line-height:1.45;color:var(--gs-muted);overflow-wrap:anywhere}
+.gs-shared-draft-field{display:grid;gap:5px;min-width:0}
+.gs-shared-draft-field>span{font-size:11px;font-weight:800;color:var(--gs-ink)}
+.gs-shared-draft-field-wide{grid-column:1/-1}
+.gs-shared-draft-field input,.gs-shared-draft-field textarea,.gs-shared-draft-field select{width:100%;min-width:0}
+.gs-shared-draft-gates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.gs-shared-draft-gates span{padding:7px 8px;border:1px solid #e8e1cb;border-radius:7px;background:#fffaf0;color:#725b2c;font-size:10px;line-height:1.45;overflow-wrap:anywhere}
+.gs-shared-draft-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.gs-shared-draft-summary>span{display:grid;gap:3px;padding:8px;border:1px solid var(--gs-line);border-radius:8px;background:#fff;font-size:10px;color:var(--gs-muted);min-width:0}
+.gs-shared-draft-summary b{font-size:11px;color:var(--gs-blue);overflow-wrap:anywhere}
+.gs-shared-product-draft-summary{margin-top:10px}
+.gs-shared-draft-row .gs-action{white-space:nowrap}
+@media(max-width:700px){
+ .gs-shared-draft-source{grid-template-columns:minmax(0,1fr)}
+ .gs-shared-draft-row{grid-template-columns:minmax(0,1fr) auto}
+ .gs-shared-draft-row .gs-action{grid-column:1/-1;width:100%}
+ .gs-shared-draft-gates,.gs-shared-draft-summary{grid-template-columns:minmax(0,1fr)}
+ .gs-shared-draft-editor{padding:10px}
+}
+
+
+/* FE-04 complete source discovery and Seller evidence review. */
+.gs-shared-draft-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-width:0}
+.gs-shared-draft-search-row>.gs-action-row{justify-content:flex-end;flex-wrap:wrap}
+.gs-shared-draft-search-row input{min-width:0;width:100%}
+.gs-shared-draft-evidence-refs{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.gs-shared-draft-evidence-refs li{display:grid;grid-template-columns:minmax(130px,.8fr) minmax(0,1.2fr);gap:3px 10px;padding:8px 9px;border:1px solid var(--gs-line);border-radius:8px;background:#fff;min-width:0}
+.gs-shared-draft-evidence-refs li>span{font-size:11px;font-weight:800;color:var(--gs-ink)}
+.gs-shared-draft-evidence-refs li>b{font-size:11px;color:var(--gs-blue);overflow-wrap:anywhere;word-break:break-word}
+.gs-shared-draft-evidence-refs li>small{grid-column:2;font-size:10px;color:#805d25;overflow-wrap:anywhere}
+.gs-shared-draft-field-wide{min-width:0}
+.gs-shared-draft-editor [data-testid="seller-review-blocked-reason"]{margin:0}
+@media(max-width:620px){
+ .gs-shared-draft-search-row{grid-template-columns:minmax(0,1fr)}
+ .gs-shared-draft-search-row>.gs-action-row{justify-content:stretch}
+ .gs-shared-draft-search-row>.gs-action-row .gs-action{flex:1}
+ .gs-shared-draft-evidence-refs li{grid-template-columns:minmax(0,1fr)}
+ .gs-shared-draft-evidence-refs li>small{grid-column:1}
+}
