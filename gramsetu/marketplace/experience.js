@@ -750,6 +750,8 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
           publication: "NOT_PUBLISHED"
         },
         created_at: new Date().toISOString(),
+        local_events: [],
+        created_at: new Date().toISOString(),
         updated_at: new Date().toISOString()
       };
       journey.product_drafts.unshift(draft);
@@ -778,9 +780,14 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var journey = getCrossRoleJourney();
     var draft = getSharedProductDraft(draftId, journey);
     if (!draft) return { ok: false, message: "Shared product draft नहीं मिला; कोई data save नहीं हुआ।" };
+    state.activeProductDraftId = draft.id;
     var isActiveJourneyDraft = !!(journey.product && draft.source_reference && String(journey.product.id) === String(draft.source_reference.product_id));
+    var editorRoot = Array.prototype.slice.call(document.querySelectorAll('[data-testid="producer-shared-draft-editor"]')).find(function (node) {
+      return node.getAttribute("data-draft-id") === String(draft.id);
+    });
+    if (!editorRoot) return { ok: false, draft: draft, message: "चुने गए shared draft का exact Producer editor नहीं मिला; गलत draft में कोई field save नहीं की गई।" };
     function read(id, limit) {
-      var node = document.getElementById(id);
+      var node = editorRoot.querySelector("#" + id);
       return cleanSharedDraftText(node && node.value, limit);
     }
     var priorReview = draft.seller_review && draft.seller_review.status || "PENDING_SELLER_REVIEW";
@@ -876,12 +883,11 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     }
     draft.updated_at = new Date().toISOString();
     var draftSaveNote = "Draft " + draft.id + " revision " + draft.producer_revision + " saved in this browser session. Evidence locators remain unverified; no exact SKU, price, stock or public listing was created.";
+    draft.local_events = Array.isArray(draft.local_events) ? draft.local_events : [];
+    draft.local_events.push({ at: draft.updated_at, actor: "PRODUCER_WORKSPACE", action: "SHARED_PRODUCT_DRAFT_SAVED", status: draft.producer_draft_status, revision: draft.producer_revision, note: draftSaveNote });
+    if (draft.local_events.length > 30) draft.local_events = draft.local_events.slice(-30);
     if (isActiveJourneyDraft) {
       addCrossRoleJourneyEvent(journey, "PRODUCER_WORKSPACE", "SHARED_PRODUCT_DRAFT_SAVED", draft.producer_draft_status, draftSaveNote);
-    } else {
-      draft.local_events = Array.isArray(draft.local_events) ? draft.local_events : [];
-      draft.local_events.push({ at: draft.updated_at, actor: "PRODUCER_WORKSPACE", action: "SHARED_PRODUCT_DRAFT_SAVED", status: draft.producer_draft_status, note: draftSaveNote });
-      if (draft.local_events.length > 30) draft.local_events = draft.local_events.slice(-30);
     }
     return {
       ok: true,
@@ -1195,8 +1201,9 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       if (!linkedDraft) {
         return "Seller listing preview शुरू नहीं हुई। पहले Producer workspace में इसी catalogue reference का shared product draft बनाएं।";
       }
-      if (linkedDraft.producer_draft_status !== "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" || (linkedDraft.seller_review && linkedDraft.seller_review.status === "NEEDS_INFORMATION_PREVIEW")) {
-        return "Producer draft अभी incomplete है या Seller ने revision मांगी है। Required fields और पाँच evidence-reference locators की वास्तविक Producer resubmission तक Seller transition बंद है।";
+      var legacySellerReviewStatus = linkedDraft.seller_review && linkedDraft.seller_review.status || "PENDING_SELLER_REVIEW";
+      if (linkedDraft.producer_draft_status !== "DRAFT_READY_FOR_SELLER_REVIEW_PREVIEW" || legacySellerReviewStatus !== "PENDING_SELLER_REVIEW") {
+        return "Producer draft incomplete है या Seller disposition पहले से दर्ज है। इसी source के पाँच evidence-reference locators सहित नया Producer revision पूरा होने तक Seller transition बंद है।";
       }
     }
     if (action === "xj-ops-review") {
