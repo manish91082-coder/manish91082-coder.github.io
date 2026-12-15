@@ -378,7 +378,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       try {
         var raw = window.sessionStorage.getItem(CROSS_ROLE_JOURNEY_KEY);
         var saved = raw ? JSON.parse(raw) : null;
-        if (saved && ["gramsetu-cross-role-demo/1.0", "gramsetu-cross-role-demo/1.1", "gramsetu-cross-role-demo/1.2", "gramsetu-cross-role-demo/1.3"].indexOf(saved.schema_version) >= 0 &&
+        if (saved && ["gramsetu-cross-role-demo/1.0", "gramsetu-cross-role-demo/1.1", "gramsetu-cross-role-demo/1.2", "gramsetu-cross-role-demo/1.3", "gramsetu-cross-role-demo/1.4"].indexOf(saved.schema_version) >= 0 &&
             saved.id === "DEMO-JOURNEY-001" && saved.product &&
             typeof saved.product.id === "string" && Array.isArray(saved.events)) {
           state.crossRoleJourney = saved;
@@ -413,7 +413,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       note: note,
       at: new Date().toISOString()
     });
-    journey.schema_version = "gramsetu-cross-role-demo/1.3";
+    journey.schema_version = "gramsetu-cross-role-demo/1.4";
     journey.updated_at = new Date().toISOString();
     persistCrossRoleJourney();
   }
@@ -566,7 +566,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     });
     if (!product) return null;
     state.crossRoleJourney = {
-      schema_version: "gramsetu-cross-role-demo/1.3",
+      schema_version: "gramsetu-cross-role-demo/1.4",
       id: "DEMO-JOURNEY-001",
       stage: "REFERENCE_SELECTED",
       started_at: new Date().toISOString(),
@@ -606,6 +606,11 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
         service_model: "NOT_SELECTED", capacity: "NOT_SELECTED", scope_review_status: "NOT_REVIEWED",
         agreement_status: "NOT_ISSUED", territory_allocated: false,
         review_gates: { boundary: "PENDING_HUMAN_REVIEW", capacity: "PENDING_HUMAN_REVIEW", service_model: "PENDING_HUMAN_REVIEW", legal: "NOT_ISSUED", commercial: "PENDING_APPROVED_TERMS" }
+      },
+      ops_review: {
+        review_id: "DEMO-OPS-REVIEW-001", status: "PENDING_OPERATIONS_REVIEW",
+        disposition: "NOT_RECORDED", note: "", requested_evidence: [],
+        seller_review_status: "PENDING_SELLER_REVIEW", reviewed_at: null, held_at: null
       },
       product_drafts: [],
       events: []
