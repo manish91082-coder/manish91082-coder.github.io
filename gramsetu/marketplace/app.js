@@ -277,18 +277,13 @@ function workspaceContent(role,sub){
 }
 function workspace(r){
  const [, ,role,sub0]=r.path.split("/"),sub=sub0||"overview",m=ROLES[role];if(!m)return notFound();
- const tabs=m.tabs.map(x=>`<a class="${x[0]===sub?"active":""}" href="#/workspace/${role}/${x[0]}"><span>${x[0]==="overview"?"⌂":"•"}</span>${x[1]}</a>`).join("");
- let metrics="";
- if(role==="ops")metrics=[["Catalogue references",fmt(S.records.length),"source seed","▤"],["Verified sellers","0","कोई active seller नहीं","✓"],["Orderable SKUs","0","publication gates pending","▣"],["Live orders","0","commerce API pending","▣"],["Active partners","0","territory approval pending","⌖"],["Payments","0","gateway disabled","₹"]];
- else if(role==="seller")metrics=[["Live products","0","कोई approved listing नहीं","▤"],["उपलब्ध stock","—","inventory जुड़ा नहीं","▦"],["नए ऑर्डर","0","transaction engine बंद","▣"]];
- else if(role==="franchise")metrics=[["आवेदन","शुरू नहीं","कोई application नहीं","＋"],["स्वीकृत क्षेत्र","0","territory नहीं मिली","⌖"],["सेवा स्तर","—","agreement pending","▦"]];
- else metrics=[["लंबित आवेदन","0","demo में कोई वास्तविक आवेदन नहीं","＋"],["सक्रिय काम","0","backend pending","▣"],["हिसाब","—","payment system pending","₹"]];
+ const tabs=m.tabs.map(x=>`<a class="${x[0]===sub?"active":""}" aria-current="${x[0]===sub?"page":"false"}" href="#/workspace/${role}/${x[0]}"><span aria-hidden="true">${x[0]==="overview"?"⌂":"•"}</span>${x[1]}</a>`).join("");
  return `<div class="page-shell region-shell region-${theme()}">${header("WORKSPACE / "+role.toUpperCase(),m.title,m.intro,`<a class="secondary-button" href="#/workspaces">भूमिका बदलें</a>`)}
- <div class="workspace-layout"><aside class="workspace-side"><div class="workspace-profile"><span class="workspace-avatar">${m.icon}</span><span><b>${m.title}</b><small>डेमो · login जुड़ा नहीं</small></span></div><nav>${tabs}</nav><div style="margin-top:12px"><a class="soft-button" style="width:100%" href="#/workspaces">भूमिका बदलें ↗</a></div></aside>
- <section class="workspace-content"><div class="workspace-banner"><h2>${m.icon} ${m.title}</h2><p>${m.intro} यह अभी UI preview है; वास्तविक account और backend workflow बाद में जुड़ेंगे।</p><span class="region-tag">📍 ${esc(S.district)} · ${esc(RNAME[theme()]||RNAME.other)}</span></div>
- <div class="region-theme-card region-${theme()}"><b>अपने क्षेत्र का रूप चुनें</b><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px"><select class="field" style="max-width:260px" data-action="district" aria-label="अपने क्षेत्र का जिला चुनें">${districtOptions()}</select><span class="local-theme-note">रंग और pattern बदलेंगे, service availability नहीं।</span></div><div class="culture-pattern" style="margin-top:10px"></div></div>
- ${sub==="overview"?`<div class="dashboard-grid">${metrics.map(x=>metric(...x)).join("")}</div>`:""}
- ${workspaceContent(role,sub)}
+ <div class="workspace-layout"><aside class="workspace-side"><div class="workspace-profile"><span class="workspace-avatar">${m.icon}</span><span><b>${m.title}</b><small>डेमो · login जुड़ा नहीं</small></span></div><nav aria-label="${esc(m.title)} के कार्यक्षेत्र">${tabs}</nav><div style="margin-top:12px"><a class="soft-button" style="width:100%" href="#/workspaces">भूमिका बदलें ↗</a></div></aside>
+ <section class="workspace-content" aria-label="${esc(m.title)}">
+  <div class="workspace-banner"><h2>${m.icon} ${m.title}</h2><p>${m.intro} यह अभी UI preview है; वास्तविक account और backend workflow बाद में जुड़ेंगे।</p><span class="region-tag">📍 ${esc(S.district)} · ${esc(RNAME[theme()]||RNAME.other)}</span></div>
+  <div class="region-theme-card region-${theme()}"><b>अपने क्षेत्र का रूप चुनें</b><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px"><select class="field" style="max-width:260px" data-action="district" aria-label="अपने क्षेत्र का जिला चुनें">${districtOptions()}</select><span class="local-theme-note">रंग और pattern बदलेंगे, service availability नहीं।</span></div><div class="culture-pattern" style="margin-top:10px"></div></div>
+  <div class="workspace-loading" role="status" aria-live="polite"><span aria-hidden="true">◌</span><span>कार्य क्षेत्र का डेटा तैयार हो रहा है…</span><small>यह पृष्ठ तभी सक्रिय होगा जब catalogue और MP reference data उपलब्ध हों। कोई व्यक्तिगत जानकारी जमा नहीं हो रही है।</small></div>
  </section></div></div>`;
 }
 function simpleForm(k,title,desc){

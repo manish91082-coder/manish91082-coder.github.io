@@ -151,6 +151,59 @@ test("all six role workspaces render without pretending to authenticate", async 
   }
 });
 
+test("all 46 workspace tabs use one canonical experience renderer", async ({ page }) => {
+  await openApp(page);
+  const workspaceTabs = [
+    ["customer", ["overview", "orders", "wishlist", "addresses", "support"]],
+    ["producer", ["overview", "profile", "application", "products", "orders", "settlements", "verification"]],
+    ["seller", ["overview", "application", "products", "add-product", "inventory", "orders", "service-area", "billing"]],
+    ["partner", ["overview", "application", "delivery-application", "tasks", "coverage", "deliveries", "settlement", "training"]],
+    ["franchise", ["overview", "territories", "application", "operations", "billing", "training"]],
+    ["ops", ["overview", "verification", "catalogue", "legacy-images", "orders", "logistics", "finance", "partners", "ai", "audit", "media-review", "system"]]
+  ];
+  expect(workspaceTabs.reduce((sum, [, tabs]) => sum + tabs.length, 0)).toBe(46);
+
+  for (const [role, tabs] of workspaceTabs) {
+    for (const tab of tabs) {
+      await page.evaluate(({ role, tab }) => {
+        location.hash = "#/workspace/" + role + "/" + tab;
+      }, { role, tab });
+      await expect(page.locator(".workspace-content")).toBeVisible();
+      const workspaceHost = page.locator("#gs-workspace-experience");
+      await expect(workspaceHost).toHaveCount(1);
+      await expect(workspaceHost).toHaveAttribute("data-gs-role", role);
+      await expect(workspaceHost).toHaveAttribute("data-gs-tab", tab);
+      await expect(page.locator(".workspace-side nav a.active")).toHaveAttribute("href", "#/workspace/" + role + "/" + tab);
+      const audit = await page.evaluate(() => {
+        const content = document.querySelector(".workspace-content");
+        const host = document.querySelector("#gs-workspace-experience");
+        return {
+          experienceHosts: content ? content.querySelectorAll(":scope > #gs-workspace-experience").length : 0,
+          visibleLegacyDashboards: content ? Array.from(content.querySelectorAll(":scope > .dashboard-grid")).filter(node => !node.hidden).length : 0,
+          visibleLegacyWorkspaceBodies: content ? Array.from(content.children).filter(node =>
+            node !== content.querySelector(".workspace-banner") &&
+            node !== content.querySelector(".region-theme-card") &&
+            node !== host &&
+            !node.hidden
+          ).length : 0,
+          roleDemoRoots: host ? host.querySelectorAll(".gs-role-demo").length : 0,
+          operationsRoots: host ? host.querySelectorAll(".gs-ops-page").length : 0,
+          shellRoots: host ? host.querySelectorAll(".gs-ops-shell").length : 0,
+          duplicateIds: host ? Array.from(host.querySelectorAll("[id]")).map(node => node.id).filter((id, index, all) => all.indexOf(id) !== index) : [],
+          renderErrors: (window.__gsExperienceRenderErrors || []).filter(error => error.role === location.hash.split("/")[2] && error.sub === location.hash.split("/")[3])
+        };
+      });
+      expect(audit.experienceHosts, role + "/" + tab).toBe(1);
+      expect(audit.visibleLegacyDashboards, role + "/" + tab).toBe(0);
+      expect(audit.visibleLegacyWorkspaceBodies, role + "/" + tab).toBe(0);
+      expect(audit.shellRoots, role + "/" + tab).toBe(1);
+      expect(audit.duplicateIds, role + "/" + tab).toEqual([]);
+      expect(audit.renderErrors, role + "/" + tab).toEqual([]);
+      await expect(page.locator(".workspace-side nav a.active"), role + "/" + tab).toHaveCount(1);
+    }
+  }
+});
+
 test("legacy public application routes now resolve to the full registration wizard", async ({ page }) => {
   await openApp(page);
   for (const type of ["producer", "seller", "partner", "delivery", "franchise"]) {

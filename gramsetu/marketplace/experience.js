@@ -1087,6 +1087,8 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     });
     var host = document.createElement("div");
     host.id = "gs-workspace-experience";
+    host.setAttribute("data-gs-role", role);
+    host.setAttribute("data-gs-tab", sub);
     try {
       host.innerHTML = rolePage(role, sub);
     } catch (error) {
