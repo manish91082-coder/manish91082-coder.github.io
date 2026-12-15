@@ -1260,3 +1260,12 @@
   .gs-mp-code,.gs-mp-detail-head small,.gs-mp-detail-columns li small{font-size:9.5px!important}
   .gs-reg-payload-preview pre{font-size:9.5px!important}
 }
+
+
+/* Final mobile legibility guard: preserve 2-column density without microtype. */
+#global-search{font-size:14px!important}
+.main-nav a{font-size:12px!important;line-height:1.25!important}
+.product-info h3{font-size:14px!important;line-height:1.35!important}
+@media(max-width:390px){
+  .product-info h3{font-size:14px!important;line-height:1.35!important}
+}
