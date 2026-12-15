@@ -306,3 +306,18 @@ Next: owner-led P2-004 real Android/iOS, Safari/WebKit and manual accessibility 
 The project owner has explicitly set the complete, human-usable frontend as the first delivery goal. The canonical execution contract is [Frontend-First Completion Charter v1.0](./FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md). It supersedes the earlier suggestion to prioritize backend or procurement-model decisions first.
 
 Current phase: **FE-00 — scope lock and repository reconciliation**. Complete the six connected workspaces, safe source-backed defaults, cross-role preview journeys, correct image states, accessible/responsive behavior and exact-head Desktop/Mobile QA before starting backend execution. The current published UI remains a preview; do not describe it as live commerce. Keep `production_ready=false`.
+
+
+## Authoritative current execution — 15 December 2026
+
+**Frontend-first is the first delivery goal.** The canonical charter is [FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md](./FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md); source inventory is [FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md](./FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md). The current UI is a substantial preview, not a fully integrated real-world frontend. FE-G01..FE-G14 remain open until evidence-based completion.
+
+- Current main checkpoint after service-worker fix: `c71ad0254b046865a89aa829fc7aebe2ef5e1c78`.
+- PR #19 merged: service worker cache `gramsetu-ui-v13-json-network-first`, mutable marketplace JSON revalidation and offline fallback.
+- Source Desktop + Mobile Chromium run [49513649859](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49513649859): SUCCESS, 130 total test passes; artifact [16865463089](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49513649859/artifacts/16865463089).
+- Live Pages exact-merge-SHA QA [49514653053](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49514653053) must be checked before claiming public release verification.
+- Six workspaces / 46 tabs exist, but duplicate workspace renderer ownership, disconnected role/Operations demo state, missing cart/checkout preview and incomplete control-by-control acceptance remain P0.
+- Current image index is 1,196 public references: 98 exact-SKU QA previews, 3 manual-review previews, 1,077 category-reference candidates and 18 generated illustrations; 102 active paths, 51 decode-rejected originals quarantined. Rights-cleared = 0, seller-photo-verified = 0 and production-eligible = 0.
+- Backend, database, auth and live commerce are deliberately sequenced after frontend acceptance; `production_ready=false`.
+
+The older historical P2-004/front-end-complete paragraph above describes the previous UI release's automated test scope only. It is **not** the current project-completion status or next execution instruction.
