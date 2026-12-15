@@ -2307,6 +2307,70 @@ test("customer workspace wishlist and support previews update only session state
 });
 
 
+
+test("customer cart preview attaches to one cross-role demo lifecycle with read-only tracking, cancellation, return and support events", async ({ page }) => {
+  await openApp(page);
+  const products = await page.evaluate(async () => {
+    const data = await fetch("./catalogue-v0.5.json", { cache: "no-store" }).then(response => response.json());
+    return data.records.filter(record => record && record.id && record.category_group !== "services" && record.kind !== "service").slice(0, 2).map(record => ({ id: record.id, name: record.name }));
+  });
+  expect(products).toHaveLength(2);
+
+  for (const [index, product] of products.entries()) {
+    await page.evaluate(id => { location.hash = "#/product/" + encodeURIComponent(id); }, product.id);
+    await page.locator('[data-gs-action="cart-add-reference"]').click();
+    if (index === 0) await page.locator('[data-gs-action="cart-add-reference"]').click();
+  }
+  await page.evaluate(() => { location.hash = "#/workspace/customer/cart"; });
+  await page.locator(".gs-cart-locality [data-gs-mp-district]").selectOption("Sagar");
+  await page.locator('[data-testid="customer-cart"] [data-gs-action="cart-save-locality"]').click();
+  await page.locator('[data-testid="customer-cart"] [data-gs-action="cart-review-open"]').click();
+  await page.locator('[data-testid="demo-order-review"] [data-gs-action="cart-handoff-shared-journey"]').click();
+
+  await expect(page).toHaveURL(/#\/workspace\/customer\/orders$/);
+  const timeline = page.locator('[data-testid="customer-order-timeline"]');
+  await expect(timeline).toBeVisible();
+  await expect(timeline).toContainText("DEMO ORDER PREVIEW");
+  await expect(timeline).toContainText("NOT SUBMITTED");
+  await expect(timeline).toContainText(products[0].name);
+  await expect(timeline).toContainText(products[1].name);
+  await expect(timeline).toContainText("Sagar");
+  await expect(page.locator('[data-testid="shared-cart-preview"]')).toContainText("2 references");
+  await expect(page.locator('[data-testid="shared-cart-preview"]')).toContainText("3 units");
+
+  await page.locator('[data-testid="customer-order-timeline"] [data-gs-action="xj-customer-cancel-preview"]').click();
+  await expect(page.locator('[data-testid="cancel-preview-state"]')).toContainText("CANCELLATION_REQUEST_PREVIEW_NOT_SUBMITTED");
+
+  const transitions = [
+    ["#/workspace/producer/products", "xj-producer-draft"],
+    ["#/workspace/seller/products", "xj-seller-listing"],
+    ["#/workspace/ops/catalogue", "xj-ops-review"],
+    ["#/workspace/customer/orders", "xj-customer-request"],
+    ["#/workspace/seller/orders", "xj-seller-fulfil"],
+    ["#/workspace/partner/tasks", "xj-partner-accept"],
+    ["#/workspace/partner/tasks", "xj-partner-deliver"],
+    ["#/workspace/customer/orders", "xj-customer-track"]
+  ];
+  for (const [route, action] of transitions) {
+    await page.evaluate(value => { location.hash = value; }, route);
+    await page.locator('[data-gs-action="' + action + '"]').click();
+  }
+  await expect(page.locator('[data-testid="customer-order-timeline"]')).toContainText("TRACKING_REVIEWED_PREVIEW");
+  await page.locator('[data-testid="customer-order-timeline"] [data-gs-action="xj-customer-return-preview"]').click();
+  await expect(page.locator('[data-testid="return-preview-state"]')).toContainText("RETURN_REQUEST_PREVIEW_NOT_SUBMITTED");
+
+  await page.evaluate(() => { location.hash = "#/workspace/customer/support"; });
+  await page.locator('[data-testid="customer-order-timeline"] [data-gs-action="xj-customer-support-preview"]').click();
+  await expect(page.locator('[data-testid="support-preview-state"]')).toContainText("CUSTOMER_SUPPORT_PREVIEW_NOT_SUBMITTED");
+
+  for (const [role, tab] of [["producer","products"],["seller","products"],["ops","catalogue"],["partner","tasks"]]) {
+    await page.evaluate(value => { location.hash = value; }, "#/workspace/" + role + "/" + tab);
+    await expect(page.locator('[data-testid="shared-cart-preview"]')).toContainText(products[0].name);
+    await expect(page.locator('[data-testid="shared-cart-preview"]')).toContainText(products[1].name);
+    await expect(page.locator('[data-testid="shared-cart-preview"]')).toContainText("NOT SUBMITTED");
+  }
+});
+
 test("customer reference cart supports multi-item quantities, session persistence and non-submitted checkout review", async ({ page }) => {
   await openApp(page);
   const ids = await page.evaluate(async () => {
