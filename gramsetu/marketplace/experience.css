@@ -1898,3 +1898,21 @@
   .gs-local-profile-gates{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gs-local-profile-meta{grid-template-columns:minmax(0,1fr)}
 }
+
+/* GramSetu clean photo presentation: no text is painted over image pixels. */
+.gs-home-photo-stage .gs-photo-stage-tile:after{display:none!important}
+.hero.hero-compact .gs-home-photo-stage{height:230px!important;min-height:0!important;padding:10px!important;gap:7px!important;overflow:hidden!important}
+.gs-home-photo-stage .gs-photo-stage-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:1fr!important;gap:7px!important;min-height:0!important;height:140px!important;flex:1 1 auto!important}
+.gs-home-photo-stage .gs-photo-stage-tile{display:block!important;height:140px!important;min-height:120px!important;border-radius:10px!important;overflow:hidden!important}
+.gs-home-photo-stage .gs-photo-stage-tile img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+.gs-home-photo-stage .gs-photo-stage-foot{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;flex-wrap:nowrap!important;margin:0!important;font-size:9px!important;line-height:1.2!important;color:#eaf3ed!important}
+.gs-home-photo-stage .gs-photo-stage-foot span{display:block!important;flex:1 1 0!important;text-align:center!important;white-space:nowrap!important}
+@media(max-width:600px){
+ .hero.hero-compact .gs-home-photo-stage{height:202px!important;min-height:0!important;padding:8px!important;gap:5px!important}
+ .gs-home-photo-stage .gs-photo-stage-heading b{font-size:12px!important;line-height:1.2!important}
+ .gs-home-photo-stage .gs-photo-stage-heading span{font-size:8px!important}
+ .gs-home-photo-stage .gs-photo-stage-heading>small{font-size:7px!important;margin-top:2px!important}
+ .gs-home-photo-stage .gs-photo-stage-grid{height:112px!important;gap:4px!important}
+ .gs-home-photo-stage .gs-photo-stage-tile{height:112px!important;min-height:100px!important}
+ .gs-home-photo-stage .gs-photo-stage-foot{font-size:7px!important;gap:3px!important;line-height:1.1!important}
+}
