@@ -3016,6 +3016,85 @@ test("Producer and Seller public detail routes show not-published states and nev
   await expect(sellerDetail.locator('a[href="#/sellers"]')).toBeVisible();
 });
 
+
+test("legacy role resets replay isolated fixtures without clearing the shared journey or cart", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/MP-0001"; });
+  await page.locator('[data-gs-action="xj-start"]').click();
+  await expect(page.locator('[data-gs-journey-id="DEMO-JOURNEY-001"]')).toBeVisible();
+  await page.evaluate(() => { location.hash = "#/product/MP-0001"; });
+  await page.locator('[data-gs-action="cart-add-reference"]').click();
+
+  const sharedSnapshot = () => page.evaluate(() => ({
+    journey:sessionStorage.getItem("gramsetu.cross-role-demo-journey.v1"),
+    cart:sessionStorage.getItem("gramsetu.cart-preview.v1")
+  }));
+  expect((await sharedSnapshot()).journey).toContain("DEMO-JOURNEY-001");
+  expect((await sharedSnapshot()).cart).not.toBeNull();
+
+  // Each reset only replaces its matching roleDemo fixture.
+  await page.evaluate(() => { location.hash = "#/workspace/customer/wishlist"; });
+  const customer = page.locator('[data-role-demo="customer"]');
+  await customer.locator('[data-gs-action="ws-save-item"]').click();
+  await expect(customer).toContainText("SAVED_IN_SESSION");
+  let before = await sharedSnapshot();
+  await customer.locator('[data-testid="role-demo-reset"]').click();
+  await expect(page.locator('[data-role-demo="customer"]')).toContainText("session wishlist खाली");
+  expect(await sharedSnapshot()).toEqual(before);
+
+  await page.evaluate(() => { location.hash = "#/workspace/producer/products"; });
+  const producer = page.locator('[data-role-demo="producer"]');
+  await producer.locator('[data-gs-action="ws-product-create"]').first().click();
+  await expect(producer).toContainText("DEMO-PRODUCER-DRAFT-002");
+  before = await sharedSnapshot();
+  await producer.locator('[data-testid="role-demo-reset"]').click();
+  await expect(page.locator('[data-role-demo="producer"]')).toContainText("DEMO-PROD-DRAFT-001");
+  await expect(page.locator('[data-role-demo="producer"]')).not.toContainText("DEMO-PRODUCER-DRAFT-002");
+  expect(await sharedSnapshot()).toEqual(before);
+
+  await page.evaluate(() => { location.hash = "#/workspace/seller/inventory"; });
+  const seller = page.locator('[data-role-demo="seller"]');
+  await seller.locator('[data-gs-action="ws-stock-up"]').first().click();
+  await expect(seller).toContainText("Available: 25");
+  before = await sharedSnapshot();
+  await seller.locator('[data-testid="role-demo-reset"]').click();
+  await expect(page.locator('[data-role-demo="seller"]')).toContainText("Available: 24");
+  expect(await sharedSnapshot()).toEqual(before);
+
+  await page.evaluate(() => { location.hash = "#/workspace/partner/tasks"; });
+  const partner = page.locator('[data-role-demo="partner"]');
+  await partner.locator('[data-gs-action="ws-task-next"]').first().click();
+  await expect(partner.locator(".gs-role-record").first()).toContainText("ASSIGNED_PREVIEW");
+  before = await sharedSnapshot();
+  await partner.locator('[data-testid="role-demo-reset"]').click();
+  await expect(page.locator('[data-role-demo="partner"] .gs-role-record').first()).toContainText("QUEUED_PREVIEW");
+  expect(await sharedSnapshot()).toEqual(before);
+
+  await page.evaluate(() => { location.hash = "#/workspace/franchise/territories"; });
+  const franchise = page.locator('[data-role-demo="franchise"]');
+  await franchise.locator("#gs-franchise-capacity").selectOption("LOW_PREVIEW");
+  await franchise.locator('[data-gs-action="ws-territory-save"]').click();
+  await expect(franchise).toContainText("TERRITORY_REQUEST_PREVIEW");
+  before = await sharedSnapshot();
+  await franchise.locator('[data-testid="role-demo-reset"]').click();
+  await expect(page.locator('[data-role-demo="franchise"]')).toContainText("REQUEST_NOT_SUBMITTED");
+  expect(await sharedSnapshot()).toEqual(before);
+
+  // Operations reset is separate from all five role fixtures and the cross-role session state.
+  await page.evaluate(() => { location.hash = "#/workspace/ops/orders"; });
+  const opsOrders = page.locator('.gs-ops-page[data-ops-page="orders"]');
+  await opsOrders.locator('[data-gs-action="ops-order-exception"]').first().click();
+  await expect(opsOrders.locator("[data-ops-record]").first()).toContainText("EXCEPTION_PREVIEW");
+  before = await sharedSnapshot();
+  await page.evaluate(() => { location.hash = "#/workspace/ops/system"; });
+  await page.locator('[data-gs-action="ops-demo-reset"]').click();
+  await page.evaluate(() => { location.hash = "#/workspace/ops/orders"; });
+  await expect(page.locator('.gs-ops-page[data-ops-page="orders"] [data-ops-record="DEMO-ORDER-001"]')).toContainText("READY_FOR_PICK_PACK");
+  expect(await sharedSnapshot()).toEqual(before);
+  expect((await sharedSnapshot()).journey).toContain("DEMO-JOURNEY-001");
+  expect((await sharedSnapshot()).cart).not.toBeNull();
+});
+
 test("seller product draft, synthetic inventory and order state transitions are clickable", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/workspace/seller/add-product"; });
