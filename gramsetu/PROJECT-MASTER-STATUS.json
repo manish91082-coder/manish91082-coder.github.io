@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.24",
+  "status_version": "0.5.25",
   "status_date": "2026-12-16",
-  "overall_status": "MP-0005_PUBLIC_HTTP_AND_BYTE_QA_PASS; NEON_BACKED_1196_RECORD_MEDIA_MANIFEST_COMMITTED; STOREFRONT_EXACT_ID_CONCEPT_INTEGRATION_COMMITTED; LIVE_PAGES_AND_BROWSER_QA_PENDING; REMAINING_1195_MEDIA_PENDING; PRODUCTION_READY_FALSE",
+  "overall_status": "MP-0005_PUBLIC_READ_PASS; NEON_MEDIA_MANIFEST_1196_RECORDS; EXACT_ID_STOREFRONT_AND_OFFLINE_CACHE_INTEGRATION_COMMITTED; E2E_AND_LIVE_PAGES_QA_PENDING; 1195_MEDIA_PENDING; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -154,7 +154,10 @@
     "latest_main_sha_after_media_programme_continuity": "02b842bfefa40c65d0971ce021a733842f024337",
     "latest_main_sha_before_media_checkpoint_update": "4015af373114992fd31c086c87cf54c92afbfad6",
     "latest_media_manifest_commit": "47d81eee39c4396f5512c94e46aa09dda5eaa27e",
-    "latest_storefront_media_integration_commit": "b1fc7a34ae04e5b1ac92af75f56b4d66a4ece38e"
+    "latest_storefront_media_integration_commit": "b1fc7a34ae04e5b1ac92af75f56b4d66a4ece38e",
+    "latest_main_sha_after_media_manifest_integration": "e1e25f54a088445d8fa2df2bb92ce36258ecf803",
+    "latest_service_worker_media_cache_commit": "8d6d315081691d6c0e6ee5c2472b91b5d1b7248d",
+    "latest_media_e2e_commit": "e1e25f54a088445d8fa2df2bb92ce36258ecf803"
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -281,9 +284,9 @@
     {
       "id": "WS-IMAGE",
       "name": "Brand-free hosted product-image catalogue",
-      "status": "NEON_MP0005_PUBLIC_READ_PASS; 1196_RECORD_MANIFEST_COMMITTED; EXACT_PRODUCT_ID_STOREFRONT_INTEGRATION_COMMITTED; LIVE_RELEASE_QA_PENDING",
+      "status": "MP0005_PUBLIC_READ_PASS; 1196_RECORD_MANIFEST; EXACT_ID_STOREFRONT_AND_OFFLINE_CACHE_CODE_COMMITTED; QA_PENDING",
       "current_phase": "V2.7_MANIFEST_STOREFRONT_CANARY",
-      "next_action": "Verify Pages deployment and live MP-0005 image render with provenance; then validate 10-SKU cohort before scaling. Do not reactivate legacy V7 retries."
+      "next_action": "Finish exact-main source and live Pages browser QA; integrate only after pass. Next implement Neon source-backed Hindi descriptions into the public catalogue, then run a 10-SKU immutable canary. Do not dispatch stale V7 retries."
     },
     {
       "id": "WS-AI",
@@ -2228,7 +2231,6 @@
   "neon_media_manifest": {
     "path": "gramsetu/marketplace/product-media-manifest-v1.json",
     "schema_version": "gramsetu-product-media-manifest/1.0",
-    "source_table": "public.gramsetu_product_media_queue",
     "record_count": 1196,
     "stored_objects": 1,
     "pending_media": 1195,
@@ -2245,12 +2247,22 @@
       "height": 540,
       "sha256": "858f1108c56d85cc6a9b9f52f7534e5c85dc9ba5c480231a967a80685a15c33e"
     },
-    "storefront_integration": {
-      "path": "gramsetu/marketplace/experience.js",
-      "commit": "b1fc7a34ae04e5b1ac92af75f56b4d66a4ece38e",
-      "behavior": "loads manifest and maps only same-product GENERATED_CONCEPT assets by exact product_id",
-      "live_pages_qa": "PENDING"
+    "storefront": {
+      "experience_js_commit": "b1fc7a34ae04e5b1ac92af75f56b4d66a4ece38e",
+      "service_worker_commit": "8d6d315081691d6c0e6ee5c2472b91b5d1b7248d",
+      "cache_version": "gramsetu-ui-v17-neon-media-manifest-offline",
+      "e2e_commit": "e1e25f54a088445d8fa2df2bb92ce36258ecf803",
+      "expected_behavior": "same-product_id GENERATED_CONCEPT only; external Neon image cacheable through service worker"
     },
-    "interpretation": "MP-0005 asset is an AI-generated concept illustration, not an exact SKU photograph or seller image. Public object read is verified; storefront release is not yet live-verified."
+    "qa": {
+      "tested_sha": "e1e25f54a088445d8fa2df2bb92ce36258ecf803",
+      "pages_deployment_run": 49854585884,
+      "pages_deployment_result": "SUCCESS",
+      "source_browser_run": 49854587345,
+      "source_browser_status": "IN_PROGRESS",
+      "live_pages_browser_run": 49854587189,
+      "live_pages_browser_status": "IN_PROGRESS"
+    },
+    "interpretation": "MP-0005 is an AI-generated concept illustration, not an exact cultivar, seller or lot photograph. It is not rights-cleared or production-eligible. Remaining media stays pending."
   }
 }
