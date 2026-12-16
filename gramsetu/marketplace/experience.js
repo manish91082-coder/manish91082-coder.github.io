@@ -5,7 +5,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   "use strict";
 
   var root = document.getElementById("app-root");
-  var state = { catalogue: null, mpMaster: null, images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), dataWarnings: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0 };
+  var state = { catalogue: null, mpMaster: null, mediaManifest: null, images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), dataWarnings: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0 };
   document.addEventListener("gramsetu:catalogue-ready", function (event) {
     var catalogue = event.detail && event.detail.catalogue;
     if (catalogue && Array.isArray(catalogue.records)) {
@@ -2421,7 +2421,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var productPhotoSurface = className === "gs-product-photo";
     var exactSkuPreview = record.image_type === "SKU_QA_PASS_PREVIEW" || record.image_type === "SKU_MANUAL_REVIEW_PREVIEW";
     var generatedIllustration = record.image_type === "GENERATED_CATEGORY_ILLUSTRATION";
-    var categoryReference = record.image_type === "CATEGORY_REFERENCE" || (!exactSkuPreview && !generatedIllustration);
+    var generatedConcept = record.image_type === "NEON_GENERATED_CONCEPT";
+    var categoryReference = !generatedConcept && (record.image_type === "CATEGORY_REFERENCE" || (!exactSkuPreview && !generatedIllustration));
     var img = document.createElement("img");
     img.className = className || "gs-product-photo";
     img.setAttribute("data-image-decorative", decorativeImage ? "true" : "false");
@@ -2444,6 +2445,10 @@ function renderRoleDemo(role,sub,district,region,recs) {
       if (item.kind === "SKU_QA_PASS_PREVIEW" || item.kind === "SKU_MANUAL_REVIEW_PREVIEW") {
         node.classList.remove("gs-category-reference-only");
         node.classList.add("gs-has-legacy-photo");
+      } else if (item.kind === "GENERATED_CONCEPT") {
+        node.classList.remove("gs-category-reference-only");
+        node.classList.add("gs-generated-concept");
+        img.setAttribute("data-image-provenance", "AI_GENERATED_CONCEPT");
       } else if (item.kind === "CATEGORY_REFERENCE") {
         node.classList.add("gs-category-reference-only");
         node.classList.remove("gs-has-legacy-photo");
@@ -2482,10 +2487,12 @@ function renderRoleDemo(role,sub,district,region,recs) {
       if (!source || !source.src) return false;
       if (!productPhotoSurface) return true;
       if (source.kind === "CATEGORY_REFERENCE") return !(reservedExactImagePaths && reservedExactImagePaths[source.src]);
-      return (source.kind === "SKU_QA_PASS_PREVIEW" || source.kind === "SKU_MANUAL_REVIEW_PREVIEW") && (!source.source_sku || source.source_sku === record.id);
+      return ((source.kind === "SKU_QA_PASS_PREVIEW" || source.kind === "SKU_MANUAL_REVIEW_PREVIEW") && (!source.source_sku || source.source_sku === record.id))
+        || (source.kind === "GENERATED_CONCEPT" && source.source_sku === record.id);
     });
     var ownExactSource = eligible.find(function (source) { return (source.kind === "SKU_QA_PASS_PREVIEW" || source.kind === "SKU_MANUAL_REVIEW_PREVIEW") && (!source.source_sku || source.source_sku === record.id); });
-    var first = ownExactSource || eligible.find(function (source) { return !usedProductImagePaths || !usedProductImagePaths[source.src] || !productPhotoSurface; }) || eligible.reduce(function (leastUsed,source) {
+    var ownGeneratedConcept = eligible.find(function (source) { return source.kind === "GENERATED_CONCEPT" && source.source_sku === record.id; });
+    var first = ownExactSource || ownGeneratedConcept || eligible.find(function (source) { return !usedProductImagePaths || !usedProductImagePaths[source.src] || !productPhotoSurface; }) || eligible.reduce(function (leastUsed,source) {
       if (!leastUsed) return source;
       return (usedProductImagePaths && usedProductImagePaths[source.src] || 0) < (usedProductImagePaths && usedProductImagePaths[leastUsed.src] || 0) ? source : leastUsed;
     }, null);
@@ -3047,7 +3054,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
     fetch("./legacy-hosted-image-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("legacy image manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("Legacy image manifest unavailable:", error); return { assets: [], __unavailable: true }; }),
     fetch("./mp-administrative-master-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("MP administrative master " + r.status); return r.json(); }).catch(function (error) { console.warn("MP administrative master unavailable:", error); return null; }),
     fetch("./catalogue-image-index-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("catalogue image index " + r.status); return r.json(); }).catch(function (error) { console.warn("Catalogue image index unavailable:", error); return null; }),
-    fetch("./v26-image-candidates.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("V2.6 image candidate manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("V2.6 image candidate manifest unavailable:", error); return null; })
+    fetch("./v26-image-candidates.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("V2.6 image candidate manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("V2.6 image candidate manifest unavailable:", error); return null; }),
+    fetch("./product-media-manifest-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("Neon product media manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("Neon product media manifest unavailable:", error); return null; })
   ]).then(function (data) {
     state.catalogue = data[0];
     state.dataWarnings = [];
@@ -3056,6 +3064,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (!data[3]) state.dataWarnings.push("MP administrative master");
     if (!data[4]) state.dataWarnings.push("Catalogue image index");
     if (!data[5]) state.dataWarnings.push("V2.6 candidate manifest");
+    state.mediaManifest = data[6] && data[6].schema_version === "gramsetu-product-media-manifest/1.0" && Array.isArray(data[6].records) ? data[6] : null;
+    if (!state.mediaManifest) state.dataWarnings.push("Neon product media manifest");
     state.images = Array.isArray(data[1].assets) ? data[1].assets : [];
     state.legacyImages = Array.isArray(data[2].assets) ? data[2].assets : [];
     state.mpMaster = data[3] && data[3].schema_version === "gramsetu-mp-administrative-master/1.0" ? data[3] : null;
@@ -3064,6 +3074,16 @@ function renderRoleDemo(role,sub,district,region,recs) {
     state.v26Images = v26Data ? v26Data.assets : [];
     state.v26AggregationExceptions = v26Data && Array.isArray(v26Data.aggregation_exceptions) ? v26Data.aggregation_exceptions : [];
     state.catalogueImageBySku = Object.fromEntries((state.catalogueImageIndex && Array.isArray(state.catalogueImageIndex.records) ? state.catalogueImageIndex.records : []).map(function (x) { return [String(x.id), x]; }));
+    if (state.mediaManifest) state.mediaManifest.records.forEach(function (media) {
+      if (!media || !media.product_id || !media.image || media.image.provenance !== "AI_GENERATED_CONCEPT" || !media.image.url) return;
+      var id = String(media.product_id);
+      var record = state.catalogueImageBySku[id] || { id: id, name: media.product_name || id, name_hi: media.name_hi || media.product_name || id, sources: [] };
+      record.sources = Array.isArray(record.sources) ? record.sources.slice() : [];
+      record.sources.unshift({ kind: "GENERATED_CONCEPT", src: media.image.url, source_sku: id });
+      record.image_type = "NEON_GENERATED_CONCEPT";
+      record.name_hi = media.name_hi || record.name_hi;
+      state.catalogueImageBySku[id] = record;
+    });
     setMpAdministrativeMaster(state.mpMaster);
     state.legacyImageBySku = Object.fromEntries(state.legacyImages.filter(function (x) { return x.catalogue_match; }).map(function (x) { return [x.sku, x]; }));
     scheduleRender();
