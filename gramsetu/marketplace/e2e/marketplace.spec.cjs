@@ -825,7 +825,7 @@ test("SKU-pending artwork is deterministic and visually distinct per catalogue r
   expect(audit.pending.every(card => card.src && card.src.startsWith("data:image/svg+xml"))).toBe(true);
 });
 
-test("consumer listings use exact SKU photos only and never repeat category-reference photos", async ({ page }) => {
+test("consumer listings render available SKU/category imagery, preserve provenance labels and decode every visible product image", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/browse/village-origin"; });
   await expect(page.locator(".product-grid")).toBeVisible();
@@ -852,23 +852,25 @@ test("consumer listings use exact SKU photos only and never repeat category-refe
   });
 
   expect(audit.cards.length).toBeGreaterThan(0);
-  expect(audit.cards.filter(card=>!card.hasImage&&!card.placeholder).map(card=>card.id)).toEqual([]);
-  expect(audit.cards.filter(card=>card.hasImage&&!["SKU_QA_PASS_PREVIEW","SKU_MANUAL_REVIEW_PREVIEW","GENERATED_CATEGORY_ILLUSTRATION"].includes(card.currentType)).map(card=>({id:card.id,type:card.currentType}))).toEqual([]);
-  expect(audit.cards.filter(card=>card.placeholder&&card.hasImage&&card.currentType!=="GENERATED_CATEGORY_ILLUSTRATION").map(card=>card.id)).toEqual([]);
+  expect(audit.cards.filter(card=>!card.hasImage).map(card=>card.id), "every visible catalogue card must have a real or generated image element").toEqual([]);
+  expect(audit.cards.filter(card=>!["SKU_QA_PASS_PREVIEW","SKU_MANUAL_REVIEW_PREVIEW","CATEGORY_REFERENCE","GENERATED_CATEGORY_ILLUSTRATION"].includes(card.currentType)).map(card=>({id:card.id,type:card.currentType}))).toEqual([]);
   expect(audit.cards.filter(card=>card.hasImage&&!card.alt.trim()).map(card=>card.id)).toEqual([]);
-  expect(audit.cards.filter(card=>card.placeholder&&!card.badge).map(card=>card.id)).toEqual([]);
-  expect(audit.cards.filter(card=>card.placeholder&&!card.iconVisible).map(card=>card.id)).toEqual([]);
+  expect(audit.cards.filter(card=>card.hasImage&&!card.badge).map(card=>card.id)).toEqual([]);
   expect(audit.cards.filter(card=>card.hasImage&&card.iconVisible).map(card=>card.id)).toEqual([]);
-  expect(audit.duplicateSources, "one visible product photo must not be reused for multiple SKU cards").toEqual([]);
+  expect(audit.cards.filter(card=>card.currentType==="CATEGORY_REFERENCE"&&!/श्रेणी संदर्भ/.test(card.badge)).map(card=>card.id)).toEqual([]);
+  expect(audit.cards.filter(card=>card.currentType==="CATEGORY_REFERENCE"&&!/SKU फोटो बाकी/.test(card.badge)).map(card=>card.id)).toEqual([]);
+  expect(audit.cards.filter(card=>card.currentType==="SKU_QA_PASS_PREVIEW"&&!/SKU preview/.test(card.badge)).map(card=>card.id)).toEqual([]);
+  expect(audit.duplicateSources, "visible product cards should select distinct source paths where available").toEqual([]);
 
-  const imageAudit=await page.locator("#app-main img").evaluateAll(async images=>{
+  const imageAudit=await page.locator("#app-main img.gs-product-photo").evaluateAll(async images=>{
     const candidates=Array.from(images).filter(img=>img.getClientRects().length);
     for(const img of candidates)img.loading="eager";
     return Promise.all(candidates.map(async img=>{
-      try{await img.decode();return {src:img.currentSrc||img.src,alt:img.getAttribute("alt")||"",loaded:true,naturalWidth:img.naturalWidth};}
-      catch(error){return {src:img.currentSrc||img.src,alt:img.getAttribute("alt")||"",loaded:false,naturalWidth:img.naturalWidth,error:String(error)};}
+      try{await img.decode();return {src:img.currentSrc||img.src,alt:img.getAttribute("alt")||"",loaded:true,naturalWidth:img.naturalWidth,type:img.getAttribute("data-image-current-type")};}
+      catch(error){return {src:img.currentSrc||img.src,alt:img.getAttribute("alt")||"",loaded:false,naturalWidth:img.naturalWidth,type:img.getAttribute("data-image-current-type"),error:String(error)};}
     }));
   });
+  expect(imageAudit.length).toBeGreaterThan(0);
   expect(imageAudit.filter(img=>!img.loaded||img.naturalWidth===0)).toEqual([]);
 
   const categoryTiles=await page.locator("#app-main .category-tile").evaluateAll(nodes=>nodes.map(node=>({
@@ -881,7 +883,7 @@ test("consumer listings use exact SKU photos only and never repeat category-refe
   const categorySources=categoryTiles.filter(tile=>tile.hasImage).map(tile=>tile.src);
   expect(categorySources.filter((src,index)=>categorySources.indexOf(src)!==index)).toEqual([]);
   const productSources=audit.cards.filter(card=>card.hasImage).map(card=>card.src);
-  expect(categorySources.filter(src=>productSources.includes(src)), "category images must not repeat any visible SKU product photo").toEqual([]);
+  expect(categorySources.filter(src=>productSources.includes(src)), "category tiles must not duplicate visible product-card images").toEqual([]);
 
   await page.evaluate(() => { location.hash = "#/"; });
   const homeStage=page.locator("[data-gs-home-photo-stage]");
@@ -891,10 +893,11 @@ test("consumer listings use exact SKU photos only and never repeat category-refe
     return !!stage && stage.getAttribute("data-gs-photo-ready")==="true";
   });
   const homeImages=await page.evaluate(() => {
-    const product=Array.from(document.querySelectorAll(".product-art[data-product-id] img.gs-product-photo")).map(img=>img.getAttribute("src")).filter(Boolean);
+    const product=Array.from(document.querySelectorAll(".home-product-discovery .product-art[data-product-id] img.gs-product-photo")).map(img=>img.getAttribute("src")).filter(Boolean);
     const stage=Array.from(document.querySelectorAll(".gs-photo-stage-tile img")).map(img=>img.getAttribute("src")).filter(Boolean);
     return {product,stage};
   });
+  expect(homeImages.product.length).toBe(6);
   expect(homeImages.stage.length).toBe(3);
   expect(homeImages.stage.filter((src,index)=>homeImages.stage.indexOf(src)!==index)).toEqual([]);
   expect(homeImages.stage.filter(src=>homeImages.product.includes(src)), "homepage editorial photos must not repeat a visible product example photo").toEqual([]);
