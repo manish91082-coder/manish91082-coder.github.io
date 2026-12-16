@@ -715,3 +715,16 @@ img,svg{max-width:100%}
   .division-card{min-height:165px;padding:14px}
   .product-art{height:126px}
 }
+
+
+/* Source-backed Hindi descriptions and research-state visibility */
+.description-evidence-status{display:inline-flex;align-self:flex-start;margin:-5px 0 10px;font-size:10px;font-weight:750;line-height:1.45;color:#65746F;background:#F4F7F3;border:1px solid #E1E8E0;border-radius:8px;padding:4px 7px}
+.description-evidence-status.is-source-backed{color:#245F48;background:#EFF7F1;border-color:#D7E8DA}
+.description-evidence-status.is-needs-review{color:#845A1A;background:#FCF5E8;border-color:#F0E1C3}
+.description-evidence-status.is-research-pending{color:#66736F;background:#F5F6F4;border-color:#E6E9E5}
+.description-evidence-panel{margin:12px 0 16px;padding:12px 14px;border:1px solid #DDE8DF;border-radius:12px;background:#F7FAF7;color:#315447;font-size:12px;line-height:1.55}
+.description-evidence-panel strong{display:block;font-size:12px;color:#245F48;margin-bottom:4px}
+.description-evidence-panel p{margin:0 0 8px;color:#66736F}
+.description-evidence-links{display:flex;flex-wrap:wrap;gap:7px}
+.description-evidence-links a{font-size:11px;font-weight:750;color:#185A9D;text-decoration:underline;text-underline-offset:2px}
+.description-status-note{margin:12px 0 16px;padding:9px 11px;border:1px solid #E6E9E5;border-radius:9px;background:#F7F8F6;color:#66736F;font-size:11px;line-height:1.5}
