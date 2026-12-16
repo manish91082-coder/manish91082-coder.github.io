@@ -1111,3 +1111,39 @@ Producer/Seller directory and public-detail routes intentionally show empty / NO
 Paste this into the next GramSetu chat:
 > Continue GramSetu from the canonical repository `manish91082-coder/manish91082-coder.github.io`. First read `gramsetu/PROJECT-MASTER-CONTINUITY.md` in full, especially Section 34, then read `gramsetu/PROJECT-MASTER-STATUS.json` and GitHub issue #45. Verify current main SHA, PR #44 successor commits, Neon project `wild-glitter-21378769` main branch `br-dry-firefly-bipkh5qy`, `gramsetu_product_media_queue`, bucket `gramsetu-product-images`, and current GitHub Pages deployment/QA before changing anything. Resume exactly from “Next exact execution point”: solve Neon server-side ingest, verify MP-0005 object upload end-to-end, then process a 10-SKU cohort. Keep all counts evidence-based; no generated concept may be described as a seller photo or proof of MP origin. Update only the same master continuity file and machine status after a verified milestone. Preserve `gramsetu/index.html` as the separate operations dashboard, keep the consumer app at `gramsetu/marketplace/`, do not dispatch the stale V7 retry trigger, do not use TinyFish, and keep `production_ready=false`.
 
+
+
+## 35. MP-0005 Neon object reconciliation — 16 December 2026
+
+**Checkpoint purpose:** reconcile the stale Section 34 upload blocker against the live Neon Object Storage and queue records before proceeding to manifest publication.
+
+### Verified current state
+- Pre-checkpoint GitHub main head observed: `4015af373114992fd31c086c87cf54c92afbfad6`. Recent commits staged MP-0005 media payload parts and then removed the temporary staging files. Do not treat those temporary GitHub staging commits as the public catalogue.
+- Neon project `wild-glitter-21378769`, branch `br-dry-firefly-bipkh5qy`, database `neondb`.
+- Public-read bucket `gramsetu-product-images` now contains one listed object: `products/MP-0005/gramsetu-ai-concept-v1.webp`, size 7,114 bytes, last modified `2026-12-16T15:08:01Z`.
+- Neon queue row for MP-0005 now reports `image_status=STORED_IN_NEON`, `image_mode=GENERATED_ILLUSTRATION`, `description_status=SOURCE_BACKED`, `brand_qa_status=PASS`, `text_qa_status=PASS`, `product_match_status=CONCEPT_ONLY`, dimensions 720×540, MIME `image/webp`, byte size 7,114, and object key above.
+- Stored object SHA-256 recorded in the queue: `858f1108c56d85cc6a9b9f52f7534e5c85dc9ba5c480231a967a80685a15c33e`. This differs from the earlier local preparation hash `dd0bee4c9877d3da369b7d29fba491f436874aa0759f4a09f98ad1febfdf4280`; these are not interchangeable. Use the stored-object hash as the canonical uploaded-object digest.
+- Stable public URL recorded in the queue: `https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-product-images/products/MP-0005/gramsetu-ai-concept-v1.webp`.
+- The Hindi description has official evidence references to Balaghat District ODOP, GI Registry application 663, and APEDA. It does not assert that this specific generated image proves cultivar, seller, origin, batch or lot.
+- Queue aggregation now shows 1 `STORED_IN_NEON` image task and 1,195 `PENDING_DISCOVERY` tasks. Description states: 9 `SOURCE_BACKED` rows (including MP-0005), 2 `NEEDS_REVIEW`, and 1,185 `RESEARCH_PENDING`.
+- The bucket listing and queue metadata confirm object presence and metadata reconciliation. Anonymous public HTTP GET and an independent byte-level WebP decode/hash comparison have NOT been independently verified in this execution environment; the web fetch tool could not access the storage host. Do not claim full public-read acceptance yet.
+- Queue `published_at` is NULL. No versioned `product-media-manifest-v1.json` has been created, and MP-0005 is not yet confirmed in the consumer marketplace renderer. Do not count it as storefront-published.
+- Current image queue has advanced beyond the stale Section 34 state. Section 34's “zero objects / upload blocked” is historical and superseded by this reconciliation, while its remaining publication and end-to-end verification gates remain open.
+
+### Updated execution gates
+1. Independently verify anonymous GET for the stable public URL and decode the retrieved bytes; compare actual bytes, MIME, 720×540 dimensions and SHA-256 with the Neon queue row.
+2. Verify the exact MP-0005 queue metadata and public object are consistent; do not mark `published_at` until the manifest and live storefront are deployed and checked.
+3. Create the versioned `product-media-manifest-v1.json` from the Neon queue, with exact `product_id` keys and explicit image provenance. Include only objects that pass the public-read and metadata checks.
+4. Integrate the manifest in `gramsetu/marketplace/experience.js`, preserve the legacy image index as fallback, label MP-0005 as an AI-generated product-family concept, and keep the separate `gramsetu/index.html` operations dashboard untouched.
+5. Run exact-main source tests, deploy Pages, then live desktop/mobile image decode and cache/offline checks. Only after the one-SKU end-to-end path passes, begin the first immutable 10-SKU cohort.
+6. Continue product-specific Hindi research with claim-level evidence; do not replace the current 1,185 pending descriptions with generic category copy.
+7. Keep stale V7 retry triggers disabled, do not use TinyFish, preserve preview/production distinctions, and keep `production_ready=false`.
+
+### Current completion boundary
+- Neon object existence: VERIFIED by object listing.
+- Neon queue metadata: VERIFIED for MP-0005.
+- Public anonymous GET / byte-level decode: NOT VERIFIED.
+- Product media manifest: NOT CREATED.
+- Consumer storefront integration / live browser image: NOT VERIFIED.
+- Rights-cleared: 0; seller-photo-verified: 0; production-eligible: 0.
+- Frontend physical Android/iOS and screen-reader owner acceptance remains outstanding.
