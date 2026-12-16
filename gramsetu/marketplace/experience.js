@@ -2497,7 +2497,6 @@ function renderRoleDemo(role,sub,district,region,recs) {
         kind:"CATEGORY_REFERENCE",
         source_sku:source.source_sku || fallbackSku || "",
         source_qa:source.source_qa,
-        rights_status:source.rights_status
       });
     }
     // Build a same-category reference pool from every indexed physical candidate.
