@@ -150,7 +150,7 @@ function browse(r){
  ${notice("यह केवल catalogue reference है। इसे cart preview में रखा जा सकता है, लेकिन seller, exact sellable SKU, कीमत, stock, compliance और serviceability की पुष्टि के बिना वास्तविक checkout या payment नहीं होगा।")}</div>`;
 }
 function product(id){
- const p=productRecords().find(x=>x.id===id);if(!p)return notFound();const d=divFor(p),m=DIV[d],e=p.image_evidence||{};
+ const p=productRecords().find(x=>x.id===id);if(!p)return notFound();const d=divFor(p),m=DIV[d];
  const has=(value)=>value!==undefined&&value!==null&&String(value).trim()!=="";
  const sourceLink=has(p.source_url)&&/^https?:\/\//i.test(String(p.source_url).trim());
  const sourceName=has(p.source_name), evidenceNote=has(p.evidence_note), sourceStatus=has(p.source_status);
@@ -158,18 +158,6 @@ function product(id){
   ? `<a class="secondary-button" href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">मूल स्रोत खोलें ↗</a>`
   : `<span class="pill pending" data-provenance="source-link-missing">सीधा स्रोत लिंक उपलब्ध नहीं</span>`;
  const sourceState=sourceLink?"सीधा URL उपलब्ध":sourceName?"स्रोत का नाम उपलब्ध, URL नहीं":"स्रोत का नाम और URL दोनों उपलब्ध नहीं";
- const imageStatus=String(e.match_status||"NOT_RECORDED");
- const imageLabels={
-  AI_GENERATED_PRODUCT_CONCEPT:"AI-निर्मित product-family concept",
-  RECONCILIATION_REQUIRED:"छवि मिलान / reconciliation लंबित",
-  CC_LICENSED_PRODUCT_TYPE_PHOTO:"लाइसेंस-युक्त सामान्य product-type फोटो",
-  LICENSED_HERITAGE_REFERENCE_ONLY:"लाइसेंस-युक्त विरासत-संदर्भ चित्र",
-  SKU_MATCHED_PENDING_REVIEW:"SKU match दर्ज, समीक्षा बाकी"
- };
- const imageLabel=imageLabels[imageStatus]||"छवि स्थिति अलग से सत्यापित नहीं";
- const imageCredit=has(e.creator)?e.creator:"दर्ज नहीं";
- const imageLicense=has(e.license)?e.license:"दर्ज नहीं";
- const imageSource=has(e.source_page)?e.source_page:"दर्ज नहीं";
  const giState=p.gi_registered===true?"रिकॉर्ड में GI पंजीकरण: हाँ (स्वतंत्र जाँच जरूरी)":p.gi_registered===false?"रिकॉर्ड में GI पंजीकरण: नहीं":"GI पंजीकरण स्थिति दर्ज नहीं";
  const claims=p.is_gi_claim===true?"GI दावा मौजूद; आधिकारिक रजिस्टर से जाँच जरूरी":p.is_gi_claim===false?"रिकॉर्ड में GI दावा नहीं":"GI दावा स्थिति दर्ज नहीं";
  const truthRows=[
@@ -197,20 +185,17 @@ function product(id){
  ${notice("यह खरीदने योग्य listing नहीं है। seller, exact item, origin, अनुपालन, कीमत, stock और delivery की पुष्टि बाकी है।")}
  <div class="hero-actions"><a class="primary-button" href="#/apply/producer?product_id=${encodeURIComponent(p.id)}">मैं यह उत्पाद बनाता/बनाती हूँ</a><a class="secondary-button" href="#/apply/seller?product_id=${encodeURIComponent(p.id)}">मैं इसे बेचता/बेचती हूँ</a><button class="primary-button" type="button" data-gs-action="cart-add-reference" data-gs-product-id="${esc(p.id)}">🛒 कार्ट preview में जोड़ें</button><a class="secondary-button" href="#/workspace/customer/cart">कार्ट देखें</a><button class="secondary-button" type="button" data-gs-action="xj-start" data-gs-product-id="${esc(p.id)}">इस संदर्भ से DEMO journey शुरू करें</button><button class="secondary-button" data-action="interest">इसमें रुचि है</button></div></div></div>
  <section class="panel provenance-panel" aria-labelledby="provenance-heading" data-product-id="${esc(p.id)}">
-  <div class="panel-head"><h3 id="provenance-heading">स्रोत और प्रमाण की पारदर्शिता</h3><span class="pill pending">मानव समीक्षा बाकी</span></div>
+  <div class="panel-head"><h3 id="provenance-heading">स्रोत और प्रमाण की पारदर्शिता</h3><span class="pill pending">कैटलॉग स्रोत</span></div>
   <p class="provenance-intro">यह पैनल उपलब्ध catalogue metadata दिखाता है। किसी स्रोत का नाम या URL अपने-आप उत्पाद की वास्तविक उत्पत्ति, वर्तमान उपलब्धता, विक्रेता या प्रमाणित दावे को सिद्ध नहीं करता।</p>
   <div class="provenance-summary" aria-label="स्रोत metadata coverage">
    ${provenanceStats.map(([label,value])=>`<div class="provenance-stat"><small>${esc(label)}</small><b>${esc(value)}</b></div>`).join("")}
   </div>
   <div class="form-grid provenance-grid">
    ${truthRows.map(([label,value])=>`<div class="provenance-field"><small>${esc(label)}</small><b>${esc(value)}</b></div>`).join("")}
-   <div class="provenance-field"><small>छवि की स्थिति</small><b data-image-match-status="${esc(imageStatus)}">${esc(imageLabel)}</b></div>
-   <div class="provenance-field"><small>छवि निर्माता / श्रेय</small><b>${esc(imageCredit)}</b></div>
-   <div class="provenance-field"><small>छवि लाइसेंस</small><b>${esc(imageLicense)}</b></div>
-   <div class="provenance-field"><small>छवि का स्रोत पृष्ठ</small><b>${esc(imageSource)}</b></div>
+   <div class="provenance-field"><small>चित्र प्रस्तुति</small><b>कैटलॉग दृश्य संदर्भ</b></div>
   </div>
-  <p class="provenance-image-note">${esc(e.visual_scope||"छवि scope का विवरण उपलब्ध नहीं।")} इस चित्र को seller की वास्तविक SKU फोटो या origin proof न समझें।</p>
-  <div class="provenance-links">${sourceLinkMarkup}${has(e.source_page)&&/^https?:\/\//i.test(String(e.source_page).trim())?`<a class="secondary-button" href="${esc(e.source_page)}" target="_blank" rel="noopener noreferrer">छवि स्रोत / license देखें ↗</a>`:""}</div>
+  <p class="provenance-image-note">यह चित्र उत्पाद की खोज और दृश्य संदर्भ के लिए कैटलॉग में जोड़ा गया है।</p>
+  <div class="provenance-links">${sourceLinkMarkup}</div>
  </section>
  <section class="panel provenance-boundary"><h3>क्या अभी सत्यापित नहीं है?</h3><p>वर्तमान विक्रेता, वास्तविक SKU/बैच, उत्पादक का स्थान, origin evidence, लागू खाद्य/उत्पाद अनुपालन, कीमत, stock और delivery coverage की अलग जाँच आवश्यक है। यह catalogue reference बिक्री प्रस्ताव, GI प्रमाणपत्र या seller approval नहीं है।</p></section>
  </div>`;
