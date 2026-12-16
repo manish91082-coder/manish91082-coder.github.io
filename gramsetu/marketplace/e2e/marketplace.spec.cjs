@@ -856,8 +856,8 @@ test("nine source-backed Hindi descriptions and evidence links are joined by exa
   const backed = catalogue.records.filter(record => record.description_status === "SOURCE_BACKED");
   expect(backed).toHaveLength(9);
   expect(backed.map(record => record.id).sort()).toEqual(["CRAFT-0001","CRAFT-0002","CRAFT-0003","CRAFT-0004","CRAFT-0007","CRAFT-0008","CRAFT-0009","CRAFT-0010","MP-0005"].sort());
-  expect(backed.every(record => /[\\u0900-\\u097F]/.test(record.description_hi || ""))).toBe(true);
-  expect(backed.every(record => Array.isArray(record.description_evidence) && record.description_evidence.some(item => /^https?:\\/\\//i.test(item.url || item.source_url || "")))).toBe(true);
+  expect(backed.every(record => /[\u0900-\u097F]/.test(record.description_hi || ""))).toBe(true);
+  expect(backed.every(record => Array.isArray(record.description_evidence) && record.description_evidence.some(item => /^https?:\/\//i.test(item.url || item.source_url || "")))).toBe(true);
   await page.evaluate(() => { location.hash = "#/product/CRAFT-0001"; });
   const evidence = page.locator(".description-evidence-panel");
   await expect(evidence).toBeVisible();
