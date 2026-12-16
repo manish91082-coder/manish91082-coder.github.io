@@ -1134,6 +1134,16 @@ test("catalogue images are precached and remain available offline outside the ma
   });
   expect(reviewCacheCheck.total).toBe(12);
   expect(reviewCacheCheck.missing).toEqual([]);
+  const mediaCacheCheck=await page.evaluate(async()=>{
+    const manifest=await fetch("./product-media-manifest-v1.json",{cache:"no-store"}).then(response=>response.json());
+    const records=(manifest.records||[]).filter(record=>record.image&&record.image.url);
+    const cache=await caches.open("gramsetu-ui-v17-neon-media-manifest-offline");
+    const missing=[];
+    for(const record of records)if(!await cache.match(record.image.url))missing.push(record.product_id);
+    return {total:records.length,missing,first:records[0]||null};
+  });
+  expect(mediaCacheCheck.total).toBe(1);
+  expect(mediaCacheCheck.missing).toEqual([]);
   await page.context().setOffline(true);
   let offline;
   try {
