@@ -20,7 +20,7 @@
 - PR #39 exact-head QA: run [49701606379](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49701606379), 174 Chromium Desktop/Mobile + 6 WebKit Desktop/Mobile passed; artifact [16956126066](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49701606379/artifacts/16956126066).
 - Exact-main Pages deployment for this SHA: run [49702756976](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702756976), SUCCESS.
 - Exact-deployed Live Pages QA: run [49702760152](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152), **28/28 passed** across Desktop and Mobile; artifact [16955489587](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152/artifacts/16955489587).
-- Main full-source QA run [49702760183](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183) is the exact-SHA final source check. Its final status must be read from GitHub before this release is called fully source-certified.
+- Main full-source QA run [49702760183](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183) passed 174 Chromium Desktop/Mobile + 6 WebKit, artifact [16956186816](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183/artifacts/16956186816).
 
 The public Producer/Seller directory and detail routes are implemented, but correctly remain empty/not-published because no consented, verified, human-approved public profile data exists. The local Producer/Seller workspace drafts are never exposed publicly. Five role-demo fixture resets and the separate Operations reset are deterministic and preserve the shared Customer cart and `DEMO-JOURNEY-001`.
 
@@ -40,9 +40,9 @@ The customer cart and order timeline are linked into the shared demo lifecycle. 
 
 ### Remaining completion sequence
 
-1. **FE-07 — route/control certification (active):** verify all 17 public/dynamic route families, all 47 workspace tabs, all five registration journeys, every visible interactive control, accessible names, explicit action contracts, valid links, form labels and tap-target dimensions. Extend automated Axe coverage to every workspace tab.
-2. **FE-08 — accessibility and real-world conditions:** finish contrast, keyboard/focus, screen-reader and Devanagari checks; offline/slow-network, error/recovery and performance validation; physical Android/iOS and Safari/WebKit.
-3. **FE-09 — owner acceptance:** complete owner-led task walkthroughs against FE-G01..FE-G14 and record acceptance. This step cannot be replaced by automated browser tests.
+1. **FE-07 — automated route/control certification: ACCEPTED.** 20 public/dynamic route families, 47 workspace tabs and five registration journeys are inventoried; visible control names/actions/links/labels/touch dimensions and automated Axe checks are green.
+2. **FE-08 — automated accessibility/resilience: ACCEPTED.** Chromium + WebKit, offline/slow-network, catalogue retry/recovery, degraded optional-manifest and Help navigation checks are green. Physical Android/iOS and actual screen-reader use remain owner-led.
+3. **FE-09 — owner acceptance: OPEN.** Complete [OWNER-ACCEPTANCE-CHECKLIST-v1.0.md](./OWNER-ACCEPTANCE-CHECKLIST-v1.0.md) on real devices and record findings/owner decision. Automated browser tests cannot replace this.
 
 Truthful image boundary remains unchanged: rights-cleared = 0, seller-photo-verified = 0, production-eligible = 0. Exact-SKU preview, category-reference, generated illustration and pending states must remain distinct. No authentication, secure intake, database write, live price/stock, checkout/payment, actual order, dispatch, settlement or production notification is enabled.
 
@@ -215,9 +215,9 @@ Do not enable payment or create a real order in this frontend-only phase.
 4. **FE-04 Producer/Seller:** product family → exact SKU → variant/specification → media evidence → listing draft → seller review/inventory readiness, all demo-only.
 5. **FE-05 Partner/Delivery and Franchise:** shared tasks, coverage/capacity, collection/handover/exception and territory/agreement-readiness previews.
 6. **FE-06 Operations/Admin:** shared queues, linked cases, reviewer rationale, timelines, logistics/finance readiness and audit/reset.
-7. **FE-07 route/control certification:** 17 public/dynamic route families, 47 workspace tabs, five registrations, all primary/secondary controls, errors, empty states and recovery.
-8. **FE-08 real-world conditions:** offline/slow network, performance, keyboard/focus, Hindi/Devanagari, reduced motion, touch, physical devices and WebKit.
-9. **FE-09 owner acceptance and frontend sign-off.** Only after FE-G01..FE-G14 acceptance and a separate approval may backend planning start.
+7. **FE-07 route/control certification (merged):** 20 public/dynamic routes, 47 tabs, five registration journeys and all-tab control contracts; exact-main source QA is green.
+8. **FE-08 accessibility/resilience automation (merged):** Axe, WebKit, offline/slow network, focus/reduced-motion and retry/recovery coverage; manual physical-device/screen-reader work remains with FE-G13.
+9. **FE-09 owner acceptance:** complete the owner checklist and accept FE-G01..FE-G14. Only after that may a separate backend proposal be prepared.
 
 
 ## 7. Definition of audit completion
@@ -247,7 +247,7 @@ This section supersedes older execution notes that predate the shared journey an
 - **Merge-SHA Pages deployment:** [run 49526329518](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526329518) SUCCESS on exact SHA `c2072f79626242a0964fec35c44621b341982f60`.
 - **Exact-main source QA:** [run 49526332487](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332487), SUCCESS with 138/138 passed; artifact [16870899790](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332487/artifacts/16870899790).
 - **Exact-deployed-live Pages QA:** [run 49526332646](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332646), exact deployment and public asset smoke-check passed; Desktop + Mobile browser suite was SUCCESS with 138/138 passed; artifact [16870899790](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332487/artifacts/16870899790).
-- **Current frontend surface:** 6 workspaces / 47 tabs (Customer 6, Producer 7, Seller 8, Partner 8, Franchise 6, Operations/Admin 12); 17 public/dynamic route families; 5 five-step registration journeys; MP administrative master 55 districts / 313 blocks / 445 sub-districts.
+- **Current frontend surface:** 6 workspaces / 47 tabs (Customer 6, Producer 7, Seller 8, Partner 8, Franchise 6, Operations/Admin 12); 20 public/dynamic route families; 5 five-step registration journeys; MP administrative master 55 districts / 313 blocks / 445 sub-districts.
 - **Cart boundary:** catalogue reference IDs + requested quantities + district/block/sub-district preference only, in browser `sessionStorage`; separate from wishlist; no authorised offer/price/live stock/serviceability, no reservation, no actual order or payment. Review is explicitly `DEMO ORDER PREVIEW · NOT SUBMITTED`.
 - **Next execution:** connect cart references into the PR23 shared session-only journey; implement Customer event timeline/tracking/cancel/return/support; then complete Producer/Seller and Partner/Franchise/Operations workflows and all-controls matrix.
 - **Never enable:** backend/API/DB writes, authentication, real registration/KYC intake, live price/stock/serviceability, checkout/payment, actual order, payout/refund, courier, notification or production AI in this frontend phase. Keep `production_ready=false`.
@@ -267,7 +267,7 @@ This section supersedes older execution notes that predate the shared journey an
 - Generic `roleDemo` and `opsDemo` preview stores remain separate outside the defined shared journey. Six workspaces / 47 tabs exist, but all task queues and every control are not yet fully integrated/certified.
 - Next FE-04: Producer product-family → exact-SKU/variant → specifications → source/media evidence → draft readiness; Seller receives the same stable draft ID for listing review and synthetic inventory/quote readiness. All states remain synthetic and session-only.
 - Then FE-05 Partner/Delivery + Franchise, FE-06 Operations/Admin, FE-07 route/control matrix, FE-08 accessibility/offline/slow-network and human-condition validation, FE-09 owner acceptance.
-- Five registration journeys; MP LGD 55 districts / 313 blocks / 445 sub-districts; 17 public/dynamic route families. Frontend completion remains unaccepted; `production_ready=false`.
+- Five registration journeys; MP LGD 55 districts / 313 blocks / 445 sub-districts; 20 public/dynamic route families. Automated release is accepted; owner FE-G13/FE-G14 acceptance remains open; `production_ready=false`.
 - Do not start backend/API/database/auth/real KYC/live price/stock/serviceability/orders/payments/refunds/notifications/courier or production AI until FE-G01..FE-G14 are accepted. Preserve `gramsetu/index.html` and V7 image-operations workflows.
 
 
@@ -303,13 +303,13 @@ The active branch `gramsetu-fe07-route-control-cert-v1` adds a control audit acr
 - Inputs, selects and textareas have a programmatic label.
 - Visible action targets satisfy a minimum desktop/mobile dimension check.
 
-The branch also expands the Axe WCAG 2.1 A/AA scan from a representative subset to all 47 workspace tabs plus the existing public, registration and product-context routes. Exact branch QA has not yet run; do not count these added checks as passed until the full Desktop + Mobile workflow is green.
+The branch also expands the Axe WCAG 2.1 A/AA scan from a representative subset to all 47 workspace tabs plus the existing public, registration and product-context routes. These control and Axe scans are now merged on main and accepted by exact-main QA run 49702760183 (174 Chromium + 6 WebKit passed).
 
 ### 7.2 Readability and device affordances under test
 
 The FE-07/FE-08 CSS increment preserves the compact product-grid and information-density design while raising task-critical explanatory text, form labels, tables and workspace actions. Workspace mobile form controls are set to 16px text and at least 44px height; workspace actions use larger mobile touch targets. Visible keyboard focus receives a high-contrast outline, and reduced-motion preferences suppress workspace animations/transitions.
 
-These CSS changes are implementation candidates until the exact branch browser suite proves they preserve layout, form behavior, no-horizontal-overflow and accessibility.
+These readability, focus, reduced-motion and touch-size changes are merged and covered by the exact-main Chromium/WebKit suite; manual device and assistive-technology acceptance remains open.
 
 ### 7.3 Manual acceptance that remains required
 
