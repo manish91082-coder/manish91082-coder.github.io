@@ -43,7 +43,9 @@ async function cacheCatalogueImages(cache){
       const request=new Request(href,{method:"GET",credentials:target.origin===self.location.origin?"same-origin":"omit",mode:target.origin===self.location.origin?"same-origin":"no-cors"});
       if(await cache.match(request))return true;
       const response=await fetch(request);
-      if(!response.ok)return false;
+      // Cross-origin no-cors image requests resolve as opaque responses. They are
+      // intentionally cacheable for <img> rendering even though response.ok is false.
+      if(!response.ok&&response.type!=="opaque")return false;
       await cache.put(request,response.clone());
       return true;
     }catch(error){return false;}
