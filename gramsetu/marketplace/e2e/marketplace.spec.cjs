@@ -2946,7 +2946,7 @@ test("public Producer and Seller directories stay empty until consent, verificat
   await expect(sellers).toHaveAttribute("data-directory-state", "EMPTY_UNTIL_CONSENTED_VERIFIED_RECORDS");
   await expect(sellers).toContainText("कोई consented और verified seller profile प्रकाशित नहीं है");
   await expect(sellers.locator('a[href="#/apply/seller"]')).toBeVisible();
-  await expect(sellers).toContainText("यह frontend में दिखाने योग्य consented, verified और प्रकाशित profile record उपलब्ध नहीं है");
+  await expect(sellers).toContainText("इस frontend में दिखाने योग्य consented, verified और प्रकाशित profile record उपलब्ध नहीं है");
 });
 
 test("Producer and Seller local profile drafts remain unpublished and never appear in public directories", async ({ page }) => {
