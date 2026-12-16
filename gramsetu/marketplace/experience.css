@@ -757,7 +757,7 @@
 .product-toolbar{margin-top:12px;padding:10px 12px;border-radius:12px;gap:10px}.product-toolbar h2{font-size:18px;margin:1px 0 2px}.product-toolbar p{font-size:10px}.filter-tools{gap:6px}.search-field{min-width:210px}.filter-select{min-width:130px}.field,.select-field{min-height:36px;padding:7px 10px;font-size:11.5px;border-radius:9px}.result-line{margin:7px 2px;font-size:10.5px}.locality-coverage-note{font-size:10px;line-height:1.4;margin:3px 0}
 .product-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:9px}.product-card{border-radius:12px;box-shadow:0 2px 9px rgba(23,63,107,.045)}.product-art{height:132px;aspect-ratio:auto;min-height:0}.product-art .art-icon{font-size:37px}.product-art .art-label{left:7px;bottom:6px;font-size:9px;padding:3px 6px}.product-art .ref-label{right:7px;top:7px;font-size:8px;padding:3px 6px}
 .product-info{padding:8px 9px;gap:0}.product-meta{font-size:9px;line-height:1.3}.product-info h3{font-size:12.5px;line-height:1.35;margin:5px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}.product-info p{font-size:10.5px;line-height:1.35;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}.status-pending{font-size:9px;padding:3px 6px;gap:4px}.product-actions{padding-top:6px;margin-top:6px;gap:4px}.product-actions small{font-size:9px;line-height:1.25}.product-actions a{font-size:10px}
-.product-art.gs-has-product-photo{background:#f2f4ef}.product-art.gs-has-product-photo:before{display:none}.product-art.gs-has-product-photo .art-icon{display:none}.product-art .gs-product-photo{position:absolute;inset:0;width:100%;height:100%;padding:6px;object-fit:contain;background:transparent;z-index:1}.product-art.gs-has-product-photo[data-image-match-type="CATEGORY_REFERENCE"] .gs-product-photo{object-fit:cover;opacity:.96}.product-art.gs-has-product-photo .art-label{z-index:3}.gs-photo-preview-label{position:absolute;left:6px;top:6px;z-index:4;max-width:calc(100% - 12px);padding:3px 5px;border-radius:6px;background:rgba(23,63,107,.91);color:#fff;font-size:7.5px;font-weight:800;line-height:1.2}.product-art.gs-has-product-photo .ref-label{display:none}
+.product-art.gs-has-product-photo{background:#f2f4ef}.product-art.gs-has-product-photo:before{display:none}.product-art.gs-has-product-photo .art-icon{display:none}.product-art .gs-product-photo{position:absolute;inset:0;width:100%;height:100%;padding:4px;object-fit:contain!important;opacity:1!important;background:#fff;z-index:1}.product-art.gs-has-product-photo[data-image-match-type="CATEGORY_REFERENCE"] .gs-product-photo{object-fit:contain!important;opacity:1!important}.product-art.gs-has-product-photo .art-label,.product-art.gs-has-product-photo .ref-label,.gs-photo-preview-label{display:none!important}
 .category-tile .cat-icon:has(.gs-category-photo){overflow:hidden;padding:0;background:#f4f5ee}.category-tile .gs-category-photo{display:block;width:100%;height:100%;object-fit:cover;border-radius:9px}.division-card .gs-division-photo{height:92px;flex:0 0 92px;position:relative;overflow:hidden;margin:-14px -14px 9px;border-radius:13px 13px 0 0;background:#e9eee7}.division-card .gs-division-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .hero{max-width:1680px;padding:18px clamp(12px,1.8vw,26px) 12px;gap:18px;grid-template-columns:1.02fr .98fr}.hero-copy{padding:4px 0}.hero h1{font-size:clamp(30px,3.6vw,48px);line-height:1.12;margin:11px 0 9px}.hero-lead{font-size:13px;line-height:1.55}.hero-actions{gap:7px;margin-top:13px}.hero-actions .primary-button,.hero-actions .secondary-button,.hero-actions .soft-button{min-height:36px;padding:7px 11px;font-size:11px}.hero-meta{gap:10px;margin-top:12px;font-size:10px}
 .gs-home-photo-stage{min-height:280px!important;padding:14px!important;gap:9px!important;border-radius:16px!important}.gs-photo-stage-heading span{font-size:9px}.gs-photo-stage-heading b{font-size:16px}.gs-photo-stage-grid{gap:7px}.gs-photo-stage-tile{min-height:158px;border-radius:10px}.gs-photo-stage-tile span{font-size:12px;margin:0 8px}.gs-photo-stage-tile small{font-size:8px;margin:3px 8px 8px}.gs-photo-stage-tile em{font-size:7px;margin:0 8px 8px}.gs-photo-stage-foot{font-size:8px}
@@ -1148,7 +1148,7 @@
 .product-art .gs-product-photo[data-image-current-type="GENERATED_CATEGORY_ILLUSTRATION"]{
   object-fit:contain!important;padding:13px!important;background:linear-gradient(145deg,#f4f7ef,#f7ead9)!important;
 }
-.product-art .gs-photo-preview-label{font-size:9px!important;line-height:1.25!important;max-width:calc(100% - 14px)!important}
+.product-art .gs-photo-preview-label{display:none!important}
 .product-meta{font-size:10px!important;line-height:1.35!important}
 .product-info h3{font-size:13.5px!important;line-height:1.36!important;margin:5px 0 5px!important}
 .product-info p{font-size:11.5px!important;line-height:1.45!important;margin:0 0 7px!important}
@@ -1178,7 +1178,7 @@
   .field,.select-field{font-size:13px!important;min-height:40px!important}
   .product-art .art-label{font-size:9px!important}
   .product-art .ref-label{font-size:9px!important}
-  .product-art .gs-photo-preview-label{font-size:8.5px!important}
+  .product-art .gs-photo-preview-label{display:none!important}
   .product-art.gs-category-reference-only .gs-category-reference-label{font-size:8.5px!important}
   .category-tile b{font-size:11.5px!important}
   .category-tile small{font-size:9.5px!important}
@@ -1244,10 +1244,10 @@
 .product-info p{font-size:11.5px!important}
 .product-meta{font-size:10px!important}
 .product-actions small{font-size:10px!important}
-.product-art .gs-photo-preview-label{font-size:9.5px!important;line-height:1.3!important}
+.product-art .gs-photo-preview-label{display:none!important}
 @media(max-width:760px){
   .product-art .art-label,.product-art .ref-label{font-size:9.5px!important}
-  .product-art .gs-photo-preview-label,.gs-photo-preview-label{font-size:9.5px!important}
+  .product-art .gs-photo-preview-label,.gs-photo-preview-label{display:none!important}
   .gs-category-reference-label{font-size:9.5px!important}
   .gs-photo-stage-tile span{font-size:10px!important}
   .gs-photo-stage-tile small,.gs-photo-stage-tile em,.gs-photo-stage-foot{font-size:9.5px!important}
