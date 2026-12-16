@@ -1028,3 +1028,86 @@ Producer/Seller directory and public-detail routes intentionally show empty / NO
 
 **Owner-controlled next gate:** complete `gramsetu/marketplace/OWNER-ACCEPTANCE-CHECKLIST-v1.0.md` on actual Android/TalkBack and iPhone/Safari/VoiceOver or equivalent hardware; record findings and owner acceptance. FE-G13/FE-G14 remain open until that evidence is recorded. `production_ready=false`.
 
+
+
+## 34. Per-product media + researched Hindi catalogue programme — live execution checkpoint (16 December 2026)
+
+**Owner directive:** Give every public product a product-appropriate, clean image and a useful product-specific Hindi description. Search credible reusable image sources first; when no suitable photo is found, create a clearly labelled SKU-specific AI concept image. Store image binaries in Neon Object Storage, metadata and evidence in Neon Postgres, and expose stable product URLs to the published consumer marketplace. Do not misrepresent generated concepts as seller photos or verified regional-origin evidence.
+
+### Canonical repositories, URLs and files
+- Repository: https://github.com/manish91082-coder/manish91082-coder.github.io
+- Current code baseline after PR #44: `8423305e6d9f6541a0eff6771adeff7680b30220`.
+- Consumer marketplace: https://manish91082-coder.github.io/gramsetu/marketplace/
+- Separate image-operations dashboard: https://manish91082-coder.github.io/gramsetu/ (preserve `gramsetu/index.html`; do not replace it).
+- Master chat continuity: `gramsetu/PROJECT-MASTER-CONTINUITY.md` (this file, append a numbered section after each meaningful execution).
+- Machine project status: `gramsetu/PROJECT-MASTER-STATUS.json`.
+- Consumer catalogue: `gramsetu/marketplace/catalogue-v0.5.json`.
+- Existing image index: `gramsetu/marketplace/catalogue-image-index-v1.json`.
+- Existing storefront image renderer: `gramsetu/marketplace/experience.js`.
+- Project execution tracker: GitHub issue [#45](https://github.com/manish91082-coder/manish91082-coder.github.io/issues/45).
+
+### Verified baseline and what the numbers actually mean
+- Canonical catalogue has 1,197 source records: 1,196 public product records and one service-only record excluded from per-product media work.
+- The 1,196 products span 16 category groups.
+- Existing catalogue image index v2.7: 127 exact-SKU visual QA files, 257 product-name reference assignments and 812 generated category illustrations.
+- Reconciliation found only 127 unique paths among the 384 records with a source. The 257 reference assignments use 88 unique reference paths; assignments are reused across products. Do not report these as 257 distinct photographs.
+- The remaining 812 product records have no mapped source in the index. The existing renderer draws category-identity SVG illustrations for them. That is visual coverage, not 812 individually stored product images.
+- PR #44 added one exact-SKU visual for KBR-06-016, corrected the FRD-044 sesame-oil category/description and updated index counters. It merged to the current main SHA above.
+- Exact SHA Pages deployment run `49783223874` SUCCESS; exact-main source browser run `49783226617` SUCCESS; live Pages browser run `49783226714` SUCCESS (28 critical-path checks).
+- Neon project: `wild-glitter-21378769`, database `neondb`, default branch `br-dry-firefly-bipkh5qy` (region ap-southeast-1).
+- Neon public-read bucket `gramsetu-product-images` exists and had zero objects when checked. Existing review buckets remain distinct.
+- Additive table `public.gramsetu_product_media_queue` was created through a branch-tested migration and applied to Neon main. It tracks image discovery/storage/publication, image mode, product/source evidence, hash/dimensions/bytes, and separate Hindi-description research state.
+- Canonical public products were seeded into this queue: 1,196 rows, all 1,196 image tasks initially PENDING_DISCOVERY and all 1,196 description tasks initially RESEARCH_PENDING. Service-only row excluded.
+- Existing `gramsetu_image_candidates`, `gramsetu_media_assets`, `gramsetu_media_batches`, `gramsetu_selected_scope_skus`, `gramsetu_project_continuity` and `gramsetu_public_dashboard_snapshot` are legacy image-factory/review ledgers. Do not overwrite them or treat remote candidates as stored/published assets.
+- A first SKU-specific generated visual was created for MP-0005 (Balaghat Chinnor Rice) as a generic long-grain rice product-family concept. It is 720x540 WebP, 19,970 bytes, SHA-256 `dd0bee4c9877d3da369b7d29fba491f436874aa0759f4a09f98ad1febfdf4280`. This image does not prove Chinnor cultivar, Balaghat origin, seller, batch or lot.
+- Direct upload of MP-0005 from the current execution environment to Neon Storage failed because the storage endpoint could not be resolved from that runtime. A presigned URL was generated, but an URL issuance is not an upload. MP-0005 is NOT in the Neon bucket, NOT in the public media manifest and NOT published in HTML. Do not claim otherwise.
+- GitHub issue #45 records the work plan and acceptance gates: P0 canonical baseline; P1 Neon image ingestion; P2 photo discovery; P3 generated fallback; P4 researched Hindi descriptions; P5 storefront manifest integration; P6 QA/release; P7 backend/commercial stages after frontend-first acceptance.
+
+### Architecture and implementation contract
+
+**Canonical data flow:** catalogue record → product-specific research/source discovery → candidate evidence and rejection history → clean photo OR unique AI concept → normalized 4:3 WebP → Neon public-read Object Storage → Neon metadata row in `gramsetu_product_media_queue` → generated versioned `product-media-manifest-v1.json` → exact product-ID mapping in the consumer renderer → deployed Pages build → browser image/description QA.
+
+- Binaries belong in Neon Object Storage, not Postgres rows. Postgres stores immutable object key, stable public URL, MIME type, byte size, 720x540 dimensions, SHA-256, source page/file, creator/licence, image type, brand/text QA, product relevance, description text/evidence and publication state.
+- Use immutable versioned object keys. Never overwrite a public object in place and rely on caches to refresh.
+- Use the existing `gramsetu-product-images` public-read bucket only for public consumer-ready preview assets. Keep sensitive or not-yet-publishable originals in private staging.
+- Neon Object Storage is S3-compatible. Neon Function runtime credentials can be used server-side. Never place S3 credentials, Neon connection strings or signed upload URLs into the public HTML or chat. Use a server-side ingestion bridge; verify object listing and anonymous HTTP GET after upload.
+- Integrate by exact `product_id` only. Do not do fuzzy matching in the browser. Keep `catalogue-image-index-v1.json` as a compatibility fallback while moving approved preview/concept files to the new manifest.
+- Product cards and details should use a consistent 4:3 frame (720x540 WebP), `object-fit: cover` or a documented product-specific contain treatment, lazy loading, async decode, accessible Hindi alt text, broken-image fallback and service-worker freshness/offline tests.
+- Distinguish visual provenance in the UI: exact-SKU QA preview, licensed product-type photograph, generated product-family concept and pending image. A product-type photograph must not claim local district origin.
+- No product may silently inherit the same generic photo as unrelated products. If a photo is not relevant enough, create an individual concept image or show a truthful pending state.
+
+### Product-image and description policy
+1. Search reliable sources for actual product-form images first. Retain source page and direct file URL, creator and explicit reuse licence where available.
+2. Reject visible brand names/logos, text, labels, watermarks, infographics, editorial banners, unrelated products, wrong material/form, duplicates, non-product page images and weak semantic matches.
+3. If a suitable photo is unavailable, generate a distinct product-family concept: 4:3, 720x540 WebP, clean neutral/studio setting, product prominent, no words, no labels, no brand/logo/watermark. Label it AI-generated concept, not a photograph or proof.
+4. Research each description using credible primary/official sources where possible. Store evidence URLs. Write product-specific Hindi, not one repeated category template. Cover identity, known form/material/ingredients, ordinary use, handling/care/storage where supported.
+5. Never invent grade, variety, formulation, nutrition/health benefit, certification, GI claim, producer, locality of manufacture, dimensions, pack quantity, price, availability or stock. Mark unknown values as unverified and defer to the verified seller/product record.
+
+### Phased execution and acceptance gates
+- **P1 Neon ingestion bridge:** implement a server-side route/worker that can reliably upload binaries using Neon Function-injected credentials (or a secure GitHub Actions hand-off with scoped secrets). First finish MP-0005 upload. Verify listed object key, anonymous HTTP GET, WebP decode, byte size, dimensions and SHA-256 against the database row. Until all checks pass, count zero ingested assets.
+- **P2 photo discovery:** create immutable 10–20-SKU cohorts from Neon pending queue; run source queries with strict source/licence/form filtering; store all source candidates and rejection reasons idempotently. Do not dispatch old paused V7 retry triggers.
+- **P3 generated fallback:** every no-match SKU gets a unique 720x540 product-family concept image; store as `GENERATED_ILLUSTRATION`, never as seller photo. No blanket category image reuse.
+- **P4 Hindi research:** enrich all 1,196 descriptions using source-backed claims; maintain claim-level evidence and keep unknown seller/spec/origin/price fields explicit.
+- **P5 storefront integration:** publish `product-media-manifest-v1.json` from Neon queue; map exact IDs in `experience.js`; retain honest provenance labels, responsive dimensions and service-worker manifest freshness.
+- **P6 release QA:** assert all 1,196 IDs have one queue row; every published image URL resolves and decodes; file is 720x540 WebP; SHA matches; no forbidden text/brand/watermark; duplicate/reuse review passes; each Hindi description is source-backed or explicitly marked pending. Run exact-main Chromium Desktop/Mobile + WebKit, deploy exact SHA, then live Pages asset/image tests.
+- **P7 later stages:** authentication/RLS, private evidence intake, seller/origin verification, live offers/prices/stock/serviceability, orders/payments/refunds, delivery/logistics, notification/support and production AI remain separate later phases. Do not start before frontend-first owner acceptance and the corresponding security/legal/commercial gates.
+- Physical Android/iOS, TalkBack/VoiceOver and human task acceptance remain owner-controlled frontend gates. Automated browser QA does not substitute for them.
+
+### Current execution point — 16 December 2026
+- PR #44 is merged and exact-main Pages, source and live critical-path QA all passed at SHA `8423305e6d9f6541a0eff6771adeff7680b30220`.
+- Neon media queue is applied and seeded: 1,196 products. No newly produced image has been successfully ingested into Neon yet.
+- MP-0005 generated concept exists locally and passed the 720x540 WebP/hash preparation step; Neon storage upload is BLOCKED by runtime DNS/network resolution. It is not published.
+- GitHub issue #45 is the implementation task ledger.
+- Keep production readiness false; existing marketplace remains a frontend/session-only preview.
+
+### Next exact execution point
+1. Solve server-side Neon image ingestion (Neon Function runtime with storage credentials, or a secure GitHub Actions bridge). Do not use public secrets or expose credentials.
+2. Complete MP-0005 upload and verify object listing + anonymous GET + exact SHA/size/dimensions + Neon queue row.
+3. Only after the one-SKU round trip passes, run the first 10-SKU image discovery/generation cohort.
+4. In the same release cycle, publish the versioned manifest, wire exact SKU URLs into consumer HTML, verify service-worker/cache behavior and live browser image loads.
+5. Update this file and `PROJECT-MASTER-STATUS.json` after every meaningful completed milestone. A failed or blocked operation must remain recorded as blocked, not silently skipped.
+
+### New-chat continuation prompt and exact reading order
+Paste this into the next GramSetu chat:
+> Continue GramSetu from the canonical repository `manish91082-coder/manish91082-coder.github.io`. First read `gramsetu/PROJECT-MASTER-CONTINUITY.md` in full, especially Section 34, then read `gramsetu/PROJECT-MASTER-STATUS.json` and GitHub issue #45. Verify current main SHA, PR #44 successor commits, Neon project `wild-glitter-21378769` main branch `br-dry-firefly-bipkh5qy`, `gramsetu_product_media_queue`, bucket `gramsetu-product-images`, and current GitHub Pages deployment/QA before changing anything. Resume exactly from “Next exact execution point”: solve Neon server-side ingest, verify MP-0005 object upload end-to-end, then process a 10-SKU cohort. Keep all counts evidence-based; no generated concept may be described as a seller photo or proof of MP origin. Update only the same master continuity file and machine status after a verified milestone. Preserve `gramsetu/index.html` as the separate operations dashboard, keep the consumer app at `gramsetu/marketplace/`, do not dispatch the stale V7 retry trigger, do not use TinyFish, and keep `production_ready=false`.
+
