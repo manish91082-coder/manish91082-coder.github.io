@@ -11,7 +11,7 @@
 - PR #39 expanded live Pages smoke coverage for public-profile privacy and role-reset isolation. Exact PR QA [49701606379](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49701606379): **174 Chromium + 6 WebKit passed**, artifact [16956126066](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49701606379/artifacts/16956126066).
 - Exact-main Pages deployment [49702756976](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702756976): **SUCCESS** for SHA `2d5dbd50797a4137d782c0c2cc7df3db0086e83f`.
 - Exact-deployed Live Pages QA [49702760152](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152): **28/28 passed** across Desktop + Mobile; artifact [16955489587](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152/artifacts/16955489587).
-- Exact-main full source QA [49702760183](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183) was in progress when this checkpoint was written. Re-fetch its final status and artifact before calling source QA accepted or closing FE-G14.
+- Exact-main full source QA [49702760183](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183) passed **174 Chromium Desktop/Mobile + 6 WebKit**, artifact [16956186816](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183/artifacts/16956186816).
 
 ### Current application scope
 
@@ -58,13 +58,13 @@ PR #33 connects Operations/Admin to the shared schema `gramsetu-cross-role-demo/
 ### Current execution phase: FE-07 route/control certification
 
 Active branch: `gramsetu-fe07-route-control-cert-v1`. Base: `288f0c66808bea222e4b38cf94735551b7785980`.  
-The branch adds:
+The merged FE-07/FE-08 increment provides:
 - Control naming/action/link/label/touch-size inspection for every one of the 47 workspace tabs.
 - Axe WCAG 2.1 A/AA scan across all 47 workspace tabs plus the existing public, registration and product-context routes.
 - Mobile workspace form controls with 16px text and 44px minimum height; larger touch-safe workspace actions.
 - Visible keyboard-focus treatment, reduced-motion handling and readable task-critical text without replacing the existing compact marketplace layout.
 
-**Current FE-07 functional test checkpoint:** `bbe75f26c97ca4c989e9d394946c3e06b7aaf228`; following commits update continuity documents only. FE-07 exact-head QA has not yet run. Do not describe it as passed, merged or live.
+**Historical FE-07 functional-branch checkpoint:** `bbe75f26c97ca4c989e9d394946c3e06b7aaf228`. That feature branch was later superseded and merged through PR #34; FE-07/FE-08 are now included in the accepted main release above and the exact-main suite is green.
 
 ### Immediate execution sequence
 
