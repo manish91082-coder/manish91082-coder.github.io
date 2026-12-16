@@ -1,0 +1,131 @@
+name: GramSetu Legacy Image Visual Audit
+
+on:
+  push:
+    branches: [gramsetu-image-visual-audit-20261216]
+    paths:
+      - .github/workflows/gramsetu-legacy-image-visual-audit.yml
+
+permissions:
+  contents: write
+
+jobs:
+  contact-sheets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --quiet Pillow
+      - name: Build image contact sheets from the canonical legacy manifest
+        run: |
+          python - <<'PY'
+          import json, os, math, textwrap
+          from collections import defaultdict
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+          root = Path(".")
+          manifest_path = root / "gramsetu/marketplace/legacy-hosted-image-manifest.json"
+          data = json.loads(manifest_path.read_text(encoding="utf-8"))
+          assets = data.get("assets", [])
+
+          by_path = {}
+          for row in assets:
+              rel = row.get("github_repo_path") or ""
+              if not rel:
+                  continue
+              full = root / rel
+              if not full.is_file():
+                  continue
+              bucket = by_path.setdefault(rel, [])
+              bucket.append(row)
+
+          rows = []
+          unreadable = []
+          for rel, records in sorted(by_path.items()):
+              try:
+                  im = Image.open(root / rel)
+                  im.load()
+                  im = im.convert("RGB")
+              except Exception as e:
+                  unreadable.append({"path": rel, "error": str(e), "skus": [r.get("sku") for r in records]})
+                  continue
+              rows.append((rel, records, im))
+
+          out = root / "gramsetu/visual-audit-temp"
+          out.mkdir(parents=True, exist_ok=True)
+          cols, per_page = 4, 32
+          tile_w, image_h, caption_h = 220, 150, 66
+          rows_per_page = per_page // cols
+          page_count = math.ceil(len(rows) / per_page)
+          font = ImageFont.load_default()
+
+          index = []
+          for page in range(page_count):
+              batch = rows[page*per_page:(page+1)*per_page]
+              canvas = Image.new("RGB", (cols*tile_w, rows_per_page*(image_h+caption_h)), "white")
+              draw = ImageDraw.Draw(canvas)
+              for n, (rel, records, im) in enumerate(batch):
+                  x = (n % cols) * tile_w
+                  y = (n // cols) * (image_h + caption_h)
+                  thumb = ImageOps.contain(im, (tile_w-12, image_h-12))
+                  canvas.paste(thumb, (x+(tile_w-thumb.width)//2, y+(image_h-thumb.height)//2))
+                  draw.rectangle((x, y, x+tile_w-1, y+image_h-1), outline="#9aa3aa", width=1)
+                  labels = []
+                  for r in records[:3]:
+                      labels.append(f"{r.get('sku','?')} B:{r.get('brand_qa','?')} F:{r.get('product_form_qa','?')}")
+                  if len(records) > 3:
+                      labels.append(f"+{len(records)-3} more SKU matches")
+                  title = records[0].get("title") or records[0].get("catalogue_name") or ""
+                  labels.append(title[:44])
+                  yy = y + image_h + 3
+                  for line in labels[:3]:
+                      draw.text((x+5, yy), line, fill="#111111", font=font)
+                      yy += 15
+                  index.append({"page": page+1, "path": rel, "skus": [r.get("sku") for r in records], "title": title})
+              canvas.save(out / f"contact-sheet-{page+1:02d}.jpg", "JPEG", quality=88, optimize=True)
+
+          summary = {
+              "manifest_assets": len(assets),
+              "existing_unique_image_paths": len(by_path),
+              "browser_decodable_by_pillow": len(rows),
+              "pillow_unreadable": len(unreadable),
+              "brand_qa_pass_rows": sum(r.get("brand_qa") == "PASS" for r in assets),
+              "product_form_qa_pass_rows": sum(r.get("product_form_qa") == "PASS" for r in assets),
+              "both_qa_pass_rows": sum(r.get("brand_qa") == "PASS" and r.get("product_form_qa") == "PASS" for r in assets),
+              "contact_sheet_count": page_count,
+              "unreadable": unreadable,
+              "index": index
+          }
+          (out / "audit-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+          md = [
+              "# GramSetu Legacy Image Visual Audit",
+              "",
+              f"- Manifest rows: {len(assets)}",
+              f"- Unique image paths: {len(by_path)}",
+              f"- Pillow-decodable files: {len(rows)}",
+              f"- Pillow-unreadable files: {len(unreadable)}",
+              f"- Contact sheets: {page_count}",
+              "",
+              "Each tile caption identifies source SKU and the prior QA flags. Caption text is not part of the image itself.",
+              ""
+          ]
+          for p in range(page_count):
+              md.append(f"## Sheet {p+1:02d}")
+              md.append(f"![Contact sheet {p+1:02d}](contact-sheet-{p+1:02d}.jpg)")
+              md.append("")
+          (out / "README.md").write_text("\n".join(md), encoding="utf-8")
+          print(json.dumps({k:v for k,v in summary.items() if k not in ("index","unreadable")}, indent=2))
+          PY
+      - name: Commit visual audit contact sheets to the temporary branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gramsetu/visual-audit-temp
+          git commit -m "chore(gramsetu): generate temporary legacy image visual audit sheets"
+          git push origin HEAD:gramsetu-image-visual-audit-20261216
