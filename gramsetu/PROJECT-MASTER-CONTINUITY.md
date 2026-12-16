@@ -1156,3 +1156,15 @@ Paste this into the next GramSetu chat:
 - It uses no secrets, makes no database writes and does not change image publication state.
 - No Actions run was returned for the workflow commit at this checkpoint. Therefore public GET, byte-level integrity and image-header checks remain PENDING until the workflow actually executes and passes.
 - The workflow file is committed on main; the next verified checkpoint must record the actual run ID, conclusion and output. Do not infer success from workflow-file creation.
+
+
+## 37. 16 December 2026 — Neon public-read PASS, manifest v1 and storefront integration
+
+- The dedicated GitHub Actions run **49853174782** (GramSetu Neon Media Public Read QA) completed SUCCESS on main. Its job log proves anonymous HTTP GET **200**, `image/webp`, 7,114 bytes, RIFF/WEBP signature, 720×540 dimensions and SHA-256 `858f1108c56d85cc6a9b9f52f7534e5c85dc9ba5c480231a967a80685a15c33e`. Public-read gate is PASS, not pending.
+- Neon `public.gramsetu_product_media_queue` was queried in product_id order: exactly **1,196 rows**, not truncated. Counts: 1 `STORED_IN_NEON` / `GENERATED_ILLUSTRATION`, 1,195 `PENDING_DISCOVERY`; descriptions: 9 `SOURCE_BACKED`, 1,185 `RESEARCH_PENDING`, 2 `NEEDS_REVIEW`.
+- MP-0005 is the sole stored media object. Its `product_match_status=CONCEPT_ONLY`; `brand_qa_status=PASS`; `text_qa_status=PASS`; description `SOURCE_BACKED`; `published_at=NULL`. Do not describe it as an exact cultivar, seller or lot photograph, and do not count it as rights-cleared or production-eligible.
+- Created `gramsetu/marketplace/product-media-manifest-v1.json` from all 1,196 Neon queue rows, one record per exact `product_id`. Commit: `47d81eee39c4396f5512c94e46aa09dda5eaa27e`. The manifest carries explicit pending states, object metadata, description status and evidence. Only MP-0005 has a non-null image object.
+- Updated `gramsetu/marketplace/experience.js` to fetch the versioned manifest and overlay same-ID `GENERATED_CONCEPT` image sources only for the matching product card. The concept is prioritized ahead of category references but remains distinct from exact-SKU photo classes. Commit: `b1fc7a34ae04e5b1ac92af75f56b4d66a4ece38e`.
+- **Next execution gate:** verify exact-main GitHub Pages deployment, then browser-test the live marketplace and confirm MP-0005 image appears on its own product only, with no unrelated SKU mapping. Inspect mobile/desktop and service-worker cache. Only after that, run a 10-SKU immutable canary; do not dispatch stale V7 retries or broad image waves.
+- Keep all 1,195 other media rows pending until actual objects exist and are validated. Keep rights-cleared, seller-photo-verified and production-eligible at zero. `production_ready=false`.
+- Machine status: `PROJECT-MASTER-STATUS.json` version 0.5.24. Latest manifest commit `47d81eee39c4396f5512c94e46aa09dda5eaa27e`; storefront integration commit `b1fc7a34ae04e5b1ac92af75f56b4d66a4ece38e`.
