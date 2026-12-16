@@ -20,7 +20,7 @@ The current frontend release is merged to `main` at `2d5dbd50797a4137d782c0c2cc7
 - PR #39: [49701606379](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49701606379), 174 Chromium Desktop/Mobile + 6 WebKit Desktop/Mobile passed.
 - Pages deployment for main SHA `2d5dbd5…`: [49702756976](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702756976), SUCCESS.
 - Live Pages QA: [49702760152](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152), 28/28 Desktop/Mobile checks passed.
-- Full main-source QA for the same SHA: [49702760183](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183); final status must be confirmed before calling the exact main release source-certified.
+- Full main-source QA for the same SHA: [49702760183](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183), 174 Chromium Desktop/Mobile + 6 WebKit passed; artifact [16956186816](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183/artifacts/16956186816).
 
 The remaining owner-controlled gate is FE-G13: physical Android/iOS, actual TalkBack/VoiceOver or equivalent screen-reader use, and owner-led human task/usability walkthroughs. The executable checklist is [OWNER-ACCEPTANCE-CHECKLIST-v1.0.md](./OWNER-ACCEPTANCE-CHECKLIST-v1.0.md). Automated tests do not replace this physical acceptance. Public Producer/Seller directories remain honestly empty until real consented, verified and human-approved profile records exist. All preview state remains local/session-only; `production_ready=false`.
 
@@ -336,7 +336,7 @@ All blockers must be reconciled against current GitHub main and active PRs. Do n
 **Current accepted main SHA:** `2d5dbd50797a4137d782c0c2cc7df3db0086e83f`.  
 **Merged product milestones:** FE-06 Operations/Admin (PR #33), FE-07 route/control (PR #34), FE-08 offline/recovery/WebKit (PR #35 and PR #36 recovery hotfix), FE-09C public Producer/Seller profile surfaces and scoped demo reset (PR #38), and live Pages smoke expansion (PR #39).
 
-**Automated release evidence:** PR #38 exact-head 174 Chromium + 6 WebKit passed (run 49696151953); PR #39 exact-head 174 Chromium + 6 WebKit passed (run 49701606379); Pages deployment for current main succeeded (run 49702756976); exact deployed Live Pages QA passed 28/28 (run 49702760152). Full exact-main source QA is run 49702760183; confirm its final successful status and artifact before closing FE-G14.
+**Automated release evidence:** PR #38 exact-head 174 Chromium + 6 WebKit passed (run 49696151953); PR #39 exact-head 174 Chromium + 6 WebKit passed (run 49701606379); Pages deployment for current main succeeded (run 49702756976); exact deployed Live Pages QA passed 28/28 (run 49702760152). Full exact-main source QA run 49702760183 passed 174 Chromium + 6 WebKit; artifact 16956186816.
 
 **Only remaining frontend acceptance action:** FE-G13 owner-led physical Android/iOS, TalkBack/VoiceOver or equivalent screen-reader, contrast/focus, Hindi/Devanagari readability and real-user task walkthrough. Use `OWNER-ACCEPTANCE-CHECKLIST-v1.0.md`; record findings and owner decision. Public Producer/Seller detail routes must remain unpublished when no consented, verified and approved profile exists. Role-demo reset isolation is covered by E2E tests; legacy synthetic fixtures remain separate from the canonical shared journey by design.
 
