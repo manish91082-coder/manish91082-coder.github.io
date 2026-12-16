@@ -2496,7 +2496,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
           && (!source.source_sku || source.source_sku === record.id);
       });
       first = eligible.find(function (source) {
-        return !usedProductImagePaths || !usedProductImagePaths[source.src] || !productPhotoSurface;
+        var exactMatchForThisRecord = (source.kind === "SKU_QA_PASS_PREVIEW" || source.kind === "SKU_MANUAL_REVIEW_PREVIEW")
+          && (!source.source_sku || source.source_sku === record.id);
+        return exactMatchForThisRecord || !usedProductImagePaths || !usedProductImagePaths[source.src] || !productPhotoSurface;
       }) || eligible[0] || null;
       if (first) {
         setCandidate(first);
@@ -2531,7 +2533,19 @@ function renderRoleDemo(role,sub,district,region,recs) {
   function decorateCatalogueProductImages() {
     if (!state.catalogueImageBySku) return;
     var usedProductImagePaths = Object.create(null);
-    document.querySelectorAll(".product-art[data-product-id]").forEach(function (node) {
+    var productNodes = Array.prototype.slice.call(document.querySelectorAll(".product-art[data-product-id]"));
+    // Reserve every exact-SKU preview visible on this page before assigning category
+    // references, so an earlier reference card cannot consume a later SKU's own photo.
+    productNodes.forEach(function (node) {
+      var record = state.catalogueImageBySku[node.getAttribute("data-product-id")];
+      if (!record || !Array.isArray(record.sources)) return;
+      var exactSource = record.sources.find(function (source) {
+        return (source.kind === "SKU_QA_PASS_PREVIEW" || source.kind === "SKU_MANUAL_REVIEW_PREVIEW")
+          && (!source.source_sku || source.source_sku === record.id) && source.src;
+      });
+      if (exactSource) usedProductImagePaths[exactSource.src] = true;
+    });
+    productNodes.forEach(function (node) {
       var record = state.catalogueImageBySku[node.getAttribute("data-product-id")];
       if (record) appendCatalogueImage(node, record, "gs-product-photo", usedProductImagePaths);
     });
