@@ -1065,11 +1065,42 @@ test("every public catalogue SKU has a resolvable image candidate", async ({ pag
   expect(newlyQuarantined.every(x=>x.type==="CATEGORY_REFERENCE"&&x.primary===x.expected&&x.failed&&x.failed.length>0)).toBe(true);
 });
 
+test("storefront image renderer release rotates the service-worker cache and precaches the updated bundle", async ({ page }) => {
+  await openApp(page);
+  await page.waitForLoadState("networkidle");
+  await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
+  const result=await page.evaluate(async()=>{
+    const cacheName="gramsetu-ui-v14-storefront-image-rendering";
+    const registration=await navigator.serviceWorker.ready;
+    const cache=await caches.open(cacheName);
+    const experience=await cache.match("./experience.js");
+    const source=experience?await experience.text():"";
+    const swResponse=await fetch("./sw.js",{cache:"no-store"});
+    const swText=swResponse.ok?await swResponse.text():"";
+    return {
+      active:!!registration.active,
+      newCache:await caches.has(cacheName),
+      oldCache:await caches.has("gramsetu-ui-v13-json-network-first"),
+      experienceCached:!!experience,
+      rendererMarker:source.includes("GRAMSETU_STOREFRONT_IMAGE_RENDERER_V1_2026-12-16"),
+      serviceWorkerVersion:swText.includes('const CACHE="gramsetu-ui-v14-storefront-image-rendering";')
+    };
+  });
+  expect(result).toEqual({
+    active:true,
+    newCache:true,
+    oldCache:false,
+    experienceCached:true,
+    rendererMarker:true,
+    serviceWorkerVersion:true
+  });
+});
+
 test("mutable marketplace JSON manifests revalidate network-first and fall back offline", async ({ page }) => {
   await openApp(page);
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
-  const cacheName = "gramsetu-ui-v13-json-network-first";
+  const cacheName = "gramsetu-ui-v14-storefront-image-rendering";
   const manifestUrl = new URL("./catalogue-image-index-v1.json", page.url()).href;
 
   // Replace the real manifest cache entry with a deliberately stale response.
@@ -1160,7 +1191,7 @@ test("catalogue images are precached and remain available offline outside the ma
     const index=await indexResponse.json();
     const urls=[...new Set((index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src)).filter(Boolean))]
       .map(source=>new URL(source,location.href).href);
-    const cache=await caches.open("gramsetu-ui-v13-json-network-first");
+    const cache=await caches.open("gramsetu-ui-v14-storefront-image-rendering");
     const missing=[];
     for(const url of urls){if(!await cache.match(url))missing.push(url);}
     return {
@@ -1175,7 +1206,7 @@ test("catalogue images are precached and remain available offline outside the ma
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
-    const cache=await caches.open("gramsetu-ui-v13-json-network-first");
+    const cache=await caches.open("gramsetu-ui-v14-storefront-image-rendering");
     const urls=(manifest.assets||[]).map(asset=>new URL(asset.file,location.href).href);
     const missing=[];
     for(const url of urls)if(!await cache.match(url))missing.push(url);
