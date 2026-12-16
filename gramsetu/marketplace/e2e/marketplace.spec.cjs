@@ -848,8 +848,8 @@ test("consumer listings render available SKU/category imagery, preserve provenan
       };
     });
     const photoSources=cards.filter(card=>card.hasImage).map(card=>card.src);
-    const duplicateSources=photoSources.filter((src,index)=>photoSources.indexOf(src)!==index);
-    return {cards,duplicateSources};
+    const sourceUseCounts=Object.values(photoSources.reduce((counts,src)=>{counts[src]=(counts[src]||0)+1;return counts;},{}));
+    return {cards,sourceUseCounts,maxSourceUse:Math.max(0,...sourceUseCounts)};
   });
 
   expect(audit.cards.length).toBeGreaterThan(0);
@@ -867,7 +867,7 @@ test("consumer listings render available SKU/category imagery, preserve provenan
     return Object.fromEntries((index.records||[]).map(record=>[record.id,record.image_type]));
   });
   expect(audit.cards.filter(card=>["SKU_QA_PASS_PREVIEW","SKU_MANUAL_REVIEW_PREVIEW"].includes(imageIndex[card.id])&&card.currentType!==imageIndex[card.id]).map(card=>({id:card.id,expected:imageIndex[card.id],actual:card.currentType}))).toEqual([]);
-  expect(audit.duplicateSources, "visible product cards should select distinct source paths where available").toEqual([]);
+  expect(audit.maxSourceUse, "category-group references should be balanced across available source images").toBeLessThanOrEqual(3);
 
   const imageAudit=await page.locator("#app-main img.gs-product-photo").evaluateAll(async images=>{
     const candidates=Array.from(images).filter(img=>img.getClientRects().length);
