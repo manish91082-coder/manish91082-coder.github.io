@@ -1147,3 +1147,12 @@ Paste this into the next GramSetu chat:
 - Consumer storefront integration / live browser image: NOT VERIFIED.
 - Rights-cleared: 0; seller-photo-verified: 0; production-eligible: 0.
 - Frontend physical Android/iOS and screen-reader owner acceptance remains outstanding.
+
+
+## 36. Read-only public-object verification workflow added — 16 December 2026
+
+- Added `.github/workflows/gramsetu-neon-media-public-read.yml` in commit `0215b600b8fabf4c4f1c453eb1303fe28e2b6015`.
+- The workflow performs a read-only anonymous GET of the MP-0005 public object and checks HTTP success, `Content-Type: image/webp`, exact byte count 7,114, RIFF/WEBP signature, 720×540 dimensions and SHA-256 `858f1108c56d85cc6a9b9f52f7534e5c85dc9ba5c480231a967a80685a15c33e`.
+- It uses no secrets, makes no database writes and does not change image publication state.
+- No Actions run was returned for the workflow commit at this checkpoint. Therefore public GET, byte-level integrity and image-header checks remain PENDING until the workflow actually executes and passes.
+- The workflow file is committed on main; the next verified checkpoint must record the actual run ID, conclusion and output. Do not infer success from workflow-file creation.
