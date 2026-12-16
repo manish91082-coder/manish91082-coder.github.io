@@ -902,6 +902,11 @@ test("catalogue images follow product-name matches and display cleanly with Hind
       invalidSources:records.flatMap(record => (record.sources || []).filter(source => !source.src || !["SKU_QA_PASS_PREVIEW","CATEGORY_REFERENCE"].includes(source.kind)).map(source => ({id:record.id,source}))),
       sourcePaths:[...new Set(records.flatMap(record => (record.sources || []).map(source => source.src)).filter(Boolean))],
       sourceQualityIssues:records.flatMap(record => (record.sources || []).filter(source => source.brand_qa !== "PASS" || source.product_form_qa !== "PASS" || source.visible_text_or_brand !== false).map(source => ({id:record.id,source}))),
+      exactSkuFilenameMismatches:records.filter(record => record.image_type === "SKU_QA_PASS_PREVIEW" && (record.sources || []).some(source => source.source_sku !== record.id || decodeURIComponent(String(source.src || "").split("/").pop().replace(/\\.[^.]+$/, "")) !== record.id)).map(record => record.id),
+      crossGroupReferences:records.filter(record => record.image_type === "CATEGORY_REFERENCE" && (record.sources || []).some(source => { const sourceRecord = (catalogue.records || []).find(item => item.id === source.source_sku); return !sourceRecord || sourceRecord.category_group !== record.category_group; })).map(record => record.id),
+      missingSpecificMatchFeatures:records.filter(record => record.image_type === "CATEGORY_REFERENCE" && (record.sources || []).some(source => !Array.isArray(source.matched_features) || source.matched_features.length === 0)).map(record => record.id),
+      forbiddenVisualSourceIds:["KBR-01-014","KBR-01-033","CRAFT-0002","MP-0097","KBR-03-001","KBR-06-001","KBR-06-002","KBR-06-006","KBR-06-011","KBR-06-017","KBR-06-019","KBR-06-020","OPP-0092"],
+      forbiddenVisualSourceReferences:records.flatMap(record => (record.sources || []).filter(source => ["KBR-01-014","KBR-01-033","CRAFT-0002","MP-0097","KBR-03-001","KBR-06-001","KBR-06-002","KBR-06-006","KBR-06-011","KBR-06-017","KBR-06-019","KBR-06-020","OPP-0092"].includes(source.source_sku)).map(source => ({id:record.id,sourceSku:source.source_sku}))),
       nonHindiNames:products.filter(record => !/[\u0900-\u097F]/.test(record.name_hi || "")).map(record => record.id),
       nonHindiDescriptions:products.filter(record => !/[\u0900-\u097F]/.test(record.description_hi || "") || (record.description_hi || "").length < 70).map(record => record.id),
     };
@@ -923,6 +928,10 @@ test("catalogue images follow product-name matches and display cleanly with Hind
   expect(audit.missing).toEqual([]);
   expect(audit.invalidSources).toEqual([]);
   expect(audit.sourceQualityIssues).toEqual([]);
+  expect(audit.exactSkuFilenameMismatches).toEqual([]);
+  expect(audit.crossGroupReferences).toEqual([]);
+  expect(audit.missingSpecificMatchFeatures).toEqual([]);
+  expect(audit.forbiddenVisualSourceReferences).toEqual([]);
   expect(audit.nonHindiNames).toEqual([]);
   expect(audit.nonHindiDescriptions).toEqual([]);
   const failures = [];
