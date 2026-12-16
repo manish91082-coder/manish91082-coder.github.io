@@ -2374,20 +2374,44 @@ function renderRoleDemo(role,sub,district,region,recs) {
   }
 
   function categoryImageSvg(record) {
-    // Missing product photographs use deterministic SKU-specific reference artwork,
-    // not the same generic image repeated across unrelated catalogue records.
+    // Generated visual fallback: family-shaped vector illustration, never text or a logo.
     var label = String(record.category || "उत्पाद संदर्भ").slice(0, 30);
-    var title = String(record.name || record.id || "GramSetu").slice(0, 34);
+    var title = String(record.name_hi || record.name || record.id || label).slice(0, 48);
     var seedText = String(record.id || record.name || label);
     var seed = 0;
     for (var si = 0; si < seedText.length; si++) seed = (seed * 31 + seedText.charCodeAt(si)) >>> 0;
     var hue = [38, 74, 112, 151, 184, 218, 266, 304][seed % 8];
     var angle = seed % 360;
-    var radius = 74 + (seed % 34);
+    var radius = 68 + (seed % 34);
     var x = 290 + ((seed >>> 4) % 140);
     var y = 165 + ((seed >>> 9) % 75);
     var accent = "hsl(" + hue + " 42% 42%)";
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#edf3eb"/></linearGradient><pattern id="grain" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="' + accent + '" opacity=".12"/></pattern></defs><rect width="720" height="520" fill="url(#bg)"/><rect width="720" height="520" fill="url(#grain)"/><path d="M0 350 Q180 310 360 350 T720 350 V520 H0Z" fill="' + accent + '" opacity=".08"/><g transform="translate(' + x + ' ' + y + ') rotate(' + angle + ')"><circle r="' + radius + '" fill="' + accent + '" opacity=".12"/><circle r="' + (radius - 15) + '" fill="none" stroke="' + accent + '" stroke-width="3" stroke-dasharray="17 11"/><path d="M-82 18 Q-25 -75 50 -18 Q92 28 18 70 Q-52 88 -82 18Z" fill="' + accent + '" opacity=".82"/><path d="M-42 5 Q0 -35 42 8 Q12 48 -28 42Z" fill="#fffdf7" opacity=".76"/></g><path d="M70 110 C125 40 220 52 255 115 C188 190 105 188 70 110Z" fill="' + accent + '" opacity=".12"/></svg>';
+    var identity = (title + " " + label + " " + String(record.category_group || "")).toLowerCase();
+    var art = "";
+    if (/kadaknath|poultry|chicken|egg|मुर्ग|कड़कनाथ|अंडा|कुक्कुट|मांस/.test(identity)) {
+      art = '<path d="M-38 42 Q-65 10 -35 -22 Q-10 -58 22 -28 Q58 -15 40 24 Q25 58 -10 51Z" fill="' + accent + '"/><path d="M-4 -31 Q20 -61 47 -42 Q37 -16 12 -9Z" fill="#fffdf7"/><circle cx="22" cy="-19" r="4" fill="#173f6b"/><path d="M38 -12 L63 -3 L39 5Z" fill="#d69a45"/><path d="M-20 48 L-26 70 M12 48 L18 70" stroke="' + accent + '" stroke-width="7" stroke-linecap="round"/>';
+    } else if (/dairy|milk|curd|yogurt|paneer|ghee|butter|cheese|lassi|दूध|दही|पनीर|घी|मक्खन|मलाई|छाछ|खोया|मावा|आइसक्रीम|कुल्फी/.test(identity)) {
+      art = '<path d="M-25 -70 H25 L25 -48 L43 -25 V53 Q43 70 26 70 H-26 Q-43 70 -43 53 V-25 L-25 -48Z" fill="' + accent + '"/><path d="M-22 -48 H22 L34 -26 H-34Z" fill="#fffdf7" opacity=".95"/><rect x="-29" y="-8" width="58" height="34" rx="9" fill="#fffdf7" opacity=".92"/><path d="M-16 9 Q0 -7 16 9" stroke="' + accent + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    } else if (/textile|fabric|cloth|handloom|saree|stole|दुपट्टा|हथकरघा|वस्त्र|कपड़ा|साड़ी|प्रिंट|बुनाई|शिल्प/.test(identity)) {
+      art = '<path d="M-48 -58 L-18 -73 L0 -47 L18 -73 L48 -58 L68 50 Q30 72 -68 50Z" fill="' + accent + '"/><path d="M-38 -40 L38 38 M-45 -10 L15 50 M-15 -55 L55 15 M-55 22 L-5 72 M-22 -48 L-22 56 M0 -45 L0 62 M22 -48 L22 56 M44 -37 L44 52" stroke="#fffdf7" stroke-width="5" opacity=".78"/>';
+    } else if (/tool|equipment|machinery|farm|कृषि उपकरण|मशीनरी|औज़ार|उपकरण|यंत्र/.test(identity)) {
+      art = '<path d="M-46 -58 Q-65 -20 -35 -5 L-4 26 L-20 42 L-4 58 L12 42 L-3 26 L30 -8 Q50 -26 40 -58 L20 -35 L2 -32 L-18 -42Z" fill="' + accent + '"/><path d="M-6 26 L40 72" stroke="' + accent + '" stroke-width="15" stroke-linecap="round"/><circle cx="25" cy="-20" r="10" fill="#fffdf7"/>';
+    } else if (/biogas|gas|energy|बायोगैस|जैव.?गैस|ईंधन/.test(identity)) {
+      art = '<rect x="-43" y="-38" width="86" height="100" rx="22" fill="' + accent + '"/><path d="M-43 -12 H43 M-25 62 V74 M25 62 V74" stroke="#fffdf7" stroke-width="6" fill="none"/><path d="M0 -78 Q-35 -34 0 -23 Q34 -39 0 -78Z" fill="#e2a24d"/><path d="M0 -62 Q-14 -42 0 -37 Q14 -44 0 -62Z" fill="#fff4d6"/>';
+    } else if (/gobar|gomutra|panchagavya|compost|manure|fertiliz|खाद|गोबर|गोमय|गोमूत्र|पंचगव्य|कम्पोस्ट|उर्वरक/.test(identity)) {
+      art = '<path d="M-58 48 Q-30 15 0 42 Q28 12 58 48 V70 H-58Z" fill="' + accent + '"/><path d="M0 42 Q-8 -4 0 -48 M0 -15 Q-50 -44 -54 -5 Q-19 2 0 -15 M0 2 Q44 -33 55 5 Q22 21 0 2" fill="#60935c" stroke="#fffdf7" stroke-width="4"/><path d="M-42 62 H42" stroke="#fffdf7" stroke-width="5" stroke-linecap="round"/>';
+    } else if (/fruit|produce|orange|banana|guava|mango|vegetable|फल|सब्ज़ी|संतरा|केला|अमरूद|आम|टमाटर|आलू|मटर/.test(identity)) {
+      art = '<circle cx="-27" cy="8" r="35" fill="' + accent + '"/><circle cx="31" cy="18" r="30" fill="#e5a44b"/><path d="M-28 -29 Q-35 -58 -8 -64 Q-8 -37 -28 -29Z M28 -14 Q38 -47 62 -39 Q55 -12 28 -14Z" fill="#60935c"/><path d="M-24 47 Q0 73 27 48" stroke="#fffdf7" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    } else if (/grain|flour|pulse|cereal|millet|rice|wheat|dal|अनाज|दाल|दलहन|गेहूँ|चावल|मक्का|बाजरा|कोदो|कुटकी|आटा|चना|मटर/.test(identity)) {
+      art = '<path d="M-63 8 Q0 -15 63 8 L43 53 Q0 76 -43 53Z" fill="' + accent + '"/><path d="M-42 4 Q-20 -23 0 2 Q23 -27 43 4" fill="none" stroke="#fffdf7" stroke-width="6"/><g fill="#e8be71"><ellipse cx="-28" cy="-18" rx="8" ry="15"/><ellipse cx="-7" cy="-25" rx="8" ry="15"/><ellipse cx="15" cy="-24" rx="8" ry="15"/><ellipse cx="34" cy="-14" rx="8" ry="15"/></g>';
+    } else if (/soap|clean|phenyl|wash|sanit|साबुन|सफाई|स्वच्छक|फिनाइल|हैंडवॉश|डिशवॉश/.test(identity)) {
+      art = '<path d="M-24 -56 H24 V-39 L40 -24 V58 Q40 70 27 70 H-27 Q-40 70 -40 58 V-24 L-24 -39Z" fill="' + accent + '"/><path d="M-12 -56 V-70 H30 V-56" stroke="' + accent + '" stroke-width="9" fill="none"/><rect x="-29" y="0" width="58" height="26" rx="8" fill="#fffdf7"/><circle cx="48" cy="-38" r="11" fill="#d8e9df"/><circle cx="60" cy="-61" r="6" fill="#d8e9df"/>';
+    } else if (/pottery|terracotta|clay|pot|vase|मिट्टी|मटका|घड़ा|सुराही|टेराकोटा/.test(identity)) {
+      art = '<path d="M-24 -60 H24 Q18 -35 42 -14 Q59 8 42 46 Q25 70 0 70 Q-25 70 -42 46 Q-59 8 -42 -14 Q-18 -35 -24 -60Z" fill="' + accent + '"/><ellipse cx="0" cy="-58" rx="25" ry="9" fill="#fffdf7"/><path d="M-35 15 H35 M-29 39 H29" stroke="#fffdf7" stroke-width="5" opacity=".82"/>';
+    } else {
+      art = '<circle r="' + radius + '" fill="' + accent + '" opacity=".12"/><circle r="' + (radius - 15) + '" fill="none" stroke="' + accent + '" stroke-width="3" stroke-dasharray="17 11"/><path d="M-82 18 Q-25 -75 50 -18 Q92 28 18 70 Q-52 88 -82 18Z" fill="' + accent + '" opacity=".82"/><path d="M-42 5 Q0 -35 42 8 Q12 48 -28 42Z" fill="#fffdf7" opacity=".76"/>';
+    }
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#edf3eb"/></linearGradient><pattern id="grain" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="' + accent + '" opacity=".12"/></pattern></defs><rect width="720" height="520" fill="url(#bg)"/><rect width="720" height="520" fill="url(#grain)"/><path d="M0 350 Q180 310 360 350 T720 350 V520 H0Z" fill="' + accent + '" opacity=".08"/><g transform="translate(' + x + ' ' + y + ') rotate(' + angle + ')">' + art + '</g><path d="M70 110 C125 40 220 52 255 115 C188 190 105 188 70 110Z" fill="' + accent + '" opacity=".12"/></svg>';
     return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
   }
   // GRAMSETU_STOREFRONT_IMAGE_RENDERER_V1_2026-12-16
@@ -2485,38 +2509,6 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var usedProductImagePaths = Object.create(null);
     var reservedExactImagePaths = Object.create(null);
     var productNodes = Array.prototype.slice.call(document.querySelectorAll(".product-art[data-product-id]"));
-    var referencePoolByGroup = Object.create(null);
-    function addGroupReference(group, source, fallbackSku) {
-      if (!group || !source || !source.src) return;
-      var kind = source.kind || "CATEGORY_REFERENCE";
-      if (kind !== "CATEGORY_REFERENCE" && kind !== "SKU_QA_PASS_PREVIEW" && kind !== "SKU_MANUAL_REVIEW_PREVIEW") return;
-      if (!referencePoolByGroup[group]) referencePoolByGroup[group] = [];
-      if (referencePoolByGroup[group].some(function (item) { return item.src === source.src; })) return;
-      referencePoolByGroup[group].push({
-        src:source.src,
-        kind:"CATEGORY_REFERENCE",
-        source_sku:source.source_sku || fallbackSku || "",
-        source_qa:source.source_qa,
-      });
-    }
-    // Build a same-category reference pool from every indexed physical candidate.
-    // A source that is an exact SKU preview for another record may be used here only
-    // as a labelled category reference, never as the current record's exact photo.
-    var indexedImageRecords = state.catalogueImageIndex && Array.isArray(state.catalogueImageIndex.records)
-      ? state.catalogueImageIndex.records : [];
-    indexedImageRecords.forEach(function (sourceRecord) {
-      (Array.isArray(sourceRecord.sources) ? sourceRecord.sources : []).forEach(function (source) {
-        addGroupReference(sourceRecord.category_group, source, sourceRecord.id);
-      });
-    });
-    var fallbackGroups = state.catalogueImageIndex && state.catalogueImageIndex.category_group_fallbacks
-      ? state.catalogueImageIndex.category_group_fallbacks : {};
-    Object.keys(fallbackGroups).forEach(function (group) {
-      (Array.isArray(fallbackGroups[group]) ? fallbackGroups[group] : []).forEach(function (source) {
-        addGroupReference(group, source, source.source_sku);
-      });
-    });
-
     // Reserve every exact-SKU preview visible on this page before assigning category
     // references, so an earlier reference card cannot consume a later SKU's own photo.
     productNodes.forEach(function (node) {
@@ -2531,17 +2523,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
     productNodes.forEach(function (node) {
       var record = state.catalogueImageBySku[node.getAttribute("data-product-id")];
       if (record) {
-        var imageRecord = record;
-        if (record.image_type === "CATEGORY_REFERENCE" && record.category_group) {
-          var groupCandidates = referencePoolByGroup[record.category_group] || [];
-          var seenSources = Object.create(null);
-          (record.sources || []).forEach(function (source) { if (source && source.src) seenSources[source.src] = true; });
-          var additionalReferences = groupCandidates.filter(function (source) {
-            return source && source.src && !seenSources[source.src];
-          });
-          if (additionalReferences.length) imageRecord = Object.assign({}, record, {sources:(record.sources || []).concat(additionalReferences)});
-        }
-        appendCatalogueImage(node, imageRecord, "gs-product-photo", usedProductImagePaths, reservedExactImagePaths);
+        // Use only the audited exact-SKU or product-name/type sources stored on this record.
+        // Never borrow arbitrary photos from the broader category group at runtime.
+        appendCatalogueImage(node, record, "gs-product-photo", usedProductImagePaths, reservedExactImagePaths);
       }
     });
     if (hashPath() === "/" || hashPath() === "") return;
