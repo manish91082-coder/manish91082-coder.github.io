@@ -1168,3 +1168,13 @@ Paste this into the next GramSetu chat:
 - **Next execution gate:** verify exact-main GitHub Pages deployment, then browser-test the live marketplace and confirm MP-0005 image appears on its own product only, with no unrelated SKU mapping. Inspect mobile/desktop and service-worker cache. Only after that, run a 10-SKU immutable canary; do not dispatch stale V7 retries or broad image waves.
 - Keep all 1,195 other media rows pending until actual objects exist and are validated. Keep rights-cleared, seller-photo-verified and production-eligible at zero. `production_ready=false`.
 - Machine status: `PROJECT-MASTER-STATUS.json` version 0.5.24. Latest manifest commit `47d81eee39c4396f5512c94e46aa09dda5eaa27e`; storefront integration commit `b1fc7a34ae04e5b1ac92af75f56b4d66a4ece38e`.
+
+## 38. 16 December 2026 — Offline media cache and exact-SKU browser acceptance
+
+- Extended `gramsetu/marketplace/sw.js` to cache the Neon media manifest and the approved Neon public object origin. Cache version is `gramsetu-ui-v17-neon-media-manifest-offline`. Commit: `8d6d315081691d6c0e6ee5c2472b91b5d1b7248d`.
+- Added E2E acceptance for manifest schema and 1,196-record cardinality, sole populated MP-0005 record, exact product-card ID mapping, explicit AI concept provenance, and offline image decoding. Also added the new manifest to shell asset checks. Test commits: `5b1e2a33cd0af00fb860c6a506cc41a6614fae57`, `bf253b28e604e299e838d50c2a56e3b799cc322f`, `e1e25f54a088445d8fa2df2bb92ce36258ecf803`.
+- Pages deployment for exact code SHA `e1e25f54a088445d8fa2df2bb92ce36258ecf803` completed SUCCESS as run **49854585884**.
+- Exact-SHA source browser QA run **49854587345** and live Pages browser QA run **49854587189** were still IN_PROGRESS at this checkpoint. Do not mark browser acceptance complete until both reach terminal SUCCESS; inspect logs and fix any failure before scaling.
+- Neon remains 1,196 queue records: 1 stored AI concept object, 1,195 media tasks pending; descriptions 9 source-backed, 1,185 research-pending, 2 needs-review. MP-0005 remains `CONCEPT_ONLY`, with `published_at=NULL`.
+- Next after QA: integrate the 9 source-backed Neon Hindi descriptions into the public catalogue by exact product ID without overwriting other descriptions; then run a frozen 10-SKU image canary. Keep broad retries paused and production readiness false.
+- Latest code SHA at this checkpoint: `e1e25f54a088445d8fa2df2bb92ce36258ecf803`. Machine status version 0.5.25.
