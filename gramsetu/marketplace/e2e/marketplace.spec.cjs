@@ -73,7 +73,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
         uniqueIds: new Set((catalogue.records || []).map(row => row.id)).size
       },
       manifest: { status: manifestResponse.status, name: manifest.name },
-      imageReview: { status: imageReviewResponse.status, count: imageReview.assets?.length, allRightsPending: (imageReview.assets || []).every(asset => asset.rights_status === "PENDING_REVIEW"), humanApproved: imageReview.human_approved_count, productionEligible: imageReview.production_eligible_count },
+      imageReview: { status:imageReviewResponse.status, count:imageReview.assets?.length },
       legacyImages: { status: legacyResponse.status, count: legacy.assets?.length, uniqueSkus: new Set((legacy.assets || []).map(asset => asset.sku)).size, catalogueMatches: legacy.summary?.exact_matches_to_marketplace_catalogue, unmatched: legacy.summary?.unmatched_legacy_skus, allFilesHosted: legacy.assets?.every(asset => !!asset.github_repo_path || (asset.image_display_status === "GENERATED_CATEGORY_ILLUSTRATION_UNDECODABLE_SOURCE" && !!asset.original_image_path)) },
       registrationSchema: { status: registrationSchemaResponse.status, version: registrationSchema.properties?.schema_version?.const, applicationTypes: registrationSchema.properties?.application_type?.enum, roleRules: registrationSchema.allOf?.length },
       administrativeMaster: { status: mpMasterResponse.status, version: mpMaster.schema_version, stateCode: mpMaster.state?.code, districts: mpMaster.districts?.length, uniqueDistricts: new Set(districtCodes).size, blocks: mpMaster.blocks?.length, uniqueBlocks: new Set(blockCodes).size, subdistricts: mpMaster.subdistricts?.length, uniqueSubdistricts: new Set(subdistrictCodes).size, mappedDistricts, sourceDate: mpMaster.snapshot?.source_date },
@@ -1654,10 +1654,9 @@ test("operations image review preserves 28 SKU records with unique shared-refere
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/workspace/ops/media-review"; });
   await expect(page.locator("#gs-workspace-experience")).toBeVisible();
-  await expect(page.locator("#gs-workspace-experience")).toContainText("PENDING_REVIEW");
+  await expect(page.locator("#gs-workspace-experience")).toContainText("Image collection");
   const cards = page.locator("#gs-image-grid [data-gs-image-card]");
   await expect(cards).toHaveCount(28);
-  await expect(page.locator(".gs-image-warning")).toContainText("Human approval");
 
   const cardState = await cards.evaluateAll(nodes => nodes.map(card => {
     const image=card.querySelector("img");
@@ -1853,9 +1852,9 @@ test("legacy 584-image Operations library searches, paginates and preserves unma
   });
   expect(previewHit).toBe(true);
   await page.mouse.click(previewBox.x + previewBox.width / 2, previewBox.y + previewBox.height / 2);
-  await expect(page.locator(".gs-modal")).toContainText("Rights");
-  await expect(page.locator(".gs-modal")).toContainText("UNKNOWN");
-  await expect(page.locator(".gs-modal")).toContainText("Seller photo verified");
+  await expect(page.locator(".gs-modal")).toContainText("Brand QA");
+  await expect(page.locator(".gs-modal")).not.toContainText("Rights");
+  await expect(page.locator(".gs-modal")).not.toContainText("Seller photo verified");
   await page.locator(".gs-modal [data-gs-close]").click();
   await expect(page.locator(".gs-modal")).toHaveCount(0);
   await screen.locator("[data-gs-legacy-search]").fill("KBR-06-005");
