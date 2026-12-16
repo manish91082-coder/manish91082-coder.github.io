@@ -341,8 +341,8 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   function getRoleDemo() {
     if (!state.roleDemo) state.roleDemo = {
       customer:{saved:[],area:{district:selectedDistrict(),status:"PREFERENCE_ONLY"},support:[],checks:{},events:[]},
-      producer:{profile:{name:"",kind:"",district:selectedDistrict(),summary:""},products:[{id:"DEMO-PROD-DRAFT-001",name:"उत्पाद draft उदाहरण",status:"DRAFT_PREVIEW"}],orders:[{id:"DEMO-PROD-ORDER-001",status:"ORDER_EVENT_NOT_CONNECTED"}],checks:{},events:[]},
-      seller:{products:[{id:"DEMO-SELLER-LISTING-001",name:"Sample listing draft",status:"DRAFT_PREVIEW"}],inventory:[{id:"DEMO-STOCK-001",sku:"DEMO-SKU-001",available:24,reserved:3}],orders:[{id:"DEMO-SELLER-ORDER-001",status:"SELLER_REVIEW_PREVIEW"}],serviceArea:{district:selectedDistrict(),status:"PREFERENCE_ONLY"},checks:{},events:[]},
+      producer:{profile:{name:"",kind:"",district:selectedDistrict(),summary:"",status:"NOT_STARTED",public_consent:"NOT_CAPTURED",identity_status:"NOT_VERIFIED",publication_status:"NOT_PUBLISHED"},products:[{id:"DEMO-PROD-DRAFT-001",name:"उत्पाद draft उदाहरण",status:"DRAFT_PREVIEW"}],orders:[{id:"DEMO-PROD-ORDER-001",status:"ORDER_EVENT_NOT_CONNECTED"}],checks:{},events:[]},
+      seller:{profile:{name:"",kind:"",district:selectedDistrict(),summary:"",status:"NOT_STARTED",public_consent:"NOT_CAPTURED",identity_status:"NOT_VERIFIED",publication_status:"NOT_PUBLISHED"},products:[{id:"DEMO-SELLER-LISTING-001",name:"Sample listing draft",status:"DRAFT_PREVIEW"}],inventory:[{id:"DEMO-STOCK-001",sku:"DEMO-SKU-001",available:24,reserved:3}],orders:[{id:"DEMO-SELLER-ORDER-001",status:"SELLER_REVIEW_PREVIEW"}],serviceArea:{district:selectedDistrict(),status:"PREFERENCE_ONLY"},checks:{},events:[]},
       partner:{tasks:[{id:"DEMO-PARTNER-TASK-001",district:selectedDistrict(),status:"QUEUED_PREVIEW"},{id:"DEMO-PARTNER-TASK-002",district:"Indore",status:"ASSIGNED_PREVIEW"}],deliveries:[{id:"DEMO-DELIVERY-001",status:"READY_FOR_HANDOVER_PREVIEW",proof:false}],coverage:{district:selectedDistrict(),service:"COLLECTION_PREVIEW",status:"PREFERENCE_ONLY"},checks:{},events:[]},
       franchise:{territory:{district:selectedDistrict(),capacity:"",status:"REQUEST_NOT_SUBMITTED"},checks:{},events:[]}
     };
@@ -362,6 +362,50 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   function roleDemoRecord(title,subtitle,id,status,description,buttons) {
     return '<article class="gs-card gs-role-record" data-role-record="'+esc(id)+'"><div class="gs-ops-record-head"><div><p class="gs-kicker">'+esc(id)+'</p><h3>'+esc(title)+'</h3><p>'+esc(subtitle)+'</p></div>'+roleDemoStatus(status)+'</div><p class="gs-ops-note">'+esc(description||"")+'</p><div class="gs-action-row">'+(buttons||"")+'</div></article>';
   }
+  function renderLocalProfileStatus(role, profile) {
+    profile = profile || {};
+    var label = role === "producer" ? "Producer" : "Seller";
+    var displayName = String(profile.name || "").trim();
+    var kind = String(profile.kind || "").trim();
+    var summary = String(profile.summary || "").trim();
+    var district = String(profile.district || selectedDistrict());
+    var draftStatus = profile.status === "DRAFT_SAVED_IN_SESSION" ? "LOCAL_DRAFT_SAVED" : "LOCAL_DRAFT_NOT_SAVED";
+    return '<section class="gs-local-profile-state" data-testid="' + esc(role) + '-profile-preview" data-publication-status="NOT_PUBLISHED">' +
+      '<div class="gs-section-title"><div><p class="gs-kicker">LOCAL PROFILE PREVIEW · ' + esc(label.toUpperCase()) + '</p><h3>' + esc(displayName || "आपका नाम यहाँ दिखेगा") + '</h3></div>' + chip("NOT PUBLISHED", "warn") + '</div>' +
+      '<p>' + esc(summary || "सार्वजनिक परिचय अभी नहीं जोड़ा गया। यह केवल इस browser tab का local preview है।") + '</p>' +
+      '<div class="gs-local-profile-meta"><span><b>प्रकार</b><small>' + esc(kind || "अभी नहीं चुना") + '</small></span><span><b>क्षेत्र संदर्भ</b><small>' + esc(district) + '</small></span></div>' +
+      '<div class="gs-local-profile-gates">' +
+        '<span><b>Draft</b><small>' + esc(draftStatus) + '</small></span>' +
+        '<span><b>Public consent</b><small>' + esc(profile.public_consent || "NOT_CAPTURED") + '</small></span>' +
+        '<span><b>Identity / authority</b><small>' + esc(profile.identity_status || "NOT_VERIFIED") + '</small></span>' +
+        '<span><b>Publication</b><small>' + esc(profile.publication_status || "NOT_PUBLISHED") + '</small></span>' +
+      '</div>' +
+      '<p class="gs-form-note">यह preview किसी public directory में नहीं जाता। Public consent, प्रमाण की जाँच, reviewer decision और publication अलग प्रक्रियाएँ हैं; अभी वे सक्रिय नहीं हैं।</p>' +
+    '</section>';
+  }
+
+  function renderLocalProfileEditor(role, profile) {
+    profile = profile || {};
+    var producer = role === "producer";
+    var prefix = producer ? "producer" : "seller";
+    var label = producer ? "उत्पादक" : "विक्रेता";
+    var options = producer
+      ? ["किसान / FPO", "महिला SHG", "कारीगर / बुनकर", "खाद्य निर्माता", "अन्य"]
+      : ["दुकान / Retail seller", "निर्माता / Brand owner", "Producer-linked seller", "वितरक / Reseller", "अन्य"];
+    return '<section class="gs-card gs-local-profile-editor" data-testid="' + prefix + '-local-profile-editor">' +
+      '<div class="gs-section-title"><div><p class="gs-kicker">PROFILE WORKSPACE · ' + esc(label.toUpperCase()) + '</p><h3>अपना गैर-निजी परिचय तैयार करें</h3></div>' + chip("DRAFT ONLY", "warn") + '</div>' +
+      '<p>केवल ऐसा नाम और परिचय लिखें जिसे आप सार्वजनिक रूप से दिखाने पर विचार करेंगे। निजी फोन, घर का पता, Aadhaar, बैंक या संवेदनशील दस्तावेज़ न डालें।</p>' +
+      '<div class="gs-form-grid">' +
+        formField("सार्वजनिक नाम / व्यवसाय नाम", prefix + "-public-name", "text", "नाम या संगठन का public नाम", "", profile.name || "") +
+        formField("कार्य / व्यवसाय प्रकार", prefix + "-kind", "select", "", options, profile.kind || "") +
+        formField("संक्षिप्त सार्वजनिक परिचय", prefix + "-summary", "text", "गैर-निजी काम का संक्षिप्त विवरण", "", profile.summary || "", true) +
+      '</div>' +
+      '<div class="gs-action-row"><button type="button" class="gs-action primary" data-gs-action="' + (producer ? "ws-profile-save" : "ws-seller-profile-save") + '" data-role="' + prefix + '">Local profile preview सहेजें</button></div>' +
+      '<p class="gs-form-note">Save करने से केवल इस खुले frontend tab में local draft बनेगा। कोई public consent दर्ज, server submission, verification या publication नहीं होगा।</p>' +
+      renderLocalProfileStatus(role, profile) +
+    '</section>';
+  }
+
   function roleDemoChecklist(role,items) {
     var demo=getRoleDemo()[role];
     return '<div class="gs-checklist">'+items.map(function(item){
@@ -1908,9 +1952,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
         html+=mpScopeSelector(demo.profile.district,"उत्पादक operating location · जिला / ब्लॉक / तहसील",true,true,"producer");
         html+='<div class="gs-action-row">'+roleDemoButton("क्षेत्र preference save करें","ws-area-save","producer","","primary")+'</div>';
       } else if(sub==="profile") {
-        html+='<div class="gs-card"><h3>Public profile preview</h3><p class="gs-muted">केवल sample/non-sensitive जानकारी। Aadhaar, phone, bank या private address न डालें।</p><div class="gs-form-grid">'+formField("सार्वजनिक नाम","producer-public-name","text","समूह / उद्यम का सार्वजनिक नाम","",demo.profile.name)+formField("कार्य का प्रकार","producer-kind","select","",["किसान / FPO","महिला SHG","कारीगर / बुनकर","खाद्य निर्माता","अन्य"],demo.profile.kind)+formField("काम का संक्षिप्त परिचय","producer-summary","text","सार्वजनिक, गैर-निजी परिचय","",demo.profile.summary,true)+'</div>';
-        html+=mpScopeSelector(demo.profile.district,"उत्पादन स्थल का जिला / ब्लॉक / तहसील reference",true,true,"producer");
-        html+='<div class="gs-action-row">'+roleDemoButton("Profile preview save करें","ws-profile-save","producer","","primary")+'</div><p class="gs-form-note">Profile preview से verification या publishing अनुमति नहीं मिलती।</p></div>';
+        html += renderLocalProfileEditor("producer", demo.profile);
+        html += mpScopeSelector(demo.profile.district,"उत्पादन स्थल का जिला / ब्लॉक / तहसील reference",true,true,"producer");
+        html += '<div class="gs-action-row">' + roleDemoButton("क्षेत्र preference सहेजें","ws-area-save","producer","","ghost") + '</div>';
       } else if(sub==="products") {
         html+='<div class="gs-grid three">'+metric("Draft products",String(demo.products.length),"Session-only drafts","▤")+metric("Reviewed products","0","कोई approval नहीं","✓")+metric("Orderable SKUs","0","कोई active listing नहीं","▣")+'</div><div class="gs-action-row">'+roleDemoButton("नया product draft","ws-product-create","producer","","primary")+'</div><div class="gs-grid two">'+demo.products.map(p=>roleDemoRecord(p.name,"Producer-owned draft preview",p.id,p.status,"Product evidence, exact SKU, compliance, media rights और seller listing अलग review gates हैं।",roleDemoButton("Review checklist","ws-toggle-check","producer",p.id))).join("")+'</div>'+referenceCards(recs.slice(0,3))+renderProducerSharedProductDraftPanel(recs);
       } else if(sub==="orders") {
@@ -1927,6 +1971,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
         html+='<div class="gs-grid two">'+card("Listing release gates","हर gate अलग",roleDemoChecklist(role,[{id:"seller-authority",title:"Seller authority",note:"Organisation and applicant approval"},{id:"seller-product",title:"Exact product / SKU",note:"Pack, material and variant"},{id:"seller-price",title:"Authorised price",note:"Seller-controlled price only"},{id:"seller-stock",title:"Inventory / batch",note:"Stock ledger and expiry where required"},{id:"seller-compliance",title:"Compliance and media rights",note:"Category and image permissions"}]))+card("Quick actions","Create/review only",'<div class="gs-action-row">'+roleDemoButton("Product draft","ws-product-create","seller","","primary")+link("Inventory","#/workspace/seller/inventory")+'</div>')+'</div>';
         html+=mpScopeSelector(demo.serviceArea.district,"Seller / product owner का operating area · जिला / ब्लॉक / तहसील",true,true,"seller");
         html+='<div class="gs-action-row">'+roleDemoButton("Operating area preference save करें","ws-area-save","seller","","primary")+'</div>';
+        html += renderLocalProfileEditor("seller", demo.profile);
       } else if(sub==="products") {
         html+='<div class="gs-grid three">'+metric("Listing drafts",String(demo.products.length),"कोई public seller listing नहीं","▤")+metric("Approved listings","0","Human review required","✓")+metric("Active price rows","0","No authorised price","₹")+'</div><div class="gs-action-row">'+roleDemoButton("नया draft","ws-product-create","seller","","primary")+'</div><div class="gs-grid two">'+demo.products.map(p=>roleDemoRecord(p.name,"Seller listing draft",p.id,p.status,"Catalogue reference, seller draft और active offer अलग entities हैं।",roleDemoButton("Review gates","ws-toggle-check","seller",p.id))).join("")+'</div>'+renderSellerSharedProductDraftPanel();
       } else if(sub==="add-product") {
@@ -2853,7 +2898,16 @@ function renderRoleDemo(role,sub,district,region,recs) {
       else if(key==="ws-task-next"||key==="ws-task-exception"){var task=findRow(demo.tasks,id);if(task){task.status=key==="ws-task-exception"?"EXCEPTION_PREVIEW":task.status==="QUEUED_PREVIEW"?"ASSIGNED_PREVIEW":task.status==="ASSIGNED_PREVIEW"?"IN_PROGRESS_PREVIEW":task.status==="IN_PROGRESS_PREVIEW"?"HANDOVER_PREVIEW":"COMPLETED_PREVIEW";roleDemoLog(role,id,task.status);}note="Synthetic task lifecycle आगे बढ़ा।";}
       else if(key==="ws-delivery-proof"){var delivery=findRow(demo.deliveries,id);if(delivery){delivery.proof=!delivery.proof;delivery.status=delivery.proof?"HANDOVER_CHECKLIST_REVIEWED_PREVIEW":"READY_FOR_HANDOVER_PREVIEW";roleDemoLog(role,id,delivery.status);}note="Handover checklist बदली; parcel deliver नहीं हुआ।";}
       else if(key==="ws-territory-save"){var dsel=document.querySelector('[data-role-district="franchise"]'),cap=document.getElementById("gs-franchise-capacity"),scope=dsel?dsel.closest("[data-gs-mp-scope]"):null,block=scope&&scope.querySelector('[data-gs-mp-child="blocks"]'),subdistrict=scope&&scope.querySelector('[data-gs-mp-child="subdistricts"]');demo.territory={district:dsel?dsel.value:selectedDistrict(),block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",capacity:cap?cap.value:"",status:"TERRITORY_REQUEST_PREVIEW"};roleDemoLog(role,demo.territory.district,"TERRITORY_REQUEST_PREVIEW_ONLY");var activeFranchiseJourney=getCrossRoleJourney();if(activeFranchiseJourney){var sharedRequestResult=saveSharedFranchiseRequestFromForm();note=sharedRequestResult.message;}else note="Territory request preview बना; कोई real territory ID या assignment नहीं।";}
-      else if(key==="ws-profile-save"){var name=document.getElementById("gs-producer-public-name"),kind=document.getElementById("gs-producer-kind"),summary=document.getElementById("gs-producer-summary"),dist=document.querySelector('[data-role-district="producer"]'),scope=dist?dist.closest("[data-gs-mp-scope]"):null,block=scope&&scope.querySelector('[data-gs-mp-child="blocks"]'),subdistrict=scope&&scope.querySelector('[data-gs-mp-child="subdistricts"]');demo.profile={name:name?name.value:"",kind:kind?kind.value:"",district:dist?dist.value:selectedDistrict(),block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",summary:summary?summary.value:""};roleDemoLog(role,"PROFILE","PUBLIC_PROFILE_PREVIEW_SAVED");note="Public profile preview session में सहेजा गया।";}
+      else if(key==="ws-profile-save"){
+        var producerName=document.getElementById("gs-producer-public-name"),producerKind=document.getElementById("gs-producer-kind"),producerSummary=document.getElementById("gs-producer-summary"),producerDistrict=document.querySelector('[data-role-district="producer"]'),producerScope=producerDistrict?producerDistrict.closest('[data-gs-mp-scope]'):null,producerBlock=producerScope&&producerScope.querySelector('[data-gs-mp-child="blocks"]'),producerSubdistrict=producerScope&&producerScope.querySelector('[data-gs-mp-child="subdistricts"]');
+        demo.profile={name:producerName?producerName.value.trim():"",kind:producerKind?producerKind.value:"",district:producerDistrict?producerDistrict.value:selectedDistrict(),block:producerBlock?producerBlock.value:"",subdistrict:producerSubdistrict?producerSubdistrict.value:"",summary:producerSummary?producerSummary.value.trim():"",status:"DRAFT_SAVED_IN_SESSION",public_consent:"NOT_CAPTURED",identity_status:"NOT_VERIFIED",publication_status:"NOT_PUBLISHED"};
+        roleDemoLog(role,"PROFILE","LOCAL_PROFILE_DRAFT_SAVED_NOT_PUBLISHED");note="Local Producer profile draft सहेजा गया। Public consent, verification या publication नहीं हुई。";
+      }
+      else if(key==="ws-seller-profile-save"){
+        var sellerName=document.getElementById("gs-seller-public-name"),sellerKind=document.getElementById("gs-seller-kind"),sellerSummary=document.getElementById("gs-seller-summary");
+        demo.profile={name:sellerName?sellerName.value.trim():"",kind:sellerKind?sellerKind.value:"",district:demo.serviceArea.district||selectedDistrict(),summary:sellerSummary?sellerSummary.value.trim():"",status:"DRAFT_SAVED_IN_SESSION",public_consent:"NOT_CAPTURED",identity_status:"NOT_VERIFIED",publication_status:"NOT_PUBLISHED"};
+        roleDemoLog(role,"PROFILE","LOCAL_PROFILE_DRAFT_SAVED_NOT_PUBLISHED");note="Local Seller profile draft सहेजा गया। Public consent, verification या publication नहीं हुई।";
+      }
       renderWorkspace();showToast(note);
     } else if (key.indexOf("ops-") === 0) {
       if (["ops-shared-evidence", "ops-shared-hold", "ops-shared-review"].indexOf(key) >= 0) {

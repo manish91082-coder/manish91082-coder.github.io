@@ -1696,3 +1696,205 @@
     box-sizing:border-box;
   }
 }
+
+
+/* FE-09: honest public profile directories and unpublished local profile previews. */
+.gs-public-directory-intro{
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);
+  gap:18px;
+  align-items:stretch;
+  margin:18px 0 28px;
+}
+.gs-public-directory-copy,
+.gs-public-directory-boundary{
+  min-width:0;
+  border:1px solid var(--gs-line);
+  border-radius:18px;
+  padding:clamp(16px,2.2vw,24px);
+  background:#fff;
+}
+.gs-public-directory-copy{
+  background:linear-gradient(145deg,#fff,#f6f9f5);
+}
+.gs-public-directory-copy h2{
+  margin:4px 0 10px;
+  color:var(--gs-blue);
+  font-size:clamp(21px,2.3vw,30px);
+  line-height:1.25;
+}
+.gs-public-directory-copy>p:not(.section-kicker){
+  max-width:70ch;
+  color:var(--gs-muted);
+  font-size:14px;
+  line-height:1.65;
+}
+.gs-public-directory-status{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin-top:18px;
+}
+.gs-public-directory-status>span{
+  display:grid;
+  gap:4px;
+  min-width:0;
+  padding:10px;
+  border:1px solid var(--gs-line);
+  border-radius:11px;
+  background:#fff;
+}
+.gs-public-directory-status b{
+  color:var(--gs-blue);
+  font-size:16px;
+  overflow-wrap:anywhere;
+}
+.gs-public-directory-status small{
+  color:var(--gs-muted);
+  font-size:12px;
+  line-height:1.45;
+}
+.gs-public-directory-boundary{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:9px;
+  background:#fffaf0;
+  border-color:#eadfc9;
+}
+.gs-public-directory-mark{
+  display:grid;
+  width:46px;
+  height:46px;
+  place-items:center;
+  border-radius:13px;
+  background:#fff;
+  font-size:23px;
+}
+.gs-public-directory-boundary>b{
+  color:var(--gs-blue);
+  font-size:18px;
+}
+.gs-public-directory-boundary>p{
+  color:var(--gs-muted);
+  font-size:13px;
+  line-height:1.6;
+}
+.gs-public-directory-boundary .primary-button,
+.gs-public-directory-boundary .secondary-button{
+  width:100%;
+  justify-content:center;
+}
+.gs-public-profile-process{
+  margin:24px 0;
+}
+.gs-public-profile-gates{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.gs-public-profile-gate{
+  display:flex;
+  gap:12px;
+  min-width:0;
+  padding:14px;
+  border:1px solid var(--gs-line);
+  border-radius:13px;
+  background:#fff;
+}
+.gs-public-profile-gate>span{
+  display:grid;
+  width:34px;
+  height:34px;
+  flex:0 0 34px;
+  place-items:center;
+  border-radius:10px;
+  background:#edf4fa;
+  color:var(--gs-blue);
+  font-weight:900;
+}
+.gs-public-profile-gate b{
+  display:block;
+  color:var(--gs-blue);
+  font-size:14px;
+}
+.gs-public-profile-gate p{
+  margin:4px 0 0;
+  color:var(--gs-muted);
+  font-size:13px;
+  line-height:1.55;
+}
+.gs-public-directory-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+.gs-local-profile-editor{
+  display:grid;
+  gap:12px;
+  margin-top:14px;
+}
+.gs-local-profile-state{
+  display:grid;
+  gap:10px;
+  padding:13px;
+  border:1px solid #e6dfcd;
+  border-radius:13px;
+  background:#fffdf7;
+}
+.gs-local-profile-meta{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+.gs-local-profile-meta>span{
+  display:grid;
+  gap:3px;
+  padding:9px;
+  border:1px solid var(--gs-line);
+  border-radius:9px;
+  background:#fff;
+  min-width:0;
+}
+.gs-local-profile-meta b{
+  color:var(--gs-blue);
+  font-size:12px;
+}
+.gs-local-profile-meta small{
+  color:var(--gs-muted);
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+.gs-local-profile-gates{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:7px;
+}
+.gs-local-profile-gates>span{
+  display:grid;
+  gap:3px;
+  min-width:0;
+  padding:8px;
+  border:1px solid #eadfc9;
+  border-radius:8px;
+  background:#fff8e9;
+}
+.gs-local-profile-gates b{
+  color:#73531e;
+  font-size:11px;
+}
+.gs-local-profile-gates small{
+  color:#73531e;
+  font-size:11px;
+  font-weight:800;
+  overflow-wrap:anywhere;
+}
+@media(max-width:760px){
+  .gs-public-directory-intro{grid-template-columns:minmax(0,1fr);gap:12px}
+  .gs-public-directory-status{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gs-public-profile-gates{grid-template-columns:minmax(0,1fr)}
+  .gs-local-profile-gates{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gs-local-profile-meta{grid-template-columns:minmax(0,1fr)}
+}
