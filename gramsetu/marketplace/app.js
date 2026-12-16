@@ -92,7 +92,9 @@ function header(k,t,d,extra=""){return `<div class="page-header"><div><p class="
 function tile(p){const g=GROUP[p.group]||[p.title||p.id,"🏡", "village-origin"];return `<a class="category-tile" data-category-group="${esc(p.group||p.id)}" href="#/browse/${g[2]}?category=${encodeURIComponent(p.group||p.id)}"><span class="cat-icon">${g[1]}</span><span><b>${esc(p.title||g[0])}</b><small>${fmt(S.records.filter(x=>x.category_group===(p.group||p.id)).length)} खोज-संदर्भ</small></span></a>`}
 function card(p){
  const d=divFor(p),tone=d==="local-food"?"food":d==="arts-crafts"?"craft":"";
- return `<article class="product-card" data-product-id="${esc(p.id)}" data-division="${d}"><a class="product-art ${tone}" data-product-id="${esc(p.id)}" href="#/product/${encodeURIComponent(p.id)}"><span class="art-icon">${ico(p)}</span><span class="ref-label">खोज-संदर्भ</span><span class="art-label">${esc(category(p))}</span></a><div class="product-info"><div class="product-meta"><span>${esc(p.id)}</span>${localityMarkup(p.district,true)}</div><h3>${esc(p.name)}</h3><p>${esc((p.description||"इस record का उपयोग उत्पाद और उत्पादक की खोज के लिए है।").slice(0,95))}…</p><span class="status-pending">विक्रेता पुष्टि बाकी</span><div class="product-actions"><small>कीमत और स्टॉक<br>पुष्टि बाकी</small><a href="#/product/${encodeURIComponent(p.id)}">विवरण देखें →</a></div></div></article>`;
+ const title=p.name_hi||p.name||"उत्पाद";
+ const description=p.description_hi||p.description||"इस उत्पाद का विवरण उपलब्ध नहीं है।";
+ return `<article class="product-card" data-product-id="${esc(p.id)}" data-division="${d}"><a class="product-art ${tone}" data-product-id="${esc(p.id)}" href="#/product/${encodeURIComponent(p.id)}" aria-label="${esc(title)} की उत्पाद-छवि और विवरण खोलें"></a><div class="product-info"><div class="product-meta"><span>${esc(p.id)}</span>${localityMarkup(p.district,true)}</div><h3>${esc(title)}</h3><p>${esc(description.slice(0,220))}</p><span class="status-pending">विक्रेता पुष्टि बाकी</span><div class="product-actions"><small>कीमत और स्टॉक<br>पुष्टि बाकी</small><a href="#/product/${encodeURIComponent(p.id)}">विवरण देखें →</a></div></div></article>`;
 }
 function cards(rows,limit=48){return rows.length?`<div class="product-grid">${rows.slice(0,limit).map(card).join("")}</div>`:`<div class="empty-state">🔎<br><b>अभी इस खोज में कोई रिकॉर्ड नहीं मिला।</b><p>दूसरा नाम या जिला चुनें। इससे यह साबित नहीं होता कि वहाँ उत्पादक नहीं हैं।</p></div>`}
 function catalogueResults(rows,routePath,params,pageSize=48){
@@ -119,7 +121,7 @@ function home(){
  const c=counts(),cats=S.cats.filter(x=>x.id!=="women"&&x.id!=="services");
  const homeSamples=productRecords().filter(p=>p.id!=="MP-0030").slice(0,6);
  return `<section class="hero hero-compact"><div class="hero-copy"><span class="hero-kicker">मध्य प्रदेश · अपने लोग · अपनी पहचान</span><h1>अपने प्रदेश की चीज़ें,<br><em>अपने लोगों के नाम।</em></h1><p class="hero-lead">गाँव की उपज, प्रदेश के खास स्वाद और स्थानीय कारीगरी। उत्पाद, स्रोत और जगह की जानकारी एक ही जगह खोजें।</p><div class="hero-actions"><a class="primary-button" href="#/browse/village-origin">कैटलॉग खोजें →</a><a class="secondary-button" href="#/apply/producer">अपना उत्पाद जोड़ें</a></div><div class="hero-meta"><span><i>✓</i> स्रोत जानकारी</span><span><i>⌖</i> जगह की पहचान</span><span><i>🎙</i> बोलकर खोजें</span></div></div>
- <div class="marketplace-photo-stage" data-gs-home-photo-stage><div class="gs-photo-stage-placeholder"><div class="gs-stage-index"><span>01 / 02 / 03</span><b>MP · INDIA</b></div><div><p>एक प्रदेश · तीन पहचान</p><h3>उपज, स्वाद और शिल्प।</h3><small>सटीक उत्पाद संदर्भ और स्रोत की पारदर्शिता के साथ खोजें।</small></div><div class="gs-stage-loading" aria-hidden="true"><i></i><i></i><i></i></div><small class="gs-stage-footnote">Catalogue preview · rights review अलग से</small></div></div></section>
+ <div class="marketplace-photo-stage" data-gs-home-photo-stage><div class="gs-photo-stage-placeholder"><div class="gs-stage-index"><span>01 / 02 / 03</span><b>MP · INDIA</b></div><div><p>एक प्रदेश · तीन पहचान</p><h3>उपज, स्वाद और शिल्प।</h3><small>सटीक उत्पाद संदर्भ और स्रोत की पारदर्शिता के साथ खोजें।</small></div><div class="gs-stage-loading" aria-hidden="true"><i></i><i></i><i></i></div><small class="gs-stage-footnote">उत्पाद चित्र संग्रह</small></div></div></section>
  <div class="trust-strip"><div class="trust-item"><span class="trust-icon">01</span><span><b>उत्पादक पहचान</b><small>जाँच के बाद ही verified</small></span></div><div class="trust-item"><span class="trust-icon">02</span><span><b>स्थान और उत्पत्ति</b><small>स्रोत व locality अलग-अलग</small></span></div><div class="trust-item"><span class="trust-icon">03</span><span><b>उत्पाद विवरण</b><small>वस्तु, पैक और सामग्री</small></span></div><div class="trust-item"><span class="trust-icon">04</span><span><b>सेवा उपलब्धता</b><small>क्षेत्र की पुष्टि के बाद</small></span></div></div>
  <section class="division-section"><div class="section-inner"><div class="section-head-row"><div><p class="section-kicker">तीन अलग पहचान · एक GramSetu</p><h2 class="section-title">आप क्या ढूँढ रहे हैं?</h2><p class="section-intro">एक साझा catalogue, हर product की सही category, locality और evidence state के साथ।</p></div><a class="secondary-button" href="#/districts">जिला चुनें →</a></div>
  <div class="division-grid">
@@ -128,7 +130,7 @@ function home(){
  <a class="division-card craft" data-division="arts-crafts" href="#/browse/arts-crafts"><div class="division-top"><span class="division-symbol">03</span><span class="division-count">${fmt(c["arts-crafts"])} संदर्भ</span></div><div><h3>कला, हस्तशिल्प और हैंडलूम</h3><p>कारीगर, बुनकर, चित्रकला और handmade products।</p><div class="division-bottom"><span>कला और शिल्प देखें</span><span>→</span></div></div></a></div>
  <p class="gs-catalogue-scope-note">Catalogue संख्या source references की है, verified sellers या खरीदने योग्य stock की नहीं।</p></div></section>
  <section class="content-section home-category-discovery"><div class="section-head-row"><div><p class="section-kicker">तेज़ category discovery</p><h2 class="section-title">श्रेणी से सीधे उत्पादों तक।</h2><p class="section-intro">सीधे product group चुनें और उपलब्ध संदर्भ देखें।</p></div></div><div class="category-grid">${cats.slice(0,12).map(tile).join("")}</div></section>
- <section class="content-section home-product-discovery"><div class="section-head-row"><div><p class="section-kicker">कैटलॉग से उदाहरण</p><h2 class="section-title">उत्पाद संदर्भ एक नज़र में।</h2><p class="section-intro">ये catalogue references हैं, verified seller listings या orderable stock नहीं।</p></div><a class="secondary-button" href="#/browse/village-origin">सभी उत्पाद खोजें →</a></div>${cards(homeSamples,6)}<div class="notice-panel"><strong>स्पष्ट स्थिति:</strong> उत्पादक, वास्तविक उपलब्धता, कीमत, stock और image rights की पुष्टि अलग से लंबित हो सकती है।</div></section>
+ <section class="content-section home-product-discovery"><div class="section-head-row"><div><p class="section-kicker">कैटलॉग से उदाहरण</p><h2 class="section-title">उत्पाद संदर्भ एक नज़र में।</h2><p class="section-intro">ये catalogue references हैं, verified seller listings या orderable stock नहीं।</p></div><a class="secondary-button" href="#/browse/village-origin">सभी उत्पाद खोजें →</a></div>${cards(homeSamples,6)}<div class="notice-panel"><strong>स्पष्ट स्थिति:</strong> उत्पादक, वास्तविक उपलब्धता, कीमत और stock की पुष्टि अलग से लंबित हो सकती है।</div></section>
  <section class="district-feature"><div class="district-content"><p class="section-kicker" style="color:#F5C979">जिला और स्थानीय पहचान</p><h2 class="section-title" style="color:white">मध्य प्रदेश के हर कोने की खोज।</h2><p class="section-intro">अपना जिला चुनें और उससे जुड़े catalogue references देखें।</p><div class="district-grid">${S.districts.slice(0,18).map(d=>`<a class="district-chip" href="#/district?name=${encodeURIComponent(d)}">${esc(d)}<small>देखें →</small></a>`).join("")}</div><div style="margin-top:17px"><a class="primary-button" href="#/districts">सभी ${S.districts.length} जिलों की सूची देखें</a></div></div></section>
  <section class="content-section"><div class="split-section"><div><p class="section-kicker">जो बनाते हैं, वे खुद जुड़ें</p><h2 class="section-title">आपके हाथ का काम, आपकी पहचान।</h2><p class="section-intro">किसान, महिला समूह, FPO, कारीगर, बुनकर, खाद्य निर्माता या व्यक्तिगत उद्यमी आवेदन कर सकते हैं।</p><div class="hero-actions"><a class="primary-button" href="#/apply/producer">उत्पादक के रूप में जुड़ें</a><a class="secondary-button" href="#/verification">जाँच कैसे होगी?</a></div></div><div class="split-visual"><span class="big-symbol">उपज · हुनर · स्वाद</span></div></div></section>
  <section class="content-section" style="padding-top:0"><div class="section-head-row"><div><p class="section-kicker">मध्य प्रदेश की अलग-अलग रंगत</p><h2 class="section-title">क्षेत्र बदले, अंदाज़ बदले।</h2><p class="section-intro">क्षेत्रीय दृश्य-भाषा design inspiration है, किसी प्रमाणित कला का दावा नहीं।</p></div></div><div class="culture-ribbon"><div class="culture-note malwa"><b>मालवा</b><p>मिट्टी के रंग और ज्यामितीय लोक-लय।</p></div><div class="culture-note nimar"><b>निमाड़</b><p>धरती, नदी और block-print से प्रेरित रंग।</p></div><div class="culture-note bundelkhand"><b>बुंदेलखंड</b><p>पत्थर, मिट्टी और किले की बनावट।</p></div><div class="culture-note mahakaushal"><b>महाकौशल</b><p>वन और प्रकृति से प्रेरित हल्की छटा।</p></div></div></section>
@@ -148,7 +150,7 @@ function browse(r){
  ${notice("यह केवल catalogue reference है। इसे cart preview में रखा जा सकता है, लेकिन seller, exact sellable SKU, कीमत, stock, compliance और serviceability की पुष्टि के बिना वास्तविक checkout या payment नहीं होगा।")}</div>`;
 }
 function product(id){
- const p=productRecords().find(x=>x.id===id);if(!p)return notFound();const d=divFor(p),m=DIV[d],e=p.image_evidence||{};
+ const p=productRecords().find(x=>x.id===id);if(!p)return notFound();const d=divFor(p),m=DIV[d];
  const has=(value)=>value!==undefined&&value!==null&&String(value).trim()!=="";
  const sourceLink=has(p.source_url)&&/^https?:\/\//i.test(String(p.source_url).trim());
  const sourceName=has(p.source_name), evidenceNote=has(p.evidence_note), sourceStatus=has(p.source_status);
@@ -156,18 +158,6 @@ function product(id){
   ? `<a class="secondary-button" href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">मूल स्रोत खोलें ↗</a>`
   : `<span class="pill pending" data-provenance="source-link-missing">सीधा स्रोत लिंक उपलब्ध नहीं</span>`;
  const sourceState=sourceLink?"सीधा URL उपलब्ध":sourceName?"स्रोत का नाम उपलब्ध, URL नहीं":"स्रोत का नाम और URL दोनों उपलब्ध नहीं";
- const imageStatus=String(e.match_status||"NOT_RECORDED");
- const imageLabels={
-  AI_GENERATED_PRODUCT_CONCEPT:"AI-निर्मित product-family concept",
-  RECONCILIATION_REQUIRED:"छवि मिलान / reconciliation लंबित",
-  CC_LICENSED_PRODUCT_TYPE_PHOTO:"लाइसेंस-युक्त सामान्य product-type फोटो",
-  LICENSED_HERITAGE_REFERENCE_ONLY:"लाइसेंस-युक्त विरासत-संदर्भ चित्र",
-  SKU_MATCHED_PENDING_REVIEW:"SKU match दर्ज, समीक्षा बाकी"
- };
- const imageLabel=imageLabels[imageStatus]||"छवि स्थिति अलग से सत्यापित नहीं";
- const imageCredit=has(e.creator)?e.creator:"दर्ज नहीं";
- const imageLicense=has(e.license)?e.license:"दर्ज नहीं";
- const imageSource=has(e.source_page)?e.source_page:"दर्ज नहीं";
  const giState=p.gi_registered===true?"रिकॉर्ड में GI पंजीकरण: हाँ (स्वतंत्र जाँच जरूरी)":p.gi_registered===false?"रिकॉर्ड में GI पंजीकरण: नहीं":"GI पंजीकरण स्थिति दर्ज नहीं";
  const claims=p.is_gi_claim===true?"GI दावा मौजूद; आधिकारिक रजिस्टर से जाँच जरूरी":p.is_gi_claim===false?"रिकॉर्ड में GI दावा नहीं":"GI दावा स्थिति दर्ज नहीं";
  const truthRows=[
@@ -190,25 +180,22 @@ function product(id){
   ["स्रोत प्रकार/स्थिति",sourceStatus?"उपलब्ध":"अनुपलब्ध"]
  ];
  return `<div class="page-shell"><div class="result-line"><a href="#/browse/${d}">← ${m.short} पर लौटें</a><span class="pill pending">सिर्फ खोज-संदर्भ</span></div>
- <div class="split-section product-detail-hero" style="align-items:start"><div class="product-art product-detail-art ${m.tone}" data-product-id="${esc(p.id)}"><span class="art-icon">${ico(p)}</span><span class="ref-label">seller photo verified नहीं</span></div>
- <div><p class="eyebrow ${m.tone}">${m.name}</p><h1 style="color:var(--blue);font-size:34px;margin:8px 0 14px">${esc(p.name)}</h1><div class="product-meta"><span>${esc(p.id)}</span>${localityMarkup(p.district,true)}</div><span class="status-pending" style="margin:14px 0">विक्रेता पुष्टि बाकी</span><p style="color:var(--muted)">${esc(p.description||"इस रिकॉर्ड का विवरण उपलब्ध नहीं।")}</p>
+ <div class="split-section product-detail-hero" style="align-items:start"><div class="product-art product-detail-art ${m.tone}" data-product-id="${esc(p.id)}" aria-label="${esc(p.name_hi||p.name)} की उत्पाद-छवि"></div>
+ <div><p class="eyebrow ${m.tone}">${m.name}</p><h1 style="color:var(--blue);font-size:34px;margin:8px 0 14px">${esc(p.name_hi||p.name)}</h1><div class="product-meta"><span>${esc(p.id)}</span>${localityMarkup(p.district,true)}</div><span class="status-pending" style="margin:14px 0">विक्रेता पुष्टि बाकी</span><p style="color:var(--muted)">${esc(p.description_hi||p.description||"इस रिकॉर्ड का विवरण उपलब्ध नहीं।")}</p>
  ${notice("यह खरीदने योग्य listing नहीं है। seller, exact item, origin, अनुपालन, कीमत, stock और delivery की पुष्टि बाकी है।")}
  <div class="hero-actions"><a class="primary-button" href="#/apply/producer?product_id=${encodeURIComponent(p.id)}">मैं यह उत्पाद बनाता/बनाती हूँ</a><a class="secondary-button" href="#/apply/seller?product_id=${encodeURIComponent(p.id)}">मैं इसे बेचता/बेचती हूँ</a><button class="primary-button" type="button" data-gs-action="cart-add-reference" data-gs-product-id="${esc(p.id)}">🛒 कार्ट preview में जोड़ें</button><a class="secondary-button" href="#/workspace/customer/cart">कार्ट देखें</a><button class="secondary-button" type="button" data-gs-action="xj-start" data-gs-product-id="${esc(p.id)}">इस संदर्भ से DEMO journey शुरू करें</button><button class="secondary-button" data-action="interest">इसमें रुचि है</button></div></div></div>
  <section class="panel provenance-panel" aria-labelledby="provenance-heading" data-product-id="${esc(p.id)}">
-  <div class="panel-head"><h3 id="provenance-heading">स्रोत और प्रमाण की पारदर्शिता</h3><span class="pill pending">मानव समीक्षा बाकी</span></div>
+  <div class="panel-head"><h3 id="provenance-heading">स्रोत और प्रमाण की पारदर्शिता</h3><span class="pill pending">कैटलॉग स्रोत</span></div>
   <p class="provenance-intro">यह पैनल उपलब्ध catalogue metadata दिखाता है। किसी स्रोत का नाम या URL अपने-आप उत्पाद की वास्तविक उत्पत्ति, वर्तमान उपलब्धता, विक्रेता या प्रमाणित दावे को सिद्ध नहीं करता।</p>
   <div class="provenance-summary" aria-label="स्रोत metadata coverage">
    ${provenanceStats.map(([label,value])=>`<div class="provenance-stat"><small>${esc(label)}</small><b>${esc(value)}</b></div>`).join("")}
   </div>
   <div class="form-grid provenance-grid">
    ${truthRows.map(([label,value])=>`<div class="provenance-field"><small>${esc(label)}</small><b>${esc(value)}</b></div>`).join("")}
-   <div class="provenance-field"><small>छवि की स्थिति</small><b data-image-match-status="${esc(imageStatus)}">${esc(imageLabel)}</b></div>
-   <div class="provenance-field"><small>छवि निर्माता / श्रेय</small><b>${esc(imageCredit)}</b></div>
-   <div class="provenance-field"><small>छवि लाइसेंस</small><b>${esc(imageLicense)}</b></div>
-   <div class="provenance-field"><small>छवि का स्रोत पृष्ठ</small><b>${esc(imageSource)}</b></div>
+   <div class="provenance-field"><small>चित्र प्रस्तुति</small><b>कैटलॉग दृश्य संदर्भ</b></div>
   </div>
-  <p class="provenance-image-note">${esc(e.visual_scope||"छवि scope का विवरण उपलब्ध नहीं।")} इस चित्र को seller की वास्तविक SKU फोटो या origin proof न समझें।</p>
-  <div class="provenance-links">${sourceLinkMarkup}${has(e.source_page)&&/^https?:\/\//i.test(String(e.source_page).trim())?`<a class="secondary-button" href="${esc(e.source_page)}" target="_blank" rel="noopener noreferrer">छवि स्रोत / license देखें ↗</a>`:""}</div>
+  <p class="provenance-image-note">यह चित्र उत्पाद की खोज और दृश्य संदर्भ के लिए कैटलॉग में जोड़ा गया है।</p>
+  <div class="provenance-links">${sourceLinkMarkup}</div>
  </section>
  <section class="panel provenance-boundary"><h3>क्या अभी सत्यापित नहीं है?</h3><p>वर्तमान विक्रेता, वास्तविक SKU/बैच, उत्पादक का स्थान, origin evidence, लागू खाद्य/उत्पाद अनुपालन, कीमत, stock और delivery coverage की अलग जाँच आवश्यक है। यह catalogue reference बिक्री प्रस्ताव, GI प्रमाणपत्र या seller approval नहीं है।</p></section>
  </div>`;
