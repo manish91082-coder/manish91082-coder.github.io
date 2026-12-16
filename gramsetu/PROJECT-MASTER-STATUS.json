@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.23",
+  "status_version": "0.5.24",
   "status_date": "2026-12-16",
-  "overall_status": "MP-0005_NEON_OBJECT_PRESENT_AND_QUEUE_METADATA_RECONCILED; PUBLIC_HTTP_GET_AND_BYTE_LEVEL_DECODE_PENDING; MEDIA_MANIFEST_AND_STOREFRONT_INTEGRATION_PENDING; FRONTEND_OWNER_ACCEPTANCE_PENDING; PRODUCTION_READY_FALSE",
+  "overall_status": "MP-0005_PUBLIC_HTTP_AND_BYTE_QA_PASS; NEON_BACKED_1196_RECORD_MEDIA_MANIFEST_COMMITTED; STOREFRONT_EXACT_ID_CONCEPT_INTEGRATION_COMMITTED; LIVE_PAGES_AND_BROWSER_QA_PENDING; REMAINING_1195_MEDIA_PENDING; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -152,7 +152,9 @@
     "latest_main_sha_after_frontend_first_charter": "b1fa5364c75021d5f5fa02bfc4feb9075dd0d125",
     "latest_main_sha_after_pr19": "c71ad0254b046865a89aa829fc7aebe2ef5e1c78",
     "latest_main_sha_after_media_programme_continuity": "02b842bfefa40c65d0971ce021a733842f024337",
-    "latest_main_sha_before_media_checkpoint_update": "4015af373114992fd31c086c87cf54c92afbfad6"
+    "latest_main_sha_before_media_checkpoint_update": "4015af373114992fd31c086c87cf54c92afbfad6",
+    "latest_media_manifest_commit": "47d81eee39c4396f5512c94e46aa09dda5eaa27e",
+    "latest_storefront_media_integration_commit": "b1fc7a34ae04e5b1ac92af75f56b4d66a4ece38e"
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -279,9 +281,9 @@
     {
       "id": "WS-IMAGE",
       "name": "Brand-free hosted product-image catalogue",
-      "status": "V2.6_FROZEN_NOT_DISPATCHED; CENTRAL_TAKEOVER; NO_LEGACY_AUTO_RETRY",
-      "current_phase": "V2.6",
-      "next_action": "Run exact-main V7 Code Preflight for the current main SHA; verify no active V7 run; dispatch only the frozen V2.6 manifest if all gates pass."
+      "status": "NEON_MP0005_PUBLIC_READ_PASS; 1196_RECORD_MANIFEST_COMMITTED; EXACT_PRODUCT_ID_STOREFRONT_INTEGRATION_COMMITTED; LIVE_RELEASE_QA_PENDING",
+      "current_phase": "V2.7_MANIFEST_STOREFRONT_CANARY",
+      "next_action": "Verify Pages deployment and live MP-0005 image render with provenance; then validate 10-SKU cohort before scaling. Do not reactivate legacy V7 retries."
     },
     {
       "id": "WS-AI",
@@ -2222,5 +2224,33 @@
       "run_status": "NO_RUN_RETURNED_YET",
       "verified": false
     }
+  },
+  "neon_media_manifest": {
+    "path": "gramsetu/marketplace/product-media-manifest-v1.json",
+    "schema_version": "gramsetu-product-media-manifest/1.0",
+    "source_table": "public.gramsetu_product_media_queue",
+    "record_count": 1196,
+    "stored_objects": 1,
+    "pending_media": 1195,
+    "source_backed_descriptions": 9,
+    "research_pending_descriptions": 1185,
+    "descriptions_needing_review": 2,
+    "mp_0005_public_read_qa": {
+      "run_id": 49853174782,
+      "result": "PASS",
+      "http_status": 200,
+      "mime_type": "image/webp",
+      "byte_size": 7114,
+      "width": 720,
+      "height": 540,
+      "sha256": "858f1108c56d85cc6a9b9f52f7534e5c85dc9ba5c480231a967a80685a15c33e"
+    },
+    "storefront_integration": {
+      "path": "gramsetu/marketplace/experience.js",
+      "commit": "b1fc7a34ae04e5b1ac92af75f56b4d66a4ece38e",
+      "behavior": "loads manifest and maps only same-product GENERATED_CONCEPT assets by exact product_id",
+      "live_pages_qa": "PENDING"
+    },
+    "interpretation": "MP-0005 asset is an AI-generated concept illustration, not an exact SKU photograph or seller image. Public object read is verified; storefront release is not yet live-verified."
   }
 }
