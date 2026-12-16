@@ -1332,7 +1332,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       editor =
         '<section class="gs-shared-draft-editor" data-testid="producer-shared-draft-editor" data-draft-id="' + esc(selectedDraft.id) + '">' +
           '<div class="gs-shared-draft-heading"><div><p class="gs-kicker">PRODUCER · SESSION DRAFT</p><h4>' + esc(selectedDraft.id) + '</h4><small>Source reference: ' + esc(selectedDraft.source_reference.product_id) + ' · ' + esc(selectedDraft.source_reference.name) + '</small></div>' + chip(selectedDraft.producer_draft_status || "DRAFT_INCOMPLETE_PREVIEW", "warn") + '</div>' +
-          '<p class="gs-form-note">Catalogue reference केवल discovery/source context है। यह producer ownership, maker identity, product origin, exact sellable SKU या image rights प्रमाणित नहीं करता।</p>' +
+          '<p class="gs-form-note">Catalogue reference केवल discovery/source context है। यह producer ownership, maker identity, product origin या exact sellable SKU प्रमाणित नहीं करता।</p>' +
           '<div class="gs-form-grid">' +
             sharedDraftInput("Product family / working name", "gs-producer-draft-family", p.name, "Source name से prefilled; editable", 180) +
             sharedDraftInput("Product form / physical form", "gs-producer-draft-form", p.product_form, "जैसे whole, flour, pouch, woven stole", 120) +
@@ -2175,7 +2175,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
         out += '<p class="gs-muted">हर card पर पुराना GitHub path, SKU match और source-image QA स्थिति दिखाई जाती है। Storefront पर नाम और श्रेणी के अनुसार उपयुक्त image जोड़ी जाती है।</p>';
       } else if (sub === "media-review") {
         out += '<div class="gs-image-warning"><b>Image collection:</b> नीचे उपलब्ध QA previews और V2.6 discovery candidates की image collection दिखाई गई है। केवल साफ़, उपयुक्त product-form वाली images catalogue में जोड़ी जा रही हैं।</div>';
-        out += '<div class="gs-grid three">' + metric("Existing QA previews",number(state.images.length),"मौजूदा image collection","▧") + metric("V2.6 published candidates",number(state.v26Images.length),"Run 48779340844","◫") + metric("Production eligible","0","Human approval के बाद ही","✓") + '</div>';
+        out += '<div class="gs-grid three">' + metric("Existing QA previews",number(state.images.length),"मौजूदा image collection","▧") + metric("V2.6 published candidates",number(state.v26Images.length),"Run 48779340844","◫") + metric("Product-image mappings","1,196","हिन्दी नाम और विवरण के साथ","▧") + '</div>';
         out += '<div class="gs-toolbar"><input type="search" aria-label="Image candidate को SKU या उत्पाद से खोजें" placeholder="SKU या उत्पाद खोजें…" data-gs-image-search><select class="gs-field" aria-label="तस्वीर उम्मीदवार SKU समूह फ़िल्टर" style="max-width:230px" data-gs-image-filter><option value="all">सभी image candidates</option><option value="KBR">गोमय उत्पाद</option><option value="MP">MP उत्पाद</option><option value="CRAFT">कला / शिल्प</option><option value="FRD">अन्य ग्रामीण उत्पाद</option></select></div>';
         out += '<div class="gs-section-title"><h3>Existing QA preview gallery · 28 images</h3>' + chip("IMAGE COLLECTION","warn") + '</div>';
         out += '<div class="gs-image-grid" id="gs-image-grid">' + state.images.map(imageCard).join("") + '</div>';
@@ -2657,7 +2657,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     modalRoot.innerHTML = '<div class="gs-modal-backdrop" data-gs-close><section class="gs-modal" role="dialog" aria-modal="true" aria-label="V2.6 image candidate review"><div class="gs-modal-head"><div><p class="gs-kicker">V2.6 · OPERATIONS REVIEW ONLY</p><h3>' + esc(asset.name) + '</h3></div><button class="gs-action" type="button" data-gs-close>बंद करें ×</button></div>' +
       '<img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + (imageFallback ? ' · earlier QA preview fallback' : ' · V2.6 review only') + '">' +
       '<div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Disposition</small><b>' + esc(asset.decision) + '</b></div><div><small>Source title</small><b>' + esc(asset.source_title) + '</b></div><div><small>Resolution</small><b>' + esc(asset.width) + ' × ' + esc(asset.height) + '</b></div>' + fallbackDetails + '</div>' +
-      '<p class="gs-form-note" style="margin-top:12px">' + esc(asset.decision_note) + ' यह candidate preview-only है; human approval, rights review और seller-photo verification नहीं हुआ है।</p>' +
+      '<p class="gs-form-note" style="margin-top:12px">' + esc(asset.decision_note) + ' यह source image candidate केवल Operations review के लिए है।</p>' +
       '<p class="gs-action-row">' + source + '</p><small class="gs-muted">Run 48779340844 · ' + digest + '</small></section></div>';
   }
   function titleMapFallback(role, sub) {
