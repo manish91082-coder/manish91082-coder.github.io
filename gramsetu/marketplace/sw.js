@@ -1,5 +1,5 @@
-const CACHE="gramsetu-ui-v16-product-image-hindi-catalogue";
-const CORE=["./","./index.html","./styles.css","./experience.css","./app.js","./experience.js","./registrations.js","./registration-payload.schema.json","./catalogue-v0.5.json","./mp-administrative-master-v1.json","./image-review-manifest.json","./legacy-hosted-image-manifest.json","./catalogue-image-index-v1.json","./v26-image-candidates.json","./manifest.webmanifest","./icon.svg"];
+const CACHE="gramsetu-ui-v17-neon-media-manifest-offline";
+const CORE=["./","./index.html","./styles.css","./experience.css","./app.js","./experience.js","./registrations.js","./registration-payload.schema.json","./catalogue-v0.5.json","./mp-administrative-master-v1.json","./image-review-manifest.json","./legacy-hosted-image-manifest.json","./catalogue-image-index-v1.json","./v26-image-candidates.json","./product-media-manifest-v1.json","./manifest.webmanifest","./icon.svg"];
 
 async function cacheCatalogueImages(cache){
   const indexResponse=await cache.match("./catalogue-image-index-v1.json");
@@ -26,9 +26,21 @@ async function cacheCatalogueImages(cache){
       }catch(error){}
     });
   }
+  const mediaResponse=await cache.match("./product-media-manifest-v1.json");
+  if(mediaResponse&&mediaResponse.ok){
+    const media=await mediaResponse.json();
+    (media.records||[]).forEach(record=>{
+      if(!record||!record.image||!record.image.url)return;
+      try{
+        const url=new URL(record.image.url,self.location.href);
+        if(url.protocol==="https:"&&(url.origin===self.location.origin||url.hostname==="br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech"))imageUrls.add(url.href);
+      }catch(error){}
+    });
+  }
   const results=await Promise.all(Array.from(imageUrls).map(async href=>{
     try{
-      const request=new Request(href,{method:"GET",credentials:"same-origin"});
+      const target=new URL(href);
+      const request=new Request(href,{method:"GET",credentials:target.origin===self.location.origin?"same-origin":"omit",mode:target.origin===self.location.origin?"same-origin":"no-cors"});
       if(await cache.match(request))return true;
       const response=await fetch(request);
       if(!response.ok)return false;
@@ -55,6 +67,23 @@ self.addEventListener("activate",event=>event.waitUntil(
 self.addEventListener("fetch",event=>{
   if(event.request.method!=="GET")return;
   const url=new URL(event.request.url);
+  if(url.hostname==="br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech"){
+    event.respondWith((async()=>{
+      const cache=await caches.open(CACHE);
+      const cached=await cache.match(event.request);
+      if(cached)return cached;
+      try{
+        const response=await fetch(event.request);
+        if(response.ok||response.type==="opaque")await cache.put(event.request,response.clone());
+        return response;
+      }catch(error){
+        const fallback=await cache.match(event.request);
+        if(fallback)return fallback;
+        throw error;
+      }
+    })());
+    return;
+  }
   if(url.origin!==self.location.origin)return;
 
   // Mutable same-origin marketplace JSON must revalidate on every request.
