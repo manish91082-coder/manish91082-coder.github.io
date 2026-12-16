@@ -3075,7 +3075,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     state.images = Array.isArray(data[1].assets) ? data[1].assets : [];
     state.legacyImages = Array.isArray(data[2].assets) ? data[2].assets : [];
     state.mpMaster = data[3] && data[3].schema_version === "gramsetu-mp-administrative-master/1.0" ? data[3] : null;
-    state.catalogueImageIndex = data[4] && data[4].schema_version === "gramsetu-catalogue-image-index/1.0" ? data[4] : null;
+    state.catalogueImageIndex = data[4] && data[4].schema_version === "gramsetu-catalogue-image-index/1.0" && data[4].version === "2.7.0" && Array.isArray(data[4].records) ? data[4] : null;
     var v26Data = data[5] && Array.isArray(data[5].assets) ? data[5] : null;
     state.v26Images = v26Data ? v26Data.assets : [];
     state.v26AggregationExceptions = v26Data && Array.isArray(v26Data.aggregation_exceptions) ? v26Data.aggregation_exceptions : [];
