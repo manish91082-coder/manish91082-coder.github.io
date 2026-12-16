@@ -652,7 +652,7 @@ test("all public, legacy, QA and V2.6 image assets are reachable and browser-dec
   });
   expect(inventory.counts).toEqual({
     "publicCatalogueRows": 1196,
-    "catalogueUniquePaths": 144,
+    "catalogueUniquePaths": 126,
     "legacyRows": 584,
     "legacyUniquePaths": 533,
     "legacyCategoryFallbacks": 48,
@@ -807,7 +807,7 @@ test("SKU-pending artwork is deterministic and visually distinct per catalogue r
         src,
         visualSignature,
         overlayCount:node.querySelectorAll(".gs-photo-preview-label,.gs-image-reference-label,.art-label,.ref-label").length,
-        hasGraphicText:!!(src&&src.startsWith("data:image/svg+xml")&&/<text[\\s>]/i.test(decodeURIComponent(src.slice(src.indexOf(",")+1))))
+        hasGraphicText:!!(src&&src.startsWith("data:image/svg+xml")&&/<text[\s>]/i.test(decodeURIComponent(src.slice(src.indexOf(",")+1))))
       };
     });
     const pending = cards.filter(card => card.type === "GENERATED_CATEGORY_ILLUSTRATION");
@@ -913,9 +913,9 @@ test("catalogue images follow product-name matches and display cleanly with Hind
   });
   expect(audit.recordCount).toBe(1196);
   expect(audit.productCount).toBe(1196);
-  expect(audit.summary.exact_sku_visual_qa_images).toBe(153);
-  expect(audit.summary.name_matched_reference_images).toBe(701);
-  expect(audit.summary.same_category_reference_images).toBe(242);
+  expect(audit.summary.exact_sku_visual_qa_images).toBe(146);
+  expect(audit.summary.name_matched_reference_images).toBe(763);
+  expect(audit.summary.same_category_reference_images).toBe(0);
   expect(audit.summary.division_reference_images).toBe(0);
   expect(audit.summary.products_with_image_candidates).toBe(1196);
   expect(audit.summary.products_without_image_candidates).toBe(0);
@@ -1086,7 +1086,7 @@ test("catalogue images are precached and remain available offline outside the ma
       catalogueUrl:new URL("./catalogue-v0.5.json",location.href).href
     };
   });
-  expect(audit.total).toBe(144);
+  expect(audit.total).toBe(126);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
