@@ -387,5 +387,12 @@
   "frontend_first_completion_charter": "gramsetu/marketplace/FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md",
   "active_execution_branch": "main",
   "execution_state": "ALL_AUTOMATED_FRONTEND_INCREMENTAL_RELEASES_MERGED_AND_EXACT_MAIN_SOURCE_PAGES_LIVE_ACCEPTED_FE_G13_OWNER_PHYSICAL_DEVICE_AND_SCREENREADER_SIGNOFF_PENDING_BACKEND_BLOCKED",
-  "route_action_inventory": "gramsetu/marketplace/FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md"
+  "route_action_inventory": "gramsetu/marketplace/FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md",
+  "owner_acceptance_checklist": "gramsetu/marketplace/OWNER-ACCEPTANCE-CHECKLIST-v1.0.md",
+  "documentation_checkpoint": {
+    "main_sha": "2d5dbd50797a4137d782c0c2cc7df3db0086e83f",
+    "current_checkpoint": "FE-G13 owner physical-device, screenreader and human task acceptance",
+    "docs_branch": "gramsetu-fe09-acceptance-docs-v1",
+    "owner_acceptance_checklist": "gramsetu/marketplace/OWNER-ACCEPTANCE-CHECKLIST-v1.0.md"
+  }
 }
