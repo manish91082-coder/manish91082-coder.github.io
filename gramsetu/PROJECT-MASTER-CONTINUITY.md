@@ -4,7 +4,7 @@
 **Product scope:** Madhya Pradesh 3-division B2C commerce (Village-Origin, MP Local Special Foods, MP Arts/Crafts/Handloom) + producer network + territorial franchise/last-mile ecosystem + AI-assisted operations  
 **Owner:** Project owner  
 **Delivery lead:** ChatGPT project execution lead  
-**Status date:** 13 December 2026  
+**Status date:** 16 December 2026  
 **Canonical repository:** \`manish91082-coder/manish91082-coder.github.io\`  
 **Canonical project directory:** \`/gramsetu/\`  
 **Production target URL (existing image-operations site):** https://manish91082-coder.github.io/gramsetu/  
@@ -1009,3 +1009,22 @@ This section supersedes older execution notes that predate the shared journey an
 - Then FE-05 Partner/Delivery + Franchise, FE-06 Operations/Admin, FE-07 route/control matrix, FE-08 accessibility/offline/slow-network and human-condition validation, FE-09 owner acceptance.
 - Five registration journeys; MP LGD 55 districts / 313 blocks / 445 sub-districts; 17 public/dynamic route families. Frontend completion remains unaccepted; `production_ready=false`.
 - Do not start backend/API/database/auth/real KYC/live price/stock/serviceability/orders/payments/refunds/notifications/courier or production AI until FE-G01..FE-G14 are accepted. Preserve `gramsetu/index.html` and V7 image-operations workflows.
+
+## 33. Current frontend release checkpoint — 16 December 2026
+
+**Live marketplace:** https://manish91082-coder.github.io/gramsetu/marketplace/  
+**Main:** `2d5dbd50797a4137d782c0c2cc7df3db0086e83f`  
+**Current state:** FE-06/07/08 and FE-09C increments are merged; automated source, deployment and live Pages checks are green; owner physical-device / assistive-technology acceptance remains open.
+
+- PR #38 public Producer/Seller profile surfaces and isolated role-demo reset: exact-head run [49696151953](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49696151953), 174 Chromium + 6 WebKit passed.
+- PR #39 live profile/reset smoke expansion: exact-head run [49701606379](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49701606379), 174 Chromium + 6 WebKit passed.
+- Exact-main source QA [49702760183](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183): 174 Chromium Desktop/Mobile + 6 WebKit passed; artifact [16956186816](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183/artifacts/16956186816).
+- Exact-main Pages deployment [49702756976](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702756976): SUCCESS.
+- Exact-deployed Live Pages QA [49702760152](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152): 28/28 passed; artifact [16955489587](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152/artifacts/16955489587).
+
+The current app has 20 public/dynamic route families, six workspaces, 47 tabs and five registration journeys, with the defined primary DEMO-JOURNEY-001 connected across all six roles. Generic roleDemo and opsDemo scenarios are separate synthetic fixtures with deterministic scoped reset/replay; automated tests prove their reset does not erase the shared journey or Customer cart.
+
+Producer/Seller directory and public-detail routes intentionally show empty / NOT_PUBLISHED states until genuine consented, verified and human-approved public profiles exist. Local drafts do not leak publicly. All frontend operations are browser-session previews; no backend/API/database/auth/KYC/checkout/payment/live order/courier/notification has been enabled. Image rights-cleared, seller-photo-verified and production-eligible remain zero.
+
+**Owner-controlled next gate:** complete `gramsetu/marketplace/OWNER-ACCEPTANCE-CHECKLIST-v1.0.md` on actual Android/TalkBack and iPhone/Safari/VoiceOver or equivalent hardware; record findings and owner acceptance. FE-G13/FE-G14 remain open until that evidence is recorded. `production_ready=false`.
+
