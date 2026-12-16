@@ -2611,11 +2611,11 @@ function renderRoleDemo(role,sub,district,region,recs) {
     }).filter(Boolean);
     if (!picks.length) return;
     stage.classList.add("gs-home-photo-stage");
-    stage.innerHTML = '<div class="gs-photo-stage-heading"><div><span>GRAMSETU · MADHYA PRADESH</span><b>अपने प्रदेश की उपज, स्वाद और शिल्प</b></div><small>उत्पाद चित्र</small></div><div class="gs-photo-stage-grid">' +
+    stage.innerHTML = '<div class="gs-photo-stage-heading"><div><span>GRAMSETU · मध्य प्रदेश</span><b>अपने प्रदेश की उपज, स्वाद और शिल्प</b></div><small>तीन उत्पाद श्रेणियाँ</small></div><div class="gs-photo-stage-grid">' +
       picks.map(function (item,i) {
         var label = item.record.name_hi || item.record.name || item.division.key;
         return '<a class="gs-photo-stage-tile tile-' + (i+1) + '" href="#/browse/' + item.division.key + '" aria-label="' + esc(label) + '"><img src="' + esc(item.source.src) + '" alt="' + esc(label) + '" loading="lazy" decoding="async"></a>';
-      }).join("") + '</div>';
+      }).join("") + '</div><div class="gs-photo-stage-foot"><span>गाँव की उपज</span><span>स्थानीय स्वाद</span><span>कला और शिल्प</span></div>';
     stage.setAttribute("data-gs-photo-ready","true");
   }
   function showToast(text) {
