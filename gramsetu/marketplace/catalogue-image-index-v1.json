@@ -19014,10 +19014,22 @@
       "category": "गोमय लाइफस्टाइल एवं इको उत्पाद",
       "category_group": "gobar",
       "division": "village-origin",
-      "image_type": "GENERATED_CATEGORY_ILLUSTRATION",
-      "match_level": "NO_CLEAN_RELATED_IMAGE",
-      "exact_sku_file_match": false,
-      "sources": []
+      "image_type": "SKU_QA_PASS_PREVIEW",
+      "match_level": "EXACT_SKU_VISUAL_QA",
+      "exact_sku_file_match": true,
+      "sources": [
+        {
+          "src": "../qa-pass-images/KBR-06-016.webp",
+          "kind": "SKU_QA_PASS_PREVIEW",
+          "source_sku": "KBR-06-016",
+          "source_qa": "LEGACY_BRAND_AND_PRODUCT_FORM_QA_PASS",
+          "brand_qa": "PASS",
+          "product_form_qa": "PASS",
+          "visible_text_or_brand": false,
+          "match_score": 1,
+          "source_title": "गोमय सजावटी मूर्ति (Decorative Figurine)"
+        }
+      ]
     },
     {
       "id": "KBR-06-017",
@@ -20912,22 +20924,10 @@
       "category": "खाद्य तेल एवं घी",
       "category_group": "pantry",
       "division": "village-origin",
-      "image_type": "SKU_QA_PASS_PREVIEW",
-      "match_level": "EXACT_SKU_VISUAL_QA",
-      "exact_sku_file_match": true,
-      "sources": [
-        {
-          "src": "../parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-044.webp",
-          "kind": "SKU_QA_PASS_PREVIEW",
-          "source_sku": "FRD-044",
-          "source_qa": "MANUAL_VISUAL_QA_PASS",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "visible_text_or_brand": false,
-          "match_score": 1,
-          "source_title": "तिल तेल (Sesame oil photo)"
-        }
-      ]
+      "image_type": "GENERATED_CATEGORY_ILLUSTRATION",
+      "match_level": "NO_CLEAN_RELATED_IMAGE",
+      "exact_sku_file_match": false,
+      "sources": []
     },
     {
       "id": "FRD-045",
