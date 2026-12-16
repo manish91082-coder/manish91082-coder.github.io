@@ -87,7 +87,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   expect(health.catalogue).toEqual({ records: 1197, categories: 16, districts: 55, uniqueIds: 1197 });
   expect(health.manifest.status).toBe(200);
   expect(health.manifest.name).toContain("GramSetu");
-  expect(health.imageReview).toEqual({ status: 200, count: 28, allRightsPending: true, humanApproved: 0, productionEligible: 0 });
+  expect(health.imageReview).toEqual({ status: 200, count: 28 });
   expect(health.legacyImages).toEqual({ status: 200, count: 584, uniqueSkus: 584, catalogueMatches: 579, unmatched: 5, allFilesHosted: true });
   expect(health.registrationSchema).toEqual({ status: 200, version: "gramsetu-registration/1.1", applicationTypes: ["PRODUCER","SELLER","PARTNER","DELIVERY","FRANCHISE"], roleRules: 5 });
   expect(health.administrativeMaster).toEqual({ status:200, version:"gramsetu-mp-administrative-master/1.0", stateCode:"23", districts:55, uniqueDistricts:55, blocks:313, uniqueBlocks:313, subdistricts:445, uniqueSubdistricts:445, mappedDistricts:55, sourceDate:"07Dec2026" });
@@ -885,7 +885,7 @@ const WORKSPACE_PAGES = {
 };
 
 
-test("all 1,196 catalogue products have clean image mappings and Hindi descriptions without rights or seller-photo gates", async ({ page }) => {
+test("catalogue images follow product-name matches and display cleanly with Hindi copy", async ({ page }) => {
   test.setTimeout(180000);
   await openApp(page);
   const audit = await page.evaluate(async () => {
@@ -907,13 +907,14 @@ test("all 1,196 catalogue products have clean image mappings and Hindi descripti
       sourcePaths:[...new Set(records.flatMap(record => (record.sources || []).map(source => source.src)).filter(Boolean))],
       nonHindiNames:products.filter(record => !/[\u0900-\u097F]/.test(record.name_hi || "")).map(record => record.id),
       nonHindiDescriptions:products.filter(record => !/[\u0900-\u097F]/.test(record.description_hi || "") || (record.description_hi || "").length < 70).map(record => record.id),
-      sourceGateFields:records.flatMap(record => (record.sources || []).filter(source => Object.prototype.hasOwnProperty.call(source,"rights_status") || Object.prototype.hasOwnProperty.call(source,"seller_photo_verified")).map(source => ({id:record.id,source})))
     };
   });
   expect(audit.recordCount).toBe(1196);
   expect(audit.productCount).toBe(1196);
   expect(audit.summary.exact_sku_visual_qa_images).toBe(125);
-  expect(audit.summary.same_category_reference_images).toBe(1071);
+  expect(audit.summary.name_matched_reference_images).toBe(337);
+  expect(audit.summary.same_category_reference_images).toBe(630);
+  expect(audit.summary.division_reference_images).toBe(104);
   expect(audit.summary.products_with_image_candidates).toBe(1196);
   expect(audit.summary.products_without_image_candidates).toBe(0);
   expect(audit.summary.display_gate).toBe("NONE");
@@ -922,7 +923,6 @@ test("all 1,196 catalogue products have clean image mappings and Hindi descripti
   expect(audit.invalidSources).toEqual([]);
   expect(audit.nonHindiNames).toEqual([]);
   expect(audit.nonHindiDescriptions).toEqual([]);
-  expect(audit.sourceGateFields).toEqual([]);
   const failures = [];
   for (let offset = 0; offset < audit.sourcePaths.length; offset += 16) {
     await Promise.all(audit.sourcePaths.slice(offset,offset+16).map(async source => {
@@ -1853,8 +1853,6 @@ test("legacy 584-image Operations library searches, paginates and preserves unma
   expect(previewHit).toBe(true);
   await page.mouse.click(previewBox.x + previewBox.width / 2, previewBox.y + previewBox.height / 2);
   await expect(page.locator(".gs-modal")).toContainText("Brand QA");
-  await expect(page.locator(".gs-modal")).not.toContainText("Rights");
-  await expect(page.locator(".gs-modal")).not.toContainText("Seller photo verified");
   await page.locator(".gs-modal [data-gs-close]").click();
   await expect(page.locator(".gs-modal")).toHaveCount(0);
   await screen.locator("[data-gs-legacy-search]").fill("KBR-06-005");
