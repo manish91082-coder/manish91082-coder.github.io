@@ -902,7 +902,7 @@ test("catalogue images follow product-name matches and display cleanly with Hind
       invalidSources:records.flatMap(record => (record.sources || []).filter(source => !source.src || !["SKU_QA_PASS_PREVIEW","CATEGORY_REFERENCE"].includes(source.kind)).map(source => ({id:record.id,source}))),
       sourcePaths:[...new Set(records.flatMap(record => (record.sources || []).map(source => source.src)).filter(Boolean))],
       sourceQualityIssues:records.flatMap(record => (record.sources || []).filter(source => source.brand_qa !== "PASS" || source.product_form_qa !== "PASS" || source.visible_text_or_brand !== false).map(source => ({id:record.id,source}))),
-      exactSkuFilenameMismatches:records.filter(record => record.image_type === "SKU_QA_PASS_PREVIEW" && (record.sources || []).some(source => source.source_sku !== record.id || decodeURIComponent(String(source.src || "").split("/").pop().replace(/\\.[^.]+$/, "")) !== record.id)).map(record => record.id),
+      exactSkuFilenameMismatches:records.filter(record => record.image_type === "SKU_QA_PASS_PREVIEW" && (record.sources || []).some(source => source.source_sku !== record.id || decodeURIComponent(String(source.src || "").split("/").pop().replace(/\.[^.]+$/, "")) !== record.id)).map(record => record.id),
       crossGroupReferences:records.filter(record => record.image_type === "CATEGORY_REFERENCE" && (record.sources || []).some(source => { const sourceRecord = (catalogue.records || []).find(item => item.id === source.source_sku); return !sourceRecord || sourceRecord.category_group !== record.category_group; })).map(record => record.id),
       missingSpecificMatchFeatures:records.filter(record => record.image_type === "CATEGORY_REFERENCE" && (record.sources || []).some(source => !Array.isArray(source.matched_features) || source.matched_features.length === 0)).map(record => record.id),
       forbiddenVisualSourceIds:["KBR-01-014","KBR-01-033","CRAFT-0002","MP-0097","KBR-03-001","KBR-06-001","KBR-06-002","KBR-06-006","KBR-06-011","KBR-06-017","KBR-06-019","KBR-06-020","OPP-0092"],
@@ -2323,7 +2323,7 @@ test("product detail application CTAs preserve the selected reference without as
   await expect(page.locator('form[data-gs-registration="seller"] textarea[name="primary_products"]')).toBeEmpty();
 });
 
-test("product detail exposes honest source provenance coverage and image licensing metadata", async ({ page }) => {
+test("product detail exposes honest source provenance and its catalogue image", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/product/MP-0001"; });
   const panel = page.locator(".provenance-panel");
@@ -2338,7 +2338,9 @@ test("product detail exposes honest source provenance coverage and image licensi
   await expect(panel).toContainText("स्रोत URL");
   await expect(panel).toContainText("उपलब्ध");
   await expect(panel).toContainText("कैटलॉग दृश्य संदर्भ");
-  await expect(panel).toContainText("seller की वास्तविक SKU फोटो");
+  const productImage = page.locator(".product-detail-art img.gs-product-photo");
+  await expect(productImage).toHaveCount(1);
+  await expect(productImage).toHaveAttribute("alt", /आगर मालवा संतरा/);
   await expect(panel).toContainText("GI दावा");
   await expect(panel.locator('a[href="https://invest.mp.gov.in/export-promotion/"]')).toHaveCount(1);
   await expect(panel.locator('a[href="https://invest.mp.gov.in/export-promotion/"]')).toHaveAttribute("rel", "noopener noreferrer");
