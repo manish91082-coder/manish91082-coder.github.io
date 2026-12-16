@@ -1002,7 +1002,7 @@ test("storefront image renderer release rotates the service-worker cache and pre
       oldCache:await caches.has("gramsetu-ui-v15-product-image-hindi-catalogue") || await caches.has("gramsetu-ui-v14-storefront-image-rendering"),
       experienceCached:!!experience,
       rendererMarker:source.includes("GRAMSETU_STOREFRONT_IMAGE_RENDERER_V1_2026-12-16"),
-      serviceWorkerVersion:swText.includes('const CACHE="gramsetu-ui-v16-product-image-hindi-catalogue";')
+      serviceWorkerVersion:swText.includes('const CACHE="gramsetu-ui-v17-neon-media-manifest-offline";')
     };
   });
   expect(result).toEqual({
@@ -1019,7 +1019,7 @@ test("mutable marketplace JSON manifests revalidate network-first and fall back 
   await openApp(page);
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
-  const cacheName = "gramsetu-ui-v16-product-image-hindi-catalogue";
+  const cacheName = "gramsetu-ui-v17-neon-media-manifest-offline";
   const manifestUrl = new URL("./catalogue-image-index-v1.json", page.url()).href;
 
   // Replace the real manifest cache entry with a deliberately stale response.
@@ -1111,7 +1111,7 @@ test("catalogue images are precached and remain available offline outside the ma
     const index=await indexResponse.json();
     const urls=[...new Set((index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src)).filter(Boolean))]
       .map(source=>new URL(source,location.href).href);
-    const cache=await caches.open("gramsetu-ui-v16-product-image-hindi-catalogue");
+    const cache=await caches.open("gramsetu-ui-v17-neon-media-manifest-offline");
     const missing=[];
     for(const url of urls){if(!await cache.match(url))missing.push(url);}
     return {
@@ -1126,7 +1126,7 @@ test("catalogue images are precached and remain available offline outside the ma
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
-    const cache=await caches.open("gramsetu-ui-v16-product-image-hindi-catalogue");
+    const cache=await caches.open("gramsetu-ui-v17-neon-media-manifest-offline");
     const urls=(manifest.assets||[]).map(asset=>new URL(asset.file,location.href).href);
     const missing=[];
     for(const url of urls)if(!await cache.match(url))missing.push(url);
@@ -1145,7 +1145,7 @@ test("catalogue images are precached and remain available offline outside the ma
   expect(mediaCacheCheck.total).toBe(1);
   expect(mediaCacheCheck.missing).toEqual([]);
   await page.context().setOffline(true);
-  let offline;
+  let offline, neonOffline;
   try {
     offline=await page.evaluate(async urls=>{
       const results=await Promise.all(urls.map(async url=>{
@@ -1154,10 +1154,16 @@ test("catalogue images are precached and remain available offline outside the ma
       }));
       return results;
     },[audit.probe,audit.catalogueUrl]);
+    neonOffline=await page.evaluate(async url=>{
+      const image=new Image(); image.src=url;
+      try{await image.decode();return {ok:image.naturalWidth===720&&image.naturalHeight===540,width:image.naturalWidth,height:image.naturalHeight};}
+      catch(error){return {ok:false,error:String(error)};}
+    },mediaCacheCheck.first.image.url);
   } finally {
     await page.context().setOffline(false);
   }
   expect(offline.every(result=>result.ok), "catalogue image and latest cached catalogue must remain available offline: "+JSON.stringify(offline)).toBe(true);
+  expect(neonOffline.ok,"Neon concept image must decode from service-worker cache offline: "+JSON.stringify(neonOffline)).toBe(true);
 });
 
 test("all five public registration journeys use mobile-readable inputs and 44px choice targets", async ({ page }, testInfo) => {
