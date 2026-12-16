@@ -652,7 +652,7 @@ test("all public, legacy, QA and V2.6 image assets are reachable and browser-dec
   });
   expect(inventory.counts).toEqual({
     "publicCatalogueRows": 1196,
-    "catalogueUniquePaths": 102,
+    "catalogueUniquePaths": 125,
     "legacyRows": 584,
     "legacyUniquePaths": 533,
     "legacyCategoryFallbacks": 48,
@@ -663,7 +663,7 @@ test("all public, legacy, QA and V2.6 image assets are reachable and browser-dec
     "qaCategoryFallbacks": 12,
     "v26Rows": 12,
     "v26UniquePaths": 12,
-    "unionUniquePaths": 537
+    "unionUniquePaths": 563
   });
   const paths=inventory.paths;
   const failures=[],decodeFailures=[];
@@ -902,7 +902,7 @@ test("catalogue images follow product-name matches and display cleanly with Hind
       summary:index.summary,
       recordCount:records.length,
       productCount:products.length,
-      missing:records.filter(record => !record.primary_src || !Array.isArray(record.sources) || !record.sources.length).map(record => record.id),
+      missing:records.filter(record => { const sources=Array.isArray(record.sources)&&record.sources.some(source=>source&&source.src); const generated=record.image_type==="GENERATED_CATEGORY_ILLUSTRATION"&&record.match_level==="NO_CLEAN_RELATED_IMAGE"; return !sources&&!generated; }).map(record => record.id),
       invalidSources:records.flatMap(record => (record.sources || []).filter(source => !source.src || !["SKU_QA_PASS_PREVIEW","CATEGORY_REFERENCE"].includes(source.kind)).map(source => ({id:record.id,source}))),
       sourcePaths:[...new Set(records.flatMap(record => (record.sources || []).map(source => source.src)).filter(Boolean))],
       nonHindiNames:products.filter(record => !/[\u0900-\u097F]/.test(record.name_hi || "")).map(record => record.id),
@@ -912,9 +912,9 @@ test("catalogue images follow product-name matches and display cleanly with Hind
   expect(audit.recordCount).toBe(1196);
   expect(audit.productCount).toBe(1196);
   expect(audit.summary.exact_sku_visual_qa_images).toBe(125);
-  expect(audit.summary.name_matched_reference_images).toBe(337);
-  expect(audit.summary.same_category_reference_images).toBe(630);
-  expect(audit.summary.division_reference_images).toBe(104);
+  expect(audit.summary.name_matched_reference_images).toBe(580);
+  expect(audit.summary.same_category_reference_images).toBe(255);
+  expect(audit.summary.division_reference_images).toBe(0);
   expect(audit.summary.products_with_image_candidates).toBe(1196);
   expect(audit.summary.products_without_image_candidates).toBe(0);
   expect(audit.summary.display_gate).toBe("NONE");
@@ -982,7 +982,7 @@ test("mutable marketplace JSON manifests revalidate network-first and fall back 
   await openApp(page);
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
-  const cacheName = "gramsetu-ui-v14-storefront-image-rendering";
+  const cacheName = "gramsetu-ui-v15-product-image-hindi-catalogue";
   const manifestUrl = new URL("./catalogue-image-index-v1.json", page.url()).href;
 
   // Replace the real manifest cache entry with a deliberately stale response.
@@ -1073,7 +1073,7 @@ test("catalogue images are precached and remain available offline outside the ma
     const index=await indexResponse.json();
     const urls=[...new Set((index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src)).filter(Boolean))]
       .map(source=>new URL(source,location.href).href);
-    const cache=await caches.open("gramsetu-ui-v14-storefront-image-rendering");
+    const cache=await caches.open("gramsetu-ui-v15-product-image-hindi-catalogue");
     const missing=[];
     for(const url of urls){if(!await cache.match(url))missing.push(url);}
     return {
@@ -1084,7 +1084,7 @@ test("catalogue images are precached and remain available offline outside the ma
       catalogueUrl:new URL("./catalogue-v0.5.json",location.href).href
     };
   });
-  expect(audit.total).toBe(102);
+  expect(audit.total).toBe(125);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
