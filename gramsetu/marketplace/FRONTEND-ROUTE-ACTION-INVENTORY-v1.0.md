@@ -1,18 +1,38 @@
-# GramSetu Frontend Route, Workspace and Control Inventory v1.1
+# GramSetu Frontend Route, Workspace and Control Inventory v1.2
 
-**Audit date:** 15 December 2026  
-**Audited application-code baseline:** `288f0c66808bea222e4b38cf94735551b7785980` (main after FE-06 / PR #33).  
-**Current main after FE-06:** `288f0c66808bea222e4b38cf94735551b7785980`.  
+**Audit date:** 16 December 2026  
+**Audited application-code baseline:** `2d5dbd50797a4137d782c0c2cc7df3db0086e83f` (main after PR #39 live-smoke coverage release).  
+**Current main:** `2d5dbd50797a4137d782c0c2cc7df3db0086e83f`.  
 **Canonical app:** `gramsetu/marketplace/`  
 **First delivery goal:** `FE-FIRST-01` in [Frontend-First Completion Charter](./FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md)  
-**State:** FE-06 MERGED AND LIVE-VERIFIED; FE-07 ROUTE/CONTROL CERTIFICATION IN PROGRESS; FE-08 MANUAL ACCESSIBILITY/REAL-WORLD CONDITIONS AND FE-09 OWNER ACCEPTANCE OPEN  
+**State:** FE-06/07/08 AND FE-09C MERGED; 47-TAB CONTROL/A11Y, OFFLINE/RECOVERY AND WEBKIT AUTOMATION ACCEPTED; PR #39 LIVE PROFILE/RESET SMOKE ADDED; FE-G13 PHYSICAL DEVICE/SCREENREADER/OWNER ACCEPTANCE PENDING  
 **This is not a production-readiness certification.**
+
+---
+
+## CURRENT VERIFIED FRONTEND CHECKPOINT — 16 December 2026
+
+**Live application:** https://manish91082-coder.github.io/gramsetu/marketplace/  
+**Main SHA:** `2d5dbd50797a4137d782c0c2cc7df3db0086e83f`  
+**Merged PRs:** #33 FE-06 Operations/Admin; #34 FE-07 route/control; #35 FE-08 offline/recovery; #36 Help-route recovery hotfix; #38 FE-09C public Producer/Seller profile detail + deterministic role-demo reset; #39 live Pages profile/reset regression coverage.
+
+- PR #38 exact-head QA: run [49696151953](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49696151953), 174 Chromium Desktop/Mobile + 6 WebKit Desktop/Mobile passed; artifact [16952168649](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49696151953/artifacts/16952168649).
+- PR #39 exact-head QA: run [49701606379](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49701606379), 174 Chromium Desktop/Mobile + 6 WebKit Desktop/Mobile passed; artifact [16956126066](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49701606379/artifacts/16956126066).
+- Exact-main Pages deployment for this SHA: run [49702756976](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702756976), SUCCESS.
+- Exact-deployed Live Pages QA: run [49702760152](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152), **28/28 passed** across Desktop and Mobile; artifact [16955489587](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152/artifacts/16955489587).
+- Main full-source QA run [49702760183](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183) is the exact-SHA final source check. Its final status must be read from GitHub before this release is called fully source-certified.
+
+The public Producer/Seller directory and detail routes are implemented, but correctly remain empty/not-published because no consented, verified, human-approved public profile data exists. The local Producer/Seller workspace drafts are never exposed publicly. Five role-demo fixture resets and the separate Operations reset are deterministic and preserve the shared Customer cart and `DEMO-JOURNEY-001`.
+
+**Owner-controlled gate still open:** real Android/iOS device walkthroughs, TalkBack/VoiceOver (or equivalent), and final human task/usability acceptance. Use [OWNER-ACCEPTANCE-CHECKLIST-v1.0.md](./OWNER-ACCEPTANCE-CHECKLIST-v1.0.md). Automated browser success cannot substitute for actual device and assistive-technology acceptance.
+
+All commerce actions remain session-only previews. No authentication, backend writes, real KYC, seller activation, listing publication, checkout, payment, orders, courier or notification execution is enabled. Image rights-cleared / seller-photo-verified / production-eligible counts remain 0. `production_ready=false`.
 
 ---
 
 ## 1. Executive finding
 
-The published frontend contains six role workspaces and exactly 47 registered workspace tabs, 17 public/dynamic route families, five multi-step registration journeys, the MP administrative master and a reference catalogue/image layer.
+The published frontend contains six role workspaces and exactly 47 registered workspace tabs, 20 public/dynamic route families, five multi-step registration journeys, the MP administrative master and a reference catalogue/image layer.
 
 FE-06 is now merged and live-verified. PR #33 connects the Operations/Admin review record to the same session-only `DEMO-JOURNEY-001` used by the existing Producer/Seller, Customer, Partner/Delivery and Franchise previews. The exact PR head passed Desktop + Mobile Chromium QA (150/150); merge SHA `288f0c66808bea222e4b38cf94735551b7785980` passed main-source QA (150/150), GitHub Pages deployment, and Live Pages critical-path QA (18/18). Operations evidence requests, human holds, checklist-reviewed-not-approved disposition, audit timeline and stale-review invalidation remain browser-session previews, not backend transactions.
 
@@ -41,6 +61,9 @@ Truthful image boundary remains unchanged: rights-cleared = 0, seller-photo-veri
 | `#/district?name=...` | District landing/reference page | Source-backed locality and products only; never infer seller or delivery serviceability. |
 | `#/product/:id` | Product reference detail and provenance | SKU/form detail, source/evidence and image labels; producer/seller hand-off; safe cart preview and non-submitted checkout review. |
 | `#/producers` | Producer information and joining call-to-action | Distinguish a directory/reference from a verified active producer. |
+| `#/sellers` | Seller information and public directory | Keep the directory honestly empty until consent, verification and publication gates pass; never treat a local Seller draft as public. |
+| `#/producer/:reference` | Producer public-profile detail | Show a safe not-found/not-published state unless the referenced profile is explicitly consented, verified and published. Never reveal local workspace drafts. |
+| `#/seller/:reference` | Seller public-profile detail | Show a safe not-found/not-published state unless the referenced profile is explicitly consented, verified and published. Never reveal local workspace drafts. |
 | `#/verification` | Consumer-facing verification explanation | Clear process, evidence types, decision ownership and pending states. |
 | `#/franchise` | Six-tier territorial operating model | Clear service responsibilities, application path and no invented commercial offer. |
 | `#/join` | Role entry into onboarding | Route users to the correct producer, seller, franchise, partner or delivery flow. |
