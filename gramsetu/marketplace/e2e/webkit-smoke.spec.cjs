@@ -31,6 +31,8 @@ test("WebKit public route and registration smoke: all public route families rend
     ["product-detail", "#/product/MP-0001"],
     ["producer-directory", "#/producers"],
     ["seller-directory", "#/sellers"],
+    ["producer-profile-not-published", "#/producer/demo-producer-reference"],
+    ["seller-profile-not-published", "#/seller/demo-seller-reference"],
     ["verification", "#/verification"],
     ["franchise", "#/franchise"],
     ["join", "#/join"],
