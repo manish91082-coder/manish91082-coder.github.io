@@ -15,7 +15,7 @@
     "baseline_main_sha_before_master_status_commit": "6b11ad5df6093ca0ebd1f6adb9819074ce96dc8d",
     "existing_public_url": "https://manish91082-coder.github.io/gramsetu/",
     "latest_main_sha_before_platform_audit_update": "a03d865ea67ce44e6db3294cb7f5f55a5eee19a1",
-    "latest_master_continuity_commit": "2686a40c10a2602552ae776a781e221aecca3998",
+    "latest_master_continuity_commit": "02b842bfefa40c65d0971ce021a733842f024337",
     "frontend_preview": {
       "path": "gramsetu/marketplace/",
       "expected_url": "https://manish91082-coder.github.io/gramsetu/marketplace/",
@@ -151,7 +151,7 @@
     },
     "latest_main_sha_after_frontend_first_charter": "b1fa5364c75021d5f5fa02bfc4feb9075dd0d125",
     "latest_main_sha_after_pr19": "c71ad0254b046865a89aa829fc7aebe2ef5e1c78",
-    "latest_main_sha_after_media_programme_continuity": "2686a40c10a2602552ae776a781e221aecca3998",
+    "latest_main_sha_after_media_programme_continuity": "02b842bfefa40c65d0971ce021a733842f024337",
     "latest_main_sha_before_media_checkpoint_update": "4015af373114992fd31c086c87cf54c92afbfad6"
   },
   "product_definition": {
@@ -421,7 +421,8 @@
     "All previews remain session-only. Do not execute backend/API/database/auth/KYC/commerce/payment/dispatch/notification or V7 image-pipeline work before FE-G01..FE-G14 owner acceptance.",
     "16 Dec 2026 media programme checkpoint: PR #44 merged at 8423305e6d9f6541a0eff6771adeff7680b30220; Pages deploy 49783223874 SUCCESS; source QA 49783226617 SUCCESS; live Pages QA 49783226714 SUCCESS 28/28. Neon product media queue seeded for 1196 public products; see media_programme.",
     "MP-0005 generated product-family concept prepared as 720x540 WebP but NOT uploaded to Neon or published. Direct presigned upload failed DNS resolution from the current runtime; do not report object as stored. Use secure server-side ingestion bridge.",
-    "16 Dec 2026 reconciliation: MP-0005 object now exists in gramsetu-product-images (7,114 bytes) and queue row is STORED_IN_NEON with SHA-256 858f1108c56d85cc6a9b9f52f7534e5c85dc9ba5c480231a967a80685a15c33e; published_at remains NULL. See Section 35 of PROJECT-MASTER-CONTINUITY.md. The old upload-blocked status is superseded for object presence only, not public-read verification or storefront publication."
+    "16 Dec 2026 reconciliation: MP-0005 object now exists in gramsetu-product-images (7,114 bytes) and queue row is STORED_IN_NEON with SHA-256 858f1108c56d85cc6a9b9f52f7534e5c85dc9ba5c480231a967a80685a15c33e; published_at remains NULL. See Section 35 of PROJECT-MASTER-CONTINUITY.md. The old upload-blocked status is superseded for object presence only, not public-read verification or storefront publication.",
+    "16 Dec 2026: Added read-only public-object verification workflow .github/workflows/gramsetu-neon-media-public-read.yml (commit 0215b600b8fabf4c4f1c453eb1303fe28e2b6015). No Actions run returned yet; public GET and byte-level checks remain pending. See Section 36 of PROJECT-MASTER-CONTINUITY.md."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
@@ -2109,7 +2110,7 @@
     "canonical_continuity": "gramsetu/PROJECT-MASTER-CONTINUITY.md",
     "product_catalogue": "gramsetu/marketplace/catalogue-v0.5.json",
     "storefront_image_renderer": "gramsetu/marketplace/experience.js",
-    "current_main_sha": "2686a40c10a2602552ae776a781e221aecca3998",
+    "current_main_sha": "02b842bfefa40c65d0971ce021a733842f024337",
     "neon": {
       "project_id": "wild-glitter-21378769",
       "project_name": "gramsetu-media-catalog",
@@ -2171,7 +2172,7 @@
       "production_ready": false
     },
     "next_exact_execution": [
-      "Independently verify anonymous HTTP GET and byte-level WebP decode/hash for the stored MP-0005 public object; compare exact bytes, MIME, dimensions and SHA-256 to the Neon queue row.",
+      "Execute .github/workflows/gramsetu-neon-media-public-read.yml and record a passing run for anonymous GET, exact bytes, WebP signature, 720x540 dimensions and SHA-256.",
       "Create product-media-manifest-v1.json from Neon queue rows only after public-read verification; exact product_id mapping and honest image provenance required.",
       "Integrate the versioned manifest into gramsetu/marketplace/experience.js; preserve legacy image index fallback and keep gramsetu/index.html unchanged.",
       "Run exact-main source QA, Pages deployment, live desktop/mobile image decode and service-worker cache/offline checks; mark MP-0005 published only after evidence passes.",
@@ -2205,6 +2206,21 @@
       "object_listing_verified": true,
       "anonymous_http_get_verified": false,
       "byte_level_decode_verified": false
+    },
+    "verification_workflow": {
+      "path": ".github/workflows/gramsetu-neon-media-public-read.yml",
+      "commit": "0215b600b8fabf4c4f1c453eb1303fe28e2b6015",
+      "checks": [
+        "anonymous GET",
+        "HTTP success",
+        "Content-Type image/webp",
+        "7114 bytes",
+        "RIFF/WEBP signature",
+        "720x540 dimensions",
+        "SHA-256 match"
+      ],
+      "run_status": "NO_RUN_RETURNED_YET",
+      "verified": false
     }
   }
 }
