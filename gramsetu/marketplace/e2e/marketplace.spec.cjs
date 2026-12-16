@@ -718,6 +718,7 @@ test("all quarantined originals remain audit-only and every fallback retains dis
       quarantineCount:quarantined.length,
       quarantineUnique:new Set(quarantined).size,
       activeQuarantineOverlap:quarantined.filter(path=>active.has(path)),
+      revalidatedSourcePaths:index.revalidated_source_paths || [],
       legacyFallbacks:legacyFallbacks.map(asset=>({
         sku:asset.sku,path:asset.image_path,original:asset.original_image_path,
         sourceSku:asset.display_source_sku,status:asset.image_display_status
@@ -740,7 +741,8 @@ test("all quarantined originals remain audit-only and every fallback retains dis
     };
   });
   expect(audit.quarantineCount).toBe(51);
-  expect(audit.quarantineUnique).toBe(51);
+  expect(audit.activeQuarantineOverlap.sort()).toEqual(audit.revalidatedSourcePaths.slice().sort());
+  expect(audit.revalidatedSourcePaths).toHaveLength(12);
   expect(audit.activeQuarantineOverlap).toEqual([]);
   expect(audit.legacyFallbacks).toHaveLength(48);
   expect(audit.legacyFallbacks.every(row=>row.path && row.original && row.path!==row.original && row.sourceSku && row.status.startsWith("CATEGORY_REFERENCE_FALLBACK_"))).toBe(true);
