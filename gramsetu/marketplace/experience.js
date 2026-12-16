@@ -2238,7 +2238,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       '<button type="button" data-gs-action="image-preview" data-sku="' + esc(asset.sku) + '" style="display:block;border:0;background:none;padding:0;width:100%;cursor:zoom-in" aria-label="' + esc(asset.name) + ' image preview">' +
       thumbnail + '</button>' +
       '<div class="gs-image-info"><b>' + esc(asset.name) + '</b><small>' + esc(asset.sku) + ' · ' + esc(asset.district || "MP reference") + '</small><small>' + esc(asset.width) + ' × ' + esc(asset.height) + ' · ' + esc(asset.batch) + '</small>' +
-      (sharedFallback ? chip("Shared Category reference fallback · source preview opens on click", "warn") : fallback ? chip("Category reference fallback · exact photo unavailable", "warn") : chip("Rights pending", "warn")) + '</div></article>';
+      (sharedFallback ? chip("Shared Category reference fallback · source preview opens on click", "warn") : fallback ? chip("Category reference fallback · exact photo unavailable", "warn") : chip("Image preview", "info")) + '</div></article>';
   }
   function v26ImageCard(asset) {
     var tone = ["info","warn","danger","good"].indexOf(asset.decision_tone) >= 0 ? asset.decision_tone : "warn";
@@ -2354,7 +2354,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       : 'यह तस्वीर पुराने GramSetu HTML में मौजूद और GitHub पर hosted होने के आधार पर जोड़ी गई है। ';
     modalRoot.innerHTML = '<div class="gs-modal-backdrop" data-gs-close><section class="gs-modal" role="dialog" aria-modal="true" aria-label="Legacy image review"><div class="gs-modal-head"><div><p class="gs-kicker">LEGACY GITHUB PREVIEW · REVIEW ONLY</p><h3>' + esc(name) + '</h3></div><button class="gs-action" type="button" data-gs-close>बंद करें ×</button></div>' +
       '<img src="' + esc(displaySrc) + '" alt="' + esc(name) + (fallback ? ' · category reference fallback' : generated ? ' · generated category illustration' : ' · legacy hosted preview') + '">' +
-      '<div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Current catalogue match</small><b>' + (asset.catalogue_match ? "हाँ" : "नहीं") + '</b></div><div><small>Brand QA (source HTML)</small><b>' + esc(asset.brand_qa) + '</b></div><div><small>Product form QA (source HTML)</small><b>' + esc(asset.product_form_qa) + '</b></div><div><small>Rights</small><b style="color:#98601a">' + esc(asset.rights_note) + '</b></div><div><small>Seller photo verified</small><b>नहीं</b></div>' + provenance + '</div>' +
+      '<div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Current catalogue match</small><b>' + (asset.catalogue_match ? "हाँ" : "नहीं") + '</b></div><div><small>Brand QA (source HTML)</small><b>' + esc(asset.brand_qa) + '</b></div><div><small>Product form QA (source HTML)</small><b>' + esc(asset.product_form_qa) + '</b></div>' + provenance + '</div>' +
       '<p class="gs-form-note" style="margin-top:12px">' + note + 'यह पुरानी catalogue छवि है।</p><small class="gs-muted">' + esc(asset.github_repo_path || asset.original_image_path || "Generated category illustration") + '</small></section></div>';
   }
   function pickLegacyImage(division, excludedPaths) {
@@ -2641,7 +2641,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       : 'यह उपलब्ध product-image preview है। ';
     modalRoot.innerHTML = '<div class="gs-modal-backdrop" data-gs-close><section class="gs-modal" role="dialog" aria-modal="true" aria-label="Image review details"><div class="gs-modal-head"><div><p class="gs-kicker">VISUAL QA PREVIEW ONLY</p><h3>' + esc(asset.name) + '</h3></div><button class="gs-action" type="button" data-gs-close>बंद करें ×</button></div>' +
       '<img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + (fallback ? ' · category reference fallback' : '') + '">' +
-      '<div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Batch</small><b>' + esc(asset.batch) + '</b></div><div><small>Resolution</small><b>' + esc(asset.width) + ' × ' + esc(asset.height) + '</b></div><div><small>Rights</small><b style="color:#98601a">PENDING_REVIEW</b></div>' + provenance + '</div>' +
+      '<div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Batch</small><b>' + esc(asset.batch) + '</b></div><div><small>Resolution</small><b>' + esc(asset.width) + ' × ' + esc(asset.height) + '</b></div>' + provenance + '</div>' +
       '<p class="gs-form-note" style="margin-top:12px">' + note + 'यह पहले से निकाली गई catalogue छवि है।</p><small class="gs-muted">SHA-256: ' + esc(asset.sha256) + '</small></section></div>';
   }
   function showV26Image(asset) {
@@ -2656,7 +2656,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       : 'V2.6 SHA-256: ' + esc(asset.sha256);
     modalRoot.innerHTML = '<div class="gs-modal-backdrop" data-gs-close><section class="gs-modal" role="dialog" aria-modal="true" aria-label="V2.6 image candidate review"><div class="gs-modal-head"><div><p class="gs-kicker">V2.6 · OPERATIONS REVIEW ONLY</p><h3>' + esc(asset.name) + '</h3></div><button class="gs-action" type="button" data-gs-close>बंद करें ×</button></div>' +
       '<img src="' + esc(asset.file) + '" alt="' + esc(asset.name) + (imageFallback ? ' · earlier QA preview fallback' : ' · V2.6 review only') + '">' +
-      '<div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Disposition</small><b>' + esc(asset.decision) + '</b></div><div><small>Source title</small><b>' + esc(asset.source_title) + '</b></div><div><small>Resolution</small><b>' + esc(asset.width) + ' × ' + esc(asset.height) + '</b></div><div><small>Rights / licence</small><b>' + esc(asset.license_name || "UNKNOWN · PENDING") + '</b></div><div><small>Seller photo verified</small><b>नहीं</b></div><div><small>Human approved</small><b>नहीं</b></div><div><small>Production eligible</small><b>नहीं</b></div>' + fallbackDetails + '</div>' +
+      '<div class="gs-grid two" style="margin-top:12px"><div><small>SKU</small><b>' + esc(asset.sku) + '</b></div><div><small>Disposition</small><b>' + esc(asset.decision) + '</b></div><div><small>Source title</small><b>' + esc(asset.source_title) + '</b></div><div><small>Resolution</small><b>' + esc(asset.width) + ' × ' + esc(asset.height) + '</b></div>' + fallbackDetails + '</div>' +
       '<p class="gs-form-note" style="margin-top:12px">' + esc(asset.decision_note) + ' यह candidate preview-only है; human approval, rights review और seller-photo verification नहीं हुआ है।</p>' +
       '<p class="gs-action-row">' + source + '</p><small class="gs-muted">Run 48779340844 · ' + digest + '</small></section></div>';
   }
