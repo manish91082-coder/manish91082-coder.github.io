@@ -506,6 +506,8 @@ test("accessibility audit evidence covers home, join, all five registration jour
     { name:"join", hash:"#/join" },
     { name:"producer-public-directory-empty", hash:"#/producers" },
     { name:"seller-public-directory-empty", hash:"#/sellers" },
+    { name:"producer-public-profile-not-published", hash:"#/producer/demo-producer-reference" },
+    { name:"seller-public-profile-not-published", hash:"#/seller/demo-seller-reference" },
     { name:"producer", hash:"#/apply/producer" },
     { name:"seller", hash:"#/apply/seller" },
     { name:"partner", hash:"#/apply/partner" },
@@ -2980,6 +2982,38 @@ test("Producer and Seller local profile drafts remain unpublished and never appe
   await expect(sellerPreview).toContainText("NOT PUBLISHED");
   await page.evaluate(() => { location.hash = "#/sellers"; });
   await expect(page.locator('[data-testid="seller-public-directory"]')).not.toContainText("Local Seller Draft Beta");
+});
+
+
+test("Producer and Seller public detail routes show not-published states and never reveal local drafts", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/producer/profile"; });
+  const producer = page.locator('[data-role-demo="producer"]');
+  await producer.locator("#gs-producer-public-name").fill("Private Producer Test Draft");
+  await producer.locator("#gs-producer-kind").selectOption({ label:"किसान / FPO" });
+  await producer.locator("#gs-producer-summary").fill("Private draft text");
+  await producer.locator('[data-gs-action="ws-profile-save"]').click();
+  await page.evaluate(() => { location.hash = "#/producer/private-producer-ref-001"; });
+  const producerDetail = page.locator('[data-testid="producer-public-profile-detail"]');
+  await expect(producerDetail).toBeVisible();
+  await expect(producerDetail).toHaveAttribute("data-profile-state", "NOT_FOUND_OR_NOT_PUBLISHED");
+  await expect(producerDetail).toContainText("PROFILE_NOT_FOUND_OR_NOT_PUBLISHED");
+  await expect(producerDetail).not.toContainText("Private Producer Test Draft");
+  await expect(producerDetail.locator('a[href="#/producers"]')).toBeVisible();
+
+  await page.evaluate(() => { location.hash = "#/workspace/seller/overview"; });
+  const seller = page.locator('[data-role-demo="seller"]');
+  await seller.locator("#gs-seller-public-name").fill("Private Seller Test Draft");
+  await seller.locator("#gs-seller-kind").selectOption({ label:"दुकान / Retail seller" });
+  await seller.locator("#gs-seller-summary").fill("Private seller draft text");
+  await seller.locator('[data-gs-action="ws-seller-profile-save"]').click();
+  await page.evaluate(() => { location.hash = "#/seller/private-seller-ref-001"; });
+  const sellerDetail = page.locator('[data-testid="seller-public-profile-detail"]');
+  await expect(sellerDetail).toBeVisible();
+  await expect(sellerDetail).toHaveAttribute("data-profile-state", "NOT_FOUND_OR_NOT_PUBLISHED");
+  await expect(sellerDetail).toContainText("PROFILE_NOT_FOUND_OR_NOT_PUBLISHED");
+  await expect(sellerDetail).not.toContainText("Private Seller Test Draft");
+  await expect(sellerDetail.locator('a[href="#/sellers"]')).toBeVisible();
 });
 
 test("seller product draft, synthetic inventory and order state transitions are clickable", async ({ page }) => {
