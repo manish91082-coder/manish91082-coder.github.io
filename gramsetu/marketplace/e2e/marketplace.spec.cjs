@@ -908,6 +908,35 @@ test("consumer listings render available SKU/category imagery, preserve provenan
   expect(homeImages.stage.length).toBe(3);
   expect(homeImages.stage.filter((src,index)=>homeImages.stage.indexOf(src)!==index)).toEqual([]);
   expect(homeImages.stage.filter(src=>homeImages.product.includes(src)), "homepage editorial photos must not repeat a visible product example photo").toEqual([]);
+
+  for (const division of ["local-food","arts-crafts"]) {
+    await page.evaluate(division => { location.hash = "#/browse/" + division; }, division);
+    await expect(page.locator(".product-grid")).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    const divisionAudit=await page.locator("#app-main .product-art[data-product-id]").evaluateAll(nodes=>{
+      return nodes.map(node=>{
+        const image=node.querySelector("img.gs-product-photo");
+        return {
+          id:node.getAttribute("data-product-id"),
+          image:!!image,
+          type:image&&image.getAttribute("data-image-current-type"),
+          alt:image&&(image.getAttribute("alt")||""),
+          badge:(node.querySelector(".gs-image-reference-label")||{}).textContent||"",
+          src:image&&(image.getAttribute("src")||image.currentSrc||image.src)
+        };
+      });
+    });
+    expect(divisionAudit.length, division + " should render product cards").toBeGreaterThan(0);
+    expect(divisionAudit.filter(card=>!card.image||!card.alt.trim()||!card.badge).map(card=>card.id), division + " cards must all have an accessible labelled visual").toEqual([]);
+    const decoded=await page.locator("#app-main img.gs-product-photo").evaluateAll(async images=>{
+      for(const img of images)img.loading="eager";
+      return Promise.all(images.map(async img=>{
+        try{await img.decode();return {ok:img.naturalWidth>0,src:img.currentSrc||img.src};}
+        catch(error){return {ok:false,src:img.currentSrc||img.src,error:String(error)};}
+      }));
+    });
+    expect(decoded.filter(item=>!item.ok), division + " product-card images must decode").toEqual([]);
+  }
 });
 
 const WORKSPACE_PAGES = {
