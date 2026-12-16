@@ -2985,6 +2985,20 @@ test("Producer and Seller local profile drafts remain unpublished and never appe
 });
 
 
+test("header exposes Producer and Seller directories as distinct public destinations", async ({ page }) => {
+  await openApp(page);
+  const producerLink = page.locator('.main-nav a[href="#/producers"]');
+  const sellerLink = page.locator('.main-nav a[href="#/sellers"]');
+  await expect(producerLink).toBeVisible();
+  await expect(producerLink).toContainText("उत्पादक निर्देशिका");
+  await expect(sellerLink).toBeVisible();
+  await expect(sellerLink).toContainText("विक्रेता निर्देशिका");
+  await sellerLink.click();
+  await expect(page.locator('[data-testid="seller-public-directory"]')).toBeVisible();
+  await producerLink.click();
+  await expect(page.locator('[data-testid="producer-public-directory"]')).toBeVisible();
+});
+
 test("Producer and Seller public detail routes show not-published states and never reveal local drafts", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/workspace/producer/profile"; });
