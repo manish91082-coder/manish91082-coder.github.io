@@ -652,7 +652,7 @@ test("all public, legacy, QA and V2.6 image assets are reachable and browser-dec
   });
   expect(inventory.counts).toEqual({
     "publicCatalogueRows": 1196,
-    "catalogueUniquePaths": 125,
+    "catalogueUniquePaths": 144,
     "legacyRows": 584,
     "legacyUniquePaths": 533,
     "legacyCategoryFallbacks": 48,
@@ -769,10 +769,9 @@ test("all quarantined originals remain audit-only and every fallback retains dis
 
 test("SKU-pending artwork is deterministic and visually distinct per catalogue record", async ({ page }) => {
   await openApp(page);
-  // Generated village-origin placeholders first occur on later result pages.
-  // Page 1 has no generated illustrations, so select a page known to include them.
-  await page.evaluate(() => { location.hash = "#/browse/village-origin?page=5"; });
-  await expect(page.locator(".product-grid")).toBeVisible();
+  // Use a product without a clean related source to verify its text-free generated visual.
+  await page.evaluate(() => { location.hash = "#/product/MP-0023"; });
+  await expect(page.locator(".product-detail-art")).toBeVisible();
   await page.waitForLoadState("networkidle");
 
   const audit = await page.locator("#app-main .product-art[data-product-id]").evaluateAll(nodes => {
@@ -807,7 +806,8 @@ test("SKU-pending artwork is deterministic and visually distinct per catalogue r
         type: image && image.getAttribute("data-image-current-type"),
         src,
         visualSignature,
-        badge: (node.querySelector(".gs-image-reference-label") || {}).textContent || ""
+        overlayCount:node.querySelectorAll(".gs-photo-preview-label,.gs-image-reference-label,.art-label,.ref-label").length,
+        hasGraphicText:!!(src&&src.startsWith("data:image/svg+xml")&&/<text[\\s>]/i.test(decodeURIComponent(src.slice(src.indexOf(",")+1))))
       };
     });
     const pending = cards.filter(card => card.type === "GENERATED_CATEGORY_ILLUSTRATION");
@@ -815,13 +815,15 @@ test("SKU-pending artwork is deterministic and visually distinct per catalogue r
     return {
       pending,
       duplicateVisuals: signatures.filter((signature, index) => !signature || signatures.indexOf(signature) !== index),
-      missingBadge: pending.filter(card => !card.badge.includes("चित्रात्मक संकेत")).map(card => card.id)
+      imageOverlays:pending.filter(card=>card.overlayCount>0).map(card=>card.id),
+      graphicText:pending.filter(card=>card.hasGraphicText).map(card=>card.id)
     };
   });
 
   expect(audit.pending.length).toBeGreaterThan(0);
   expect(audit.duplicateVisuals, "SKU-pending artwork must vary in non-text geometry/treatment per catalogue record").toEqual([]);
-  expect(audit.missingBadge).toEqual([]);
+  expect(audit.imageOverlays).toEqual([]);
+  expect(audit.graphicText).toEqual([]);
   expect(audit.pending.every(card => card.src && card.src.startsWith("data:image/svg+xml"))).toBe(true);
 });
 
@@ -911,9 +913,9 @@ test("catalogue images follow product-name matches and display cleanly with Hind
   });
   expect(audit.recordCount).toBe(1196);
   expect(audit.productCount).toBe(1196);
-  expect(audit.summary.exact_sku_visual_qa_images).toBe(125);
-  expect(audit.summary.name_matched_reference_images).toBe(580);
-  expect(audit.summary.same_category_reference_images).toBe(255);
+  expect(audit.summary.exact_sku_visual_qa_images).toBe(153);
+  expect(audit.summary.name_matched_reference_images).toBe(701);
+  expect(audit.summary.same_category_reference_images).toBe(242);
   expect(audit.summary.division_reference_images).toBe(0);
   expect(audit.summary.products_with_image_candidates).toBe(1196);
   expect(audit.summary.products_without_image_candidates).toBe(0);
@@ -952,7 +954,7 @@ test("storefront image renderer release rotates the service-worker cache and pre
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
   const result=await page.evaluate(async()=>{
-    const cacheName="gramsetu-ui-v15-product-image-hindi-catalogue";
+    const cacheName="gramsetu-ui-v16-product-image-hindi-catalogue";
     const registration=await navigator.serviceWorker.ready;
     const cache=await caches.open(cacheName);
     const experience=await cache.match("./experience.js");
@@ -962,10 +964,10 @@ test("storefront image renderer release rotates the service-worker cache and pre
     return {
       active:!!registration.active,
       newCache:await caches.has(cacheName),
-      oldCache:await caches.has("gramsetu-ui-v14-storefront-image-rendering"),
+      oldCache:await caches.has("gramsetu-ui-v15-product-image-hindi-catalogue") || await caches.has("gramsetu-ui-v14-storefront-image-rendering"),
       experienceCached:!!experience,
       rendererMarker:source.includes("GRAMSETU_STOREFRONT_IMAGE_RENDERER_V1_2026-12-16"),
-      serviceWorkerVersion:swText.includes('const CACHE="gramsetu-ui-v15-product-image-hindi-catalogue";')
+      serviceWorkerVersion:swText.includes('const CACHE="gramsetu-ui-v16-product-image-hindi-catalogue";')
     };
   });
   expect(result).toEqual({
@@ -982,7 +984,7 @@ test("mutable marketplace JSON manifests revalidate network-first and fall back 
   await openApp(page);
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
-  const cacheName = "gramsetu-ui-v15-product-image-hindi-catalogue";
+  const cacheName = "gramsetu-ui-v16-product-image-hindi-catalogue";
   const manifestUrl = new URL("./catalogue-image-index-v1.json", page.url()).href;
 
   // Replace the real manifest cache entry with a deliberately stale response.
@@ -1073,7 +1075,7 @@ test("catalogue images are precached and remain available offline outside the ma
     const index=await indexResponse.json();
     const urls=[...new Set((index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src)).filter(Boolean))]
       .map(source=>new URL(source,location.href).href);
-    const cache=await caches.open("gramsetu-ui-v15-product-image-hindi-catalogue");
+    const cache=await caches.open("gramsetu-ui-v16-product-image-hindi-catalogue");
     const missing=[];
     for(const url of urls){if(!await cache.match(url))missing.push(url);}
     return {
@@ -1084,11 +1086,11 @@ test("catalogue images are precached and remain available offline outside the ma
       catalogueUrl:new URL("./catalogue-v0.5.json",location.href).href
     };
   });
-  expect(audit.total).toBe(125);
+  expect(audit.total).toBe(144);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
-    const cache=await caches.open("gramsetu-ui-v14-storefront-image-rendering");
+    const cache=await caches.open("gramsetu-ui-v16-product-image-hindi-catalogue");
     const urls=(manifest.assets||[]).map(asset=>new URL(asset.file,location.href).href);
     const missing=[];
     for(const url of urls)if(!await cache.match(url))missing.push(url);
@@ -2345,16 +2347,17 @@ test("product detail makes missing source URLs explicit without suppressing owne
   await expect(panel).toContainText("छवि मिलान / reconciliation लंबित");
 });
 
-test("licensed generic product image is not represented as seller SKU or origin proof", async ({ page }) => {
+test("catalogue image display has no rights-clearance or seller-photo gate", async ({ page }) => {
   await openApp(page);
   await page.evaluate(() => { location.hash = "#/product/KBR-01-001"; });
   const panel = page.locator(".provenance-panel");
-  await expect(panel).toContainText("लाइसेंस-युक्त सामान्य product-type फोटो");
-  await expect(panel).toContainText("FiveRings");
-  await expect(panel).toContainText("CC BY 3.0");
-  await expect(panel).toContainText("not an MP dairy brand or seller SKU");
-  await expect(panel).toContainText("स्रोत की संस्थागत स्थिति दर्ज नहीं");
-  await expect(panel.locator('a[href="https://commons.wikimedia.org/wiki/File:Milk-bottle.jpg"]')).toHaveCount(1);
+  await expect(panel).toContainText("कैटलॉग दृश्य संदर्भ");
+  await expect(panel).not.toContainText("लाइसेंस");
+  await expect(panel).not.toContainText("license");
+  await expect(panel).not.toContainText("FiveRings");
+  await expect(panel).not.toContainText("CC BY 3.0");
+  await expect(panel).not.toContainText("seller SKU");
+  await expect(panel.locator(".provenance-field").filter({hasText:"छवि निर्माता / श्रेय"})).toHaveCount(0);
 });
 
 test("service-only catalogue reference does not gain a product detail listing", async ({ page }) => {
@@ -2408,11 +2411,11 @@ test("premium homepage uses an editorial three-division catalogue photo stage", 
   await openApp(page);
   const stage = page.locator(".marketplace-photo-stage");
   await expect(stage).toBeVisible();
-  await expect(stage).toContainText("तीन discovery divisions");
+  await expect(stage).toContainText("तीन उत्पाद श्रेणियाँ");
   await expect(page.locator(".culture-stage")).toHaveCount(0);
   await expect(page.locator(".stage-product")).toHaveCount(0);
   await expect(page.locator(".gs-photo-stage-tile").first()).toBeVisible();
-  await expect(stage).toContainText("RIGHTS REVIEW PENDING");
+  await expect(stage).not.toContainText("RIGHTS REVIEW PENDING");
   await expect(page.locator(".division-symbol")).toHaveText(["01", "02", "03"]);
 });
 
