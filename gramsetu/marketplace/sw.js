@@ -1,4 +1,4 @@
-const CACHE="gramsetu-ui-v14-storefront-image-rendering";
+const CACHE="gramsetu-ui-v15-product-image-hindi-catalogue";
 const CORE=["./","./index.html","./styles.css","./experience.css","./app.js","./experience.js","./registrations.js","./registration-payload.schema.json","./catalogue-v0.5.json","./mp-administrative-master-v1.json","./image-review-manifest.json","./legacy-hosted-image-manifest.json","./catalogue-image-index-v1.json","./v26-image-candidates.json","./manifest.webmanifest","./icon.svg"];
 
 async function cacheCatalogueImages(cache){
