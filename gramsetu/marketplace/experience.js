@@ -2550,6 +2550,39 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var usedProductImagePaths = Object.create(null);
     var reservedExactImagePaths = Object.create(null);
     var productNodes = Array.prototype.slice.call(document.querySelectorAll(".product-art[data-product-id]"));
+    var referencePoolByGroup = Object.create(null);
+    function addGroupReference(group, source, fallbackSku) {
+      if (!group || !source || !source.src) return;
+      var kind = source.kind || "CATEGORY_REFERENCE";
+      if (kind !== "CATEGORY_REFERENCE" && kind !== "SKU_QA_PASS_PREVIEW" && kind !== "SKU_MANUAL_REVIEW_PREVIEW") return;
+      if (!referencePoolByGroup[group]) referencePoolByGroup[group] = [];
+      if (referencePoolByGroup[group].some(function (item) { return item.src === source.src; })) return;
+      referencePoolByGroup[group].push({
+        src:source.src,
+        kind:"CATEGORY_REFERENCE",
+        source_sku:source.source_sku || fallbackSku || "",
+        source_qa:source.source_qa,
+        rights_status:source.rights_status
+      });
+    }
+    // Build a same-category reference pool from every indexed physical candidate.
+    // A source that is an exact SKU preview for another record may be used here only
+    // as a labelled category reference, never as the current record's exact photo.
+    var indexedImageRecords = state.catalogueImageIndex && Array.isArray(state.catalogueImageIndex.records)
+      ? state.catalogueImageIndex.records : [];
+    indexedImageRecords.forEach(function (sourceRecord) {
+      (Array.isArray(sourceRecord.sources) ? sourceRecord.sources : []).forEach(function (source) {
+        addGroupReference(sourceRecord.category_group, source, sourceRecord.id);
+      });
+    });
+    var fallbackGroups = state.catalogueImageIndex && state.catalogueImageIndex.category_group_fallbacks
+      ? state.catalogueImageIndex.category_group_fallbacks : {};
+    Object.keys(fallbackGroups).forEach(function (group) {
+      (Array.isArray(fallbackGroups[group]) ? fallbackGroups[group] : []).forEach(function (source) {
+        addGroupReference(group, source, source.source_sku);
+      });
+    });
+
     // Reserve every exact-SKU preview visible on this page before assigning category
     // references, so an earlier reference card cannot consume a later SKU's own photo.
     productNodes.forEach(function (node) {
@@ -2565,14 +2598,12 @@ function renderRoleDemo(role,sub,district,region,recs) {
       var record = state.catalogueImageBySku[node.getAttribute("data-product-id")];
       if (record) {
         var imageRecord = record;
-        if (record.image_type === "CATEGORY_REFERENCE" && record.category_group && state.catalogueImageIndex && state.catalogueImageIndex.category_group_fallbacks) {
-          var groupCandidates = state.catalogueImageIndex.category_group_fallbacks[record.category_group] || [];
+        if (record.image_type === "CATEGORY_REFERENCE" && record.category_group) {
+          var groupCandidates = referencePoolByGroup[record.category_group] || [];
           var seenSources = Object.create(null);
           (record.sources || []).forEach(function (source) { if (source && source.src) seenSources[source.src] = true; });
           var additionalReferences = groupCandidates.filter(function (source) {
             return source && source.src && !seenSources[source.src];
-          }).map(function (source) {
-            return {src:source.src,kind:"CATEGORY_REFERENCE",source_sku:source.source_sku,source_qa:source.source_qa,rights_status:source.rights_status};
           });
           if (additionalReferences.length) imageRecord = Object.assign({}, record, {sources:(record.sources || []).concat(additionalReferences)});
         }
