@@ -69,7 +69,8 @@ function shell(content,path){
    ${nav("districts","जिला खोज",path==="/districts"?"active":"")}
     ${nav("workspace/customer/cart","🛒 कार्ट",path==="/workspace/customer/cart"?"active":"")}
    ${nav("join","जुड़ें / पंजीकरण",path==="/join"?"active":"")}
-   ${nav("producers","उत्पादक बनें",path==="/producers"?"active":"")}
+   ${nav("producers","उत्पादक निर्देशिका",path==="/producers"?"active":"")}
+   ${nav("sellers","विक्रेता निर्देशिका",path==="/sellers"?"active":"")}
    ${nav("franchise","फ्रेंचाइज़",path==="/franchise"?"active":"")}
    ${nav("ai","AI सहायता",path==="/ai"?"active":"")}
   </nav></div>
@@ -295,6 +296,27 @@ function publicProfileDirectoryPage(kind){
 }
 function producers(){return publicProfileDirectoryPage("producer");}
 function sellers(){return publicProfileDirectoryPage("seller");}
+function publicProfileDetailPage(kind, profileRef) {
+ const producer = kind === "producer";
+ const label = producer ? "उत्पादक" : "विक्रेता";
+ const directory = producer ? "producers" : "sellers";
+ const apply = producer ? "apply/producer" : "apply/seller";
+ const testId = producer ? "producer-public-profile-detail" : "seller-public-profile-detail";
+ const ref = String(profileRef || "").trim();
+ return `<div class="page-shell gs-public-profile-detail" data-testid="${testId}" data-profile-state="NOT_FOUND_OR_NOT_PUBLISHED">
+  ${header(producer ? "PRODUCER PROFILE" : "SELLER PROFILE", label + " प्रोफ़ाइल अभी सार्वजनिक नहीं है", "इस reference से जुड़ी कोई consented, verified और प्रकाशित public profile उपलब्ध नहीं है।")}
+  <section class="gs-public-directory-boundary" role="status" aria-live="polite">
+   <span class="gs-public-directory-mark" aria-hidden="true">${producer ? "🌾" : "🏪"}</span>
+   <b>PROFILE_NOT_FOUND_OR_NOT_PUBLISHED</b>
+   <p>Reference: <strong>${esc(ref || "NOT_PROVIDED")}</strong></p>
+   <p>Private workspace draft, local profile preview या unverified application इस पेज पर प्रदर्शित नहीं किए जाते। Public profile केवल स्पष्ट consent, आवश्यक human verification और publication review के बाद उपलब्ध होगी।</p>
+   <div class="gs-public-directory-actions">
+    <a class="primary-button" href="#/${directory}">${label} निर्देशिका देखें</a>
+    <a class="secondary-button" href="#/${apply}">${label} आवेदन खोलें</a>
+   </div>
+  </section>
+ </div>`;
+}
 function verification(){return `<div class="page-shell">${header("TRUST AND VERIFICATION","हर उत्पाद की सही पहचान कैसे होगी?","व्यक्ति, उत्पाद, जगह, स्थानीय पहचान और बिक्री की अनुमति अलग-अलग जाँची जाएगी।")}<div class="steps-grid">${[["01","कौन बना रहा है?","व्यक्ति/संगठन की पहचान"],["02","कहाँ काम होता है?","गाँव, शहर या workshop"],["03","क्या काम होता है?","उगाना, बनाना, प्रोसेस, पैक"],["04","उत्पाद कैसा है?","सामग्री, pack, मात्रा, नियम"],["05","तस्वीर किसकी है?","exact product, source और rights"],["06","बेचने की तैयारी?","कीमत, stock और delivery"],["07","किसने जाँचा?","reviewer, प्रमाण और कारण"],["08","कब दोबारा जाँच?","expiry और re-verification"]].map(x=>`<div class="step-card"><span class="step-number">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p></div>`).join("")}</div>${notice("Seller verified होने से हर SKU verified नहीं होता। Locality या नाम से GI claim नहीं बनता। AI मदद करेगा, consequential approvals जिम्मेदार reviewer करेगा।")}</div>`}
 function franchise(){const a=[["01","राज्य स्तर","राज्य समन्वय"],["02","क्षेत्र / डिवीजन","कई जिलों का coordination"],["03","जिला पार्टनर","seller और सेवा नेटवर्क"],["04","तहसील / ब्लॉक","collection और fulfilment"],["05","गाँव / वार्ड / स्टोर","स्थानीय बिक्री और सहायता"],["06","कलेक्शन / डिलीवरी","pickup और last mile"]];return `<div class="page-shell">${header("LOCAL FRANCHISE NETWORK","अपने क्षेत्र में GramSetu का काम सँभालें","फ्रेंचाइज़ मॉडल का आधार असली सेवा, क्षमता और जिम्मेदारी होगी। यह recruitment या downline scheme नहीं है।")}<div class="franchise-hero"><h2>स्थानीय काम · स्पष्ट जिम्मेदारी · सही हिसाब</h2><p>हर क्षेत्र में कौन-सी सेवा होगी, कितनी capacity है और customer support कौन करेगा, यह आवेदन और समीक्षा में तय होगा।</p><div class="hero-actions"><a class="primary-button" href="#/apply/franchise">फ्रेंचाइज़ आवेदन</a><a class="secondary-button" href="#/apply/partner">स्थानीय पार्टनर</a></div></div><div class="territory-grid" style="margin-top:18px">${a.map(x=>`<div class="territory-card"><span class="level">स्तर ${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("")}</div>${notice("Franchise fee, deposit, royalty, commission, exclusivity और income claim अभी तय नहीं। Owner input, unit economics और legal review जरूरी है।")}</div>`}
 function workspaces(){return `<div class="page-shell">${header("एक मंच · अलग काम","आप कौन-सा काम करना चाहते हैं?","हर भूमिका का अपना dashboard और अंदर के pages होंगे। अभी login के बिना केवल UI preview खुलता है।")}<div class="feature-grid">${Object.entries(ROLES).map(([id,r])=>`<a class="feature-card" href="#/workspace/${id}"><span class="feature-icon">${r.icon}</span><h3>${r.title}</h3><p>${r.intro}</p><span class="pill demo">डेमो खोलें →</span></a>`).join("")}</div>${notice("Login अभी जुड़ा नहीं है। ये role screens केवल product UX देखने के लिए हैं।")}</div>`}
@@ -398,6 +420,8 @@ function render(){
  else if(p.startsWith("/product/"))c=product(decodeURIComponent(p.split("/")[2]||""));
  else if(p==="/producers")c=producers();
  else if(p==="/sellers")c=sellers();
+ else if(p.startsWith("/producer/"))c=publicProfileDetailPage("producer",decodeURIComponent(p.split("/")[2]||""));
+ else if(p.startsWith("/seller/"))c=publicProfileDetailPage("seller",decodeURIComponent(p.split("/")[2]||""));
  else if(p==="/verification")c=verification();
  else if(p==="/franchise")c=franchise();
  else if(p==="/join")c=joinPage();
