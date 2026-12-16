@@ -842,6 +842,7 @@ test("consumer listings render available SKU/category imagery, preserve provenan
         currentType:image && image.getAttribute("data-image-current-type"),
         src:image && (image.getAttribute("src") || image.currentSrc || image.src),
         alt:image && (image.getAttribute("alt") || ""),
+        sourceSku:image && image.getAttribute("data-image-source-sku"),
         badge:(node.querySelector(".gs-image-reference-label") || {}).textContent || "",
         iconVisible:!!node.querySelector(".art-icon") && getComputedStyle(node.querySelector(".art-icon")).display!=="none"
       };
@@ -860,6 +861,12 @@ test("consumer listings render available SKU/category imagery, preserve provenan
   expect(audit.cards.filter(card=>card.currentType==="CATEGORY_REFERENCE"&&!/श्रेणी संदर्भ/.test(card.badge)).map(card=>card.id)).toEqual([]);
   expect(audit.cards.filter(card=>card.currentType==="CATEGORY_REFERENCE"&&!/SKU फोटो बाकी/.test(card.badge)).map(card=>card.id)).toEqual([]);
   expect(audit.cards.filter(card=>card.currentType==="SKU_QA_PASS_PREVIEW"&&!/SKU preview/.test(card.badge)).map(card=>card.id)).toEqual([]);
+  const imageIndex=await page.evaluate(async()=>{
+    const response=await fetch("./catalogue-image-index-v1.json",{cache:"no-store"});
+    const index=await response.json();
+    return Object.fromEntries((index.records||[]).map(record=>[record.id,record.image_type]));
+  });
+  expect(audit.cards.filter(card=>["SKU_QA_PASS_PREVIEW","SKU_MANUAL_REVIEW_PREVIEW"].includes(imageIndex[card.id])&&card.currentType!==imageIndex[card.id]).map(card=>({id:card.id,expected:imageIndex[card.id],actual:card.currentType}))).toEqual([]);
   expect(audit.duplicateSources, "visible product cards should select distinct source paths where available").toEqual([]);
 
   const imageAudit=await page.locator("#app-main img.gs-product-photo").evaluateAll(async images=>{
