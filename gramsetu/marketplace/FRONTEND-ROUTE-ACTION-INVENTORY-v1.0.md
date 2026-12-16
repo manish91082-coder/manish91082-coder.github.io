@@ -271,26 +271,18 @@ This section supersedes older execution notes that predate the shared journey an
 - Do not start backend/API/database/auth/real KYC/live price/stock/serviceability/orders/payments/refunds/notifications/courier or production AI until FE-G01..FE-G14 are accepted. Preserve `gramsetu/index.html` and V7 image-operations workflows.
 
 
-## FE-06 Operations/Admin shared-journey delta — feature branch only
+## FE-06 Operations/Admin shared-journey delta — merged and accepted
 
-**Branch:** `gramsetu-fe07-ops-shared-journey-v1`  
-**Base main SHA:** `2442febc23d3faffbe119134ab8e2f9a9b3cc92f`  
-**Status:** Implemented on branch, not yet QA-accepted or merged.
+This section replaces the historical feature-branch-only checkpoint.
 
-When `DEMO-JOURNEY-001` exists, the same shared record is rendered in all 12 Ops/Admin tabs. The Ops panel reads the linked catalogue reference, Producer draft/evidence placeholders, Seller review disposition, Partner task and checklist statuses, Franchise territory request and the canonical session event stream. The legacy Ops sample queues remain separately synthetic.
+PR #33 merged the Operations/Admin shared journey at `288f0c66808bea222e4b38cf94735551b7785980`. The exact PR head passed 150/150 Desktop + Mobile Chromium tests (run 49582786906); exact-main QA passed 150/150 (run 49584061301); Pages deployment succeeded (run 49584057196); Live Pages critical-path QA passed 18/18 (run 49584061191).
 
-| Control | Expected result / dependency | State boundary |
-|---|---|---|
-| `ops-shared-evidence` | Records an additional-evidence request only after the same product-linked Producer draft is ready and Seller review is recorded; a non-sensitive reason is required. | Session-only; no message/notification sent. |
-| `ops-shared-hold` | Records a human-review hold for the same draft; a reason is required. | Session-only; no actual case escalation. |
-| `ops-shared-review` | Records `CHECKLIST_REVIEWED_NOT_APPROVED`; only available after Producer and Seller prerequisites. | Not a verification, approval, activation or publication. |
-| `xj-ops-review` | Advances the shared journey only after the explicit Ops checklist disposition. Direct bypass is blocked. | Preview-only transition. |
-| Producer revision after prior review | Resets Seller review and invalidates Ops disposition; journey rewinds to Producer draft for fresh review. | Existing audit events retained; fresh disposition required. |
-| Ops audit view | Reads the same session event history, including evidence request, hold and reviewed-not-approved events. | No server audit / persistent database. |
+The merged FE-06 implementation uses schema `gramsetu-cross-role-demo/1.4`, stable Operations review `DEMO-OPS-REVIEW-001`, the same `DEMO-JOURNEY-001` session record, Producer evidence references, Seller disposition, Partner task/coverage, Franchise request and a canonical event stream. Evidence request, human hold and reviewed-not-approved dispositions are session-only. Customer progression is gated on the explicit Operations disposition; Producer revisions invalidate stale Seller/Operations review.
 
-E2E coverage includes the six-workspace journey, cart lifecycle, Ops action prerequisites, event visibility and stale Ops invalidation after Producer revision. Exact-head Desktop + Mobile Chromium QA is still pending on this branch. Do not count these controls as merged/live until the branch passes the required source QA, merges, deploys and passes Live Pages verification.
+The legacy `roleDemo` / `opsDemo` queues remain separate synthetic examples, not production queues. PR #38 added deterministic scoped reset/replay with regression proof that the shared journey and Customer cart survive. No real identity/source verification, seller activation, listing publication, territory allocation, agreement, notification, order, payment, courier, API/database/Neon write or production transaction is enabled.
 
-
+---
+ 
 ## 7. FE-07/FE-08 implementation and verification plan — 15 December 2026
 
 ### 7.1 Automated control matrix
