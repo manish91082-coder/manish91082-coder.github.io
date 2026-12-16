@@ -1,0 +1,78 @@
+name: GramSetu Neon Media Public Read QA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/gramsetu-neon-media-public-read.yml'
+      - 'gramsetu/PROJECT-MASTER-CONTINUITY.md'
+      - 'gramsetu/PROJECT-MASTER-STATUS.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gramsetu-neon-media-public-read-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify-mp-0005:
+    name: Verify MP-0005 public WebP object
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch public Neon object and verify bytes
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import { createHash } from 'node:crypto';
+
+          const url = 'https://br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech/gramsetu-product-images/products/MP-0005/gramsetu-ai-concept-v1.webp';
+          const expectedBytes = 7114;
+          const expectedSha256 = '858f1108c56d85cc6a9b9f52f7534e5c85dc9ba5c480231a967a80685a15c33e';
+
+          const response = await fetch(url, { redirect: 'follow', cache: 'no-store' });
+          if (!response.ok) throw new Error(`Public GET failed: HTTP ${response.status}`);
+
+          const contentType = (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+          if (contentType !== 'image/webp') throw new Error(`Unexpected Content-Type: ${contentType || '(missing)'}`);
+
+          const bytes = Buffer.from(await response.arrayBuffer());
+          if (bytes.length !== expectedBytes) throw new Error(`Byte-size mismatch: expected ${expectedBytes}, got ${bytes.length}`);
+
+          if (bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 12) !== 'WEBP') {
+            throw new Error('Payload is not a RIFF/WEBP object');
+          }
+
+          const sha256 = createHash('sha256').update(bytes).digest('hex');
+          if (sha256 !== expectedSha256) throw new Error(`SHA-256 mismatch: ${sha256}`);
+
+          const chunk = bytes.toString('ascii', 12, 16);
+          let width = 0, height = 0;
+          if (chunk === 'VP8X') {
+            width = 1 + bytes.readUIntLE(24, 3);
+            height = 1 + bytes.readUIntLE(27, 3);
+          } else if (chunk === 'VP8 ') {
+            if (bytes.toString('hex', 23, 26) !== '9d012a') throw new Error('Invalid VP8 frame signature');
+            width = bytes.readUInt16LE(26) & 0x3fff;
+            height = bytes.readUInt16LE(28) & 0x3fff;
+          } else if (chunk === 'VP8L') {
+            if (bytes[20] !== 0x2f) throw new Error('Invalid VP8L frame signature');
+            width = 1 + bytes[21] + ((bytes[22] & 0x3f) << 8);
+            height = 1 + ((bytes[22] >> 6) | (bytes[23] << 2) | ((bytes[24] & 0x0f) << 10));
+          } else {
+            throw new Error(`Unsupported WebP first chunk: ${chunk}`);
+          }
+          if (width !== 720 || height !== 540) throw new Error(`Dimension mismatch: expected 720x540, got ${width}x${height}`);
+
+          console.log(JSON.stringify({
+            status: 'PASS',
+            http_status: response.status,
+            content_type: contentType,
+            byte_size: bytes.length,
+            width,
+            height,
+            sha256
+          }, null, 2));
+          NODE
