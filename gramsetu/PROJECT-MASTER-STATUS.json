@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.22",
+  "status_version": "0.5.23",
   "status_date": "2026-12-16",
-  "overall_status": "FE06_FE07_FE08_FE09C_MERGED_MAIN; EXACT_MAIN_SOURCE_174_CHROMIUM_6_WEBKIT; PAGES_DEPLOYMENT_SUCCESS; LIVE_PAGES_28_OF_28; FE_G13_OWNER_PHYSICAL_DEVICE_SCREENREADER_ACCEPTANCE_PENDING; BACKEND_NOT_CONNECTED; PRODUCTION_READY_FALSE",
+  "overall_status": "PR44_MERGED; EXACT_SHA_PAGES_DEPLOY_SUCCESS; SOURCE_QA_SUCCESS; LIVE_PAGES_28_OF_28; NEON_PRODUCT_MEDIA_QUEUE_1196_SEEDED; GITHUB_ISSUE_45_OPEN; NEON_IMAGE_INGEST_BLOCKED_PENDING_SERVER_SIDE_BRIDGE; FRONTEND_OWNER_ACCEPTANCE_PENDING; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -15,12 +15,12 @@
     "baseline_main_sha_before_master_status_commit": "6b11ad5df6093ca0ebd1f6adb9819074ce96dc8d",
     "existing_public_url": "https://manish91082-coder.github.io/gramsetu/",
     "latest_main_sha_before_platform_audit_update": "a03d865ea67ce44e6db3294cb7f5f55a5eee19a1",
-    "latest_master_continuity_commit": "1c053bf4def29e81e618c32f761feb3bf1e36f0c",
+    "latest_master_continuity_commit": "573bca22285c4a7b3c9748e4771a2057622faea8",
     "frontend_preview": {
       "path": "gramsetu/marketplace/",
       "expected_url": "https://manish91082-coder.github.io/gramsetu/marketplace/",
       "source_branch": "main",
-      "source_commit": "2d5dbd50797a4137d782c0c2cc7df3db0086e83f",
+      "source_commit": "8423305e6d9f6541a0eff6771adeff7680b30220",
       "release_type": "FE06_OPS_SHARED_JOURNEY; FE07_20_PUBLIC_ROUTE_47_TAB_CONTROL_CERT; FE08_OFFLINE_RECOVERY_WEBKIT; FE09C_PUBLIC_PROFILE_NOT_PUBLISHED_AND_ISOLATED_DEMO_RESET; PR39_LIVE_PROFILE_PRIVACY_SMOKE; SESSION_ONLY_FRONTEND_PREVIEW_NOT_LIVE_COMMERCE",
       "static_files": [
         "index.html",
@@ -46,7 +46,7 @@
         "gramsetu/marketplace/QA-REPORT.md",
         "gramsetu/marketplace/FRONTEND-IMPLEMENTATION-REPORT-v1.0.md"
       ],
-      "public_http_status": "PAGES_DEPLOYMENT_SUCCESS_49702756976; MAIN_SOURCE_QA_49702760183_174_CHROMIUM_6_WEBKIT; LIVE_PAGES_QA_49702760152_28_OF_28",
+      "public_http_status": "PAGES_DEPLOY_SUCCESS_49783223874; MAIN_SOURCE_QA_49783226617_SUCCESS; LIVE_PAGES_QA_49783226714_SUCCESS_28_OF_28",
       "published_to_main": true,
       "checkout_enabled": false,
       "auth_enabled": false,
@@ -71,7 +71,7 @@
         "source_browser_run": 49702760183,
         "source_browser_result": "174_CHROMIUM_6_WEBKIT_PASSED",
         "source_artifact": 16956186816,
-        "pages_deployment_run": 49702756976,
+        "pages_deployment_run": 49783223874,
         "pages_deployment_result": "SUCCESS",
         "live_pages_browser_run": 49702760152,
         "live_browser_result": "28_PASSED_0_FAILED",
@@ -86,7 +86,14 @@
           "subdistricts": 445
         },
         "consented_public_profiles": 0,
-        "production_ready": false
+        "production_ready": false,
+        "pr44": 44,
+        "pr44_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/44",
+        "pr44_merge_sha": "8423305e6d9f6541a0eff6771adeff7680b30220",
+        "main_source_qa_run": 49783226617,
+        "main_source_qa_result": "SUCCESS",
+        "live_pages_qa_run": 49783226714,
+        "live_pages_qa_result": "SUCCESS_28_OF_28"
       }
     },
     "latest_main_sha_after_frontend_preview": "2b10aafef54e438c663d466d459cbc8bd654de33",
@@ -143,7 +150,8 @@
       "production_ready": false
     },
     "latest_main_sha_after_frontend_first_charter": "b1fa5364c75021d5f5fa02bfc4feb9075dd0d125",
-    "latest_main_sha_after_pr19": "c71ad0254b046865a89aa829fc7aebe2ef5e1c78"
+    "latest_main_sha_after_pr19": "c71ad0254b046865a89aa829fc7aebe2ef5e1c78",
+    "latest_main_sha_after_media_programme_continuity": "573bca22285c4a7b3c9748e4771a2057622faea8"
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -320,13 +328,17 @@
     "Public Producer/Seller profile routes are implemented and live but correctly show empty/not-published states until genuine consent, identity/authority verification and human publication decision exist; no public profile is fabricated and local drafts are never exposed.",
     "All six workspaces and the defined cross-role primary journey are connected as session-only previews. Independent generic roleDemo/opsDemo fixtures remain separately synthetic with deterministic reset/replay; E2E confirms the shared journey/cart survive their resets.",
     "All UI state is session-only; no authentication, server persistence, KYC/document storage, live stock/price/serviceability, checkout, order, payment, courier or notification is connected.",
-    "Image rights-cleared 0; seller-photo-verified 0; production-eligible 0. Current product-image states remain preview-only and truthfully labelled."
+    "Image rights-cleared 0; seller-photo-verified 0; production-eligible 0. Current product-image states remain preview-only and truthfully labelled.",
+    "Neon Object Storage ingestion is blocked: direct presigned upload failed DNS resolution from the current runtime. No MP-0005 object was confirmed in the bucket; a secure server-side Neon Function/GitHub Actions ingestion bridge is required.",
+    "The dedicated Neon product media queue has 1,196 rows, but image source discovery, generated image upload, versioned public media manifest, storefront exact-ID integration and per-SKU Hindi research remain pending."
   ],
   "next_execution": [
-    "Run OWNER-ACCEPTANCE-CHECKLIST-v1.0.md on actual Android/TalkBack and iPhone/Safari/VoiceOver or equivalent hardware/software.",
-    "Record defects and owner decision; fix any frontend findings and rerun affected automated acceptance.",
-    "Keep profiles unpublished until genuine consent, verification and human approval exist; maintain session-only / no-transaction boundary.",
-    "Only after FE-G01..FE-G14 accepted, prepare a separate backend proposal."
+    "Implement secure server-side Neon Object Storage ingestion; complete MP-0005 object upload and verify it end-to-end.",
+    "Run the first 10-SKU cohort only after the single-SKU upload/publication path passes.",
+    "Publish a Neon-backed exact product_id media manifest and integrate it into gramsetu/marketplace/experience.js with consistent 4:3 WebP presentation and honest provenance labels.",
+    "Research and replace generic Hindi templates product-by-product with source-backed copy or explicit unresolved fields.",
+    "Complete exact-main source QA, Pages deployment and live image/browser QA.",
+    "Complete owner-led Android/iOS and screen-reader acceptance; keep production_ready false."
   ],
   "decisions": [
     {
@@ -370,6 +382,12 @@
       "date": "2026-12-14",
       "decision": "Treat PR #14 and PR #15 as the completed automated frontend release and preserve a single canonical handoff file for future chats.",
       "reason": "The compact marketplace layout and 45-path image-integrity quarantine are merged and verified on exact Pages/source/live SHA; only owner-led manual acceptance and separate backend/commerce approvals remain."
+    },
+    {
+      "id": "D-009",
+      "date": "2026-12-16",
+      "decision": "Create a dedicated Neon per-product media work queue and a canonical per-SKU image/content programme, with Neon Object Storage for binaries and exact-ID manifest binding for the storefront.",
+      "reason": "The current catalogue visually covers all 1196 items but has only 127 unique source paths and 812 generated SVG category illustrations; source assignments are reused and cannot be treated as unique product photographs. This separates discovery, generated concepts, research, storage, metadata, publication and QA."
     }
   ],
   "recent_governance_commit": "6b11ad5df6093ca0ebd1f6adb9819074ce96dc8d",
@@ -399,7 +417,9 @@
     "2026-12-15: PR25 cart hotfix and PR27 Customer lifecycle merged; PR27 exact-head 142/142, main source 142/142, Pages deployment success. Live Pages workflow success with one transient 503 for legacy V7 asset KBR-01-064.webp which passed on retry. Next FE-04 Producer/Seller shared draft workflow. production_ready=false.",
     "2026-12-16 frontend checkpoint: PR #38 and #39 merged. Main SHA 2d5dbd50797a4137d782c0c2cc7df3db0086e83f. Source QA 49702760183 passed 174 Chromium + 6 WebKit (artifact 16956186816); Pages 49702756976 SUCCESS; live Pages 49702760152 28/28 passed (artifact 16955489587). PR39 adds public-profile privacy and scoped reset coverage to deployed-origin smoke.",
     "FE-G13 physical Android/iOS and actual TalkBack/VoiceOver or equivalent plus owner-led real-task acceptance is the remaining owner-controlled frontend gate. Public profile routes remain safely unpublished until genuine consent, verification and human publication decision exist.",
-    "All previews remain session-only. Do not execute backend/API/database/auth/KYC/commerce/payment/dispatch/notification or V7 image-pipeline work before FE-G01..FE-G14 owner acceptance."
+    "All previews remain session-only. Do not execute backend/API/database/auth/KYC/commerce/payment/dispatch/notification or V7 image-pipeline work before FE-G01..FE-G14 owner acceptance.",
+    "16 Dec 2026 media programme checkpoint: PR #44 merged at 8423305e6d9f6541a0eff6771adeff7680b30220; Pages deploy 49783223874 SUCCESS; source QA 49783226617 SUCCESS; live Pages QA 49783226714 SUCCESS 28/28. Neon product media queue seeded for 1196 public products; see media_programme.",
+    "MP-0005 generated product-family concept prepared as 720x540 WebP but NOT uploaded to Neon or published. Direct presigned upload failed DNS resolution from the current runtime; do not report object as stored. Use secure server-side ingestion bridge."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
@@ -2078,5 +2098,89 @@
     "route_inventory_audit_application_sha": "1909e7564a2ef9921f1126c4289e52790528bc7c",
     "route_inventory_status": "20_PUBLIC_ROUTE_FAMILIES; 47_WORKSPACE_TABS; FIVE_REGISTRATION_JOURNEYS; AUTOMATED_CONTROL_AND_ACCESSIBILITY_ACCEPTED; OWNER_MANUAL_REVIEW_PENDING",
     "owner_acceptance_checklist": "gramsetu/marketplace/OWNER-ACCEPTANCE-CHECKLIST-v1.0.md"
+  },
+  "media_programme": {
+    "version": "1.0",
+    "objective": "Per-SKU product-appropriate image, reliable Neon Object Storage hosting, exact-ID marketplace URL integration, and product-specific research-backed Hindi descriptions for all 1196 public products.",
+    "issue": 45,
+    "issue_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/issues/45",
+    "canonical_continuity": "gramsetu/PROJECT-MASTER-CONTINUITY.md",
+    "product_catalogue": "gramsetu/marketplace/catalogue-v0.5.json",
+    "storefront_image_renderer": "gramsetu/marketplace/experience.js",
+    "current_main_sha": "573bca22285c4a7b3c9748e4771a2057622faea8",
+    "neon": {
+      "project_id": "wild-glitter-21378769",
+      "project_name": "gramsetu-media-catalog",
+      "database": "neondb",
+      "branch_id": "br-dry-firefly-bipkh5qy",
+      "branch_name": "main",
+      "object_bucket": "gramsetu-product-images",
+      "object_bucket_access": "public_read",
+      "queue_table": "public.gramsetu_product_media_queue",
+      "bucket_objects_verified_at_checkpoint": 0
+    },
+    "baseline": {
+      "source_records": 1197,
+      "service_records_excluded": 1,
+      "public_products": 1196,
+      "category_groups": 16,
+      "exact_sku_visual_qa_images": 127,
+      "name_matched_reference_assignments": 257,
+      "unique_existing_source_paths": 127,
+      "generated_category_illustrations": 812,
+      "mapped_source_records": 384,
+      "note": "257 name-matched assignments are not 257 unique photos; 812 records use generated SVG illustrations in the current renderer."
+    },
+    "queue": {
+      "seeded_records": 1196,
+      "image_tasks_pending": 1196,
+      "description_research_pending": 1196,
+      "schema_migration_applied": true,
+      "service_record_excluded": true
+    },
+    "first_generated_concept": {
+      "product_id": "MP-0005",
+      "product_name": "Balaghat Chinnor Rice",
+      "file": "MP-0005-optimized.webp",
+      "format": "WebP",
+      "width_px": 720,
+      "height_px": 540,
+      "byte_size": 19970,
+      "sha256": "dd0bee4c9877d3da369b7d29fba491f436874aa0759f4a09f98ad1febfdf4280",
+      "classification": "GENERATED_ILLUSTRATION",
+      "disclosure": "Generic long-grain rice product-family concept; not proof of Chinnor cultivar, Balaghat origin, seller, batch or lot.",
+      "neon_storage_upload": "NOT_COMPLETED",
+      "marketplace_publication": "NOT_COMPLETED",
+      "blocker": "Direct presigned upload attempt failed because current execution runtime could not resolve the Neon storage endpoint. A presigned URL was issued but no upload/object-list/HTTP verification occurred."
+    },
+    "state": {
+      "image_upload_bridge": "BLOCKED_SERVER_SIDE_INGESTION_REQUIRED",
+      "photo_discovery": "NOT_STARTED_FOR_NEW_QUEUE",
+      "generated_fallbacks": "ONE_LOCAL_CONCEPT_CREATED_NOT_UPLOADED",
+      "hindi_description_research": "NOT_STARTED_FOR_NEW_QUEUE",
+      "product_media_manifest": "NOT_CREATED",
+      "marketplace_html_binding": "NOT_STARTED",
+      "production_eligible": 0,
+      "rights_cleared": 0,
+      "seller_photo_verified": 0,
+      "production_ready": false
+    },
+    "next_exact_execution": [
+      "Implement secure server-side Neon Object Storage ingestion using Neon Function-injected credentials or an approved GitHub Actions bridge; do not expose secrets.",
+      "Upload MP-0005 and verify object listing, anonymous HTTP GET, WebP decode, exact 720x540 dimensions, bytes and SHA-256 against Neon queue metadata.",
+      "Prove a complete single-SKU path before starting an idempotent 10-SKU discovery/generation cohort.",
+      "Publish a versioned product-media manifest generated from Neon queue; bind image URLs by exact product_id in the marketplace renderer.",
+      "Begin source-backed Hindi description research and track claim evidence; no invented specification, seller, origin, certification, price or availability.",
+      "Run exact-main source QA, Pages deployment and live image/asset browser QA; update the same continuity and status files."
+    ],
+    "guardrails": [
+      "No brand name, logo, watermark, promotional text, label or unrelated product in visual assets.",
+      "No broad category image reused across unrelated SKUs.",
+      "AI concept images must be labelled generated concepts, never seller photos or origin proof.",
+      "Use licensed/reusable photos where source and licence evidence are preserved.",
+      "Keep gramsetu/index.html as separate image operations dashboard; consumer storefront remains gramsetu/marketplace/.",
+      "Do not dispatch stale V7 retry triggers; do not use TinyFish.",
+      "Keep production_ready false until the complete frontend owner acceptance and later backend/security/legal/commercial gates pass."
+    ]
   }
 }
