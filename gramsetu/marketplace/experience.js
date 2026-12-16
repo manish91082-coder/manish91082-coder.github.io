@@ -2390,7 +2390,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#edf3eb"/></linearGradient><pattern id="grain" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="' + accent + '" opacity=".12"/></pattern></defs><rect width="720" height="520" fill="url(#bg)"/><rect width="720" height="520" fill="url(#grain)"/><path d="M0 350 Q180 310 360 350 T720 350 V520 H0Z" fill="' + accent + '" opacity=".08"/><g transform="translate(' + x + ' ' + y + ') rotate(' + angle + ')"><circle r="' + radius + '" fill="' + accent + '" opacity=".12"/><circle r="' + (radius - 15) + '" fill="none" stroke="' + accent + '" stroke-width="3" stroke-dasharray="17 11"/><path d="M-82 18 Q-25 -75 50 -18 Q92 28 18 70 Q-52 88 -82 18Z" fill="' + accent + '" opacity=".82"/><path d="M-42 5 Q0 -35 42 8 Q12 48 -28 42Z" fill="#fffdf7" opacity=".76"/></g><text x="360" y="385" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" letter-spacing="2" fill="' + accent + '">SKU IMAGE PENDING</text><text x="360" y="425" text-anchor="middle" font-family="sans-serif" font-size="23" font-weight="700" fill="#173f6b">' + esc(label) + '</text><text x="360" y="463" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#52666b">' + esc(title) + '</text><text x="360" y="494" text-anchor="middle" font-family="sans-serif" font-size="12" letter-spacing="1" fill="#6c7a73">' + esc(seedText.slice(0, 24)) + ' · REFERENCE ONLY</text></svg>';
     return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
   }
-  function appendCatalogueImage(node, record, className, usedProductImagePaths) {
+  function appendCatalogueImage(node, record, className, usedProductImagePaths, reservedExactImagePaths) {
     if (!node || !record || node.querySelector(".gs-product-photo,.gs-category-photo")) return;
     var decorativeImage = className === "gs-category-photo" || className === "gs-division-product-photo";
     var productPhotoSurface = className === "gs-product-photo";
@@ -2425,7 +2425,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       img.setAttribute("data-image-current-type", item.kind || "CATEGORY_REFERENCE");
       img.setAttribute("data-image-source-sku", item.source_sku || "");
       node.setAttribute("data-image-match-type", item.kind || "CATEGORY_REFERENCE");
-      if (usedProductImagePaths && productPhotoSurface) usedProductImagePaths[item.src] = true;
+      if (usedProductImagePaths && productPhotoSurface) usedProductImagePaths[item.src] = (usedProductImagePaths[item.src] || 0) + 1;
 
       if (item.kind === "SKU_QA_PASS_PREVIEW" || item.kind === "SKU_MANUAL_REVIEW_PREVIEW") {
         node.classList.remove("gs-category-reference-only");
@@ -2447,22 +2447,27 @@ function renderRoleDemo(role,sub,district,region,recs) {
 
     img.onerror = function () {
       var next = Number(img.getAttribute("data-image-fallback-index") || "0");
-      var candidate = null;
-      var repeatedCandidate = null;
-      while (next < candidates.length && !candidate) {
+      var fallbackCandidates = [];
+      while (next < candidates.length) {
         var item = candidates[next++];
         if (productPhotoSurface) {
-          if (item.kind === "SKU_QA_PASS_PREVIEW" || item.kind === "SKU_MANUAL_REVIEW_PREVIEW") {
-            if (item.source_sku && item.source_sku !== record.id) continue;
-          } else if (item.kind !== "CATEGORY_REFERENCE") {
-            continue;
-          }
+          var ownExact = (item.kind === "SKU_QA_PASS_PREVIEW" || item.kind === "SKU_MANUAL_REVIEW_PREVIEW")
+            && (!item.source_sku || item.source_sku === record.id);
+          if (!ownExact && item.kind !== "CATEGORY_REFERENCE") continue;
+          if (reservedExactImagePaths && reservedExactImagePaths[item.src] && !ownExact) continue;
         }
-        if (!repeatedCandidate) repeatedCandidate = item;
-        if (!usedProductImagePaths || !usedProductImagePaths[item.src] || !productPhotoSurface) candidate = item;
+        fallbackCandidates.push(item);
       }
       img.setAttribute("data-image-fallback-index", String(next));
-      if (!candidate) candidate = repeatedCandidate;
+      var candidate = null;
+      if (fallbackCandidates.length) {
+        candidate = fallbackCandidates.find(function (item) {
+          return !usedProductImagePaths || !usedProductImagePaths[item.src] || !productPhotoSurface;
+        }) || fallbackCandidates.reduce(function (leastUsed, item) {
+          if (!leastUsed) return item;
+          return (usedProductImagePaths && usedProductImagePaths[item.src] || 0) < (usedProductImagePaths && usedProductImagePaths[leastUsed.src] || 0) ? item : leastUsed;
+        }, null);
+      }
       if (candidate && setCandidate(candidate)) return;
 
       // When every source is unavailable, retain a distinct, decodable visual instead
@@ -2491,15 +2496,24 @@ function renderRoleDemo(role,sub,district,region,recs) {
       var eligible = candidates.filter(function (source) {
         if (!source || !source.src) return false;
         if (!productPhotoSurface) return true;
-        if (source.kind === "CATEGORY_REFERENCE") return true;
+        if (source.kind === "CATEGORY_REFERENCE") return !(reservedExactImagePaths && reservedExactImagePaths[source.src]);
         return (source.kind === "SKU_QA_PASS_PREVIEW" || source.kind === "SKU_MANUAL_REVIEW_PREVIEW")
           && (!source.source_sku || source.source_sku === record.id);
       });
-      first = eligible.find(function (source) {
-        var exactMatchForThisRecord = (source.kind === "SKU_QA_PASS_PREVIEW" || source.kind === "SKU_MANUAL_REVIEW_PREVIEW")
+      var ownExactSource = eligible.find(function (source) {
+        return (source.kind === "SKU_QA_PASS_PREVIEW" || source.kind === "SKU_MANUAL_REVIEW_PREVIEW")
           && (!source.source_sku || source.source_sku === record.id);
-        return exactMatchForThisRecord || !usedProductImagePaths || !usedProductImagePaths[source.src] || !productPhotoSurface;
-      }) || eligible[0] || null;
+      });
+      if (ownExactSource) {
+        first = ownExactSource;
+      } else {
+        first = eligible.find(function (source) {
+          return !usedProductImagePaths || !usedProductImagePaths[source.src] || !productPhotoSurface;
+        }) || eligible.reduce(function (leastUsed, source) {
+          if (!leastUsed) return source;
+          return (usedProductImagePaths && usedProductImagePaths[source.src] || 0) < (usedProductImagePaths && usedProductImagePaths[leastUsed.src] || 0) ? source : leastUsed;
+        }, null);
+      }
       if (first) {
         setCandidate(first);
         img.setAttribute("data-image-fallback-index", String(candidates.indexOf(first) + 1));
@@ -2533,6 +2547,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
   function decorateCatalogueProductImages() {
     if (!state.catalogueImageBySku) return;
     var usedProductImagePaths = Object.create(null);
+    var reservedExactImagePaths = Object.create(null);
     var productNodes = Array.prototype.slice.call(document.querySelectorAll(".product-art[data-product-id]"));
     // Reserve every exact-SKU preview visible on this page before assigning category
     // references, so an earlier reference card cannot consume a later SKU's own photo.
@@ -2543,17 +2558,32 @@ function renderRoleDemo(role,sub,district,region,recs) {
         return (source.kind === "SKU_QA_PASS_PREVIEW" || source.kind === "SKU_MANUAL_REVIEW_PREVIEW")
           && (!source.source_sku || source.source_sku === record.id) && source.src;
       });
-      if (exactSource) usedProductImagePaths[exactSource.src] = true;
+      if (exactSource) reservedExactImagePaths[exactSource.src] = true;
     });
     productNodes.forEach(function (node) {
       var record = state.catalogueImageBySku[node.getAttribute("data-product-id")];
-      if (record) appendCatalogueImage(node, record, "gs-product-photo", usedProductImagePaths);
+      if (record) {
+        var imageRecord = record;
+        if (record.image_type === "CATEGORY_REFERENCE" && record.category_group && state.catalogueImageIndex && state.catalogueImageIndex.category_group_fallbacks) {
+          var groupCandidates = state.catalogueImageIndex.category_group_fallbacks[record.category_group] || [];
+          var seenSources = Object.create(null);
+          (record.sources || []).forEach(function (source) { if (source && source.src) seenSources[source.src] = true; });
+          var additionalReferences = groupCandidates.filter(function (source) {
+            return source && source.src && !seenSources[source.src];
+          }).map(function (source) {
+            return {src:source.src,kind:"CATEGORY_REFERENCE",source_sku:source.source_sku,source_qa:source.source_qa,rights_status:source.rights_status};
+          });
+          if (additionalReferences.length) imageRecord = Object.assign({}, record, {sources:(record.sources || []).concat(additionalReferences)});
+        }
+        appendCatalogueImage(node, imageRecord, "gs-product-photo", usedProductImagePaths, reservedExactImagePaths);
+      }
     });
     if (hashPath() === "/" || hashPath() === "") return;
 
     // Category tiles use distinct reference paths not already used by visible products.
     var usedCategoryImagePaths = Object.create(null);
     Object.keys(usedProductImagePaths).forEach(function (path) { usedCategoryImagePaths[path] = true; });
+    Object.keys(reservedExactImagePaths).forEach(function (path) { usedCategoryImagePaths[path] = true; });
     document.querySelectorAll(".category-tile[data-category-group]").forEach(function (node) {
       if (node.querySelector(".gs-category-photo")) return;
       var group = node.getAttribute("data-category-group");
