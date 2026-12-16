@@ -1178,3 +1178,41 @@ Paste this into the next GramSetu chat:
 - Neon remains 1,196 queue records: 1 stored AI concept object, 1,195 media tasks pending; descriptions 9 source-backed, 1,185 research-pending, 2 needs-review. MP-0005 remains `CONCEPT_ONLY`, with `published_at=NULL`.
 - Next after QA: integrate the 9 source-backed Neon Hindi descriptions into the public catalogue by exact product ID without overwriting other descriptions; then run a frozen 10-SKU image canary. Keep broad retries paused and production readiness false.
 - Latest code SHA at this checkpoint: `e1e25f54a088445d8fa2df2bb92ce36258ecf803`. Machine status version 0.5.25.
+## 39. 16 December 2026 — Offline image-cache fix and source-backed Hindi catalogue release
+
+### Execution evidence and code changes
+- Screenshot in the continuation chat showed a ChatGPT message-delivery timeout while the prior task was inspecting candidate image/licensing sources. This was a conversation transport timeout, not evidence of a GitHub Actions failure. Execution resumed from the canonical repository and issue #45.
+- Reconciled exact `main` before changes. The service-worker offline precache QA exposed one concrete defect: cross-origin Neon image requests use `mode: "no-cors"` and return an opaque response; `response.ok` is false for opaque responses. The precache routine rejected the response and omitted MP-0005 from cache.
+- Fixed `gramsetu/marketplace/sw.js` to accept `response.type === "opaque"` for the configured Neon image host while still rejecting readable non-OK responses. Fix commit: `aff41c138c1f808c3949e5dfbdeb18b41e9893e8`.
+- The fix's Pages deployment run **49858050849** succeeded; live Pages critical-path run **49858054554** succeeded. Exact-main source QA run **49858054625** succeeded with **178 passed** and **6 WebKit smoke tests passed**. The offline image precache test passed on desktop and mobile after the fix.
+- PR **#46** joined the Neon description queue to the public catalogue by exact `product_id`: 1,196 matched product rows, zero unmatched IDs; the one service-only record remains excluded. It replaced generic text with source-backed Hindi descriptions for 9 IDs, retained claim-level evidence links, and exposed description research states on product cards plus source links on product-detail pages.
+- PR #46 added browser acceptance for the exact 9 IDs, Hindi text, evidence URL presence and product-detail source links. Exact PR-head run **49858858219** succeeded: **180 desktop/mobile source browser tests passed** plus **6 live critical-path tests passed**.
+- PR #46 merged to main at **0134a520e88f6dfadd727a5872613552f1827af3**. Catalogue file is now version **0.6.1** (filename remains `catalogue-v0.5.json` to avoid breaking existing consumers). Description states: **9 SOURCE_BACKED**, **1,185 RESEARCH_PENDING**, **2 NEEDS_REVIEW**. Ten distinct evidence URLs are retained across those nine rows.
+- Post-merge Pages deployment for exact SHA **0134a520e88f6dfadd727a5872613552f1827af3** succeeded as run **49863948004**. Post-merge source run **49863950071** and live Pages run **49863950042** were still in progress at the moment this checkpoint was written. Treat their outcomes as pending until terminal SUCCESS.
+
+### Live Neon reconciliation
+Neon project `wild-glitter-21378769`, main branch `br-dry-firefly-bipkh5qy`, table `public.gramsetu_product_media_queue` was queried live:
+- Total product rows: **1,196**.
+- `STORED_IN_NEON`: **1** (MP-0005); `PENDING_DISCOVERY`: **1,195**.
+- `object_key` present: **1**; `published_at IS NOT NULL`: **0**.
+- Description status: **9 SOURCE_BACKED**, **1,185 RESEARCH_PENDING**, **2 NEEDS_REVIEW**.
+- `CONCEPT_ONLY`: **1**; production-eligible: **0**.
+
+MP-0005's public object has an independently passing anonymous GET/WebP integrity workflow (**49853174782**): HTTP 200, `image/webp`, 7,114 bytes, 720×540, SHA-256 `858f1108c56d85cc6a9b9f52f7534e5c85dc9ba5c480231a967a80685a15c33e`. The exact object URL remains in the manifest. It is an AI-generated generic rice product-family concept only; it does not prove Chinnor cultivar, Balaghat origin, seller, batch or lot. Queue `published_at` deliberately remains NULL.
+
+### Current exact checkpoint
+- Canonical main SHA: **0134a520e88f6dfadd727a5872613552f1827af3**.
+- PR #46: merged.
+- Main Pages deployment: **SUCCESS**, run 49863948004.
+- Post-merge source/live Pages browser QA: **IN_PROGRESS at checkpoint**, runs 49863950071 / 49863950042.
+- Catalogue: 1,197 records including one service-only row; 1,196 public product records; 9 researched descriptions with source evidence.
+- Neon media manifest: 1,196 records; one stored concept image and 1,195 pending.
+- Rights-cleared: 0; seller-photo-verified: 0; production-eligible: 0; `production_ready=false`.
+
+### Next exact execution point
+1. Observe post-merge source QA **49863950071** and live Pages QA **49863950042** until terminal SUCCESS on the exact main SHA. Fix any failure before scaling.
+2. Then prepare a **frozen 10-SKU canary** from the existing V2.6 rule-covered pending SKU pool. Verify each selected SKU is still `PENDING_DISCOVERY`, has zero current review assets, has an explicit fail-closed SKU-form rule, and carries prior rejected source URL/title exclusions. No overlap, no broad category reuse.
+3. Run discovery and exact-form screening for the 10 SKUs only. Retain source-page URL, source title, original image URL, source hash, WebP hash, pixel dimensions, visible-brand/text result and rejection reason for every candidate. Rejected candidates stay out of the gallery.
+4. Upload/reconcile only passing preview assets in Neon, update the versioned media manifest by exact `product_id`, and verify cards/offline delivery on desktop and mobile. Keep `published_at` NULL until the relevant product-preview publication gate is explicitly met.
+5. Continue product-specific Hindi research for the remaining 1,187 records (1,185 pending + 2 needs-review). Do not overwrite these with generic category text.
+6. Do not dispatch the stale V7 retry triggers or the unapproved 50-SKU V2.6 wave. Do not use TinyFish. Keep `gramsetu/index.html` (operations dashboard) separate from `gramsetu/marketplace/` (consumer marketplace). Keep `production_ready=false`.
