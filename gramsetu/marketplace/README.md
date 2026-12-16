@@ -10,7 +10,7 @@
 - Exact PR #38 and PR #39 branch suites each passed **174 Chromium Desktop/Mobile + 6 WebKit Desktop/Mobile**.
 - Current-main Pages deployment [49702756976](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702756976) succeeded.
 - Current-main deployed-origin live QA [49702760152](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152) passed **28/28** Desktop/Mobile critical-path checks.
-- Current-main full source QA [49702760183](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183) is the final exact-SHA source gate; confirm its completed status before declaring FE-G14 aligned.
+- Current-main full source QA [49702760183](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183) passed **174 Chromium Desktop/Mobile + 6 WebKit**, artifact [16956186816](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183/artifacts/16956186816).
 
 **Owner acceptance still required:** physical Android/iOS walkthroughs, TalkBack/VoiceOver or equivalent screen-reader, Hindi/Devanagari readability, focus/contrast and real task clarity. Use [OWNER-ACCEPTANCE-CHECKLIST-v1.0.md](./OWNER-ACCEPTANCE-CHECKLIST-v1.0.md). Public Producer/Seller directories and details stay NOT_PUBLISHED until genuine consent, verification and human publication gates pass.
 
