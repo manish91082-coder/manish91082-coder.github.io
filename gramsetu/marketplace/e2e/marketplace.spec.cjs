@@ -907,6 +907,7 @@ test("catalogue images follow product-name matches and display cleanly with Hind
       missing:records.filter(record => { const sources=Array.isArray(record.sources)&&record.sources.some(source=>source&&source.src); const generated=record.image_type==="GENERATED_CATEGORY_ILLUSTRATION"&&record.match_level==="NO_CLEAN_RELATED_IMAGE"; return !sources&&!generated; }).map(record => record.id),
       invalidSources:records.flatMap(record => (record.sources || []).filter(source => !source.src || !["SKU_QA_PASS_PREVIEW","CATEGORY_REFERENCE"].includes(source.kind)).map(source => ({id:record.id,source}))),
       sourcePaths:[...new Set(records.flatMap(record => (record.sources || []).map(source => source.src)).filter(Boolean))],
+      sourceQualityIssues:records.flatMap(record => (record.sources || []).filter(source => source.brand_qa !== "PASS" || source.product_form_qa !== "PASS" || source.visible_text_or_brand !== false).map(source => ({id:record.id,source}))),
       nonHindiNames:products.filter(record => !/[\u0900-\u097F]/.test(record.name_hi || "")).map(record => record.id),
       nonHindiDescriptions:products.filter(record => !/[\u0900-\u097F]/.test(record.description_hi || "") || (record.description_hi || "").length < 70).map(record => record.id),
     };
@@ -921,8 +922,12 @@ test("catalogue images follow product-name matches and display cleanly with Hind
   expect(audit.summary.products_without_image_candidates).toBe(0);
   expect(audit.summary.display_gate).toBe("NONE");
   expect(audit.summary.visible_photo_overlay_text).toBe(false);
+  expect(audit.summary.generated_category_illustrations).toBe(287);
+  expect(audit.summary.public_products_with_photo_source).toBe(909);
+  expect(audit.summary.public_products_with_generated_illustration).toBe(287);
   expect(audit.missing).toEqual([]);
   expect(audit.invalidSources).toEqual([]);
+  expect(audit.sourceQualityIssues).toEqual([]);
   expect(audit.nonHindiNames).toEqual([]);
   expect(audit.nonHindiDescriptions).toEqual([]);
   const failures = [];
