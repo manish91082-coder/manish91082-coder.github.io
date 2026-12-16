@@ -27809,7 +27809,7 @@
       "id": "FRD-044",
       "name": "तिल तेल",
       "category": "खाद्य तेल एवं घी",
-      "category_group": "dairy",
+      "category_group": "pantry",
       "district": "MP rural clusters",
       "kind": "rural",
       "record_type": "Freedom / user supplied product profile",
@@ -27831,7 +27831,7 @@
         "visual_scope": "No generic category image is accepted as a product photo. The legacy 41-source / 55-match row ledger must be restored and reconciled before marking an item unmatched."
       },
       "name_hi": "तिल तेल",
-      "description_hi": "“तिल तेल” यह दूध या दुग्ध-आधारित उत्पाद है। सामग्री, वसा या अन्य संरचना, शुद्ध मात्रा, पैक, निर्माण तिथि, उपयोग-अवधि और जहाँ आवश्यक हो वहाँ शीत-श्रृंखला का विवरण वास्तविक उत्पाद के अनुसार दर्ज होगा। वर्तमान निर्माता, वास्तविक विनिर्देश, मूल्य, उपलब्धता और बिक्री-योग्य इकाई की पुष्टि अलग से आवश्यक है।"
+      "description_hi": "तिल के तेल का यह उत्पाद तिल के बीज से निकाले गए खाद्य तेल की श्रेणी में आता है। इसकी शुद्ध मात्रा, निष्कर्षण विधि (कोल्ड-प्रेस्ड या अन्य), तेल की शुद्धता, पैक, निर्माण तिथि, उपयोग-अवधि और भंडारण संबंधी विवरण निर्माता के वास्तविक विनिर्देश मिलने पर दर्ज किए जाएंगे। वर्तमान निर्माता, विनिर्देश, मूल्य और उपलब्धता की पुष्टि अलग से आवश्यक है।"
     },
     {
       "id": "FRD-045",
