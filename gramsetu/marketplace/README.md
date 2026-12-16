@@ -1,5 +1,23 @@
 # GramSetu Marketplace Workspace
 
+## Current release checkpoint — 16 December 2026
+
+**Live marketplace:** https://manish91082-coder.github.io/gramsetu/marketplace/  
+**Current main SHA:** `2d5dbd50797a4137d782c0c2cc7df3db0086e83f`
+
+- PR #38 added consent-aware public Producer/Seller directory/detail routes and deterministic role-demo reset isolation.
+- PR #39 expanded the real Pages smoke suite to cover public-profile empty states, local-draft non-disclosure and reset preservation.
+- Exact PR #38 and PR #39 branch suites each passed **174 Chromium Desktop/Mobile + 6 WebKit Desktop/Mobile**.
+- Current-main Pages deployment [49702756976](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702756976) succeeded.
+- Current-main deployed-origin live QA [49702760152](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152) passed **28/28** Desktop/Mobile critical-path checks.
+- Current-main full source QA [49702760183](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183) passed **174 Chromium Desktop/Mobile + 6 WebKit**, artifact [16956186816](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183/artifacts/16956186816).
+
+**Owner acceptance still required:** physical Android/iOS walkthroughs, TalkBack/VoiceOver or equivalent screen-reader, Hindi/Devanagari readability, focus/contrast and real task clarity. Use [OWNER-ACCEPTANCE-CHECKLIST-v1.0.md](./OWNER-ACCEPTANCE-CHECKLIST-v1.0.md). Public Producer/Seller directories and details stay NOT_PUBLISHED until genuine consent, verification and human publication gates pass.
+
+This remains a session-only frontend preview. No production authentication, secure intake, database writes, real listing, stock, prices, checkout, payments, orders, courier, settlement or notification is enabled. Rights-cleared / seller-photo-verified / production-eligible images remain 0. `production_ready=false`.
+
+---
+
 This directory is the dedicated consumer marketplace application workspace. It must remain separate from the existing image-operations dashboard at **gramsetu/index.html**.
 
 ## Product boundary
@@ -10,7 +28,7 @@ GramSetu is a Madhya Pradesh-first, three-division commerce ecosystem: (1) Villa
 
 ## Current workspace state
 
-- Status: five-role registration frontend and single-choice array-contract fix are merged to main. Main browser QA run 48961082353 and Pages deployment 48961081135 succeeded. P2-004 remains in PR #6. Latest run 48968329206 on branch SHA 9fda64da5821b764018596c1de6b47e7538ddbda passed 46/48; both Axe reports showed zero violations across 12 routes per viewport. The two remaining image-alt failures were category/division thumbnails with intentionally empty alt text inside labelled links. Test scope is corrected to check actual .gs-product-photo elements. Final source-head browser QA run 48968929987 passed 48/48 (24 Desktop + 24 Mobile). Both Axe JSON reports show zero violations across 12 routes per viewport; product images load/decode and product alt checks pass. Artifact 16614925925 is attached to the workflow run. A docs-only update is being added, so its exact-head rerun remains the final merge gate. Frontend simulation only, not live registration or production commerce.
+- Status: Current main is PR #39 merge SHA `2d5dbd50797a4137d782c0c2cc7df3db0086e83f`. Full exact-main browser QA run 49702760183 passed 174 Chromium + 6 WebKit; Pages deployment 49702756976 and Live Pages 49702760152 (28/28) are successful. Current frontend acceptance is owner-controlled at FE-G13; public Producer/Seller directory/detail routes intentionally remain not-published until verified/consented public records exist. Frontend simulation only, not live registration or production commerce.
 - No production checkout.
 - No real seller accounts, live inventory, customer addresses, payment collection or delivery.
 - Catalogue seeds are discovery records only.
@@ -334,7 +352,7 @@ This section supersedes older execution notes that predate the shared journey an
 - **Merge-SHA Pages deployment:** [run 49526329518](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526329518) SUCCESS on exact SHA `c2072f79626242a0964fec35c44621b341982f60`.
 - **Exact-main source QA:** [run 49526332487](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332487), SUCCESS with 138/138 passed; artifact [16870899790](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332487/artifacts/16870899790).
 - **Exact-deployed-live Pages QA:** [run 49526332646](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332646), exact deployment and public asset smoke-check passed; Desktop + Mobile browser suite was SUCCESS with 138/138 passed; artifact [16872890172](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49526332646/artifacts/16872890172).
-- **Current frontend surface:** 6 workspaces / 47 tabs (Customer 6, Producer 7, Seller 8, Partner 8, Franchise 6, Operations/Admin 12); 17 public/dynamic route families; 5 five-step registration journeys; MP administrative master 55 districts / 313 blocks / 445 sub-districts.
+- **Current frontend surface:** 6 workspaces / 47 tabs (Customer 6, Producer 7, Seller 8, Partner 8, Franchise 6, Operations/Admin 12); 20 public/dynamic route families; 5 five-step registration journeys; MP administrative master 55 districts / 313 blocks / 445 sub-districts.
 - **Cart boundary:** catalogue reference IDs + requested quantities + district/block/sub-district preference only, in browser `sessionStorage`; separate from wishlist; no authorised offer/price/live stock/serviceability, no reservation, no actual order or payment. Review is explicitly `DEMO ORDER PREVIEW · NOT SUBMITTED`.
 - **Next execution:** connect cart references into the PR23 shared session-only journey; implement Customer event timeline/tracking/cancel/return/support; then complete Producer/Seller and Partner/Franchise/Operations workflows and all-controls matrix.
 - **Never enable:** backend/API/DB writes, authentication, real registration/KYC intake, live price/stock/serviceability, checkout/payment, actual order, payout/refund, courier, notification or production AI in this frontend phase. Keep `production_ready=false`.

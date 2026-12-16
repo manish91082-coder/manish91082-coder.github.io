@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.21",
-  "status_date": "2026-12-15",
-  "overall_status": "FE06_FE07_FE08_MERGED_MAIN; EXACT_MAIN_SOURCE_164_CHROMIUM_6_WEBKIT; PAGES_DEPLOYMENT_SUCCESS; LIVE_PAGES_18_OF_18; FE09_OWNER_ACCEPTANCE_AND_RESIDUAL_PROFILE_QUEUE_GAPS_OPEN; BACKEND_NOT_CONNECTED; PRODUCTION_READY_FALSE",
+  "status_version": "0.5.22",
+  "status_date": "2026-12-16",
+  "overall_status": "FE06_FE07_FE08_FE09C_MERGED_MAIN; EXACT_MAIN_SOURCE_174_CHROMIUM_6_WEBKIT; PAGES_DEPLOYMENT_SUCCESS; LIVE_PAGES_28_OF_28; FE_G13_OWNER_PHYSICAL_DEVICE_SCREENREADER_ACCEPTANCE_PENDING; BACKEND_NOT_CONNECTED; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -20,8 +20,8 @@
       "path": "gramsetu/marketplace/",
       "expected_url": "https://manish91082-coder.github.io/gramsetu/marketplace/",
       "source_branch": "main",
-      "source_commit": "f74c447a05bfed91966c11ea837a80c094e04a0d",
-      "release_type": "FE06_OPS_SHARED_JOURNEY; FE07_47_TAB_CONTROL_CERT; FE08_OFFLINE_RECOVERY_WEBKIT; PR36_HELP_ROUTE_HOTFIX; SESSION_ONLY_FRONTEND_PREVIEW_NOT_LIVE_COMMERCE",
+      "source_commit": "2d5dbd50797a4137d782c0c2cc7df3db0086e83f",
+      "release_type": "FE06_OPS_SHARED_JOURNEY; FE07_20_PUBLIC_ROUTE_47_TAB_CONTROL_CERT; FE08_OFFLINE_RECOVERY_WEBKIT; FE09C_PUBLIC_PROFILE_NOT_PUBLISHED_AND_ISOLATED_DEMO_RESET; PR39_LIVE_PROFILE_PRIVACY_SMOKE; SESSION_ONLY_FRONTEND_PREVIEW_NOT_LIVE_COMMERCE",
       "static_files": [
         "index.html",
         "styles.css",
@@ -46,7 +46,7 @@
         "gramsetu/marketplace/QA-REPORT.md",
         "gramsetu/marketplace/FRONTEND-IMPLEMENTATION-REPORT-v1.0.md"
       ],
-      "public_http_status": "PAGES_DEPLOYMENT_SUCCESS_49611339610; MAIN_SOURCE_QA_49611343217_164_CHROMIUM_6_WEBKIT; LIVE_PAGES_QA_49611343094_18_OF_18",
+      "public_http_status": "PAGES_DEPLOYMENT_SUCCESS_49702756976; MAIN_SOURCE_QA_49702760183_174_CHROMIUM_6_WEBKIT; LIVE_PAGES_QA_49702760152_28_OF_28",
       "published_to_main": true,
       "checkout_enabled": false,
       "auth_enabled": false,
@@ -56,99 +56,36 @@
       "courier_enabled": false,
       "production_state": "FRONTEND_SIMULATION_ONLY_NOT_PRODUCTION_READY",
       "latest_release": {
-        "pr": 15,
-        "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/15",
-        "merged": true,
-        "previous_design_pr": 14,
-        "previous_design_merge_sha": "f5f8fe1b65ae93757aa21b679022f722fe6ed39a",
-        "feature_branch": "gramsetu-image-decode-integrity-hotfix-v3",
-        "feature_head_sha": "d714cbc110c78be5d856386ade5ffb5440b4ecc0",
-        "merge_sha": "b46ea5c551e20f3f8f86062573dc4233ffdbcc35",
-        "pages_deployment_run": 49354413731,
+        "pr38": 38,
+        "pr38_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/38",
+        "pr38_merge_sha": "06a2958b04b30f61a3bc60c0ec4c37f56dc25400",
+        "pr38_exact_head_qa_run": 49696151953,
+        "pr38_exact_head_qa_result": "174_CHROMIUM_6_WEBKIT_PASSED",
+        "pr38_artifact": 16952168649,
+        "pr39": 39,
+        "pr39_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/39",
+        "pr39_merge_sha": "2d5dbd50797a4137d782c0c2cc7df3db0086e83f",
+        "pr39_exact_head_qa_run": 49701606379,
+        "pr39_exact_head_qa_result": "174_CHROMIUM_6_WEBKIT_PASSED",
+        "pr39_artifact": 16956126066,
+        "source_browser_run": 49702760183,
+        "source_browser_result": "174_CHROMIUM_6_WEBKIT_PASSED",
+        "source_artifact": 16956186816,
+        "pages_deployment_run": 49702756976,
         "pages_deployment_result": "SUCCESS",
-        "source_browser_run": 49354418360,
-        "source_browser_result": "124_PASSED_0_FAILED",
-        "source_artifact_id": 16791543760,
-        "live_pages_browser_run": 49354418428,
-        "live_browser_result": "124_PASSED_0_FAILED",
-        "live_artifact_id": 16789509565,
-        "feature_source_browser_run": 49353274571,
-        "feature_source_browser_result": "124_PASSED_0_FAILED",
-        "feature_source_artifact_id": 16790884598,
-        "playwright_scenarios": 62,
-        "total_desktop_mobile_executions": 124,
-        "axe_source": {
-          "desktop_routes": 19,
-          "desktop_violations": 0,
-          "mobile_routes": 19,
-          "mobile_violations": 0
+        "live_pages_browser_run": 49702760152,
+        "live_browser_result": "28_PASSED_0_FAILED",
+        "live_artifact": 16955489587,
+        "public_route_families": 20,
+        "workspaces": 6,
+        "workspace_tabs": 47,
+        "registration_journeys": 5,
+        "mp_lgd": {
+          "districts": 55,
+          "blocks": 313,
+          "subdistricts": 445
         },
-        "axe_live": {
-          "desktop_routes": 19,
-          "desktop_violations": 0,
-          "mobile_routes": 19,
-          "mobile_violations": 0
-        },
-        "catalogue_images": {
-          "catalogue_records": 1197,
-          "service_records_excluded": 1,
-          "public_product_records": 1196,
-          "exact_sku_qa_previews": 104,
-          "manual_visual_relevance_previews": 3,
-          "category_reference_candidates": 1081,
-          "generated_category_illustrations": 8,
-          "public_products_without_any_candidate": 0,
-          "active_index_paths": 108,
-          "undecodable_originals_quarantined": 45,
-          "decode_fallback_records": 441,
-          "legacy_gallery_rows": 584,
-          "legacy_unique_display_paths": 539,
-          "legacy_category_reference_fallbacks": 44,
-          "legacy_generated_illustrations": 1,
-          "qa_gallery_rows": 28,
-          "qa_unique_display_paths": 17,
-          "qa_category_reference_fallbacks": 12,
-          "v26_gallery_candidates": 12,
-          "v26_manual_relevant_preview_only": 3,
-          "v26_provisional": 2,
-          "v26_hold": 1,
-          "v26_rejected": 5,
-          "v26_shard_only_exception": "CRAFT-0038",
-          "combined_unique_display_paths": 543,
-          "all_active_display_paths_browser_decodable": true,
-          "rights_cleared": 0,
-          "seller_photo_verified": 0,
-          "production_eligible": 0
-        },
-        "responsive_density": {
-          "one_three_division_editorial_stage": true,
-          "duplicate_division_photos_in_text_first_cards": 0,
-          "duplicate_adjacent_home_category_photos": 0,
-          "text_first_division_cards": true,
-          "category_and_six_product_examples_moved_earlier": true,
-          "header_max_height_px": 115,
-          "hero_max_height_px": 275,
-          "image_stage_max_height_px": 245,
-          "trust_strip_max_height_px": 76,
-          "division_card_max_height_px": 160,
-          "desktop_product_columns": {
-            "1366": 6,
-            "1920": 8,
-            "2560": 9
-          },
-          "mobile_product_columns": {
-            "360": 2,
-            "390": 2
-          },
-          "mobile_search_visible": true,
-          "horizontal_overflow": false
-        },
-        "service_worker": {
-          "cache_version": "gramsetu-ui-v11-live-image-decode-quarantine",
-          "active_index_images_precached": 108,
-          "catalogue_refresh": "NETWORK_FIRST_CACHE_REFRESH_WITH_OFFLINE_FALLBACK"
-        },
-        "preview_boundary": "All assets remain preview-only. Category references and generated illustrations are not exact SKU photos. No checkout, orders, payments, authenticated onboarding or production backend is enabled.",
+        "consented_public_profiles": 0,
         "production_ready": false
       }
     },
@@ -305,9 +242,9 @@
     {
       "id": "WS-PRODUCT",
       "name": "Consumer marketplace and product experience",
-      "status": "FRONTEND_FIRST_ACTIVE; FE_01_ROUTE_AND_STATE_AUDIT; PR19_CACHE_FIX_MERGED_AND_SOURCE_QA_GREEN",
-      "current_phase": "FE-01_SOURCE_ROUTE_ACTION_AND_STATE_AUDIT",
-      "next_action": "Complete renderer convergence, shared cross-role demo state, session-only cart/checkout/tracking preview and all route/control acceptance before backend."
+      "status": "FE06_FE07_FE08_FE09C_MERGED; OWNER_ACCEPTANCE_PENDING",
+      "current_phase": "FE-G13",
+      "next_action": "Owner-led Android/iOS, screenreader and task usability acceptance; then only after FE-G01..FE-G14 approval prepare backend proposal."
     },
     {
       "id": "WS-PLATFORM",
@@ -319,9 +256,9 @@
     {
       "id": "WS-PRODUCER",
       "name": "Producer, seller and product verification",
-      "status": "PRODUCER_AND_SELLER_ROLE_DASHBOARDS_AND_ALL_FIVE_REGISTRATIONS_USE_MP_LGD_MASTER; MAIN_AND_LIVE_106_OF_106_PASS; LIVE_INTAKE_DISABLED",
+      "status": "PUBLIC_PROFILE_DETAIL_SURFACES_IMPLEMENTED_NOT_PUBLISHED_UNTIL_CONSENT_AND_HUMAN_VERIFICATION",
       "current_phase": "P1/P4",
-      "next_action": "Manual UX acceptance, then separately approved secure authenticated intake and human producer/origin verification."
+      "next_action": "No fabricated public profiles; wait for consented, verified, human-approved profile records in a future secure backend phase."
     },
     {
       "id": "WS-FRANCHISE",
@@ -347,9 +284,9 @@
     {
       "id": "WS-RELEASE",
       "name": "Security, QA, pilot and production deployment",
-      "status": "PR14_PR15_MERGED; PAGES_DEPLOYMENT_SUCCESS; MAIN_AND_LIVE_124_OF_124; AXE_19_ROUTES_ZERO; P2_004_MANUAL_GATES_OPEN",
-      "current_phase": "FE_01_FRONTEND_ROUTE_STATE_AND_JOURNEY_COMPLETION",
-      "next_action": "Verify exact merge-SHA live Pages QA for PR19; continue exact-head browser evidence for every frontend increment and then manual WebKit/device acceptance."
+      "status": "CURRENT_MAIN_SOURCE_174_CHROMIUM_6_WEBKIT_PAGES_SUCCESS_LIVE_28_OF_28; OWNER_DEVICE_SCREENREADER_ACCEPTANCE_PENDING",
+      "current_phase": "FE-G13_OWNER_ACCEPTANCE",
+      "next_action": "Complete the owner physical-device and assistive-technology checklist; keep production_ready false."
     },
     {
       "id": "WS-DATA",
@@ -379,21 +316,17 @@
     "launch": "No public production transaction launch until security, privacy, legal, payment, fulfilment, support and E2E gates pass."
   },
   "current_blockers": [
-    "Frontend first-phase acceptance FE-G01..FE-G14 remains open; the published site is an integrated browser-session preview, not live commerce.",
-    "PR27 connects the multi-item Customer cart to DEMO-JOURNEY-001 and adds a NOT SUBMITTED timeline; all state remains sessionStorage-only.",
-    "Generic roleDemo and opsDemo preview stores remain separate from the shared journey outside the defined cart-linked scenario; all-six-workspace task queues/cases are not yet one shared entity graph.",
-    "Producer/Seller product-family, exact-SKU, variant/specification, media-evidence, listing-review and inventory-readiness steps are not yet connected as one shared draft workflow.",
-    "Partner/Delivery, Franchise and Operations/Admin queues, linked cases, handover, territory and audit integration remain incomplete.",
-    "Full route × role × component × control × expected-result acceptance across 17 public/dynamic routes, 47 workspace tabs and five registration journeys remains open.",
-    "Manual physical Android/iOS, Safari/WebKit, screen-reader, keyboard/focus, reduced-motion, touch-target and owner UX acceptance remains outstanding.",
-    "Rights-cleared images 0; seller-photo-verified images 0; production-eligible images 0. All current image previews/references remain preview-only.",
-    "Live Pages QA workflow succeeded, but one Desktop legacy-image test was flaky on first attempt due HTTP 503 for KBR-01-064.webp; its Playwright retry passed."
+    "Owner-led physical Android/iOS walkthroughs and actual TalkBack/VoiceOver or equivalent screen-reader acceptance remain outstanding; use gramsetu/marketplace/OWNER-ACCEPTANCE-CHECKLIST-v1.0.md.",
+    "Public Producer/Seller profile routes are implemented and live but correctly show empty/not-published states until genuine consent, identity/authority verification and human publication decision exist; no public profile is fabricated and local drafts are never exposed.",
+    "All six workspaces and the defined cross-role primary journey are connected as session-only previews. Independent generic roleDemo/opsDemo fixtures remain separately synthetic with deterministic reset/replay; E2E confirms the shared journey/cart survive their resets.",
+    "All UI state is session-only; no authentication, server persistence, KYC/document storage, live stock/price/serviceability, checkout, order, payment, courier or notification is connected.",
+    "Image rights-cleared 0; seller-photo-verified 0; production-eligible 0. Current product-image states remain preview-only and truthfully labelled."
   ],
   "next_execution": [
-    "FE-09A physical Android/iOS and screen-reader acceptance.",
-    "FE-09B consent-aware public Producer/Seller profile preview/directory/detail and empty states.",
-    "FE-09C legacy roleDemo/opsDemo replay/parity or tested synthetic isolation.",
-    "Complete FE-G01..FE-G14 and owner acceptance; only then prepare backend proposal."
+    "Run OWNER-ACCEPTANCE-CHECKLIST-v1.0.md on actual Android/TalkBack and iPhone/Safari/VoiceOver or equivalent hardware/software.",
+    "Record defects and owner decision; fix any frontend findings and rerun affected automated acceptance.",
+    "Keep profiles unpublished until genuine consent, verification and human approval exist; maintain session-only / no-transaction boundary.",
+    "Only after FE-G01..FE-G14 accepted, prepare a separate backend proposal."
   ],
   "decisions": [
     {
@@ -463,7 +396,10 @@
     "14 Dec 2026: PR #11 image coverage + responsive information-density release merged to main at 36218cdd2bf87068f0d0e3a1d2b81f826e887d24. Pages deployment 49245405262 succeeded; source 49245407594 and live Pages 49245407674 each passed 114/114; source/live Axe audits each report 19 Desktop + 19 Mobile routes with zero violations. 1,196/1,196 public products have an image candidate (149 exact-SKU previews + 1,047 category references); 149/149 image paths precached offline. Image rights/seller verification/production eligibility remain zero. P2-004, backend and separate V7 exact-SHA preflight gates remain open.",
     "14 Dec 2026 final-v2 frontend: current feature head 8305cc28cd5309a084b122d5317c321e52e89e83; source run 49317023772 pending at documentation checkpoint. Five additional decode-failed originals quarantined; total 30. Current image counts: 117 QA-pass exact SKU + 4 manual previews + 1,067 category refs + 8 generated = 1,196; index 123 paths; legacy 584/554/29 fallbacks; QA 28/20/9; V2.6 12; union 559. Desktop masthead CSS row reduced 52px->50px to target outer header <=115px; exact browser measurement pending. No PR/deployment/live QA for this release; production_ready=false.",
     "14 Dec 2026: PR #14 final-v2 merged and PR #15 image-integrity hotfix merged. Exact main SHA b46ea5c551e20f3f8f86062573dc4233ffdbcc35; Pages run 49354413731 SUCCESS; source run 49354418360 and live Pages run 49354418428 each passed 124/124; Axe 19 routes per Desktop/Mobile, zero violations. Active image paths 108; 45 undecodable originals quarantined; public inventory 104 exact-SKU previews + 3 manual previews + 1,081 category refs + 8 generated illustrations; rights/seller/production approval remain zero.",
-    "2026-12-15: PR25 cart hotfix and PR27 Customer lifecycle merged; PR27 exact-head 142/142, main source 142/142, Pages deployment success. Live Pages workflow success with one transient 503 for legacy V7 asset KBR-01-064.webp which passed on retry. Next FE-04 Producer/Seller shared draft workflow. production_ready=false."
+    "2026-12-15: PR25 cart hotfix and PR27 Customer lifecycle merged; PR27 exact-head 142/142, main source 142/142, Pages deployment success. Live Pages workflow success with one transient 503 for legacy V7 asset KBR-01-064.webp which passed on retry. Next FE-04 Producer/Seller shared draft workflow. production_ready=false.",
+    "2026-12-16 frontend checkpoint: PR #38 and #39 merged. Main SHA 2d5dbd50797a4137d782c0c2cc7df3db0086e83f. Source QA 49702760183 passed 174 Chromium + 6 WebKit (artifact 16956186816); Pages 49702756976 SUCCESS; live Pages 49702760152 28/28 passed (artifact 16955489587). PR39 adds public-profile privacy and scoped reset coverage to deployed-origin smoke.",
+    "FE-G13 physical Android/iOS and actual TalkBack/VoiceOver or equivalent plus owner-led real-task acceptance is the remaining owner-controlled frontend gate. Public profile routes remain safely unpublished until genuine consent, verification and human publication decision exist.",
+    "All previews remain session-only. Do not execute backend/API/database/auth/KYC/commerce/payment/dispatch/notification or V7 image-pipeline work before FE-G01..FE-G14 owner acceptance."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
@@ -1307,21 +1243,23 @@
     ],
     "route_families": [
       "home",
-      "three product divisions",
-      "category/search",
-      "55 MP districts",
+      "browse division",
+      "global search",
+      "district directory",
+      "district detail",
       "product detail",
-      "producer registration preview",
-      "franchise/partner application preview",
-      "customer workspace",
-      "producer workspace",
-      "seller workspace",
-      "local partner workspace",
-      "franchise workspace",
-      "operations console",
+      "producer information",
+      "seller directory",
+      "producer public profile detail",
+      "seller public profile detail",
+      "verification",
+      "franchise",
+      "join",
+      "workspaces",
+      "workspace role/tab",
+      "registration wizard",
       "AI assistance",
       "help",
-      "verification",
       "about",
       "policies"
     ],
@@ -1377,8 +1315,8 @@
       "manifest_json": "PASS",
       "service_worker_registration": "PRESENT"
     },
-    "browser_e2e": "PR24_EXACT_HEAD_138_PASSED_DESKTOP_AND_MOBILE; MERGE_SHA_DEPLOYED; MAIN_SOURCE_AND_LIVE_QA_RUNNING",
-    "accessibility_audit": "AXE_SOURCE_AND_LIVE_19_ROUTES_DESKTOP_AND_19_MOBILE_ZERO_VIOLATIONS; PHYSICAL_DEVICE_WEBKIT_AND_MANUAL_SCREEN_READER_REVIEW_PENDING",
+    "browser_e2e": "CURRENT_MAIN_174_CHROMIUM_AND_6_WEBKIT_PASSED; EXACT_PAGES_DEPLOYMENT_SUCCESS; LIVE_PAGES_28_OF_28; OWNER_PHYSICAL_DEVICE_SCREENREADER_ACCEPTANCE_PENDING",
+    "accessibility_audit": "AUTOMATED_AXE_ALL_47_WORKSPACE_TABS_AND_PUBLIC_REGISTRATION_PROFILE_CONTEXT_ROUTES; WEBKIT_6_SMOKE_PASSED; OWNER_PHYSICAL_ANDROID_IOS_TALKBACK_VOICEOVER_MANUAL_REVIEW_PENDING",
     "public_http_smoke": "PAGES_DEPLOYMENT_SUCCESS_49129511615; LIVE_MASTER_ASSET_HTTP_200; LIVE_BROWSER_QA_49129512862_106_OF_106",
     "browser_qa": {
       "workflow_path": ".github/workflows/gramsetu-marketplace-browser-e2e.yml",
@@ -1689,23 +1627,33 @@
       "active_index_paths": 108,
       "catalogue_refresh": "NETWORK_FIRST_CACHE_REFRESH_WITH_OFFLINE_FALLBACK"
     },
-    "production_ready": false
+    "production_ready": false,
+    "route_matrix": {
+      "public_dynamic_route_families": 20,
+      "workspaces": 6,
+      "workspace_tabs": 47,
+      "registration_journeys": 5,
+      "automated_control_name_action_link_form_label_touch_audit": "PASSED",
+      "axe_wcag21_A_AA": "PASSED",
+      "webkit_desktop_mobile": "PASSED",
+      "live_pages_critical_path": "28_OF_28_PASSED"
+    }
   },
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-16",
   "next": {
-    "step_id": "FE-09",
-    "title": "Owner acceptance and residual frontend closure",
+    "step_id": "FE-G13",
+    "title": "Owner physical-device, assistive-technology and human task acceptance",
     "actions": [
-      "FE-09A physical Android/iOS and screen-reader acceptance.",
-      "FE-09B consent-aware public Producer/Seller profile preview/directory/detail and empty states.",
-      "FE-09C legacy roleDemo/opsDemo replay/parity or tested synthetic isolation.",
-      "Complete FE-G01..FE-G14 and owner acceptance; only then prepare backend proposal."
+      "Run OWNER-ACCEPTANCE-CHECKLIST-v1.0.md on actual Android/TalkBack and iPhone/Safari/VoiceOver or equivalent hardware/software.",
+      "Record defects and owner decision; fix any frontend findings and rerun affected automated acceptance.",
+      "Keep profiles unpublished until genuine consent, verification and human approval exist; maintain session-only / no-transaction boundary.",
+      "Only after FE-G01..FE-G14 accepted, prepare a separate backend proposal."
     ],
     "done_when": [
-      "Physical-device and assistive-technology walkthroughs completed and findings closed or accepted.",
-      "Public Producer/Seller profiles are truthful and consent-aware previews with explicit empty/verification states.",
-      "Legacy synthetic queues have reset/replay or documented isolation.",
-      "FE-G01..FE-G14 accepted by owner; production_ready remains false until production gates."
+      "Physical Android/iOS and assistive-technology walkthroughs completed.",
+      "Findings fixed or explicitly accepted by owner, with evidence recorded.",
+      "FE-G01..FE-G14 docs point to the exact accepted SHA and the owner acceptance decision.",
+      "Production readiness remains separate and false until all future production gates."
     ]
   },
   "pending_frontend_release": {
@@ -2039,31 +1987,36 @@
   },
   "latest_frontend_resume_checkpoint": {
     "file": "gramsetu/marketplace/RESUME-HANDOFF.md",
-    "date": "2026-12-15",
-    "main_sha": "f74c447a05bfed91966c11ea837a80c094e04a0d",
+    "date": "2026-12-16",
+    "main_sha": "2d5dbd50797a4137d782c0c2cc7df3db0086e83f",
     "fe06_pr": 33,
     "fe07_pr": 34,
-    "fe07_main_qa": 49600082168,
     "fe08_pr": 35,
     "help_hotfix_pr": 36,
-    "help_hotfix_sha": "f74c447a05bfed91966c11ea837a80c094e04a0d",
-    "help_hotfix_qa": 49609794757,
-    "help_hotfix_qa_result": "164_CHROMIUM_PLUS_6_WEBKIT_PASSED",
-    "main_source_run": 49611343217,
-    "main_source_result": "164_CHROMIUM_PLUS_6_WEBKIT_PASSED",
-    "pages_deploy": 49611339610,
+    "fe09_profile_reset_pr": 38,
+    "fe09_live_smoke_pr": 39,
+    "profile_detail_reset_qa": 49696151953,
+    "profile_detail_reset_status": "174_CHROMIUM_6_WEBKIT_PASSED",
+    "live_smoke_qa": 49701606379,
+    "live_smoke_status": "174_CHROMIUM_6_WEBKIT_PASSED",
+    "main_source_run": 49702760183,
+    "main_source_result": "174_CHROMIUM_6_WEBKIT_PASSED",
+    "main_source_artifact": 16956186816,
+    "pages_deploy": 49702756976,
     "pages_deploy_status": "SUCCESS",
-    "live_pages_qa": 49611343094,
-    "live_pages_result": "18_OF_18",
-    "live_artifact": 16912483975,
+    "live_pages_qa": 49702760152,
+    "live_pages_result": "28_OF_28",
+    "live_artifact": 16955489587,
     "workspaces": 6,
     "workspace_tabs": 47,
+    "public_route_families": 20,
     "registration_journeys": 5,
     "mp_lgd": {
       "districts": 55,
       "blocks": 313,
       "subdistricts": 445
     },
+    "owner_acceptance": "PENDING_PHYSICAL_ANDROID_IOS_TALKBACK_VOICEOVER_OWNER_TASK_WALKTHROUGH",
     "production_ready": false
   },
   "frontend_first_completion": {
@@ -2071,10 +2024,10 @@
     "goal_id": "FE-FIRST-01",
     "goal": "Complete the full human-usable, responsive, Hindi-first, cross-role GramSetu frontend before backend/database/payment/notification execution.",
     "branch": "main",
-    "base_main_sha": "f74c447a05bfed91966c11ea837a80c094e04a0d",
+    "base_main_sha": "2d5dbd50797a4137d782c0c2cc7df3db0086e83f",
     "charter_path": "gramsetu/marketplace/FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md",
-    "phase": "FE-09_OWNER_ACCEPTANCE_AND_RESIDUAL_FRONTEND_CLOSURE",
-    "state": "FE06_FE07_FE08_MERGED; EXACT_MAIN_SOURCE_164_CHROMIUM_6_WEBKIT; PAGES_SUCCESS_LIVE_18_OF_18; FE09_OWNER_DEVICE_SCREENREADER_PROFILE_QUEUE_GAPS_OPEN",
+    "phase": "FE-G13_OWNER_PHYSICAL_DEVICE_SCREENREADER_AND_HUMAN_TASK_ACCEPTANCE",
+    "state": "FE06_FE07_FE08_FE09C_MERGED; EXACT_MAIN_SOURCE_174_CHROMIUM_6_WEBKIT; PAGES_SUCCESS_LIVE_28_OF_28; FE_G13_OWNER_ACCEPTANCE_PENDING",
     "completion_accepted": false,
     "production_ready": false,
     "scope_includes": [
@@ -2103,26 +2056,27 @@
     ],
     "acceptance_gates": "FE-G01 through FE-G14 in the charter",
     "current_known_blockers": [
-      "Physical Android/iOS and actual TalkBack/VoiceOver or equivalent screen-reader acceptance remain outstanding.",
-      "Public Producer/Seller profiles are not published: /producers is informational and Producer profile is local preview only; no consented/verified public directory exists.",
-      "Older roleDemo/opsDemo samples remain separate from DEMO-JOURNEY-001 and require replay/parity reconciliation.",
-      "All previews remain session-only; no real server persistence/auth/KYC/transactions/commerce.",
-      "Image rights-cleared 0; seller-photo-verified 0; production-eligible 0."
+      "Owner-led physical Android/iOS walkthroughs and actual TalkBack/VoiceOver or equivalent screen-reader acceptance remain outstanding; use gramsetu/marketplace/OWNER-ACCEPTANCE-CHECKLIST-v1.0.md.",
+      "Public Producer/Seller profile routes are implemented and live but correctly show empty/not-published states until genuine consent, identity/authority verification and human publication decision exist; no public profile is fabricated and local drafts are never exposed.",
+      "All six workspaces and the defined cross-role primary journey are connected as session-only previews. Independent generic roleDemo/opsDemo fixtures remain separately synthetic with deterministic reset/replay; E2E confirms the shared journey/cart survive their resets.",
+      "All UI state is session-only; no authentication, server persistence, KYC/document storage, live stock/price/serviceability, checkout, order, payment, courier or notification is connected.",
+      "Image rights-cleared 0; seller-photo-verified 0; production-eligible 0. Current product-image states remain preview-only and truthfully labelled."
     ],
     "next_exact_actions": [
-      "FE-09A physical Android/iOS and screen-reader acceptance.",
-      "FE-09B consent-aware public Producer/Seller profile preview/directory/detail and empty states.",
-      "FE-09C legacy roleDemo/opsDemo replay/parity or tested synthetic isolation.",
-      "Complete FE-G01..FE-G14 and owner acceptance; only then prepare backend proposal."
+      "Owner: complete OWNER-ACCEPTANCE-CHECKLIST-v1.0.md on an actual Android device with TalkBack and an iPhone/Safari device with VoiceOver (or equivalent), then record findings and accept/reject decision.",
+      "Resolve any FE-G13 physical-device, screen-reader, keyboard/focus, contrast, Devanagari or real-task clarity findings and rerun affected exact-main checks.",
+      "Keep public Producer/Seller profile routes empty/not-published until genuine consent, verification and human publication data exists; do not invent entries.",
+      "After FE-G01..FE-G14 owner acceptance, prepare a separate backend/security/legal/commercial proposal. Do not execute backend work before then."
     ],
-    "pr": 27,
-    "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/27",
-    "merge_commit_sha": "1909e7564a2ef9921f1126c4289e52790528bc7c",
-    "current_phase": "FE-04_PRODUCER_SELLER_SHARED_DRAFT_WORKFLOWS",
+    "pr": 39,
+    "pr_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/39",
+    "merge_commit_sha": "2d5dbd50797a4137d782c0c2cc7df3db0086e83f",
+    "current_phase": "FE-G13_OWNER_PHYSICAL_DEVICE_SCREENREADER_AND_HUMAN_TASK_ACCEPTANCE",
     "route_action_inventory": "gramsetu/marketplace/FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md",
     "route_inventory_branch": "gramsetu-fe-route-control-audit-v2",
     "route_inventory_commit": "b9c76e373ee3d6e72daad1189e3104e9560af78b",
     "route_inventory_audit_application_sha": "1909e7564a2ef9921f1126c4289e52790528bc7c",
-    "route_inventory_status": "17_PUBLIC_ROUTE_FAMILIES; 47_WORKSPACE_TABS; CONTROL_BY_CONTROL_ACCEPTANCE_IN_PROGRESS"
+    "route_inventory_status": "20_PUBLIC_ROUTE_FAMILIES; 47_WORKSPACE_TABS; FIVE_REGISTRATION_JOURNEYS; AUTOMATED_CONTROL_AND_ACCESSIBILITY_ACCEPTED; OWNER_MANUAL_REVIEW_PENDING",
+    "owner_acceptance_checklist": "gramsetu/marketplace/OWNER-ACCEPTANCE-CHECKLIST-v1.0.md"
   }
 }

@@ -11,7 +11,21 @@
 **Status:** ACTIVE FIRST DELIVERY GOAL — FRONTEND ONLY  
 **Production readiness:** `false`
 
+## Current implementation checkpoint — 16 December 2026
+
+The current frontend release is merged to `main` at `2d5dbd50797a4137d782c0c2cc7df3db0086e83f`. PR #38 adds consent-aware public Producer/Seller directory/detail surfaces with honest unpublished states and isolated role-demo reset/replay. PR #39 extends the deployed-origin smoke suite to cover those new paths.
+
+**Exact release evidence:**
+- PR #38: [49696151953](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49696151953), 174 Chromium Desktop/Mobile + 6 WebKit Desktop/Mobile passed.
+- PR #39: [49701606379](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49701606379), 174 Chromium Desktop/Mobile + 6 WebKit Desktop/Mobile passed.
+- Pages deployment for main SHA `2d5dbd5…`: [49702756976](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702756976), SUCCESS.
+- Live Pages QA: [49702760152](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152), 28/28 Desktop/Mobile checks passed.
+- Full main-source QA for the same SHA: [49702760183](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183), 174 Chromium Desktop/Mobile + 6 WebKit passed; artifact [16956186816](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183/artifacts/16956186816).
+
+The remaining owner-controlled gate is FE-G13: physical Android/iOS, actual TalkBack/VoiceOver or equivalent screen-reader use, and owner-led human task/usability walkthroughs. The executable checklist is [OWNER-ACCEPTANCE-CHECKLIST-v1.0.md](./OWNER-ACCEPTANCE-CHECKLIST-v1.0.md). Automated tests do not replace this physical acceptance. Public Producer/Seller directories remain honestly empty until real consented, verified and human-approved profile records exist. All preview state remains local/session-only; `production_ready=false`.
+
 ---
+
 
 ## 1. Owner directive and execution-order correction
 
@@ -319,15 +333,15 @@ All blockers must be reconciled against current GitHub main and active PRs. Do n
 
 ## 14. Next exact execution point
 
-**Current accepted phase:** FE-06 Operations/Admin shared journey is merged in PR #33.  
-**Current main SHA:** `288f0c66808bea222e4b38cf94735551b7785980`.  
-**PR #33 exact-head QA:** run [49582786906](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49582786906), 150/150 Desktop + Mobile Chromium tests passed; artifact [16901307425](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49582786906/artifacts/16901307425).  
-**Main source QA:** run [49584061301](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584061301), 150/150 passed; artifact [16900463842](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584061301/artifacts/16900463842).  
-**Pages deployment:** run [49584057196](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584057196), SUCCESS for the exact main SHA.  
-**Live Pages QA:** run [49584061191](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584061191), 18/18 critical-path tests passed; artifact [16900552915](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49584061191/artifacts/16900552915).
+**Current accepted main SHA:** `2d5dbd50797a4137d782c0c2cc7df3db0086e83f`.  
+**Merged product milestones:** FE-06 Operations/Admin (PR #33), FE-07 route/control (PR #34), FE-08 offline/recovery/WebKit (PR #35 and PR #36 recovery hotfix), FE-09C public Producer/Seller profile surfaces and scoped demo reset (PR #38), and live Pages smoke expansion (PR #39).
 
-**Active phase:** FE-07 route/control certification on branch `gramsetu-fe07-route-control-cert-v1`, based on the accepted main SHA above. The branch adds a 47-tab visible-control audit, Axe scans for all 47 workspace tabs, mobile 16px/44px form targets, explicit reduced-motion behavior, and readable task text/focus treatment. Its current known checkpoint before documentation commits is `68cba70d1336fef3d30146505f6a7d5a225faeb5`; always fetch the actual branch HEAD before testing or merging.
+**Automated release evidence:** PR #38 exact-head 174 Chromium + 6 WebKit passed (run 49696151953); PR #39 exact-head 174 Chromium + 6 WebKit passed (run 49701606379); Pages deployment for current main succeeded (run 49702756976); exact deployed Live Pages QA passed 28/28 (run 49702760152). Full exact-main source QA run 49702760183 passed 174 Chromium + 6 WebKit; artifact 16956186816.
 
-**Immediate execution:** finish the FE-07 branch, open a focused PR, run the full exact-head Desktop + Mobile Chromium suite, fix every real control/accessibility/layout finding, and merge only the exact green head. Then verify exact-main source QA, Pages deployment and live critical-path QA. Follow with FE-08 human/device/assistive-technology acceptance and FE-09 owner sign-off.
+**Only remaining frontend acceptance action:** FE-G13 owner-led physical Android/iOS, TalkBack/VoiceOver or equivalent screen-reader, contrast/focus, Hindi/Devanagari readability and real-user task walkthrough. Use `OWNER-ACCEPTANCE-CHECKLIST-v1.0.md`; record findings and owner decision. Public Producer/Seller detail routes must remain unpublished when no consented, verified and approved profile exists. Role-demo reset isolation is covered by E2E tests; legacy synthetic fixtures remain separate from the canonical shared journey by design.
 
-**Do not start backend/database/payment/notification implementation before FE-G01 through FE-G14 are accepted.** Backend design contracts may be documented only where required to keep the frontend coherent; they must not become backend execution.
+**Completion status:** `completion_accepted=false` until the owner completes/accepts FE-G13 and FE-G14 documentation is aligned to the same exact accepted SHA. `production_ready=false` remains in force. No backend/API/database/auth/KYC/checkout/payment/order/courier/notification work may begin before FE-G01 through FE-G14 and owner acceptance.
+
+---
+
+*The charter remains the acceptance contract; automated green checks do not constitute owner or production sign-off.*

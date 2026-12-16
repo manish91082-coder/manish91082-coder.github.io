@@ -1,23 +1,37 @@
-## CURRENT AUTHORITATIVE CHECKPOINT — 15 December 2026 (FE-07/FE-08 released; FE-09 active)
+## CURRENT AUTHORITATIVE OVERRIDE — 16 December 2026 (read this before older history)
 
+**Canonical repository:** `manish91082-coder/manish91082-coder.github.io`  
 **Live marketplace:** https://manish91082-coder.github.io/gramsetu/marketplace/  
-**Current main SHA:** `f74c447a05bfed91966c11ea837a80c094e04a0d`; PR #36 recovery Help-route fix merged.
+**Current main SHA:** `2d5dbd50797a4137d782c0c2cc7df3db0086e83f`  
+**Current milestone:** FE-09 owner acceptance. FE-06, FE-07, FE-08 and FE-09C implementation increments are merged.
 
-- FE-07 PR #34 exact-main QA [49600082168](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49600082168): **154/154 Desktop + Mobile passed**; Pages [49600076948](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49600076948) success; Live [49600082236](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49600082236) **18/18 passed**.
-- FE-08 PR #36 exact-head QA [49609794757](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49609794757): **164 Chromium Desktop/Mobile + 6 WebKit Desktop/Mobile passed**, artifact [16914930028](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49609794757/artifacts/16914930028).
-- Current-main full source QA [49611343217](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49611343217): **164 Chromium + 6 WebKit passed**, artifact [16913872881](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49611343217/artifacts/16913872881).
-- Current-main Pages deployment [49611339610](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49611339610): **SUCCESS**. Live Pages [49611343094](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49611343094): **18/18 passed**, artifact [16912483975](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49611343094/artifacts/16912483975).
+### Latest verified release
 
-### FE-07/FE-08 delivered
-47-tab control-name/action/link/form-label/touch audit; Axe WCAG 2.1 A/AA across all 47 tabs and public/registration/product-context routes; WebKit smoke; mobile targets; focus/reduced-motion; offline cached navigation; slow-load shell; catalogue Retry/recovery; optional-manifest degraded mode; and functioning Help navigation during recovery.
+- PR #38 added public Producer/Seller directory and detail routes, honest NOT_PUBLISHED states, private-local-draft non-disclosure and scoped deterministic role-demo resets that preserve the shared journey/cart. Exact PR QA [49696151953](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49696151953): **174 Chromium Desktop/Mobile + 6 WebKit Desktop/Mobile passed**, artifact [16952168649](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49696151953/artifacts/16952168649).
+- PR #39 expanded live Pages smoke coverage for public-profile privacy and role-reset isolation. Exact PR QA [49701606379](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49701606379): **174 Chromium + 6 WebKit passed**, artifact [16956126066](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49701606379/artifacts/16956126066).
+- Exact-main Pages deployment [49702756976](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702756976): **SUCCESS** for SHA `2d5dbd50797a4137d782c0c2cc7df3db0086e83f`.
+- Exact-deployed Live Pages QA [49702760152](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152): **28/28 passed** across Desktop + Mobile; artifact [16955489587](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152/artifacts/16955489587).
+- Exact-main full source QA [49702760183](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183) passed **174 Chromium Desktop/Mobile + 6 WebKit**, artifact [16956186816](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183/artifacts/16956186816).
 
-### FE-09 remaining
-1. Owner-led physical Android/iOS and actual TalkBack/VoiceOver or equivalent screen-reader walkthroughs; manual focus/contrast/Devanagari and real task clarity.
-2. P1 consent-aware public Producer/Seller profile preview/directory/detail and honest empty states. No verified or consented public profiles currently exist; do not fabricate profiles or verification.
-3. Reconcile/replay older separately labelled roleDemo/opsDemo synthetic fixtures with DEMO-JOURNEY-001 where applicable, or preserve them as separate scenarios with reset/replay.
-4. Image-rights counts remain 0 rights-cleared / 0 seller-photo-verified / 0 production-eligible.
+### Current application scope
 
-**Boundary:** all workflows remain session-only frontend previews. No backend/API/database/Neon/auth/KYC/real listing/price/stock/order/payment/refund/courier/dispatch/notification/production AI. `production_ready=false`.
+Six workspaces / 47 tabs; 20 public/dynamic route families; five registration journeys; MP LGD reference data (55 districts / 313 blocks / 445 sub-districts). The defined cross-role session journey connects Customer, Producer, Seller, Partner, Franchise and Operations/Admin. Generic roleDemo / opsDemo fixtures remain separately synthetic; PR #38 adds deterministic scoped resets and E2E proof that they do not clear DEMO-JOURNEY-001 or the Customer cart.
+
+Producer/Seller directory and detail routes exist, but are intentionally empty / NOT_PUBLISHED because no real consented, verified and human-approved public profile data exists. Never fabricate public profiles or surface local drafts. Image rights-cleared, seller-photo-verified and production-eligible counts remain 0.
+
+### Exact next action: owner acceptance only
+
+Complete [OWNER-ACCEPTANCE-CHECKLIST-v1.0.md](./OWNER-ACCEPTANCE-CHECKLIST-v1.0.md) on actual Android and iPhone/Safari hardware, including TalkBack and VoiceOver (or equivalent), slow/offline recovery, keyboard/focus, contrast, Hindi/Devanagari readability and real task walkthroughs. Record findings and owner decision. Automated Chromium/WebKit/Axe results do not substitute for these physical-device and assistive-technology checks. Keep `completion_accepted=false` until FE-G13 and FE-G14 are accepted.
+
+### Strict boundary
+
+All user workflows remain browser-session previews. No API/database/Neon writes, auth, real registration/KYC, public activation, live price/stock/serviceability, checkout/payment/order/refund/payout, courier/dispatch, production notifications or production AI. Do not touch `gramsetu/index.html` or V7 image-pipeline workflows. Do not begin backend work before FE-G01..FE-G14 and owner acceptance. `production_ready=false`.
+
+---
+
+## Superseded historical checkpoints
+
+The prior 15 December checkpoints below are retained for audit history only. Use the 16 December override above as the current execution source of truth.
 
 ---
 
@@ -44,13 +58,13 @@ PR #33 connects Operations/Admin to the shared schema `gramsetu-cross-role-demo/
 ### Current execution phase: FE-07 route/control certification
 
 Active branch: `gramsetu-fe07-route-control-cert-v1`. Base: `288f0c66808bea222e4b38cf94735551b7785980`.  
-The branch adds:
+The merged FE-07/FE-08 increment provides:
 - Control naming/action/link/label/touch-size inspection for every one of the 47 workspace tabs.
 - Axe WCAG 2.1 A/AA scan across all 47 workspace tabs plus the existing public, registration and product-context routes.
 - Mobile workspace form controls with 16px text and 44px minimum height; larger touch-safe workspace actions.
 - Visible keyboard-focus treatment, reduced-motion handling and readable task-critical text without replacing the existing compact marketplace layout.
 
-**Current FE-07 functional test checkpoint:** `bbe75f26c97ca4c989e9d394946c3e06b7aaf228`; following commits update continuity documents only. FE-07 exact-head QA has not yet run. Do not describe it as passed, merged or live.
+**Historical FE-07 functional-branch checkpoint:** `bbe75f26c97ca4c989e9d394946c3e06b7aaf228`. That feature branch was later superseded and merged through PR #34; FE-07/FE-08 are now included in the accepted main release above and the exact-main suite is green.
 
 ### Immediate execution sequence
 

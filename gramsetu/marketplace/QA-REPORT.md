@@ -1,3 +1,26 @@
+## CURRENT VERIFIED RELEASE — 16 December 2026
+
+**Live:** https://manish91082-coder.github.io/gramsetu/marketplace/  
+**Current main SHA:** `2d5dbd50797a4137d782c0c2cc7df3db0086e83f`
+
+### Exact merge-head QA
+- PR #38 profile/detail + scoped role reset: run [49696151953](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49696151953), **174 Chromium Desktop/Mobile + 6 WebKit passed**; artifact [16952168649](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49696151953/artifacts/16952168649).
+- PR #39 live Pages smoke expansion: run [49701606379](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49701606379), **174 Chromium Desktop/Mobile + 6 WebKit passed**; artifact [16956126066](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49701606379/artifacts/16956126066).
+
+### Exact main deployment and live acceptance
+- Pages deployment for exact main SHA: run [49702756976](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702756976), **SUCCESS**.
+- Live Pages critical path including the five new Producer/Seller profile and reset checks: run [49702760152](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152), **28/28 passed** Desktop + Mobile; artifact [16955489587](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152/artifacts/16955489587).
+- Exact-main full source QA: run [49702760183](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183), **174 Chromium Desktop/Mobile + 6 WebKit Desktop/Mobile passed**, artifact [16956186816](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183/artifacts/16956186816). Exact-SHA Pages deployment [49702756976](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702756976) succeeded; Live Pages [49702760152](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152) passed 28/28, artifact [16955489587](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152/artifacts/16955489587).
+
+### Coverage and honest state
+Automated coverage includes 47 workspace tabs, route/control names and action contracts, Axe WCAG 2.1 A/AA, WebKit route/workspace smoke, offline/slow-network and retry/recovery, five registration journeys, Customer cart lifecycle, six-workspace shared journey, Operations review, public Producer/Seller empty/detail privacy and role-scoped demo reset isolation.
+
+Public Producer/Seller routes intentionally stay NOT_PUBLISHED because no real consented, verified and human-approved public profile exists. Local drafts never leak into public directories. Legacy roleDemo/opsDemo scenarios remain separately synthetic but have deterministic resets; the reset test proves the Customer cart and DEMO-JOURNEY-001 survive.
+
+**Still owner-controlled:** physical Android/iOS, TalkBack/VoiceOver (or equivalent), keyboard/focus/contrast, Hindi/Devanagari and real task clarity walkthrough. Use [OWNER-ACCEPTANCE-CHECKLIST-v1.0.md](./OWNER-ACCEPTANCE-CHECKLIST-v1.0.md). `completion_accepted=false` and `production_ready=false` until owner acceptance. No backend or live commerce is connected; media rights-cleared / seller-photo-verified / production-eligible remain 0.
+
+---
+
 ## CURRENT VERIFIED RELEASE — 15 December 2026
 
 **Live:** https://manish91082-coder.github.io/gramsetu/marketplace/  
