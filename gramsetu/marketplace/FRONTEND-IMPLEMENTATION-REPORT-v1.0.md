@@ -139,3 +139,24 @@ Active branch: `gramsetu-fe07-route-control-cert-v1`, based on main `288f0c66808
 ## Remaining first-milestone gates
 
 FE-08 still requires offline/slow-network, error/recovery, contrast, keyboard/focus, screen-reader, Devanagari, physical Android/iOS and WebKit/Safari acceptance. FE-09 requires owner-led task walkthrough and sign-off against FE-G01..FE-G14. Frontend completion is not yet accepted; `production_ready=false`. Backend, auth, payment and real commerce remain blocked.
+
+
+## Frontend release checkpoint — 16 December 2026
+
+**Current main:** `2d5dbd50797a4137d782c0c2cc7df3db0086e83f`  
+**Live:** https://manish91082-coder.github.io/gramsetu/marketplace/
+
+PR #38 adds the public Producer/Seller directory and profile-detail surface with honest empty/not-published states, private local-draft non-disclosure, and deterministic scoped role-demo resets. PR #39 adds deployed-origin smoke coverage for those profile routes and reset isolation.
+
+Exact release evidence:
+- PR #38 full Desktop/Mobile Chromium + WebKit: run [49696151953](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49696151953), 174 Chromium + 6 WebKit passed; artifact [16952168649](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49696151953/artifacts/16952168649).
+- PR #39 live-smoke coverage change: run [49701606379](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49701606379), 174 Chromium + 6 WebKit passed; artifact [16956126066](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49701606379/artifacts/16956126066).
+- Exact-main full source QA: run [49702760183](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183), 174 Chromium Desktop/Mobile + 6 WebKit passed; artifact [16956186816](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760183/artifacts/16956186816).
+- Exact-SHA Pages deployment: run [49702756976](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702756976), SUCCESS.
+- Exact-deployed Live Pages QA: run [49702760152](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152), 28/28 Desktop/Mobile passed; artifact [16955489587](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49702760152/artifacts/16955489587).
+
+The frontend now covers 20 public/dynamic route families, 6 workspaces, 47 workspace tabs and five registration journeys. The defined primary cross-role journey is session-only and connected across all six workspace roles. Generic roleDemo/opsDemo fixtures remain separately synthetic by design; their scoped reset/replay preserves the shared journey and Customer cart.
+
+No real public Producer/Seller profiles are currently published. The directory/detail routes remain empty/not-published until real consent, identity/authority verification and human publication approval exist. Never expose local drafts or fabricate public profiles.
+
+**Remaining owner acceptance:** physical Android/iOS walkthroughs, TalkBack/VoiceOver or equivalent, keyboard/focus, contrast, Devanagari and real task clarity. Complete [OWNER-ACCEPTANCE-CHECKLIST-v1.0.md](./OWNER-ACCEPTANCE-CHECKLIST-v1.0.md). All commerce state remains session-only. `completion_accepted=false` until owner FE-G13/FE-G14 acceptance; `production_ready=false`.
