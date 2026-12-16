@@ -338,14 +338,18 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   }
 
 
-  function getRoleDemo() {
-    if (!state.roleDemo) state.roleDemo = {
+  function createRoleDemoDefaults() {
+    return {
       customer:{saved:[],area:{district:selectedDistrict(),status:"PREFERENCE_ONLY"},support:[],checks:{},events:[]},
       producer:{profile:{name:"",kind:"",district:selectedDistrict(),summary:"",status:"NOT_STARTED",public_consent:"NOT_CAPTURED",identity_status:"NOT_VERIFIED",publication_status:"NOT_PUBLISHED"},products:[{id:"DEMO-PROD-DRAFT-001",name:"उत्पाद draft उदाहरण",status:"DRAFT_PREVIEW"}],orders:[{id:"DEMO-PROD-ORDER-001",status:"ORDER_EVENT_NOT_CONNECTED"}],checks:{},events:[]},
       seller:{profile:{name:"",kind:"",district:selectedDistrict(),summary:"",status:"NOT_STARTED",public_consent:"NOT_CAPTURED",identity_status:"NOT_VERIFIED",publication_status:"NOT_PUBLISHED"},products:[{id:"DEMO-SELLER-LISTING-001",name:"Sample listing draft",status:"DRAFT_PREVIEW"}],inventory:[{id:"DEMO-STOCK-001",sku:"DEMO-SKU-001",available:24,reserved:3}],orders:[{id:"DEMO-SELLER-ORDER-001",status:"SELLER_REVIEW_PREVIEW"}],serviceArea:{district:selectedDistrict(),status:"PREFERENCE_ONLY"},checks:{},events:[]},
       partner:{tasks:[{id:"DEMO-PARTNER-TASK-001",district:selectedDistrict(),status:"QUEUED_PREVIEW"},{id:"DEMO-PARTNER-TASK-002",district:"Indore",status:"ASSIGNED_PREVIEW"}],deliveries:[{id:"DEMO-DELIVERY-001",status:"READY_FOR_HANDOVER_PREVIEW",proof:false}],coverage:{district:selectedDistrict(),service:"COLLECTION_PREVIEW",status:"PREFERENCE_ONLY"},checks:{},events:[]},
       franchise:{territory:{district:selectedDistrict(),capacity:"",status:"REQUEST_NOT_SUBMITTED"},checks:{},events:[]}
     };
+  }
+
+  function getRoleDemo() {
+    if (!state.roleDemo) state.roleDemo = createRoleDemoDefaults();
     return state.roleDemo;
   }
   function roleDemoLog(role,id,label) {
@@ -2022,7 +2026,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
         html+=roleDemoChecklist(role,modules.map(function(t,i){return {id:"franchise-training-"+i,title:t,note:"Training module preview"};}))+'<p class="gs-muted">Training state कोई operating certificate या franchise authorisation नहीं है।</p>';
       }
     }
-    html+='<div class="gs-role-demo-footer"><span>Session activity: '+String(demo.events.length)+'</span><span>DEMO · no backend · no live transaction</span></div></div>';
+    html+='<div class="gs-role-demo-footer"><span>Session activity: '+String(demo.events.length)+'</span><span>Independent synthetic role fixture · shared journey/cart अलग</span>'+roleDemoButton("इस भूमिका का demo reset करें","ws-role-demo-reset",role,"","ghost",'data-testid="role-demo-reset"')+'</div></div>';
     return html;
   }
 
@@ -2898,6 +2902,10 @@ function renderRoleDemo(role,sub,district,region,recs) {
       else if(key==="ws-task-next"||key==="ws-task-exception"){var task=findRow(demo.tasks,id);if(task){task.status=key==="ws-task-exception"?"EXCEPTION_PREVIEW":task.status==="QUEUED_PREVIEW"?"ASSIGNED_PREVIEW":task.status==="ASSIGNED_PREVIEW"?"IN_PROGRESS_PREVIEW":task.status==="IN_PROGRESS_PREVIEW"?"HANDOVER_PREVIEW":"COMPLETED_PREVIEW";roleDemoLog(role,id,task.status);}note="Synthetic task lifecycle आगे बढ़ा।";}
       else if(key==="ws-delivery-proof"){var delivery=findRow(demo.deliveries,id);if(delivery){delivery.proof=!delivery.proof;delivery.status=delivery.proof?"HANDOVER_CHECKLIST_REVIEWED_PREVIEW":"READY_FOR_HANDOVER_PREVIEW";roleDemoLog(role,id,delivery.status);}note="Handover checklist बदली; parcel deliver नहीं हुआ।";}
       else if(key==="ws-territory-save"){var dsel=document.querySelector('[data-role-district="franchise"]'),cap=document.getElementById("gs-franchise-capacity"),scope=dsel?dsel.closest("[data-gs-mp-scope]"):null,block=scope&&scope.querySelector('[data-gs-mp-child="blocks"]'),subdistrict=scope&&scope.querySelector('[data-gs-mp-child="subdistricts"]');demo.territory={district:dsel?dsel.value:selectedDistrict(),block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",capacity:cap?cap.value:"",status:"TERRITORY_REQUEST_PREVIEW"};roleDemoLog(role,demo.territory.district,"TERRITORY_REQUEST_PREVIEW_ONLY");var activeFranchiseJourney=getCrossRoleJourney();if(activeFranchiseJourney){var sharedRequestResult=saveSharedFranchiseRequestFromForm();note=sharedRequestResult.message;}else note="Territory request preview बना; कोई real territory ID या assignment नहीं।";}
+      else if(key==="ws-role-demo-reset"){
+        state.roleDemo[role]=createRoleDemoDefaults()[role];
+        note="इस भूमिका का independent synthetic demo reset हुआ। Shared journey और customer cart सुरक्षित रहे।";
+      }
       else if(key==="ws-profile-save"){
         var producerName=document.getElementById("gs-producer-public-name"),producerKind=document.getElementById("gs-producer-kind"),producerSummary=document.getElementById("gs-producer-summary"),producerDistrict=document.querySelector('[data-role-district="producer"]'),producerScope=producerDistrict?producerDistrict.closest('[data-gs-mp-scope]'):null,producerBlock=producerScope&&producerScope.querySelector('[data-gs-mp-child="blocks"]'),producerSubdistrict=producerScope&&producerScope.querySelector('[data-gs-mp-child="subdistricts"]');
         demo.profile={name:producerName?producerName.value.trim():"",kind:producerKind?producerKind.value:"",district:producerDistrict?producerDistrict.value:selectedDistrict(),block:producerBlock?producerBlock.value:"",subdistrict:producerSubdistrict?producerSubdistrict.value:"",summary:producerSummary?producerSummary.value.trim():"",status:"DRAFT_SAVED_IN_SESSION",public_consent:"NOT_CAPTURED",identity_status:"NOT_VERIFIED",publication_status:"NOT_PUBLISHED"};
@@ -2938,7 +2946,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       else if (key === "ops-ai-keep") { setStatus(demo.suggestions,recordId,"KEPT_FOR_HUMAN_REVIEW"); opsLog("ai",recordId,"KEPT_FOR_HUMAN_REVIEW"); feedback="Suggestion human review queue में रखी गई।"; }
       else if (key === "ops-ai-dismiss") { setStatus(demo.suggestions,recordId,"DISMISSED_IN_DEMO"); opsLog("ai",recordId,"DISMISSED_IN_DEMO"); feedback="Suggestion demo में dismiss हुई; कोई underlying record नहीं बदला।"; }
       else if (key === "ops-audit-clear") { demo.events=[]; feedback="Session demo audit log साफ़ किया गया।"; }
-      else if (key === "ops-demo-reset") { state.opsDemo=null; feedback="सभी demo actions reset किए गए।"; }
+      else if (key === "ops-demo-reset") { state.opsDemo=null; feedback="Operations का independent synthetic queue reset हुआ। DEMO-JOURNEY-001 और Customer cart सुरक्षित रहे।"; }
       renderWorkspace();
       showToast(feedback);
     }
