@@ -27,7 +27,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   page.on("response", response => {
     const pathname = new URL(response.url()).pathname;
     const file = pathname.split("/").pop();
-    if (["index.html", "styles.css", "experience.css", "app.js", "experience.js", "registrations.js", "catalogue-v0.5.json", "image-review-manifest.json", "legacy-hosted-image-manifest.json", "catalogue-image-index-v1.json", "v26-image-candidates.json", "registration-payload.schema.json", "mp-administrative-master-v1.json", "manifest.webmanifest", "icon.svg", "sw.js"].includes(file)) {
+    if (["index.html", "styles.css", "experience.css", "app.js", "experience.js", "registrations.js", "catalogue-v0.5.json", "image-review-manifest.json", "legacy-hosted-image-manifest.json", "catalogue-image-index-v1.json", "v26-image-candidates.json", "registration-payload.schema.json", "mp-administrative-master-v1.json", "product-media-manifest-v1.json", "manifest.webmanifest", "icon.svg", "sw.js"].includes(file)) {
       responses.set(file, response.status());
     }
   });
@@ -36,7 +36,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   await page.waitForLoadState("networkidle");
 
   const health = await page.evaluate(async () => {
-    const files = ["./index.html", "./styles.css", "./experience.css", "./app.js", "./experience.js", "./registrations.js", "./catalogue-v0.5.json", "./image-review-manifest.json", "./legacy-hosted-image-manifest.json", "./catalogue-image-index-v1.json", "./v26-image-candidates.json", "./registration-payload.schema.json", "./mp-administrative-master-v1.json", "./manifest.webmanifest", "./icon.svg", "./sw.js"];
+    const files = ["./index.html", "./styles.css", "./experience.css", "./app.js", "./experience.js", "./registrations.js", "./catalogue-v0.5.json", "./image-review-manifest.json", "./legacy-hosted-image-manifest.json", "./catalogue-image-index-v1.json", "./v26-image-candidates.json", "./product-media-manifest-v1.json", "./registration-payload.schema.json", "./mp-administrative-master-v1.json", "./manifest.webmanifest", "./icon.svg", "./sw.js"];
     const assets = await Promise.all(files.map(async file => {
       try {
         const response = await fetch(file, { cache: "no-store" });
@@ -821,6 +821,31 @@ test("SKU-pending artwork is deterministic and visually distinct per catalogue r
   expect(audit.pending.every(card => card.src && card.src.startsWith("data:image/svg+xml"))).toBe(true);
 });
 
+test("Neon media manifest maps the stored concept only to its exact product ID", async ({ page }) => {
+  await openApp(page);
+  await page.waitForLoadState("networkidle");
+  const manifest = await page.evaluate(async () => {
+    const response = await fetch("./product-media-manifest-v1.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("Neon media manifest HTTP " + response.status);
+    return response.json();
+  });
+  expect(manifest.schema_version).toBe("gramsetu-product-media-manifest/1.0");
+  expect(manifest.records).toHaveLength(1196);
+  const populated = manifest.records.filter(record => record.image && record.image.url);
+  expect(populated.map(record => record.product_id)).toEqual(["MP-0005"]);
+  expect(populated[0].image.provenance).toBe("AI_GENERATED_CONCEPT");
+  await page.evaluate(() => { location.hash = "#/browse/village-origin"; });
+  await page.waitForLoadState("networkidle");
+  const card = page.locator('.product-art[data-product-id="MP-0005"]');
+  await expect(card).toBeVisible();
+  const image = card.locator("img.gs-product-photo");
+  await expect(image).toHaveAttribute("data-image-current-type", "GENERATED_CONCEPT");
+  await expect(image).toHaveAttribute("data-image-provenance", "AI_GENERATED_CONCEPT");
+  const src = await image.getAttribute("src");
+  expect(src).toBe(populated[0].image.url);
+  await image.evaluate(element => element.decode());
+});
+
 test("consumer listings show clean product-only images and Hindi product copy", async ({ page }) => {
   await openApp(page);
   for (const division of ["village-origin","local-food","arts-crafts"]) {
@@ -964,7 +989,7 @@ test("storefront image renderer release rotates the service-worker cache and pre
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
   const result=await page.evaluate(async()=>{
-    const cacheName="gramsetu-ui-v16-product-image-hindi-catalogue";
+    const cacheName="gramsetu-ui-v17-neon-media-manifest-offline";
     const registration=await navigator.serviceWorker.ready;
     const cache=await caches.open(cacheName);
     const experience=await cache.match("./experience.js");
@@ -1058,6 +1083,7 @@ test("mutable marketplace JSON manifests revalidate network-first and fall back 
         "./catalogue-v0.5.json",
         "./catalogue-image-index-v1.json",
         "./image-review-manifest.json",
+        "./product-media-manifest-v1.json",
         "./legacy-hosted-image-manifest.json",
         "./mp-administrative-master-v1.json",
         "./v26-image-candidates.json"
