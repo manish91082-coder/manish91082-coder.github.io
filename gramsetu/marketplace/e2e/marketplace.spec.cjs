@@ -2036,6 +2036,7 @@ test("Neon staging Auth uses native Better Auth email-verification semantics", a
   expect(source).toContain("client.auth.signIn.email({");
   expect(source).toContain("client.auth.emailOtp.verifyEmail({");
   expect(source).toContain("data.user && data.session");
+  expect(source).toContain("https://gramsetu-marketplace-preview-manish91082-1603.vercel.app");
   expect(source).not.toContain("client.auth.verifyOtp({");
 });
 
