@@ -444,3 +444,8 @@ Latest tested application head `c276ce059918eeab1673abce6067f5f25b2aabed`; PR #4
 6. Obtain independent provenance/licence rights review for each of the 66 staging previews. The four visual holds remain excluded.
 7. Only after exact-main V7 preflight and Neon sync credentials pass, dispatch the fresh bounded V31 10-SKU discovery manifest. Keep the historical retry trigger disabled. Continue the 1,062 no-exact-source discovery cohort and retained-candidate recovery.
 8. Keep public registration, KYC, profiles, seller activation, prices, stock, checkout, payments, orders and fulfilment disabled. Do not merge PR #47 or set `production_ready=true` until all required gates pass.
+
+
+## 2026-12-17 backend behavioural test checkpoint
+
+Neon development branch `br-fancy-credit-bitdm3xt` passed a rollback-only synthetic registration test: RPC submission, idempotency replay, applicant read isolation, verifier access to intake/review events, append-only review event enforcement, direct-write denial and anonymous-read denial. All temporary test identities, role assignments, intake, event and audit rows were rolled back and independently counted as zero. This does not complete genuine Neon Auth email OTP; an authorised QA mailbox and real browser session remain required. Keep production disabled.
