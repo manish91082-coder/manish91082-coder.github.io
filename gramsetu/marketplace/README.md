@@ -533,3 +533,20 @@ Correction:
 - Playwright now explicitly asserts `isBackendStagingEnabled() === false` on loopback and verifies no Neon Auth/Data API/SDK network requests occur during draft/autofill tests.
 
 The two failing tests were therefore caught by the intended origin guard. They are being rerun after this test-harness isolation correction. Keep stable owner staging alias on the deployed app only; PR #47 remains draft/unmerged; production main and production Neon remain untouched; `production_ready=false`.
+
+
+## Owner-submitted Producer intake independently verified in Neon — 18 December 2026
+
+Owner screenshot showed staging confirmation reference `865cbc39-0a74-457d-9475-097468697d76`. Read-only verification against Neon project `wild-glitter-21378769`, development branch `marketplace-schema-dev` (`br-fancy-credit-bitdm3xt`), database `neondb` confirmed:
+- Exactly one row exists for that reference: application type `PRODUCER`, status `SUBMITTED`, schema `gramsetu-registration/1.2`.
+- Applicant user FK resolves to an existing Neon Auth user with verified email.
+- Exactly one distinct idempotency key and one intake row; no duplicate record for that idempotency key.
+- All three mandatory server consent flags are true and the retained payload consent fields match the consent snapshot.
+- One audit event exists: `REGISTRATION_SUBMITTED`.
+- No review events, new organisations or seller listings were created by this intake. That is the correct pending-approval boundary.
+- Registration intake and review-event tables have RLS enabled and FORCE RLS. Applicant/reviewer SELECT and scoped policies are present. Anonymous role does not exist on this Neon branch; the submit RPC ACL is only owner + authenticated, and is SECURITY DEFINER.
+- Sensitive contact values were not copied into this continuity file. The record is the user's fictional staging test, not a production registration.
+
+**Current test correction:** browser run `50122644307` had 184 passed and two failures. The new local draft test had omitted the required `representative_role=SELF` selection before trying to advance step 1. This was a test-fixture mistake: the live form correctly blocked navigation because the required role was missing. Added that field to the fixture and expanded matrix coverage to all five application types (producer, seller, partner, delivery, franchise), including demo autofill, required-step progression, step-5 reload restore, no-consent autoaccept, local-only persistence and zero Neon network calls.
+
+Keep live staging application intact. Do not delete or re-submit it. PR #47 stays draft/unmerged; production main and production Neon unchanged; `production_ready=false`.

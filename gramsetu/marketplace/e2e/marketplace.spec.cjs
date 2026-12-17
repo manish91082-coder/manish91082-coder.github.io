@@ -2066,6 +2066,7 @@ test("staging registration drafts autosave per account, restore step state, and 
   await form.locator('[name="applicant_type"]').selectOption("INDIVIDUAL");
   await form.locator('[name="organisation_type"]').selectOption("PRODUCER");
   await form.locator('[name="representative_name"]').fill("Saved Demo Applicant");
+  await form.locator('[name="representative_role"]').selectOption("SELF");
   await form.locator("[data-gs-reg-next]").click();
   await expect(form).toHaveAttribute("data-current-step", "2");
   await form.locator('[name="public_name"]').fill("Saved Demo Unit - TEST ONLY");
@@ -2113,6 +2114,75 @@ test("staging registration drafts autosave per account, restore step state, and 
   await expect(afterDemoReload.locator('[name="representative_name"]')).toHaveValue("");
   const remainingDrafts = await page.evaluate(() => Object.keys(localStorage).filter(key => key.startsWith("gramsetu.staging.registration-draft.v1:")).length);
   expect(remainingDrafts).toBe(0);
+  expect(neonRequests).toEqual([]);
+});
+
+
+test("all five application types support staging demo autofill, required-step navigation and reload resume", async ({ page }) => {
+  test.setTimeout(180000);
+  await page.addInitScript(() => {
+    window.__gsRegistrationDraftTestScope = "playwright-staging-matrix-user";
+    window.__gsRegistrationDraftTestEmail = "matrix.user@example.invalid";
+  });
+  const kinds = ["producer","seller","partner","delivery","franchise"];
+  const neonRequests = [];
+  page.on("request", request => {
+    const url = request.url();
+    if (url.includes("neonauth") || url.includes("apirest") || url.includes("esm.sh/@neon/neon-js")) neonRequests.push(url);
+  });
+
+  for (const kind of kinds) {
+    await page.goto("./?gs_backend=staging#/apply/" + kind);
+    const form = page.locator('form[data-gs-registration="' + kind + '"]');
+    await expect(form).toBeVisible();
+    await expect(page.locator("[data-gs-staging-test-tools]")).toBeVisible();
+
+    const backendEnabled = await page.evaluate(async () => {
+      const module = await import("./backend.js");
+      return module.isBackendStagingEnabled();
+    });
+    expect(backendEnabled).toBe(false);
+
+    await page.locator("[data-gs-demo-fill-all]").click();
+    await expect(form.locator('[name="representative_name"]')).toHaveValue(/DEMO Applicant/);
+    await expect(form.locator('[name="contact_phone"]')).toHaveValue("9000000000");
+
+    for (let current = 1; current < 5; current++) {
+      await expect(form).toHaveAttribute("data-current-step", String(current));
+      await form.locator("[data-gs-reg-next]").click();
+      await expect(form).toHaveAttribute("data-current-step", String(current + 1));
+    }
+
+    await expect(form).toHaveAttribute("data-current-step","5");
+    await expect(form.locator('[name="consent_application_processing"]')).not.toBeChecked();
+    await expect(form.locator('[name="consent_accuracy_declaration"]')).not.toBeChecked();
+    await expect(form.locator('[name="consent_approval_boundary"]')).not.toBeChecked();
+
+    const draft = await page.evaluate(kind => {
+      const key = Object.keys(localStorage).find(value =>
+        value.startsWith("gramsetu.staging.registration-draft.v1:") &&
+        value.endsWith(":" + kind + ":")
+      );
+      return key ? JSON.parse(localStorage.getItem(key)) : null;
+    },kind);
+    expect(draft).toBeTruthy();
+    expect(draft.currentStep).toBe(5);
+    expect(draft.values.representative_name).toMatch(/DEMO Applicant/);
+    expect(JSON.stringify(draft.values)).not.toContain("matrix.user@example.invalid");
+    expect(JSON.stringify(draft.values)).not.toMatch(/contact_email|contact_phone|whatsapp_phone|consent_|password|otp|token/i);
+
+    await page.reload();
+    const restored = page.locator('form[data-gs-registration="' + kind + '"]');
+    await expect(restored).toHaveAttribute("data-current-step","5");
+    await expect(restored.locator('[name="representative_name"]')).toHaveValue(/DEMO Applicant/);
+    await expect(restored.locator('[name="contact_email"]')).toHaveValue("matrix.user@example.invalid");
+    await expect(restored.locator('[name="consent_application_processing"]')).not.toBeChecked();
+
+    await page.locator("[data-gs-draft-clear]").click();
+    await expect(restored).toHaveAttribute("data-current-step","1");
+    await expect(restored.locator('[name="representative_name"]')).toHaveValue("");
+    await expect(page.locator("[data-gs-draft-status]")).toContainText("Draft साफ़ हुआ");
+  }
   expect(neonRequests).toEqual([]);
 });
 

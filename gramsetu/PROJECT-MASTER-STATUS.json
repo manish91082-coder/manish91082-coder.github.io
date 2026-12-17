@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.57",
+  "status_version": "0.5.58",
   "status_date": "2026-12-17",
-  "overall_status": "LOCAL_DRAFT_QA_HARNESS_IMPLEMENTED; TEST_ASSERTION_SYNTAX_CORRECTED; RETEST_PENDING; PRODUCTION_READY_FALSE",
+  "overall_status": "PRODUCER_STAGING_INTAKE_DB_VERIFIED; ONE_IDEMPOTENT_SUBMISSION; RLS_AND_CONSENT_VALIDATED; E2E_FIXTURE_CORRECTED; FIVE_ROLE_MATRIX_ADDED; REQA_PENDING; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -371,11 +371,11 @@
     "102 existing Neon media-assets remain preview-only with rights_status=PENDING_REVIEW; 34 carry seller_photo_verified=true but this is not rights clearance. Rights PASS count is zero; production approval remains zero."
   ],
   "next_execution": [
-    "Rerun exact-head Browser QA after replacing the over-escaped regex with URL.includes checks.",
-    "Verify local draft test mode shows toolkit on loopback, backend isBackendStagingEnabled remains false, and no Neon Auth/Data API/SDK requests occur.",
-    "After browser QA terminal SUCCESS, deploy new feature head to Vercel Preview and assign stable staging alias only after served bundle checks.",
-    "Owner tests auto-fill and draft restore, then one fictional Neon registration submission.",
-    "PR #47 stays draft/unmerged; production_ready=false."
+    "Run updated Playwright suite including representative_role=SELF fixture and all-five-application-type matrix; verify 5-type autofill, step navigation, reload restore, consent exclusion, clear-draft and no-Neon-network guard.",
+    "Check Vercel feature build and stable owner staging alias after verified feature head changes; keep owner-submitted row unchanged.",
+    "Audit applicant workspace/profile view and operations reviewer queue for the exact staging intake, without changing application status or granting approval.",
+    "Run schema-level and frontend static checks for all five application type payloads; ensure no public listing/org/payment/order side effects.",
+    "Keep PR #47 draft/unmerged and production_ready=false until all browser and owner acceptance gates pass."
   ],
   "decisions": [
     {
@@ -1652,13 +1652,13 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-18T00:02:00Z",
+  "last_updated": "2026-12-18T00:10:00Z",
   "next": [
-    "Rerun exact-head Browser QA after replacing the over-escaped regex with URL.includes checks.",
-    "Verify local draft test mode shows toolkit on loopback, backend isBackendStagingEnabled remains false, and no Neon Auth/Data API/SDK requests occur.",
-    "After browser QA terminal SUCCESS, deploy new feature head to Vercel Preview and assign stable staging alias only after served bundle checks.",
-    "Owner tests auto-fill and draft restore, then one fictional Neon registration submission.",
-    "PR #47 stays draft/unmerged; production_ready=false."
+    "Run updated Playwright suite including representative_role=SELF fixture and all-five-application-type matrix; verify 5-type autofill, step navigation, reload restore, consent exclusion, clear-draft and no-Neon-network guard.",
+    "Check Vercel feature build and stable owner staging alias after verified feature head changes; keep owner-submitted row unchanged.",
+    "Audit applicant workspace/profile view and operations reviewer queue for the exact staging intake, without changing application status or granting approval.",
+    "Run schema-level and frontend static checks for all five application type payloads; ensure no public listing/org/payment/order side effects.",
+    "Keep PR #47 draft/unmerged and production_ready=false until all browser and owner acceptance gates pass."
   ],
   "pending_frontend_release": {
     "pr": 15,
@@ -2352,7 +2352,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-18T00:02:00Z",
+  "last_updated_at": "2026-12-18T00:10:00Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2519,7 +2519,10 @@
       "browser_retest_head": "PENDING_COMMIT",
       "browser_retest_prior_run": "50122311920",
       "browser_retest_prior_failure": "E2E test file parser syntax error from over-escaped regex in Neon network request assertion",
-      "browser_retest_target_head": "PENDING_COMMIT"
+      "browser_retest_target_head": "PENDING_COMMIT",
+      "latest_completed_browser_run": 50122644307,
+      "latest_completed_browser_status": "FAILURE_184_PASSED_2_FAILED_TEST_FIXTURE_OMITTED_REQUIRED_REPRESENTATIVE_ROLE",
+      "latest_browser_retest": "PENDING_AFTER_REQUIRED_ROLE_FIX_AND_FIVE_TYPE_MATRIX"
     },
     "preview": {
       "provider": "Vercel",
@@ -2743,6 +2746,27 @@
       "local_test_harness": "LOOPBACK_ONLY_EXPLICIT_TEST_SCOPE_CLIENT_DRAFT_ONLY_NO_AUTH_OR_RPC",
       "backend_security_on_localhost": "REMAINS_DISABLED",
       "demo_fill_gate": "IS_REGISTRATION_DRAFT_MODE_WITH_LOOPBACK_HARNESS"
+    },
+    "registration_submission_verification": {
+      "reference": "865cbc39-0a74-457d-9475-097468697d76",
+      "neon_project_id": "wild-glitter-21378769",
+      "neon_branch_id": "br-fancy-credit-bitdm3xt",
+      "neon_branch_name": "marketplace-schema-dev",
+      "exact_reference_rows": 1,
+      "application_type": "PRODUCER",
+      "application_status": "SUBMITTED",
+      "schema_version": "gramsetu-registration/1.2",
+      "applicant_user_fk_exists": true,
+      "applicant_email_verified": true,
+      "unique_idempotency_keys": 1,
+      "rows_for_same_idempotency_key": 1,
+      "audit_events": 1,
+      "mandatory_consent_snapshot_and_payload_match": true,
+      "rls_enabled_and_forced": true,
+      "review_events": 0,
+      "organisations_created": 0,
+      "seller_listings_created": 0,
+      "production_mutation": false
     }
   },
   "owner_execution_override": {
@@ -2758,5 +2782,16 @@
     },
     "owner_qa_mailbox": "OWNER_SUPPLIED_AND_AUTHORIZED_NOT_RECORDED_IN_PUBLIC_REPO",
     "production_boundary": "main unchanged; PR #47 draft/unmerged; no public transactions; production_ready=false"
+  },
+  "qa": {
+    "local_draft_test_matrix": [
+      "producer",
+      "seller",
+      "partner",
+      "delivery",
+      "franchise"
+    ],
+    "local_draft_test_matrix_scope": "AUTOFILL + REQUIRED STEP NAVIGATION + STEP 5 RELOAD RESTORE + MANUAL CONSENT REMAINS UNCHECKED + CLEAR DRAFT + NO NEON NETWORK",
+    "browser_run_50122644307_root_cause": "E2E fixture omitted required representative_role (SELF), so form correctly blocked transition from step 1; app validation worked as intended"
   }
 }
