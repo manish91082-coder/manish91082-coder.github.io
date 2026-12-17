@@ -11,6 +11,7 @@ on:
       - 'gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V28-10SKU-20261217.json'
       - 'scripts/test_gramsetu_v28_ten_sku_canary.py'
       - 'gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V30-2SKU-20261217.json'
+      - 'gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V31-10SKU-20261217.json'
       - 'scripts/test_gramsetu_v30_two_sku_retry.py'
       - 'scripts/test_gramsetu_v29_visual_gate.py'
       - 'gramsetu/parallel-image-factory-v3/EXECUTE-V7.json'
