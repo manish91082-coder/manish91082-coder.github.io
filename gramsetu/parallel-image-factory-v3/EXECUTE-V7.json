@@ -8,8 +8,8 @@
   "final_neon_sync": "scripts/gramsetu_sync_v7_neon.py",
   "dashboard": "gramsetu/index.html",
   "source_scope": "Only previously manual-rejected MP-0092 and MP-0133. Neon queue PENDING_DISCOVERY; four historical candidate rows REJECTED; 2/2 explicit V7 form rules. Old page/image URLs, source titles and raw/WebP SHA-256 values are hard exclusions.",
-  "purpose": "Bounded V30 two-SKU OPENVERSE-COMMONS-V2.7 retry. Fresh sources only; reject old sources by page/image URL and raw/WebP SHA-256; exact form/brand/OCR/duplicate gates; 2-day evidence artifacts only; metadata-only gallery; no production or automatic scale-up.",
+  "purpose": "Bounded V30 two-SKU OPENVERSE-COMMONS-V2.7 retry. Fresh sources only; reject old sources by page/image URL and raw/WebP SHA-256; exact form/brand/OCR/duplicate gates; 2-day evidence artifacts only; metadata-only gallery; no production or automatic scale-up. Exact-main V7 Code Preflight must pass on this exact commit before any V30 worker starts.",
   "dispatch_mode": "guarded_config_push_DISPATCH_V2.6_WAVE_after_exact_main_preflight",
-  "updated_at": "2026-12-17T08:10:00+05:30",
+  "updated_at": "2026-12-17T08:18:00+05:30",
   "strategy_version": "OPENVERSE-COMMONS-V2.7"
 }
