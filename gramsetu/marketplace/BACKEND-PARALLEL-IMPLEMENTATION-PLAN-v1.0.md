@@ -1,0 +1,72 @@
+# GramSetu Parallel Backend Implementation Plan v1.0
+
+**Date:** 17 December 2026  
+**Repository:** `manish91082-coder/manish91082-coder.github.io`  
+**Feature branch:** `gramsetu-parallel-delivery-20261217`  
+**Production baseline:** `dab1eb8ed8c704e7b8c9ae028e4899ac98910f2d`  
+**Environment:** Neon development branch only (`br-fancy-credit-bitdm3xt`)
+
+## Objective
+
+Implement an auditable, low-risk backend foundation in parallel with the existing marketplace frontend. The first backend milestone is authenticated application intake for Producer, Seller, Local Partner, Delivery Partner and Franchise registrations. It is not a production commerce launch.
+
+## System boundary
+
+- Browser: static catalogue and UI, optional development-mode authentication and registration submission.
+- Identity: Neon Auth email/password with OTP verification on the development branch.
+- Data API: Neon Data API exposing only the `marketplace` schema.
+- Database: RLS-backed application intake and reviewer event tables plus the narrow `submit_registration` RPC.
+- Evidence storage: not enabled for registration uploads; private evidence upload is a later milestone.
+- Audit: append-only submission audit event, timestamp, application type, schema version and idempotency key.
+
+## Applied schema sequence
+
+| Migration | Purpose | Status |
+|---|---|---|
+| 0001 | Marketplace core entities, RLS and member access | Existing |
+| 0002 | Strict public listing release gates and indexes | Existing |
+| 0003 | Migration ledger | Existing |
+| 0004 | Registration intake and reviewer event tables | Applied to dev |
+| 0005 | Authenticated, allow-listed, consented and idempotent submit RPC | Applied to dev |
+| 0006 | Align optional fields with the five frontend forms | Applied to dev |
+
+## Security invariants
+
+- Caller identity comes from `auth.uid()`; no user ID is trusted from browser payload.
+- RPC is SECURITY DEFINER with a fixed search_path.
+- The browser cannot set review status, role, organisation ID, approval, public listing status or seller verification.
+- The registration payload has a 32 KiB ceiling and explicit top-level/per-group field allowlists.
+- Credentials and email identity remain in Neon Auth; no email is copied into marketplace applicant payload.
+- Aadhaar, PAN, bank/IFSC, OTP, passwords, tokens, private document bytes and private KYC documents are not accepted.
+- Required consent is versioned. Idempotency is unique per applicant.
+- Authenticated direct INSERT/UPDATE/DELETE on registration_intakes is revoked; RPC is the only submit path.
+- Anonymous RPC execution is denied. RLS is enabled and forced.
+- No update/delete endpoint for review history is provided.
+
+## Frontend contract
+
+Normal public URL: preview-only, no server writes.  
+Development staging URL: exact marketplace host plus `?gs_backend=staging`.
+
+The UI uses a Neon SDK version pinned to `@neon/neon-js@0.10.3`. Auth sign-up/login/OTP and a single registration RPC are the only wired operations in this increment.
+
+## Acceptance tests
+
+- Unauthenticated RPC returns AUTH_REQUIRED.
+- Anonymous RPC execution denied.
+- Authenticated direct table INSERT/UPDATE/DELETE denied.
+- Authenticated RPC execution granted.
+- Required consent, exact version, payload size, group allowlists, sensitive-field bans and idempotency verified.
+- Applicant can read only their own intake; designated reviewer roles can read review queue.
+- Reviewer events append-only.
+- Normal public URL never initializes the remote SDK or sends registration data.
+- Staging mode can sign up/login/verify OTP and submit fictional application data.
+- No public profile, organisation approval, seller listing, stock, price, payment, order or fulfilment side effect.
+
+## Remaining production gates
+
+Legal/privacy notice and data-controller details; private evidence/KYC upload; retention/deletion flow; abuse/rate limits; formal security review; owner acceptance on physical Android/iOS and assistive technology; verified email sender/domain; operational reviewer administration; production auth/Data API configuration; payment/commerce workflows. All are intentionally out of scope for this development staging milestone.
+
+## Current result
+
+Migrations 0004–0006 applied to dev. Ledger and grants/RLS audit pass. Unauthenticated call returns AUTH_REQUIRED. OTP round-trip and successful form submission remain pending because no user test account has been created/verified in this session.
