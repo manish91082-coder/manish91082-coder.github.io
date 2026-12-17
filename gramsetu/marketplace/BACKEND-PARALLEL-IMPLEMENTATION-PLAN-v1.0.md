@@ -102,3 +102,12 @@ Project `wild-glitter-21378769`, development branch `br-fancy-credit-bitdm3xt` (
 Verified privileges: authenticated SELECT on registration intakes is granted; authenticated direct INSERT/UPDATE/DELETE are denied; authenticated execution of `marketplace.submit_registration(text,text,jsonb,jsonb,uuid)` is granted. Anonymous SELECT/INSERT and anonymous RPC execution are denied. Applicant, organisation owner/admin and platform reviewer visibility is policy-scoped; review-event read/write is reviewer-scoped.
 
 Current counts: registration intakes 0; review events 0; registration-submission audit events 0. Email OTP and authorized fictional registration/RPC/idempotency behavior have not been executed because no authorized QA mailbox is available. No synthetic or real application rows were written. Production Neon remains untouched. Do not infer successful sign-in or end-to-end registration from SQL privilege checks.
+
+
+## 2026-12-17 Neon rollback-only behavioral verification
+
+A bounded synthetic test was executed against the isolated Neon development branch `wild-glitter-21378769 / br-fancy-credit-bitdm3xt`. All test writes were contained inside a PL/pgSQL exception subtransaction and intentionally rolled back. A subsequent independent count confirmed zero synthetic test users, zero synthetic platform-role rows, zero registration intakes, zero registration review events and zero registration-submission audit events.
+
+**PASS scenarios:** authenticated `submit_registration` accepted a valid synthetic Producer intake; replaying the same idempotency key returned the same intake ID; the applicant could read their own intake; a different authenticated applicant could not read it; a synthetic `VERIFIER` could read the intake; the verifier could append and read a `STARTED_REVIEW` event; the applicant could not read that review event; direct authenticated INSERT into `registration_intakes` was denied; UPDATE and DELETE on `registration_review_events` were denied; anonymous intake SELECT was denied.
+
+This establishes database RPC/RLS/role behavior on the dev branch, not a real Neon Auth login. No actual email OTP was requested or received, no real applicant account was used, and no persistent test data was retained. Email OTP roundtrip remains pending an authorised QA mailbox. Production Neon remains untouched.
