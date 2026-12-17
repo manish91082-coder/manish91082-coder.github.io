@@ -126,4 +126,4 @@ COMMENT ON FUNCTION marketplace.submit_registration(text,text,jsonb,jsonb,uuid) 
 
 INSERT INTO marketplace.schema_migrations(version,description,repository_path,git_blob_sha)
 VALUES ('0006','Align registration RPC allowlist with all five frontend registration forms',
- 'gramsetu/marketplace/db/migrations/0006_registration_form_allowlist_alignment.sql','PENDING_GITHUB_BLOB_SHA');
+ 'gramsetu/marketplace/db/migrations/0006_registration_form_allowlist_alignment.sql','879ee9feca4c6456035e9ac88951607b2c3414c7');
