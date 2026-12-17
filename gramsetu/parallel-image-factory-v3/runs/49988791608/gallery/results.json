@@ -1,0 +1,1875 @@
+{
+  "batch": "GRAMSETU-TARGETED-IMAGE-FACTORY-V7",
+  "run_id": "49988791608",
+  "shards_completed": 10,
+  "expected_shards": 10,
+  "shards_failed": 0,
+  "missing_shard_skus": 0,
+  "requested_skus": 10,
+  "reported_requested_skus": 10,
+  "raw_candidate_images": 1,
+  "candidate_images": 1,
+  "source_qa_rejected": 0,
+  "worker_shard_failed": 0,
+  "no_clean_match": 9,
+  "pending_or_skipped": 9,
+  "human_approval_required": true,
+  "production_eligible": 0,
+  "candidate_only": true,
+  "reports": [
+    {
+      "batch": "GRAMSETU-V31-FRESH-ZERO-HISTORY-10SKU-20261217-SHARD-00",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "version": "BRAND-FREE-v2",
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "rights_blocks_production": true,
+        "rights_blocks_preview": false,
+        "product_only_image_required": true,
+        "plain_unbranded_packaging_allowed": false,
+        "packaging_images_allowed": false,
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "candidate_gallery_auto_publish": false,
+        "public_gallery_image": false,
+        "public_image_url": "",
+        "rights_and_semantic_qa_required": true,
+        "worker_evidence_retention_days": 2,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "commercial_reuse_license_required": true,
+        "all_source_rights_human_review_required": true,
+        "automatic_scale_up": false
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "CRAFT-0025",
+          "product_name": "बुधनी lacquer-turned wooden toy",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 216,
+              "Bing": 2,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.7",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "identity_overlap": 106,
+              "non_product_source": 20,
+              "source_blocked": 57,
+              "bad_image_url": 35
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V31-FRESH-ZERO-HISTORY-10SKU-20261217-SHARD-01",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "version": "BRAND-FREE-v2",
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "rights_blocks_production": true,
+        "rights_blocks_preview": false,
+        "product_only_image_required": true,
+        "plain_unbranded_packaging_allowed": false,
+        "packaging_images_allowed": false,
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "candidate_gallery_auto_publish": false,
+        "public_gallery_image": false,
+        "public_image_url": "",
+        "rights_and_semantic_qa_required": true,
+        "worker_evidence_retention_days": 2,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "commercial_reuse_license_required": true,
+        "all_source_rights_human_review_required": true,
+        "automatic_scale_up": false
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "CRAFT-0026",
+          "product_name": "बुधनी lacquer spinning top / लट्टू",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 152,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.7",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "identity_overlap": 119,
+              "bad_image_url": 20,
+              "non_product_source": 22,
+              "duplicate_image_url": 11,
+              "source_blocked": 19,
+              "non_product_or_bad_image_url": 16
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V31-FRESH-ZERO-HISTORY-10SKU-20261217-SHARD-02",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "version": "BRAND-FREE-v2",
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "rights_blocks_production": true,
+        "rights_blocks_preview": false,
+        "product_only_image_required": true,
+        "plain_unbranded_packaging_allowed": false,
+        "packaging_images_allowed": false,
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "candidate_gallery_auto_publish": false,
+        "public_gallery_image": false,
+        "public_image_url": "",
+        "rights_and_semantic_qa_required": true,
+        "worker_evidence_retention_days": 2,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "commercial_reuse_license_required": true,
+        "all_source_rights_human_review_required": true,
+        "automatic_scale_up": false
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "CRAFT-0042",
+          "product_name": "मिट्टी के handmade दीये / दीप सेट",
+          "category_group": "crafts",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 148,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.7",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "identity_overlap": 87,
+              "bad_image_url": 19,
+              "non_product_source": 7,
+              "source_blocked": 43,
+              "non_product_or_bad_image_url": 4
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V31-FRESH-ZERO-HISTORY-10SKU-20261217-SHARD-03",
+      "requested_skus": 1,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 0,
+      "policy": {
+        "version": "BRAND-FREE-v2",
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "rights_blocks_production": true,
+        "rights_blocks_preview": false,
+        "product_only_image_required": true,
+        "plain_unbranded_packaging_allowed": false,
+        "packaging_images_allowed": false,
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "candidate_gallery_auto_publish": false,
+        "public_gallery_image": false,
+        "public_image_url": "",
+        "rights_and_semantic_qa_required": true,
+        "worker_evidence_retention_days": 2,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "commercial_reuse_license_required": true,
+        "all_source_rights_human_review_required": true,
+        "automatic_scale_up": false
+      },
+      "published": [
+        {
+          "product_id": "CRAFT-0016",
+          "product_name": "चंदेरी handloom saree",
+          "category_group": "textiles",
+          "source_page_url": "https://www.indiamart.com/proddetail/chanderi-handloom-saree-20544333597.html",
+          "source_image_url": "https://5.imimg.com/data5/WA/FI/AO/ANDROID-26889698/product-jpeg-500x500.jpg",
+          "source_title": "Chanderi handloom saree at ₹ 4500/piece | चंदेरी साड़ी in Chanderi | ID ...",
+          "source_sha256": "4b87d053d90263018ed0f7f30337c71b4f108258df4f712432b98554e495d304",
+          "webp_sha256": "8764353483addf9c020e8697ec50d03e26e781f559e41647a81f10e1b35ca6d9",
+          "width": 500,
+          "height": 500,
+          "ocr_text": [],
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 167,
+              "Bing": 26,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.7",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "source_blocked": 50,
+              "non_product_source": 21,
+              "identity_overlap": 45,
+              "bad_image_url": 14,
+              "product_form_gate": 44,
+              "non_product_or_bad_image_url": 9
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {},
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/49988791608/gallery/images/CRAFT-0016.webp",
+          "public_image_url": null,
+          "published": true,
+          "human_approval_required": true,
+          "review_asset_path": "gramsetu/parallel-image-factory-v3/runs/49988791608/gallery/images/CRAFT-0016.webp",
+          "public_gallery_image": false
+        }
+      ],
+      "pending": []
+    },
+    {
+      "batch": "GRAMSETU-V31-FRESH-ZERO-HISTORY-10SKU-20261217-SHARD-04",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "version": "BRAND-FREE-v2",
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "rights_blocks_production": true,
+        "rights_blocks_preview": false,
+        "product_only_image_required": true,
+        "plain_unbranded_packaging_allowed": false,
+        "packaging_images_allowed": false,
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "candidate_gallery_auto_publish": false,
+        "public_gallery_image": false,
+        "public_image_url": "",
+        "rights_and_semantic_qa_required": true,
+        "worker_evidence_retention_days": 2,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "commercial_reuse_license_required": true,
+        "all_source_rights_human_review_required": true,
+        "automatic_scale_up": false
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "CRAFT-0008",
+          "product_name": "बघ प्रिंट dupatta / stole",
+          "category_group": "textiles",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 5,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 296,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.7",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "product_form_gate": 220,
+              "duplicate_image_url": 29,
+              "source_blocked": 12,
+              "non_product_source": 9,
+              "identity_overlap": 19,
+              "bad_image_url": 2
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 5,
+            "post_source_filter_candidates": 5
+          },
+          "download_rejections": {
+            "ocr_or_download_timeout": 2,
+            "brand_or_non_generic_ocr_text": 3
+          },
+          "download_rejection_samples": [
+            {
+              "reason": "ocr_or_download_timeout",
+              "source_title": "Red Natural Dyed Kota Doria Cotton Hand Block Bagh Print Dupatta",
+              "source_page_url": "https://itokri.com/products/natural-dyed-kota-doria-cotton-hand-block-bagh-print-dupatta-40-2025-1693-2-40",
+              "source_image_url": "https://itokri.com/cdn/shop/files/red-natural-dyed-kota-doria-cotton-hand-block-bagh-print-dupatta-40-441.jpg?crop=center&height=2000&v=1775468331&width=2000",
+              "provider": "DuckDuckGo Images",
+              "exception_type": "RuntimeError",
+              "exception": "Tesseract process timeout"
+            },
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Red Natural Dyed Kota Doria Cotton Hand Block Bagh Print Dupatta",
+              "source_page_url": "https://itokri.com/products/natural-dyed-kota-doria-cotton-hand-block-bagh-print-dupatta-08-2025-1693-2-8",
+              "source_image_url": "https://itokri.com/cdn/shop/files/red-natural-dyed-kota-doria-cotton-hand-block-bagh-print-dupatta-08-308.jpg?crop=center&height=2000&v=1775468502&width=2000",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "fat",
+                "view",
+                "wide",
+                "ayy",
+                "shee",
+                "boy",
+                "koa",
+                "VAY",
+                "TAS",
+                "ARS",
+                "bea",
+                "itt",
+                "SEN"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "fat",
+                  "confidence": 69.0,
+                  "pass": "full-threshold-psm11"
+                },
+                {
+                  "text": "view",
+                  "confidence": 66.0,
+                  "pass": "full-gray-psm6"
+                },
+                {
+                  "text": "wide",
+                  "confidence": 66.0,
+                  "pass": "full-threshold-psm11"
+                },
+                {
+                  "text": "ayy",
+                  "confidence": 64.0,
+                  "pass": "full-gray-psm6"
+                },
+                {
+                  "text": "shee",
+                  "confidence": 64.0,
+                  "pass": "full-gray-psm11"
+                },
+                {
+                  "text": "boy",
+                  "confidence": 63.0,
+                  "pass": "full-threshold-psm11"
+                },
+                {
+                  "text": "koa",
+                  "confidence": 63.0,
+                  "pass": "crop-1-psm11"
+                },
+                {
+                  "text": "VAY",
+                  "confidence": 63.0,
+                  "pass": "crop-2-psm11"
+                },
+                {
+                  "text": "TAS",
+                  "confidence": 62.0,
+                  "pass": "crop-2-psm11"
+                },
+                {
+                  "text": "ARS",
+                  "confidence": 60.0,
+                  "pass": "full-gray-psm11"
+                },
+                {
+                  "text": "bea",
+                  "confidence": 60.0,
+                  "pass": "full-gray-psm6"
+                },
+                {
+                  "text": "itt",
+                  "confidence": 59.0,
+                  "pass": "full-threshold-psm11"
+                },
+                {
+                  "text": "SEN",
+                  "confidence": 58.0,
+                  "pass": "full-gray-psm11"
+                }
+              ],
+              "brand_like_tokens": [
+                "view",
+                "wide",
+                "ayy",
+                "shee",
+                "boy",
+                "koa",
+                "VAY",
+                "TAS",
+                "ARS",
+                "bea",
+                "itt",
+                "SEN"
+              ],
+              "width": 2000,
+              "height": 2000
+            },
+            {
+              "reason": "ocr_or_download_timeout",
+              "source_title": "Purple Natural Dyed Kota Doria Cotton Hand Block Bagh Print Dupatta",
+              "source_page_url": "https://itokri.com/products/natural-dyed-kota-doria-cotton-hand-block-bagh-print-dupatta-01-2025-1693-2-1",
+              "source_image_url": "https://itokri.com/cdn/shop/files/purple-natural-dyed-kota-doria-cotton-hand-block-bagh-print-dupatta-792.jpg?crop=center&height=2000&v=1775468570&width=2000",
+              "provider": "DuckDuckGo Images",
+              "exception_type": "RuntimeError",
+              "exception": "Tesseract process timeout"
+            },
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Shop For The Best Bagh Hand Block Print Dupattas Online | iTokri",
+              "source_page_url": "https://itokri.com/collections/bagh-print-dupattas",
+              "source_image_url": "https://itokri.com/cdn/shop/files/red-hand-cotton-bagh-dupatta-19-dupattas-898.jpg?v=1766111129&width=480",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "abs"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "abs",
+                  "confidence": 57.0,
+                  "pass": "full-gray-psm12"
+                }
+              ],
+              "brand_like_tokens": [
+                "abs"
+              ],
+              "width": 480,
+              "height": 480
+            },
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Shop For The Best Bagh Hand Block Print Dupattas Online | iTokri – iTokri आई.टोकरी",
+              "source_page_url": "https://itokri.com/collections/bagh-print-dupattas",
+              "source_image_url": "https://itokri.com/cdn/shop/files/0Q8A9426_cb1a6d30-d0c8-4c2d-a682-6d6bbaad8e24.jpg?v=1729494426&width=480",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "ase",
+                "Des",
+                "Ste",
+                "Sea",
+                "eee",
+                "QRH",
+                "Sen",
+                "Sel",
+                "Fel"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "ase",
+                  "confidence": 81.0,
+                  "pass": "crop-2-psm11"
+                },
+                {
+                  "text": "Des",
+                  "confidence": 67.0,
+                  "pass": "full-gray-psm12"
+                },
+                {
+                  "text": "Ste",
+                  "confidence": 67.0,
+                  "pass": "crop-3-psm11"
+                },
+                {
+                  "text": "Sea",
+                  "confidence": 65.0,
+                  "pass": "crop-2-psm11"
+                },
+                {
+                  "text": "eee",
+                  "confidence": 64.0,
+                  "pass": "crop-0-psm11"
+                },
+                {
+                  "text": "QRH",
+                  "confidence": 62.0,
+                  "pass": "full-gray-psm12"
+                },
+                {
+                  "text": "Sen",
+                  "confidence": 62.0,
+                  "pass": "crop-0-psm11"
+                },
+                {
+                  "text": "Sel",
+                  "confidence": 61.0,
+                  "pass": "full-gray-psm6"
+                },
+                {
+                  "text": "Fel",
+                  "confidence": 58.0,
+                  "pass": "full-gray-psm6"
+                }
+              ],
+              "brand_like_tokens": [
+                "ase",
+                "Des",
+                "Ste",
+                "Sea",
+                "eee",
+                "QRH",
+                "Sen",
+                "Sel",
+                "Fel"
+              ],
+              "width": 480,
+              "height": 480
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V31-FRESH-ZERO-HISTORY-10SKU-20261217-SHARD-05",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "version": "BRAND-FREE-v2",
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "rights_blocks_production": true,
+        "rights_blocks_preview": false,
+        "product_only_image_required": true,
+        "plain_unbranded_packaging_allowed": false,
+        "packaging_images_allowed": false,
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "candidate_gallery_auto_publish": false,
+        "public_gallery_image": false,
+        "public_image_url": "",
+        "rights_and_semantic_qa_required": true,
+        "worker_evidence_retention_days": 2,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "commercial_reuse_license_required": true,
+        "all_source_rights_human_review_required": true,
+        "automatic_scale_up": false
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0001",
+          "product_name": "Agar Malwa Orange",
+          "category_group": "produce",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 251,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.7",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "non_product_source": 26,
+              "identity_overlap": 183,
+              "source_blocked": 47,
+              "bad_image_url": 18,
+              "non_product_or_bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V31-FRESH-ZERO-HISTORY-10SKU-20261217-SHARD-06",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "version": "BRAND-FREE-v2",
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "rights_blocks_production": true,
+        "rights_blocks_preview": false,
+        "product_only_image_required": true,
+        "plain_unbranded_packaging_allowed": false,
+        "packaging_images_allowed": false,
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "candidate_gallery_auto_publish": false,
+        "public_gallery_image": false,
+        "public_image_url": "",
+        "rights_and_semantic_qa_required": true,
+        "worker_evidence_retention_days": 2,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "commercial_reuse_license_required": true,
+        "all_source_rights_human_review_required": true,
+        "automatic_scale_up": false
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0034",
+          "product_name": "Panna Gooseberry (Aonla)",
+          "category_group": "produce",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 1,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 55,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.7",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "source_blocked": 102,
+              "identity_overlap": 102,
+              "non_product_source": 6,
+              "product_form_gate": 78,
+              "bad_image_url": 14,
+              "duplicate_image_url": 30,
+              "non_product_or_bad_image_url": 15
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 1,
+            "post_source_filter_candidates": 1
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 1
+          },
+          "download_rejection_samples": [
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Fresh Indian Gooseberry (Amla) 100GM – Watan India Foods & Spices",
+              "source_page_url": "https://watanindiafood.com/product/fresh-indian-gooseberry-amla-100gm/",
+              "source_image_url": "https://watanindiafood.com/wp-content/uploads/2023/12/Fresh-Indian-Gooseberry-Amla-100GM.jpg",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "ALL",
+                "DELIVERY",
+                "OVER",
+                "GOOSEBERRY",
+                "GOOSEBE",
+                "DSEBERRY"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "ALL",
+                  "confidence": 96.0,
+                  "pass": "full-gray-psm6"
+                },
+                {
+                  "text": "DELIVERY",
+                  "confidence": 96.0,
+                  "pass": "full-gray-psm6"
+                },
+                {
+                  "text": "OVER",
+                  "confidence": 93.0,
+                  "pass": "full-gray-psm6"
+                },
+                {
+                  "text": "GOOSEBERRY",
+                  "confidence": 92.0,
+                  "pass": "full-threshold-psm11"
+                },
+                {
+                  "text": "GOOSEBE",
+                  "confidence": 91.0,
+                  "pass": "crop-2-psm11"
+                },
+                {
+                  "text": "DSEBERRY",
+                  "confidence": 78.0,
+                  "pass": "crop-3-psm11"
+                }
+              ],
+              "brand_like_tokens": [
+                "ALL",
+                "DELIVERY",
+                "OVER",
+                "GOOSEBERRY",
+                "GOOSEBE",
+                "DSEBERRY"
+              ],
+              "width": 445,
+              "height": 689
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V31-FRESH-ZERO-HISTORY-10SKU-20261217-SHARD-07",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "version": "BRAND-FREE-v2",
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "rights_blocks_production": true,
+        "rights_blocks_preview": false,
+        "product_only_image_required": true,
+        "plain_unbranded_packaging_allowed": false,
+        "packaging_images_allowed": false,
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "candidate_gallery_auto_publish": false,
+        "public_gallery_image": false,
+        "public_image_url": "",
+        "rights_and_semantic_qa_required": true,
+        "worker_evidence_retention_days": 2,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "commercial_reuse_license_required": true,
+        "all_source_rights_human_review_required": true,
+        "automatic_scale_up": false
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-02-002",
+          "product_name": "सूखे उपले (Cow Dung Cakes / Uple)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 104,
+              "Bing": 22,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.7",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "bad_image_url": 1,
+              "material_evidence_missing": 11,
+              "source_blocked": 25,
+              "non_product_source": 1,
+              "duplicate_image_url": 66
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V31-FRESH-ZERO-HISTORY-10SKU-20261217-SHARD-08",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "version": "BRAND-FREE-v2",
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "rights_blocks_production": true,
+        "rights_blocks_preview": false,
+        "product_only_image_required": true,
+        "plain_unbranded_packaging_allowed": false,
+        "packaging_images_allowed": false,
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "candidate_gallery_auto_publish": false,
+        "public_gallery_image": false,
+        "public_image_url": "",
+        "rights_and_semantic_qa_required": true,
+        "worker_evidence_retention_days": 2,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "commercial_reuse_license_required": true,
+        "all_source_rights_human_review_required": true,
+        "automatic_scale_up": false
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-02-003",
+          "product_name": "गो-काष्ठ (Cow Dung Logs)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 273,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.7",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "bad_image_url": 27,
+              "material_evidence_missing": 52,
+              "source_blocked": 9,
+              "non_product_source": 6,
+              "duplicate_image_url": 180,
+              "non_product_or_bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V31-FRESH-ZERO-HISTORY-10SKU-20261217-SHARD-09",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "version": "BRAND-FREE-v2",
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "rights_blocks_production": true,
+        "rights_blocks_preview": false,
+        "product_only_image_required": true,
+        "plain_unbranded_packaging_allowed": false,
+        "packaging_images_allowed": false,
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "candidate_gallery_auto_publish": false,
+        "public_gallery_image": false,
+        "public_image_url": "",
+        "rights_and_semantic_qa_required": true,
+        "worker_evidence_retention_days": 2,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "commercial_reuse_license_required": true,
+        "all_source_rights_human_review_required": true,
+        "automatic_scale_up": false
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "KBR-02-014",
+          "product_name": "रोपण गमला (Cow Dung Seed Pot)",
+          "category_group": "gobar",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 167,
+              "Bing": 22,
+              "Openverse": 0,
+              "Commons": 5
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.7",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "bad_image_url": 22,
+              "material_evidence_missing": 61,
+              "source_blocked": 5,
+              "non_product_source": 13,
+              "duplicate_image_url": 66
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    }
+  ],
+  "published": [
+    {
+      "product_id": "CRAFT-0016",
+      "product_name": "चंदेरी handloom saree",
+      "category_group": "textiles",
+      "source_page_url": "https://www.indiamart.com/proddetail/chanderi-handloom-saree-20544333597.html",
+      "source_image_url": "https://5.imimg.com/data5/WA/FI/AO/ANDROID-26889698/product-jpeg-500x500.jpg",
+      "source_title": "Chanderi handloom saree at ₹ 4500/piece | चंदेरी साड़ी in Chanderi | ID ...",
+      "source_sha256": "4b87d053d90263018ed0f7f30337c71b4f108258df4f712432b98554e495d304",
+      "webp_sha256": "8764353483addf9c020e8697ec50d03e26e781f559e41647a81f10e1b35ca6d9",
+      "width": 500,
+      "height": 500,
+      "ocr_text": [],
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 167,
+          "Bing": 26,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.7",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "source_blocked": 50,
+          "non_product_source": 21,
+          "identity_overlap": 45,
+          "bad_image_url": 14,
+          "product_form_gate": 44,
+          "non_product_or_bad_image_url": 9
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {},
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/49988791608/gallery/images/CRAFT-0016.webp",
+      "public_image_url": null,
+      "published": true,
+      "human_approval_required": true,
+      "review_asset_path": "gramsetu/parallel-image-factory-v3/runs/49988791608/gallery/images/CRAFT-0016.webp",
+      "public_gallery_image": false
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "CRAFT-0025",
+      "product_name": "बुधनी lacquer-turned wooden toy",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 216,
+          "Bing": 2,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.7",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "identity_overlap": 106,
+          "non_product_source": 20,
+          "source_blocked": 57,
+          "bad_image_url": 35
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "CRAFT-0026",
+      "product_name": "बुधनी lacquer spinning top / लट्टू",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 152,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.7",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "identity_overlap": 119,
+          "bad_image_url": 20,
+          "non_product_source": 22,
+          "duplicate_image_url": 11,
+          "source_blocked": 19,
+          "non_product_or_bad_image_url": 16
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "CRAFT-0042",
+      "product_name": "मिट्टी के handmade दीये / दीप सेट",
+      "category_group": "crafts",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 148,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.7",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "identity_overlap": 87,
+          "bad_image_url": 19,
+          "non_product_source": 7,
+          "source_blocked": 43,
+          "non_product_or_bad_image_url": 4
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "CRAFT-0008",
+      "product_name": "बघ प्रिंट dupatta / stole",
+      "category_group": "textiles",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 5,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 296,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.7",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "product_form_gate": 220,
+          "duplicate_image_url": 29,
+          "source_blocked": 12,
+          "non_product_source": 9,
+          "identity_overlap": 19,
+          "bad_image_url": 2
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 5,
+        "post_source_filter_candidates": 5
+      },
+      "download_rejections": {
+        "ocr_or_download_timeout": 2,
+        "brand_or_non_generic_ocr_text": 3
+      },
+      "download_rejection_samples": [
+        {
+          "reason": "ocr_or_download_timeout",
+          "source_title": "Red Natural Dyed Kota Doria Cotton Hand Block Bagh Print Dupatta",
+          "source_page_url": "https://itokri.com/products/natural-dyed-kota-doria-cotton-hand-block-bagh-print-dupatta-40-2025-1693-2-40",
+          "source_image_url": "https://itokri.com/cdn/shop/files/red-natural-dyed-kota-doria-cotton-hand-block-bagh-print-dupatta-40-441.jpg?crop=center&height=2000&v=1775468331&width=2000",
+          "provider": "DuckDuckGo Images",
+          "exception_type": "RuntimeError",
+          "exception": "Tesseract process timeout"
+        },
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Red Natural Dyed Kota Doria Cotton Hand Block Bagh Print Dupatta",
+          "source_page_url": "https://itokri.com/products/natural-dyed-kota-doria-cotton-hand-block-bagh-print-dupatta-08-2025-1693-2-8",
+          "source_image_url": "https://itokri.com/cdn/shop/files/red-natural-dyed-kota-doria-cotton-hand-block-bagh-print-dupatta-08-308.jpg?crop=center&height=2000&v=1775468502&width=2000",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "fat",
+            "view",
+            "wide",
+            "ayy",
+            "shee",
+            "boy",
+            "koa",
+            "VAY",
+            "TAS",
+            "ARS",
+            "bea",
+            "itt",
+            "SEN"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "fat",
+              "confidence": 69.0,
+              "pass": "full-threshold-psm11"
+            },
+            {
+              "text": "view",
+              "confidence": 66.0,
+              "pass": "full-gray-psm6"
+            },
+            {
+              "text": "wide",
+              "confidence": 66.0,
+              "pass": "full-threshold-psm11"
+            },
+            {
+              "text": "ayy",
+              "confidence": 64.0,
+              "pass": "full-gray-psm6"
+            },
+            {
+              "text": "shee",
+              "confidence": 64.0,
+              "pass": "full-gray-psm11"
+            },
+            {
+              "text": "boy",
+              "confidence": 63.0,
+              "pass": "full-threshold-psm11"
+            },
+            {
+              "text": "koa",
+              "confidence": 63.0,
+              "pass": "crop-1-psm11"
+            },
+            {
+              "text": "VAY",
+              "confidence": 63.0,
+              "pass": "crop-2-psm11"
+            },
+            {
+              "text": "TAS",
+              "confidence": 62.0,
+              "pass": "crop-2-psm11"
+            },
+            {
+              "text": "ARS",
+              "confidence": 60.0,
+              "pass": "full-gray-psm11"
+            },
+            {
+              "text": "bea",
+              "confidence": 60.0,
+              "pass": "full-gray-psm6"
+            },
+            {
+              "text": "itt",
+              "confidence": 59.0,
+              "pass": "full-threshold-psm11"
+            },
+            {
+              "text": "SEN",
+              "confidence": 58.0,
+              "pass": "full-gray-psm11"
+            }
+          ],
+          "brand_like_tokens": [
+            "view",
+            "wide",
+            "ayy",
+            "shee",
+            "boy",
+            "koa",
+            "VAY",
+            "TAS",
+            "ARS",
+            "bea",
+            "itt",
+            "SEN"
+          ],
+          "width": 2000,
+          "height": 2000
+        },
+        {
+          "reason": "ocr_or_download_timeout",
+          "source_title": "Purple Natural Dyed Kota Doria Cotton Hand Block Bagh Print Dupatta",
+          "source_page_url": "https://itokri.com/products/natural-dyed-kota-doria-cotton-hand-block-bagh-print-dupatta-01-2025-1693-2-1",
+          "source_image_url": "https://itokri.com/cdn/shop/files/purple-natural-dyed-kota-doria-cotton-hand-block-bagh-print-dupatta-792.jpg?crop=center&height=2000&v=1775468570&width=2000",
+          "provider": "DuckDuckGo Images",
+          "exception_type": "RuntimeError",
+          "exception": "Tesseract process timeout"
+        },
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Shop For The Best Bagh Hand Block Print Dupattas Online | iTokri",
+          "source_page_url": "https://itokri.com/collections/bagh-print-dupattas",
+          "source_image_url": "https://itokri.com/cdn/shop/files/red-hand-cotton-bagh-dupatta-19-dupattas-898.jpg?v=1766111129&width=480",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "abs"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "abs",
+              "confidence": 57.0,
+              "pass": "full-gray-psm12"
+            }
+          ],
+          "brand_like_tokens": [
+            "abs"
+          ],
+          "width": 480,
+          "height": 480
+        },
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Shop For The Best Bagh Hand Block Print Dupattas Online | iTokri – iTokri आई.टोकरी",
+          "source_page_url": "https://itokri.com/collections/bagh-print-dupattas",
+          "source_image_url": "https://itokri.com/cdn/shop/files/0Q8A9426_cb1a6d30-d0c8-4c2d-a682-6d6bbaad8e24.jpg?v=1729494426&width=480",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "ase",
+            "Des",
+            "Ste",
+            "Sea",
+            "eee",
+            "QRH",
+            "Sen",
+            "Sel",
+            "Fel"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "ase",
+              "confidence": 81.0,
+              "pass": "crop-2-psm11"
+            },
+            {
+              "text": "Des",
+              "confidence": 67.0,
+              "pass": "full-gray-psm12"
+            },
+            {
+              "text": "Ste",
+              "confidence": 67.0,
+              "pass": "crop-3-psm11"
+            },
+            {
+              "text": "Sea",
+              "confidence": 65.0,
+              "pass": "crop-2-psm11"
+            },
+            {
+              "text": "eee",
+              "confidence": 64.0,
+              "pass": "crop-0-psm11"
+            },
+            {
+              "text": "QRH",
+              "confidence": 62.0,
+              "pass": "full-gray-psm12"
+            },
+            {
+              "text": "Sen",
+              "confidence": 62.0,
+              "pass": "crop-0-psm11"
+            },
+            {
+              "text": "Sel",
+              "confidence": 61.0,
+              "pass": "full-gray-psm6"
+            },
+            {
+              "text": "Fel",
+              "confidence": 58.0,
+              "pass": "full-gray-psm6"
+            }
+          ],
+          "brand_like_tokens": [
+            "ase",
+            "Des",
+            "Ste",
+            "Sea",
+            "eee",
+            "QRH",
+            "Sen",
+            "Sel",
+            "Fel"
+          ],
+          "width": 480,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "product_id": "MP-0001",
+      "product_name": "Agar Malwa Orange",
+      "category_group": "produce",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 251,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.7",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "non_product_source": 26,
+          "identity_overlap": 183,
+          "source_blocked": 47,
+          "bad_image_url": 18,
+          "non_product_or_bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "MP-0034",
+      "product_name": "Panna Gooseberry (Aonla)",
+      "category_group": "produce",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 1,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 55,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.7",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "source_blocked": 102,
+          "identity_overlap": 102,
+          "non_product_source": 6,
+          "product_form_gate": 78,
+          "bad_image_url": 14,
+          "duplicate_image_url": 30,
+          "non_product_or_bad_image_url": 15
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 1,
+        "post_source_filter_candidates": 1
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 1
+      },
+      "download_rejection_samples": [
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Fresh Indian Gooseberry (Amla) 100GM – Watan India Foods & Spices",
+          "source_page_url": "https://watanindiafood.com/product/fresh-indian-gooseberry-amla-100gm/",
+          "source_image_url": "https://watanindiafood.com/wp-content/uploads/2023/12/Fresh-Indian-Gooseberry-Amla-100GM.jpg",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "ALL",
+            "DELIVERY",
+            "OVER",
+            "GOOSEBERRY",
+            "GOOSEBE",
+            "DSEBERRY"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "ALL",
+              "confidence": 96.0,
+              "pass": "full-gray-psm6"
+            },
+            {
+              "text": "DELIVERY",
+              "confidence": 96.0,
+              "pass": "full-gray-psm6"
+            },
+            {
+              "text": "OVER",
+              "confidence": 93.0,
+              "pass": "full-gray-psm6"
+            },
+            {
+              "text": "GOOSEBERRY",
+              "confidence": 92.0,
+              "pass": "full-threshold-psm11"
+            },
+            {
+              "text": "GOOSEBE",
+              "confidence": 91.0,
+              "pass": "crop-2-psm11"
+            },
+            {
+              "text": "DSEBERRY",
+              "confidence": 78.0,
+              "pass": "crop-3-psm11"
+            }
+          ],
+          "brand_like_tokens": [
+            "ALL",
+            "DELIVERY",
+            "OVER",
+            "GOOSEBERRY",
+            "GOOSEBE",
+            "DSEBERRY"
+          ],
+          "width": 445,
+          "height": 689
+        }
+      ]
+    },
+    {
+      "product_id": "KBR-02-002",
+      "product_name": "सूखे उपले (Cow Dung Cakes / Uple)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 104,
+          "Bing": 22,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.7",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "bad_image_url": 1,
+          "material_evidence_missing": 11,
+          "source_blocked": 25,
+          "non_product_source": 1,
+          "duplicate_image_url": 66
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "KBR-02-003",
+      "product_name": "गो-काष्ठ (Cow Dung Logs)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 273,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.7",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "bad_image_url": 27,
+          "material_evidence_missing": 52,
+          "source_blocked": 9,
+          "non_product_source": 6,
+          "duplicate_image_url": 180,
+          "non_product_or_bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "KBR-02-014",
+      "product_name": "रोपण गमला (Cow Dung Seed Pot)",
+      "category_group": "gobar",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 167,
+          "Bing": 22,
+          "Openverse": 0,
+          "Commons": 5
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.7",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "bad_image_url": 22,
+          "material_evidence_missing": 61,
+          "source_blocked": 5,
+          "non_product_source": 13,
+          "duplicate_image_url": 66
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    }
+  ]
+}
