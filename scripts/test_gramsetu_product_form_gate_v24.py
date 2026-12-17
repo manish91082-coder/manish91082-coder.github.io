@@ -98,6 +98,23 @@ def main():
         assert frozen.get("object_key") is None and frozen.get("public_url") is None and frozen.get("published_at") is None
         assert frozen.get("verification_commit") == v31_preflight.get("main_sha"), f"V31 frozen main SHA mismatch for {item['product_id']}"
 
+    # V7 review-only binaries must never be represented as publicly hosted objects.
+    shard_sync = Path("scripts/gramsetu_sync_v7_shard_neon.py").read_text(encoding="utf-8")
+    final_sync = Path("scripts/gramsetu_sync_v7_neon.py").read_text(encoding="utf-8")
+    aggregator = Path("scripts/gramsetu_parallel_wave_aggregate_v7.py").read_text(encoding="utf-8")
+    assert 'f"source:{source_image}"' not in shard_sync, "Source URL is not a Neon object key"
+    assert "public_object_key=EXCLUDED.public_object_key" in shard_sync
+    assert 'f"https://{owner}.github.io/gramsetu/parallel-image-factory-v3/runs/{run_id}/gallery/images/{pid}.webp"' not in final_sync
+    assert 'x.get("source_image_url") or x.get("image_url","")' in final_sync
+    assert "current_gallery" not in final_sync, "Short-lived workflow binaries must not count as public Pages assets"
+    assert "Git-tracked public Pages image files only" in final_sync
+    assert 'x["public_image_url"]=None' in aggregator
+    assert 'x["public_gallery_image"]=False' in aggregator
+    assert 'x["published"]=False' in aggregator
+    assert 'x["metadata_record_published"]=True' in aggregator
+    assert '"public_gallery_images":0' in aggregator
+    assert '"consumer_catalogue_embeds":0' in aggregator
+
     gate = load_actual_gate()
 
     # Every SKU-specific trigger must be accepted by the real worker function.
