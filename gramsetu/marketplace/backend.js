@@ -9,9 +9,13 @@ let clientPromise = null;
 export function isBackendStagingEnabled() {
   try {
     const url = new URL(window.location.href);
+    const approvedMarketplacePath = url.pathname.startsWith("/gramsetu/marketplace/");
+    const approvedOrigin =
+      url.origin === "https://manish91082-coder.github.io" ||
+      url.origin === "https://gramsetu-qa-preview.vercel.app";
     return url.searchParams.get("gs_backend") === "staging" &&
-      url.hostname === "manish91082-coder.github.io" &&
-      url.pathname.startsWith("/gramsetu/marketplace/");
+      approvedOrigin &&
+      approvedMarketplacePath;
   } catch {
     return false;
   }
