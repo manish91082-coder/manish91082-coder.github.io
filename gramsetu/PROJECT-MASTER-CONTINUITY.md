@@ -1468,3 +1468,37 @@ MP-0005's public object has an independently passing anonymous GET/WebP integrit
 - Retry dispatcher: disabled; no wave dispatched.
 - Product queue: 1,196 records; 1,195 PENDING_DISCOVERY; one MP-0005 CONCEPT_ONLY object stored; zero published_to_marketplace; zero non-null published_at.
 - Rights-cleared and production-eligible media: zero; production_ready=false.
+
+
+## 47. 17 December 2026 — Parallel frontend/backend delivery opened on isolated branch
+
+### Baseline and isolation
+- Main baseline remains `dab1eb8ed8c704e7b8c9ae028e4899ac98910f2d`; all changes below are on `gramsetu-parallel-delivery-20261217`. No main merge or production deployment has occurred.
+- Main baseline workflows on exact SHA `dab1eb8`: Pages deployment 49998191947 SUCCESS; Neon media public-read QA 49998193718 SUCCESS; live Pages browser QA 49998193666 SUCCESS. These validate the baseline only, not this feature branch.
+- Last New 17 continuation issue: CRAFT-0016 false Neon pointers. Live main Neon read-back confirms candidate 4508 retains source identity with `public_object_key=NULL`, and candidate 4509 has been demoted to PENDING with its invalid public pointer cleared. Source URLs/title/hash remain for audit. Rights=UNKNOWN and visual/form status=PENDING; do not publish or count either as a product image.
+
+### Frontend image completion increment
+- Created `gramsetu/marketplace/product-image-manifest-v2.json` from the canonical 1,196-row media queue, exact SKU manifests and the actual GitHub tree.
+- Reconciled: 133 exact-SKU source candidates / 133 unique source paths; 1 AI concept (MP-0005); 1,062 IMAGE_PENDING. No duplicate exact source paths.
+- Product-card renderer now consumes the v2 manifest. Category references, generic category illustrations and cross-SKU photos are not allowed on product cards. A missing or failed image produces a pending state. MP-0005 disclosure is outside the image and remains CONCEPT_ONLY.
+- CSS display frame is 720×540 (4:3), contain-fit. This is the presentation geometry; actual normalized source binaries are still zero and await OCR-gated worker run.
+- New E2E tests cover mapping, no borrowing, pending state, AI concept disclosure, 4:3 geometry, exact image load and offline cache v18. Branch QA remains pending.
+
+### Backend increment
+- Neon project `wild-glitter-21378769`; only development branch `br-fancy-credit-bitdm3xt` was changed.
+- Migration ledger has 0001–0006. Migrations 0004–0006 add registration intake/event tables, an authenticated idempotent submit RPC, and all five frontend forms' optional profile fields.
+- Verified: registration_intakes FORCE RLS; authenticated direct INSERT/UPDATE/DELETE denied; authenticated RPC EXECUTE true; anonymous RPC EXECUTE false; SECURITY DEFINER with fixed search_path; required caller identity and input guards active. Unauthenticated RPC call returns AUTH_REQUIRED.
+- Neon Auth email/password plus OTP and Neon Data API are enabled on the dev branch only. Staging UI is guarded by `?gs_backend=staging` on the exact GitHub Pages marketplace route. Ordinary public/demo mode still does not send data.
+- No real user registration test has yet been completed; email OTP round-trip and successful fictional RPC submission remain pending.
+
+### Fixed-size OCR-gated normalizer
+- Added `scripts/gramsetu_normalize_product_images_v1.py`, a static preflight test and `.github/workflows/gramsetu-product-image-normalization.yml`.
+- Worker enforces exact SKU/source ID, previous brand/form pass flags, source resolution, decode, multipass eng+hin OCR and 720×540 WebP output. It does not crop/retouch to hide visible marks and writes only short-retention review artifacts.
+- Workflow not yet completed; `normalized_binaries=0`, rights-cleared=0, human visual approvals=0 and production-eligible=0.
+
+### Release and next actions
+1. Open a draft PR from `gramsetu-parallel-delivery-20261217`; run source and deployed-origin desktop/mobile checks plus normalization workflow.
+2. Resolve every failing check on exact head; do not merge on partial green.
+3. Review OCR output and 720×540 files; reject text/logo/watermark/form mismatches. Source rights and human review remain independent.
+4. Complete a real Neon Auth OTP test with fictional credentials and verify successful submit, idempotency, applicant-only read, reviewer access and anonymous/direct-write denial.
+5. Keep public registration, seller/producer verification, private uploads, price/stock, payment, orders, courier and notifications disabled. `production_ready=false`.
