@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.26",
-  "status_date": "2026-12-16",
-  "overall_status": "PR46_MERGED; 9_SOURCE_BACKED_HINDI_DESCRIPTIONS_AND_EVIDENCE_LINKS_IN_MAIN; MP0005_PUBLIC_READ_PASS; OPAQUE_NEON_IMAGE_CACHE_FIX_VERIFIED; POST_MERGE_PAGES_DEPLOY_SUCCESS; POST_MERGE_SOURCE_AND_LIVE_QA_RUNNING; 1195_MEDIA_PENDING; PRODUCTION_READY_FALSE",
+  "status_version": "0.5.27",
+  "status_date": "2026-12-17",
+  "overall_status": "PR46_MERGED; 9_SOURCE_BACKED_HINDI_DESCRIPTIONS_IN_MAIN; MP0005_PUBLIC_READ_PASS; V28_10_OF_10_DISCOVERY_SHARDS_SUCCESS; 2_AUTOMATED_WEBP_CANDIDATES_MANUALLY_PIXEL_REJECTED; 0_RETAINED; 8_NO_CLEAN_MATCH; NEON_AND_GITHUB_REJECTION_LEDGER_RECONCILED; MAIN_PAGES_DEPLOY_AND_LIVE_QA_SUCCESS; V29_VISUAL_GATE_HARDENING_NEXT; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -160,7 +160,12 @@
     "latest_media_e2e_commit": "e1e25f54a088445d8fa2df2bb92ce36258ecf803",
     "latest_main_sha_after_pr46": "0134a520e88f6dfadd727a5872613552f1827af3",
     "pr46_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/46",
-    "pr46_merge_sha": "0134a520e88f6dfadd727a5872613552f1827af3"
+    "pr46_merge_sha": "0134a520e88f6dfadd727a5872613552f1827af3",
+    "latest_main_sha_after_v28_visual_audit": "4d0131d40e982b6c5c4eb96a19af83de177bce45",
+    "latest_v28_canary_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V28-10SKU-20261217.json",
+    "latest_v28_run": 49952082323,
+    "latest_v28_visual_audit_commit": "ee26fdaf5a4233518f2d886f9ae92d1c0d23a1e6",
+    "latest_v28_image_deletion_commit": "4d0131d40e982b6c5c4eb96a19af83de177bce45"
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -287,9 +292,9 @@
     {
       "id": "WS-IMAGE",
       "name": "Brand-free hosted product-image catalogue",
-      "status": "MP0005_PUBLIC_READ_PASS; NEON_MEDIA_MANIFEST_1196; OPAQUE_RESPONSE_CACHE_FIX_MAIN; PR46_9_HINDI_DESCRIPTIONS_MERGED; PR_HEAD_QA_180+6_PASS; POST_MERGE_MAIN_QA_RUNNING",
-      "current_phase": "V2.8_FROZEN_10_SKU_IMAGE_CANARY_PREPARATION",
-      "next_action": "After post-merge main source and live Pages QA complete, freeze a 10-SKU immutable cohort from the V2.6 rule-covered pending set; validate 100% explicit SKU-form coverage, source URL/title exclusion history, no prior review assets, exact product ID mapping, and preview-only publication. Do not use stale retry triggers or the 50-SKU wave without its exact preflight."
+      "status": "V28_CLEAN_CANARY_10_OF_10_SHARDS_SUCCESS; 2_AUTOMATED_WEBP_CANDIDATES_MANUALLY_REJECTED_AFTER_FULL_RES_PIXEL_AUDIT; 8_NO_CLEAN_MATCH; ZERO_RETAINED; NEON_REJECTION_LEDGER_RECONCILED; NO_V28_MEDIA_ASSETS; OCR_FALSE_NEGATIVE_IDENTIFIED; V29_VISUAL_QA_GATE_HARDENING",
+      "current_phase": "V2.9_VISUAL_QA_GATE_HARDENING",
+      "next_action": "Harden fail-closed image QA before any larger wave: multi-pass OCR over full image and crops; packaging/label/logo/watermark review; source-origin and exact product-form verification; add two visual-rejection fixtures for FOOD LIBRARY pouch and VISHALAM watermark; prevent any unreviewed WEBP_READY record from being rendered in public candidate gallery. Keep manual source exclusions active; run a new 2-SKU test only after exact-main preflight and visual-gate tests pass. No auto-scale."
     },
     {
       "id": "WS-AI",
@@ -301,9 +306,9 @@
     {
       "id": "WS-RELEASE",
       "name": "Security, QA, pilot and production deployment",
-      "status": "PR46_MERGED; MAIN_PAGES_DEPLOY_SUCCESS_0134A52; PR_EXACT_HEAD_180_SOURCE+6_LIVE_PASS; POST_MERGE_MAIN_SOURCE_AND_LIVE_BROWSER_RUNS_PENDING; OWNER_DEVICE_SCREENREADER_ACCEPTANCE_PENDING",
-      "current_phase": "POST_MERGE_EXACT_SHA_ACCEPTANCE",
-      "next_action": "Observe post-merge source run 49863950071 and live Pages run 49863950042 to terminal SUCCESS on exact SHA 0134a520e88f6dfadd727a5872613552f1827af3; then continue owner-led Android/iOS, TalkBack/VoiceOver and task walkthroughs. Keep production_ready false."
+      "status": "POST_V28_MAIN_PAGES_DEPLOY_SUCCESS; LIVE_PAGES_DESKTOP_MOBILE_QA_SUCCESS; EXACT_MAIN_SHA_4D0131D; OWNER_DEVICE_SCREENREADER_ACCEPTANCE_PENDING",
+      "current_phase": "V2.9_VISUAL_QA_RELEASE_AND_OWNER_ACCEPTANCE",
+      "next_action": "Keep latest visual rejection and dashboard changes deployed; confirm live review page contains no rejected thumbnails. Continue owner-led Android/iOS and TalkBack/VoiceOver walkthroughs; keep production_ready false."
     },
     {
       "id": "WS-DATA",
@@ -338,8 +343,10 @@
     "All six workspaces and the defined cross-role primary journey are connected as session-only previews. Independent generic roleDemo/opsDemo fixtures remain separately synthetic with deterministic reset/replay; E2E confirms the shared journey/cart survive their resets.",
     "All UI state is session-only; no authentication, server persistence, KYC/document storage, live stock/price/serviceability, checkout, order, payment, courier or notification is connected.",
     "Image rights-cleared 0; seller-photo-verified 0; production-eligible 0. Current product-image states remain preview-only and truthfully labelled.",
-    "Post-merge main source browser QA run 49863950071 and live Pages browser QA run 49863950042 are still running on exact main SHA 0134a520e88f6dfadd727a5872613552f1827af3; do not call their post-merge gate complete until both reach terminal SUCCESS.",
-    "The media queue still has 1,195 PENDING_DISCOVERY records and the MP-0005 AI concept remains CONCEPT_ONLY with queue published_at NULL; no broad image wave is authorized until the immutable 10-SKU canary is frozen and validated."
+    "V28 full-resolution visual audit found automated OCR false negatives: MP-0092 retail packaging/FOOD LIBRARY branding and MP-0133 repeated VISHALAM watermarks. Both candidates were manually rejected and removed; OCR and source QA must be hardened before any larger image wave.",
+    "V28 produced zero retained or production-eligible images. Eight SKUs returned NO_CLEAN_MATCH; both candidate SKUs remain retryable only with different sources. All 1,195 queue image tasks still remain PENDING_DISCOVERY except MP-0005's CONCEPT_ONLY object.",
+    "Owner-led physical Android/iOS walkthroughs and TalkBack/VoiceOver or equivalent screen-reader acceptance remain outstanding.",
+    "Marketplace still has no authentication, server persistence, KYC/document storage, live stock/price/serviceability, checkout, orders, payments, courier or notification integration."
   ],
   "next_execution": [
     "Independently verify anonymous HTTP GET and byte-level WebP decode/hash for the stored MP-0005 public object; compare exact bytes, MIME, dimensions and SHA-256 to the Neon queue row.",
@@ -434,7 +441,12 @@
     "2026-12-16: PR #46 merged at 0134a520e88f6dfadd727a5872613552f1827af3. All 1,196 Neon product IDs matched catalogue records exactly; 9 source-backed Hindi descriptions/evidence links and description states added; 1,185 pending and 2 needs-review retained.",
     "2026-12-16: PR #46 exact-head browser QA 49858858219 SUCCESS (180 full desktop/mobile browser tests and 6 live critical-path tests). Main pre-merge exact-SHA source QA 49858054625 SUCCESS (178 source tests + 6 WebKit smoke tests); live QA 49858054554 SUCCESS; Pages run 49858050849 SUCCESS.",
     "2026-12-16: fixed offline precache bug by accepting opaque cross-origin no-cors Neon image responses in cacheCatalogueImages(); commit aff41c138c1f808c3949e5dfbdeb18b41e9893e8. Pages deployment 49858050849 and live QA 49858054554 succeeded.",
-    "2026-12-16: post-merge Pages deployment for exact main SHA 0134a520e88f6dfadd727a5872613552f1827af3 succeeded as run 49863948004; post-merge main source QA 49863950071 and live Pages QA 49863950042 were still in progress at this checkpoint."
+    "2026-12-16: post-merge Pages deployment for exact main SHA 0134a520e88f6dfadd727a5872613552f1827af3 succeeded as run 49863948004; post-merge main source QA 49863950071 and live Pages QA 49863950042 were still in progress at this checkpoint.",
+    "2026-12-17: V2.8 fresh zero-history canary run 49952082323 used 10/10 independent shards and completed successfully. It found 2 automated WebP candidates and 8 NO_CLEAN_MATCH results.",
+    "2026-12-17: Full-resolution pixel audit rejected MP-0092 (FOOD LIBRARY retail pouch/logo/printed label/nutrition panel) and MP-0133 (repeated VISHALAM watermarks). Both WebP files removed from GitHub preview; status.json, V28 results.json and candidate-preview-catalogue updated; source rejections stored to prevent re-use.",
+    "2026-12-17: Neon candidate rows for both V28 SKUs were reconciled: 4 candidate rows set REJECTED, brand status REJECT; MP-0092 form REJECT, MP-0133 form PENDING; rights UNKNOWN; zero V28 media_assets; queue remains 1,195 PENDING_DISCOVERY, 1 MP-0005 STORED_IN_NEON, 0 published_at.",
+    "2026-12-17: Dynamic V7 aggregator shard-count fix committed at 80952d693a9de52a13e08f224990e3349f1c8b67; V28 regression check added at a69cacbde8fe99bc5b7cd35d9dbb670ea746866b. Exact-main preflight 49953099754 SUCCESS.",
+    "2026-12-17: Latest visual-audit/deletion main SHA 4d0131d40e982b6c5c4eb96a19af83de177bce45; Pages deployment 49953123427 SUCCESS and Live Pages Desktop+Mobile QA 49953125151 SUCCESS."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
@@ -978,34 +990,69 @@
     "production_ready": false
   },
   "latest_qa": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "report_path": "gramsetu/marketplace/QA-REPORT.md",
-    "conclusion": "PR46_MERGED; SOURCE_BACKED_HINDI_DESCRIPTION_INTEGRATION_PR_HEAD_180_SOURCE_AND_6_LIVE_CRITICAL_TESTS_PASSED; MAIN_PREMERGE_178_SOURCE_AND_6_LIVE_CRITICAL_TESTS_PASSED; POSTMERGE_PAGES_DEPLOY_SUCCESS; POSTMERGE_MAIN_SOURCE_AND_LIVE_QA_RUNNING; PRODUCTION_READY_FALSE",
-    "pull_request_46": {
-      "url": "https://github.com/manish91082-coder/manish91082-coder.github.io/pull/46",
-      "merged": true,
+    "conclusion": "PR46_RELEASE_DEPLOYED; V28_EXACT_10_SKU_DISCOVERY_WORKERS_ALL_SUCCESS; AGGREGATE_SUCCESS; 2_RAW_WEBP_CANDIDATES_REJECTED_BY_FULL_RESOLUTION_MANUAL_PIXEL_AUDIT; ZERO_RETAINED; MAIN_PAGES_DEPLOY_AND_LIVE_BROWSER_QA_SUCCESS; PRODUCTION_READY_FALSE",
+    "v28_canary": {
+      "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V28-10SKU-20261217.json",
+      "run_id": 49952082323,
+      "url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49952082323",
+      "requested_skus": 10,
+      "shards_total": 10,
+      "shards_completed": 10,
+      "shards_failed": 0,
+      "missing_shard_skus": 0,
+      "automated_candidates": 2,
+      "manual_visual_rejected": 2,
+      "retained_candidates": 0,
+      "no_clean_match": 8,
+      "worker_execution": "SUCCESS",
+      "aggregate_execution": "SUCCESS",
+      "gallery_published_as_audit_page": true,
+      "source_qa_rejected": 0,
+      "worker_shard_failed": 0,
+      "production_eligible": 0,
+      "rights_cleared": 0,
+      "seller_photo_verified": 0,
+      "manually_rejected": {
+        "MP-0092": "Retail pouch with FOOD LIBRARY logo, printed label and nutrition panel; packaging/branding/text disallowed.",
+        "MP-0133": "Repeated VISHALAM branding/watermarks across food and bowl; brand-free rule violated."
+      },
+      "manual_visual_review_date": "2026-12-17",
+      "results_path": "gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/results.json",
+      "gallery_path": "gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/index.html",
+      "preview_catalogue_path": "gramsetu/candidate-preview-catalogue.html",
+      "deletion_commits": [
+        "bd21ea5d4779097196c93b1d32714fe574aeb691",
+        "4d0131d40e982b6c5c4eb96a19af83de177bce45"
+      ],
+      "neon_candidate_rows_rejected": 4,
+      "neon_media_assets_created": 0,
+      "consumer_catalogue_images_added": 0,
+      "neon_queue_pending_discovery": 1195,
+      "neon_queue_stored_in_neon": 1,
+      "neon_published_at_set": 0
+    },
+    "main_release": {
+      "main_sha": "4d0131d40e982b6c5c4eb96a19af83de177bce45",
+      "pages_deployment_run": 49953123427,
+      "pages_deployment_result": "SUCCESS",
+      "live_pages_browser_run": 49953125151,
+      "live_pages_browser_result": "SUCCESS",
+      "visual_audit_status_commit": "ee26fdaf5a4233518f2d886f9ae92d1c0d23a1e6",
+      "manual_rejection_status_commit": "ee26fdaf5a4233518f2d886f9ae92d1c0d23a1e6",
+      "aggregator_fix_commit": "80952d693a9de52a13e08f224990e3349f1c8b67",
+      "canary_regression_test_commit": "a69cacbde8fe99bc5b7cd35d9dbb670ea746866b",
+      "exact_main_preflight_run": 49953099754,
+      "exact_main_preflight_result": "SUCCESS"
+    },
+    "previous_hindi_release": {
+      "pr": 46,
       "merge_sha": "0134a520e88f6dfadd727a5872613552f1827af3",
-      "branch_qa_run": 49858858219,
-      "branch_qa_result": "180_PASSED_0_FAILED_PLUS_6_LIVE_CRITICAL_TESTS_PASSED",
-      "branch_test_commit": "14555a7a77483fdc7bceb9cf7d80e3d7e2929221"
-    },
-    "premerge_main_regression_fix": {
-      "fix_commit": "aff41c138c1f808c3949e5dfbdeb18b41e9893e8",
-      "source_run": 49858054625,
-      "source_result": "178_PASSED_0_FAILED_PLUS_6_WEBKIT_SMOKE_PASSED",
-      "pages_deployment_run": 49858050849,
-      "pages_deployment_result": "SUCCESS",
-      "live_pages_run": 49858054554,
-      "live_pages_result": "SUCCESS"
-    },
-    "postmerge_main": {
-      "tested_sha": "0134a520e88f6dfadd727a5872613552f1827af3",
-      "pages_deployment_run": 49863948004,
-      "pages_deployment_result": "SUCCESS",
-      "source_browser_run": 49863950071,
-      "source_browser_status": "IN_PROGRESS_AT_CHECKPOINT",
-      "live_pages_browser_run": 49863950042,
-      "live_pages_browser_status": "IN_PROGRESS_AT_CHECKPOINT"
+      "source_backed_descriptions": 9,
+      "research_pending": 1185,
+      "needs_review": 2,
+      "evidence_urls": 10
     },
     "production_ready": false
   },
@@ -1594,12 +1641,13 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-16",
+  "last_updated": "2026-12-17",
   "next": [
-    "Verify post-merge exact-main source and live Pages acceptance runs 49863950071 and 49863950042.",
-    "After post-merge QA succeeds, freeze and validate the first immutable 10-SKU image discovery cohort from the rule-covered PENDING_DISCOVERY set.",
-    "Integrate only exact product-ID image objects with preview-only provenance and test desktop/mobile/offline delivery.",
-    "Continue product-specific Hindi research for 1,185 pending and 2 needs-review descriptions."
+    "V2.9: harden visual QA against OCR false negatives with multipass OCR/crops and explicit rejection fixtures for the two observed branded images.",
+    "Suppress public preview image rendering while visual-brand or product-form review remains pending; keep review metadata and provenance visible.",
+    "Run a new 2-SKU retry canary using different sources only after exact-main preflight/visual QA tests pass.",
+    "Continue 1,185 pending and 2 needs-review Hindi product descriptions with product-specific official evidence.",
+    "Complete owner-led Android/iOS and screenreader acceptance."
   ],
   "pending_frontend_release": {
     "pr": 15,
@@ -2032,7 +2080,7 @@
     "canonical_continuity": "gramsetu/PROJECT-MASTER-CONTINUITY.md",
     "product_catalogue": "gramsetu/marketplace/catalogue-v0.5.json",
     "storefront_image_renderer": "gramsetu/marketplace/experience.js",
-    "current_main_sha": "0134a520e88f6dfadd727a5872613552f1827af3",
+    "current_main_sha": "4d0131d40e982b6c5c4eb96a19af83de177bce45",
     "neon": {
       "project_id": "wild-glitter-21378769",
       "project_name": "gramsetu-media-catalog",
@@ -2064,7 +2112,10 @@
       "description_needs_review": 2,
       "description_research_pending": 1185,
       "schema_migration_applied": true,
-      "service_record_excluded": true
+      "service_record_excluded": true,
+      "v28_rejected_candidate_rows": 4,
+      "v28_media_assets_created": 0,
+      "published_at_set": 0
     },
     "first_generated_concept": {
       "product_id": "MP-0005",
@@ -2078,28 +2129,29 @@
       "classification": "GENERATED_ILLUSTRATION",
       "disclosure": "Generic long-grain rice product-family concept; not proof of Chinnor cultivar, Balaghat origin, seller, batch or lot.",
       "neon_storage_upload": "OBJECT_LISTED_AND_PUBLIC_READ_QA_PASS",
-      "marketplace_publication": "STOREFRONT_MANIFEST_INTEGRATION_COMMITTED_AND_BROWSER_TESTED; QUEUE_PUBLISHED_AT_NULL",
+      "marketplace_publication": "STOREFRONT_MANIFEST_INTEGRATION_COMMITTED_AND_BROWSER_TESTED; CONCEPT_ONLY; QUEUE_PUBLISHED_AT_NULL",
       "blocker": "The object remains CONCEPT_ONLY; it is not a seller/lot photograph, rights-cleared or production-eligible. Queue published_at remains NULL."
     },
     "state": {
       "image_upload_bridge": "MP0005_OBJECT_LISTED; ANONYMOUS_GET_200; WEBP_SIGNATURE_720x540_7114_BYTES_SHA256_VERIFIED",
-      "photo_discovery": "NOT_STARTED_FOR_NEW_QUEUE; 1195_PENDING_DISCOVERY",
-      "generated_fallbacks": "ONE_SKU_AI_CONCEPT_STORED_AND_EXACT_ID_RENDERER_INTEGRATED; PREVIEW_ONLY",
+      "photo_discovery": "V28_10_SKU_COMPLETE; 2_RAW_CANDIDATES_MANUALLY_REJECTED; 8_NO_CLEAN_MATCH; 0_RETAINED; 1195_PENDING_DISCOVERY",
+      "generated_fallbacks": "ONE_MP0005_AI_CONCEPT_IN_NEON; CONCEPT_ONLY; NO_V28_ASSETS_RETAINED",
       "hindi_description_research": "9_SOURCE_BACKED_IN_MAIN; 2_NEEDS_REVIEW; 1185_RESEARCH_PENDING",
-      "product_media_manifest": "1196_EXACT_PRODUCT_IDS; ONE_NON_NULL_IMAGE_RECORD",
-      "marketplace_html_binding": "EXACT_ID_STOREFRONT_INTEGRATION_MERGED; OFFLINE_OPAQUE_CACHE_FIX_VERIFIED; POSTMERGE_QA_RUNNING",
+      "product_media_manifest": "1196_EXACT_PRODUCT_IDS; ONE_NON_NULL_IMAGE_OBJECT_MP0005",
+      "marketplace_html_binding": "MP0005_CONCEPT_EXACT_ID_PREVIEW; V28_REJECTED_CANDIDATES_REMOVED_FROM_PUBLIC_REVIEW_CATALOGUE; PAGES_DEPLOY_AND_LIVE_QA_PASS",
       "production_eligible": 0,
       "rights_cleared": 0,
       "seller_photo_verified": 0,
       "production_ready": false
     },
     "next_exact_execution": [
-      "Complete post-merge main source QA run 49863950071 and live Pages QA run 49863950042 on exact SHA 0134a520e88f6dfadd727a5872613552f1827af3.",
-      "Freeze a 10-SKU immutable cohort from the V2.6 rule-covered pending set only after rechecking Neon PENDING_DISCOVERY state, zero existing review assets, every SKU's explicit fail-closed product-form rule, rejected-source URL/title exclusions and unique scope.",
-      "Run isolated discovery and source QA for the 10-SKU cohort; no branding/text/watermarks, packaging or unrelated product images; retain source URLs, titles, hashes and outcome reason per candidate.",
-      "Upload only validated preview assets to Neon, reconcile exact product IDs, publish a review-only versioned delta manifest and verify the corresponding marketplace product cards and offline cache.",
-      "Continue product-specific Hindi research for the remaining 1,187 records (1,185 pending and 2 needs-review); never substitute generic category text.",
-      "Complete owner-led Android/iOS, TalkBack/VoiceOver and actual task acceptance; keep production_ready false."
+      "Harden the V7 OCR/visual quality gate with multipass Tesseract PSM 6/11/12, full image and overlapping crops, conservative confidence aggregation, and explicit reject-on-any brand/watermark/retail-label detection.",
+      "Add regression fixtures representing the observed failures: FOOD LIBRARY pouch/logo/text/nutrition panel on MP-0092 and repeated VISHALAM watermarks on MP-0133. Test the real worker gate with both fixtures; both must reject.",
+      "Change aggregation/public-gallery policy so unreviewed WEBP_READY candidates with visual_brand_status or product_form_status PENDING are not rendered as images in public candidate galleries. Keep metadata-only review cards or restricted artifacts until manual visual review passes.",
+      "Run exact-main preflight, JavaScript/Python syntax, image policy tests and the visual gate fixtures before a new 2-SKU canary drawn from retryable rejected/no-match SKUs with new, unique source evidence.",
+      "Only after all QA gates pass, send a fresh limited discovery attempt; manually review each full-resolution image before any preview embedding. Rights and seller verification remain separate approval gates.",
+      "Continue per-product Hindi research for 1,185 pending and 2 needs-review descriptions; preserve the nine source-backed entries.",
+      "Complete owner-led Android/iOS and TalkBack/VoiceOver acceptance. Keep production_ready=false."
     ],
     "guardrails": [
       "No brand name, logo, watermark, promotional text, label or unrelated product in visual assets.",
@@ -2147,7 +2199,8 @@
       "verified": true
     },
     "decisions": [
-      "2026-12-16: PR46 merged at 0134a520; source-backed Hindi descriptions, evidence links and description states now in main. Post-merge QA is still running."
+      "2026-12-16: PR46 merged at 0134a520; source-backed Hindi descriptions, evidence links and description states now in main. Post-merge QA is still running.",
+      "2026-12-17: V28 10-SKU discovery completed 10/10 shards; two WebP candidates failed full-resolution visual audit due visible branding/retail packaging. Both were removed from public preview and source exclusions were added. No new Neon media assets were created."
     ]
   },
   "neon_media_manifest": {
@@ -2181,15 +2234,15 @@
       "description_copy_branch_qa_result": "180_SOURCE_PASSED_PLUS_6_LIVE_CRITICAL_PATH_TESTS_PASSED"
     },
     "qa": {
-      "tested_sha": "0134a520e88f6dfadd727a5872613552f1827af3",
-      "pages_deployment_run": 49863948004,
+      "tested_sha": "4d0131d40e982b6c5c4eb96a19af83de177bce45",
+      "pages_deployment_run": 49953123427,
       "pages_deployment_result": "SUCCESS",
-      "source_browser_run": 49863950071,
-      "source_browser_status": "IN_PROGRESS_AT_CHECKPOINT",
-      "live_pages_browser_run": 49863950042,
-      "live_pages_browser_status": "IN_PROGRESS_AT_CHECKPOINT"
+      "source_browser_run": 49953099754,
+      "source_browser_status": "PREFLIGHT_SUCCESS_ON_ee26fdaf5a4233518f2d886f9ae92d1c0d23a1e6",
+      "live_pages_browser_run": 49953125151,
+      "live_pages_browser_status": "SUCCESS_ON_4d0131d40e982b6c5c4eb96a19af83de177bce45"
     },
-    "interpretation": "MP-0005 is an AI-generated concept illustration, not an exact cultivar, seller or lot photograph. The public object read/byte integrity gate passed; the queue published_at remains NULL and it is not rights-cleared or production-eligible. Remaining 1,195 media tasks stay pending.",
+    "interpretation": "MP-0005 remains one public-read verified AI-generated concept with queue published_at NULL. V28 two generated WebP candidates were manually rejected for visible branding/retail packaging and removed from public preview. No rights-cleared/seller-verified/production-eligible images exist from V28.",
     "description_release": {
       "pull_request": 46,
       "merge_sha": "0134a520e88f6dfadd727a5872613552f1827af3",
@@ -2210,6 +2263,28 @@
       "research_pending": 1185,
       "needs_review": 2,
       "evidence_url_count": 10
+    },
+    "v28_canary": {
+      "run_id": 49952082323,
+      "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V28-10SKU-20261217.json",
+      "requested_skus": 10,
+      "shards_completed": 10,
+      "shards_total": 10,
+      "shards_failed": 0,
+      "missing_shard_skus": 0,
+      "automated_candidates": 2,
+      "manual_visual_rejected": 2,
+      "retained_candidates": 0,
+      "no_clean_match": 8,
+      "rejected_candidate_rows_neon": 4,
+      "media_assets_created": 0,
+      "queue_published_at_set": 0,
+      "image_rejected_ids": [
+        "MP-0092",
+        "MP-0133"
+      ],
+      "final_policy_result": "No V28 image retained or promoted; both SKUs retryable with different sources."
     }
-  }
+  },
+  "last_updated_at": "2026-12-17T07:45:00+05:30"
 }
