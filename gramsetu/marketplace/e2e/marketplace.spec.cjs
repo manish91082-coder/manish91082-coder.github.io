@@ -740,7 +740,8 @@ test("all quarantined originals remain audit-only and every fallback retains dis
       missingProducts:index.summary && index.summary.public_products_without_any_candidate
     };
   });
-  expect(audit.quarantineCount).toBe(51);
+  expect(audit.quarantineCount).toBe(52);
+  expect(audit.quarantineUnique).toBe(52);
   expect(audit.activeQuarantineOverlap.sort()).toEqual(audit.revalidatedSourcePaths.slice().sort());
   expect(audit.revalidatedSourcePaths).toHaveLength(12);
   expect(audit.legacyFallbacks).toHaveLength(48);
