@@ -321,7 +321,7 @@ def main() -> int:
     output_dir.mkdir(parents=True, exist_ok=True)
     results = []
     for record in records:
-        if record.get("image_kind") == "EXACT_SKU_PHOTO_PREVIEW":
+        if record.get("image_kind") == "EXACT_SKU_PHOTO_PREVIEW" or record.get("image_candidate"):
             results.append(normalize_one(record, repo_root, output_dir))
         elif record.get("image_kind") == "AI_CONCEPT":
             results.append({

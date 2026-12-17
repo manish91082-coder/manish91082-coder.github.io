@@ -60,6 +60,7 @@ def main():
     functions = {node.name for node in tree.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))}
     assert {"ocr_text_tokens","normalize_one","main"}.issubset(functions)
     source = WORKER.read_text(encoding="utf-8")
+    assert 'record.get("image_kind") == "EXACT_SKU_PHOTO_PREVIEW" or record.get("image_candidate")' in source
     spec = importlib.util.spec_from_file_location("gramsetu_image_normalizer", WORKER)
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
