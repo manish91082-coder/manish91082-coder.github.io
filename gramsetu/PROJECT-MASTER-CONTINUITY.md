@@ -1351,3 +1351,74 @@ MP-0005's public object has an independently passing anonymous GET/WebP integrit
 2. Keep CRAFT-0035/0078 as honest illustration placeholders until a new browser-decodable product-only photograph passes exact form, visible-brand and rights review. Do not restore the decode-rejected binary or use the legacy preview asset without fresh validation.
 3. Keep MP-0092/MP-0133 pending after V30 NO_CLEAN_MATCH. Do not repeat V30 or recycle rejected evidence; select other fresh SKUs only through the zero-history and explicit SKU-form preflight.
 4. Continue product-specific Hindi research and owner-led physical Android/iOS and TalkBack/VoiceOver acceptance. Keep `production_ready=false`.
+
+## 45. 17 December 2026 — V31 fresh zero-history 10-SKU discovery completed; V7 review-only publication integrity repaired
+
+### Canonical repository and governing state
+- Repository: `manish91082-coder/manish91082-coder.github.io`, branch `main`; all project writes in this checkpoint were confined to canonical `gramsetu/` and `scripts/` paths.
+- Master status advanced to `0.5.32`; `production_ready=false`.
+- `gramsetu/index.html` remains the existing image-operations dashboard. It was not redesigned or overwritten. It consumes `gramsetu/status.json` dynamically.
+- Consumer storefront stays isolated under `gramsetu/marketplace/`. No candidate from V31 was added to the consumer product image manifest or storefront.
+- The historical `gramsetu/CONTINUITY.md` remains an old 10 December snapshot. This master continuity document is canonical.
+
+### Fresh cohort selection and fail-closed gate
+- Rejected the old V2.6 prepared 50-SKU scope as stale for a new wave: all 50 IDs had historical candidate rows in Neon, although their queue status remained pending. No V2.6 dispatch/retry was performed.
+- Cross-checked current Neon queue, candidates, media assets and selected-scope history, the 1,110-SKU legacy manifest, V8–V16 manifests, strategy-canary history and `AUTO-RETRY-STATE.json` legacy/strategy attempt counters.
+- Frozen V31 manifest: `gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V31-10SKU-20261217.json`; commit `7ad4611426824cab0415a4d24f63a54e97005c8f`.
+- Ten IDs, all verified at selection time as `PENDING_DISCOVERY`, zero candidate rows, zero media-assets rows, zero selected-scope rows and zero prior attempt entries:
+  - Crafts: `CRAFT-0025` Budhni lacquer-turned wooden toy; `CRAFT-0026` Budhni lacquer spinning top/lattu; `CRAFT-0042` handmade clay diya set.
+  - Textiles: `CRAFT-0016` Chanderi handloom saree; `CRAFT-0008` Bagh print dupatta/stole.
+  - Produce: `MP-0001` Agar Malwa orange; `MP-0034` Panna gooseberry/aonla.
+  - Cow-based products: `KBR-02-002` dried cow-dung cakes; `KBR-02-003` cow-dung fuel logs/go-kashth; `KBR-02-014` cow-dung seed/seedling pot.
+- Added ten exact positive/negative physical-form rules to `V24-PRODUCT-FORM-RULES.json`: 91 existing rules retained, 101 total; fail-closed remains true. Updated the regression test to freeze exact V31 membership, zero-history assertions, 10/10 rule coverage and no-preseed/source reuse.
+- V31 strategy `OPENVERSE-COMMONS-V2.7`; no preseed candidates, no automatic approval, no public image promotion, one discovery attempt per SKU.
+
+### Execution and exact result
+- V7 exact-main preflight on dispatch SHA `1e6500913833cd3aceaef804837e798e27182ccc`: run `49988791568`, SUCCESS.
+- Targeted image factory run `49988791608`: [GitHub Actions run](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49988791608).
+- Prepare succeeded; all ten discovery jobs succeeded; ten of ten reports reconciled; no failed or missing shard; incremental Neon shard sync and final aggregate Neon sync succeeded; race-safe Git publication succeeded.
+- Aggregate summary: 10 requested; 1 retained remote candidate; 9 `NO_CLEAN_MATCH`; zero source-QA rejects; zero worker failures; zero production-eligible images.
+- Product-specific outcomes:
+  - `CRAFT-0016`: one retained candidate from an IndiaMART Chanderi saree listing. Source title and URL were captured; source licence/creator fields were empty. OCR token list was empty, but this is not sufficient to approve branding or product form.
+  - `CRAFT-0008`: five candidates reached prefiltering; two timed out during OCR/download and three failed OCR text screening. No retained candidate.
+  - `MP-0034`: one candidate failed OCR because the image contained delivery/overlay text.
+  - Other six IDs returned no clean match after identity, source, form, duplicate and image-URL filters.
+- V31 final Pages deployment run `49989174135`: SUCCESS on gallery/status commit `fb08f932c21d8faf85a604d4a9188d5a53558508`.
+- Live browser QA for the latest review-only publication fix was not yet terminal at this checkpoint. Do not transfer the older 34/34 result on SHA `c7e3b3b...` to this newer commit.
+
+### CRAFT-0016 evidence and publication semantics
+- Candidate IDs `4508` and `4509` both relate to the same IndiaMART source and the same converted WebP SHA-256 `8764353483addf9c020e8697ec50d03e26e781f559e41647a81f10e1b35ca6d9`, dimensions 500×500.
+- Candidate `4508` is `REMOTE_CANDIDATE`; it incorrectly has `public_object_key=source:<source-image-url>`. A source URL is not a Neon object key.
+- Candidate `4509` is `WEBP_READY`; it incorrectly has a GitHub Pages URL/object key under `runs/49988791608/gallery/images/CRAFT-0016.webp`. The GitHub Contents API returned 404 for that path. The converted binary was uploaded only as a short-lived GitHub Actions visual-review evidence artifact, not committed to Pages and not a public object.
+- Both records remain brand `PENDING`, product form `PENDING`, rights `UNKNOWN`; no human approval, no `gramsetu_media_assets` record, no object in the product bucket, no product queue object key/public URL, no `published_at`.
+- The V31 gallery page is metadata-only. It shows CRAFT-0016, source evidence and the explicit statement that the image thumbnail is suppressed pending full-resolution visual review. No image thumbnail is served.
+- Important schema/evidence correction: the run's root `published` array was historically the aggregator's retained-candidate collection, not a claim of public binary publication. The V31 result file was corrected: per-item `published=false`, `metadata_record_published=true`, `publication_status=METADATA_ONLY_REVIEW_RECORD`, `public_image_url=null`, `public_gallery_image=false`; root semantics explicitly say metadata-only. Public candidate binaries and consumer embeds are both zero.
+- The separate Zero-Cost Autonomous Retry Dispatcher run `49989181528` succeeded without dispatch; its job logged `Retry dispatcher enabled: False`. The historical retry trigger remains paused/disabled.
+
+### V7 publication/synchronization integrity fix
+- Root cause: the prior final Neon sync inferred a GitHub Pages WebP URL and object key from a local short-lived run artifact. The shard sync also wrote `source:<url>` as a pseudo-object key. This created a false public pointer and a duplicate candidate row for CRAFT-0016.
+- Patched `scripts/gramsetu_sync_v7_neon.py` at commit `d9c0a0e018652197ac0fa92c4c60319bf02c1358`: source-image URL remains the candidate identity; no public object key is created for review-only binaries; conflict-upsert updates review state; only Git-tracked Pages images count as public hosted files; untracked short-lived workflow output is excluded.
+- Patched `scripts/gramsetu_sync_v7_shard_neon.py` at commit `398774d9003fea1358d6eb20b632f955956e168b`: no `source:` pseudo-object key; conflict update clears any stale object key and carries candidate review state.
+- Patched `scripts/gramsetu_parallel_wave_aggregate_v7.py` at commit `35d01dcfd25c2d6afe8b3eb1de0582f4a58b1661`: each candidate explicitly has `published=false`, `metadata_record_published=true`, `public_image_url=null`, `public_gallery_image=false`, and `consumer_catalogue_embedded=false`; result summary explicitly reports metadata-only review gallery, zero public binaries and zero consumer embeds.
+- Added regression assertions to `scripts/test_gramsetu_product_form_gate_v24.py`, commit `8b3b83677a8f81af46f43a185d0434641dd4b507`. These tests reject source pseudo-keys, false Pages URLs, use of untracked gallery binaries in public counts, and misleading `published=true` candidate state.
+- Exact-main preflight run `49990184729` was in progress at the last check. The subsequent documentation commits may trigger another preflight and Pages deployment. Confirm terminal run status before claiming QA complete.
+- These are code corrections for future waves. No direct Neon write was performed to alter the two existing CRAFT-0016 candidate rows.
+
+### Live Neon reconciliation at V31 completion
+- Queue: 1,196 records; 1,195 `PENDING_DISCOVERY`; one MP-0005 `STORED_IN_NEON` concept object; zero `PUBLISHED_TO_MARKETPLACE`; zero non-null queue `published_at`.
+- All ten V31 product queue rows remained `PENDING_DISCOVERY`, with null object key, public URL and published timestamp.
+- V31 inserted no `gramsetu_media_assets` rows.
+- Candidate ledger at reconciliation: `HTML_EMBEDDED` 134 rows / 81 unique SKUs; `PENDING` 32 / 23; `REJECTED` 800 / 385; `REMOTE_CANDIDATE` 1,027 / 632; `WEBP_READY` 858 / 574.
+- `gramsetu_media_assets`: 102 records; all `preview_only=true`; all `rights_status=PENDING_REVIEW`; zero rights PASS. Historical `seller_photo_verified` and `html_embedded` boolean flags are not permission or production approval.
+- Hindi description states: 9 source-backed, 2 need review, 1,185 research pending.
+- MP-0005 remains the only product queue row with a stored object. It remains an AI-generated concept, not seller or lot photography, and remains `CONCEPT_ONLY`.
+
+### Current source-of-truth and next exact execution point
+1. Run/confirm exact-main preflight and deployed-origin browser QA for the V7 publication-integrity code. The test must pass on the exact current SHA; older QA runs are not substitutes.
+2. Manually inspect the CRAFT-0016 full-resolution evidence artifact while it remains available. Verify exact product form, product-only composition and visible-brand/text state. Obtain commercial licence evidence or seller/creator permission before any rights status change. The IndiaMART listing is not itself proof of reusable image rights.
+3. Correct the existing Neon rows `4508` and `4509` only after explicit, scoped approval for those exact records. Desired semantics: one source-identity candidate, no public object key, no non-existent Pages URL, and no media-assets/queue publication record. Do not invent object URLs.
+4. Keep the other nine V31 products pending after their single discovery attempt. No same-source retry and no reuse of rejected source URLs, titles, image hashes or previous preseed candidates. Conduct fresh product-owner/source research before selecting any new scope.
+5. Continue the exact-SKU 1,196-row media manifest from Neon queue records only. Only a verified object in the approved bucket or a committed, decoded and QA-cleared asset can be represented as hosted. Keep AI concept provenance/disclosure intact.
+6. No new bulk wave or autonomous retry dispatcher until the patched preflight, Neon reconciliation, gallery semantics, deployed Pages state and live browser checks are all reconciled.
+7. Continue Hindi description research and owner-led mobile/accessibility acceptance. Keep rights-cleared, seller-photo verified, published images and production-eligible images at zero unless evidence and human review independently establish otherwise.
+8. Maintain `production_ready=false`; no production commerce launch is implied by static demo, passing source tests, worker success or Pages deployment.
