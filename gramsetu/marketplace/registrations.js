@@ -406,21 +406,36 @@ function operatingStep(kind, districts) {
 }
 
 function documentStep(config) {
-  return '<div class="gs-reg-full gs-reg-note"><b>अभी कोई file upload नहीं होगा।</b> यह सूची केवल बताती है कि आगे सुरक्षित verification में कौन-सा प्रमाण माँगा जा सकता है। Aadhaar, PAN नंबर, बैंक नंबर या दस्तावेज़ यहाँ न लिखें।</div>' +
-    choiceGroup("कौन-से प्रमाण आगे उपलब्ध करा सकेंगे?", "documents_available", config.documents, false, "लागू न होने वाले दस्तावेज़ न चुनें। कोई file इस demo में जमा नहीं होती।") +
+  var stagingMode = isBackendStagingEnabled();
+  var note = stagingMode
+    ? '<div class="gs-reg-full gs-reg-note"><b>Staging में कोई file upload नहीं होगी।</b> केवल काल्पनिक test data दें। Aadhaar, PAN, बैंक नंबर, असली निजी पता या दस्तावेज़ यहाँ न लिखें।</div>'
+    : '<div class="gs-reg-full gs-reg-note"><b>अभी कोई file upload नहीं होगा।</b> यह सूची केवल बताती है कि आगे सुरक्षित verification में कौन-सा प्रमाण माँगा जा सकता है। Aadhaar, PAN नंबर, बैंक नंबर या दस्तावेज़ यहाँ न लिखें।</div>';
+  return note +
+    choiceGroup("कौन-से प्रमाण आगे उपलब्ध करा सकेंगे?", "documents_available", config.documents, false, stagingMode ? "केवल test विकल्प; कोई file upload नहीं।" : "लागू न होने वाले दस्तावेज़ न चुनें। कोई file इस demo में जमा नहीं होती।") +
     field("जो प्रमाण अभी उपलब्ध नहीं हैं, उनकी स्थिति", "documents_pending_notes", "textarea", null, "वैकल्पिक: कौन-सा प्रमाण बाद में जुटाना होगा", false, 'maxlength="900"') +
     field("क्या किसी लाइसेंस / अनुमति की लागू होने की स्थिति स्पष्ट करनी है?", "compliance_questions", "textarea", null, "लागू हो तो प्रश्न लिखें; actual license number न लिखें", false, 'maxlength="900"');
 }
 
 function reviewStep() {
-  return '<div class="gs-reg-full gs-reg-note"><b>आवेदन जमा करने से पहले जाँचें।</b> यह केवल local preview है; कोई वास्तविक registration request, account, territory assignment या seller approval नहीं बनेगा।</div>' +
+  var stagingMode = isBackendStagingEnabled();
+  var intro = stagingMode
+    ? '<div class="gs-reg-full gs-reg-note"><b>Neon development branch में test intake जमा होगा।</b> ऊपर staging account में sign in होना जरूरी है। केवल काल्पनिक जानकारी भेजें। इससे कोई verified organisation, seller listing, territory, public profile या order नहीं बनेगा।</div>'
+    : '<div class="gs-reg-full gs-reg-note"><b>आवेदन जमा करने से पहले जाँचें।</b> यह केवल local preview है; कोई वास्तविक registration request, account, territory assignment या seller approval नहीं बनेगा।</div>';
+  var notice = stagingMode ? "GRAMSETU-REGISTRATION-PRIVACY-1.0" : "GRAMSETU-REGISTRATION-DEMO-1.1";
+  var processingText = stagingMode
+    ? "मैं सहमति देता/देती हूँ कि यह काल्पनिक test application और चुने गए form fields isolated GramSetu Neon development database में test के लिए store हों। कोई file upload नहीं होगी। *"
+    : "मैं समझता/समझती हूँ कि भविष्य में वास्तविक आवेदन के लिए अलग privacy notice पढ़कर, उद्देश्य और retention समझकर सहमति देनी होगी। यह demo consent वास्तविक data processing शुरू नहीं करता। *";
+  var accuracyText = stagingMode
+    ? "मैं पुष्टि करता/करती हूँ कि मैंने केवल काल्पनिक test जानकारी दी है और कोई वास्तविक पहचान या वित्तीय दस्तावेज़ नहीं जोड़ा। *"
+    : "मैं पुष्टि करता/करती हूँ कि demo preview में दर्ज जानकारी काल्पनिक है और भविष्य के वास्तविक आवेदन में सही जानकारी देने की जिम्मेदारी मेरी होगी। *";
+  return intro +
     '<div class="gs-reg-review" data-gs-reg-review aria-live="polite"><strong>Preview अभी तैयार नहीं है</strong><p>पिछले चरणों की जानकारी भरकर आगे आएँ।</p></div>' +
-    '<label class="gs-reg-consent"><input type="checkbox" name="consent_application_processing" value="GRANTED" required><span>मैं समझता/समझती हूँ कि भविष्य में वास्तविक आवेदन के लिए अलग privacy notice पढ़कर, उद्देश्य और retention समझकर सहमति देनी होगी। यह demo consent वास्तविक data processing शुरू नहीं करता। *</span></label>' +
-    '<label class="gs-reg-consent"><input type="checkbox" name="consent_accuracy_declaration" value="GRANTED" required><span>मैं पुष्टि करता/करती हूँ कि demo preview में दर्ज जानकारी काल्पनिक है और भविष्य के वास्तविक आवेदन में सही जानकारी देने की जिम्मेदारी मेरी होगी। *</span></label>' +
+    '<label class="gs-reg-consent"><input type="checkbox" name="consent_application_processing" value="GRANTED" required><span>' + processingText + '</span></label>' +
+    '<label class="gs-reg-consent"><input type="checkbox" name="consent_accuracy_declaration" value="GRANTED" required><span>' + accuracyText + '</span></label>' +
     '<label class="gs-reg-consent"><input type="checkbox" name="consent_approval_boundary" value="ACKNOWLEDGED" required><span>मैं समझता/समझती हूँ कि आवेदन करने से seller verification, origin approval, franchise territory, partner approval या delivery assignment अपने आप स्वीकृत नहीं होता। *</span></label>' +
     '<label class="gs-reg-consent optional"><input type="checkbox" name="consent_contact_followup" value="GRANTED"><span>आवेदन चालू होने पर मैं स्थिति संबंधी संपर्क / सूचना प्राप्त करना चाहूँगा/चाहूँगी। यह वैकल्पिक है।</span></label>' +
     '<label class="gs-reg-consent optional"><input type="checkbox" name="consent_public_profile" value="GRANTED"><span>भविष्य में स्वीकृत सार्वजनिक प्रोफ़ाइल दिखाने का विकल्प अलग से प्राप्त करना चाहूँगा/चाहूँगी। अभी कोई public profile प्रकाशित नहीं होगी।</span></label>' +
-    '<input type="hidden" name="notice_version" value="GRAMSETU-REGISTRATION-DEMO-1.1">';
+    '<input type="hidden" name="notice_version" value="' + notice + '">';
 }
 
 function buildStepFields(kind, districts) {
