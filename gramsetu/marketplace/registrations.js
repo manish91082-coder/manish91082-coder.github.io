@@ -1109,7 +1109,7 @@ function fillDemoDataPanel(form, panel) {
   updateConditionalRequirements(form);
 }
 function fillDemoData(form, currentOnly) {
-  if (!form || !isBackendStagingEnabled()) return;
+  if (!form || !isRegistrationDraftMode()) return;
   if (!stagingDraftUserId()) {
     stagingDraftStatus(form,"पहले Neon staging account में login करें; फिर demo data भरें।",true);
     return;
