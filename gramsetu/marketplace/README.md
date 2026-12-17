@@ -419,3 +419,27 @@ PR #47 remains draft and unmerged. Source-browser QA is not deployed-origin QA: 
 ## Neon dev behavioural check — 17 December 2026
 
 A rollback-only synthetic test on the isolated `marketplace-schema-dev` branch passed: registration RPC submission, idempotency replay, applicant-only visibility, `VERIFIER` access, append/read review event, direct-write denial, anonymous-read denial and review-event UPDATE/DELETE denial. The transaction was fully rolled back and counts returned to zero. This is database behavioural evidence, not email OTP evidence or real-user acceptance. Email OTP still needs an authorised QA mailbox. Production remains disabled and untouched.
+
+
+
+
+
+## 2026-12-17 Neon Auth staging incident: diagnosis and correction
+
+**Observed UI error:** `Failed to retrieve user session` in the staging auth status banner after account creation/login. The screenshot's six-digit OTP is treated as exposed and must not be reused; request a fresh code for the next owner test.
+
+**Root cause:** `backend.js` imported `@neon/neon-js@0.10.3/supabase`. The Supabase compatibility adapter calls Better Auth `signUp.email()` and then insists on immediately retrieving a session. This branch has mandatory email verification, so a newly registered user is not supposed to have a session until the verification step is complete. The adapter converted this expected pending-verification state into `Failed to retrieve user session`. The old `verifyOtp({ type: "email" })` mapping was also the passwordless email-OTP sign-in path, not the signup email-verification API.
+
+**Feature-branch correction committed:**
+- Import the default/native Better Auth client from `https://esm.sh/@neon/neon-js@0.10.3` rather than the `/supabase` subpath.
+- Use `auth.signUp.email({ email, password, name })`; signup success does not require an immediate authenticated session.
+- Use `auth.emailOtp.verifyEmail({ email, otp })` for the sign-up verification code.
+- Use `auth.signIn.email({ email, password })` for password login.
+- Normalize `getSession()` as the native `{ user, session }` object, rather than expecting the Supabase nested session shape.
+- Add a Playwright regression assertion for the native auth adapter, correct OTP verification method and session shape.
+
+**Commits:** implementation `f8b477fe674d91d30c7bd3f4792b6a649cc4a361`; regression test `d962e2ebd3a212657cf4ac13fd29baa91dc4086c`. These are isolated feature-branch commits only. PR #47 remains draft/unmerged and production `main` is unchanged.
+
+**Configuration findings:** Neon Auth's exact stable Vercel origin was already trusted; email/password sign-up and required OTP verification are enabled. The auth endpoint's last-24-hour log query returned no records. Neon uses its shared mail provider (`auth@mail.myneon.app`). The provider's administrative test-email endpoint explicitly rejects the shared provider with `INVALID_EMAIL_PROVIDER_TYPE`; that test endpoint is unsupported and does not establish a mail-delivery failure or prove an OTP reached the mailbox. Actual owner mailbox delivery and browser verification remain pending.
+
+**Verification state:** Neon development branch only; registration tables remain empty (0 intake, 0 review-event rows). Real OTP, login/session restoration and fictional registration submission still require an owner-driven browser test after the Preview serves the patched commit. Never ask for or record the password or OTP. Do not submit real personal, identity, bank or document data. Production Neon remains untouched and `production_ready=false`.
