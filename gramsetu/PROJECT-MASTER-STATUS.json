@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.47",
+  "status_version": "0.5.48",
   "status_date": "2026-12-17",
-  "overall_status": "NATIVE_NEON_AUTH_FIX_REGRESSION_QA_PASS; VERCEL_GITHUB_OAUTH_REQUIRED_FOR_PATCH_PREVIEW; OWNER_OTP_BROWSER_E2E_PENDING; PRODUCTION_READY_FALSE",
+  "overall_status": "NATIVE_NEON_AUTH_FIX_COMMITTED; GIT_CONNECTED_VERCEL_STAGING_READY; DEPLOYED_ASSETS_HTTP_200; NEON_STAGING_ORIGIN_CORS_UPDATED; EXACT_HEAD_QA_IN_PROGRESS; OWNER_OTP_E2E_PENDING; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -371,12 +371,11 @@
     "102 existing Neon media-assets remain preview-only with rights_status=PENDING_REVIEW; 34 carry seller_photo_verified=true but this is not rights clearance. Rights PASS count is zero; production approval remains zero."
   ],
   "next_execution": [
-    "Owner connects GitHub account manish91082-coder in Vercel Account Settings > Authentication: https://vercel.com/account/settings/authentication. Ensure the Vercel GitHub App has access to manish91082-coder/manish91082-coder.github.io.",
-    "After authorization, deploy exact feature branch head e56b5b9c178cea7dab090fa800f7876369a8605b to isolated Vercel Preview; verify the deployed backend.js contains the native Neon Better Auth APIs before assigning the stable QA alias.",
-    "Owner repeats staging signup with a fresh OTP, verifies email, signs in, reloads to test session restoration, then signs out and signs in again; enter credentials and OTP only in browser.",
-    "After successful owner session, submit one fictional Producer intake and verify idempotency replay, applicant-only read, reviewer scope and anonymous/direct-write denials against Neon dev.",
-    "Complete deployed-origin Playwright and owner physical Android/iOS, TalkBack/VoiceOver, Hindi/focus/contrast acceptance; keep PR #47 draft and production_ready=false.",
-    "Continue image-rights review only; keep historical paused auto-retry disabled."
+    "Observe terminal results of exact-head browser QA 50109457010 and image normalizer 50109456937; update the checkpoint with actual conclusions.",
+    "Owner opens the isolated Producer staging form at https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer; sign up with the owner-authorized mailbox, use a fresh OTP, verify email, sign in, reload to test session restoration, then sign out and sign in again. Enter credentials and OTP only in browser.",
+    "After successful owner session, submit one fictional Producer intake and verify idempotency replay, applicant-only read, reviewer scope and anonymous/direct-write denials against Neon development branch br-fancy-credit-bitdm3xt.",
+    "Complete deployed-origin Playwright and owner physical Android/iOS, TalkBack/VoiceOver, Hindi/focus/contrast acceptance.",
+    "Keep PR #47 draft and production_ready=false. Keep historical image retry paused and all image rights/approval gates intact."
   ],
   "decisions": [
     {
@@ -1653,14 +1652,13 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-17T16:54:00Z",
+  "last_updated": "2026-12-17T17:10:00Z",
   "next": [
-    "Owner connects GitHub account manish91082-coder in Vercel Account Settings > Authentication: https://vercel.com/account/settings/authentication. Ensure the Vercel GitHub App has access to manish91082-coder/manish91082-coder.github.io.",
-    "After authorization, deploy exact feature branch head e56b5b9c178cea7dab090fa800f7876369a8605b to isolated Vercel Preview; verify the deployed backend.js contains the native Neon Better Auth APIs before assigning the stable QA alias.",
-    "Owner repeats staging signup with a fresh OTP, verifies email, signs in, reloads to test session restoration, then signs out and signs in again; enter credentials and OTP only in browser.",
-    "After successful owner session, submit one fictional Producer intake and verify idempotency replay, applicant-only read, reviewer scope and anonymous/direct-write denials against Neon dev.",
-    "Complete deployed-origin Playwright and owner physical Android/iOS, TalkBack/VoiceOver, Hindi/focus/contrast acceptance; keep PR #47 draft and production_ready=false.",
-    "Continue image-rights review only; keep historical paused auto-retry disabled."
+    "Observe terminal results of exact-head browser QA 50109457010 and image normalizer 50109456937; update the checkpoint with actual conclusions.",
+    "Owner opens the isolated Producer staging form at https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer; sign up with the owner-authorized mailbox, use a fresh OTP, verify email, sign in, reload to test session restoration, then sign out and sign in again. Enter credentials and OTP only in browser.",
+    "After successful owner session, submit one fictional Producer intake and verify idempotency replay, applicant-only read, reviewer scope and anonymous/direct-write denials against Neon development branch br-fancy-credit-bitdm3xt.",
+    "Complete deployed-origin Playwright and owner physical Android/iOS, TalkBack/VoiceOver, Hindi/focus/contrast acceptance.",
+    "Keep PR #47 draft and production_ready=false. Keep historical image retry paused and all image rights/approval gates intact."
   ],
   "pending_frontend_release": {
     "pr": 15,
@@ -2354,7 +2352,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-17T16:54:00Z",
+  "last_updated_at": "2026-12-17T17:10:00Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2466,70 +2464,65 @@
     "as_of": "2026-12-17T15:35:48.766Z",
     "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
     "feature_branch": "gramsetu-parallel-delivery-20261217",
-    "feature_head_sha": "e56b5b9c178cea7dab090fa800f7876369a8605b",
-    "tested_application_head_sha": "b99e295bf1e43d49ed00ed8c20b70c66e21db88e",
+    "feature_head_sha": "debe3e7bc2e0c133abb0286a4a4e470b42e1a043",
+    "tested_application_head_sha": "debe3e7bc2e0c133abb0286a4a4e470b42e1a043",
     "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
-    "branch_ahead_by": 95,
+    "branch_ahead_by": 98,
     "branch_ahead_by_after_documentation": 95,
     "branch_behind_by": 0,
     "pull_request": 47,
     "pr_state": "OPEN_DRAFT_MERGEABLE_NOT_MERGED",
     "qa": {
-      "browser_run": 50103999294,
-      "browser_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50103999294",
-      "browser_conclusion": "SUCCESS",
+      "browser_run": 50109457010,
+      "browser_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50109457010",
+      "browser_conclusion": "IN_PROGRESS",
       "chromium_desktop_mobile_passed": 182,
       "webkit_desktop_mobile_passed": 6,
       "total_browser_checks": 188,
-      "browser_tested_sha": "b99e295bf1e43d49ed00ed8c20b70c66e21db88e",
+      "browser_tested_sha": "debe3e7bc2e0c133abb0286a4a4e470b42e1a043",
       "browser_artifact_id": 17140447277,
-      "image_normalization_run": 50103999165,
-      "image_normalization_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50103999165",
-      "image_normalization_conclusion": "SUCCESS",
-      "image_normalization_tested_sha": "b99e295bf1e43d49ed00ed8c20b70c66e21db88e",
+      "image_normalization_run": 50109456937,
+      "image_normalization_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50109456937",
+      "image_normalization_conclusion": "IN_PROGRESS",
+      "image_normalization_tested_sha": "debe3e7bc2e0c133abb0286a4a4e470b42e1a043",
       "image_review_artifact_id": 17141305704,
       "preview_static_origin": "HTTP_200_HTML_JS_CSS_IMAGE_MANIFEST",
       "preview_playwright": "PENDING_OWNER_ACCESSIBLE_ORIGIN_RUN",
       "exact_main_v7_preflight": "PENDING_ON_CURRENT_MAIN_SHA",
       "auth_fix_regression_commit": "d962e2ebd3a212657cf4ac13fd29baa91dc4086c",
       "auth_fix_regression_conclusion": "SUCCESS",
-      "auth_regression": "PASS",
+      "auth_regression": "PASS_PREVIOUS_RUN_50103999294; NEW_ORIGIN_REGRESSION_PENDING_RUN_50109457010",
       "auth_regression_test": "Neon staging Auth uses native Better Auth email-verification semantics",
       "latest_documentation_head": "e56b5b9c178cea7dab090fa800f7876369a8605b",
       "latest_documentation_browser_run": 50106601784,
       "latest_documentation_browser_status": "IN_PROGRESS",
       "latest_documentation_normalizer_run": 50106602052,
-      "latest_documentation_normalizer_status": "IN_PROGRESS"
+      "latest_documentation_normalizer_status": "IN_PROGRESS",
+      "deployed_origin_static_smoke": "PASS_HTTP_200",
+      "deployed_native_auth_bundle": "PASS_NATIVE_BETTER_AUTH"
     },
     "preview": {
       "provider": "Vercel",
-      "team_plan": "Hobby",
-      "project_name": "gramsetu-qa-preview",
-      "project_id": "prj_iaSGq1LaMBesZvZILVEe1vQQK9qY",
-      "project_created": true,
-      "deployment_id": "dpl_4dTCpQrMmKA2u2Q5qXSULgYAaMRQ",
+      "project_name": "gramsetu-marketplace-preview",
+      "project_id": "prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9",
+      "deployment_id": "dpl_GFcmR8nV2tFryn9CAXLmz5QDCxXT",
       "deployment_state": "READY",
-      "deployment_commit_sha": "91cde54a425ce97bdb19792ced3847d5038a789a",
-      "deployment_url": "https://gramsetu-qa-preview-ak3ynobkw-manish91082-1603.vercel.app",
-      "stable_alias": "https://gramsetu-qa-preview.vercel.app",
-      "application_url": "https://gramsetu-qa-preview.vercel.app/gramsetu/marketplace/",
-      "root_directory": "gramsetu/marketplace",
-      "static_files": 86,
-      "image_files_included": 66,
+      "deployment_target": "preview",
+      "deployment_commit_sha": "debe3e7bc2e0c133abb0286a4a4e470b42e1a043",
+      "stable_alias": "https://gramsetu-marketplace-preview-manish91082-1603.vercel.app",
+      "application_url": "https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/",
+      "producer_staging_url": "https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer",
+      "root_layout": "REPOSITORY_ROOT_PRESERVED; APP_UNDER_/gramsetu/marketplace/",
       "sso_protection": "ENABLED",
-      "owner_scoped_access": "GRANTED_TO_OWNER_AUTHORIZED_EMAIL",
-      "verified_assets": {
-        "marketplace_index_html": 200,
-        "experience_js": 200,
-        "styles_css": 200,
-        "product_image_manifest": 200,
-        "catalogue_records": 1196,
-        "exact_sku_previews": 66,
-        "pending_images": 1129
-      },
-      "patch_deploy_state": "BLOCKED_VERCEL_GITHUB_LOGIN_CONNECTION",
-      "stable_alias_unchanged": true,
-      "github_login_connection_required": true
+      "alias_assigned_to_latest_verified_feature_preview": true,
+      "assets_http_200": [
+        "index.html",
+        "backend.js",
+        "experience.js",
+        "styles.css",
+        "product-image-manifest-v2.json",
+        "registration-payload-v1.2.schema.json"
+      ]
     },
     "images": {
       "catalogue_products": 1196,
@@ -2586,13 +2579,15 @@
       "anonymous_read_and_submit_denied": true,
       "rollback_only_positive_negative_rpc_rls_tests": "PASS",
       "persistent_synthetic_rows": 0,
-      "real_otp_roundtrip": "PENDING_OWNER_BROWSER_AFTER_PATCH_DEPLOY",
+      "real_otp_roundtrip": "PENDING_OWNER_BROWSER",
       "fictional_registration_submission": "PENDING_REAL_AUTH_SESSION",
       "production_branch_touched": false,
-      "native_auth_adapter": "REGRESSION_QA_PASS",
+      "native_auth_adapter": "DEPLOYED_AND_HTTP_200",
       "persistent_registration_intakes": 0,
       "persistent_registration_review_events": 0,
-      "fictional_registration_e2e": "PENDING_OWNER_BROWSER_AFTER_PATCH_DEPLOY"
+      "fictional_registration_e2e": "PENDING_OWNER_BROWSER",
+      "trusted_origin_added": "https://gramsetu-marketplace-preview-manish91082-1603.vercel.app",
+      "data_api_cors_added": "https://gramsetu-marketplace-preview-manish91082-1603.vercel.app"
     },
     "governance": {
       "production_ready": false,
