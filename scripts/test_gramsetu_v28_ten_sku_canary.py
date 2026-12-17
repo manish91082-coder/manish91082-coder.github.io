@@ -4,10 +4,13 @@ import json
 from pathlib import Path
 MANIFEST_PATH=Path("gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V28-10SKU-20261217.json")
 RULES_PATH=Path("gramsetu/parallel-image-factory-v3/V24-PRODUCT-FORM-RULES.json")
+AGGREGATOR_PATH=Path("scripts/gramsetu_parallel_wave_aggregate_v7.py")
 EXPECTED_IDS={"MP-0092","MP-0094","MP-0130","MP-0132","MP-0133","MP-0145","LOCAL-0008","LOCAL-0033","LOCAL-0039","LOCAL-0041"}
 def main():
     manifest=json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     rules=json.loads(RULES_PATH.read_text(encoding="utf-8"))
+    aggregator=AGGREGATOR_PATH.read_text(encoding="utf-8")
+    assert "expected_shards=min(20,len(expected_ids))" in aggregator.replace(" ", ""), "Aggregator must derive shard count from the frozen manifest SKU scope."
     items=manifest.get("items",[])
     ids=[str(x.get("product_id","")) for x in items]
     allowed={str(x.get("product_id","")) for x in rules.get("rules",[])}
