@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-17T02:44:04.836409+00:00",
+  "updated_at": "2026-12-17T02:48:38.390Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -14430,11 +14430,17 @@
     "search_strategy_version": "OPENVERSE-COMMONS-V2.7",
     "strategy_version": "OPENVERSE-COMMONS-V2.7",
     "product_form_rules_count_at_sync": 91,
-    "pages_deployment": "PENDING",
+    "pages_deployment": "SUCCESS",
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
     "commons_license_sample": "",
-    "v24_canary_rule_coverage": "2/2"
+    "v24_canary_rule_coverage": "2/2",
+    "pages_deployment_run_id": 49961753555,
+    "live_pages_browser_qa_run_id": 49961559136,
+    "live_pages_browser_qa_status": "SUCCESS",
+    "live_pages_browser_qa_source_sha": "43c5d9148da9de3a1af55eb8dfd84cccc22ed213",
+    "gallery_mode": "METADATA_ONLY_ZERO_CANDIDATE_IMAGES",
+    "next_action": "DO_NOT_REPEAT_V30_SOURCES; VERIFY_MP0005_PUBLIC_READ_AND_COMPLETE_SINGLE_SKU_STOREFRONT_PATH; THEN SELECT_A_FRESH_NON_OVERLAPPING_COHORT"
   },
   "response_by_response_html_rule": {
     "enabled": true,

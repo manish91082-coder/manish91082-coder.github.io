@@ -1295,3 +1295,30 @@ MP-0005's public object has an independently passing anonymous GET/WebP integrit
 4. Run exact-main V7 preflight and only then dispatch those two workers. Outputs remain in short-lived workflow evidence artifacts; public gallery remains metadata-only.
 5. Manually inspect full-resolution pixels for every result. If either SKU fails, record NO_CLEAN_MATCH or REJECTED and stop. No category fallback, broad retry, or automatic scale-up.
 6. Keep `published_at` NULL and do not create media assets until exact-product visual review, source evidence and the separate rights/seller approval gates are satisfied. Continue Hindi research and owner mobile/screen-reader acceptance.
+
+## 43. 17 December 2026 — V30 two-SKU retry completed; zero candidates
+
+### Execution and exact scope
+- Frozen manifest: `gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V30-2SKU-20261217.json`.
+- Strategy: `OPENVERSE-COMMONS-V2.7`; only MP-0092 (कोदो कुटकी आटा) and MP-0133 (तैयार पकाने योग्य दाल मिश्रण). One attempt per SKU; no historical preseed candidates.
+- Exact V7 preflight passed for the checked-out main SHA. All 91 SKU-form rules and V30 two-ID/source-exclusion regression passed; V30 scope coverage was 2/2.
+- Factory run **49960566976** completed SUCCESS: 2/2 shards completed, 0 failed, 0 missing, 0 candidate images, 2 NO_CLEAN_MATCH, 0 source-QA rejects, 0 production-eligible. The two saved shard artifacts were reconciled without re-running discovery.
+- MP-0092 produced downloadable search results, but download/decode, OCR brand-text and retail-packaging gates rejected every result. MP-0133 had no post-filter candidate; providers returned no clean exact match.
+- Old V28 page URLs, image URLs, source titles, raw-source SHA-256 and converted-WebP SHA-256 values are hard exclusions in the V30 manifest and worker. No old source or binary was reused.
+- Neon final reconciliation: both queue rows remain `PENDING_DISCOVERY`; source fields, object_key, public_url and published_at remain NULL; four historical V28 candidate rows remain REJECTED; V30 inserted zero candidate rows and zero media-assets rows.
+- No category/generic image was substituted. Public V30 gallery is metadata-only with zero images.
+
+### Aggregate recovery and release verification
+- First aggregate attempt exposed an undefined `ROOT` path in the status metrics update. Only the aggregate job was rerun against the original two saved worker artifacts; discovery workers were not rerun.
+- Fix commit: `43c5d9148da9de3a1af55eb8dfd84cccc22ed213`. V30 aggregate, rebase, Neon sync and race-safe gallery publish all then passed.
+- Final V30 gallery/status commit: `a418902bf5d04f2c8763f32be8124544cbe52368`.
+- Pages deployment **49961753555** completed SUCCESS on that final commit. Live Pages browser QA **49961559136** completed SUCCESS on the deployed public origin; its exact source checkout was `43c5d914...`. V29 CRAFT-0035 decode-rejection fix remains live.
+- `gramsetu/status.json` now reports V30 as latest V7 run, 2/2 shards, 0 candidates, 2 pending/no-clean-match, 0 worker failures, 0 production eligible. Retry dispatcher completed SUCCESS without dispatching a stale wave.
+
+### Current gates and next exact execution point
+1. Do not repeat the V30 two-SKU discovery attempt or use its rejected page/image URLs, titles or hashes. Both SKUs remain PENDING_DISCOVERY until materially new product-only evidence exists.
+2. Complete MP-0005 anonymous public-read and byte-level WebP decode/hash verification against Neon; preserve CONCEPT_ONLY disclosure and published_at NULL.
+3. Build the 1,196-row media manifest only from Neon queue rows with exact product_id mapping and honest source/AI-concept provenance.
+4. Complete the single-SKU manifest-to-storefront path, live Desktop/Mobile image decode and service-worker offline/cache acceptance.
+5. Only after that path passes, select a fresh immutable 10-SKU cohort with zero prior candidates/media assets, 100% V7 SKU-form rule coverage and no overlap/rejected-source reuse.
+6. Continue Hindi descriptions: 1,185 research-pending, 2 needs-review, nine source-backed. Keep rights-cleared, seller-photo-verified and production-eligible counts at zero. Keep `production_ready=false`.

@@ -4542,3 +4542,12 @@ The historical V2.3-labelled auto-retry trigger is paused. Next: verify exact-ma
 - Current active catalogue: 676 visible / 584 hosted / 92 external-only / 416 remaining. Neon current snapshot reconciled to these counts at `2026-12-11T11:59:31.511941Z`.
 - Candidate ledger: 2,825 rows / 796 SKUs / 573 WEBP_READY unique. Media-assets ledger: 102 rows / 89 SKUs / 81 HTML-embedded unique, rights PASS 0.
 - Resume next: check exact-main preflight for the latest preparation SHA; then point EXECUTE-V7 at the immutable V2.6 manifest and let the image workflow's own exact-SHA preflight barrier pass before it starts. No scale-up beyond this 50-SKU wave until full publication and Neon/HTML/Pages reconciliation.
+
+
+## 17 December 2026 — V30 two-SKU retry final checkpoint
+- Run 49960566976 completed SUCCESS: MP-0092 and MP-0133 only; 2/2 shards, zero worker failures, zero candidate images, two NO_CLEAN_MATCH, zero production-eligible.
+- The old MP-0092 and MP-0133 page/image URLs, titles, raw-source hashes and converted-WebP hashes remain blocked. Discovery was not rerun after aggregate recovery.
+- Neon: both queue records remain PENDING_DISCOVERY; zero V30 candidate rows, zero new media assets, no public URL/object key/published_at. Four historical candidates remain REJECTED.
+- Aggregate-only rerun fixed the undefined ROOT metrics path, Neon status sync succeeded and race-safe public metadata-only gallery commit is a418902bf5d04f2c8763f32be8124544cbe52368.
+- Pages deployment 49961753555 SUCCESS. Live Pages browser QA 49961559136 SUCCESS on the deployed public origin. Public V30 gallery contains no image thumbnails.
+- Next: finish MP-0005 public-read/decode/hash and manifest-to-storefront acceptance; only then select a fresh zero-history, 100%-rule-covered 10-SKU cohort. Keep rights-cleared, seller-photo-verified and production-eligible at zero.
