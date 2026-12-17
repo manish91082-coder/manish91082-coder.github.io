@@ -335,3 +335,67 @@ A search result, remote candidate, converted WebP, metadata review record, GitHu
 3. Keep the other nine V31 NO_CLEAN_MATCH items pending; no same-source retries.
 4. Only after the source, Neon and review state reconcile may a new zero-history immutable discovery scope be considered.
 5. Keep MP-0005 as CONCEPT_ONLY and keep production approval/publication counters at zero.
+
+
+---
+
+## 14. Parallel delivery plan and acceptance audit — 17 December 2026
+
+### Execution baseline and change isolation
+
+- Canonical production branch at start: `dab1eb8ed8c704e7b8c9ae028e4899ac98910f2d` on `main`.
+- All new work is isolated on `gramsetu-parallel-delivery-20261217`; no change has been merged into `main`.
+- Existing public marketplace remains the previously accepted static/session-only experience until the feature branch passes source and deployed-origin acceptance.
+- The last New 17 media checkpoint was CRAFT-0016 candidate integrity. Read-only reconciliation now confirms Neon candidate 4508 has its invalid `source:` pseudo-object key cleared and candidate 4509 has its false Pages object pointer cleared. Source URL/title/hash are preserved; rights and product-form review remain pending. No media asset or published queue object was created.
+
+### Workstreams running in parallel
+
+**A. Frontend and product-image integration**
+- New exact-SKU manifest: `gramsetu/marketplace/product-image-manifest-v2.json`.
+- Current manifest reconciliation: 1,196 queue product IDs; 133 exact-SKU source candidates; 1 AI concept (MP-0005); 1,062 image-pending.
+- Exact image source paths: 133 unique; 0 duplicate paths.
+- Product cards no longer borrow category references, another SKU's photo or generic category illustrations. Missing images use a neutral 4:3 pending frame. MP-0005 remains a clearly disclosed concept outside the image element.
+- E2E acceptance was rewritten to assert exact-ID mapping, honest pending states, image decode, Hindi content, 4:3 geometry, manifest integrity and offline cache behaviour.
+- Current status: implementation committed on the feature branch; branch tests are pending.
+
+**B. Neon registration backend**
+- Only the isolated branch `marketplace-schema-dev` (`br-fancy-credit-bitdm3xt`) was changed.
+- Applied migrations 0004–0006 after the pre-existing 0001–0003.
+- Added applicant-owned registration intake, append-only reviewer event stream and `marketplace.submit_registration` RPC.
+- The RPC checks authenticated caller identity, form version, application type, required consent, payload size, top-level and per-group allowlists, sensitive-field exclusions and idempotency; it writes an audit event.
+- Authenticated users have no direct INSERT/UPDATE/DELETE privilege on the intake table. Anonymous callers cannot execute the RPC. RLS is enabled and forced.
+- Email/password + email OTP are enabled on the dev branch only. The staging UI is guarded by `?gs_backend=staging`; the normal public URL remains demo-only.
+- Migration/privilege audit passes; live sign-up/OTP and successful form submission still need a fictional test account and end-to-end validation.
+
+**C. Fixed-size image pipeline**
+- A new worker creates lossless-to-layout, 720×540 WebP review artifacts from exact-SKU source candidates without cropping away content.
+- It rechecks source identity and form flags, decodes source bytes, enforces a minimum source resolution, runs multi-pass English/Hindi OCR over the full image and overlapping regions, and fails closed if credible text is detected or OCR fails.
+- It does not erase, retouch or crop out brand marks/watermarks. It never publishes to Pages or Neon. Outputs and a machine-readable report are short-retention review artifacts only.
+- Workflow and static regression test are committed. The workflow has not yet completed on this branch. Normalized binary count remains zero until an actual run succeeds.
+
+### Image policy, now authoritative for consumer product cards
+
+1. Exact product identity is mandatory: the manifest product ID, source product ID and source physical form must refer to the same catalogue SKU.
+2. Visible text, logos, brands, watermarks and packaging/label text are rejected. OCR must pass; OCR infrastructure failure is a rejection, not a pass.
+3. Every output binary must be exactly 720×540 pixels, WebP, on a neutral white 4:3 canvas using contain-fit. No source cropping or retouching to conceal marks.
+4. No cross-SKU/category borrowing. No category references or generic illustrations on product cards.
+5. If any gate fails or there is no clean source, render IMAGE PENDING, not an approximate product.
+6. AI concepts are a separate state and cannot be represented as a seller/lot photograph.
+7. Rights clearance and human visual approval remain independent. Existing QA metadata does not prove commercial image rights. Production-eligible, rights-cleared and published counters remain zero.
+
+### Release gates and no-drift rules
+
+- No merge to `main` until exact-head CI, source browser QA, deployed-origin QA, offline/service-worker, accessibility and security checks pass.
+- No claim that public registration, live commerce, KYC, payment, orders, seller onboarding or producer verification is operational.
+- No real personal or sensitive data in staging. Use only fictional test details. No Aadhaar, PAN, bank account/IFSC, real private address or identity-document bytes in the intake payload.
+- A staging submission is not organisation verification, approval, seller activation, public profile or listing.
+- Keep `production_ready=false`.
+- Any future image publication requires independent product/form review, source rights and human approval.
+
+### Immediate next sequence
+
+1. Open the branch as a draft PR and let the exact branch workflows run.
+2. Resolve every failed source or mobile/Desktop test before approval.
+3. Inspect image-normalization artifact/report; update the manifest only for sources that pass exact SKU, OCR, size, visual and rights review.
+4. Test Neon Auth OTP and the registration RPC with fictional data. Verify duplicate idempotency, authenticated owner visibility, reviewer scope, anonymous denial and direct-write denial.
+5. Record final PR head, workflow run IDs, QA totals, Neon ledger and remaining release gates in this status, then request owner acceptance. Do not self-merge or enable production.
