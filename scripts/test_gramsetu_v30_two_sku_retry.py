@@ -5,6 +5,7 @@ from pathlib import Path
 MANIFEST=Path("gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V30-2SKU-20261217.json")
 RULES=Path("gramsetu/parallel-image-factory-v3/V24-PRODUCT-FORM-RULES.json")
 WORKER=Path("scripts/gramsetu_fast_image_wave_v7.py")
+AGGREGATOR=Path("scripts/gramsetu_parallel_wave_aggregate_v7.py")
 EXPECTED={"MP-0092","MP-0133"}
 EXPECTED_REJECTIONS={
  "MP-0092":{
@@ -24,6 +25,7 @@ def main():
  manifest=json.loads(MANIFEST.read_text(encoding="utf-8"))
  rules=json.loads(RULES.read_text(encoding="utf-8"))
  worker=WORKER.read_text(encoding="utf-8")
+ aggregator=AGGREGATOR.read_text(encoding="utf-8")
  items=manifest.get("items",[])
  ids={x.get("product_id") for x in items}
  rule_ids={x.get("product_id") for x in rules.get("rules",[])}
@@ -55,6 +57,8 @@ def main():
  assert "if wsha.lower() in rejected_hashes:" in worker
  assert 'reject_download("manual_rejected_binary_sha256"' in worker
  assert 'reject_download("manual_rejected_webp_sha256"' in worker
+ assert 'Path("gramsetu/parallel-image-factory-v3/V24-PRODUCT-FORM-RULES.json")' in aggregator
+ assert "ROOT/" not in aggregator
  print("V30 retry guard PASS: exactly two IDs, 2/2 form rules, page/image/title/raw/WebP hash exclusions, zero preseed, one attempt, metadata-only preview.")
 if __name__=="__main__":
  main()

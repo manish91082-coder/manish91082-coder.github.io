@@ -301,7 +301,7 @@ status["latest_v7_run"]={
     "workflow_status":workflow_checkpoint,"aggregate_status":aggregate_checkpoint,"gallery_published":True,
     "shards_completed":len(reports),"shards_total":expected_shards,"shards_failed":failed_shards,
     "source_qa_gate":"SOURCE_QA_REJECT-v2",
-    "product_form_gate_version":"SKU-FORM-GATES-v7","search_strategy_version":source_manifest.get("search_strategy_version",source_manifest.get("strategy_version","V7-LEGACY")),"strategy_version":source_manifest.get("strategy_version","V7-LEGACY"),"product_form_rules_count_at_sync":len(json.loads((ROOT/"parallel-image-factory-v3"/"V24-PRODUCT-FORM-RULES.json").read_text(encoding="utf-8")).get("rules",[])),"pages_deployment":"PENDING"
+    "product_form_gate_version":"SKU-FORM-GATES-v7","search_strategy_version":source_manifest.get("search_strategy_version",source_manifest.get("strategy_version","V7-LEGACY")),"strategy_version":source_manifest.get("strategy_version","V7-LEGACY"),"product_form_rules_count_at_sync":len(json.loads(Path("gramsetu/parallel-image-factory-v3/V24-PRODUCT-FORM-RULES.json").read_text(encoding="utf-8")).get("rules",[])),"pages_deployment":"PENDING"
 }
 active=status.get("active_v7_wave",{})
 active.update({
