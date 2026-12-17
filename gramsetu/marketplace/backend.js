@@ -12,7 +12,8 @@ export function isBackendStagingEnabled() {
     const approvedMarketplacePath = url.pathname.startsWith("/gramsetu/marketplace/");
     const approvedOrigin =
       url.origin === "https://manish91082-coder.github.io" ||
-      url.origin === "https://gramsetu-qa-preview.vercel.app";
+      url.origin === "https://gramsetu-qa-preview.vercel.app" ||
+      url.origin === "https://gramsetu-qa-preview-jztvkorbp-manish91082-1603.vercel.app";
     return url.searchParams.get("gs_backend") === "staging" &&
       approvedOrigin &&
       approvedMarketplacePath;
