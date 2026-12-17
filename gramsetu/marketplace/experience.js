@@ -1,11 +1,12 @@
 import "./app.js";
 import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministrativeMaster, initializeRegistrationDefaults } from "./registrations.js";
+import { isBackendStagingEnabled, listMyRegistrationIntakes } from "./backend.js";
 
 (function () {
   "use strict";
 
   var root = document.getElementById("app-root");
-  var state = { catalogue: null, mpMaster: null, mediaManifest: null, productImageManifest: null, productImageBySku: Object.create(null), images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), dataWarnings: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0 };
+  var state = { catalogue: null, mpMaster: null, mediaManifest: null, productImageManifest: null, productImageBySku: Object.create(null), images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), dataWarnings: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0, stagingApplications: [], stagingApplicationsUserId: "", stagingApplicationsLoading: false, stagingApplicationsLoaded: false, stagingApplicationsError: "" };
   document.addEventListener("gramsetu:catalogue-ready", function (event) {
     var catalogue = event.detail && event.detail.catalogue;
     if (catalogue && Array.isArray(catalogue.records)) {
@@ -2030,6 +2031,77 @@ function renderRoleDemo(role,sub,district,region,recs) {
     return html;
   }
 
+  function stagingApplicationKindsForRole(role) {
+    if (role === "producer") return ["PRODUCER"];
+    if (role === "seller") return ["SELLER"];
+    if (role === "partner") return ["PARTNER","DELIVERY"];
+    if (role === "franchise") return ["FRANCHISE"];
+    return [];
+  }
+  function stagingApplicationStatus(status) {
+    var map = {
+      SUBMITTED:{label:"आवेदन जमा हुआ",note:"प्रारंभिक समीक्षा की प्रतीक्षा में",tone:"info"},
+      UNDER_REVIEW:{label:"समीक्षा जारी",note:"आवेदन reviewer के पास है",tone:"warn"},
+      NEEDS_INFORMATION:{label:"अतिरिक्त जानकारी चाहिए",note:"आवेदन में जानकारी जोड़ने की आवश्यकता है",tone:"warn"},
+      APPROVED_IN_PRINCIPLE:{label:"सैद्धांतिक स्वीकृति",note:"अंतिम सत्यापन / अनुबंध / role activation बाकी",tone:"success"},
+      REJECTED:{label:"स्वीकृत नहीं",note:"निर्णय दर्ज किया गया है",tone:"danger"},
+      WITHDRAWN:{label:"वापस लिया गया",note:"आवेदन बंद है",tone:"muted"}
+    };
+    return map[String(status || "").toUpperCase()] || {label:"स्थिति उपलब्ध नहीं",note:"Status code: "+String(status || "UNKNOWN"),tone:"muted"};
+  }
+  function stagingApplicationsForRole(role) {
+    var kinds = stagingApplicationKindsForRole(role);
+    return (state.stagingApplications || []).filter(function(row){return kinds.indexOf(String(row.application_type || "").toUpperCase()) >= 0;});
+  }
+  function stagingApplicationDate(value) {
+    var date = new Date(value);
+    if (!Number.isFinite(date.getTime())) return "तारीख उपलब्ध नहीं";
+    return date.toLocaleString("hi-IN",{dateStyle:"medium",timeStyle:"short"});
+  }
+  function loadStagingApplications(force) {
+    if (!isBackendStagingEnabled()) return Promise.resolve([]);
+    if (state.stagingApplicationsLoading) return Promise.resolve(state.stagingApplications);
+    if (!force && state.stagingApplicationsLoaded) return Promise.resolve(state.stagingApplications);
+    state.stagingApplicationsLoading = true;
+    state.stagingApplicationsError = "";
+    return listMyRegistrationIntakes().then(function(result){
+      state.stagingApplicationsUserId = result && result.userId ? String(result.userId) : "";
+      state.stagingApplications = result && Array.isArray(result.rows) ? result.rows : [];
+      state.stagingApplicationsLoaded = true;
+      return state.stagingApplications;
+    }).catch(function(error){
+      state.stagingApplicationsError = String(error && error.message || error || "Application status could not be loaded");
+      state.stagingApplicationsLoaded = true;
+      return [];
+    }).finally(function(){
+      state.stagingApplicationsLoading = false;
+      scheduleRender();
+    });
+  }
+  function renderStagingApplicationsPanel(role) {
+    if (!isBackendStagingEnabled() || !stagingApplicationKindsForRole(role).length) return "";
+    var rows = stagingApplicationsForRole(role);
+    var target = role === "producer" ? "#/apply/producer" : role === "seller" ? "#/apply/seller" : role === "partner" ? "#/apply/partner" : "#/apply/franchise";
+    var html = '<section class="gs-card gs-staging-applications" data-testid="staging-applications-panel" aria-live="polite">' +
+      '<div class="gs-staging-applications-head"><div><p class="gs-kicker">NEON STAGING · MY APPLICATIONS</p><h3>मेरे पंजीकरण आवेदन</h3><p class="gs-muted">यह सूची केवल इस signed-in account के read-only application status दिखाती है। कोई approval या profile activation यहाँ नहीं होता।</p></div><button type="button" class="gs-action" data-gs-staging-applications-refresh>Refresh</button></div>';
+    if (state.stagingApplicationsLoading) {
+      html += '<div class="gs-staging-applications-empty" role="status">आपके आवेदन की स्थिति लोड हो रही है…</div>';
+    } else if (state.stagingApplicationsError) {
+      html += '<div class="gs-image-warning" role="status">आवेदन स्थिति अभी लोड नहीं हुई। Neon connection / permission की जाँच करें। <small>'+esc(state.stagingApplicationsError)+'</small></div>';
+    } else if (!state.stagingApplicationsUserId) {
+      html += '<div class="gs-staging-applications-empty" role="status">पहले ऊपर अपने verified Neon staging account से login करें।</div>';
+    } else if (!rows.length) {
+      html += '<div class="gs-staging-applications-empty" role="status">इस account के लिए अभी कोई '+(role==="producer"?"उत्पादक":role==="seller"?"विक्रेता":role==="partner"?"पार्टनर":"फ्रेंचाइज़")+' application नहीं मिला।</div>';
+    } else {
+      html += '<div class="gs-staging-application-list">'+rows.map(function(row){
+        var info=stagingApplicationStatus(row.application_status);
+        return '<article class="gs-staging-application-row"><div class="gs-staging-application-main"><div><b>'+esc(row.application_type)+'</b><small>'+esc(row.form_schema_version || "Schema version unavailable")+' · '+esc(stagingApplicationDate(row.submitted_at))+'</small></div><span class="gs-pill '+esc(info.tone)+'">'+esc(info.label)+'</span></div><p>'+esc(info.note)+'</p><small class="gs-staging-application-reference">Reference: '+esc(row.id)+'</small></article>';
+      }).join("")+'</div>';
+    }
+    html += '<div class="gs-staging-applications-foot"><span class="gs-muted">आवेदन जमा होना, seller verification या public listing की स्वीकृति नहीं है।</span><a class="gs-action" href="'+target+'">नया / जारी आवेदन देखें →</a></div></section>';
+    return html;
+  }
+
   function rolePage(role, sub) {
     var district = selectedDistrict();
     var region = regionByDistrict[district] || "मध्य प्रदेश";
@@ -2047,6 +2119,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     out += pageHead(role.toUpperCase() + " / " + sub, title, "चुना क्षेत्र: " + district + " · " + region + ". यह स्क्रीन वास्तविक उत्पाद-प्रवाह का डेमो है; कोई लाइव account या लेन-देन नहीं।", chip("UI Simulation", "info"));
     out += banner("तालिकाएँ, फ़ॉर्म, फ़िल्टर और पृष्ठ-नेविगेशन वास्तविक उत्पाद की तरह चलेंगे। नमूना डेटा को वास्तविक ग्राहक, विक्रेता, स्टॉक या ऑर्डर न समझें।");
     out += renderCrossRoleJourneyPanel(role, sub, recs);
+    if (role !== "customer" && role !== "ops" && (sub === "overview" || sub === "application" || sub === "profile" || sub === "delivery-application")) out += renderStagingApplicationsPanel(role);
     if (role === "ops") out += renderSharedOpsJourneyPanel(sub);
     if (role === "customer" && sub === "support" && getCrossRoleJourney() && getCrossRoleJourney().cart_preview) out += renderCustomerLifecyclePanel();
 
@@ -2075,7 +2148,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
       }
     } else if (role === "producer") {
       if (sub === "overview") {
-        out += '<div class="gs-grid">' + metric("प्रोफ़ाइल स्थिति","शुरू नहीं","आवेदन जमा नहीं हुआ","◉") + metric("स्वीकृत उत्पाद","0","कोई live listing नहीं","▤") + metric("उत्पत्ति जाँच","लंबित","प्रमाण workflow जुड़ना बाकी","⌖") + metric("सेटलमेंट","0","कोई भुगतान/हिसाब record नहीं","₹") + '</div>';
+        var latestProducerApplication=stagingApplicationsForRole("producer")[0] || null;
+        var producerApplicationInfo=latestProducerApplication ? stagingApplicationStatus(latestProducerApplication.application_status) : null;
+        out += '<div class="gs-grid">' + metric("पंजीकरण स्थिति",latestProducerApplication ? producerApplicationInfo.label : "शुरू नहीं",latestProducerApplication ? "Reference "+String(latestProducerApplication.id) : "अभी आवेदन जमा नहीं हुआ","◉") + metric("स्वीकृत उत्पाद","0","कोई live listing नहीं","▤") + metric("उत्पत्ति जाँच","लंबित","प्रमाण workflow जुड़ना बाकी","⌖") + metric("सेटलमेंट","0","कोई भुगतान/हिसाब record नहीं","₹") + '</div>';
         out += '<div class="gs-grid two">' + card("जुड़ने की प्रक्रिया","साफ़ जानकारी से शुरुआत करें",checks([{title:"व्यक्ति / संगठन प्रकार",note:"किसान, SHG, FPO, कारीगर या निर्माता",done:false},{title:"उत्पादन स्थान",note:"गाँव, ब्लॉक और जिला",done:false},{title:"काम का चरण",note:"उगाना, बनाना, प्रोसेस या पैक",done:false},{title:"प्रमाण और सहमति",note:"सुरक्षित backend workflow बाद में",done:false}])) + card("अभी क्या कर सकते हैं?","डेमो फ़ॉर्म और उत्पाद संदर्भ देखें",'<div class="gs-action-row">' + link("प्रोफ़ाइल तैयार करें","#/workspace/producer/profile","primary") + link("आवेदन देखें","#/workspace/producer/application") + link("उत्पाद जोड़ने का तरीका","#/workspace/producer/products") + '</div>') + '</div>';
       } else if (sub === "profile" || sub === "application") {
         out += renderRegistrationWizard("producer", districts(), "workspace");
@@ -2647,6 +2722,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var parts = path.split("/");
     if (parts[0] !== "workspace" || !parts[1]) return;
     var role = parts[1], sub = parts[2] || "overview";
+    if (role !== "customer" && role !== "ops") loadStagingApplications(false);
     var content = document.querySelector(".workspace-content");
     if (!content) return;
     var existing = document.getElementById("gs-workspace-experience");
@@ -2730,6 +2806,27 @@ function renderRoleDemo(role,sub,district,region,recs) {
       decoratePublicPage();
     });
   }
+
+  window.addEventListener("gramsetu:staging-session-changed", function(){
+    state.stagingApplications = [];
+    state.stagingApplicationsUserId = "";
+    state.stagingApplicationsLoaded = false;
+    state.stagingApplicationsError = "";
+    if (isBackendStagingEnabled() && hashPath().indexOf("workspace/") === 0) loadStagingApplications(true);
+    scheduleRender();
+  });
+  window.addEventListener("gramsetu:registration-submitted", function(){
+    state.stagingApplicationsLoaded = false;
+    if (isBackendStagingEnabled() && hashPath().indexOf("workspace/") === 0) loadStagingApplications(true);
+  });
+  document.addEventListener("click", function(event){
+    var refresh = event.target.closest("[data-gs-staging-applications-refresh]");
+    if (!refresh) return;
+    event.preventDefault();
+    refresh.disabled = true;
+    state.stagingApplicationsLoaded = false;
+    loadStagingApplications(true);
+  });
 
   initRegistrationInteractions();
 

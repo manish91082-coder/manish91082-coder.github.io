@@ -2232,6 +2232,36 @@ test("all five registration journeys validate every step and stay local-only", a
   expect(stagingBackendRequests, "normal public/demo mode must never initialize or call Neon staging").toEqual([]);
 });
 
+
+test("read-only applicant status integration is owner-scoped and exposes no form payload", async ({ page }) => {
+  await openApp(page);
+  const backendSource = await page.evaluate(async () => {
+    const response = await fetch("./backend.js", { cache: "no-store" });
+    if (!response.ok) throw new Error("backend.js HTTP " + response.status);
+    return response.text();
+  });
+  const experienceSource = await page.evaluate(async () => {
+    const response = await fetch("./experience.js", { cache: "no-store" });
+    if (!response.ok) throw new Error("experience.js HTTP " + response.status);
+    return response.text();
+  });
+  expect(backendSource).toContain("export async function listMyRegistrationIntakes()");
+  expect(backendSource).toContain('.from("registration_intakes")');
+  expect(backendSource).toContain('.select("id, application_type, application_status, form_schema_version, submitted_at")');
+  expect(backendSource).toContain('.eq("applicant_user_id", session.user.id)');
+  expect(backendSource).toContain('.order("submitted_at", { ascending: false })');
+  expect(backendSource).toContain(".limit(20)");
+  expect(backendSource).not.toContain('.select("*")');
+  expect(backendSource).not.toContain('select("intake_payload');
+  expect(experienceSource).toContain("renderStagingApplicationsPanel");
+  expect(experienceSource).toContain('data-testid="staging-applications-panel"');
+  expect(experienceSource).toContain("gramsetu:registration-submitted");
+  expect(experienceSource).toContain("gramsetu:staging-session-changed");
+  await page.evaluate(() => { location.hash = "#/workspace/producer/overview"; });
+  await expect(page.locator("#gs-workspace-experience")).toBeVisible();
+  await expect(page.locator('[data-testid="staging-applications-panel"]')).toHaveCount(0);
+});
+
 test("workspace registration tabs open the same complete application wizards", async ({ page }) => {
   await openApp(page);
   const routes = [

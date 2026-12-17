@@ -1166,6 +1166,7 @@ async function refreshStagingSession(){
     window.__gsStagingUserEmail=nextEmail||"";
     node.textContent=session&&session.user?"साइन-इन: "+(session.user.email||"verified staging account"):"अभी sign in नहीं है";
     restoreAllStagingDrafts(document);
+    window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
     return session;
   }
   catch(error){
@@ -1251,6 +1252,7 @@ export function initRegistrationInteractions() {
         if(button){button.disabled=true;button.textContent="✓ Staging saved";}
         form.classList.add("gs-reg-complete");
         stagingDraftStatus(form,"✓ सफल staging submission की reference local browser receipt में सुरक्षित हुई।",false);
+        window.dispatchEvent(new Event("gramsetu:registration-submitted"));
       }catch(error){
         if(result){result.hidden=false;result.textContent="Staging submission नहीं हुआ: "+String(error.message||error);}
         stagingMessage("Submission failed: "+String(error.message||error),true);

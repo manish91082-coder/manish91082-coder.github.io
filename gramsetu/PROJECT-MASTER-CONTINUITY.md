@@ -1798,3 +1798,22 @@ Owner screenshot showed staging confirmation reference `865cbc39-0a74-457d-9475-
 **Current test correction:** browser run `50122644307` had 184 passed and two failures. The new local draft test had omitted the required `representative_role=SELF` selection before trying to advance step 1. This was a test-fixture mistake: the live form correctly blocked navigation because the required role was missing. Added that field to the fixture and expanded matrix coverage to all five application types (producer, seller, partner, delivery, franchise), including demo autofill, required-step progression, step-5 reload restore, no-consent autoaccept, local-only persistence and zero Neon network calls.
 
 Keep live staging application intact. Do not delete or re-submit it. PR #47 stays draft/unmerged; production main and production Neon unchanged; `production_ready=false`.
+
+
+## Applicant-owned read-only application status reader — 18 December 2026
+
+The owner-submitted staging intake was independently verified in Neon. A product gap was then identified: after successful intake, the producer workspace still displayed the generic static text "आवेदन जमा नहीं हुआ", so the submitted application was invisible in the applicant workspace.
+
+Implemented on the feature branch:
+- Added `listMyRegistrationIntakes()` to the isolated Neon backend. It calls Better Auth getSession, returns no rows when signed out, and performs a read-only Data API query with an explicit `applicant_user_id = session.user.id` filter.
+- Only `id, application_type, application_status, form_schema_version, submitted_at` are projected, ordered newest first and limited to 20. No intake payload, consent snapshot, phone, email, address or identity fields are selected. Neon RLS remains the security boundary.
+- Added a staging-only "मेरे पंजीकरण आवेदन" panel to Producer, Seller, Partner/Delivery and Franchise workspaces. It shows only the matching account's reference, type, submitted time and status. It is hidden in normal public/demo mode.
+- Producer dashboard registration status now uses the read-only application record rather than saying an application was never submitted.
+- Login/logout/session changes invalidate the in-memory list; successful submit triggers a refresh. Manual refresh is read-only.
+- No status mutation, reviewer decision, organisation creation, profile creation, listing, payment or order path is added.
+- Operations verification remains simulation-only because this development branch has no active platform reviewer role assignments. No role was granted and no application status was changed.
+- Added Playwright contract checks for minimal projection, explicit applicant filter, staging-only panel and absence of payload projection.
+
+Screenshot reference `865cbc39-0a74-457d-9475-097468697d76` remains exactly one `PRODUCER / SUBMITTED` intake in Neon development branch `marketplace-schema-dev`. Applicant email is verified, mandatory consent snapshot/payload match, one audit event is present. Phone/WhatsApp are null and private street address is not stored. The retained application text is clearly DEMO/TEST-only. Totals: 1 intake, 0 review events, 0 organisations, 0 producer profiles, 0 seller listings.
+
+Production main and production Neon are untouched. PR #47 remains draft/unmerged; `production_ready=false`.

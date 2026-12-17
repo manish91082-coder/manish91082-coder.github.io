@@ -116,3 +116,18 @@ export async function submitRegistrationStaging(payload, consentSnapshot, idempo
   });
   return throwIfError(result);
 }
+
+/** Read the signed-in applicant's own minimal application status projection. */
+export async function listMyRegistrationIntakes() {
+  const session = await getStagingSession();
+  if (!session || !session.user || !session.user.id) return { userId: null, rows: [] };
+  const client = await requireClient();
+  const result = await client
+    .from("registration_intakes")
+    .select("id, application_type, application_status, form_schema_version, submitted_at")
+    .eq("applicant_user_id", session.user.id)
+    .order("submitted_at", { ascending: false })
+    .limit(20);
+  const rows = throwIfError(result);
+  return { userId: String(session.user.id), rows: Array.isArray(rows) ? rows : [] };
+}
