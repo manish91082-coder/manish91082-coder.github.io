@@ -1270,3 +1270,28 @@ MP-0005's public object has an independently passing anonymous GET/WebP integrit
 - Once live QA 49954660946 succeeds, verify the deployed gallery is metadata-only. Then prepare at most a 2-SKU retry-only canary for MP-0092 and MP-0133 with entirely new source evidence, after exact ID/rule/URL-exclusion preflight. Do not use the previous sources. Do not scale beyond two until the new real-image manual-review path is verified.
 - Neon queue remains 1,196 products: 1,195 pending discovery, one MP-0005 concept stored, zero `published_at`; descriptions 9 source-backed, 1,185 pending, 2 needs review. V28 created zero media assets. Rights-cleared, seller-photo-verified, human-approved and production-eligible remain zero.
 - Keep the separate operations dashboard and consumer storefront paths intact. Keep `production_ready=false`.
+## 42. 17 December 2026 — V2.9 live release acceptance and bounded two-SKU retry gate
+
+### Exact deployment and live QA
+- V2.9 code was committed at `c24a83b48c1240bb05f5021bfb13377757fed644`; its preflight run **49954661009** completed SUCCESS. Logs explicitly show: 91 SKU-form rules (10 known rejects and 11 review-only cases) PASS; V2.8 frozen 10-SKU manifest and 10/10 rule coverage PASS; V2.9 actual Tesseract synthetic fixtures detected `FOOD LIBRARY` and `VISHALAM`; V7 source/approval assertions PASS.
+- Pages deployment for the documentation/status checkpoint SHA **`8ed089702784a86a4486cfa621dbf8e123ef654f`** completed SUCCESS as run **49954885158**.
+- Live Pages Desktop + Mobile browser run **49954886506** completed SUCCESS with **32 passed, 0 failed**: 16 Desktop Chromium + 16 Mobile Chromium live critical-journey checks. Covered public shell/CSS/JS/catalogue/service worker, cross-role preview journey, consumer listings/Hindi copy, service-worker cache/offline delivery, all five registration forms, Operations review queues, cart preview, public Producer/Seller privacy and role resets. Evidence artifact **17071046949**.
+- Latest main SHA at the end of this checkpoint: **`8ed089702784a86a4486cfa621dbf8e123ef654f`**. Application-code SHA under V2.9 test: **`c24a83b48c1240bb05f5021bfb13377757fed644`**.
+
+### V2.9 gate changes now live
+- Multipass OCR uses full-frame grayscale PSM 6/11/12, a thresholded PSM-11 pass and four overlapping crop PSM-11 passes, with deduplicated token evidence and threshold 55. Synthetic regression tests pass for FOOD LIBRARY and VISHALAM strings.
+- Public V7 candidate gallery is metadata-only while visual-brand/product-form/rights/human review is pending. Candidate records carry empty `image_url` and `public_gallery_image=false`; unreviewed image binaries are not committed to public Pages and are held only in short-lived (2-day) workflow evidence artifacts.
+- Synthetic OCR tests do not prove all real logos/watermarks will always be detected. Full-resolution manual pixel inspection remains mandatory and final.
+
+### Current media and governance state
+- V28 run **49952082323**: 10/10 discovery shards complete; 2 raw candidate WebPs, 2 full-resolution manual visual rejections, 8 no-clean-match, zero retained, zero production-eligible. Both rejected source URLs are in the exclusion ledger.
+- Neon: 1,196 queue rows; 1,195 `PENDING_DISCOVERY`; one MP-0005 AI `CONCEPT_ONLY` object; zero `published_at`; 9 source-backed descriptions, 1,185 research-pending and 2 needs-review. V28 created zero `gramsetu_media_assets` rows; four candidate rows for MP-0092/MP-0133 are REJECTED; no rights-cleared/seller-photo-verified/production-eligible image.
+- Marketplace remains a frontend/session-only preview, not a live commerce system. Owner Android/iOS and TalkBack/VoiceOver review remain outstanding. `production_ready=false`.
+
+### Next exact execution point
+1. Re-query Neon queue, candidate and media-asset tables for MP-0092 and MP-0133. Verify four rejected entries remain rejected and `manual_source_reject_ids` plus exact source URL/title exclusions are still active.
+2. Search for entirely new product-only sources for the same two SKUs; no previous source URL/title or same binary hash. Require exact form evidence and reject retail packaging, labels, brand marks, text and watermarks.
+3. Freeze an immutable two-SKU retry manifest with fresh source evidence, `retry_attempt_limit=1`, zero preseed candidates, `SKU-FORM-GATES-v7` 2/2 coverage and no other IDs.
+4. Run exact-main V7 preflight and only then dispatch those two workers. Outputs remain in short-lived workflow evidence artifacts; public gallery remains metadata-only.
+5. Manually inspect full-resolution pixels for every result. If either SKU fails, record NO_CLEAN_MATCH or REJECTED and stop. No category fallback, broad retry, or automatic scale-up.
+6. Keep `published_at` NULL and do not create media assets until exact-product visual review, source evidence and the separate rights/seller approval gates are satisfied. Continue Hindi research and owner mobile/screen-reader acceptance.
