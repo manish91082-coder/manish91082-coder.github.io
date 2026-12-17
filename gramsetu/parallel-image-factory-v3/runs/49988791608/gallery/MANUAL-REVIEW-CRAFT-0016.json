@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "review_id": "CRAFT-0016-V31-PRELIMINARY-VISUAL-REVIEW-2026-12-17",
+  "reviewed_at": "2026-12-17",
+  "scope": "Review-only inspection of the exact V31 Actions evidence WebP. This record is not a human approval or rights clearance.",
+  "candidate": {
+    "product_id": "CRAFT-0016",
+    "product_name": "चंदेरी handloom saree",
+    "candidate_ids": [
+      4508,
+      4509
+    ],
+    "source_page_url": "https://www.indiamart.com/proddetail/chanderi-handloom-saree-20544333597.html",
+    "source_image_url": "https://5.imimg.com/data5/WA/FI/AO/ANDROID-26889698/product-jpeg-500x500.jpg",
+    "review_artifact_id": 17086003225,
+    "review_artifact_name": "gramsetu-v7-49988791608-visual-review-evidence",
+    "evidence_filename": "CRAFT-0016.webp",
+    "dimensions_px": {
+      "width": 500,
+      "height": 500
+    },
+    "byte_size": 35748,
+    "sha256": "8764353483addf9c020e8697ec50d03e26e781f559e41647a81f10e1b35ca6d9",
+    "storage_state": "SHORT_LIVED_GITHUB_ACTIONS_ARTIFACT_ONLY",
+    "public_pages_binary": false,
+    "neon_public_object_key": null,
+    "consumer_catalogue_embedded": false
+  },
+  "visual_observations": {
+    "object_depicted": "Folded dark-green saree/textile with repeated metallic-looking circular/floral motifs and a broad light metallic border/pallu area.",
+    "physical_saree_form": "PRELIMINARY_PLAUSIBLE",
+    "chanderi_specific_identity": "NOT_VERIFIABLE_FROM_IMAGE_ALONE",
+    "handloom_provenance": "NOT_VERIFIABLE_FROM_IMAGE_ALONE",
+    "visible_logo_or_watermark": "No obvious logo or watermark detected in the inspected 500x500 preview; this is not a formal human pixel-QA pass.",
+    "printed_text_or_packaging": "No obvious printed label or retail packaging detected in the inspected preview.",
+    "limitations": [
+      "Only a 500x500 preview was inspected.",
+      "A close crop of a folded textile cannot establish fibre composition, loom type, weaving location, GI authenticity or seller identity.",
+      "No original high-resolution source binary, creator attribution, licence grant or written seller permission was supplied."
+    ]
+  },
+  "evidence_comparison": {
+    "official_chanderi_reference": "Government of India material describes Chanderi sarees as traditionally handwoven in Chanderi, with silk warp, cotton weft and zari work; the preview shows a saree-like textile and metallic motifs but does not prove those material or origin attributes.",
+    "gi_registry": "Intellectual Property India lists Chanderi Sarees as a registered GI, application 7, applicant Chanderi Development Foundation, Madhya Pradesh; GI status of a category does not authenticate this individual item or image.",
+    "source_rights": "UNKNOWN. IndiaMART Terms of Use restrict copying/downloading/reproducing site content for resale, redistribution or commercial exploitation unless otherwise agreed, and state that IndiaMART cannot verify third-party sellers' rights. Obtain direct written permission/licence from the actual image rights holder before any commercial use."
+  },
+  "review_disposition": {
+    "automated_visual_screen": "PRELIMINARY_NO_OBVIOUS_BRAND_MARKER",
+    "exact_product_form": "PENDING_HUMAN_CONFIRMATION",
+    "chanderi_origin": "UNVERIFIED",
+    "handloom_claim": "UNVERIFIED",
+    "rights_status": "UNKNOWN",
+    "human_approval": false,
+    "production_eligible": false,
+    "public_image_url": null,
+    "published_at": null,
+    "permitted_next_action": "Retain metadata-only evidence; seek original high-resolution image and written commercial-use permission from identified rights holder; obtain product/loom/origin evidence from seller or authorised source."
+  },
+  "references": [
+    "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/7",
+    "https://handicrafts.nic.in/CmsUpload/12222017102212GI%20BOOK%20FINAL%202-5-17_resized.pdf",
+    "https://www.indiahandloombrand.gov.in/pages/downloadFile/chanderi-saree.pdf",
+    "https://www.indiamart.com/terms-of-use.html"
+  ]
+}
