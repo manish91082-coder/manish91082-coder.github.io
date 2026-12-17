@@ -26,7 +26,7 @@ for x in published:
         source_image,x.get("source_page_url",""),x.get("source_title",""),
         "PENDING","PENDING","UNKNOWN","REMOTE_CANDIDATE",
         f'{x.get("width",0)}x{x.get("height",0)}',x.get("webp_sha256",""),
-        f"source:{source_image}",batch_id
+        None,batch_id
     ))
 visual=[]
 for x in published:
@@ -59,7 +59,12 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
                 ON CONFLICT (product_id,image_url) DO UPDATE SET
                   product_name=EXCLUDED.product_name, source_page_url=EXCLUDED.source_page_url,
                   source_title=EXCLUDED.source_title, image_dimensions=EXCLUDED.image_dimensions,
-                  binary_sha256=EXCLUDED.binary_sha256, updated_at=now()
+                  binary_sha256=EXCLUDED.binary_sha256,
+                  asset_status=EXCLUDED.asset_status,
+                  visual_brand_status=EXCLUDED.visual_brand_status,
+                  product_form_status=EXCLUDED.product_form_status,
+                  rights_status=EXCLUDED.rights_status,
+                  public_object_key=EXCLUDED.public_object_key, updated_at=now()
             """,row)
         cur.execute("""
             INSERT INTO public.gramsetu_media_batches
