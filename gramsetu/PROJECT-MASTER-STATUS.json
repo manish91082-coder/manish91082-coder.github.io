@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.30",
+  "status_version": "0.5.31",
   "status_date": "2026-12-17",
-  "overall_status": "V28_10_SKU_CANARY_ZERO_RETAINED; V29_MULTIPASS_OCR_AND_CRAFT_DECODE_FIX; V30_2_SKU_RETRY_COMPLETE_ZERO_CANDIDATES; EXACT_MAIN_PREFLIGHT_PASS; AGGREGATE_AND_NEON_SYNC_SUCCESS; PAGES_DEPLOY_SUCCESS; LIVE_PAGES_QA_SUCCESS; PRODUCTION_READY_FALSE",
+  "overall_status": "CRAFT_0035_DECODE_INTEGRITY_REPAIR_MERGED; CRAFT_0035_AND_0078_HONEST_PLACEHOLDERS; MP0005_AI_CONCEPT_DISCLOSURE_ADDED; QUARANTINE_REGRESSION_EXPECTATION_CORRECTED_52_UNIQUE_PATHS; EXACT_MAIN_PAGES_DEPLOY_SUCCESS; LIVE_DESKTOP_MOBILE_34_OF_34_PASS; SOURCE_BROWSER_QA_RUNNING; V30_TWO_SKU_RETRY_ZERO_CANDIDATES; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -178,7 +178,11 @@
     "latest_v30_retry_manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V30-2SKU-20261217.json",
     "latest_v30_final_gallery_commit": "a418902bf5d04f2c8763f32be8124544cbe52368",
     "latest_v30_pages_deployment_run": 49961753555,
-    "latest_v30_live_pages_qa_run": 49961559136
+    "latest_v30_live_pages_qa_run": 49961559136,
+    "latest_main_sha_after_quarantine_test_fix": "c7e3b3b5644bd5f3c84997d3dca45ee72b304051",
+    "craft_image_integrity_commit": "0d02717c4ea0c966dfe71e5a870325c210b23eaf",
+    "mp0005_concept_disclosure_commit": "26faaa9b04fd9ef16ebf90aac077676bcb8ead4e",
+    "quarantine_assertion_fix_commit": "c7e3b3b5644bd5f3c84997d3dca45ee72b304051"
   },
   "product_definition": {
     "primary_market": "Madhya Pradesh, India",
@@ -305,9 +309,9 @@
     {
       "id": "WS-IMAGE",
       "name": "Brand-free hosted product-image catalogue",
-      "status": "V28_10_OF_10_SHARDS_SUCCESS; 2_FULL_RES_BRAND_REJECTS; 0_RETAINED; 8_NO_CLEAN_MATCH; V29_MULTIPASS_OCR; METADATA_ONLY_PUBLIC_GALLERY; V29_PREFLIGHT_PASS; LIVE_PAGES_32_OF_32_PASS",
-      "current_phase": "V2.9_TWO_SKU_RETRY_PREFLIGHT",
-      "next_action": "Perform a fresh Neon and GitHub source-exclusion preflight for MP-0092 and MP-0133. Search only new source pages and URLs; reject packaging, labels, visible brands, logos, watermarks and poor form matches. Use a 2-SKU bounded test only, keep candidate images in short-lived workflow artifacts, manually inspect full-resolution images before any public thumbnail/manifest binding. No broader wave until both survive all gates."
+      "status": "CRAFT_0035_DECODE_BINARY_REMOVED_FROM_ALL_14_INDEX_REFERENCES; CRAFT_0035_AND_0078_ILLUSTRATION_PLACEHOLDERS; V28_TWO_MANUAL_REJECTIONS; V30_TWO_SKU_FRESH_RETRY_ZERO_CANDIDATES; 52_UNIQUE_DECODE_QUARANTINES; LIVE_QA_34_OF_34_PASS; SOURCE_QA_RUNNING",
+      "current_phase": "V2.9_INTEGRITY_AND_SOURCE_DISCOVERY_GATES",
+      "next_action": "Complete exact-main source browser QA on c7e3b3b. Keep CRAFT-0035 and CRAFT-0078 on honest placeholders unless a new image passes browser decode, exact product form, brand and independent rights checks. Do not repeat MP-0092/MP-0133 V30 discovery or reuse their rejected URLs/titles/hashes."
     },
     {
       "id": "WS-AI",
@@ -319,9 +323,9 @@
     {
       "id": "WS-RELEASE",
       "name": "Security, QA, pilot and production deployment",
-      "status": "V29_PREFLIGHT_SUCCESS; EXACT_MAIN_PAGES_DEPLOY_SUCCESS; LIVE_PAGES_DESKTOP_MOBILE_32_OF_32_PASS; OWNER_DEVICE_SCREENREADER_ACCEPTANCE_PENDING",
-      "current_phase": "V2.9_OWNER_ACCEPTANCE_AND_TWO_SKU_RETRY",
-      "next_action": "Owner-led Android/iOS and TalkBack/VoiceOver task walkthroughs remain outstanding. Continue only the bounded visual retry after exact source-exclusion preflight. Keep production_ready=false."
+      "status": "CRAFT_INTEGRITY_REPAIR_DEPLOYED; EXACT_MAIN_PAGES_DEPLOY_SUCCESS; LIVE_PAGES_DESKTOP_MOBILE_34_OF_34_PASS; SOURCE_BROWSER_QA_RUNNING; OWNER_DEVICE_SCREENREADER_ACCEPTANCE_PENDING",
+      "current_phase": "V2.9_EXACT_MAIN_BROWSER_ACCEPTANCE",
+      "next_action": "Verify source browser run 49964726761 on exact main SHA c7e3b3b5644bd5f3c84997d3dca45ee72b304051. Live Pages run 49964726909 passed 34/34. Owner-led Android/iOS and TalkBack/VoiceOver acceptance remain outstanding."
     },
     {
       "id": "WS-DATA",
@@ -362,7 +366,9 @@
     "V28 produced zero retained images. Eight SKUs returned NO_CLEAN_MATCH; MP-0092 and MP-0133 require different sources only. All 1,195 new media queue tasks remain pending, separate from MP-0005 CONCEPT_ONLY.",
     "V2.9 synthetic OCR fixtures pass, but OCR does not guarantee detection of all real logos/watermarks. Full-resolution human visual review remains mandatory before any image is made public.",
     "V30 retry for MP-0092 and MP-0133 is complete: both returned NO_CLEAN_MATCH after one fresh-source attempt. All previous page/image URLs, titles and raw/WebP SHA-256 values remain blocked. Both queue rows stay PENDING_DISCOVERY; no media assets or published_at values were created. Do not rerun this two-SKU attempt without materially new source evidence.",
-    "Public V7 V30 review gallery is metadata-only with zero images; Pages deployment and live Pages browser QA passed. Rights-cleared, seller-photo-verified and production-eligible image counts remain zero."
+    "Public V7 V30 review gallery is metadata-only with zero images; Pages deployment and live Pages browser QA passed. Rights-cleared, seller-photo-verified and production-eligible image counts remain zero.",
+    "Full exact-main Marketplace Browser QA run 49964726761 remains in progress on c7e3b3b5644bd5f3c84997d3dca45ee72b304051; the preceding run's only failures were duplicated desktop/mobile copies of the stale expected quarantine count 51, now corrected to 52 unique paths.",
+    "102 existing Neon media-assets remain preview-only with rights_status=PENDING_REVIEW; 34 carry seller_photo_verified=true but this is not rights clearance. Rights PASS count is zero; production approval remains zero."
   ],
   "next_execution": [
     "Independently verify anonymous HTTP GET and byte-level WebP decode/hash for the stored MP-0005 public object; compare exact bytes, MIME, dimensions and SHA-256 to the Neon queue row.",
@@ -468,7 +474,10 @@
     "2026-12-17: V29 exact-main preflight 49954661009 SUCCESS; existing 91-rule and V28 frozen-canary tests also PASS. Pages deployment 49954658829 SUCCESS; Live Pages QA 49954660946 pending.",
     "2026-12-17: V2.9 exact-main preflight 49954661009 SUCCESS: V7 91-rule/product-form regressions, V2.8 immutable canary regression and new Tesseract multipass OCR synthetic text fixture all passed.",
     "2026-12-17: V2.9 Pages deployment 49954885158 SUCCESS. Live Pages browser run 49954886506 SUCCESS: 32/32 live critical journey checks passed (16 Desktop + 16 Mobile); evidence artifact 17071046949.",
-    "2026-12-17: Current main documentation/status checkpoint SHA 8ed089702784a86a4486cfa621dbf8e123ef654f; tested V2.9 application source SHA c24a83b48c1240bb05f5021bfb13377757fed644. Discovery workers remain held; next bounded task is a new-source 2-SKU retry for MP-0092 and MP-0133."
+    "2026-12-17: Current main documentation/status checkpoint SHA 8ed089702784a86a4486cfa621dbf8e123ef654f; tested V2.9 application source SHA c24a83b48c1240bb05f5021bfb13377757fed644. Discovery workers remain held; next bounded task is a new-source 2-SKU retry for MP-0092 and MP-0133.",
+    "2026-12-17: Exact main source browser QA on c7e3b3b is running after correcting a stale test expectation: catalogue-image-index reports 52 unique decode quarantine paths, not 51. Prior run 49963113881 passed 180 tests and failed only the desktop/mobile duplicates of that assertion.",
+    "2026-12-17: Exact-SHA Pages deployment 49964724675 passed; live Pages Desktop/Mobile QA 49964726909 passed 34/34, including MP-0005 AI concept disclosure and offline image caching.",
+    "2026-12-17: Neon governance audit: 102 media_assets total, all preview_only and rights_status=PENDING_REVIEW; 34 seller_photo_verified flags exist but rights PASS count is zero. Distinguish a source-verification flag from rights/production clearance."
   ],
   "platform_audit": {
     "completed_at": "2026-12-11",
@@ -1014,7 +1023,7 @@
   "latest_qa": {
     "date": "2026-12-17",
     "report_path": "gramsetu/marketplace/QA-REPORT.md",
-    "conclusion": "V28_TWO_MANUAL_VISUAL_REJECTIONS; V29_MULTIPASS_OCR_AND_CRAFT_DECODE_FIX; V30_TWO_SKU_RETRY_COMPLETE_ZERO_CANDIDATES; EXACT_MAIN_PREFLIGHT_PASS; V30_AGGREGATE_NEON_SYNC_SUCCESS; PAGES_DEPLOY_SUCCESS; LIVE_PAGES_QA_SUCCESS; PRODUCTION_READY_FALSE",
+    "conclusion": "CRAFT_0035_DECODE_REJECTED_BINARY_REMOVED; CRAFT_0035_AND_0078_PLACEHOLDERS; MP0005_CONCEPT_DISCLOSURE_E2E_PASS_LIVE; QUARANTINE_ASSERTION_EXPECTATION_UPDATED_TO_52; PAGES_DEPLOY_SUCCESS; LIVE_PAGES_34_OF_34_PASS; SOURCE_BROWSER_QA_RUNNING; PRODUCTION_READY_FALSE",
     "v28_canary": {
       "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V28-10SKU-20261217.json",
       "run_id": 49952082323,
@@ -1117,6 +1126,53 @@
         "qa_source_sha": "43c5d9148da9de3a1af55eb8dfd84cccc22ed213"
       },
       "production_ready": false
+    },
+    "craft_integrity": {
+      "commit": "0d02717c4ea0c966dfe71e5a870325c210b23eaf",
+      "binary_removed": "gramsetu/parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp",
+      "index_path": "gramsetu/marketplace/catalogue-image-index-v1.json",
+      "index_refs_removed": 14,
+      "quarantine_paths": 52,
+      "quarantine_paths_unique": 52,
+      "revalidated_source_paths": 12,
+      "active_quarantine_overlap": 12,
+      "placeholders": [
+        "CRAFT-0035",
+        "CRAFT-0078"
+      ],
+      "previous_pages_deployment": "SUCCESS",
+      "previous_live_desktop_mobile_qa": "SUCCESS"
+    },
+    "concept_disclosure": {
+      "commit": "26faaa9b04fd9ef16ebf90aac077676bcb8ead4e",
+      "label": "AI-निर्मित अवधारणा · विक्रेता/लॉट फोटो नहीं",
+      "e2e_test": "MP-0005 AI concept image has visible non-seller disclosure and stays CONCEPT_ONLY",
+      "live_desktop_mobile_result": "PASS"
+    },
+    "previous_exact_main_qa": {
+      "source_run": 49963113881,
+      "result": "180_PASSED_2_FAILED_DESKTOP_AND_MOBILE_DUPLICATES_OF_ONE_STALE_EXPECTATION",
+      "failed_assertion": "expect(audit.quarantineCount).toBe(51)",
+      "actual_index_count": 52,
+      "actual_unique_count": 52,
+      "live_pages_run": 49963113860,
+      "live_pages_result": "SUCCESS",
+      "pages_run": 49963111745,
+      "pages_result": "SUCCESS"
+    },
+    "current_exact_main_qa": {
+      "main_sha": "c7e3b3b5644bd5f3c84997d3dca45ee72b304051",
+      "quarantine_test_fix_commit": "c7e3b3b5644bd5f3c84997d3dca45ee72b304051",
+      "corrected_assertions": [
+        "quarantineCount===52",
+        "quarantineUnique===52"
+      ],
+      "pages_run": 49964724675,
+      "pages_result": "SUCCESS",
+      "live_pages_run": 49964726909,
+      "live_pages_result": "SUCCESS_34_OF_34",
+      "source_browser_run": 49964726761,
+      "source_browser_status": "IN_PROGRESS_AT_CHECKPOINT"
     }
   },
   "workstream_governance": {
@@ -2398,5 +2454,18 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-17T02:48:38.390Z"
+  "last_updated_at": "2026-12-17T02:48:38.390Z",
+  "neon_asset_governance_audit": {
+    "observed_on": "2026-12-17",
+    "project_id": "wild-glitter-21378769",
+    "branch_id": "br-dry-firefly-bipkh5qy",
+    "table": "public.gramsetu_media_assets",
+    "total_assets": 102,
+    "all_preview_only": true,
+    "rights_status_pending_review": 102,
+    "rights_status_pass": 0,
+    "seller_photo_verified_flag_count": 34,
+    "html_embedded_flag_count": 87,
+    "interpretation": "seller_photo_verified is an existing flag and does not imply rights clearance or production eligibility. All 102 assets remain preview_only and rights PENDING_REVIEW; do not promote based solely on this flag."
+  }
 }

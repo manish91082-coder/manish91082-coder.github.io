@@ -1322,3 +1322,32 @@ MP-0005's public object has an independently passing anonymous GET/WebP integrit
 4. Complete the single-SKU manifest-to-storefront path, live Desktop/Mobile image decode and service-worker offline/cache acceptance.
 5. Only after that path passes, select a fresh immutable 10-SKU cohort with zero prior candidates/media assets, 100% V7 SKU-form rule coverage and no overlap/rejected-source reuse.
 6. Continue Hindi descriptions: 1,185 research-pending, 2 needs-review, nine source-backed. Keep rights-cleared, seller-photo-verified and production-eligible counts at zero. Keep `production_ready=false`.
+
+
+## 44. 17 December 2026 — CRAFT decode integrity, MP-0005 concept disclosure and quarantine regression fix
+
+### CRAFT image-integrity repair
+- Screenshot checkpoint commit `0d02717c4ea0c966dfe71e5a870325c210b23eaf` is confirmed on main ancestry. It removed the decode-failing `gramsetu/parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp`, removed all 14 index references to that path, and expanded the decode-rejection regression checks.
+- The current `catalogue-image-index-v1.json` has exactly **52 unique decode-rejected paths**, with 12 active/quarantined overlap paths matching 12 revalidated source paths.
+- CRAFT-0035 and CRAFT-0078 each remain `GENERATED_CATEGORY_ILLUSTRATION` with no source images and `NO_DECODE_SAFE_PRODUCT_PHOTO`. The storefront's product renderer uses this canonical index. The legacy image manifest may retain audit-only fallback metadata; it must not be treated as an approved exact-SKU photograph.
+- The separate legacy Neon media-assets table contains an older CRAFT-0035 preview record with `rights_status=PENDING_REVIEW` and `preview_only=true`; it is not reintroduced into the storefront index. Do not promote it unless its current browser decode, product match and rights are re-verified.
+
+### MP-0005 concept disclosure and exact-main QA
+- Commit `26faaa9b04fd9ef16ebf90aac077676bcb8ead4e` adds a visible disclosure `AI-निर्मित अवधारणा · विक्रेता/लॉट फोटो नहीं` and a browser test requiring `GENERATED_CONCEPT`, `AI_GENERATED_CONCEPT`, `CONCEPT_ONLY` and `published_at=null`.
+- Earlier main browser run **49963113881** completed with **180 passed** and two failures (the same stale quarantine count expectation in desktop/mobile). The index contained 52 paths, but the test hard-coded 51.
+- Corrected the test to assert **52** quarantined paths and **52 unique** paths; commit `c7e3b3b5644bd5f3c84997d3dca45ee72b304051`.
+- Exact-SHA Pages deployment **49964724675**: SUCCESS. Exact deployed-origin Desktop + Mobile browser QA **49964726909**: **34/34 passed**, including MP-0005 disclosure, public catalogue, offline cache and critical cross-role journeys.
+- Full source browser suite **49964726761** was still in progress at this checkpoint. Treat it as pending until terminal SUCCESS.
+
+### Neon rejection and rights-state reconciliation
+- MP-0092 and MP-0133: all four V28 candidate rows remain `REJECTED` with visual brand status `REJECT`; MP-0092 product form is also rejected. Both queue rows remain `PENDING_DISCOVERY`, with null object key, public URL and `published_at`.
+- V28 binaries for MP-0092 and MP-0133 and V30 retry image paths both return GitHub 404; V30 gallery is metadata-only with zero image cards. V30 one-attempt fresh-source retry returned zero candidates for both SKUs. Do not reuse old URLs, titles or hashes.
+- Live Neon aggregate: 1,196 queue rows; 1,195 `PENDING_DISCOVERY`; one MP-0005 `STORED_IN_NEON` concept object; zero queue `published_at`; descriptions 9 source-backed, 1,185 research-pending, 2 needs-review.
+- Separate `public.gramsetu_media_assets` audit: 102 records, all `preview_only=true`, all `rights_status=PENDING_REVIEW`, zero rights `PASS`; 34 have `seller_photo_verified=true` flag and 87 have `html_embedded=true` flag. These existing flags do not imply rights clearance or production eligibility. No asset has been promoted by this checkpoint.
+- MP-0005 remains `CONCEPT_ONLY`; the visible disclosure is live and queue `published_at` remains NULL.
+
+### Next exact checkpoint
+1. Verify source browser run **49964726761** reaches terminal SUCCESS on exact tested app SHA `c7e3b3b5644bd5f3c84997d3dca45ee72b304051`; correct any genuine test failure without weakening gates.
+2. Keep CRAFT-0035/0078 as honest illustration placeholders until a new browser-decodable product-only photograph passes exact form, visible-brand and rights review. Do not restore the decode-rejected binary or use the legacy preview asset without fresh validation.
+3. Keep MP-0092/MP-0133 pending after V30 NO_CLEAN_MATCH. Do not repeat V30 or recycle rejected evidence; select other fresh SKUs only through the zero-history and explicit SKU-form preflight.
+4. Continue product-specific Hindi research and owner-led physical Android/iOS and TalkBack/VoiceOver acceptance. Keep `production_ready=false`.
