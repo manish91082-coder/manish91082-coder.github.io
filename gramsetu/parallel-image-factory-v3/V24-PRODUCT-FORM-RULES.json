@@ -1220,6 +1220,164 @@
         "usefulness and safety",
         "health information"
       ]
+    },
+    {
+      "product_id": "CRAFT-0025",
+      "triggers": [
+        "Budhni lacquer turned wooden toy",
+        "lacquer turned wooden toy",
+        "Budhni lacquerware wooden toy"
+      ],
+      "forbidden": [
+        "plastic toy",
+        "wooden toy kit",
+        "toy packaging",
+        "wood carving artwork",
+        "wood turning machine"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0026",
+      "triggers": [
+        "Budhni lacquer spinning top",
+        "wooden spinning top",
+        "lacquered wooden lattu",
+        "Budhni wooden lattu"
+      ],
+      "forbidden": [
+        "fidget spinner",
+        "plastic spinning top",
+        "metal spinning top",
+        "spinning top drawing",
+        "toy packaging"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0042",
+      "triggers": [
+        "handmade clay diya set",
+        "earthen clay diya",
+        "terracotta diya set",
+        "clay oil lamp diya"
+      ],
+      "forbidden": [
+        "electric diya",
+        "LED diya",
+        "brass diya",
+        "diya packaging",
+        "printed diya illustration"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0016",
+      "triggers": [
+        "Chanderi handloom saree",
+        "handwoven Chanderi saree",
+        "Chanderi silk cotton saree"
+      ],
+      "forbidden": [
+        "Banarasi saree",
+        "printed synthetic saree",
+        "Chanderi dress material",
+        "Chanderi fabric by meter",
+        "saree blouse"
+      ]
+    },
+    {
+      "product_id": "CRAFT-0008",
+      "triggers": [
+        "Bagh print dupatta",
+        "Bagh block printed stole",
+        "Bagh print stole",
+        "Bagh hand block print dupatta"
+      ],
+      "forbidden": [
+        "Bagh print fabric by meter",
+        "plain cotton scarf",
+        "printed saree",
+        "dress material",
+        "printing block only",
+        "table runner"
+      ]
+    },
+    {
+      "product_id": "MP-0001",
+      "triggers": [
+        "Agar Malwa orange fruit",
+        "fresh orange fruit",
+        "whole fresh oranges"
+      ],
+      "forbidden": [
+        "orange juice",
+        "orange marmalade",
+        "orange candy",
+        "orange peel powder",
+        "orange tree",
+        "citrus illustration"
+      ]
+    },
+    {
+      "product_id": "MP-0034",
+      "triggers": [
+        "Panna aonla fresh fruit",
+        "fresh Indian gooseberry",
+        "whole amla fruit",
+        "fresh amla gooseberries"
+      ],
+      "forbidden": [
+        "amla powder",
+        "amla candy",
+        "amla juice",
+        "amla pickle",
+        "dried gooseberry",
+        "gooseberry plant"
+      ]
+    },
+    {
+      "product_id": "KBR-02-002",
+      "triggers": [
+        "dried cow dung cakes",
+        "cow dung cakes uple",
+        "traditional cow dung uple"
+      ],
+      "forbidden": [
+        "cow dung powder",
+        "organic fertilizer bag",
+        "biomass pellet",
+        "cow dung fuel logs",
+        "cow dung incense sticks"
+      ]
+    },
+    {
+      "product_id": "KBR-02-003",
+      "triggers": [
+        "cow dung fuel logs",
+        "cow dung logs",
+        "compressed cow dung logs"
+      ],
+      "forbidden": [
+        "firewood logs",
+        "tree branch logs",
+        "charcoal briquettes",
+        "biomass pellets",
+        "cow dung cakes"
+      ]
+    },
+    {
+      "product_id": "KBR-02-014",
+      "triggers": [
+        "cow dung seedling pot",
+        "cow dung seed pot",
+        "biodegradable cow dung plant pot"
+      ],
+      "forbidden": [
+        "terracotta clay pot",
+        "plastic nursery pot",
+        "ceramic planter",
+        "grow bag",
+        "cow dung diya",
+        "cow dung cakes"
+      ]
     }
   ],
   "coverage_extension": {
@@ -1395,5 +1553,7 @@
       "selection_basis": "50 unique master SKUs verified in Neon selected scope as PENDING_DISCOVERY with review_assets_count=0. Fresh isolated OPENVERSE-COMMONS-V2.6 attempt counter. All candidate REJECTED source URLs and historical manual rejection URLs are carried forward.",
       "note": "All selected IDs have explicit SKU-form gates. V2.6 uses expanded V7 provider queries with Openverse enabled. Rejected source URLs are excluded; remote candidates are rechecked by worker gates. Preview-only; no automatic production approval."
     }
-  ]
+  ],
+  "updated_at": "2026-12-17T06:02:55.257Z",
+  "coverage_note": "V31 adds ten exact-form allowlist rules for a zero-history cohort; fail_closed remains true. Rules require exact physical form, never infer local origin or seller identity from imagery."
 }
