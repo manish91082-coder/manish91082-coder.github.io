@@ -740,7 +740,12 @@ function refreshReview(form) {
   var review = form.querySelector("[data-gs-reg-review]");
   if (review) review.innerHTML = makeReview(readForm(form), form.getAttribute("data-gs-registration"), form);
 }
-function stagingRegistrationPayload(data, kind, form) {
+function stagingRegistrationPayload(data, kind, form, sessionEmail) {
+  var enteredEmail=String(data.contact_email||"").trim().toLowerCase();
+  var authEmail=String(sessionEmail||"").trim().toLowerCase();
+  if(!enteredEmail||!authEmail||enteredEmail!==authEmail) {
+    throw new Error("Contact email को signed-in Neon Auth test account के email से मिलाएँ। Email application payload में store नहीं होगा।");
+  }
   var types={producer:"PRODUCER",seller:"SELLER",partner:"PARTNER",delivery:"DELIVERY",franchise:"FRANCHISE"};
   var allowed=["producer_type","operating_divisions","division","activity_types","product_categories","product_examples","primary_products","production_summary","photo_rights","production_capacity","capacity_unit","sites_count","seasonality","food_handling","fssai_status","gst_status","udyam_status","storage_facilities","seller_relationship","seller_model","brand_status","brand_authorisation","sku_count","daily_dispatch_capacity","fulfilment_mode","inventory_control","returns_handling","pickup_hours","seller_capacity_summary","partner_type","service_capabilities","service_districts","service_pincodes","facility_type","premises_status","premises_area_sqft","vehicle_types","vehicle_ownership","vehicle_count","capacity_notes","team_size","daily_capacity","cold_chain","operating_hours","handling_capabilities","territory_type","requested_territory_name","requested_district","requested_block","requested_subdistrict","requested_pincodes","service_model","max_route_km","daily_deliveries","shift_hours","experience_years","storage_capacity","franchise_services","available_capital_band","proposed_start_window"];
   var numeric=new Set(["production_capacity","sites_count","premises_area_sqft","sku_count","daily_dispatch_capacity","vehicle_count","team_size","daily_capacity","max_route_km","daily_deliveries","shift_hours","experience_years"]);
@@ -769,6 +774,11 @@ export function initRegistrationInteractions() {
 
   if (isBackendStagingEnabled()) {
     refreshStagingSession();
+    document.querySelectorAll('form[data-gs-registration] textarea[name="site_address_summary"]').forEach(function(field){
+      field.value="STAGING TEST: precise street address is not collected.";
+      field.readOnly=true;
+      field.setAttribute("aria-label","Staging mode: private street address is not collected");
+    });
     document.addEventListener("submit", async function(event) {
       var signup=event.target.closest("form[data-gs-staging-signup]");
       var signin=event.target.closest("form[data-gs-staging-login]");
@@ -808,7 +818,8 @@ export function initRegistrationInteractions() {
           if(!window.crypto||typeof window.crypto.randomUUID!=="function")throw new Error("Secure idempotency key उपलब्ध नहीं है।");
           idempotency=window.crypto.randomUUID();form.dataset.gsIdempotencyKey=idempotency;
         }
-        var envelope=stagingRegistrationPayload(readForm(form),form.getAttribute("data-gs-registration"),form);
+        var formData=readForm(form);
+        var envelope=stagingRegistrationPayload(formData,form.getAttribute("data-gs-registration"),form,session.user.email);
         var intakeId=await submitRegistrationStaging(envelope.payload,envelope.consentSnapshot,idempotency);
         if(result){result.hidden=false;result.textContent="✓ आवेदन isolated Neon development database में जमा हुआ। Staging reference: "+String(intakeId)+". यह production approval या verified seller status नहीं है।";}
         stagingMessage("Staging intake saved. कोई public profile, listing, payment या order activate नहीं हुआ।");
