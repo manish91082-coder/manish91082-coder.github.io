@@ -408,3 +408,12 @@ The 133 exact-SKU source references were not equivalent to 133 clean publishable
 The publisher verifies exact manifest hash, exact product/source ID, OCR-gated status, unique binary SHA-256 and 720×540 WebP format. It updates the v2 manifest to 66 exact-SKU staging previews, 1 separate AI concept and 1,129 pending products; no category/cross-SKU fallback. The 67 non-allowlisted candidates are retained as `image_candidate` metadata for future review. Images are committed to the feature branch only, with rights review still pending for all 66. Rights-cleared, production-eligible and main-published counts remain zero. The normalizer can re-read retained candidate metadata in future runs.
 
 The browser workflow is coupled to the exact-head normalizer/publisher run and checks out the updated branch after publication. Do not merge until desktop, mobile, WebKit, accessibility and offline/service-worker tests pass, then sync with current main. Keep production readiness false.
+
+
+## 2026-12-17 verified staging and next-wave checkpoint
+
+PR #47 feature head `06a37c8e6d2449d669016fd2d7450c0f054bf503` passed 182 Chromium desktop/mobile tests and 6 WebKit tests in browser run 50059664263. Normalizer/publisher run 50059664118 also passed. Catalogue: 1,196 products; 133 exact-source candidates; 70 normalized review outputs; 63 automatic rejects/failures; four manual visual holds; 66 exact-SKU staging previews; one AI concept; 1,129 pending products.
+
+The feature branch contains 66 unique 720×540 WebP staging previews. The four manual holds are KBR-01-014 (watermark), KBR-01-018 (whole block instead of cubes), MP-0166 (onion paste exact form uncertain), MP-0181 (ginger paste/pickle exact identity uncertain). No category/cross-SKU fallback. Rights-cleared, production-eligible and main-published remain zero.
+
+The historical retry trigger is disabled and paused. A fresh V31 10-SKU manifest using OPENVERSE-COMMONS-V2.7 and 10/10 SKU-form rules is configured for the V7 main-only workflow. Dispatch requires exact-main preflight and Neon credentials. Continue with main-history sync, exact-head QA, Neon OTP/RPC tests, owner acceptance and rights review. Keep production disabled.

@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.35",
+  "status_version": "0.5.36",
   "status_date": "2026-12-17",
-  "overall_status": "PARALLEL_FRONTEND_BACKEND_DELIVERY_ACTIVE; EXACT_SKU_IMAGE_STAGING_PIPELINE_CONFIGURED; 66_VISUAL_REVIEW_STAGING_CANDIDATES; 4_MANUAL_IMAGE_HOLDS; 63_AUTOMATIC_SOURCE_REJECTIONS; NEON_MIGRATIONS_0001_TO_0007_DEV_ONLY; POST_FIX_FEATURE_QA_PENDING; PRODUCTION_READY_FALSE",
+  "overall_status": "PR47_BROWSER_QA_GREEN_182_CHROMIUM_PLUS_6_WEBKIT; NORMALIZATION_PIPELINE_GREEN; 66_EXACT_SKU_STAGING_PREVIEWS; 1129_PENDING; NEON_DEV_RLS_AUDIT_PASS; OTP_BEHAVIOURAL_E2E_PENDING; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -281,14 +281,14 @@
     {
       "id": "WS-PRODUCT",
       "name": "Consumer marketplace and product experience",
-      "status": "PARALLEL_RENDERER_ACCESSIBILITY_AND_EXACT_IMAGE_TEST_FIXES_COMMITTED; POST_NORMALIZATION_BROWSER_QA_PENDING",
+      "status": "PR47_BROWSER_QA_PASS_182_CHROMIUM_DESKTOP_MOBILE_PLUS_6_WEBKIT; HISTORY_SYNC_PENDING; OWNER_DEVICE_ACCEPTANCE_PENDING",
       "current_phase": "FE-G13",
       "next_action": "Owner-led Android/iOS, screenreader and task usability acceptance; then only after FE-G01..FE-G14 approval prepare backend proposal."
     },
     {
       "id": "WS-PLATFORM",
       "name": "Backend, identity, database and security",
-      "status": "NEON_DEV_MIGRATIONS_0001_TO_0007_APPLIED; RLS_AND_PRIVILEGE_AUDIT_PASS; REAL_OTP_RPC_ROUNDTRIP_PENDING",
+      "status": "NEON_DEV_MIGRATIONS_0001_TO_0007_AND_RLS_AUDIT_PASS; OTP_RPC_BEHAVIOURAL_E2E_PENDING",
       "current_phase": "P2/P3",
       "next_action": "Update data model; prepare forward-only migration 0005 for product division, discovery channels, locality-scope and evidence linkage; test on development branch only."
     },
@@ -309,7 +309,7 @@
     {
       "id": "WS-IMAGE",
       "name": "Brand-free hosted product-image catalogue",
-      "status": "70_NORMALIZED_REVIEW_ARTIFACTS; 66_STAGING_ALLOWLIST; 4_MANUAL_VISUAL_HOLDS; 63_AUTOMATIC_REJECTIONS; RIGHTS_CLEARED_ZERO; MAIN_PUBLICATION_ZERO",
+      "status": "66_EXACT_SKU_STAGING_PREVIEWS; 70_NORMALIZED_OUTPUTS; 63_AUTOMATIC_REJECTIONS; 4_MANUAL_HOLDS; 1129_PENDING; RIGHTS_CLEARANCE_ZERO",
       "current_phase": "V2.9_INTEGRITY_AND_SOURCE_DISCOVERY_GATES",
       "next_action": "Complete exact-main source browser QA on c7e3b3b. Keep CRAFT-0035 and CRAFT-0078 on honest placeholders unless a new image passes browser decode, exact product form, brand and independent rights checks. Do not repeat MP-0092/MP-0133 V30 discovery or reuse their rejected URLs/titles/hashes."
     },
@@ -323,7 +323,7 @@
     {
       "id": "WS-RELEASE",
       "name": "Security, QA, pilot and production deployment",
-      "status": "MAIN_SHA_1839676_BASELINE_PAGES_AND_LIVE_QA_PASS; FEATURE_PR_POST_FIX_QA_PENDING; NOT_MERGED",
+      "status": "PR47_BROWSER_QA_GREEN; MAIN_UNCHANGED; HISTORY_SYNC_PENDING; OWNER_ACCEPTANCE_PENDING",
       "current_phase": "V2.9_EXACT_MAIN_BROWSER_ACCEPTANCE",
       "next_action": "Verify source browser run 49964726761 on exact main SHA c7e3b3b5644bd5f3c84997d3dca45ee72b304051. Live Pages run 49964726909 passed 34/34. Owner-led Android/iOS and TalkBack/VoiceOver acceptance remain outstanding."
     },
@@ -335,7 +335,7 @@
     },
     {
       "id": "WS-REGISTRATION",
-      "status": "FIVE_STAGING_REGISTRATION_FLOWS_WIRED; MIGRATIONS_0001_TO_0007_DEV_ONLY; OTP_AND_FICTIONAL_SUBMISSION_TEST_PENDING",
+      "status": "STAGING_FORMS_WIRED; MIGRATIONS_0001_TO_0007_DEV_ONLY; OTP_AND_FICTIONAL_SUBMISSION_TEST_PENDING",
       "next_action": "Manual UX/accessibility/device review; then separate backend R1 for authenticated intake, server validation, idempotency, RLS, reviewer events and private evidence retention.",
       "guardrails": [
         "No real registration data through current UI",
@@ -371,11 +371,12 @@
     "102 existing Neon media-assets remain preview-only with rights_status=PENDING_REVIEW; 34 carry seller_photo_verified=true but this is not rights clearance. Rights PASS count is zero; production approval remains zero."
   ],
   "next_execution": [
-    "Verify exact-head normalization workflow publishes only the 66 allowlisted 720x540 WebP images to the feature branch and updates the manifest to 66 exact previews, 1 AI concept and 1,129 pending.",
-    "Verify browser desktop/mobile and WebKit E2E after the branch-only image publication completes.",
-    "Sync the feature branch with current main 1839676b3c22fd730c07df63256f8748e64b4bed before any PR approval; keep PR #47 draft until every gate passes.",
-    "Complete fictional-user Neon Auth email OTP and registration RPC round trip, duplicate idempotency, applicant-only read and reviewer-scope behavior tests.",
-    "Keep all production, public registration, KYC, pricing, inventory, checkout, payment, orders and fulfilment gates disabled."
+    "Synchronize PR #47 feature history with current main while preserving the tested feature tree; do not merge the PR.",
+    "Rerun exact-head browser and normalizer workflows on the synchronized PR head.",
+    "Complete authorized Neon email OTP and fictional registration RPC behavioral tests, including idempotency and applicant/reviewer access checks.",
+    "Obtain physical device, screen-reader and Hindi readability owner acceptance.",
+    "Complete independent source-rights review for all 66 staging previews.",
+    "Dispatch only the fresh bounded V31 10-SKU canary after exact-main preflight and Neon credential gates pass."
   ],
   "decisions": [
     {
@@ -2354,7 +2355,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-17T12:33:56.863Z",
+  "last_updated_at": "2026-12-17T13:14:02Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2463,33 +2464,65 @@
   },
   "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
   "parallel_delivery_checkpoint": {
-    "as_of": "2026-12-17T12:33:56.863Z",
-    "status": "PARALLEL_FRONTEND_BACKEND_DELIVERY_ACTIVE_PR_DRAFT_NOT_MERGED",
-    "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
-    "canonical_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
+    "as_of": "2026-12-17T13:14:02Z",
+    "repository": "manish91082-coder/manish91082-coder.github.io",
     "feature_branch": "gramsetu-parallel-delivery-20261217",
-    "branch_head_before_checkpoint": "25e4fd6619b462c9a75f4c930884d4832ba77cfa",
-    "pull_request": 47,
-    "frontend": {
-      "exact_sku_source_candidates": 133,
-      "normalized_review_artifacts": 70,
-      "staging_allowlist": 66,
+    "feature_head_before_history_sync": "06a37c8e6d2449d669016fd2d7450c0f054bf503",
+    "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
+    "pr": 47,
+    "pr_state": "OPEN_DRAFT_NOT_MERGED",
+    "qa": {
+      "browser_run": 50059664263,
+      "browser_conclusion": "SUCCESS",
+      "chromium_desktop_mobile_passed": 182,
+      "webkit_passed": 6,
+      "normalizer_run": 50059664118,
+      "normalizer_conclusion": "SUCCESS",
+      "tested_head": "06a37c8e6d2449d669016fd2d7450c0f054bf503"
+    },
+    "images": {
+      "catalogue_products": 1196,
+      "exact_source_candidates": 133,
+      "normalized_review_outputs": 70,
+      "automatic_rejects_or_failures": 63,
       "manual_visual_holds": 4,
-      "automated_ocr_duplicate_or_resolution_rejects": 63,
-      "expected_pending_after_publication": 1129,
-      "ai_concepts": 1,
-      "frame": "720x540 WebP, 4:3, contain",
+      "exact_sku_staging_previews": 66,
+      "retained_candidate_metadata_records": 67,
+      "ai_concepts_held": 1,
+      "pending_products": 1129,
+      "unique_paths": 66,
+      "duplicate_binaries": 0,
+      "frame": "720x540 WebP, 4:3",
       "exact_sku_only": true,
-      "category_or_cross_sku_fallback": false,
-      "staging_publisher": "CONFIGURED_FEATURE_BRANCH_ONLY_NOT_YET_VERIFIED",
+      "cross_sku_or_category_fallback": false,
+      "generic_illustrations_on_product_cards": 0,
       "rights_cleared": 0,
       "production_eligible": 0,
-      "published_to_main": 0
+      "main_published": 0,
+      "manual_holds": [
+        {
+          "sku": "KBR-01-014",
+          "reason": "Visible watermark."
+        },
+        {
+          "sku": "KBR-01-018",
+          "reason": "Whole cottage-cheese block shown instead of cubes."
+        },
+        {
+          "sku": "MP-0166",
+          "reason": "Onion paste product identity/form uncertain."
+        },
+        {
+          "sku": "MP-0181",
+          "reason": "Ginger paste/pickle product identity/form uncertain."
+        }
+      ]
     },
     "backend": {
-      "neon_project_id": "wild-glitter-21378769",
-      "development_branch_id": "br-fancy-credit-bitdm3xt",
-      "migrations_applied": [
+      "neon_project": "wild-glitter-21378769",
+      "dev_branch": "br-fancy-credit-bitdm3xt",
+      "production_branch_untouched": true,
+      "migrations": [
         "0001",
         "0002",
         "0003",
@@ -2498,42 +2531,43 @@
         "0006",
         "0007"
       ],
-      "registration_rpc": "marketplace.submit_registration(text,text,jsonb,jsonb,uuid)",
       "force_rls": true,
-      "authenticated_direct_insert_update_delete": false,
-      "anonymous_rpc_execute": false,
-      "fictional_user_otp_and_registration_roundtrip": "NOT_EXECUTED_NO_TEST_ACCOUNT",
-      "production_database_untouched": true
-    },
-    "qa": {
-      "last_pre_fix_feature_browser_run": 50048770389,
-      "last_pre_fix_normalizer_run": 50048770391,
-      "pre_fix_unique_browser_failure_classes": 9,
-      "fixes_committed_in_current_change": [
-        "generic detail/cart image container ARIA violations removed",
-        "data-image-record-id added to image elements",
-        "pending records render no guessed/category artwork",
-        "AI concept assertion uses AI_CONCEPT",
-        "cross-SKU fallback assertion is false",
-        "post-publish image count and offline cache assertions updated",
-        "browser test waits for exact-head normalizer and feature-branch publication"
-      ],
-      "post_fix_run_state": "PENDING_NEW_COMMIT"
+      "authenticated_direct_intake_insert_update_delete": false,
+      "authenticated_submit_rpc": true,
+      "anonymous_intake_select": false,
+      "anonymous_submit_rpc": false,
+      "registration_intakes": 0,
+      "review_events": 0,
+      "email_otp_roundtrip": "NOT_EXECUTED_NO_QA_MAILBOX",
+      "fictional_registration_rpc_test": "NOT_EXECUTED"
     },
     "governance": {
-      "draft_pr_not_merged": true,
       "production_ready": false,
       "public_registration": false,
-      "private_kyc_upload": false,
-      "seller_or_producer_approval": false,
-      "live_price_inventory_checkout_payment_orders": false
+      "private_kyc": false,
+      "seller_activation": false,
+      "live_price_inventory_checkout_payment_orders_fulfilment": false
+    },
+    "image_discovery": {
+      "pending": 1129,
+      "no_exact_source": 1062,
+      "retained_candidate_metadata": 67,
+      "historical_retry_trigger": "PAUSED_AND_DISABLED_DO_NOT_DISPATCH",
+      "fresh_v31_request": {
+        "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V31-10SKU-20261217.json",
+        "sku_count": 10,
+        "strategy": "OPENVERSE-COMMONS-V2.7",
+        "sku_form_rules": "10/10",
+        "dispatch_gate": "MAIN_ONLY_AFTER_EXACT_MAIN_V7_PREFLIGHT_AND_NEON_SYNC_CREDENTIAL_CHECK"
+      }
     },
     "next_actions": [
-      "Verify exact-head normalization workflow publishes only the 66 allowlisted 720x540 WebP images to the feature branch and updates the manifest to 66 exact previews, 1 AI concept and 1,129 pending.",
-      "Verify browser desktop/mobile and WebKit E2E after the branch-only image publication completes.",
-      "Sync the feature branch with current main 1839676b3c22fd730c07df63256f8748e64b4bed before any PR approval; keep PR #47 draft until every gate passes.",
-      "Complete fictional-user Neon Auth email OTP and registration RPC round trip, duplicate idempotency, applicant-only read and reviewer-scope behavior tests.",
-      "Keep all production, public registration, KYC, pricing, inventory, checkout, payment, orders and fulfilment gates disabled."
+      "Synchronize PR #47 feature history with current main while preserving the tested feature tree; do not merge the PR.",
+      "Rerun exact-head browser and normalizer workflows on the synchronized PR head.",
+      "Complete authorized Neon email OTP and fictional registration RPC behavioral tests, including idempotency and applicant/reviewer access checks.",
+      "Obtain physical device, screen-reader and Hindi readability owner acceptance.",
+      "Complete independent source-rights review for all 66 staging previews.",
+      "Dispatch only the fresh bounded V31 10-SKU canary after exact-main preflight and Neon credential gates pass."
     ]
   }
 }
