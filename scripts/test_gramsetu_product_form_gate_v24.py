@@ -34,7 +34,7 @@ def main():
     cases = json.loads(CASES_PATH.read_text(encoding="utf-8"))
     assert rules.get("fail_closed") is True
     assert rules.get("version") == "SKU-FORM-GATES-v7"
-    assert len(rules.get("rules", [])) == 91
+    assert len(rules.get("rules", [])) == 101, "V31 must preserve the 91 established rules and add ten exact-form rules"
     assert len(cases.get("cases", [])) == 21
     assert len({x.get("product_id") for x in cases["cases"]}) == 21, "Regression cases must have unique product IDs"
     canary_ids = ["MP-0092","MP-0121","MP-0127","MP-0130","MP-0132","MP-0133","MP-0145","LOCAL-0008","LOCAL-0033","LOCAL-0035","LOCAL-0039","LOCAL-0041","LOCAL-0053","LOCAL-0055","LOCAL-0056","LOCAL-0058","LOCAL-0068","KBR-01-007","KBR-01-014","KBR-02-040"]
@@ -63,6 +63,41 @@ def main():
         for seed in item.get("preseed_candidates", []):
             assert seed.get("image_url") not in blocked_urls and seed.get("source_page_url") not in blocked_urls, f"Rejected URL leaked into V2.6 preseed for {item['product_id']}"
             assert seed.get("title", "") not in blocked_titles, f"Rejected title leaked into V2.6 preseed for {item['product_id']}"
+    # Fresh V31 bounded cohort: zero historical media/attempt state and exact 10/10 form rules.
+    V31_MANIFEST_PATH = ROOT / "parallel-image-factory-v3" / "MANIFEST-STRATEGY-V2-CANARY-V31-10SKU-20261217.json"
+    v31 = json.loads(V31_MANIFEST_PATH.read_text(encoding="utf-8"))
+    v31_items = v31.get("items", [])
+    v31_ids = [x.get("product_id") for x in v31_items]
+    expected_v31_ids = {"CRAFT-0025","CRAFT-0026","CRAFT-0042","CRAFT-0016","CRAFT-0008","MP-0001","MP-0034","KBR-02-002","KBR-02-003","KBR-02-014"}
+    assert v31.get("batch") == "GRAMSETU-V31-FRESH-ZERO-HISTORY-10SKU-20261217"
+    assert v31.get("requested_skus") == 10 and len(v31_items) == 10
+    assert len(set(v31_ids)) == 10 and set(v31_ids) == expected_v31_ids, "V31 frozen SKU scope changed"
+    assert v31.get("strategy_version") == "OPENVERSE-COMMONS-V2.7"
+    assert v31.get("search_strategy_version") == "OPENVERSE-COMMONS-V2.7"
+    assert all(x.get("search_strategy_version") == "OPENVERSE-COMMONS-V2.7" for x in v31_items)
+    assert set(v31_ids).issubset(rule_ids), f"V31 SKU rule coverage incomplete: {set(v31_ids)-rule_ids}"
+    v31_preflight = v31.get("preflight_snapshot", {})
+    assert v31_preflight.get("rule_coverage") == "10/10"
+    for field in ["historical_candidate_rows","media_assets_count","selected_scope_rows","legacy_attempt_ledger_entries","strategy_attempt_ledger_entries","prior_v8_v16_manifest_overlap_count","prior_strategy_canary_overlap_count"]:
+        assert int(v31_preflight.get(field, -1)) == 0, f"V31 historical-scope preflight failed: {field}"
+    assert v31_preflight.get("source_urls_titles_hashes_excluded") is True
+    assert v31_preflight.get("no_preseed_candidates") is True
+    assert v31.get("policy", {}).get("review_only") is True
+    assert v31.get("policy", {}).get("human_approval_required") is True
+    assert v31.get("policy", {}).get("production_eligible") is False
+    assert v31.get("policy", {}).get("candidate_gallery_auto_publish") is False
+    assert v31.get("policy", {}).get("public_gallery_image") is False
+    for item in v31_items:
+        assert item.get("preseed_candidates") == [], f"V31 must not reuse preseed candidates for {item['product_id']}"
+        for key in ["manual_rejected_source_urls","manual_rejected_source_titles","manual_rejected_binary_sha256"]:
+            assert item.get(key) == [], f"V31 exclusions must be explicit and empty for a never-attempted SKU: {item['product_id']} / {key}"
+        frozen = item.get("frozen_preflight", {})
+        assert frozen.get("neon_image_status") == "PENDING_DISCOVERY"
+        for field in ["existing_candidate_rows","existing_media_assets","existing_review_assets_count","existing_selected_scope_rows","legacy_attempt_count","strategy_attempt_count"]:
+            assert int(frozen.get(field, -1)) == 0, f"V31 per-SKU history is not zero: {item['product_id']} / {field}"
+        assert frozen.get("object_key") is None and frozen.get("public_url") is None and frozen.get("published_at") is None
+        assert frozen.get("verification_commit") == v31_preflight.get("main_sha"), f"V31 frozen main SHA mismatch for {item['product_id']}"
+
     gate = load_actual_gate()
 
     # Every SKU-specific trigger must be accepted by the real worker function.
