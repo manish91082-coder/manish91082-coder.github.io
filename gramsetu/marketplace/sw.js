@@ -33,7 +33,9 @@ async function cacheCatalogueImages(cache){
       if(!record||!record.image||!record.image.url)return;
       try{
         const url=new URL(record.image.url,self.location.href);
-        if(url.protocol==="https:"&&(url.origin===self.location.origin||url.hostname==="br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech"))imageUrls.add(url.href);
+        // Same-origin images are safe to cache on HTTPS Pages and the local HTTP test mirror.
+        // External Neon media remains HTTPS-only.
+        if(url.origin===self.location.origin||(url.protocol==="https:"&&url.hostname==="br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech"))imageUrls.add(url.href);
       }catch(error){}
     });
   }
@@ -44,7 +46,9 @@ async function cacheCatalogueImages(cache){
       if(!record||!record.image||!record.image.url)return;
       try{
         const url=new URL(record.image.url,self.location.href);
-        if(url.protocol==="https:"&&(url.origin===self.location.origin||url.hostname==="br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech"))imageUrls.add(url.href);
+        // Same-origin images are safe to cache on HTTPS Pages and the local HTTP test mirror.
+        // External Neon media remains HTTPS-only.
+        if(url.origin===self.location.origin||(url.protocol==="https:"&&url.hostname==="br-dry-firefly-bipkh5qy.storage.c-5.ap-southeast-1.aws.neon.tech"))imageUrls.add(url.href);
       }catch(error){}
     });
   }

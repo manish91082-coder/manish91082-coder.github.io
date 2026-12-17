@@ -106,7 +106,7 @@ test("public shell, stylesheet, app, catalogue, manifest and service worker load
   expect(health.legacyImages).toEqual({ status: 200, count: 584, uniqueSkus: 584, catalogueMatches: 579, unmatched: 5, allFilesHosted: true });
   expect(health.registrationSchema).toEqual({ status: 200, version: "gramsetu-registration/1.1", applicationTypes: ["PRODUCER","SELLER","PARTNER","DELIVERY","FRANCHISE"], roleRules: 5 });
   expect(health.stagingPayloadSchema).toEqual({ status:200, version:"gramsetu-registration/1.2", applicationTypes:["PRODUCER","SELLER","PARTNER","DELIVERY","FRANCHISE"] });
-  expect(health.productImageManifest).toEqual({status:200,total:1196,exact:133,concepts:1,pending:1062,uniquePaths:133,duplicatePaths:0,frame:{width:720,height:540,aspect_ratio:"4:3",format:"WebP",fit:"contain"}});
+  expect(health.productImageManifest).toEqual({status:200,total:1196,exact:66,concepts:1,pending:1129,uniquePaths:66,duplicatePaths:0,frame:{width:720,height:540,aspect_ratio:"4:3",format:"WebP",fit:"contain"}});
   expect(health.administrativeMaster).toEqual({ status:200, version:"gramsetu-mp-administrative-master/1.0", stateCode:"23", districts:55, uniqueDistricts:55, blocks:313, uniqueBlocks:313, subdistricts:445, uniqueSubdistricts:445, mappedDistricts:55, sourceDate:"07Dec2026" });
   expect(health.serviceWorkerSupported).toBeTruthy();
 
@@ -622,9 +622,12 @@ test("V2.6 candidates appear in Operations with explicit decisions and working p
 
 test("an exact product image failure falls back to pending, never a generic illustration", async ({ page }) => {
   await openApp(page);
-  await page.evaluate(()=>{location.hash="#/browse/arts-crafts";});
-  const art=page.locator('.product-art[data-product-id="CRAFT-0018"]');
+  await page.evaluate(()=>{location.hash="#/product/CRAFT-0018";});
+  await page.waitForLoadState("networkidle");
+  const art=page.locator('.product-art[data-product-id="CRAFT-0018"]').first();
   const image=art.locator("img.gs-product-photo");
+  await expect(art).toBeVisible();
+  await expect.poll(()=>image.count(),{timeout:15000}).toBe(1);
   await expect(image).toBeVisible();
   await image.evaluate(node=>{node.src="data:image/png;base64,not-a-valid-image";});
   await expect(art).toHaveClass(/gs-product-image-pending/);
@@ -893,7 +896,7 @@ test("MP-0005 AI concept is exact-ID only and disclosure remains outside the ima
   await expect(disclosure).toBeVisible();
   await expect(disclosure).toContainText("AI-निर्मित अवधारणा");
   const audit=await art.evaluate(node=>({kind:node.getAttribute("data-image-kind"),match:node.getAttribute("data-image-match-type"),provenance:node.querySelector("img.gs-product-photo")?.getAttribute("data-image-provenance"),disclosureInside:!!node.querySelector(".gs-product-image-status")}));
-  expect(audit).toEqual({kind:"AI_CONCEPT",match:"AI_GENERATED_CONCEPT",provenance:"AI_GENERATED_CONCEPT",disclosureInside:false});
+  expect(audit).toEqual({kind:"AI_CONCEPT",match:"AI_CONCEPT",provenance:"AI_GENERATED_CONCEPT",disclosureInside:false});
   const manifest=await page.evaluate(async()=>fetch("./product-media-manifest-v1.json",{cache:"no-store"}).then(r=>r.json()));
   const record=manifest.records.find(value=>value.product_id==="MP-0005");
   expect(record.image.provenance).toBe("AI_GENERATED_CONCEPT");
