@@ -42,6 +42,45 @@ jobs:
     steps:
       - name: Checkout triggering branch ref
         uses: actions/checkout@v4
+      - name: Wait for exact-head image normalization and staging publication
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'gramsetu-parallel-delivery-20261217' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TARGET_SHA: ${{ github.event.pull_request.head.sha }}
+          TARGET_BRANCH: ${{ github.event.pull_request.head.ref }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -eu
+          completed=0
+          for attempt in $(seq 1 90); do
+            curl --fail --silent --show-error \
+              -H "Authorization: Bearer $GITHUB_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$REPOSITORY/actions/runs?branch=$TARGET_BRANCH&per_page=100" \
+              -o /tmp/gramsetu-normalization-runs.json
+            if node -e '
+              const fs=require("fs");
+              const rows=(JSON.parse(fs.readFileSync("/tmp/gramsetu-normalization-runs.json","utf8")).workflow_runs||[]);
+              const run=rows.find(x=>x.name==="GramSetu Exact-SKU Image Normalization Review"&&x.head_sha===process.env.TARGET_SHA);
+              if(!run||run.status!=="completed")process.exit(2);
+              if(run.conclusion!=="success"){console.error("Image normalization/publication failed:",run.html_url,run.conclusion);process.exit(1);}
+              console.log("Normalization and feature-branch preview publication succeeded:",run.html_url);
+            '; then
+              completed=1
+              break
+            else
+              code=$?
+              if [ "$code" -eq 1 ]; then exit 1; fi
+            fi
+            sleep 10
+          done
+          if [ "$completed" != "1" ]; then
+            echo "Timed out waiting for exact-head image normalization/publication."
+            exit 1
+          fi
+          git fetch origin "refs/heads/$TARGET_BRANCH"
+          git checkout FETCH_HEAD
+
 
       - name: Install pinned browser test dependencies
         working-directory: gramsetu/marketplace/e2e

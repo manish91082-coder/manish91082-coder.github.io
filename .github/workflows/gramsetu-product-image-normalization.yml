@@ -8,6 +8,7 @@ on:
       - "scripts/test_gramsetu_normalize_product_images_v1.py"
       - "scripts/gramsetu_publish_reviewed_product_images_v1.py"
       - "gramsetu/marketplace/product-image-review-allowlist-v1.json"
+      - ".github/workflows/gramsetu-marketplace-browser-e2e.yml"
       - ".github/workflows/gramsetu-product-image-normalization.yml"
   workflow_dispatch:
 
