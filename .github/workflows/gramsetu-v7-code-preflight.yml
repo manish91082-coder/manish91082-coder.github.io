@@ -56,8 +56,7 @@ jobs:
             scripts/gramsetu_parallel_wave_aggregate_v7.py \
             scripts/gramsetu_sync_v7_neon.py \
             scripts/gramsetu_sync_v7_shard_neon.py \
-            scripts/gramsetu_autonomous_retry_dispatch.py \\
-            scripts/test_gramsetu_v29_visual_gate.py
+            scripts/gramsetu_autonomous_retry_dispatch.py
           python scripts/test_gramsetu_product_form_gate_v24.py
           python scripts/test_gramsetu_v28_ten_sku_canary.py
           python scripts/test_gramsetu_v29_visual_gate.py
