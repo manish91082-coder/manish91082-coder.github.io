@@ -225,6 +225,14 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check "psycopg[binary]"
           python scripts/gramsetu_sync_v7_neon.py
+      - name: Upload short-lived V7 visual-review evidence (not Pages content)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gramsetu-v7-${{ github.run_id }}-visual-review-evidence
+          path: gramsetu/parallel-image-factory-v3/runs/${{ github.run_id }}/gallery/images/
+          if-no-files-found: ignore
+          retention-days: 2
       - name: Commit isolated V7 gallery with race-safe retry
         env:
           GRAMSETU_RUN_ID: ${{ github.run_id }}
@@ -243,7 +251,8 @@ jobs:
             python scripts/gramsetu_parallel_wave_aggregate_v7.py
             python -m pip install --disable-pip-version-check "psycopg[binary]"
             python scripts/gramsetu_sync_v7_neon.py
-            git add "gramsetu/parallel-image-factory-v3/runs/$GRAMSETU_RUN_ID/gallery" gramsetu/status.json gramsetu/index.html gramsetu/candidate-preview-catalogue.html gramsetu/qa-pass-image-catalogue.html
+            # Publish metadata-only review gallery; no unreviewed image binaries on public Pages.
+            git add "gramsetu/parallel-image-factory-v3/runs/$GRAMSETU_RUN_ID/gallery/index.html" "gramsetu/parallel-image-factory-v3/runs/$GRAMSETU_RUN_ID/gallery/results.json" gramsetu/status.json gramsetu/index.html gramsetu/candidate-preview-catalogue.html gramsetu/qa-pass-image-catalogue.html
             if git diff --cached --quiet; then
               echo "Gallery and status are already current on main."
               exit 0

@@ -69,25 +69,55 @@ def passes_product_form_gate(item,title,page_url):
 
 def toks(s): return {x for x in norm(s).split() if len(x)>2 and x not in STOP}
 def ocr_tokens_with_conf(im):
-    # Use word-level confidence so texture/noise hallucinations are not treated as brands.
-    probe=im.copy()
-    probe.thumbnail((1800,1800))
-    if probe.width<900:
-        scale=min(3,900/max(1,probe.width))
-        probe=probe.resize((int(probe.width*scale),int(probe.height*scale)))
-    data=pytesseract.image_to_data(probe,config="--oem 3 --psm 11",
-        output_type=pytesseract.Output.DICT,timeout=8)
-    tokens=[]
-    for raw,confidence in zip(data.get("text",[]),data.get("conf",[])):
-        token=str(raw or "").strip()
-        try: conf=float(confidence)
-        except (TypeError,ValueError): continue
-        if conf<65 or not re.fullmatch(r"[A-Za-z]{3,}|[0-9]{3,}",token):
-            continue
-        if token.lower() in {"the","and","for","with","from","this","that"}:
-            continue
-        tokens.append({"text":token,"confidence":round(conf,1)})
-    return tokens
+    """Fail-closed multipass OCR over the complete image and overlapping crops.
+
+    One PSM-11 pass missed visible brand marks in V2.8. Run several page
+    segmentation modes on normalized grayscale and thresholded frames, then
+    inspect overlapping regions so small/corner/repeated watermarks are less
+    likely to evade the text screen.
+    """
+    base=ImageOps.exif_transpose(im.copy()).convert("RGB")
+    base.thumbnail((2200,2200),Image.Resampling.LANCZOS)
+    if base.width<1200:
+        scale=min(2.5,1200/max(1,base.width))
+        base=base.resize((max(1,int(base.width*scale)),max(1,int(base.height*scale))),Image.Resampling.LANCZOS)
+    gray=ImageOps.autocontrast(ImageOps.grayscale(base))
+    threshold=gray.point(lambda px: 255 if px >= 165 else 0)
+    passes=[
+        (gray,"--oem 3 --psm 6","full-gray-psm6"),
+        (gray,"--oem 3 --psm 11","full-gray-psm11"),
+        (gray,"--oem 3 --psm 12","full-gray-psm12"),
+        (threshold,"--oem 3 --psm 11","full-threshold-psm11"),
+    ]
+    width,height=gray.size
+    crop_boxes=[
+        (0,0,min(width,int(width*0.62)),min(height,int(height*0.62))),
+        (max(0,int(width*0.38)),0,width,min(height,int(height*0.62))),
+        (0,max(0,int(height*0.38)),min(width,int(width*0.62)),height),
+        (max(0,int(width*0.38)),max(0,int(height*0.38)),width,height),
+    ]
+    for index,box in enumerate(crop_boxes):
+        passes.append((gray.crop(box),"--oem 3 --psm 11",f"crop-{index}-psm11"))
+    best={}
+    for frame,config,pass_name in passes:
+        data=pytesseract.image_to_data(frame,config=config,
+            output_type=pytesseract.Output.DICT,timeout=5)
+        for raw,confidence in zip(data.get("text",[]),data.get("conf",[])):
+            token=str(raw or "").strip()
+            try:
+                conf=float(confidence)
+            except (TypeError,ValueError):
+                continue
+            if conf<55 or not re.fullmatch(r"[A-Za-z][A-Za-z0-9&'-]{2,}|[0-9]{3,}",token):
+                continue
+            if token.lower() in {"the","and","for","with","from","this","that"}:
+                continue
+            key=token.casefold()
+            current=best.get(key)
+            evidence={"text":token,"confidence":round(conf,1),"pass":pass_name}
+            if current is None or conf>current["confidence"]:
+                best[key]=evidence
+    return sorted(best.values(),key=lambda x:(-x["confidence"],x["text"].casefold()))
 
 def ocr_text(im):
     return [x["text"] for x in ocr_tokens_with_conf(im)]

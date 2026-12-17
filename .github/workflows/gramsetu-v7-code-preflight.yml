@@ -10,6 +10,7 @@ on:
       - 'gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V24-20261211T120000Z.json'
       - 'gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V28-10SKU-20261217.json'
       - 'scripts/test_gramsetu_v28_ten_sku_canary.py'
+      - 'scripts/test_gramsetu_v29_visual_gate.py'
       - 'gramsetu/parallel-image-factory-v3/EXECUTE-V7.json'
       - 'scripts/test_gramsetu_product_form_gate_v24.py'
       - 'scripts/gramsetu_parallel_wave_aggregate_v7.py'
@@ -55,9 +56,11 @@ jobs:
             scripts/gramsetu_parallel_wave_aggregate_v7.py \
             scripts/gramsetu_sync_v7_neon.py \
             scripts/gramsetu_sync_v7_shard_neon.py \
-            scripts/gramsetu_autonomous_retry_dispatch.py
+            scripts/gramsetu_autonomous_retry_dispatch.py \\
+            scripts/test_gramsetu_v29_visual_gate.py
           python scripts/test_gramsetu_product_form_gate_v24.py
           python scripts/test_gramsetu_v28_ten_sku_canary.py
+          python scripts/test_gramsetu_v29_visual_gate.py
       - name: Verify source QA and approval gates exist
         run: |
           python - <<'PY'
@@ -131,7 +134,9 @@ jobs:
           assert "download_rejection_samples" in worker
           assert "brand_like_tokens" in worker
           assert "ocr_tokens_with_conf" in worker
-          assert "conf<65" in worker
+          assert "conf<55" in worker
+          assert "IMAGE THUMBNAIL SUPPRESSED" in aggregate
+          assert '"public_gallery_image":False' in aggregate
           assert 'if strategy_v2 or len(results)<8:' in worker
           assert 'r.get("provider")=="Openverse"' in worker
           assert 'r.get("provider")=="Wikimedia Commons"' in worker

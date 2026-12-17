@@ -213,7 +213,12 @@ for folder in sorted(artifact_root.glob("gramsetu-v7-*-shard-*")):
     pending.extend(data.get("pending",[]))
 cards=[]
 for x in candidates:
-    cards.append('<article><img loading="lazy" src="'+html.escape(x["public_image_url"])+'" alt="'+html.escape(x.get("product_name",""))+'"><div><b>'+html.escape(x["product_id"])+'</b><p>'+html.escape(x.get("product_name",""))+'</p><small>Automated OCR/technical screen only · not production-approved</small><p><a href="'+html.escape(x.get("source_page_url",""),quote=True)+'" target="_blank" rel="noopener">Source page</a></p></div></article>')
+    # Do not publish candidate thumbnails while visual-brand, product-form,
+    # rights and human review are still pending.
+    x["review_asset_path"]=x.get("image_path","")
+    x["public_image_url"]=None
+    x["public_gallery_image"]=False
+    cards.append('<article class="candidate-metadata-only" data-product-id="'+html.escape(str(x.get("product_id","")))+'"><div><b>'+html.escape(str(x.get("product_id","")))+'</b><p>'+html.escape(x.get("product_name",""))+'</p><small>WEBP_READY · FULL-RESOLUTION VISUAL REVIEW REQUIRED · IMAGE THUMBNAIL SUPPRESSED</small><p>Brand: PENDING · Product form: PENDING · Rights: UNKNOWN · Human approval: PENDING</p><p><a href="'+html.escape(x.get("source_page_url",""),quote=True)+'" target="_blank" rel="noopener">Source evidence</a></p></div></article>')
 requested_reported=sum(int(x.get("requested_skus",0)) for x in reports)
 candidate_ids={str(x.get("product_id")) for x in candidates}
 pending_ids={str(x.get("product_id")) for x in pending if x.get("product_id") is not None}
@@ -251,14 +256,17 @@ repo=os.environ.get("GITHUB_REPOSITORY","manish91082-coder/manish91082-coder.git
 owner=repo.split("/")[0]
 for x in candidates:
     pid=str(x["product_id"])
-    image_url=f"https://{owner}.github.io/gramsetu/parallel-image-factory-v3/runs/{run_id}/gallery/images/{pid}.webp"
-    key=(pid,image_url)
+    # Candidate binaries are retained in short-lived workflow evidence, not public Pages.
+    # No public image URL exists until full-resolution visual approval.
+    image_url=""
+    key=(pid,f"V7-REVIEW-ARTIFACT:{run_id}:{pid}")
     if key in known:
         continue
     known.add(key)
     added.append({
         "product_id":pid,"product_name":x.get("product_name",""),
-        "category":x.get("category_group","other"),"image_url":image_url,
+        "category":x.get("category_group","other"),"image_url":"",
+        "review_asset_path":x.get("image_path",""),"public_gallery_image":False,
         "source_page_url":x.get("source_page_url",""),
         "source_image_url":x.get("source_image_url",""),
         "source_title":x.get("source_title",""),"asset_status":"WEBP_READY",
