@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.50",
+  "status_version": "0.5.51",
   "status_date": "2026-12-17",
-  "overall_status": "OWNER_STAGING_LOGIN_SUCCESS; NEON_VERIFIED_SESSION_PRESENT; RPC_PRIVILEGES_AND_FORCE_RLS_VERIFIED; FICTIONAL_REGISTRATION_SUBMISSION_PENDING; PRODUCTION_READY_FALSE",
+  "overall_status": "OWNER_AUTHENTICATED; DATA_API_MARKETPLACE_SCHEMA_EXPOSED_AND_CACHE_REFRESHED; RPC_SCHEMA_CACHE_RETRY_PENDING_OWNER_BROWSER; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -371,11 +371,11 @@
     "102 existing Neon media-assets remain preview-only with rights_status=PENDING_REVIEW; 34 carry seller_photo_verified=true but this is not rights clearance. Rights PASS count is zero; production approval remains zero."
   ],
   "next_execution": [
-    "Owner submits one fictional Producer application from the authenticated staging form https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer. Use invented non-identifying values only; no files or real personal/identity/bank/address data.",
-    "After submission, verify registration_intakes increments from 0 to 1, then verify idempotency, applicant ownership, reviewer scope and anonymous/direct-write negative checks.",
-    "Owner completes deliberate page reload, sign-out and sign-in to prove session restoration; never share OTP or password in chat.",
-    "Observe browser QA run 50110199369 to terminal; image normalization run 50110199335 is SUCCESS and remains review-only.",
-    "Keep PR #47 draft/unmerged, production_ready=false, production main and production Neon untouched."
+    "Owner reloads authenticated Producer staging page https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer. Verify the signed-in label remains present and review the fictional form fields.",
+    "Owner clicks Staging आवेदन जमा करें once. If a staging reference appears, stop and report the non-sensitive reference; do not submit a second time.",
+    "If another error appears, capture screenshot and the exact error text. Keep the form draft and do not repeatedly click.",
+    "After success, read-only Neon check must show exactly one registration_intakes row and inspect only non-sensitive fields; verify applicant ownership, idempotency and reviewer access controls.",
+    "Continue QA and image-rights gates; keep PR #47 draft/unmerged and production_ready=false."
   ],
   "decisions": [
     {
@@ -1652,13 +1652,13 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-17T17:20:00Z",
+  "last_updated": "2026-12-17T17:35:00Z",
   "next": [
-    "Owner submits one fictional Producer application from the authenticated staging form https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer. Use invented non-identifying values only; no files or real personal/identity/bank/address data.",
-    "After submission, verify registration_intakes increments from 0 to 1, then verify idempotency, applicant ownership, reviewer scope and anonymous/direct-write negative checks.",
-    "Owner completes deliberate page reload, sign-out and sign-in to prove session restoration; never share OTP or password in chat.",
-    "Observe browser QA run 50110199369 to terminal; image normalization run 50110199335 is SUCCESS and remains review-only.",
-    "Keep PR #47 draft/unmerged, production_ready=false, production main and production Neon untouched."
+    "Owner reloads authenticated Producer staging page https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer. Verify the signed-in label remains present and review the fictional form fields.",
+    "Owner clicks Staging आवेदन जमा करें once. If a staging reference appears, stop and report the non-sensitive reference; do not submit a second time.",
+    "If another error appears, capture screenshot and the exact error text. Keep the form draft and do not repeatedly click.",
+    "After success, read-only Neon check must show exactly one registration_intakes row and inspect only non-sensitive fields; verify applicant ownership, idempotency and reviewer access controls.",
+    "Continue QA and image-rights gates; keep PR #47 draft/unmerged and production_ready=false."
   ],
   "pending_frontend_release": {
     "pr": 15,
@@ -2352,7 +2352,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-17T17:20:00Z",
+  "last_updated_at": "2026-12-17T17:35:00Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2617,7 +2617,22 @@
       "anonymous_execute_submit_registration": false,
       "real_owner_otp_and_login": "SUCCESS",
       "session_restore_reload_signout_cycle": "PENDING_OWNER_FINAL_ACCEPTANCE",
-      "fictional_registration_rpc_e2e": "PENDING_OWNER_BROWSER_SUBMISSION"
+      "fictional_registration_rpc_e2e": "PENDING_OWNER_BROWSER_SUBMISSION",
+      "last_owner_submission_error": "Could not find the function public.submit_registration without parameters in the schema cache",
+      "rpc_error_root_cause": "Neon Data API db_schemas excluded marketplace schema while RPC is defined under marketplace",
+      "rpc_schema": "marketplace",
+      "rpc_function_exists": true,
+      "rpc_expected_arguments": "p_application_type text, p_form_schema_version text, p_intake_payload jsonb, p_consent_snapshot jsonb, p_idempotency_key uuid",
+      "rpc_security_definer": true,
+      "data_api_db_schemas": [
+        "marketplace",
+        "public"
+      ],
+      "data_api_schema_cache": "REFRESHED_BY_UPDATE_DATA_API",
+      "data_api_openapi_mode": "disabled",
+      "data_api_jwt_role_claim_key": "$.role",
+      "data_api_cors_preserved": true,
+      "owner_rpc_retry": "PENDING_RELOAD_AND_SINGLE_SUBMIT"
     },
     "governance": {
       "production_ready": false,

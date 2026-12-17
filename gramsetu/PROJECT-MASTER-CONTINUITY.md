@@ -1699,3 +1699,27 @@ The owner completed password login in the isolated GramSetu Producer staging UI.
 **Next owner step:** On the authenticated Producer form at `https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer`, submit exactly one clearly fictional test application using invented non-identifying details and the explicit staging consent. Do not upload files or real personal, identity, bank or address data. This browser submission tests the actual authenticated token, applicant ownership, idempotency key and restricted RPC path. Afterwards verify intake count = 1, applicant-only reads, reviewer permissions and anonymous/direct-write denials.
 
 **Release boundary:** PR #47 stays draft/unmerged. Production `main` and production Neon were not touched. No real seller, listing, public profile, KYC document, payment or order was activated. `production_ready=false`.
+
+
+## Producer staging submission RPC schema-cache correction — 17 December 2026
+
+**Owner screenshot error:** `Staging submission नहीं हुआ: Could not find the function public.submit_registration without parameters in the schema cache`.
+
+**Root cause, independently confirmed:**
+- Neon development Data API configuration had `db_schemas = ["public"]`.
+- The deployed client calls `client.rpc("submit_registration", {p_application_type, p_form_schema_version, p_intake_payload, p_consent_snapshot, p_idempotency_key})` and its `dataApi.options.db.schema` is already set to `marketplace`.
+- The real function exists in `marketplace.submit_registration` with arguments `p_application_type text, p_form_schema_version text, p_intake_payload jsonb, p_consent_snapshot jsonb, p_idempotency_key uuid`; it is not a public-schema function.
+- Because `marketplace` was absent from the Data API exposed-schema allowlist, the API's PostgREST schema cache could not discover the RPC. This is a server-side Data API schema exposure/cache problem, not an Auth/session failure and not a missing SQL migration.
+
+**Development-branch correction applied:**
+- Updated Neon Data API `db_schemas` to `["marketplace","public"]`. The update refreshes the schema cache.
+- Preserved `db_anon_role = "anonymous"`, `db_max_rows = 100`, `openapi_mode = "disabled"`, `jwt_role_claim_key = "$.role"`, aggregates enabled, and the exact existing CORS origins.
+- Re-read the Data API configuration and confirmed `marketplace` and `public` are now both exposed.
+- Re-queried pg_proc: only `marketplace.submit_registration` exists with the expected five named parameters and UUID result. It is SECURITY DEFINER.
+- Rechecked privileges: authenticated EXECUTE true; anonymous EXECUTE false.
+- Rechecked both intake/review tables: RLS and FORCE RLS enabled.
+- Current persisted registration intake count remains 0; review-event count remains 0. No direct writes or synthetic application rows were created.
+
+**Owner retry required:** The browser currently has a failed submission message from the previous request. Reload the Producer staging page to ensure the new PostgREST schema cache is used, confirm the signed-in indicator is present, and click **Staging आवेदन जमा करें** once more. The form's prior draft may remain in the tab; verify its fields before retrying. Use invented non-identifying fictional data only; do not upload documents or enter real address, Aadhaar, PAN, bank or other personal details. The expected result is a staging reference and exactly one intake row. Do not repeatedly click submit if the first request is pending or gives an uncertain response.
+
+**Release boundary:** correction was applied only to Neon development branch `br-fancy-credit-bitdm3xt`. No production Neon branch, GitHub `main`, public registration, KYC, payments, orders or fulfilment were touched. PR #47 remains draft/unmerged and `production_ready=false`.
