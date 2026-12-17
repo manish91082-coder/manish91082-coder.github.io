@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://manish91082-coder.github.io/gramsetu/marketplace/registration-payload-v1.2.schema.json",
+  "title": "GramSetu Registration Intake Payload",
+  "description": "Allow-listed application intake sent only by an authenticated staging user through marketplace.submit_registration. No credentials, email address, Aadhaar, PAN, bank identifiers, or document bytes are accepted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version","application_type","client_state","organisation","applicant","operating_site","profile","evidence","consent"],
+  "properties": {
+    "schema_version": {"const":"gramsetu-registration/1.2"},
+    "application_type": {"enum":["PRODUCER","SELLER","PARTNER","DELIVERY","FRANCHISE"]},
+    "client_state": {"const":"SUBMITTED"},
+    "reference_product_id": {"type":["string","null"],"maxLength":64},
+    "organisation": {
+      "type":"object","additionalProperties":false,
+      "required":["organisation_type","public_name"],
+      "properties":{
+        "organisation_type":{"type":["string","null"],"maxLength":64},
+        "public_name":{"type":"string","minLength":2,"maxLength":180},
+        "legal_name":{"type":["string","null"],"maxLength":180},
+        "business_stage":{"type":["string","null"],"maxLength":80},
+        "public_reference_url":{"type":["string","null"],"maxLength":1000}
+      }
+    },
+    "applicant":{
+      "type":"object","additionalProperties":false,
+      "required":["representative_name"],
+      "properties":{
+        "applicant_type":{"type":["string","null"],"maxLength":64},
+        "representative_name":{"type":"string","minLength":2,"maxLength":160},
+        "representative_role":{"type":["string","null"],"maxLength":100},
+        "contact_phone":{"type":["string","null"],"maxLength":20},
+        "whatsapp_phone":{"type":["string","null"],"maxLength":20},
+        "preferred_contact":{"type":["string","null"],"maxLength":32}
+      }
+    },
+    "operating_site":{
+      "type":"object","additionalProperties":false,
+      "required":["district","state"],
+      "properties":{
+        "site_name":{"type":["string","null"],"maxLength":160},
+        "village":{"type":["string","null"],"maxLength":160},
+        "gram_panchayat":{"type":["string","null"],"maxLength":160},
+        "block_or_tehsil":{"type":["string","null"],"maxLength":160},
+        "subdistrict":{"type":["string","null"],"maxLength":160},
+        "district":{"type":"string","minLength":2,"maxLength":80},
+        "state":{"const":"Madhya Pradesh"},
+        "pincode":{"type":["string","null"],"pattern":"^[1-9][0-9]{5}$"}
+      }
+    },
+    "profile":{"type":"object","additionalProperties":true},
+    "evidence":{
+      "type":"object","additionalProperties":false,
+      "required":["upload_status"],
+      "properties":{
+        "available_document_types":{"type":["array","null"],"items":{"type":"string","maxLength":80},"maxItems":30},
+        "pending_notes":{"type":["string","null"],"maxLength":2000},
+        "compliance_questions":{"type":["string","null"],"maxLength":3000},
+        "upload_status":{"const":"NOT_ENABLED_PRIVATE_EVIDENCE_REQUIRED"}
+      }
+    },
+    "consent":{
+      "type":"object","additionalProperties":false,
+      "required":["notice_version","application_processing","accuracy_declaration","approval_boundary_acknowledged"],
+      "properties":{
+        "notice_version":{"const":"GRAMSETU-REGISTRATION-PRIVACY-1.0"},
+        "application_processing":{"const":true},
+        "accuracy_declaration":{"const":true},
+        "approval_boundary_acknowledged":{"const":true},
+        "contact_followup_optional":{"type":"boolean"},
+        "public_profile_optional":{"type":"boolean"}
+      }
+    }
+  }
+}
