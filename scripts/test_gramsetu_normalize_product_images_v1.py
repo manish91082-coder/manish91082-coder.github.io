@@ -56,7 +56,7 @@ def main():
         "ImageOps.contain",
         "canvas = Image.new(\"RGB\", (WIDTH, HEIGHT), (255, 255, 255))",
         "publicly_published\": False",
-        "no_source_manipulation_to_hide_text_or_brand",
+        "Never crop away a watermark",
     ]:
         assert required in source, required
     print("GramSetu exact-SKU image normalization preflight: PASS")
