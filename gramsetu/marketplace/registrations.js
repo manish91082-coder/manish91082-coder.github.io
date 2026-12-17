@@ -755,7 +755,7 @@ function stagingRegistrationPayload(data, kind, form, sessionEmail) {
   if(!consent.application_processing||!consent.accuracy_declaration||!consent.approval_boundary_acknowledged)throw new Error("Required staging privacy consent is missing.");
   var payload={schema_version:"gramsetu-registration/1.2",application_type:types[kind]||"PRODUCER",client_state:"SUBMITTED",
     organisation:{organisation_type:data.organisation_type||null,public_name:data.public_name||null,legal_name:data.legal_name||null,business_stage:data.business_stage||null,public_reference_url:data.public_reference_url||null},
-    applicant:{applicant_type:data.applicant_type||null,representative_name:data.representative_name||null,representative_role:data.representative_role||null,contact_phone:data.contact_phone||null,whatsapp_phone:data.whatsapp_phone||null,preferred_contact:data.preferred_contact||null},
+    applicant:{applicant_type:data.applicant_type||null,representative_name:data.representative_name||null,representative_role:data.representative_role||null,contact_phone:null,whatsapp_phone:null,preferred_contact:data.preferred_contact||null},
     operating_site:{site_name:data.site_name||null,village:data.village||null,gram_panchayat:data.gram_panchayat||null,block_or_tehsil:data.block_or_tehsil||null,subdistrict:data.subdistrict||null,district:data.district||null,state:data.state||null,pincode:data.pincode||null},
     profile:profile,evidence:{available_document_types:docs,pending_notes:data.documents_pending_notes||null,compliance_questions:data.compliance_questions||null,upload_status:"NOT_ENABLED_PRIVATE_EVIDENCE_REQUIRED"},consent:consent};
   var productId=form&&form.getAttribute("data-reference-product-id"); if(productId)payload.reference_product_id=productId;
