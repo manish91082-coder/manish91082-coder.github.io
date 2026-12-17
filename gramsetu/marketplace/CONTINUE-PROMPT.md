@@ -1,3 +1,23 @@
+# CURRENT AUTHORITATIVE OWNER OVERRIDE — 17 December 2026
+
+**This instruction supersedes the 16 December frontend-only sequencing rule below.** The owner has explicitly directed that the marketplace frontend and isolated development backend proceed in parallel. This changes work sequencing only; it does **not** waive the production, privacy, security, image-rights, human-review or owner-acceptance gates.
+
+- Canonical repo: `manish91082-coder/manish91082-coder.github.io`
+- Active branch: `gramsetu-parallel-delivery-20261217`; PR #47 remains OPEN / DRAFT / UNMERGED.
+- Latest exact branch head tested: `d279716d1ed9d2db4c6284e4bc59f0a31f9d0555`.
+- Exact-head Playwright: run [50072165813](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50072165813), **182 Chromium desktop/mobile + 6 WebKit = 188 passed**.
+- Exact-head image normalizer: run [50072165924](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50072165924), SUCCESS; 66 exact-SKU staging previews remain review-only, 1,129 products pending, rights-cleared 0, production-eligible 0.
+- Neon staging: project `wild-glitter-21378769`, branch `br-fancy-credit-bitdm3xt` (`marketplace-schema-dev`), migrations 0001–0007 applied. Neon Auth email OTP and marketplace Data API endpoint/CORS/trusted origin have been read-back verified. Rollback-only RPC/RLS positive and negative tests pass; real browser OTP and registration submission are not yet tested.
+- Tool policy: **NO TINYFISH**. Use the repository's existing GitHub Actions Playwright v1.56.1 suite, GitHub Actions artifacts, GitHub connector for repository/CI operations, and the existing Neon development branch. No paid external browser agent.
+- A separate Vercel Hobby Preview was selected as a zero-cost deployed-origin test path. Project creation was attempted but did not happen: Vercel requires the owner to connect GitHub in Account Settings → Authentication → Login Connections. After owner authorization, create `gramsetu-qa-preview` rooted at `gramsetu/marketplace`, deploy this exact feature branch to Preview only, and allow-list only the exact resulting hostname for staging Auth.
+- Owner-authorized QA mailbox is available; keep its address and all credentials/OTP out of public repository files. The owner enters the OTP on the staging site. Do not ask for password or OTP in chat.
+- Frontend next gates: deployed-origin Playwright, physical Android/iOS, TalkBack/VoiceOver, keyboard/focus, contrast, Devanagari/Hindi readability and owner task walkthrough.
+- Backend next gates: real OTP/session restoration, one fictional registration intake, idempotency replay, applicant-only read, reviewer scope and anonymous/direct-write denial against Neon development only.
+- Image pipeline remains review-only; do not dispatch the paused automatic retry wave or publish any image without the exact-SKU, product-form, source, rights and human approval gates.
+- Never touch production Neon, enable public registration, private KYC uploads, live listings, checkout, orders or payments in this increment. Keep `production_ready=false`, `main` unchanged and PR #47 unmerged until gates pass.
+
+---
+
 ## CURRENT AUTHORITATIVE OVERRIDE — 16 December 2026 (read this before older history)
 
 **Canonical repository:** `manish91082-coder/manish91082-coder.github.io`  

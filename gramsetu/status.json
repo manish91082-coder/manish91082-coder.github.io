@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-17T14:06:27Z",
+  "updated_at": "2026-12-17T14:30:53.186Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V31 10-SKU discovery completed: 10/10 shards, 1 CRAFT-0016 review candidate, 9 NO_CLEAN_MATCH, 0 production-eligible. V7 metadata-only publication integrity fix passed exact-main preflight; Pages deployed; live Desktop+Mobile QA passed 34/34 on SHA b1ed7dd. CRAFT-0016 preliminary image inspection shows saree-like textile with no obvious logo/text, but Chanderi identity, handloom provenance and commercial rights remain unverified. Neon queue remains 1,195 PENDING_DISCOVERY + 1 MP-0005 CONCEPT_ONLY STORED_IN_NEON; zero published.",
+  "site_status": "PR47 exact feature head d279716d passed 188 Playwright checks (182 Chromium desktop/mobile + 6 WebKit); exact-head image normalizer succeeded. Backend Neon dev endpoint/Auth/Data API verified. Frontend and backend now run in parallel under owner override; Vercel Hobby preview project awaits owner GitHub Login Connection. production_ready=false.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -12046,7 +12046,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Complete authorized Neon Auth email OTP and fictional registration RPC behavioral tests, including idempotency, applicant-only visibility, reviewer scope, anonymous denial and direct-write denial.",
+  "next_resume_step": "Owner connects GitHub in Vercel Account Settings > Authentication > Login Connections; then create isolated gramsetu-qa-preview for the PR47 branch, run deployed-origin Playwright and real owner OTP/fictional intake E2E on Neon dev.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -13565,7 +13565,12 @@
     "duplicate_sha256_reject": true,
     "auto_skip_and_retry": true,
     "direct_github_pages_publish": true,
-    "autonomous_visual_qa": true
+    "autonomous_visual_qa": true,
+    "tinyfish": "PROHIBITED",
+    "browser_test_runner": "GitHub Actions Playwright v1.56.1",
+    "frontend_backend_parallel_execution": true,
+    "feature_branch_pr47": "OPEN_DRAFT_DO_NOT_MERGE_UNTIL_GATES_ACCEPTED",
+    "production_ready": false
   },
   "parallel_image_factory": {
     "version": "PARALLEL-IMAGE-FACTORY-001",
@@ -18412,7 +18417,7 @@
     "source_metadata_qa": "Exact-SKU source matching and source/form metadata checks passed for the 66-item staging manifest; the four newly normalized review outputs remain manually held. Rights status is independently pending."
   },
   "parallel_delivery_2026_12_17": {
-    "as_of": "2026-12-17T14:06:27Z",
+    "as_of": "2026-12-17T14:30:53.186Z",
     "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
     "feature_branch": "gramsetu-parallel-delivery-20261217",
     "tested_application_head_sha": "c276ce059918eeab1673abce6067f5f25b2aabed",
@@ -18420,7 +18425,7 @@
     "branch_ahead_by_after_documentation": 81,
     "branch_behind_by": 0,
     "pr": 47,
-    "pr_state": "OPEN_DRAFT_NOT_MERGED",
+    "pr_state": "OPEN_DRAFT",
     "qa": {
       "browser_run": 50064612556,
       "browser_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50064612556",
@@ -18569,6 +18574,20 @@
       "retry_dispatcher_run": 50067907829,
       "retry_dispatcher_result": "SUCCESS_SKIPPED_PAUSED_NO_DISPATCH"
     },
-    "latest_documentation_head_before_consolidation": "c455e5a8b5079ed1d07cd7e8c63f91708bd4e7b4"
+    "latest_documentation_head_before_consolidation": "c455e5a8b5079ed1d07cd7e8c63f91708bd4e7b4",
+    "feature_head_tested": "d279716d1ed9d2db4c6284e4bc59f0a31f9d0555",
+    "main_sha_untouched": "1839676b3c22fd730c07df63256f8748e64b4bed",
+    "browser_run": 50072165813,
+    "browser_status": "SUCCESS_188_TOTAL_182_CHROMIUM_6_WEBKIT",
+    "normalizer_run": 50072165924,
+    "normalizer_status": "SUCCESS_66_STAGED_REVIEW_ONLY_1129_PENDING_0_PRODUCTION_ELIGIBLE",
+    "neon_dev_branch": "br-fancy-credit-bitdm3xt",
+    "migrations": "0001-0007",
+    "neon_auth_and_data_api": "VERIFIED_ACTIVE",
+    "real_otp": "PENDING_VERCEL_PREVIEW_AND_OWNER_BROWSER",
+    "vercel_hobby_project": "BLOCKED_MISSING_GITHUB_LOGIN_CONNECTION_NOT_CREATED",
+    "tinyfish": "PROHIBITED_NOT_USED",
+    "frontend_backend_parallel": true,
+    "production_ready": false
   }
 }

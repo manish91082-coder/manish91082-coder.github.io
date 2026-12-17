@@ -919,3 +919,13 @@ A second rollback-only synthetic test passed all fail-closed negative cases on t
 - Missing authenticated subject rejected as `AUTH_REQUIRED`.
 
 All writes were contained in an exception subtransaction and rolled back. Independent post-test counts remained zero for synthetic users, registration intakes, review events and registration-submission audit events. These are DB/RPC validation tests only; real email OTP and a real browser Auth session remain pending.
+
+
+## 17 December 2026 — PR #47 exact-head parallel-delivery checkpoint
+
+- Feature branch: `gramsetu-parallel-delivery-20261217`; exact tested head: `d279716d1ed9d2db4c6284e4bc59f0a31f9d0555`; PR #47 remains draft/unmerged; main SHA remains `1839676b3c22fd730c07df63256f8748e64b4bed`.
+- Browser QA run [50072165813](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50072165813): **182 Chromium desktop/mobile + 6 WebKit passed (188 total)**.
+- Image normalizer run [50072165924](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50072165924): SUCCESS. Catalogue 1,196; exact-SKU staging previews 66; review-only artifacts 4; failed/rejected 63; pending 1,129; rights-cleared 0; production eligible 0.
+- Neon development branch `br-fancy-credit-bitdm3xt`: migrations 0001–0007, Auth URL/Data API URL, marketplace-only API exposure, CORS and trusted origin verified. Rollback-only synthetic RPC/RLS positive and negative cases passed; real OTP and browser submission still pending.
+- TinyFish prohibited. Use existing GitHub Actions Playwright suite. Vercel Hobby preview requires owner GitHub Login Connection before creation.
+- Owner instruction: frontend and backend proceed in parallel. Production stays disabled; all assets/registrations stay staged until their distinct approvals.

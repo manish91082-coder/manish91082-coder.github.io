@@ -123,3 +123,14 @@ A second rollback-only synthetic test passed all fail-closed negative cases on t
 - Missing authenticated subject rejected as `AUTH_REQUIRED`.
 
 All writes were contained in an exception subtransaction and rolled back. Independent post-test counts remained zero for synthetic users, registration intakes, review events and registration-submission audit events. These are DB/RPC validation tests only; real email OTP and a real browser Auth session remain pending.
+
+
+## 2026-12-17 parallel execution override and live target verification
+
+The owner explicitly authorised parallel frontend/backend execution. This overrides older frontend-only sequencing notes for the isolated development workstream; it does not authorise production writes or real KYC/commerce. The active target remains Neon project `wild-glitter-21378769`, branch `br-fancy-credit-bitdm3xt` (`marketplace-schema-dev`). Read-back verification confirms the browser `backend.js` Auth URL and Data API URL point to this branch; Data API is active, exposes only the `marketplace` schema, and its CORS origin is the GitHub Pages host. Neon Auth email/password sign-up is enabled with required email OTP verification and the owner's host is trusted. Migrations 0001–0007 and force-RLS/grant policies remain applied; rollback-only synthetic positive/negative RPC/RLS behavior tests passed, with zero persistent synthetic intake/review/audit rows afterward.
+
+Exact PR #47 head `d279716d1ed9d2db4c6284e4bc59f0a31f9d0555` passed browser QA run 50072165813 (182 Chromium desktop/mobile + 6 WebKit). The exact-head image normalizer run 50072165924 succeeded; this does not certify images for production. Genuine browser OTP, session restoration and fictional registration submission remain pending.
+
+A zero-cost Vercel Hobby Preview project was selected to provide an isolated public staging URL without replacing GitHub Pages. Creation was attempted but not completed because Vercel returned a required owner GitHub Login Connection authorization. After the owner connects GitHub in Vercel Account Settings → Authentication → Login Connections, create a Preview-only project rooted at `gramsetu/marketplace`. Then allow-list only its exact hostname in the staging guard and Neon Auth trusted origins. Owner uses the authorized mailbox and enters OTP directly on the site; never store the email, password or OTP in the public repository or chat.
+
+No TinyFish. Existing Playwright CI remains the browser test runner. Never use production Neon. No public registration, KYC file upload, production profiles/listings, orders, checkout, payments or fulfilment. `production_ready=false`.

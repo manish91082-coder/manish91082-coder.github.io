@@ -14,6 +14,10 @@
 
 ---
 
+## Current owner execution override — 17 December 2026
+
+The owner has directed parallel delivery of the marketplace frontend and the isolated development backend. This supersedes older frontend-only sequencing notes, not the security or release gates. Current tested feature head is `d279716d1ed9d2db4c6284e4bc59f0a31f9d0555`; PR #47 remains draft and unmerged. GitHub Actions Playwright run 50072165813 passed 182 Chromium desktop/mobile plus 6 WebKit checks. Exact-head image normalization run 50072165924 passed, but all 66 staged exact-SKU images remain review-only and 1,129 catalogue products remain pending. Neon development branch `br-fancy-credit-bitdm3xt` has migrations 0001–0007; Auth/Data API configuration is verified and rollback-only RPC/RLS tests passed. Genuine email OTP and registration E2E remain pending the isolated feature Preview. TinyFish is prohibited; use the existing Playwright/GitHub Actions pipeline. A separate Vercel Hobby Preview project could not yet be created because the owner must first add the GitHub Login Connection in Vercel Account Settings → Authentication → Login Connections. Keep `main` unchanged, production writes disabled, PR #47 unmerged and `production_ready=false`.
+
 ## 1. Product mission
 
 Build GramSetu as a trustworthy, mobile-first marketplace that connects consumers with genuine products originating in villages of Madhya Pradesh. Eligible sources may include farmers, farmer groups/FPOs, women self-help groups, village-based food makers, small manufacturers, artisans, weavers, home-based enterprises and individuals operating from villages.
