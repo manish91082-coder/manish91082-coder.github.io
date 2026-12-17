@@ -26,33 +26,33 @@ BEGIN
     RAISE EXCEPTION 'AUTH_REQUIRED' USING ERRCODE = '28000';
   END IF;
 
-  IF p_application_type NOT IN ('PRODUCER','SELLER','PARTNER','DELIVERY','FRANCHISE') THEN
+  IF p_application_type IS NULL OR p_application_type NOT IN ('PRODUCER','SELLER','PARTNER','DELIVERY','FRANCHISE') THEN
     RAISE EXCEPTION 'INVALID_APPLICATION_TYPE' USING ERRCODE = '22023';
   END IF;
-  IF p_form_schema_version <> 'gramsetu-registration/1.2' THEN
+  IF p_form_schema_version IS DISTINCT FROM 'gramsetu-registration/1.2' THEN
     RAISE EXCEPTION 'UNSUPPORTED_FORM_SCHEMA_VERSION' USING ERRCODE = '22023';
   END IF;
   IF p_idempotency_key IS NULL THEN
     RAISE EXCEPTION 'IDEMPOTENCY_KEY_REQUIRED' USING ERRCODE = '22023';
   END IF;
-  IF jsonb_typeof(p_intake_payload) <> 'object'
-     OR jsonb_typeof(p_consent_snapshot) <> 'object' THEN
+  IF jsonb_typeof(p_intake_payload) IS DISTINCT FROM 'object'
+     OR jsonb_typeof(p_consent_snapshot) IS DISTINCT FROM 'object' THEN
     RAISE EXCEPTION 'JSON_OBJECT_REQUIRED' USING ERRCODE = '22023';
   END IF;
   IF octet_length(p_intake_payload::text) > 32768 THEN
     RAISE EXCEPTION 'REGISTRATION_PAYLOAD_TOO_LARGE' USING ERRCODE = '22023';
   END IF;
 
-  IF p_intake_payload->>'schema_version' <> p_form_schema_version
-     OR p_intake_payload->>'application_type' <> p_application_type
-     OR p_intake_payload->>'client_state' <> 'SUBMITTED' THEN
+  IF p_intake_payload->>'schema_version' IS DISTINCT FROM p_form_schema_version
+     OR p_intake_payload->>'application_type' IS DISTINCT FROM p_application_type
+     OR p_intake_payload->>'client_state' IS DISTINCT FROM 'SUBMITTED' THEN
     RAISE EXCEPTION 'REGISTRATION_ENVELOPE_MISMATCH' USING ERRCODE = '22023';
   END IF;
 
-  IF p_consent_snapshot->>'privacy_notice_version' <> 'GRAMSETU-REGISTRATION-PRIVACY-1.0'
-     OR p_consent_snapshot->>'application_processing' <> 'true'
-     OR p_consent_snapshot->>'accuracy_declaration' <> 'true'
-     OR p_consent_snapshot->>'approval_boundary_acknowledged' <> 'true' THEN
+  IF p_consent_snapshot->>'privacy_notice_version' IS DISTINCT FROM 'GRAMSETU-REGISTRATION-PRIVACY-1.0'
+     OR p_consent_snapshot->>'application_processing' IS DISTINCT FROM 'true'
+     OR p_consent_snapshot->>'accuracy_declaration' IS DISTINCT FROM 'true'
+     OR p_consent_snapshot->>'approval_boundary_acknowledged' IS DISTINCT FROM 'true' THEN
     RAISE EXCEPTION 'REQUIRED_CONSENT_MISSING' USING ERRCODE = '42501';
   END IF;
 
