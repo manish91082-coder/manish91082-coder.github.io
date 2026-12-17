@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.51",
+  "status_version": "0.5.52",
   "status_date": "2026-12-17",
-  "overall_status": "OWNER_AUTHENTICATED; DATA_API_MARKETPLACE_SCHEMA_EXPOSED_AND_CACHE_REFRESHED; RPC_SCHEMA_CACHE_RETRY_PENDING_OWNER_BROWSER; PRODUCTION_READY_FALSE",
+  "overall_status": "NEON_AUTH_AND_RPC_SCHEMA_FIXED; STAGING_REGISTRATION_DRAFT_AUTOSAVE_AND_DEMO_TOOLKIT_COMMITTED; EXACT_HEAD_BROWSER_QA_PENDING; OWNER_FICTIONAL_SUBMISSION_PENDING; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -371,11 +371,11 @@
     "102 existing Neon media-assets remain preview-only with rights_status=PENDING_REVIEW; 34 carry seller_photo_verified=true but this is not rights clearance. Rights PASS count is zero; production approval remains zero."
   ],
   "next_execution": [
-    "Owner reloads authenticated Producer staging page https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer. Verify the signed-in label remains present and review the fictional form fields.",
-    "Owner clicks Staging आवेदन जमा करें once. If a staging reference appears, stop and report the non-sensitive reference; do not submit a second time.",
-    "If another error appears, capture screenshot and the exact error text. Keep the form draft and do not repeatedly click.",
-    "After success, read-only Neon check must show exactly one registration_intakes row and inspect only non-sensitive fields; verify applicant ownership, idempotency and reviewer access controls.",
-    "Continue QA and image-rights gates; keep PR #47 draft/unmerged and production_ready=false."
+    "Run exact-head browser QA for staging draft autosave/restore and all-step demo fill regression test.",
+    "Deploy the feature branch Preview and verify the staging-only Test Data Toolkit appears only for exact authorized staging URL.",
+    "Owner opens Producer staging form, uses All 5 चरण Auto-fill, reviews demo values, walks each step and manually checks the mandatory three consent boxes.",
+    "Owner submits one fictional application once. Verify staging reference, exactly one registration_intakes row, applicant ownership, idempotency and reviewer scope.",
+    "Keep PR #47 draft/unmerged and production_ready=false until complete owner acceptance, device/accessibility review and image-rights gates."
   ],
   "decisions": [
     {
@@ -1652,13 +1652,13 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-17T17:35:00Z",
+  "last_updated": "2026-12-17T23:30:00Z",
   "next": [
-    "Owner reloads authenticated Producer staging page https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer. Verify the signed-in label remains present and review the fictional form fields.",
-    "Owner clicks Staging आवेदन जमा करें once. If a staging reference appears, stop and report the non-sensitive reference; do not submit a second time.",
-    "If another error appears, capture screenshot and the exact error text. Keep the form draft and do not repeatedly click.",
-    "After success, read-only Neon check must show exactly one registration_intakes row and inspect only non-sensitive fields; verify applicant ownership, idempotency and reviewer access controls.",
-    "Continue QA and image-rights gates; keep PR #47 draft/unmerged and production_ready=false."
+    "Run exact-head browser QA for staging draft autosave/restore and all-step demo fill regression test.",
+    "Deploy the feature branch Preview and verify the staging-only Test Data Toolkit appears only for exact authorized staging URL.",
+    "Owner opens Producer staging form, uses All 5 चरण Auto-fill, reviews demo values, walks each step and manually checks the mandatory three consent boxes.",
+    "Owner submits one fictional application once. Verify staging reference, exactly one registration_intakes row, applicant ownership, idempotency and reviewer scope.",
+    "Keep PR #47 draft/unmerged and production_ready=false until complete owner acceptance, device/accessibility review and image-rights gates."
   ],
   "pending_frontend_release": {
     "pr": 15,
@@ -2352,7 +2352,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-17T17:35:00Z",
+  "last_updated_at": "2026-12-17T23:30:00Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2464,7 +2464,7 @@
     "as_of": "2026-12-17T15:35:48.766Z",
     "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
     "feature_branch": "gramsetu-parallel-delivery-20261217",
-    "feature_head_sha": "debe3e7bc2e0c133abb0286a4a4e470b42e1a043",
+    "feature_head_sha": "9477262ed6f56546948bdcbf429e2162756cc3cb",
     "tested_application_head_sha": "debe3e7bc2e0c133abb0286a4a4e470b42e1a043",
     "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
     "branch_ahead_by": 98,
@@ -2679,6 +2679,37 @@
       "git_provider_account_required": "manish91082-coder",
       "branch_head_sha": "b99e295bf1e43d49ed00ed8c20b70c66e21db88e",
       "latest_feature_branch_head": "e56b5b9c178cea7dab090fa800f7876369a8605b"
+    },
+    "registration_draft_v1": {
+      "state": "COMMITTED_QA_PENDING",
+      "storage": "BROWSER_LOCALSTORAGE_ONLY",
+      "scope": "EXACT_ORIGIN + NEON_AUTH_USER_ID + APPLICATION_TYPE + PRODUCT_CONTEXT",
+      "ttl_days": 14,
+      "step_and_values_restore": "ENABLED",
+      "idempotency_key_persisted": "ENABLED",
+      "excluded_fields": [
+        "password",
+        "otp",
+        "token",
+        "email",
+        "phone",
+        "mobile",
+        "whatsapp",
+        "address",
+        "aadhaar",
+        "pan",
+        "bank",
+        "account",
+        "documents",
+        "consent"
+      ],
+      "auth_email": "REHYDRATED_FROM_ACTIVE_NEON_SESSION_NOT_STORED",
+      "demo_toolkit": "STAGING_ONLY_CURRENT_STEP_AND_ALL_STEPS",
+      "demo_autosubmit": false,
+      "mandatory_consent_autofill": false,
+      "successful_submission_receipt": "LOCAL_REFERENCE_ONLY",
+      "failed_submission_preserves_draft_and_idempotency": true,
+      "e2e_test": "staging registration drafts autosave per account, restore step state, and demo-fill without accepting consent"
     }
   },
   "owner_execution_override": {

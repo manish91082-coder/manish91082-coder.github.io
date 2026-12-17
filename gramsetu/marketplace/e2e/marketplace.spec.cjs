@@ -2040,6 +2040,69 @@ test("Neon staging Auth uses native Better Auth email-verification semantics", a
   expect(source).not.toContain("client.auth.verifyOtp({");
 });
 
+
+test("staging registration drafts autosave per account, restore step state, and demo-fill without accepting consent", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__gsRegistrationDraftTestScope = "playwright-staging-user";
+    window.__gsRegistrationDraftTestEmail = "demo.user@example.invalid";
+  });
+  await page.goto("./?gs_backend=staging#/apply/producer");
+  const form = page.locator('form[data-gs-registration="producer"]');
+  await expect(form).toBeVisible();
+  await expect(page.locator("[data-gs-staging-test-tools]")).toBeVisible();
+
+  await form.locator('[name="applicant_type"]').selectOption("INDIVIDUAL");
+  await form.locator('[name="organisation_type"]').selectOption("PRODUCER");
+  await form.locator('[name="representative_name"]').fill("Saved Demo Applicant");
+  await form.locator("[data-gs-reg-next]").click();
+  await expect(form).toHaveAttribute("data-current-step", "2");
+  await form.locator('[name="public_name"]').fill("Saved Demo Unit - TEST ONLY");
+  await form.locator("[data-gs-reg-next]").evaluate(button => button.scrollIntoViewIfNeeded?.());
+  await page.waitForTimeout(250);
+
+  const beforeReload = await page.evaluate(() => {
+    const entries = Object.keys(localStorage)
+      .filter(key => key.startsWith("gramsetu.staging.registration-draft.v1:"))
+      .map(key => JSON.parse(localStorage.getItem(key)));
+    return entries[0] || null;
+  });
+  expect(beforeReload).toBeTruthy();
+  expect(beforeReload.currentStep).toBe(2);
+  expect(beforeReload.values.representative_name).toBe("Saved Demo Applicant");
+  expect(beforeReload.values.public_name).toBe("Saved Demo Unit - TEST ONLY");
+  expect(JSON.stringify(beforeReload.values)).not.toContain("demo.user@example.invalid");
+  expect(JSON.stringify(beforeReload.values)).not.toMatch(/contact_email|contact_phone|whatsapp_phone|consent_|password|otp|token/i);
+
+  await page.reload();
+  const restoredForm = page.locator('form[data-gs-registration="producer"]');
+  await expect(restoredForm).toHaveAttribute("data-current-step", "2");
+  await expect(restoredForm.locator('[name="representative_name"]')).toHaveValue("Saved Demo Applicant");
+  await expect(restoredForm.locator('[name="public_name"]')).toHaveValue("Saved Demo Unit - TEST ONLY");
+  await expect(restoredForm.locator('[name="contact_email"]')).toHaveValue("demo.user@example.invalid");
+
+  await page.locator("[data-gs-demo-fill-all]").click();
+  await expect(restoredForm.locator('[name="representative_name"]')).toHaveValue(/DEMO Applicant/);
+  await expect(restoredForm.locator('[name="public_name"]')).toHaveValue("GramSetu Demo Unit - TEST ONLY");
+  await expect(restoredForm.locator('[name="pincode"]')).toHaveValue("456001");
+  await expect(restoredForm.locator('[name="product_examples"]')).toHaveValue(/DEMO TEST PRODUCT/);
+  await expect(restoredForm.locator('[name="consent_application_processing"]')).not.toBeChecked();
+  await expect(restoredForm.locator('[name="consent_accuracy_declaration"]')).not.toBeChecked();
+  await expect(restoredForm.locator('[name="consent_approval_boundary"]')).not.toBeChecked();
+  await expect(page.locator("[data-gs-draft-status]")).toContainText("सभी 5 चरणों");
+
+  await page.reload();
+  const afterDemoReload = page.locator('form[data-gs-registration="producer"]');
+  await expect(afterDemoReload.locator('[name="public_name"]')).toHaveValue("GramSetu Demo Unit - TEST ONLY");
+  await expect(afterDemoReload.locator('[name="product_examples"]')).toHaveValue(/DEMO TEST PRODUCT/);
+
+  await page.locator("[data-gs-draft-clear]").click();
+  await expect(page.locator("[data-gs-draft-status]")).toContainText("Draft साफ़ हुआ");
+  await expect(afterDemoReload).toHaveAttribute("data-current-step", "1");
+  await expect(afterDemoReload.locator('[name="representative_name"]')).toHaveValue("");
+  const remainingDrafts = await page.evaluate(() => Object.keys(localStorage).filter(key => key.startsWith("gramsetu.staging.registration-draft.v1:")).length);
+  expect(remainingDrafts).toBe(0);
+});
+
 test("all five registration journeys validate every step and stay local-only", async ({ page }) => {
   test.setTimeout(120000);
   await openApp(page);

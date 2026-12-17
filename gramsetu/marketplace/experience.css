@@ -2000,3 +2000,22 @@
 .gs-staging-message{font-size:11px;line-height:1.45;color:#355b78}
 .gs-staging-message[data-tone="error"]{color:#9c3434}
 @media(max-width:720px){.gs-staging-auth-grid{grid-template-columns:1fr}.gs-staging-heading{flex-direction:column}}
+
+
+/* Account-scoped browser-local staging drafts and fictional test-data controls. */
+.gs-staging-test-tools{
+  display:grid;gap:8px;padding:10px 11px;border:1px dashed rgba(23,63,107,.26);
+  border-radius:11px;background:#fffef9;
+}
+.gs-staging-test-tools-copy{display:grid;gap:3px}
+.gs-staging-test-tools-copy b{font-size:11px;letter-spacing:.035em;color:#173f6b}
+.gs-staging-test-tools-copy small,.gs-staging-draft-status{font-size:10px;line-height:1.45;color:#596a62}
+.gs-staging-test-tools-actions{display:flex;flex-wrap:wrap;gap:7px}
+.gs-staging-test-tools-actions .gs-action{font-size:10px;padding:7px 10px;min-height:34px}
+.gs-staging-draft-status[data-tone="error"]{color:#9c3434}
+.gs-staging-draft-status[data-tone="success"]{color:#216b4b}
+@media(max-width:600px){
+  .gs-staging-test-tools-actions{display:grid;grid-template-columns:1fr 1fr}
+  .gs-staging-test-tools-actions [data-gs-demo-fill-all]{grid-column:1/-1}
+  .gs-staging-test-tools-actions .gs-action{min-height:40px}
+}

@@ -1723,3 +1723,21 @@ The owner completed password login in the isolated GramSetu Producer staging UI.
 **Owner retry required:** The browser currently has a failed submission message from the previous request. Reload the Producer staging page to ensure the new PostgREST schema cache is used, confirm the signed-in indicator is present, and click **Staging आवेदन जमा करें** once more. The form's prior draft may remain in the tab; verify its fields before retrying. Use invented non-identifying fictional data only; do not upload documents or enter real address, Aadhaar, PAN, bank or other personal details. The expected result is a staging reference and exactly one intake row. Do not repeatedly click submit if the first request is pending or gives an uncertain response.
 
 **Release boundary:** correction was applied only to Neon development branch `br-fancy-credit-bitdm3xt`. No production Neon branch, GitHub `main`, public registration, KYC, payments, orders or fulfilment were touched. PR #47 remains draft/unmerged and `production_ready=false`.
+
+
+## Registration wizard: staging draft autosave and test-data toolkit — 17 December 2026
+
+Owner screenshots showed that after a successful Neon login and page reload the five-step Producer form returned to step 1 empty. Root cause: the wizard is freshly generated on route/page render, and there was no local draft persistence or step restoration.
+
+Changes committed:
+- Add staging-only, per-Neon-user browser-local draft autosave in versioned localStorage, keyed by exact origin, authenticated user ID, application type and product context.
+- Restore field values and current step after login completion, route re-render and browser reload.
+- Exclude password, OTP/token, email, phone/mobile/WhatsApp, address, Aadhaar/Aadhaar variants, PAN, bank/account identifiers, document fields and all consent checkboxes from local draft storage. Auth email is repopulated from the active Neon session; fixed staging address placeholder is reapplied.
+- Persist the RPC idempotency key alongside unfinished draft state, so a reload/retry after an uncertain network response reuses the same key.
+- Keep drafts for up to 14 days. Add a visible staging-only status message, per-step demo fill, all-five-step fictional demo autofill, and an explicit clear-draft action. Demo tools never auto-submit and deliberately leave the three mandatory consent checkboxes unchecked.
+- After a successful RPC response, store only a local receipt/reference and suppress accidental duplicate resubmission in that browser. Clear draft only after confirmed successful submission. A failed request preserves values and idempotency key.
+- Add Playwright coverage for reload restoration, step restoration, sensitive-field exclusion, all-step demo fill, unchecked consent, and clear-draft behavior.
+- This functionality is guarded by the exact staging origin/path/query and is absent from normal public/demo mode.
+
+Drafts are held in this browser profile only; no draft sync to Neon/GitHub/server is performed. Do not enter real personal, identity, financial or address data in staging. User must explicitly check all mandatory consent boxes before submitting.
+
