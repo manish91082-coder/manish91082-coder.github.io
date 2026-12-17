@@ -55,24 +55,62 @@ def ocr_text_tokens(image: Image.Image) -> list[dict[str, Any]]:
     ]
     passes.extend((gray.crop(box), "--oem 3 --psm 11") for box in boxes)
 
-    found: dict[tuple[str, int], dict[str, Any]] = {}
-    for frame, config in passes:
+    found: dict[str, dict[str, Any]] = {}
+    for pass_index, (frame, config) in enumerate(passes):
         data = pytesseract.image_to_data(
             frame, lang="eng+hin", config=config, output_type=Output.DICT
         )
+        pass_tokens = set()
         for index, raw in enumerate(data.get("text", [])):
-            token = str(raw or "").strip()
+            token = " ".join(str(raw or "").split()).strip()
             try:
                 confidence = float(data["conf"][index])
             except (TypeError, ValueError, KeyError):
                 confidence = -1.0
             if not token or confidence < 35:
                 continue
-            token = " ".join(token.split())
-            # Retain the exact OCR token and confidence for reviewer audit.
-            key = (token.casefold(), round(confidence / 5))
-            found[key] = {"text": token, "confidence": round(confidence, 1)}
-    return sorted(found.values(), key=lambda item: (-item["confidence"], item["text"]))
+            key = token.casefold()
+            item = found.setdefault(key, {"text": token, "confidence": 0.0, "passes": []})
+            item["confidence"] = max(item["confidence"], round(confidence, 1))
+            pass_tokens.add(key)
+        for key in pass_tokens:
+            found[key]["passes"].append(pass_index)
+
+    # Product photos and craft textures can create isolated OCR fragments.
+    # Ignore punctuation, single glyphs, common OCR stop-words and repeated
+    # texture-like digits. Keep a text candidate only when it looks lexical and
+    # is either repeated across independent OCR views or very confidently read.
+    english_noise = {
+        "a","an","the","and","or","of","to","in","on","at","by","is","it","be","as",
+        "we","if","no","up","do","go","me","he","she","are","was","were","this","that",
+        "with","for","from","your","you","our","all","one","two","per","kg","gm","ml"
+    }
+    hindi_noise = {
+        "है","हैं","की","के","का","को","में","पर","और","यह","वह","से","एक","दो",
+        "तथा","था","थी","थे","लिए","नहीं","भी","हो","तक"
+    }
+    credible = []
+    for item in found.values():
+        token = item["text"].strip()
+        compact = "".join(ch for ch in token if ch.isalnum())
+        letters = sum(ch.isalpha() for ch in compact)
+        digits = sum(ch.isdigit() for ch in compact)
+        if not compact or (letters + digits) < 2:
+            continue
+        if compact.casefold() in english_noise or compact in hindi_noise:
+            continue
+        if digits >= 4 and len(set(compact)) == 1:
+            continue
+        repeated = len(set(item["passes"])) >= 2
+        lexical = letters >= 3 or (letters >= 2 and repeated)
+        numeric = digits >= 4 and repeated and len(set(compact)) > 1
+        if (lexical or numeric) and (repeated or item["confidence"] >= 92):
+            credible.append({
+                "text": token,
+                "confidence": round(item["confidence"], 1),
+                "independent_passes": len(set(item["passes"])),
+            })
+    return sorted(credible, key=lambda item: (-item["confidence"], item["text"]))
 
 
 def normalize_one(record: dict[str, Any], repo_root: Path, output_dir: Path) -> dict[str, Any]:
@@ -174,10 +212,17 @@ def normalize_one(record: dict[str, Any], repo_root: Path, output_dir: Path) -> 
         if check.format != "WEBP" or check.size != (WIDTH, HEIGHT):
             output_path.unlink(missing_ok=True)
             return {"product_id": sku, "status": "REJECTED_OUTPUT_VALIDATION"}
-        # Confirm no metadata was carried forward into the normalized image.
-        if check.info:
+        # Reject only embedded user-facing or colour-profile metadata.
+        # Pillow may expose harmless WebP container fields in info; those are
+        # codec bookkeeping and are not EXIF/XMP/ICC payloads.
+        metadata_keys = [key for key in ("exif", "xmp", "icc_profile") if check.info.get(key)]
+        if metadata_keys:
             output_path.unlink(missing_ok=True)
-            return {"product_id": sku, "status": "REJECTED_OUTPUT_METADATA_PRESENT"}
+            return {
+                "product_id": sku,
+                "status": "REJECTED_OUTPUT_METADATA_PRESENT",
+                "metadata_keys": metadata_keys,
+            }
 
     return {
         "product_id": sku,
