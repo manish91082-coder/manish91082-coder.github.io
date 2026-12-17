@@ -2,7 +2,7 @@
   "project_id": "GRAMSETU",
   "status_version": "0.5.39",
   "status_date": "2026-12-17",
-  "overall_status": "PR47_DRAFT; APPLICATION_HEAD_C276CE0_BROWSER_QA_PRIOR_PASS_188_CHECKS_LATEST_DOC_HEAD_RUN_IN_PROGRESS; NORMALIZER_GREEN_70_REVIEW_OUTPUTS; 66_EXACT_SKU_PREVIEWS_RIGHTS_PENDING; 1129_IMAGE_PENDING; NEON_ROLLBACK_ONLY_RPC_IDEMPOTENCY_APPLICANT_VERIFIER_RLS_TESTS_PASS; REAL_OTP_PENDING; EXACT_CURRENT_MAIN_V7_PREFLIGHT_PENDING; PRODUCTION_READY_FALSE",
+  "overall_status": "PR47_DRAFT; PR_BROWSER_50067535103_GREEN_182_CHROMIUM_PLUS_6_WEBKIT; DOC_HEAD_REVERIFICATION_RUNNING; NORMALIZER_GREEN; 66_EXACT_SKU_PREVIEWS_RIGHTS_PENDING; NEON_ROLLBACK_ONLY_RPC_RLS_POSITIVE_AND_NEGATIVE_TESTS_PASS; REAL_OTP_PENDING; EXACT_CURRENT_MAIN_V7_PREFLIGHT_PENDING; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -1652,7 +1652,7 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-17T13:59:38.965Z",
+  "last_updated": "2026-12-17T14:04:09.554Z",
   "next": [
     "Complete the MP-0005 end-to-end verification path: anonymous HTTP GET, exact WebP decode, MIME, byte-size, dimensions and SHA-256 comparison with the Neon queue row. Keep it CONCEPT_ONLY and published_at NULL until every identity/provenance gate is satisfied.",
     "After MP-0005 public-read verification, generate product-media-manifest-v1.json from Neon queue rows only and preserve exact product_id mapping and honest generated-concept disclosure.",
@@ -2354,7 +2354,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-17T13:59:38.965Z",
+  "last_updated_at": "2026-12-17T14:04:09.554Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2463,7 +2463,7 @@
   },
   "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
   "parallel_delivery_checkpoint": {
-    "as_of": "2026-12-17T13:59:38.965Z",
+    "as_of": "2026-12-17T14:04:09.554Z",
     "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
     "feature_branch": "gramsetu-parallel-delivery-20261217",
     "tested_application_head_sha": "c276ce059918eeab1673abce6067f5f25b2aabed",
@@ -2570,7 +2570,15 @@
           "review_events": 0,
           "registration_audit_events": 0
         },
-        "real_email_otp": "NOT_EXECUTED_NO_AUTHORIZED_QA_MAILBOX"
+        "real_email_otp": "NOT_EXECUTED_NO_AUTHORIZED_QA_MAILBOX",
+        "as_of": "2026-12-17T14:04:09.554Z",
+        "negative_cases": [
+          "consent snapshot mismatch rejected",
+          "unapproved bank-account field rejected",
+          "unapproved applicant email field rejected",
+          "oversized payload rejected",
+          "missing auth subject rejected"
+        ]
       }
     },
     "governance": {
