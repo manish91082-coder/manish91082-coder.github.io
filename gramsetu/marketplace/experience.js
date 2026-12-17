@@ -6,7 +6,7 @@ import { isBackendStagingEnabled, listMyRegistrationIntakes } from "./backend.js
   "use strict";
 
   var root = document.getElementById("app-root");
-  var state = { catalogue: null, mpMaster: null, mediaManifest: null, productImageManifest: null, productImageBySku: Object.create(null), images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), dataWarnings: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0, stagingApplications: [], stagingApplicationsUserId: "", stagingApplicationsLoading: false, stagingApplicationsLoaded: false, stagingApplicationsError: "" };
+  var state = { catalogue: null, mpMaster: null, mediaManifest: null, productImageManifest: null, productImageBySku: Object.create(null), images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), dataWarnings: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0, stagingApplications: [], stagingApplicationsUserId: "", stagingApplicationsLoading: false, stagingApplicationsLoaded: false, stagingApplicationsError: "", stagingApplicationsRequestToken: 0 };
   document.addEventListener("gramsetu:catalogue-ready", function (event) {
     var catalogue = event.detail && event.detail.catalogue;
     if (catalogue && Array.isArray(catalogue.records)) {
@@ -2060,20 +2060,44 @@ function renderRoleDemo(role,sub,district,region,recs) {
   }
   function loadStagingApplications(force) {
     if (!isBackendStagingEnabled()) return Promise.resolve([]);
+    var requestedUserId = String(window.__gsStagingUserId || "");
+    if (!requestedUserId) {
+      state.stagingApplications = [];
+      state.stagingApplicationsUserId = "";
+      state.stagingApplicationsLoading = false;
+      state.stagingApplicationsLoaded = true;
+      state.stagingApplicationsError = "";
+      return Promise.resolve([]);
+    }
     if (state.stagingApplicationsLoading) return Promise.resolve(state.stagingApplications);
-    if (!force && state.stagingApplicationsLoaded) return Promise.resolve(state.stagingApplications);
+    if (!force && state.stagingApplicationsLoaded && state.stagingApplicationsUserId === requestedUserId) {
+      return Promise.resolve(state.stagingApplications);
+    }
     state.stagingApplicationsLoading = true;
     state.stagingApplicationsError = "";
+    var requestToken = (Number(state.stagingApplicationsRequestToken) || 0) + 1;
+    state.stagingApplicationsRequestToken = requestToken;
     return listMyRegistrationIntakes().then(function(result){
-      state.stagingApplicationsUserId = result && result.userId ? String(result.userId) : "";
+      if (requestToken !== state.stagingApplicationsRequestToken) return [];
+      var activeUserId = String(window.__gsStagingUserId || "");
+      var resultUserId = result && result.userId ? String(result.userId) : "";
+      if (!activeUserId || activeUserId !== requestedUserId || resultUserId !== requestedUserId) {
+        state.stagingApplications = [];
+        state.stagingApplicationsUserId = "";
+        state.stagingApplicationsLoaded = false;
+        return [];
+      }
+      state.stagingApplicationsUserId = resultUserId;
       state.stagingApplications = result && Array.isArray(result.rows) ? result.rows : [];
       state.stagingApplicationsLoaded = true;
       return state.stagingApplications;
     }).catch(function(error){
+      if (requestToken !== state.stagingApplicationsRequestToken) return [];
       state.stagingApplicationsError = String(error && error.message || error || "Application status could not be loaded");
       state.stagingApplicationsLoaded = true;
       return [];
     }).finally(function(){
+      if (requestToken !== state.stagingApplicationsRequestToken) return;
       state.stagingApplicationsLoading = false;
       scheduleRender();
     });
@@ -2808,8 +2832,10 @@ function renderRoleDemo(role,sub,district,region,recs) {
   }
 
   window.addEventListener("gramsetu:staging-session-changed", function(){
+    state.stagingApplicationsRequestToken = (Number(state.stagingApplicationsRequestToken) || 0) + 1;
     state.stagingApplications = [];
     state.stagingApplicationsUserId = "";
+    state.stagingApplicationsLoading = false;
     state.stagingApplicationsLoaded = false;
     state.stagingApplicationsError = "";
     if (isBackendStagingEnabled() && hashPath().indexOf("workspace/") === 0) loadStagingApplications(true);

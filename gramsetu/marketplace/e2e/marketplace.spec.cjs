@@ -2245,6 +2245,11 @@ test("read-only applicant status integration is owner-scoped and exposes no form
     if (!response.ok) throw new Error("experience.js HTTP " + response.status);
     return response.text();
   });
+  const registrationSource = await page.evaluate(async () => {
+    const response = await fetch("./registrations.js", { cache: "no-store" });
+    if (!response.ok) throw new Error("registrations.js HTTP " + response.status);
+    return response.text();
+  });
   expect(backendSource).toContain("export async function listMyRegistrationIntakes()");
   expect(backendSource).toContain('.from("registration_intakes")');
   expect(backendSource).toContain('.select("id, application_type, application_status, form_schema_version, submitted_at")');
@@ -2257,6 +2262,11 @@ test("read-only applicant status integration is owner-scoped and exposes no form
   expect(experienceSource).toContain('data-testid="staging-applications-panel"');
   expect(experienceSource).toContain("gramsetu:registration-submitted");
   expect(experienceSource).toContain("gramsetu:staging-session-changed");
+  expect(experienceSource).toContain("stagingApplicationsRequestToken");
+  expect(experienceSource).toContain("requestToken !== state.stagingApplicationsRequestToken");
+  expect(experienceSource).toContain("activeUserId !== requestedUserId");
+  expect(registrationSource).toContain('window.__gsStagingUserId=""');
+  expect(registrationSource).toContain('window.dispatchEvent(new Event("gramsetu:staging-session-changed"))');
   await page.evaluate(() => { location.hash = "#/workspace/producer/overview"; });
   await expect(page.locator("#gs-workspace-experience")).toBeVisible();
   await expect(page.locator('[data-testid="staging-applications-panel"]')).toHaveCount(0);

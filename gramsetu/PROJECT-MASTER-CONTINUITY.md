@@ -1817,3 +1817,17 @@ Implemented on the feature branch:
 Screenshot reference `865cbc39-0a74-457d-9475-097468697d76` remains exactly one `PRODUCER / SUBMITTED` intake in Neon development branch `marketplace-schema-dev`. Applicant email is verified, mandatory consent snapshot/payload match, one audit event is present. Phone/WhatsApp are null and private street address is not stored. The retained application text is clearly DEMO/TEST-only. Totals: 1 intake, 0 review events, 0 organisations, 0 producer profiles, 0 seller listings.
 
 Production main and production Neon are untouched. PR #47 remains draft/unmerged; `production_ready=false`.
+
+
+## Account-switch race hardening for the applicant status cache — 18 December 2026
+
+After the full owner-status feature suite passed (190 Chromium and 6 WebKit), an additional security review identified a timing edge: an in-flight status read could resolve after sign-out/account-switch and repopulate a previous user's rows in the browser cache. The underlying query already uses the authenticated user filter and Neon RLS, but the client cache also needs session-generation fencing.
+
+Correction:
+- Added a monotonically increasing `stagingApplicationsRequestToken`. Each session change invalidates all earlier query results; stale responses/failures/finalizers may no longer update UI state.
+- Each request captures the expected Neon user ID before the query and checks both the current active user ID and returned session user ID before applying results.
+- If there is no active staging user, the client clears the application cache and does not issue the status query.
+- Sign-out now dispatches the session-change invalidation immediately after clearing the client user scope, before the follow-up auth-session refresh can fail or return.
+- Extended the E2E contract test to enforce request-token invalidation and user-ID matching.
+
+This patch changes only the client-side read-only status cache lifecycle; it does not change any database record, permission, role, status, production resource or submitted application. New exact-head browser and image QA required before promoting the stable staging alias.

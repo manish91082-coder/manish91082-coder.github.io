@@ -1212,6 +1212,7 @@ export function initRegistrationInteractions() {
         await signOutStaging();
         window.__gsStagingUserId="";
         window.__gsStagingUserEmail="";
+        window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
         document.querySelectorAll("form[data-gs-registration]").forEach(clearVisibleStagingForm);
         await refreshStagingSession();
         stagingMessage("Staging session बंद हुई। आपका account-scoped draft इस browser में सुरक्षित है; sign-in करने पर वापस मिलेगा।");

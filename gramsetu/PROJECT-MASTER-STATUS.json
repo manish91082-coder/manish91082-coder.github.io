@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.59",
+  "status_version": "0.5.60",
   "status_date": "2026-12-17",
-  "overall_status": "PRODUCER_INTAKE_DB_VERIFIED; OWNER_SCOPED_READ_ONLY_STATUS_PANEL_IMPLEMENTED; REVIEWER_ROLE_UNASSIGNED; BROWSER_QA_50125136767_IN_PROGRESS; IMAGE_QA_SUCCESS; PRODUCTION_READY_FALSE",
+  "overall_status": "PRODUCER_INTAKE_DB_VERIFIED; OWNER_STATUS_PANEL_IMPLEMENTED; SESSION_SWITCH_CACHE_RACE_HARDENING_COMMITTED_QA_PENDING; PREVIOUS_STATUS_PANEL_FULL_QA_SUCCESS_190_CHROMIUM_6_WEBKIT; IMAGE_QA_SUCCESS; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -371,11 +371,11 @@
     "102 existing Neon media-assets remain preview-only with rights_status=PENDING_REVIEW; 34 carry seller_photo_verified=true but this is not rights clearance. Rights PASS count is zero; production approval remains zero."
   ],
   "next_execution": [
-    "Finish browser run 50125136767; inspect any terminal failures and correct them.",
-    "After browser tests pass, deploy exact tested feature head to the stable owner staging alias and verify backend.js, experience.js, CSS and applicant status panel.",
-    "Run a read-only authenticated staging status check through the existing allow-listed owner session; ensure the submitted Producer reference appears in the owner workspace and does not appear in public/demo mode.",
-    "Keep Operations verification simulation-only until a reviewer role is provisioned by an authorized owner; do not change the submitted intake.",
-    "Do not merge PR #47 or change production main/Neon until release gates are green."
+    "Run exact-head browser QA for applicant status reader account-switch race fix, including request token and active-user ID guards.",
+    "Run image normalization review for the exact new feature head.",
+    "After both succeed, deploy exact new head and verify stable Vercel owner alias and applicant status card.",
+    "Preserve the single existing Producer intake; no re-submit or state mutation.",
+    "Keep PR #47 draft/unmerged and production_ready=false; reviewer role remains unassigned."
   ],
   "decisions": [
     {
@@ -1652,13 +1652,13 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-18T00:28:00Z",
+  "last_updated": "2026-12-18T00:55:00Z",
   "next": [
-    "Finish browser run 50125136767; inspect any terminal failures and correct them.",
-    "After browser tests pass, deploy exact tested feature head to the stable owner staging alias and verify backend.js, experience.js, CSS and applicant status panel.",
-    "Run a read-only authenticated staging status check through the existing allow-listed owner session; ensure the submitted Producer reference appears in the owner workspace and does not appear in public/demo mode.",
-    "Keep Operations verification simulation-only until a reviewer role is provisioned by an authorized owner; do not change the submitted intake.",
-    "Do not merge PR #47 or change production main/Neon until release gates are green."
+    "Run exact-head browser QA for applicant status reader account-switch race fix, including request token and active-user ID guards.",
+    "Run image normalization review for the exact new feature head.",
+    "After both succeed, deploy exact new head and verify stable Vercel owner alias and applicant status card.",
+    "Preserve the single existing Producer intake; no re-submit or state mutation.",
+    "Keep PR #47 draft/unmerged and production_ready=false; reviewer role remains unassigned."
   ],
   "pending_frontend_release": {
     "pr": 15,
@@ -2352,7 +2352,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-18T00:28:00Z",
+  "last_updated_at": "2026-12-18T00:55:00Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2524,7 +2524,10 @@
       "latest_completed_browser_status": "FAILURE_184_PASSED_2_FAILED_TEST_FIXTURE_OMITTED_REQUIRED_REPRESENTATIVE_ROLE",
       "latest_browser_retest": "PENDING_AFTER_REQUIRED_ROLE_FIX_AND_FIVE_TYPE_MATRIX",
       "browser_run_50125136767": "IN_PROGRESS",
-      "image_run_50125136854": "SUCCESS"
+      "image_run_50125136854": "SUCCESS",
+      "previous_status_panel_browser_run": 50128269859,
+      "previous_status_panel_browser_status": "SUCCESS_190_CHROMIUM_6_WEBKIT",
+      "session_cache_race_fix": "COMMITTED_QA_PENDING"
     },
     "preview": {
       "provider": "Vercel",
@@ -2797,7 +2800,8 @@
       ],
       "public_mode": "HIDDEN",
       "status_mutation": "NOT_IMPLEMENTED",
-      "e2e_test": "read-only applicant status integration is owner-scoped and exposes no form payload"
+      "e2e_test": "read-only applicant status integration is owner-scoped and exposes no form payload",
+      "session_cache_security": "REQUEST_TOKEN_FENCE + ACTIVE_USER_ID_MATCH + SIGNOUT_IMMEDIATE_INVALIDATION"
     },
     "reviewer_gate": {
       "active_platform_role_assignments": 0,
