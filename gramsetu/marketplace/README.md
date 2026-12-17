@@ -1,9 +1,9 @@
 # GramSetu Marketplace Workspace
 
-## Current release checkpoint — 16 December 2026
+## Current release checkpoint — 17 December 2026 (PR #47 staging)
 
 **Live marketplace:** https://manish91082-coder.github.io/gramsetu/marketplace/  
-**Current main SHA:** `2d5dbd50797a4137d782c0c2cc7df3db0086e83f`
+**Current main SHA:** `1839676b3c22fd730c07df63256f8748e64b4bed`
 
 - PR #38 added consent-aware public Producer/Seller directory/detail routes and deterministic role-demo reset isolation.
 - PR #39 expanded the real Pages smoke suite to cover public-profile empty states, local-draft non-disclosure and reset preservation.
@@ -379,3 +379,14 @@ This section supersedes older execution notes that predate the shared journey an
 The historic frontend-first restriction above is superseded only for the new isolated development increment. Frontend image work and the Neon registration backend now proceed in parallel on `gramsetu-parallel-delivery-20261217`; `main` remains unchanged. Neon migrations 0004–0006 are applied only to `marketplace-schema-dev`. The optional registration flow appears only under `?gs_backend=staging` on the exact marketplace route and accepts fictional test data only. The ordinary public experience remains preview-only.
 
 Product cards use `product-image-manifest-v2.json`: 133 exact-SKU source candidates, 1 disclosed AI concept and 1,062 image-pending records. Category/cross-SKU image fallback is disabled for product cards. The intended image output is 720×540 WebP (4:3), but normalized binary outputs and OCR review remain pending. No image has been newly rights-cleared or production-approved. Keep `production_ready=false`.
+
+
+## PR #47 parallel delivery checkpoint — 17 December 2026
+
+Feature branch `gramsetu-parallel-delivery-20261217` passed exact-head browser QA: **182 Chromium desktop/mobile tests + 6 WebKit tests** in run [50059664263](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50059664263). Exact-SKU image normalization/publisher run [50059664118](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50059664118) also passed.
+
+The feature branch contains 66 unique 720×540 WebP exact-SKU staging previews. Manifest: 1,196 catalogue records, 66 exact previews, one AI concept and 1,129 pending. Normalizer: 70 review outputs, 63 automatic rejects/failures and four additional manual holds. No category/cross-SKU fallback. Rights-cleared, production-eligible and main-published counts remain zero.
+
+Neon development migrations 0001–0007 and force-RLS/privilege audit pass; email OTP and fictional registration RPC behavior remain untested. Public registration and production commerce remain disabled. `production_ready=false`.
+
+PR #47 remains draft. Next: sync feature history with main without merging, rerun exact-head CI, complete OTP/RPC behavior tests, owner device/screen-reader/Hindi acceptance and image-rights review.
