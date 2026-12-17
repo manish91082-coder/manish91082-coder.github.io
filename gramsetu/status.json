@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-17T01:38:43.831796+00:00",
+  "updated_at": "2026-12-17T07:30:00+05:30",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -9192,13 +9192,18 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/images/MP-0092.webp",
       "source_page_url": "https://www.indiamart.com/proddetail/organic-gluten-free-natural-kodo-millet-flour-250gm-2856539617588.html",
       "source_title": "Organic Gluten Free Natural Kodo Millet Flour... 250gm at ₹ 245/kg | Organic Kodo Millet in New ...",
-      "asset_status": "WEBP_READY",
-      "visual_brand_status": "PENDING",
-      "brand_status": "PENDING",
-      "product_form_status": "PENDING",
+      "asset_status": "REJECTED",
+      "visual_brand_status": "REJECT",
+      "brand_status": "REJECT",
+      "product_form_status": "REJECT",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-49952082323",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/images/MP-0092.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/images/MP-0092.webp",
+      "review_status": "MANUAL_VISUAL_REJECTED",
+      "manual_visual_review": {
+        "reviewed_on": "2026-12-17",
+        "reason": "Full-resolution visual audit 2026-12-17: retail pouch with visible FOOD LIBRARY logo, printed product label/text and nutrition panel. Retail packaging and visible branding/text are prohibited. Reject this exact source; keep SKU retryable for a clean loose-product photo."
+      }
     },
     {
       "product_id": "MP-0093",
@@ -9717,13 +9722,18 @@
       "image_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/images/MP-0133.webp",
       "source_page_url": "https://www.vishalam.com/products/instant-dal-mix",
       "source_title": "Instant Dal Mix",
-      "asset_status": "WEBP_READY",
-      "visual_brand_status": "PENDING",
-      "brand_status": "PENDING",
+      "asset_status": "REJECTED",
+      "visual_brand_status": "REJECT",
+      "brand_status": "REJECT",
       "product_form_status": "PENDING",
       "rights_status": "UNKNOWN",
       "batch_id": "GRAMSETU-V7-RUN-49952082323",
-      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/images/MP-0133.webp"
+      "public_object_key": "gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/images/MP-0133.webp",
+      "review_status": "MANUAL_VISUAL_REJECTED",
+      "manual_visual_review": {
+        "reviewed_on": "2026-12-17",
+        "reason": "Full-resolution visual audit 2026-12-17: repeated VISHALAM logos/brand watermarks are visible across the bowl contents and bowl. Brand-free imagery is mandatory. Reject this exact source; keep SKU retryable for an unbranded product-only photo."
+      }
     },
     {
       "product_id": "MP-0134",
@@ -14415,16 +14425,16 @@
     "worker_shard_failed": 0,
     "missing_shard_skus": 0,
     "no_clean_match": 8,
-    "pending_or_skipped": 8,
+    "pending_or_skipped": 10,
     "dashboard_candidates_added": 2,
     "production_eligible": 0,
-    "status": "CANDIDATE_ONLY_REVIEW_REQUIRED",
+    "status": "MANUAL_VISUAL_QA_REJECTED_ALL; RETRYABLE",
     "workflow_status": "SUCCESS",
     "aggregate_status": "SUCCESS",
     "gallery_published": true,
     "shards_completed": 10,
-    "shards_total": 20,
-    "shards_failed": 10,
+    "shards_total": 10,
+    "shards_failed": 0,
     "source_qa_gate": "SOURCE_QA_REJECT-v2",
     "product_form_gate_version": "SKU-FORM-GATES-v7",
     "pages_deployment": "PENDING",
@@ -14433,7 +14443,9 @@
     "commons_license_sample": "",
     "search_strategy_version": "OPENVERSE-COMMONS-V2.6",
     "v24_canary_rule_coverage": "10/10",
-    "product_form_rules_count_at_sync": 91
+    "product_form_rules_count_at_sync": 91,
+    "manual_visual_review_rejected": 2,
+    "retained_candidate_images": 0
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -15662,23 +15674,26 @@
     "run_id": "49952082323",
     "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V28-10SKU-20261217.json",
     "requested_skus": 10,
-    "shards_total": 20,
+    "shards_total": 10,
     "shards_completed": 10,
-    "status": "COMPLETED_PARTIAL",
+    "status": "COMPLETED",
     "dispatcher_run_id": null,
     "policy_version": "BRAND-FREE-v2",
-    "product_form_gate_version": "SKU-FORM-GATES-v6",
+    "product_form_gate_version": "SKU-FORM-GATES-v7",
     "source_qa_gate": "SOURCE_QA_REJECT-v2",
     "commons_fallback": "WIKIMEDIA-COMMONS-v2",
     "filter_reasons_version": "V7-FILTER-REASONS-v1",
-    "strategy_version": "COMMONS-FOCUSED-V2.5",
+    "strategy_version": "OPENVERSE-COMMONS-V2.6",
     "previous_wave_overlap": 0,
-    "shards_failed": 10,
+    "shards_failed": 0,
     "missing_shard_skus": 0,
     "candidate_images": 2,
-    "pending_or_skipped": 8,
-    "aggregate_status": "SUCCESS_WITH_MISSING_SHARDS",
-    "gallery_published": true
+    "pending_or_skipped": 10,
+    "aggregate_status": "SUCCESS",
+    "gallery_published": true,
+    "manual_visual_review_rejected": 2,
+    "retained_candidate_images": 0,
+    "search_strategy_version": "OPENVERSE-COMMONS-V2.6"
   },
   "image_reconciliation": {
     "github_image_file_paths": 1604,
@@ -16073,7 +16088,9 @@
     "OPP-0084",
     "FRD-051",
     "KBR-04-009",
-    "KBR-01-007"
+    "KBR-01-007",
+    "MP-0092",
+    "MP-0133"
   ],
   "manual_source_reject_reasons": {
     "FRD-063": "Green Gram/Moong source was wrong for peanut SKU; alternative peanut source still allowed.",
@@ -17082,6 +17099,22 @@
         "source_title": "Buy Heritage Probiotic Curd Online at Best Price of Rs 49 - bigbasket",
         "source_page_url": "https://www.bigbasket.com/pd/40206347/heritage-probiotic-curd-400-g-cup/",
         "reason": "Manual V2.5 pixel/source audit 2026-12-11: visible Heritage logo/brand and retail curd tub/package. Rejected under the brand-free product-only rule."
+      }
+    ],
+    "MP-0092": [
+      {
+        "source_title": "Organic Gluten Free Natural Kodo Millet Flour... 250gm at ₹ 245/kg | Organic Kodo Millet in New ...",
+        "source_page_url": "https://www.indiamart.com/proddetail/organic-gluten-free-natural-kodo-millet-flour-250gm-2856539617588.html",
+        "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2025/5/511948170/RY/WN/TB/10976763/food-library-the-magic-of-nature-organic-gluten-free-natural-millets-flours-kodo-millet-flour-1000x1000.jpg",
+        "reason": "Full-resolution visual audit 2026-12-17: retail pouch with visible FOOD LIBRARY logo, printed product label/text and nutrition panel. Retail packaging and visible branding/text are prohibited. Reject this exact source; keep SKU retryable for a clean loose-product photo."
+      }
+    ],
+    "MP-0133": [
+      {
+        "source_title": "Instant Dal Mix",
+        "source_page_url": "https://www.vishalam.com/products/instant-dal-mix",
+        "source_image_url": "https://www.vishalam.com/cdn/shop/files/instant-dal-mix-6731891.jpg?v=1774389428&width=1024",
+        "reason": "Full-resolution visual audit 2026-12-17: repeated VISHALAM logos/brand watermarks are visible across the bowl contents and bowl. Brand-free imagery is mandatory. Reject this exact source; keep SKU retryable for an unbranded product-only photo."
       }
     ]
   },
@@ -18128,5 +18161,17 @@
     "automatic_scale_up": false,
     "production_eligible": 0,
     "next_action": "Exact-main V7 Code Preflight after preparation commits; then update EXECUTE-V7 to this immutable manifest. V7 workflow requires exact-head preflight before discovery."
+  },
+  "latest_manual_visual_audit": {
+    "run_id": "49952082323",
+    "reviewed_on": "2026-12-17",
+    "rejected_product_ids": [
+      "MP-0092",
+      "MP-0133"
+    ],
+    "retained_assets": 0,
+    "reason": "Visible brand logos/watermarks and/or retail packaging/text detected by full-resolution pixel inspection.",
+    "neon_sync_required": true,
+    "production_eligible": 0
   }
 }

@@ -2,17 +2,17 @@
   "batch": "GRAMSETU-TARGETED-IMAGE-FACTORY-V7",
   "run_id": "49952082323",
   "shards_completed": 10,
-  "expected_shards": 20,
-  "shards_failed": 10,
+  "expected_shards": 10,
+  "shards_failed": 0,
   "missing_shard_skus": 0,
   "requested_skus": 10,
   "reported_requested_skus": 10,
   "raw_candidate_images": 2,
-  "candidate_images": 2,
+  "candidate_images": 0,
   "source_qa_rejected": 0,
   "worker_shard_failed": 0,
   "no_clean_match": 8,
-  "pending_or_skipped": 8,
+  "pending_or_skipped": 10,
   "human_approval_required": true,
   "production_eligible": 0,
   "candidate_only": true,
@@ -20,7 +20,7 @@
     {
       "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-00",
       "requested_skus": 1,
-      "candidate_images": 1,
+      "candidate_images": 0,
       "human_approved": 0,
       "production_eligible": 0,
       "skus_without_clean_match": 0,
@@ -55,7 +55,16 @@
         "filter_reasons_version": "V7-FILTER-REASONS-v1",
         "policy_note": "Only actual product-only photographs. Retail packaging, labels, bottles, jars, boxes, bags and containers used as packaging are prohibited. The SKU itself may be a box/container product, but the image must show that exact object, not retail packaging. Human and rights approval required before production."
       },
-      "published": [
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0092",
+          "result": "MANUAL_VISUAL_REJECTED",
+          "reason": "Full-resolution visual audit 2026-12-17: retail pouch with visible FOOD LIBRARY logo, printed product label/text and nutrition panel. Retail packaging and visible branding/text are prohibited. Reject this exact source; keep SKU retryable for a clean loose-product photo.",
+          "retryable": true
+        }
+      ],
+      "automated_published": [
         {
           "product_id": "MP-0092",
           "product_name": "kodo-kutki flour",
@@ -111,16 +120,32 @@
           "license_name": "",
           "license_url": "",
           "artist": "",
-          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "review_status": "MANUAL_VISUAL_REJECTED",
           "human_approved": false,
           "production_eligible": false,
           "image_path": "gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/images/MP-0092.webp",
           "public_image_url": "./images/MP-0092.webp",
-          "published": true,
-          "human_approval_required": true
+          "published": false,
+          "human_approval_required": true,
+          "manual_visual_review": {
+            "reviewed_on": "2026-12-17",
+            "review_status": "REJECTED",
+            "reason": "Full-resolution visual audit 2026-12-17: retail pouch with visible FOOD LIBRARY logo, printed product label/text and nutrition panel. Retail packaging and visible branding/text are prohibited. Reject this exact source; keep SKU retryable for a clean loose-product photo."
+          }
         }
       ],
-      "pending": []
+      "manual_visual_review_rejected": [
+        {
+          "product_id": "MP-0092",
+          "asset_status": "REJECTED",
+          "visual_brand_status": "REJECT",
+          "product_form_status": "REJECT",
+          "rights_status": "UNKNOWN",
+          "reason": "Full-resolution visual audit 2026-12-17: retail pouch with visible FOOD LIBRARY logo, printed product label/text and nutrition panel. Retail packaging and visible branding/text are prohibited. Reject this exact source; keep SKU retryable for a clean loose-product photo."
+        }
+      ],
+      "automated_candidate_images": 1,
+      "manually_rejected_after_visual_audit": 1
     },
     {
       "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-01",
@@ -206,7 +231,11 @@
           "download_rejections": {},
           "download_rejection_samples": []
         }
-      ]
+      ],
+      "automated_published": [],
+      "manual_visual_review_rejected": [],
+      "automated_candidate_images": 0,
+      "manually_rejected_after_visual_audit": 0
     },
     {
       "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-02",
@@ -292,7 +321,11 @@
           "download_rejections": {},
           "download_rejection_samples": []
         }
-      ]
+      ],
+      "automated_published": [],
+      "manual_visual_review_rejected": [],
+      "automated_candidate_images": 0,
+      "manually_rejected_after_visual_audit": 0
     },
     {
       "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-03",
@@ -378,12 +411,16 @@
           "download_rejections": {},
           "download_rejection_samples": []
         }
-      ]
+      ],
+      "automated_published": [],
+      "manual_visual_review_rejected": [],
+      "automated_candidate_images": 0,
+      "manually_rejected_after_visual_audit": 0
     },
     {
       "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-04",
       "requested_skus": 1,
-      "candidate_images": 1,
+      "candidate_images": 0,
       "human_approved": 0,
       "production_eligible": 0,
       "skus_without_clean_match": 0,
@@ -418,7 +455,16 @@
         "filter_reasons_version": "V7-FILTER-REASONS-v1",
         "policy_note": "Only actual product-only photographs. Retail packaging, labels, bottles, jars, boxes, bags and containers used as packaging are prohibited. The SKU itself may be a box/container product, but the image must show that exact object, not retail packaging. Human and rights approval required before production."
       },
-      "published": [
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0133",
+          "result": "MANUAL_VISUAL_REJECTED",
+          "reason": "Full-resolution visual audit 2026-12-17: repeated VISHALAM logos/brand watermarks are visible across the bowl contents and bowl. Brand-free imagery is mandatory. Reject this exact source; keep SKU retryable for an unbranded product-only photo.",
+          "retryable": true
+        }
+      ],
+      "automated_published": [
         {
           "product_id": "MP-0133",
           "product_name": "ready-to-cook dal mix",
@@ -475,16 +521,32 @@
           "license_name": "",
           "license_url": "",
           "artist": "",
-          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "review_status": "MANUAL_VISUAL_REJECTED",
           "human_approved": false,
           "production_eligible": false,
           "image_path": "gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/images/MP-0133.webp",
           "public_image_url": "./images/MP-0133.webp",
-          "published": true,
-          "human_approval_required": true
+          "published": false,
+          "human_approval_required": true,
+          "manual_visual_review": {
+            "reviewed_on": "2026-12-17",
+            "review_status": "REJECTED",
+            "reason": "Full-resolution visual audit 2026-12-17: repeated VISHALAM logos/brand watermarks are visible across the bowl contents and bowl. Brand-free imagery is mandatory. Reject this exact source; keep SKU retryable for an unbranded product-only photo."
+          }
         }
       ],
-      "pending": []
+      "manual_visual_review_rejected": [
+        {
+          "product_id": "MP-0133",
+          "asset_status": "REJECTED",
+          "visual_brand_status": "REJECT",
+          "product_form_status": "PENDING",
+          "rights_status": "UNKNOWN",
+          "reason": "Full-resolution visual audit 2026-12-17: repeated VISHALAM logos/brand watermarks are visible across the bowl contents and bowl. Brand-free imagery is mandatory. Reject this exact source; keep SKU retryable for an unbranded product-only photo."
+        }
+      ],
+      "automated_candidate_images": 1,
+      "manually_rejected_after_visual_audit": 1
     },
     {
       "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-05",
@@ -586,11 +648,11 @@
               "ocr_tokens": [
                 {
                   "text": "GRAVY",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "MASALA",
-                  "confidence": 95.0
+                  "confidence": 95
                 }
               ],
               "brand_like_tokens": [
@@ -624,19 +686,19 @@
               "ocr_tokens": [
                 {
                   "text": "Instant",
-                  "confidence": 89.0
+                  "confidence": 89
                 },
                 {
                   "text": "Indian",
-                  "confidence": 96.0
+                  "confidence": 96
                 },
                 {
                   "text": "Meals",
-                  "confidence": 90.0
+                  "confidence": 90
                 },
                 {
                   "text": "RICE",
-                  "confidence": 85.0
+                  "confidence": 85
                 }
               ],
               "brand_like_tokens": [
@@ -649,7 +711,11 @@
             }
           ]
         }
-      ]
+      ],
+      "automated_published": [],
+      "manual_visual_review_rejected": [],
+      "automated_candidate_images": 0,
+      "manually_rejected_after_visual_audit": 0
     },
     {
       "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-06",
@@ -734,7 +800,11 @@
           "download_rejections": {},
           "download_rejection_samples": []
         }
-      ]
+      ],
+      "automated_published": [],
+      "manual_visual_review_rejected": [],
+      "automated_candidate_images": 0,
+      "manually_rejected_after_visual_audit": 0
     },
     {
       "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-07",
@@ -820,7 +890,11 @@
           "download_rejections": {},
           "download_rejection_samples": []
         }
-      ]
+      ],
+      "automated_published": [],
+      "manual_visual_review_rejected": [],
+      "automated_candidate_images": 0,
+      "manually_rejected_after_visual_audit": 0
     },
     {
       "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-08",
@@ -906,7 +980,11 @@
           "download_rejections": {},
           "download_rejection_samples": []
         }
-      ]
+      ],
+      "automated_published": [],
+      "manual_visual_review_rejected": [],
+      "automated_candidate_images": 0,
+      "manually_rejected_after_visual_audit": 0
     },
     {
       "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-09",
@@ -991,138 +1069,14 @@
           "download_rejections": {},
           "download_rejection_samples": []
         }
-      ]
+      ],
+      "automated_published": [],
+      "manual_visual_review_rejected": [],
+      "automated_candidate_images": 0,
+      "manually_rejected_after_visual_audit": 0
     }
   ],
-  "published": [
-    {
-      "product_id": "MP-0092",
-      "product_name": "kodo-kutki flour",
-      "category_group": "grains",
-      "source_page_url": "https://www.indiamart.com/proddetail/organic-gluten-free-natural-kodo-millet-flour-250gm-2856539617588.html",
-      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2025/5/511948170/RY/WN/TB/10976763/food-library-the-magic-of-nature-organic-gluten-free-natural-millets-flours-kodo-millet-flour-1000x1000.jpg",
-      "source_title": "Organic Gluten Free Natural Kodo Millet Flour... 250gm at ₹ 245/kg | Organic Kodo Millet in New ...",
-      "source_sha256": "ed2c807b1776fa646670609ff20d4d3b897791979c742e0f604b1a99cac22b62",
-      "webp_sha256": "d4cbee41fa7008299ef9b6458db233cee4f0c410ab6521fa7f7e6b789e3cddf9",
-      "width": 1000,
-      "height": 1000,
-      "ocr_text": [],
-      "candidates_checked": 3,
-      "search_diagnostics": {
-        "provider_raw_results": {
-          "DDGS": 54,
-          "Bing": 42,
-          "Openverse": 0,
-          "Commons": 0
-        },
-        "query_attempts": {
-          "DDGS": 4,
-          "Bing": 2,
-          "Openverse": 3,
-          "Commons": 4
-        },
-        "provider_errors": {
-          "DDGS": 0,
-          "Bing": 0,
-          "Openverse": 0,
-          "Commons": 0
-        },
-        "provider_error_samples": {},
-        "strategy_version": "OPENVERSE-COMMONS-V2.6",
-        "openverse_enabled": true,
-        "query_profile": "OPENVERSE-COMMONS-V2",
-        "filter_rejects": {
-          "identity_overlap": 29,
-          "source_blocked": 6,
-          "non_product_source": 4,
-          "product_form_gate": 9,
-          "bad_image_url": 1,
-          "non_product_or_bad_image_url": 23
-        },
-        "preseed_candidates_checked": 0,
-        "prefilter_candidates": 19,
-        "post_source_filter_candidates": 19
-      },
-      "download_rejections": {
-        "download_or_decode_error": 1,
-        "brand_or_non_generic_ocr_text": 1
-      },
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/images/MP-0092.webp",
-      "public_image_url": "./images/MP-0092.webp",
-      "published": true,
-      "human_approval_required": true
-    },
-    {
-      "product_id": "MP-0133",
-      "product_name": "ready-to-cook dal mix",
-      "category_group": "grains",
-      "source_page_url": "https://www.vishalam.com/products/instant-dal-mix",
-      "source_image_url": "https://www.vishalam.com/cdn/shop/files/instant-dal-mix-6731891.jpg?v=1774389428&width=1024",
-      "source_title": "Instant Dal Mix",
-      "source_sha256": "b24f150b84ad22beeb03bb7a2f281504874a567ea632c85a996939395c8e20d8",
-      "webp_sha256": "8e5506278743f76d1545188a133ed3f30a633f6588aa2f0b56155910f6425e45",
-      "width": 1024,
-      "height": 1024,
-      "ocr_text": [],
-      "candidates_checked": 4,
-      "search_diagnostics": {
-        "provider_raw_results": {
-          "DDGS": 271,
-          "Bing": 60,
-          "Openverse": 0,
-          "Commons": 4
-        },
-        "query_attempts": {
-          "DDGS": 10,
-          "Bing": 2,
-          "Openverse": 3,
-          "Commons": 4
-        },
-        "provider_errors": {
-          "DDGS": 0,
-          "Bing": 0,
-          "Openverse": 0,
-          "Commons": 0
-        },
-        "provider_error_samples": {},
-        "strategy_version": "OPENVERSE-COMMONS-V2.6",
-        "openverse_enabled": true,
-        "query_profile": "OPENVERSE-COMMONS-V2",
-        "filter_rejects": {
-          "bad_image_url": 19,
-          "product_form_gate": 97,
-          "identity_overlap": 57,
-          "source_blocked": 69,
-          "duplicate_image_url": 61,
-          "non_product_source": 4,
-          "non_product_or_bad_image_url": 11,
-          "commons_license_not_commercial_compatible": 1
-        },
-        "preseed_candidates_checked": 0,
-        "prefilter_candidates": 6,
-        "post_source_filter_candidates": 6
-      },
-      "download_rejections": {
-        "brand_or_non_generic_ocr_text": 3
-      },
-      "license_name": "",
-      "license_url": "",
-      "artist": "",
-      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
-      "human_approved": false,
-      "production_eligible": false,
-      "image_path": "gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/images/MP-0133.webp",
-      "public_image_url": "./images/MP-0133.webp",
-      "published": true,
-      "human_approval_required": true
-    }
-  ],
+  "published": [],
   "pending": [
     {
       "product_id": "MP-0094",
@@ -1316,11 +1270,11 @@
           "ocr_tokens": [
             {
               "text": "GRAVY",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "MASALA",
-              "confidence": 95.0
+              "confidence": 95
             }
           ],
           "brand_like_tokens": [
@@ -1354,19 +1308,19 @@
           "ocr_tokens": [
             {
               "text": "Instant",
-              "confidence": 89.0
+              "confidence": 89
             },
             {
               "text": "Indian",
-              "confidence": 96.0
+              "confidence": 96
             },
             {
               "text": "Meals",
-              "confidence": 90.0
+              "confidence": 90
             },
             {
               "text": "RICE",
-              "confidence": 85.0
+              "confidence": 85
             }
           ],
           "brand_like_tokens": [
@@ -1552,6 +1506,34 @@
       },
       "download_rejections": {},
       "download_rejection_samples": []
+    },
+    {
+      "product_id": "MP-0092",
+      "result": "MANUAL_VISUAL_REJECTED",
+      "reason": "Full-resolution visual audit 2026-12-17: retail pouch with visible FOOD LIBRARY logo, printed product label/text and nutrition panel. Retail packaging and visible branding/text are prohibited. Reject this exact source; keep SKU retryable for a clean loose-product photo.",
+      "retryable": true
+    },
+    {
+      "product_id": "MP-0133",
+      "result": "MANUAL_VISUAL_REJECTED",
+      "reason": "Full-resolution visual audit 2026-12-17: repeated VISHALAM logos/brand watermarks are visible across the bowl contents and bowl. Brand-free imagery is mandatory. Reject this exact source; keep SKU retryable for an unbranded product-only photo.",
+      "retryable": true
     }
-  ]
+  ],
+  "automated_candidate_images": 2,
+  "manually_rejected_after_visual_audit": 2,
+  "retained_candidate_images": 0,
+  "manual_visual_audit": {
+    "reviewed_on": "2026-12-17",
+    "audit_method": "Full-resolution rendered WebP pixel inspection after automated source/OCR screen",
+    "automated_candidates": 2,
+    "rejected": 2,
+    "retained": 0,
+    "rejected_product_ids": [
+      "MP-0092",
+      "MP-0133"
+    ],
+    "policy": "BRAND-FREE-v2; no visible brand/logo/watermark/text/retail packaging",
+    "note": "Manual visual review supersedes the OCR-only automated pass for these assets. Original source URLs and hashes are preserved in automated_published."
+  }
 }
