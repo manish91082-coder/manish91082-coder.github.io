@@ -1,0 +1,1350 @@
+{
+  "batch": "GRAMSETU-TARGETED-IMAGE-FACTORY-V7",
+  "run_id": "49960566976",
+  "shards_completed": 2,
+  "expected_shards": 2,
+  "shards_failed": 0,
+  "missing_shard_skus": 0,
+  "requested_skus": 2,
+  "reported_requested_skus": 2,
+  "raw_candidate_images": 0,
+  "candidate_images": 0,
+  "source_qa_rejected": 0,
+  "worker_shard_failed": 0,
+  "no_clean_match": 2,
+  "pending_or_skipped": 2,
+  "human_approval_required": true,
+  "production_eligible": 0,
+  "candidate_only": true,
+  "reports": [
+    {
+      "batch": "GRAMSETU-V30-2SKU-MANUAL-REJECT-RETRY-20261217-SHARD-00",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "version": "BRAND-FREE-v2",
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "rights_blocks_production": true,
+        "rights_blocks_preview": false,
+        "product_only_image_required": true,
+        "plain_unbranded_packaging_allowed": false,
+        "packaging_images_allowed": false,
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "candidate_gallery_auto_publish": false,
+        "public_gallery_image": false,
+        "public_image_url": "",
+        "rights_and_semantic_qa_required": true,
+        "worker_evidence_retention_days": 2,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7"
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0092",
+          "product_name": "kodo-kutki flour",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 8,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 80,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 3,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.7",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "identity_overlap": 42,
+              "source_blocked": 21,
+              "product_form_gate": 19,
+              "bad_image_url": 2,
+              "non_product_source": 2,
+              "non_product_or_bad_image_url": 7
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 14,
+            "post_source_filter_candidates": 13
+          },
+          "download_rejections": {
+            "download_or_decode_error": 3,
+            "brand_or_non_generic_ocr_text": 4,
+            "packaging_marker": 1
+          },
+          "download_rejection_samples": [
+            {
+              "reason": "download_or_decode_error",
+              "source_title": "Little Millet Flour (Kutki Atta) – Mountway Organics",
+              "source_page_url": "https://mountwayorganics.com/product/little-millet-flour-kutki-atta/",
+              "source_image_url": "https://mountwayorganics.com/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-21-at-5.28.26-PM-1.jpeg",
+              "provider": "DuckDuckGo Images",
+              "exception_type": "ConnectionError",
+              "exception": "HTTPSConnectionPool(host='mountwayorganics.com', port=443): Max retries exceeded with url: /wp-content/uploads/2025/12/WhatsApp-Image-2025-12-21-at-5.28.26-PM-1.jpeg (Caused by NameResolutionError(\"HTTPSConnection(host='mountwayorganics.com"
+            },
+            {
+              "reason": "download_or_decode_error",
+              "source_title": "Little Millet Flour (Kutki Atta) – Mountway Organics",
+              "source_page_url": "https://mountwayorganics.com/product/little-millet-flour-kutki-atta/",
+              "source_image_url": "https://mountwayorganics.com/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-21-at-5.28.26-PM-600x900.jpeg",
+              "provider": "DuckDuckGo Images",
+              "exception_type": "ConnectionError",
+              "exception": "HTTPSConnectionPool(host='mountwayorganics.com', port=443): Max retries exceeded with url: /wp-content/uploads/2025/12/WhatsApp-Image-2025-12-21-at-5.28.26-PM-600x900.jpeg (Caused by NameResolutionError(\"HTTPSConnection(host='mountwayorgani"
+            },
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Healthy Organic Little Millet Flour (Ancient Grain)",
+              "source_page_url": "https://organicmandya.com/products/little-millet-flour-500-gm",
+              "source_image_url": "https://organicmandya.com/cdn/shop/files/Littlemilletflour_d11e86c1-c4e4-4870-b1e6-0b2233da1687.jpg?v=1757081515&width=1000",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "EGE",
+                "Pat"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "EGE",
+                  "confidence": 57.0,
+                  "pass": "full-gray-psm6"
+                },
+                {
+                  "text": "Pat",
+                  "confidence": 56.0,
+                  "pass": "crop-3-psm11"
+                }
+              ],
+              "brand_like_tokens": [
+                "EGE",
+                "Pat"
+              ],
+              "width": 900,
+              "height": 900
+            },
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Kutki/Shavan - Little Millet Flour – Kisankaka Sehorewale Farms Private Ltd",
+              "source_page_url": "https://www.kisankaka.com/products/kutki-shavan-little-millet-flour",
+              "source_image_url": "https://www.kisankaka.com/cdn/shop/files/445AC5AB-C856-4C07-AB12-4251FF4952B2_4ed64aff-2294-4c20-9744-380ee28a9b95.jpg?v=1771844134&width=1946",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "Flour",
+                "Kut",
+                "Little",
+                "Millet",
+                "Price",
+                "Pric",
+                "rice",
+                "Littte",
+                "sae",
+                "wee",
+                "ros",
+                "ape",
+                "eee"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "Flour",
+                  "confidence": 96.0,
+                  "pass": "full-gray-psm11"
+                },
+                {
+                  "text": "Kut",
+                  "confidence": 96.0,
+                  "pass": "full-gray-psm12"
+                },
+                {
+                  "text": "Little",
+                  "confidence": 96.0,
+                  "pass": "full-gray-psm11"
+                },
+                {
+                  "text": "Millet",
+                  "confidence": 96.0,
+                  "pass": "full-gray-psm11"
+                },
+                {
+                  "text": "Price",
+                  "confidence": 95.0,
+                  "pass": "crop-1-psm11"
+                },
+                {
+                  "text": "Pric",
+                  "confidence": 92.0,
+                  "pass": "full-gray-psm12"
+                },
+                {
+                  "text": "rice",
+                  "confidence": 89.0,
+                  "pass": "crop-3-psm11"
+                },
+                {
+                  "text": "Littte",
+                  "confidence": 84.0,
+                  "pass": "crop-3-psm11"
+                },
+                {
+                  "text": "sae",
+                  "confidence": 69.0,
+                  "pass": "full-threshold-psm11"
+                },
+                {
+                  "text": "wee",
+                  "confidence": 62.0,
+                  "pass": "full-threshold-psm11"
+                },
+                {
+                  "text": "ros",
+                  "confidence": 60.0,
+                  "pass": "full-threshold-psm11"
+                },
+                {
+                  "text": "ape",
+                  "confidence": 56.0,
+                  "pass": "full-threshold-psm11"
+                },
+                {
+                  "text": "eee",
+                  "confidence": 56.0,
+                  "pass": "full-threshold-psm11"
+                }
+              ],
+              "brand_like_tokens": [
+                "Kut",
+                "Little",
+                "Price",
+                "Pric",
+                "Littte",
+                "sae",
+                "wee",
+                "ros",
+                "ape",
+                "eee"
+              ],
+              "width": 1946,
+              "height": 2595
+            },
+            {
+              "reason": "packaging_marker",
+              "source_title": "Soaked Sundried Kodo Millet Flour at ₹ 165/pack in Pune | ID: 2856309167255",
+              "source_page_url": "https://www.indiamart.com/proddetail/soaked-sundried-kodo-millet-flour-2856309167255.html",
+              "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2025/4/500096975/EH/CF/FQ/241292487/kodo-millet-flour-1000x1000.jpg",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "Flour",
+                "Kodo",
+                "More",
+                "Information",
+                "Sean",
+                "ndried",
+                "Soaked",
+                "Sundried",
+                "Millet",
+                "7000538",
+                "odo",
+                "contact",
+                "3997000538",
+                "Mory",
+                "0053",
+                "Pune",
+                "all",
+                "tea"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "Flour",
+                  "confidence": 96.0,
+                  "pass": "full-gray-psm11"
+                },
+                {
+                  "text": "Kodo",
+                  "confidence": 96.0,
+                  "pass": "crop-0-psm11"
+                },
+                {
+                  "text": "More",
+                  "confidence": 96.0,
+                  "pass": "crop-0-psm11"
+                },
+                {
+                  "text": "Information",
+                  "confidence": 95.0,
+                  "pass": "full-threshold-psm11"
+                },
+                {
+                  "text": "Sean",
+                  "confidence": 94.0,
+                  "pass": "crop-2-psm11"
+                },
+                {
+                  "text": "ndried",
+                  "confidence": 92.0,
+                  "pass": "crop-1-psm11"
+                },
+                {
+                  "text": "Soaked",
+                  "confidence": 92.0,
+                  "pass": "full-threshold-psm11"
+                },
+                {
+                  "text": "Sundried",
+                  "confidence": 92.0,
+                  "pass": "full-gray-psm6"
+                },
+                {
+                  "text": "Millet",
+                  "confidence": 90.0,
+                  "pass": "crop-0-psm11"
+                },
+                {
+                  "text": "7000538",
+                  "confidence": 86.0,
+                  "pass": "crop-1-psm11"
+                },
+                {
+                  "text": "odo",
+                  "confidence": 83.0,
+                  "pass": "full-gray-psm11"
+                },
+                {
+                  "text": "contact",
+                  "confidence": 82.0,
+                  "pass": "full-threshold-psm11"
+                },
+                {
+                  "text": "3997000538",
+                  "confidence": 76.0,
+                  "pass": "crop-0-psm11"
+                },
+                {
+                  "text": "Mory",
+                  "confidence": 73.0,
+                  "pass": "full-threshold-psm11"
+                },
+                {
+                  "text": "0053",
+                  "confidence": 61.0,
+                  "pass": "crop-3-psm11"
+                },
+                {
+                  "text": "Pune",
+                  "confidence": 59.0,
+                  "pass": "crop-0-psm11"
+                },
+                {
+                  "text": "all",
+                  "confidence": 55.0,
+                  "pass": "full-gray-psm6"
+                },
+                {
+                  "text": "tea",
+                  "confidence": 55.0,
+                  "pass": "crop-2-psm11"
+                }
+              ],
+              "packaging_markers": [
+                "contact"
+              ]
+            },
+            {
+              "reason": "download_or_decode_error",
+              "source_title": "Kodo Millet Flour 500gm - weaveskart (LAW India) - looms & weaves",
+              "source_page_url": "https://weaveskart.com/product/kodo-millet-flour-500gm/",
+              "source_image_url": "https://weaveskart.com/wp-content/uploads/2023/06/1_Kodo-Millet-Flour.jpg",
+              "provider": "DuckDuckGo Images",
+              "exception_type": "HTTPError",
+              "exception": "403 Client Error: Forbidden for url: https://weaveskart.com/wp-content/uploads/2023/06/1_Kodo-Millet-Flour.jpg"
+            },
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Kodo Millet Flour - NFS",
+              "source_page_url": "https://www.tastygrain.ca/products/kodo-millet-flour-nfs",
+              "source_image_url": "https://www.tastygrain.ca/cdn/shop/files/varaguflour.png?v=1766897005",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "Flour",
+                "Grains",
+                "native",
+                "Tasty",
+                "Mil",
+                "Varagu",
+                "ragu",
+                "nativefeedstere",
+                "Millet",
+                "nativefoodster",
+                "S68",
+                "SRG"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "Flour",
+                  "confidence": 96.0,
+                  "pass": "full-gray-psm6"
+                },
+                {
+                  "text": "Grains",
+                  "confidence": 96.0,
+                  "pass": "full-threshold-psm11"
+                },
+                {
+                  "text": "native",
+                  "confidence": 96.0,
+                  "pass": "full-gray-psm12"
+                },
+                {
+                  "text": "Tasty",
+                  "confidence": 95.0,
+                  "pass": "crop-3-psm11"
+                },
+                {
+                  "text": "Mil",
+                  "confidence": 94.0,
+                  "pass": "crop-0-psm11"
+                },
+                {
+                  "text": "Varagu",
+                  "confidence": 92.0,
+                  "pass": "full-threshold-psm11"
+                },
+                {
+                  "text": "ragu",
+                  "confidence": 91.0,
+                  "pass": "crop-1-psm11"
+                },
+                {
+                  "text": "nativefeedstere",
+                  "confidence": 90.0,
+                  "pass": "full-threshold-psm11"
+                },
+                {
+                  "text": "Millet",
+                  "confidence": 89.0,
+                  "pass": "crop-1-psm11"
+                },
+                {
+                  "text": "nativefoodster",
+                  "confidence": 84.0,
+                  "pass": "crop-0-psm11"
+                },
+                {
+                  "text": "S68",
+                  "confidence": 67.0,
+                  "pass": "crop-3-psm11"
+                },
+                {
+                  "text": "SRG",
+                  "confidence": 64.0,
+                  "pass": "full-gray-psm6"
+                }
+              ],
+              "brand_like_tokens": [
+                "native",
+                "Tasty",
+                "Mil",
+                "Varagu",
+                "ragu",
+                "nativefeedstere",
+                "nativefoodster",
+                "S68",
+                "SRG"
+              ],
+              "width": 1600,
+              "height": 1600
+            },
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Unpolished Millet Flours - The Millet Store",
+              "source_page_url": "http://themilletstore.in/product/124-unpolished-millet-flour-barnyard-millet-flour-foxtail-millet-flour-kodo-millet-flour-little-millet-flour",
+              "source_image_url": "https://themilletstore.imgix.net/895681-lN0-Unpolished-Kodo-Millet-flour-2.jpg?ar=1&auto=format&fit=clip&height=1080&ixlib=java-2.3.2&w=7401&width=1080",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "Gur",
+                "SSS",
+                "youn",
+                "FLOUR",
+                "LOUR",
+                "you",
+                "ing",
+                "aim",
+                "Stone",
+                "mon",
+                "onl",
+                "only",
+                "aking",
+                "ayy",
+                "ducks",
+                "ese",
+                "ade",
+                "Tee",
+                "aes",
+                "good",
+                "Our"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "Gur",
+                  "confidence": 87.0,
+                  "pass": "crop-3-psm11"
+                },
+                {
+                  "text": "SSS",
+                  "confidence": 86.0,
+                  "pass": "crop-2-psm11"
+                },
+                {
+                  "text": "youn",
+                  "confidence": 83.0,
+                  "pass": "crop-1-psm11"
+                },
+                {
+                  "text": "FLOUR",
+                  "confidence": 82.0,
+                  "pass": "full-gray-psm6"
+                },
+                {
+                  "text": "LOUR",
+                  "confidence": 80.0,
+                  "pass": "crop-0-psm11"
+                },
+                {
+                  "text": "you",
+                  "confidence": 75.0,
+                  "pass": "crop-2-psm11"
+                },
+                {
+                  "text": "ing",
+                  "confidence": 74.0,
+                  "pass": "full-threshold-psm11"
+                },
+                {
+                  "text": "aim",
+                  "confidence": 71.0,
+                  "pass": "crop-2-psm11"
+                },
+                {
+                  "text": "Stone",
+                  "confidence": 71.0,
+                  "pass": "crop-1-psm11"
+                },
+                {
+                  "text": "mon",
+                  "confidence": 67.0,
+                  "pass": "crop-0-psm11"
+                },
+                {
+                  "text": "onl",
+                  "confidence": 67.0,
+                  "pass": "crop-3-psm11"
+                },
+                {
+                  "text": "only",
+                  "confidence": 67.0,
+                  "pass": "crop-2-psm11"
+                },
+                {
+                  "text": "aking",
+                  "confidence": 64.0,
+                  "pass": "crop-2-psm11"
+                },
+                {
+                  "text": "ayy",
+                  "confidence": 63.0,
+                  "pass": "full-threshold-psm11"
+                },
+                {
+                  "text": "ducks",
+                  "confidence": 63.0,
+                  "pass": "full-gray-psm11"
+                },
+                {
+                  "text": "ese",
+                  "confidence": 60.0,
+                  "pass": "crop-0-psm11"
+                },
+                {
+                  "text": "ade",
+                  "confidence": 59.0,
+                  "pass": "crop-2-psm11"
+                },
+                {
+                  "text": "Tee",
+                  "confidence": 59.0,
+                  "pass": "full-gray-psm6"
+                },
+                {
+                  "text": "aes",
+                  "confidence": 57.0,
+                  "pass": "full-gray-psm6"
+                },
+                {
+                  "text": "good",
+                  "confidence": 57.0,
+                  "pass": "full-gray-psm11"
+                },
+                {
+                  "text": "Our",
+                  "confidence": 57.0,
+                  "pass": "full-gray-psm11"
+                }
+              ],
+              "brand_like_tokens": [
+                "SSS",
+                "youn",
+                "LOUR",
+                "you",
+                "ing",
+                "aim",
+                "Stone",
+                "mon",
+                "onl",
+                "only",
+                "aking",
+                "ayy",
+                "ducks",
+                "ese",
+                "ade",
+                "Tee",
+                "aes",
+                "good",
+                "Our"
+              ],
+              "width": 1080,
+              "height": 1080
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V30-2SKU-MANUAL-REJECT-RETRY-20261217-SHARD-01",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "version": "BRAND-FREE-v2",
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "rights_blocks_production": true,
+        "rights_blocks_preview": false,
+        "product_only_image_required": true,
+        "plain_unbranded_packaging_allowed": false,
+        "packaging_images_allowed": false,
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "candidate_gallery_auto_publish": false,
+        "public_gallery_image": false,
+        "public_image_url": "",
+        "rights_and_semantic_qa_required": true,
+        "worker_evidence_retention_days": 2,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7"
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0133",
+          "product_name": "ready-to-cook dal mix",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.7",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "source_blocked": 17,
+              "identity_overlap": 12,
+              "non_product_source": 2,
+              "bad_image_url": 3,
+              "duplicate_image_url": 267
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    }
+  ],
+  "published": [],
+  "pending": [
+    {
+      "product_id": "MP-0092",
+      "product_name": "kodo-kutki flour",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 8,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 80,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 3,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.7",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "identity_overlap": 42,
+          "source_blocked": 21,
+          "product_form_gate": 19,
+          "bad_image_url": 2,
+          "non_product_source": 2,
+          "non_product_or_bad_image_url": 7
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 14,
+        "post_source_filter_candidates": 13
+      },
+      "download_rejections": {
+        "download_or_decode_error": 3,
+        "brand_or_non_generic_ocr_text": 4,
+        "packaging_marker": 1
+      },
+      "download_rejection_samples": [
+        {
+          "reason": "download_or_decode_error",
+          "source_title": "Little Millet Flour (Kutki Atta) – Mountway Organics",
+          "source_page_url": "https://mountwayorganics.com/product/little-millet-flour-kutki-atta/",
+          "source_image_url": "https://mountwayorganics.com/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-21-at-5.28.26-PM-1.jpeg",
+          "provider": "DuckDuckGo Images",
+          "exception_type": "ConnectionError",
+          "exception": "HTTPSConnectionPool(host='mountwayorganics.com', port=443): Max retries exceeded with url: /wp-content/uploads/2025/12/WhatsApp-Image-2025-12-21-at-5.28.26-PM-1.jpeg (Caused by NameResolutionError(\"HTTPSConnection(host='mountwayorganics.com"
+        },
+        {
+          "reason": "download_or_decode_error",
+          "source_title": "Little Millet Flour (Kutki Atta) – Mountway Organics",
+          "source_page_url": "https://mountwayorganics.com/product/little-millet-flour-kutki-atta/",
+          "source_image_url": "https://mountwayorganics.com/wp-content/uploads/2025/12/WhatsApp-Image-2025-12-21-at-5.28.26-PM-600x900.jpeg",
+          "provider": "DuckDuckGo Images",
+          "exception_type": "ConnectionError",
+          "exception": "HTTPSConnectionPool(host='mountwayorganics.com', port=443): Max retries exceeded with url: /wp-content/uploads/2025/12/WhatsApp-Image-2025-12-21-at-5.28.26-PM-600x900.jpeg (Caused by NameResolutionError(\"HTTPSConnection(host='mountwayorgani"
+        },
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Healthy Organic Little Millet Flour (Ancient Grain)",
+          "source_page_url": "https://organicmandya.com/products/little-millet-flour-500-gm",
+          "source_image_url": "https://organicmandya.com/cdn/shop/files/Littlemilletflour_d11e86c1-c4e4-4870-b1e6-0b2233da1687.jpg?v=1757081515&width=1000",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "EGE",
+            "Pat"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "EGE",
+              "confidence": 57.0,
+              "pass": "full-gray-psm6"
+            },
+            {
+              "text": "Pat",
+              "confidence": 56.0,
+              "pass": "crop-3-psm11"
+            }
+          ],
+          "brand_like_tokens": [
+            "EGE",
+            "Pat"
+          ],
+          "width": 900,
+          "height": 900
+        },
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Kutki/Shavan - Little Millet Flour – Kisankaka Sehorewale Farms Private Ltd",
+          "source_page_url": "https://www.kisankaka.com/products/kutki-shavan-little-millet-flour",
+          "source_image_url": "https://www.kisankaka.com/cdn/shop/files/445AC5AB-C856-4C07-AB12-4251FF4952B2_4ed64aff-2294-4c20-9744-380ee28a9b95.jpg?v=1771844134&width=1946",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "Flour",
+            "Kut",
+            "Little",
+            "Millet",
+            "Price",
+            "Pric",
+            "rice",
+            "Littte",
+            "sae",
+            "wee",
+            "ros",
+            "ape",
+            "eee"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "Flour",
+              "confidence": 96.0,
+              "pass": "full-gray-psm11"
+            },
+            {
+              "text": "Kut",
+              "confidence": 96.0,
+              "pass": "full-gray-psm12"
+            },
+            {
+              "text": "Little",
+              "confidence": 96.0,
+              "pass": "full-gray-psm11"
+            },
+            {
+              "text": "Millet",
+              "confidence": 96.0,
+              "pass": "full-gray-psm11"
+            },
+            {
+              "text": "Price",
+              "confidence": 95.0,
+              "pass": "crop-1-psm11"
+            },
+            {
+              "text": "Pric",
+              "confidence": 92.0,
+              "pass": "full-gray-psm12"
+            },
+            {
+              "text": "rice",
+              "confidence": 89.0,
+              "pass": "crop-3-psm11"
+            },
+            {
+              "text": "Littte",
+              "confidence": 84.0,
+              "pass": "crop-3-psm11"
+            },
+            {
+              "text": "sae",
+              "confidence": 69.0,
+              "pass": "full-threshold-psm11"
+            },
+            {
+              "text": "wee",
+              "confidence": 62.0,
+              "pass": "full-threshold-psm11"
+            },
+            {
+              "text": "ros",
+              "confidence": 60.0,
+              "pass": "full-threshold-psm11"
+            },
+            {
+              "text": "ape",
+              "confidence": 56.0,
+              "pass": "full-threshold-psm11"
+            },
+            {
+              "text": "eee",
+              "confidence": 56.0,
+              "pass": "full-threshold-psm11"
+            }
+          ],
+          "brand_like_tokens": [
+            "Kut",
+            "Little",
+            "Price",
+            "Pric",
+            "Littte",
+            "sae",
+            "wee",
+            "ros",
+            "ape",
+            "eee"
+          ],
+          "width": 1946,
+          "height": 2595
+        },
+        {
+          "reason": "packaging_marker",
+          "source_title": "Soaked Sundried Kodo Millet Flour at ₹ 165/pack in Pune | ID: 2856309167255",
+          "source_page_url": "https://www.indiamart.com/proddetail/soaked-sundried-kodo-millet-flour-2856309167255.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2025/4/500096975/EH/CF/FQ/241292487/kodo-millet-flour-1000x1000.jpg",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "Flour",
+            "Kodo",
+            "More",
+            "Information",
+            "Sean",
+            "ndried",
+            "Soaked",
+            "Sundried",
+            "Millet",
+            "7000538",
+            "odo",
+            "contact",
+            "3997000538",
+            "Mory",
+            "0053",
+            "Pune",
+            "all",
+            "tea"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "Flour",
+              "confidence": 96.0,
+              "pass": "full-gray-psm11"
+            },
+            {
+              "text": "Kodo",
+              "confidence": 96.0,
+              "pass": "crop-0-psm11"
+            },
+            {
+              "text": "More",
+              "confidence": 96.0,
+              "pass": "crop-0-psm11"
+            },
+            {
+              "text": "Information",
+              "confidence": 95.0,
+              "pass": "full-threshold-psm11"
+            },
+            {
+              "text": "Sean",
+              "confidence": 94.0,
+              "pass": "crop-2-psm11"
+            },
+            {
+              "text": "ndried",
+              "confidence": 92.0,
+              "pass": "crop-1-psm11"
+            },
+            {
+              "text": "Soaked",
+              "confidence": 92.0,
+              "pass": "full-threshold-psm11"
+            },
+            {
+              "text": "Sundried",
+              "confidence": 92.0,
+              "pass": "full-gray-psm6"
+            },
+            {
+              "text": "Millet",
+              "confidence": 90.0,
+              "pass": "crop-0-psm11"
+            },
+            {
+              "text": "7000538",
+              "confidence": 86.0,
+              "pass": "crop-1-psm11"
+            },
+            {
+              "text": "odo",
+              "confidence": 83.0,
+              "pass": "full-gray-psm11"
+            },
+            {
+              "text": "contact",
+              "confidence": 82.0,
+              "pass": "full-threshold-psm11"
+            },
+            {
+              "text": "3997000538",
+              "confidence": 76.0,
+              "pass": "crop-0-psm11"
+            },
+            {
+              "text": "Mory",
+              "confidence": 73.0,
+              "pass": "full-threshold-psm11"
+            },
+            {
+              "text": "0053",
+              "confidence": 61.0,
+              "pass": "crop-3-psm11"
+            },
+            {
+              "text": "Pune",
+              "confidence": 59.0,
+              "pass": "crop-0-psm11"
+            },
+            {
+              "text": "all",
+              "confidence": 55.0,
+              "pass": "full-gray-psm6"
+            },
+            {
+              "text": "tea",
+              "confidence": 55.0,
+              "pass": "crop-2-psm11"
+            }
+          ],
+          "packaging_markers": [
+            "contact"
+          ]
+        },
+        {
+          "reason": "download_or_decode_error",
+          "source_title": "Kodo Millet Flour 500gm - weaveskart (LAW India) - looms & weaves",
+          "source_page_url": "https://weaveskart.com/product/kodo-millet-flour-500gm/",
+          "source_image_url": "https://weaveskart.com/wp-content/uploads/2023/06/1_Kodo-Millet-Flour.jpg",
+          "provider": "DuckDuckGo Images",
+          "exception_type": "HTTPError",
+          "exception": "403 Client Error: Forbidden for url: https://weaveskart.com/wp-content/uploads/2023/06/1_Kodo-Millet-Flour.jpg"
+        },
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Kodo Millet Flour - NFS",
+          "source_page_url": "https://www.tastygrain.ca/products/kodo-millet-flour-nfs",
+          "source_image_url": "https://www.tastygrain.ca/cdn/shop/files/varaguflour.png?v=1766897005",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "Flour",
+            "Grains",
+            "native",
+            "Tasty",
+            "Mil",
+            "Varagu",
+            "ragu",
+            "nativefeedstere",
+            "Millet",
+            "nativefoodster",
+            "S68",
+            "SRG"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "Flour",
+              "confidence": 96.0,
+              "pass": "full-gray-psm6"
+            },
+            {
+              "text": "Grains",
+              "confidence": 96.0,
+              "pass": "full-threshold-psm11"
+            },
+            {
+              "text": "native",
+              "confidence": 96.0,
+              "pass": "full-gray-psm12"
+            },
+            {
+              "text": "Tasty",
+              "confidence": 95.0,
+              "pass": "crop-3-psm11"
+            },
+            {
+              "text": "Mil",
+              "confidence": 94.0,
+              "pass": "crop-0-psm11"
+            },
+            {
+              "text": "Varagu",
+              "confidence": 92.0,
+              "pass": "full-threshold-psm11"
+            },
+            {
+              "text": "ragu",
+              "confidence": 91.0,
+              "pass": "crop-1-psm11"
+            },
+            {
+              "text": "nativefeedstere",
+              "confidence": 90.0,
+              "pass": "full-threshold-psm11"
+            },
+            {
+              "text": "Millet",
+              "confidence": 89.0,
+              "pass": "crop-1-psm11"
+            },
+            {
+              "text": "nativefoodster",
+              "confidence": 84.0,
+              "pass": "crop-0-psm11"
+            },
+            {
+              "text": "S68",
+              "confidence": 67.0,
+              "pass": "crop-3-psm11"
+            },
+            {
+              "text": "SRG",
+              "confidence": 64.0,
+              "pass": "full-gray-psm6"
+            }
+          ],
+          "brand_like_tokens": [
+            "native",
+            "Tasty",
+            "Mil",
+            "Varagu",
+            "ragu",
+            "nativefeedstere",
+            "nativefoodster",
+            "S68",
+            "SRG"
+          ],
+          "width": 1600,
+          "height": 1600
+        },
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Unpolished Millet Flours - The Millet Store",
+          "source_page_url": "http://themilletstore.in/product/124-unpolished-millet-flour-barnyard-millet-flour-foxtail-millet-flour-kodo-millet-flour-little-millet-flour",
+          "source_image_url": "https://themilletstore.imgix.net/895681-lN0-Unpolished-Kodo-Millet-flour-2.jpg?ar=1&auto=format&fit=clip&height=1080&ixlib=java-2.3.2&w=7401&width=1080",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "Gur",
+            "SSS",
+            "youn",
+            "FLOUR",
+            "LOUR",
+            "you",
+            "ing",
+            "aim",
+            "Stone",
+            "mon",
+            "onl",
+            "only",
+            "aking",
+            "ayy",
+            "ducks",
+            "ese",
+            "ade",
+            "Tee",
+            "aes",
+            "good",
+            "Our"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "Gur",
+              "confidence": 87.0,
+              "pass": "crop-3-psm11"
+            },
+            {
+              "text": "SSS",
+              "confidence": 86.0,
+              "pass": "crop-2-psm11"
+            },
+            {
+              "text": "youn",
+              "confidence": 83.0,
+              "pass": "crop-1-psm11"
+            },
+            {
+              "text": "FLOUR",
+              "confidence": 82.0,
+              "pass": "full-gray-psm6"
+            },
+            {
+              "text": "LOUR",
+              "confidence": 80.0,
+              "pass": "crop-0-psm11"
+            },
+            {
+              "text": "you",
+              "confidence": 75.0,
+              "pass": "crop-2-psm11"
+            },
+            {
+              "text": "ing",
+              "confidence": 74.0,
+              "pass": "full-threshold-psm11"
+            },
+            {
+              "text": "aim",
+              "confidence": 71.0,
+              "pass": "crop-2-psm11"
+            },
+            {
+              "text": "Stone",
+              "confidence": 71.0,
+              "pass": "crop-1-psm11"
+            },
+            {
+              "text": "mon",
+              "confidence": 67.0,
+              "pass": "crop-0-psm11"
+            },
+            {
+              "text": "onl",
+              "confidence": 67.0,
+              "pass": "crop-3-psm11"
+            },
+            {
+              "text": "only",
+              "confidence": 67.0,
+              "pass": "crop-2-psm11"
+            },
+            {
+              "text": "aking",
+              "confidence": 64.0,
+              "pass": "crop-2-psm11"
+            },
+            {
+              "text": "ayy",
+              "confidence": 63.0,
+              "pass": "full-threshold-psm11"
+            },
+            {
+              "text": "ducks",
+              "confidence": 63.0,
+              "pass": "full-gray-psm11"
+            },
+            {
+              "text": "ese",
+              "confidence": 60.0,
+              "pass": "crop-0-psm11"
+            },
+            {
+              "text": "ade",
+              "confidence": 59.0,
+              "pass": "crop-2-psm11"
+            },
+            {
+              "text": "Tee",
+              "confidence": 59.0,
+              "pass": "full-gray-psm6"
+            },
+            {
+              "text": "aes",
+              "confidence": 57.0,
+              "pass": "full-gray-psm6"
+            },
+            {
+              "text": "good",
+              "confidence": 57.0,
+              "pass": "full-gray-psm11"
+            },
+            {
+              "text": "Our",
+              "confidence": 57.0,
+              "pass": "full-gray-psm11"
+            }
+          ],
+          "brand_like_tokens": [
+            "SSS",
+            "youn",
+            "LOUR",
+            "you",
+            "ing",
+            "aim",
+            "Stone",
+            "mon",
+            "onl",
+            "only",
+            "aking",
+            "ayy",
+            "ducks",
+            "ese",
+            "ade",
+            "Tee",
+            "aes",
+            "good",
+            "Our"
+          ],
+          "width": 1080,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "product_id": "MP-0133",
+      "product_name": "ready-to-cook dal mix",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.7",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "source_blocked": 17,
+          "identity_overlap": 12,
+          "non_product_source": 2,
+          "bad_image_url": 3,
+          "duplicate_image_url": 267
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    }
+  ]
+}
