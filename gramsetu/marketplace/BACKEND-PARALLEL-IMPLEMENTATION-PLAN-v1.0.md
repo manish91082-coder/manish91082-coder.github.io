@@ -93,3 +93,12 @@ Current PR branch `gramsetu-parallel-delivery-20261217` is synchronized with mai
 Neon development branch `br-fancy-credit-bitdm3xt` has migrations 0001–0007 applied. Force-RLS is enabled on registration intake and review-event tables. Authenticated direct intake INSERT/UPDATE/DELETE are denied; authenticated submission RPC execution is granted; anonymous intake SELECT and RPC EXECUTE are denied. Applicant and reviewer access remains role-scoped.
 
 There are currently zero registration intake rows and zero review-event rows. Email OTP, fictional registration submission, idempotency replay and applicant/reviewer behavioral verification remain unexecuted because no authorized QA mailbox is available. Production Neon is untouched. Do not treat grant/policy review as a substitute for those behavioral tests.
+
+
+## 2026-12-17 PR #47 live Neon verification
+
+Project `wild-glitter-21378769`, development branch `br-fancy-credit-bitdm3xt` (`marketplace-schema-dev`) was checked read-only. Migrations 0001–0007 are installed. Both `marketplace.registration_intakes` and `marketplace.registration_review_events` have RLS enabled and FORCE RLS enabled.
+
+Verified privileges: authenticated SELECT on registration intakes is granted; authenticated direct INSERT/UPDATE/DELETE are denied; authenticated execution of `marketplace.submit_registration(text,text,jsonb,jsonb,uuid)` is granted. Anonymous SELECT/INSERT and anonymous RPC execution are denied. Applicant, organisation owner/admin and platform reviewer visibility is policy-scoped; review-event read/write is reviewer-scoped.
+
+Current counts: registration intakes 0; review events 0; registration-submission audit events 0. Email OTP and authorized fictional registration/RPC/idempotency behavior have not been executed because no authorized QA mailbox is available. No synthetic or real application rows were written. Production Neon remains untouched. Do not infer successful sign-in or end-to-end registration from SQL privilege checks.
