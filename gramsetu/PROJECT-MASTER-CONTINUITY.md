@@ -1676,3 +1676,26 @@ Existing GitHub Pages and historical QA origins were retained; no wildcard origi
 Exact feature-head browser QA run `50109457010` and image normalizer run `50109456937` are in progress. Prior native-Auth correction run `50103999294` and normalization run `50103999165` both passed. Do not record the newer runs as passed until terminal. Actual owner OTP delivery, sign-in, session restore/sign-out and one fictional registration RPC test are still pending owner browser action.
 
 PR #47 stays DRAFT / UNMERGED. Current main SHA `1839676b3c22fd730c07df63256f8748e64b4bed` remains untouched; current feature branch is 98 commits ahead and 0 behind. No production Pages domain, production Neon branch, public registration, KYC, payments, orders or fulfilment were activated. `production_ready=false`.
+
+
+## Owner staging login and Neon session verification — 17 December 2026
+
+The owner completed password login in the isolated GramSetu Producer staging UI. Browser tab content shows the authenticated-session label and `Staging login सफल।`; this matches the owner screenshot. No password or OTP is stored in project files.
+
+**Independent Neon development-branch read-only verification** (`wild-glitter-21378769` / `br-fancy-credit-bitdm3xt`):
+- Auth user rows: 2 total; verified user rows: 1.
+- Password accounts: 2.
+- Sessions: 2 total; active unexpired sessions: 2; sessions created in the last 30 minutes: 2.
+- Recent sessions associated with verified users: 2; verified users with a recent session: 1.
+- Latest session timestamp: `2026-12-17T17:15:39.467Z`; expiry: `2026-12-24T17:15:39.467Z`.
+- Neon Auth logs query returned 0 records in the selected last-hour window; this is not treated as proof of no auth activity.
+- Registration intake rows: 0; registration review-event rows: 0.
+- Both registration tables have RLS and FORCE RLS enabled.
+- `marketplace.submit_registration(p_application_type text, p_form_schema_version text, p_intake_payload jsonb, p_consent_snapshot jsonb, p_idempotency_key uuid)` exists and is SECURITY DEFINER.
+- Privilege checks: authenticated EXECUTE = true; anonymous EXECUTE = false.
+
+**Interpretation:** Owner-facing login succeeded and Neon contains an active session associated with a verified test user. A deliberate page reload/sign-out/sign-in cycle remains part of final owner acceptance. The registration RPC has been structurally and privilege-checked but has not received a persisted test intake.
+
+**Next owner step:** On the authenticated Producer form at `https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer`, submit exactly one clearly fictional test application using invented non-identifying details and the explicit staging consent. Do not upload files or real personal, identity, bank or address data. This browser submission tests the actual authenticated token, applicant ownership, idempotency key and restricted RPC path. Afterwards verify intake count = 1, applicant-only reads, reviewer permissions and anonymous/direct-write denials.
+
+**Release boundary:** PR #47 stays draft/unmerged. Production `main` and production Neon were not touched. No real seller, listing, public profile, KYC document, payment or order was activated. `production_ready=false`.

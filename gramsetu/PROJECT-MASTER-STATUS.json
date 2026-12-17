@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.48",
+  "status_version": "0.5.49",
   "status_date": "2026-12-17",
-  "overall_status": "NATIVE_NEON_AUTH_FIX_COMMITTED; GIT_CONNECTED_VERCEL_STAGING_READY; DEPLOYED_ASSETS_HTTP_200; NEON_STAGING_ORIGIN_CORS_UPDATED; EXACT_HEAD_QA_IN_PROGRESS; OWNER_OTP_E2E_PENDING; PRODUCTION_READY_FALSE",
+  "overall_status": "OWNER_STAGING_LOGIN_SUCCESS; NEON_VERIFIED_SESSION_PRESENT; RPC_PRIVILEGES_AND_FORCE_RLS_VERIFIED; FICTIONAL_REGISTRATION_SUBMISSION_PENDING; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -371,11 +371,11 @@
     "102 existing Neon media-assets remain preview-only with rights_status=PENDING_REVIEW; 34 carry seller_photo_verified=true but this is not rights clearance. Rights PASS count is zero; production approval remains zero."
   ],
   "next_execution": [
-    "Observe terminal results of exact-head browser QA 50109457010 and image normalizer 50109456937; update the checkpoint with actual conclusions.",
-    "Owner opens the isolated Producer staging form at https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer; sign up with the owner-authorized mailbox, use a fresh OTP, verify email, sign in, reload to test session restoration, then sign out and sign in again. Enter credentials and OTP only in browser.",
-    "After successful owner session, submit one fictional Producer intake and verify idempotency replay, applicant-only read, reviewer scope and anonymous/direct-write denials against Neon development branch br-fancy-credit-bitdm3xt.",
-    "Complete deployed-origin Playwright and owner physical Android/iOS, TalkBack/VoiceOver, Hindi/focus/contrast acceptance.",
-    "Keep PR #47 draft and production_ready=false. Keep historical image retry paused and all image rights/approval gates intact."
+    "Owner submits one fictional Producer application from the authenticated staging form https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer. Use invented non-identifying values only; no files or real personal/identity/bank/address data.",
+    "After submission, verify registration_intakes increments from 0 to 1, then verify idempotency, applicant ownership, reviewer scope and anonymous/direct-write negative checks.",
+    "Owner completes deliberate page reload, sign-out and sign-in to prove session restoration; never share OTP or password in chat.",
+    "Observe browser QA run 50110199369 to terminal; image normalization run 50110199335 is SUCCESS and remains review-only.",
+    "Keep PR #47 draft/unmerged, production_ready=false, production main and production Neon untouched."
   ],
   "decisions": [
     {
@@ -1652,13 +1652,13 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-17T17:10:00Z",
+  "last_updated": "2026-12-17T17:18:00Z",
   "next": [
-    "Observe terminal results of exact-head browser QA 50109457010 and image normalizer 50109456937; update the checkpoint with actual conclusions.",
-    "Owner opens the isolated Producer staging form at https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer; sign up with the owner-authorized mailbox, use a fresh OTP, verify email, sign in, reload to test session restoration, then sign out and sign in again. Enter credentials and OTP only in browser.",
-    "After successful owner session, submit one fictional Producer intake and verify idempotency replay, applicant-only read, reviewer scope and anonymous/direct-write denials against Neon development branch br-fancy-credit-bitdm3xt.",
-    "Complete deployed-origin Playwright and owner physical Android/iOS, TalkBack/VoiceOver, Hindi/focus/contrast acceptance.",
-    "Keep PR #47 draft and production_ready=false. Keep historical image retry paused and all image rights/approval gates intact."
+    "Owner submits one fictional Producer application from the authenticated staging form https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer. Use invented non-identifying values only; no files or real personal/identity/bank/address data.",
+    "After submission, verify registration_intakes increments from 0 to 1, then verify idempotency, applicant ownership, reviewer scope and anonymous/direct-write negative checks.",
+    "Owner completes deliberate page reload, sign-out and sign-in to prove session restoration; never share OTP or password in chat.",
+    "Observe browser QA run 50110199369 to terminal; image normalization run 50110199335 is SUCCESS and remains review-only.",
+    "Keep PR #47 draft/unmerged, production_ready=false, production main and production Neon untouched."
   ],
   "pending_frontend_release": {
     "pr": 15,
@@ -2352,7 +2352,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-17T17:10:00Z",
+  "last_updated_at": "2026-12-17T17:18:00Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2494,10 +2494,10 @@
       "auth_regression": "PASS_PREVIOUS_RUN_50103999294; NEW_ORIGIN_REGRESSION_PENDING_RUN_50109457010",
       "auth_regression_test": "Neon staging Auth uses native Better Auth email-verification semantics",
       "latest_documentation_head": "e56b5b9c178cea7dab090fa800f7876369a8605b",
-      "latest_documentation_browser_run": 50106601784,
+      "latest_documentation_browser_run": 50110199369,
       "latest_documentation_browser_status": "IN_PROGRESS",
-      "latest_documentation_normalizer_run": 50106602052,
-      "latest_documentation_normalizer_status": "IN_PROGRESS",
+      "latest_documentation_normalizer_run": 50110199335,
+      "latest_documentation_normalizer_status": "SUCCESS",
       "deployed_origin_static_smoke": "PASS_HTTP_200",
       "deployed_native_auth_bundle": "PASS_NATIVE_BETTER_AUTH"
     },
@@ -2587,7 +2587,30 @@
       "persistent_registration_review_events": 0,
       "fictional_registration_e2e": "PENDING_OWNER_BROWSER",
       "trusted_origin_added": "https://gramsetu-marketplace-preview-manish91082-1603.vercel.app",
-      "data_api_cors_added": "https://gramsetu-marketplace-preview-manish91082-1603.vercel.app"
+      "data_api_cors_added": "https://gramsetu-marketplace-preview-manish91082-1603.vercel.app",
+      "owner_signin_ui": "SUCCESS",
+      "owner_signin_message": "Staging login successful; authenticated session label present",
+      "auth_users_total": 2,
+      "verified_users_total": 1,
+      "password_accounts_total": 2,
+      "sessions_total": 2,
+      "active_sessions_total": 2,
+      "sessions_created_last_30m": 2,
+      "recent_sessions_for_verified_users": 2,
+      "verified_users_with_recent_session": 1,
+      "latest_session_created_at": "2026-12-17T17:15:39.467Z",
+      "latest_active_session_expiry": "2026-12-24T17:15:39.467Z",
+      "neon_auth_logs_last_hour": 0,
+      "registration_intakes_total": 0,
+      "registration_review_events_total": 0,
+      "registration_tables_rls": "ENABLED_FORCE_RLS",
+      "submit_registration_function_exists": true,
+      "submit_registration_security_definer": true,
+      "authenticated_execute_submit_registration": true,
+      "anonymous_execute_submit_registration": false,
+      "real_owner_otp_and_login": "SUCCESS",
+      "session_restore_reload_signout_cycle": "PENDING_OWNER_FINAL_ACCEPTANCE",
+      "fictional_registration_rpc_e2e": "PENDING_OWNER_BROWSER_SUBMISSION"
     },
     "governance": {
       "production_ready": false,
