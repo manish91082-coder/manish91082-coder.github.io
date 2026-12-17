@@ -414,3 +414,8 @@ Current feature-only image state: 1,196 catalogue products; 133 exact-SKU source
 Neon dev branch migrations 0001–0007 and the live RLS/privilege audit pass. Both registration tables are FORCE-RLS protected; direct authenticated intake writes and anonymous reads/submissions are denied. The email OTP and fictional registration RPC behavioral roundtrips have not run; the tables remain empty. Public registration, KYC, profiles, seller activation, live commerce, payment and fulfilment remain disabled.
 
 PR #47 remains draft and unmerged. Source-browser QA is not deployed-origin QA: the Live Pages workflow has main-push/workflow-dispatch triggers only. Keep `production_ready=false` pending live-origin QA, exact-main V7 preflight, Neon behavioral tests, owner device/screen-reader/Hindi acceptance and image-rights clearance.
+
+
+## Neon dev behavioural check — 17 December 2026
+
+A rollback-only synthetic test on the isolated `marketplace-schema-dev` branch passed: registration RPC submission, idempotency replay, applicant-only visibility, `VERIFIER` access, append/read review event, direct-write denial, anonymous-read denial and review-event UPDATE/DELETE denial. The transaction was fully rolled back and counts returned to zero. This is database behavioural evidence, not email OTP evidence or real-user acceptance. Email OTP still needs an authorised QA mailbox. Production remains disabled and untouched.
