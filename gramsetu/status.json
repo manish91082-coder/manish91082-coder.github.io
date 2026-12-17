@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-17T14:04:09.554Z",
+  "updated_at": "2026-12-17T14:06:27Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -18412,12 +18412,12 @@
     "source_metadata_qa": "Exact-SKU source matching and source/form metadata checks passed for the 66-item staging manifest; the four newly normalized review outputs remain manually held. Rights status is independently pending."
   },
   "parallel_delivery_2026_12_17": {
-    "as_of": "2026-12-17T14:04:09.554Z",
+    "as_of": "2026-12-17T14:06:27Z",
     "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
     "feature_branch": "gramsetu-parallel-delivery-20261217",
     "tested_application_head_sha": "c276ce059918eeab1673abce6067f5f25b2aabed",
     "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
-    "branch_ahead_by_after_documentation": 66,
+    "branch_ahead_by_after_documentation": 81,
     "branch_behind_by": 0,
     "pr": 47,
     "pr_state": "OPEN_DRAFT_NOT_MERGED",
@@ -18500,40 +18500,37 @@
       "fictional_registration_rpc_roundtrip": "NOT_EXECUTED",
       "production_branch_untouched": true,
       "rollback_only_synthetic_behavioral_test": {
-        "as_of": "2026-12-17T14:04:09.554Z",
-        "result": "PASS",
-        "scope": "ISOLATED_NEON_DEVELOPMENT_BRANCH_ONLY",
-        "tests": [
-          "authenticated_registration_rpc_submission",
-          "same_idempotency_key_replay_returns_same_intake_id",
-          "applicant_can_read_own_intake",
-          "different_applicant_cannot_read_intake",
-          "VERIFIER_can_read_intake",
-          "VERIFIER_can_append_and_read_review_event",
-          "applicant_cannot_read_reviewer_event",
-          "authenticated_direct_intake_insert_denied",
-          "review_event_update_denied",
-          "review_event_delete_denied",
-          "anonymous_intake_select_denied"
+        "result": "PASS_POSITIVE_AND_NEGATIVE",
+        "branch": "br-fancy-credit-bitdm3xt",
+        "positive_cases": [
+          "RPC submit",
+          "idempotency replay",
+          "applicant own-row read",
+          "cross-applicant read denied",
+          "VERIFIER intake read",
+          "VERIFIER review-event append/read",
+          "applicant review-event read denied",
+          "direct authenticated intake write denied",
+          "review-event UPDATE/DELETE denied",
+          "anonymous intake SELECT denied"
+        ],
+        "negative_cases": [
+          "consent mismatch rejected",
+          "unapproved bank field rejected",
+          "unapproved applicant email rejected",
+          "oversized payload rejected",
+          "missing JWT subject rejected"
         ],
         "transaction": "INTENTIONALLY_ROLLED_BACK",
         "post_rollback_counts": {
-          "synthetic_auth_users": 0,
-          "synthetic_platform_role_rows": 0,
+          "synthetic_users": 0,
+          "synthetic_platform_roles": 0,
           "registration_intakes": 0,
-          "registration_review_events": 0,
-          "registration_submission_audit_events": 0
+          "review_events": 0,
+          "registration_audit_events": 0
         },
         "real_email_otp": "NOT_EXECUTED_NO_AUTHORIZED_QA_MAILBOX",
-        "real_browser_auth_session": "NOT_EXECUTED",
-        "production_neon_touched": false,
-        "negative_cases": [
-          "CONSENT_SNAPSHOT_MISMATCH rejected",
-          "UNSUPPORTED_REGISTRATION_FIELD rejected for unapproved bank-account field",
-          "UNSUPPORTED_REGISTRATION_FIELD rejected for applicant email field",
-          "REGISTRATION_PAYLOAD_TOO_LARGE rejected",
-          "AUTH_REQUIRED rejected when JWT subject is missing"
-        ]
+        "production_neon_touched": false
       },
       "review_events": 0
     },
@@ -18556,30 +18553,22 @@
       "Keep historical retry trigger paused and PR #47 draft; continue 1,062 no-source discovery only after all dispatch gates pass."
     ],
     "latest_pr_validation": {
-      "documentation_head_sha": "255c5fd3b79b7673298a8382ae97af229676b526",
-      "browser_run": 50067535103,
-      "browser_state": "IN_PROGRESS_AT_CHECKPOINT",
-      "normalization_run": 50067535174,
-      "normalization_state": "SUCCESS",
-      "normalization_report": {
-        "records": 1196,
-        "exact_source_candidates": 133,
-        "normalized_outputs": 70,
-        "existing_previews": 66,
-        "new_review_only_outputs": 4,
-        "rejected_or_failed": 63,
-        "image_pending": 1129,
-        "production_eligible": 0,
-        "public_published": 0
-      },
-      "historical_retry_dispatcher_run": 50067907829,
-      "historical_retry_dispatcher_result": "SUCCESS_PAUSED_NO_PREFLIGHT_NO_QUEUE_NO_DISPATCH",
+      "successful_browser_run": 50067535103,
+      "browser_result": "PASS_182_CHROMIUM_DESKTOP_MOBILE_PLUS_6_WEBKIT",
+      "browser_tested_head": "255c5fd3b79b7673298a8382ae97af229676b526",
+      "later_docs_browser_run": 50070324037,
+      "later_docs_browser_result": "CANCELLED_BY_CONCURRENCY_DOCS_ONLY",
+      "normalizer_run": 50070324026,
+      "normalizer_result": "SUCCESS",
+      "normalizer_completed_at": "2026-12-17T14:06:27Z",
       "current_main_live_pages_run": 50048010966,
-      "current_main_live_pages_result": "SUCCESS_34_OF_34",
-      "current_main_v7_preflight_run": null,
-      "current_main_v7_preflight_state": "NOT_RUN_ON_EXACT_CURRENT_MAIN_SHA",
-      "current_main_v7_last_successful_preflight_run": 49990477356,
-      "current_main_v7_last_successful_preflight_sha": "b1ed7dd245bce4149531119a9356044e794d2e60"
-    }
+      "current_main_live_pages_result": "SUCCESS_34_OF_34_MAIN_BASELINE_ONLY",
+      "exact_current_main_v7_preflight": "NOT_RUN",
+      "previous_green_preflight_run": 49990477356,
+      "previous_green_preflight_sha": "b1ed7dd245bce4149531119a9356044e794d2e60",
+      "retry_dispatcher_run": 50067907829,
+      "retry_dispatcher_result": "SUCCESS_SKIPPED_PAUSED_NO_DISPATCH"
+    },
+    "latest_documentation_head_before_consolidation": "c455e5a8b5079ed1d07cd7e8c63f91708bd4e7b4"
   }
 }
