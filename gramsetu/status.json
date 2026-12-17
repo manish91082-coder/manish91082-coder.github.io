@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-17T06:06:55.815767+00:00",
+  "updated_at": "2026-12-17T06:15:00Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "V2.4 canary run 49988791608 completed: 20/20 shards, 1 review-only WebP candidates, 9 no-clean-match/pending, 0 production-approved. Active grid: 677 visible / 585 hosted WebP / 92 external-only; 415 hosted unique previews remain. Search path: OPENVERSE-COMMONS-V2.7; SKU-FORM-GATES-v7 enforced; strategy-specific provider profile recorded.",
+  "site_status": "V31 fresh zero-history 10-SKU discovery completed: 10/10 shards; 1 retained CRAFT-0016 Chanderi saree candidate; 9 NO_CLEAN_MATCH; 0 production-eligible. Review gallery is metadata-only: 0 public candidate binaries, 0 consumer-catalogue embeds. The CRAFT-0016 binary exists only in a short-lived Actions artifact; its Pages image URL returns 404. Brand/form review pending; rights UNKNOWN. Main queue remains 1,195 PENDING_DISCOVERY + 1 MP-0005 CONCEPT_ONLY STORED_IN_NEON; 0 published.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -12046,7 +12046,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Verify exact-main V7 Code Preflight for the latest V2.6 preparation SHA. Then update EXECUTE-V7.json to the frozen V2.6 50-SKU manifest; the V7 image workflow independently waits for exact-main preflight before discovery. Reconcile the 50-SKU result, Neon, active HTML, and Pages before any further scale-up.",
+  "next_resume_step": "Audit the CRAFT-0016 full-resolution review artifact and exact Chanderi product form; obtain verified source permission/licence before any approval. Correct the two V31 Neon candidate rows (one source: pseudo-object key and one false GitHub Pages URL/object pointer) only through an explicitly scoped, approved Neon reconciliation. Keep the other nine V31 SKUs pending and do not recycle their one-attempt sources. Fix the V7 sync/aggregate semantics (commits d9c0a0e, 398774d, 35d01dc, 8b3b836) before another cohort; rerun exact-main preflight and QA. Keep public image binaries and consumer embeds at zero until all approval gates pass.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -13456,33 +13456,62 @@
     }
   },
   "latest_execution": {
-    "batch": "GRAMSETU-FULL-1110-V1-50-B42C",
-    "workflow_run_id": 47847846931,
-    "state": "COMPLETED_SUCCESS",
-    "requested_skus": 1110,
-    "candidates_downloaded": 0,
-    "clean_images_published": 0,
-    "html_embedded": 0,
-    "production_images": 0,
-    "manifest_commit": "3931ad8f64fe15c809e299cd5232bc9b24ec561a",
-    "worker_commit": "7612a5099e5ae5e88c1ef554514f9be28fa93930",
-    "workflow_commit": "345769d44759e5b62d9ff0ca2606cec629ef22b7",
-    "next_action": "Complete full-resolution exact-form/no-brand/source audit for 48 candidate assets; handle duplicate binaries, reject mismatch and branded candidates; publish only qualified review-only assets. Keep production bucket and main catalogue embeds at zero until approval.",
-    "worker_timeout_fix_commit": "9b361e57a4b42522bae2276a4616848748f445fb",
-    "original_run_id": 47787455318,
-    "original_run_state": "STALE_IN_PROGRESS",
-    "timeout_fixed_retry_run_id": 47807128600,
-    "timeout_fixed_retry_state": "PENDING",
-    "latest_artifacts": 0,
-    "verified_images": 0,
-    "discover_jobs_completed": 19,
-    "discover_jobs_running": 1,
-    "aggregate_status": "WAITING",
+    "batch": "GRAMSETU-V31-FRESH-ZERO-HISTORY-10SKU-20261217",
+    "workflow_run_id": 49988791608,
+    "workflow_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49988791608",
+    "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V31-10SKU-20261217.json",
+    "manifest_commit": "7ad4611426824cab0415a4d24f63a54e97005c8f",
+    "execute_config_commit": "1e6500913833cd3aceaef804837e798e27182ccc",
+    "strategy_version": "OPENVERSE-COMMONS-V2.7",
+    "requested_skus": 10,
+    "shards_completed": 10,
+    "shards_failed": 0,
+    "missing_shards": 0,
+    "candidates_found": 1,
+    "no_clean_match": 9,
     "production_eligible": 0,
-    "shards_completed": 20,
-    "candidate_images": 48,
-    "pending_or_skipped": 1062,
-    "neon_candidate_rows_synced": 48
+    "candidate_only": true,
+    "gallery_mode": "METADATA_ONLY_REVIEW_GALLERY",
+    "public_candidate_binaries": 0,
+    "consumer_catalogue_embeds": 0,
+    "neon_queue": {
+      "total": 1196,
+      "pending_discovery": 1195,
+      "stored_in_neon": 1,
+      "published": 0,
+      "published_at_nonnull": 0
+    },
+    "candidate": {
+      "product_id": "CRAFT-0016",
+      "candidate_ids": [
+        4508,
+        4509
+      ],
+      "state": "WEBP_READY_REVIEW_ONLY",
+      "brand_status": "PENDING",
+      "product_form_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "public_pages_binary": false,
+      "public_object_key": null
+    },
+    "aggregate_commit": "fb08f932c21d8faf85a604d4a9188d5a53558508",
+    "pages_deployment": {
+      "run_id": 49989174135,
+      "result": "SUCCESS",
+      "commit": "fb08f932c21d8faf85a604d4a9188d5a53558508"
+    },
+    "live_browser_qa": {
+      "run_id": 49990184696,
+      "status": "PENDING",
+      "source_sha": "8b3b83677a8f81af46f43a185d0434641dd4b507"
+    },
+    "code_corrections": {
+      "neon_final_sync": "d9c0a0e018652197ac0fa92c4c60319bf02c1358",
+      "neon_shard_sync": "398774d9003fea1358d6eb20b632f955956e168b",
+      "aggregate_publication_semantics": "35d01dcfd25c2d6afe8b3eb1de0582f4a58b1661",
+      "regression_tests": "8b3b83677a8f81af46f43a185d0434641dd4b507"
+    },
+    "next_action": "Finish exact-main code preflight for the review-only publication correction; independently review CRAFT-0016 and obtain rights, then perform scoped Neon pointer reconciliation only with explicit authorization. Do not dispatch an automatic retry or new cohort."
   },
   "batch61_audit": {
     "run_id": 47782083035,
@@ -14445,11 +14474,31 @@
     "search_strategy_version": "OPENVERSE-COMMONS-V2.7",
     "strategy_version": "OPENVERSE-COMMONS-V2.7",
     "product_form_rules_count_at_sync": 101,
-    "pages_deployment": "PENDING",
+    "pages_deployment": "SUCCESS",
     "duplicate_binary_rejected": 0,
     "commons_candidates": 0,
     "commons_license_sample": "",
-    "v24_canary_rule_coverage": "10/10"
+    "v24_canary_rule_coverage": "10/10",
+    "gallery_mode": "METADATA_ONLY_REVIEW_GALLERY",
+    "public_gallery_images": 0,
+    "public_candidate_binaries": 0,
+    "consumer_catalogue_embeds": 0,
+    "pages_deployment_run_id": 49989174135,
+    "pages_deployment_commit": "fb08f932c21d8faf85a604d4a9188d5a53558508",
+    "live_pages_browser_qa": "PENDING",
+    "live_pages_browser_qa_run_id": 49990184696,
+    "live_pages_browser_qa_target_sha": "8b3b83677a8f81af46f43a185d0434641dd4b507",
+    "candidate_sku": "CRAFT-0016",
+    "candidate_ids": [
+      4508,
+      4509
+    ],
+    "candidate_state": "WEBP_READY_REVIEW_ONLY",
+    "candidate_brand_status": "PENDING",
+    "candidate_product_form_status": "PENDING",
+    "candidate_rights_status": "UNKNOWN",
+    "candidate_public_object_path_verified": false,
+    "candidate_public_image_url": null
   },
   "response_by_response_html_rule": {
     "enabled": true,
@@ -18177,5 +18226,34 @@
     "reason": "Visible brand logos/watermarks and/or retail packaging/text detected by full-resolution pixel inspection.",
     "neon_sync_required": true,
     "production_eligible": 0
+  },
+  "historical_full_1110_execution": {
+    "batch": "GRAMSETU-FULL-1110-V1-50-B42C",
+    "workflow_run_id": 47847846931,
+    "state": "COMPLETED_SUCCESS",
+    "requested_skus": 1110,
+    "candidates_downloaded": 0,
+    "clean_images_published": 0,
+    "html_embedded": 0,
+    "production_images": 0,
+    "manifest_commit": "3931ad8f64fe15c809e299cd5232bc9b24ec561a",
+    "worker_commit": "7612a5099e5ae5e88c1ef554514f9be28fa93930",
+    "workflow_commit": "345769d44759e5b62d9ff0ca2606cec629ef22b7",
+    "next_action": "Complete full-resolution exact-form/no-brand/source audit for 48 candidate assets; handle duplicate binaries, reject mismatch and branded candidates; publish only qualified review-only assets. Keep production bucket and main catalogue embeds at zero until approval.",
+    "worker_timeout_fix_commit": "9b361e57a4b42522bae2276a4616848748f445fb",
+    "original_run_id": 47787455318,
+    "original_run_state": "STALE_IN_PROGRESS",
+    "timeout_fixed_retry_run_id": 47807128600,
+    "timeout_fixed_retry_state": "PENDING",
+    "latest_artifacts": 0,
+    "verified_images": 0,
+    "discover_jobs_completed": 19,
+    "discover_jobs_running": 1,
+    "aggregate_status": "WAITING",
+    "production_eligible": 0,
+    "shards_completed": 20,
+    "candidate_images": 48,
+    "pending_or_skipped": 1062,
+    "neon_candidate_rows_synced": 48
   }
 }
