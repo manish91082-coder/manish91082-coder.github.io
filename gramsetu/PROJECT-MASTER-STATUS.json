@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.31",
+  "status_version": "0.5.32",
   "status_date": "2026-12-17",
-  "overall_status": "CRAFT_0035_DECODE_INTEGRITY_REPAIR_MERGED; CRAFT_0035_AND_0078_HONEST_PLACEHOLDERS; MP0005_AI_CONCEPT_DISCLOSURE_ADDED; QUARANTINE_REGRESSION_EXPECTATION_CORRECTED_52_UNIQUE_PATHS; EXACT_MAIN_PAGES_DEPLOY_SUCCESS; LIVE_DESKTOP_MOBILE_34_OF_34_PASS; SOURCE_BROWSER_QA_RUNNING; V30_TWO_SKU_RETRY_ZERO_CANDIDATES; PRODUCTION_READY_FALSE",
+  "overall_status": "V31_FRESH_ZERO_HISTORY_10SKU_COMPLETED_10_OF_10; ONE_CRAFT_0016_REVIEW_ONLY_CANDIDATE; NINE_NO_CLEAN_MATCH; V7_REVIEW_ONLY_FALSE_PUBLICATION_POINTER_BUG_IDENTIFIED_AND_PIPELINE_PATCHED; PUBLIC_IMAGE_BINARIES_ZERO; CONSUMER_CATALOGUE_EMBEDS_ZERO; NEON_QUEUE_1195_PENDING_ONE_MP0005_CONCEPT; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -371,12 +371,13 @@
     "102 existing Neon media-assets remain preview-only with rights_status=PENDING_REVIEW; 34 carry seller_photo_verified=true but this is not rights clearance. Rights PASS count is zero; production approval remains zero."
   ],
   "next_execution": [
-    "Independently verify anonymous HTTP GET and byte-level WebP decode/hash for the stored MP-0005 public object; compare exact bytes, MIME, dimensions and SHA-256 to the Neon queue row.",
-    "Create product-media-manifest-v1.json from Neon queue rows only after public-read verification; exact product_id mapping and honest image provenance required.",
-    "Integrate the versioned manifest into gramsetu/marketplace/experience.js; preserve legacy image index fallback and keep gramsetu/index.html unchanged.",
-    "Run exact-main source QA, Pages deployment, live desktop/mobile image decode and service-worker cache/offline checks; mark MP-0005 published only after evidence passes.",
-    "After the single-SKU end-to-end path passes, begin an immutable idempotent 10-SKU cohort for product-specific image discovery/generation and source-backed Hindi descriptions.",
-    "Complete owner-led Android/iOS, TalkBack/VoiceOver and real-task acceptance; keep production_ready false."
+    "Complete independent full-resolution visual review of the CRAFT-0016 V31 evidence artifact. Verify exact Chanderi handloom saree form, visible-brand/logo/text status and physical product match; source listing rights are UNKNOWN and no creator/licence/permission evidence is recorded. Keep it review-only unless the source grants reusable commercial rights or seller permission is verified.",
+    "Reconcile the two existing Neon candidate rows for CRAFT-0016 (candidate_id 4508 REMOTE_CANDIDATE and 4509 WEBP_READY). The second row points to a nonexistent GitHub Pages image URL and a false public_object_key; the first uses a source: pseudo-key. A safe code correction is committed, but existing Neon rows were not mutated. Obtain explicit approval for the exact two-row Neon correction before updating/deleting any records.",
+    "Keep the remaining nine V31 SKUs pending after their first-attempt NO_CLEAN_MATCH. Do not recycle their URLs, titles, binaries or attempt budget. Research genuinely new licensed/product-owner evidence before any new wave.",
+    "Run the current exact-main V7 preflight and deployed-origin browser QA after the review-only publication fix. Do not dispatch the autonomous retry dispatcher; AUTO-RETRY-TRIGGER remains paused/disabled.",
+    "Before any new discovery cohort, reconcile GitHub, Neon and HTML counters. Use zero-history SKU selection, 100% fail-closed SKU-form coverage, immutable manifest, one attempt per SKU, metadata-only review until explicit approval.",
+    "Continue product-specific Hindi descriptions: 9 SOURCE_BACKED, 2 NEEDS_REVIEW, 1,185 RESEARCH_PENDING. Keep origin, seller, ingredients/materials, licences and product claims evidence-backed.",
+    "Complete owner-led Android/iOS real-task acceptance plus TalkBack/VoiceOver accessibility; continue to keep production_ready=false until all frontend, backend, security, legal, payments, fulfilment and operational release gates pass."
   ],
   "decisions": [
     {
@@ -1023,7 +1024,7 @@
   "latest_qa": {
     "date": "2026-12-17",
     "report_path": "gramsetu/marketplace/QA-REPORT.md",
-    "conclusion": "CRAFT_0035_DECODE_REJECTED_BINARY_REMOVED; CRAFT_0035_AND_0078_PLACEHOLDERS; MP0005_CONCEPT_DISCLOSURE_E2E_PASS_LIVE; QUARANTINE_ASSERTION_EXPECTATION_UPDATED_TO_52; PAGES_DEPLOY_SUCCESS; LIVE_PAGES_34_OF_34_PASS; SOURCE_BROWSER_QA_RUNNING; PRODUCTION_READY_FALSE",
+    "conclusion": "V31_10_OF_10_SHARDS_SUCCESS; ONE_REVIEW_ONLY_CRAFT_0016_CANDIDATE; NINE_NO_CLEAN_MATCH; 0_PRODUCTION_ELIGIBLE; METADATA_ONLY_GALLERY; V7_PUBLICATION_POINTER_PATCH_COMMITTED; EXACT_MAIN_PREFLIGHT_AND_CURRENT_LIVE_QA_PENDING",
     "v28_canary": {
       "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V28-10SKU-20261217.json",
       "run_id": 49952082323,
@@ -1173,6 +1174,99 @@
       "live_pages_result": "SUCCESS_34_OF_34",
       "source_browser_run": 49964726761,
       "source_browser_status": "IN_PROGRESS_AT_CHECKPOINT"
+    },
+    "v31_canary": {
+      "run_id": 49988791608,
+      "run_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49988791608",
+      "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V31-10SKU-20261217.json",
+      "manifest_commit": "7ad4611426824cab0415a4d24f63a54e97005c8f",
+      "strategy": "OPENVERSE-COMMONS-V2.7",
+      "rule_version": "SKU-FORM-GATES-v7",
+      "rules_total": 101,
+      "cohort_size": 10,
+      "cohort_ids": [
+        "CRAFT-0025",
+        "CRAFT-0026",
+        "CRAFT-0042",
+        "CRAFT-0016",
+        "CRAFT-0008",
+        "MP-0001",
+        "MP-0034",
+        "KBR-02-002",
+        "KBR-02-003",
+        "KBR-02-014"
+      ],
+      "shards": {
+        "expected": 10,
+        "completed": 10,
+        "failed": 0,
+        "missing": 0
+      },
+      "outcome": {
+        "retained_candidates": 1,
+        "no_clean_match": 9,
+        "source_qa_rejected": 0,
+        "production_eligible": 0
+      },
+      "candidate": {
+        "product_id": "CRAFT-0016",
+        "candidate_ids": [
+          4508,
+          4509
+        ],
+        "source_page": "https://www.indiamart.com/proddetail/chanderi-handloom-saree-20544333597.html",
+        "source_image": "https://5.imimg.com/data5/WA/FI/AO/ANDROID-26889698/product-jpeg-500x500.jpg",
+        "webp_sha256": "8764353483addf9c020e8697ec50d03e26e781f559e41647a81f10e1b35ca6d9",
+        "dimensions": "500x500",
+        "brand_status": "PENDING",
+        "product_form_status": "PENDING",
+        "rights_status": "UNKNOWN",
+        "human_approved": false,
+        "production_eligible": false,
+        "public_image_url": null,
+        "public_gallery_image": false,
+        "webp_artifact_only": true
+      },
+      "gallery": {
+        "mode": "METADATA_ONLY_REVIEW_GALLERY",
+        "metadata_record_published": true,
+        "public_gallery_images": 0,
+        "public_candidate_binaries": 0,
+        "consumer_catalogue_embeds": 0
+      },
+      "neon_queue": {
+        "total": 1196,
+        "pending_discovery": 1195,
+        "stored_in_neon": 1,
+        "published_to_marketplace": 0,
+        "published_at_nonnull": 0
+      },
+      "known_integrity_issue": "Existing Neon candidate 4509 stores a GitHub Pages image URL and key that return 404; candidate 4508 has a source: pseudo-key. No Neon data write was made. Explicitly scoped data correction remains pending authorization.",
+      "github": {
+        "manifest_commit": "7ad4611426824cab0415a4d24f63a54e97005c8f",
+        "rules_commit": "f9ee4846619301a8dc0a92c4c60319bf02c1358",
+        "tests_commit": "8b3b83677a8f81af46f43a185d0434641dd4b507",
+        "aggregate_commit": "fb08f932c21d8faf85a604d4a9188d5a53558508",
+        "neon_final_sync_fix": "d9c0a0e018652197ac0fa92c4c60319bf02c1358",
+        "neon_shard_sync_fix": "398774d9003fea1358d6eb20b632f955956e168b",
+        "aggregate_semantics_fix": "35d01dcfd25c2d6afe8b3eb1de0582f4a58b1661"
+      },
+      "pages_deployment": {
+        "run_id": 49989174135,
+        "result": "SUCCESS",
+        "sha": "fb08f932c21d8faf85a604d4a9188d5a53558508"
+      },
+      "live_browser_qa": {
+        "run_id": 49990184696,
+        "status": "PENDING_AT_CHECKPOINT",
+        "target_sha": "8b3b83677a8f81af46f43a185d0434641dd4b507"
+      },
+      "retry_dispatcher": {
+        "run_id": 49989181528,
+        "result": "SUCCESS_NO_DISPATCH",
+        "enabled": false
+      },
+      "production_ready": false
     }
   },
   "workstream_governance": {
@@ -1760,7 +1854,7 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-17",
+  "last_updated": "2026-12-17T06:15:11.632Z",
   "next": [
     "Complete the MP-0005 end-to-end verification path: anonymous HTTP GET, exact WebP decode, MIME, byte-size, dimensions and SHA-256 comparison with the Neon queue row. Keep it CONCEPT_ONLY and published_at NULL until every identity/provenance gate is satisfied.",
     "After MP-0005 public-read verification, generate product-media-manifest-v1.json from Neon queue rows only and preserve exact product_id mapping and honest generated-concept disclosure.",
@@ -2201,7 +2295,7 @@
     "canonical_continuity": "gramsetu/PROJECT-MASTER-CONTINUITY.md",
     "product_catalogue": "gramsetu/marketplace/catalogue-v0.5.json",
     "storefront_image_renderer": "gramsetu/marketplace/experience.js",
-    "current_main_sha": "8ed089702784a86a4486cfa621dbf8e123ef654f",
+    "current_main_sha": "5bdc00a69b2595d3c2ac07fded692b562b0dcd00",
     "neon": {
       "project_id": "wild-glitter-21378769",
       "project_name": "gramsetu-media-catalog",
@@ -2242,7 +2336,12 @@
       "v30_no_clean_match": 2,
       "v30_new_candidate_rows": 0,
       "v30_new_media_assets": 0,
-      "v30_production_eligible": 0
+      "v30_production_eligible": 0,
+      "v31_requested_skus": 10,
+      "v31_shards_completed": 10,
+      "v31_candidates": 1,
+      "v31_no_clean_match": 9,
+      "v31_production_eligible": 0
     },
     "first_generated_concept": {
       "product_id": "MP-0005",
@@ -2261,7 +2360,7 @@
     },
     "state": {
       "image_upload_bridge": "MP0005_OBJECT_LISTED; ANONYMOUS_GET_200; WEBP_SIGNATURE_720x540_7114_BYTES_SHA256_VERIFIED",
-      "photo_discovery": "V28_COMPLETE_TWO_MANUAL_REJECTIONS; V30_TWO_SKU_NEW_SOURCE_ONLY_RETRY_COMPLETE; 0_CANDIDATES; 2_NO_CLEAN_MATCH; 0_NEW_MEDIA_ASSETS; 1195_PENDING_DISCOVERY",
+      "photo_discovery": "V28_TWO_MANUAL_REJECTIONS; V30_TWO_SKU_NO_CLEAN_MATCH; V31_FRESH_ZERO_HISTORY_10SKU_COMPLETE_10_OF_10; ONE_CRAFT_0016_REVIEW_ONLY_CANDIDATE; NINE_NO_CLEAN_MATCH; 0_PRODUCTION_ELIGIBLE",
       "generated_fallbacks": "ONE_MP0005_AI_CONCEPT_IN_NEON; CONCEPT_ONLY; NO_V28_ASSETS_RETAINED",
       "hindi_description_research": "9_SOURCE_BACKED_IN_MAIN; 2_NEEDS_REVIEW; 1185_RESEARCH_PENDING",
       "product_media_manifest": "1196_EXACT_PRODUCT_IDS; ONE_NON_NULL_IMAGE_OBJECT_MP0005",
@@ -2270,16 +2369,16 @@
       "rights_cleared": 0,
       "seller_photo_verified": 0,
       "production_ready": false,
-      "visual_gate": "V29_MULTIPASS_TESSERACT_PSM6_11_12_THRESHOLD_AND_OVERLAPPING_CROPS; SYNTHETIC_BRAND_FIXTURES_PASS; MANUAL_PIXEL_REVIEW_REMAINS_FINAL_GATE"
+      "visual_gate": "V29_MULTIPASS_TESSERACT_PSM6_11_12_THRESHOLD_AND_OVERLAPPING_CROPS; SYNTHETIC_BRAND_FIXTURES_PASS; MANUAL_PIXEL_REVIEW_REMAINS_FINAL_GATE",
+      "v31_publication": "METADATA_ONLY; 0_PUBLIC_CANDIDATE_BINARIES; 0_CONSUMER_CATALOGUE_EMBEDS",
+      "candidate_integrity": "CRAFT_0016_NEON_POINTERS_INCONSISTENT; 4508_SOURCE_PSEUDO_KEY; 4509_GITHUB_PAGES_404; DATA_FIX_PENDING_EXPLICITLY_SCOPED_APPROVAL"
     },
     "next_exact_execution": [
-      "V30 is complete and its one-attempt budget is consumed. MP-0092 and MP-0133 both returned NO_CLEAN_MATCH; all previously rejected page/image URLs, titles and source/WebP SHA-256 hashes remain hard exclusions. Do not repeat the same attempt.",
-      "Complete MP-0005 anonymous public-read, byte-level WebP decode, MIME, dimensions and SHA-256 verification. Keep the generated image labelled CONCEPT_ONLY; do not set published_at or claim seller/origin proof.",
-      "Build the 1196-ID media manifest from Neon queue rows only after MP-0005 verification; preserve exact product_id mapping, disclosure and existing storefront fallback.",
-      "Run exact-main source QA, Pages deployment, live Desktop/Mobile browser verification, service-worker cache and offline checks.",
-      "After the single-SKU integration path passes, choose a fresh immutable 10-SKU cohort with zero historical candidates/media assets, 100% explicit V7 form-rule coverage and no overlap/rejected source reuse.",
-      "Continue 1185 research-pending and 2 needs-review Hindi descriptions; keep nine source-backed descriptions.",
-      "Owner Android/iOS and TalkBack/VoiceOver acceptance remains mandatory. production_ready=false."
+      "Audit CRAFT-0016 artifact manually for exact Chanderi saree form, visible branding, product-only image and written commercial-use rights. No source licence or artist fields exist yet.",
+      "Correct CRAFT-0016 Neon candidate IDs 4508 and 4509 only with explicit approval; current 4509 Pages pointer returns 404 and 4508 source: key is not an object key. Do not create media_assets or queue object fields.",
+      "Keep all nine V31 NO_CLEAN_MATCH SKUs pending; no same-source second attempt.",
+      "Use the patched V7 sync and metadata-only aggregate semantics (d9c0a0e, 398774d, 35d01dc) for future runs, guarded by the exact-main 101-rule regression suite.",
+      "Update the 1,196-SKU queue manifest/storefront only from verified Neon object storage records; preserve MP-0005 CONCEPT_ONLY disclosure. Do not turn candidate WEBP_READY into storefront publication."
     ],
     "guardrails": [
       "No brand name, logo, watermark, promotional text, label or unrelated product in visual assets.",
@@ -2454,7 +2553,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-17T02:48:38.390Z",
+  "last_updated_at": "2026-12-17T06:15:11.632Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2467,5 +2566,98 @@
     "seller_photo_verified_flag_count": 34,
     "html_embedded_flag_count": 87,
     "interpretation": "seller_photo_verified is an existing flag and does not imply rights clearance or production eligibility. All 102 assets remain preview_only and rights PENDING_REVIEW; do not promote based solely on this flag."
+  },
+  "v31_canary": {
+    "run_id": 49988791608,
+    "run_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49988791608",
+    "manifest": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V31-10SKU-20261217.json",
+    "manifest_commit": "7ad4611426824cab0415a4d24f63a54e97005c8f",
+    "strategy": "OPENVERSE-COMMONS-V2.7",
+    "rule_version": "SKU-FORM-GATES-v7",
+    "rules_total": 101,
+    "cohort_size": 10,
+    "cohort_ids": [
+      "CRAFT-0025",
+      "CRAFT-0026",
+      "CRAFT-0042",
+      "CRAFT-0016",
+      "CRAFT-0008",
+      "MP-0001",
+      "MP-0034",
+      "KBR-02-002",
+      "KBR-02-003",
+      "KBR-02-014"
+    ],
+    "shards": {
+      "expected": 10,
+      "completed": 10,
+      "failed": 0,
+      "missing": 0
+    },
+    "outcome": {
+      "retained_candidates": 1,
+      "no_clean_match": 9,
+      "source_qa_rejected": 0,
+      "production_eligible": 0
+    },
+    "candidate": {
+      "product_id": "CRAFT-0016",
+      "candidate_ids": [
+        4508,
+        4509
+      ],
+      "source_page": "https://www.indiamart.com/proddetail/chanderi-handloom-saree-20544333597.html",
+      "source_image": "https://5.imimg.com/data5/WA/FI/AO/ANDROID-26889698/product-jpeg-500x500.jpg",
+      "webp_sha256": "8764353483addf9c020e8697ec50d03e26e781f559e41647a81f10e1b35ca6d9",
+      "dimensions": "500x500",
+      "brand_status": "PENDING",
+      "product_form_status": "PENDING",
+      "rights_status": "UNKNOWN",
+      "human_approved": false,
+      "production_eligible": false,
+      "public_image_url": null,
+      "public_gallery_image": false,
+      "webp_artifact_only": true
+    },
+    "gallery": {
+      "mode": "METADATA_ONLY_REVIEW_GALLERY",
+      "metadata_record_published": true,
+      "public_gallery_images": 0,
+      "public_candidate_binaries": 0,
+      "consumer_catalogue_embeds": 0
+    },
+    "neon_queue": {
+      "total": 1196,
+      "pending_discovery": 1195,
+      "stored_in_neon": 1,
+      "published_to_marketplace": 0,
+      "published_at_nonnull": 0
+    },
+    "known_integrity_issue": "Existing Neon candidate 4509 stores a GitHub Pages image URL and key that return 404; candidate 4508 has a source: pseudo-key. No Neon data write was made. Explicitly scoped data correction remains pending authorization.",
+    "github": {
+      "manifest_commit": "7ad4611426824cab0415a4d24f63a54e97005c8f",
+      "rules_commit": "f9ee4846619301a8dc0a92c4c60319bf02c1358",
+      "tests_commit": "8b3b83677a8f81af46f43a185d0434641dd4b507",
+      "aggregate_commit": "fb08f932c21d8faf85a604d4a9188d5a53558508",
+      "neon_final_sync_fix": "d9c0a0e018652197ac0fa92c4c60319bf02c1358",
+      "neon_shard_sync_fix": "398774d9003fea1358d6eb20b632f955956e168b",
+      "aggregate_semantics_fix": "35d01dcfd25c2d6afe8b3eb1de0582f4a58b1661"
+    },
+    "pages_deployment": {
+      "run_id": 49989174135,
+      "result": "SUCCESS",
+      "sha": "fb08f932c21d8faf85a604d4a9188d5a53558508"
+    },
+    "live_browser_qa": {
+      "run_id": 49990184696,
+      "status": "PENDING_AT_CHECKPOINT",
+      "target_sha": "8b3b83677a8f81af46f43a185d0434641dd4b507"
+    },
+    "retry_dispatcher": {
+      "run_id": 49989181528,
+      "result": "SUCCESS_NO_DISPATCH",
+      "enabled": false
+    },
+    "production_ready": false
   }
 }
