@@ -15,11 +15,11 @@ for x in results.get("published",[]):
     pid=str(x["product_id"])
     rows.append((
         pid,x.get("product_name",""),x.get("category_group","other"),
-        f"https://{owner}.github.io/gramsetu/parallel-image-factory-v3/runs/{run_id}/gallery/images/{pid}.webp",
+        x.get("source_image_url") or x.get("image_url",""),
         x.get("source_page_url",""),x.get("source_title",""),
         "PENDING","PENDING","UNKNOWN","WEBP_READY",
         f'{x.get("width",0)}x{x.get("height",0)}',x.get("webp_sha256",""),
-        f"gramsetu/parallel-image-factory-v3/runs/{run_id}/gallery/images/{pid}.webp",
+        None,
         f"GRAMSETU-V7-RUN-{run_id}"
     ))
 with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
@@ -34,7 +34,10 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
                 ON CONFLICT (product_id,image_url) DO UPDATE SET
                   product_name=EXCLUDED.product_name, source_page_url=EXCLUDED.source_page_url,
                   source_title=EXCLUDED.source_title, image_dimensions=EXCLUDED.image_dimensions,
-                  binary_sha256=EXCLUDED.binary_sha256, public_object_key=EXCLUDED.public_object_key,
+                  binary_sha256=EXCLUDED.binary_sha256, asset_status=EXCLUDED.asset_status,
+                  visual_brand_status=EXCLUDED.visual_brand_status,
+                  product_form_status=EXCLUDED.product_form_status, rights_status=EXCLUDED.rights_status,
+                  public_object_key=EXCLUDED.public_object_key, batch_id=EXCLUDED.batch_id,
                   updated_at=now()
             """,row)
         # Incremental shard sync can contain binaries rejected by the final cross-shard deduper.
@@ -187,8 +190,8 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
         status["html_embedded_new"]=0
         status["production_eligible"]=0
         status["rights_status"]="UNKNOWN"
-        # Count only files already tracked by Git plus the current run's gallery
-        # images that the same publication transaction stages. Exclude shard artifacts.
+        # Count only Git-tracked public Pages images. Short-lived Actions artifacts and
+        # untracked run outputs are never public image objects.
         tracked_paths=subprocess.run(
             ["git","ls-tree","-r","--name-only","HEAD"],
             check=True,capture_output=True,text=True
@@ -197,12 +200,6 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
             p for p in tracked_paths
             if Path(p).suffix.lower() in {".webp",".png",".jpg",".jpeg"}
         }
-        current_gallery=Path("gramsetu/parallel-image-factory-v3/runs")/run_id/"gallery"/"images"
-        if current_gallery.exists():
-            published_image_paths.update(
-                p.as_posix() for p in current_gallery.rglob("*")
-                if p.is_file() and p.suffix.lower() in {".webp",".png",".jpg",".jpeg"}
-            )
         image_files=[Path(p) for p in sorted(published_image_paths)]
         sku_file_re=re.compile(r"^((?:CRAFT|FRD|KBR|LOCAL|MP|OPP)-\d+(?:-\d+)*)\.(?:webp|png|jpe?g)$",re.I)
         github_sku_ids=set()
@@ -257,7 +254,7 @@ with psycopg.connect(os.environ["NEON_DATABASE_URL"]) as conn:
         image_reconciliation=status.get("image_reconciliation",{})
         image_reconciliation.update({
             "github_image_file_paths":len(image_files),
-            "github_image_count_basis":"tracked Git tree plus current gallery images staged by this run; shard artifacts excluded",
+            "github_image_count_basis":"Git-tracked public Pages image files only; short-lived Actions artifacts and untracked run outputs excluded",
             "github_unique_sku_image_ids":len(github_sku_ids),
             "github_webp_file_paths":github_webp_file_paths,
             "github_unique_webp_sku_ids":len(github_webp_sku_ids),
