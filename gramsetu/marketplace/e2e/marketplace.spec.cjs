@@ -2057,7 +2057,7 @@ test("staging registration drafts autosave per account, restore step state, and 
   await form.locator("[data-gs-reg-next]").click();
   await expect(form).toHaveAttribute("data-current-step", "2");
   await form.locator('[name="public_name"]').fill("Saved Demo Unit - TEST ONLY");
-  await form.locator("[data-gs-reg-next]").evaluate(button => button.scrollIntoViewIfNeeded?.());
+
   await page.waitForTimeout(250);
 
   const beforeReload = await page.evaluate(() => {

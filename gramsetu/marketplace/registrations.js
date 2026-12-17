@@ -1018,6 +1018,7 @@ function fillDemoDataPanel(form, panel) {
     village:"DEMO Village - Not a real locality",
     gram_panchayat:"DEMO Panchayat - TEST ONLY",
     requested_territory_name:"Ujjain - DEMO ONLY",
+    requested_district:"Ujjain - DEMO ONLY",
     product_examples:"DEMO TEST PRODUCT - NOT FOR SALE",
     primary_products:"DEMO TEST ONLY - no real product or seller claim",
     production_summary:"DEMO TEST ONLY - sample workflow data",
@@ -1049,10 +1050,11 @@ function fillDemoDataPanel(form, panel) {
     if (element.type === "checkbox") {
       if (name.slice(-2) === "[]") {
         var group = element.closest("[data-gs-reg-choice-group]");
-        if (group && group.hasAttribute("data-required")) {
+        if (group && group.hasAttribute("data-required") && element === group.querySelector('input[type="checkbox"]')) {
+          var choices = Array.from(group.querySelectorAll('input[type="checkbox"]'));
+          choices.forEach(function(input){input.checked=false;});
           var preferred = cleanName === "vehicle_types" ? group.querySelector('input[value="BICYCLE"]') : null;
-          var first = preferred || group.querySelector('input[type="checkbox"]');
-          if (first) first.checked = first === element || first.checked;
+          (preferred || choices[0] || null) && ((preferred || choices[0]).checked=true);
         }
       }
       return;
