@@ -42,45 +42,48 @@ jobs:
     steps:
       - name: Checkout triggering branch ref
         uses: actions/checkout@v4
-      - name: Wait for exact-head image normalization and staging publication
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'gramsetu-parallel-delivery-20261217' && github.event.pull_request.head.repo.full_name == github.repository
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          TARGET_SHA: ${{ github.event.pull_request.head.sha }}
-          TARGET_BRANCH: ${{ github.event.pull_request.head.ref }}
-          REPOSITORY: ${{ github.repository }}
-        run: |
-          set -eu
-          completed=0
-          for attempt in $(seq 1 90); do
-            curl --fail --silent --show-error \
-              -H "Authorization: Bearer $GITHUB_TOKEN" \
-              -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/$REPOSITORY/actions/runs?branch=$TARGET_BRANCH&per_page=100" \
-              -o /tmp/gramsetu-normalization-runs.json
-            if node -e '
-              const fs=require("fs");
-              const rows=(JSON.parse(fs.readFileSync("/tmp/gramsetu-normalization-runs.json","utf8")).workflow_runs||[]);
-              const run=rows.find(x=>x.name==="GramSetu Exact-SKU Image Normalization Review"&&x.head_sha===process.env.TARGET_SHA);
-              if(!run||run.status!=="completed")process.exit(2);
-              if(run.conclusion!=="success"){console.error("Image normalization/publication failed:",run.html_url,run.conclusion);process.exit(1);}
-              console.log("Normalization and feature-branch preview publication succeeded:",run.html_url);
-            '; then
-              completed=1
-              break
-            else
-              code=$?
-              if [ "$code" -eq 1 ]; then exit 1; fi
-            fi
-            sleep 10
-          done
-          if [ "$completed" != "1" ]; then
-            echo "Timed out waiting for exact-head image normalization/publication."
-            exit 1
-          fi
-          git fetch origin "refs/heads/$TARGET_BRANCH"
-          git checkout FETCH_HEAD
+      - name: Mark checked-out worktree safe for Git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
+      - name: Verify exact-SKU staging image set in checked-out PR tree
+        working-directory: gramsetu/marketplace
+        run: |
+          node <<'NODE'
+          const fs = require("fs");
+          const path = require("path");
+          const crypto = require("crypto");
+          const manifest = JSON.parse(fs.readFileSync("product-image-manifest-v2.json", "utf8"));
+          const records = manifest.records || [];
+          const exact = records.filter(r => r.image_kind === "EXACT_SKU_PHOTO_PREVIEW");
+          const concepts = records.filter(r => r.image_kind === "AI_CONCEPT");
+          const pending = records.filter(r => r.image_kind === "NONE");
+          const summary = manifest.summary || {};
+          const fail = message => { console.error(message); process.exit(1); };
+          if (records.length !== 1196 || new Set(records.map(r => r.product_id)).size !== 1196) fail("Catalogue must contain 1,196 unique product IDs.");
+          if (exact.length !== 66 || concepts.length !== 1 || pending.length !== 1129) fail("Expected 66 exact previews, 1 AI concept and 1,129 pending products.");
+          if (summary.normalized_webp_binaries !== 66 || summary.unique_exact_source_paths !== 66 || summary.duplicate_exact_source_paths !== 0) fail("Image summary does not match the 66-image staging set.");
+          if (manifest.policy?.cross_sku_or_category_reference_fallback !== false) fail("Cross-SKU/category image fallback must remain disabled.");
+          const digests = new Set();
+          for (const record of exact) {
+            const sku = String(record.product_id || "");
+            const image = record.image || {};
+            if (!sku || image.source_product_id !== sku) fail("Exact source ID mismatch: " + sku);
+            if (image.url !== "./product-images/" + sku + ".webp") fail("Unexpected staged image path: " + sku);
+            if (image.rights_status !== "REVIEW_PENDING" || image.commercial_use_allowed !== false) fail("Rights boundary missing for " + sku);
+            const file = path.join("product-images", sku + ".webp");
+            if (!fs.existsSync(file)) fail("Staged image file missing: " + file);
+            const bytes = fs.readFileSync(file);
+            const digest = crypto.createHash("sha256").update(bytes).digest("hex");
+            if (digest !== image.normalization_sha256) fail("Image SHA-256 mismatch: " + sku);
+            if (digests.has(digest)) fail("Duplicate staged image binary: " + sku);
+            digests.add(digest);
+          }
+          if (digests.size !== 66) fail("Expected 66 unique staged image binaries.");
+          for (const record of pending) {
+            if (record.image) fail("Pending product must not expose an image: " + record.product_id);
+          }
+          console.log(JSON.stringify({catalogue:records.length,exact_staging_images:exact.length,ai_concepts:concepts.length,pending:pending.length,unique_binaries:digests.size,rights_cleared:0,production_eligible:0},null,2));
+          NODE
 
       - name: Install pinned browser test dependencies
         working-directory: gramsetu/marketplace/e2e
