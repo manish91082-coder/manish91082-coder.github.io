@@ -111,3 +111,15 @@ A bounded synthetic test was executed against the isolated Neon development bran
 **PASS scenarios:** authenticated `submit_registration` accepted a valid synthetic Producer intake; replaying the same idempotency key returned the same intake ID; the applicant could read their own intake; a different authenticated applicant could not read it; a synthetic `VERIFIER` could read the intake; the verifier could append and read a `STARTED_REVIEW` event; the applicant could not read that review event; direct authenticated INSERT into `registration_intakes` was denied; UPDATE and DELETE on `registration_review_events` were denied; anonymous intake SELECT was denied.
 
 This establishes database RPC/RLS/role behavior on the dev branch, not a real Neon Auth login. No actual email OTP was requested or received, no real applicant account was used, and no persistent test data was retained. Email OTP roundtrip remains pending an authorised QA mailbox. Production Neon remains untouched.
+
+
+## 2026-12-17 registration validation rejection tests
+
+A second rollback-only synthetic test passed all fail-closed negative cases on the isolated Neon dev branch:
+- Consent payload and server snapshot mismatch rejected as `CONSENT_SNAPSHOT_MISMATCH`.
+- Unapproved top-level bank-account field rejected as `UNSUPPORTED_REGISTRATION_FIELD`.
+- Unapproved applicant email field rejected by the allowlist.
+- Oversized registration payload rejected as `REGISTRATION_PAYLOAD_TOO_LARGE`.
+- Missing authenticated subject rejected as `AUTH_REQUIRED`.
+
+All writes were contained in an exception subtransaction and rolled back. Independent post-test counts remained zero for synthetic users, registration intakes, review events and registration-submission audit events. These are DB/RPC validation tests only; real email OTP and a real browser Auth session remain pending.
