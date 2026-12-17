@@ -106,8 +106,9 @@ BEGIN
         'premises_status','premises_area_sqft','vehicle_types','vehicle_ownership','vehicle_count',
         'capacity_notes','team_size','daily_capacity','cold_chain','operating_hours',
         'handling_capabilities','territory_type','requested_territory_name','requested_district',
-        'requested_block','requested_pincodes','service_model','max_route_km','daily_deliveries',
-        'shift_hours','experience_years'
+        'requested_block','requested_subdistrict','requested_pincodes','service_model','max_route_km','daily_deliveries',
+        'shift_hours','experience_years','storage_capacity','franchise_services',
+        'available_capital_band','proposed_start_window'
       ]::text[]),
       ('evidence'::text, ARRAY['available_document_types','pending_notes','compliance_questions','upload_status']::text[]),
       ('consent'::text, ARRAY['notice_version','application_processing','accuracy_declaration',
