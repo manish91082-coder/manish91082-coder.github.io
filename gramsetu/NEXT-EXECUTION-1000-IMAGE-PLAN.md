@@ -417,3 +417,14 @@ PR #47 feature head `06a37c8e6d2449d669016fd2d7450c0f054bf503` passed 182 Chromi
 The feature branch contains 66 unique 720×540 WebP staging previews. The four manual holds are KBR-01-014 (watermark), KBR-01-018 (whole block instead of cubes), MP-0166 (onion paste exact form uncertain), MP-0181 (ginger paste/pickle exact identity uncertain). No category/cross-SKU fallback. Rights-cleared, production-eligible and main-published remain zero.
 
 The historical retry trigger is disabled and paused. A fresh V31 10-SKU manifest using OPENVERSE-COMMONS-V2.7 and 10/10 SKU-form rules is configured for the V7 main-only workflow. Dispatch requires exact-main preflight and Neon credentials. Continue with main-history sync, exact-head QA, Neon OTP/RPC tests, owner acceptance and rights review. Keep production disabled.
+
+
+## 2026-12-17 synchronized PR #47 checkpoint
+
+PR #47 branch `gramsetu-parallel-delivery-20261217` is synchronized with current main `1839676b3c22fd730c07df63256f8748e64b4bed`, zero commits behind and 55 ahead. Sync commit: `4b5a68367569ee059001d4fa276ac38be6dfae50`. Synced-head browser run 50062702446 passed 182 Chromium desktop/mobile tests plus 6 WebKit tests. Normalizer/publisher run 50062702453 passed.
+
+The contact sheet has 70 normalized review outputs, including four manually held images; it is not the 66-image staging allowlist. The feature branch contains 66 exact-SKU 720×540 WebP previews, with unique paths and zero duplicate binaries. Manifest counts: 1,196 records, 66 previews, one AI concept and 1,129 pending. Normalizer: 70 outputs, 63 automatic rejects, 4 holds. Rights-cleared/production-eligible/main-published are zero.
+
+The historical auto-retry trigger stays paused/disabled. The fresh V31 10-SKU request is configured for OPENVERSE-COMMONS-V2.7 with 10/10 SKU-form rules. Current main still needs an exact-SHA V7 Code Preflight; the last green preflight was for an older main SHA. Dispatch only after that preflight and Neon credentials pass.
+
+Remaining gates: Neon OTP/RPC behavioral tests, device/screen-reader/Hindi owner acceptance, source rights review, exact-current-main V7 preflight, then bounded discovery. Keep production disabled and PR #47 draft.

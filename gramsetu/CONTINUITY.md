@@ -4643,3 +4643,34 @@ Canonical repository: `manish91082-coder/manish91082-coder.github.io`; marketpla
 4. Obtain device, screen-reader and Hindi readability owner acceptance.
 5. Review independent licensing/rights for all 66 staging previews.
 6. Dispatch only the fresh bounded V31 10-SKU canary after exact-main preflight and Neon credential gates pass.
+
+
+## 2026-12-17 synchronized PR #47 checkpoint — all code QA green
+
+Repository `manish91082-coder/manish91082-coder.github.io`; marketplace workspace `gramsetu/marketplace/`; branch `gramsetu-parallel-delivery-20261217`; synchronization commit `4b5a68367569ee059001d4fa276ac38be6dfae50`; current production main `1839676b3c22fd730c07df63256f8748e64b4bed`. PR #47 is open, draft and mergeable. Branch comparison: 55 ahead, zero behind. The synchronization merge commit preserved the feature tree and added current main as its second parent. Main itself was not changed or deployed.
+
+### Synced-head QA results
+- Browser run [50062702446](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50062702446): **182 Chromium desktop/mobile passed; 6 WebKit passed**.
+- Normalizer/publisher run [50062702453](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50062702453): SUCCESS.
+- Earlier same-tree browser/normalizer pair 50059664263 and 50059664118 also passed. The synced-head check confirms the merge-history update did not break the marketplace tree.
+
+### Image review and publication
+- The visible contact sheet is a 70-output normalization review sheet; it is not a 66-image storefront gallery. It includes the four manually held outputs.
+- 66 images are committed to the feature branch only, exact-SKU matched, 720×540 WebP, unique paths and zero duplicate binaries. Catalogue has 1,196 records; 133 source candidates; 70 normalized review outputs; 63 automatic rejects/failures; four manual holds; one AI concept held separately; 1,129 pending.
+- Full-resolution holds: `KBR-01-014` contains a red watermark and distracting decorative background; `KBR-01-018` is a whole block rather than cubes; `MP-0166` is generic puree with no verifiable onion identity; `MP-0181` is generic yellow paste with no verifiable ginger pickle/paste identity.
+- Rights-cleared=0, production-eligible=0, main-published=0. No category/cross-SKU fallback and no generic category illustration on product cards.
+
+### Backend and production governance
+- Neon dev branch `br-fancy-credit-bitdm3xt`: migrations 0001–0007 applied; force-RLS and privilege audit pass. Direct authenticated intake writes and anonymous RPC/read privileges remain denied; authenticated submission RPC is granted.
+- Zero registration intake and review event rows. Real email OTP and fictional registration RPC/idempotency behavior tests remain unexecuted because no QA mailbox is available. Production Neon untouched.
+- `production_ready=false`; public registration, KYC, organisation approval, seller activation, live stock/prices, checkout, payments, orders and fulfilment remain disabled. Owner device, screen-reader and Hindi acceptance pending.
+
+### Next execution gates
+1. Complete authorized Neon Auth email OTP and fictional registration RPC behavioral tests, including idempotency and applicant/reviewer access boundaries.
+2. Obtain physical Android/iOS, TalkBack/VoiceOver and Hindi readability owner acceptance.
+3. Complete source-rights review for all 66 staging previews.
+4. Run V7 Code Preflight on exact current main `1839676b3c22fd730c07df63256f8748e64b4bed`; the latest successful preflight is on older SHA `53f8911ed79eb090e0bde502dd96006e2f5c8ad4` and is not current approval.
+5. After the exact-main preflight and Neon sync credentials pass, dispatch only the fresh bounded V31 10-SKU manifest with OPENVERSE-COMMONS-V2.7 and 10/10 SKU-form rules. Do not dispatch the historical paused retry trigger.
+6. Continue exact-SKU discovery for the remaining 1,062 no-source products and alternate-source recovery for retained candidate records.
+
+PR #47 remains draft. Do not merge or enable production until all remaining gates are accepted.
