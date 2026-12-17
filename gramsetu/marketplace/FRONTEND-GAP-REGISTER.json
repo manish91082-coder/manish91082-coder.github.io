@@ -1,7 +1,7 @@
 {
   "project": "GRAMSETU",
   "document_version": "frontend-gap-register/1.5",
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-17",
   "main_baseline_sha": "2d5dbd50797a4137d782c0c2cc7df3db0086e83f",
   "p2_007_branch": "gramsetu-marketplace-p2-007-provenance-v1",
   "p2_007_pr": 7,
@@ -43,14 +43,7 @@
     "seller_photo_verified_images": 0,
     "production_eligible_images": 0
   },
-  "registration_backend_state": {
-    "migrations_0001_0003_present": true,
-    "migration_0004": "PROPOSED_NOT_APPLIED",
-    "authenticated_intake_api": "NOT_CONNECTED",
-    "browser_submission": "IN_MEMORY_DRAFT_PREVIEW_ONLY",
-    "private_evidence_upload": "NOT_ENABLED",
-    "public_registration_insert_policy": "NOT_ENABLED"
-  },
+  "registration_backend_state": "DEV_STAGING_IMPLEMENTED_MIGRATIONS_0004_TO_0006_APPLIED_AUTHENTICATED_RPC_AND_GUARDS_AUDITED_PUBLIC_PRODUCTION_DISABLED",
   "gaps": [
     {
       "id": "FE-001",
@@ -104,8 +97,8 @@
       "id": "FE-007",
       "priority": "P0",
       "area": "Database hand-off",
-      "status": "DOCUMENTED_BACKEND_HANDOFF",
-      "gap": "Versioned product/SKU/listing/source/origin/media/inventory/serviceability/order model and registration contract are documented; no production API/DB writes are connected.",
+      "status": "STAGING_BACKEND_IMPLEMENTED_ON_ISOLATED_NEON_DEV_BRANCH_PRODUCTION_WRITES_DISABLED",
+      "gap": "Versioned marketplace database model remains the hand-off baseline; migrations 0004–0006 now add consented, authenticated registration intake and an allow-listed idempotent RPC on Neon dev. No production database/API/auth, real KYC files, payments or order execution.",
       "required": "Complete product/SKU/listing/source/origin/media/inventory/serviceability/order model and versioned field mappings; no DB write in frontend phase."
     },
     {
@@ -168,8 +161,8 @@
       "id": "FE-015",
       "priority": "P1",
       "area": "Image presentation",
-      "status": "PREVIEW_ONLY",
-      "gap": "584 legacy and 28 candidate images retain exact matching and rights-review labels; zero rights-cleared/seller-authentic/production-eligible assets.",
+      "status": "V2_EXACT_SKU_FAIL_CLOSED_RENDERER_AND_MANIFEST_COMMITTED_BRANCH_QA_PENDING",
+      "gap": "New consumer manifest has 133 historical exact-SKU source candidates, 1 disclosed MP-0005 AI concept, and 1,062 IMAGE_PENDING; no category/cross-SKU fallback. Fresh OCR 720x540 WebP normalization is a review artifact only and is not yet run.",
       "required": "Keep exact matches preview-only, use safe neutral placeholders if absent, do not block layout/interaction work."
     },
     {
@@ -339,7 +332,11 @@
     "Public Producer/Seller profile data remains intentionally not published until genuine user consent, identity/authority verification and human publication approval exist; do not fabricate profiles or expose local drafts.",
     "Keep the primary shared journey and separate generic roleDemo/opsDemo fixtures honestly labelled. Scoped reset/replay and preservation of DEMO-JOURNEY-001 plus Customer cart are automated regression tested.",
     "Image production gates remain closed: rights-cleared 0; seller-photo-verified 0; production-eligible 0. Category references / generated artwork are not seller photos.",
-    "No backend/API/database/Neon/auth/KYC/checkout/payment/order/courier/notification/production AI until FE-G01..FE-G14 and owner acceptance are accepted."
+    "No backend/API/database/Neon/auth/KYC/checkout/payment/order/courier/notification/production AI until FE-G01..FE-G14 and owner acceptance are accepted.",
+    "Branch QA is pending for exact-SKU image renderer v2, service worker v18, registration staging UI and image normalization workflow. Do not mark branch implementation accepted until source and deployed-origin CI pass.",
+    "Neon Auth OTP and successful fictional registration RPC submission have not yet been end-to-end tested in a real staging user session.",
+    "Image source candidates (133) carry historical source/form/brand QA flags, but fresh OCR normalization and 720x540 output binaries remain pending. Rights-cleared=0, human approved=0, production eligible=0.",
+    "No private evidence/KYC upload, production data controller/privacy approval, production auth/Data API, public registration, public profiles, live listing, payment, order or fulfilment."
   ],
   "latest_main_release": {
     "main_sha": "2d5dbd50797a4137d782c0c2cc7df3db0086e83f",
@@ -385,8 +382,8 @@
     "production_ready": false
   },
   "frontend_first_completion_charter": "gramsetu/marketplace/FRONTEND-FIRST-COMPLETION-CHARTER-v1.0.md",
-  "active_execution_branch": "main",
-  "execution_state": "ALL_AUTOMATED_FRONTEND_INCREMENTAL_RELEASES_MERGED_AND_EXACT_MAIN_SOURCE_PAGES_LIVE_ACCEPTED_FE_G13_OWNER_PHYSICAL_DEVICE_AND_SCREENREADER_SIGNOFF_PENDING_BACKEND_BLOCKED",
+  "active_execution_branch": "gramsetu-parallel-delivery-20261217",
+  "execution_state": "PARALLEL_FRONTEND_BACKEND_IMPLEMENTATION_COMMITTED_ON_ISOLATED_BRANCH_DRAFT_PR_AND_BRANCH_QA_PENDING_OWNER_ACCEPTANCE_AND_PRODUCTION_GATES_OPEN",
   "route_action_inventory": "gramsetu/marketplace/FRONTEND-ROUTE-ACTION-INVENTORY-v1.0.md",
   "owner_acceptance_checklist": "gramsetu/marketplace/OWNER-ACCEPTANCE-CHECKLIST-v1.0.md",
   "documentation_checkpoint": {
@@ -394,5 +391,81 @@
     "current_checkpoint": "FE-G13 owner physical-device, screenreader and human task acceptance",
     "docs_branch": "gramsetu-fe09-acceptance-docs-v1",
     "owner_acceptance_checklist": "gramsetu/marketplace/OWNER-ACCEPTANCE-CHECKLIST-v1.0.md"
+  },
+  "parallel_delivery_checkpoint": {
+    "as_of": "2026-12-17T11:49:00.406Z",
+    "status": "PARALLEL_IMPLEMENTATION_ACTIVE_DRAFT_BRANCH_NOT_MERGED",
+    "canonical_main_sha": "dab1eb8ed8c704e7b8c9ae028e4899ac98910f2d",
+    "feature_branch": "gramsetu-parallel-delivery-20261217",
+    "branch_head_at_checkpoint": "8a2dac96e4acc34926809f7ec501087bf63649e4",
+    "scope": "Consumer marketplace image integration, five-role registration staging backend and image normalization pipeline. Existing six-workspace/47-tab interface retained.",
+    "frontend": {
+      "exact_sku_manifest": "gramsetu/marketplace/product-image-manifest-v2.json",
+      "renderer": "gramsetu/marketplace/experience.js",
+      "styling": "gramsetu/marketplace/experience.css",
+      "service_worker": "gramsetu/marketplace/sw.js",
+      "policy": "Exact product ID/source ID match only; no category/cross-SKU fallback; pending state when no exact source; AI concept disclosure outside the image.",
+      "tests": "E2E rewritten for 133 exact, 1 concept and 1,062 pending; branch run pending.",
+      "status": "IMPLEMENTED_ON_FEATURE_BRANCH_NOT_YET_QA_ACCEPTED"
+    },
+    "backend": {
+      "neon_project_id": "wild-glitter-21378769",
+      "development_branch_id": "br-fancy-credit-bitdm3xt",
+      "auth": "Neon Auth email/password + OTP verification, dev branch only.",
+      "data_api": "Active for marketplace schema on development branch only; no production/main Data API configuration changed.",
+      "migrations": [
+        "0001",
+        "0002",
+        "0003",
+        "0004",
+        "0005",
+        "0006"
+      ],
+      "registration_rpc": "marketplace.submit_registration",
+      "security": "SECURITY DEFINER with fixed search_path; auth.uid caller check; version/type/consent/size/allowlist/idempotency validation; audit event; no direct authenticated table INSERT/UPDATE/DELETE; anonymous RPC denied.",
+      "staging_ui": "Only when ?gs_backend=staging on the exact GitHub Pages marketplace host; ordinary public URL remains preview-only.",
+      "test": "Migration and privilege audits pass; unauthenticated RPC returns AUTH_REQUIRED; no real test user/form submission completed yet.",
+      "status": "DEV_BACKEND_SCHEMA_AND_RPC_IMPLEMENTED_STAGING_UI_WIRED_END_TO_END_TEST_PENDING"
+    },
+    "images": {
+      "total_products": 1196,
+      "exact_sku_sources": 133,
+      "ai_generated_concepts": 1,
+      "image_pending": 1062,
+      "unique_exact_source_paths": 133,
+      "duplicate_exact_source_paths": 0,
+      "display_frame": "720x540 / 4:3 / WebP / contain",
+      "normalized_binaries": 0,
+      "normalization_worker": "scripts/gramsetu_normalize_product_images_v1.py",
+      "workflow": ".github/workflows/gramsetu-product-image-normalization.yml",
+      "source_metadata_qa": "Historical manifest flags PASS; fresh OCR and output validation still pending.",
+      "rights_cleared": 0,
+      "human_visual_approved": 0,
+      "production_eligible": 0,
+      "published": 0
+    },
+    "governance": {
+      "production_ready": false,
+      "public_registration": false,
+      "private_kyc_upload": false,
+      "real_seller_or_producer_approval": false,
+      "live_price_inventory_checkout_payment_orders_courier": false,
+      "public_profiles": false,
+      "source_rights_and_human_visual_approval_required": true
+    },
+    "qa": {
+      "baseline_main_pages_run": 49998191947,
+      "baseline_main_neon_public_read_run": 49998193718,
+      "baseline_main_live_browser_run": 49998193666,
+      "baseline_result": "SUCCESS on main SHA dab1eb8; these are baseline checks only, not branch acceptance.",
+      "branch_qa": "PENDING_PULL_REQUEST"
+    },
+    "next_execution": [
+      "Run the draft PR source, desktop/mobile browser, accessibility, service-worker/offline and new normalization workflow checks.",
+      "Inspect the OCR-gated 720x540 WebP artifacts and reject every text/logo/watermark/packaging-text or product-form mismatch.",
+      "Only after a reviewed exact-SKU output is approved, choose a publication channel and preserve source rights metadata; do not auto-publish.",
+      "Complete real Neon Auth email-OTP test-account sign-up and registration RPC submission using fictional details, then verify applicant-only read and reviewer permissions.",
+      "Keep all production commerce, public registration, KYC uploads, seller activation and payments disabled until legal, security and owner acceptance gates pass."
+    ]
   }
 }
