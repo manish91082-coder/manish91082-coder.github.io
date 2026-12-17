@@ -1831,3 +1831,22 @@ Correction:
 - Extended the E2E contract test to enforce request-token invalidation and user-ID matching.
 
 This patch changes only the client-side read-only status cache lifecycle; it does not change any database record, permission, role, status, production resource or submitted application. New exact-head browser and image QA required before promoting the stable staging alias.
+
+
+## MP district/block dependency rendering fix — 18 December 2026
+
+The previous browser QA run `50130639406` completed SUCCESS, but Playwright reported one first-attempt mobile failure in the all-five-role matrix; retry passed. Artifact inspection exposed the specific problem: Partner step 3 had Ujjain selected but the required `block_or_tehsil` selector contained only its placeholder. This could prevent a real applicant from progressing if the public form rendered before the official MP administrative master completed loading.
+
+Root cause:
+- `app.js` fires `gramsetu:catalogue-ready` when the catalogue loads.
+- `experience.js` could render the public registration wizard as soon as the catalogue was ready, while the independent `mp-administrative-master-v1.json` request was still pending.
+- `renderPublicRegistration()` cached its rendered key using only application type and product id. When the LGD master later loaded, the same key caused an early return, so the existing form never rebuilt its district-dependent block options.
+- The LGD master is correct: 55 districts, 313 blocks, 445 sub-districts; Ujjain has 6 blocks (Badnagar, Ghatiya, Khacharod, Mahidpur, Tarana, Ujjain).
+
+Fix:
+- Public registration now renders a deterministic loading state and does not construct the form until the validated MP master is ready. If the master fetch fails, the form remains safely blocked and shows a retry action; it never silently presents an empty required block list.
+- Producer, Seller, Partner/Delivery and Franchise workspace application routes also show the same master-data gate until the LGD data is available.
+- The public form render key now includes the master schema version, preventing stale rendered forms when the administrative master changes.
+- Added Playwright regression that deliberately delays the MP master request, verifies the wizard is not rendered while pending, then confirms the six Ujjain block options and a successful block selection.
+
+This preserves the applicant's previously submitted Neon record and only fixes future registration rendering. It does not relax required-field validation or permit free-text/unchecked administrative geography.

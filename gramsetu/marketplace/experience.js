@@ -2762,7 +2762,24 @@ function renderRoleDemo(role,sub,district,region,recs) {
       var warningMarkup = state.dataWarnings && state.dataWarnings.length
         ? '<div class="gs-image-warning" data-testid="workspace-data-warning" role="status">कुछ optional reference / image-review data अभी उपलब्ध नहीं है: ' + esc(state.dataWarnings.join(", ")) + '. मुख्य catalogue और बाकी workspace काम जारी है। Connection लौटने पर पेज refresh करें।</div>'
         : "";
-      host.innerHTML = warningMarkup + rolePage(role, sub);
+      var needsMpRegistrationMaster =
+        (role === "producer" && (sub === "profile" || sub === "application")) ||
+        (role === "seller" && sub === "application") ||
+        (role === "partner" && (sub === "application" || sub === "delivery-application")) ||
+        (role === "franchise" && sub === "application");
+      if (needsMpRegistrationMaster && !state.mpMaster) {
+        var mpMasterUnavailable = (state.dataWarnings || []).indexOf("MP administrative master") >= 0;
+        host.innerHTML = warningMarkup + '<section class="gs-card gs-registration-master-gate" data-testid="' +
+          (mpMasterUnavailable ? "registration-master-unavailable" : "registration-master-loading") +
+          '" role="' + (mpMasterUnavailable ? "alert" : "status") + '"><p class="gs-kicker">MP ADMINISTRATIVE DIRECTORY · LGD</p><h3>' +
+          (mpMasterUnavailable ? "जिला और ब्लॉक सूची उपलब्ध नहीं है" : "जिला और ब्लॉक की आधिकारिक सूची लोड हो रही है") +
+          '</h3><p>' +
+          (mpMasterUnavailable ? "सही प्रशासनिक विकल्पों के बिना आवेदन आगे नहीं बढ़ेगा। सूची फिर लोड करने के लिए retry करें।" : "Producer / Seller / Partner / Franchise आवेदन तभी खुलेगा जब आधिकारिक जिला, विकासखंड और तहसील master पूरी तरह उपलब्ध हो।") +
+          '</p>' + (mpMasterUnavailable ? '<button type="button" class="gs-action primary" data-action="retry-catalogue">Master data फिर लोड करें</button>' : '') +
+          '</section>';
+      } else {
+        host.innerHTML = warningMarkup + rolePage(role, sub);
+      }
     } catch (error) {
       window.__gsExperienceRenderErrors = window.__gsExperienceRenderErrors || [];
       window.__gsExperienceRenderErrors.push({ role: role, sub: sub, message: String(error && error.message || error) });
@@ -2788,7 +2805,24 @@ function renderRoleDemo(role,sub,district,region,recs) {
       division: record.category_group || "विभाग दर्ज नहीं",
       locality: record.district || "स्थान दर्ज नहीं"
     } : null;
-    var renderedKey = kind + "|" + (productContext ? productContext.id : "");
+    var productKey = kind + "|" + (productContext ? productContext.id : "");
+    if (!state.mpMaster) {
+      var masterUnavailable = (state.dataWarnings || []).indexOf("MP administrative master") >= 0;
+      var pendingKey = productKey + "|MP_MASTER_" + (masterUnavailable ? "UNAVAILABLE" : "LOADING");
+      if (host.getAttribute("data-rendered") !== pendingKey) {
+        host.innerHTML = '<section class="gs-card gs-registration-master-gate" data-testid="' +
+          (masterUnavailable ? "registration-master-unavailable" : "registration-master-loading") +
+          '" role="' + (masterUnavailable ? "alert" : "status") + '"><p class="gs-kicker">MP ADMINISTRATIVE DIRECTORY · LGD</p><h3>' +
+          (masterUnavailable ? "जिला और ब्लॉक सूची उपलब्ध नहीं है" : "जिला और ब्लॉक की आधिकारिक सूची लोड हो रही है") +
+          '</h3><p>' +
+          (masterUnavailable ? "सही प्रशासनिक विकल्पों के बिना आवेदन आगे नहीं बढ़ेगा। सूची फिर लोड करने के लिए retry करें।" : "आवेदन खुलने से पहले आधिकारिक जिला, विकासखंड और तहसील master data सत्यापित की जा रही है।") +
+          '</p>' + (masterUnavailable ? '<button type="button" class="gs-action primary" data-action="retry-catalogue">Master data फिर लोड करें</button>' : '') +
+          '</section>';
+        host.setAttribute("data-rendered", pendingKey);
+      }
+      return;
+    }
+    var renderedKey = productKey + "|" + (state.mpMaster.schema_version || "MP_MASTER_READY");
     if (host.getAttribute("data-rendered") === renderedKey) return;
     host.innerHTML = renderRegistrationWizard(kind, districts(), "public", productContext);
     host.setAttribute("data-rendered", renderedKey);

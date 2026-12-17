@@ -2038,3 +2038,9 @@
 .gs-staging-applications-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #e8eee9;padding-top:9px}
 .gs-staging-applications-foot .gs-muted{font-size:10px;line-height:1.4}
 @media(max-width:600px){.gs-staging-applications{padding:12px}.gs-staging-applications-head,.gs-staging-applications-foot{align-items:stretch;flex-direction:column}.gs-staging-applications-head .gs-action,.gs-staging-applications-foot .gs-action{width:100%}.gs-staging-application-main{align-items:flex-start;flex-direction:column}}
+
+
+/* Registration forms wait for the authoritative MP LGD directory before exposing dependent selects. */
+.gs-registration-master-gate{display:grid;gap:8px;margin:12px 0;padding:20px;border:1px solid rgba(23,63,107,.16);border-radius:16px;background:#fbfdfb}
+.gs-registration-master-gate h3{margin:0;color:#173f6b;font-size:17px}
+.gs-registration-master-gate p{margin:0;color:#596a62;font-size:12px;line-height:1.55}

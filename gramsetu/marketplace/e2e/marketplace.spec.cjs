@@ -2041,6 +2041,30 @@ test("Neon staging Auth uses native Better Auth email-verification semantics", a
 });
 
 
+
+test("public application waits for the official MP master and populates Ujjain block choices", async ({ page }) => {
+  await page.route("**/mp-administrative-master-v1.json", async route => {
+    await new Promise(resolve => setTimeout(resolve, 900));
+    await route.continue();
+  });
+  await page.goto("./#/apply/partner");
+  await expect(page.locator('[data-testid="registration-master-loading"]')).toBeVisible();
+  await expect(page.locator('form[data-gs-registration="partner"]')).toHaveCount(0);
+
+  const form = page.locator('form[data-gs-registration="partner"]');
+  await expect(form).toBeVisible({ timeout:15000 });
+  const district = form.locator('[name="district"]');
+  await expect(district).toHaveValue("Ujjain");
+  const blocks = form.locator('[name="block_or_tehsil"]');
+  await expect(blocks.locator("option")).toHaveCount(7);
+  for (const blockName of ["Badnagar","Ghatiya","Khacharod","Mahidpur","Tarana","Ujjain"]) {
+    await expect(blocks.locator('option[value="' + blockName + '"]')).toHaveCount(1);
+  }
+  await blocks.selectOption("Ghatiya");
+  await expect(blocks).toHaveValue("Ghatiya");
+  await form.locator('[name="subdistrict"]').selectOption({index:1});
+});
+
 test("staging registration drafts autosave per account, restore step state, and demo-fill without accepting consent", async ({ page }) => {
   await page.addInitScript(() => {
     window.__gsRegistrationDraftTestScope = "playwright-staging-user";
