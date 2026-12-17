@@ -1,0 +1,53 @@
+name: GramSetu Exact-SKU Image Normalization Review
+
+on:
+  pull_request:
+    paths:
+      - "gramsetu/marketplace/product-image-manifest-v2.json"
+      - "scripts/gramsetu_normalize_product_images_v1.py"
+      - "scripts/test_gramsetu_normalize_product_images_v1.py"
+      - ".github/workflows/gramsetu-product-image-normalization.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  normalize-for-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout exact reviewed commit
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install image decoder and OCR engines
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng tesseract-ocr-hin
+          python -m pip install --upgrade pip
+          python -m pip install Pillow pytesseract
+
+      - name: Validate exact-SKU manifest and normalizer
+        run: python scripts/test_gramsetu_normalize_product_images_v1.py
+
+      - name: Normalize exact-SKU sources for private review only
+        run: |
+          python scripts/gramsetu_normalize_product_images_v1.py \
+            --manifest gramsetu/marketplace/product-image-manifest-v2.json \
+            --output-dir artifacts/gramsetu-normalized-images \
+            --report artifacts/gramsetu-image-normalization-report.json
+
+      - name: Upload review-only evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: gramsetu-normalized-images-review-${{ github.run_id }}
+          path: |
+            artifacts/gramsetu-normalized-images/
+            artifacts/gramsetu-image-normalization-report.json
+          if-no-files-found: warn
+          retention-days: 3
