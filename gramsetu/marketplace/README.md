@@ -372,3 +372,10 @@ This section supersedes older execution notes that predate the shared journey an
 - Then FE-05 Partner/Delivery + Franchise, FE-06 Operations/Admin, FE-07 route/control matrix, FE-08 accessibility/offline/slow-network and human-condition validation, FE-09 owner acceptance.
 - Five registration journeys; MP LGD 55 districts / 313 blocks / 445 sub-districts; 17 public/dynamic route families. Frontend completion remains unaccepted; `production_ready=false`.
 - Do not start backend/API/database/auth/real KYC/live price/stock/serviceability/orders/payments/refunds/notifications/courier or production AI until FE-G01..FE-G14 are accepted. Preserve `gramsetu/index.html` and V7 image-operations workflows.
+
+
+## Parallel delivery update — 17 December 2026
+
+The historic frontend-first restriction above is superseded only for the new isolated development increment. Frontend image work and the Neon registration backend now proceed in parallel on `gramsetu-parallel-delivery-20261217`; `main` remains unchanged. Neon migrations 0004–0006 are applied only to `marketplace-schema-dev`. The optional registration flow appears only under `?gs_backend=staging` on the exact marketplace route and accepts fictional test data only. The ordinary public experience remains preview-only.
+
+Product cards use `product-image-manifest-v2.json`: 133 exact-SKU source candidates, 1 disclosed AI concept and 1,062 image-pending records. Category/cross-SKU image fallback is disabled for product cards. The intended image output is 720×540 WebP (4:3), but normalized binary outputs and OCR review remain pending. No image has been newly rights-cleared or production-approved. Keep `production_ready=false`.
