@@ -259,3 +259,45 @@ Strategy: `OPENVERSE-COMMONS-V2.6`; 50 unique SKUs; all 50 selected-scope record
 4. Complete the single-SKU manifest-to-storefront path, live Desktop/Mobile image decode and service-worker offline/cache acceptance.
 5. Only after that path passes, select a fresh immutable 10-SKU cohort with zero prior candidates/media assets, 100% V7 SKU-form rule coverage and no overlap/rejected-source reuse.
 6. Continue Hindi descriptions: 1,185 research-pending, 2 needs-review, nine source-backed. Keep rights-cleared, seller-photo-verified and production-eligible counts at zero. Keep `production_ready=false`.
+
+
+## 12. V31 fresh zero-history discovery completed — 17 December 2026
+
+### Frozen scope and execution
+- Manifest: `gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V31-10SKU-20261217.json`.
+- Strategy: `OPENVERSE-COMMONS-V2.7`; fail-closed rules: `SKU-FORM-GATES-v7`, 101 explicit SKU rules.
+- Cohort: CRAFT-0025, CRAFT-0026, CRAFT-0042, CRAFT-0016, CRAFT-0008, MP-0001, MP-0034, KBR-02-002, KBR-02-003 and KBR-02-014.
+- All ten were selected only after live Neon main, candidate/media-assets/selected-scope history, old V8–V16 scopes and the retry attempt ledger were reconciled. The prepared V2.6 50-SKU manifest was excluded because its IDs had candidate history.
+- Exact-main preflight passed; factory run 49988791608 completed 10/10 shards, 0 failures, 0 missing.
+
+### Reconciled outcome
+- One retained CRAFT-0016 Chanderi saree candidate; nine SKUs returned NO_CLEAN_MATCH.
+- CRAFT-0016 source was an IndiaMART listing. Brand and product-form status remain PENDING; rights remain UNKNOWN; human approval false. No creator/licence information was captured.
+- The converted WebP exists only in a short-lived Actions review artifact. The guessed GitHub Pages image URL returns 404. The candidate is not a public image and is not embedded in the consumer catalogue.
+- The run's root `published` field is the historical candidate collection. The V31 results record was corrected to set the item-level `published=false`, with explicit metadata-only publication status. Review gallery has zero public binaries and zero consumer catalogue embeds.
+- Pages deployment 49989174135 succeeded for the metadata-only gallery/status commit. Newer live browser QA for the publication-integrity correction must be checked independently; do not reuse older 34/34 results as proof for the new SHA.
+
+### Neon state
+- Queue remains 1,196 rows: 1,195 PENDING_DISCOVERY, one MP-0005 STORED_IN_NEON concept, zero PUBLISHED_TO_MARKETPLACE, zero non-null published_at.
+- V31 added no media-assets rows and no product object URL/published timestamp.
+- Candidate IDs 4508 and 4509 exist for CRAFT-0016. One has a `source:` pseudo-object key; the other has a GitHub Pages key/URL that returns 404. This is an acknowledged integrity defect. No direct Neon mutation was performed; exact two-row correction requires explicit scoped approval.
+- Existing media-assets ledger remains 102 preview_only rows, all rights PENDING_REVIEW, zero rights PASS.
+
+### V7 integrity correction
+- Final sync now uses source URL identity rather than inventing a Pages URL, leaves public_object_key NULL for review-only binaries, and counts only Git-tracked public images.
+- Shard sync no longer writes `source:<url>` as an object key.
+- Aggregate semantics now explicitly distinguish metadata-record publication from public binary publication: item-level published=false, metadata_record_published=true, public image URL null, public_gallery_image=false, consumer_catalogue_embedded=false.
+- Regression tests validate these rules. Exact commits: `d9c0a0e018652197ac0fa92c4c60319bf02c1358`, `398774d9003fea1358d6eb20b632f955956e168b`, `35d01dcfd25c2d6afe8b3eb1de0582f4a58b1661`, `8b3b83677a8f81af46f43a185d0434641dd4b507`.
+
+### Next execution order
+1. Confirm exact-main V7 code preflight and deployed-origin live browser QA for the publication-integrity patch.
+2. Review CRAFT-0016 full-resolution image and exact product form; independently verify image rights or obtain written commercial permission. Keep pending until all gates pass.
+3. Correct CRAFT-0016 Neon candidate rows 4508/4509 only with scoped approval; do not set queue object key, public URL or published_at.
+4. Keep the other nine V31 SKUs pending. Their attempt budget is consumed; do not retry the same sources or recycle evidence.
+5. Do not resume the autonomous retry dispatcher. Select any future cohort only from current live zero-history candidates with 100% explicit SKU-form rule coverage and an immutable manifest.
+6. Keep Hindi description research active: 9 source-backed, 2 needs-review, 1,185 research-pending. Maintain product-specific source citations and avoid invented local-origin/seller claims.
+7. Preserve MP-0005 as a disclosed AI concept. Do not claim Chinnor cultivar or seller/lot proof.
+8. Keep production-eligible, rights-cleared and published product images at zero until independent source, pixel, permission and human-approval gates pass. Keep `production_ready=false`.
+
+### Counting contract reminder
+A search result, remote candidate, converted WebP, metadata review record, GitHub Actions artifact, Git-tracked preview and Neon object are different states. Never count one state as another. Only a verified, publicly reachable, correctly mapped asset with evidence and required approvals can proceed to a consumer catalogue binding; no V31 result reached that state.
