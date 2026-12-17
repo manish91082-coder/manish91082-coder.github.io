@@ -53,6 +53,8 @@ def main():
     for required in [
         "lang=\"eng+hin\"",
         "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
+        "independent_passes",
+        "metadata_keys = [key for key in (\"exif\", \"xmp\", \"icc_profile\")",
         "ImageOps.contain",
         "canvas = Image.new(\"RGB\", (WIDTH, HEIGHT), (255, 255, 255))",
         "publicly_published\": False",
