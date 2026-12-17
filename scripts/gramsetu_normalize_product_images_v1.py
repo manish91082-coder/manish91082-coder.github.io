@@ -142,6 +142,42 @@ def normalize_one(record: dict[str, Any], repo_root: Path, output_dir: Path) -> 
         return {"product_id": sku, "status": "REJECTED_SOURCE_BYTE_LIMIT", "source_bytes": len(raw)}
     source_sha = sha256(raw)
 
+    # Idempotency guard: already-published staging previews are not re-OCR'd or
+    # re-encoded. Verify their immutable SHA-256, format, dimensions and exact
+    # feature-branch path, then reuse the existing binary as prior reviewed output.
+    if media.get("normalization_status") == "NORMALIZED_720X540_WEBP":
+        expected_path = f"gramsetu/marketplace/product-images/{sku}.webp"
+        if path_text != expected_path or media.get("publication_scope") != "FEATURE_BRANCH_STAGING_PREVIEW_ONLY":
+            return {"product_id": sku, "status": "REJECTED_ALREADY_NORMALIZED_PATH_OR_SCOPE"}
+        if media.get("normalization_sha256") != source_sha:
+            return {"product_id": sku, "status": "REJECTED_ALREADY_NORMALIZED_SHA_MISMATCH", "source_sha256": source_sha}
+        try:
+            with Image.open(source_path) as existing:
+                existing.load()
+                if str(existing.format or "").upper() != "WEBP" or existing.size != (WIDTH, HEIGHT):
+                    return {"product_id": sku, "status": "REJECTED_ALREADY_NORMALIZED_FRAME_OR_FORMAT"}
+        except Exception as error:
+            return {"product_id": sku, "status": "REJECTED_ALREADY_NORMALIZED_DECODE_ERROR", "error": f"{type(error).__name__}: {error}"[:300]}
+        return {
+            "product_id": sku,
+            "product_name": record.get("product_name"),
+            "status": "ALREADY_NORMALIZED_REVIEW_ARTIFACT",
+            "source_path": path_text,
+            "source_sha256": source_sha,
+            "output_path": path_text,
+            "output_sha256": source_sha,
+            "output_bytes": len(raw),
+            "width": WIDTH,
+            "height": HEIGHT,
+            "mime_type": "image/webp",
+            "ocr_tokens": [],
+            "human_visual_review": "PENDING",
+            "rights_status": "PENDING",
+            "production_eligible": False,
+            "publicly_published": False,
+            "reused_existing_output": True,
+        }
+
     try:
         with Image.open(source_path) as opened:
             opened.load()
@@ -342,7 +378,7 @@ def main() -> int:
         "summary": {
             "records": len(records),
             "exact_source_candidates": sum(1 for item in records if item.get("image_kind") == "EXACT_SKU_PHOTO_PREVIEW" or item.get("image_candidate")),
-            "normalized_outputs": counts.get("NORMALIZED_REVIEW_ARTIFACT", 0),
+            "normalized_outputs": counts.get("NORMALIZED_REVIEW_ARTIFACT", 0) + counts.get("ALREADY_NORMALIZED_REVIEW_ARTIFACT", 0),
             "rejected_or_failed": sum(value for key, value in counts.items() if key.startswith("REJECTED_")),
             "image_pending": sum(1 for item in records if item.get("image_kind") == "NONE"),
             "ai_concepts_held": counts.get("SKIPPED_AI_CONCEPT_REQUIRES_SEPARATE_VISUAL_REVIEW", 0),

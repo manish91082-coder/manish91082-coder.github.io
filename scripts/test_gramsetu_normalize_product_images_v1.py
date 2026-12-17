@@ -4,6 +4,8 @@ import ast
 import importlib.util
 import json
 import sys
+import tempfile
+from hashlib import sha256
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -62,6 +64,37 @@ def main():
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
+
+    # Re-running the worker over an existing staging image must verify and reuse
+    # the immutable WebP, not OCR/resize it a second time.
+    with tempfile.TemporaryDirectory() as temporary:
+        repo = Path(temporary)
+        published = repo / "gramsetu/marketplace/product-images/TEST-0001.webp"
+        published.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (720, 540), (255, 255, 255)).save(published, format="WEBP", quality=90)
+        published_bytes = published.read_bytes()
+        published_sha = sha256(published_bytes).hexdigest()
+        media = {
+            "repository_path": "gramsetu/marketplace/product-images/TEST-0001.webp",
+            "source_product_id": "TEST-0001",
+            "match_type": "INDEX_EXACT_SKU",
+            "brand_qa": "PASS",
+            "product_form_qa": "PASS",
+            "visible_text_or_brand": False,
+            "normalization_status": "NORMALIZED_720X540_WEBP",
+            "normalization_sha256": published_sha,
+            "normalization_width": 720,
+            "normalization_height": 540,
+            "publication_scope": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY",
+        }
+        row = {"product_id": "TEST-0001", "product_name": "Test product", "image_kind": "EXACT_SKU_PHOTO_PREVIEW", "image": media}
+        reused = module.normalize_one(row, repo, repo / "artifacts")
+        assert reused["status"] == "ALREADY_NORMALIZED_REVIEW_ARTIFACT", reused
+        assert reused["output_sha256"] == published_sha
+        assert not (repo / "artifacts").exists(), "Existing output must not be re-encoded."
+        broken = {**row, "image": {**media, "normalization_sha256": "0" * 64}}
+        rejected = module.normalize_one(broken, repo, repo / "artifacts")
+        assert rejected["status"] == "REJECTED_ALREADY_NORMALIZED_SHA_MISMATCH", rejected
 
     # Product-only blank artwork must not become a false OCR rejection.
     clean = Image.new("RGB", (720, 540), (255, 255, 255))

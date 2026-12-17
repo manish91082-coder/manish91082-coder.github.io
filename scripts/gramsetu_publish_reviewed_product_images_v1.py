@@ -58,9 +58,19 @@ def main() -> int:
         if sku not in manifest_by_id or sku not in report_by_id:
             raise SystemExit(f"Allowlisted SKU missing from manifest/report: {sku}")
         result = report_by_id[sku]
-        if result.get("status") != "NORMALIZED_REVIEW_ARTIFACT":
-            raise SystemExit(f"Allowlisted SKU did not pass OCR/normalization: {sku}: {result.get('status')}")
-        source = output_root / f"{sku}.webp"
+        record = manifest_by_id[sku]
+        prior = record.get("image") or record.get("image_candidate") or {}
+        already_normalized = result.get("status") == "ALREADY_NORMALIZED_REVIEW_ARTIFACT"
+        if already_normalized:
+            source = (repo_root / str(result.get("output_path") or "")).resolve()
+            try:
+                source.relative_to(repo_root)
+            except ValueError:
+                raise SystemExit(f"Previously normalized image path escapes repository: {sku}")
+        else:
+            if result.get("status") != "NORMALIZED_REVIEW_ARTIFACT":
+                raise SystemExit(f"Allowlisted SKU did not pass OCR/normalization: {sku}: {result.get('status')}")
+            source = output_root / f"{sku}.webp"
         if not source.is_file():
             raise SystemExit(f"Normalized output missing for {sku}")
         raw = source.read_bytes()
@@ -72,10 +82,12 @@ def main() -> int:
             image.load()
             if image.format != "WEBP" or image.size != (720, 540):
                 raise SystemExit(f"Invalid format/frame for {sku}: {image.format} {image.size}")
-        shutil.copyfile(source, target_root / f"{sku}.webp")
+        if already_normalized:
+            if digest != prior.get("normalization_sha256") or digest != result.get("output_sha256"):
+                raise SystemExit(f"Previously normalized image SHA-256 mismatch: {sku}")
+        else:
+            shutil.copyfile(source, target_root / f"{sku}.webp")
 
-        record = manifest_by_id[sku]
-        prior = record.get("image") or record.get("image_candidate") or {}
         if prior.get("source_product_id") != sku or prior.get("visible_text_or_brand") is not False:
             raise SystemExit(f"Exact SKU or visible-text source gate failed: {sku}")
         record["image"] = {
