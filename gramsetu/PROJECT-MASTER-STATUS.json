@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.43",
+  "status_version": "0.5.44",
   "status_date": "2026-12-17",
-  "overall_status": "PR47_EXACT_HEAD_188_BROWSER_CHECKS_PASS; EXACT_HEAD_IMAGE_NORMALIZER_PASS; FRONTEND_BACKEND_PARALLEL_EXECUTION; NEON_DEV_AUTH_DATA_API_VERIFIED; REAL_OTP_PENDING_PREVIEW_LOGIN_CONNECTION; VERCEL_HOBBY_PREVIEW_AUTH_BLOCKED; PRODUCTION_READY_FALSE",
+  "overall_status": "PR47_HEAD_91CDE54_PLAYWRIGHT_188_PASS; VERCEL_HOBBY_PREVIEW_READY_HTTP_200; IMAGE_NORMALIZER_PASS; NEON_DEV_ORIGIN_AND_CORS_VERIFIED; REAL_OTP_AND_REGISTRATION_E2E_OWNER_PENDING; OWNER_DEVICE_ACCEPTANCE_PENDING; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -371,9 +371,12 @@
     "102 existing Neon media-assets remain preview-only with rights_status=PENDING_REVIEW; 34 carry seller_photo_verified=true but this is not rights clearance. Rights PASS count is zero; production approval remains zero."
   ],
   "next_execution": [
-    "Parallel front end: obtain an isolated Vercel Preview URL after the owner links GitHub to Vercel; run exact deployed-origin Playwright and owner hardware/accessibility acceptance. Do not merge PR #47 until the current release gates are accepted.",
-    "Parallel backend: keep Neon marketplace-schema-dev as the only target; run genuine OTP and one fictional intake E2E after the preview URL is available; record access/idempotency/reviewer evidence.",
-    "Image track: retain the current 66 exact-SKU previews as review-only; 1,129 remain pending; no production approval or retry dispatch without exact-main preflight and existing image policy gates."
+    "Owner completes Neon Auth sign-up, OTP verification and login in the isolated staging Producer form; use only fictional data and enter credentials/OTP directly in the browser.",
+    "Verify genuine browser session restore/sign-out, fictional registration RPC submission, idempotency replay, applicant-only visibility, reviewer scope and denial cases against Neon dev.",
+    "Run deployed-origin Playwright on the stable Vercel Preview alias pinned to the current deployment SHA 91cde54; do not merge PR #47 yet.",
+    "Complete physical Android/iOS, Safari/WebKit, TalkBack/VoiceOver, keyboard/focus, contrast, Hindi/Devanagari and task-walkthrough owner acceptance.",
+    "Run exact-current-main V7 preflight and verify Neon sync credentials before any new image-factory canary; keep historical auto-retry paused.",
+    "Continue exact-SKU image source/right review only: 66 preview-only images, 1,129 pending, rights-cleared 0 and production-eligible 0."
   ],
   "decisions": [
     {
@@ -1650,11 +1653,14 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-17T14:30:53.186Z",
+  "last_updated": "2026-12-17T15:35:48.766Z",
   "next": [
-    "Parallel front end: obtain an isolated Vercel Preview URL after the owner links GitHub to Vercel; run exact deployed-origin Playwright and owner hardware/accessibility acceptance. Do not merge PR #47 until the current release gates are accepted.",
-    "Parallel backend: keep Neon marketplace-schema-dev as the only target; run genuine OTP and one fictional intake E2E after the preview URL is available; record access/idempotency/reviewer evidence.",
-    "Image track: retain the current 66 exact-SKU previews as review-only; 1,129 remain pending; no production approval or retry dispatch without exact-main preflight and existing image policy gates."
+    "Owner completes Neon Auth sign-up, OTP verification and login in the isolated staging Producer form; use only fictional data and enter credentials/OTP directly in the browser.",
+    "Verify genuine browser session restore/sign-out, fictional registration RPC submission, idempotency replay, applicant-only visibility, reviewer scope and denial cases against Neon dev.",
+    "Run deployed-origin Playwright on the stable Vercel Preview alias pinned to the current deployment SHA 91cde54; do not merge PR #47 yet.",
+    "Complete physical Android/iOS, Safari/WebKit, TalkBack/VoiceOver, keyboard/focus, contrast, Hindi/Devanagari and task-walkthrough owner acceptance.",
+    "Run exact-current-main V7 preflight and verify Neon sync credentials before any new image-factory canary; keep historical auto-retry paused.",
+    "Continue exact-SKU image source/right review only: 66 preview-only images, 1,129 pending, rights-cleared 0 and production-eligible 0."
   ],
   "pending_frontend_release": {
     "pr": 15,
@@ -2348,7 +2354,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-17T14:30:53.186Z",
+  "last_updated_at": "2026-12-17T15:35:48.766Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2457,77 +2463,86 @@
   },
   "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
   "parallel_delivery_checkpoint": {
-    "as_of": "2026-12-17T14:30:53.186Z",
+    "as_of": "2026-12-17T15:35:48.766Z",
     "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
     "feature_branch": "gramsetu-parallel-delivery-20261217",
-    "tested_application_head_sha": "d279716d1ed9d2db4c6284e4bc59f0a31f9d0555",
+    "feature_head_sha": "91cde54a425ce97bdb19792ced3847d5038a789a",
+    "tested_application_head_sha": "91cde54a425ce97bdb19792ced3847d5038a789a",
     "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
-    "branch_ahead_by_after_documentation": 81,
+    "branch_ahead_by": 84,
+    "branch_ahead_by_after_documentation": 84,
     "branch_behind_by": 0,
-    "pr": 47,
+    "pull_request": 47,
     "pr_state": "OPEN_DRAFT_MERGEABLE_NOT_MERGED",
     "qa": {
-      "browser_run": 50072165813,
-      "browser_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50072165813",
+      "browser_run": 50080259569,
+      "browser_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50080259569",
       "browser_conclusion": "SUCCESS",
       "chromium_desktop_mobile_passed": 182,
-      "chromium_duration": "6.2 minutes",
       "webkit_desktop_mobile_passed": 6,
-      "webkit_duration": "56.1 seconds",
-      "image_normalization_run": 50072165924,
-      "image_normalization_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50072165924",
-      "image_normalization_conclusion": "SUCCESS",
-      "source_live_pages_qa": "NOT_RUN_FOR_PR_BRANCH",
-      "source_live_pages_reason": "Live Pages workflow is triggered by main push or workflow_dispatch; no feature-branch deployment or dispatch was performed.",
       "total_browser_checks": 188,
-      "browser_tested_sha": "d279716d1ed9d2db4c6284e4bc59f0a31f9d0555",
-      "image_normalization_tested_sha": "d279716d1ed9d2db4c6284e4bc59f0a31f9d0555",
-      "live_preview_qa": "PENDING_VERCEL_GITHUB_LOGIN_CONNECTION"
+      "browser_tested_sha": "91cde54a425ce97bdb19792ced3847d5038a789a",
+      "browser_artifact_id": 17129136929,
+      "image_normalization_run": 50080259588,
+      "image_normalization_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50080259588",
+      "image_normalization_conclusion": "SUCCESS",
+      "image_normalization_tested_sha": "91cde54a425ce97bdb19792ced3847d5038a789a",
+      "image_review_artifact_id": 17127284522,
+      "preview_static_origin": "HTTP_200_HTML_JS_CSS_IMAGE_MANIFEST",
+      "preview_playwright": "PENDING_OWNER_ACCESSIBLE_ORIGIN_RUN",
+      "exact_main_v7_preflight": "PENDING_ON_CURRENT_MAIN_SHA"
+    },
+    "preview": {
+      "provider": "Vercel",
+      "team_plan": "Hobby",
+      "project_name": "gramsetu-qa-preview",
+      "project_id": "prj_iaSGq1LaMBesZvZILVEe1vQQK9qY",
+      "project_created": true,
+      "deployment_id": "dpl_4dTCpQrMmKA2u2Q5qXSULgYAaMRQ",
+      "deployment_state": "READY",
+      "deployment_commit_sha": "91cde54a425ce97bdb19792ced3847d5038a789a",
+      "deployment_url": "https://gramsetu-qa-preview-ak3ynobkw-manish91082-1603.vercel.app",
+      "stable_alias": "https://gramsetu-qa-preview.vercel.app",
+      "application_url": "https://gramsetu-qa-preview.vercel.app/gramsetu/marketplace/",
+      "root_directory": "gramsetu/marketplace",
+      "static_files": 86,
+      "image_files_included": 66,
+      "sso_protection": "ENABLED",
+      "owner_scoped_access": "GRANTED_TO_OWNER_AUTHORIZED_EMAIL",
+      "verified_assets": {
+        "marketplace_index_html": 200,
+        "experience_js": 200,
+        "styles_css": 200,
+        "product_image_manifest": 200,
+        "catalogue_records": 1196,
+        "exact_sku_previews": 66,
+        "pending_images": 1129
+      }
     },
     "images": {
       "catalogue_products": 1196,
       "exact_sku_source_candidates": 133,
       "normalized_review_outputs": 70,
-      "already_normalized_staging_images": 66,
-      "new_manual_review_outputs": 4,
-      "automatic_rejects_or_failures": 63,
-      "manual_visual_holds": 4,
-      "exact_sku_staging_previews": 66,
-      "unique_paths": 66,
-      "duplicate_binaries": 0,
-      "frame": "720x540 WebP, 4:3",
-      "pending_products": 1129,
-      "ai_concept_held_separately": 1,
-      "category_or_cross_sku_fallback": false,
-      "generic_category_illustrations_on_product_cards": 0,
-      "rights_cleared": 0,
-      "production_eligible": 0,
-      "published_to_main": 0,
-      "review_artifact_is_not_storefront_gallery": true,
-      "manual_holds": [
-        {
-          "sku": "KBR-01-014",
-          "reason": "Visible red watermark and distracting decorative content; excluded from the 66-image staging allowlist."
-        },
-        {
-          "sku": "KBR-01-018",
-          "reason": "Image shows a whole cottage-cheese block rather than the SKU's expected cubes; excluded."
-        },
-        {
-          "sku": "MP-0166",
-          "reason": "Generic pale puree does not establish the exact onion ingredient/form; held."
-        },
-        {
-          "sku": "MP-0181",
-          "reason": "Generic yellow paste does not establish the exact ginger pickle/paste identity; held."
-        }
-      ],
+      "staged_exact_sku_webp": 66,
+      "unique_binaries": 66,
       "rejected_or_failed": 63,
-      "unique_binaries": 66
+      "image_pending": 1129,
+      "ai_concept_held_separately": 1,
+      "manual_visual_holds": [
+        "KBR-01-014",
+        "KBR-01-018",
+        "MP-0166",
+        "MP-0181"
+      ],
+      "rights_cleared": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "publicly_published": 0,
+      "cross_sku_or_category_fallback": false
     },
     "backend": {
       "neon_project": "wild-glitter-21378769",
-      "dev_branch": "br-fancy-credit-bitdm3xt",
+      "development_branch": "br-fancy-credit-bitdm3xt",
       "migrations_applied": [
         "0001",
         "0002",
@@ -2537,80 +2552,64 @@
         "0006",
         "0007"
       ],
-      "registration_intakes": 0,
-      "registration_review_events": 0,
-      "registration_audit_events": 0,
-      "rls_enabled_on_both_registration_tables": true,
-      "force_rls_on_both_registration_tables": true,
-      "authenticated_select_intake": true,
-      "authenticated_direct_insert_update_delete": false,
-      "authenticated_submit_rpc_execute": true,
-      "anonymous_select_insert_intake": false,
-      "anonymous_submit_rpc_execute": false,
-      "email_otp_roundtrip": "PENDING_PREVIEW_DEPLOYMENT_AND_OWNER_BROWSER_VERIFICATION",
-      "fictional_registration_rpc_roundtrip": "PENDING_REAL_AUTH_SESSION",
-      "production_branch_untouched": true,
-      "rollback_only_synthetic_behavioral_test": "PASS_POSITIVE_AND_NEGATIVE",
-      "auth_target_verified": true,
+      "auth_enabled": true,
+      "required_email_otp": true,
       "data_api_active": true,
-      "trusted_origin": "https://manish91082-coder.github.io",
-      "otp_method": "email OTP",
-      "mailbox_authorized_by_owner": true
+      "data_api_exposed_schemas": [
+        "marketplace"
+      ],
+      "trusted_origins": [
+        "https://manish91082-coder.github.io",
+        "https://gramsetu-qa-preview.vercel.app",
+        "https://gramsetu-qa-preview-jztvkorbp-manish91082-1603.vercel.app"
+      ],
+      "cors_origins": [
+        "https://manish91082-coder.github.io",
+        "https://gramsetu-qa-preview.vercel.app",
+        "https://gramsetu-qa-preview-jztvkorbp-manish91082-1603.vercel.app"
+      ],
+      "rls_enabled_and_forced": true,
+      "authenticated_direct_intake_writes": false,
+      "authenticated_submit_rpc": true,
+      "anonymous_read_and_submit_denied": true,
+      "rollback_only_positive_negative_rpc_rls_tests": "PASS",
+      "persistent_synthetic_rows": 0,
+      "real_otp_roundtrip": "PENDING_OWNER_BROWSER_ACTION",
+      "fictional_registration_submission": "PENDING_REAL_AUTH_SESSION",
+      "production_branch_touched": false
     },
     "governance": {
       "production_ready": false,
+      "main_unchanged": true,
+      "pr_merge_allowed": false,
       "public_registration": false,
-      "private_kyc": false,
+      "kyc_upload": false,
       "public_profiles": false,
-      "producer_or_seller_activation": false,
+      "seller_activation": false,
       "live_stock_prices_checkout_payments_orders_fulfilment": false,
-      "merge_allowed": false
+      "v7_retry_dispatcher": "PAUSED"
     },
     "next_actions": [
-      "Owner connects the GitHub account in Vercel Account Settings > Authentication > Login Connections so a Hobby-tier preview project can link this repository.",
-      "Create a separate Vercel Preview project rooted at gramsetu/marketplace and deploy the exact PR #47 feature head; do not route it to the production domain.",
-      "Allow-list only the exact preview hostname in the staging guard and Neon Auth trusted origins; run deployed-origin Playwright and real owner browser checks.",
-      "Use the owner-authorized QA mailbox for a real Neon email OTP entered by the owner in the staging page; never place OTP or passwords in GitHub or chat.",
-      "Run a fictional registration submission, idempotency replay, applicant-only visibility and reviewer-scope verification on Neon dev, then record the result.",
-      "Complete physical Android/iOS, keyboard/focus, TalkBack/VoiceOver, Hindi/Devanagari and owner task acceptance.",
-      "Keep 66 exact-SKU images review-only, 1,129 pending, rights cleared 0 and production eligible 0; continue only source-matched/right-cleared review."
-    ],
-    "latest_pr_validation": {
-      "successful_browser_run": 50072165813,
-      "browser_result": "SUCCESS_182_CHROMIUM_DESKTOP_MOBILE_PLUS_6_WEBKIT",
-      "browser_tested_head": "d279716d1ed9d2db4c6284e4bc59f0a31f9d0555",
-      "normalizer_run": 50072165924,
-      "normalizer_result": "SUCCESS_70_REVIEW_OUTPUTS_66_EXISTING_PLUS_4_REVIEW_ONLY",
-      "normalizer_tested_head": "d279716d1ed9d2db4c6284e4bc59f0a31f9d0555",
-      "current_main_v7_preflight": "PENDING_EXACT_CURRENT_MAIN_SHA",
-      "previous_green_preflight_run": 49990477356,
-      "previous_green_preflight_sha": "b1ed7dd245bce4149531119a9356044e794d2e60",
-      "retry_dispatcher_policy": "PAUSED_NO_AUTOMATIC_DISPATCH"
-    },
-    "branch_ahead_by": 81,
-    "latest_verified_feature_head_before_consolidation": "c455e5a8b5079ed1d07cd7e8c63f91708bd4e7b4",
-    "preview_hosting": {
-      "provider": "Vercel",
-      "team_plan": "Hobby",
-      "project_name": "gramsetu-qa-preview",
-      "project_created": false,
-      "reason": "Vercel create_git_project returned a GitHub Login Connection requirement before project creation.",
-      "owner_action": "Connect GitHub in Vercel Account Settings > Authentication > Login Connections, then retry project creation.",
-      "no_tinyfish": true
-    }
+      "Owner opens the staging Producer application link, signs up with the owner-authorized mailbox, verifies OTP directly in the browser, logs in, and submits only fictional test data.",
+      "After owner confirms login, verify session restore/sign-out, fictional registration RPC submission, idempotency replay, applicant-only read and reviewer scope on the Neon development branch.",
+      "Run deployed-origin Playwright on the stable Vercel alias after owner Preview access is confirmed; keep the deployed commit pinned to this feature head for that run.",
+      "Complete the physical Android/iOS, TalkBack/VoiceOver, Hindi/Devanagari, focus/contrast and task-walkthrough acceptance checklist.",
+      "Run V7 code preflight on exact current main SHA before any new V7 image-factory canary; keep historical retry dispatch paused.",
+      "Maintain image-rights review: all 66 exact-SKU images remain preview-only; 1,129 products remain pending."
+    ]
   },
   "owner_execution_override": {
     "date": "2026-12-17",
     "authority": "Latest explicit project-owner instruction in current conversation",
-    "directive": "Run marketplace frontend completion and isolated Neon development backend work in parallel. This supersedes older frontend-only sequencing notes, but does not waive any production, privacy, image-rights, security or owner-acceptance gate.",
+    "directive": "Run marketplace frontend completion and isolated Neon development backend work in parallel. This supersedes older frontend-only sequencing notes, but does not waive production, privacy, image-rights, security or owner-acceptance gates.",
     "tooling": {
       "tinyfish": "PROHIBITED_NOT_USED",
-      "browser_qa": "Existing GitHub Actions Playwright v1.56.1 Chromium desktop/mobile and WebKit suite",
-      "code_delivery": "GitHub connector with one atomic feature-branch commit",
+      "browser_qa": "GitHub Actions Playwright 1.56.1; exact feature head passed 182 Chromium desktop/mobile + 6 WebKit",
+      "code_delivery": "GitHub feature branch; atomic checkpoint commit",
       "backend": "Existing Neon marketplace-schema-dev branch only",
-      "preview": "Vercel Hobby preview is the selected zero-cost branch-preview fallback; project creation currently requires owner GitHub Login Connection"
+      "preview": "Vercel Hobby project gramsetu-qa-preview; READY exact-head deployment; static assets verified HTTP 200"
     },
     "owner_qa_mailbox": "OWNER_SUPPLIED_AND_AUTHORIZED_NOT_RECORDED_IN_PUBLIC_REPO",
-    "production_boundary": "main unchanged; PR #47 remains draft/unmerged; no public registrations, KYC uploads, listings, orders or payments; production_ready=false"
+    "production_boundary": "main unchanged; PR #47 draft/unmerged; no public transactions; production_ready=false"
   }
 }

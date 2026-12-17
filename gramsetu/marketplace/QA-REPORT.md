@@ -1,3 +1,21 @@
+## CURRENT FEATURE-BRANCH / PREVIEW CHECKPOINT — 17 December 2026
+
+**Feature branch:** `gramsetu-parallel-delivery-20261217`  
+**PR:** [#47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47), OPEN / DRAFT / UNMERGED  
+**Feature head:** `91cde54a425ce97bdb19792ced3847d5038a789a`  
+**Main SHA:** `1839676b3c22fd730c07df63256f8748e64b4bed` (unchanged; feature branch is 84 ahead / 0 behind)
+
+- Exact-head browser QA [50080259569](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50080259569): **182 Chromium desktop/mobile + 6 WebKit = 188 passed**. Artifact [17129136929](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50080259569/artifacts/17129136929).
+- Exact-head image normalization [50080259588](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50080259588): **SUCCESS**. Artifact [17127284522](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50080259588/artifacts/17127284522).
+- Normalization inventory: 1,196 records; 133 exact-SKU source candidates; 70 normalized review outputs (66 existing + 4 review-only); 63 rejects/failures; 66 unique staging WebP previews; 1,129 pending; rights-cleared 0; production-eligible 0.
+- Vercel Hobby Preview project `gramsetu-qa-preview`: deployment `dpl_4dTCpQrMmKA2u2Q5qXSULgYAaMRQ` READY on exact feature head; stable alias https://gramsetu-qa-preview.vercel.app/gramsetu/marketplace/; 86 static files, including all 66 preview WebPs. SSO enabled and owner-scoped access recorded.
+- Deployed-origin asset verification through the Vercel access path: marketplace HTML 200, `experience.js` 200, `styles.css` 200, `product-image-manifest-v2.json` 200. Manifest reconciles to 1,196 records / 66 exact / 1,129 pending.
+- Neon dev: migrations 0001–0007; Auth email OTP and marketplace-only Data API active. Exact stable Preview origin is present in Neon Auth trusted origins and Data API CORS. Force-RLS and rollback-only positive/negative synthetic RPC tests pass; persistent test rows remain zero.
+- Pending: real owner OTP/login, fictional registration RPC/idempotency/access E2E, deployed-origin Playwright, physical Android/iOS, TalkBack/VoiceOver, Hindi/focus/contrast and owner task acceptance. V7 preflight for exact current main remains separate and pending. TinyFish is prohibited/not used.
+- `production_ready=false`; no public registration, KYC, public profile/listing, live pricing/stock, checkout, payment or fulfilment.
+
+---
+
 ## CURRENT VERIFIED RELEASE — 16 December 2026
 
 **Live:** https://manish91082-coder.github.io/gramsetu/marketplace/  

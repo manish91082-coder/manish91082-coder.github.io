@@ -4,13 +4,25 @@
 **Product scope:** Madhya Pradesh 3-division B2C commerce (Village-Origin, MP Local Special Foods, MP Arts/Crafts/Handloom) + producer network + territorial franchise/last-mile ecosystem + AI-assisted operations  
 **Owner:** Project owner  
 **Delivery lead:** ChatGPT project execution lead  
-**Status date:** 16 December 2026  
+**Status date:** 17 December 2026  
 **Canonical repository:** \`manish91082-coder/manish91082-coder.github.io\`  
 **Canonical project directory:** \`/gramsetu/\`  
 **Production target URL (existing image-operations site):** https://manish91082-coder.github.io/gramsetu/  
 **Branch:** \`main\`
 
 > This file is the project-wide source of truth for product scope, architecture decisions, release gates and cross-workstream continuity. The existing \`CONTINUITY.md\`, \`status.json\` and \`NEXT-EXECUTION-1000-IMAGE-PLAN.md\` remain authoritative for the specialist image-catalogue pipeline. Do not collapse the two tracks.
+
+## Current execution checkpoint — 17 December 2026, 91cde54
+
+Owner-approved sequencing is frontend and isolated development backend in parallel. TinyFish is prohibited and not used. Canonical feature branch `gramsetu-parallel-delivery-20261217`, PR #47, remains draft/unmerged; `main` remains `1839676b3c22fd730c07df63256f8748e64b4bed` and is untouched.
+
+- Exact feature-head browser QA [50080259569](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50080259569): 182 Chromium desktop/mobile + 6 WebKit = 188 passed. Artifact 17129136929.
+- Exact feature-head image normalization [50080259588](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50080259588): success; 66 exact-SKU review previews, 1,129 pending, rights-cleared 0 and production-eligible 0. Artifact 17127284522.
+- Deployed branch Preview: Vercel Hobby project `gramsetu-qa-preview`, latest deployment `dpl_4dTCpQrMmKA2u2Q5qXSULgYAaMRQ`, READY on `91cde54a425ce97bdb19792ced3847d5038a789a`. Stable alias https://gramsetu-qa-preview.vercel.app/gramsetu/marketplace/. SSO remains enabled; owner-scoped Preview access is recorded. HTML, `experience.js`, CSS and the image manifest returned HTTP 200 through the connected Preview access path.
+- Neon development branch `br-fancy-credit-bitdm3xt`: migrations 0001–0007, Auth OTP, marketplace-only Data API and exact stable Preview CORS/trusted origin are active. Force-RLS and rollback-only synthetic positive/negative RPC tests pass with zero persistent synthetic rows.
+- Remaining owner actions: complete browser OTP/login and one fictional registration intake; verify idempotency, applicant/reviewer access and session restoration; execute deployed-origin Playwright; complete physical Android/iOS, TalkBack/VoiceOver, Hindi, focus/contrast and task acceptance.
+- Exact current-main V7 preflight remains pending. Keep the historical retry dispatcher paused. No production Neon, real KYC, public listings, payments/orders or fulfilment. `production_ready=false`.
+
 
 ---
 

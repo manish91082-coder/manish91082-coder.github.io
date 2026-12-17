@@ -134,3 +134,14 @@ Exact PR #47 head `d279716d1ed9d2db4c6284e4bc59f0a31f9d0555` passed browser QA r
 A zero-cost Vercel Hobby Preview project was selected to provide an isolated public staging URL without replacing GitHub Pages. Creation was attempted but not completed because Vercel returned a required owner GitHub Login Connection authorization. After the owner connects GitHub in Vercel Account Settings → Authentication → Login Connections, create a Preview-only project rooted at `gramsetu/marketplace`. Then allow-list only its exact hostname in the staging guard and Neon Auth trusted origins. Owner uses the authorized mailbox and enters OTP directly on the site; never store the email, password or OTP in the public repository or chat.
 
 No TinyFish. Existing Playwright CI remains the browser test runner. Never use production Neon. No public registration, KYC file upload, production profiles/listings, orders, checkout, payments or fulfilment. `production_ready=false`.
+
+
+## 2026-12-17 current Preview and backend hand-off
+
+- Vercel Hobby project `gramsetu-qa-preview` is now created as a separate static Preview rooted at `gramsetu/marketplace`. Latest deployment `dpl_4dTCpQrMmKA2u2Q5qXSULgYAaMRQ` is READY for feature SHA `91cde54a425ce97bdb19792ced3847d5038a789a`; stable alias https://gramsetu-qa-preview.vercel.app/gramsetu/marketplace/. SSO is enabled and owner-scoped access is recorded.
+- Preview index, app JS, CSS and product-image manifest have been independently fetched through the Vercel access path and returned HTTP 200. The manifest confirms 1,196 products, 66 exact-SKU preview assets, 1 AI concept held separately and 1,129 image-pending.
+- Neon Data API CORS and Auth trusted origins are verified to include the exact stable Preview origin `https://gramsetu-qa-preview.vercel.app` and the existing GitHub Pages origin. No wildcard origins are configured.
+- Email/password sign-up with mandatory email OTP is enabled on `br-fancy-credit-bitdm3xt`; the owner-authorized QA mailbox is available, but the owner must enter credentials and OTP directly in the browser. Do not request or persist the password/OTP.
+- Staging URL: https://gramsetu-qa-preview.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer
+- After the owner signs in, execute one fictional Producer registration through `submit_registration`; test idempotency replay, owner-only visibility, reviewer visibility and anonymous/direct-write denial. Do not submit real personal, bank, identity or document data.
+- Database positive/negative synthetic tests remain rollback-only; current persistent test intake/review/audit rows are zero. Production Neon remains untouched.

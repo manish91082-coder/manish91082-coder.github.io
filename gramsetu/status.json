@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-17T14:30:53.186Z",
+  "updated_at": "2026-12-17T15:35:48.766Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -19,7 +19,7 @@
   "new_html_embedded": 785,
   "production_bucket_images": 0,
   "online_catalogue_url": "https://manish91082-coder.github.io/gramsetu/",
-  "site_status": "PR47 exact feature head d279716d passed 188 Playwright checks (182 Chromium desktop/mobile + 6 WebKit); exact-head image normalizer succeeded. Backend Neon dev endpoint/Auth/Data API verified. Frontend and backend now run in parallel under owner override; Vercel Hobby preview project awaits owner GitHub Login Connection. production_ready=false.",
+  "site_status": "PR47 current head 91cde54 passed exact-head Playwright 188/188 (182 Chromium desktop/mobile + 6 WebKit) and image normalization. Separate Vercel Hobby preview dpl_4dTCpQrMmKA2u2Q5qXSULgYAaMRQ is READY; stable alias static HTML/JS/CSS/image manifest verified HTTP 200. Neon dev auth, marketplace-only Data API, CORS and trusted origin are verified. Real OTP/RPC browser E2E and owner device/accessibility acceptance remain pending. Production_ready=false.",
   "deployment_commit": "434f1eea2a8a036f099483f7b2f77695ea445a66",
   "database_api": {
     "enabled": true,
@@ -12046,7 +12046,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "Owner connects GitHub in Vercel Account Settings > Authentication > Login Connections; then create isolated gramsetu-qa-preview for the PR47 branch, run deployed-origin Playwright and real owner OTP/fictional intake E2E on Neon dev.",
+  "next_resume_step": "Owner completes Neon Auth OTP/login on the isolated Vercel staging Producer form, then run fictional registration RPC/idempotency/access E2E on Neon dev. Deployed-origin Playwright and owner physical device/screen-reader/Hindi acceptance remain required.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -18417,71 +18417,86 @@
     "source_metadata_qa": "Exact-SKU source matching and source/form metadata checks passed for the 66-item staging manifest; the four newly normalized review outputs remain manually held. Rights status is independently pending."
   },
   "parallel_delivery_2026_12_17": {
-    "as_of": "2026-12-17T14:30:53.186Z",
+    "as_of": "2026-12-17T15:35:48.766Z",
     "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
     "feature_branch": "gramsetu-parallel-delivery-20261217",
-    "tested_application_head_sha": "c276ce059918eeab1673abce6067f5f25b2aabed",
+    "feature_head_sha": "91cde54a425ce97bdb19792ced3847d5038a789a",
+    "tested_application_head_sha": "91cde54a425ce97bdb19792ced3847d5038a789a",
     "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
-    "branch_ahead_by_after_documentation": 81,
+    "branch_ahead_by": 84,
+    "branch_ahead_by_after_documentation": 84,
     "branch_behind_by": 0,
-    "pr": 47,
-    "pr_state": "OPEN_DRAFT",
+    "pull_request": 47,
+    "pr_state": "OPEN_DRAFT_MERGEABLE_NOT_MERGED",
     "qa": {
-      "browser_run": 50064612556,
-      "browser_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50064612556",
+      "browser_run": 50080259569,
+      "browser_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50080259569",
       "browser_conclusion": "SUCCESS",
       "chromium_desktop_mobile_passed": 182,
-      "chromium_duration": "6.2 minutes",
       "webkit_desktop_mobile_passed": 6,
-      "webkit_duration": "56.1 seconds",
-      "image_normalization_run": 50064612608,
-      "image_normalization_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50064612608",
+      "total_browser_checks": 188,
+      "browser_tested_sha": "91cde54a425ce97bdb19792ced3847d5038a789a",
+      "browser_artifact_id": 17129136929,
+      "image_normalization_run": 50080259588,
+      "image_normalization_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50080259588",
       "image_normalization_conclusion": "SUCCESS",
-      "source_live_pages_qa": "NOT_RUN_FOR_PR_BRANCH",
-      "source_live_pages_reason": "Live Pages workflow is triggered by main push or workflow_dispatch; no feature-branch deployment or dispatch was performed."
+      "image_normalization_tested_sha": "91cde54a425ce97bdb19792ced3847d5038a789a",
+      "image_review_artifact_id": 17127284522,
+      "preview_static_origin": "HTTP_200_HTML_JS_CSS_IMAGE_MANIFEST",
+      "preview_playwright": "PENDING_OWNER_ACCESSIBLE_ORIGIN_RUN",
+      "exact_main_v7_preflight": "PENDING_ON_CURRENT_MAIN_SHA"
+    },
+    "preview": {
+      "provider": "Vercel",
+      "team_plan": "Hobby",
+      "project_name": "gramsetu-qa-preview",
+      "project_id": "prj_iaSGq1LaMBesZvZILVEe1vQQK9qY",
+      "project_created": true,
+      "deployment_id": "dpl_4dTCpQrMmKA2u2Q5qXSULgYAaMRQ",
+      "deployment_state": "READY",
+      "deployment_commit_sha": "91cde54a425ce97bdb19792ced3847d5038a789a",
+      "deployment_url": "https://gramsetu-qa-preview-ak3ynobkw-manish91082-1603.vercel.app",
+      "stable_alias": "https://gramsetu-qa-preview.vercel.app",
+      "application_url": "https://gramsetu-qa-preview.vercel.app/gramsetu/marketplace/",
+      "root_directory": "gramsetu/marketplace",
+      "static_files": 86,
+      "image_files_included": 66,
+      "sso_protection": "ENABLED",
+      "owner_scoped_access": "GRANTED_TO_OWNER_AUTHORIZED_EMAIL",
+      "verified_assets": {
+        "marketplace_index_html": 200,
+        "experience_js": 200,
+        "styles_css": 200,
+        "product_image_manifest": 200,
+        "catalogue_records": 1196,
+        "exact_sku_previews": 66,
+        "pending_images": 1129
+      }
     },
     "images": {
       "catalogue_products": 1196,
       "exact_sku_source_candidates": 133,
       "normalized_review_outputs": 70,
-      "already_normalized_staging_images": 66,
-      "new_manual_review_outputs": 4,
-      "automatic_rejects_or_failures": 63,
-      "manual_visual_holds": 4,
-      "exact_sku_staging_previews": 66,
-      "unique_paths": 66,
-      "duplicate_binaries": 0,
-      "frame": "720x540 WebP, 4:3",
-      "pending_products": 1129,
+      "staged_exact_sku_webp": 66,
+      "unique_binaries": 66,
+      "rejected_or_failed": 63,
+      "image_pending": 1129,
       "ai_concept_held_separately": 1,
-      "category_or_cross_sku_fallback": false,
-      "generic_category_illustrations_on_product_cards": 0,
+      "manual_visual_holds": [
+        "KBR-01-014",
+        "KBR-01-018",
+        "MP-0166",
+        "MP-0181"
+      ],
       "rights_cleared": 0,
+      "human_approved": 0,
       "production_eligible": 0,
-      "published_to_main": 0,
-      "review_artifact_is_not_storefront_gallery": true,
-      "manual_holds": [
-        {
-          "sku": "KBR-01-014",
-          "reason": "Visible red watermark and distracting decorative content; excluded from the 66-image staging allowlist."
-        },
-        {
-          "sku": "KBR-01-018",
-          "reason": "Image shows a whole cottage-cheese block rather than the SKU's expected cubes; excluded."
-        },
-        {
-          "sku": "MP-0166",
-          "reason": "Generic pale puree does not establish the exact onion ingredient/form; held."
-        },
-        {
-          "sku": "MP-0181",
-          "reason": "Generic yellow paste does not establish the exact ginger pickle/paste identity; held."
-        }
-      ]
+      "publicly_published": 0,
+      "cross_sku_or_category_fallback": false
     },
     "backend": {
       "neon_project": "wild-glitter-21378769",
-      "dev_branch": "br-fancy-credit-bitdm3xt",
+      "development_branch": "br-fancy-credit-bitdm3xt",
       "migrations_applied": [
         "0001",
         "0002",
@@ -18491,103 +18506,50 @@
         "0006",
         "0007"
       ],
-      "registration_intakes": 0,
-      "registration_review_events": 0,
-      "registration_audit_events": 0,
-      "rls_enabled_on_both_registration_tables": true,
-      "force_rls_on_both_registration_tables": true,
-      "authenticated_select_intake": true,
-      "authenticated_direct_insert_update_delete": false,
-      "authenticated_submit_rpc_execute": true,
-      "anonymous_select_insert_intake": false,
-      "anonymous_submit_rpc_execute": false,
-      "email_otp_roundtrip": "NOT_EXECUTED_NO_AUTHORIZED_QA_MAILBOX",
-      "fictional_registration_rpc_roundtrip": "NOT_EXECUTED",
-      "production_branch_untouched": true,
-      "rollback_only_synthetic_behavioral_test": {
-        "result": "PASS_POSITIVE_AND_NEGATIVE",
-        "branch": "br-fancy-credit-bitdm3xt",
-        "positive_cases": [
-          "RPC submit",
-          "idempotency replay",
-          "applicant own-row read",
-          "cross-applicant read denied",
-          "VERIFIER intake read",
-          "VERIFIER review-event append/read",
-          "applicant review-event read denied",
-          "direct authenticated intake write denied",
-          "review-event UPDATE/DELETE denied",
-          "anonymous intake SELECT denied"
-        ],
-        "negative_cases": [
-          "consent mismatch rejected",
-          "unapproved bank field rejected",
-          "unapproved applicant email rejected",
-          "oversized payload rejected",
-          "missing JWT subject rejected"
-        ],
-        "transaction": "INTENTIONALLY_ROLLED_BACK",
-        "post_rollback_counts": {
-          "synthetic_users": 0,
-          "synthetic_platform_roles": 0,
-          "registration_intakes": 0,
-          "review_events": 0,
-          "registration_audit_events": 0
-        },
-        "real_email_otp": "NOT_EXECUTED_NO_AUTHORIZED_QA_MAILBOX",
-        "production_neon_touched": false
-      },
-      "review_events": 0
+      "auth_enabled": true,
+      "required_email_otp": true,
+      "data_api_active": true,
+      "data_api_exposed_schemas": [
+        "marketplace"
+      ],
+      "trusted_origins": [
+        "https://manish91082-coder.github.io",
+        "https://gramsetu-qa-preview.vercel.app",
+        "https://gramsetu-qa-preview-jztvkorbp-manish91082-1603.vercel.app"
+      ],
+      "cors_origins": [
+        "https://manish91082-coder.github.io",
+        "https://gramsetu-qa-preview.vercel.app",
+        "https://gramsetu-qa-preview-jztvkorbp-manish91082-1603.vercel.app"
+      ],
+      "rls_enabled_and_forced": true,
+      "authenticated_direct_intake_writes": false,
+      "authenticated_submit_rpc": true,
+      "anonymous_read_and_submit_denied": true,
+      "rollback_only_positive_negative_rpc_rls_tests": "PASS",
+      "persistent_synthetic_rows": 0,
+      "real_otp_roundtrip": "PENDING_OWNER_BROWSER_ACTION",
+      "fictional_registration_submission": "PENDING_REAL_AUTH_SESSION",
+      "production_branch_touched": false
     },
     "governance": {
       "production_ready": false,
+      "main_unchanged": true,
+      "pr_merge_allowed": false,
       "public_registration": false,
-      "private_kyc": false,
+      "kyc_upload": false,
       "public_profiles": false,
-      "producer_or_seller_activation": false,
+      "seller_activation": false,
       "live_stock_prices_checkout_payments_orders_fulfilment": false,
-      "merge_allowed": false
+      "v7_retry_dispatcher": "PAUSED"
     },
     "next_actions": [
-      "Dispatch V7 Code Preflight from GitHub Actions against exact current main SHA 1839676b3c22fd730c07df63256f8748e64b4bed; do not reuse successful preflight on older SHA b1ed7dd245bce4149531119a9356044e794d2e60.",
-      "Complete a real Neon Auth email OTP roundtrip using an authorised QA mailbox and the staging UI; synthetic RPC/idempotency/applicant/reviewer/RLS tests already passed rollback-only.",
-      "Validate the GitHub Actions Neon DB sync secret/credential and run the bounded V31 canary only after exact-main preflight and credential reconciliation.",
-      "Wait for and record terminal result of PR browser QA #50067535103; current-main Live Pages QA #50048010966 has already passed 34/34, but PR branch live-origin QA remains separate.",
-      "Obtain physical Android/iOS, TalkBack/VoiceOver and Hindi readability owner acceptance.",
-      "Complete independent commercial-use rights review for all 66 exact-SKU staging previews.",
-      "Keep historical retry trigger paused and PR #47 draft; continue 1,062 no-source discovery only after all dispatch gates pass."
-    ],
-    "latest_pr_validation": {
-      "successful_browser_run": 50067535103,
-      "browser_result": "PASS_182_CHROMIUM_DESKTOP_MOBILE_PLUS_6_WEBKIT",
-      "browser_tested_head": "255c5fd3b79b7673298a8382ae97af229676b526",
-      "later_docs_browser_run": 50070324037,
-      "later_docs_browser_result": "CANCELLED_BY_CONCURRENCY_DOCS_ONLY",
-      "normalizer_run": 50070324026,
-      "normalizer_result": "SUCCESS",
-      "normalizer_completed_at": "2026-12-17T14:06:27Z",
-      "current_main_live_pages_run": 50048010966,
-      "current_main_live_pages_result": "SUCCESS_34_OF_34_MAIN_BASELINE_ONLY",
-      "exact_current_main_v7_preflight": "NOT_RUN",
-      "previous_green_preflight_run": 49990477356,
-      "previous_green_preflight_sha": "b1ed7dd245bce4149531119a9356044e794d2e60",
-      "retry_dispatcher_run": 50067907829,
-      "retry_dispatcher_result": "SUCCESS_SKIPPED_PAUSED_NO_DISPATCH"
-    },
-    "latest_documentation_head_before_consolidation": "c455e5a8b5079ed1d07cd7e8c63f91708bd4e7b4",
-    "feature_head_tested": "d279716d1ed9d2db4c6284e4bc59f0a31f9d0555",
-    "main_sha_untouched": "1839676b3c22fd730c07df63256f8748e64b4bed",
-    "browser_run": 50072165813,
-    "browser_status": "SUCCESS_188_TOTAL_182_CHROMIUM_6_WEBKIT",
-    "normalizer_run": 50072165924,
-    "normalizer_status": "SUCCESS_66_STAGED_REVIEW_ONLY_1129_PENDING_0_PRODUCTION_ELIGIBLE",
-    "neon_dev_branch": "br-fancy-credit-bitdm3xt",
-    "migrations": "0001-0007",
-    "neon_auth_and_data_api": "VERIFIED_ACTIVE",
-    "real_otp": "PENDING_VERCEL_PREVIEW_AND_OWNER_BROWSER",
-    "vercel_hobby_project": "BLOCKED_MISSING_GITHUB_LOGIN_CONNECTION_NOT_CREATED",
-    "tinyfish": "PROHIBITED_NOT_USED",
-    "frontend_backend_parallel": true,
-    "production_ready": false
+      "Owner opens the staging Producer application link, signs up with the owner-authorized mailbox, verifies OTP directly in the browser, logs in, and submits only fictional test data.",
+      "After owner confirms login, verify session restore/sign-out, fictional registration RPC submission, idempotency replay, applicant-only read and reviewer scope on the Neon development branch.",
+      "Run deployed-origin Playwright on the stable Vercel alias after owner Preview access is confirmed; keep the deployed commit pinned to this feature head for that run.",
+      "Complete the physical Android/iOS, TalkBack/VoiceOver, Hindi/Devanagari, focus/contrast and task-walkthrough acceptance checklist.",
+      "Run V7 code preflight on exact current main SHA before any new V7 image-factory canary; keep historical retry dispatch paused.",
+      "Maintain image-rights review: all 66 exact-SKU images remain preview-only; 1,129 products remain pending."
+    ]
   }
 }
