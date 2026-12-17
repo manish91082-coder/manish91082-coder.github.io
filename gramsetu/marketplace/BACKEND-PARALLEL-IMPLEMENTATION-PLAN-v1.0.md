@@ -84,3 +84,12 @@ Dev branch: `wild-glitter-21378769 / br-fancy-credit-bitdm3xt`. No production/ma
 Neon development branch `br-fancy-credit-bitdm3xt` now has migrations 0001–0007 applied. A fresh read-only audit confirmed force-RLS on `registration_intakes` and `registration_review_events`. Authenticated direct INSERT/UPDATE/DELETE on intake are denied; authenticated execution of `marketplace.submit_registration(text,text,jsonb,jsonb,uuid)` is granted; anonymous intake SELECT and anonymous RPC execution are denied. Applicant reads are owner-scoped with active-organisation/reviewer role gates; review-event reads and writes are operations/reviewer scoped and append-only.
 
 Current table counts: zero registration intake rows and zero review-event rows. Email OTP round-trip, fictional successful registration RPC submission, idempotency replay and applicant/reviewer behavioral tests are not yet executed because no QA mailbox is available. The SQL grants/policies audit is not a substitute for behavioral tests. Production Neon is untouched.
+
+
+## 2026-12-17 synchronized PR #47 security checkpoint
+
+Current PR branch `gramsetu-parallel-delivery-20261217` is synchronized with main and zero commits behind. Synced-head browser run 50062702446 passed 182 Chromium desktop/mobile and 6 WebKit tests. Exact-head normalizer run 50062702453 passed.
+
+Neon development branch `br-fancy-credit-bitdm3xt` has migrations 0001–0007 applied. Force-RLS is enabled on registration intake and review-event tables. Authenticated direct intake INSERT/UPDATE/DELETE are denied; authenticated submission RPC execution is granted; anonymous intake SELECT and RPC EXECUTE are denied. Applicant and reviewer access remains role-scoped.
+
+There are currently zero registration intake rows and zero review-event rows. Email OTP, fictional registration submission, idempotency replay and applicant/reviewer behavioral verification remain unexecuted because no authorized QA mailbox is available. Production Neon is untouched. Do not treat grant/policy review as a substitute for those behavioral tests.

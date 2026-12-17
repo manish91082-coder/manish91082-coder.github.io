@@ -390,3 +390,16 @@ The feature branch contains 66 unique 720×540 WebP exact-SKU staging previews. 
 Neon development migrations 0001–0007 and force-RLS/privilege audit pass; email OTP and fictional registration RPC behavior remain untested. Public registration and production commerce remain disabled. `production_ready=false`.
 
 PR #47 remains draft. Next: sync feature history with main without merging, rerun exact-head CI, complete OTP/RPC behavior tests, owner device/screen-reader/Hindi acceptance and image-rights review.
+
+
+## PR #47 synchronized checkpoint — 17 December 2026
+
+Feature branch `gramsetu-parallel-delivery-20261217` is synchronized with current main `1839676b3c22fd730c07df63256f8748e64b4bed`, has zero commits behind and 55 ahead. Synced merge commit `4b5a68367569ee059001d4fa276ac38be6dfae50`; latest continuity/status checkpoint commit `e6eff6039db4b372370db62960da797cf0f7e552`.
+
+Synced-head browser run [50062702446](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50062702446) passed **182 Chromium desktop/mobile tests + 6 WebKit tests**. Normalizer/publisher run [50062702453](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50062702453) passed.
+
+The contact sheet contains 70 normalized review artifacts, including four manual holds; it is not the approved storefront gallery. The feature branch has 66 unique 720×540 WebP exact-SKU staging previews, one AI concept and 1,129 pending products. The 70 normalized outputs include 63 automatic rejects/failures and four manual holds. Rights-cleared, production-eligible and main-published counts remain zero.
+
+Neon development migrations 0001–0007 and force-RLS/privilege audit pass; OTP and fictional registration RPC behavior remain untested. PR #47 remains draft and unmerged. `production_ready=false`.
+
+Remaining gates: authorized OTP/RPC behavioral tests, physical device/screen-reader/Hindi owner acceptance, source-rights review, and V7 Code Preflight on the exact current main SHA before the fresh bounded V31 10-SKU image-discovery canary. Do not dispatch the historical paused retry trigger or enable production commerce.
