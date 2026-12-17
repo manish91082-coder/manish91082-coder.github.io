@@ -1422,3 +1422,49 @@ MP-0005's public object has an independently passing anonymous GET/WebP integrit
 6. No new bulk wave or autonomous retry dispatcher until the patched preflight, Neon reconciliation, gallery semantics, deployed Pages state and live browser checks are all reconciled.
 7. Continue Hindi description research and owner-led mobile/accessibility acceptance. Keep rights-cleared, seller-photo verified, published images and production-eligible images at zero unless evidence and human review independently establish otherwise.
 8. Maintain `production_ready=false`; no production commerce launch is implied by static demo, passing source tests, worker success or Pages deployment.
+
+
+## 46. 17 December 2026 — V31 deployed-origin 34/34 acceptance; CRAFT-0016 preliminary visual and rights review
+
+### Exact-main release acceptance
+- Latest tested application/main checkpoint: `b1ed7dd245bce4149531119a9356044e794d2e60`.
+- V7 code preflight **49990477356**: SUCCESS on exact SHA `b1ed7dd...`. Logs: 101 SKU-form rules passed; V2.8 fresh-scope checks passed; V30 source/retry guard passed; V7 scripts compiled and source-policy assertions passed.
+- GitHub Pages deployment **49990475272**: SUCCESS on exact SHA `b1ed7dd...`.
+- Deployed-origin browser QA **49990477440**: SUCCESS, **34/34** tests on exact SHA `b1ed7dd...` (17 desktop Chromium + 17 mobile Chromium). Verified public shell/assets, consumer catalogue and product-only image rendering, MP-0005 AI-concept disclosure, service-worker cache version rotation, image precache and offline availability outside marketplace path, registration forms and key cross-role demo journeys.
+- Do not misstate this as the entire 142+ scenario suite. This was the configured 17-test critical acceptance selection in each of the two browser profiles.
+- Autonomous retry dispatcher **49994000221**: SUCCESS_NO_DISPATCH. Job confirmed `Retry dispatcher enabled: False`; the historical auto-retry trigger remains paused/disabled. No second discovery wave launched.
+
+### CRAFT-0016 review evidence recovered before expiry
+- Downloaded workflow review artifact ID `17086003225`, expiring `2026-12-19T06:06:50Z`; it contained `CRAFT-0016.webp` only.
+- Exact binary: 500×500 px, 35,748 bytes, SHA-256 `8764353483addf9c020e8697ec50d03e26e781f559e41647a81f10e1b35ca6d9`.
+- Visual observation: folded dark-green saree/textile, repeated metallic-looking circular/floral motifs and broad light metallic border/pallu. No obvious logo, watermark, label or packaging text was seen in the inspected preview.
+- Preliminary physical form: saree-like textile is plausible. A 500×500 crop does not verify Chanderi origin, handloom process, fibre composition, GI authenticity, seller identity or photo ownership. This is AI-assisted preliminary visual inspection, not human pixel-QA or final product approval.
+- Machine-readable review record: `gramsetu/parallel-image-factory-v3/runs/49988791608/gallery/MANUAL-REVIEW-CRAFT-0016.json`, commit `3c0855ed881e45cc142434ac2ef002f693922c7f`.
+- IndiaMART's current Terms of Use say site content is protected and copying/downloading/reproducing it for resale, redistribution or commercial exploitation requires agreement; the terms also say IndiaMART cannot verify that sellers hold the rights to their listed goods/content. Therefore the listing is not a licence for GramSetu to use the photo. Obtain written commercial-use permission from the actual photo rights-holder before any commercial display.
+- Official reference sources for product identity:
+  - Intellectual Property India GI Registry: Chanderi Sarees, application 7, registered, applicant Chanderi Development Foundation, Madhya Pradesh.
+  - Government of India handloom/handicrafts compendium: traditional Chanderi saree is handwoven in Chanderi, typically silk warp, cotton weft and zari work.
+  - India Handloom Brand's Chanderi Saree material describes silk/cotton yarn, zari and pit/frame loom/jala weaving, and genuine-fabric characteristics.
+- These sources define what a Chanderi saree is; they do not authenticate this specific photo or item.
+
+### Current state and unresolved Neon integrity issue
+- Candidate IDs `4508` and `4509` remain exactly as last observed: 4508 REMOTE_CANDIDATE with a `source:` pseudo-object key; 4509 WEBP_READY with a GitHub Pages path returning 404. Both carry BRAND=PENDING, PRODUCT_FORM=PENDING and RIGHTS=UNKNOWN.
+- The public review gallery is metadata-only; candidate binary is not publicly hosted; consumer catalogue image binding is absent. No `gramsetu_media_assets` record, public Neon object, queue object key, queue public URL or `published_at` was created.
+- No direct Neon mutation was made. The safe future sync code is patched and its preflight/live acceptance passed, but it does not retroactively repair rows already written by the earlier run.
+- Explicitly scoped approval is still required before updating the two named candidate rows. Proposed correction: preserve one source-identity REMOTE_CANDIDATE (or mark the duplicate WEBP record superseded/rejected with audit metadata), remove the nonexistent Pages URL/object key and the `source:` pseudo-key, retain source URL/title/hash and evidence, and leave queue/media-assets/publication fields null. Exact data disposition should be auditable; do not create a public object or media-assets record.
+
+### Next exact execution
+1. Do not use the V31 image for commercial catalogue display. Obtain an original high-resolution asset, seller/weaver identity and written permission from the actual image rights-holder; request product-specific proof (weave, material, Chanderi origin/GI-authorised-user evidence) independently.
+2. Await explicit approval for the two exact Neon candidate rows (`4508`, `4509`) before any data-changing SQL. Read-only reconciliation is complete; no data write has occurred.
+3. Keep the other nine V31 products pending after their one attempt; do not reuse their previous URLs, titles or binary hashes.
+4. Continue only with materially new, licensed or rights-cleared sources and a fresh immutable zero-history scope. Do not start a new bulk wave merely because V31 and browser QA succeeded.
+5. Keep MP-0005's AI concept disclosure and CONCEPT_ONLY state. Keep queue published_at null. Keep production_ready=false until all product, rights, seller, operational and acceptance gates are satisfied.
+
+### Current verified release summary
+- Exact-main code preflight: PASS.
+- Exact-SHA Pages deployment: SUCCESS.
+- Exact-SHA deployed-origin browser QA: 34/34 PASS (17 desktop, 17 mobile).
+- V31 image discovery: 10/10 shards, one candidate, nine no-clean-match, zero production-eligible.
+- Retry dispatcher: disabled; no wave dispatched.
+- Product queue: 1,196 records; 1,195 PENDING_DISCOVERY; one MP-0005 CONCEPT_ONLY object stored; zero published_to_marketplace; zero non-null published_at.
+- Rights-cleared and production-eligible media: zero; production_ready=false.
