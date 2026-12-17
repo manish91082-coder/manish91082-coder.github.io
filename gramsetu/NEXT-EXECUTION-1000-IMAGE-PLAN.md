@@ -301,3 +301,37 @@ Strategy: `OPENVERSE-COMMONS-V2.6`; 50 unique SKUs; all 50 selected-scope record
 
 ### Counting contract reminder
 A search result, remote candidate, converted WebP, metadata review record, GitHub Actions artifact, Git-tracked preview and Neon object are different states. Never count one state as another. Only a verified, publicly reachable, correctly mapped asset with evidence and required approvals can proceed to a consumer catalogue binding; no V31 result reached that state.
+
+
+## 13. V31 follow-through — exact-SHA deployed QA and CRAFT-0016 rights review (17 December 2026)
+
+### Release gates now passed
+- Exact-main V7 code preflight: run 49990477356 SUCCESS on `b1ed7dd245bce4149531119a9356044e794d2e60`. The 101-rule SKU gate, existing V2.8/V29/V30 guards, code compilation and source-policy assertions passed.
+- GitHub Pages deployment: run 49990475272 SUCCESS on the same SHA.
+- Deployed-origin Playwright: run 49990477440 SUCCESS, 34/34 tests (17 desktop Chromium and 17 mobile Chromium). This is the configured critical-path selection, not the complete 142+ browser scenario suite.
+- Autonomous retry dispatcher: run 49994000221 SUCCESS_NO_DISPATCH; `enabled=false`. Do not reactivate it automatically.
+
+### CRAFT-0016 binary inspection
+- Review-only Actions artifact 17086003225 was recovered before expiry.
+- The 500×500 WebP depicts a folded dark-green saree/textile with metallic-looking motifs and a broad metallic border/pallu. No obvious logo/watermark/text was seen in this preview.
+- Exact binary SHA-256: `8764353483addf9c020e8697ec50d03e26e781f559e41647a81f10e1b35ca6d9`; size 35,748 bytes.
+- Physical saree form is plausible; Chanderi origin, handloom provenance, fibre composition, seller identity, GI authenticity and copyright ownership are unverified.
+- Review record: `gramsetu/parallel-image-factory-v3/runs/49988791608/gallery/MANUAL-REVIEW-CRAFT-0016.json`. It is a preliminary AI-assisted review, not human approval.
+
+### Source/rights finding
+- Intellectual Property India lists Chanderi Sarees as registered GI application 7; Government of India material describes traditional Chanderi as a handwoven silk-warp/cotton-weft saree with zari.
+- IndiaMART Terms of Use restrict commercial copying/reproduction of site content unless otherwise agreed and state that the marketplace cannot verify third-party sellers' IP rights. The IndiaMART candidate is not a commercial image licence. Obtain written permission from the actual photo rights-holder.
+- References: https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/7 ; https://handicrafts.nic.in/CmsUpload/12222017102212GI%20BOOK%20FINAL%202-5-17_resized.pdf ; https://www.indiahandloombrand.gov.in/pages/downloadFile/chanderi-saree.pdf ; https://www.indiamart.com/terms-of-use.html
+
+### Neon reconciliation remains gated
+- Candidate 4508 has a `source:` pseudo-object key; candidate 4509 has a false GitHub Pages URL/object key whose path returns 404.
+- Both remain BRAND=PENDING, PRODUCT_FORM=PENDING and RIGHTS=UNKNOWN. No product media object, media-assets record, queue public URL or published_at has been created.
+- Safe V7 sync/aggregate code is fixed and exact-SHA tested, but old Neon records were not retroactively modified. Wait for explicit approval scoped to candidate IDs 4508 and 4509 before any SQL update/deletion.
+- The proposed correction must preserve source URL/title/hash provenance, clear invalid object pointers, prevent public image counting and leave queue publication fields null.
+
+### Next execution
+1. Secure written commercial-use image rights and seller/weaver verification, or replace the IndiaMART file with a rights-cleared photo.
+2. Obtain explicit approval for the two exact Neon candidate rows before mutating them.
+3. Keep the other nine V31 NO_CLEAN_MATCH items pending; no same-source retries.
+4. Only after the source, Neon and review state reconcile may a new zero-history immutable discovery scope be considered.
+5. Keep MP-0005 as CONCEPT_ONLY and keep production approval/publication counters at zero.
