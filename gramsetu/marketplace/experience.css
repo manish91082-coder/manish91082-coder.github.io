@@ -1916,3 +1916,16 @@
  .gs-home-photo-stage .gs-photo-stage-tile{height:112px!important;min-height:100px!important}
  .gs-home-photo-stage .gs-photo-stage-foot{font-size:7px!important;gap:3px!important;line-height:1.1!important}
 }
+
+
+/* AI-generated product concepts must never resemble seller/lot photographs. */
+.product-art.gs-generated-concept{position:relative!important;overflow:hidden!important}
+.product-art .gs-generated-concept-disclosure{
+  position:absolute!important;left:5px!important;right:5px!important;bottom:5px!important;z-index:6!important;
+  display:block!important;max-width:calc(100% - 10px)!important;
+  padding:4px 6px!important;border-radius:7px!important;
+  background:rgba(18,48,58,.94)!important;color:#fff!important;
+  font-size:8px!important;font-weight:850!important;line-height:1.25!important;
+  text-align:left!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  box-shadow:0 1px 5px rgba(0,0,0,.22)!important;pointer-events:none!important;
+}

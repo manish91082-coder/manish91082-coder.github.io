@@ -927,6 +927,35 @@ const WORKSPACE_PAGES = {
 };
 
 
+
+test("MP-0005 AI concept image has visible non-seller disclosure and stays CONCEPT_ONLY", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/product/MP-0005"; });
+  const art = page.locator('.product-art[data-product-id="MP-0005"]').first();
+  await expect(art).toBeVisible();
+  const disclosure = art.locator(".gs-generated-concept-disclosure");
+  await expect(disclosure).toBeVisible();
+  await expect(disclosure).toContainText("AI-निर्मित अवधारणा");
+  await expect(disclosure).toContainText("विक्रेता/लॉट फोटो नहीं");
+  const audit = await art.evaluate(node => ({
+    matchType:node.getAttribute("data-image-match-type"),
+    provenance:node.querySelector("img.gs-product-photo")?.getAttribute("data-image-provenance"),
+    label:node.querySelector(".gs-generated-concept-disclosure")?.textContent?.trim()
+  }));
+  expect(audit.matchType).toBe("GENERATED_CONCEPT");
+  expect(audit.provenance).toBe("AI_GENERATED_CONCEPT");
+  expect(audit.label).toContain("विक्रेता/लॉट फोटो नहीं");
+  const manifest = await page.evaluate(async () => {
+    const response = await fetch("./product-media-manifest-v1.json", {cache:"no-store"});
+    if (!response.ok) throw new Error("Product media manifest unavailable");
+    const data = await response.json();
+    return (data.records || []).find(record => record.product_id === "MP-0005");
+  });
+  expect(manifest?.image?.provenance).toBe("AI_GENERATED_CONCEPT");
+  expect(manifest?.image?.product_match_status).toBe("CONCEPT_ONLY");
+  expect(manifest?.image?.published_at).toBeNull();
+});
+
 test("catalogue images follow product-name matches and display cleanly with Hindi copy", async ({ page }) => {
   test.setTimeout(180000);
   await openApp(page);

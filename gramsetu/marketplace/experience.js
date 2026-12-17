@@ -2435,6 +2435,23 @@ function renderRoleDemo(role,sub,district,region,recs) {
       var name = record.name_hi || record.name || record.category || "उत्पाद";
       return kind === "CATEGORY_REFERENCE" ? name + " से संबंधित उत्पाद-छवि" : name + " की उत्पाद-छवि";
     }
+    function setGeneratedConceptDisclosure(enabled) {
+      var label = node.querySelector(".gs-generated-concept-disclosure");
+      if (!enabled) {
+        node.classList.remove("gs-generated-concept");
+        if (label) label.remove();
+        return;
+      }
+      node.classList.add("gs-generated-concept");
+      if (!label) {
+        label = document.createElement("span");
+        label.className = "gs-generated-concept-disclosure";
+        label.setAttribute("role", "note");
+        label.setAttribute("aria-label", "AI-generated concept image. Not a seller or lot photograph.");
+        label.textContent = "AI-निर्मित अवधारणा · विक्रेता/लॉट फोटो नहीं";
+        node.appendChild(label);
+      }
+    }
     function setCandidate(item) {
       if (!item || !item.src) return false;
       img.src = item.src;
@@ -2443,13 +2460,18 @@ function renderRoleDemo(role,sub,district,region,recs) {
       node.setAttribute("data-image-match-type", item.kind || "CATEGORY_REFERENCE");
       if (usedProductImagePaths && productPhotoSurface) usedProductImagePaths[item.src] = (usedProductImagePaths[item.src] || 0) + 1;
       if (item.kind === "SKU_QA_PASS_PREVIEW" || item.kind === "SKU_MANUAL_REVIEW_PREVIEW") {
+        setGeneratedConceptDisclosure(false);
+        img.removeAttribute("data-image-provenance");
         node.classList.remove("gs-category-reference-only");
         node.classList.add("gs-has-legacy-photo");
       } else if (item.kind === "GENERATED_CONCEPT") {
         node.classList.remove("gs-category-reference-only");
-        node.classList.add("gs-generated-concept");
+        node.classList.remove("gs-has-legacy-photo");
         img.setAttribute("data-image-provenance", "AI_GENERATED_CONCEPT");
+        setGeneratedConceptDisclosure(true);
       } else if (item.kind === "CATEGORY_REFERENCE") {
+        setGeneratedConceptDisclosure(false);
+        img.removeAttribute("data-image-provenance");
         node.classList.add("gs-category-reference-only");
         node.classList.remove("gs-has-legacy-photo");
       }
@@ -2475,6 +2497,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
       }, null);
       if (candidate && setCandidate(candidate)) return;
       img.onerror = null;
+      setGeneratedConceptDisclosure(false);
+      img.removeAttribute("data-image-provenance");
       img.src = categoryImageSvg(record);
       img.setAttribute("data-image-current-type", "GENERATED_CATEGORY_ILLUSTRATION");
       img.setAttribute("data-image-source-sku", "");
@@ -2497,6 +2521,8 @@ function renderRoleDemo(role,sub,district,region,recs) {
       return (usedProductImagePaths && usedProductImagePaths[source.src] || 0) < (usedProductImagePaths && usedProductImagePaths[leastUsed.src] || 0) ? source : leastUsed;
     }, null);
     if (generatedIllustration || !first) {
+      setGeneratedConceptDisclosure(false);
+      img.removeAttribute("data-image-provenance");
       img.src = categoryImageSvg(record);
       img.setAttribute("data-image-current-type", "GENERATED_CATEGORY_ILLUSTRATION");
       node.setAttribute("data-image-match-type", "GENERATED_CATEGORY_ILLUSTRATION");
