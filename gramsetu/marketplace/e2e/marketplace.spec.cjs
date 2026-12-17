@@ -2057,7 +2057,10 @@ test("staging registration drafts autosave per account, restore step state, and 
   expect(backendEnabled).toBe(false);
   const neonRequests = [];
   page.on("request", request => {
-    if (/neonauth|apirest|esm\\.sh\\/@neon\\/neon-js/i.test(request.url())) neonRequests.push(request.url());
+    const url = request.url();
+    if (url.includes("neonauth") || url.includes("apirest") || url.includes("esm.sh/@neon/neon-js")) {
+      neonRequests.push(url);
+    }
   });
 
   await form.locator('[name="applicant_type"]').selectOption("INDIVIDUAL");

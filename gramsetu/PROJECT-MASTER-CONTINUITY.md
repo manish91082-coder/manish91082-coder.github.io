@@ -1776,3 +1776,8 @@ Correction:
 - Playwright now explicitly asserts `isBackendStagingEnabled() === false` on loopback and verifies no Neon Auth/Data API/SDK network requests occur during draft/autofill tests.
 
 The two failing tests were therefore caught by the intended origin guard. They are being rerun after this test-harness isolation correction. Keep stable owner staging alias on the deployed app only; PR #47 remains draft/unmerged; production main and production Neon remain untouched; `production_ready=false`.
+
+
+## Follow-up QA correction — test syntax only — 18 December 2026
+
+Browser run `50122311920` failed before any tests could execute because the newly added request-URL guard in `marketplace.spec.cjs` used over-escaped regular-expression delimiters, causing a JavaScript parser SyntaxError. Replaced it with direct `String.includes` checks for `neonauth`, `apirest`, and `esm.sh/@neon/neon-js`. No application runtime or backend code was changed in this correction. A fresh browser QA run is required before declaring the local draft harness green.
