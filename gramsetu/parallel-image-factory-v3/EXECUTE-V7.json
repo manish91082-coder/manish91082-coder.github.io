@@ -10,6 +10,6 @@
   "source_scope": "Fresh Neon main-branch preflight, zero previous candidates/media objects for exact ten IDs; 10/10 SKU-FORM-GATES-v7; no preseed; preview-only.",
   "purpose": "Bounded V2.8 fresh 10-SKU OPENVERSE-COMMONS-V2.6 discovery. Dynamic shard count capped at min(20,SKU count); exact product form, brand/OCR, source QA and duplicate hash gates; review-only gallery; no production publication or auto scale-up.",
   "dispatch_mode": "guarded_config_push_DISPATCH_V2.6_WAVE_after_exact_main_preflight",
-  "updated_at": "2026-12-17T07:10:00+05:30",
+  "updated_at": "2026-12-17T07:15:00+05:30",
   "strategy_version": "OPENVERSE-COMMONS-V2.6"
 }

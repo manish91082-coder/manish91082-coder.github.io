@@ -100,7 +100,7 @@ jobs:
           GRAMSETU_SOURCE_MANIFEST: ${{ steps.config.outputs.manifest_path }}
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os, subprocess
+          import json, os, subprocess, sys
           from pathlib import Path
           manifest=json.loads(Path(os.environ["GRAMSETU_SOURCE_MANIFEST"]).read_text(encoding="utf-8"))
           item_count=len(manifest.get("items", []))
@@ -109,7 +109,11 @@ jobs:
           shard_count=min(20,item_count)
           env=dict(os.environ)
           env["GRAMSETU_SHARDS"]=str(shard_count)
-          subprocess.run(["python","scripts/gramsetu_make_shards_v2.py"],check=True,env=env)
+          result=subprocess.run(["python","scripts/gramsetu_make_shards_v2.py"],check=True,env=env,capture_output=True,text=True)
+          if result.stdout.strip():
+              print(result.stdout.strip(),file=sys.stderr)
+          if result.stderr.strip():
+              print(result.stderr.strip(),file=sys.stderr)
           print("shards="+json.dumps([f"{i:02d}" for i in range(shard_count)]))
           print("shard_count="+str(shard_count))
           PY
