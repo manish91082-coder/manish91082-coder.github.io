@@ -36,7 +36,8 @@ jobs:
           enabled=(cfg.get("pause_dispatch") is not True and cfg.get("enabled") is not False)
           print("enabled="+("true" if enabled else "false"))
           print("pause_reason="+str(cfg.get("pause_reason","")))
-          print("Retry dispatcher enabled:",enabled)
+          import sys
+          print("Retry dispatcher enabled:",enabled,file=sys.stderr)
           PY
       - name: Require green preflight for the checked-out main SHA
         if: steps.pause.outputs.enabled == 'true'
