@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.38",
+  "status_version": "0.5.39",
   "status_date": "2026-12-17",
-  "overall_status": "PR47_DRAFT; APPLICATION_HEAD_C276CE0_BROWSER_QA_GREEN_182_CHROMIUM_PLUS_6_WEBKIT; NORMALIZER_GREEN; 66_EXACT_SKU_PREVIEWS_RIGHTS_PENDING; 1129_IMAGE_PENDING; NEON_FORCE_RLS_PRIVILEGE_AUDIT_PASS_OTP_RPC_BEHAVIOR_PENDING; LIVE_PAGES_OWNER_ACCEPTANCE_PENDING; PRODUCTION_READY_FALSE",
+  "overall_status": "PR47_DRAFT; APPLICATION_HEAD_C276CE0_BROWSER_QA_PRIOR_PASS_188_CHECKS_LATEST_DOC_HEAD_RUN_IN_PROGRESS; NORMALIZER_GREEN_70_REVIEW_OUTPUTS; 66_EXACT_SKU_PREVIEWS_RIGHTS_PENDING; 1129_IMAGE_PENDING; NEON_ROLLBACK_ONLY_RPC_IDEMPOTENCY_APPLICANT_VERIFIER_RLS_TESTS_PASS; REAL_OTP_PENDING; EXACT_CURRENT_MAIN_V7_PREFLIGHT_PENDING; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -371,13 +371,11 @@
     "102 existing Neon media-assets remain preview-only with rights_status=PENDING_REVIEW; 34 carry seller_photo_verified=true but this is not rights clearance. Rights PASS count is zero; production approval remains zero."
   ],
   "next_execution": [
-    "Complete authorized Neon Auth email OTP and fictional registration RPC behavioral tests, including idempotency, applicant-only visibility, reviewer scope, anonymous denial and direct-write denial.",
-    "Obtain physical Android/iOS, TalkBack/VoiceOver and Hindi readability owner acceptance.",
-    "Complete independent source-rights review for all 66 staging previews.",
-    "Run V7 Code Preflight on the exact current main SHA 1839676b3c22fd730c07df63256f8748e64b4bed.",
-    "Only after exact-main V7 preflight and Neon sync credentials are validated, dispatch the fresh bounded V31 10-SKU canary. Do not dispatch the paused historical trigger.",
-    "Continue exact-SKU discovery for 1,062 no-source products and alternate-source recovery for retained candidate records.",
-    "Keep PR #47 draft until all owner, behavioral security and rights gates are accepted; do not merge or enable production."
+    "Run V7 Code Preflight on exact current main 1839676b3c22fd730c07df63256f8748e64b4bed; last successful preflight is on older SHA b1ed7dd245bce4149531119a9356044e794d2e60.",
+    "Complete authorised Neon Auth email OTP in a real staging user session. Synthetic rollback-only RPC/idempotency/applicant/verifier/RLS behavior passed; no test rows persist.",
+    "Validate GitHub Actions Neon DB sync credentials and only then allow fresh bounded V31 dispatch.",
+    "Record terminal result of PR #47 browser run 50067535103; exact-main live Pages run 50048010966 passed 34/34 but PR live-origin QA remains separate.",
+    "Obtain physical device, screen-reader and Hindi owner acceptance plus image-rights clearance. Keep PR draft and production disabled."
   ],
   "decisions": [
     {
@@ -1654,7 +1652,7 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-17T13:39:38Z",
+  "last_updated": "2026-12-17T13:59:38.965Z",
   "next": [
     "Complete the MP-0005 end-to-end verification path: anonymous HTTP GET, exact WebP decode, MIME, byte-size, dimensions and SHA-256 comparison with the Neon queue row. Keep it CONCEPT_ONLY and published_at NULL until every identity/provenance gate is satisfied.",
     "After MP-0005 public-read verification, generate product-media-manifest-v1.json from Neon queue rows only and preserve exact product_id mapping and honest generated-concept disclosure.",
@@ -2356,7 +2354,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-17T13:39:38Z",
+  "last_updated_at": "2026-12-17T13:59:38.965Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2465,7 +2463,7 @@
   },
   "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
   "parallel_delivery_checkpoint": {
-    "as_of": "2026-12-17T13:39:38Z",
+    "as_of": "2026-12-17T13:59:38.965Z",
     "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
     "feature_branch": "gramsetu-parallel-delivery-20261217",
     "tested_application_head_sha": "c276ce059918eeab1673abce6067f5f25b2aabed",
@@ -2551,7 +2549,29 @@
       "anonymous_submit_rpc_execute": false,
       "email_otp_roundtrip": "NOT_EXECUTED_NO_AUTHORIZED_QA_MAILBOX",
       "fictional_registration_rpc_roundtrip": "NOT_EXECUTED",
-      "production_branch_untouched": true
+      "production_branch_untouched": true,
+      "rollback_only_synthetic_behavioral_test": {
+        "result": "PASS",
+        "branch": "br-fancy-credit-bitdm3xt",
+        "scenarios": [
+          "RPC submission",
+          "idempotency replay",
+          "applicant own-row read",
+          "cross-applicant read denied",
+          "VERIFIER read and append-only review event",
+          "review event UPDATE/DELETE denied",
+          "authenticated direct intake write denied",
+          "anonymous intake read denied"
+        ],
+        "post_rollback_counts": {
+          "synthetic_users": 0,
+          "synthetic_platform_roles": 0,
+          "registration_intakes": 0,
+          "review_events": 0,
+          "registration_audit_events": 0
+        },
+        "real_email_otp": "NOT_EXECUTED_NO_AUTHORIZED_QA_MAILBOX"
+      }
     },
     "governance": {
       "production_ready": false,
@@ -2570,6 +2590,18 @@
       "Complete independent source/licence rights review for all 66 exact-SKU staging previews.",
       "Only after exact-main V7 preflight and Neon sync credentials pass, dispatch the fresh bounded V31 10-SKU discovery manifest. Keep the historical retry trigger paused.",
       "Continue exact-SKU discovery for 1,062 no-source products and alternate-source recovery for retained candidate metadata."
-    ]
+    ],
+    "latest_pr_validation": {
+      "documentation_head_sha": "255c5fd3b79b7673298a8382ae97af229676b526",
+      "browser_run": 50067535103,
+      "browser_state": "IN_PROGRESS_AT_CHECKPOINT",
+      "normalization_run": 50067535174,
+      "normalization_state": "SUCCESS",
+      "latest_dispatcher_run": 50067907829,
+      "latest_dispatcher_state": "SUCCESS_SKIPPED_PAUSED_TRIGGER_NO_DISPATCH",
+      "current_main_live_pages_run": 50048010966,
+      "current_main_live_pages_state": "SUCCESS_34_OF_34",
+      "exact_main_v7_preflight": "NOT_RUN_FOR_CURRENT_MAIN_SHA"
+    }
   }
 }
