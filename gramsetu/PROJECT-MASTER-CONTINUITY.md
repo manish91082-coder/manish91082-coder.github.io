@@ -1248,3 +1248,25 @@ MP-0005's public object has an independently passing anonymous GET/WebP integrit
 5. Run exact-main syntax/policy preflight and the new visual fixtures first. Then perform at most a fresh 2-SKU retry canary on the rejected IDs with new source evidence. No 50-SKU or 1,110-SKU broad wave until two fresh assets survive full-resolution visual review and Neon/GitHub reconciliation.
 6. Keep the 1,195 unprocessed queue rows pending until validated per-SKU objects exist. Continue source-backed Hindi research for 1,185 pending and 2 review-needed products; never replace them with generic descriptions.
 7. Do not use TinyFish or stale V7 retry triggers. Preserve separate operations dashboard (`gramsetu/index.html`) and consumer storefront (`gramsetu/marketplace/`). Complete owner-led Android/iOS and TalkBack/VoiceOver acceptance. Keep `production_ready=false`.
+## 41. 17 December 2026 — V2.9 multipass OCR and public-thumbnail suppression
+
+### Implementation
+- Main base before patch: `b93ea04c2e4272a5cf464fc4d29eb6fbd02e1fc5`. The V2.8 audit showed that a single Tesseract PSM-11 pass with confidence threshold 65 did not catch visible FOOD LIBRARY retail packaging/logo text on MP-0092 or repeated VISHALAM watermarks on MP-0133.
+- Updated `scripts/gramsetu_fast_image_wave_v7.py::ocr_tokens_with_conf` to run four full-frame passes (grayscale PSM 6, 11, 12 and thresholded PSM 11) plus four overlapping crop passes (PSM 11), deduplicate by token and keep confidence evidence. The threshold is now 55; this is fail-closed text detection, not a guarantee of logo detection.
+- Updated `scripts/gramsetu_parallel_wave_aggregate_v7.py` so candidate cards are metadata-only while visual brand, product form, rights and human review are pending. Candidate status carries an empty public `image_url` and `public_gallery_image=false` until a separate approval path passes.
+- Updated `.github/workflows/gramsetu-image-factory-v7.yml` to commit only gallery metadata/results, not candidate image binaries, and to upload review image evidence as a short-lived two-day workflow artifact.
+- Added `scripts/test_gramsetu_v29_visual_gate.py`, which invokes the actual OCR function against synthetic high-resolution images containing FOOD LIBRARY and repeated VISHALAM text, and asserts that the public aggregator suppresses unreviewed thumbnails. The test does not include actual rejected product photos in the public repository.
+- Updated `.github/workflows/gramsetu-v7-code-preflight.yml` to run the V2.9 test and install Pillow/pytesseract for the actual test harness.
+
+### Verification
+- V2.9 implementation commit: **`c417798db06725767877268ba5e7c753362c04b9`**. A preflight attempt on this commit correctly exposed a YAML command-line continuation error and a missing Python test dependency; both were fixed.
+- Preflight dependency/continuation fix commit: **`11843740da3ef4ffd5e86c35a393a255a1ffdb5d`**. It then exposed missing Pillow/pytesseract in the preflight environment; no OCR assertion had run yet.
+- Added the required Python dependencies in the preflight workflow. Current exact-main preflight run **49954661009** completed SUCCESS on the V2.9 code checkpoint. Its logs prove: 91 SKU-form rules/10 rejected/11 review-only PASS; V2.8 10-SKU frozen scope PASS; V2.9 synthetic FOOD LIBRARY and VISHALAM detection PASS; V7 source/approval-gate assertions PASS.
+- Exact main SHA at implementation checkpoint: **`c24a83b48c1240bb05f5021bfb13377757fed644`**. Pages deployment **49954658829** SUCCESS. Live Pages Desktop/Mobile QA **49954660946** was pending at the moment this section was written.
+
+### Current constraints and next step
+- V2.9 synthetic fixtures prove the text detector recognizes these two strings in high-resolution generated test frames; they do not prove that all real logos/watermarks will be detected. Manual full-resolution review remains mandatory before any image can be placed in a candidate gallery or storefront.
+- Discovery workers remain held. No new broad batch was dispatched. No V28 candidates were retained; the two rejected sources remain permanently excluded for those SKU IDs unless the source URL/title and image digest are different.
+- Once live QA 49954660946 succeeds, verify the deployed gallery is metadata-only. Then prepare at most a 2-SKU retry-only canary for MP-0092 and MP-0133 with entirely new source evidence, after exact ID/rule/URL-exclusion preflight. Do not use the previous sources. Do not scale beyond two until the new real-image manual-review path is verified.
+- Neon queue remains 1,196 products: 1,195 pending discovery, one MP-0005 concept stored, zero `published_at`; descriptions 9 source-backed, 1,185 pending, 2 needs review. V28 created zero media assets. Rights-cleared, seller-photo-verified, human-approved and production-eligible remain zero.
+- Keep the separate operations dashboard and consumer storefront paths intact. Keep `production_ready=false`.
