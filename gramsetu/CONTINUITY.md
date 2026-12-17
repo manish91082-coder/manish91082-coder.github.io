@@ -4674,3 +4674,16 @@ Repository `manish91082-coder/manish91082-coder.github.io`; marketplace workspac
 6. Continue exact-SKU discovery for the remaining 1,062 no-source products and alternate-source recovery for retained candidate records.
 
 PR #47 remains draft. Do not merge or enable production until all remaining gates are accepted.
+
+
+## 2026-12-17 exact application-head QA and normalization checkpoint
+
+- Tested application commit: `c276ce059918eeab1673abce6067f5f25b2aabed`; PR #47 remains open and draft on `gramsetu-parallel-delivery-20261217`. Current main remains `1839676b3c22fd730c07df63256f8748e64b4bed`; branch was 57 commits ahead and zero behind at verification. The planned documentation-only checkpoint adds nine commits, so the reconciled branch delta is 66 ahead / zero behind.
+- Browser QA [#50064612556](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50064612556) completed successfully: 182 Chromium desktop/mobile tests and 6 WebKit desktop/mobile tests passed. The run includes route/workspace, registration UI, exact-SKU image/pending-state, service-worker/offline, mobile-layout and accessibility assertions.
+- Image normalization [#50064612608](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50064612608) completed successfully. Across 1,196 products and 133 exact-SKU source candidates it recorded 70 normalized review outputs: 66 existing staging previews plus four new review-only outputs; 63 automatic rejects/failures; and 1,129 image-pending products. The 70-item contact sheet is review evidence, not the storefront gallery.
+- The feature branch retains 66 unique exact-SKU 720×540 WebP staging previews, zero duplicate binaries and no category/cross-SKU fallback. One AI concept remains separate. Rights-cleared=0, production-eligible=0 and published-to-main=0.
+- Four newly reviewed candidates remain held: `KBR-01-014` (watermark/clutter), `KBR-01-018` (whole block rather than cubes), `MP-0166` (onion form not verifiable) and `MP-0181` (ginger pickle/paste identity not verifiable).
+- Neon dev branch `br-fancy-credit-bitdm3xt`: migrations 0001–0007 are present; both `registration_intakes` and `registration_review_events` have RLS and FORCE RLS. Authenticated direct intake INSERT/UPDATE/DELETE and anonymous intake SELECT/INSERT/RPC execution are denied; authenticated SELECT and submission-RPC execution are granted. Both registration tables and registration audit-event count remain zero.
+- Email OTP, a real authorized registration RPC roundtrip and behavioral idempotency/ownership/reviewer tests are still not run because no authorized QA mailbox is available. The static/grant/RLS audit is not a substitute. Production Neon is untouched.
+- Deployed-origin Live Pages QA was not run for this PR branch. Its workflow is triggered on `main` push or `workflow_dispatch`; no feature deployment or production deploy was initiated.
+- Keep PR #47 draft; keep `production_ready=false`. Remaining gates are exact-current-main V7 preflight, Neon behavioral auth/RPC tests, live-origin QA, physical-device/screen-reader/Hindi owner acceptance and rights review.
