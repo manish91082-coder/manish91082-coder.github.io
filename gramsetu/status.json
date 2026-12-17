@@ -18289,5 +18289,121 @@
     "candidate_images": 48,
     "pending_or_skipped": 1062,
     "neon_candidate_rows_synced": 48
+  },
+  "parallel_delivery_checkpoint": {
+    "as_of": "2026-12-17T11:49:00.406Z",
+    "status": "PARALLEL_IMPLEMENTATION_ACTIVE_DRAFT_BRANCH_NOT_MERGED",
+    "canonical_main_sha": "dab1eb8ed8c704e7b8c9ae028e4899ac98910f2d",
+    "feature_branch": "gramsetu-parallel-delivery-20261217",
+    "branch_head_at_checkpoint": "8a2dac96e4acc34926809f7ec501087bf63649e4",
+    "scope": "Consumer marketplace image integration, five-role registration staging backend and image normalization pipeline. Existing six-workspace/47-tab interface retained.",
+    "frontend": {
+      "exact_sku_manifest": "gramsetu/marketplace/product-image-manifest-v2.json",
+      "renderer": "gramsetu/marketplace/experience.js",
+      "styling": "gramsetu/marketplace/experience.css",
+      "service_worker": "gramsetu/marketplace/sw.js",
+      "policy": "Exact product ID/source ID match only; no category/cross-SKU fallback; pending state when no exact source; AI concept disclosure outside the image.",
+      "tests": "E2E rewritten for 133 exact, 1 concept and 1,062 pending; branch run pending.",
+      "status": "IMPLEMENTED_ON_FEATURE_BRANCH_NOT_YET_QA_ACCEPTED"
+    },
+    "backend": {
+      "neon_project_id": "wild-glitter-21378769",
+      "development_branch_id": "br-fancy-credit-bitdm3xt",
+      "auth": "Neon Auth email/password + OTP verification, dev branch only.",
+      "data_api": "Active for marketplace schema on development branch only; no production/main Data API configuration changed.",
+      "migrations": [
+        "0001",
+        "0002",
+        "0003",
+        "0004",
+        "0005",
+        "0006"
+      ],
+      "registration_rpc": "marketplace.submit_registration",
+      "security": "SECURITY DEFINER with fixed search_path; auth.uid caller check; version/type/consent/size/allowlist/idempotency validation; audit event; no direct authenticated table INSERT/UPDATE/DELETE; anonymous RPC denied.",
+      "staging_ui": "Only when ?gs_backend=staging on the exact GitHub Pages marketplace host; ordinary public URL remains preview-only.",
+      "test": "Migration and privilege audits pass; unauthenticated RPC returns AUTH_REQUIRED; no real test user/form submission completed yet.",
+      "status": "DEV_BACKEND_SCHEMA_AND_RPC_IMPLEMENTED_STAGING_UI_WIRED_END_TO_END_TEST_PENDING"
+    },
+    "images": {
+      "total_products": 1196,
+      "exact_sku_sources": 133,
+      "ai_generated_concepts": 1,
+      "image_pending": 1062,
+      "unique_exact_source_paths": 133,
+      "duplicate_exact_source_paths": 0,
+      "display_frame": "720x540 / 4:3 / WebP / contain",
+      "normalized_binaries": 0,
+      "normalization_worker": "scripts/gramsetu_normalize_product_images_v1.py",
+      "workflow": ".github/workflows/gramsetu-product-image-normalization.yml",
+      "source_metadata_qa": "Historical manifest flags PASS; fresh OCR and output validation still pending.",
+      "rights_cleared": 0,
+      "human_visual_approved": 0,
+      "production_eligible": 0,
+      "published": 0
+    },
+    "governance": {
+      "production_ready": false,
+      "public_registration": false,
+      "private_kyc_upload": false,
+      "real_seller_or_producer_approval": false,
+      "live_price_inventory_checkout_payment_orders_courier": false,
+      "public_profiles": false,
+      "source_rights_and_human_visual_approval_required": true
+    },
+    "qa": {
+      "baseline_main_pages_run": 49998191947,
+      "baseline_main_neon_public_read_run": 49998193718,
+      "baseline_main_live_browser_run": 49998193666,
+      "baseline_result": "SUCCESS on main SHA dab1eb8; these are baseline checks only, not branch acceptance.",
+      "branch_qa": "PENDING_PULL_REQUEST"
+    },
+    "next_execution": [
+      "Run the draft PR source, desktop/mobile browser, accessibility, service-worker/offline and new normalization workflow checks.",
+      "Inspect the OCR-gated 720x540 WebP artifacts and reject every text/logo/watermark/packaging-text or product-form mismatch.",
+      "Only after a reviewed exact-SKU output is approved, choose a publication channel and preserve source rights metadata; do not auto-publish.",
+      "Complete real Neon Auth email-OTP test-account sign-up and registration RPC submission using fictional details, then verify applicant-only read and reviewer permissions.",
+      "Keep all production commerce, public registration, KYC uploads, seller activation and payments disabled until legal, security and owner acceptance gates pass."
+    ]
+  },
+  "product_image_policy_v3": {
+    "as_of": "2026-12-17T11:49:00.406Z",
+    "manifest": "gramsetu/marketplace/product-image-manifest-v2.json",
+    "summary": {
+      "total_products": 1196,
+      "exact_sku_sources": 133,
+      "ai_generated_concepts": 1,
+      "image_pending": 1062,
+      "unique_exact_source_paths": 133,
+      "duplicate_exact_source_paths": 0,
+      "display_frame": "720x540 / 4:3 / WebP / contain",
+      "normalized_binaries": 0,
+      "normalization_worker": "scripts/gramsetu_normalize_product_images_v1.py",
+      "workflow": ".github/workflows/gramsetu-product-image-normalization.yml",
+      "source_metadata_qa": "Historical manifest flags PASS; fresh OCR and output validation still pending.",
+      "rights_cleared": 0,
+      "human_visual_approved": 0,
+      "production_eligible": 0,
+      "published": 0
+    },
+    "rules": {
+      "exact_product_and_source_sku_id_required": true,
+      "exact_physical_form_required": true,
+      "visible_text_logo_brand_watermark_or_packaging_text_allowed": false,
+      "ocr": "Multi-pass English/Hindi OCR, fail-closed",
+      "fixed_output": {
+        "width": 720,
+        "height": 540,
+        "aspect_ratio": "4:3",
+        "format": "WebP",
+        "fit": "contain"
+      },
+      "cross_sku_or_category_references": false,
+      "generic_illustrations_on_product_cards": false,
+      "no_clean_source": "IMAGE_PENDING",
+      "crop_or_erase_visible_marks": false,
+      "ai_concepts_disclosed_and_not_seller_photographs": true
+    },
+    "production_approval": false
   }
 }
