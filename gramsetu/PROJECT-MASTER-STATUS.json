@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.53",
+  "status_version": "0.5.54",
   "status_date": "2026-12-17",
-  "overall_status": "STAGING_DRAFT_AUTOSAVE_AND_DEMO_TOOLKIT_COMMITTED; E2E_QA_PENDING; PRODUCER_RPC_OWNER_TEST_PENDING; PRODUCTION_READY_FALSE",
+  "overall_status": "STAGING_DRAFT_AUTOSAVE_AND_DEMO_TOOLKIT_DEPLOYED; DEPLOYED_ASSET_SMOKE_PASS; IMAGE_NORMALIZATION_SUCCESS; BROWSER_QA_IN_PROGRESS; OWNER_FICTIONAL_SUBMISSION_PENDING; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -371,11 +371,11 @@
     "102 existing Neon media-assets remain preview-only with rights_status=PENDING_REVIEW; 34 carry seller_photo_verified=true but this is not rights clearance. Rights PASS count is zero; production approval remains zero."
   ],
   "next_execution": [
-    "Run browser QA with draft restore, step persistence, demo autofill, consent exclusion and clear-draft regression.",
-    "Verify the current Git-connected Vercel staging deployment serves the new registrations.js and CSS after the branch update.",
-    "Owner uses All 5 चरण Auto-fill, reviews fictional fields and manually checks required consent before one staging submission.",
-    "Verify one registration intake, idempotency and applicant/reviewer access in Neon development branch only.",
-    "Keep PR #47 draft/unmerged and production_ready=false."
+    "Observe browser QA run 50120227845 to terminal status; if failure, inspect failed test and correct before further promotion. Image normalization run 50120227829 is SUCCESS and remains review-only.",
+    "Owner hard-refreshes stable staging URL https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer and confirms signed-in label.",
+    "Owner clicks All 5 चरण Auto-fill; review fictional data; test previous/next step, refresh/reload and confirm values/step restore. Consent remains manual and must not be auto-accepted.",
+    "Owner submits one fictional Producer application once after manually confirming mandatory consent. Read-only Neon verification should show exactly one intake row and verify applicant ownership/idempotency/reviewer scope.",
+    "Keep PR #47 draft/unmerged and production_ready=false until browser QA, RPC E2E, accessibility/device acceptance and image rights gates all pass."
   ],
   "decisions": [
     {
@@ -1652,13 +1652,13 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-17T23:38:00Z",
+  "last_updated": "2026-12-17T23:45:00Z",
   "next": [
-    "Run exact-head browser QA for staging draft autosave/restore and all-step demo fill regression test.",
-    "Deploy the feature branch Preview and verify the staging-only Test Data Toolkit appears only for exact authorized staging URL.",
-    "Owner opens Producer staging form, uses All 5 चरण Auto-fill, reviews demo values, walks each step and manually checks the mandatory three consent boxes.",
-    "Owner submits one fictional application once. Verify staging reference, exactly one registration_intakes row, applicant ownership, idempotency and reviewer scope.",
-    "Keep PR #47 draft/unmerged and production_ready=false until complete owner acceptance, device/accessibility review and image-rights gates."
+    "Observe browser QA run 50120227845 to terminal status; if failure, inspect failed test and correct before further promotion. Image normalization run 50120227829 is SUCCESS and remains review-only.",
+    "Owner hard-refreshes stable staging URL https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer and confirms signed-in label.",
+    "Owner clicks All 5 चरण Auto-fill; review fictional data; test previous/next step, refresh/reload and confirm values/step restore. Consent remains manual and must not be auto-accepted.",
+    "Owner submits one fictional Producer application once after manually confirming mandatory consent. Read-only Neon verification should show exactly one intake row and verify applicant ownership/idempotency/reviewer scope.",
+    "Keep PR #47 draft/unmerged and production_ready=false until browser QA, RPC E2E, accessibility/device acceptance and image rights gates all pass."
   ],
   "pending_frontend_release": {
     "pr": 15,
@@ -2352,7 +2352,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-17T23:38:00Z",
+  "last_updated_at": "2026-12-17T23:45:00Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2464,8 +2464,8 @@
     "as_of": "2026-12-17T15:35:48.766Z",
     "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
     "feature_branch": "gramsetu-parallel-delivery-20261217",
-    "feature_head_sha": "9477262ed6f56546948bdcbf429e2162756cc3cb",
-    "tested_application_head_sha": "debe3e7bc2e0c133abb0286a4a4e470b42e1a043",
+    "feature_head_sha": "91f1bc28ea3a029734515fd0063393c38fceeb87",
+    "tested_application_head_sha": "91f1bc28ea3a029734515fd0063393c38fceeb87",
     "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
     "branch_ahead_by": 98,
     "branch_ahead_by_after_documentation": 95,
@@ -2506,16 +2506,23 @@
       "latest_documentation_normalizer_tested_sha": "c82e9aff607d9d268765c068c6003d75aa42671f",
       "authenticated_owner_browser_login": "SUCCESS",
       "neon_active_verified_session": "CONFIRMED_READ_ONLY",
-      "fictional_registration_e2e": "PENDING_OWNER_SUBMISSION"
+      "fictional_registration_e2e": "PENDING_OWNER_SUBMISSION",
+      "latest_feature_browser_run": 50120227845,
+      "latest_feature_browser_status": "IN_PROGRESS_NO_FAILURE_REPORTED",
+      "latest_feature_browser_conclusion": null,
+      "latest_feature_browser_tested_sha": "91f1bc28ea3a029734515fd0063393c38fceeb87",
+      "latest_feature_image_normalization_run": 50120227829,
+      "latest_feature_image_normalization_status": "SUCCESS",
+      "latest_feature_image_normalization_tested_sha": "91f1bc28ea3a029734515fd0063393c38fceeb87"
     },
     "preview": {
       "provider": "Vercel",
       "project_name": "gramsetu-marketplace-preview",
       "project_id": "prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9",
-      "deployment_id": "dpl_GFcmR8nV2tFryn9CAXLmz5QDCxXT",
+      "deployment_id": "dpl_CSVopxFJU6dNJYWuZmgwv8PsaW3g",
       "deployment_state": "READY",
       "deployment_target": "preview",
-      "deployment_commit_sha": "debe3e7bc2e0c133abb0286a4a4e470b42e1a043",
+      "deployment_commit_sha": "91f1bc28ea3a029734515fd0063393c38fceeb87",
       "stable_alias": "https://gramsetu-marketplace-preview-manish91082-1603.vercel.app",
       "application_url": "https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/",
       "producer_staging_url": "https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer",
@@ -2529,7 +2536,17 @@
         "styles.css",
         "product-image-manifest-v2.json",
         "registration-payload-v1.2.schema.json"
-      ]
+      ],
+      "deployment_url": "https://gramsetu-marketplace-preview-junw5z2t9-manish91082-1603.vercel.app",
+      "stable_alias_target_deployment_id": "dpl_CSVopxFJU6dNJYWuZmgwv8PsaW3g",
+      "deployed_asset_smoke": {
+        "index_html": 200,
+        "registrations_js": 200,
+        "experience_css": 200,
+        "draft_autosave_code": "PRESENT",
+        "demo_toolkit_markup": "PRESENT",
+        "demo_toolkit_css": "PRESENT"
+      }
     },
     "images": {
       "catalogue_products": 1196,
@@ -2681,7 +2698,7 @@
       "latest_feature_branch_head": "e56b5b9c178cea7dab090fa800f7876369a8605b"
     },
     "registration_draft_v1": {
-      "state": "COMMITTED_QA_PENDING",
+      "state": "DEPLOYED_QA_IN_PROGRESS",
       "storage": "BROWSER_LOCALSTORAGE_ONLY",
       "scope": "EXACT_ORIGIN + NEON_AUTH_USER_ID + APPLICATION_TYPE + PRODUCT_CONTEXT",
       "ttl_days": 14,
@@ -2711,7 +2728,12 @@
       "failed_submission_preserves_draft_and_idempotency": true,
       "e2e_test": "staging registration drafts autosave per account, restore step state, and demo-fill without accepting consent",
       "checkbox_demo_fill": "ONE_SAFE_OPTION_PER_REQUIRED_GROUP",
-      "test_runner_note": "DOM-only Playwright tests use locator APIs; no Element.scrollIntoViewIfNeeded call"
+      "test_runner_note": "DOM-only Playwright tests use locator APIs; no Element.scrollIntoViewIfNeeded call",
+      "code_commit": "91f1bc28ea3a029734515fd0063393c38fceeb87",
+      "browser_test_run": 50120227845,
+      "browser_test_status": "IN_PROGRESS",
+      "deployment_id": "dpl_CSVopxFJU6dNJYWuZmgwv8PsaW3g",
+      "stable_alias_assigned": true
     }
   },
   "owner_execution_override": {

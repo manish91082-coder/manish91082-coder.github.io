@@ -1741,3 +1741,25 @@ Changes committed:
 
 Drafts are held in this browser profile only; no draft sync to Neon/GitHub/server is performed. Do not enter real personal, identity, financial or address data in staging. User must explicitly check all mandatory consent boxes before submitting.
 
+
+
+## Staging registration draft persistence + fictional demo autofill — deployed 17 December 2026
+
+**Owner problem:** Producer form was blank after reload/login although Neon Auth session remained active. Root cause was no draft persistence; the route wizard is re-rendered and its inputs are regenerated.
+
+**Code and safety behavior (feature commit `91f1bc28ea3a029734515fd0063393c38fceeb87`):**
+- Staging-only per-user browser-local draft storage, keyed by exact origin, Neon Auth user ID, application type and product context. 14-day expiry.
+- Saves non-sensitive field values, current step and RPC idempotency key. Restores them after route re-render, reload and after authenticated session refresh.
+- Excludes password, OTP/token, email, phone/mobile/WhatsApp, private address, identity/bank/document and consent values. Auth email is rehydrated from the current Neon session, not written to localStorage. Address field is reset to the fixed non-private staging placeholder.
+- Failed submission keeps draft and idempotency key. Confirmed successful submission clears the draft and records only a local non-sensitive reference receipt to prevent an accidental duplicate.
+- Adds a staging-only Test Data Toolkit with per-step demo fill, all-five-step autofill and clear-draft controls. The script uses obvious `DEMO TEST ONLY` values, never auto-submits, and never checks mandatory consent boxes.
+- Draft restore, account scoping, sensitive-field exclusion, step persistence, demo fill, consent exclusion and clear-draft Playwright test added.
+- User data drafts remain in this browser profile only; no server/Neon/GitHub draft sync.
+
+**Deployment:** Git-linked Vercel Preview project `gramsetu-marketplace-preview` (`prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9`). Deployment `dpl_CSVopxFJU6dNJYWuZmgwv8PsaW3g` is READY from exact feature SHA `91f1bc28ea3a029734515fd0063393c38fceeb87`. Stable owner QA alias `https://gramsetu-marketplace-preview-manish91082-1603.vercel.app` is now assigned to it. Live fetch checks: Hindi Producer staging page HTTP 200; `registrations.js` HTTP 200 and contains draft manager + autofill controls; `experience.css` HTTP 200 and contains draft toolkit styles.
+
+**QA as of checkpoint:** Image normalization run `50120227829` = SUCCESS, review-only. Browser QA run `50120227845` remains IN_PROGRESS at `Run published-site acceptance tests`, with no failure reported as of this checkpoint. Do not report this browser run as green until it reaches a terminal SUCCESS. Deployment-specific smoke checks are complete. Stable alias was assigned despite the still-running browser job so the owner can use the feature; revert it to previous deployment `dpl_GFcmR8nV2tV4RJqknpZEuQGYmrBk` only if a concrete regression is found (correct previous deployment ID: `dpl_GFcmR8nV2tV4RJqknpZEuQGYmrBk`). More accurately, rollback target from the previous verified staging alias was `dpl_GFcmR8nV2tFryn9CAXLmz5QDCxXT`; use this exact id if rollback is required.
+
+**Owner next action:** Hard refresh stable staging URL once (Ctrl+Shift+R), confirm login label, then use `सभी 5 चरण Auto-fill` for an entirely fictional test application. Review all fields, step backwards/forwards as needed (autosave is automatic), manually check all three mandatory consent boxes only after review, and submit once. It is not an approved seller profile or commercial onboarding. Do not enter real phone/address/Aadhaar/PAN/bank details or upload documents.
+
+**Release boundary:** PR #47 remains draft/unmerged. Production `main` and production Neon untouched; `production_ready=false`. No public registration, real KYC, profile/listing, payment, order or fulfilment activated.
