@@ -399,3 +399,12 @@ A search result, remote candidate, converted WebP, metadata review record, GitHu
 3. Inspect image-normalization artifact/report; update the manifest only for sources that pass exact SKU, OCR, size, visual and rights review.
 4. Test Neon Auth OTP and the registration RPC with fictional data. Verify duplicate idempotency, authenticated owner visibility, reviewer scope, anonymous denial and direct-write denial.
 5. Record final PR head, workflow run IDs, QA totals, Neon ledger and remaining release gates in this status, then request owner acceptance. Do not self-merge or enable production.
+
+
+## 2026-12-17 image review and branch publication checkpoint
+
+The 133 exact-SKU source references were not equivalent to 133 clean publishable images. Normalizer run `50048770391` generated 70 distinct 720×540 WebP review artifacts, rejecting 60 sources for OCR text/brand, 2 duplicate binaries and 1 low-resolution source. Visual review holds four further candidates: `KBR-01-014` (visible watermark), `KBR-01-018` (whole block rather than cubes), and `MP-0166` plus `MP-0181` (form/ingredient match uncertain). The current feature-branch allowlist is 66 SKUs.
+
+The publisher verifies exact manifest hash, exact product/source ID, OCR-gated status, unique binary SHA-256 and 720×540 WebP format. It updates the v2 manifest to 66 exact-SKU staging previews, 1 separate AI concept and 1,129 pending products; no category/cross-SKU fallback. The 67 non-allowlisted candidates are retained as `image_candidate` metadata for future review. Images are committed to the feature branch only, with rights review still pending for all 66. Rights-cleared, production-eligible and main-published counts remain zero. The normalizer can re-read retained candidate metadata in future runs.
+
+The browser workflow is coupled to the exact-head normalizer/publisher run and checks out the updated branch after publication. Do not merge until desktop, mobile, WebKit, accessibility and offline/service-worker tests pass, then sync with current main. Keep production readiness false.

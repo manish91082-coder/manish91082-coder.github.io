@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-17T06:45:00Z",
+  "updated_at": "2026-12-17T12:33:56.863Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -12046,7 +12046,7 @@
   ],
   "pending_unique_image": "OPP-0105 phenyl; keep pending until its own distinct image is found; never reuse FRD-050.",
   "note": "Live Neon reconciled 7 Dec 2026. Selected 200 = 61 preview-published/right-pending, 6 mapping holds, 133 pending discovery. BATCH60 = 438 candidates, 34 distinct full-resolution exact-form brand-free WebPs published and embedded, 230 rejects, 8 pending alternates, 166 remote candidates unreviewed; gallery 35 HTML image tags, one outside selected scope. Media ledger 88 rows, all SHA-256 present; 75 active preview WebPs across 69 SKUs, 7 private staged originals, 6 rejected audit rows. Storage: 28 github-pages-qa-preview, 38 github-pages-review, 9 Neon review, 7 Neon staging, 6 review-rejected. Neon review bucket 32 physical objects, 9 ledgered and 23 legacy unledgered. Production bucket empty. All rights pending, human approvals 0, production embeds 0. Latest 8-image targeted craft/textile wave: all 8 downloaded; 3 exact-form brand-free passes (Dindori wall art, MP terracotta elephant planter, Waraseoni saree), 5 rejects (3 non-product NIFT images, 2 Assam-origin bamboo products).",
-  "next_resume_step": "CRAFT-0016 preliminary visual audit is recorded at parallel-image-factory-v3/runs/49988791608/gallery/MANUAL-REVIEW-CRAFT-0016.json. Obtain original high-resolution source evidence and written commercial-use permission from the actual rights holder; do not promote. Correct existing Neon candidate rows 4508/4509 only after explicit, scoped authorization, because 4508 has a source: pseudo-object key and 4509 points to a nonexistent Pages asset. Keep the other nine V31 NO_CLEAN_MATCH SKUs' one-attempt budgets consumed. Continue only after current main/browser QA and Neon reconciliation; no new discovery wave yet.",
+  "next_resume_step": "Verify exact-head normalization workflow publishes only the 66 allowlisted 720x540 WebP images to the feature branch and updates the manifest to 66 exact previews, 1 AI concept and 1,129 pending.",
   "image_batch_html_url": "https://manish91082-coder.github.io/gramsetu/batch-01.html",
   "batch01": {
     "unique_sku_images": 10,
@@ -18405,5 +18405,79 @@
       "ai_concepts_disclosed_and_not_seller_photographs": true
     },
     "production_approval": false
+  },
+  "parallel_delivery_2026_12_17": {
+    "as_of": "2026-12-17T12:33:56.863Z",
+    "status": "PARALLEL_FRONTEND_BACKEND_DELIVERY_ACTIVE_PR_DRAFT_NOT_MERGED",
+    "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
+    "canonical_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
+    "feature_branch": "gramsetu-parallel-delivery-20261217",
+    "branch_head_before_checkpoint": "25e4fd6619b462c9a75f4c930884d4832ba77cfa",
+    "pull_request": 47,
+    "frontend": {
+      "exact_sku_source_candidates": 133,
+      "normalized_review_artifacts": 70,
+      "staging_allowlist": 66,
+      "manual_visual_holds": 4,
+      "automated_ocr_duplicate_or_resolution_rejects": 63,
+      "expected_pending_after_publication": 1129,
+      "ai_concepts": 1,
+      "frame": "720x540 WebP, 4:3, contain",
+      "exact_sku_only": true,
+      "category_or_cross_sku_fallback": false,
+      "staging_publisher": "CONFIGURED_FEATURE_BRANCH_ONLY_NOT_YET_VERIFIED",
+      "rights_cleared": 0,
+      "production_eligible": 0,
+      "published_to_main": 0
+    },
+    "backend": {
+      "neon_project_id": "wild-glitter-21378769",
+      "development_branch_id": "br-fancy-credit-bitdm3xt",
+      "migrations_applied": [
+        "0001",
+        "0002",
+        "0003",
+        "0004",
+        "0005",
+        "0006",
+        "0007"
+      ],
+      "registration_rpc": "marketplace.submit_registration(text,text,jsonb,jsonb,uuid)",
+      "force_rls": true,
+      "authenticated_direct_insert_update_delete": false,
+      "anonymous_rpc_execute": false,
+      "fictional_user_otp_and_registration_roundtrip": "NOT_EXECUTED_NO_TEST_ACCOUNT",
+      "production_database_untouched": true
+    },
+    "qa": {
+      "last_pre_fix_feature_browser_run": 50048770389,
+      "last_pre_fix_normalizer_run": 50048770391,
+      "pre_fix_unique_browser_failure_classes": 9,
+      "fixes_committed_in_current_change": [
+        "generic detail/cart image container ARIA violations removed",
+        "data-image-record-id added to image elements",
+        "pending records render no guessed/category artwork",
+        "AI concept assertion uses AI_CONCEPT",
+        "cross-SKU fallback assertion is false",
+        "post-publish image count and offline cache assertions updated",
+        "browser test waits for exact-head normalizer and feature-branch publication"
+      ],
+      "post_fix_run_state": "PENDING_NEW_COMMIT"
+    },
+    "governance": {
+      "draft_pr_not_merged": true,
+      "production_ready": false,
+      "public_registration": false,
+      "private_kyc_upload": false,
+      "seller_or_producer_approval": false,
+      "live_price_inventory_checkout_payment_orders": false
+    },
+    "next_actions": [
+      "Verify exact-head normalization workflow publishes only the 66 allowlisted 720x540 WebP images to the feature branch and updates the manifest to 66 exact previews, 1 AI concept and 1,129 pending.",
+      "Verify browser desktop/mobile and WebKit E2E after the branch-only image publication completes.",
+      "Sync the feature branch with current main 1839676b3c22fd730c07df63256f8748e64b4bed before any PR approval; keep PR #47 draft until every gate passes.",
+      "Complete fictional-user Neon Auth email OTP and registration RPC round trip, duplicate idempotency, applicant-only read and reviewer-scope behavior tests.",
+      "Keep all production, public registration, KYC, pricing, inventory, checkout, payment, orders and fulfilment gates disabled."
+    ]
   }
 }

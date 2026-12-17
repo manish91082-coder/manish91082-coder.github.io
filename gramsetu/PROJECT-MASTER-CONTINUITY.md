@@ -1502,3 +1502,21 @@ MP-0005's public object has an independently passing anonymous GET/WebP integrit
 3. Review OCR output and 720×540 files; reject text/logo/watermark/form mismatches. Source rights and human review remain independent.
 4. Complete a real Neon Auth OTP test with fictional credentials and verify successful submit, idempotency, applicant-only read, reviewer access and anonymous/direct-write denial.
 5. Keep public registration, seller/producer verification, private uploads, price/stock, payment, orders, courier and notifications disabled. `production_ready=false`.
+
+
+## 2026-12-17 parallel delivery checkpoint
+
+- Canonical repository is `manish91082-coder/manish91082-coder.github.io`; marketplace app lives in `gramsetu/marketplace/`. Current main baseline observed: `1839676b3c22fd730c07df63256f8748e64b4bed`. Active feature branch: `gramsetu-parallel-delivery-20261217`; draft PR #47. Do not merge while this branch is behind current main or any branch QA gate is red.
+- The previous feature-branch browser run `50048770389` failed with 9 distinct test classes repeated across desktop/mobile: prohibited ARIA on generic image containers, a stale pending-art test, old AI enum expectation, an incorrect cross-SKU fallback expectation, an image test using an OCR-rejected source, MP-0001 incorrectly expected to have a photo, and an image provenance attribute missing from rendered images. The current patch removes the prohibited container labels, adds `data-image-record-id`, and changes the tests to exact-only/pending-state contracts.
+- Normalizer run `50048770391` produced 70 unique 720×540 WebP review candidates. Automated QA rejected 60 for visible text/brand OCR, 2 duplicate binaries and 1 low-resolution source. Visual inspection additionally holds `KBR-01-014` (watermark), `KBR-01-018` (whole cheese block instead of cubes), `MP-0166` and `MP-0181` (uncertain paste form). The explicit staging allowlist contains 66 SKUs. Expected manifest after successful publish: 66 exact-SKU previews, 1 separate AI concept and 1,129 pending products.
+- The new publisher validates report/manifest SHA-256, exact source ID, OCR status, unique binary SHA-256 and strict WebP 720×540 dimensions. It writes only to the feature branch `gramsetu/marketplace/product-images/`; all 66 retain `rights_status=REVIEW_PENDING`. It must not be interpreted as commercial rights clearance, seller photo verification, or production approval. Rights-cleared=0, production-eligible=0, main-published=0.
+- Browser E2E waits for the exact-head normalizer/publisher run and fetches the latest branch head before testing, so it cannot race image generation. Post-fix desktop/mobile/WebKit result is still pending.
+- Neon project `wild-glitter-21378769`, dev branch `br-fancy-credit-bitdm3xt`: migrations 0001–0007 applied; force-RLS and privilege boundaries audited. Real OTP round-trip and fictional registration RPC submission remain untested because no test account was available. Production Neon branch untouched.
+- `production_ready=false`; public registration, private KYC uploads, organisation approval, seller activation, pricing, inventory, checkout, payments, orders and fulfilment remain disabled.
+
+### Next execution order
+1. Verify the normalizer/publisher workflow and exactly 66 staged WebP files plus updated manifest.
+2. Review the post-publish desktop/mobile/WebKit E2E run on its final branch SHA.
+3. Sync/rebase with current main `1839676b3c22fd730c07df63256f8748e64b4bed`, then rerun branch and live-origin checks. Keep PR #47 draft until every check passes.
+4. Complete fictional Neon Auth OTP and registration RPC round trip with idempotency, applicant-only access, reviewer scope, anonymous denial and direct-write denial checks.
+5. Keep all production gates disabled until independent rights, security and owner acceptance.

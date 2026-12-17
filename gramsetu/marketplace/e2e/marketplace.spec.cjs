@@ -623,7 +623,7 @@ test("V2.6 candidates appear in Operations with explicit decisions and working p
 test("an exact product image failure falls back to pending, never a generic illustration", async ({ page }) => {
   await openApp(page);
   await page.evaluate(()=>{location.hash="#/browse/arts-crafts";});
-  const art=page.locator('.product-art[data-product-id="CRAFT-0001"]');
+  const art=page.locator('.product-art[data-product-id="CRAFT-0018"]');
   const image=art.locator("img.gs-product-photo");
   await expect(image).toBeVisible();
   await image.evaluate(node=>{node.src="data:image/png;base64,not-a-valid-image";});
@@ -774,64 +774,23 @@ test("all quarantined originals remain audit-only and every fallback retains dis
   expect(audit.missingProducts).toBe(0);
 });
 
-test("SKU-pending artwork is deterministic and visually distinct per catalogue record", async ({ page }) => {
+test("SKU-pending products show no guessed/category artwork and carry an honest pending state", async ({ page }) => {
   await openApp(page);
-  // Use a product without a clean related source to verify its text-free generated visual.
   await page.evaluate(() => { location.hash = "#/product/MP-0023"; });
-  await expect(page.locator(".product-detail-art")).toBeVisible();
-  await page.waitForLoadState("networkidle");
-
-  const audit = await page.locator("#app-main .product-art[data-product-id]").evaluateAll(nodes => {
-    const cards = nodes.map(node => {
-      const image = node.querySelector("img.gs-product-photo");
-      const src = image && (image.getAttribute("src") || image.currentSrc || image.src);
-      let visualSignature = "";
-      if (src && src.startsWith("data:image/svg+xml")) {
-        const encoded = src.slice(src.indexOf(",") + 1);
-        const svgText = decodeURIComponent(encoded);
-        const svg = new DOMParser().parseFromString(svgText, "image/svg+xml");
-        const artwork = svg.querySelector("g");
-        if (artwork) {
-          const circles = Array.from(artwork.querySelectorAll("circle")).map(el => [
-            el.getAttribute("r"), el.getAttribute("cx"), el.getAttribute("cy"),
-            el.getAttribute("stroke-dasharray"), el.getAttribute("stroke"), el.getAttribute("fill")
-          ].join(":"));
-          const paths = Array.from(artwork.querySelectorAll("path")).map(el => [
-            el.getAttribute("d"), el.getAttribute("fill"), el.getAttribute("stroke")
-          ].join(":"));
-          // Compare non-text artwork geometry and visual treatment, not only the
-          // complete SVG URL (which can differ merely because product text differs).
-          visualSignature = [
-            artwork.getAttribute("transform") || "",
-            circles.join(";"),
-            paths.join(";")
-          ].join("|");
-        }
-      }
-      return {
-        id: node.getAttribute("data-product-id"),
-        type: image && image.getAttribute("data-image-current-type"),
-        src,
-        visualSignature,
-        overlayCount:node.querySelectorAll(".gs-photo-preview-label,.gs-image-reference-label,.art-label,.ref-label").length,
-        hasGraphicText:!!(src&&src.startsWith("data:image/svg+xml")&&/<text[\s>]/i.test(decodeURIComponent(src.slice(src.indexOf(",")+1))))
-      };
-    });
-    const pending = cards.filter(card => card.type === "GENERATED_CATEGORY_ILLUSTRATION");
-    const signatures = pending.map(card => card.visualSignature);
-    return {
-      pending,
-      duplicateVisuals: signatures.filter((signature, index) => !signature || signatures.indexOf(signature) !== index),
-      imageOverlays:pending.filter(card=>card.overlayCount>0).map(card=>card.id),
-      graphicText:pending.filter(card=>card.hasGraphicText).map(card=>card.id)
-    };
-  });
-
-  expect(audit.pending.length).toBeGreaterThan(0);
-  expect(audit.duplicateVisuals, "SKU-pending artwork must vary in non-text geometry/treatment per catalogue record").toEqual([]);
-  expect(audit.imageOverlays).toEqual([]);
-  expect(audit.graphicText).toEqual([]);
-  expect(audit.pending.every(card => card.src && card.src.startsWith("data:image/svg+xml"))).toBe(true);
+  const frame = page.locator(".product-detail-art");
+  await expect(frame).toBeVisible();
+  await expect(frame).toHaveClass(/gs-product-image-pending/);
+  await expect(frame.locator("img.gs-product-photo,svg")).toHaveCount(0);
+  const state = await frame.evaluate(node => ({
+    imageKind: node.getAttribute("data-image-kind"),
+    imageStatus: node.getAttribute("data-image-status"),
+    matchType: node.getAttribute("data-image-match-type"),
+    nextStatus: node.nextElementSibling && node.nextElementSibling.textContent
+  }));
+  expect(state.imageKind).toBe("NONE");
+  expect(state.imageStatus).toBe("IMAGE_PENDING");
+  expect(state.matchType).toBe("IMAGE_PENDING");
+  expect(state.nextStatus).toContain("इस उत्पाद की सही तस्वीर");
 });
 
 test("Neon media manifest maps the stored concept only to its exact product ID", async ({ page }) => {
@@ -852,7 +811,7 @@ test("Neon media manifest maps the stored concept only to its exact product ID",
   const card = page.locator('.product-art[data-product-id="MP-0005"]');
   await expect(card).toBeVisible();
   const image = card.locator("img.gs-product-photo");
-  await expect(image).toHaveAttribute("data-image-current-type", "GENERATED_CONCEPT");
+  await expect(image).toHaveAttribute("data-image-current-type", "AI_CONCEPT");
   await expect(image).toHaveAttribute("data-image-provenance", "AI_GENERATED_CONCEPT");
   const src = await image.getAttribute("src");
   expect(src).toBe(populated[0].image.url);
@@ -883,8 +842,8 @@ test("nine source-backed Hindi descriptions and evidence links are joined by exa
 test("consumer product cards use exact-SKU photos or honest pending states only", async ({ page }) => {
   await openApp(page);
   const manifest=await page.evaluate(async()=>fetch("./product-image-manifest-v2.json",{cache:"no-store"}).then(r=>r.json()));
-  expect(manifest.summary).toMatchObject({total_products:1196,exact_sku_image_sources:133,ai_generated_concepts:1,image_pending:1062,unique_exact_source_paths:133,duplicate_exact_source_paths:0});
-  expect(manifest.policy.cross_sku_or_category_reference_fallback).toBe(true);
+  expect(manifest.summary).toMatchObject({total_products:1196,exact_sku_image_sources:66,ai_generated_concepts:1,image_pending:1129,unique_exact_source_paths:66,duplicate_exact_source_paths:0,normalized_webp_binaries:66,manually_held_exact_candidates:4});
+  expect(manifest.policy.cross_sku_or_category_reference_fallback).toBe(false);
   for (const division of ["village-origin","local-food","arts-crafts"]) {
     await page.evaluate(value=>{location.hash="#/browse/"+value;},division);
     await expect(page.locator(".product-grid")).toBeVisible();
@@ -962,11 +921,11 @@ test("product image manifest v2 is exact-SKU only, unique and fixed to a 4:3 fra
   });
   expect(audit.schema).toBe("gramsetu-product-image-manifest/2.0");
   expect(audit.total).toBe(1196); expect(audit.uniqueIds).toBe(1196);
-  expect(audit.exact).toHaveLength(133); expect(audit.concept).toHaveLength(1); expect(audit.pending).toHaveLength(1062);
+  expect(audit.exact).toHaveLength(66); expect(audit.concept).toHaveLength(1); expect(audit.pending).toHaveLength(1129);
   expect(audit.duplicatePaths).toBe(0); expect(audit.invalidExact).toEqual([]); expect(audit.categoryReferenceLeaks).toEqual([]);
   expect(audit.orange.find(record=>record.id==="MP-0001").kind).toBe("NONE");
-  expect(audit.orange.find(record=>record.id==="MP-0054").kind).toBe("EXACT_SKU_PHOTO_PREVIEW");
-  expect(audit.orange.find(record=>record.id==="MP-0054").sourceTitle).toMatch(/marmalade|preserve/i);
+  expect(audit.orange.find(record=>record.id==="MP-0054").kind).toBe("NONE");
+  expect(audit.orange.find(record=>record.id==="MP-0054").sourceTitle).toBeNull();
   expect(audit.excludedRecord).toBeTruthy();
   const sources=audit.exact.map(record=>record.image.url), failures=[];
   for(let offset=0;offset<sources.length;offset+=20){
@@ -981,7 +940,7 @@ test("storefront image renderer release rotates the service-worker cache and pre
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
   const result=await page.evaluate(async()=>{
-    const cacheName="gramsetu-ui-v18-exact-sku-product-images";
+    const cacheName="gramsetu-ui-v19-exact-sku-product-images";
     const registration=await navigator.serviceWorker.ready;
     const cache=await caches.open(cacheName);
     const experience=await cache.match("./experience.js");
@@ -994,7 +953,7 @@ test("storefront image renderer release rotates the service-worker cache and pre
       oldCache:await caches.has("gramsetu-ui-v15-product-image-hindi-catalogue") || await caches.has("gramsetu-ui-v14-storefront-image-rendering"),
       experienceCached:!!experience,
       rendererMarker:source.includes("GRAMSETU_STOREFRONT_IMAGE_RENDERER_V1_2026-12-16"),
-      serviceWorkerVersion:swText.includes('const CACHE="gramsetu-ui-v18-exact-sku-product-images";')
+      serviceWorkerVersion:swText.includes('const CACHE="gramsetu-ui-v19-exact-sku-product-images";')
     };
   });
   expect(result).toEqual({
@@ -1011,7 +970,7 @@ test("mutable marketplace JSON manifests revalidate network-first and fall back 
   await openApp(page);
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
-  const cacheName = "gramsetu-ui-v18-exact-sku-product-images";
+  const cacheName = "gramsetu-ui-v19-exact-sku-product-images";
   const manifestUrl = new URL("./catalogue-image-index-v1.json", page.url()).href;
 
   // Replace the real manifest cache entry with a deliberately stale response.
@@ -1104,7 +1063,7 @@ test("catalogue images are precached and remain available offline outside the ma
     const index=await indexResponse.json();
     const urls=[...new Set((index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src)).filter(Boolean))]
       .map(source=>new URL(source,location.href).href);
-    const cache=await caches.open("gramsetu-ui-v18-exact-sku-product-images");
+    const cache=await caches.open("gramsetu-ui-v19-exact-sku-product-images");
     const missing=[];
     for(const url of urls){if(!await cache.match(url))missing.push(url);}
     return {
@@ -1119,7 +1078,7 @@ test("catalogue images are precached and remain available offline outside the ma
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
-    const cache=await caches.open("gramsetu-ui-v18-exact-sku-product-images");
+    const cache=await caches.open("gramsetu-ui-v19-exact-sku-product-images");
     const urls=(manifest.assets||[]).map(asset=>new URL(asset.file,location.href).href);
     const missing=[];
     for(const url of urls)if(!await cache.match(url))missing.push(url);
@@ -1131,17 +1090,17 @@ test("catalogue images are precached and remain available offline outside the ma
      const manifest=await fetch("./product-image-manifest-v2.json",{cache:"no-store"}).then(r=>r.json());
      const records=(manifest.records||[]).filter(record=>record.image&&record.image.repository_path);
      const urls=records.map(record=>new URL(record.image.url,location.href).href);
-     const cache=await caches.open("gramsetu-ui-v18-exact-sku-product-images");
+     const cache=await caches.open("gramsetu-ui-v19-exact-sku-product-images");
      const missing=[];
      for(const url of urls)if(!await cache.match(url))missing.push(url);
      return {total:urls.length,missing};
    });
-   expect(productImageCacheCheck.total).toBe(133);
+   expect(productImageCacheCheck.total).toBe(66);
    expect(productImageCacheCheck.missing).toEqual([]);
    const mediaCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./product-media-manifest-v1.json",{cache:"no-store"}).then(response=>response.json());
     const records=(manifest.records||[]).filter(record=>record.image&&record.image.url);
-    const cache=await caches.open("gramsetu-ui-v18-exact-sku-product-images");
+    const cache=await caches.open("gramsetu-ui-v19-exact-sku-product-images");
     const missing=[];
     for(const record of records)if(!await cache.match(record.image.url))missing.push(record.product_id);
     return {total:records.length,missing,first:records[0]||null};
@@ -2393,9 +2352,10 @@ test("product detail exposes honest source provenance and its catalogue image", 
   await expect(panel).toContainText("स्रोत URL");
   await expect(panel).toContainText("उपलब्ध");
   await expect(panel).toContainText("कैटलॉग दृश्य संदर्भ");
-  const productImage = page.locator(".product-detail-art img.gs-product-photo");
-  await expect(productImage).toHaveCount(1);
-  await expect(productImage).toHaveAttribute("alt", /आगर मालवा संतरा/);
+  const productFrame = page.locator(".product-detail-art");
+  await expect(productFrame).toHaveClass(/gs-product-image-pending/);
+  await expect(productFrame.locator("img.gs-product-photo")).toHaveCount(0);
+  await expect(productFrame.locator("xpath=following-sibling::*[1]")).toContainText("सही तस्वीर");
   await expect(panel).toContainText("GI दावा");
   await expect(panel.locator('a[href="https://invest.mp.gov.in/export-promotion/"]')).toHaveCount(1);
   await expect(panel.locator('a[href="https://invest.mp.gov.in/export-promotion/"]')).toHaveAttribute("rel", "noopener noreferrer");

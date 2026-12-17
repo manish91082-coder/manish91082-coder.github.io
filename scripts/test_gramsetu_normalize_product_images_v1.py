@@ -17,10 +17,15 @@ def main():
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
     assert data["schema_version"] == "gramsetu-product-image-manifest/2.0"
     assert len(data["records"]) == 1196
-    assert data["summary"]["exact_sku_image_sources"] == 133
+    exact = [row for row in data["records"] if row["image_kind"] == "EXACT_SKU_PHOTO_PREVIEW"]
+    held = [row for row in data["records"] if row.get("image_candidate")]
+    candidate_count = len(exact) + len(held)
+    assert candidate_count == data["summary"].get("exact_sku_source_candidates", 133)
+    assert data["summary"]["exact_sku_image_sources"] == len(exact)
     assert data["summary"]["ai_generated_concepts"] == 1
-    assert data["summary"]["image_pending"] == 1062
-    assert data["summary"]["unique_exact_source_paths"] == 133
+    assert data["summary"]["image_pending"] == sum(1 for row in data["records"] if row["image_kind"] == "NONE")
+    assert data["summary"]["unique_exact_source_paths"] == len(exact)
+    assert len({(row.get("image") or row.get("image_candidate"))["repository_path"] for row in exact + held}) == candidate_count
     assert data["summary"]["duplicate_exact_source_paths"] == 0
     assert data["policy"]["image_frame"] == {
         "width": 720, "height": 540, "aspect_ratio": "4:3", "format": "WebP", "fit": "contain"
@@ -29,16 +34,15 @@ def main():
     assert data["policy"]["visible_text_brand_logo_watermark_or_packaging_text"] is False
     assert data["policy"]["no_source_manipulation_to_hide_text_or_brand"] is True
 
-    exact = [row for row in data["records"] if row["image_kind"] == "EXACT_SKU_PHOTO_PREVIEW"]
-    assert len(exact) == 133
-    assert len({row["image"]["repository_path"] for row in exact}) == 133
-    for row in exact:
-        image = row["image"]
+    assert data["policy"]["cross_sku_or_category_reference_fallback"] is False
+    for row in exact + held:
+        image = row.get("image") or row.get("image_candidate")
         assert image["source_product_id"] == row["product_id"]
         assert image["brand_qa"] == "PASS"
         assert image["product_form_qa"] == "PASS"
         assert image["visible_text_or_brand"] is False
-        assert image["normalization_status"] == "PENDING_720X540_WEBP"
+        assert image["repository_path"]
+        assert image.get("normalization_status") in {"PENDING_720X540_WEBP", "NORMALIZED_720X540_WEBP"}
 
     assert not any(row["image_kind"] == "CATEGORY_REFERENCE" for row in data["records"])
     assert not any(
@@ -48,7 +52,7 @@ def main():
         for row in data["records"]
     )
     assert next(row for row in data["records"] if row["product_id"] == "MP-0001")["image_kind"] == "NONE"
-    assert next(row for row in data["records"] if row["product_id"] == "MP-0054")["image_kind"] == "EXACT_SKU_PHOTO_PREVIEW"
+    assert next(row for row in data["records"] if row["product_id"] == "MP-0054")["image_kind"] in {"EXACT_SKU_PHOTO_PREVIEW", "NONE"}
 
     tree = ast.parse(WORKER.read_text(encoding="utf-8"))
     functions = {node.name for node in tree.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))}

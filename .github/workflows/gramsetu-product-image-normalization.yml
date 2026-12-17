@@ -6,19 +6,23 @@ on:
       - "gramsetu/marketplace/product-image-manifest-v2.json"
       - "scripts/gramsetu_normalize_product_images_v1.py"
       - "scripts/test_gramsetu_normalize_product_images_v1.py"
+      - "scripts/gramsetu_publish_reviewed_product_images_v1.py"
+      - "gramsetu/marketplace/product-image-review-allowlist-v1.json"
       - ".github/workflows/gramsetu-product-image-normalization.yml"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   normalize-for-review:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Checkout exact reviewed commit
+      - name: Checkout exact feature branch for isolated preview publication
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -41,6 +45,25 @@ jobs:
             --manifest gramsetu/marketplace/product-image-manifest-v2.json \
             --output-dir artifacts/gramsetu-normalized-images \
             --report artifacts/gramsetu-image-normalization-report.json
+
+      - name: Publish reviewed exact-SKU images to the feature branch only
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'gramsetu-parallel-delivery-20261217'
+        run: |
+          python scripts/gramsetu_publish_reviewed_product_images_v1.py \
+            --report artifacts/gramsetu-image-normalization-report.json \
+            --manifest gramsetu/marketplace/product-image-manifest-v2.json \
+            --allowlist gramsetu/marketplace/product-image-review-allowlist-v1.json \
+            --output-dir artifacts/gramsetu-normalized-images \
+            --repo-root .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gramsetu/marketplace/product-image-manifest-v2.json gramsetu/marketplace/product-images/
+          if git diff --cached --quiet; then
+            echo "Reviewed staging images and manifest are already current."
+          else
+            git commit -m "publish 66 reviewed exact-SKU staging image previews"
+            git push origin "HEAD:refs/heads/gramsetu-parallel-delivery-20261217"
+          fi
 
       - name: Upload review-only evidence
         uses: actions/upload-artifact@v4

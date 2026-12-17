@@ -70,3 +70,10 @@ Legal/privacy notice and data-controller details; private evidence/KYC upload; r
 ## Current result
 
 Migrations 0004–0006 applied to dev. Ledger and grants/RLS audit pass. Unauthenticated call returns AUTH_REQUIRED. OTP round-trip and successful form submission remain pending because no user test account has been created/verified in this session.
+
+
+## 2026-12-17 backend audit update
+
+The development branch migration ledger confirms migrations `0001` through `0007` applied. Migration `0007_registration_consent_snapshot_binding.sql` binds the immutable consent snapshot to the allowlisted registration envelope and enforces fixed schema version, payload limits and identity guards. Effective RPC signature: `marketplace.submit_registration(text,text,jsonb,jsonb,uuid)`, SECURITY DEFINER with fixed search_path. Force-RLS remains enabled on registration intake and review events. Authenticated direct INSERT/UPDATE/DELETE remains denied; anonymous RPC execution remains denied; authenticated RPC execution is granted. Applicant reads are limited to the caller's own intake, and reviewer access is role-gated.
+
+Dev branch: `wild-glitter-21378769 / br-fancy-credit-bitdm3xt`. No production/main database changes were made. There are no test registration-intake or review-event rows. Email OTP round-trip, fictional successful submission, idempotency replay, applicant-only visibility and reviewer behavior are **not yet executed**. Migration and privilege checks are not a substitute for those behavioral E2E tests. The normal public URL remains demo-only; remote writes require the staging query flag.

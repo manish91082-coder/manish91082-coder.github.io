@@ -115,9 +115,10 @@ def ocr_text_tokens(image: Image.Image) -> list[dict[str, Any]]:
 
 def normalize_one(record: dict[str, Any], repo_root: Path, output_dir: Path) -> dict[str, Any]:
     sku = str(record.get("product_id") or "").strip()
-    media = record.get("image") or {}
+    media = record.get("image") or record.get("image_candidate") or {}
     path_text = str(media.get("repository_path") or "")
-    if not sku or record.get("image_kind") != "EXACT_SKU_PHOTO_PREVIEW":
+    has_exact_candidate = record.get("image_kind") == "EXACT_SKU_PHOTO_PREVIEW" or bool(record.get("image_candidate"))
+    if not sku or not has_exact_candidate:
         return {"product_id": sku, "status": "SKIPPED_NOT_EXACT_SKU"}
     if media.get("source_product_id") != sku:
         return {"product_id": sku, "status": "REJECTED_SOURCE_ID_MISMATCH"}
@@ -340,7 +341,7 @@ def main() -> int:
         },
         "summary": {
             "records": len(records),
-            "exact_source_candidates": sum(1 for item in records if item.get("image_kind") == "EXACT_SKU_PHOTO_PREVIEW"),
+            "exact_source_candidates": sum(1 for item in records if item.get("image_kind") == "EXACT_SKU_PHOTO_PREVIEW" or item.get("image_candidate")),
             "normalized_outputs": counts.get("NORMALIZED_REVIEW_ARTIFACT", 0),
             "rejected_or_failed": sum(value for key, value in counts.items() if key.startswith("REJECTED_")),
             "image_pending": sum(1 for item in records if item.get("image_kind") == "NONE"),

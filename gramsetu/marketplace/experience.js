@@ -1893,7 +1893,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       var categoryName = record.category || record.category_group || "कैटलॉग संदर्भ";
       return '<article class="gs-cart-line" data-cart-line data-product-id="' + esc(record.id) + '">' +
         '<a class="gs-cart-art-link" href="#/product/' + encodeURIComponent(record.id) + '" aria-label="' + esc(record.name) + ' का product reference खोलें">' +
-          '<div class="product-art gs-cart-product-art" data-product-id="' + esc(record.id) + '" aria-label="' + esc(record.name_hi || record.name) + ' की उत्पाद-छवि"></div></a>' +
+          '<div class="product-art gs-cart-product-art" data-product-id="' + esc(record.id) + '"></div></a>' +
         '<div class="gs-cart-line-body"><div class="gs-cart-line-heading"><div><span class="gs-kicker">CATALOGUE REFERENCE · ' + esc(record.id) + '</span><h3>' + esc(record.name_hi || record.name || "नाम उपलब्ध नहीं") + '</h3></div><a class="gs-cart-detail-link" href="#/product/' + encodeURIComponent(record.id) + '">विवरण ↗</a></div>' +
         '<p class="gs-cart-description">' + esc(String(record.description_hi || record.description || "उत्पाद का अतिरिक्त विवरण उपलब्ध नहीं।")) + '</p>' +
         '<div class="gs-cart-status-grid"><span>विक्रेता · पुष्टि बाकी</span><span>कीमत · Quote pending</span><span>स्टॉक · जाँचा नहीं</span><span>स्थान · ' + esc(district) + '</span><span>डिलीवरी · Serviceability pending</span><span>श्रेणी · ' + esc(categoryName) + '</span></div>' +
@@ -2443,6 +2443,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
         image.alt = (record.name_hi || record.product_name || productId) + " की उत्पाद-छवि";
         image.setAttribute("data-image-current-type", record.image_kind);
         image.setAttribute("data-image-source-sku", media.source_product_id || "");
+        image.setAttribute("data-image-record-id", productId);
         image.setAttribute("data-image-match-type", media.match_type || record.image_kind);
         image.src = media.url;
         node.appendChild(image);
