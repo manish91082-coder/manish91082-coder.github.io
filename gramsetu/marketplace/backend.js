@@ -2,7 +2,7 @@
 // explicit ?gs_backend=staging switch is present on the published marketplace URL.
 const AUTH_URL = "https://ep-plain-forest-bi4kdxxc.neonauth.c-5.ap-southeast-1.aws.neon.tech/neondb/auth";
 const DATA_API_URL = "https://ep-plain-forest-bi4kdxxc.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1";
-const SDK_URL = "https://esm.sh/@neon/neon-js@0.10.3/supabase";
+const SDK_URL = "https://esm.sh/@neon/neon-js@0.10.3";
 
 let clientPromise = null;
 
@@ -61,22 +61,27 @@ export async function getStagingSession() {
   const client = await requireClient();
   const response = await client.auth.getSession();
   const data = throwIfError(response);
-  return data && data.session ? data.session : null;
+  // The native Better Auth adapter returns { user, session }.
+  // Return that pair: the Supabase adapter instead nests user inside session.
+  return data && data.user && data.session ? data : null;
 }
 
 export async function signUpStaging(email, password, name) {
   const client = await requireClient();
-  const response = await client.auth.signUp({
+  // Native Better Auth returns the verification-pending result without requiring
+  // an authenticated session. The Supabase compatibility adapter incorrectly
+  // treats the expected no-session state as "Failed to retrieve user session".
+  const response = await client.auth.signUp.email({
     email: String(email || "").trim(),
     password: String(password || ""),
-    options: { data: { name: String(name || "").trim() } }
+    name: String(name || "").trim()
   });
   return throwIfError(response);
 }
 
 export async function signInStaging(email, password) {
   const client = await requireClient();
-  const response = await client.auth.signInWithPassword({
+  const response = await client.auth.signIn.email({
     email: String(email || "").trim(),
     password: String(password || "")
   });
@@ -85,10 +90,10 @@ export async function signInStaging(email, password) {
 
 export async function verifyEmailOtpStaging(email, token) {
   const client = await requireClient();
-  const response = await client.auth.verifyOtp({
+  // This is signup email verification, not passwordless email-OTP sign-in.
+  const response = await client.auth.emailOtp.verifyEmail({
     email: String(email || "").trim(),
-    token: String(token || "").trim(),
-    type: "email"
+    otp: String(token || "").trim()
   });
   return throwIfError(response);
 }
