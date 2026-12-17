@@ -2023,6 +2023,22 @@ test("join hub exposes five independent registration links and each public route
   await expect(page.locator(".site-header")).not.toContainText("undefined");
 });
 
+test("Neon staging Auth uses native Better Auth email-verification semantics", async ({ page }) => {
+  await openApp(page);
+  const source = await page.evaluate(async () => {
+    const response = await fetch("./backend.js", { cache: "no-store" });
+    if (!response.ok) throw new Error("backend.js HTTP " + response.status);
+    return response.text();
+  });
+  expect(source).toContain('const SDK_URL = "https://esm.sh/@neon/neon-js@0.10.3";');
+  expect(source).not.toContain("@neon/neon-js@0.10.3/supabase");
+  expect(source).toContain("client.auth.signUp.email({");
+  expect(source).toContain("client.auth.signIn.email({");
+  expect(source).toContain("client.auth.emailOtp.verifyEmail({");
+  expect(source).toContain("data.user && data.session");
+  expect(source).not.toContain("client.auth.verifyOtp({");
+});
+
 test("all five registration journeys validate every step and stay local-only", async ({ page }) => {
   test.setTimeout(120000);
   await openApp(page);
