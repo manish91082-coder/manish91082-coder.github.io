@@ -428,3 +428,19 @@ The contact sheet has 70 normalized review outputs, including four manually held
 The historical auto-retry trigger stays paused/disabled. The fresh V31 10-SKU request is configured for OPENVERSE-COMMONS-V2.7 with 10/10 SKU-form rules. Current main still needs an exact-SHA V7 Code Preflight; the last green preflight was for an older main SHA. Dispatch only after that preflight and Neon credentials pass.
 
 Remaining gates: Neon OTP/RPC behavioral tests, device/screen-reader/Hindi owner acceptance, source rights review, exact-current-main V7 preflight, then bounded discovery. Keep production disabled and PR #47 draft.
+
+
+## 2026-12-17 post-normalization execution checkpoint
+
+Latest tested application head `c276ce059918eeab1673abce6067f5f25b2aabed`; PR #47 remains draft. Browser QA #50064612556 passed 182 Chromium desktop/mobile and 6 WebKit checks. Normalizer #50064612608 passed. The 66 current 720×540 WebP assets are exact-SKU branch previews only; rights-cleared=0, production-eligible=0, main-published=0. Four additional outputs were inspected and held (KBR-01-014, KBR-01-018, MP-0166, MP-0181). The remaining catalogue queue is 1,129 pending; do not use approximate/category/cross-SKU fallback.
+
+### Next execution sequence (gated)
+
+1. Keep exact PR #47 source code isolated; confirm the final branch head and rerun browser QA if marketplace source files change.
+2. Run V7 code preflight on exact current main `1839676b3c22fd730c07df63256f8748e64b4bed`. The earlier green preflight on `53f8911ed79eb090e0bde502dd96006e2f5c8ad4` is not valid for this main SHA.
+3. Validate Neon sync credentials. On the dev branch, complete an authorized email OTP roundtrip and fictional registration RPC tests: successful submit, idempotency replay, applicant-only visibility, reviewer-scope access, anonymous denial and direct-write denial. Current RLS/grant checks pass, but behavioral auth/RPC remains untested and table counts are zero.
+4. Run deployed-origin Live Pages QA only after a permitted preview/deployment or workflow dispatch. Source browser run #50064612556 is not a deployed-origin test.
+5. Complete physical Android/iOS, TalkBack/VoiceOver, focus/contrast and Hindi readability owner acceptance.
+6. Obtain independent provenance/licence rights review for each of the 66 staging previews. The four visual holds remain excluded.
+7. Only after exact-main V7 preflight and Neon sync credentials pass, dispatch the fresh bounded V31 10-SKU discovery manifest. Keep the historical retry trigger disabled. Continue the 1,062 no-exact-source discovery cohort and retained-candidate recovery.
+8. Keep public registration, KYC, profiles, seller activation, prices, stock, checkout, payments, orders and fulfilment disabled. Do not merge PR #47 or set `production_ready=true` until all required gates pass.
