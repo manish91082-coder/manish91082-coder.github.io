@@ -2460,10 +2460,14 @@ function renderRoleDemo(role,sub,district,region,recs) {
           node.classList.add("gs-product-image-pending");
           node.setAttribute("data-image-match-type","IMAGE_PENDING_SOURCE_UNAVAILABLE");
           var label = node.nextElementSibling;
-          if (label && label.classList.contains("gs-product-image-status")) {
-            label.textContent = "तस्वीर उपलब्ध नहीं · सही स्रोत की प्रतीक्षा";
-            label.setAttribute("data-image-status","SOURCE_UNAVAILABLE");
+          if (!label || !label.classList.contains("gs-product-image-status")) {
+            label = document.createElement("small");
+            label.className = "gs-product-image-status";
+            label.setAttribute("data-product-id", productId);
+            node.insertAdjacentElement("afterend", label);
           }
+          label.textContent = "तस्वीर उपलब्ध नहीं · सही स्रोत की प्रतीक्षा";
+          label.setAttribute("data-image-status","SOURCE_UNAVAILABLE");
         };
       }
       if (statusText) {
