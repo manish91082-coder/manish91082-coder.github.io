@@ -2519,8 +2519,10 @@ function renderRoleDemo(role,sub,district,region,recs) {
 
     // Category tiles use distinct reference paths not already used by visible products.
     var usedCategoryImagePaths = Object.create(null);
-    Object.keys(usedProductImagePaths).forEach(function (path) { usedCategoryImagePaths[path] = true; });
-    Object.keys(reservedExactImagePaths).forEach(function (path) { usedCategoryImagePaths[path] = true; });
+    Object.keys(state.productImageBySku).forEach(function (id) {
+      var productImage = state.productImageBySku[id] && state.productImageBySku[id].image;
+      if (productImage && productImage.url) usedCategoryImagePaths[productImage.url] = true;
+    });
     document.querySelectorAll(".category-tile[data-category-group]").forEach(function (node) {
       if (node.querySelector(".gs-category-photo")) return;
       var group = node.getAttribute("data-category-group");
