@@ -907,3 +907,15 @@ On Neon project `wild-glitter-21378769`, branch `br-fancy-credit-bitdm3xt`, a ro
 The whole subtransaction was rolled back. An independent count immediately afterwards returned zero synthetic Auth users, zero synthetic `platform_roles`, zero `registration_intakes`, zero `registration_review_events` and zero `REGISTRATION_SUBMITTED` audit events. This did not perform email OTP or test a genuine browser Auth session. Actual OTP acceptance still needs an authorised QA mailbox; production Neon was not touched.
 
 Additional current run state: normalizer #50067535174 completed successfully and confirmed existing 66-image staging allowlist is unchanged; review report totals remain 70 normalized outputs (66 existing + 4 review-only), 63 rejects/failures and 1,129 image-pending. PR browser QA #50067535103 is still in progress on documentation-updated head `255c5fd3b79b7673298a8382ae97af229676b526`; do not call it passed until terminal. Scheduled dispatcher #50067907829 succeeded with all queue/preflight/dispatch steps skipped because the canonical historical trigger is paused/disabled. Current-main Live Pages run #50048010966 passed 34/34 desktop/mobile checks. Latest V7 preflight #49990477356 passed on older main SHA `b1ed7dd245bce4149531119a9356044e794d2e60`, not current main `1839676b3c22fd730c07df63256f8748e64b4bed`.
+
+
+## 2026-12-17 registration validation rejection tests
+
+A second rollback-only synthetic test passed all fail-closed negative cases on the isolated Neon dev branch:
+- Consent payload and server snapshot mismatch rejected as `CONSENT_SNAPSHOT_MISMATCH`.
+- Unapproved top-level bank-account field rejected as `UNSUPPORTED_REGISTRATION_FIELD`.
+- Unapproved applicant email field rejected by the allowlist.
+- Oversized registration payload rejected as `REGISTRATION_PAYLOAD_TOO_LARGE`.
+- Missing authenticated subject rejected as `AUTH_REQUIRED`.
+
+All writes were contained in an exception subtransaction and rolled back. Independent post-test counts remained zero for synthetic users, registration intakes, review events and registration-submission audit events. These are DB/RPC validation tests only; real email OTP and a real browser Auth session remain pending.
