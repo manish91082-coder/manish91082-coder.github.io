@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Static integrity tests for the GramSetu image normalizer and its fail-closed policy."""
 import ast
+import importlib.util
 import json
+import sys
 from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(".")
 MANIFEST = ROOT / "gramsetu/marketplace/product-image-manifest-v2.json"
@@ -50,6 +54,26 @@ def main():
     functions = {node.name for node in tree.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))}
     assert {"ocr_text_tokens","normalize_one","main"}.issubset(functions)
     source = WORKER.read_text(encoding="utf-8")
+    spec = importlib.util.spec_from_file_location("gramsetu_image_normalizer", WORKER)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+
+    # Product-only blank artwork must not become a false OCR rejection.
+    clean = Image.new("RGB", (720, 540), (255, 255, 255))
+    assert module.ocr_text_tokens(clean) == [], "Blank product frame should be OCR-clean"
+
+    # A deliberately visible text/brand phrase must be rejected by the same gate.
+    labelled = Image.new("RGB", (720, 540), (255, 255, 255))
+    draw = ImageDraw.Draw(labelled)
+    try:
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 76)
+    except OSError:
+        font = ImageFont.load_default()
+    draw.text((40, 210), "GRAMSETU BRAND", fill=(0, 0, 0), font=font)
+    recognised = module.ocr_text_tokens(labelled)
+    assert any("gramsetu" in item["text"].casefold() or "brand" in item["text"].casefold() for item in recognised), recognised
+
     for required in [
         "lang=\"eng+hin\"",
         "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
