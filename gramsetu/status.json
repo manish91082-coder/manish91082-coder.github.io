@@ -1,6 +1,6 @@
 {
   "project_key": "GRAMSETU-IMAGE-CATALOGUE",
-  "updated_at": "2026-12-17T13:59:38.965Z",
+  "updated_at": "2026-12-17T14:04:09.554Z",
   "baseline_release": "v1.50 Batch42C (verified; not v1.69)",
   "total_skus": 1203,
   "photo_pending": 1058,
@@ -18412,7 +18412,7 @@
     "source_metadata_qa": "Exact-SKU source matching and source/form metadata checks passed for the 66-item staging manifest; the four newly normalized review outputs remain manually held. Rights status is independently pending."
   },
   "parallel_delivery_2026_12_17": {
-    "as_of": "2026-12-17T13:59:38.965Z",
+    "as_of": "2026-12-17T14:04:09.554Z",
     "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
     "feature_branch": "gramsetu-parallel-delivery-20261217",
     "tested_application_head_sha": "c276ce059918eeab1673abce6067f5f25b2aabed",
@@ -18500,7 +18500,7 @@
       "fictional_registration_rpc_roundtrip": "NOT_EXECUTED",
       "production_branch_untouched": true,
       "rollback_only_synthetic_behavioral_test": {
-        "as_of": "2026-12-17T13:59:38.965Z",
+        "as_of": "2026-12-17T14:04:09.554Z",
         "result": "PASS",
         "scope": "ISOLATED_NEON_DEVELOPMENT_BRANCH_ONLY",
         "tests": [
@@ -18526,7 +18526,14 @@
         },
         "real_email_otp": "NOT_EXECUTED_NO_AUTHORIZED_QA_MAILBOX",
         "real_browser_auth_session": "NOT_EXECUTED",
-        "production_neon_touched": false
+        "production_neon_touched": false,
+        "negative_cases": [
+          "CONSENT_SNAPSHOT_MISMATCH rejected",
+          "UNSUPPORTED_REGISTRATION_FIELD rejected for unapproved bank-account field",
+          "UNSUPPORTED_REGISTRATION_FIELD rejected for applicant email field",
+          "REGISTRATION_PAYLOAD_TOO_LARGE rejected",
+          "AUTH_REQUIRED rejected when JWT subject is missing"
+        ]
       },
       "review_events": 0
     },
