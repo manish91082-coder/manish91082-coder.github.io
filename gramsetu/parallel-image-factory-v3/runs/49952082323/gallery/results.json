@@ -1,0 +1,1557 @@
+{
+  "batch": "GRAMSETU-TARGETED-IMAGE-FACTORY-V7",
+  "run_id": "49952082323",
+  "shards_completed": 10,
+  "expected_shards": 20,
+  "shards_failed": 10,
+  "missing_shard_skus": 0,
+  "requested_skus": 10,
+  "reported_requested_skus": 10,
+  "raw_candidate_images": 2,
+  "candidate_images": 2,
+  "source_qa_rejected": 0,
+  "worker_shard_failed": 0,
+  "no_clean_match": 8,
+  "pending_or_skipped": 8,
+  "human_approval_required": true,
+  "production_eligible": 0,
+  "candidate_only": true,
+  "reports": [
+    {
+      "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-00",
+      "requested_skus": 1,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 0,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. Retail packaging, labels, bottles, jars, boxes, bags and containers used as packaging are prohibited. The SKU itself may be a box/container product, but the image must show that exact object, not retail packaging. Human and rights approval required before production."
+      },
+      "published": [
+        {
+          "product_id": "MP-0092",
+          "product_name": "kodo-kutki flour",
+          "category_group": "grains",
+          "source_page_url": "https://www.indiamart.com/proddetail/organic-gluten-free-natural-kodo-millet-flour-250gm-2856539617588.html",
+          "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2025/5/511948170/RY/WN/TB/10976763/food-library-the-magic-of-nature-organic-gluten-free-natural-millets-flours-kodo-millet-flour-1000x1000.jpg",
+          "source_title": "Organic Gluten Free Natural Kodo Millet Flour... 250gm at ₹ 245/kg | Organic Kodo Millet in New ...",
+          "source_sha256": "ed2c807b1776fa646670609ff20d4d3b897791979c742e0f604b1a99cac22b62",
+          "webp_sha256": "d4cbee41fa7008299ef9b6458db233cee4f0c410ab6521fa7f7e6b789e3cddf9",
+          "width": 1000,
+          "height": 1000,
+          "ocr_text": [],
+          "candidates_checked": 3,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 54,
+              "Bing": 42,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 4,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.6",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "identity_overlap": 29,
+              "source_blocked": 6,
+              "non_product_source": 4,
+              "product_form_gate": 9,
+              "bad_image_url": 1,
+              "non_product_or_bad_image_url": 23
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 19,
+            "post_source_filter_candidates": 19
+          },
+          "download_rejections": {
+            "download_or_decode_error": 1,
+            "brand_or_non_generic_ocr_text": 1
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/images/MP-0092.webp",
+          "public_image_url": "./images/MP-0092.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": []
+    },
+    {
+      "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-01",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. Retail packaging, labels, bottles, jars, boxes, bags and containers used as packaging are prohibited. The SKU itself may be a box/container product, but the image must show that exact object, not retail packaging. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0094",
+          "product_name": "millet dosa / idli / khichdi mix",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.6",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "identity_overlap": 11,
+              "bad_image_url": 3,
+              "non_product_source": 18,
+              "source_blocked": 3,
+              "duplicate_image_url": 266,
+              "non_product_or_bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-02",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. Retail packaging, labels, bottles, jars, boxes, bags and containers used as packaging are prohibited. The SKU itself may be a box/container product, but the image must show that exact object, not retail packaging. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0130",
+          "product_name": "mustard oil cake (feed-use classification)",
+          "category_group": "spices",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 197,
+              "Bing": 49,
+              "Openverse": 0,
+              "Commons": 30
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.6",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "identity_overlap": 129,
+              "source_blocked": 14,
+              "non_product_source": 8,
+              "bad_image_url": 14,
+              "duplicate_image_url": 57,
+              "non_product_or_bad_image_url": 10
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-03",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. Retail packaging, labels, bottles, jars, boxes, bags and containers used as packaging are prohibited. The SKU itself may be a box/container product, but the image must show that exact object, not retail packaging. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0132",
+          "product_name": "toor dal flour",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 222,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 30
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.6",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "source_blocked": 41,
+              "product_form_gate": 65,
+              "bad_image_url": 19,
+              "identity_overlap": 85,
+              "non_product_source": 3,
+              "duplicate_image_url": 40
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-04",
+      "requested_skus": 1,
+      "candidate_images": 1,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 0,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. Retail packaging, labels, bottles, jars, boxes, bags and containers used as packaging are prohibited. The SKU itself may be a box/container product, but the image must show that exact object, not retail packaging. Human and rights approval required before production."
+      },
+      "published": [
+        {
+          "product_id": "MP-0133",
+          "product_name": "ready-to-cook dal mix",
+          "category_group": "grains",
+          "source_page_url": "https://www.vishalam.com/products/instant-dal-mix",
+          "source_image_url": "https://www.vishalam.com/cdn/shop/files/instant-dal-mix-6731891.jpg?v=1774389428&width=1024",
+          "source_title": "Instant Dal Mix",
+          "source_sha256": "b24f150b84ad22beeb03bb7a2f281504874a567ea632c85a996939395c8e20d8",
+          "webp_sha256": "8e5506278743f76d1545188a133ed3f30a633f6588aa2f0b56155910f6425e45",
+          "width": 1024,
+          "height": 1024,
+          "ocr_text": [],
+          "candidates_checked": 4,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 271,
+              "Bing": 60,
+              "Openverse": 0,
+              "Commons": 4
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.6",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "bad_image_url": 19,
+              "product_form_gate": 97,
+              "identity_overlap": 57,
+              "source_blocked": 69,
+              "duplicate_image_url": 61,
+              "non_product_source": 4,
+              "non_product_or_bad_image_url": 11,
+              "commons_license_not_commercial_compatible": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 6,
+            "post_source_filter_candidates": 6
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 3
+          },
+          "license_name": "",
+          "license_url": "",
+          "artist": "",
+          "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+          "human_approved": false,
+          "production_eligible": false,
+          "image_path": "gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/images/MP-0133.webp",
+          "public_image_url": "./images/MP-0133.webp",
+          "published": true,
+          "human_approval_required": true
+        }
+      ],
+      "pending": []
+    },
+    {
+      "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-05",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. Retail packaging, labels, bottles, jars, boxes, bags and containers used as packaging are prohibited. The SKU itself may be a box/container product, but the image must show that exact object, not retail packaging. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "MP-0145",
+          "product_name": "ready-to-cook pulao mix",
+          "category_group": "grains",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 3,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 271,
+              "Bing": 42,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.6",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "product_form_gate": 79,
+              "bad_image_url": 22,
+              "identity_overlap": 28,
+              "source_blocked": 40,
+              "duplicate_image_url": 105,
+              "non_product_source": 2,
+              "non_product_or_bad_image_url": 29
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 3,
+            "post_source_filter_candidates": 3
+          },
+          "download_rejections": {
+            "brand_or_non_generic_ocr_text": 2,
+            "download_or_decode_error": 1
+          },
+          "download_rejection_samples": [
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Ready to Cook Pulao Mix – LUMU",
+              "source_page_url": "https://lumu.pk/products/pulao-mix",
+              "source_image_url": "https://lumu.pk/cdn/shop/files/4_41799cdd-9598-4126-ac2d-573bd6047c21.webp?v=1770718315&width=1445",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "GRAVY",
+                "MASALA"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "GRAVY",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "MASALA",
+                  "confidence": 95.0
+                }
+              ],
+              "brand_like_tokens": [
+                "GRAVY",
+                "MASALA"
+              ],
+              "width": 720,
+              "height": 720
+            },
+            {
+              "reason": "download_or_decode_error",
+              "source_title": "Pulao Mix Meal Kit",
+              "source_page_url": "https://www.happiestbasket.in/products/ready-to-cook-pulao-mix-meal-kit-450-g-SKU-0249",
+              "source_image_url": "https://img.cdnx.in/362172/SKU-0249_0-1728536512275.png?width=600&format=webp",
+              "provider": "DuckDuckGo Images",
+              "exception_type": "ConnectionError",
+              "exception": "HTTPSConnectionPool(host='img.cdnx.in', port=443): Max retries exceeded with url: /362172/SKU-0249_0-1728536512275.png?width=600&format=webp (Caused by NameResolutionError(\"HTTPSConnection(host='img.cdnx.in', port=443): Failed to resolve 'i"
+            },
+            {
+              "reason": "brand_or_non_generic_ocr_text",
+              "source_title": "Netras Instant Pulao Mix Price - Buy Online at Best Price in India",
+              "source_page_url": "https://blinkit.com/prn/netras-instant-pulao-mix/prid/775749",
+              "source_image_url": "https://cdn.grofers.com/da/cms-assets/cms/product/dab25cf9bfee4662a5f8e4455489c8c0.jpeg",
+              "provider": "DuckDuckGo Images",
+              "ocr_words": [
+                "Instant",
+                "Indian",
+                "Meals",
+                "RICE"
+              ],
+              "ocr_tokens": [
+                {
+                  "text": "Instant",
+                  "confidence": 89.0
+                },
+                {
+                  "text": "Indian",
+                  "confidence": 96.0
+                },
+                {
+                  "text": "Meals",
+                  "confidence": 90.0
+                },
+                {
+                  "text": "RICE",
+                  "confidence": 85.0
+                }
+              ],
+              "brand_like_tokens": [
+                "Instant",
+                "Indian",
+                "Meals"
+              ],
+              "width": 1000,
+              "height": 1000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-06",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. Retail packaging, labels, bottles, jars, boxes, bags and containers used as packaging are prohibited. The SKU itself may be a box/container product, but the image must show that exact object, not retail packaging. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0008",
+          "product_name": "शाही शिकंजी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 179,
+              "Bing": 55,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.6",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "identity_overlap": 115,
+              "non_product_source": 74,
+              "source_blocked": 21,
+              "bad_image_url": 1,
+              "non_product_or_bad_image_url": 7
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-07",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. Retail packaging, labels, bottles, jars, boxes, bags and containers used as packaging are prohibited. The SKU itself may be a box/container product, but the image must show that exact object, not retail packaging. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0033",
+          "product_name": "बुरहानपुरी दाल-चावल",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 295,
+              "Bing": 50,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.6",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "product_form_gate": 31,
+              "source_blocked": 146,
+              "non_product_source": 26,
+              "duplicate_image_url": 48,
+              "bad_image_url": 15,
+              "identity_overlap": 29
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-08",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. Retail packaging, labels, bottles, jars, boxes, bags and containers used as packaging are prohibited. The SKU itself may be a box/container product, but the image must show that exact object, not retail packaging. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0039",
+          "product_name": "भोपाली पान",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 300,
+              "Bing": 31,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.6",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "non_product_source": 27,
+              "identity_overlap": 155,
+              "bad_image_url": 18,
+              "source_blocked": 98,
+              "duplicate_image_url": 9,
+              "non_product_or_bad_image_url": 8
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    },
+    {
+      "batch": "GRAMSETU-V28-CLEAN-10SKU-20261217-SHARD-09",
+      "requested_skus": 1,
+      "candidate_images": 0,
+      "human_approved": 0,
+      "production_eligible": 0,
+      "skus_without_clean_match": 1,
+      "policy": {
+        "exact_product_form": true,
+        "visible_brand_logo_or_text": false,
+        "ocr_text_reject": true,
+        "minimum_dimension_px": 400,
+        "duplicate_sha256_reject": true,
+        "review_only": true,
+        "human_approval_required": true,
+        "production_eligible": false,
+        "candidate_gallery_auto_publish": true,
+        "production_rights_and_semantic_qa_required": true,
+        "generic_product_text_allowed": true,
+        "plain_unbranded_packaging_allowed": false,
+        "brand_like_ocr_reject": true,
+        "rights_blocks_preview": false,
+        "rights_blocks_production": true,
+        "version": "BRAND-FREE-v2",
+        "product_form_gate_version": "SKU-FORM-GATES-v7",
+        "strict_source_title_product_form_match": true,
+        "hindi_name_alias_expansion": true,
+        "non_product_source_pages_reject": true,
+        "local_food_exact_dish_match": true,
+        "artisan_material_and_object_form_match": true,
+        "packaging_and_kit_completeness_match": true,
+        "plain_unbranded_label_allowed": false,
+        "packaging_images_allowed": false,
+        "product_only_image_required": true,
+        "source_qa_gate": "SOURCE_QA_REJECT-v2",
+        "filter_reasons_version": "V7-FILTER-REASONS-v1",
+        "policy_note": "Only actual product-only photographs. Retail packaging, labels, bottles, jars, boxes, bags and containers used as packaging are prohibited. The SKU itself may be a box/container product, but the image must show that exact object, not retail packaging. Human and rights approval required before production."
+      },
+      "published": [],
+      "pending": [
+        {
+          "product_id": "LOCAL-0041",
+          "product_name": "सुरखी की मंगोड़ी",
+          "category_group": "local-food",
+          "result": "NO_CLEAN_MATCH",
+          "candidates_checked": 0,
+          "search_diagnostics": {
+            "provider_raw_results": {
+              "DDGS": 212,
+              "Bing": 26,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "query_attempts": {
+              "DDGS": 10,
+              "Bing": 2,
+              "Openverse": 3,
+              "Commons": 4
+            },
+            "provider_errors": {
+              "DDGS": 0,
+              "Bing": 0,
+              "Openverse": 0,
+              "Commons": 0
+            },
+            "provider_error_samples": {},
+            "strategy_version": "OPENVERSE-COMMONS-V2.6",
+            "openverse_enabled": true,
+            "query_profile": "OPENVERSE-COMMONS-V2",
+            "filter_rejects": {
+              "source_blocked": 88,
+              "identity_overlap": 95,
+              "bad_image_url": 29,
+              "non_product_source": 13,
+              "non_product_or_bad_image_url": 1
+            },
+            "preseed_candidates_checked": 0,
+            "prefilter_candidates": 0,
+            "post_source_filter_candidates": 0
+          },
+          "download_rejections": {},
+          "download_rejection_samples": []
+        }
+      ]
+    }
+  ],
+  "published": [
+    {
+      "product_id": "MP-0092",
+      "product_name": "kodo-kutki flour",
+      "category_group": "grains",
+      "source_page_url": "https://www.indiamart.com/proddetail/organic-gluten-free-natural-kodo-millet-flour-250gm-2856539617588.html",
+      "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2025/5/511948170/RY/WN/TB/10976763/food-library-the-magic-of-nature-organic-gluten-free-natural-millets-flours-kodo-millet-flour-1000x1000.jpg",
+      "source_title": "Organic Gluten Free Natural Kodo Millet Flour... 250gm at ₹ 245/kg | Organic Kodo Millet in New ...",
+      "source_sha256": "ed2c807b1776fa646670609ff20d4d3b897791979c742e0f604b1a99cac22b62",
+      "webp_sha256": "d4cbee41fa7008299ef9b6458db233cee4f0c410ab6521fa7f7e6b789e3cddf9",
+      "width": 1000,
+      "height": 1000,
+      "ocr_text": [],
+      "candidates_checked": 3,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 54,
+          "Bing": 42,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 4,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.6",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "identity_overlap": 29,
+          "source_blocked": 6,
+          "non_product_source": 4,
+          "product_form_gate": 9,
+          "bad_image_url": 1,
+          "non_product_or_bad_image_url": 23
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 19,
+        "post_source_filter_candidates": 19
+      },
+      "download_rejections": {
+        "download_or_decode_error": 1,
+        "brand_or_non_generic_ocr_text": 1
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/images/MP-0092.webp",
+      "public_image_url": "./images/MP-0092.webp",
+      "published": true,
+      "human_approval_required": true
+    },
+    {
+      "product_id": "MP-0133",
+      "product_name": "ready-to-cook dal mix",
+      "category_group": "grains",
+      "source_page_url": "https://www.vishalam.com/products/instant-dal-mix",
+      "source_image_url": "https://www.vishalam.com/cdn/shop/files/instant-dal-mix-6731891.jpg?v=1774389428&width=1024",
+      "source_title": "Instant Dal Mix",
+      "source_sha256": "b24f150b84ad22beeb03bb7a2f281504874a567ea632c85a996939395c8e20d8",
+      "webp_sha256": "8e5506278743f76d1545188a133ed3f30a633f6588aa2f0b56155910f6425e45",
+      "width": 1024,
+      "height": 1024,
+      "ocr_text": [],
+      "candidates_checked": 4,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 271,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 4
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.6",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "bad_image_url": 19,
+          "product_form_gate": 97,
+          "identity_overlap": 57,
+          "source_blocked": 69,
+          "duplicate_image_url": 61,
+          "non_product_source": 4,
+          "non_product_or_bad_image_url": 11,
+          "commons_license_not_commercial_compatible": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 6,
+        "post_source_filter_candidates": 6
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 3
+      },
+      "license_name": "",
+      "license_url": "",
+      "artist": "",
+      "review_status": "UNVERIFIED_CANDIDATE_ONLY",
+      "human_approved": false,
+      "production_eligible": false,
+      "image_path": "gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/images/MP-0133.webp",
+      "public_image_url": "./images/MP-0133.webp",
+      "published": true,
+      "human_approval_required": true
+    }
+  ],
+  "pending": [
+    {
+      "product_id": "MP-0094",
+      "product_name": "millet dosa / idli / khichdi mix",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 60,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.6",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "identity_overlap": 11,
+          "bad_image_url": 3,
+          "non_product_source": 18,
+          "source_blocked": 3,
+          "duplicate_image_url": 266,
+          "non_product_or_bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "MP-0130",
+      "product_name": "mustard oil cake (feed-use classification)",
+      "category_group": "spices",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 197,
+          "Bing": 49,
+          "Openverse": 0,
+          "Commons": 30
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.6",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "identity_overlap": 129,
+          "source_blocked": 14,
+          "non_product_source": 8,
+          "bad_image_url": 14,
+          "duplicate_image_url": 57,
+          "non_product_or_bad_image_url": 10
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "MP-0132",
+      "product_name": "toor dal flour",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 222,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 30
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.6",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "source_blocked": 41,
+          "product_form_gate": 65,
+          "bad_image_url": 19,
+          "identity_overlap": 85,
+          "non_product_source": 3,
+          "duplicate_image_url": 40
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "MP-0145",
+      "product_name": "ready-to-cook pulao mix",
+      "category_group": "grains",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 3,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 271,
+          "Bing": 42,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.6",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "product_form_gate": 79,
+          "bad_image_url": 22,
+          "identity_overlap": 28,
+          "source_blocked": 40,
+          "duplicate_image_url": 105,
+          "non_product_source": 2,
+          "non_product_or_bad_image_url": 29
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 3,
+        "post_source_filter_candidates": 3
+      },
+      "download_rejections": {
+        "brand_or_non_generic_ocr_text": 2,
+        "download_or_decode_error": 1
+      },
+      "download_rejection_samples": [
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Ready to Cook Pulao Mix – LUMU",
+          "source_page_url": "https://lumu.pk/products/pulao-mix",
+          "source_image_url": "https://lumu.pk/cdn/shop/files/4_41799cdd-9598-4126-ac2d-573bd6047c21.webp?v=1770718315&width=1445",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "GRAVY",
+            "MASALA"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "GRAVY",
+              "confidence": 96.0
+            },
+            {
+              "text": "MASALA",
+              "confidence": 95.0
+            }
+          ],
+          "brand_like_tokens": [
+            "GRAVY",
+            "MASALA"
+          ],
+          "width": 720,
+          "height": 720
+        },
+        {
+          "reason": "download_or_decode_error",
+          "source_title": "Pulao Mix Meal Kit",
+          "source_page_url": "https://www.happiestbasket.in/products/ready-to-cook-pulao-mix-meal-kit-450-g-SKU-0249",
+          "source_image_url": "https://img.cdnx.in/362172/SKU-0249_0-1728536512275.png?width=600&format=webp",
+          "provider": "DuckDuckGo Images",
+          "exception_type": "ConnectionError",
+          "exception": "HTTPSConnectionPool(host='img.cdnx.in', port=443): Max retries exceeded with url: /362172/SKU-0249_0-1728536512275.png?width=600&format=webp (Caused by NameResolutionError(\"HTTPSConnection(host='img.cdnx.in', port=443): Failed to resolve 'i"
+        },
+        {
+          "reason": "brand_or_non_generic_ocr_text",
+          "source_title": "Netras Instant Pulao Mix Price - Buy Online at Best Price in India",
+          "source_page_url": "https://blinkit.com/prn/netras-instant-pulao-mix/prid/775749",
+          "source_image_url": "https://cdn.grofers.com/da/cms-assets/cms/product/dab25cf9bfee4662a5f8e4455489c8c0.jpeg",
+          "provider": "DuckDuckGo Images",
+          "ocr_words": [
+            "Instant",
+            "Indian",
+            "Meals",
+            "RICE"
+          ],
+          "ocr_tokens": [
+            {
+              "text": "Instant",
+              "confidence": 89.0
+            },
+            {
+              "text": "Indian",
+              "confidence": 96.0
+            },
+            {
+              "text": "Meals",
+              "confidence": 90.0
+            },
+            {
+              "text": "RICE",
+              "confidence": 85.0
+            }
+          ],
+          "brand_like_tokens": [
+            "Instant",
+            "Indian",
+            "Meals"
+          ],
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "product_id": "LOCAL-0008",
+      "product_name": "शाही शिकंजी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 179,
+          "Bing": 55,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.6",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "identity_overlap": 115,
+          "non_product_source": 74,
+          "source_blocked": 21,
+          "bad_image_url": 1,
+          "non_product_or_bad_image_url": 7
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "LOCAL-0033",
+      "product_name": "बुरहानपुरी दाल-चावल",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 295,
+          "Bing": 50,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.6",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "product_form_gate": 31,
+          "source_blocked": 146,
+          "non_product_source": 26,
+          "duplicate_image_url": 48,
+          "bad_image_url": 15,
+          "identity_overlap": 29
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "LOCAL-0039",
+      "product_name": "भोपाली पान",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 300,
+          "Bing": 31,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.6",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "non_product_source": 27,
+          "identity_overlap": 155,
+          "bad_image_url": 18,
+          "source_blocked": 98,
+          "duplicate_image_url": 9,
+          "non_product_or_bad_image_url": 8
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    },
+    {
+      "product_id": "LOCAL-0041",
+      "product_name": "सुरखी की मंगोड़ी",
+      "category_group": "local-food",
+      "result": "NO_CLEAN_MATCH",
+      "candidates_checked": 0,
+      "search_diagnostics": {
+        "provider_raw_results": {
+          "DDGS": 212,
+          "Bing": 26,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "query_attempts": {
+          "DDGS": 10,
+          "Bing": 2,
+          "Openverse": 3,
+          "Commons": 4
+        },
+        "provider_errors": {
+          "DDGS": 0,
+          "Bing": 0,
+          "Openverse": 0,
+          "Commons": 0
+        },
+        "provider_error_samples": {},
+        "strategy_version": "OPENVERSE-COMMONS-V2.6",
+        "openverse_enabled": true,
+        "query_profile": "OPENVERSE-COMMONS-V2",
+        "filter_rejects": {
+          "source_blocked": 88,
+          "identity_overlap": 95,
+          "bad_image_url": 29,
+          "non_product_source": 13,
+          "non_product_or_bad_image_url": 1
+        },
+        "preseed_candidates_checked": 0,
+        "prefilter_candidates": 0,
+        "post_source_filter_candidates": 0
+      },
+      "download_rejections": {},
+      "download_rejection_samples": []
+    }
+  ]
+}
