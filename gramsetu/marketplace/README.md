@@ -456,3 +456,22 @@ A rollback-only synthetic test on the isolated `marketplace-schema-dev` branch p
 - Owner action: open [Vercel Account Authentication Settings](https://vercel.com/account/settings/authentication), sign into the Vercel account owning `gramsetu-qa-preview`, connect GitHub account `manish91082-coder`, complete OAuth consent, and ensure the Vercel GitHub App has access to repository `manish91082-coder/manish91082-coder.github.io`. Do not share tokens, passwords or OTPs in chat.
 - After authorization: create/reuse the Git-linked preview for `gramsetu-parallel-delivery-20261217`, deploy current HEAD as Preview, verify `backend.js` returns the native Auth implementation, then assign the stable QA alias only after smoke tests pass.
 - Neon dev branch remains isolated. Registration intake/review rows = 0. Actual owner OTP/browser login/session restoration and fictional registration E2E remain pending. `main` unchanged; PR #47 draft/unmerged; `production_ready=false`.
+
+
+
+## New Git-connected staging Preview — 17 December 2026
+
+GitHub authorization is now active for Vercel team `manish91082-1603`; Vercel resolves the GitHub namespace `manish91082-coder` and the canonical repository. A separate Git-linked Vercel project `gramsetu-marketplace-preview` (`prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9`) was created. It is isolated from the pre-existing `gramsetu-qa-preview` project and from production Pages/main. The project repository root is preserved so GramSetu remains under `/gramsetu/marketplace/`; a first root-directory misconfiguration that exposed the repository-root Ghost Hunter page was corrected before the owner QA alias was assigned.
+
+Current owner QA alias: https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/
+Producer staging route: https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer
+
+The alias `gramsetu-marketplace-preview-manish91082-1603.vercel.app` is assigned to READY Vercel deployment `dpl_GFcmR8nV2tFryn9CAXLmz5QDCxXT`, built from feature branch `gramsetu-parallel-delivery-20261217`, commit `debe3e7bc2e0c133abb0286a4a4e470b42e1a043`. The deployed Hindi marketplace HTML, `backend.js`, `experience.js`, `styles.css`, product-image manifest and registration schema were independently fetched and returned HTTP 200. Deployed `backend.js` contains native Neon Better Auth APIs (not the Supabase compatibility adapter), the `/gramsetu/marketplace/` path guard, and the exact new staging-origin allowlist.
+
+Neon development branch `br-fancy-credit-bitdm3xt` now includes the exact owner QA origin in Better Auth trusted origins and Data API CORS:
+`https://gramsetu-marketplace-preview-manish91082-1603.vercel.app`.
+Existing GitHub Pages and historical QA origins were retained; no wildcard origin was added.
+
+Exact feature-head browser QA run `50109457010` and image normalizer run `50109456937` are in progress. Prior native-Auth correction run `50103999294` and normalization run `50103999165` both passed. Do not record the newer runs as passed until terminal. Actual owner OTP delivery, sign-in, session restore/sign-out and one fictional registration RPC test are still pending owner browser action.
+
+PR #47 stays DRAFT / UNMERGED. Current main SHA `1839676b3c22fd730c07df63256f8748e64b4bed` remains untouched; current feature branch is 98 commits ahead and 0 behind. No production Pages domain, production Neon branch, public registration, KYC, payments, orders or fulfilment were activated. `production_ready=false`.
