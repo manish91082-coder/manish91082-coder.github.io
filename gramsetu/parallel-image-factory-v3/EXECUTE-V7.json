@@ -1,15 +1,15 @@
 {
-  "request_id": "gramsetu-v28-clean-10sku-20261217",
-  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V28-10SKU-20261217.json",
-  "requested_skus": 10,
+  "request_id": "gramsetu-v30-two-sku-manual-reject-retry-20261217",
+  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V30-2SKU-20261217.json",
+  "requested_skus": 2,
   "worker": "scripts/gramsetu_fast_image_wave_v7.py",
   "aggregator": "scripts/gramsetu_parallel_wave_aggregate_v7.py",
   "incremental_shard_sync": "scripts/gramsetu_sync_v7_shard_neon.py",
   "final_neon_sync": "scripts/gramsetu_sync_v7_neon.py",
   "dashboard": "gramsetu/index.html",
-  "source_scope": "Fresh Neon main-branch preflight, zero previous candidates/media objects for exact ten IDs; 10/10 SKU-FORM-GATES-v7; no preseed; preview-only.",
-  "purpose": "Bounded V2.8 fresh 10-SKU OPENVERSE-COMMONS-V2.6 discovery. Dynamic shard count capped at min(20,SKU count); exact product form, brand/OCR, source QA and duplicate hash gates; review-only gallery; no production publication or auto scale-up.",
+  "source_scope": "Only previously manual-rejected MP-0092 and MP-0133. Neon queue PENDING_DISCOVERY; four historical candidate rows REJECTED; 2/2 explicit V7 form rules. Old page/image URLs, source titles and raw/WebP SHA-256 values are hard exclusions.",
+  "purpose": "Bounded V30 two-SKU OPENVERSE-COMMONS-V2.7 retry. Fresh sources only; reject old sources by page/image URL and raw/WebP SHA-256; exact form/brand/OCR/duplicate gates; 2-day evidence artifacts only; metadata-only gallery; no production or automatic scale-up.",
   "dispatch_mode": "guarded_config_push_DISPATCH_V2.6_WAVE_after_exact_main_preflight",
-  "updated_at": "2026-12-17T07:15:00+05:30",
-  "strategy_version": "OPENVERSE-COMMONS-V2.6"
+  "updated_at": "2026-12-17T08:10:00+05:30",
+  "strategy_version": "OPENVERSE-COMMONS-V2.7"
 }

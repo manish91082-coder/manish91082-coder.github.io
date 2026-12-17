@@ -824,7 +824,8 @@ def search_item(item):
         if NON_PRODUCT_SOURCE_EXTRA.search(candidate_text) or KNOWN_BRAND_SOURCE.search(candidate_text):
             print(f"[{item.get('product_id')}] skipped non-product/brand/packaging source: {candidate.get('title','')}")
             continue
-        if source_key(candidate.get("source_page_url","")) in rejected_urls or title_key(candidate.get("title","")) in rejected_titles:
+        candidate_source_keys={source_key(candidate.get("source_page_url","")),source_key(candidate.get("image_url",""))}
+        if candidate_source_keys & rejected_urls or title_key(candidate.get("title","")) in rejected_titles:
             print(f"[{item.get('product_id')}] skipped previously rejected source: {candidate.get('title','')}")
             continue
         filtered.append(candidate)
@@ -845,6 +846,8 @@ def search_item(item):
 def process(payload):
     item, candidates=payload
     sku=item["product_id"]; tried=0; download_rejections={}; rejection_samples=[]
+    # Never accept manually rejected source or converted image binaries through a fresh URL.
+    rejected_hashes={str(x).strip().lower() for x in item.get("manual_rejected_binary_sha256",[]) if str(x).strip()}
     def reject_download(reason,cand=None,details=None):
         download_rejections[reason]=download_rejections.get(reason,0)+1
         if cand is not None and len(rejection_samples)<12:
@@ -870,6 +873,9 @@ def process(payload):
             if not raw or len(raw)>15*1024*1024:
                 reject_download("empty_or_oversized",cand,{"content_type":content_type,"byte_size":len(raw)}); continue
             sha=hashlib.sha256(raw).hexdigest()
+            if sha.lower() in rejected_hashes:
+                reject_download("manual_rejected_binary_sha256",cand,{"source_sha256":sha})
+                continue
             im=Image.open(io.BytesIO(raw)); im.load()
             if im.width<400 or im.height<400:
                 reject_download("low_resolution",cand,{"width":im.width,"height":im.height}); continue
@@ -894,6 +900,9 @@ def process(payload):
             im.thumbnail((1600,1600),Image.Resampling.LANCZOS)
             b=io.BytesIO(); im.save(b,"WEBP",quality=88,method=6)
             webp=b.getvalue(); wsha=hashlib.sha256(webp).hexdigest()
+            if wsha.lower() in rejected_hashes:
+                reject_download("manual_rejected_webp_sha256",cand,{"webp_sha256":wsha})
+                continue
             target=IMG/f"{sku}.webp"
             return {"product_id":sku,"product_name":item["product_name"],"category_group":item["category_group"],"image_path":str(target),"image_bytes":webp,"source_page_url":cand["source_page_url"],"source_image_url":cand["image_url"],"source_title":cand["title"],"source_sha256":sha,"webp_sha256":wsha,"width":im.width,"height":im.height,"ocr_text":words,"candidates_checked":tried,"search_diagnostics":item.get("_search_diagnostics",{}),"download_rejections":download_rejections,"license_name":cand.get("license_name",""),"license_url":cand.get("license_url",""),"artist":cand.get("artist",""),"review_status":"UNVERIFIED_CANDIDATE_ONLY","human_approved":False,"production_eligible":False}
         except Exception as exc:

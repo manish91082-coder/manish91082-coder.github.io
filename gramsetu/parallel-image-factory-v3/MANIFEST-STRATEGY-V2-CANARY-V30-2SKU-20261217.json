@@ -1,0 +1,162 @@
+{
+  "batch": "GRAMSETU-V30-2SKU-MANUAL-REJECT-RETRY-20261217",
+  "created_at": "2026-12-17T08:10:00+05:30",
+  "source": "Fresh Neon queue/candidate/media-assets audit and canonical status.json manual visual rejection ledger.",
+  "baseline_release": "V29 visual OCR and decode-safety gate; CRAFT-0035 browser-decode failure repaired.",
+  "requested_skus": 2,
+  "retry_attempt_limit": 1,
+  "retry_wave": "V30_REJECTED_SKU_NEW_SOURCE_ONLY",
+  "strategy_version": "OPENVERSE-COMMONS-V2.7",
+  "search_strategy_version": "OPENVERSE-COMMONS-V2.7",
+  "category_counts": {
+    "grains": 2
+  },
+  "scope_rationale": "Only MP-0092 and MP-0133 from V28. Both queue records remain PENDING_DISCOVERY. Four historical candidate rows remain REJECTED. All rejected page/image URLs, titles and raw/WebP binary hashes are included as hard exclusions. No old candidates are preseeded.",
+  "preflight_snapshot": {
+    "observed_on": "2026-12-17",
+    "main_sha": "0d02717c4ea0c966dfe71e5a870325c210b23eaf",
+    "neon_project_id": "wild-glitter-21378769",
+    "neon_branch_id": "br-dry-firefly-bipkh5qy",
+    "queue_table": "public.gramsetu_product_media_queue",
+    "candidate_table": "public.gramsetu_image_candidates",
+    "media_assets_table": "public.gramsetu_media_assets",
+    "rules_file": "gramsetu/parallel-image-factory-v3/V24-PRODUCT-FORM-RULES.json",
+    "rules_version": "SKU-FORM-GATES-v7",
+    "rule_coverage": "2/2",
+    "queue_pending_count": 2,
+    "historical_candidate_rows": 4,
+    "historical_rejected_rows": 4,
+    "media_assets_count": 0,
+    "source_urls_titles_hashes_excluded": true,
+    "no_preseed_candidates": true
+  },
+  "policy": {
+    "version": "BRAND-FREE-v2",
+    "review_only": true,
+    "human_approval_required": true,
+    "production_eligible": false,
+    "rights_blocks_production": true,
+    "rights_blocks_preview": false,
+    "product_only_image_required": true,
+    "plain_unbranded_packaging_allowed": false,
+    "packaging_images_allowed": false,
+    "exact_product_form": true,
+    "visible_brand_logo_or_text": false,
+    "ocr_text_reject": true,
+    "minimum_dimension_px": 400,
+    "duplicate_sha256_reject": true,
+    "candidate_gallery_auto_publish": false,
+    "public_gallery_image": false,
+    "public_image_url": "",
+    "rights_and_semantic_qa_required": true,
+    "worker_evidence_retention_days": 2,
+    "source_qa_gate": "SOURCE_QA_REJECT-v2",
+    "product_form_gate_version": "SKU-FORM-GATES-v7"
+  },
+  "items": [
+    {
+      "product_id": "MP-0092",
+      "product_name": "kodo-kutki flour",
+      "name_hi": "कोदो कुटकी आटा",
+      "category_group": "grains",
+      "division": "village-origin",
+      "district": "Dindori",
+      "delivery_class": "ambient",
+      "image_query": "kodo-kutki flour",
+      "priority": "P1",
+      "baseline_image_status": "PENDING_DISCOVERY",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "source_file_url": null,
+      "preseed_candidates": [],
+      "manual_rejected_source_urls": [
+        "https://www.indiamart.com/proddetail/organic-gluten-free-natural-kodo-millet-flour-250gm-2856539617588.html",
+        "https://5.imimg.com/data5/SELLER/Default/2025/5/511948170/RY/WN/TB/10976763/food-library-the-magic-of-nature-organic-gluten-free-natural-millets-flours-kodo-millet-flour-1000x1000.jpg",
+        "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/images/MP-0092.webp"
+      ],
+      "manual_rejected_source_titles": [
+        "Organic Gluten Free Natural Kodo Millet Flour... 250gm at ₹ 245/kg | Organic Kodo Millet in New ..."
+      ],
+      "manual_rejected_binary_sha256": [
+        "ed2c807b1776fa646670609ff20d4d3b897791979c742e0f604b1a99cac22b62",
+        "d4cbee41fa7008299ef9b6458db233cee4f0c410ab6521fa7f7e6b789e3cddf9"
+      ],
+      "rejected_source_audit": {
+        "rejected_on": "2026-12-17",
+        "reason": "Retail pouch with FOOD LIBRARY logo, printed product label and nutrition panel.",
+        "source_page_url": "https://www.indiamart.com/proddetail/organic-gluten-free-natural-kodo-millet-flour-250gm-2856539617588.html",
+        "source_image_url": "https://5.imimg.com/data5/SELLER/Default/2025/5/511948170/RY/WN/TB/10976763/food-library-the-magic-of-nature-organic-gluten-free-natural-millets-flours-kodo-millet-flour-1000x1000.jpg",
+        "public_webp_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/images/MP-0092.webp",
+        "raw_binary_sha256": "ed2c807b1776fa646670609ff20d4d3b897791979c742e0f604b1a99cac22b62",
+        "webp_binary_sha256": "d4cbee41fa7008299ef9b6458db233cee4f0c410ab6521fa7f7e6b789e3cddf9"
+      },
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.7",
+      "selection_reason": "Retry only after manual full-resolution rejection. Old source page URL, source image URL, title, public WebP URL and raw/WebP binary hashes are hard exclusions. Exact V7 form, OCR, brand and technical gates remain mandatory.",
+      "frozen_preflight": {
+        "neon_image_status": "PENDING_DISCOVERY",
+        "existing_candidate_rows": 4,
+        "all_existing_candidate_rows_rejected": true,
+        "existing_media_assets": 0,
+        "existing_review_assets_count": 0,
+        "object_key": null,
+        "public_url": null,
+        "published_at": null,
+        "previous_manual_reject_id_present": true,
+        "queue_branch": "main",
+        "verification_commit": "0d02717c4ea0c966dfe71e5a870325c210b23eaf"
+      }
+    },
+    {
+      "product_id": "MP-0133",
+      "product_name": "ready-to-cook dal mix",
+      "name_hi": "तैयार पकाने योग्य दाल मिश्रण",
+      "category_group": "grains",
+      "division": "village-origin",
+      "district": "Narsinghpur",
+      "delivery_class": "ambient",
+      "image_query": "ready-to-cook dal mix",
+      "priority": "P1",
+      "baseline_image_status": "PENDING_DISCOVERY",
+      "visual_kind": "PHOTO_PENDING_NO_CURRENT_IMAGE",
+      "source_page_url": null,
+      "source_file_url": null,
+      "preseed_candidates": [],
+      "manual_rejected_source_urls": [
+        "https://www.vishalam.com/products/instant-dal-mix",
+        "https://www.vishalam.com/cdn/shop/files/instant-dal-mix-6731891.jpg?v=1774389428&width=1024",
+        "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/images/MP-0133.webp"
+      ],
+      "manual_rejected_source_titles": [
+        "Instant Dal Mix"
+      ],
+      "manual_rejected_binary_sha256": [
+        "b24f150b84ad22beeb03bb7a2f281504874a567ea632c85a996939395c8e20d8",
+        "8e5506278743f76d1545188a133ed3f30a633f6588aa2f0b56155910f6425e45"
+      ],
+      "rejected_source_audit": {
+        "rejected_on": "2026-12-17",
+        "reason": "Repeated VISHALAM logo and watermarks across the product and bowl.",
+        "source_page_url": "https://www.vishalam.com/products/instant-dal-mix",
+        "source_image_url": "https://www.vishalam.com/cdn/shop/files/instant-dal-mix-6731891.jpg?v=1774389428&width=1024",
+        "public_webp_url": "https://manish91082-coder.github.io/gramsetu/parallel-image-factory-v3/runs/49952082323/gallery/images/MP-0133.webp",
+        "raw_binary_sha256": "b24f150b84ad22beeb03bb7a2f281504874a567ea632c85a996939395c8e20d8",
+        "webp_binary_sha256": "8e5506278743f76d1545188a133ed3f30a633f6588aa2f0b56155910f6425e45"
+      },
+      "search_strategy_version": "OPENVERSE-COMMONS-V2.7",
+      "selection_reason": "Retry only after manual full-resolution rejection. Old source page URL, source image URL, title, public WebP URL and raw/WebP binary hashes are hard exclusions. Exact V7 form, OCR, brand and technical gates remain mandatory.",
+      "frozen_preflight": {
+        "neon_image_status": "PENDING_DISCOVERY",
+        "existing_candidate_rows": 4,
+        "all_existing_candidate_rows_rejected": true,
+        "existing_media_assets": 0,
+        "existing_review_assets_count": 0,
+        "object_key": null,
+        "public_url": null,
+        "published_at": null,
+        "previous_manual_reject_id_present": true,
+        "queue_branch": "main",
+        "verification_commit": "0d02717c4ea0c966dfe71e5a870325c210b23eaf"
+      }
+    }
+  ]
+}
