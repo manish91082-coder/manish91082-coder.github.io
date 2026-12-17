@@ -2065,8 +2065,11 @@ test("all five registration journeys validate every step and stay local-only", a
   test.setTimeout(120000);
   await openApp(page);
   const nonReadRequests = [];
+  const stagingBackendRequests = [];
   page.on("request", request => {
-    if (!["GET", "HEAD"].includes(request.method())) nonReadRequests.push({ method:request.method(), url:request.url() });
+    const url=request.url();
+    if (!["GET", "HEAD"].includes(request.method())) nonReadRequests.push({ method:request.method(), url });
+    if (/neonauth|apirest|esm\.sh\/@neon\/neon-js/i.test(url)) stagingBackendRequests.push({method:request.method(),url});
   });
   const routes = [
     ["producer", "apply/producer"],
@@ -2101,6 +2104,7 @@ test("all five registration journeys validate every step and stay local-only", a
     }
   }
   expect(nonReadRequests, "Demo registration must never POST or mutate remote data").toEqual([]);
+  expect(stagingBackendRequests, "normal public/demo mode must never initialize or call Neon staging").toEqual([]);
 });
 
 test("workspace registration tabs open the same complete application wizards", async ({ page }) => {
