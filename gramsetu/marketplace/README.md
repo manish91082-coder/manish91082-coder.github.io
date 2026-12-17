@@ -403,3 +403,14 @@ The contact sheet contains 70 normalized review artifacts, including four manual
 Neon development migrations 0001–0007 and force-RLS/privilege audit pass; OTP and fictional registration RPC behavior remain untested. PR #47 remains draft and unmerged. `production_ready=false`.
 
 Remaining gates: authorized OTP/RPC behavioral tests, physical device/screen-reader/Hindi owner acceptance, source-rights review, and V7 Code Preflight on the exact current main SHA before the fresh bounded V31 10-SKU image-discovery canary. Do not dispatch the historical paused retry trigger or enable production commerce.
+
+
+## Exact application-head checkpoint — 17 December 2026
+
+The latest PR #47 application code head `c276ce059918eeab1673abce6067f5f25b2aabed` passed [browser QA #50064612556](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50064612556): 182 Chromium desktop/mobile tests and 6 WebKit tests. The image normalization run [#50064612608](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50064612608) also passed.
+
+Current feature-only image state: 1,196 catalogue products; 133 exact-SKU source candidates; 66 unique 720×540 WebP exact-SKU staging previews; 70 total normalization review outputs; 63 automatic rejects/failures; four manual holds; one separate AI concept; 1,129 image-pending products. All 66 previews remain rights-review pending. Rights-cleared, production-eligible and published-to-main counts are zero. No category or cross-SKU fallback is used on product cards.
+
+Neon dev branch migrations 0001–0007 and the live RLS/privilege audit pass. Both registration tables are FORCE-RLS protected; direct authenticated intake writes and anonymous reads/submissions are denied. The email OTP and fictional registration RPC behavioral roundtrips have not run; the tables remain empty. Public registration, KYC, profiles, seller activation, live commerce, payment and fulfilment remain disabled.
+
+PR #47 remains draft and unmerged. Source-browser QA is not deployed-origin QA: the Live Pages workflow has main-push/workflow-dispatch triggers only. Keep `production_ready=false` pending live-origin QA, exact-main V7 preflight, Neon behavioral tests, owner device/screen-reader/Hindi acceptance and image-rights clearance.
