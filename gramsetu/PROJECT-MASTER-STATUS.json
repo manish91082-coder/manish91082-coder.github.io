@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.44",
+  "status_version": "0.5.45",
   "status_date": "2026-12-17",
-  "overall_status": "PR47_HEAD_91CDE54_PLAYWRIGHT_188_PASS; VERCEL_HOBBY_PREVIEW_READY_HTTP_200; IMAGE_NORMALIZER_PASS; NEON_DEV_ORIGIN_AND_CORS_VERIFIED; REAL_OTP_AND_REGISTRATION_E2E_OWNER_PENDING; OWNER_DEVICE_ACCEPTANCE_PENDING; PRODUCTION_READY_FALSE",
+  "overall_status": "PR47_NATIVE_NEON_AUTH_FIX_COMMITTED; AUTH_REGRESSION_QA_AND_PREVIEW_REDEPLOY_PENDING; OWNER_OTP_LOGIN_AND_FICTIONAL_INTAKE_PENDING; OWNER_DEVICE_ACCEPTANCE_PENDING; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -371,12 +371,11 @@
     "102 existing Neon media-assets remain preview-only with rights_status=PENDING_REVIEW; 34 carry seller_photo_verified=true but this is not rights clearance. Rights PASS count is zero; production approval remains zero."
   ],
   "next_execution": [
-    "Owner completes Neon Auth sign-up, OTP verification and login in the isolated staging Producer form; use only fictional data and enter credentials/OTP directly in the browser.",
-    "Verify genuine browser session restore/sign-out, fictional registration RPC submission, idempotency replay, applicant-only visibility, reviewer scope and denial cases against Neon dev.",
-    "Run deployed-origin Playwright on the stable Vercel Preview alias pinned to the current deployment SHA 91cde54; do not merge PR #47 yet.",
-    "Complete physical Android/iOS, Safari/WebKit, TalkBack/VoiceOver, keyboard/focus, contrast, Hindi/Devanagari and task-walkthrough owner acceptance.",
-    "Run exact-current-main V7 preflight and verify Neon sync credentials before any new image-factory canary; keep historical auto-retry paused.",
-    "Continue exact-SKU image source/right review only: 66 preview-only images, 1,129 pending, rights-cleared 0 and production-eligible 0."
+    "Complete GitHub Actions browser/regression QA for the native Neon Auth patch commit d962e2ebd3a212657cf4ac13fd29baa91dc4086c.",
+    "Deploy the feature branch patch to the isolated Vercel Preview only; verify backend.js serves native Better Auth code before owner testing.",
+    "Owner repeats staging sign-up with a fresh OTP, verifies email, signs in, reloads to test session restoration, signs out and signs in again; enter password and OTP directly in browser only.",
+    "After successful owner session, submit one fictional Producer intake and verify idempotency replay, applicant-only read, reviewer scope and anonymous/direct-write denials against Neon dev.",
+    "Complete deployed-origin Playwright, physical Android/iOS, TalkBack/VoiceOver, Hindi/focus/contrast acceptance and image-rights review; keep PR #47 draft and production_ready=false."
   ],
   "decisions": [
     {
@@ -1653,14 +1652,13 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-17T15:35:48.766Z",
+  "last_updated": "2026-12-17T16:40:45.298Z",
   "next": [
-    "Owner completes Neon Auth sign-up, OTP verification and login in the isolated staging Producer form; use only fictional data and enter credentials/OTP directly in the browser.",
-    "Verify genuine browser session restore/sign-out, fictional registration RPC submission, idempotency replay, applicant-only visibility, reviewer scope and denial cases against Neon dev.",
-    "Run deployed-origin Playwright on the stable Vercel Preview alias pinned to the current deployment SHA 91cde54; do not merge PR #47 yet.",
-    "Complete physical Android/iOS, Safari/WebKit, TalkBack/VoiceOver, keyboard/focus, contrast, Hindi/Devanagari and task-walkthrough owner acceptance.",
-    "Run exact-current-main V7 preflight and verify Neon sync credentials before any new image-factory canary; keep historical auto-retry paused.",
-    "Continue exact-SKU image source/right review only: 66 preview-only images, 1,129 pending, rights-cleared 0 and production-eligible 0."
+    "Complete GitHub Actions browser/regression QA for the native Neon Auth patch commit d962e2ebd3a212657cf4ac13fd29baa91dc4086c.",
+    "Deploy the feature branch patch to the isolated Vercel Preview only; verify backend.js serves native Better Auth code before owner testing.",
+    "Owner repeats staging sign-up with a fresh OTP, verifies email, signs in, reloads to test session restoration, signs out and signs in again; enter password and OTP directly in browser only.",
+    "After successful owner session, submit one fictional Producer intake and verify idempotency replay, applicant-only read, reviewer scope and anonymous/direct-write denials against Neon dev.",
+    "Complete deployed-origin Playwright, physical Android/iOS, TalkBack/VoiceOver, Hindi/focus/contrast acceptance and image-rights review; keep PR #47 draft and production_ready=false."
   ],
   "pending_frontend_release": {
     "pr": 15,
@@ -2354,7 +2352,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-17T15:35:48.766Z",
+  "last_updated_at": "2026-12-17T16:40:45.298Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2466,8 +2464,8 @@
     "as_of": "2026-12-17T15:35:48.766Z",
     "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
     "feature_branch": "gramsetu-parallel-delivery-20261217",
-    "feature_head_sha": "91cde54a425ce97bdb19792ced3847d5038a789a",
-    "tested_application_head_sha": "91cde54a425ce97bdb19792ced3847d5038a789a",
+    "feature_head_sha": "d962e2ebd3a212657cf4ac13fd29baa91dc4086c",
+    "tested_application_head_sha": "d962e2ebd3a212657cf4ac13fd29baa91dc4086c",
     "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
     "branch_ahead_by": 84,
     "branch_ahead_by_after_documentation": 84,
@@ -2490,7 +2488,9 @@
       "image_review_artifact_id": 17127284522,
       "preview_static_origin": "HTTP_200_HTML_JS_CSS_IMAGE_MANIFEST",
       "preview_playwright": "PENDING_OWNER_ACCESSIBLE_ORIGIN_RUN",
-      "exact_main_v7_preflight": "PENDING_ON_CURRENT_MAIN_SHA"
+      "exact_main_v7_preflight": "PENDING_ON_CURRENT_MAIN_SHA",
+      "auth_fix_regression_commit": "d962e2ebd3a212657cf4ac13fd29baa91dc4086c",
+      "auth_fix_regression_conclusion": "PENDING"
     },
     "preview": {
       "provider": "Vercel",
@@ -2517,7 +2517,8 @@
         "catalogue_records": 1196,
         "exact_sku_previews": 66,
         "pending_images": 1129
-      }
+      },
+      "patch_deploy_state": "PENDING_NEW_FEATURE_PREVIEW"
     },
     "images": {
       "catalogue_products": 1196,
@@ -2574,9 +2575,12 @@
       "anonymous_read_and_submit_denied": true,
       "rollback_only_positive_negative_rpc_rls_tests": "PASS",
       "persistent_synthetic_rows": 0,
-      "real_otp_roundtrip": "PENDING_OWNER_BROWSER_ACTION",
+      "real_otp_roundtrip": "PENDING_OWNER_BROWSER_AFTER_PATCH_DEPLOY",
       "fictional_registration_submission": "PENDING_REAL_AUTH_SESSION",
-      "production_branch_touched": false
+      "production_branch_touched": false,
+      "native_auth_adapter": "COMMITTED_NOT_YET_RUNTIME_VERIFIED",
+      "persistent_registration_intakes": 0,
+      "persistent_registration_review_events": 0
     },
     "governance": {
       "production_ready": false,
@@ -2596,7 +2600,28 @@
       "Complete the physical Android/iOS, TalkBack/VoiceOver, Hindi/Devanagari, focus/contrast and task-walkthrough acceptance checklist.",
       "Run V7 code preflight on exact current main SHA before any new V7 image-factory canary; keep historical retry dispatch paused.",
       "Maintain image-rights review: all 66 exact-SKU images remain preview-only; 1,129 products remain pending."
-    ]
+    ],
+    "auth_staging_incident": {
+      "observed_error": "Failed to retrieve user session",
+      "diagnosis": "Supabase compatibility adapter required a session immediately after sign-up although required email verification correctly leaves the account sessionless until verification.",
+      "code_commit": "f8b477fe674d91d30c7bd3f4792b6a649cc4a361",
+      "regression_test_commit": "d962e2ebd3a212657cf4ac13fd29baa91dc4086c",
+      "sdk_mode": "NATIVE_BETTER_AUTH",
+      "signup_api": "auth.signUp.email",
+      "signup_verification_api": "auth.emailOtp.verifyEmail",
+      "password_login_api": "auth.signIn.email",
+      "session_shape": "{ user, session }",
+      "regression_test": "Neon staging Auth uses native Better Auth email-verification semantics",
+      "qa_state": "PENDING_AFTER_PATCH",
+      "preview_redeploy_state": "PENDING",
+      "owner_real_otp_and_session_e2e": "PENDING",
+      "trusted_origin": "VERIFIED_PRESENT",
+      "auth_shared_mail_provider": "CONFIGURED",
+      "shared_provider_test_email_api": "UNSUPPORTED_INVALID_EMAIL_PROVIDER_TYPE",
+      "actual_mail_delivery": "NOT_YET_VERIFIED",
+      "neon_auth_logs_last_24h": "NO_RECORDS_RETURNED",
+      "production_branch_touched": false
+    }
   },
   "owner_execution_override": {
     "date": "2026-12-17",
