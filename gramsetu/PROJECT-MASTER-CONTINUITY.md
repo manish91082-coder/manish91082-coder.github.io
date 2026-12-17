@@ -1635,3 +1635,13 @@ A second rollback-only synthetic test passed all fail-closed negative cases on t
 - Missing authenticated subject rejected as `AUTH_REQUIRED`.
 
 All writes were contained in an exception subtransaction and rolled back. Independent post-test counts remained zero for synthetic users, registration intakes, review events and registration-submission audit events. These are DB/RPC validation tests only; real email OTP and a real browser Auth session remain pending.
+
+
+
+## Neon Auth staging incident resolved in code — 17 December 2026
+
+The staging registration UI exposed `Failed to retrieve user session`. Investigation confirmed a client-adapter lifecycle mismatch, not a missing Neon trusted origin: the page used the Supabase-compatible SDK entrypoint while Neon Auth requires email OTP verification before a newly signed-up account can have a session. The Supabase adapter's signup wrapper incorrectly demanded that session immediately after signup. The previous OTP verification call also targeted the passwordless sign-in operation rather than the email-verification operation.
+
+Feature-branch commits `f8b477fe674d91d30c7bd3f4792b6a649cc4a361` and `d962e2ebd3a212657cf4ac13fd29baa91dc4086c` switch to the native Neon Better Auth API, use `signUp.email`, `emailOtp.verifyEmail`, `signIn.email`, normalize the native `{user, session}` result and add a Playwright regression test. Neon Auth trusted origins already included the stable Preview host. Neon Auth uses the shared sender `auth@mail.myneon.app`; its administrative test-email endpoint is unsupported for the shared provider, so that tool's 400 response is not evidence that OTP delivery failed. Actual mailbox delivery and real browser authentication remain pending owner verification on a Preview deployment containing the fix. No password or OTP is stored.
+
+The patch is limited to `gramsetu-parallel-delivery-20261217` / PR #47. `main` and production Neon remain untouched. Registration intake and review-event counts remain zero. Keep PR #47 draft, the historical image retry dispatcher paused and `production_ready=false` until owner OTP/login, session restore, fictional intake E2E, deployed-origin QA, device/accessibility acceptance and the existing image-rights gates are complete.
