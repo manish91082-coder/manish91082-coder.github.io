@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Static integrity tests for the GramSetu image normalizer and its fail-closed policy."""
+import ast
+import json
+from pathlib import Path
+
+ROOT = Path(".")
+MANIFEST = ROOT / "gramsetu/marketplace/product-image-manifest-v2.json"
+WORKER = ROOT / "scripts/gramsetu_normalize_product_images_v1.py"
+
+
+def main():
+    data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    assert data["schema_version"] == "gramsetu-product-image-manifest/2.0"
+    assert len(data["records"]) == 1196
+    assert data["summary"]["exact_sku_image_sources"] == 133
+    assert data["summary"]["ai_generated_concepts"] == 1
+    assert data["summary"]["image_pending"] == 1062
+    assert data["summary"]["unique_exact_source_paths"] == 133
+    assert data["summary"]["duplicate_exact_source_paths"] == 0
+    assert data["policy"]["image_frame"] == {
+        "width": 720, "height": 540, "aspect_ratio": "4:3", "format": "WebP", "fit": "contain"
+    }
+    assert data["policy"]["cross_sku_or_category_reference_fallback"] is False
+    assert data["policy"]["visible_text_brand_logo_watermark_or_packaging_text"] is False
+    assert data["policy"]["no_source_manipulation_to_hide_text_or_brand"] is True
+
+    exact = [row for row in data["records"] if row["image_kind"] == "EXACT_SKU_PHOTO_PREVIEW"]
+    assert len(exact) == 133
+    assert len({row["image"]["repository_path"] for row in exact}) == 133
+    for row in exact:
+        image = row["image"]
+        assert image["source_product_id"] == row["product_id"]
+        assert image["brand_qa"] == "PASS"
+        assert image["product_form_qa"] == "PASS"
+        assert image["visible_text_or_brand"] is False
+        assert image["normalization_status"] == "PENDING_720X540_WEBP"
+
+    assert not any(row["image_kind"] == "CATEGORY_REFERENCE" for row in data["records"])
+    assert not any(
+        row["image_kind"] == "EXACT_SKU_PHOTO_PREVIEW" and
+        row["product_id"] in {"MP-0001","MP-0054"} and
+        row["image"].get("source_product_id") != row["product_id"]
+        for row in data["records"]
+    )
+    assert next(row for row in data["records"] if row["product_id"] == "MP-0001")["image_kind"] == "NONE"
+    assert next(row for row in data["records"] if row["product_id"] == "MP-0054")["image_kind"] == "EXACT_SKU_PHOTO_PREVIEW"
+
+    tree = ast.parse(WORKER.read_text(encoding="utf-8"))
+    functions = {node.name for node in tree.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))}
+    assert {"ocr_text_tokens","normalize_one","main"}.issubset(functions)
+    source = WORKER.read_text(encoding="utf-8")
+    for required in [
+        "lang=\"eng+hin\"",
+        "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
+        "ImageOps.contain",
+        "canvas = Image.new(\"RGB\", (WIDTH, HEIGHT), (255, 255, 255))",
+        "publicly_published\": False",
+        "no_source_manipulation_to_hide_text_or_brand",
+    ]:
+        assert required in source, required
+    print("GramSetu exact-SKU image normalization preflight: PASS")
+
+
+if __name__ == "__main__":
+    main()
