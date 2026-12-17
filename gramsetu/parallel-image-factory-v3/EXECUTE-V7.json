@@ -1,15 +1,15 @@
 {
-  "request_id": "gramsetu-v30-two-sku-manual-reject-retry-20261217",
-  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V30-2SKU-20261217.json",
-  "requested_skus": 2,
+  "request_id": "gramsetu-v31-fresh-zero-history-10sku-20261217",
+  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V31-10SKU-20261217.json",
+  "requested_skus": 10,
   "worker": "scripts/gramsetu_fast_image_wave_v7.py",
   "aggregator": "scripts/gramsetu_parallel_wave_aggregate_v7.py",
   "incremental_shard_sync": "scripts/gramsetu_sync_v7_shard_neon.py",
   "final_neon_sync": "scripts/gramsetu_sync_v7_neon.py",
   "dashboard": "gramsetu/index.html",
-  "source_scope": "Only previously manual-rejected MP-0092 and MP-0133. Neon queue PENDING_DISCOVERY; four historical candidate rows REJECTED; 2/2 explicit V7 form rules. Old page/image URLs, source titles and raw/WebP SHA-256 values are hard exclusions.",
-  "purpose": "Bounded V30 two-SKU OPENVERSE-COMMONS-V2.7 retry. Fresh sources only; reject old sources by page/image URL and raw/WebP SHA-256; exact form/brand/OCR/duplicate gates; 2-day evidence artifacts only; metadata-only gallery; no production or automatic scale-up. Exact-main V7 Code Preflight must pass on this exact commit before any V30 worker starts.",
+  "source_scope": "Only the frozen V31 fresh IDs: CRAFT-0025, CRAFT-0026, CRAFT-0042, CRAFT-0016, CRAFT-0008, MP-0001, MP-0034, KBR-02-002, KBR-02-003 and KBR-02-014. Live Neon main preflight: all ten PENDING_DISCOVERY, zero candidate rows, zero media assets, zero selected-scope rows, zero legacy attempts and zero strategy attempts. Each ID has one explicit fail-closed SKU form rule. No old manifest IDs, rejected sources, URLs, titles, hashes or preseed candidates are reused.",
+  "purpose": "Bounded V31 first-discovery cohort using OPENVERSE-COMMONS-V2.7; one attempt per SKU; exact product-form, visible-brand, multipass OCR, duplicate-binary, source-page and commercial-license filters. Candidate outputs remain review-only and metadata-only; human review is mandatory. No production approval, no storefront publication, no automatic scale-up. Exact-main V7 Code Preflight must pass on this exact commit before workers start.",
   "dispatch_mode": "guarded_config_push_DISPATCH_V2.6_WAVE_after_exact_main_preflight",
-  "updated_at": "2026-12-17T08:18:00+05:30",
+  "updated_at": "2026-12-17T06:04:13.308Z",
   "strategy_version": "OPENVERSE-COMMONS-V2.7"
 }
