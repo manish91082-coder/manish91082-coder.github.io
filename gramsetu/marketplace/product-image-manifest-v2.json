@@ -98,7 +98,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0001.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -147,7 +147,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0002.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -282,7 +282,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/47841987465/gallery/images/CRAFT-0005.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -503,7 +503,7 @@
         "repository_path": "gramsetu/batch60-review-images/CRAFT-0010.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -542,7 +542,7 @@
         "repository_path": "gramsetu/batch60-review-images/CRAFT-0011.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -607,7 +607,7 @@
         "repository_path": "gramsetu/batch60-review-images/CRAFT-0013.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -646,7 +646,7 @@
         "repository_path": "gramsetu/batch60-review-images/CRAFT-0014.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -737,7 +737,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/CRAFT-0017.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -822,7 +822,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/47841987465/gallery/images/CRAFT-0019.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -887,7 +887,7 @@
         "repository_path": "gramsetu/batch60-review-images/CRAFT-0021.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -926,7 +926,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0022.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -1187,7 +1187,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0030.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -1226,7 +1226,7 @@
         "repository_path": "gramsetu/batch60-review-images/CRAFT-0031.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -1409,7 +1409,7 @@
         "repository_path": "gramsetu/batch60-review-images/CRAFT-0036.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_LOW_RESOLUTION",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -1710,7 +1710,7 @@
         "repository_path": "gramsetu/batch60-review-images/CRAFT-0044.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -1795,7 +1795,7 @@
         "repository_path": "gramsetu/qa-pass-images/CRAFT-0046.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -1998,7 +1998,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0051.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -2311,7 +2311,7 @@
         "repository_path": "gramsetu/batch60-review-images/CRAFT-0061.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -2350,7 +2350,7 @@
         "repository_path": "gramsetu/batch62-review-images/CRAFT-0062.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -2487,7 +2487,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/CRAFT-0066.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -3196,7 +3196,7 @@
         "repository_path": "gramsetu/qa-pass-images/FRD-001.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -3339,7 +3339,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48708943255/gallery/images/FRD-006.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -3430,7 +3430,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48708943255/gallery/images/FRD-009.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -3495,7 +3495,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/FRD-011.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -4100,7 +4100,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/FRD-033.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -4855,7 +4855,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48708943255/gallery/images/FRD-060.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -5494,7 +5494,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48759269059/gallery/images/KBR-01-014.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "NORMALIZED_REVIEW_ARTIFACT",
       "image_review_note": "Visible watermark near lower image edge."
     },
     {
@@ -5611,7 +5611,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/KBR-01-018.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "NORMALIZED_REVIEW_ARTIFACT",
       "image_review_note": "Whole cheese block shown, while the catalogue item is cubes."
     },
     {
@@ -6054,7 +6054,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48051639120/gallery/images/KBR-01-033.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -7541,7 +7541,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48051639120/gallery/images/KBR-01-085.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -7580,7 +7580,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/KBR-01-086.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -14693,7 +14693,7 @@
         "repository_path": "gramsetu/batch60-review-images/KBR-04-026.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -17840,7 +17840,7 @@
         "repository_path": "gramsetu/batch66-review-images/KBR-05-046.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -19231,7 +19231,7 @@
         "repository_path": "gramsetu/qa-pass-images/KBR-06-001.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -19348,7 +19348,7 @@
         "repository_path": "gramsetu/qa-pass-images/KBR-06-005.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -19603,7 +19603,7 @@
         "repository_path": "gramsetu/qa-pass-images/KBR-06-012.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -19688,7 +19688,7 @@
         "repository_path": "gramsetu/qa-pass-images/KBR-06-014.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -19727,7 +19727,7 @@
         "repository_path": "gramsetu/qa-pass-images/KBR-06-015.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -19766,7 +19766,7 @@
         "repository_path": "gramsetu/qa-pass-images/KBR-06-016.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -19883,7 +19883,7 @@
         "repository_path": "gramsetu/qa-pass-images/KBR-06-020.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -22386,7 +22386,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/LOCAL-0015.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -22523,7 +22523,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48708943255/gallery/images/LOCAL-0019.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -22718,7 +22718,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48708943255/gallery/images/LOCAL-0026.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -24848,7 +24848,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0009.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -25667,7 +25667,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0041.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -26018,7 +26018,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48007233730/gallery/images/MP-0054.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -26883,7 +26883,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0086.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_DUPLICATE_NORMALIZED_BINARY",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -27040,7 +27040,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48610329478/gallery/images/MP-0090.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -27255,7 +27255,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0097.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -27444,7 +27444,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48024111745/gallery/images/MP-0103.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -27483,7 +27483,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/47893554762/gallery/images/MP-0104.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -27886,7 +27886,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48006382243/gallery/images/MP-0119.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -28387,7 +28387,7 @@
         "repository_path": "gramsetu/qa-pass-images/MP-0137.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -28426,7 +28426,7 @@
         "repository_path": "gramsetu/qa-pass-images/MP-0138.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -28843,7 +28843,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48024111745/gallery/images/MP-0152.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_DUPLICATE_NORMALIZED_BINARY",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -28954,7 +28954,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48008559269/gallery/images/MP-0155.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -29019,7 +29019,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48024111745/gallery/images/MP-0157.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -29136,7 +29136,7 @@
         "repository_path": "gramsetu/qa-pass-images/MP-0161.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -29247,7 +29247,7 @@
         "repository_path": "gramsetu/qa-pass-images/MP-0164.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -29286,7 +29286,7 @@
         "repository_path": "gramsetu/qa-pass-images/MP-0165.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -29325,7 +29325,7 @@
         "repository_path": "gramsetu/batch64-review-images/MP-0166.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "NORMALIZED_REVIEW_ARTIFACT",
       "image_review_note": "Image does not establish the exact paste ingredient/form sufficiently."
     },
     {
@@ -29664,7 +29664,7 @@
         "repository_path": "gramsetu/qa-pass-images/MP-0177.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -29703,7 +29703,7 @@
         "repository_path": "gramsetu/batch65-review-images/MP-0178.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -29742,7 +29742,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48057134372/gallery/images/MP-0179.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -29781,7 +29781,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48057134372/gallery/images/MP-0180.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
@@ -29820,7 +29820,7 @@
         "repository_path": "gramsetu/batch65-review-images/MP-0181.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "NORMALIZED_REVIEW_ARTIFACT",
       "image_review_note": "Image does not establish the exact paste ingredient/form sufficiently."
     },
     {
@@ -31121,7 +31121,7 @@
         "repository_path": "gramsetu/parallel-image-factory-v3/runs/48708943255/gallery/images/OPP-0024.webp",
         "normalization_status": "PENDING_720X540_WEBP"
       },
-      "image_candidate_status": "IMAGE_PENDING_NO_EXACT_SOURCE",
+      "image_candidate_status": "REJECTED_VISIBLE_TEXT_OR_BRAND_OCR",
       "image_review_note": "Not included in the reviewed exact-SKU staging allowlist."
     },
     {
