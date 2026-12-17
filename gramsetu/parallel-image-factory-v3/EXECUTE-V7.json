@@ -1,15 +1,15 @@
 {
-  "request_id": "gramsetu-strategy-v2-canary-v26-20261211t120500z",
-  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V26-20261211T120500Z.json",
-  "requested_skus": 50,
+  "request_id": "gramsetu-v28-clean-10sku-20261217",
+  "manifest_path": "gramsetu/parallel-image-factory-v3/MANIFEST-STRATEGY-V2-CANARY-V28-10SKU-20261217.json",
+  "requested_skus": 10,
   "worker": "scripts/gramsetu_fast_image_wave_v7.py",
   "aggregator": "scripts/gramsetu_parallel_wave_aggregate_v7.py",
   "incremental_shard_sync": "scripts/gramsetu_sync_v7_shard_neon.py",
   "final_neon_sync": "scripts/gramsetu_sync_v7_neon.py",
   "dashboard": "gramsetu/index.html",
-  "source_scope": "50 fresh unique SKUs verified against MANIFEST-1110 and Neon gramsetu_selected_scope_skus as PENDING_DISCOVERY with review_assets_count=0; category mix biogas 26, crafts 10, gobar 7, spices 2, textiles 5; 91 total explicit SKU-FORM-GATES-v7 rules and this cohort's 50/50 coverage; 144 rejected source page/image URLs plus 75 rejected titles preserved and excluded; 98 eligible REMOTE_CANDIDATE preseed hints after exclusions; V2.6 strategy attempts isolated; V2.4/V2.5 cohort overlaps excluded; no automatic scale-up.",
-  "purpose": "Bounded fresh 50-SKU OPENVERSE-COMMONS-V2.6 preview-only wave. Run V7 preflight, 20-way shard preparation and discovery only after successful exact-main code preflight; incremental and final Neon sync; race-safe aggregate and gallery publication; HTML/Pages deployment. Enforce product-only, exact SKU-form, brand/OCR, source-QA and rights gates. No fake images, no automatic human/rights approval, no production promotion.",
+  "source_scope": "Fresh Neon main-branch preflight, zero previous candidates/media objects for exact ten IDs; 10/10 SKU-FORM-GATES-v7; no preseed; preview-only.",
+  "purpose": "Bounded V2.8 fresh 10-SKU OPENVERSE-COMMONS-V2.6 discovery. Dynamic shard count capped at min(20,SKU count); exact product form, brand/OCR, source QA and duplicate hash gates; review-only gallery; no production publication or auto scale-up.",
   "dispatch_mode": "guarded_config_push_DISPATCH_V2.6_WAVE_after_exact_main_preflight",
-  "updated_at": "2026-12-11T12:06:45Z",
+  "updated_at": "2026-12-17T07:10:00+05:30",
   "strategy_version": "OPENVERSE-COMMONS-V2.6"
 }

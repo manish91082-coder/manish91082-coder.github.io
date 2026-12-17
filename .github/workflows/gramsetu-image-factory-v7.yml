@@ -95,15 +95,23 @@ jobs:
           test "$GRAMSETU_NEON_SYNC_ENABLED" = "true" || { echo "::error::Set repository variable GRAMSETU_NEON_SYNC_ENABLED=true"; exit 1; }
           test -n "$NEON_DATABASE_URL" || { echo "::error::NEON_DATABASE_URL secret is missing"; exit 1; }
       - id: matrix
-        name: Generate balanced 20-way SKU manifests
+        name: Generate balanced dynamic SKU manifests (maximum 20 workers)
         env:
           GRAMSETU_SOURCE_MANIFEST: ${{ steps.config.outputs.manifest_path }}
-          GRAMSETU_SHARDS: '20'
         run: |
-          python scripts/gramsetu_make_shards_v2.py
           python - <<'PY' >> "$GITHUB_OUTPUT"
-          import json
-          print("shards=" + json.dumps([f"{i:02d}" for i in range(20)]))
+          import json, os, subprocess
+          from pathlib import Path
+          manifest=json.loads(Path(os.environ["GRAMSETU_SOURCE_MANIFEST"]).read_text(encoding="utf-8"))
+          item_count=len(manifest.get("items", []))
+          if item_count < 1:
+              raise SystemExit("V7_EMPTY_MANIFEST")
+          shard_count=min(20,item_count)
+          env=dict(os.environ)
+          env["GRAMSETU_SHARDS"]=str(shard_count)
+          subprocess.run(["python","scripts/gramsetu_make_shards_v2.py"],check=True,env=env)
+          print("shards="+json.dumps([f"{i:02d}" for i in range(shard_count)]))
+          print("shard_count="+str(shard_count))
           PY
       - uses: actions/upload-artifact@v4
         with:
