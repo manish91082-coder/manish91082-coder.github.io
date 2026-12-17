@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """V2.9 fail-closed regression for visible-brand OCR and public gallery suppression."""
 import ast
+import json
 import re
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -39,6 +40,17 @@ def main():
     assert '"image_url":""' in aggregator
     assert 'gallery/images" gramsetu/status.json' not in workflow
     assert "visual-review-evidence" in workflow
+    # Browser-decode rejection must override the stale automated SKU pass and every shared reference.
+    bad_source="../parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp"
+    index=json.loads(Path("gramsetu/marketplace/catalogue-image-index-v1.json").read_text(encoding="utf-8"))
+    review=json.loads(Path("gramsetu/marketplace/image-review-manifest.json").read_text(encoding="utf-8"))
+    assert bad_source in index.get("decode_rejected_source_paths", [])
+    assert bad_source in review.get("decode_rejected_source_paths", [])
+    assert all(r.get("primary_src") != bad_source and all(s.get("src") != bad_source for s in r.get("sources", [])) for r in index.get("records", []))
+    for product_id in ("CRAFT-0035", "CRAFT-0078"):
+        record=next((r for r in index.get("records", []) if r.get("id")==product_id), None)
+        assert record and record.get("image_type")=="GENERATED_CATEGORY_ILLUSTRATION" and record.get("sources")==[], f"{product_id} must use an honest placeholder until a browser-decodable exact photo exists"
+    assert not Path("gramsetu/parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp").exists(), "Decode-rejected WebP must not remain publicly published"
     print("V2.9 visual gate PASS: multipass OCR detects FOOD LIBRARY/VISHALAM; public gallery suppresses unreviewed thumbnails.")
 
 if __name__=="__main__":

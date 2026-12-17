@@ -7,21 +7,21 @@
   "summary": {
     "catalogue_records": 1197,
     "public_product_records": 1196,
-    "exact_sku_visual_qa_images": 127,
-    "name_matched_reference_images": 257,
+    "exact_sku_visual_qa_images": 126,
+    "name_matched_reference_images": 256,
     "same_category_reference_images": 0,
     "division_reference_images": 0,
     "products_with_image_candidates": 1196,
     "products_without_image_candidates": 0,
-    "unique_display_source_paths": 127,
+    "unique_display_source_paths": 126,
     "display_gate": "NONE",
     "visible_photo_overlay_text": false,
     "product_name_language": "Hindi",
     "product_description_language": "Hindi",
-    "generated_category_illustrations": 812,
+    "generated_category_illustrations": 814,
     "public_products_without_any_candidate": 0,
-    "public_products_with_photo_source": 384,
-    "public_products_with_generated_illustration": 812
+    "public_products_with_photo_source": 382,
+    "public_products_with_generated_illustration": 814
   },
   "category_group_fallbacks": {
     "crafts": [
@@ -612,7 +612,8 @@
     "../qa-pass-images/KBR-06-014.webp",
     "../qa-pass-images/KBR-06-017.webp",
     "../qa-pass-images/KBR-06-019.webp",
-    "../qa-pass-images/MP-0165.webp"
+    "../qa-pass-images/MP-0165.webp",
+    "../parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp"
   ],
   "revalidated_source_paths": [
     "../batch60-review-images/CRAFT-0010.webp",
@@ -3993,20 +3994,6 @@
             "lamp"
           ],
           "source_title": "bamboo lamps / home décor"
-        },
-        {
-          "src": "../parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "CRAFT-0035",
-          "source_qa": "BRAND_FREE_VISUAL_PASS",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "visible_text_or_brand": false,
-          "match_score": 13,
-          "matched_features": [
-            "lamp"
-          ],
-          "source_title": "पीतल / bell-metal पूजा दीपक"
         }
       ]
     },
@@ -5518,20 +5505,6 @@
             "lamp"
           ],
           "source_title": "bamboo lamps / home décor"
-        },
-        {
-          "src": "../parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "CRAFT-0035",
-          "source_qa": "BRAND_FREE_VISUAL_PASS",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "visible_text_or_brand": false,
-          "match_score": 13,
-          "matched_features": [
-            "lamp"
-          ],
-          "source_title": "पीतल / bell-metal पूजा दीपक"
         }
       ]
     },
@@ -6832,20 +6805,6 @@
           "source_title": "धोकरा / bell-metal animal figurine"
         },
         {
-          "src": "../parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "CRAFT-0035",
-          "source_qa": "BRAND_FREE_VISUAL_PASS",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "visible_text_or_brand": false,
-          "match_score": 15,
-          "matched_features": [
-            "bell"
-          ],
-          "source_title": "पीतल / bell-metal पूजा दीपक"
-        },
-        {
           "src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0038.webp",
           "kind": "CATEGORY_REFERENCE",
           "source_sku": "CRAFT-0038",
@@ -6891,20 +6850,6 @@
             "bell"
           ],
           "source_title": "धोकरा / bell-metal animal figurine"
-        },
-        {
-          "src": "../parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "CRAFT-0035",
-          "source_qa": "BRAND_FREE_VISUAL_PASS",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "visible_text_or_brand": false,
-          "match_score": 15,
-          "matched_features": [
-            "bell"
-          ],
-          "source_title": "पीतल / bell-metal पूजा दीपक"
         },
         {
           "src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0038.webp",
@@ -7039,20 +6984,6 @@
             "bell"
           ],
           "source_title": "धोकरा / bell-metal animal figurine"
-        },
-        {
-          "src": "../parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "CRAFT-0035",
-          "source_qa": "BRAND_FREE_VISUAL_PASS",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "visible_text_or_brand": false,
-          "match_score": 15,
-          "matched_features": [
-            "bell"
-          ],
-          "source_title": "पीतल / bell-metal पूजा दीपक"
         },
         {
           "src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0038.webp",
@@ -7446,20 +7377,6 @@
             "bell"
           ],
           "source_title": "धोकरा / bell-metal animal figurine"
-        },
-        {
-          "src": "../parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "CRAFT-0035",
-          "source_qa": "BRAND_FREE_VISUAL_PASS",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "visible_text_or_brand": false,
-          "match_score": 15,
-          "matched_features": [
-            "bell"
-          ],
-          "source_title": "पीतल / bell-metal पूजा दीपक"
         },
         {
           "src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0038.webp",
@@ -23238,20 +23155,6 @@
           "source_title": "धोकरा / bell-metal animal figurine"
         },
         {
-          "src": "../parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "CRAFT-0035",
-          "source_qa": "BRAND_FREE_VISUAL_PASS",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "visible_text_or_brand": false,
-          "match_score": 15,
-          "matched_features": [
-            "bell"
-          ],
-          "source_title": "पीतल / bell-metal पूजा दीपक"
-        },
-        {
           "src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0038.webp",
           "kind": "CATEGORY_REFERENCE",
           "source_sku": "CRAFT-0038",
@@ -23436,20 +23339,6 @@
             "lamp"
           ],
           "source_title": "bamboo lamps / home décor"
-        },
-        {
-          "src": "../parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "CRAFT-0035",
-          "source_qa": "BRAND_FREE_VISUAL_PASS",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "visible_text_or_brand": false,
-          "match_score": 13,
-          "matched_features": [
-            "lamp"
-          ],
-          "source_title": "पीतल / bell-metal पूजा दीपक"
         }
       ]
     },
@@ -25017,24 +24906,13 @@
       "category": "धातु, धोकरा एवं लौह शिल्प",
       "category_group": "crafts",
       "division": "arts-crafts",
-      "image_type": "SKU_QA_PASS_PREVIEW",
-      "match_level": "EXACT_SKU_FILE",
-      "exact_sku_file_match": true,
-      "primary_src": "../parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp",
-      "primary_source_sku": "CRAFT-0035",
-      "sources": [
-        {
-          "src": "../parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp",
-          "kind": "SKU_QA_PASS_PREVIEW",
-          "source_sku": "CRAFT-0035",
-          "source_qa": "BRAND_FREE_VISUAL_PASS",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "visible_text_or_brand": false,
-          "match_score": 1,
-          "source_title": "पीतल / bell-metal पूजा दीपक"
-        }
-      ]
+      "image_type": "GENERATED_CATEGORY_ILLUSTRATION",
+      "match_level": "NO_CLEAN_RELATED_IMAGE",
+      "exact_sku_file_match": false,
+      "primary_src": null,
+      "primary_source_sku": null,
+      "sources": [],
+      "image_evidence_status": "NO_DECODE_SAFE_PRODUCT_PHOTO"
     },
     {
       "id": "CRAFT-0036",
@@ -25093,20 +24971,6 @@
             "bell"
           ],
           "source_title": "धोकरा / bell-metal animal figurine"
-        },
-        {
-          "src": "../parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "CRAFT-0035",
-          "source_qa": "BRAND_FREE_VISUAL_PASS",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "visible_text_or_brand": false,
-          "match_score": 15,
-          "matched_features": [
-            "bell"
-          ],
-          "source_title": "पीतल / bell-metal पूजा दीपक"
         },
         {
           "src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0038.webp",
@@ -25571,20 +25435,6 @@
             "lamp"
           ],
           "source_title": "bamboo lamps / home décor"
-        },
-        {
-          "src": "../parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "CRAFT-0035",
-          "source_qa": "BRAND_FREE_VISUAL_PASS",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "visible_text_or_brand": false,
-          "match_score": 13,
-          "matched_features": [
-            "lamp"
-          ],
-          "source_title": "पीतल / bell-metal पूजा दीपक"
         }
       ]
     },
@@ -26094,20 +25944,6 @@
           "source_title": "धोकरा / bell-metal animal figurine"
         },
         {
-          "src": "../parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "CRAFT-0035",
-          "source_qa": "BRAND_FREE_VISUAL_PASS",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "visible_text_or_brand": false,
-          "match_score": 13,
-          "matched_features": [
-            "bell"
-          ],
-          "source_title": "पीतल / bell-metal पूजा दीपक"
-        },
-        {
           "src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0038.webp",
           "kind": "CATEGORY_REFERENCE",
           "source_sku": "CRAFT-0038",
@@ -26507,58 +26343,16 @@
       "category": "हस्तनिर्मित home, kitchen एवं lifestyle",
       "category_group": "crafts",
       "division": "arts-crafts",
-      "image_type": "CATEGORY_REFERENCE",
-      "match_level": "NAME_MATCHED_REFERENCE",
+      "image_type": "GENERATED_CATEGORY_ILLUSTRATION",
+      "match_level": "NO_CLEAN_RELATED_IMAGE",
       "exact_sku_file_match": false,
-      "primary_src": "../parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp",
-      "primary_source_sku": "CRAFT-0035",
+      "primary_src": null,
+      "primary_source_sku": null,
       "matched_features": [
         "lamp"
       ],
-      "sources": [
-        {
-          "src": "../parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "CRAFT-0035",
-          "source_qa": "BRAND_FREE_VISUAL_PASS",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "visible_text_or_brand": false,
-          "match_score": 13,
-          "matched_features": [
-            "lamp"
-          ],
-          "source_title": "पीतल / bell-metal पूजा दीपक"
-        },
-        {
-          "src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0045.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "CRAFT-0045",
-          "source_qa": "BRAND_FREE_VISUAL_PASS",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "visible_text_or_brand": false,
-          "match_score": 13,
-          "matched_features": [
-            "pottery"
-          ],
-          "source_title": "handmade pottery water pot / surahi"
-        },
-        {
-          "src": "../parallel-image-factory-v3/runs/48051639120/gallery/images/CRAFT-0047.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "CRAFT-0047",
-          "source_qa": "BRAND_FREE_VISUAL_PASS",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "visible_text_or_brand": false,
-          "match_score": 13,
-          "matched_features": [
-            "lamp"
-          ],
-          "source_title": "बाँस का handmade lamp / lampshade"
-        }
-      ]
+      "sources": [],
+      "image_evidence_status": "NO_DECODE_SAFE_PRODUCT_PHOTO"
     },
     {
       "id": "CRAFT-0079",
@@ -26891,20 +26685,6 @@
             "figurine"
           ],
           "source_title": "धोकरा / bell-metal animal figurine"
-        },
-        {
-          "src": "../parallel-image-factory-v3/runs/47841140505/gallery/images/CRAFT-0035.webp",
-          "kind": "CATEGORY_REFERENCE",
-          "source_sku": "CRAFT-0035",
-          "source_qa": "BRAND_FREE_VISUAL_PASS",
-          "brand_qa": "PASS",
-          "product_form_qa": "PASS",
-          "visible_text_or_brand": false,
-          "match_score": 15,
-          "matched_features": [
-            "bell"
-          ],
-          "source_title": "पीतल / bell-metal पूजा दीपक"
         },
         {
           "src": "../parallel-image-factory-v3/runs/48024111745/gallery/images/CRAFT-0038.webp",
