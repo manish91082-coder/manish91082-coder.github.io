@@ -2050,6 +2050,15 @@ test("staging registration drafts autosave per account, restore step state, and 
   const form = page.locator('form[data-gs-registration="producer"]');
   await expect(form).toBeVisible();
   await expect(page.locator("[data-gs-staging-test-tools]")).toBeVisible();
+  const backendEnabled = await page.evaluate(async () => {
+    const module = await import("./backend.js");
+    return module.isBackendStagingEnabled();
+  });
+  expect(backendEnabled).toBe(false);
+  const neonRequests = [];
+  page.on("request", request => {
+    if (/neonauth|apirest|esm\\.sh\\/@neon\\/neon-js/i.test(request.url())) neonRequests.push(request.url());
+  });
 
   await form.locator('[name="applicant_type"]').selectOption("INDIVIDUAL");
   await form.locator('[name="organisation_type"]').selectOption("PRODUCER");
@@ -2101,6 +2110,7 @@ test("staging registration drafts autosave per account, restore step state, and 
   await expect(afterDemoReload.locator('[name="representative_name"]')).toHaveValue("");
   const remainingDrafts = await page.evaluate(() => Object.keys(localStorage).filter(key => key.startsWith("gramsetu.staging.registration-draft.v1:")).length);
   expect(remainingDrafts).toBe(0);
+  expect(neonRequests).toEqual([]);
 });
 
 test("all five registration journeys validate every step and stay local-only", async ({ page }) => {

@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.54",
+  "status_version": "0.5.55",
   "status_date": "2026-12-17",
-  "overall_status": "STAGING_DRAFT_AUTOSAVE_AND_DEMO_TOOLKIT_DEPLOYED; DEPLOYED_ASSET_SMOKE_PASS; IMAGE_NORMALIZATION_SUCCESS; BROWSER_QA_IN_PROGRESS; OWNER_FICTIONAL_SUBMISSION_PENDING; PRODUCTION_READY_FALSE",
+  "overall_status": "STAGING_DRAFT_AUTOSAVE_DEPLOYED; BROWSER_QA_FAILURE_ISOLATED_TO_LOCAL_ORIGIN_TEST_HARNESS; LOCAL_DRAFT_ONLY_TEST_MODE_CORRECTED; REQA_PENDING; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -371,11 +371,11 @@
     "102 existing Neon media-assets remain preview-only with rights_status=PENDING_REVIEW; 34 carry seller_photo_verified=true but this is not rights clearance. Rights PASS count is zero; production approval remains zero."
   ],
   "next_execution": [
-    "Observe browser QA run 50120227845 to terminal status; if failure, inspect failed test and correct before further promotion. Image normalization run 50120227829 is SUCCESS and remains review-only.",
-    "Owner hard-refreshes stable staging URL https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer and confirms signed-in label.",
-    "Owner clicks All 5 चरण Auto-fill; review fictional data; test previous/next step, refresh/reload and confirm values/step restore. Consent remains manual and must not be auto-accepted.",
-    "Owner submits one fictional Producer application once after manually confirming mandatory consent. Read-only Neon verification should show exactly one intake row and verify applicant ownership/idempotency/reviewer scope.",
-    "Keep PR #47 draft/unmerged and production_ready=false until browser QA, RPC E2E, accessibility/device acceptance and image rights gates all pass."
+    "Run exact feature-head browser QA after adding the loopback-only client draft test harness; ensure 185+ tests pass and no local test harness enables Neon/Auth/RPC.",
+    "Deploy exact branch head to Git-connected Vercel Preview, verify real staging URL exposes full Neon auth panel and draft toolkit on exact approved hostname.",
+    "After QA green, keep or reassign stable staging alias to verified deployment.",
+    "Owner hard-refreshes staging form and uses All 5 चरण Auto-fill; verify reload/step restore and manually check consent; submit one fictional Producer application once.",
+    "Read-only Neon check verifies exactly one test intake, applicant ownership and idempotency; PR #47 stays draft/unmerged; production_ready=false."
   ],
   "decisions": [
     {
@@ -1652,13 +1652,13 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-17T23:45:00Z",
+  "last_updated": "2026-12-17T23:55:00Z",
   "next": [
-    "Observe browser QA run 50120227845 to terminal status; if failure, inspect failed test and correct before further promotion. Image normalization run 50120227829 is SUCCESS and remains review-only.",
-    "Owner hard-refreshes stable staging URL https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer and confirms signed-in label.",
-    "Owner clicks All 5 चरण Auto-fill; review fictional data; test previous/next step, refresh/reload and confirm values/step restore. Consent remains manual and must not be auto-accepted.",
-    "Owner submits one fictional Producer application once after manually confirming mandatory consent. Read-only Neon verification should show exactly one intake row and verify applicant ownership/idempotency/reviewer scope.",
-    "Keep PR #47 draft/unmerged and production_ready=false until browser QA, RPC E2E, accessibility/device acceptance and image rights gates all pass."
+    "Run exact feature-head browser QA after adding the loopback-only client draft test harness; ensure 185+ tests pass and no local test harness enables Neon/Auth/RPC.",
+    "Deploy exact branch head to Git-connected Vercel Preview, verify real staging URL exposes full Neon auth panel and draft toolkit on exact approved hostname.",
+    "After QA green, keep or reassign stable staging alias to verified deployment.",
+    "Owner hard-refreshes staging form and uses All 5 चरण Auto-fill; verify reload/step restore and manually check consent; submit one fictional Producer application once.",
+    "Read-only Neon check verifies exactly one test intake, applicant ownership and idempotency; PR #47 stays draft/unmerged; production_ready=false."
   ],
   "pending_frontend_release": {
     "pr": 15,
@@ -2352,7 +2352,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-17T23:45:00Z",
+  "last_updated_at": "2026-12-17T23:55:00Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2473,9 +2473,9 @@
     "pull_request": 47,
     "pr_state": "OPEN_DRAFT_MERGEABLE_NOT_MERGED",
     "qa": {
-      "browser_run": 50109457010,
+      "browser_run": 50120227845,
       "browser_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50109457010",
-      "browser_conclusion": "IN_PROGRESS",
+      "browser_conclusion": "FAILURE_184_PASSED_2_FAILED_LOCAL_ORIGIN_PANEL_MISSING",
       "chromium_desktop_mobile_passed": 182,
       "webkit_desktop_mobile_passed": 6,
       "total_browser_checks": 188,
@@ -2513,7 +2513,9 @@
       "latest_feature_browser_tested_sha": "91f1bc28ea3a029734515fd0063393c38fceeb87",
       "latest_feature_image_normalization_run": 50120227829,
       "latest_feature_image_normalization_status": "SUCCESS",
-      "latest_feature_image_normalization_tested_sha": "91f1bc28ea3a029734515fd0063393c38fceeb87"
+      "latest_feature_image_normalization_tested_sha": "91f1bc28ea3a029734515fd0063393c38fceeb87",
+      "browser_failure_root_cause": "Playwright served local loopback origin which correctly failed strict Vercel staging-origin guard, hiding staging-only toolkit; new tests needed isolated draft-only localhost mode",
+      "browser_retest": "PENDING"
     },
     "preview": {
       "provider": "Vercel",
@@ -2733,7 +2735,9 @@
       "browser_test_run": 50120227845,
       "browser_test_status": "IN_PROGRESS",
       "deployment_id": "dpl_CSVopxFJU6dNJYWuZmgwv8PsaW3g",
-      "stable_alias_assigned": true
+      "stable_alias_assigned": true,
+      "local_test_harness": "LOOPBACK_ONLY_EXPLICIT_TEST_SCOPE_CLIENT_DRAFT_ONLY_NO_AUTH_OR_RPC",
+      "backend_security_on_localhost": "REMAINS_DISABLED"
     }
   },
   "owner_execution_override": {

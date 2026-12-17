@@ -1,6 +1,22 @@
 import { isBackendStagingEnabled, getStagingSession, signUpStaging, signInStaging, verifyEmailOtpStaging, signOutStaging, submitRegistrationStaging } from "./backend.js";
 const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
 
+function isLocalDraftTestHarness() {
+  try {
+    var url = new URL(window.location.href);
+    var loopback = url.hostname === "127.0.0.1" || url.hostname === "localhost";
+    return loopback &&
+      url.pathname.startsWith("/gramsetu/marketplace/") &&
+      url.searchParams.get("gs_backend") === "staging" &&
+      !!window.__gsRegistrationDraftTestScope;
+  } catch (error) {
+    return false;
+  }
+}
+function isRegistrationDraftMode() {
+  return isBackendStagingEnabled() || isLocalDraftTestHarness();
+}
+
 let MP_ADMIN_MASTER = null;
 
 export function setMpAdministrativeMaster(master) {
@@ -461,15 +477,20 @@ export function renderRegistrationWizard(kind, districts, mode, productContext) 
       '<div class="gs-staging-auth-grid"><form data-gs-staging-signup><b>नया test account</b><label>नाम<input name="name" required maxlength="120"></label><label>ईमेल<input name="email" type="email" required></label><label>पासवर्ड<input name="password" type="password" required minlength="10"></label><button type="submit" class="gs-action primary">Test account बनाएँ</button></form>' +
       '<form data-gs-staging-login><b>Test account login</b><label>ईमेल<input name="email" type="email" required></label><label>पासवर्ड<input name="password" type="password" required></label><button type="submit" class="gs-action primary">Login</button></form>' +
       '<form data-gs-staging-verify><b>Email OTP सत्यापन</b><label>ईमेल<input name="email" type="email" required></label><label>OTP<input name="token" inputmode="numeric" autocomplete="one-time-code" required maxlength="12"></label><button type="submit" class="gs-action">OTP verify करें</button></form></div>' +
-      '<div class="gs-staging-session-row"><span data-gs-staging-session role="status" aria-live="polite">Neon staging session जाँची जा रही है…</span><button type="button" class="gs-action" data-gs-staging-signout>Sign out</button></div><div class="gs-staging-message" data-gs-staging-message role="status" aria-live="polite"></div>' +
-      '<div class="gs-staging-test-tools" data-gs-staging-test-tools><div class="gs-staging-test-tools-copy"><b>TEST DATA TOOLKIT · केवल STAGING</b><small>काल्पनिक जानकारी भरें। यह कोई आवेदन जमा नहीं करता; consent आपको स्वयं देना होगा।</small></div><div class="gs-staging-test-tools-actions"><button type="button" class="gs-action" data-gs-demo-fill-step>इस चरण में Demo भरें</button><button type="button" class="gs-action primary" data-gs-demo-fill-all>सभी 5 चरण Auto-fill</button><button type="button" class="gs-action" data-gs-draft-clear>Draft साफ़ करें</button></div><small class="gs-staging-draft-status" data-gs-draft-status role="status" aria-live="polite">इस browser में draft changes अपने-आप save होंगे। Password, OTP, email, phone, address और consent save नहीं होंगे।</small></div></section>'
+      '<div class="gs-staging-session-row"><span data-gs-staging-session role="status" aria-live="polite">Neon staging session जाँची जा रही है…</span><button type="button" class="gs-action" data-gs-staging-signout>Sign out</button></div><div class="gs-staging-message" data-gs-staging-message role="status" aria-live="polite"></div></section>'
+    : "";
+  var stagingDraftTools = (stagingMode || isLocalDraftTestHarness())
+    ? '<section class="gs-staging-test-tools" data-gs-staging-test-tools><div class="gs-staging-test-tools-copy"><b>' + (stagingMode ? 'TEST DATA TOOLKIT · केवल STAGING' : 'LOCAL DRAFT TEST HARNESS') + '</b><small>' + (stagingMode ? 'काल्पनिक जानकारी भरें। यह कोई आवेदन जमा नहीं करता; consent आपको स्वयं देना होगा।' : 'Playwright local draft QA only. Neon Auth, RPC और server writes disabled हैं।') + '</small></div><div class="gs-staging-test-tools-actions"><button type="button" class="gs-action" data-gs-demo-fill-step>इस चरण में Demo भरें</button><button type="button" class="gs-action primary" data-gs-demo-fill-all>सभी 5 चरण Auto-fill</button><button type="button" class="gs-action" data-gs-draft-clear>Draft साफ़ करें</button></div><small class="gs-staging-draft-status" data-gs-draft-status role="status" aria-live="polite">इस browser में draft changes अपने-आप save होंगे। Password, OTP, email, phone, address और consent save नहीं होंगे।</small></section>'
     : "";
   var stagingFootnote = stagingMode
     ? "यह isolated development backend है। केवल काल्पनिक जानकारी भेजें। Private document upload, KYC, public profile, organisation approval, listing, orders और payments बंद हैं।"
-    : "यह पंजीकरण इंटरफ़ेस अभी frontend demo है। कोई जानकारी server, GitHub, Neon या किसी अन्य database में नहीं भेजी जाती। वास्तविक registration चालू होने से पहले login, private storage, purpose-specific consent, server validation और access-control policies लागू होंगी।";
+    : (isLocalDraftTestHarness()
+      ? "यह Playwright local browser-only draft test है। Neon Auth, RPC, database और server submission पूरी तरह disabled हैं।"
+      : "यह पंजीकरण इंटरफ़ेस अभी frontend demo है। कोई जानकारी server, GitHub, Neon या किसी अन्य database में नहीं भेजी जाती। वास्तविक registration चालू होने से पहले login, private storage, purpose-specific consent, server validation और access-control policies लागू होंगी।");
   return '<div class="gs-reg-wizard-wrap" data-gs-registration-wrap="' + esc(kind) + '">' +
-    '<div class="gs-reg-topline"><div><p class="gs-kicker">REGISTRATION / ' + esc(config.code) + '</p><h2>' + esc(config.title) + '</h2><p>' + esc(config.subtitle) + '</p></div><span class="gs-reg-demo-tag">' + (stagingMode ? "NEON DEV STAGING" : "केवल सुरक्षित UI preview") + '</span></div>' +
+    '<div class="gs-reg-topline"><div><p class="gs-kicker">REGISTRATION / ' + esc(config.code) + '</p><h2>' + esc(config.title) + '</h2><p>' + esc(config.subtitle) + '</p></div><span class="gs-reg-demo-tag">' + (stagingMode ? "NEON DEV STAGING" : (isLocalDraftTestHarness() ? "LOCAL DRAFT QA ONLY" : "केवल सुरक्षित UI preview")) + '</span></div>' +
     stagingPanel +
+    stagingDraftTools +
     productContextMarkup +
     '<div class="gs-reg-steps" aria-label="Registration progress">' + config.steps.map(function (label, i) { return '<div class="gs-reg-step-indicator' + (i === 0 ? ' active' : '') + '" data-gs-reg-step-indicator="' + (i + 1) + '"><span>' + (i + 1) + '</span><small>' + esc(label) + '</small></div>'; }).join("") + '</div>' +
     '<div class="gs-reg-progress"><span data-gs-reg-progress style="width:20%"></span></div>' +
@@ -775,7 +796,7 @@ function stagingDraftEmail() {
 }
 function stagingDraftKey(form) {
   var userId = stagingDraftUserId();
-  if (!userId || !form || !isBackendStagingEnabled()) return "";
+  if (!userId || !form || !isRegistrationDraftMode()) return "";
   var kind = form.getAttribute("data-gs-registration") || "producer";
   var productId = form.getAttribute("data-reference-product-id") || "";
   return GS_STAGING_DRAFT_PREFIX + ":" + encodeURIComponent(window.location.origin) + ":" +
@@ -819,7 +840,7 @@ function collectStagingDraft(form) {
   return values;
 }
 function saveStagingDraft(form) {
-  if (!form || !isBackendStagingEnabled() || form._gsRestoringDraft || form.dataset.gsSubmissionComplete === "true") return false;
+  if (!form || !isRegistrationDraftMode() || form._gsRestoringDraft || form.dataset.gsSubmissionComplete === "true") return false;
   var key = stagingDraftKey(form);
   if (!key) {
     stagingDraftStatus(form, "Sign-in verify होने के बाद browser-local draft autosave शुरू होगा।", false);
@@ -896,7 +917,7 @@ function renderStagingReceipt(form, receipt) {
   return true;
 }
 function restoreStagingDraft(form) {
-  if (!form || !isBackendStagingEnabled()) return;
+  if (!form || !isRegistrationDraftMode()) return;
   var key = stagingDraftKey(form);
   if (!key) return;
   if (form.dataset.gsDraftRestoredKey === key) return;
@@ -962,7 +983,7 @@ function restoreStagingDraft(form) {
   form._gsRestoringDraft = false;
 }
 function restoreAllStagingDrafts(root) {
-  if (!isBackendStagingEnabled()) return;
+  if (!isRegistrationDraftMode()) return;
   var scope = root && root.querySelectorAll ? root : document;
   if (scope.matches && scope.matches("form[data-gs-registration]")) restoreStagingDraft(scope);
   scope.querySelectorAll("form[data-gs-registration]").forEach(restoreStagingDraft);
@@ -1158,8 +1179,9 @@ export function initRegistrationInteractions() {
   if (window.__gsRegistrationEventsBound) return;
   window.__gsRegistrationEventsBound = true;
 
+  if (isRegistrationDraftMode()) observeStagingRegistrationForms();
+
   if (isBackendStagingEnabled()) {
-    observeStagingRegistrationForms();
     refreshStagingSession();
     document.querySelectorAll('form[data-gs-registration] textarea[name="site_address_summary"]').forEach(function(field){
       field.value="STAGING TEST: precise street address is not collected.";

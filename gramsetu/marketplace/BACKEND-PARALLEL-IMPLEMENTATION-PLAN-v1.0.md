@@ -286,3 +286,16 @@ Drafts are held in this browser profile only; no draft sync to Neon/GitHub/serve
 **Owner next action:** Hard refresh stable staging URL once (Ctrl+Shift+R), confirm login label, then use `सभी 5 चरण Auto-fill` for an entirely fictional test application. Review all fields, step backwards/forwards as needed (autosave is automatic), manually check all three mandatory consent boxes only after review, and submit once. It is not an approved seller profile or commercial onboarding. Do not enter real phone/address/Aadhaar/PAN/bank details or upload documents.
 
 **Release boundary:** PR #47 remains draft/unmerged. Production `main` and production Neon untouched; `production_ready=false`. No public registration, real KYC, profile/listing, payment, order or fulfilment activated.
+
+
+## Browser QA correction: isolate local draft harness from Neon origin security — 17 December 2026
+
+Browser QA run `50120227845` reported 184 passed and 2 failed. Both failures were the new draft/autofill test on desktop and mobile: the test expected the toolkit panel on local Playwright origin `http://127.0.0.1:4173`, but the application correctly gates the real staging UI to the exact approved Vercel/GitHub origins. The failure is a test-harness origin mismatch, not a runtime failure on the deployed Vercel staging domain.
+
+Correction:
+- Added a separate explicit local-only draft QA mode requiring all three: a Playwright-injected `window.__gsRegistrationDraftTestScope`, loopback hostname (`127.0.0.1` or `localhost`), and exact staging query/path.
+- This mode renders only the client-side draft/demo toolkit. It does not render Neon Auth controls, does not call `getStagingSession`, does not make `isBackendStagingEnabled()` true, and does not enable the registration RPC.
+- Actual backend/auth submission still uses only `isBackendStagingEnabled()` and its exact allow-listed HTTPS origins.
+- Playwright now explicitly asserts `isBackendStagingEnabled() === false` on loopback and verifies no Neon Auth/Data API/SDK network requests occur during draft/autofill tests.
+
+The two failing tests were therefore caught by the intended origin guard. They are being rerun after this test-harness isolation correction. Keep stable owner staging alias on the deployed app only; PR #47 remains draft/unmerged; production main and production Neon remain untouched; `production_ready=false`.
