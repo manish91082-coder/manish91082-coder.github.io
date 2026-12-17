@@ -1979,3 +1979,24 @@
   color:#355b78!important;
 }
 .product-art.gs-product-image-frame.gs-generated-concept{outline:1px solid rgba(23,63,107,.12)!important}
+
+
+/* Staging-only controls; never displayed on the normal public demo URL. */
+.gs-staging-backend-panel{
+  margin:14px 0;padding:15px;border:1px solid rgba(23,63,107,.18);
+  border-radius:16px;background:#f7faf8;display:grid;gap:12px;
+}
+.gs-staging-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.gs-staging-heading b{font-size:13px;color:#173f6b;letter-spacing:.03em}
+.gs-staging-heading p{margin:5px 0 0;font-size:12px;line-height:1.5;color:#596a62}
+.gs-staging-heading>span{font-size:9px;font-weight:850;letter-spacing:.08em;color:#8b5620;background:#fff1d8;padding:6px 8px;border-radius:999px}
+.gs-staging-auth-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.gs-staging-auth-grid form{display:grid;gap:7px;padding:10px;border:1px solid #e1e9e3;border-radius:11px;background:#fff}
+.gs-staging-auth-grid form b{font-size:12px}
+.gs-staging-auth-grid label{display:grid;gap:4px;font-size:10px;color:#596a62}
+.gs-staging-auth-grid input{width:100%;min-width:0;border:1px solid #d6dfd9;border-radius:7px;padding:8px;font:inherit;font-size:12px;background:#fff}
+.gs-staging-auth-grid .gs-action{font-size:11px;padding:8px}
+.gs-staging-session-row{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:11px;color:#385e4b}
+.gs-staging-message{font-size:11px;line-height:1.45;color:#355b78}
+.gs-staging-message[data-tone="error"]{color:#9c3434}
+@media(max-width:720px){.gs-staging-auth-grid{grid-template-columns:1fr}.gs-staging-heading{flex-direction:column}}
