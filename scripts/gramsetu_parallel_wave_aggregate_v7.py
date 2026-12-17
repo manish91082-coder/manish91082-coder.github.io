@@ -221,7 +221,11 @@ reported_ids=candidate_ids | pending_ids
 missing_ids=expected_ids - reported_ids
 unexpected_ids=reported_ids - expected_ids
 overlap_ids=candidate_ids & pending_ids
-expected_shards=20
+# Match the V7 dispatcher: dynamic matrix width is min(20, requested SKU count).
+# Empty shards are not launched for small immutable canaries.
+expected_shards=min(20,len(expected_ids))
+if expected_shards < 1:
+    raise SystemExit("SOURCE_MANIFEST_HAS_NO_WORKER_SHARDS")
 failed_shards=max(0,expected_shards-len(reports))
 # A failed worker must not erase the successful shards. Missing SKU IDs are
 # explicitly recorded as retryable WORKER_SHARD_FAILED rows and never counted
@@ -289,7 +293,7 @@ status["latest_v7_run"]={
     "workflow_status":workflow_checkpoint,"aggregate_status":aggregate_checkpoint,"gallery_published":True,
     "shards_completed":len(reports),"shards_total":expected_shards,"shards_failed":failed_shards,
     "source_qa_gate":"SOURCE_QA_REJECT-v2",
-    "product_form_gate_version":"SKU-FORM-GATES-v6","pages_deployment":"PENDING"
+    "product_form_gate_version":"SKU-FORM-GATES-v7","search_strategy_version":source_manifest.get("search_strategy_version",source_manifest.get("strategy_version","V7-LEGACY")),"strategy_version":source_manifest.get("strategy_version","V7-LEGACY"),"product_form_rules_count_at_sync":len(json.loads((ROOT/"parallel-image-factory-v3"/"V24-PRODUCT-FORM-RULES.json").read_text(encoding="utf-8")).get("rules",[])),"pages_deployment":"PENDING"
 }
 active=status.get("active_v7_wave",{})
 active.update({
@@ -298,7 +302,11 @@ active.update({
     "shards_completed":len(reports),"shards_total":expected_shards,"shards_failed":failed_shards,
     "missing_shard_skus":len(missing_ids),
     "candidate_images":len(candidates),"pending_or_skipped":len(pending),
-    "aggregate_status":aggregate_checkpoint,"gallery_published":True
+    "shards_total":expected_shards,"shards_failed":failed_shards,
+    "aggregate_status":aggregate_checkpoint,"gallery_published":True,
+    "strategy_version":source_manifest.get("strategy_version","V7-LEGACY"),
+    "search_strategy_version":source_manifest.get("search_strategy_version",source_manifest.get("strategy_version","V7-LEGACY")),
+    "product_form_gate_version":"SKU-FORM-GATES-v7"
 })
 status["active_v7_wave"]=active
 status_path.write_text(json.dumps(status,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
