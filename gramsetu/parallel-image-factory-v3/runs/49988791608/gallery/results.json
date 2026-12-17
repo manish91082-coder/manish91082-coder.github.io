@@ -470,67 +470,67 @@
               "ocr_tokens": [
                 {
                   "text": "fat",
-                  "confidence": 69.0,
+                  "confidence": 69,
                   "pass": "full-threshold-psm11"
                 },
                 {
                   "text": "view",
-                  "confidence": 66.0,
+                  "confidence": 66,
                   "pass": "full-gray-psm6"
                 },
                 {
                   "text": "wide",
-                  "confidence": 66.0,
+                  "confidence": 66,
                   "pass": "full-threshold-psm11"
                 },
                 {
                   "text": "ayy",
-                  "confidence": 64.0,
+                  "confidence": 64,
                   "pass": "full-gray-psm6"
                 },
                 {
                   "text": "shee",
-                  "confidence": 64.0,
+                  "confidence": 64,
                   "pass": "full-gray-psm11"
                 },
                 {
                   "text": "boy",
-                  "confidence": 63.0,
+                  "confidence": 63,
                   "pass": "full-threshold-psm11"
                 },
                 {
                   "text": "koa",
-                  "confidence": 63.0,
+                  "confidence": 63,
                   "pass": "crop-1-psm11"
                 },
                 {
                   "text": "VAY",
-                  "confidence": 63.0,
+                  "confidence": 63,
                   "pass": "crop-2-psm11"
                 },
                 {
                   "text": "TAS",
-                  "confidence": 62.0,
+                  "confidence": 62,
                   "pass": "crop-2-psm11"
                 },
                 {
                   "text": "ARS",
-                  "confidence": 60.0,
+                  "confidence": 60,
                   "pass": "full-gray-psm11"
                 },
                 {
                   "text": "bea",
-                  "confidence": 60.0,
+                  "confidence": 60,
                   "pass": "full-gray-psm6"
                 },
                 {
                   "text": "itt",
-                  "confidence": 59.0,
+                  "confidence": 59,
                   "pass": "full-threshold-psm11"
                 },
                 {
                   "text": "SEN",
-                  "confidence": 58.0,
+                  "confidence": 58,
                   "pass": "full-gray-psm11"
                 }
               ],
@@ -572,7 +572,7 @@
               "ocr_tokens": [
                 {
                   "text": "abs",
-                  "confidence": 57.0,
+                  "confidence": 57,
                   "pass": "full-gray-psm12"
                 }
               ],
@@ -602,47 +602,47 @@
               "ocr_tokens": [
                 {
                   "text": "ase",
-                  "confidence": 81.0,
+                  "confidence": 81,
                   "pass": "crop-2-psm11"
                 },
                 {
                   "text": "Des",
-                  "confidence": 67.0,
+                  "confidence": 67,
                   "pass": "full-gray-psm12"
                 },
                 {
                   "text": "Ste",
-                  "confidence": 67.0,
+                  "confidence": 67,
                   "pass": "crop-3-psm11"
                 },
                 {
                   "text": "Sea",
-                  "confidence": 65.0,
+                  "confidence": 65,
                   "pass": "crop-2-psm11"
                 },
                 {
                   "text": "eee",
-                  "confidence": 64.0,
+                  "confidence": 64,
                   "pass": "crop-0-psm11"
                 },
                 {
                   "text": "QRH",
-                  "confidence": 62.0,
+                  "confidence": 62,
                   "pass": "full-gray-psm12"
                 },
                 {
                   "text": "Sen",
-                  "confidence": 62.0,
+                  "confidence": 62,
                   "pass": "crop-0-psm11"
                 },
                 {
                   "text": "Sel",
-                  "confidence": 61.0,
+                  "confidence": 61,
                   "pass": "full-gray-psm6"
                 },
                 {
                   "text": "Fel",
-                  "confidence": 58.0,
+                  "confidence": 58,
                   "pass": "full-gray-psm6"
                 }
               ],
@@ -842,32 +842,32 @@
               "ocr_tokens": [
                 {
                   "text": "ALL",
-                  "confidence": 96.0,
+                  "confidence": 96,
                   "pass": "full-gray-psm6"
                 },
                 {
                   "text": "DELIVERY",
-                  "confidence": 96.0,
+                  "confidence": 96,
                   "pass": "full-gray-psm6"
                 },
                 {
                   "text": "OVER",
-                  "confidence": 93.0,
+                  "confidence": 93,
                   "pass": "full-gray-psm6"
                 },
                 {
                   "text": "GOOSEBERRY",
-                  "confidence": 92.0,
+                  "confidence": 92,
                   "pass": "full-threshold-psm11"
                 },
                 {
                   "text": "GOOSEBE",
-                  "confidence": 91.0,
+                  "confidence": 91,
                   "pass": "crop-2-psm11"
                 },
                 {
                   "text": "DSEBERRY",
-                  "confidence": 78.0,
+                  "confidence": 78,
                   "pass": "crop-3-psm11"
                 }
               ],
@@ -1186,10 +1186,14 @@
       "production_eligible": false,
       "image_path": "gramsetu/parallel-image-factory-v3/runs/49988791608/gallery/images/CRAFT-0016.webp",
       "public_image_url": null,
-      "published": true,
+      "published": false,
       "human_approval_required": true,
       "review_asset_path": "gramsetu/parallel-image-factory-v3/runs/49988791608/gallery/images/CRAFT-0016.webp",
-      "public_gallery_image": false
+      "public_gallery_image": false,
+      "metadata_record_published": true,
+      "publication_status": "METADATA_ONLY_REVIEW_RECORD",
+      "review_asset_storage": "SHORT_LIVED_GITHUB_ACTIONS_ARTIFACT",
+      "consumer_catalogue_embedded": false
     }
   ],
   "pending": [
@@ -1401,67 +1405,67 @@
           "ocr_tokens": [
             {
               "text": "fat",
-              "confidence": 69.0,
+              "confidence": 69,
               "pass": "full-threshold-psm11"
             },
             {
               "text": "view",
-              "confidence": 66.0,
+              "confidence": 66,
               "pass": "full-gray-psm6"
             },
             {
               "text": "wide",
-              "confidence": 66.0,
+              "confidence": 66,
               "pass": "full-threshold-psm11"
             },
             {
               "text": "ayy",
-              "confidence": 64.0,
+              "confidence": 64,
               "pass": "full-gray-psm6"
             },
             {
               "text": "shee",
-              "confidence": 64.0,
+              "confidence": 64,
               "pass": "full-gray-psm11"
             },
             {
               "text": "boy",
-              "confidence": 63.0,
+              "confidence": 63,
               "pass": "full-threshold-psm11"
             },
             {
               "text": "koa",
-              "confidence": 63.0,
+              "confidence": 63,
               "pass": "crop-1-psm11"
             },
             {
               "text": "VAY",
-              "confidence": 63.0,
+              "confidence": 63,
               "pass": "crop-2-psm11"
             },
             {
               "text": "TAS",
-              "confidence": 62.0,
+              "confidence": 62,
               "pass": "crop-2-psm11"
             },
             {
               "text": "ARS",
-              "confidence": 60.0,
+              "confidence": 60,
               "pass": "full-gray-psm11"
             },
             {
               "text": "bea",
-              "confidence": 60.0,
+              "confidence": 60,
               "pass": "full-gray-psm6"
             },
             {
               "text": "itt",
-              "confidence": 59.0,
+              "confidence": 59,
               "pass": "full-threshold-psm11"
             },
             {
               "text": "SEN",
-              "confidence": 58.0,
+              "confidence": 58,
               "pass": "full-gray-psm11"
             }
           ],
@@ -1503,7 +1507,7 @@
           "ocr_tokens": [
             {
               "text": "abs",
-              "confidence": 57.0,
+              "confidence": 57,
               "pass": "full-gray-psm12"
             }
           ],
@@ -1533,47 +1537,47 @@
           "ocr_tokens": [
             {
               "text": "ase",
-              "confidence": 81.0,
+              "confidence": 81,
               "pass": "crop-2-psm11"
             },
             {
               "text": "Des",
-              "confidence": 67.0,
+              "confidence": 67,
               "pass": "full-gray-psm12"
             },
             {
               "text": "Ste",
-              "confidence": 67.0,
+              "confidence": 67,
               "pass": "crop-3-psm11"
             },
             {
               "text": "Sea",
-              "confidence": 65.0,
+              "confidence": 65,
               "pass": "crop-2-psm11"
             },
             {
               "text": "eee",
-              "confidence": 64.0,
+              "confidence": 64,
               "pass": "crop-0-psm11"
             },
             {
               "text": "QRH",
-              "confidence": 62.0,
+              "confidence": 62,
               "pass": "full-gray-psm12"
             },
             {
               "text": "Sen",
-              "confidence": 62.0,
+              "confidence": 62,
               "pass": "crop-0-psm11"
             },
             {
               "text": "Sel",
-              "confidence": 61.0,
+              "confidence": 61,
               "pass": "full-gray-psm6"
             },
             {
               "text": "Fel",
-              "confidence": 58.0,
+              "confidence": 58,
               "pass": "full-gray-psm6"
             }
           ],
@@ -1699,32 +1703,32 @@
           "ocr_tokens": [
             {
               "text": "ALL",
-              "confidence": 96.0,
+              "confidence": 96,
               "pass": "full-gray-psm6"
             },
             {
               "text": "DELIVERY",
-              "confidence": 96.0,
+              "confidence": 96,
               "pass": "full-gray-psm6"
             },
             {
               "text": "OVER",
-              "confidence": 93.0,
+              "confidence": 93,
               "pass": "full-gray-psm6"
             },
             {
               "text": "GOOSEBERRY",
-              "confidence": 92.0,
+              "confidence": 92,
               "pass": "full-threshold-psm11"
             },
             {
               "text": "GOOSEBE",
-              "confidence": 91.0,
+              "confidence": 91,
               "pass": "crop-2-psm11"
             },
             {
               "text": "DSEBERRY",
-              "confidence": 78.0,
+              "confidence": 78,
               "pass": "crop-3-psm11"
             }
           ],
@@ -1871,5 +1875,11 @@
       "download_rejections": {},
       "download_rejection_samples": []
     }
-  ]
+  ],
+  "gallery_mode": "METADATA_ONLY_REVIEW_GALLERY",
+  "public_gallery_images": 0,
+  "public_candidate_binaries": 0,
+  "consumer_catalogue_embeds": 0,
+  "published_collection_semantics": "The root published array contains retained candidate metadata records only. It does not mean public image publication, public Pages binary availability or consumer-catalogue embedding.",
+  "status_note": "Corrected after verification: CRAFT-0016 WebP binary is in short-lived GitHub Actions visual-review artifact only. The referenced GitHub Pages image path returns 404. Source rights, pixel review, visible-brand review and exact product-form approval remain pending."
 }
