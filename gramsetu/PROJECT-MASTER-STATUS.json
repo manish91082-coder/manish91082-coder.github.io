@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.45",
+  "status_version": "0.5.46",
   "status_date": "2026-12-17",
-  "overall_status": "PR47_NATIVE_NEON_AUTH_FIX_COMMITTED; AUTH_REGRESSION_QA_AND_PREVIEW_REDEPLOY_PENDING; OWNER_OTP_LOGIN_AND_FICTIONAL_INTAKE_PENDING; OWNER_DEVICE_ACCEPTANCE_PENDING; PRODUCTION_READY_FALSE",
+  "overall_status": "NATIVE_NEON_AUTH_FIX_REGRESSION_QA_PASS; VERCEL_GITHUB_OAUTH_REQUIRED_FOR_PATCH_PREVIEW; OWNER_OTP_BROWSER_E2E_PENDING; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -371,11 +371,12 @@
     "102 existing Neon media-assets remain preview-only with rights_status=PENDING_REVIEW; 34 carry seller_photo_verified=true but this is not rights clearance. Rights PASS count is zero; production approval remains zero."
   ],
   "next_execution": [
-    "Complete GitHub Actions browser/regression QA for the native Neon Auth patch commit d962e2ebd3a212657cf4ac13fd29baa91dc4086c.",
-    "Deploy the feature branch patch to the isolated Vercel Preview only; verify backend.js serves native Better Auth code before owner testing.",
-    "Owner repeats staging sign-up with a fresh OTP, verifies email, signs in, reloads to test session restoration, signs out and signs in again; enter password and OTP directly in browser only.",
+    "Owner connects the GitHub account manish91082-coder in Vercel Account Settings > Authentication: https://vercel.com/account/settings/authentication. Ensure the Vercel GitHub App has access to manish91082-coder/manish91082-coder.github.io.",
+    "After authorization, deploy exact branch head b99e295bf1e43d49ed00ed8c20b70c66e21db88e to isolated Vercel Preview; verify the deployed backend.js contains the native Neon Better Auth APIs before alias assignment.",
+    "Owner repeats staging signup with a fresh OTP, verifies email, signs in, reloads to test session restoration, then signs out and signs in again; enter credentials and OTP only in browser.",
     "After successful owner session, submit one fictional Producer intake and verify idempotency replay, applicant-only read, reviewer scope and anonymous/direct-write denials against Neon dev.",
-    "Complete deployed-origin Playwright, physical Android/iOS, TalkBack/VoiceOver, Hindi/focus/contrast acceptance and image-rights review; keep PR #47 draft and production_ready=false."
+    "Complete deployed-origin Playwright and owner physical Android/iOS, TalkBack/VoiceOver, Hindi/focus/contrast acceptance; keep PR #47 draft and production_ready=false.",
+    "Continue existing image-rights review; do not promote the 66 review-only previews or run historical paused auto-retry."
   ],
   "decisions": [
     {
@@ -1652,13 +1653,14 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-17T16:40:45.298Z",
+  "last_updated": "2026-12-17T16:50:00Z",
   "next": [
-    "Complete GitHub Actions browser/regression QA for the native Neon Auth patch commit d962e2ebd3a212657cf4ac13fd29baa91dc4086c.",
-    "Deploy the feature branch patch to the isolated Vercel Preview only; verify backend.js serves native Better Auth code before owner testing.",
-    "Owner repeats staging sign-up with a fresh OTP, verifies email, signs in, reloads to test session restoration, signs out and signs in again; enter password and OTP directly in browser only.",
+    "Owner connects the GitHub account manish91082-coder in Vercel Account Settings > Authentication: https://vercel.com/account/settings/authentication. Ensure the Vercel GitHub App has access to manish91082-coder/manish91082-coder.github.io.",
+    "After authorization, deploy exact branch head b99e295bf1e43d49ed00ed8c20b70c66e21db88e to isolated Vercel Preview; verify the deployed backend.js contains the native Neon Better Auth APIs before alias assignment.",
+    "Owner repeats staging signup with a fresh OTP, verifies email, signs in, reloads to test session restoration, then signs out and signs in again; enter credentials and OTP only in browser.",
     "After successful owner session, submit one fictional Producer intake and verify idempotency replay, applicant-only read, reviewer scope and anonymous/direct-write denials against Neon dev.",
-    "Complete deployed-origin Playwright, physical Android/iOS, TalkBack/VoiceOver, Hindi/focus/contrast acceptance and image-rights review; keep PR #47 draft and production_ready=false."
+    "Complete deployed-origin Playwright and owner physical Android/iOS, TalkBack/VoiceOver, Hindi/focus/contrast acceptance; keep PR #47 draft and production_ready=false.",
+    "Continue existing image-rights review; do not promote the 66 review-only previews or run historical paused auto-retry."
   ],
   "pending_frontend_release": {
     "pr": 15,
@@ -2352,7 +2354,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-17T16:40:45.298Z",
+  "last_updated_at": "2026-12-17T16:50:00Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2464,8 +2466,8 @@
     "as_of": "2026-12-17T15:35:48.766Z",
     "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
     "feature_branch": "gramsetu-parallel-delivery-20261217",
-    "feature_head_sha": "d962e2ebd3a212657cf4ac13fd29baa91dc4086c",
-    "tested_application_head_sha": "d962e2ebd3a212657cf4ac13fd29baa91dc4086c",
+    "feature_head_sha": "b99e295bf1e43d49ed00ed8c20b70c66e21db88e",
+    "tested_application_head_sha": "b99e295bf1e43d49ed00ed8c20b70c66e21db88e",
     "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
     "branch_ahead_by": 84,
     "branch_ahead_by_after_documentation": 84,
@@ -2473,24 +2475,26 @@
     "pull_request": 47,
     "pr_state": "OPEN_DRAFT_MERGEABLE_NOT_MERGED",
     "qa": {
-      "browser_run": 50080259569,
-      "browser_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50080259569",
+      "browser_run": 50103999294,
+      "browser_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50103999294",
       "browser_conclusion": "SUCCESS",
       "chromium_desktop_mobile_passed": 182,
       "webkit_desktop_mobile_passed": 6,
       "total_browser_checks": 188,
-      "browser_tested_sha": "91cde54a425ce97bdb19792ced3847d5038a789a",
-      "browser_artifact_id": 17129136929,
-      "image_normalization_run": 50080259588,
-      "image_normalization_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50080259588",
+      "browser_tested_sha": "b99e295bf1e43d49ed00ed8c20b70c66e21db88e",
+      "browser_artifact_id": 17140447277,
+      "image_normalization_run": 50103999165,
+      "image_normalization_url": "https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50103999165",
       "image_normalization_conclusion": "SUCCESS",
-      "image_normalization_tested_sha": "91cde54a425ce97bdb19792ced3847d5038a789a",
-      "image_review_artifact_id": 17127284522,
+      "image_normalization_tested_sha": "b99e295bf1e43d49ed00ed8c20b70c66e21db88e",
+      "image_review_artifact_id": 17141305704,
       "preview_static_origin": "HTTP_200_HTML_JS_CSS_IMAGE_MANIFEST",
       "preview_playwright": "PENDING_OWNER_ACCESSIBLE_ORIGIN_RUN",
       "exact_main_v7_preflight": "PENDING_ON_CURRENT_MAIN_SHA",
       "auth_fix_regression_commit": "d962e2ebd3a212657cf4ac13fd29baa91dc4086c",
-      "auth_fix_regression_conclusion": "PENDING"
+      "auth_fix_regression_conclusion": "PENDING",
+      "auth_regression": "PASS",
+      "auth_regression_test": "Neon staging Auth uses native Better Auth email-verification semantics"
     },
     "preview": {
       "provider": "Vercel",
@@ -2518,7 +2522,9 @@
         "exact_sku_previews": 66,
         "pending_images": 1129
       },
-      "patch_deploy_state": "PENDING_NEW_FEATURE_PREVIEW"
+      "patch_deploy_state": "BLOCKED_VERCEL_GITHUB_LOGIN_CONNECTION",
+      "stable_alias_unchanged": true,
+      "github_login_connection_required": true
     },
     "images": {
       "catalogue_products": 1196,
@@ -2578,9 +2584,10 @@
       "real_otp_roundtrip": "PENDING_OWNER_BROWSER_AFTER_PATCH_DEPLOY",
       "fictional_registration_submission": "PENDING_REAL_AUTH_SESSION",
       "production_branch_touched": false,
-      "native_auth_adapter": "COMMITTED_NOT_YET_RUNTIME_VERIFIED",
+      "native_auth_adapter": "REGRESSION_QA_PASS",
       "persistent_registration_intakes": 0,
-      "persistent_registration_review_events": 0
+      "persistent_registration_review_events": 0,
+      "fictional_registration_e2e": "PENDING_OWNER_BROWSER_AFTER_PATCH_DEPLOY"
     },
     "governance": {
       "production_ready": false,
@@ -2612,15 +2619,20 @@
       "password_login_api": "auth.signIn.email",
       "session_shape": "{ user, session }",
       "regression_test": "Neon staging Auth uses native Better Auth email-verification semantics",
-      "qa_state": "PENDING_AFTER_PATCH",
-      "preview_redeploy_state": "PENDING",
+      "qa_state": "PASS",
+      "preview_redeploy_state": "BLOCKED_VERCEL_GITHUB_LOGIN_CONNECTION",
       "owner_real_otp_and_session_e2e": "PENDING",
       "trusted_origin": "VERIFIED_PRESENT",
       "auth_shared_mail_provider": "CONFIGURED",
       "shared_provider_test_email_api": "UNSUPPORTED_INVALID_EMAIL_PROVIDER_TYPE",
       "actual_mail_delivery": "NOT_YET_VERIFIED",
       "neon_auth_logs_last_24h": "NO_RECORDS_RETURNED",
-      "production_branch_touched": false
+      "production_branch_touched": false,
+      "browser_run": 50103999294,
+      "image_normalizer_run": 50103999165,
+      "vercel_settings_url": "https://vercel.com/account/settings/authentication",
+      "git_provider_account_required": "manish91082-coder",
+      "branch_head_sha": "b99e295bf1e43d49ed00ed8c20b70c66e21db88e"
     }
   },
   "owner_execution_override": {
