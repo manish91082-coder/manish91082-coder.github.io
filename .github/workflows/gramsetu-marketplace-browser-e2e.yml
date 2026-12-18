@@ -35,9 +35,8 @@ jobs:
   browser-e2e:
     name: Chromium desktop + mobile acceptance
     runs-on: ubuntu-latest
-    container:
-      image: mcr.microsoft.com/playwright:v1.56.1-noble
-      options: --ipc=host
+    env:
+      PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v1.56.1-noble
     timeout-minutes: 20
     steps:
       - name: Checkout triggering branch ref
@@ -102,24 +101,26 @@ jobs:
           NEON_DATA_API_URL: https://ep-plain-forest-bi4kdxxc.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1
         run: node neon-discovery-smoke.mjs
 
-      - name: Verify preinstalled Playwright Chromium and WebKit
-        working-directory: gramsetu/marketplace/e2e
-        run: npx playwright --version && node -e "console.log(require('@playwright/test').chromium.executablePath()); console.log(require('@playwright/test').webkit.executablePath())"
-
-      - name: Run published-site acceptance tests
+      - name: Run checked-out site acceptance tests in pinned Playwright image
         working-directory: gramsetu/marketplace/e2e
         env:
           CI: "true"
+          GRAMSETU_BASE_URL: http://127.0.0.1:4173/gramsetu/marketplace/
         run: |
-          python3 -m http.server 4173 --directory ../../../ > /tmp/gramsetu-pages-mirror.log 2>&1 &
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory ../../../ > /tmp/gramsetu-pages-mirror.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
-          for attempt in $(seq 1 20); do
-            if curl --silent --fail http://127.0.0.1:4173/gramsetu/marketplace/ > /dev/null; then break; fi
-            sleep 1
-          done
-          GRAMSETU_BASE_URL=http://127.0.0.1:4173/gramsetu/marketplace/ npm test
-          GRAMSETU_BASE_URL=http://127.0.0.1:4173/gramsetu/marketplace/ npm run test:webkit
+          curl --silent --show-error --fail --retry 20 --retry-delay 1 --retry-connrefused "$GRAMSETU_BASE_URL" > /dev/null
+          docker run --rm --ipc=host --network=host --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/workspace" \
+            --workdir /workspace/gramsetu/marketplace/e2e \
+            --env HOME=/tmp --env CI --env GRAMSETU_BASE_URL "$PLAYWRIGHT_IMAGE" bash -euc '
+              npx playwright --version
+              test -x "$(node -p "require(\"@playwright/test\").chromium.executablePath()")"
+              test -x "$(node -p "require(\"@playwright/test\").webkit.executablePath()")"
+              npm test
+              npm run test:webkit
+            '
 
       - name: Upload browser evidence
         if: always()

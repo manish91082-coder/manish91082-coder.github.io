@@ -2,6 +2,8 @@
 
 The disposable PostgreSQL 17 test rejected wrong site, recipient, proof and operator, along with a recalled lot and expired proof or hold. Two competing calls for the same valid handover returned one persisted result. The paired movement converted the hold to a dispatch without replenishing available stock. A later release attempt was rejected. Client roles had no access to the proof plan or completion function. This is local evidence for the [proposed workflow](db/proposed/0022_assisted_pickup_handover.sql). Proof issuance, cross-operator allocation and authenticated site acceptance remain open.
 
+On `3997d65`, the first two Browser QA attempts stopped in the job container during checkout because the runner could not connect to GitHub. The image workflow completed with runner-host checkout. Browser QA now checks out on the runner and retains the pinned Playwright image for both browser suites. The same catalogue and anonymous Neon checks run on the host. [Original Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50378024057)
+
 ---
 
 ## v2.2 M6 local inventory transfer custody
