@@ -1,4 +1,4 @@
-const requestOptions = {
+export const requestOptions = {
   supplies: {
     label: "ज़रूरी सामान",
     items: [

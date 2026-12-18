@@ -1,5 +1,6 @@
 import "./app.js";
 import { mountAssistedRequest } from "./assisted-request.js";
+import { assistedIntakeFixtureEnabled, mountAssistedIntakeFixture } from "./assisted-intake-fixture.js";
 import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministrativeMaster, initializeRegistrationDefaults } from "./registrations.js";
 import { isBackendStagingEnabled, listMyRegistrationIntakes, listPublicDiscoveryCatalogue, listRegistrationReviewQueueStaging, reviewRegistrationStaging } from "./backend.js";
 
@@ -2304,6 +2305,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
     out += banner("तालिकाएँ, फ़ॉर्म, फ़िल्टर और पृष्ठ-नेविगेशन वास्तविक उत्पाद की तरह चलेंगे। नमूना डेटा को वास्तविक ग्राहक, विक्रेता, स्टॉक या ऑर्डर न समझें।");
     out += renderCrossRoleJourneyPanel(role, sub, recs);
     if (role === "partner" && sub === "tasks") out += '<section data-gs-assisted-request></section>';
+    if (assistedIntakeFixtureEnabled() && ((role === "partner" && sub === "tasks") || (role === "customer" && sub === "support"))) {
+      out += '<section data-gs-assisted-intake-fixture></section>';
+    }
     if (role !== "customer" && role !== "ops" && (sub === "overview" || sub === "application" || sub === "profile" || sub === "delivery-application")) out += renderStagingApplicationsPanel(role);
     if (role === "ops") out += renderSharedOpsJourneyPanel(sub);
     if (role === "customer" && sub === "support" && getCrossRoleJourney() && getCrossRoleJourney().cart_preview) out += renderCustomerLifecyclePanel();
@@ -2912,6 +2916,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (!content) return;
     var existing = document.getElementById("gs-workspace-experience");
     var existingAssistedRequest = existing && existing.querySelector("[data-gs-assisted-request]");
+    var existingAssistedFixture = existing && existing.querySelector("[data-gs-assisted-intake-fixture]");
     var assistedRequestFocus = existingAssistedRequest && existingAssistedRequest.contains(document.activeElement)
       ? document.activeElement : null;
     if (existing) existing.remove();
@@ -2959,6 +2964,15 @@ function renderRoleDemo(role,sub,district,region,recs) {
         assistedRequest.replaceWith(existingAssistedRequest);
       } else {
         mountAssistedRequest(assistedRequest, district);
+      }
+    }
+    var fixture = host.querySelector("[data-gs-assisted-intake-fixture]");
+    if (fixture) {
+      var districtCode = mpDistrictRecord(selectedDistrict())?.code || "";
+      if (existingAssistedFixture?.dataset.fixtureContext === role + ":" + districtCode) {
+        fixture.replaceWith(existingAssistedFixture);
+      } else {
+        mountAssistedIntakeFixture(fixture, role, districtCode, selectedDistrict());
       }
     }
     content.appendChild(host);
@@ -3040,6 +3054,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
   }
 
   window.addEventListener("gramsetu:staging-session-changed", function(){
+    document.querySelector("[data-gs-assisted-intake-fixture]")?.remove();
     state.stagingApplicationsRequestToken = (Number(state.stagingApplicationsRequestToken) || 0) + 1;
     state.stagingApplications = [];
     state.stagingApplicationsUserId = "";

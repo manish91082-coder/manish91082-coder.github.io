@@ -1,3 +1,9 @@
+## v2.2 M6 local Gaon Saathi consent screens
+
+Six local Chromium checks passed across desktop and mobile emulation. The loopback-only fixture completed operator eligibility and preparation, showed the draft to the originating customer, and required a separate affirmative consent action. Shared-device account switching cleared the visible draft, and another customer received no draft. Every POST was intercepted at the local fixture API. The regular local draft and 47-tab workspace action audit also passed. This is mocked browser evidence. Real Neon integration and authenticated site acceptance remain pending.
+
+---
+
 ## v2.2 M6 local Gaon Saathi draft consent
 
 The disposable PostgreSQL 17 regression used distinct synthetic subjects under the authenticated database role. It verified an eligible operator can prepare a draft and only its customer can read and consent. It rejected cross-account access, direct writes, invalid quantities, missing or stale consent, suspended approval and changed site policy. Concurrent retries returned one consent record. This is local evidence for the [draft RPC proposal](db/proposed/0026_gaon_saathi_consented_draft.sql). The browser continues to show the local-only draft, and no requests were sent.

@@ -223,6 +223,14 @@ The [disposable PostgreSQL regression](../scripts/test_gramsetu_stock_reservatio
 
 Prior exact head `242cd621127de57ee2186189268aed6ee122681c` passed 210 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50390355955) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50390355949)
 
+### M6 browser fixture for operator preparation and customer consent
+
+The [loopback-only fixture](marketplace/assisted-intake-fixture.js) adds separate Hindi controls in Partner Tasks and Customer Support when explicitly enabled locally. The operator checks sample eligibility and prepares a draft. The originating customer sees the prepared district and item, then explicitly confirms consent. Switching accounts clears visible draft state. The fixture calls a same-origin test API intercepted by Playwright and has no path to the Neon client.
+
+Local desktop and mobile-emulated Chromium passed the role-split flow, the first unacknowledged consent attempt, cross-customer read denial, account switching and the normal workspace controls audit. The deployed interface remains the existing preview-only draft. Staging wiring, privacy notice approval and site acceptance are pending. The next independent M7 increment is an internal support triage queue using synthetic cases and no outbound notifications.
+
+Prior exact head `115c41922ec9b8f647649604a55ce45bff5045db` passed 210 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50392566164) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50392566171)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

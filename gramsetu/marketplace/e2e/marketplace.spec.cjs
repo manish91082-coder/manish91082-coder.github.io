@@ -4082,3 +4082,120 @@ test("Gaon Saathi Hindi assisted drafts review supplies and quotes locally", asy
   await expect(kind).toHaveValue("");
   expect(mutations).toEqual([]);
 });
+
+test("local Gaon Saathi fixture separates operator preparation from customer consent", async ({ page }) => {
+  const approval = "a0000000-0000-4000-8000-000000000001";
+  const policyVersion = "synthetic-site-policy-v1";
+  const operator = { user_id: "operator-account", role: "operator" };
+  const customer = { user_id: "customer-account", role: "customer" };
+  const stranger = { user_id: "another-customer", role: "customer" };
+  let account = operator;
+  let draft;
+  let recorded = 0;
+  const mutations = [];
+  const reads = [];
+  page.on("request", request => {
+    if (request.method() === "POST") mutations.push(new URL(request.url()).pathname);
+  });
+  await page.route("**/__assisted_intake_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").pop();
+    const args = route.request().postDataJSON();
+    const json = data => route.fulfill({ json: data });
+    const deny = () => route.fulfill({ status: 403, json: { error: "Synthetic actor denied" } });
+    if (name === "session") return json(account);
+    if (name === "my_gaon_saathi_request_eligibility") {
+      if (account !== operator) return deny();
+      expect(args).toEqual({ p_lgd_district_code: "435", p_request_kind: "supplies", p_item_code: "school-notebooks" });
+      return json([{ approval_id: approval, policy_version: policyVersion }]);
+    }
+    if (name === "start_my_gaon_saathi_draft") {
+      if (account !== customer) return deny();
+      expect(args).toMatchObject({ p_approval_id: approval, p_lgd_district_code: "435",
+        p_request_kind: "supplies", p_item_code: "school-notebooks" });
+      draft = { draft_id: args.p_draft_id, lgd_district_code: args.p_lgd_district_code, request_kind: "supplies", item_code: "school-notebooks",
+        quantity: null, draft_status: "AWAITING_OPERATOR", site_policy_version: null };
+      return json(draft.draft_id);
+    }
+    if (name === "prepare_gaon_saathi_draft") {
+      if (account !== operator || args.p_draft_id !== draft?.draft_id) return deny();
+      expect(args.p_quantity).toBe(3);
+      draft = { ...draft, quantity: 3, draft_status: "READY_FOR_REVIEW", site_policy_version: policyVersion };
+      return json(draft.draft_id);
+    }
+    if (name === "read_my_gaon_saathi_draft") {
+      reads.push(account.user_id);
+      return json(account === customer && args.p_draft_id === draft?.draft_id ? [draft] : []);
+    }
+    if (name === "consent_to_my_gaon_saathi_draft") {
+      if (account !== customer || draft?.draft_status !== "READY_FOR_REVIEW") return deny();
+      expect(args).toEqual({ p_draft_id: draft.draft_id, p_reviewed_quantity: 3,
+        p_reviewed_site_policy_version: policyVersion, p_notice_version: "GRAMSETU-GAON-SAATHI-DRAFT-PRIVACY-1.0",
+        p_customer_confirmed: true });
+      draft.draft_status = "CONSENT_RECORDED";
+      recorded += 1;
+      return json("fixture-consent");
+    }
+    return deny();
+  });
+
+  await page.goto("./?gs_assisted_intake=fixture#/workspace/partner/tasks");
+  const fixture = page.locator("[data-gs-assisted-intake-fixture]");
+  const setAccount = async (actor, tab) => {
+    account = actor;
+    await page.evaluate(tab => {
+      location.hash = tab;
+      window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
+    }, tab);
+  };
+
+  await fixture.getByLabel("सामान या मरम्मत").selectOption("school-notebooks");
+  await fixture.getByRole("button", { name: "केंद्र की पात्रता जाँचें" }).click();
+  await expect(fixture.getByText(`केंद्र अनुमति कोड: ${approval}`)).toBeVisible();
+  await expect(fixture.getByRole("button", { name: "मेरी सहमति दर्ज करें" })).toHaveCount(0);
+
+  await setAccount(customer, "#/workspace/customer/support");
+  await fixture.getByLabel("सामान या मरम्मत").selectOption("school-notebooks");
+  await fixture.getByLabel("केंद्र अनुमति कोड").fill(approval);
+  await fixture.getByRole("button", { name: "अपना परीक्षण मसौदा शुरू करें" }).click();
+  const lookup = fixture.getByLabel("अपना मसौदा कोड");
+  await expect(lookup).toHaveValue(/^[0-9a-f-]{36}$/);
+  const draftId = await lookup.inputValue();
+  await fixture.getByRole("button", { name: "अपना मसौदा खोलें" }).click();
+  await expect(fixture.getByRole("status")).toHaveText("केंद्र पर मसौदे की तैयारी बाकी है।");
+
+  await setAccount(operator, "#/workspace/partner/tasks");
+  await fixture.getByLabel("ग्राहक का मसौदा कोड").fill(draftId);
+  await fixture.getByLabel("मात्रा · मरम्मत के लिए खाली छोड़ें").fill("3");
+  await fixture.getByRole("button", { name: "ग्राहक की समीक्षा के लिए रखें" }).click();
+  await expect(fixture.getByRole("status")).toHaveText("मसौदा ग्राहक की समीक्षा के लिए तैयार है।");
+
+  await setAccount(customer, "#/workspace/customer/support");
+  await lookup.fill(draftId);
+  await fixture.getByRole("button", { name: "अपना मसौदा खोलें" }).click();
+  await expect(fixture.getByText("स्कूल की कॉपियाँ · 3 इकाई")).toBeVisible();
+  const confirm = fixture.getByRole("button", { name: "मेरी सहमति दर्ज करें" });
+  await confirm.click();
+  expect(recorded).toBe(0);
+
+  await setAccount(stranger, "#/workspace/customer/support");
+  await expect(lookup).toHaveValue("");
+  await expect(fixture.getByText("स्कूल की कॉपियाँ · 3 इकाई")).toBeHidden();
+  await lookup.fill(draftId);
+  await fixture.getByRole("button", { name: "अपना मसौदा खोलें" }).click();
+  await expect(fixture.getByRole("status")).toHaveText("इस खाते में यह मसौदा नहीं मिला।");
+  await expect(confirm).toBeHidden();
+
+  await setAccount(customer, "#/workspace/customer/support");
+  await lookup.fill(draftId);
+  await fixture.getByRole("button", { name: "अपना मसौदा खोलें" }).click();
+  await fixture.getByRole("checkbox", { name: /सहमति देता/ }).check();
+  await confirm.click();
+  await expect(fixture.getByRole("status")).toHaveText("सहमति दर्ज हुई। कोई अनुरोध नहीं भेजा गया।");
+  expect(recorded).toBe(1);
+  expect(reads).toContain(stranger.user_id);
+  expect(mutations.every(pathname => pathname.includes("/__assisted_intake_fixture__/"))).toBe(true);
+
+  await page.goto("./#/workspace/partner/tasks");
+  await expect(page.locator("[data-gs-assisted-request]")).toBeVisible();
+  await expect(fixture).toHaveCount(0);
+});
