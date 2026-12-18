@@ -1,0 +1,78 @@
+name: GramSetu Marketplace Database QA
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "gramsetu/marketplace/db/**"
+      - "gramsetu/marketplace/mp-administrative-master-v1.json"
+      - "scripts/test_gramsetu_stock_reservations.py"
+      - ".github/workflows/gramsetu-marketplace-database-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gramsetu-marketplace-database-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  database-qa:
+    name: Disposable PostgreSQL regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout exact source commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned PostgreSQL client
+        run: python -m pip install --disable-pip-version-check "psycopg[binary]==3.2.13"
+
+      - name: Run synthetic marketplace database tests
+        env:
+          POSTGRES_IMAGE: postgres:17.12-bookworm@sha256:d37cf83f425854e3332fe14def56d7f1562ee512fe7b7888b9754e3b62d32a85
+        shell: bash
+        run: |
+          scratch=$(mktemp -d /tmp/gramsetu-db-qa.XXXXXX)
+          socket_dir="$scratch/socket"
+          container="gramsetu-db-qa-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          cleanup() {
+            code=$?
+            if (( code != 0 )); then docker logs "$container" 2>/dev/null || true; fi
+            docker rm --force --volumes "$container" >/dev/null 2>&1 || true
+            rm -rf "$scratch"
+          }
+          trap cleanup EXIT
+          mkdir -m 1777 "$socket_dir"
+          docker run --detach --name "$container" --network none \
+            --mount "type=bind,source=$socket_dir,target=/socket" \
+            --env POSTGRES_USER=gramsetu_test --env POSTGRES_HOST_AUTH_METHOD=trust \
+            "$POSTGRES_IMAGE" -c listen_addresses='' -c unix_socket_directories=/var/run/postgresql,/socket
+
+          ready=false
+          for attempt in $(seq 1 30); do
+            if docker exec "$container" sh -ec 'test "$(cat /proc/1/comm)" = postgres && pg_isready -q -h /socket -U gramsetu_test'; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          if [[ "$ready" != true ]]; then
+            echo "Disposable PostgreSQL did not become ready."
+            exit 1
+          fi
+
+          git rev-parse HEAD
+          docker image inspect --format '{{index .RepoDigests 0}}' "$POSTGRES_IMAGE"
+          docker exec "$container" psql -h /socket -U gramsetu_test -d postgres -Atc 'SHOW server_version'
+          [[ "$(docker exec "$container" psql -h /socket -U gramsetu_test -d postgres -Atc 'SHOW listen_addresses')" == "" ]]
+          python scripts/test_gramsetu_stock_reservations.py --socket-dir "$socket_dir" --port 5432

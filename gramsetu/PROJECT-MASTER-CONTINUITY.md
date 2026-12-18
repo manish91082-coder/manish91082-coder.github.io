@@ -271,6 +271,14 @@ Desktop and mobile-emulated Chromium tested all three reasons, keyboard disclosu
 
 Prior exact head `92279ef09e4c13fdde22141421e06018d26d594b` passed 214 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50403278764) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50403278744)
 
+### M8 disposable database regression CI
+
+[Database QA](../.github/workflows/gramsetu-marketplace-database-qa.yml) checks out the exact PR commit and applies the existing synthetic regression suite to disposable PostgreSQL 17.12 on a GitHub-hosted runner. It logs the tested commit, pinned image digest and server version. The database container has no network interface for external traffic and exposes a local Unix socket only. The job deletes the container, test volumes and socket after the run. It needs no Neon secrets.
+
+The same workflow shell step passed locally with the pinned official image. It covered the existing stock, routing, payment, return, pickup, consent, triage and notification simulation regressions. Browser and image QA remain independent evidence. The next independent M8 increment is a synthetic backup and restore rehearsal tied to the tested schema, including recovery checks and measured runtime. Authenticated staging, live acceptance and actual recovery remain open.
+
+Prior exact head `33d46dde036287807b9bf0748b54208087979048` passed 216 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50404882973) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50404883060)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

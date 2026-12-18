@@ -1,3 +1,9 @@
+## v2.2 M8 disposable PostgreSQL workflow
+
+The [Database QA workflow](../../.github/workflows/gramsetu-marketplace-database-qa.yml) shell step passed locally using the pinned PostgreSQL 17.12 image and a Unix socket. It ran the existing synthetic database suite with network access disabled for the database container and verified TCP listening was disabled. The runner workflow logs the exact tested commit and database build. No staging connection or credential is used.
+
+---
+
 ## v2.2 M7 local Hindi notification escalation review
 
 Four local Chromium checks passed on desktop and mobile emulation. The new Operations fixture displayed Hindi retry-limit, permanent-error and unknown-outcome reasons. It cleared denied rows and ignored a delayed reply after account switching. It exposed no recipient address and offered only read refresh. The existing Hindi support triage fixture also passed. This is mocked browser evidence. Real providers, notification sending and hosted activation remain disabled.
