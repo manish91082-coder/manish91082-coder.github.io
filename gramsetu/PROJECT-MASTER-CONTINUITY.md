@@ -103,6 +103,14 @@ The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py
 
 Prior exact head `11f0f229427170c444d570b20af5aa8e98e21922` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50354462192) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50354462061)
 
+### M5 sandbox payment-event reconciliation
+
+The [sandbox event reconciler](marketplace/db/proposed/0014_sandbox_payment_event_reconciliation.sql) accepts only normalized, already-verified events for synthetic `GRAMSETU_SANDBOX` payments. It preserves provider event identity and payload hash, compares amount in integer minor units and currency to the payment and order, rejects conflicting replay, and prevents an older failure from regressing a recorded capture. A capture records the payment fact and categorizes active hold, expired or missing hold, or additional capture for review. The function leaves order and fulfilment transitions, stock quantities, payment requests and refunds alone. Real signature verification remains the job of a future approved provider adapter.
+
+The [isolated PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) now exercises synthetic M5 events after the M4 tests. It checked matching capture, exact and conflicting replay, wrong amount/currency, out-of-order failure, an additional successful attempt on the same order, capture after a failed payment and capture with an expired paired hold. No order was confirmed, no refund was created, and stock/slot were unchanged by reconciliation. The migration remains a proposal; provider sandbox integration, a verified webhook endpoint, financial postings, refunds and payouts remain open.
+
+Prior exact head `6472af7b867c6c5e85449fc83e7627ddec61d5f9` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public image publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50356908393) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50356908483)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

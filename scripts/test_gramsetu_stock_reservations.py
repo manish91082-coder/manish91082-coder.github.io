@@ -321,6 +321,89 @@ def exercise_combined_hold(db, connect, seller, sku, first_order, first_line, re
 
 
 
+def exercise_sandbox_payments(db):
+    event_query = """SELECT * FROM marketplace.record_verified_sandbox_payment_event(
+        %s,%s,%s,%s,%s,%s,%s,%s
+    )"""
+    active_order, active_line = db.execute("""SELECT o.id, line.id
+        FROM marketplace.orders o JOIN marketplace.order_lines line ON line.order_id = o.id
+        WHERE o.order_number = 'TEST-4'""").fetchone()
+    late_order = db.execute("SELECT id FROM marketplace.orders WHERE order_number='TEST-1'").fetchone()[0]
+    slot, requested = db.execute("""SELECT slot_id, requested_at FROM marketplace.fulfilment_slot_holds
+        ORDER BY requested_at LIMIT 1""").fetchone()
+    second_lot = db.execute("""UPDATE marketplace.inventory_lots SET lot_status='AVAILABLE'
+        WHERE lot_code='second canonical lot' RETURNING id""").fetchone()[0]
+    db.execute("UPDATE marketplace.orders SET order_status='PAYMENT_PENDING' WHERE id=%s", (active_order,))
+    db.execute("SELECT * FROM marketplace.reserve_order_line_fulfilment(%s,%s,%s,%s,5)",
+               (active_line,slot,second_lot,requested))
+    baseline_stock = db.execute("""SELECT (SELECT count(*) FROM marketplace.inventory_movements),
+        (SELECT remaining_quantity FROM marketplace.fulfilment_slot_capacity WHERE id=%s)""", (slot,)).fetchone()
+
+    def payment(order, reference, provider="GRAMSETU_SANDBOX"):
+        return db.execute("""INSERT INTO marketplace.payments
+            (order_id,payment_provider,provider_payment_reference,amount,payment_status,idempotency_key)
+            VALUES (%s,%s,%s,12.00,'PENDING',%s) RETURNING id""",
+            (order,provider,reference,reference)).fetchone()[0]
+
+    primary = payment(active_order, "fixture-payment")
+    additional = payment(active_order, "fixture-additional")
+    late = payment(late_order, "fixture-late")
+    unapproved = payment(active_order, "fixture-external", provider="UNAPPROVED")
+    occurred = datetime.now(timezone.utc) - timedelta(minutes=1)
+
+    def event(payment_id, reference, event_id, kind, *, when=occurred, amount=1200, currency="INR", checksum="a"*64):
+        return db.execute(event_query, (payment_id,reference,event_id,kind,when,amount,currency,checksum)).fetchone()
+
+    assert event(primary,"fixture-payment","amount-review","CAPTURED",amount=1199)[-1] == "AMOUNT_CURRENCY_REVIEW"
+    assert event(primary,"fixture-payment","currency-review","CAPTURED",currency="USD")[-1] == "AMOUNT_CURRENCY_REVIEW"
+    assert db.execute("SELECT payment_status FROM marketplace.payments WHERE id=%s", (primary,)).fetchone() == ("PENDING",)
+    assert event(primary,"fixture-payment","authorized","AUTHORIZED")[-1] == "STATUS_RECORDED"
+    assert event(primary,"fixture-payment","earlier-failure","FAILED",when=occurred-timedelta(seconds=1))[-1] == "OUT_OF_ORDER_IGNORED"
+    capture = event(primary,"fixture-payment","capture","CAPTURED")
+    assert capture[-1] == "CAPTURE_WITH_ACTIVE_HOLDS"
+    assert event(primary,"fixture-payment","capture","CAPTURED") == capture
+    assert_rejected(db,event_query,(primary,"fixture-payment","capture","CAPTURED",occurred,1200,"INR","b"*64),
+                    "22023","conflicting_payment_event_replay")
+    assert event(primary,"fixture-payment","same-payment-new-event","CAPTURED")[-1] == "DUPLICATE_CAPTURE_IGNORED"
+    assert event(primary,"fixture-payment","failure-after-capture","FAILED")[-1] == "OUT_OF_ORDER_IGNORED"
+    assert event(additional,"fixture-additional","another-payment-capture","CAPTURED")[-1] == "ADDITIONAL_CAPTURE_REVIEW"
+    assert event(late,"fixture-late","timeout","FAILED")[-1] == "STATUS_RECORDED"
+    assert event(late,"fixture-late","late-capture","CAPTURED")[-1] == "CAPTURE_WITHOUT_ACTIVE_HOLDS"
+    assert_rejected(db,event_query,(unapproved,"fixture-external","external","CAPTURED",occurred,1200,"INR","a"*64),
+                    "22023","sandbox_payment_reference_mismatch")
+    assert db.execute("SELECT payment_status FROM marketplace.payments WHERE id=%s", (late,)).fetchone() == ("CAPTURED",)
+    assert db.execute("SELECT count(*) FROM marketplace.payment_events").fetchone() == (10,)
+    assert db.execute("SELECT count(*) FROM marketplace.orders WHERE order_status='CONFIRMED'").fetchone() == (0,)
+    assert db.execute("SELECT count(*) FROM marketplace.refunds").fetchone() == (0,)
+    assert db.execute("""SELECT (SELECT count(*) FROM marketplace.inventory_movements),
+        (SELECT remaining_quantity FROM marketplace.fulfilment_slot_capacity WHERE id=%s)""", (slot,)).fetchone() == baseline_stock
+    expiring_order, expiring_line = db.execute("""SELECT o.id, line.id
+        FROM marketplace.orders o JOIN marketplace.order_lines line ON line.order_id = o.id
+        WHERE o.order_number = 'TEST-2'""").fetchone()
+    db.execute("""UPDATE marketplace.orders SET order_status='PAYMENT_PENDING',
+        delivery_address_snapshot='{"pincode":"456001"}' WHERE id=%s""", (expiring_order,))
+    alternate_slot = db.execute("""INSERT INTO marketplace.fulfilment_slot_capacity
+        (route_id,opens_at,closes_at,remaining_quantity,slot_status)
+        SELECT route_id,opens_at + interval '1 sec',closes_at,1,'OPEN'
+          FROM marketplace.fulfilment_slot_capacity WHERE id=%s RETURNING id""", (slot,)).fetchone()[0]
+    first_lot = db.execute("""SELECT stock.inventory_lot_id FROM marketplace.stock_reservations stock
+        JOIN marketplace.fulfilment_slot_holds hold ON hold.stock_reservation_id = stock.id
+        WHERE hold.released_at IS NOT NULL LIMIT 1""").fetchone()[0]
+    db.execute("SELECT * FROM marketplace.reserve_order_line_fulfilment(%s,%s,%s,%s,5)",
+               (expiring_line,alternate_slot,first_lot,requested))
+    db.execute("""UPDATE marketplace.stock_reservations SET held_until = clock_timestamp() - interval '1 sec'
+        WHERE order_line_id=%s""", (expiring_line,))
+    expiring = payment(expiring_order, "fixture-expired-hold")
+    before_capture = db.execute("SELECT count(*) FROM marketplace.inventory_movements").fetchone()
+    assert event(expiring,"fixture-expired-hold","capture-for-expired-hold","CAPTURED")[-1] == "CAPTURE_WITHOUT_ACTIVE_HOLDS"
+    assert db.execute("SELECT order_status FROM marketplace.orders WHERE id=%s", (expiring_order,)).fetchone() == ("PAYMENT_PENDING",)
+    assert db.execute("SELECT count(*) FROM marketplace.inventory_movements").fetchone() == before_capture
+    assert db.execute("""SELECT has_function_privilege('anonymous',
+        'marketplace.record_verified_sandbox_payment_event(uuid,text,text,text,timestamptz,bigint,text,text)','execute')
+        """).fetchone() == (False,)
+    print("PASS: verified sandbox facts only; amount/currency reconciliation; exact and conflicting replay; out-of-order failure; late and additional capture; no checkout or stock mutation")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -354,6 +437,8 @@ def main():
         exercise(db, connect)
         db.execute((DB_FILES / "proposed" / "0013_atomic_fulfilment_holds.sql").read_text(encoding="utf-8"))
         exercise_fulfilment(db, connect)
+        db.execute((DB_FILES / "proposed" / "0014_sandbox_payment_event_reconciliation.sql").read_text(encoding="utf-8"))
+        exercise_sandbox_payments(db)
 
 
 if __name__ == "__main__":
