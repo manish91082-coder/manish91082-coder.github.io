@@ -1,6 +1,6 @@
 import "./app.js";
 import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministrativeMaster, initializeRegistrationDefaults } from "./registrations.js";
-import { isBackendStagingEnabled, listMyRegistrationIntakes } from "./backend.js";
+import { isBackendStagingEnabled, listMyRegistrationIntakes, listPublicDiscoveryCatalogue } from "./backend.js";
 
 (function () {
   "use strict";
@@ -3234,6 +3234,76 @@ function renderRoleDemo(role,sub,district,region,recs) {
     });
     setMpAdministrativeMaster(state.mpMaster);
     state.legacyImageBySku = Object.fromEntries(state.legacyImages.filter(function (x) { return x.catalogue_match; }).map(function (x) { return [x.sku, x]; }));
+    state.catalogueSource = "STATIC_GITHUB";
+
+    // The normal public site remains on the static GitHub catalogue. Only the
+    // trusted staging Preview may overlay it with the read-only Neon discovery
+    // projection. Any error or incomplete page set fails back to the static file.
+    if (isBackendStagingEnabled()) {
+      listPublicDiscoveryCatalogue().then(function (databaseRows) {
+        var sourceById = new Map((state.catalogue.records || []).map(function (record) {
+          return [String(record.id), record];
+        }));
+        var databaseIds = new Set();
+        var mergedRecords = databaseRows.map(function (databaseRecord) {
+          var id = String(databaseRecord.source_record_id || "");
+          var sourceRecord = sourceById.get(id);
+          if (!id || !sourceRecord || databaseIds.has(id)) {
+            throw new Error("NEON_DISCOVERY_SOURCE_CROSSWALK_MISMATCH");
+          }
+          databaseIds.add(id);
+          var merged = Object.assign({}, sourceRecord, {
+            name: databaseRecord.source_name || sourceRecord.name,
+            name_hi: databaseRecord.source_name_hi || sourceRecord.name_hi,
+            category: databaseRecord.source_category_label || sourceRecord.category,
+            category_group: databaseRecord.category_group || sourceRecord.category_group,
+            district: databaseRecord.district_reference || sourceRecord.district,
+            description: databaseRecord.source_description || sourceRecord.description,
+            description_hi: databaseRecord.source_description_hi || sourceRecord.description_hi,
+            description_status: databaseRecord.description_status || sourceRecord.description_status,
+            seller_verified: false,
+            listing_status: databaseRecord.listing_state,
+            price_status: databaseRecord.price_state,
+            database_discovery: {
+              state: databaseRecord.product_state,
+              seller_verification: databaseRecord.seller_verification_state,
+              listing: databaseRecord.listing_state,
+              price: databaseRecord.price_state,
+              inventory: databaseRecord.inventory_state,
+              orderability: databaseRecord.orderability_state,
+              media_review: databaseRecord.media_review_state,
+              source_version: databaseRecord.seed_source_version
+            }
+          });
+          return merged;
+        });
+        if (mergedRecords.length !== 1196 || databaseIds.size !== 1196) {
+          throw new Error("NEON_DISCOVERY_SOURCE_SET_INCOMPLETE");
+        }
+        var categoryCounts = Object.create(null);
+        mergedRecords.forEach(function (record) {
+          var group = String(record.category_group || "uncategorised");
+          categoryCounts[group] = (categoryCounts[group] || 0) + 1;
+        });
+        state.catalogue = Object.assign({}, state.catalogue, {
+          record_count: mergedRecords.length,
+          records: mergedRecords,
+          summary: Object.assign({}, state.catalogue.summary || {}, {
+            total_catalogue_records: mergedRecords.length,
+            category_group_counts: categoryCounts,
+            source_of_truth: "NEON_DEVELOPMENT_PUBLIC_DISCOVERY_VIEW",
+            orderable_records: 0
+          })
+        });
+        state.catalogueSource = "NEON_DEV_PUBLIC_DISCOVERY";
+        scheduleRender();
+      }).catch(function (error) {
+        console.warn("Neon discovery overlay unavailable; static catalogue retained:", error);
+        state.catalogueSource = "STATIC_GITHUB_FALLBACK";
+        state.dataWarnings.push("Neon development discovery read unavailable; static catalogue fallback is active.");
+        scheduleRender();
+      });
+    }
     scheduleRender();
   }).catch(function (error) {
     console.error("GramSetu experience data:", error);
