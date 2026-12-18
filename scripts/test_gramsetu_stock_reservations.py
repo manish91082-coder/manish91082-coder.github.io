@@ -173,7 +173,7 @@ def exercise(db, connect):
     print("PASS: concurrent last unit; wrong lot, price and price change while waiting; retry; expiry; held confirmed order; recall; movement balance; restricted permissions")
 
 
-def exercise_fulfilment(db):
+def exercise_fulfilment(db, connect):
     line_id, order_id, sku, seller, listing = db.execute("""
         SELECT ol.id, o.id, ol.product_sku_id, o.seller_organisation_id, ol.seller_listing_id
           FROM marketplace.order_lines ol
@@ -250,6 +250,76 @@ def exercise_fulfilment(db):
     assert db.execute("SELECT count(*) FROM marketplace.payments").fetchone() == (0,)
     print("PASS: exact PIN, slot and capacity; fresh local-only; chilled and fragile gates; expiry; carrier eligibility; read-only private selection")
 
+    exercise_combined_hold(db, connect, seller, sku, order_id, line_id, requested, *faster)
+
+
+def exercise_combined_hold(db, connect, seller, sku, first_order, first_line, requested, route, first_lot):
+    slot = db.execute("SELECT id FROM marketplace.fulfilment_slot_capacity WHERE route_id=%s", (route,)).fetchone()[0]
+    location = db.execute("SELECT inventory_location_id FROM marketplace.inventory_lots WHERE id=%s", (first_lot,)).fetchone()[0]
+    second_lot = db.execute("""INSERT INTO marketplace.inventory_lots
+        (organisation_id, product_sku_id, inventory_location_id, lot_code, lot_status,
+         quantity_received, quantity_available, expires_on)
+        VALUES (%s,%s,%s,'second canonical lot','AVAILABLE',1,1,%s) RETURNING id""",
+                            (seller,sku,location,requested.astimezone(ZoneInfo("Asia/Kolkata")).date())).fetchone()[0]
+    second_line, second_order = db.execute("""SELECT line.id, o.id FROM marketplace.order_lines line
+        JOIN marketplace.orders o ON o.id = line.order_id WHERE o.order_number = 'TEST-4'""").fetchone()
+    db.execute("""UPDATE marketplace.orders SET delivery_address_snapshot = '{"pincode":"456001"}'
+        WHERE id = %s""", (second_order,))
+    db.execute("""UPDATE marketplace.fulfilment_handling_policies
+        SET handling_class='CHILLED', verification_status='VERIFIED' WHERE product_sku_id=%s""", (sku,))
+    reserve = "SELECT * FROM marketplace.reserve_order_line_fulfilment(%s,%s,%s,%s,%s)"
+    release = "SELECT * FROM marketplace.release_order_line_fulfilment(%s)"
+
+    def quantity(table, row_id, column):
+        query = sql.SQL("SELECT {} FROM marketplace.{} WHERE id = %s").format(
+            sql.Identifier(column), sql.Identifier(table),
+        )
+        return db.execute(query, (row_id,)).fetchone()[0]
+
+    with (
+        connect(application_name="stock-contender", autocommit=True) as contender,
+        connect(autocommit=True) as monitor,
+        ThreadPoolExecutor(max_workers=1) as pool,
+    ):
+        with db.transaction():
+            first = db.execute(reserve, (first_line, slot, first_lot, requested, 5)).fetchone()
+            outcome = pool.submit(
+                assert_rejected, contender, reserve, (second_line, slot, second_lot, requested, 5),
+                "55000", "fulfilment_candidate_no_longer_eligible",
+            )
+            wait_for_lot_lock(monitor, outcome)
+        outcome.result(timeout=5)
+
+    assert quantity("fulfilment_slot_capacity", slot, "remaining_quantity") == Decimal(0)
+    assert quantity("inventory_lots", first_lot, "quantity_available") == Decimal(0)
+    assert quantity("inventory_lots", second_lot, "quantity_available") == Decimal(1)
+    assert db.execute(reserve, (first_line, slot, first_lot, requested, 10)).fetchone() == first
+    assert_rejected(db, reserve, (first_line, slot, second_lot, requested, 5), "22023", "fulfilment_hold_replay_mismatch")
+    db.execute("UPDATE marketplace.order_lines SET quantity=2 WHERE id=%s", (first_line,))
+    assert_rejected(db, reserve, (first_line, slot, first_lot, requested, 5), "22023", "fulfilment_hold_replay_mismatch")
+    db.execute("UPDATE marketplace.order_lines SET quantity=1 WHERE id=%s", (first_line,))
+    assert_rejected(db, release, (first_line,), "55000", "stock_hold_cannot_release")
+    assert quantity("fulfilment_slot_capacity", slot, "remaining_quantity") == Decimal(0)
+
+    db.execute("UPDATE marketplace.orders SET order_status='CANCELLED' WHERE id=%s", (first_order,))
+    released = db.execute(release, (first_line,)).fetchone()
+    assert released[3] is not None
+    assert db.execute(release, (first_line,)).fetchone() == released
+    assert quantity("fulfilment_slot_capacity", slot, "remaining_quantity") == Decimal(1)
+    assert quantity("inventory_lots", first_lot, "quantity_available") == Decimal(1)
+
+    # When the selected lot is gone, no slot capacity or hold record may leak.
+    db.execute("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s", (second_lot,))
+    assert_rejected(db, reserve, (second_line, slot, second_lot, requested, 5), "55000", "fulfilment_candidate_no_longer_eligible")
+    assert quantity("fulfilment_slot_capacity", slot, "remaining_quantity") == Decimal(1)
+    assert not db.execute("SELECT 1 FROM marketplace.stock_reservations WHERE order_line_id=%s", (second_line,)).fetchone()
+    assert db.execute("SELECT count(*) FROM marketplace.payments").fetchone() == (0,)
+    assert db.execute("""SELECT has_function_privilege('authenticated',
+        'marketplace.reserve_order_line_fulfilment(uuid,uuid,uuid,timestamptz,integer)','execute')
+        """).fetchone() == (False,)
+    print("PASS: concurrent last slot, independent lots, atomic counters, exact replay, refused premature release, idempotent paired release")
+
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -282,7 +352,8 @@ def main():
         db.execute((DB_FILES / "proposed" / "0011_stock_reservations.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0012_fulfilment_candidate_selection.sql").read_text(encoding="utf-8"))
         exercise(db, connect)
-        exercise_fulfilment(db)
+        db.execute((DB_FILES / "proposed" / "0013_atomic_fulfilment_holds.sql").read_text(encoding="utf-8"))
+        exercise_fulfilment(db, connect)
 
 
 if __name__ == "__main__":
