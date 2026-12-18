@@ -159,6 +159,14 @@ The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py
 
 Prior exact head `efe87d6f143e47aac19ce51440267784a06577b2` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50371002381) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50371002380)
 
+### M6 inventory transfer custody
+
+The [proposed transfer workflow](marketplace/db/proposed/0021_inventory_transfer_custody.sql) authorizes an explicit owner, SKU and site pair for ambient handling. A site-scoped dispatcher removes stock from the locked source lot and records custody in transit. A site-scoped receiver checks the full quantity before recording the destination lot. The same owner, SKU and source dates travel with the lot. Intake after a source recall goes to quarantine. A recorded recall or expiry also propagates to previously received descendant lots.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) tested a concurrent dispatch competing for the same source balance, exact and conflicting replay, wrong actors, mismatched receipt quantity, custody held in transit, balanced stock movements and recall before and after receipt. This is an exact-quantity ambient transfer prototype. Partial or lost shipments need a discrepancy resolution flow, and actual partner/site acceptance remains open. The next independent M6 increment is a synthetic assisted pickup against the canonical stock and eligible receiving site.
+
+Prior exact head `91be26dc3f08bd3a567bff3370999556e0d8498c` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50373042225) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50373042222)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

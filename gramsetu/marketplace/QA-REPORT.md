@@ -1,3 +1,9 @@
+## v2.2 M6 local inventory transfer custody
+
+The disposable PostgreSQL 17 test removed the dispatched stock from available inventory before destination receipt. A competing dispatch waited on the stock lock and failed when the remaining quantity was insufficient. Wrong actors, a pending route, chilled handling, and a mismatched receipt were rejected. The authoritative owner stayed the same across sites. A recall blocked a previously received lot, and another receipt went into quarantine after recall in transit. Four custody movements balanced to zero. This is local evidence for the [proposed workflow](db/proposed/0021_inventory_transfer_custody.sql). Partial receipt resolution and authenticated site acceptance remain open.
+
+---
+
 ## v2.2 M6 local return inspection and disposition
 
 The disposable PostgreSQL 17 regression verified receiving-site inspection, independent seller review, denied client roles and immutable decisions. Missing policy, a failed inspection, chilled handling, recalled stock and an expired source lot blocked restock eligibility. The eligible synthetic return carried a policy-version reference. A separate return went to refund review. Saleable stock, stock movements and refund count remained unchanged. This is local database evidence for the [proposed workflow](db/proposed/0020_return_inspection_disposition.sql). Staging and physical-site acceptance remain open.

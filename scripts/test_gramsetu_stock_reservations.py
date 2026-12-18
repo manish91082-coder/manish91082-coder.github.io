@@ -839,6 +839,90 @@ def exercise_return_disposition(db):
     print("PASS: scoped inspection; independent approval; fail-closed restock policy and recall; refund review without funds")
 
 
+def exercise_inventory_transfer(db, connect):
+    dispatch = "SELECT * FROM marketplace.dispatch_inventory_transfer(%s,%s,%s,%s,%s,%s)"
+    receive = "SELECT * FROM marketplace.receive_inventory_transfer(%s,%s,%s,%s,%s)"
+    owner, sku, origin = db.execute("""SELECT organisation_id, product_sku_id, inventory_location_id
+        FROM marketplace.inventory_lots WHERE lot_code = 'second canonical lot'""").fetchone()
+    destination, custodian = db.execute("""SELECT id, organisation_id FROM marketplace.inventory_locations
+        WHERE location_name = 'Synthetic return counter'""").fetchone()
+    db.execute("""UPDATE marketplace.fulfilment_handling_policies SET handling_class='AMBIENT'
+        WHERE product_sku_id=%s""", (sku,))
+    dispatcher, receiver = uuid4(), uuid4()
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s),(%s)', (dispatcher, receiver))
+    db.execute("""INSERT INTO marketplace.organisation_members (organisation_id,user_id,member_role,membership_status)
+        VALUES (%s,%s,'INVENTORY_OPERATOR','ACTIVE'),(%s,%s,'INVENTORY_OPERATOR','ACTIVE')
+        """, (owner, dispatcher, custodian, receiver))
+    lot = db.execute("""INSERT INTO marketplace.inventory_lots
+        (organisation_id,product_sku_id,inventory_location_id,lot_code,quantity_received,
+         quantity_available, manufactured_on, expires_on, lot_status)
+        VALUES (%s,%s,%s,'Synthetic transfer source',1,1,current_date-2,current_date+30,'AVAILABLE')
+        RETURNING id""", (owner, sku, origin)).fetchone()[0]
+    route = db.execute("""INSERT INTO marketplace.inventory_transfer_routes
+        (stock_owner_id,product_sku_id,source_location_id,destination_location_id)
+        VALUES (%s,%s,%s,%s) RETURNING id""", (owner, sku, origin, destination)).fetchone()[0]
+    first, second = uuid4(), uuid4()
+
+    def outgoing(key, qty):
+        return (key, route, lot, dispatcher, Decimal(qty), "a"*64)
+
+    first_dispatch = outgoing(first, "0.6")
+    first_receipt = (first, receiver, Decimal("0.6"), True, "b"*64)
+    assert_rejected(db, receive, first_receipt, "P0002")
+    assert_rejected(db, dispatch, first_dispatch, "55000", "inventory_transfer_source_ineligible")
+    db.execute("UPDATE marketplace.inventory_transfer_routes SET authorisation_status='VERIFIED' WHERE id=%s", (route,))
+    assert_rejected(db, dispatch, (*first_dispatch[:3], receiver, *first_dispatch[4:]),
+                    "42501", "inventory_transfer_dispatcher_not_authorised")
+    db.execute("UPDATE marketplace.fulfilment_handling_policies SET handling_class='CHILLED' WHERE product_sku_id=%s", (sku,))
+    assert_rejected(db, dispatch, first_dispatch, "55000", "inventory_transfer_handling_or_site_ineligible")
+    db.execute("UPDATE marketplace.fulfilment_handling_policies SET handling_class='AMBIENT' WHERE product_sku_id=%s", (sku,))
+
+    with (
+        connect(application_name="transfer-contender", autocommit=True) as contender,
+        connect(autocommit=True) as monitor,
+        ThreadPoolExecutor(max_workers=1) as executor,
+    ):
+        with db.transaction():
+            transferred = db.execute(dispatch, first_dispatch).fetchone()
+            outcome = executor.submit(assert_rejected, contender, dispatch, outgoing(second, "0.6"),
+                                      "55000", "inventory_transfer_source_ineligible")
+            wait_for_transaction_lock(monitor, outcome, "transfer-contender")
+        outcome.result(timeout=5)
+
+    assert db.execute(dispatch, first_dispatch).fetchone() == transferred
+    assert_rejected(db, dispatch, outgoing(first, "0.5"), "22023", "conflicting_inventory_transfer_dispatch")
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s", (lot,)).fetchone() == (Decimal("0.4"),)
+    assert db.execute("SELECT count(*) FROM marketplace.inventory_transfer_receipts").fetchone() == (0,)
+    assert_rejected(db, receive, (first, dispatcher, *first_receipt[2:]), "42501",
+                    "inventory_transfer_receiver_not_authorised")
+    assert_rejected(db, receive, (first, receiver, Decimal("0.5"), *first_receipt[3:]), "55000",
+                    "inventory_transfer_quantity_mismatch")
+    confirmed = db.execute(receive, first_receipt).fetchone()
+    assert db.execute(receive, first_receipt).fetchone() == confirmed
+    assert_rejected(db, receive, (*first_receipt[:4], "c"*64), "22023", "conflicting_inventory_transfer_receipt")
+    assert db.execute("""SELECT organisation_id,inventory_location_id,quantity_available,lot_status
+        FROM marketplace.inventory_lots WHERE id=%s""", (confirmed[1],)).fetchone() == (
+        owner, destination, Decimal("0.6"), "AVAILABLE")
+
+    db.execute(dispatch, outgoing(second, "0.4"))
+    db.execute("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s", (lot,))
+    assert db.execute("SELECT lot_status FROM marketplace.inventory_lots WHERE id=%s", (confirmed[1],)).fetchone() == ("RECALLED",)
+    quarantined = db.execute(receive, (second, receiver, Decimal("0.4"), True, "d"*64)).fetchone()
+    assert db.execute("""SELECT lot_status,quantity_available,organisation_id,inventory_location_id
+        FROM marketplace.inventory_lots WHERE id=%s""", (quarantined[1],)).fetchone() == (
+        "QUARANTINE", 0, owner, destination)
+    assert db.execute("""SELECT count(*),sum(quantity_delta) FROM marketplace.inventory_movements
+        WHERE reference_type='INVENTORY_TRANSFER' AND reference_id IN (%s,%s)""", (first, second)).fetchone() == (4, 0)
+    assert_rejected(db, "DELETE FROM marketplace.inventory_transfer_receipts", (),
+                    "55000", "inventory_transfer_receipts_is_append_only")
+    for role in ("anonymous", "authenticated"):
+        assert db.execute("""SELECT has_table_privilege(%s,'marketplace.inventory_transfer_receipts','select'),
+            has_function_privilege(%s,'marketplace.dispatch_inventory_transfer(uuid,uuid,uuid,uuid,numeric,text)','execute'),
+            has_function_privilege(%s,'marketplace.receive_inventory_transfer(uuid,uuid,numeric,boolean,text)','execute')
+            """, (role,role,role)).fetchone() == (False,False,False)
+    print("PASS: authorised custody, stock unavailable in transit, concurrent source cap, exact receipt, recall and quarantine")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -886,6 +970,8 @@ def main():
         exercise_return_receipt(db, connect)
         db.execute((DB_FILES / "proposed" / "0020_return_inspection_disposition.sql").read_text(encoding="utf-8"))
         exercise_return_disposition(db)
+        db.execute((DB_FILES / "proposed" / "0021_inventory_transfer_custody.sql").read_text(encoding="utf-8"))
+        exercise_inventory_transfer(db, connect)
 
 
 if __name__ == "__main__":
