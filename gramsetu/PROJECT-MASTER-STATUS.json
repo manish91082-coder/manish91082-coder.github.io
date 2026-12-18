@@ -1,8 +1,8 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.63",
+  "status_version": "0.5.64",
   "status_date": "2026-12-18",
-  "overall_status": "FEATURE_HEAD_QA_PASS_198_TESTS; EXACT_HEAD_VERCEL_PREVIEW_READY; PREVIEW_ORIGIN_TRUSTED; PRODUCER_STAGING_SUBMISSION_VERIFIED; OWNER_FINAL_SESSION_RESTORE_AND_DEVICE_ACCEPTANCE_PENDING; IMAGE_RIGHTS_PENDING; PRODUCTION_READY_FALSE",
+  "overall_status": "FEATURE_HEAD_202_BROWSER_CHECKS_PASS; NEON_DISCOVERY_API_SMOKE_PASS; REVIEWER_RLS_RPC_POSITIVE_NEGATIVE_TESTS_PASS; MIGRATIONS_0001_TO_0010_APPLIED_TO_DEV; IMAGE_NORMALIZATION_SUCCESS_REVIEW_ONLY; EXACT_VERCEL_PREVIEW_READY; OWNER_DEVICE_ACCESSIBILITY_ACCEPTANCE_PENDING; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
@@ -281,23 +281,23 @@
     {
       "id": "WS-PRODUCT",
       "name": "Consumer marketplace and product experience",
-      "status": "PR47_SYNCED_MAIN_BEHIND_ZERO; BROWSER_QA_GREEN_182_CHROMIUM_DESKTOP_MOBILE_PLUS_6_WEBKIT; DEVICE_OWNER_ACCEPTANCE_PENDING",
+      "status": "FEATURE_PREVIEW_READY; EXACT_HEAD_BROWSER_QA_196_CHROMIUM_PLUS_6_WEBKIT_202_PASS; NEON_DISCOVERY_OVERLAY_STAGING_ONLY; OWNER_DEVICE_ACCESSIBILITY_ACCEPTANCE_PENDING",
       "current_phase": "FE-G13",
-      "next_action": "Owner-led Android/iOS, screenreader and task usability acceptance; then only after FE-G01..FE-G14 approval prepare backend proposal."
+      "next_action": "Owner-led Android/iOS, TalkBack/VoiceOver, Hindi, focus/contrast and real task usability acceptance. Keep public commerce orderability at zero until verified seller/SKU/price/stock/serviceability gates pass."
     },
     {
       "id": "WS-PLATFORM",
       "name": "Backend, identity, database and security",
-      "status": "NEON_DEV_MIGRATIONS_0001_TO_0007_AND_RLS_PRIVILEGE_AUDIT_PASS; EMAIL_OTP_AND_RPC_BEHAVIOURAL_E2E_PENDING",
+      "status": "NEON_DEV_MIGRATIONS_0001_TO_0010_APPLIED; DISCOVERY_API_SMOKE_PASS_1196_ROWS; RLS_IDENTITY_HELPER_VERIFIED; REVIEWER_QUEUE_AND_DECISION_RPC_TESTED; NO_REAL_REVIEWER_ROLE_ASSIGNED; DEV_ONLY",
       "current_phase": "P2/P3",
-      "next_action": "Update data model; prepare forward-only migration 0005 for product division, discovery channels, locality-scope and evidence linkage; test on development branch only."
+      "next_action": "Owner-authorised reviewer account provisioning only after explicit approval; then run authenticated browser reviewer UI end-to-end and real owner applicant/session checks. Do not expand grants or touch production."
     },
     {
       "id": "WS-PRODUCER",
       "name": "Producer, seller and product verification",
-      "status": "PUBLIC_PROFILE_DETAIL_SURFACES_IMPLEMENTED_NOT_PUBLISHED_UNTIL_CONSENT_AND_HUMAN_VERIFICATION",
+      "status": "STAGING_INTAKE_AND_APPLICANT_STATUS_READER_ACTIVE; ONE_OWNER_QA_PRODUCER_SUBMITTED_PRESERVED; PUBLIC_PROFILE_AND_SELLER_ACTIVATION_DISABLED",
       "current_phase": "P1/P4",
-      "next_action": "No fabricated public profiles; wait for consented, verified, human-approved profile records in a future secure backend phase."
+      "next_action": "Verify the existing owner QA submission is visible only to its applicant on the current feature preview. Do not create duplicate applications or publish profile/listing without consent and human verification."
     },
     {
       "id": "WS-FRANCHISE",
@@ -309,9 +309,9 @@
     {
       "id": "WS-IMAGE",
       "name": "Brand-free hosted product-image catalogue",
-      "status": "66_EXACT_SKU_STAGING_PREVIEWS; 70_REVIEW_OUTPUTS; 63_AUTOMATIC_REJECTIONS; 4_MANUAL_HOLDS; 1129_PENDING; RIGHTS_CLEARANCE_ZERO",
+      "status": "66_EXACT_SKU_STAGING_PREVIEWS; 70_NORMALIZED_REVIEW_OUTPUTS; 63_REJECTED_OR_FAILED; 4_MANUAL_HOLDS; 1129_PENDING; RIGHTS_CLEARANCE_ZERO; PRODUCTION_ELIGIBLE_ZERO",
       "current_phase": "V2.9_INTEGRITY_AND_SOURCE_DISCOVERY_GATES",
-      "next_action": "Complete exact-main source browser QA on c7e3b3b. Keep CRAFT-0035 and CRAFT-0078 on honest placeholders unless a new image passes browser decode, exact product form, brand and independent rights checks. Do not repeat MP-0092/MP-0133 V30 discovery or reuse their rejected URLs/titles/hashes."
+      "next_action": "Keep the existing exact-SKU source and review policies. No public image publication until independent product-form, brand and commercial-rights checks pass."
     },
     {
       "id": "WS-AI",
@@ -323,20 +323,20 @@
     {
       "id": "WS-RELEASE",
       "name": "Security, QA, pilot and production deployment",
-      "status": "PR47_HISTORY_SYNCED_TO_CURRENT_MAIN; BEHIND_ZERO; BROWSER_QA_GREEN; OWNER_ACCEPTANCE_PENDING; PR_DRAFT_NOT_MERGED",
+      "status": "FEATURE_HEAD_dca118a_BROWSER_QA_SUCCESS_202_OF_202; IMAGE_NORMALIZATION_SUCCESS; VERCEL_EXACT_BRANCH_PREVIEW_READY; PR47_DRAFT_UNMERGED; OWNER_ACCEPTANCE_PENDING; PRODUCTION_READY_FALSE",
       "current_phase": "V2.9_EXACT_MAIN_BROWSER_ACCEPTANCE",
-      "next_action": "Verify source browser run 49964726761 on exact main SHA c7e3b3b5644bd5f3c84997d3dca45ee72b304051. Live Pages run 49964726909 passed 34/34. Owner-led Android/iOS and TalkBack/VoiceOver acceptance remain outstanding."
+      "next_action": "Preserve draft/unmerged boundary. Complete owner real-device/accessibility and authenticated applicant/reviewer acceptance before proposing any production release."
     },
     {
       "id": "WS-DATA",
-      "status": "DAY_ZERO_SOURCE_AND_CATALOGUE_STRATEGY_V1_0_DEFINED; SOURCE_REGISTRY_AND_CANDIDATE_PIPELINE_NOT_IMPLEMENTED",
+      "status": "1197_CANONICAL_SOURCE_REFERENCES_IMPORTED_TO_NEON_DEV; 1196_PUBLIC_SAFE_DISCOVERY_ROWS; SERVICE_ONLY_MP_0030_EXCLUDED; ZERO_ORDERABLE_ROWS",
       "current_phase": "P1",
-      "next_action": "Create source registry, taxonomy and private candidate-business intake; keep public activation consent- and verification-gated."
+      "next_action": "Use discovery references to guide consented seller onboarding and evidence-backed SKU creation; never treat the seed import as supplier, price, stock or order authority."
     },
     {
       "id": "WS-REGISTRATION",
-      "status": "STAGING_FLOWS_AND_MIGRATIONS_0001_TO_0007_READY; OTP_AND_FICTIONAL_SUBMISSION_TEST_PENDING",
-      "next_action": "Manual UX/accessibility/device review; then separate backend R1 for authenticated intake, server validation, idempotency, RLS, reviewer events and private evidence retention.",
+      "status": "AUTHENTICATED_INTAKE_RLS_IDEMPOTENCY_AND_APPLICANT_READER_PRESENT; REVIEWER_RPC_AND_STAGING_UI_PRESENT; DATABASE_MATRIX_PASS; NO_REVIEWER_ROLE_ASSIGNED; OWNER_CURRENT_HOST_ACCEPTANCE_PENDING",
+      "next_action": "Owner authenticates to the stable staging preview and validates applicant-owned status. Reviewer workflow remains default-deny until a named reviewer is authorised and assigned a scoped platform role.",
       "guardrails": [
         "No real registration data through current UI",
         "No public/anonymous database insert",
@@ -355,19 +355,20 @@
     "launch": "No public production transaction launch until security, privacy, legal, payment, fulfilment, support and E2E gates pass."
   },
   "current_blockers": [
-    "Latest exact application code passed 192 Chromium desktop/mobile and 6 WebKit checks; exact-head owner authentication/session restoration and applicant-status validation must still be repeated on the newest unique Vercel deployment host.",
-    "The old gramsetu-marketplace-preview-manish91082-1603.vercel.app alias still targets SHA 91f1bc28ea3a029734515fd0063393c38fceeb87; do not use it as latest-head proof or reassign it without review.",
-    "Neon staging has one previously recorded owner QA PRODUCER/SUBMITTED intake with consent snapshot, one idempotency key and one audit event; preserve it. Reviewer event rows are zero and reviewer role/actions are not enabled.",
-    "Physical Android/iOS, TalkBack/VoiceOver, keyboard/focus/contrast, Hindi/Devanagari and real task walkthrough owner acceptance remain outstanding.",
-    "66 exact-SKU image WebPs remain staging-only with rights clearance 0 and production eligibility 0; 1,129 catalogue products remain image-pending.",
-    "Exact-current-main V7 preflight must be rechecked before any new discovery canary; historical retry dispatcher remains paused."
+    "PR #47 remains OPEN / DRAFT / UNMERGED. Main is unchanged. Current tested application SHA is dca118a0dc8ade8b480851e499a771b4c2ad6f1c.",
+    "Owner must verify current staging applicant status/session restoration/sign-out invalidation on the stable Vercel branch alias using the previously verified account; never share credentials or OTP in chat.",
+    "No real platform reviewer role is assigned. The staging reviewer inbox correctly denies accounts without VERIFIER / OPERATIONS_ADMIN / SUPER_ADMIN. Provision a reviewer only after the project owner explicitly authorises the named account.",
+    "Physical Android/iOS, TalkBack/VoiceOver, keyboard/focus/contrast, Hindi/Devanagari and real task walkthrough acceptance remain outstanding.",
+    "The 66 exact-SKU images remain staging previews only; rights clearance, human approval and production eligibility are all zero. 1,129 catalogue products remain image-pending.",
+    "Catalogue discovery references are not orderable inventory: public discovery view has 1,196 rows while orderable public catalogue remains zero. No seller listings, authorised prices, stock, service areas, payments or orders are active.",
+    "Exact-current-main V7 preflight and Neon sync gate must be rechecked before any new discovery canary; historical retry dispatcher remains PAUSED."
   ],
   "next_execution": [
-    "Owner opens the exact current Preview Producer staging URL from gramsetu/marketplace/CONTINUE-PROMPT.md and checks applicant-only status, reload/session restoration and sign-out invalidation; credentials and OTP remain browser-only.",
-    "Preserve the existing owner QA Producer submission; do not duplicate it. Reviewer testing requires a deliberately authorised reviewer role, which is not currently provisioned.",
-    "Complete physical-device and accessibility acceptance using OWNER-ACCEPTANCE-CHECKLIST-v1.0.md.",
-    "Reverify exact-current-main V7 preflight and Neon sync gate before resuming any bounded image-discovery canary; keep the old retry dispatcher paused.",
-    "Maintain exact-SKU image review and independent commercial rights clearance; never use generic or cross-SKU fallback images."
+    "Use the stable feature-preview alias and authenticate in the browser to inspect the existing owner QA Producer submission in the applicant workspace. Do not resubmit or mutate the preserved record.",
+    "Open Operations → Verification on the same staging preview to confirm role-denied state for non-reviewers. Provision a reviewer role only after explicit owner authorisation; then run a fresh reviewer UI acceptance on the dev branch.",
+    "Complete physical Android/iOS and accessibility acceptance using OWNER-ACCEPTANCE-CHECKLIST-v1.0.md.",
+    "Continue source-backed exact-SKU image evidence and commercial-rights review; keep all current images preview-only and 1,129 products pending.",
+    "Reverify exact-current-main V7 preflight and Neon sync before any bounded discovery canary. Keep historical retry dispatch paused."
   ],
   "decisions": [
     {
@@ -1644,7 +1645,7 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-18T03:25:00Z",
+  "last_updated": "2026-12-18T06:05:00Z",
   "next": [
     "Run Browser QA on the new exact head; inspect any remaining failure context and correct only the actual cause.",
     "Verify exact-head image normalization remains successful and the 66 existing exact-SKU staging previews are unchanged.",
@@ -2344,7 +2345,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-18T03:25:00Z",
+  "last_updated_at": "2026-12-18T06:05:00Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2453,6 +2454,301 @@
   },
   "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
   "parallel_delivery_checkpoint": {
+    "as_of": "2026-12-18T06:05:00Z",
+    "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
+    "feature_branch": "gramsetu-parallel-delivery-20261217",
+    "feature_head_sha": "dca118a0dc8ade8b480851e499a771b4c2ad6f1c",
+    "tested_application_head_sha": "dca118a0dc8ade8b480851e499a771b4c2ad6f1c",
+    "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
+    "pull_request": 47,
+    "pr_state": "OPEN_DRAFT_UNMERGED_MERGEABLE",
+    "browser_qa": {
+      "run_id": 50235893426,
+      "conclusion": "SUCCESS",
+      "chromium_desktop_mobile_passed": 196,
+      "webkit_passed": 6,
+      "total_passed": 202,
+      "failed": 0,
+      "artifact_id": 17200252482,
+      "reviewer_inbox_boundary_test": "PASS",
+      "discovery_overlay_boundary_test": "PASS",
+      "anonymous_neon_api_smoke": "PASS_1196_ROWS"
+    },
+    "image_normalization": {
+      "run_id": 50235893302,
+      "conclusion": "SUCCESS",
+      "artifact_id": 17199941484,
+      "normalized_review_outputs": 70,
+      "rejected_or_failed": 63,
+      "pending": 1129,
+      "rights_cleared": 0,
+      "production_eligible": 0,
+      "publicly_published": 0
+    },
+    "preview": {
+      "provider": "Vercel",
+      "project_name": "gramsetu-marketplace-preview",
+      "project_id": "prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9",
+      "deployment_id": "dpl_FBZUm3uYv5ZEmoV1oxb4S5JSq9J4",
+      "deployment_state": "READY",
+      "deployment_sha": "dca118a0dc8ade8b480851e499a771b4c2ad6f1c",
+      "exact_deployment_url": "https://gramsetu-marketplace-preview-e5p1cr5vi-manish91082-1603.vercel.app",
+      "stable_branch_alias": "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app",
+      "app_path": "/gramsetu/marketplace/",
+      "staging_ops_verification_url": "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/workspace/ops/verification",
+      "staging_applicant_url": "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/workspace/producer/overview",
+      "sso_protection": "ENABLED",
+      "marketplace_html_backend_experience_http_200": true,
+      "neon_trusted_origin": true,
+      "neon_data_api_cors": true
+    },
+    "neon_development": {
+      "project_id": "wild-glitter-21378769",
+      "branch_id": "br-fancy-credit-bitdm3xt",
+      "branch_name": "marketplace-schema-dev",
+      "migrations_applied": [
+        "0001",
+        "0002",
+        "0003",
+        "0004",
+        "0005",
+        "0006",
+        "0007",
+        "0008",
+        "0009",
+        "0010"
+      ],
+      "data_api_settings": {
+        "db_schemas": [
+          "marketplace",
+          "public"
+        ],
+        "db_anon_role": "anonymous",
+        "db_max_rows": 100,
+        "db_aggregates_enabled": true,
+        "jwt_role_claim_key": "$.role",
+        "openapi_mode": "disabled",
+        "stable_branch_alias_cors": true,
+        "stable_branch_alias_trusted_origin": true
+      },
+      "public_discovery_rows": 1196,
+      "discovery_categories": 16,
+      "service_only_record_excluded": "MP-0030",
+      "orderable_public_rows": 0,
+      "owner_qa_intakes": 1,
+      "owner_qa_intake_reference": "865cbc39-0a74-457d-9475-097468697d76",
+      "owner_qa_intake_status": "PRODUCER_SUBMITTED_PRESERVED",
+      "reviewer_events": 0,
+      "active_platform_roles": 0,
+      "audit_events": 1,
+      "auth_users": 2,
+      "synthetic_test_data_remaining": 0,
+      "rls_identity_helper": "PASS_22_POLICIES_CONVERTED_TO_MARKETPLACE_SECURITY_DEFINER_HELPER",
+      "applicant_isolation": "PASS_TRUE_AUTHENTICATED_ROLE",
+      "reviewer_queue_rpc": "PASS_VERIFIER_ONLY",
+      "reviewer_decision_rpc": "PASS_STATE_TRANSITIONS_AND_IDEMPOTENT_REPLAY",
+      "direct_review_table_insert": "DENIED",
+      "applicant_reviewer_event_visibility": "DENIED",
+      "non_reviewer_queue_and_decision": "DENIED",
+      "organisations_created_by_review": "0",
+      "profiles_created_by_review": "0",
+      "listings_created_by_review": "0",
+      "production_mutation": false
+    },
+    "governance": {
+      "tinyfish": "PROHIBITED_NOT_USED",
+      "main_unchanged": true,
+      "pr_merge_allowed": false,
+      "public_registration": false,
+      "seller_activation": false,
+      "public_profiles": false,
+      "kyc_upload": false,
+      "orderable_products": 0,
+      "live_prices_stock_checkout_payments_orders_fulfilment": false,
+      "production_ready": false,
+      "v7_retry_dispatcher": "PAUSED",
+      "reviewer_role_assignments": "NONE; OWNER AUTHORIZATION REQUIRED"
+    },
+    "owner_acceptance_pending": [
+      "Current-host browser login/session restore/sign-out and applicant-owned submission read",
+      "Named reviewer role authorisation before reviewer inbox positive UI test",
+      "Physical Android/iOS and TalkBack/VoiceOver",
+      "Hindi/Devanagari, keyboard/focus/contrast and task clarity"
+    ],
+    "next_actions": [
+      "Owner opens the stable Vercel staging preview and checks the existing applicant-owned PRODUCER/SUBMITTED record; no duplicate submission.",
+      "Owner authorises a named reviewer identity before assigning VERIFIER; otherwise keep reviewer inbox denied.",
+      "Complete device and accessibility acceptance.",
+      "Maintain exact SKU photo evidence and independent rights review; 1,129 remain pending.",
+      "Recheck exact-current-main V7 preflight and Neon sync before any new image-discovery canary."
+    ]
+  },
+  "owner_execution_override": {
+    "date": "2026-12-18",
+    "authority": "Latest explicit project-owner instruction in current conversation",
+    "directive": "Owner directs fully automated synthetic testing/data filling, frontend/backend parallel delivery, zero-cost/open-source-first resources and no TinyFish. This is implemented on the isolated feature branch; production, privacy, image-rights, human-review and owner-acceptance gates remain enforced.",
+    "tooling": {
+      "tinyfish": "PROHIBITED_NOT_USED",
+      "browser_qa": "GitHub Actions Playwright; exact feature head 196 Chromium desktop/mobile + 6 WebKit = 202 passed",
+      "code_delivery": "GitHub feature branch gramsetu-parallel-delivery-20261217; PR #47 draft/unmerged",
+      "backend": "Neon development branch br-fancy-credit-bitdm3xt only; migrations 0001-0010",
+      "preview": "Vercel gramsetu-marketplace-preview stable feature alias; current tested code SHA dca118a0dc8ade8b480851e499a771b4c2ad6f1c"
+    },
+    "owner_qa_mailbox": "OWNER_SUPPLIED_AND_AUTHORIZED_NOT_RECORDED_IN_PUBLIC_REPO",
+    "production_boundary": "main unchanged; PR #47 draft/unmerged; production_ready=false; no live seller/listing/price/inventory/checkout/payment/order/fulfilment writes."
+  },
+  "qa": {
+    "local_draft_test_matrix": [
+      "producer",
+      "seller",
+      "partner",
+      "delivery",
+      "franchise"
+    ],
+    "local_draft_test_matrix_scope": "AUTOFILL + REQUIRED STEP NAVIGATION + STEP 5 RELOAD RESTORE + MANUAL CONSENT REMAINS UNCHECKED + CLEAR DRAFT + NO NEON NETWORK",
+    "browser_run_50122644307_root_cause": "E2E fixture omitted required representative_role (SELF), so form correctly blocked transition from step 1; app validation worked as intended",
+    "latest_feature_head": {
+      "tested_application_sha": "dca118a0dc8ade8b480851e499a771b4c2ad6f1c",
+      "browser_run": 50235893426,
+      "browser_status": "SUCCESS",
+      "chromium_desktop_mobile_passed": 196,
+      "webkit_passed": 6,
+      "total_passed": 202,
+      "failed": 0,
+      "browser_artifact_id": 17200252482,
+      "reviewer_inbox_boundary_test": "PASS_DESKTOP_AND_MOBILE",
+      "neon_discovery_overlay_test": "PASS_DESKTOP_AND_MOBILE",
+      "neon_anonymous_discovery_smoke": "PASS_1196_ROWS_16_CATEGORIES",
+      "image_normalization_run": 50235893302,
+      "image_normalization_status": "SUCCESS",
+      "image_normalization_artifact_id": 17199941484,
+      "image_outputs_normalized_for_review": 70,
+      "rejected_or_failed": 63,
+      "pending_products": 1129,
+      "rights_cleared": 0,
+      "production_eligible": 0
+    }
+  },
+  "latest_authoritative_checkpoint": {
+    "schema": "gramsetu-live-checkpoint/1.0",
+    "as_of_date": "2026-12-18",
+    "repository": "manish91082-coder/manish91082-coder.github.io",
+    "branch": "gramsetu-parallel-delivery-20261217",
+    "tested_application_code_sha": "dca118a0dc8ade8b480851e499a771b4c2ad6f1c",
+    "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
+    "pr": {
+      "number": 47,
+      "state": "OPEN",
+      "draft": true,
+      "merged": false,
+      "mergeable": true
+    },
+    "qa": {
+      "browser_run": 50235893426,
+      "browser_status": "SUCCESS",
+      "chromium_desktop_mobile_passed": 196,
+      "webkit_passed": 6,
+      "total_passed": 202,
+      "failed": 0,
+      "artifact_id": 17200252482,
+      "reviewer_inbox_test": "PASS",
+      "discovery_overlay_test": "PASS",
+      "neon_anonymous_api_smoke": "PASS_1196_ROWS",
+      "image_normalization_run": 50235893302,
+      "image_normalization_status": "SUCCESS",
+      "image_normalization_artifact_id": 17199941484
+    },
+    "vercel_preview": {
+      "project": "gramsetu-marketplace-preview",
+      "project_id": "prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9",
+      "deployment_id": "dpl_FBZUm3uYv5ZEmoV1oxb4S5JSq9J4",
+      "deployment_state": "READY",
+      "deployed_code_sha": "dca118a0dc8ade8b480851e499a771b4c2ad6f1c",
+      "exact_origin": "https://gramsetu-marketplace-preview-e5p1cr5vi-manish91082-1603.vercel.app",
+      "stable_branch_alias": "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app",
+      "application_url": "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/",
+      "staging_applicant_url": "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/workspace/producer/overview",
+      "staging_reviewer_url": "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/workspace/ops/verification",
+      "sso_protection": "ENABLED",
+      "deployed_origin_http_200": [
+        "marketplace HTML",
+        "backend.js",
+        "experience.js",
+        "product-image-manifest-v2.json"
+      ]
+    },
+    "neon_development": {
+      "project_id": "wild-glitter-21378769",
+      "branch_id": "br-fancy-credit-bitdm3xt",
+      "branch_name": "marketplace-schema-dev",
+      "migrations_applied": [
+        "0001",
+        "0002",
+        "0003",
+        "0004",
+        "0005",
+        "0006",
+        "0007",
+        "0008",
+        "0009",
+        "0010"
+      ],
+      "data_api_settings": {
+        "db_schemas": [
+          "marketplace",
+          "public"
+        ],
+        "db_anon_role": "anonymous",
+        "db_max_rows": 100,
+        "db_aggregates_enabled": true,
+        "jwt_role_claim_key": "$.role",
+        "openapi_mode": "disabled"
+      },
+      "stable_branch_alias_trusted_origin": true,
+      "stable_branch_alias_cors": true,
+      "rls_identity_helper_test": "PASS",
+      "anonymous_discovery_view_rows": 1196,
+      "orderable_public_rows": 0,
+      "owner_qa_intakes": 1,
+      "owner_qa_intake_reference": "865cbc39-0a74-457d-9475-097468697d76",
+      "owner_qa_intake_preserved": true,
+      "review_events": 0,
+      "active_platform_roles": 0,
+      "audit_events": 1,
+      "auth_users": 2,
+      "synthetic_test_data_remaining": 0,
+      "reviewer_workflow_positive_negative_tests": "PASS",
+      "production_mutation": false
+    },
+    "images": {
+      "catalogue_products": 1196,
+      "exact_sku_preview_images": 66,
+      "normalized_review_outputs": 70,
+      "pending": 1129,
+      "separate_ai_concept": 1,
+      "rejected_or_failed": 63,
+      "manual_holds": [
+        "KBR-01-014",
+        "KBR-01-018",
+        "MP-0166",
+        "MP-0181"
+      ],
+      "wrong_sku_mappings": 0,
+      "rights_cleared": 0,
+      "production_eligible": 0,
+      "publicly_published": 0
+    },
+    "owner_acceptance_pending": [
+      "Current-host authenticated applicant view, session reload and sign-out invalidation",
+      "Named reviewer authorisation/role provisioning before reviewer UI positive path",
+      "Physical Android/iOS, TalkBack/VoiceOver",
+      "Hindi/Devanagari, keyboard/focus/contrast and task clarity"
+    ],
+    "separate_gate": "Exact-current-main V7 preflight; historical retry dispatcher remains PAUSED.",
+    "production_ready": false
+  },
+  "latest_checkpoint_supersedes": "This 18 December 2026 checkpoint supersedes older 17 December checkpoints, old Preview aliases, earlier 198/200-test counts and migration 0001-0007-only status where conflicting. Specialist image-pipeline gramsetu/status.json remains a separate authority.",
+  "parallel_delivery_checkpoint_history_2026_12_17": {
     "as_of": "2026-12-17T15:35:48.766Z",
     "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
     "feature_branch": "gramsetu-parallel-delivery-20261217",
@@ -2832,159 +3128,5 @@
       "test_fix": "ADVANCE_VISIBLE_STEPS_1_AND_2_BEFORE_STEP_3_BLOCK_SELECT; EXPLICIT_STEP_TRANSITION_ASSERTIONS"
     },
     "feature_head_before_step_visibility_test_fix": "465d41a4b68e0e7bcbca1145a5824622d27b7ce3"
-  },
-  "owner_execution_override": {
-    "date": "2026-12-17",
-    "authority": "Latest explicit project-owner instruction in current conversation",
-    "directive": "Run marketplace frontend completion and isolated Neon development backend work in parallel. This supersedes older frontend-only sequencing notes, but does not waive production, privacy, image-rights, security or owner-acceptance gates.",
-    "tooling": {
-      "tinyfish": "PROHIBITED_NOT_USED",
-      "browser_qa": "GitHub Actions Playwright 1.56.1; exact feature head passed 182 Chromium desktop/mobile + 6 WebKit",
-      "code_delivery": "GitHub feature branch; atomic checkpoint commit",
-      "backend": "Existing Neon marketplace-schema-dev branch only",
-      "preview": "Vercel Hobby project gramsetu-qa-preview; READY exact-head deployment; static assets verified HTTP 200"
-    },
-    "owner_qa_mailbox": "OWNER_SUPPLIED_AND_AUTHORIZED_NOT_RECORDED_IN_PUBLIC_REPO",
-    "production_boundary": "main unchanged; PR #47 draft/unmerged; no public transactions; production_ready=false"
-  },
-  "qa": {
-    "local_draft_test_matrix": [
-      "producer",
-      "seller",
-      "partner",
-      "delivery",
-      "franchise"
-    ],
-    "local_draft_test_matrix_scope": "AUTOFILL + REQUIRED STEP NAVIGATION + STEP 5 RELOAD RESTORE + MANUAL CONSENT REMAINS UNCHECKED + CLEAR DRAFT + NO NEON NETWORK",
-    "browser_run_50122644307_root_cause": "E2E fixture omitted required representative_role (SELF), so form correctly blocked transition from step 1; app validation worked as intended"
-  },
-  "latest_authoritative_checkpoint": {
-    "schema": "gramsetu-live-checkpoint/1.0",
-    "as_of_date": "2026-12-18",
-    "repository": "manish91082-coder/manish91082-coder.github.io",
-    "branch": "gramsetu-parallel-delivery-20261217",
-    "tested_application_code_sha": "60d9a1224a5a61d483bb0fe38808a173fd6ebe3a",
-    "branch_ahead_by_at_tested_head": 117,
-    "branch_behind_by": 0,
-    "main_sha_unchanged": "1839676b3c22fd730c07df63256f8748e64b4bed",
-    "pr": {
-      "number": 47,
-      "state": "OPEN",
-      "draft": true,
-      "merged": false,
-      "mergeable": true
-    },
-    "qa": {
-      "browser_run": 50216517479,
-      "browser_status": "SUCCESS",
-      "chromium_desktop_mobile_passed": 192,
-      "webkit_passed": 6,
-      "total_passed": 198,
-      "failed": 0,
-      "artifact_id": 17190419538,
-      "image_normalization_run": 50216517478,
-      "image_normalization_status": "SUCCESS",
-      "image_normalization_artifact_id": 17191745965
-    },
-    "vercel_preview": {
-      "project": "gramsetu-marketplace-preview",
-      "project_id": "prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9",
-      "deployment_id": "dpl_BFqdemSrurxHCv8Rd1ZrbxBqLiE8",
-      "deployment_state": "READY",
-      "deployed_code_sha": "60d9a1224a5a61d483bb0fe38808a173fd6ebe3a",
-      "exact_origin": "https://gramsetu-marketplace-preview-d6q6ih3qa-manish91082-1603.vercel.app",
-      "application_url": "https://gramsetu-marketplace-preview-d6q6ih3qa-manish91082-1603.vercel.app/gramsetu/marketplace/",
-      "staging_producer_url": "https://gramsetu-marketplace-preview-d6q6ih3qa-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer",
-      "sso_protection": "ENABLED",
-      "deployed_origin_http_200": [
-        "marketplace HTML",
-        "backend.js",
-        "experience.js",
-        "product-image-manifest-v2.json"
-      ],
-      "previous_stable_alias_target_sha": "91f1bc28ea3a029734515fd0063393c38fceeb87",
-      "previous_alias_is_current_head": false
-    },
-    "neon_development": {
-      "project_id": "wild-glitter-21378769",
-      "branch_id": "br-fancy-credit-bitdm3xt",
-      "branch_name": "marketplace-schema-dev",
-      "migrations_applied": [
-        "0001",
-        "0002",
-        "0003",
-        "0004",
-        "0005",
-        "0006",
-        "0007"
-      ],
-      "auth_method": "Better Auth native email/password + email OTP",
-      "require_email_verification": true,
-      "auto_sign_in_after_verification": true,
-      "email_provider": "Neon shared",
-      "sender": "auth@mail.myneon.app",
-      "trusted_origin_added": "https://gramsetu-marketplace-preview-d6q6ih3qa-manish91082-1603.vercel.app",
-      "data_api_cors_origin_added": "https://gramsetu-marketplace-preview-d6q6ih3qa-manish91082-1603.vercel.app",
-      "data_api_settings": {
-        "db_schemas": [
-          "marketplace",
-          "public"
-        ],
-        "db_anon_role": "anonymous",
-        "db_max_rows": 100,
-        "db_aggregates_enabled": true,
-        "jwt_role_claim_key": "$.role",
-        "openapi_mode": "disabled"
-      },
-      "no_wildcard_cors": true,
-      "rls_enabled_and_forced": true,
-      "anonymous_select_insert_rpc_denied": true,
-      "authenticated_direct_intake_insert_denied": true,
-      "authenticated_submit_rpc_allowed": true,
-      "registered_intakes": 1,
-      "existing_owner_qa_intake_reference": "865cbc39-0a74-457d-9475-097468697d76",
-      "existing_owner_qa_intake_type": "PRODUCER",
-      "existing_owner_qa_intake_status": "SUBMITTED",
-      "distinct_idempotency_keys": 1,
-      "consent_snapshot_present": true,
-      "audit_events": 1,
-      "applicant_user_email_verified": true,
-      "reviewer_events": 0,
-      "auth_users_total": 2,
-      "auth_users_verified": 1,
-      "neon_auth_logs_returned": 0,
-      "reviewer_role_assigned_by_this_checkpoint": false,
-      "existing_submission_mutated": false
-    },
-    "images": {
-      "catalogue_products": 1196,
-      "exact_sku_preview_images": 66,
-      "pending": 1129,
-      "separate_ai_concept": 1,
-      "exact_sku_source_candidates": 133,
-      "normalization_rejected_or_failed": 63,
-      "manual_holds": [
-        "KBR-01-014",
-        "KBR-01-018",
-        "MP-0166",
-        "MP-0181"
-      ],
-      "unique_exact_image_paths": 66,
-      "unique_normalized_binaries": 66,
-      "wrong_sku_mappings": 0,
-      "rights_cleared": 0,
-      "production_eligible": 0,
-      "publicly_published": 0
-    },
-    "owner_acceptance_pending": [
-      "Current exact-host authenticated applicant view / session reload / sign-out",
-      "Reviewer-only path after authorised reviewer role provisioning",
-      "Physical Android/iOS and TalkBack/VoiceOver",
-      "Hindi, keyboard/focus, contrast and task clarity"
-    ],
-    "separate_gate": "Exact-current-main V7 preflight; historical retry dispatcher stays PAUSED.",
-    "production_ready": false,
-    "docs_checkpoint_note": "This checkpoint records the tested application code SHA; subsequent commits in this update change documentation/status files only."
-  },
-  "latest_checkpoint_supersedes": "Older 17 December parallel_delivery_checkpoint, preview alias and Vercel authorization blocker text where conflicting. Preserve specialist image-pipeline status.json as a separate track."
+  }
 }
