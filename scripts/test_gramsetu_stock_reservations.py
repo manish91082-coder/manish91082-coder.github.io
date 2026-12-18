@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the proposed M4 stock holds on a disposable local PostgreSQL cluster."""
+"""Exercise the proposed M4 stock holds and M5 sandbox finance on disposable PostgreSQL."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -404,6 +404,56 @@ def exercise_sandbox_payments(db):
     print("PASS: verified sandbox facts only; amount/currency reconciliation; exact and conflicting replay; out-of-order failure; late and additional capture; no checkout or stock mutation")
 
 
+def exercise_capture_journal(db, connect):
+    post = "SELECT * FROM marketplace.post_sandbox_capture_journal(%s)"
+    events = dict(db.execute("""SELECT split_part(provider_event_id, ':', 2), id
+        FROM marketplace.payment_events""").fetchall())
+    capture_id = events["capture"]
+
+    def post_capture():
+        with connect(autocommit=True) as connection:
+            return connection.execute(post, (capture_id,)).fetchone()
+
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        first = executor.submit(post_capture)
+        second = executor.submit(post_capture)
+        assert first.result(timeout=10) == second.result(timeout=10)
+    assert db.execute(post, (capture_id,)).fetchone() == first.result()
+
+    for key in ("another-payment-capture", "late-capture", "capture-for-expired-hold"):
+        assert db.execute(post, (events[key],)).fetchone()[-2] == "PAYMENT_REVIEW_SUSPENSE"
+    for key in ("amount-review", "currency-review", "authorized", "earlier-failure",
+                "same-payment-new-event", "failure-after-capture"):
+        assert_rejected(db, post, (events[key],), "55000", "sandbox_capture_not_postable")
+    assert_rejected(db, post, (uuid4(),), "55000", "sandbox_capture_not_postable")
+
+    assert db.execute("""SELECT account, side, currency, count(*), sum(amount_minor)
+        FROM marketplace.sandbox_capture_postings GROUP BY 1, 2, 3 ORDER BY 1
+        """).fetchall() == [
+        ("ORDER_FUNDS_PENDING_ALLOCATION", "CREDIT", "INR", 1, 1200),
+        ("PAYMENT_REVIEW_SUSPENSE", "CREDIT", "INR", 3, 3600),
+        ("PSP_CLEARING", "DEBIT", "INR", 4, 4800),
+    ]
+    assert db.execute("""SELECT count(*) FROM (
+        SELECT payment_event_id, currency FROM marketplace.sandbox_capture_postings
+        GROUP BY 1, 2
+        HAVING count(*) <> 2 OR sum(CASE side WHEN 'DEBIT' THEN amount_minor ELSE -amount_minor END) <> 0
+        ) unbalanced""").fetchone() == (0,)
+
+    for operation in ("UPDATE marketplace.sandbox_capture_journal SET amount_minor = 1",
+                      "DELETE FROM marketplace.sandbox_capture_journal",
+                      "TRUNCATE marketplace.sandbox_capture_journal"):
+        assert_rejected(db, operation, (), "55000", "sandbox_capture_journal_is_append_only")
+    for role in ("anonymous", "authenticated"):
+        assert db.execute("""SELECT has_table_privilege(%s, 'marketplace.sandbox_capture_postings', 'select'),
+            has_function_privilege(%s, 'marketplace.post_sandbox_capture_journal(uuid)', 'execute')
+            """, (role, role)).fetchone() == (False, False)
+    assert db.execute("""SELECT (SELECT count(*) FROM marketplace.refunds),
+        (SELECT count(*) FROM marketplace.settlement_lines),
+        (SELECT count(*) FROM marketplace.orders WHERE order_status = 'CONFIRMED')""").fetchone() == (0, 0, 0)
+    print("PASS: four balanced capture journals; concurrent replay; suspense for late and additional captures; immutable private postings")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -439,6 +489,8 @@ def main():
         exercise_fulfilment(db, connect)
         db.execute((DB_FILES / "proposed" / "0014_sandbox_payment_event_reconciliation.sql").read_text(encoding="utf-8"))
         exercise_sandbox_payments(db)
+        db.execute((DB_FILES / "proposed" / "0015_sandbox_capture_journal.sql").read_text(encoding="utf-8"))
+        exercise_capture_journal(db, connect)
 
 
 if __name__ == "__main__":

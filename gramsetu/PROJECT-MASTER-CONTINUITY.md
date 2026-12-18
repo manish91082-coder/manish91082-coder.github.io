@@ -111,6 +111,14 @@ The [isolated PostgreSQL regression](../scripts/test_gramsetu_stock_reservations
 
 Prior exact head `6472af7b867c6c5e85449fc83e7627ddec61d5f9` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public image publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50356908393) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50356908483)
 
+### M5 sandbox capture journal
+
+The [proposed capture journal](marketplace/db/proposed/0015_sandbox_capture_journal.sql) records one append-only journal row per eligible synthetic payment. Its posting view derives equal debit and credit entries in the same currency. Captures with active holds credit order funds pending allocation. Late, expired-hold and additional captures credit review suspense. Concurrent replay returns the original row. Duplicate, mismatched and non-capture events have no posting. The journal has no buyer or seller payout flow.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) verified four balanced journals and eight postings, concurrent retry, access restrictions, and update, delete and truncate rejection. It observed no refunds, settlement lines or confirmed orders. The migration remains isolated. The next M5 increment is bounded synthetic refund reconciliation with immutable reverse postings. Provider, COD, invoicing and settlement acceptance remain open.
+
+Prior exact head `15c4195baaf8fcf9afd6d56c30230e8de6e5fe78` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50359476604) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50359476960)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026
