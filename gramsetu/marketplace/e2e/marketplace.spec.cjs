@@ -1,5 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const fs = require("node:fs");
+const { createServer } = require("node:http");
 const path = require("node:path");
 const AxeBuilder = require("@axe-core/playwright").default;
 
@@ -972,6 +973,61 @@ test("storefront image renderer release rotates the service-worker cache and pre
     experienceCached:true,
     rendererMarker:true
   });
+});
+
+test("a new worker precaches the active build over a warm HTTP asset cache", async ({ page }) => {
+  const workerSource = fs.readFileSync(path.join(__dirname, "..", "sw.js"), "utf8");
+  let activeBuild = "candidate";
+  const server = createServer((request, response) => {
+    const url = new URL(request.url, "http://localhost");
+    if (url.pathname === "/marketplace/sw.js") {
+      response.writeHead(200, { "Content-Type": "text/javascript", "Cache-Control": "no-store" });
+      response.end(workerSource.replace(/const CACHE="[^"]+"/, `const CACHE="test-${activeBuild}"`));
+      return;
+    }
+    if (url.pathname === "/marketplace/support-triage-fixture.js") {
+      const modified = activeBuild === "candidate" ? "Fri, 18 Dec 2026 15:00:00 GMT" : "Fri, 18 Dec 2026 14:00:00 GMT";
+      if (Date.parse(request.headers["if-modified-since"]) >= Date.parse(modified)) {
+        response.writeHead(304).end();
+        return;
+      }
+      response.writeHead(200, {
+        "Content-Type": "text/javascript", "Cache-Control": "public, max-age=3600", "Last-Modified": modified
+      });
+      response.end(`// ${activeBuild} JavaScript\n`);
+      return;
+    }
+    const json = url.pathname.endsWith(".json");
+    response.writeHead(200, { "Content-Type": json ? "application/json" : "text/html" });
+    response.end(json ? "{}" : "<!doctype html><title>Marketplace cache fixture</title>");
+  });
+
+  await new Promise((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", resolve);
+  });
+  try {
+    await page.goto(`http://127.0.0.1:${server.address().port}/marketplace/`);
+    const asset = "./support-triage-fixture.js";
+    expect(await page.evaluate(asset => fetch(asset).then(response => response.text()), asset))
+      .toContain("candidate JavaScript");
+
+    async function install(build) {
+      // Give both workers a distinct URL so the test exercises the asset cache independently.
+      await page.evaluate(build => navigator.serviceWorker.register(`./sw.js?build=${build}`), build);
+      await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.scriptURL || ""))
+        .toContain(`?build=${build}`);
+      await expect.poll(() => page.evaluate(() => caches.keys())).toEqual([`test-${build}`]);
+      return page.evaluate(async asset => (await caches.match(asset))?.text(), asset);
+    }
+
+    expect(await install("candidate")).toContain("candidate JavaScript");
+    activeBuild = "previous";
+    expect(await install("previous")).toContain("previous JavaScript");
+  } finally {
+    await page.close();
+    await new Promise(resolve => server.close(resolve));
+  }
 });
 
 test("mutable marketplace JSON manifests revalidate network-first and fall back offline", async ({ page }) => {

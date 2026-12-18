@@ -1,6 +1,14 @@
+## v2.2 M8 shell cache rollback
+
+In the local Chromium rollback reproduction, the previous worker installed but a support fixture script came from the candidate response in the HTTP cache. The core precache now uses HTTP reload. The loopback browser regression failed for the previous implementation and passed for the updated one in both desktop and mobile Chromium. It holds a candidate script in the HTTP cache and requires the worker to install the previous build's script after switching the origin fixture. Existing offline shell and manifest behaviour is covered by separate tests. Hosted rollback and same-URL worker revalidation still need staging evidence.
+
+---
+
 ## v2.2 M8 synthetic read load
 
 The [database regression](../../scripts/test_gramsetu_stock_reservations.py) now checks 40 reads per client with 1, 4 and 8 concurrent clients against the Marketplace fresh fulfilment and Gaon Saathi operator-eligibility fixtures. Each response must match the expected records. The local eight-client run measured p95 of 101.45 ms for fresh fulfilment and 15.11 ms for operator eligibility. These are synthetic PostgreSQL observations, with a bounded query timeout to catch stalled runs. Production capacity and latency targets still require approved staging and pilot evidence.
+
+On `4ab637dba4cba6aa83a196705e548d40d1231dff`, [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50412158192) passed all timed reads and the restore checks. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50412158149) passed 216 Chromium and six WebKit tests. [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50412158648) passed with zero public images.
 
 On the preceding candidate `d0a2ec421090fcb12f1b1d4e96b7141742a96de2`, [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50410360673) passed 216 Chromium and six WebKit tests. [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50410360714) passed with zero public images. [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50410360679) passed the restore and support incident handoff.
 

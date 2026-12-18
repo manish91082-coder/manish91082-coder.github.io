@@ -1,4 +1,4 @@
-const CACHE="gramsetu-ui-v21-support-triage-fixture-2";
+const CACHE="gramsetu-ui-v21-support-triage-fixture-3";
 const CORE=["./","./index.html","./styles.css","./experience.css","./app.js","./experience.js","./assisted-request.js","./assisted-intake-fixture.js","./fixture-api.js","./support-triage-fixture.js","./registrations.js","./registration-payload.schema.json","./catalogue-v0.5.json","./mp-administrative-master-v1.json","./image-review-manifest.json","./legacy-hosted-image-manifest.json","./catalogue-image-index-v1.json","./v26-image-candidates.json","./product-media-manifest-v1.json","./product-image-manifest-v2.json","./manifest.webmanifest","./icon.svg"];
 
 async function cacheCatalogueImages(cache){
@@ -70,7 +70,9 @@ async function cacheCatalogueImages(cache){
 
 self.addEventListener("install",event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
-  await cache.addAll(CORE);
+  // A rolled-back build can have older HTTP timestamps than cached assets.
+  // Install the shell from the active origin instead of reusing HTTP cache entries.
+  await cache.addAll(CORE.map(path=>new Request(new URL(path,self.location.href),{cache:"reload"})));
   await cacheCatalogueImages(cache);
   await self.skipWaiting();
 })()));

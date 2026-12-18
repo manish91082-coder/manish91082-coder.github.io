@@ -287,7 +287,13 @@ For the staged operator walkthrough, Operations records the build, time, reason 
 
 ### M8 synthetic read load baseline
 
-The [disposable database regression](../scripts/test_gramsetu_stock_reservations.py) checks Marketplace fresh fulfilment candidate selection and authenticated Gaon Saathi operator eligibility while 1, 4 and 8 clients query the known fixtures. Each flow validates 520 timed responses. Independent read-only connections share a local start barrier and report p50 and p95 after warming up. Test failures cover wrong results and query errors. Timings are recorded for comparison between equivalent runners. Staging capacity, deployment rollback and live traffic limits still require their own evidence. A local rollback drill should verify that both primary journeys still open after switching back to the previous build.
+The [disposable database regression](../scripts/test_gramsetu_stock_reservations.py) checks Marketplace fresh fulfilment candidate selection and authenticated Gaon Saathi operator eligibility while 1, 4 and 8 clients query the known fixtures. Each flow validates 520 timed responses. Independent read-only connections share a local start barrier and report p50 and p95 after warming up. Test failures cover wrong results and query errors. Timings are recorded for comparison between equivalent runners. Staging capacity and live traffic limits still require their own evidence.
+
+### M8 shell cache rollback regression
+
+A local rollback from `4ab637d` to `92279ef` showed that a previous service worker could install while still caching a newer JavaScript asset. In a warm Chromium session the local mirror served full responses for the earlier build, the cached asset digest matched it and both the Producer profile and Gaon Saathi draft review worked. The exercise took about 4.9 seconds on two local runs.
+
+New worker installs now fetch core shell assets from the active origin with HTTP cache reload. Browser QA includes a two-worker fixture that makes the earlier asset's HTTP timestamp older and keeps the candidate response warm. The old worker implementation reused the candidate JavaScript. The updated implementation installed the previous asset in desktop and mobile Chromium. The fixture switches worker URLs to isolate asset caching. Hosted same-URL worker revalidation, prior deployment artifact compatibility and warmed-session acceptance remain open. Verify those on an isolated staging origin before treating rollback as a release gate pass.
 
 ### M8 synthetic database recovery rehearsal
 
