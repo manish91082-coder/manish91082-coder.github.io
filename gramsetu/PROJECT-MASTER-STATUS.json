@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.67",
+  "status_version": "0.5.68",
   "latest_staging_continuation": {
     "verified_pr_sha": "b49af282e80bf331c71f8fcea4dc9875fda4a6c3",
     "source_browser_qa_run": 50264104146,
@@ -19,7 +19,11 @@
     "production_ready": false,
     "live_producer_session_after_reload": "PASS",
     "live_producer_sign_out_after_reload": "PASS",
-    "live_producer_existing_submission_visibility": "RECOVERED_AFTER_REFRESH_AND_VISIBLE_AFTER_RELOAD_ON_620e41a"
+    "live_producer_existing_submission_visibility": "PASS_LIVE_AFTER_RELOAD_ON_80d655a",
+    "staging_dummy_reviewer_role": "VERIFIER",
+    "staging_reviewer_database_rpc_suite": "PASS_ROLLBACK_ONLY",
+    "staging_reviewer_mocked_browser_suite": "PASS_DESKTOP_AND_EMULATED_MOBILE",
+    "staging_reviewer_live_sign_in": "PENDING_SIGN_IN_CAPABLE_STAGING_ACCOUNT"
   },
   "status_date": "2026-12-18",
   "overall_status": "FEATURE_CODE_HEAD_202_BROWSER_CHECKS_PASS; NEON_DISCOVERY_API_SMOKE_PASS; REVIEWER_RLS_RPC_AND_UI_BOUNDARY_PASS; DEV_MIGRATIONS_0001_TO_0010_APPLIED; IMAGE_NORMALIZATION_SUCCESS_REVIEW_ONLY; VERCEL_PREVIEW_READY; CONTINUITY_FILES_SYNCED; OWNER_DEVICE_AND_ACCESSIBILITY_ACCEPTANCE_PENDING; PRODUCTION_READY_FALSE",
