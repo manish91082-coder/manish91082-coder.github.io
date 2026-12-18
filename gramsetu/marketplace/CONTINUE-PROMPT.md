@@ -1,3 +1,61 @@
+# CURRENT EXECUTION DIRECTIVE — 18 December 2026 (latest verified checkpoint)
+
+Continue from this exact state. Do not repeat prior research or regress to older 17 December checkpoint details.
+
+## Canonical state
+- Repository: `manish91082-coder/manish91082-coder.github.io`
+- Feature branch: `gramsetu-parallel-delivery-20261217`
+- Tested application code SHA: `dca118a0dc8ade8b480851e499a771b4c2ad6f1c`
+- PR #47: OPEN / DRAFT / UNMERGED. Main SHA `1839676b3c22fd730c07df63256f8748e64b4bed` is untouched.
+- Latest documentation/status commits after the tested application SHA are docs-only. They do not alter the browser-tested application code.
+- TinyFish is prohibited. Use connected GitHub, Vercel, Neon and the existing GitHub Actions Playwright pipeline.
+
+## Exact-head verification
+- Browser QA [50235893426](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893426): **196 Chromium desktop/mobile + 6 WebKit = 202 passed, 0 failed**. Artifact [17200252482](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893426/artifacts/17200252482).
+- Neon anonymous discovery API smoke passed: 1,196 unique rows, 16 categories, no private/operational fields exposed, service-only `MP-0030` excluded, 0 orderable rows.
+- Staging-only reviewer inbox boundary test passed on desktop and mobile.
+- Image normalization [50235893302](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893302): SUCCESS. Artifact [17199941484](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893302/artifacts/17199941484).
+
+## Current staging Preview
+- Vercel project: `gramsetu-marketplace-preview`, project ID `prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9`.
+- Exact tested-code deployment: `dpl_FBZUm3uYv5ZEmoV1oxb4S5JSq9J4`, READY for SHA `dca118a0dc8ade8b480851e499a771b4c2ad6f1c`.
+- Stable feature branch alias: https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/
+- Owner applicant workspace: https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/workspace/producer/overview
+- Operations reviewer inbox: https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/workspace/ops/verification
+- Vercel SSO protection remains enabled. Use the stable alias, not an older deployment hostname.
+
+## Neon development backend
+- Project `wild-glitter-21378769`, branch `br-fancy-credit-bitdm3xt` (`marketplace-schema-dev`), database `neondb`.
+- Migrations 0001–0010 applied. Preserve Data API settings: `db_schemas=["marketplace","public"]`, anonymous role `anonymous`, max rows 100, aggregates enabled, JWT role claim `$.role`, OpenAPI disabled. Stable alias is in the Auth trusted-origin list and Data API CORS list. Do not use broad wildcard origins or partial Data API updates.
+- Public-safe `marketplace.public_discovery_catalogue`: 1,196 reference rows, all `DISCOVERY_ONLY / NOT_VERIFIED / NOT_PUBLISHED / NO_AUTHORISED_OFFER / NOT_RECORDED / NOT_ORDERABLE`. Raw seed records and private registration data remain inaccessible to anonymous clients.
+- Reviewer backend: role-gated minimal queue RPC + atomic/idempotent review decision RPC. RLS identity helper covers Marketplace policies without broad grants on Neon-owned `auth` schema.
+- Synthetic positive/negative applicant and reviewer tests used real PostgreSQL authenticated role context and passed; all synthetic users, roles, intakes, review events and test audit rows were cleaned.
+- Final database baseline: one preserved owner QA `PRODUCER / SUBMITTED` intake `865cbc39-0a74-457d-9475-097468697d76`; one original submission audit event; 0 review events; 0 platform role assignments; 2 original Auth users; 0 synthetic test data.
+- Never duplicate, edit or delete the preserved owner QA submission.
+
+## Reviewer governance
+- The UI is staging-only and visible only when the exact staging query is present on the trusted Preview origin.
+- Without `VERIFIER`, `OPERATIONS_ADMIN` or `SUPER_ADMIN`, reviewer queue and decisions are denied by the server.
+- No real reviewer role has been granted. The synthetic VERIFIER test role was deleted. **Do not self-assign or grant a real role.** A named reviewer requires explicit project-owner authorisation first.
+- APPROVED_IN_PRINCIPLE changes only application status and records review/audit events. It does not create an organisation, producer/seller profile, verified seller, SKU, listing, price, inventory or order.
+
+## Images and commercial truth
+- 1,196 catalogue products; 66 exact-SKU WebP previews; 1 separate AI concept; 1,129 pending.
+- Latest image run: 70 normalized review outputs, 63 rejected/failed, 4 manual holds. Rights-cleared 0; human-approved 0; production-eligible 0; public image publication 0.
+- Orderable public catalogue rows 0. No live seller listing, authorised selling price, stock, serviceability, checkout, payments, orders, courier, settlements or fulfilment.
+- Do not use generic/cross-SKU/category fallback images. No KYC uploads or real personal/financial data in staging.
+
+## Next execution gates
+1. Owner logs in through the browser using the stable Preview applicant workspace and verifies the existing applicant-owned submission, session reload/restore and sign-out invalidation. Never share password or OTP in chat; do not submit a duplicate application.
+2. Reviewer inbox currently shows access denied for the ordinary applicant account. Wait for explicit owner authorisation of a named reviewer before assigning a reviewer role or testing positive browser actions.
+3. Complete physical Android/iOS, TalkBack/VoiceOver, keyboard/focus/contrast, Hindi/Devanagari and real task walkthrough acceptance with `OWNER-ACCEPTANCE-CHECKLIST-v1.0.md`.
+4. Continue independent exact-SKU product match, brand and commercial-rights review. Keep all current previews private/staging-only.
+5. Recheck exact-current-main V7 preflight and Neon sync gates before any new discovery canary. Historical retry dispatcher remains PAUSED.
+
+**Hard production boundary:** `production_ready=false`. Do not merge PR #47, modify `main`, touch production Neon, enable public registration/listing, publish profiles, activate sellers/prices/stock/checkout/payments/orders/fulfilment, or use staging as real KYC.
+
+---
+
 # CURRENT EXECUTION DIRECTIVE — 18 December 2026 (latest checkpoint)
 
 This section supersedes older 17 December checkpoint statements below. Continue the existing GramSetu work without changing project scope or production boundaries.
