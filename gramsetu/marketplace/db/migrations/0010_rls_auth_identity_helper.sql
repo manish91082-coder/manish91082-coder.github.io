@@ -90,13 +90,4 @@ BEGIN
 END
 $migration$;
 
-INSERT INTO marketplace.schema_migrations(version, description, repository_path, git_blob_sha)
-VALUES (
-  '0010',
-  'Use a SECURITY DEFINER identity helper for Marketplace RLS policies',
-  'gramsetu/marketplace/db/migrations/0010_rls_auth_identity_helper.sql',
-  'PENDING_GIT_BLOB_SHA'
-)
-ON CONFLICT (version) DO NOTHING;
-
 COMMIT;
