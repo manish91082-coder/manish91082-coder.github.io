@@ -3,13 +3,25 @@
   "status_version": "0.5.69",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
-    "active_milestone": "M1/M3 staging account and draft isolation",
+    "active_milestone": "M2 LGD coverage and source evidence; M1/M3 staging acceptance continues",
+    "mp_lgd_07dec2026_dry_run": {
+      "districts": 55,
+      "reference_villages": 57502,
+      "block_mapping_missing": 269,
+      "block_mapping_conflict": 59,
+      "discovery_reviewed": 0
+    },
     "milestone_ledger": "gramsetu/PROJECT-MASTER-CONTINUITY.md#gramsetu-v22-execution-ledger",
     "project_instructions": "gramsetu/AGENTS.md",
     "reconciled_baseline_sha": "31e8070e4020a15d93f54d708ed1894b3b28f6c7",
     "baseline_browser_qa": 50307874841,
     "baseline_image_normalization": 50307874834,
     "baseline_preview_deployment": "dpl_7PndjpSXJVqKh9CTSkAKcs4WogCQ",
+    "verified_application_sha": "123b60f66b7bdcbe260b99b247aed740d998c29a",
+    "application_browser_qa": 50316327695,
+    "application_browser_tests_passed": 210,
+    "application_image_normalization": 50316327699,
+    "application_preview_deployment": "dpl_C8UbzW4NUtqBrbvu38WDf6mLrDXd",
     "production_ready": false
   },
   "latest_staging_continuation": {
@@ -37,7 +49,7 @@
     "staging_reviewer_live_sign_in": "PENDING_SIGN_IN_CAPABLE_STAGING_ACCOUNT"
   },
   "status_date": "2026-12-18",
-  "overall_status": "FEATURE_CODE_HEAD_202_BROWSER_CHECKS_PASS; NEON_DISCOVERY_API_SMOKE_PASS; REVIEWER_RLS_RPC_AND_UI_BOUNDARY_PASS; DEV_MIGRATIONS_0001_TO_0010_APPLIED; IMAGE_NORMALIZATION_SUCCESS_REVIEW_ONLY; VERCEL_PREVIEW_READY; CONTINUITY_FILES_SYNCED; OWNER_DEVICE_AND_ACCESSIBILITY_ACCEPTANCE_PENDING; PRODUCTION_READY_FALSE",
+  "overall_status": "V2_2_GOAL_ACTIVE; SOURCE_BROWSER_210_PASS_ON_APPLICATION_SHA; NEON_DISCOVERY_SMOKE_PASS; REVIEW_IMAGE_NORMALIZATION_PASS; MP_VILLAGE_REGISTER_DRY_RUN_PASS; LIVE_REVIEWER_AND_OWNER_DEVICE_ACCEPTANCE_OPEN; PRODUCTION_READY_FALSE",
   "production_ready": false,
   "canonical": {
     "repository": "manish91082-coder/manish91082-coder.github.io",
