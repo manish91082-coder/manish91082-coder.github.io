@@ -231,6 +231,14 @@ Local desktop and mobile-emulated Chromium passed the role-split flow, the first
 
 Prior exact head `115c41922ec9b8f647649604a55ce45bff5045db` passed 210 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50392566164) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50392566171)
 
+### M7 internal support triage
+
+The [proposed support queue](marketplace/db/proposed/0027_support_ticket_triage.sql) uses existing support tickets and role grants. Staff see their own assigned work and minimal unassigned ticket metadata. Full descriptions stay scoped to the creator, organisation or assigned support staff. Administrators can prioritize and assign to active support staff. Assignment and lifecycle changes use a ticket lock, expected revision and append-only event. Urgent and high-priority active tickets appear before normal tickets, with resolved tickets at the end.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) checked one winner in a concurrent claim, priority ordering, assignment, role revocation, requester and staff data scope, stale revision, replay and allowed transitions through close. No outbound event was created. The next M7 increment is a role-gated Hindi triage screen against synthetic API fixtures. Staging staff assignment, response-time policies and all real communications remain open.
+
+Prior exact head `b58b2106071a1350eac41fae57559550fe4e4721` passed 212 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50394650971) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50394650867)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

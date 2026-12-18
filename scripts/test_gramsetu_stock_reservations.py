@@ -1429,6 +1429,102 @@ def exercise_gaon_saathi_consented_draft(db, connect):
     print("PASS: authenticated operator and customer separation; approved draft review; changed policy denied; one consent on replay")
 
 
+def exercise_support_triage(db, connect):
+    triage = "SELECT * FROM marketplace.record_support_triage_action(%s,%s,%s,%s,%s,%s)"
+    queue = "SELECT * FROM marketplace.support_triage_queue(%s)"
+    first, second, admin, customer, revoked = (uuid4() for _ in range(5))
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s),(%s),(%s),(%s)',
+               (first,second,admin,customer,revoked))
+    db.execute("""INSERT INTO marketplace.platform_roles (user_id,platform_role,revoked_at)
+        VALUES (%s,'SUPPORT',NULL),(%s,'SUPPORT',NULL),(%s,'OPERATIONS_ADMIN',NULL),(%s,'SUPPORT',clock_timestamp())
+        """, (first,second,admin,revoked))
+    ticket, urgent = [db.execute("""INSERT INTO marketplace.support_tickets(created_by,subject,description)
+        VALUES (%s,%s,'Synthetic body excluded from the queue') RETURNING id
+        """, (customer,label)).fetchone()[0] for label in ("Synthetic collection concern","Synthetic service concern")]
+    outbox_count = db.execute("SELECT count(*) FROM marketplace.outbox_events").fetchone()
+
+    def sign_in(connection, actor):
+        connection.execute("SET ROLE authenticated")
+        connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(actor),))
+
+    def action(target, revision, name, assigned=None, priority=None):
+        return (uuid4(),target,revision,name,assigned,priority)
+
+    with (
+        connect(autocommit=True) as staff,
+        connect(application_name="support-contender",autocommit=True) as contender,
+        connect(autocommit=True) as supervisor,
+        connect(autocommit=True) as requester,
+        connect(autocommit=True) as former_staff,
+        connect(autocommit=True) as monitor,
+        ThreadPoolExecutor(max_workers=1) as executor,
+    ):
+        for conn, actor in ((staff,first),(contender,second),(supervisor,admin),(requester,customer),(former_staff,revoked)):
+            sign_in(conn,actor)
+        assert_rejected(requester,queue,(20,),"42501","support_triage_not_authorised")
+        assert_rejected(former_staff,queue,(20,),"42501","support_triage_not_authorised")
+        assert_rejected(staff,queue,(101,),"22023","invalid_support_triage_limit")
+        assert_rejected(staff,triage,action(ticket,0,"ASSIGN",assigned=second),
+                        "42501","support_assignment_not_authorised")
+        assert_rejected(supervisor,triage,action(ticket,0,"ASSIGN",assigned=revoked),
+                        "55000","support_assignee_inactive")
+
+        supervisor.execute(triage,action(urgent,0,"SET_PRIORITY",priority="URGENT"))
+        assert [row[0] for row in staff.execute(queue,(20,)).fetchall()] == [urgent,ticket]
+        assert staff.execute("SELECT subject FROM marketplace.support_tickets WHERE id=%s",(ticket,)).fetchone() is None
+        assert requester.execute("SELECT subject FROM marketplace.support_tickets WHERE id=%s",(ticket,)).fetchone() == (
+            "Synthetic collection concern",)
+
+        claim = action(ticket,0,"ASSIGN",assigned=first)
+        with staff.transaction():
+            saved = staff.execute(triage,claim).fetchone()
+            losing_claim = executor.submit(assert_rejected,contender,triage,action(ticket,0,"ASSIGN",assigned=second),
+                                           "42501","support_ticket_unavailable")
+            wait_for_transaction_lock(monitor,losing_claim,"support-contender")
+        losing_claim.result(timeout=5)
+
+        assert staff.execute(triage,claim).fetchone() == saved
+        assert contender.execute("SELECT subject FROM marketplace.support_tickets WHERE id=%s",(ticket,)).fetchone() is None
+        assert staff.execute("SELECT subject FROM marketplace.support_tickets WHERE id=%s",(ticket,)).fetchone() == (
+            "Synthetic collection concern",)
+        assert [row[0] for row in contender.execute(queue,(20,)).fetchall()] == [urgent]
+        assert [row[0] for row in supervisor.execute(queue,(20,)).fetchall()] == [urgent,ticket]
+        assert_rejected(staff,triage,(claim[0],ticket,0,"START",None,None),"22023","conflicting_support_triage_replay")
+        assert_rejected(staff,triage,action(ticket,0,"START"),"55000","stale_support_triage_revision")
+        assert_rejected(staff,triage,action(ticket,1,"CLOSE"),"55000","invalid_support_ticket_transition")
+        assert_rejected(staff,"UPDATE marketplace.support_tickets SET ticket_status='CLOSED'",(),"42501")
+
+        for revision, (name, expected_status) in enumerate((
+            ("START","IN_PROGRESS"),("WAIT_CUSTOMER","WAITING_CUSTOMER"),("RESUME","IN_PROGRESS"),
+            ("RESOLVE","RESOLVED"),("CLOSE","CLOSED")
+        ),start=1):
+            event = staff.execute(triage,action(ticket,revision,name)).fetchone()
+            assert event[8] == expected_status
+        assert [row[0] for row in staff.execute(queue,(20,)).fetchall()] == [urgent]
+        assert_rejected(staff,triage,action(ticket,6,"SET_PRIORITY",priority="HIGH"),
+                        "55000","invalid_support_ticket_transition")
+        assert_rejected(staff,"SELECT * FROM marketplace.support_ticket_triage_events",(),"42501")
+        assert supervisor.execute("""SELECT next_assignee_id
+            FROM marketplace.record_support_triage_action(%s,%s,%s,%s,%s,%s)
+            """,action(urgent,1,"ASSIGN",assigned=second)).fetchone() == (second,)
+        assert staff.execute(queue,(20,)).fetchall() == []
+        assert contender.execute("SELECT subject FROM marketplace.support_tickets WHERE id=%s",(urgent,)).fetchone() == (
+            "Synthetic service concern",)
+
+
+    assert db.execute("""SELECT ticket_status,triage_revision,assigned_to FROM marketplace.support_tickets
+        WHERE id=%s""",(ticket,)).fetchone() == ("CLOSED",6,first)
+    assert db.execute("""SELECT count(*),count(DISTINCT expected_revision) FROM marketplace.support_ticket_triage_events
+        WHERE support_ticket_id=%s""",(ticket,)).fetchone() == (6,6)
+    assert_rejected(db,"DELETE FROM marketplace.support_ticket_triage_events",(),
+                    "55000","support_ticket_triage_events_is_append_only")
+    assert db.execute("SELECT count(*) FROM marketplace.outbox_events").fetchone() == outbox_count
+    assert db.execute("""SELECT has_function_privilege('anonymous','marketplace.support_triage_queue(integer)','execute'),
+        has_function_privilege('anonymous','marketplace.record_support_triage_action(uuid,uuid,integer,text,uuid,text)','execute')
+        """).fetchone() == (False,False)
+    print("PASS: support queue and data scope; concurrent claim once; revision and transition checks; no outbound events")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -1456,7 +1552,8 @@ def main():
           CREATE SCHEMA auth;
           CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
           AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;''')
-        for filename in ("0001_marketplace_core.sql", "0002_public_listing_release_gates.sql"):
+        for filename in ("0001_marketplace_core.sql", "0002_public_listing_release_gates.sql",
+                         "0010_rls_auth_identity_helper.sql"):
             db.execute((DB_FILES / "migrations" / filename).read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0011_stock_reservations.sql").read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0012_fulfilment_candidate_selection.sql").read_text(encoding="utf-8"))
@@ -1489,6 +1586,8 @@ def main():
         exercise_gaon_saathi_eligibility(db)
         db.execute((DB_FILES / "proposed" / "0026_gaon_saathi_consented_draft.sql").read_text(encoding="utf-8"))
         exercise_gaon_saathi_consented_draft(db, connect)
+        db.execute((DB_FILES / "proposed" / "0027_support_ticket_triage.sql").read_text(encoding="utf-8"))
+        exercise_support_triage(db, connect)
 
 
 if __name__ == "__main__":

@@ -1,3 +1,9 @@
+## v2.2 M7 local support triage
+
+The disposable PostgreSQL 17 test used synthetic tickets and authenticated support, administrator and requester subjects. Only one concurrent claim succeeded. The assigned staff member could read the ticket details, while another staff member could not. Priority ordering, administrator assignment, stale revision, exact retry, state transitions and append-only audit evidence passed. Closed cases left the active queue. The run created no outbound event. This is local evidence for the [proposed support queue](db/proposed/0027_support_ticket_triage.sql). Browser integration and authenticated staging remain open.
+
+---
+
 ## v2.2 M6 local Gaon Saathi consent screens
 
 Six local Chromium checks passed across desktop and mobile emulation. The loopback-only fixture completed operator eligibility and preparation, showed the draft to the originating customer, and required a separate affirmative consent action. Shared-device account switching cleared the visible draft, and another customer received no draft. Every POST was intercepted at the local fixture API. The regular local draft and 47-tab workspace action audit also passed. This is mocked browser evidence. Real Neon integration and authenticated site acceptance remain pending.
