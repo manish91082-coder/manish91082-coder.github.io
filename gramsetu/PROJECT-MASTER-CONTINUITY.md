@@ -175,6 +175,14 @@ The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py
 
 Prior exact head `b6fc9d58e9997d746dff40f26180494ee535886a` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50375576471) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50375576462)
 
+### M6 pickup expiration and no-show closeout
+
+The [proposed closeout](marketplace/db/proposed/0023_assisted_pickup_no_show.sql) requires a site-scoped operator to verify unclaimed stock before releasing the hold after proof or reservation expiry. It shares the order lock with pickup handover, so a consumed hold cannot return to stock. It records which expiry came first and uses the existing stock ledger to restore the quantity once. A recalled lot remains recalled. Payment, order, refund and customer notification decisions remain separate.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) verified both expiry paths, exact concurrent retry, conflicting closeout rollback, a still-claimable pickup, wrong site or operator, an unverified physical count and a completed handover. No refunds or order transitions were triggered. The next M6 increment is to allocate owner-held stock for pickup at an approved partner-operated site. Staging integration, physical site acceptance and exception communications remain open.
+
+Prior exact head `0594e7fb4aea86fb0c9b12b76109fd272e6d5346` passed 208 Chromium and six WebKit checks after checkout moved to the runner host and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50379049811) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50379049982)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

@@ -10,7 +10,7 @@ CREATE TABLE marketplace.stock_reservations (
   created_at timestamptz NOT NULL DEFAULT now(),
   released_at timestamptz,
   consumed_at timestamptz,
-  release_reason text CHECK (release_reason IN ('EXPIRED','ORDER_TERMINATED')),
+  release_reason text CHECK (release_reason IN ('EXPIRED','ORDER_TERMINATED','PICKUP_NO_SHOW')),
   CHECK ((released_at IS NULL) = (release_reason IS NULL)),
   CHECK (released_at IS NULL OR consumed_at IS NULL)
 );
@@ -116,6 +116,39 @@ BEGIN
 END;
 $$;
 
+-- Internal inventory mutation. Call only after the workflow has authorised release.
+CREATE FUNCTION marketplace.restore_unconsumed_stock_hold(
+  p_reservation_id uuid, p_release_reason text, p_actor_user_id uuid
+) RETURNS marketplace.stock_reservations
+LANGUAGE plpgsql SET search_path = pg_catalog, marketplace
+AS $$
+DECLARE
+  v_hold marketplace.stock_reservations;
+BEGIN
+  PERFORM 1 FROM marketplace.orders customer_order
+    JOIN marketplace.order_lines line ON line.order_id = customer_order.id
+    JOIN marketplace.stock_reservations stock ON stock.order_line_id = line.id
+   WHERE stock.id = p_reservation_id FOR UPDATE OF customer_order;
+  SELECT * INTO STRICT v_hold FROM marketplace.stock_reservations WHERE id = p_reservation_id FOR UPDATE;
+  IF v_hold.released_at IS NOT NULL THEN
+    RETURN v_hold;
+  END IF;
+  IF v_hold.consumed_at IS NOT NULL THEN
+    RAISE EXCEPTION 'stock_hold_already_consumed' USING ERRCODE = '55000';
+  END IF;
+
+  -- Restore the accountable quantity without reactivating a recalled or expired lot.
+  UPDATE marketplace.inventory_lots SET quantity_available = quantity_available + v_hold.quantity
+   WHERE id = v_hold.inventory_lot_id;
+  UPDATE marketplace.stock_reservations SET released_at = clock_timestamp(), release_reason = p_release_reason
+   WHERE id = v_hold.id RETURNING * INTO v_hold;
+  INSERT INTO marketplace.inventory_movements
+    (inventory_lot_id, movement_type, quantity_delta, reference_type, reference_id, actor_user_id)
+  VALUES (v_hold.inventory_lot_id, 'RELEASE', v_hold.quantity, 'STOCK_RESERVATION', v_hold.id, p_actor_user_id);
+  RETURN v_hold;
+END;
+$$;
+
 CREATE FUNCTION marketplace.release_order_line_stock(p_order_line_id uuid)
 RETURNS marketplace.stock_reservations
 LANGUAGE plpgsql
@@ -147,23 +180,14 @@ BEGIN
     RAISE EXCEPTION 'stock_hold_cannot_release' USING ERRCODE = '55000';
   END IF;
 
-  -- Restores the accountable lot quantity without reactivating a recalled/expired lot.
-  UPDATE marketplace.inventory_lots SET quantity_available = quantity_available + v_hold.quantity
-   WHERE id = v_hold.inventory_lot_id;
-
-  UPDATE marketplace.stock_reservations SET released_at = clock_timestamp(), release_reason = v_reason
-   WHERE id = v_hold.id RETURNING * INTO v_hold;
-
-  INSERT INTO marketplace.inventory_movements
-    (inventory_lot_id, movement_type, quantity_delta, reference_type, reference_id)
-  VALUES (v_hold.inventory_lot_id, 'RELEASE', v_hold.quantity, 'STOCK_RESERVATION', v_hold.id);
-  RETURN v_hold;
+  RETURN marketplace.restore_unconsumed_stock_hold(v_hold.id, v_reason, NULL);
 END;
 $$;
 
 REVOKE ALL ON FUNCTION marketplace.reserve_order_line_stock(uuid, uuid, integer)
   FROM PUBLIC, anonymous, authenticated;
-REVOKE ALL ON FUNCTION marketplace.release_order_line_stock(uuid)
+REVOKE ALL ON FUNCTION marketplace.restore_unconsumed_stock_hold(uuid,text,uuid),
+  marketplace.release_order_line_stock(uuid)
   FROM PUBLIC, anonymous, authenticated;
 
 COMMIT;

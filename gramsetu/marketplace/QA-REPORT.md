@@ -1,3 +1,9 @@
+## v2.2 M6 local pickup no-show closeout
+
+The disposable PostgreSQL 17 test closed two synthetic unclaimed pickups, one after proof expiry and one after reservation expiry. A concurrent retry returned the original closeout. A conflicting closeout rolled back without changing the stock balance. A live hold, an already-collected item, the wrong site or operator, and an unverified physical count did not release stock. The recalled lot remained recalled. The proposed flow changed neither order state nor refund count. This is local database evidence for the [closeout proposal](db/proposed/0023_assisted_pickup_no_show.sql). Staging and real site acceptance remain open.
+
+---
+
 ## v2.2 M6 local assisted pickup
 
 The disposable PostgreSQL 17 test rejected wrong site, recipient, proof and operator, along with a recalled lot and expired proof or hold. Two competing calls for the same valid handover returned one persisted result. The paired movement converted the hold to a dispatch without replenishing available stock. A later release attempt was rejected. Client roles had no access to the proof plan or completion function. This is local evidence for the [proposed workflow](db/proposed/0022_assisted_pickup_handover.sql). Proof issuance, cross-operator allocation and authenticated site acceptance remain open.

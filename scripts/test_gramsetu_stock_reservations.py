@@ -937,7 +937,7 @@ def exercise_assisted_pickup(db, connect):
     lot = db.execute("""INSERT INTO marketplace.inventory_lots
         (organisation_id,product_sku_id,inventory_location_id,lot_code,lot_status,
          quantity_received,quantity_available,expires_on)
-        VALUES (%s,%s,%s,'Synthetic pickup lot','AVAILABLE',3,3,current_date+30)
+        VALUES (%s,%s,%s,'Synthetic pickup lot','AVAILABLE',4,4,current_date+30)
         RETURNING id""", (seller,sku,location)).fetchone()[0]
     operator, outsider = uuid4(), uuid4()
     db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s),(%s)', (operator, outsider))
@@ -967,6 +967,7 @@ def exercise_assisted_pickup(db, connect):
     order, line, valid = prepare("PICKUP-VALID", "1"*64)
     _, _, expired_proof = prepare("PICKUP-EXPIRED-PROOF", "2"*64, expired_proof=True)
     _, _, expired_stock = prepare("PICKUP-EXPIRED-STOCK", "3"*64)
+    _, _, still_claimable = prepare("PICKUP-ACTIVE", "5"*64)
     db.execute("""UPDATE marketplace.stock_reservations SET held_until=clock_timestamp()-interval '1 sec' WHERE id=%s
         """, (expired_stock[1],))
     assert_rejected(db, handover, expired_proof, "55000", "assisted_pickup_hold_or_proof_expired")
@@ -1009,6 +1010,70 @@ def exercise_assisted_pickup(db, connect):
             has_function_privilege(%s,'marketplace.complete_assisted_pickup(uuid,uuid,uuid,uuid,uuid,text)','execute')
             """, (role,role)).fetchone() == (False,False)
     print("PASS: site-scoped pickup; wrong recipient, proof and expired holds blocked; concurrent handover once; no restock")
+    return lot, valid, expired_proof, expired_stock, still_claimable, outsider
+
+
+def exercise_assisted_pickup_no_show(db, connect, pickup_fixtures):
+    lot, consumed, expired_proof, expired_stock, still_claimable, outsider = pickup_fixtures
+    close = "SELECT * FROM marketplace.close_expired_assisted_pickup(%s,%s,%s,%s,%s,%s)"
+    pickup = "SELECT * FROM marketplace.complete_assisted_pickup(%s,%s,%s,%s,%s,%s)"
+    refunds_before = db.execute("SELECT count(*) FROM marketplace.refunds").fetchone()
+
+    def closeout(handover):
+        return (uuid4(), handover[1], handover[2], handover[4], True, "e"*64)
+
+    proof_closeout = closeout(expired_proof)
+    assert_rejected(db, close, closeout(still_claimable), "55000", "assisted_pickup_still_claimable")
+    assert_rejected(db, close, closeout(consumed), "55000", "assisted_pickup_already_collected")
+    assert_rejected(db, close, (*proof_closeout[:2],uuid4(),*proof_closeout[3:]),
+                    "42501", "assisted_pickup_operator_not_authorised")
+    assert_rejected(db, close, (*proof_closeout[:3],outsider,*proof_closeout[4:]),
+                    "42501", "assisted_pickup_operator_not_authorised")
+    assert_rejected(db, close, (*proof_closeout[:4],False,proof_closeout[-1]),
+                    "55000", "assisted_pickup_unclaimed_stock_unverified")
+
+    with (
+        connect(application_name="no-show-contender", autocommit=True) as contender,
+        connect(autocommit=True) as monitor,
+        ThreadPoolExecutor(max_workers=1) as executor,
+    ):
+        def replay():
+            return contender.execute(close, proof_closeout).fetchone()
+
+        with db.transaction():
+            closed = db.execute(close, proof_closeout).fetchone()
+            outcome = executor.submit(replay)
+            wait_for_transaction_lock(monitor, outcome, "no-show-contender")
+        assert outcome.result(timeout=5) == closed
+    assert closed[3] == "PROOF_EXPIRED"
+    assert_rejected(db, close, (uuid4(),*proof_closeout[1:]), "22023", "conflicting_assisted_pickup_closeout")
+    assert_rejected(db, pickup, expired_proof, "55000", "assisted_pickup_stock_not_ready")
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s", (lot,)).fetchone() == (1,)
+
+    stock_closeout = closeout(expired_stock)
+    assert_rejected(db, close, (proof_closeout[0],*stock_closeout[1:]), "22023", "conflicting_assisted_pickup_closeout")
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s", (lot,)).fetchone() == (1,)
+    db.execute("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s", (lot,))
+    assert db.execute(close, stock_closeout).fetchone()[3] == "STOCK_HOLD_EXPIRED"
+    assert db.execute("SELECT lot_status,quantity_available FROM marketplace.inventory_lots WHERE id=%s", (lot,)).fetchone() == (
+        "RECALLED", 2)
+    assert db.execute("""SELECT count(*), sum(movement.quantity_delta)
+        FROM marketplace.inventory_movements movement JOIN marketplace.stock_reservations stock ON stock.id=movement.reference_id
+        WHERE movement.reference_type='STOCK_RESERVATION' AND movement.movement_type='RELEASE'
+          AND stock.id IN (%s,%s) AND stock.release_reason='PICKUP_NO_SHOW' AND stock.consumed_at IS NULL
+        """, (expired_proof[1],expired_stock[1])).fetchone() == (2,2)
+    assert db.execute("SELECT count(*) FROM marketplace.refunds").fetchone() == refunds_before
+    assert db.execute("""SELECT count(*) FROM marketplace.orders
+        WHERE order_number IN ('PICKUP-EXPIRED-PROOF','PICKUP-EXPIRED-STOCK') AND order_status='PACKED'
+        """).fetchone() == (2,)
+    assert_rejected(db, "DELETE FROM marketplace.assisted_pickup_no_shows", (),
+                    "55000", "assisted_pickup_no_shows_is_append_only")
+    for role in ("anonymous","authenticated"):
+        assert db.execute("""SELECT has_table_privilege(%s,'marketplace.assisted_pickup_no_shows','select'),
+            has_function_privilege(%s,'marketplace.close_expired_assisted_pickup(uuid,uuid,uuid,uuid,boolean,text)','execute'),
+            has_function_privilege(%s,'marketplace.restore_unconsumed_stock_hold(uuid,text,uuid)','execute')
+            """, (role,role,role)).fetchone() == (False,False,False)
+    print("PASS: unclaimed pickup expiry and concurrent release once; consumed holds protected; recall remains active")
 
 
 def main():
@@ -1061,7 +1126,9 @@ def main():
         db.execute((DB_FILES / "proposed" / "0021_inventory_transfer_custody.sql").read_text(encoding="utf-8"))
         exercise_inventory_transfer(db, connect)
         db.execute((DB_FILES / "proposed" / "0022_assisted_pickup_handover.sql").read_text(encoding="utf-8"))
-        exercise_assisted_pickup(db, connect)
+        pickup_fixtures = exercise_assisted_pickup(db, connect)
+        db.execute((DB_FILES / "proposed" / "0023_assisted_pickup_no_show.sql").read_text(encoding="utf-8"))
+        exercise_assisted_pickup_no_show(db, connect, pickup_fixtures)
 
 
 if __name__ == "__main__":
