@@ -49,6 +49,14 @@ MP Tourism describes handwoven Dari and Kaleen at the Taru Shilp workshops in Ch
 
 Pass `--evidence gramsetu/discovery-geographic-evidence-v2.2.json` to the offline review queue builder to carry these references and count them separately from completed discovery reviews. The builder checks the supplied LGD snapshot and rejects district-only Village entries, uncertain or conflicting village mappings, and duplicate evidence. The full dry run produced four evidence rows, two with village activity, and zero completed reviews or changes to commerce. Four focused unit tests passed. Next, use the same evidence contract for other village candidates, keeping shared pointers, unmapped locations and completed reviews distinct.
 
+### M2 geographic search coverage
+
+The offline review queue now accepts `--coverage-reviews gramsetu/discovery-coverage-reviews-v2.2.json` alongside the existing `--evidence` argument. The report includes all 55 LGD district IDs and 57,502 village reference IDs, including the separately reported rural-inhabitant cohort of 52,219. Each location has an explicit or default pending status for the three marketplace collections and five Gaon Saathi demand groups. Two district IDs and two village IDs have at least one reviewed topic. The six topic reviews are limited to the documented official sources. A district search never counts for its villages, a village search never counts for its district, and overlapping collections never add a second location to the numerator. No Gaon Saathi demand review has yet been completed.
+
+A completed topic review records method, date, source and SHA-256. Evidence-found reviews require a matching geography, topic and source snapshot in the evidence file. Source unavailability and follow-up remain open. LGD mapping exceptions remain in the separate queue. These counts measure research progress and do not confer seller, SKU, stock or serviceability approval. Two dry runs matched, and ten focused coverage and evidence unit tests passed.
+
+The prior exact head `a317343f10943fb8323cfe5c05623a43182b9e72` passed 204 Chromium and six WebKit checks and completed image normalization with zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50331554477) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50331554448)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

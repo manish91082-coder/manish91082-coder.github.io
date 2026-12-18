@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from gramsetu_build_village_coverage import STATE_CODE, provenance, write_new_json
+from gramsetu_discovery_coverage import build_coverage
 
 
 def district_label(value):
@@ -71,7 +72,7 @@ def load_geographic_evidence(path, master, registry, locators):
     return evidence["records"]
 
 
-def build_review_queue(master_path, registry_path, catalogue_path, evidence_path=None):
+def build_review_queue(master_path, registry_path, catalogue_path, evidence_path=None, coverage_path=None):
     master, registry, catalogue = (
         json.loads(path.read_text(encoding="utf-8"))
         for path in (master_path, registry_path, catalogue_path)
@@ -122,7 +123,16 @@ def build_review_queue(master_path, registry_path, catalogue_path, evidence_path
     inputs = [master_path, registry_path, catalogue_path]
     if evidence_path:
         inputs.append(evidence_path)
-    return {
+    coverage = None
+    if coverage_path:
+        coverage_input = json.loads(coverage_path.read_text(encoding="utf-8"))
+        if coverage_input["lgd_snapshot_date"] != registry["snapshot"]["source_date"]:
+            raise ValueError("Coverage reviews must target the supplied LGD snapshot")
+        if any(not source_locator(row["source_url"]) for row in coverage_input["reviews"]):
+            raise ValueError("Coverage reviews require an HTTP(S) source URL")
+        coverage = build_coverage(master, registry, coverage_input["reviews"], evidence)
+        inputs.append(coverage_path)
+    report = {
         "schema_version": "gramsetu-mp-discovery-review/1.1",
         "snapshot": {
             "state_code": STATE_CODE,
@@ -144,6 +154,9 @@ def build_review_queue(master_path, registry_path, catalogue_path, evidence_path
         "lgd_mapping_exceptions": mapping_exceptions,
         "product_leads": reviews,
     }
+    if coverage is not None:
+        report["coverage"] = coverage
+    return report
 
 
 def main():
@@ -152,11 +165,14 @@ def main():
     parser.add_argument("--village-register", type=Path, required=True)
     parser.add_argument("--catalogue", type=Path, required=True)
     parser.add_argument("--evidence", type=Path)
+    parser.add_argument("--coverage-reviews", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
     try:
-        report = build_review_queue(args.master, args.village_register, args.catalogue, args.evidence)
+        report = build_review_queue(
+            args.master, args.village_register, args.catalogue, args.evidence, args.coverage_reviews,
+        )
         write_new_json(report, args.output)
     except (ValueError, FileExistsError) as error:
         parser.error(str(error))

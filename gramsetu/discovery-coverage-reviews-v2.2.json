@@ -1,0 +1,69 @@
+{
+  "lgd_snapshot_date": "07Dec2026",
+  "reviews": [
+    {
+      "lgd_district_code": "639",
+      "source_url": "https://alirajpur.nic.in/en/culinary-delight/daal-paniye/",
+      "snapshot_sha256": "e67a87961d338865da6a1770d0d04efaf588f824c81c6cdeed6572f926bc4bac",
+      "topic": "MP_FOOD",
+      "status": "EVIDENCE_FOUND",
+      "searched_on": "2026-12-18",
+      "method": "DIRECT_OFFICIAL_SOURCE_REVIEW_WITH_LGD_CROSS_CHECK",
+      "result_note": "The district describes Daal Paniye as a traditional meal in the Alirajpur region."
+    },
+    {
+      "lgd_district_code": "391",
+      "source_url": "https://invest.mp.gov.in/export-promotion/",
+      "snapshot_sha256": "e920bb8ea050da5dba33a9ea18211c9740819621f9d78b4981bcfaa587c6bbb3",
+      "topic": "MP_ARTS_HANDLOOM",
+      "status": "EVIDENCE_FOUND",
+      "searched_on": "2026-12-18",
+      "method": "DIRECT_OFFICIAL_SOURCE_REVIEW_WITH_LGD_CROSS_CHECK",
+      "result_note": "Invest MP identifies Chanderi Handloom as an Ashoknagar district specialty in its ODOP table."
+    },
+    {
+      "lgd_district_code": "391",
+      "lgd_village_code": "500197",
+      "source_url": "https://www.mptourism.com/destination-chanderi.php",
+      "snapshot_sha256": "648c0235444aba628f71099f9935e88142373b80f70cdfce1bf62fbb10dcb8d2",
+      "topic": "VILLAGE",
+      "status": "EVIDENCE_FOUND",
+      "searched_on": "2026-12-18",
+      "method": "DIRECT_OFFICIAL_SOURCE_REVIEW_WITH_LGD_CROSS_CHECK",
+      "result_note": "MP Tourism describes artisans in Pranpur village weaving Chanderi fabric and places the village four kilometres from Chanderi."
+    },
+    {
+      "lgd_district_code": "391",
+      "lgd_village_code": "500197",
+      "source_url": "https://www.mptourism.com/destination-chanderi.php",
+      "snapshot_sha256": "648c0235444aba628f71099f9935e88142373b80f70cdfce1bf62fbb10dcb8d2",
+      "topic": "MP_ARTS_HANDLOOM",
+      "status": "EVIDENCE_FOUND",
+      "searched_on": "2026-12-18",
+      "method": "DIRECT_OFFICIAL_SOURCE_REVIEW_WITH_LGD_CROSS_CHECK",
+      "result_note": "MP Tourism describes artisans in Pranpur village weaving Chanderi fabric and places the village four kilometres from Chanderi."
+    },
+    {
+      "lgd_district_code": "429",
+      "lgd_village_code": "501328",
+      "source_url": "https://www.mptourism.com/taru-shilp-shahdol-tribal-crafts-madhya-pradesh.html",
+      "snapshot_sha256": "3bc5cf23a0472ab334fd7f9f40cc87ce783a3981ebdbbaf44a175538527108c9",
+      "topic": "VILLAGE",
+      "status": "EVIDENCE_FOUND",
+      "searched_on": "2026-12-18",
+      "method": "DIRECT_OFFICIAL_SOURCE_REVIEW_WITH_LGD_CROSS_CHECK",
+      "result_note": "MP Tourism describes the Taru Shilp workshops and handwoven Dari and Kaleen in Chhatwai, Shahdol. The pinned LGD register spells the village Chatwai."
+    },
+    {
+      "lgd_district_code": "429",
+      "lgd_village_code": "501328",
+      "source_url": "https://www.mptourism.com/taru-shilp-shahdol-tribal-crafts-madhya-pradesh.html",
+      "snapshot_sha256": "3bc5cf23a0472ab334fd7f9f40cc87ce783a3981ebdbbaf44a175538527108c9",
+      "topic": "MP_ARTS_HANDLOOM",
+      "status": "EVIDENCE_FOUND",
+      "searched_on": "2026-12-18",
+      "method": "DIRECT_OFFICIAL_SOURCE_REVIEW_WITH_LGD_CROSS_CHECK",
+      "result_note": "MP Tourism describes the Taru Shilp workshops and handwoven Dari and Kaleen in Chhatwai, Shahdol. The pinned LGD register spells the village Chatwai."
+    }
+  ]
+}
