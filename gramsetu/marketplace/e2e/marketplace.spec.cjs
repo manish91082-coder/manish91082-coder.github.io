@@ -2167,6 +2167,74 @@ test("public application waits for the official MP master and populates Ujjain b
   await form.locator('[name="subdistrict"]').selectOption({index:1});
 });
 
+test("staging producer adds only reviewed on-device Hindi transcript to the draft", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__gsRegistrationDraftTestScope = "voice-draft-test";
+    window.__gsRegistrationDraftTestEmail = "voice@example.invalid";
+    window.SpeechRecognition = class {
+      static async available(options) {
+        window.voiceAvailabilityQuery = options;
+        return window.voicePackReady ? "available" : "downloadable";
+      }
+      get processLocally() { return this.local; }
+      set processLocally(value) { this.local = value; }
+      start() {
+        window.voiceRecognizer = this;
+        window.voiceAttempts = (window.voiceAttempts || 0) + 1;
+      }
+      abort() { this.aborted = true; }
+    };
+  });
+
+  await page.goto("./?gs_backend=staging#/apply/producer");
+  const form = page.locator('form[data-gs-registration="producer"]');
+  await page.locator("[data-gs-demo-fill-all]").click();
+  await form.locator("[data-gs-reg-next]").click();
+  await form.locator("[data-gs-reg-next]").click();
+  await form.locator("[data-gs-reg-next]").click();
+  await expect(form).toHaveAttribute("data-current-step", "4");
+  const examples = form.locator('[name="product_examples"]');
+  const panel = form.locator("[data-gs-reg-voice]");
+  const transcript = panel.locator("textarea");
+  const start = panel.getByRole("button", { name: "हिंदी में बोलें" });
+
+  await examples.fill("काल्पनिक मूल उदाहरण");
+  await start.click();
+  await expect(panel.getByRole("status")).toContainText("भाषा पैक");
+  expect(await page.evaluate(() => window.voiceRecognizer)).toBeUndefined();
+  await expect(examples).toHaveValue("काल्पनिक मूल उदाहरण");
+
+  await page.evaluate(() => { window.voicePackReady = true; });
+  await start.click();
+  await expect.poll(() => page.evaluate(() => ({
+    local: window.voiceRecognizer?.processLocally,
+    lang: window.voiceRecognizer?.lang,
+    check: window.voiceAvailabilityQuery,
+  }))).toEqual({ local: true, lang: "hi-IN", check: { langs: ["hi-IN"], processLocally: true } });
+  await page.evaluate(() => {
+    window.voiceRecognizer.onresult({ resultIndex: 0, results: [[{ transcript: "असमीक्षित परीक्षण बुनाई" }]] });
+    window.voiceRecognizer.onend();
+  });
+  await expect(transcript).toHaveValue("असमीक्षित परीक्षण बुनाई");
+  await expect(examples).toHaveValue("काल्पनिक मूल उदाहरण");
+  await expect.poll(() => page.evaluate(() => JSON.stringify(localStorage).includes("असमीक्षित"))).toBe(false);
+  await transcript.fill("सुधारा हुआ बुनाई उदाहरण");
+  await panel.getByRole("button", { name: "उदाहरण में जोड़ें" }).click();
+  await expect(examples).toHaveValue("काल्पनिक मूल उदाहरण\nसुधारा हुआ बुनाई उदाहरण");
+  await expect(examples).toBeFocused();
+  await expect(transcript).toBeHidden();
+
+  await start.click();
+  await expect.poll(() => page.evaluate(() => window.voiceAttempts)).toBe(2);
+  await form.locator("[data-gs-reg-prev]").click();
+  await expect(form).toHaveAttribute("data-current-step", "3");
+  await page.evaluate(() => {
+    window.voiceRecognizer.onresult({ resultIndex: 0, results: [[{ transcript: "देर से आया टेक्स्ट" }]] });
+  });
+  expect(await page.evaluate(() => window.voiceRecognizer.aborted)).toBe(true);
+  await expect(examples).toHaveValue("काल्पनिक मूल उदाहरण\nसुधारा हुआ बुनाई उदाहरण");
+});
+
 test("staging registration drafts autosave per account, restore step state, and demo-fill without accepting consent", async ({ page }) => {
   await page.addInitScript(() => {
     window.__gsRegistrationDraftTestScope = "playwright-staging-user";

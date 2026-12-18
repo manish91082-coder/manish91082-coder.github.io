@@ -1,3 +1,11 @@
+## v2.2 staging Hindi voice draft
+
+Producer staging has a local-only Hindi voice input for product examples. The app checks whether the device can use `hi-IN` locally and retains typing when the device cannot. It does not download a language pack or fall back to remote speech recognition. The editable transcript is temporary until the applicant chooses to append it to the existing field; submission and consent remain separate. Account changes, route/step changes, hidden pages and form removal cancel capture and discard pending text.
+
+Four targeted local Playwright cases passed on Chromium desktop and mobile emulation, covering mocked on-device Hindi availability, missing language pack, reviewed transcript, ignoring a late result and existing account draft restore. The environment's real Chrome reported a downloadable Hindi pack. Real-microphone recognition, Hindi/Hinglish language accuracy, physical-device accessibility and photo/OCR integration remain open. Offline Tesseract recognized the text in a full synthetic Hindi sample, while the cropped sample showed why the user must review extracted values.
+
+---
+
 ## v2.2 registration master loading test
 
 The [Browser QA run](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50329249895) for `6d4b1813b3e9354b0872a32abe5ab151694815eb` reported 203 Chromium passes, one mobile Chromium case that passed on retry, and six WebKit passes. The flaky case used a 900 ms timer during the loading assertions. The test now holds the LGD response until it checks that the loading state is visible and the form is absent, then releases the response and checks the Ujjain choices. Local system Chromium passed four desktop and four mobile-emulated repeats without retries. The registration implementation is unchanged. [Exact-SKU image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50329249805) succeeded with zero public image publications.

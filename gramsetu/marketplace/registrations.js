@@ -318,6 +318,104 @@ function locationStep(kind, districts) {
     '<div class="gs-reg-full gs-reg-note">जिला और locality चयन से serviceability, territory allocation या उत्पाद की origin verification अपने आप प्रमाणित नहीं होती। इस UI preview में वास्तविक निजी पता न भरें।</div>';
 }
 
+let activeRegistrationVoice = null;
+
+function renderRegistrationVoice() {
+  if (!isRegistrationDraftMode()) return "";
+  return '<div class="gs-reg-field" data-gs-reg-voice>' +
+    '<small>बोलकर केवल काल्पनिक उत्पाद उदाहरण दें। आवाज़ की पहचान इसी डिवाइस पर होगी।</small>' +
+    '<button type="button" class="gs-action" data-gs-voice-start>हिंदी में बोलें</button>' +
+    '<small role="status" data-gs-voice-status></small>' +
+    '<div class="gs-reg-field" data-gs-voice-review hidden>' +
+    '<label for="gs-reg-voice-transcript">बोले हुए शब्द जाँचें या सुधारें</label>' +
+    '<textarea id="gs-reg-voice-transcript" rows="2" maxlength="1400"></textarea>' +
+    '<button type="button" class="gs-action" data-gs-voice-apply>उदाहरण में जोड़ें</button>' +
+    '</div><button type="button" class="gs-action" data-gs-voice-cancel hidden>रद्द करें</button></div>';
+}
+
+function clearRegistrationVoice() {
+  const attempt = activeRegistrationVoice;
+  if (!attempt) return;
+  activeRegistrationVoice = null;
+  attempt.panel.querySelector("textarea").value = "";
+  attempt.panel.querySelector("[data-gs-voice-review]").hidden = true;
+  attempt.panel.querySelector("[data-gs-voice-start]").disabled = false;
+  attempt.panel.querySelector("[data-gs-voice-cancel]").hidden = true;
+  attempt.panel.querySelector("[data-gs-voice-status]").textContent = "";
+  if (attempt.recognizer) attempt.recognizer.abort();
+}
+
+function registrationVoiceIsCurrent(attempt) {
+  return activeRegistrationVoice === attempt && attempt.panel.isConnected &&
+    attempt.owner === stagingDraftUserId() && !attempt.panel.closest("[data-gs-reg-step-panel]").hidden;
+}
+
+async function startRegistrationVoice(panel) {
+  clearRegistrationVoice();
+  const status = panel.querySelector("[data-gs-voice-status]");
+  const owner = stagingDraftUserId();
+  if (!owner) {
+    status.textContent = "पहले staging test खाते में साइन इन करें।";
+    return;
+  }
+  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Speech || typeof Speech.available !== "function" || !("processLocally" in Speech.prototype)) {
+    status.textContent = "इस ब्राउज़र में स्थानीय हिंदी पहचान उपलब्ध नहीं है। उदाहरण टाइप करें।";
+    return;
+  }
+
+  const attempt = {panel, owner, recognizer: null};
+  activeRegistrationVoice = attempt;
+  const start = panel.querySelector("[data-gs-voice-start]");
+  const cancel = panel.querySelector("[data-gs-voice-cancel]");
+  start.disabled = true;
+  cancel.hidden = false;
+  status.textContent = "डिवाइस पर हिंदी पहचान जाँच रहे हैं…";
+  try {
+    const available = await Speech.available({langs: ["hi-IN"], processLocally: true});
+    if (!registrationVoiceIsCurrent(attempt)) return;
+    if (available !== "available") {
+      clearRegistrationVoice();
+      status.textContent = "हिंदी भाषा पैक इस डिवाइस पर तैयार नहीं है। उदाहरण टाइप करें।";
+      return;
+    }
+    const recognizer = new Speech();
+    attempt.recognizer = recognizer;
+    recognizer.lang = "hi-IN";
+    recognizer.processLocally = true;
+    recognizer.onresult = event => {
+      if (!registrationVoiceIsCurrent(attempt)) return;
+      const transcript = event.results[event.resultIndex][0].transcript.trim();
+      if (!transcript) return;
+      panel.querySelector("textarea").value = transcript.slice(0, 1400);
+      panel.querySelector("[data-gs-voice-review]").hidden = false;
+      status.textContent = "टेक्स्ट जाँचें, फिर उदाहरण में जोड़ें।";
+    };
+    recognizer.onerror = () => {
+      if (!registrationVoiceIsCurrent(attempt)) return;
+      attempt.recognizer = null;
+      clearRegistrationVoice();
+      status.textContent = "आवाज़ पहचानी नहीं गई। फिर कोशिश करें या उदाहरण टाइप करें।";
+    };
+    recognizer.onend = () => {
+      if (!registrationVoiceIsCurrent(attempt)) return;
+      attempt.recognizer = null;
+      start.disabled = false;
+      if (panel.querySelector("[data-gs-voice-review]").hidden) {
+        status.textContent = "कोई टेक्स्ट नहीं मिला। फिर कोशिश करें या उदाहरण टाइप करें।";
+        cancel.hidden = true;
+        activeRegistrationVoice = null;
+      }
+    };
+    status.textContent = "अब बोलें।";
+    recognizer.start();
+  } catch (error) {
+    if (!registrationVoiceIsCurrent(attempt)) return;
+    clearRegistrationVoice();
+    status.textContent = "आवाज़ की सुविधा चालू नहीं हुई। उदाहरण टाइप करें।";
+  }
+}
+
 function operatingStep(kind, districts) {
   if (kind === "producer") {
     return field("उत्पादक का प्रकार", "producer_type", "select", PRODUCER_TYPES, "", true) +
@@ -328,6 +426,7 @@ function operatingStep(kind, districts) {
       ], true, "अपने वास्तविक उत्पाद वर्ग चुनें।") +
       choiceGroup("आप कौन-से काम वास्तव में करते हैं?", "activity_types", ACTIVITIES, true, "जो काम खुद नहीं करते, उसे न चुनें।") +
       field("उत्पाद / फसल / कारीगरी के उदाहरण", "product_examples", "textarea", null, "एक या अधिक उत्पाद के नाम और प्रकार", true, 'maxlength="1400"') +
+      renderRegistrationVoice() +
       field("मुख्य उत्पादों का विस्तृत विवरण", "primary_products", "textarea", null, "किस्म, सामग्री, पैक size और मुख्य विशेषता; कोई अप्रमाणित दावा नहीं", true, 'maxlength="1800"') +
       field("उत्पादन प्रक्रिया का सार", "production_summary", "textarea", null, "कैसे उगाते / बनाते / प्रोसेस / पैक करते हैं?", true, 'maxlength="1800"') +
       field("उत्पाद तस्वीर / content अधिकार स्थिति", "photo_rights", "select", [["OWNED","मेरी / हमारी बनाई तस्वीर"],["LICENSED","लिखित अनुमति / licence है"],["NEED_PERMISSION","अनुमति लेना बाकी है"],["NOT_READY","तस्वीर अभी तैयार नहीं"]], "", true) +
@@ -573,6 +672,7 @@ function showStep(form, step, options) {
   options = options || {};
   var max = form.querySelectorAll("[data-gs-reg-step-panel]").length;
   var current = Math.max(1, Math.min(max, step));
+  if (form.getAttribute("data-current-step") !== String(current)) clearRegistrationVoice();
   form.setAttribute("data-current-step", String(current));
   form.querySelectorAll("[data-gs-reg-step-panel]").forEach(function (panel) {
     panel.hidden = Number(panel.getAttribute("data-gs-reg-step-panel")) !== current;
@@ -885,6 +985,7 @@ function setFormSessionDefaults(form) {
 }
 function clearVisibleStagingForm(form) {
   if (!form) return;
+  clearRegistrationVoice();
   form._gsRestoringDraft = true;
   window.clearTimeout(form._gsDraftSaveTimer);
   form._gsDraftSaveTimer = null;
@@ -995,6 +1096,7 @@ function observeStagingRegistrationForms() {
   if (window.__gsStagingDraftObserverBound || !document.documentElement) return;
   window.__gsStagingDraftObserverBound = true;
   var observer = new MutationObserver(function(records) {
+    if (activeRegistrationVoice && !registrationVoiceIsCurrent(activeRegistrationVoice)) clearRegistrationVoice();
     records.forEach(function(record) {
       record.addedNodes.forEach(function(node) {
         if (!node || node.nodeType !== 1) return;
@@ -1186,7 +1288,43 @@ export function initRegistrationInteractions() {
   if (window.__gsRegistrationEventsBound) return;
   window.__gsRegistrationEventsBound = true;
 
-  if (isRegistrationDraftMode()) observeStagingRegistrationForms();
+  if (isRegistrationDraftMode()) {
+    observeStagingRegistrationForms();
+    window.addEventListener("hashchange", clearRegistrationVoice);
+    window.addEventListener("pagehide", clearRegistrationVoice);
+    window.addEventListener("gramsetu:staging-session-changed", function() {
+      if (activeRegistrationVoice && activeRegistrationVoice.owner !== stagingDraftUserId()) clearRegistrationVoice();
+    });
+    document.addEventListener("visibilitychange", function() {
+      if (document.hidden) clearRegistrationVoice();
+    });
+    document.addEventListener("click", function(event) {
+      const button = event.target.closest("[data-gs-voice-start], [data-gs-voice-cancel], [data-gs-voice-apply]");
+      const panel = button && button.closest("[data-gs-reg-voice]");
+      if (!panel) return;
+      if (button.hasAttribute("data-gs-voice-start")) {
+        startRegistrationVoice(panel);
+      } else if (button.hasAttribute("data-gs-voice-cancel")) {
+        clearRegistrationVoice();
+        panel.querySelector("[data-gs-voice-start]").focus();
+      } else if (activeRegistrationVoice?.panel === panel && registrationVoiceIsCurrent(activeRegistrationVoice)) {
+        const field = panel.closest("form").elements.namedItem("product_examples");
+        const transcript = panel.querySelector("textarea").value.trim();
+        if (!transcript) return;
+        const joined = [field.value.trimEnd(), transcript].filter(Boolean).join("\n");
+        const status = panel.querySelector("[data-gs-voice-status]");
+        if (joined.length > field.maxLength) {
+          status.textContent = "टेक्स्ट छोटा करें, फिर उदाहरण में जोड़ें।";
+          return;
+        }
+        field.value = joined;
+        clearRegistrationVoice();
+        status.textContent = "टेक्स्ट उदाहरण में जोड़ दिया गया।";
+        field.dispatchEvent(new Event("input", {bubbles: true}));
+        field.focus();
+      }
+    });
+  }
 
   if (isBackendStagingEnabled()) {
     refreshStagingSession();

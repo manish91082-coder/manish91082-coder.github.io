@@ -65,6 +65,12 @@ Pass `--demand-evidence gramsetu/discovery-gaon-saathi-evidence-v2.2.json` toget
 
 The prior exact head `4ad644c07a3a24c0aae13152fc76a5a588d12e6b` passed 204 Chromium and six WebKit tests. Image normalization completed with zero public image publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50339047260) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50339047275)
 
+### M3 Producer Hindi draft input
+
+The Producer staging form now checks for local Hindi speech, shows an editable transcript and adds it to the existing product examples only when the applicant confirms that action. Unsupported devices retain manual entry. Capture is cancelled on account change, step or route change, visibility loss and form removal. The local enabler uses `processLocally` with `hi-IN` and a ready language pack. Shared-device draft scope and final consent are unchanged. Four desktop/mobile-emulated checks passed with a mocked recognizer. Real-device microphone and OCR acceptance remain separate. [QA report](marketplace/QA-REPORT.md#v22-staging-hindi-voice-draft)
+
+The preceding exact head `8d1ee32cb50ed517a0d249286959381907bdc18a` passed 204 Chromium and six WebKit checks and completed image normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50341500002) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50341500014)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026
