@@ -21,6 +21,59 @@ function rpc(name, args = {}) {
   return callFixtureRpc(fixtureFlag, "__support_triage_fixture__", name, args);
 }
 
+const notificationReasons = {
+  RETRY_LIMIT_REACHED: "दोबारा प्रयास की सीमा पूरी हुई",
+  PERMANENT_FAILURE: "स्थायी त्रुटि दर्ज हुई",
+  OUTCOME_UNKNOWN: "नतीजे की पुष्टि बाकी है"
+};
+const notificationChannels = { EMAIL: "ईमेल", SMS: "एसएमएस" };
+const reviewTime = new Intl.DateTimeFormat("hi-IN", {
+  dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata"
+});
+
+function mountNotificationReview(host) {
+  const panel = host.querySelector("[data-gs-notification-review]");
+  const refresh = panel.querySelector("button");
+  const status = panel.querySelector('[role="status"]');
+  const list = panel.querySelector("ul");
+
+  async function load() {
+    if (refresh.disabled) return;
+    refresh.disabled = true;
+    list.replaceChildren();
+    status.textContent = "समीक्षा सूची लोड हो रही है…";
+    try {
+      const rows = await rpc("support_notification_simulation_review_queue", { p_limit: 20 });
+      if (!Array.isArray(rows) || rows.some(row => !row ||
+        typeof row.support_ticket_id !== "string" ||
+        !Object.hasOwn(notificationReasons, row.reason) || !Object.hasOwn(notificationChannels, row.channel) ||
+        typeof row.created_at !== "string" || !Number.isFinite(Date.parse(row.created_at)))) {
+        throw new Error("Invalid simulated notification review");
+      }
+      if (!host.isConnected) return;
+      for (const row of rows) {
+        const item = document.createElement("li");
+        const reason = document.createElement("strong");
+        reason.textContent = notificationReasons[row.reason];
+        const details = document.createElement("p");
+        details.textContent = `टिकट ${row.support_ticket_id} · ${notificationChannels[row.channel]} · ${reviewTime.format(new Date(row.created_at))}`;
+        item.append(reason, details);
+        list.append(item);
+      }
+      status.textContent = rows.length ? "" : "समीक्षा के लिए कोई परीक्षण सूचना नहीं है।";
+    } catch (error) {
+      if (host.isConnected) status.textContent = error.status === 403
+        ? "इस खाते को सूचना समीक्षा सूची की अनुमति नहीं है।"
+        : "सूचना समीक्षा सूची उपलब्ध नहीं है। फिर से लोड करें।";
+    } finally {
+      refresh.disabled = false;
+    }
+  }
+
+  panel.addEventListener("toggle", () => { if (panel.open) load(); });
+  refresh.addEventListener("click", load);
+}
+
 export function mountSupportTriageFixture(host) {
   host.classList.add("gs-card", "gs-assisted-request");
   host.innerHTML = `
@@ -30,6 +83,13 @@ export function mountSupportTriageFixture(host) {
     <div data-gs-support-controls hidden>
       <button class="gs-action" type="button" data-action="support-triage-refresh">कतार फिर लोड करें</button>
       <div class="gs-grid" data-gs-support-queue></div>
+      <details class="gs-card" data-gs-notification-review>
+        <summary>परीक्षण सूचनाओं की समीक्षा</summary>
+        <p class="gs-form-note">सिर्फ़ समीक्षा के लिए दर्ज परीक्षण नतीजे।</p>
+        <button class="gs-action" type="button" data-action="support-notification-review-refresh">समीक्षा सूची फिर लोड करें</button>
+        <p role="status"></p>
+        <ul aria-label="समीक्षा के लिए परीक्षण सूचनाएँ"></ul>
+      </details>
     </div>`;
 
   const status = host.querySelector("[data-gs-support-status]");
@@ -169,6 +229,7 @@ export function mountSupportTriageFixture(host) {
       return;
     }
     account = session;
+    mountNotificationReview(host);
     controls.hidden = false;
     refresh.click();
   }).catch(() => {

@@ -263,6 +263,14 @@ The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py
 
 Prior exact head `f79fcecb63d3ff2ec8deeb7df31776fb45a55b56` passed 214 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50401426890) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50401426926)
 
+### M7 Hindi notification escalation review
+
+The [loopback-only Operations fixture](marketplace/support-triage-fixture.js) displays ticket reference, simulated channel, time and a Hindi reason for staff review. It covers the retry limit, permanent failures and unknown outcomes. It reads the scoped synthetic queue. It renders only those fields and offers a refresh action.
+
+Desktop and mobile-emulated Chromium tested all three reasons, keyboard disclosure, denied queue access, account switching with a delayed prior reply and absence of send actions. This remains synthetic browser evidence. Actual staging and provider acceptance are open. The next independent M8 increment is to run the disposable PostgreSQL regression automatically in source CI so database evidence is tied to each tested build.
+
+Prior exact head `92279ef09e4c13fdde22141421e06018d26d594b` passed 214 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50403278764) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50403278744)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

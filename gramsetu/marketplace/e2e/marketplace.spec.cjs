@@ -4301,3 +4301,83 @@ test("local Hindi support triage handles scoped claims, retries and a stale queu
   await page.goto("./#/workspace/ops/orders");
   await expect(panel).toHaveCount(0);
 });
+
+test("Hindi Operations shows synthetic notification escalation reasons without send controls", async ({ page }) => {
+  const agent = { user_id: "support-agent", role: "SUPPORT" };
+  const other = { user_id: "second-support-agent", role: "SUPPORT" };
+  const requester = { user_id: "requester", role: "CUSTOMER" };
+  const rows = [
+    { support_ticket_id: "SYNTHETIC-701", channel: "EMAIL", reason: "RETRY_LIMIT_REACHED" },
+    { support_ticket_id: "SYNTHETIC-702", channel: "SMS", reason: "PERMANENT_FAILURE" },
+    { support_ticket_id: "SYNTHETIC-703", channel: "EMAIL", reason: "OUTCOME_UNKNOWN" }
+  ].map(row => ({ ...row, created_at: "2026-12-18T08:00:00Z", recipient: "sample-only@example.invalid" }));
+  const methods = [];
+  let account = agent;
+  let deny = false;
+  let delay = false;
+  let releaseDelayed;
+  let signalArrival;
+  const delayedRequest = new Promise(resolve => { signalArrival = resolve; });
+  const waitForRelease = new Promise(resolve => { releaseDelayed = resolve; });
+
+  await page.route("**/__support_triage_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").pop();
+    methods.push(name);
+    if (name === "session") return route.fulfill({ json: account });
+    if (name === "support_triage_queue") return route.fulfill({ json: [] });
+    if (name !== "support_notification_simulation_review_queue" || deny) {
+      return route.fulfill({ status: 403, json: {} });
+    }
+    expect(route.request().postDataJSON()).toEqual({ p_limit: 20 });
+    const actor = account;
+    if (actor === agent && delay) {
+      signalArrival();
+      await waitForRelease;
+    }
+    return route.fulfill({ json: actor === agent ? rows : [] });
+  });
+
+  await page.goto("./?gs_support_triage=fixture#/workspace/ops/orders");
+  const fixture = page.locator("[data-gs-support-triage-fixture]");
+  const review = fixture.locator("[data-gs-notification-review]");
+  const disclosure = review.locator("summary");
+  const list = review.getByRole("list", { name: "समीक्षा के लिए परीक्षण सूचनाएँ" });
+  const status = review.getByRole("status");
+  const refresh = review.getByRole("button", { name: "समीक्षा सूची फिर लोड करें" });
+  const switchTo = async actor => {
+    account = actor;
+    await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  };
+
+  await disclosure.press("Enter");
+  await expect(list.getByRole("listitem")).toHaveCount(3);
+  await expect(list.getByRole("listitem").nth(0)).toContainText("दोबारा प्रयास की सीमा पूरी हुई");
+  await expect(list.getByRole("listitem").nth(1)).toContainText("स्थायी त्रुटि दर्ज हुई");
+  await expect(list.getByRole("listitem").nth(2)).toContainText("नतीजे की पुष्टि बाकी है");
+  await expect(list.getByRole("listitem").nth(1)).toContainText(/SYNTHETIC-702.*एसएमएस/);
+  await expect(review.getByText("sample-only@example.invalid", { exact: false })).toHaveCount(0);
+  await expect(review.getByRole("button")).toHaveCount(1);
+
+  deny = true;
+  await refresh.click();
+  await expect(status).toHaveText("इस खाते को सूचना समीक्षा सूची की अनुमति नहीं है।");
+  await expect(list.getByRole("listitem")).toHaveCount(0);
+
+  deny = false;
+  delay = true;
+  await refresh.click();
+  await delayedRequest;
+  try {
+    await switchTo(other);
+    await expect(review).not.toHaveAttribute("open","");
+    await disclosure.click();
+    await expect(status).toHaveText("समीक्षा के लिए कोई परीक्षण सूचना नहीं है।");
+  } finally {
+    releaseDelayed();
+  }
+  await expect(list.getByRole("listitem")).toHaveCount(0);
+  await switchTo(requester);
+  await expect(review).toBeHidden();
+  await expect(fixture.getByRole("status")).toHaveText("यह कतार केवल अधिकृत सहायता खाते के लिए है।");
+  expect(methods.every(name => ["session","support_triage_queue","support_notification_simulation_review_queue"].includes(name))).toBe(true);
+});

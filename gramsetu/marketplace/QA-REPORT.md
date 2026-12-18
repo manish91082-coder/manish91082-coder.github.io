@@ -1,3 +1,9 @@
+## v2.2 M7 local Hindi notification escalation review
+
+Four local Chromium checks passed on desktop and mobile emulation. The new Operations fixture displayed Hindi retry-limit, permanent-error and unknown-outcome reasons. It cleared denied rows and ignored a delayed reply after account switching. It exposed no recipient address and offered only read refresh. The existing Hindi support triage fixture also passed. This is mocked browser evidence. Real providers, notification sending and hosted activation remain disabled.
+
+---
+
 ## v2.2 M7 local notification failure simulation
 
 The disposable PostgreSQL 17 regression checked simulated one- and five-minute backoff, the three-attempt cap, exact concurrent retry, withdrawal before retry and escalation of permanent or unknown outcomes. The review queue exposed escalations only to assigned support staff and operations administrators. No outbox record or provider connection was used. This is local evidence for the [simulation proposal](db/proposed/0029_support_notification_failure_simulation.sql).
