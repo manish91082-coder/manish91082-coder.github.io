@@ -1076,6 +1076,89 @@ def exercise_assisted_pickup_no_show(db, connect, pickup_fixtures):
     print("PASS: unclaimed pickup expiry and concurrent release once; consumed holds protected; recall remains active")
 
 
+def exercise_partner_pickup_allocation(db, connect):
+    allocate = "SELECT * FROM marketplace.allocate_partner_pickup(%s,%s,%s,%s,%s,%s,%s,%s,%s)"
+    complete = "SELECT * FROM marketplace.complete_assisted_pickup(%s,%s,%s,%s,%s,%s)"
+    seller, sku, listing, customer = db.execute("""SELECT o.seller_organisation_id,line.product_sku_id,
+        line.seller_listing_id,o.customer_profile_id FROM marketplace.orders o
+        JOIN marketplace.order_lines line ON line.order_id = o.id WHERE o.order_number='TEST-4'
+        """).fetchone()
+    location, custodian = db.execute("""SELECT id,organisation_id FROM marketplace.inventory_locations
+        WHERE location_name='Synthetic return counter'""").fetchone()
+    partner = db.execute("""SELECT id FROM marketplace.partner_profiles WHERE organisation_id=%s
+        AND partner_type='COLLECTION' AND capability_status='ACTIVE' ORDER BY id LIMIT 1""", (custodian,)).fetchone()[0]
+    operator, outsider = uuid4(), uuid4()
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s),(%s)', (operator,outsider))
+    db.execute("""INSERT INTO marketplace.organisation_members (organisation_id,user_id,member_role,membership_status)
+        VALUES (%s,%s,'PARTNER_OPERATOR','ACTIVE')""", (custodian,operator))
+    lot = db.execute("""INSERT INTO marketplace.inventory_lots
+        (organisation_id,product_sku_id,inventory_location_id,lot_code,lot_status,quantity_received,quantity_available,expires_on)
+        VALUES (%s,%s,%s,'Synthetic Gaon Saathi pickup lot','AVAILABLE',1,1,current_date+30) RETURNING id
+        """, (seller,sku,location)).fetchone()[0]
+    approval = db.execute("""INSERT INTO marketplace.partner_pickup_site_approvals
+        (seller_organisation_id,product_sku_id,pickup_location_id,pickup_partner_id)
+        VALUES (%s,%s,%s,%s) RETURNING id""", (seller,sku,location,partner)).fetchone()[0]
+    deadline = datetime.now(timezone.utc) + timedelta(minutes=15)
+
+    def request(label, checksum):
+        order = db.execute("""INSERT INTO marketplace.orders
+            (order_number,customer_profile_id,seller_organisation_id,delivery_address_snapshot,
+             subtotal,grand_total,idempotency_key)
+            VALUES (%s,%s,%s,'{}',12,12,%s) RETURNING id""", (label,customer,seller,label)).fetchone()[0]
+        line = db.execute("""INSERT INTO marketplace.order_lines
+            (order_id,product_sku_id,seller_listing_id,product_name_snapshot,sku_code_snapshot,quantity,unit_price_snapshot,line_total)
+            VALUES (%s,%s,%s,'Synthetic pickup item','SYNTHETIC-PARTNER-PICKUP',1,12,12)
+            RETURNING id""", (order,sku,listing)).fetchone()[0]
+        assignment = db.execute("""INSERT INTO marketplace.partner_assignments
+            (partner_profile_id,order_id,assignment_type,assignment_status)
+            VALUES (%s,%s,'PICKUP','ACCEPTED') RETURNING id""", (partner,order)).fetchone()[0]
+        return order, (line,lot,approval,assignment,location,operator,checksum,deadline,10)
+
+    first_order, first = request("PARTNER-PICKUP-WINNER", "6"*64)
+    _, second = request("PARTNER-PICKUP-CONTENDER", "7"*64)
+    assert_rejected(db, RESERVE, (first[0],lot,10), "55000", "stock_unavailable_or_lot_ineligible")
+    assert_rejected(db, allocate, first, "55000", "partner_pickup_site_not_approved")
+    db.execute("UPDATE marketplace.partner_pickup_site_approvals SET approval_status='VERIFIED' WHERE id=%s", (approval,))
+    assert_rejected(db, allocate, (*first[:5],outsider,*first[6:]), "42501", "assisted_pickup_operator_not_authorised")
+    assert_rejected(db, allocate, (*first[:3],second[3],*first[4:]), "55000", "partner_pickup_site_not_approved")
+    assert_rejected(db, allocate, (*first[:7],deadline-timedelta(hours=1),10), "55000", "partner_pickup_proof_expired")
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s", (lot,)).fetchone() == (1,)
+
+    with (
+        connect(application_name="partner-pickup-contender", autocommit=True) as contender,
+        connect(autocommit=True) as monitor,
+        ThreadPoolExecutor(max_workers=1) as executor,
+    ):
+        with db.transaction():
+            plan = db.execute(allocate, first).fetchone()
+            outcome = executor.submit(assert_rejected, contender, allocate, second,
+                                      "55000", "stock_unavailable_or_lot_ineligible")
+            wait_for_transaction_lock(monitor, outcome, "partner-pickup-contender")
+        outcome.result(timeout=5)
+
+    assert db.execute(allocate, first).fetchone() == plan
+    assert_rejected(db, allocate, (*first[:6],"8"*64,*first[7:]), "22023", "conflicting_partner_pickup_allocation")
+    assert_rejected(db, RESERVE, (first[0],lot,10), "22023", "stock_hold_replay_mismatch")
+    assert db.execute("SELECT count(*) FROM marketplace.stock_reservations WHERE order_line_id=%s", (second[0],)).fetchone() == (0,)
+    assert db.execute("SELECT organisation_id,quantity_available FROM marketplace.inventory_lots WHERE id=%s",
+                      (lot,)).fetchone() == (seller,0)
+
+    db.execute("UPDATE marketplace.orders SET order_status='PACKED' WHERE id=%s", (first_order,))
+    handover = (uuid4(),plan[0],location,customer,operator,first[6])
+    db.execute("UPDATE marketplace.partner_pickup_site_approvals SET approval_status='SUSPENDED' WHERE id=%s", (approval,))
+    assert_rejected(db, complete, handover, "55000", "partner_pickup_site_not_approved")
+    db.execute("UPDATE marketplace.partner_pickup_site_approvals SET approval_status='VERIFIED' WHERE id=%s", (approval,))
+    assert db.execute(complete, handover).fetchone()[1] == handover[0]
+    assert db.execute("SELECT organisation_id,quantity_available FROM marketplace.inventory_lots WHERE id=%s",
+                      (lot,)).fetchone() == (seller,0)
+    for role in ("anonymous","authenticated"):
+        assert db.execute("""SELECT has_table_privilege(%s,'marketplace.partner_pickup_site_approvals','select'),
+            has_function_privilege(%s,'marketplace.reserve_order_line_stock_at_location(uuid,uuid,integer,uuid)','execute'),
+            has_function_privilege(%s,'marketplace.allocate_partner_pickup(uuid,uuid,uuid,uuid,uuid,uuid,text,timestamptz,integer)','execute')
+            """, (role,role,role)).fetchone() == (False,False,False)
+    print("PASS: partner-site and owner scope, canonical last-unit lock, stable replay, suspended handover gate")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -1129,6 +1212,8 @@ def main():
         pickup_fixtures = exercise_assisted_pickup(db, connect)
         db.execute((DB_FILES / "proposed" / "0023_assisted_pickup_no_show.sql").read_text(encoding="utf-8"))
         exercise_assisted_pickup_no_show(db, connect, pickup_fixtures)
+        db.execute((DB_FILES / "proposed" / "0024_partner_pickup_allocation.sql").read_text(encoding="utf-8"))
+        exercise_partner_pickup_allocation(db, connect)
 
 
 if __name__ == "__main__":

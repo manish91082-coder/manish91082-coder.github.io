@@ -23,10 +23,11 @@ REVOKE ALL ON marketplace.stock_reservations FROM PUBLIC, anonymous, authenticat
 
 -- Backend-only primitive for one order line and one selected lot.
 -- Service area, handling, slot and partner gates belong to the allocator that chooses the lot.
-CREATE FUNCTION marketplace.reserve_order_line_stock(
+CREATE FUNCTION marketplace.reserve_order_line_stock_at_location(
   p_order_line_id uuid,
   p_inventory_lot_id uuid,
-  p_hold_minutes integer
+  p_hold_minutes integer,
+  p_approved_pickup_location_id uuid
 ) RETURNS marketplace.stock_reservations
 LANGUAGE plpgsql
 SET search_path = pg_catalog, marketplace
@@ -51,7 +52,14 @@ BEGIN
    WHERE id = p_order_line_id AND order_id = v_order.id FOR UPDATE;
   SELECT * INTO v_hold FROM marketplace.stock_reservations WHERE order_line_id = v_line.id;
   IF FOUND THEN
-    IF v_hold.inventory_lot_id <> p_inventory_lot_id OR v_hold.quantity <> v_line.quantity THEN
+    IF v_hold.inventory_lot_id <> p_inventory_lot_id OR v_hold.quantity <> v_line.quantity
+       OR NOT EXISTS (
+         SELECT 1 FROM marketplace.inventory_lots lot
+           JOIN marketplace.inventory_locations location ON location.id = lot.inventory_location_id
+          WHERE lot.id = v_hold.inventory_lot_id
+            AND CASE WHEN p_approved_pickup_location_id IS NULL THEN location.organisation_id = lot.organisation_id
+                     ELSE location.id = p_approved_pickup_location_id END
+       ) THEN
       RAISE EXCEPTION 'stock_hold_replay_mismatch' USING ERRCODE = '22023';
     END IF;
     RETURN v_hold;
@@ -74,7 +82,8 @@ BEGIN
      AND EXISTS (
        SELECT 1 FROM marketplace.inventory_locations loc
        WHERE loc.id = lot.inventory_location_id
-         AND loc.organisation_id = lot.organisation_id
+         AND CASE WHEN p_approved_pickup_location_id IS NULL THEN loc.organisation_id = lot.organisation_id
+                  ELSE loc.id = p_approved_pickup_location_id END
          AND loc.location_status = 'ACTIVE'
      );
   IF NOT FOUND THEN
@@ -114,6 +123,17 @@ BEGIN
   VALUES (v_hold.inventory_lot_id, 'RESERVE', -v_hold.quantity, 'STOCK_RESERVATION', v_hold.id);
   RETURN v_hold;
 END;
+$$;
+
+-- Seller-operated stock remains the only default reservation path.
+CREATE FUNCTION marketplace.reserve_order_line_stock(
+  p_order_line_id uuid, p_inventory_lot_id uuid, p_hold_minutes integer
+) RETURNS marketplace.stock_reservations
+LANGUAGE sql SET search_path = pg_catalog, marketplace
+AS $$
+  SELECT * FROM marketplace.reserve_order_line_stock_at_location(
+    p_order_line_id, p_inventory_lot_id, p_hold_minutes, NULL
+  );
 $$;
 
 -- Internal inventory mutation. Call only after the workflow has authorised release.
@@ -184,7 +204,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION marketplace.reserve_order_line_stock(uuid, uuid, integer)
+REVOKE ALL ON FUNCTION marketplace.reserve_order_line_stock_at_location(uuid,uuid,integer,uuid),
+  marketplace.reserve_order_line_stock(uuid, uuid, integer)
   FROM PUBLIC, anonymous, authenticated;
 REVOKE ALL ON FUNCTION marketplace.restore_unconsumed_stock_hold(uuid,text,uuid),
   marketplace.release_order_line_stock(uuid)

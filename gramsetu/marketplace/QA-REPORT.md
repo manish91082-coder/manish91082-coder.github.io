@@ -1,3 +1,9 @@
+## v2.2 M6 local partner pickup allocation
+
+The disposable PostgreSQL 17 test allocated one seller-owned unit at a synthetic Gaon Saathi site. The ordinary reservation call rejected the partner location. A concurrent partner allocation waited for the canonical lot lock and lost the last unit without writing a plan. Exact retry reused the original plan. Pending site approval, wrong order assignment, an unauthorized operator and expired proof were rejected. Handover was blocked while the approval was suspended. This is local evidence for the [allocation proposal](db/proposed/0024_partner_pickup_allocation.sql). Site capacity and authenticated staging acceptance remain open.
+
+---
+
 ## v2.2 M6 local pickup no-show closeout
 
 The disposable PostgreSQL 17 test closed two synthetic unclaimed pickups, one after proof expiry and one after reservation expiry. A concurrent retry returned the original closeout. A conflicting closeout rolled back without changing the stock balance. A live hold, an already-collected item, the wrong site or operator, and an unverified physical count did not release stock. The recalled lot remained recalled. The proposed flow changed neither order state nor refund count. This is local database evidence for the [closeout proposal](db/proposed/0023_assisted_pickup_no_show.sql). Staging and real site acceptance remain open.

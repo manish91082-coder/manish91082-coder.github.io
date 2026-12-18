@@ -1,10 +1,47 @@
 -- M6 isolated pickup handover. Private plans bind already-held stock and verified proof.
 BEGIN;
 
+CREATE TABLE marketplace.partner_pickup_site_approvals (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  seller_organisation_id uuid NOT NULL REFERENCES marketplace.organisations(id),
+  product_sku_id uuid NOT NULL REFERENCES marketplace.product_skus(id),
+  pickup_location_id uuid NOT NULL REFERENCES marketplace.inventory_locations(id),
+  pickup_partner_id uuid NOT NULL REFERENCES marketplace.partner_profiles(id),
+  approval_status text NOT NULL DEFAULT 'PENDING' CHECK (approval_status IN ('PENDING','VERIFIED','SUSPENDED')),
+  UNIQUE (seller_organisation_id,product_sku_id,pickup_location_id,pickup_partner_id)
+);
+
+ALTER TABLE marketplace.partner_pickup_site_approvals ENABLE ROW LEVEL SECURITY;
+
+CREATE FUNCTION marketplace.partner_pickup_site_is_approved(
+  p_approval_id uuid, p_order_id uuid, p_product_sku_id uuid, p_assignment_id uuid, p_location_id uuid
+) RETURNS boolean
+LANGUAGE plpgsql SET search_path = pg_catalog, marketplace
+AS $$
+BEGIN
+  PERFORM 1 FROM marketplace.partner_pickup_site_approvals approval
+    JOIN marketplace.orders customer_order ON customer_order.seller_organisation_id = approval.seller_organisation_id
+    JOIN marketplace.partner_profiles partner ON partner.id = approval.pickup_partner_id
+    JOIN marketplace.organisations operator_org ON operator_org.id = partner.organisation_id
+    JOIN marketplace.partner_assignments assignment ON assignment.partner_profile_id = partner.id
+    JOIN marketplace.inventory_locations location ON location.organisation_id = partner.organisation_id
+   WHERE approval.id = p_approval_id AND approval.approval_status = 'VERIFIED'
+     AND approval.product_sku_id = p_product_sku_id AND approval.pickup_location_id = p_location_id
+     AND customer_order.id = p_order_id AND assignment.order_id = customer_order.id AND assignment.id = p_assignment_id
+     AND assignment.assignment_type = 'PICKUP' AND assignment.assignment_status IN ('ACCEPTED','IN_PROGRESS')
+     AND partner.partner_type IN ('COLLECTION','LOCAL_STORE') AND partner.capability_status = 'ACTIVE'
+     AND operator_org.organisation_status IN ('VERIFIED','ACTIVE')
+     AND location.id = p_location_id AND location.location_status = 'ACTIVE'
+   FOR SHARE OF approval, partner, operator_org, assignment, location;
+  RETURN FOUND;
+END;
+$$;
+
 CREATE TABLE marketplace.assisted_pickup_plans (
   stock_reservation_id uuid PRIMARY KEY REFERENCES marketplace.stock_reservations(id),
   pickup_assignment_id uuid NOT NULL REFERENCES marketplace.partner_assignments(id),
   pickup_location_id uuid NOT NULL REFERENCES marketplace.inventory_locations(id),
+  partner_site_approval_id uuid REFERENCES marketplace.partner_pickup_site_approvals(id),
   customer_profile_id uuid NOT NULL REFERENCES marketplace.customer_profiles(id),
   proof_sha256 text NOT NULL UNIQUE CHECK (proof_sha256 ~ '^[0-9a-f]{64}$'),
   proof_expires_at timestamptz NOT NULL CHECK (isfinite(proof_expires_at))
@@ -99,6 +136,19 @@ BEGIN
     RAISE EXCEPTION 'assisted_pickup_assignment_ineligible' USING ERRCODE = '55000';
   END IF;
 
+  IF v_plan.partner_site_approval_id IS NOT NULL THEN
+    IF NOT marketplace.partner_pickup_site_is_approved(
+      v_plan.partner_site_approval_id, v_order.id, v_line.product_sku_id, v_plan.pickup_assignment_id, v_plan.pickup_location_id
+    ) THEN
+      RAISE EXCEPTION 'partner_pickup_site_not_approved' USING ERRCODE = '55000';
+    END IF;
+  ELSIF NOT EXISTS (
+    SELECT 1 FROM marketplace.inventory_locations location WHERE location.id = v_plan.pickup_location_id
+      AND location.organisation_id = v_order.seller_organisation_id
+  ) THEN
+    RAISE EXCEPTION 'partner_pickup_site_not_approved' USING ERRCODE = '55000';
+  END IF;
+
   SELECT lot.expires_on INTO v_lot_expires_on FROM marketplace.inventory_lots lot
     JOIN marketplace.product_skus sku ON sku.id = lot.product_sku_id
     JOIN marketplace.fulfilment_handling_policies handling ON handling.product_sku_id = sku.id
@@ -138,9 +188,10 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON marketplace.assisted_pickup_plans, marketplace.assisted_pickup_handovers
+REVOKE ALL ON marketplace.partner_pickup_site_approvals, marketplace.assisted_pickup_plans, marketplace.assisted_pickup_handovers
   FROM PUBLIC, anonymous, authenticated;
-REVOKE ALL ON FUNCTION marketplace.complete_assisted_pickup(uuid,uuid,uuid,uuid,uuid,text)
+REVOKE ALL ON FUNCTION marketplace.partner_pickup_site_is_approved(uuid,uuid,uuid,uuid,uuid),
+  marketplace.complete_assisted_pickup(uuid,uuid,uuid,uuid,uuid,text)
   FROM PUBLIC, anonymous, authenticated;
 
 COMMIT;

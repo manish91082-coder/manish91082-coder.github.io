@@ -1,9 +1,9 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.88",
+  "status_version": "0.5.89",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
-    "active_milestone": "M6 isolated assisted pickup expiry and closeout; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
+    "active_milestone": "M6 isolated partner pickup allocation; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
     "mp_lgd_07dec2026_dry_run": {
       "districts": 55,
       "reference_villages": 57502,
@@ -138,12 +138,18 @@
       "applied_to_staging": false,
       "live_pickup_enabled": false
     },
-    "previous_exact_head_sha": "0594e7fb4aea86fb0c9b12b76109fd272e6d5346",
-    "previous_exact_head_browser_qa": 50379049811,
+    "m6_partner_pickup_allocation_prototype": {
+      "migration_path": "gramsetu/marketplace/db/proposed/0024_partner_pickup_allocation.sql",
+      "database_validation": "PASS_LOCAL_POSTGRESQL_17_PARTNER_SITE_CANONICAL_LAST_UNIT_AND_REVOCATION",
+      "applied_to_staging": false,
+      "live_pickup_enabled": false
+    },
+    "previous_exact_head_sha": "9230b3137fa26c3d6a4749dea9ca106758a8fe1e",
+    "previous_exact_head_browser_qa": 50381468715,
     "previous_exact_head_chromium_passed": 208,
     "previous_exact_head_chromium_flaky": 0,
     "previous_exact_head_webkit_passed": 6,
-    "previous_exact_head_image_normalization": 50379049982,
+    "previous_exact_head_image_normalization": 50381468519,
     "milestone_ledger": "gramsetu/PROJECT-MASTER-CONTINUITY.md#gramsetu-v22-execution-ledger",
     "project_instructions": "gramsetu/AGENTS.md",
     "reconciled_baseline_sha": "31e8070e4020a15d93f54d708ed1894b3b28f6c7",

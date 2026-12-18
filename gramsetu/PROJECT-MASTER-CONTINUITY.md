@@ -183,6 +183,14 @@ The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py
 
 Prior exact head `0594e7fb4aea86fb0c9b12b76109fd272e6d5346` passed 208 Chromium and six WebKit checks after checkout moved to the runner host and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50379049811) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50379049982)
 
+### M6 partner-operated pickup allocation
+
+The [proposed allocator](marketplace/db/proposed/0024_partner_pickup_allocation.sql) attaches the order-line stock hold and pickup proof plan atomically. It checks the explicit seller, SKU, partner and active site approval, assigned pickup, active site operator and verified ambient handling. The shared stock operation locks the seller-owned lot at the partner site, retaining the seller as owner and preserving the seller-site boundary on the ordinary reservation path. Handover rechecks partner approval even after the hold was created.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) rejected a pending approval, wrong order assignment, wrong actor and expired proof. Two orders competed for one canonical unit, one plan was created, and exact retry reused it. Suspending the site approval blocked handover. Reauthorizing the synthetic fixture allowed the previously held item to be handed over without changing ownership. This prototype assumes stock has already reached the site. Pickup capacity, end-to-end proof issuance and authenticated site acceptance remain open. The next M6 increment is site-specific pickup capacity tied to the same canonical hold.
+
+Prior exact head `9230b3137fa26c3d6a4749dea9ca106758a8fe1e` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50381468715) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50381468519)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026
