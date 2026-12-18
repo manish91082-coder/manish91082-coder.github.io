@@ -1606,6 +1606,109 @@ def exercise_support_notification_dry_run(db, connect):
     print("PASS: notification dry-run purpose, channel-specific consent, opt-out, stale event and concurrent duplicate; outbox untouched")
 
 
+def exercise_notification_failure_simulation(db, connect):
+    evaluate = "SELECT * FROM marketplace.evaluate_support_notification_dry_run(%s,%s,%s,%s)"
+    triage = "SELECT event_id FROM marketplace.record_support_triage_action(%s,%s,%s,%s,%s,%s)"
+    simulate = """SELECT event_id,attempt_number,result,reason,next_simulated_attempt_at
+        FROM marketplace.record_support_notification_simulation(%s,%s,%s,%s)"""
+    queue = "SELECT * FROM marketplace.support_notification_simulation_review_queue(%s)"
+    agent, other_agent, supervisor = uuid4(), uuid4(), uuid4()
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s),(%s)', (agent,other_agent,supervisor))
+    db.execute("""INSERT INTO marketplace.platform_roles(user_id,platform_role)
+        VALUES (%s,'SUPPORT'),(%s,'SUPPORT'),(%s,'OPERATIONS_ADMIN')""", (agent,other_agent,supervisor))
+    outbox_before = db.execute("SELECT count(*) FROM marketplace.outbox_events").fetchone()
+    notice = "GRAMSETU-SUPPORT-UPDATES-PRIVACY-1.0"
+    simulated_start = datetime(2026,12,18,12,tzinfo=timezone.utc)
+
+    def sign_in(connection, actor):
+        connection.execute("SET ROLE authenticated")
+        connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(actor),))
+
+    with (
+        connect(autocommit=True) as staff,
+        connect(autocommit=True) as outsider,
+        connect(autocommit=True) as admin,
+    ):
+        for connection, actor in ((staff,agent),(outsider,other_agent),(admin,supervisor)):
+            sign_in(connection,actor)
+
+        def candidate():
+            customer = uuid4()
+            db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s)', (customer,))
+            ticket = db.execute("""INSERT INTO marketplace.support_tickets(created_by,subject,description)
+                VALUES (%s,'Synthetic simulation case','Synthetic body') RETURNING id""", (customer,)).fetchone()[0]
+            staff.execute(triage,(uuid4(),ticket,0,"ASSIGN",agent,None))
+            staff.execute(triage,(uuid4(),ticket,1,"START",None,None))
+            waiting = staff.execute(triage,(uuid4(),ticket,2,"WAIT_CUSTOMER",None,None)).fetchone()[0]
+            db.execute("""INSERT INTO marketplace.notification_dry_run_recipients(user_id,channel,fixture_destination_valid)
+                VALUES (%s,'EMAIL',true)""", (customer,))
+            db.execute("""INSERT INTO marketplace.consent_records(user_id,purpose,notice_version,consent_state)
+                VALUES (%s,'SUPPORT_TICKET_UPDATE_EMAIL',%s,'GRANTED')""", (customer,notice))
+            decision = db.execute(evaluate,(uuid4(),waiting,"EMAIL","SUPPORT_TICKET_UPDATE")).fetchone()
+            assert decision[4] == "ELIGIBLE_IN_DRY_RUN"
+            return decision[0], ticket, customer
+
+        eligible, ticket, _ = candidate()
+        attempt = (uuid4(),eligible,simulated_start,"TRANSIENT_FAILURE")
+        with (
+            connect(application_name="notification-simulation-contender",autocommit=True) as contender,
+            connect(autocommit=True) as monitor,
+            ThreadPoolExecutor(max_workers=1) as executor,
+        ):
+            def replay():
+                return contender.execute(simulate,attempt).fetchone()
+
+            with db.transaction():
+                first = db.execute(simulate,attempt).fetchone()
+                outcome = executor.submit(replay)
+                wait_for_transaction_lock(monitor,outcome,"notification-simulation-contender")
+            assert outcome.result(timeout=5) == first
+        assert first[1:] == (1,"RETRY_SCHEDULED","TRANSIENT_FAILURE",simulated_start+timedelta(minutes=1))
+        assert_rejected(db,simulate,(*attempt[:3],"PERMANENT_FAILURE"),
+                        "22023","conflicting_support_notification_simulation")
+        assert_rejected(db,simulate,(uuid4(),eligible,simulated_start,"TRANSIENT_FAILURE"),
+                        "55000","support_notification_simulation_retry_not_due")
+        second = db.execute(simulate,(uuid4(),eligible,first[4],"TRANSIENT_FAILURE")).fetchone()
+        assert second[1:] == (2,"RETRY_SCHEDULED","TRANSIENT_FAILURE",simulated_start+timedelta(minutes=6))
+        third = db.execute(simulate,(uuid4(),eligible,second[4],"TRANSIENT_FAILURE")).fetchone()
+        assert third[1:] == (3,"STAFF_REVIEW","RETRY_LIMIT_REACHED",None)
+        assert_rejected(db,simulate,(uuid4(),eligible,second[4]+timedelta(hours=1),"SIMULATED_SUCCESS"),
+                        "55000","support_notification_simulation_finished")
+
+        unknown, _, _ = candidate()
+        assert db.execute(simulate,(uuid4(),unknown,simulated_start,"OUTCOME_UNKNOWN")).fetchone()[2:4] == (
+            "STAFF_REVIEW","OUTCOME_UNKNOWN")
+        permanent, _, _ = candidate()
+        assert db.execute(simulate,(uuid4(),permanent,simulated_start,"PERMANENT_FAILURE")).fetchone()[2:4] == (
+            "STAFF_REVIEW","PERMANENT_FAILURE")
+        success, _, _ = candidate()
+        assert db.execute(simulate,(uuid4(),success,simulated_start,"SIMULATED_SUCCESS")).fetchone()[2:4] == (
+            "SIMULATED_SUCCESS","SIMULATED_SUCCESS")
+
+        revoked, _, revoked_customer = candidate()
+        pending = db.execute(simulate,(uuid4(),revoked,simulated_start,"TRANSIENT_FAILURE")).fetchone()
+        db.execute("""INSERT INTO marketplace.consent_records(user_id,purpose,notice_version,consent_state)
+            VALUES (%s,'SUPPORT_TICKET_UPDATE_EMAIL',%s,'WITHDRAWN')""", (revoked_customer,notice))
+        assert db.execute(simulate,(uuid4(),revoked,pending[4],"SIMULATED_SUCCESS")).fetchone()[2:4] == (
+            "SUPPRESSED","ELIGIBILITY_LOST")
+        assert db.execute("""SELECT dry.result FROM marketplace.support_notification_simulation_events event
+            JOIN marketplace.support_notification_dry_runs dry ON dry.attempt_id = event.eligibility_recheck_id
+            WHERE event.eligible_dry_run_id=%s AND event.attempt_number=2
+            """, (revoked,)).fetchone() == ("CONSENT_WITHDRAWN",)
+
+        escalations = staff.execute(queue,(20,)).fetchall()
+        assert {row[3] for row in escalations} == {"RETRY_LIMIT_REACHED","PERMANENT_FAILURE","OUTCOME_UNKNOWN"}
+        assert any(row[:4] == (third[0],ticket,"EMAIL","RETRY_LIMIT_REACHED") for row in escalations)
+        assert outsider.execute(queue,(20,)).fetchall() == []
+        assert admin.execute(queue,(20,)).fetchall() == escalations
+        assert_rejected(staff,simulate,attempt,"42501")
+        assert_rejected(staff,"SELECT * FROM marketplace.support_notification_simulation_events",(),"42501")
+    assert_rejected(db,"DELETE FROM marketplace.support_notification_simulation_events",(),
+                    "55000","support_notification_simulation_events_is_append_only")
+    assert db.execute("SELECT count(*) FROM marketplace.outbox_events").fetchone() == outbox_before
+    print("PASS: simulated backoff, retry cap, ambiguous and permanent escalation, opt-out before retry, no provider or outbox")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -1671,6 +1774,8 @@ def main():
         exercise_support_triage(db, connect)
         db.execute((DB_FILES / "proposed" / "0028_support_notification_dry_run.sql").read_text(encoding="utf-8"))
         exercise_support_notification_dry_run(db, connect)
+        db.execute((DB_FILES / "proposed" / "0029_support_notification_failure_simulation.sql").read_text(encoding="utf-8"))
+        exercise_notification_failure_simulation(db, connect)
 
 
 if __name__ == "__main__":

@@ -1,3 +1,9 @@
+## v2.2 M7 local notification failure simulation
+
+The disposable PostgreSQL 17 regression checked simulated one- and five-minute backoff, the three-attempt cap, exact concurrent retry, withdrawal before retry and escalation of permanent or unknown outcomes. The review queue exposed escalations only to assigned support staff and operations administrators. No outbox record or provider connection was used. This is local evidence for the [simulation proposal](db/proposed/0029_support_notification_failure_simulation.sql).
+
+---
+
 ## v2.2 M7 local support notification dry-run
 
 The disposable PostgreSQL 17 test evaluated synthetic support updates for email and SMS. It rejected unsupported purpose, stale event, invalid destination, missing consent, wrong notice and withdrawal. A concurrent attempt returned duplicate, and exact replay returned the original decision. Consent for one channel did not authorize the other. This is local evidence for the [dry-run proposal](db/proposed/0028_support_notification_dry_run.sql). The run created no outbox events.

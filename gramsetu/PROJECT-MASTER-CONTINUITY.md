@@ -255,6 +255,14 @@ The [disposable PostgreSQL regression](../scripts/test_gramsetu_stock_reservatio
 
 Prior exact head `6ada1714587f932c70e428e70fe83be45b87c843` passed 214 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50399264825) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50399264891)
 
+### M7 simulated notification failure, retry and review
+
+The [simulation proposal](marketplace/db/proposed/0029_support_notification_failure_simulation.sql) takes explicit fixture outcomes and a simulation clock. Transient failures wait one minute and then five minutes before the next simulated attempt. The third transient failure, a permanent failure or an unknown outcome appears in staff review. Assigned support staff and operations administrators can see the scoped queue. Each attempt rechecks eligibility and consent before recording an outcome.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) covered concurrent replay, early retry denial, the retry limit, immediate escalation, withdrawal before retry and role-scoped review. Simulation success is only an observed fixture outcome. No provider, worker or outbox was connected. Next is to surface synthetic escalation reasons in the internal Hindi operations panel. Real channel policies, notice approval, provider activation and authenticated staging remain open.
+
+Prior exact head `f79fcecb63d3ff2ec8deeb7df31776fb45a55b56` passed 214 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50401426890) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50401426926)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026
