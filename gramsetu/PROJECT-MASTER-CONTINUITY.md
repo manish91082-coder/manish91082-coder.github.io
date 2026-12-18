@@ -77,6 +77,16 @@ The staging Producer form now reads fictional JPG/PNG examples with a same-origi
 
 Prior exact head `441414b0024ad4ba97991b22c8c301f1ad13ca35` passed 206 Chromium and six WebKit tests. Review-only normalization completed with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50343964635) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50343964524)
 
+### M4 canonical stock hold prototype
+
+The [proposed stock reservation SQL](marketplace/db/proposed/0011_stock_reservations.sql) reuses canonical inventory lots and movements. The private operation locks the order, decrements available stock atomically for one eligible lot and order line, rechecks price after the stock lock, and appends the reservation movement in the same transaction. Idempotent retries return the original hold. Expiry or eligible terminal order states release a hold once; releasing a recalled lot preserves its non-sellable status. Anonymous and authenticated clients have no direct access to the table or hold functions.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) applied the core and catalogue migrations and the proposal to a disposable PostgreSQL 17 database. Separate connections proved that a contender waited on the canonical lot lock and could not reserve the last unit held by the winner. A price that expired while waiting rolled back the decrement. The run also checked wrong-seller, expired and recalled lots, replay, confirmed-order hold, movement balance, and restricted grants. The migration remains under `proposed`. There is no live database change, checkout activation, reservation endpoint, scheduled expiry, or payment event. Before wiring it into checkout, the allocator must establish destination, slot, handling and service eligibility. Fulfilment confirmation and multi-lot allocations remain open.
+
+To repeat the SQL test, start a disposable local PostgreSQL cluster with the `gramsetu_test` role and a Unix socket under `/tmp`, install psycopg 3.2.13 for the test runner, and run `python3 scripts/test_gramsetu_stock_reservations.py --socket-dir <socket-directory> --port <port>`. The script uses a fresh local test database and only synthetic records.
+
+Prior exact head `2fdd8c6c23b4dc0e8bb3c40dd575ad06501f75a7` passed 208 Chromium and six WebKit tests and completed image normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50348935077) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50348935217)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

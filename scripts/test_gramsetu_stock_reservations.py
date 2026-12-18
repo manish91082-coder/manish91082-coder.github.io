@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Exercise the proposed M4 stock holds on a disposable local PostgreSQL cluster."""
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal
+from pathlib import Path
+from time import monotonic, sleep
+from uuid import uuid4
+
+import psycopg
+from psycopg import sql
+
+
+DB_FILES = Path(__file__).resolve().parents[1] / "gramsetu" / "marketplace" / "db"
+RESERVE = "SELECT id, held_until, released_at FROM marketplace.reserve_order_line_stock(%s, %s, %s)"
+RELEASE = "SELECT id, released_at, release_reason FROM marketplace.release_order_line_stock(%s)"
+
+
+def seed(db):
+    actor = uuid4()
+    other_actor = uuid4()
+    district = "Ujjain"
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s), (%s)', (actor, other_actor))
+
+    def insert(query, values):
+        return db.execute(query + " RETURNING id", values).fetchone()[0]
+
+    seller = insert("""INSERT INTO marketplace.organisations
+        (organisation_type, public_name, organisation_status, created_by)
+        VALUES ('SELLER', 'Synthetic seller', 'VERIFIED', %s)""", (actor,))
+    other_seller = insert("""INSERT INTO marketplace.organisations
+        (organisation_type, public_name, organisation_status, created_by)
+        VALUES ('SELLER', 'Other synthetic seller', 'VERIFIED', %s)""", (other_actor,))
+    db.execute("INSERT INTO marketplace.seller_profiles (organisation_id, verification_status) VALUES (%s, 'VERIFIED')", (seller,))
+    site = insert("""INSERT INTO marketplace.producer_sites (organisation_id, village, district)
+        VALUES (%s, 'Synthetic village', %s)""", (seller, district))
+    sku = insert("""INSERT INTO marketplace.product_skus (sku_code, product_name, category_code, product_status)
+        VALUES ('TEST-STOCK-001', 'Synthetic handloom', 'ART', 'ACTIVE')""", ())
+    claim = insert("""INSERT INTO marketplace.origin_claims
+        (organisation_id, producer_site_id, product_sku_id, activity_claim, village, district)
+        VALUES (%s,%s,%s,'MADE','Synthetic village',%s)""", (seller, site, sku, district))
+    listing = insert("""INSERT INTO marketplace.seller_listings
+        (organisation_id, product_sku_id, origin_claim_id, listing_status, unit_price)
+        VALUES (%s,%s,%s,'PUBLISHED',12.00)""", (seller, sku, claim))
+
+    def lot(owner, code, status, expired=False):
+        location = insert("""INSERT INTO marketplace.inventory_locations
+            (organisation_id, location_name, district, location_status)
+            VALUES (%s,'Synthetic shelf',%s,'ACTIVE')""", (owner, district))
+        return insert("""INSERT INTO marketplace.inventory_lots
+            (organisation_id, product_sku_id, inventory_location_id, lot_code, lot_status,
+             quantity_received, quantity_available, expires_on)
+            VALUES (%s,%s,%s,%s,%s,1,1, CASE WHEN %s THEN current_date - 2 END)""",
+                      (owner, sku, location, code, status, expired))
+
+    stock = lot(seller, "last unit", "AVAILABLE")
+    expired = lot(seller, "expired", "AVAILABLE", True)
+    recalled = lot(seller, "recalled", "RECALLED")
+    foreign_lot = lot(other_seller, "cross-organisation", "AVAILABLE")
+
+    lines = []
+    orders = []
+    for index, user in enumerate((actor, other_actor, actor, other_actor), start=1):
+        customer = db.execute("""INSERT INTO marketplace.customer_profiles (user_id) VALUES (%s)
+            ON CONFLICT (user_id) DO UPDATE SET user_id = EXCLUDED.user_id RETURNING id""", (user,)).fetchone()[0]
+        order = insert("""INSERT INTO marketplace.orders
+            (order_number, customer_profile_id, seller_organisation_id, delivery_address_snapshot,
+             subtotal, grand_total, idempotency_key)
+            VALUES (%s,%s,%s,'{}',12.00,12.00,%s)""", (f"TEST-{index}", customer, seller, f"test-key-{index}"))
+        orders.append(order)
+        lines.append(insert("""INSERT INTO marketplace.order_lines
+            (order_id, product_sku_id, seller_listing_id, product_name_snapshot, sku_code_snapshot,
+             quantity, unit_price_snapshot, line_total)
+            VALUES (%s,%s,%s,'Synthetic handloom','TEST-STOCK-001',1,12.00,12.00)""", (order, sku, listing)))
+    return stock, expired, recalled, foreign_lot, lines, orders, listing
+
+
+def assert_rejected(db, query, values, sqlstate, message=None):
+    try:
+        db.execute(query, values)
+    except psycopg.Error as error:
+        assert error.sqlstate == sqlstate, repr(error)
+        assert message is None or error.diag.message_primary == message, repr(error)
+    else:
+        raise AssertionError(f"Expected SQLSTATE {sqlstate}")
+
+
+def wait_for_lot_lock(monitor, outcome):
+    deadline = monotonic() + 5
+    while monotonic() < deadline:
+        blocked = monitor.execute("""SELECT wait_event_type = 'Lock' FROM pg_stat_activity
+            WHERE application_name = 'stock-contender'""").fetchone()
+        if blocked == (True,):
+            return
+        if outcome.done():
+            outcome.result()
+            raise AssertionError("Contender did not wait for the winner")
+        sleep(0.03)
+    raise AssertionError("Contender never waited on the canonical lot lock")
+
+
+def exercise(db, connect):
+    stock, expired, recalled, foreign_lot, lines, orders, listing = seed(db)
+    for lot in (expired, recalled, foreign_lot):
+        assert_rejected(db, RESERVE, (lines[1], lot, 10), "55000", "stock_unavailable_or_lot_ineligible")
+    assert_rejected(db, RESERVE, (lines[1], stock, 31), "22023", "invalid_stock_hold_duration")
+    db.execute("UPDATE marketplace.order_lines SET unit_price_snapshot = 11.00 WHERE id = %s", (lines[1],))
+    assert_rejected(db, RESERVE, (lines[1], stock, 5), "55000", "listing_ineligible_or_terms_changed")
+    db.execute("UPDATE marketplace.order_lines SET unit_price_snapshot = 12.00 WHERE id = %s", (lines[1],))
+
+    # Prove the contender reaches the lock while the winner still holds its transaction.
+    with (
+        connect(application_name="stock-contender", autocommit=True) as contender,
+        connect(autocommit=True) as monitor,
+    ):
+        def contend():
+            assert_rejected(contender, RESERVE, (lines[1], stock, 5), "55000", "stock_unavailable_or_lot_ineligible")
+
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            with db.transaction():
+                first = db.execute(RESERVE, (lines[0], stock, 5)).fetchone()
+                outcome = pool.submit(contend)
+                wait_for_lot_lock(monitor, outcome)
+            outcome.result(timeout=5)
+
+    assert db.execute(RESERVE, (lines[0], stock, 10)).fetchone() == first
+    assert_rejected(db, RESERVE, (lines[0], expired, 5), "22023", "stock_hold_replay_mismatch")
+    assert_rejected(db, RELEASE, (lines[0],), "55000", "stock_hold_cannot_release")
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s", (stock,)).fetchone() == (Decimal(0),)
+
+    db.execute("UPDATE marketplace.orders SET order_status = 'CONFIRMED' WHERE id = %s", (orders[0],))
+    db.execute("UPDATE marketplace.stock_reservations SET held_until = clock_timestamp() - interval '1 sec' WHERE id = %s", (first[0],))
+    assert_rejected(db, RELEASE, (lines[0],), "55000", "stock_hold_cannot_release")
+    db.execute("UPDATE marketplace.orders SET order_status = 'PAYMENT_PENDING' WHERE id = %s", (orders[0],))
+    db.execute("UPDATE marketplace.inventory_lots SET lot_status = 'RECALLED' WHERE id = %s", (stock,))
+    released = db.execute(RELEASE, (lines[0],)).fetchone()
+    assert released[2] == "EXPIRED"
+    assert db.execute(RELEASE, (lines[0],)).fetchone() == released
+    assert db.execute(RESERVE, (lines[0], stock, 10)).fetchone()[2] == released[1]
+    assert_rejected(db, RESERVE, (lines[2], stock, 5), "55000", "stock_unavailable_or_lot_ineligible")
+    assert db.execute("SELECT quantity_available, lot_status FROM marketplace.inventory_lots WHERE id=%s", (stock,)).fetchone() == (Decimal(1), "RECALLED")
+    assert db.execute("""SELECT count(*), sum(quantity_delta) FROM marketplace.inventory_movements
+        WHERE inventory_lot_id=%s""", (stock,)).fetchone() == (2, Decimal(0))
+
+    # The inventory lock can outlast a valid quote. A failed recheck rolls back the decrement.
+    db.execute("UPDATE marketplace.inventory_lots SET lot_status = 'AVAILABLE' WHERE id = %s", (stock,))
+    with (
+        connect(application_name="stock-contender", autocommit=True) as contender,
+        connect(autocommit=True) as monitor,
+        ThreadPoolExecutor(max_workers=1) as pool,
+    ):
+        with db.transaction():
+            db.execute("SELECT id FROM marketplace.inventory_lots WHERE id = %s FOR UPDATE", (stock,))
+            outcome = pool.submit(
+                assert_rejected, contender, RESERVE, (lines[2], stock, 5),
+                "55000", "listing_ineligible_or_terms_changed",
+            )
+            wait_for_lot_lock(monitor, outcome)
+            monitor.execute("""UPDATE marketplace.seller_listings
+                SET price_valid_until = clock_timestamp() - interval '1 second' WHERE id = %s""", (listing,))
+        outcome.result(timeout=5)
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s", (stock,)).fetchone() == (Decimal(1),)
+    assert not db.execute("SELECT 1 FROM marketplace.stock_reservations WHERE order_line_id = %s", (lines[2],)).fetchone()
+    assert db.execute("SELECT count(*) FROM marketplace.payments").fetchone() == (0,)
+    assert db.execute("""SELECT
+        has_function_privilege('authenticated','marketplace.reserve_order_line_stock(uuid,uuid,integer)','execute'),
+        has_function_privilege('anonymous','marketplace.release_order_line_stock(uuid)','execute'),
+        has_table_privilege('authenticated','marketplace.stock_reservations','select')
+        """).fetchone() == (False, False, False)
+    print("PASS: concurrent last unit; wrong lot, price and price change while waiting; retry; expiry; held confirmed order; recall; movement balance; restricted permissions")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--socket-dir", required=True, type=Path)
+    parser.add_argument("--port", required=True, type=int)
+    args = parser.parse_args()
+    socket = args.socket_dir.resolve()
+    if not socket.is_relative_to(Path("/tmp")):
+        parser.error("Use a disposable PostgreSQL cluster with its Unix socket under /tmp")
+    options = {"host": str(socket), "hostaddr": "", "port": args.port, "user": "gramsetu_test", "connect_timeout": 5,
+               "options": "-c client_encoding=UTF8"}
+    db_name = f"gramsetu_stock_test_{uuid4().hex[:12]}"
+    with psycopg.connect(dbname="postgres", autocommit=True, **options) as admin:
+        admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(db_name)))
+        admin.execute("""DO $$ BEGIN
+          IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN CREATE ROLE authenticated; END IF;
+          IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anonymous') THEN CREATE ROLE anonymous; END IF;
+        END $$;""")
+
+    def connect(**kwargs):
+        return psycopg.connect(dbname=db_name, **options, **kwargs)
+
+    with connect(autocommit=True) as db:
+        db.execute('''CREATE SCHEMA neon_auth;
+          CREATE TABLE neon_auth."user" (id uuid PRIMARY KEY);
+          CREATE SCHEMA auth;
+          CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS 'SELECT NULL::uuid';''')
+        for filename in ("0001_marketplace_core.sql", "0002_public_listing_release_gates.sql"):
+            db.execute((DB_FILES / "migrations" / filename).read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0011_stock_reservations.sql").read_text(encoding="utf-8"))
+        exercise(db, connect)
+
+
+if __name__ == "__main__":
+    main()
