@@ -3,10 +3,12 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 from time import monotonic, sleep
 from uuid import uuid4
+from zoneinfo import ZoneInfo
 
 import psycopg
 from psycopg import sql
@@ -171,6 +173,84 @@ def exercise(db, connect):
     print("PASS: concurrent last unit; wrong lot, price and price change while waiting; retry; expiry; held confirmed order; recall; movement balance; restricted permissions")
 
 
+def exercise_fulfilment(db):
+    line_id, order_id, sku, seller, listing = db.execute("""
+        SELECT ol.id, o.id, ol.product_sku_id, o.seller_organisation_id, ol.seller_listing_id
+          FROM marketplace.order_lines ol
+          JOIN marketplace.orders o ON o.id = ol.order_id
+         WHERE o.order_number = 'TEST-3'
+    """).fetchone()
+    db.execute("""UPDATE marketplace.orders
+        SET delivery_address_snapshot = '{"pincode":"456001"}' WHERE id = %s""", (order_id,))
+    db.execute("UPDATE marketplace.seller_listings SET price_valid_until = NULL WHERE id = %s", (listing,))
+    db.execute("""INSERT INTO marketplace.fulfilment_handling_policies
+        VALUES (%s,'FRESH',true,'VERIFIED')""", (sku,))
+
+    as_of = datetime.now(timezone.utc)
+    requested = as_of + timedelta(minutes=10)
+    local_day = requested.astimezone(ZoneInfo("Asia/Kolkata")).date()
+
+    def insert(query, values):
+        return db.execute(query + " RETURNING id", values).fetchone()[0]
+
+    def route(name, *, pin="456001", local=True, cold=False, fragile=False, expiry=local_day,
+              eta=20, distance=2500, remaining=1, starts_after=False, packaging=True, carrier=None):
+        location = insert("""INSERT INTO marketplace.inventory_locations
+            (organisation_id, location_name, district, location_status)
+            VALUES (%s,%s,'Ujjain','ACTIVE')""", (seller,name))
+        lot = insert("""INSERT INTO marketplace.inventory_lots
+            (organisation_id, product_sku_id, inventory_location_id, lot_code, lot_status,
+             quantity_received, quantity_available, expires_on)
+            VALUES (%s,%s,%s,%s,'AVAILABLE',1,1,%s)""", (seller,sku,location,name,expiry))
+        area = insert("""INSERT INTO marketplace.service_areas
+            (organisation_id, partner_profile_id, district, pincode, service_status, daily_capacity)
+            VALUES (%s,%s,'Ujjain',%s,'ACTIVE',2)""", (seller,carrier,pin))
+        route_id = insert("""INSERT INTO marketplace.fulfilment_routes
+            (inventory_location_id, service_area_id, route_status, distance_m, eta_minutes,
+             is_local_route, supports_cold_chain, supports_fragile, packaging_verified)
+            VALUES (%s,%s,'VERIFIED',%s,%s,%s,%s,%s,%s)""",
+                          (location,area,distance,eta,local,cold,fragile,packaging))
+        opens_at = requested + timedelta(minutes=1) if starts_after else as_of
+        db.execute("""INSERT INTO marketplace.fulfilment_slot_capacity
+            (route_id, opens_at, closes_at, remaining_quantity, slot_status)
+            VALUES (%s,%s,%s,%s,'OPEN')""", (route_id,opens_at,requested+timedelta(minutes=10),remaining))
+        return route_id, lot
+
+    faster = route("Faster eligible", eta=12, cold=True, fragile=True)
+    slower = route("Slower eligible", eta=19, distance=1800)
+    wide = route("Wide route", eta=5, local=False)
+    route("wrong pin", pin="456010", eta=1)
+    route("not yet open", starts_after=True, eta=1)
+    route("slot full", remaining=0, eta=1)
+    route("expired in India", expiry=local_day-timedelta(days=1), eta=1)
+    undated = route("missing expiry", expiry=None, eta=3)
+    route("packaging not checked", packaging=False, eta=1)
+    partner = insert("""INSERT INTO marketplace.partner_profiles
+        (organisation_id, partner_type, capability_status) VALUES (%s,'DELIVERY','SUSPENDED')""", (seller,))
+    route("suspended carrier", carrier=partner, eta=1)
+
+    def candidate_ids():
+        rows = db.execute("""SELECT route_id, inventory_lot_id FROM
+            marketplace.fulfilment_candidates_for_line(%s,%s,%s)""", (line_id,requested,as_of)).fetchall()
+        return rows
+
+    assert candidate_ids() == [faster, slower], "Fresh must be local, in date, in slot and eligible before ranking"
+    db.execute("UPDATE marketplace.fulfilment_handling_policies SET handling_class='CHILLED' WHERE product_sku_id=%s", (sku,))
+    assert candidate_ids() == [faster], "Chilled requires a verified cold-chain route"
+    db.execute("UPDATE marketplace.fulfilment_handling_policies SET handling_class='FRAGILE' WHERE product_sku_id=%s", (sku,))
+    assert candidate_ids() == [faster], "Fragile requires a verified fragile route"
+    db.execute("UPDATE marketplace.fulfilment_handling_policies SET handling_class='AMBIENT', requires_lot_expiry=false WHERE product_sku_id=%s", (sku,))
+    assert candidate_ids() == [undated, wide, faster, slower], "Verified shelf-stable goods may use wider routes"
+    db.execute("UPDATE marketplace.fulfilment_handling_policies SET verification_status='SUSPENDED' WHERE product_sku_id=%s", (sku,))
+    assert candidate_ids() == []
+    assert db.execute("""SELECT has_function_privilege(
+        'authenticated','marketplace.fulfilment_candidates_for_line(uuid,timestamptz,timestamptz)','execute'
+    )""").fetchone() == (False,)
+    assert db.execute("SELECT count(*) FROM marketplace.stock_reservations").fetchone() == (1,)
+    assert db.execute("SELECT count(*) FROM marketplace.payments").fetchone() == (0,)
+    print("PASS: exact PIN, slot and capacity; fresh local-only; chilled and fragile gates; expiry; carrier eligibility; read-only private selection")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -200,7 +280,9 @@ def main():
         for filename in ("0001_marketplace_core.sql", "0002_public_listing_release_gates.sql"):
             db.execute((DB_FILES / "migrations" / filename).read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0011_stock_reservations.sql").read_text(encoding="utf-8"))
+        db.execute((DB_FILES / "proposed" / "0012_fulfilment_candidate_selection.sql").read_text(encoding="utf-8"))
         exercise(db, connect)
+        exercise_fulfilment(db)
 
 
 if __name__ == "__main__":

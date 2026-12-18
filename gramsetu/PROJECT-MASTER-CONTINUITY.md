@@ -87,6 +87,14 @@ To repeat the SQL test, start a disposable local PostgreSQL cluster with the `gr
 
 Prior exact head `2fdd8c6c23b4dc0e8bb3c40dd575ad06501f75a7` passed 208 Chromium and six WebKit tests and completed image normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50348935077) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50348935217)
 
+### M4 read-only fulfilment candidates
+
+The [fulfilment selection proposal](marketplace/db/proposed/0012_fulfilment_candidate_selection.sql) requires a verified handling policy, seller-bound route, and open slot with sufficient recorded capacity. Candidates are filtered by the stored order PIN, active seller, current price, available canonical lot, eligibility in the selected slot, India-local expiry, packaging and carrier status. The prototype requires local routes for fresh goods, cold-chain capability for chilled goods and fragile handling for crafts that require it. Eligible choices are sorted by ETA, distance, expiry and stable identifiers. The query reserves neither stock nor slots and has no anonymous or authenticated client grant.
+
+The expanded [isolated PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) applies both M4 proposals in a disposable cluster. It verified the PIN, future slot and capacity, expiry, fresh/local, chilled, fragile, stable ranking, read-only behaviour and caller restrictions using synthetic orders. This is an offline decision primitive. Capacity must be rechecked atomically when checkout is wired. No proposal was applied to staging, and paid order, partner activation, assignment and split fulfilment remain open.
+
+Prior exact head `3b8f846be9d8c86ac0a1fc60deeaa36455a1834d` passed 208 Chromium and six WebKit tests and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50351990896) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50351990874)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026
