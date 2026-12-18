@@ -2037,6 +2037,48 @@ test("join hub exposes five independent registration links and each public route
   await expect(page.locator(".site-header")).not.toContainText("undefined");
 });
 
+test("Neon discovery catalogue is anonymous read-only, staged-only, and fails back to GitHub", async ({ page }) => {
+  await openApp(page);
+  const [backendSource, experienceSource] = await page.evaluate(async () => {
+    const [backendResponse, experienceResponse] = await Promise.all([
+      fetch("./backend.js", { cache: "no-store" }),
+      fetch("./experience.js", { cache: "no-store" })
+    ]);
+    if (!backendResponse.ok || !experienceResponse.ok) throw new Error("Staging data modules failed to load.");
+    return [await backendResponse.text(), await experienceResponse.text()];
+  });
+
+  expect(backendSource).toContain("allowAnonymous: true");
+  expect(backendSource).toContain('from("public_discovery_catalogue")');
+  expect(backendSource).toContain(".range(offset, end)");
+  expect(backendSource).toContain("NOT_VERIFIED");
+  expect(backendSource).toContain("DISCOVERY_ONLY");
+  expect(backendSource).toContain("NOT_PUBLISHED");
+  expect(backendSource).toContain("NO_AUTHORISED_OFFER");
+  expect(backendSource).toContain("NOT_RECORDED");
+  expect(backendSource).toContain("NOT_ORDERABLE");
+
+  expect(experienceSource).toContain("listPublicDiscoveryCatalogue()");
+  expect(experienceSource).toContain("NEON_DEV_PUBLIC_DISCOVERY");
+  expect(experienceSource).toContain("STATIC_GITHUB_FALLBACK");
+  expect(experienceSource).toContain("NEON_DISCOVERY_SOURCE_SET_INCOMPLETE");
+
+  const enabledOnLoopback = await page.evaluate(async () => {
+    const backend = await import("./backend.js");
+    return backend.isBackendStagingEnabled();
+  });
+  expect(enabledOnLoopback).toBe(false);
+
+  const network = [];
+  page.on("request", request => {
+    if (request.url().includes("neonauth") || request.url().includes("apirest") ||
+        request.url().includes("esm.sh/@neon/neon-js")) network.push(request.url());
+  });
+  await page.reload();
+  await expect(page.locator(".site-header")).toBeVisible();
+  expect(network).toHaveLength(0);
+});
+
 test("Neon staging Auth uses native Better Auth email-verification semantics", async ({ page }) => {
   await openApp(page);
   const source = await page.evaluate(async () => {
