@@ -2079,6 +2079,43 @@ test("Neon discovery catalogue is anonymous read-only, staged-only, and fails ba
   expect(network).toHaveLength(0);
 });
 
+test("Operations reviewer inbox is staging-only and delegates all decisions to role-gated RPCs", async ({ page }) => {
+  await openApp(page);
+  await page.evaluate(() => { location.hash = "#/workspace/ops/verification"; });
+  await expect(page.locator('.gs-ops-page[data-ops-page="verification"]')).toBeVisible();
+  await expect(page.locator('[data-testid="staging-review-queue"]')).toHaveCount(0);
+
+  const [backendSource, experienceSource] = await page.evaluate(async () => {
+    const [backendResponse, experienceResponse] = await Promise.all([
+      fetch("./backend.js", { cache: "no-store" }),
+      fetch("./experience.js", { cache: "no-store" })
+    ]);
+    if (!backendResponse.ok || !experienceResponse.ok) throw new Error("Reviewer modules failed to load.");
+    return [await backendResponse.text(), await experienceResponse.text()];
+  });
+
+  expect(backendSource).toContain('rpc("list_registration_review_queue"');
+  expect(backendSource).toContain('rpc("review_registration"');
+  expect(backendSource).toContain("export async function listRegistrationReviewQueueStaging");
+  expect(backendSource).toContain("export async function reviewRegistrationStaging");
+  expect(experienceSource).toContain("renderStagingReviewPanel");
+  expect(experienceSource).toContain("REVIEWER_REQUIRED");
+  expect(experienceSource).toContain("ops-review-approved-in-principle");
+  expect(experienceSource).toContain("reviewerActionKey");
+  expect(backendSource).not.toMatch(/from\(["']registration_review_events["']\)\.insert/);
+  expect(backendSource).not.toMatch(/from\(["']registration_intakes["']\)\.update/);
+
+  const [enabled,requests] = await page.evaluate(async () => {
+    const module = await import("./backend.js");
+    const requests = performance.getEntriesByType("resource").map(entry => entry.name)
+      .filter(url => url.includes("neonauth") || url.includes("apirest") || url.includes("esm.sh/@neon/neon-js"));
+    return [module.isBackendStagingEnabled(), requests];
+  });
+  expect(enabled).toBe(false);
+  expect(requests).toHaveLength(0);
+  await expect(page.locator('[data-testid="staging-review-queue"]')).toHaveCount(0);
+});
+
 test("Neon staging Auth uses native Better Auth email-verification semantics", async ({ page }) => {
   await openApp(page);
   const source = await page.evaluate(async () => {
