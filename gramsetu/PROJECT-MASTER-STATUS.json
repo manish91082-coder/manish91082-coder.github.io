@@ -1645,7 +1645,7 @@
       "live_pages_critical_path": "28_OF_28_PASSED"
     }
   },
-  "last_updated": "2026-12-18T06:08:00Z",
+  "last_updated": "2026-12-18T06:10:00Z",
   "next": [
     "Run Browser QA on the new exact head; inspect any remaining failure context and correct only the actual cause.",
     "Verify exact-head image normalization remains successful and the 66 existing exact-SKU staging previews are unchanged.",
@@ -2345,7 +2345,7 @@
       "artifact_id": 17071046949
     }
   },
-  "last_updated_at": "2026-12-18T06:08:00Z",
+  "last_updated_at": "2026-12-18T06:10:00Z",
   "neon_asset_governance_audit": {
     "observed_on": "2026-12-17",
     "project_id": "wild-glitter-21378769",
@@ -2454,10 +2454,10 @@
   },
   "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
   "parallel_delivery_checkpoint": {
-    "as_of": "2026-12-18T06:08:00Z",
+    "as_of": "2026-12-18T06:10:00Z",
     "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
     "feature_branch": "gramsetu-parallel-delivery-20261217",
-    "feature_head_sha": "15954ed3f77411d9bf9be9a3a412787748df28ec",
+    "feature_head_sha": "3b176348a81cc0ed22e8e92a156f5a373e7bd01e",
     "tested_application_head_sha": "dca118a0dc8ade8b480851e499a771b4c2ad6f1c",
     "documentation_only_commits_after_tested_application_sha": [
       "d7fc659ac5f34132b21e897dcf64c765ea9d2c11",
@@ -2465,7 +2465,8 @@
       "f4b1bbab5f43aa7816f3afb6346dfa23b51b3894",
       "be613ac88c7cdc83730ea306715901d620e599f8",
       "2c7957c6e955d291f678357392f0c46e9ea0ac22",
-      "15954ed3f77411d9bf9be9a3a412787748df28ec"
+      "15954ed3f77411d9bf9be9a3a412787748df28ec",
+      "3b176348a81cc0ed22e8e92a156f5a373e7bd01e"
     ],
     "current_main_sha": "1839676b3c22fd730c07df63256f8748e64b4bed",
     "branch_behind_by": 0,
@@ -2508,7 +2509,9 @@
       "staging_applicant_url": "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/workspace/producer/overview",
       "sso_protection": "ENABLED",
       "stable_alias_trusted_in_neon_auth": true,
-      "stable_alias_in_neon_data_api_cors": true
+      "stable_alias_in_neon_data_api_cors": true,
+      "latest_documentation_commit": "3b176348a81cc0ed22e8e92a156f5a373e7bd01e",
+      "latest_documentation_deployment_state": "BUILDING_AT_LAST_CHECK; application-code deployment dca118a remains READY"
     },
     "neon_development": {
       "project_id": "wild-glitter-21378769",
@@ -2582,12 +2585,13 @@
       "Hindi/Devanagari, keyboard/focus/contrast and task clarity"
     ],
     "next_actions": [
-      "Owner verifies preserved applicant-owned submission on stable feature preview; do not submit again.",
-      "Obtain explicit approval for named reviewer role before provisioning; unauthorised users remain denied.",
-      "Complete physical-device and accessibility acceptance.",
-      "Continue exact SKU photo match and independent rights review; 1,129 products remain pending.",
-      "Recheck exact-current-main V7 preflight and Neon sync before any new discovery canary."
-    ]
+      "Owner verifies the preserved applicant-owned Producer submission and current session behaviour on the stable feature Preview. Do not resubmit the preserved record.",
+      "The staging reviewer UI correctly denies non-reviewer accounts; provision a named VERIFIER only after explicit owner authorisation.",
+      "Complete physical Android/iOS, TalkBack/VoiceOver, keyboard/focus/contrast, Hindi/Devanagari and task-clarity acceptance.",
+      "Maintain exact-SKU media rights and product-match review. Keep images staging-only and 1,129 products pending.",
+      "Recheck exact-current-main V7 preflight and Neon sync before any new discovery canary; keep historical retry dispatcher paused."
+    ],
+    "documentation_head_before_final_status_commit": "3b176348a81cc0ed22e8e92a156f5a373e7bd01e"
   },
   "owner_execution_override": {
     "date": "2026-12-18",
@@ -2650,7 +2654,7 @@
     "repository": "manish91082-coder/manish91082-coder.github.io",
     "branch": "gramsetu-parallel-delivery-20261217",
     "tested_application_code_sha": "dca118a0dc8ade8b480851e499a771b4c2ad6f1c",
-    "documentation_head_before_final_status_commit": "15954ed3f77411d9bf9be9a3a412787748df28ec",
+    "documentation_head_before_final_status_commit": "3b176348a81cc0ed22e8e92a156f5a373e7bd01e",
     "documentation_only_commits_after_tested_application_sha": [
       "d7fc659ac5f34132b21e897dcf64c765ea9d2c11",
       "4dac7b1d23b5b2ff75c718a1190b8d4e91148b9c",
@@ -2770,7 +2774,7 @@
     "separate_gate": "Exact-current-main V7 preflight; historical retry dispatcher remains PAUSED.",
     "production_ready": false
   },
-  "latest_checkpoint_supersedes": "This 18 December 2026 checkpoint supersedes older 17 December parallel checkpoints, stale Preview deployment IDs/aliases, older 198/200-test counts and migration 0001-0007-only backend status where conflicting. Specialist image-pipeline gramsetu/status.json remains a separate authority.",
+  "latest_checkpoint_supersedes": "This 18 December 2026 checkpoint supersedes older 17 December parallel checkpoints, stale Preview deployment IDs/aliases, older 198/200-test counts and migration 0001-0007-only backend status where conflicting. Current tested application code SHA is dca118a0dc8ade8b480851e499a771b4c2ad6f1c; descendants after that SHA are documentation-only. Specialist image-pipeline gramsetu/status.json remains separate.",
   "parallel_delivery_checkpoint_history_2026_12_17": {
     "as_of": "2026-12-18T06:05:00Z",
     "canonical_repository": "manish91082-coder/manish91082-coder.github.io",
