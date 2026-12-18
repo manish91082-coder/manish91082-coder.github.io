@@ -1,3 +1,23 @@
+## Latest staging execution checkpoint — 18 December 2026
+
+**Tested application SHA:** `dca118a0dc8ade8b480851e499a771b4c2ad6f1c`  
+**PR #47:** OPEN / DRAFT / UNMERGED. Main remains `1839676b3c22fd730c07df63256f8748e64b4bed`.
+
+- Exact-head Browser QA [50235893426](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893426): **202 passed, 0 failed** (196 Chromium desktop/mobile + 6 WebKit). Artifact [17200252482](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893426/artifacts/17200252482).
+- Exact-head Image Normalization [50235893302](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893302): **SUCCESS**. Artifact [17199941484](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893302/artifacts/17199941484).
+- Browser suite includes the role-gated staging reviewer inbox boundary and the Neon public discovery overlay boundary.
+- Vercel exact tested-code deployment `dpl_FBZUm3uYv5ZEmoV1oxb4S5JSq9J4` is READY. Stable branch Preview: https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/ . SSO remains enabled.
+- Neon development branch `br-fancy-credit-bitdm3xt` has migrations `0001–0010`. The public-safe discovery view exposes 1,196 reference rows and zero orderable rows. Reviewer queue and decisions are server-side role-gated; no real reviewer role is provisioned.
+- Synthetic applicant/reviewer integration tests were completed and cleaned. One existing owner QA `PRODUCER / SUBMITTED` intake remains preserved. No real organisation/profile/listing/price/stock/order was created.
+- Current images remain preview-only: 66 exact-SKU WebPs; 1 separate AI concept; 1,129 products pending; rights-cleared 0; production-eligible 0.
+- TinyFish is prohibited and was not used.
+
+**What this means:** the feature Preview has a real isolated development backend for applicant intake, applicant-owned status, public-safe catalogue discovery and role-gated reviewer workflow. It is not a production commerce launch. Public seller profiles, verified product publication, seller pricing/inventory, checkout, payments, orders, fulfilment and notifications remain gated or not implemented.
+
+**Outstanding release gates:** owner browser verification on the current stable Preview, explicit reviewer authorisation before any live reviewer role is assigned, physical Android/iOS and screen-reader acceptance, Hindi/contrast/focus/task usability, and independent media-rights review. `production_ready=false`.
+
+---
+
 # GramSetu Marketplace Workspace
 
 ## Current release checkpoint — 17 December 2026 (PR #47 staging)
