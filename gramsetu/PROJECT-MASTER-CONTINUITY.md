@@ -191,6 +191,14 @@ The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py
 
 Prior exact head `9230b3137fa26c3d6a4749dea9ca106758a8fe1e` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50381468715) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50381468519)
 
+### M6 partner pickup capacity
+
+The [partner allocator](marketplace/db/proposed/0024_partner_pickup_allocation.sql) now requires an open site slot and reserves one pickup place per order line alongside the canonical stock hold in the same transaction. Competing orders and releases lock the slot before the lot. Handover requires an open slot within its scheduled window and consumes the place. No-show and ordinary cancellation restore the place and stock once. The no-show deadline is the earliest of proof expiry, stock expiry and slot end. Existing seller-operated plans can continue without a partner slot.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) used separate lots to prove that competing orders cannot exceed the last shared place. It checked slot expiration while waiting for stock, exact replay, suspension and late handover, cancellation, and no-show restoration. Slots remain an isolated prototype without live operator schedules, proof issuance or authenticated site acceptance. The next independent M6 increment is the Hindi assisted request draft for eligible supplies and quotes.
+
+Prior exact head `c8d5e6218ed4dd501255d03a9a899c122c8172ba` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50383594089) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50383594104)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

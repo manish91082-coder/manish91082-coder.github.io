@@ -5,7 +5,7 @@ CREATE TABLE marketplace.assisted_pickup_no_shows (
   stock_reservation_id uuid PRIMARY KEY REFERENCES marketplace.assisted_pickup_plans(stock_reservation_id),
   closeout_id uuid NOT NULL UNIQUE,
   operator_user_id uuid NOT NULL REFERENCES neon_auth."user"(id),
-  expiry_reason text NOT NULL CHECK (expiry_reason IN ('PROOF_EXPIRED','STOCK_HOLD_EXPIRED')),
+  expiry_reason text NOT NULL CHECK (expiry_reason IN ('PROOF_EXPIRED','STOCK_HOLD_EXPIRED','PICKUP_SLOT_ENDED')),
   evidence_sha256 text NOT NULL CHECK (evidence_sha256 ~ '^[0-9a-f]{64}$'),
   closed_at timestamptz NOT NULL
 );
@@ -27,6 +27,8 @@ DECLARE
   v_stock marketplace.stock_reservations;
   v_plan marketplace.assisted_pickup_plans;
   v_closeout marketplace.assisted_pickup_no_shows;
+  v_slot_closes_at timestamptz;
+  v_expires_at timestamptz;
 BEGIN
   IF p_closeout_id IS NULL OR p_stock_reservation_id IS NULL OR p_pickup_location_id IS NULL
      OR p_operator_user_id IS NULL OR p_evidence_sha256 IS NULL OR p_evidence_sha256 !~ '^[0-9a-f]{64}$' THEN
@@ -73,6 +75,10 @@ BEGIN
     RAISE EXCEPTION 'assisted_pickup_closeout_ineligible' USING ERRCODE = '55000';
   END IF;
 
+  SELECT slot.closes_at INTO v_slot_closes_at FROM marketplace.assisted_pickup_slots slot
+    JOIN marketplace.assisted_pickup_slot_holds hold ON hold.slot_id = slot.id
+   WHERE hold.stock_reservation_id = v_stock.id FOR UPDATE OF slot;
+
   PERFORM 1 FROM marketplace.inventory_lots lot
     JOIN marketplace.order_lines line ON line.product_sku_id = lot.product_sku_id
    WHERE lot.id = v_stock.inventory_lot_id AND lot.inventory_location_id = v_plan.pickup_location_id
@@ -82,7 +88,8 @@ BEGIN
     RAISE EXCEPTION 'assisted_pickup_closeout_lot_mismatch' USING ERRCODE = '55000';
   END IF;
 
-  IF clock_timestamp() < LEAST(v_stock.held_until, v_plan.proof_expires_at) THEN
+  v_expires_at := LEAST(v_stock.held_until, v_plan.proof_expires_at, v_slot_closes_at);
+  IF clock_timestamp() < v_expires_at THEN
     RAISE EXCEPTION 'assisted_pickup_still_claimable' USING ERRCODE = '55000';
   END IF;
 
@@ -90,7 +97,9 @@ BEGIN
   INSERT INTO marketplace.assisted_pickup_no_shows
     (stock_reservation_id,closeout_id,operator_user_id,expiry_reason,evidence_sha256,closed_at)
   VALUES (v_stock.id,p_closeout_id,p_operator_user_id,
-          CASE WHEN v_stock.held_until <= v_plan.proof_expires_at THEN 'STOCK_HOLD_EXPIRED' ELSE 'PROOF_EXPIRED' END,
+          CASE WHEN v_expires_at = v_stock.held_until THEN 'STOCK_HOLD_EXPIRED'
+               WHEN v_expires_at = v_plan.proof_expires_at THEN 'PROOF_EXPIRED'
+               ELSE 'PICKUP_SLOT_ENDED' END,
           p_evidence_sha256,v_stock.released_at)
   ON CONFLICT DO NOTHING RETURNING * INTO v_closeout;
   IF NOT FOUND THEN

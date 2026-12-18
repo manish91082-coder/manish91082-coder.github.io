@@ -4,7 +4,7 @@ BEGIN;
 CREATE FUNCTION marketplace.allocate_partner_pickup(
   p_order_line_id uuid, p_inventory_lot_id uuid, p_approval_id uuid, p_pickup_assignment_id uuid,
   p_pickup_location_id uuid, p_operator_user_id uuid, p_proof_sha256 text,
-  p_proof_expires_at timestamptz, p_hold_minutes integer
+  p_proof_expires_at timestamptz, p_hold_minutes integer, p_slot_id uuid
 ) RETURNS marketplace.assisted_pickup_plans
 LANGUAGE plpgsql SET search_path = pg_catalog, marketplace
 AS $$
@@ -13,8 +13,9 @@ DECLARE
   v_line marketplace.order_lines;
   v_stock marketplace.stock_reservations;
   v_plan marketplace.assisted_pickup_plans;
+  v_slot marketplace.assisted_pickup_slots;
 BEGIN
-  IF p_order_line_id IS NULL OR p_inventory_lot_id IS NULL OR p_approval_id IS NULL
+  IF p_order_line_id IS NULL OR p_inventory_lot_id IS NULL OR p_approval_id IS NULL OR p_slot_id IS NULL
      OR p_pickup_assignment_id IS NULL OR p_pickup_location_id IS NULL OR p_operator_user_id IS NULL
      OR p_proof_sha256 IS NULL OR p_proof_sha256 !~ '^[0-9a-f]{64}$'
      OR p_proof_expires_at IS NULL OR NOT isfinite(p_proof_expires_at)
@@ -41,6 +42,10 @@ BEGIN
   IF FOUND THEN
     SELECT * INTO v_plan FROM marketplace.assisted_pickup_plans WHERE stock_reservation_id = v_stock.id;
     IF NOT FOUND OR v_stock.inventory_lot_id <> p_inventory_lot_id OR v_stock.quantity <> v_line.quantity
+       OR NOT EXISTS (
+         SELECT 1 FROM marketplace.assisted_pickup_slot_holds hold
+          WHERE hold.stock_reservation_id = v_stock.id AND hold.slot_id = p_slot_id
+       )
        OR make_interval(mins => p_hold_minutes) <> v_stock.held_until - v_stock.created_at
        OR (v_plan.partner_site_approval_id, v_plan.pickup_assignment_id, v_plan.pickup_location_id,
            v_plan.customer_profile_id, v_plan.proof_sha256, v_plan.proof_expires_at)
@@ -55,6 +60,14 @@ BEGIN
     p_approval_id, v_order.id, v_line.product_sku_id, p_pickup_assignment_id, p_pickup_location_id
   ) THEN
     RAISE EXCEPTION 'partner_pickup_site_not_approved' USING ERRCODE = '55000';
+  END IF;
+
+  -- Capacity is locked before stock so competing orders and releases use one lock order.
+  SELECT * INTO v_slot FROM marketplace.assisted_pickup_slots
+   WHERE id = p_slot_id AND pickup_location_id = p_pickup_location_id AND slot_status = 'OPEN'
+     AND remaining_capacity > 0 AND closes_at > clock_timestamp() FOR UPDATE;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'partner_pickup_slot_unavailable' USING ERRCODE = '55000';
   END IF;
 
   PERFORM 1 FROM marketplace.inventory_lots lot
@@ -75,6 +88,9 @@ BEGIN
   SELECT * INTO STRICT v_stock FROM marketplace.reserve_order_line_stock_at_location(
     p_order_line_id, p_inventory_lot_id, p_hold_minutes, p_pickup_location_id
   );
+  IF GREATEST(v_slot.opens_at, v_stock.created_at) >= LEAST(v_slot.closes_at, v_stock.held_until, p_proof_expires_at) THEN
+    RAISE EXCEPTION 'partner_pickup_slot_unavailable' USING ERRCODE = '55000';
+  END IF;
   -- Same-day expiry is ineligible for handover under the pickup policy.
   IF EXISTS (
     SELECT 1 FROM marketplace.inventory_lots lot WHERE lot.id = v_stock.inventory_lot_id
@@ -92,11 +108,13 @@ BEGIN
   IF NOT FOUND THEN
     RAISE EXCEPTION 'conflicting_partner_pickup_allocation' USING ERRCODE = '22023';
   END IF;
+  INSERT INTO marketplace.assisted_pickup_slot_holds (stock_reservation_id,slot_id) VALUES (v_stock.id,p_slot_id);
+  UPDATE marketplace.assisted_pickup_slots SET remaining_capacity = remaining_capacity - 1 WHERE id = p_slot_id;
   RETURN v_plan;
 END;
 $$;
 
-REVOKE ALL ON FUNCTION marketplace.allocate_partner_pickup(uuid,uuid,uuid,uuid,uuid,uuid,text,timestamptz,integer)
+REVOKE ALL ON FUNCTION marketplace.allocate_partner_pickup(uuid,uuid,uuid,uuid,uuid,uuid,text,timestamptz,integer,uuid)
   FROM PUBLIC, anonymous, authenticated;
 
 COMMIT;

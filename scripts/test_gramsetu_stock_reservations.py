@@ -1077,7 +1077,7 @@ def exercise_assisted_pickup_no_show(db, connect, pickup_fixtures):
 
 
 def exercise_partner_pickup_allocation(db, connect):
-    allocate = "SELECT * FROM marketplace.allocate_partner_pickup(%s,%s,%s,%s,%s,%s,%s,%s,%s)"
+    allocate = "SELECT * FROM marketplace.allocate_partner_pickup(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)"
     complete = "SELECT * FROM marketplace.complete_assisted_pickup(%s,%s,%s,%s,%s,%s)"
     seller, sku, listing, customer = db.execute("""SELECT o.seller_organisation_id,line.product_sku_id,
         line.seller_listing_id,o.customer_profile_id FROM marketplace.orders o
@@ -1100,6 +1100,14 @@ def exercise_partner_pickup_allocation(db, connect):
         VALUES (%s,%s,%s,%s) RETURNING id""", (seller,sku,location,partner)).fetchone()[0]
     deadline = datetime.now(timezone.utc) + timedelta(minutes=15)
 
+    def pickup_slot(capacity, opens_offset=-5):
+        return db.execute("""INSERT INTO marketplace.assisted_pickup_slots
+            (pickup_location_id,opens_at,closes_at,capacity,remaining_capacity)
+            VALUES (%s,clock_timestamp()+make_interval(mins=>%s),clock_timestamp()+interval '45 minutes',%s,%s)
+            RETURNING id""", (location,opens_offset,capacity,capacity)).fetchone()[0]
+
+    slot = pickup_slot(2)
+
     def request(label, checksum):
         order = db.execute("""INSERT INTO marketplace.orders
             (order_number,customer_profile_id,seller_organisation_id,delivery_address_snapshot,
@@ -1112,7 +1120,7 @@ def exercise_partner_pickup_allocation(db, connect):
         assignment = db.execute("""INSERT INTO marketplace.partner_assignments
             (partner_profile_id,order_id,assignment_type,assignment_status)
             VALUES (%s,%s,'PICKUP','ACCEPTED') RETURNING id""", (partner,order)).fetchone()[0]
-        return order, (line,lot,approval,assignment,location,operator,checksum,deadline,10)
+        return order, (line,lot,approval,assignment,location,operator,checksum,deadline,10,slot)
 
     first_order, first = request("PARTNER-PICKUP-WINNER", "6"*64)
     _, second = request("PARTNER-PICKUP-CONTENDER", "7"*64)
@@ -1121,7 +1129,7 @@ def exercise_partner_pickup_allocation(db, connect):
     db.execute("UPDATE marketplace.partner_pickup_site_approvals SET approval_status='VERIFIED' WHERE id=%s", (approval,))
     assert_rejected(db, allocate, (*first[:5],outsider,*first[6:]), "42501", "assisted_pickup_operator_not_authorised")
     assert_rejected(db, allocate, (*first[:3],second[3],*first[4:]), "55000", "partner_pickup_site_not_approved")
-    assert_rejected(db, allocate, (*first[:7],deadline-timedelta(hours=1),10), "55000", "partner_pickup_proof_expired")
+    assert_rejected(db, allocate, (*first[:7],deadline-timedelta(hours=1),*first[8:]), "55000", "partner_pickup_proof_expired")
     assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s", (lot,)).fetchone() == (1,)
 
     with (
@@ -1137,6 +1145,9 @@ def exercise_partner_pickup_allocation(db, connect):
         outcome.result(timeout=5)
 
     assert db.execute(allocate, first).fetchone() == plan
+    assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",
+                      (slot,)).fetchone() == (1,)
+    assert_rejected(db, allocate, (*first[:-1],uuid4()), "22023", "conflicting_partner_pickup_allocation")
     assert_rejected(db, allocate, (*first[:6],"8"*64,*first[7:]), "22023", "conflicting_partner_pickup_allocation")
     assert_rejected(db, RESERVE, (first[0],lot,10), "22023", "stock_hold_replay_mismatch")
     assert db.execute("SELECT count(*) FROM marketplace.stock_reservations WHERE order_line_id=%s", (second[0],)).fetchone() == (0,)
@@ -1148,14 +1159,106 @@ def exercise_partner_pickup_allocation(db, connect):
     db.execute("UPDATE marketplace.partner_pickup_site_approvals SET approval_status='SUSPENDED' WHERE id=%s", (approval,))
     assert_rejected(db, complete, handover, "55000", "partner_pickup_site_not_approved")
     db.execute("UPDATE marketplace.partner_pickup_site_approvals SET approval_status='VERIFIED' WHERE id=%s", (approval,))
+    db.execute("UPDATE marketplace.assisted_pickup_slots SET slot_status='SUSPENDED' WHERE id=%s", (slot,))
+    assert_rejected(db, complete, handover, "55000", "assisted_pickup_slot_ineligible")
+    db.execute("UPDATE marketplace.assisted_pickup_slots SET slot_status='OPEN' WHERE id=%s", (slot,))
     assert db.execute(complete, handover).fetchone()[1] == handover[0]
+    db.execute("UPDATE marketplace.orders SET order_status='CANCELLED' WHERE id=%s", (first_order,))
+    assert_rejected(db, RELEASE, (first[0],), "55000", "stock_hold_already_consumed")
+    assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",
+                      (slot,)).fetchone() == (1,)
     assert db.execute("SELECT organisation_id,quantity_available FROM marketplace.inventory_lots WHERE id=%s",
                       (lot,)).fetchone() == (seller,0)
     for role in ("anonymous","authenticated"):
         assert db.execute("""SELECT has_table_privilege(%s,'marketplace.partner_pickup_site_approvals','select'),
             has_function_privilege(%s,'marketplace.reserve_order_line_stock_at_location(uuid,uuid,integer,uuid)','execute'),
-            has_function_privilege(%s,'marketplace.allocate_partner_pickup(uuid,uuid,uuid,uuid,uuid,uuid,text,timestamptz,integer)','execute')
+            has_function_privilege(%s,'marketplace.allocate_partner_pickup(uuid,uuid,uuid,uuid,uuid,uuid,text,timestamptz,integer,uuid)','execute')
             """, (role,role,role)).fetchone() == (False,False,False)
+
+    # The second race uses different lots so the only shared limit is the pickup slot.
+    lots = db.execute("""INSERT INTO marketplace.inventory_lots
+        (organisation_id,product_sku_id,inventory_location_id,lot_code,lot_status,
+         quantity_received,quantity_available,expires_on)
+        SELECT %s,%s,%s,'Synthetic pickup capacity ' || position,'AVAILABLE',1,1,current_date+30
+        FROM generate_series(1,2) position RETURNING id""", (seller,sku,location)).fetchall()
+    slot = pickup_slot(1)
+    first_order, first = request("PICKUP-CAPACITY-WINNER", "9"*64)
+    second_order, second = request("PICKUP-CAPACITY-CONTENDER", "a"*64)
+    first = (first[0],lots[0][0],*first[2:])
+    second = (second[0],lots[1][0],*second[2:])
+    future_slot = pickup_slot(1, opens_offset=20)
+    assert_rejected(db, allocate, (*first[:-1],future_slot), "55000", "partner_pickup_slot_unavailable")
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",
+                      (first[1],)).fetchone() == (1,)
+
+    with (
+        connect(application_name="pickup-capacity-contender", autocommit=True) as contender,
+        connect(autocommit=True) as monitor,
+        ThreadPoolExecutor(max_workers=1) as executor,
+    ):
+        with db.transaction():
+            plan = db.execute(allocate, first).fetchone()
+            outcome = executor.submit(assert_rejected, contender, allocate, second, "55000", "partner_pickup_slot_unavailable")
+            wait_for_transaction_lock(monitor, outcome, "pickup-capacity-contender")
+        outcome.result(timeout=5)
+
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",
+                      (second[1],)).fetchone() == (1,)
+    assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",
+                      (slot,)).fetchone() == (0,)
+    closeout = "SELECT * FROM marketplace.close_expired_assisted_pickup(%s,%s,%s,%s,%s,%s)"
+    db.execute("UPDATE marketplace.orders SET order_status='PACKED' WHERE id=%s", (first_order,))
+    db.execute("UPDATE marketplace.stock_reservations SET held_until=clock_timestamp()-interval '1 sec' WHERE id=%s", (plan[0],))
+    expired = (uuid4(),plan[0],location,operator,True,"b"*64)
+    assert db.execute(closeout, expired).fetchone() == db.execute(closeout, expired).fetchone()
+    assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",
+                      (slot,)).fetchone() == (1,)
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",
+                      (first[1],)).fetchone() == (1,)
+
+    second_plan = db.execute(allocate, second).fetchone()
+    db.execute("UPDATE marketplace.orders SET order_status='PACKED' WHERE id=%s", (second_order,))
+    db.execute("UPDATE marketplace.assisted_pickup_slots SET closes_at=clock_timestamp()-interval '1 sec' WHERE id=%s", (slot,))
+    second_handover = (uuid4(),second_plan[0],location,customer,operator,second[6])
+    assert_rejected(db, complete, second_handover, "55000", "assisted_pickup_slot_ineligible")
+    assert db.execute(closeout, (uuid4(),second_plan[0],location,operator,True,"c"*64)).fetchone()[3] == "PICKUP_SLOT_ENDED"
+    assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",
+                      (slot,)).fetchone() == (1,)
+    cancellation_slot = pickup_slot(1)
+    cancellation_order, cancellation = request("PICKUP-CAPACITY-CANCELLED", "d"*64)
+    cancellation = (cancellation[0],lots[0][0],*cancellation[2:-1],cancellation_slot)
+    db.execute(allocate, cancellation)
+    db.execute("UPDATE marketplace.orders SET order_status='CANCELLED' WHERE id=%s", (cancellation_order,))
+    assert db.execute(RELEASE, (cancellation[0],)).fetchone() == db.execute(RELEASE, (cancellation[0],)).fetchone()
+    assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",
+                      (cancellation_slot,)).fetchone() == (1,)
+
+    # A slot that expires while allocation is waiting on stock must roll back the reservation.
+    brief_slot = pickup_slot(1)
+    _, expiring = request("PICKUP-CAPACITY-EXPIRES-DURING-LOCK", "e"*64)
+    expiring = (expiring[0],lots[0][0],*expiring[2:-1],brief_slot)
+    with (
+        connect(application_name="short-slot-contender", autocommit=True) as contender,
+        connect(autocommit=True) as monitor,
+        ThreadPoolExecutor(max_workers=1) as executor,
+    ):
+        db.execute("""UPDATE marketplace.assisted_pickup_slots SET closes_at = clock_timestamp() + interval '3 sec'
+            WHERE id=%s""", (brief_slot,))
+        with db.transaction():
+            db.execute("SELECT id FROM marketplace.inventory_lots WHERE id=%s FOR UPDATE", (expiring[1],))
+            outcome = executor.submit(assert_rejected, contender, allocate, expiring,
+                                      "55000", "partner_pickup_slot_unavailable")
+            wait_for_transaction_lock(monitor, outcome, "short-slot-contender")
+            db.execute("SELECT pg_sleep(3)")
+        outcome.result(timeout=5)
+    assert db.execute("SELECT remaining_capacity FROM marketplace.assisted_pickup_slots WHERE id=%s",
+                      (brief_slot,)).fetchone() == (1,)
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s",
+                      (expiring[1],)).fetchone() == (1,)
+    assert db.execute("SELECT count(*) FROM marketplace.stock_reservations WHERE order_line_id=%s",
+                      (expiring[0],)).fetchone() == (0,)
+    print("PASS: pickup capacity and stock held atomically; no-show and cancellation restore once; completed pickup consumes capacity")
+
     print("PASS: partner-site and owner scope, canonical last-unit lock, stable replay, suspended handover gate")
 
 

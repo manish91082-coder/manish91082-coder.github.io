@@ -157,11 +157,12 @@ BEGIN
     RAISE EXCEPTION 'stock_hold_already_consumed' USING ERRCODE = '55000';
   END IF;
 
+  -- Release any attached pickup capacity before locking the canonical lot.
+  UPDATE marketplace.stock_reservations SET released_at = clock_timestamp(), release_reason = p_release_reason
+   WHERE id = v_hold.id RETURNING * INTO v_hold;
   -- Restore the accountable quantity without reactivating a recalled or expired lot.
   UPDATE marketplace.inventory_lots SET quantity_available = quantity_available + v_hold.quantity
    WHERE id = v_hold.inventory_lot_id;
-  UPDATE marketplace.stock_reservations SET released_at = clock_timestamp(), release_reason = p_release_reason
-   WHERE id = v_hold.id RETURNING * INTO v_hold;
   INSERT INTO marketplace.inventory_movements
     (inventory_lot_id, movement_type, quantity_delta, reference_type, reference_id, actor_user_id)
   VALUES (v_hold.inventory_lot_id, 'RELEASE', v_hold.quantity, 'STOCK_RESERVATION', v_hold.id, p_actor_user_id);

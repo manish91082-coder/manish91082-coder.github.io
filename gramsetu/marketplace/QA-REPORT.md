@@ -1,3 +1,9 @@
+## v2.2 M6 local pickup capacity
+
+In disposable PostgreSQL 17, two orders with separate available lots competed for the last pickup place. The losing order retained its stock and created no hold. A slot that expired while a request waited for the stock lock also left capacity and stock unchanged. A completed pickup consumed capacity, while an expired unclaimed plan and an ordinary cancellation restored stock and capacity exactly once. Closed and suspended slots blocked handover. This is local evidence for the [pickup allocator](db/proposed/0024_partner_pickup_allocation.sql). Live scheduling and authenticated site acceptance remain open.
+
+---
+
 ## v2.2 M6 local partner pickup allocation
 
 The disposable PostgreSQL 17 test allocated one seller-owned unit at a synthetic Gaon Saathi site. The ordinary reservation call rejected the partner location. A concurrent partner allocation waited for the canonical lot lock and lost the last unit without writing a plan. Exact retry reused the original plan. Pending site approval, wrong order assignment, an unauthorized operator and expired proof were rejected. Handover was blocked while the approval was suspended. This is local evidence for the [allocation proposal](db/proposed/0024_partner_pickup_allocation.sql). Site capacity and authenticated staging acceptance remain open.

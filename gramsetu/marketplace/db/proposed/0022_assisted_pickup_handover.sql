@@ -47,6 +47,46 @@ CREATE TABLE marketplace.assisted_pickup_plans (
   proof_expires_at timestamptz NOT NULL CHECK (isfinite(proof_expires_at))
 );
 
+CREATE TABLE marketplace.assisted_pickup_slots (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  pickup_location_id uuid NOT NULL REFERENCES marketplace.inventory_locations(id),
+  opens_at timestamptz NOT NULL CHECK (isfinite(opens_at)),
+  closes_at timestamptz NOT NULL CHECK (isfinite(closes_at)),
+  slot_status text NOT NULL DEFAULT 'OPEN' CHECK (slot_status IN ('OPEN','SUSPENDED','CLOSED')),
+  capacity integer NOT NULL CHECK (capacity > 0),
+  remaining_capacity integer NOT NULL CHECK (remaining_capacity BETWEEN 0 AND capacity),
+  CHECK (opens_at < closes_at),
+  UNIQUE (pickup_location_id,opens_at,closes_at)
+);
+
+CREATE TABLE marketplace.assisted_pickup_slot_holds (
+  stock_reservation_id uuid PRIMARY KEY REFERENCES marketplace.assisted_pickup_plans(stock_reservation_id),
+  slot_id uuid NOT NULL REFERENCES marketplace.assisted_pickup_slots(id)
+);
+
+ALTER TABLE marketplace.assisted_pickup_slots ENABLE ROW LEVEL SECURITY;
+ALTER TABLE marketplace.assisted_pickup_slot_holds ENABLE ROW LEVEL SECURITY;
+
+CREATE TRIGGER assisted_pickup_slot_holds_append_only
+BEFORE UPDATE OR DELETE OR TRUNCATE ON marketplace.assisted_pickup_slot_holds
+FOR EACH STATEMENT EXECUTE FUNCTION marketplace.reject_sandbox_journal_rewrite();
+
+CREATE FUNCTION marketplace.restore_assisted_pickup_capacity()
+RETURNS trigger LANGUAGE plpgsql SET search_path = pg_catalog, marketplace
+AS $$
+BEGIN
+  UPDATE marketplace.assisted_pickup_slots slot SET remaining_capacity = slot.remaining_capacity + 1
+    FROM marketplace.assisted_pickup_slot_holds hold
+   WHERE hold.stock_reservation_id = NEW.id AND hold.slot_id = slot.id;
+  RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER stock_release_restores_assisted_pickup_capacity
+AFTER UPDATE OF released_at ON marketplace.stock_reservations FOR EACH ROW
+WHEN (OLD.released_at IS NULL AND NEW.released_at IS NOT NULL)
+EXECUTE FUNCTION marketplace.restore_assisted_pickup_capacity();
+
 CREATE TABLE marketplace.assisted_pickup_handovers (
   stock_reservation_id uuid PRIMARY KEY REFERENCES marketplace.assisted_pickup_plans(stock_reservation_id),
   handover_id uuid NOT NULL UNIQUE,
@@ -79,6 +119,7 @@ DECLARE
   v_handover marketplace.assisted_pickup_handovers;
   v_now timestamptz;
   v_lot_expires_on date;
+  v_slot marketplace.assisted_pickup_slots;
 BEGIN
   IF p_handover_id IS NULL OR p_stock_reservation_id IS NULL OR p_pickup_location_id IS NULL
      OR p_customer_profile_id IS NULL OR p_operator_user_id IS NULL
@@ -149,6 +190,14 @@ BEGIN
     RAISE EXCEPTION 'partner_pickup_site_not_approved' USING ERRCODE = '55000';
   END IF;
 
+  SELECT slot.* INTO v_slot FROM marketplace.assisted_pickup_slots slot
+    JOIN marketplace.assisted_pickup_slot_holds hold ON hold.slot_id = slot.id
+   WHERE hold.stock_reservation_id = v_stock.id FOR SHARE OF slot;
+  IF (NOT FOUND AND v_plan.partner_site_approval_id IS NOT NULL)
+     OR (FOUND AND (v_slot.pickup_location_id <> v_plan.pickup_location_id OR v_slot.slot_status <> 'OPEN')) THEN
+    RAISE EXCEPTION 'assisted_pickup_slot_ineligible' USING ERRCODE = '55000';
+  END IF;
+
   SELECT lot.expires_on INTO v_lot_expires_on FROM marketplace.inventory_lots lot
     JOIN marketplace.product_skus sku ON sku.id = lot.product_sku_id
     JOIN marketplace.fulfilment_handling_policies handling ON handling.product_sku_id = sku.id
@@ -165,6 +214,9 @@ BEGIN
   v_now := clock_timestamp();
   IF v_lot_expires_on <= (v_now AT TIME ZONE 'Asia/Kolkata')::date THEN
     RAISE EXCEPTION 'assisted_pickup_lot_ineligible' USING ERRCODE = '55000';
+  END IF;
+  IF v_slot.id IS NOT NULL AND (v_now < v_slot.opens_at OR v_now >= v_slot.closes_at) THEN
+    RAISE EXCEPTION 'assisted_pickup_slot_ineligible' USING ERRCODE = '55000';
   END IF;
   IF v_now >= LEAST(v_stock.held_until, v_plan.proof_expires_at) THEN
     RAISE EXCEPTION 'assisted_pickup_hold_or_proof_expired' USING ERRCODE = '55000';
@@ -188,9 +240,11 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON marketplace.partner_pickup_site_approvals, marketplace.assisted_pickup_plans, marketplace.assisted_pickup_handovers
+REVOKE ALL ON marketplace.partner_pickup_site_approvals, marketplace.assisted_pickup_plans,
+  marketplace.assisted_pickup_handovers, marketplace.assisted_pickup_slots, marketplace.assisted_pickup_slot_holds
   FROM PUBLIC, anonymous, authenticated;
-REVOKE ALL ON FUNCTION marketplace.partner_pickup_site_is_approved(uuid,uuid,uuid,uuid,uuid),
+REVOKE ALL ON FUNCTION marketplace.restore_assisted_pickup_capacity(),
+  marketplace.partner_pickup_site_is_approved(uuid,uuid,uuid,uuid,uuid),
   marketplace.complete_assisted_pickup(uuid,uuid,uuid,uuid,uuid,text)
   FROM PUBLIC, anonymous, authenticated;
 
