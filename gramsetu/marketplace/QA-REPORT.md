@@ -1,3 +1,9 @@
+## v2.2 M5 local refund reconciliation
+
+The disposable PostgreSQL 17 regression confirmed four synthetic refunds and verified eight balanced entries. A competing refund waited on the payment lock and failed once the earlier refund consumed its headroom. An existing confirmed refund counted against the cap. Exact replay returned the original posting. Changed payloads, reused event IDs, wrong terms, external providers and refunds awaiting processing were rejected. Direct client access to postings and RPC execution were denied. This is local evidence for the [proposed migration](db/proposed/0016_sandbox_refund_reconciliation.sql). Provider delivery, live refunds and payouts remain open.
+
+---
+
 ## v2.2 M5 local capture accounting
 
 The disposable PostgreSQL 17 test posted four synthetic captures and observed eight balanced entries in INR. One capture used order funds pending allocation and three used review suspense. Concurrent retry returned the same journal entry. Mismatched or duplicate captures and other event types could not post. The browser roles could neither read the postings nor execute the posting function. Update, delete and truncate were rejected. The run created no refunds, settlement lines or confirmed orders. This is local database evidence for the [proposed migration](db/proposed/0015_sandbox_capture_journal.sql). Authenticated staging, real provider events, refund and settlement reconciliation remain open.

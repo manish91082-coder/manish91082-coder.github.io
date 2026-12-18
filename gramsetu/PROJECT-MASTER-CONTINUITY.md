@@ -119,6 +119,14 @@ The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py
 
 Prior exact head `15c4195baaf8fcf9afd6d56c30230e8de6e5fe78` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50359476604) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50359476960)
 
+### M5 sandbox refund reconciliation
+
+The [proposed refund reconciler](marketplace/db/proposed/0016_sandbox_refund_reconciliation.sql) accepts a pre-verified synthetic confirmation for an existing processing refund. It matches payment, order, provider reference, amount and currency, locks the payment before checking the remaining capture balance, and records an append-only reversal in the same transaction as refund confirmation. Previous confirmed refunds count against the limit. Replayed confirmations return the original journal row and conflicting replays fail.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) held one confirmation transaction open while a second partial refund waited for the same payment lock. The second request exceeded the remaining amount and made no posting. Four accepted confirmations yielded eight balanced postings, including a reversal from review suspense. Both client roles remained denied. The next increment is to exercise synthetic settlement matching and exception holds. The migration stays isolated. Refund initiation, gateway signature verification, COD and provider settlement remain open.
+
+Prior exact head `f2abe5e455e33626b2ec27ee8a96e4a05ad9888f` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50361845851) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50361845902)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

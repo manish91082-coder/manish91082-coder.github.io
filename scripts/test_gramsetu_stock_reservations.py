@@ -88,18 +88,18 @@ def assert_rejected(db, query, values, sqlstate, message=None):
         raise AssertionError(f"Expected SQLSTATE {sqlstate}")
 
 
-def wait_for_lot_lock(monitor, outcome):
+def wait_for_transaction_lock(monitor, outcome, application="stock-contender"):
     deadline = monotonic() + 5
     while monotonic() < deadline:
         blocked = monitor.execute("""SELECT wait_event_type = 'Lock' FROM pg_stat_activity
-            WHERE application_name = 'stock-contender'""").fetchone()
+            WHERE application_name = %s""", (application,)).fetchone()
         if blocked == (True,):
             return
         if outcome.done():
             outcome.result()
             raise AssertionError("Contender did not wait for the winner")
         sleep(0.03)
-    raise AssertionError("Contender never waited on the canonical lot lock")
+    raise AssertionError("Contender never waited on the transaction lock")
 
 
 def exercise(db, connect):
@@ -123,7 +123,7 @@ def exercise(db, connect):
             with db.transaction():
                 first = db.execute(RESERVE, (lines[0], stock, 5)).fetchone()
                 outcome = pool.submit(contend)
-                wait_for_lot_lock(monitor, outcome)
+                wait_for_transaction_lock(monitor, outcome)
             outcome.result(timeout=5)
 
     assert db.execute(RESERVE, (lines[0], stock, 10)).fetchone() == first
@@ -158,7 +158,7 @@ def exercise(db, connect):
                 assert_rejected, contender, RESERVE, (lines[2], stock, 5),
                 "55000", "listing_ineligible_or_terms_changed",
             )
-            wait_for_lot_lock(monitor, outcome)
+            wait_for_transaction_lock(monitor, outcome)
             monitor.execute("""UPDATE marketplace.seller_listings
                 SET price_valid_until = clock_timestamp() - interval '1 second' WHERE id = %s""", (listing,))
         outcome.result(timeout=5)
@@ -287,7 +287,7 @@ def exercise_combined_hold(db, connect, seller, sku, first_order, first_line, re
                 assert_rejected, contender, reserve, (second_line, slot, second_lot, requested, 5),
                 "55000", "fulfilment_candidate_no_longer_eligible",
             )
-            wait_for_lot_lock(monitor, outcome)
+            wait_for_transaction_lock(monitor, outcome)
         outcome.result(timeout=5)
 
     assert quantity("fulfilment_slot_capacity", slot, "remaining_quantity") == Decimal(0)
@@ -454,6 +454,83 @@ def exercise_capture_journal(db, connect):
     print("PASS: four balanced capture journals; concurrent replay; suspense for late and additional captures; immutable private postings")
 
 
+def exercise_sandbox_refunds(db, connect):
+    confirm = "SELECT * FROM marketplace.record_verified_sandbox_refund(%s,%s,%s,%s,%s,%s)"
+
+    def refund(payment_ref, key, amount, status="PROCESSING"):
+        provider_ref = f"GRAMSETU_SANDBOX:{key}"
+        refund_id = db.execute("""INSERT INTO marketplace.refunds
+            (payment_id, order_id, amount, refund_status, provider_refund_reference, idempotency_key)
+            SELECT id, order_id, %s, %s, %s, %s FROM marketplace.payments
+            WHERE provider_payment_reference = %s RETURNING id
+            """, (Decimal(amount) / 100, status, provider_ref, key, payment_ref)).fetchone()[0]
+        return (refund_id, provider_ref, f"GRAMSETU_SANDBOX:event-{key}", "a" * 64, amount, "INR")
+
+    first = refund("fixture-payment", "first-refund", 400)
+    mismatch = (*first[:4], 401, "INR")
+    assert_rejected(db, confirm, mismatch, "22023", "sandbox_refund_terms_mismatch")
+    assert_rejected(db, confirm, (*first[:5], "USD"), "22023", "sandbox_refund_terms_mismatch")
+    assert_rejected(db, confirm, (first[0], "GRAMSETU_SANDBOX:other", *first[2:]),
+                    "22023", "sandbox_refund_terms_mismatch")
+    original = db.execute(confirm, first).fetchone()
+    assert db.execute(confirm, first).fetchone() == original
+    assert_rejected(db, confirm, (*first[:3], "b" * 64, *first[4:]),
+                    "22023", "conflicting_sandbox_refund_replay")
+
+    winner = refund("fixture-payment", "concurrent-1", 500)
+    loser = refund("fixture-payment", "concurrent-2", 500)
+
+    with (
+        connect(application_name="refund-contender", autocommit=True) as contender,
+        connect(autocommit=True) as monitor,
+        ThreadPoolExecutor(max_workers=1) as executor,
+    ):
+        with db.transaction():
+            db.execute(confirm, winner).fetchone()
+            outcome = executor.submit(assert_rejected, contender, confirm, loser,
+                                      "55000", "sandbox_refund_exceeds_capture")
+            wait_for_transaction_lock(monitor, outcome, "refund-contender")
+        outcome.result(timeout=5)
+    assert db.execute(confirm, refund("fixture-payment", "last-refund", 300)).fetchone()[-3:-1] == (300, "INR")
+    assert_rejected(db, confirm, refund("fixture-payment", "over-refund", 1),
+                    "55000", "sandbox_refund_exceeds_capture")
+
+    refund("fixture-late", "legacy-refund", 400, "REFUNDED")
+    late = refund("fixture-late", "late-refund", 800)
+    assert_rejected(db, confirm, (*late[:2], first[2], *late[3:]),
+                    "22023", "conflicting_sandbox_refund_replay")
+    db.execute(confirm, late)
+    assert_rejected(db, confirm, refund("fixture-late", "late-over-refund", 1),
+                    "55000", "sandbox_refund_exceeds_capture")
+    assert_rejected(db, confirm, refund("fixture-expired-hold", "unprocessed-refund", 100, "REQUESTED"),
+                    "55000", "sandbox_refund_not_confirmable")
+    assert_rejected(db, confirm, refund("fixture-external", "external-refund", 100),
+                    "22023", "sandbox_refund_payment_mismatch")
+
+    assert db.execute("""SELECT account, side, currency, count(*), sum(amount_minor)
+        FROM marketplace.sandbox_refund_postings GROUP BY 1, 2, 3 ORDER BY 1
+        """).fetchall() == [
+        ("ORDER_FUNDS_PENDING_ALLOCATION", "DEBIT", "INR", 3, 1200),
+        ("PAYMENT_REVIEW_SUSPENSE", "DEBIT", "INR", 1, 800),
+        ("PSP_CLEARING", "CREDIT", "INR", 4, 2000),
+    ]
+    assert db.execute("""SELECT count(*) FROM (
+        SELECT refund_id, currency FROM marketplace.sandbox_refund_postings
+        GROUP BY 1, 2 HAVING count(*) <> 2
+           OR sum(CASE side WHEN 'DEBIT' THEN amount_minor ELSE -amount_minor END) <> 0
+        ) unbalanced""").fetchone() == (0,)
+    assert db.execute("""SELECT count(*) FROM marketplace.refunds JOIN marketplace.sandbox_refund_journal
+        ON refunds.id = sandbox_refund_journal.refund_id WHERE refunds.refund_status = 'REFUNDED'
+        """).fetchone() == (4,)
+    assert_rejected(db, "DELETE FROM marketplace.sandbox_refund_journal", (),
+                    "55000", "sandbox_refund_journal_is_append_only")
+    for role in ("anonymous", "authenticated"):
+        assert db.execute("""SELECT has_table_privilege(%s, 'marketplace.sandbox_refund_postings', 'select'),
+            has_function_privilege(%s, 'marketplace.record_verified_sandbox_refund(uuid,text,text,text,bigint,text)', 'execute')
+            """, (role, role)).fetchone() == (False, False)
+    print("PASS: bounded partial refunds; concurrent cap; exact replay; existing refunds counted; four balanced reversals")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -491,6 +568,8 @@ def main():
         exercise_sandbox_payments(db)
         db.execute((DB_FILES / "proposed" / "0015_sandbox_capture_journal.sql").read_text(encoding="utf-8"))
         exercise_capture_journal(db, connect)
+        db.execute((DB_FILES / "proposed" / "0016_sandbox_refund_reconciliation.sql").read_text(encoding="utf-8"))
+        exercise_sandbox_refunds(db, connect)
 
 
 if __name__ == "__main__":

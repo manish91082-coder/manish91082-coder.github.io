@@ -29,7 +29,7 @@ RETURNS trigger LANGUAGE plpgsql
 SET search_path = pg_catalog
 AS $$
 BEGIN
-  RAISE EXCEPTION 'sandbox_capture_journal_is_append_only' USING ERRCODE = '55000';
+  RAISE EXCEPTION '%_is_append_only', TG_TABLE_NAME USING ERRCODE = '55000';
 END;
 $$;
 
