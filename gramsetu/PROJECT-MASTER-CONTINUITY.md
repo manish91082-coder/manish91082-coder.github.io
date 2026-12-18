@@ -57,6 +57,14 @@ A completed topic review records method, date, source and SHA-256. Evidence-foun
 
 The prior exact head `a317343f10943fb8323cfe5c05623a43182b9e72` passed 204 Chromium and six WebKit checks and completed image normalization with zero public publication. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50331554477) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50331554448)
 
+### M2 Gaon Saathi demand evidence
+
+The [Gaon Saathi research register](discovery-gaon-saathi-evidence-v2.2.json) records one Ashoknagar district programme reference, with the source and its snapshot hash. The official district Agriculture Department page lists PDMC. This is research context for irrigation equipment and parts under LGD district `391`; the coverage row remains `NEEDS_FOLLOW_UP`. No village demand, approved provider, purchasable stock, available slot, eligibility decision or service area was established. [District Agriculture Department](https://ashoknagar.nic.in/en/agriculture-department/)
+
+Pass `--demand-evidence gramsetu/discovery-gaon-saathi-evidence-v2.2.json` together with `--coverage-reviews` to the offline builder. A direct demand review requires source evidence at the same LGD location and topic. A programme-context row cannot raise the completed demand count. Existing marketplace evidence cannot supply a demand finding, and district rows cannot substantiate a village. Two full runs produced identical output. Ashoknagar is one district follow-up, 54 districts have the default pending equipment/parts status, every village remains pending for that topic, and there are zero completed Gaon Saathi demand reviews. Twelve focused unit tests passed, including positive synthetic demand, programme-context rejection for a completed review, and no district-to-village inference. The next review requires location-specific demand evidence. Provider onboarding and authorization stay separate.
+
+The prior exact head `4ad644c07a3a24c0aae13152fc76a5a588d12e6b` passed 204 Chromium and six WebKit tests. Image normalization completed with zero public image publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50339047260) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50339047275)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

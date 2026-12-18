@@ -72,7 +72,9 @@ def load_geographic_evidence(path, master, registry, locators):
     return evidence["records"]
 
 
-def build_review_queue(master_path, registry_path, catalogue_path, evidence_path=None, coverage_path=None):
+def build_review_queue(
+    master_path, registry_path, catalogue_path, evidence_path=None, coverage_path=None, demand_path=None,
+):
     master, registry, catalogue = (
         json.loads(path.read_text(encoding="utf-8"))
         for path in (master_path, registry_path, catalogue_path)
@@ -123,6 +125,17 @@ def build_review_queue(master_path, registry_path, catalogue_path, evidence_path
     inputs = [master_path, registry_path, catalogue_path]
     if evidence_path:
         inputs.append(evidence_path)
+    demand_evidence = []
+    if demand_path:
+        if not coverage_path:
+            raise ValueError("Demand evidence requires the coverage review input")
+        demand_input = json.loads(demand_path.read_text(encoding="utf-8"))
+        if demand_input["lgd_snapshot_date"] != registry["snapshot"]["source_date"]:
+            raise ValueError("Demand evidence must target the supplied LGD snapshot")
+        demand_evidence = demand_input["records"]
+        if any(not source_locator(row["source_url"]) for row in demand_evidence):
+            raise ValueError("Demand evidence requires an HTTP(S) source URL")
+        inputs.append(demand_path)
     coverage = None
     if coverage_path:
         coverage_input = json.loads(coverage_path.read_text(encoding="utf-8"))
@@ -130,7 +143,7 @@ def build_review_queue(master_path, registry_path, catalogue_path, evidence_path
             raise ValueError("Coverage reviews must target the supplied LGD snapshot")
         if any(not source_locator(row["source_url"]) for row in coverage_input["reviews"]):
             raise ValueError("Coverage reviews require an HTTP(S) source URL")
-        coverage = build_coverage(master, registry, coverage_input["reviews"], evidence)
+        coverage = build_coverage(master, registry, coverage_input["reviews"], evidence, demand_evidence)
         inputs.append(coverage_path)
     report = {
         "schema_version": "gramsetu-mp-discovery-review/1.1",
@@ -166,12 +179,13 @@ def main():
     parser.add_argument("--catalogue", type=Path, required=True)
     parser.add_argument("--evidence", type=Path)
     parser.add_argument("--coverage-reviews", type=Path)
+    parser.add_argument("--demand-evidence", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
     try:
         report = build_review_queue(
-            args.master, args.village_register, args.catalogue, args.evidence, args.coverage_reviews,
+            args.master, args.village_register, args.catalogue, args.evidence, args.coverage_reviews, args.demand_evidence,
         )
         write_new_json(report, args.output)
     except (ValueError, FileExistsError) as error:

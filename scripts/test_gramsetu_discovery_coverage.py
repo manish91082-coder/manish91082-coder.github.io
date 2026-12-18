@@ -69,6 +69,39 @@ class GeographicCoverageTest(unittest.TestCase):
         rural = coverage["summary"]["rural_inhabitant_cohort"]
         self.assertEqual(rural["topics"]["VILLAGE"]["NO_EVIDENCE_YET"], 1)
 
+    def test_programme_context_is_retained_as_follow_up_without_demand_credit(self):
+        topic = "GAON_SAATHI_EQUIPMENT_AND_PARTS"
+        signal = {
+            "lgd_district_code": "391", "topic": topic, "evidence_kind": "PROGRAMME_CONTEXT",
+            "observed_on": "2026-12-18", "observation": "A district equipment programme is listed.",
+            "source_url": self.review["source_url"], "snapshot_sha256": "a" * 64,
+        }
+        review = dict(self.review, lgd_village_code=None, topic=topic, status="NEEDS_FOLLOW_UP")
+        report = build_coverage(self.master, self.registry, [review], self.evidence, [signal])
+        self.assertEqual(report["demand_evidence"], [signal])
+        self.assertEqual(report["summary"]["districts"]["topics"][topic]["NEEDS_FOLLOW_UP"], 1)
+        self.assertEqual(report["summary"]["districts"]["ids_with_at_least_one_reviewed_topic"], 0)
+        self.assertEqual(report["summary"]["village_references"]["topics"][topic]["PENDING"], 2)
+        with self.assertRaisesRegex(ValueError, "matching source snapshot"):
+            build_coverage(self.master, self.registry, [dict(review, status="EVIDENCE_FOUND")], self.evidence, [signal])
+
+    def test_direct_demand_requires_exact_geography_and_keeps_marketplace_separate(self):
+        topic = "GAON_SAATHI_REPAIR_AND_RENTAL"
+        signal = {
+            "lgd_district_code": "391", "lgd_village_code": "500197", "topic": topic,
+            "evidence_kind": "DIRECT_DEMAND_SIGNAL", "observed_on": "2026-12-18",
+            "observation": "Synthetic example of a documented local repair need.",
+            "source_url": self.review["source_url"], "snapshot_sha256": "a" * 64,
+        }
+        review = dict(self.review, topic=topic)
+        report = build_coverage(self.master, self.registry, [review], self.evidence, [signal])
+        self.assertEqual(report["summary"]["village_references"]["topics"][topic]["EVIDENCE_FOUND"], 1)
+        self.assertEqual(report["summary"]["village_references"]["topics"]["VILLAGE"]["PENDING"], 2)
+        with self.assertRaisesRegex(ValueError, "matching source snapshot"):
+            build_coverage(self.master, self.registry, [dict(review, lgd_village_code=None)], self.evidence, [signal])
+        with self.assertRaisesRegex(ValueError, "conflicting LGD location"):
+            build_coverage(self.master, self.registry, [], self.evidence, [dict(signal, lgd_district_code="429")])
+
     def test_duplicate_search_review_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Duplicate effective coverage review"):
             self.build([self.review, self.review.copy()])

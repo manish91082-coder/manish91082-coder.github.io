@@ -4,21 +4,24 @@ import re
 from collections import Counter
 from datetime import date
 
-TOPICS = (
-    "VILLAGE",
-    "MP_FOOD",
-    "MP_ARTS_HANDLOOM",
+MARKETPLACE_TOPICS = ("VILLAGE", "MP_FOOD", "MP_ARTS_HANDLOOM")
+DEMAND_TOPICS = (
     "GAON_SAATHI_EQUIPMENT_AND_PARTS",
     "GAON_SAATHI_FARM_INPUTS",
     "GAON_SAATHI_HOUSEHOLD_ESSENTIALS",
     "GAON_SAATHI_REPAIR_AND_RENTAL",
     "GAON_SAATHI_AUTHORIZED_REFERRALS",
 )
+TOPICS = MARKETPLACE_TOPICS + DEMAND_TOPICS
 REVIEWED = {"EVIDENCE_FOUND", "NO_EVIDENCE_YET"}
 OPEN = {"NEEDS_FOLLOW_UP", "SOURCE_UNAVAILABLE"}
 
 
-def build_coverage(master, registry, reviews, geographic_evidence):
+def evidence_key(row, topic, checksum):
+    return (row["lgd_district_code"], row.get("lgd_village_code"), topic, row["source_url"], checksum)
+
+
+def build_coverage(master, registry, reviews, geographic_evidence, demand_evidence=()):
     """Keep an effective search review per exact location and topic."""
     districts = {
         row["code"]: {"lgd_district_code": row["code"], "name": row["ui_name"], "topics": {}}
@@ -39,12 +42,28 @@ def build_coverage(master, registry, reviews, geographic_evidence):
         raise ValueError("Coverage needs unique district and village codes")
 
     evidence_keys = {
-        (
-            row["lgd_district_code"], row.get("lgd_village_code"), topic,
-            row["source_url"], row["snapshot_sha256"],
-        )
+        evidence_key(row, topic, row["snapshot_sha256"])
         for row in geographic_evidence for topic in row["candidate_collections"]
     }
+    demand_keys = set()
+    for signal in demand_evidence:
+        district = signal["lgd_district_code"]
+        village = signal.get("lgd_village_code")
+        location = districts.get(district) if village is None else villages.get(village)
+        if location is None or location["lgd_district_code"] != district:
+            raise ValueError(f"Demand evidence has an unknown or conflicting LGD location: {district}/{village}")
+        kind = signal["evidence_kind"]
+        if signal["topic"] not in DEMAND_TOPICS or kind not in {"PROGRAMME_CONTEXT", "DIRECT_DEMAND_SIGNAL"}:
+            raise ValueError("Demand evidence needs a Gaon Saathi topic and recognised evidence kind")
+        date.fromisoformat(signal["observed_on"])
+        if not signal["observation"].strip() or not re.fullmatch("[0-9a-f]{64}", signal["snapshot_sha256"]):
+            raise ValueError("Demand evidence needs an observation and source snapshot SHA-256")
+        key = evidence_key(signal, signal["topic"], signal["snapshot_sha256"])
+        if key in demand_keys:
+            raise ValueError("Duplicate demand evidence for this location and topic")
+        demand_keys.add(key)
+        if kind == "DIRECT_DEMAND_SIGNAL":
+            evidence_keys.add(key)
     for review in reviews:
         district = review["lgd_district_code"]
         village = review.get("lgd_village_code")
@@ -63,15 +82,14 @@ def build_coverage(master, registry, reviews, geographic_evidence):
         checksum = review.get("snapshot_sha256", "")
         if status in REVIEWED and not re.fullmatch("[0-9a-f]{64}", checksum):
             raise ValueError("Reviewed search needs a source snapshot SHA-256")
-        if status == "EVIDENCE_FOUND" and (
-            district, village, topic, review["source_url"], checksum
-        ) not in evidence_keys:
+        if status == "EVIDENCE_FOUND" and evidence_key(review, topic, checksum) not in evidence_keys:
             raise ValueError("Evidence-found review needs a matching source snapshot at this location and topic")
         location["topics"][topic] = review
 
     return {
         "topics": TOPICS,
         "default_search_status": "PENDING",
+        "demand_evidence": list(demand_evidence),
         "districts": list(districts.values()),
         "village_references": list(villages.values()),
         "summary": {

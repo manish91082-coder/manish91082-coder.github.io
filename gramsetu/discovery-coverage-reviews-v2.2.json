@@ -64,6 +64,16 @@
       "searched_on": "2026-12-18",
       "method": "DIRECT_OFFICIAL_SOURCE_REVIEW_WITH_LGD_CROSS_CHECK",
       "result_note": "MP Tourism describes the Taru Shilp workshops and handwoven Dari and Kaleen in Chhatwai, Shahdol. The pinned LGD register spells the village Chatwai."
+    },
+    {
+      "lgd_district_code": "391",
+      "topic": "GAON_SAATHI_EQUIPMENT_AND_PARTS",
+      "status": "NEEDS_FOLLOW_UP",
+      "searched_on": "2026-12-18",
+      "method": "DIRECT_OFFICIAL_PROGRAMME_REVIEW",
+      "result_note": "The Ashoknagar Agriculture Department lists the PDMC scheme and points to the official application process. Irrigation equipment is a district research lead. The page provides no recorded village demand or GramSetu supplier availability.",
+      "source_url": "https://ashoknagar.nic.in/en/agriculture-department/",
+      "snapshot_sha256": "3c6741bfcd4a3dea952ad6e961b419fda766773ec2ff17ae6e62ece729a1eaf6"
     }
   ]
 }
