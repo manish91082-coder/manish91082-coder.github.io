@@ -3,6 +3,8 @@
 const AUTH_URL = "https://ep-plain-forest-bi4kdxxc.neonauth.c-5.ap-southeast-1.aws.neon.tech/neondb/auth";
 const DATA_API_URL = "https://ep-plain-forest-bi4kdxxc.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1";
 const SDK_URL = "https://esm.sh/@neon/neon-js@0.10.3";
+const DISCOVERY_EXPECTED_ROWS = 1196;
+const DISCOVERY_PAGE_SIZE = 100;
 
 let clientPromise = null;
 
@@ -14,7 +16,8 @@ export function isBackendStagingEnabled() {
       url.origin === "https://manish91082-coder.github.io" ||
       url.origin === "https://gramsetu-qa-preview.vercel.app" ||
       url.origin === "https://gramsetu-qa-preview-jztvkorbp-manish91082-1603.vercel.app" ||
-      url.origin === "https://gramsetu-marketplace-preview-manish91082-1603.vercel.app";
+      url.origin === "https://gramsetu-marketplace-preview-manish91082-1603.vercel.app" ||
+      url.origin === "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app";
     return url.searchParams.get("gs_backend") === "staging" &&
       approvedOrigin &&
       approvedMarketplacePath;
@@ -33,6 +36,9 @@ async function requireClient() {
       return createClient({
         auth: {
           url: AUTH_URL,
+          // Permit unauthenticated reads only where database RLS and explicit
+          // anonymous grants allow them. Private intake tables remain inaccessible.
+          allowAnonymous: true,
           // The Neon dev branch requires email OTP verification on sign-up.
           // Session handling remains in memory/cookies managed by Neon Auth.
         },
@@ -115,6 +121,59 @@ export async function submitRegistrationStaging(payload, consentSnapshot, idempo
     p_idempotency_key: idempotencyKey
   });
   return throwIfError(result);
+}
+
+/**
+ * Read the public-safe development discovery projection.
+ * Uses anonymous RLS-backed SELECT only. It never reads raw seed records,
+ * private registration intake, seller identity, prices, stock or orders.
+ */
+export async function listPublicDiscoveryCatalogue() {
+  const client = await requireClient();
+  const columns = [
+    "source_record_id", "family_name", "category_code", "category_group",
+    "district_reference", "record_class", "seed_source_version",
+    "source_name", "source_name_hi", "source_category_label", "source_kind",
+    "source_description", "source_description_hi", "description_status",
+    "media_review_state", "seller_verification_state", "product_state",
+    "listing_state", "price_state", "inventory_state", "orderability_state"
+  ].join(", ");
+
+  const rows = [];
+  const seen = new Set();
+  for (let offset = 0; offset < DISCOVERY_EXPECTED_ROWS; offset += DISCOVERY_PAGE_SIZE) {
+    const end = Math.min(offset + DISCOVERY_PAGE_SIZE - 1, DISCOVERY_EXPECTED_ROWS - 1);
+    const result = await client
+      .from("public_discovery_catalogue")
+      .select(columns)
+      .order("source_record_id", { ascending: true })
+      .range(offset, end);
+    const page = throwIfError(result);
+    if (!Array.isArray(page)) throw new Error("NEON_DISCOVERY_INVALID_RESPONSE");
+    for (const row of page) {
+      const id = String(row && row.source_record_id || "");
+      if (!id || seen.has(id)) throw new Error("NEON_DISCOVERY_DUPLICATE_OR_MISSING_SOURCE_ID");
+      if (
+        row.seller_verification_state !== "NOT_VERIFIED" ||
+        row.product_state !== "DISCOVERY_ONLY" ||
+        row.listing_state !== "NOT_PUBLISHED" ||
+        row.price_state !== "NO_AUTHORISED_OFFER" ||
+        row.inventory_state !== "NOT_RECORDED" ||
+        row.orderability_state !== "NOT_ORDERABLE"
+      ) {
+        throw new Error("NEON_DISCOVERY_UNSAFE_STATE");
+      }
+      seen.add(id);
+      rows.push(row);
+    }
+    if (page.length !== end - offset + 1 && rows.length !== DISCOVERY_EXPECTED_ROWS) {
+      throw new Error("NEON_DISCOVERY_INCOMPLETE_PAGE");
+    }
+  }
+  if (rows.length !== DISCOVERY_EXPECTED_ROWS) {
+    throw new Error("NEON_DISCOVERY_ROW_COUNT_MISMATCH:" + rows.length);
+  }
+  return rows;
 }
 
 /** Read the signed-in applicant's own minimal application status projection. */
