@@ -1,3 +1,9 @@
+## v2.2 M5 local statement reconciliation
+
+The disposable PostgreSQL 17 test matched a corrected synthetic statement against the journal without clearing review holds on other payments. It covered amount and currency mismatch, missing statements, later refund activity, suspense, and unjournaled refunds. An older observation could not clear a newer hold. Exact replay returned the original observation. Conflicting inputs, direct client access and deleting an observation were denied. No payout batches or settlement lines were created. This is local database evidence for the [proposed migration](db/proposed/0017_sandbox_settlement_reconciliation.sql). Provider ingestion and actual settlement remain open.
+
+---
+
 ## v2.2 M5 local refund reconciliation
 
 The disposable PostgreSQL 17 regression confirmed four synthetic refunds and verified eight balanced entries. A competing refund waited on the payment lock and failed once the earlier refund consumed its headroom. An existing confirmed refund counted against the cap. Exact replay returned the original posting. Changed payloads, reused event IDs, wrong terms, external providers and refunds awaiting processing were rejected. Direct client access to postings and RPC execution were denied. This is local evidence for the [proposed migration](db/proposed/0016_sandbox_refund_reconciliation.sql). Provider delivery, live refunds and payouts remain open.

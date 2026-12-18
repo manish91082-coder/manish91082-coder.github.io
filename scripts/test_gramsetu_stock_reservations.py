@@ -531,6 +531,70 @@ def exercise_sandbox_refunds(db, connect):
     print("PASS: bounded partial refunds; concurrent cap; exact replay; existing refunds counted; four balanced reversals")
 
 
+def exercise_sandbox_settlement(db):
+    reconcile = "SELECT * FROM marketplace.reconcile_sandbox_settlement_line(%s,%s,%s,%s,%s,%s,%s,%s,%s)"
+    review = "SELECT current_result FROM marketplace.sandbox_settlement_review WHERE payment_id=%s"
+    payment_rows = dict(db.execute("SELECT provider_payment_reference, id FROM marketplace.payments").fetchall())
+    first_payment = payment_rows["fixture-payment"]
+    other_payment = payment_rows["fixture-additional"]
+    late_payment = payment_rows["fixture-late"]
+    expired_payment = payment_rows["fixture-expired-hold"]
+    capture_at = db.execute("""SELECT posted_at FROM marketplace.sandbox_capture_journal
+        WHERE payment_id=%s""", (first_payment,)).fetchone()[0]
+    first_refund_at = db.execute("""SELECT min(refund.posted_at) FROM marketplace.sandbox_refund_journal refund
+        JOIN marketplace.sandbox_capture_journal capture ON capture.payment_event_id = refund.capture_event_id
+        WHERE capture.payment_id=%s""", (first_payment,)).fetchone()[0]
+
+    def line(payment, reference, *, cutoff=None, captured=1200, refunded=0, net=1200, currency="INR"):
+        if cutoff is None:
+            cutoff = db.execute("SELECT clock_timestamp()").fetchone()[0]
+        return (payment_rows[payment], payment, f"GRAMSETU_SANDBOX:{reference}", cutoff,
+                "a" * 64, captured, refunded, net, currency)
+
+    assert db.execute(review, (first_payment,)).fetchone() == ("MISSING_STATEMENT",)
+    historical = line("fixture-payment", "historical", cutoff=capture_at)
+    saved = db.execute(reconcile, historical).fetchone()
+    assert saved[-2] == "MATCHED"
+    assert db.execute(review, (first_payment,)).fetchone() == ("STALE_REFUND_ACTIVITY",)
+
+    mismatch = line("fixture-payment", "wrong-net", refunded=1200, net=1)
+    rejected = db.execute(reconcile, mismatch).fetchone()
+    assert rejected[-2] == "AMOUNT_MISMATCH"
+    assert db.execute(reconcile, mismatch).fetchone() == rejected
+    assert_rejected(db, reconcile, (*mismatch[:4], "b" * 64, *mismatch[5:]),
+                    "22023", "conflicting_sandbox_settlement_replay")
+    assert_rejected(db, reconcile, (*mismatch[:2], "GRAMSETU_SANDBOX:duplicate-cutoff", *mismatch[3:]),
+                    "22023", "conflicting_sandbox_settlement_replay")
+    older = line("fixture-payment", "out-of-order", cutoff=first_refund_at, refunded=400, net=800)
+    assert db.execute(reconcile, older).fetchone()[-2] == "MATCHED"
+    assert db.execute(review, (first_payment,)).fetchone() == ("AMOUNT_MISMATCH",)
+    assert db.execute(review, (other_payment,)).fetchone() == ("MISSING_STATEMENT",)
+    assert db.execute(reconcile, line("fixture-additional", "additional-capture")).fetchone()[-2] == "CAPTURE_REVIEW"
+    assert db.execute(reconcile, line("fixture-late", "late-unmapped-refund", refunded=800, net=400)
+                      ).fetchone()[-2] == "UNJOURNALED_REFUND"
+    assert db.execute(reconcile, line("fixture-expired-hold", "wrong-currency", currency="USD")
+                      ).fetchone()[-2] == "CURRENCY_MISMATCH"
+    assert_rejected(db, reconcile, line("fixture-external", "external-payment"),
+                    "22023", "sandbox_settlement_payment_mismatch")
+
+    correction = line("fixture-payment", "corrected-net", refunded=1200, net=0)
+    assert db.execute(reconcile, correction).fetchone()[-2] == "MATCHED"
+    assert db.execute(review, (first_payment,)).fetchone() == ("MATCHED",)
+    assert db.execute(review, (other_payment,)).fetchone() == ("CAPTURE_REVIEW",)
+    assert db.execute(review, (late_payment,)).fetchone() == ("UNJOURNALED_REFUND",)
+    assert db.execute(review, (expired_payment,)).fetchone() == ("CURRENCY_MISMATCH",)
+    assert db.execute(reconcile, historical).fetchone() == saved
+    assert_rejected(db, "DELETE FROM marketplace.sandbox_settlement_observations", (),
+                    "55000", "sandbox_settlement_observations_is_append_only")
+    for role in ("anonymous", "authenticated"):
+        assert db.execute("""SELECT has_table_privilege(%s, 'marketplace.sandbox_settlement_review', 'select'),
+            has_function_privilege(%s, 'marketplace.reconcile_sandbox_settlement_line(uuid,text,text,timestamptz,text,bigint,bigint,bigint,text)', 'execute')
+            """, (role, role)).fetchone() == (False, False)
+    assert db.execute("""SELECT (SELECT count(*) FROM marketplace.settlement_batches),
+        (SELECT count(*) FROM marketplace.settlement_lines)""").fetchone() == (0, 0)
+    print("PASS: statement net and currency; missing and stale statements; scoped review; stable replay and cutoff; no payouts")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -570,6 +634,8 @@ def main():
         exercise_capture_journal(db, connect)
         db.execute((DB_FILES / "proposed" / "0016_sandbox_refund_reconciliation.sql").read_text(encoding="utf-8"))
         exercise_sandbox_refunds(db, connect)
+        db.execute((DB_FILES / "proposed" / "0017_sandbox_settlement_reconciliation.sql").read_text(encoding="utf-8"))
+        exercise_sandbox_settlement(db)
 
 
 if __name__ == "__main__":

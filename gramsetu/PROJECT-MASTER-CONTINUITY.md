@@ -127,6 +127,14 @@ The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py
 
 Prior exact head `f2abe5e455e33626b2ec27ee8a96e4a05ad9888f` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50361845851) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50361845902)
 
+### M5 sandbox settlement reconciliation
+
+The [proposed statement reconciler](marketplace/db/proposed/0017_sandbox_settlement_reconciliation.sql) compares a normalized cumulative per-payment statement's capture, refund, net and currency to the synthetic journal as of the statement cutoff. Missing statements, amount or currency mismatches, unjournaled refunds, later refund activity and suspense captures stay visible for review. A matching statement at a later cutoff can resolve an amount mismatch for that payment. Exact replay keeps the original observation and an older statement cannot clear a newer result.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) verified these states, conflicting replay, append-only observations and client-role denial. It created no payout batches or settlement lines. This prototype expects already-normalized synthetic statement input. Provider statement ingestion, fees, seller allocations, payouts and live acceptance remain open. The next independent finance increment is synthetic COD handover and cash-discrepancy reconciliation.
+
+Prior exact head `321b9fe48cb16136d48d3e699cb3dd67e573216d` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50363915804) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50363915803)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026
