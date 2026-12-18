@@ -1337,6 +1337,98 @@ def exercise_gaon_saathi_eligibility(db):
     print("PASS: Gaon Saathi canonical district, explicit site and item capability, active operator scope, fail-closed coverage")
 
 
+def exercise_gaon_saathi_consented_draft(db, connect):
+    start = "SELECT marketplace.start_my_gaon_saathi_draft(%s,%s,%s,%s,%s)"
+    prepare = "SELECT marketplace.prepare_gaon_saathi_draft(%s,%s)"
+    review = "SELECT * FROM marketplace.read_my_gaon_saathi_draft(%s)"
+    consent = "SELECT marketplace.consent_to_my_gaon_saathi_draft(%s,%s,%s,%s,%s)"
+    eligibility = "SELECT approval_id FROM marketplace.my_gaon_saathi_request_eligibility(%s,%s,%s)"
+    approval, district, site_policy = db.execute("""SELECT id, lgd_district_code, policy_version
+        FROM marketplace.gaon_saathi_request_approvals WHERE item_code='school-notebooks'""").fetchone()
+    operator = db.execute("""SELECT member.user_id FROM marketplace.gaon_saathi_request_approvals approval
+        JOIN marketplace.inventory_locations site ON site.id=approval.site_location_id
+        JOIN marketplace.organisation_members member ON member.organisation_id=site.organisation_id
+        WHERE approval.id=%s AND member.member_role='PARTNER_OPERATOR' LIMIT 1""", (approval,)).fetchone()[0]
+    customer, other_customer = uuid4(), uuid4()
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s)', (customer,other_customer))
+    draft = uuid4()
+    notice = "GRAMSETU-GAON-SAATHI-DRAFT-PRIVACY-1.0"
+    initial = (draft,approval,district,"supplies","school-notebooks")
+    confirmed = (draft,3,site_policy,notice,True)
+
+    def sign_in(connection, actor):
+        connection.execute("SET ROLE authenticated")
+        connection.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(actor),))
+
+    with connect(autocommit=True) as c, connect(autocommit=True) as op, connect(autocommit=True) as other:
+        for connection, actor in ((c,customer),(op,operator),(other,other_customer)):
+            sign_in(connection,actor)
+        assert op.execute(eligibility,initial[2:]).fetchall() == [(approval,)]
+        assert c.execute(eligibility,initial[2:]).fetchall() == []
+        assert c.execute(start,initial).fetchone() == (draft,)
+        assert c.execute(start,initial).fetchone() == (draft,)
+        assert_rejected(c,start,(*initial[:4],"cloth-bag"),"22023","conflicting_gaon_saathi_draft")
+        assert_rejected(op,start,initial,"42501","gaon_saathi_draft_unavailable")
+        assert c.execute(review,(draft,)).fetchone()[-1] == "AWAITING_OPERATOR"
+        assert other.execute(review,(draft,)).fetchone() is None
+        assert_rejected(other,prepare,(draft,3),"55000","gaon_saathi_draft_site_ineligible")
+        assert_rejected(c,prepare,(draft,3),"42501","gaon_saathi_draft_unavailable")
+        assert_rejected(c,consent,confirmed,"22023","gaon_saathi_draft_consent_mismatch")
+        assert_rejected(op,prepare,(draft,0),"22023","invalid_gaon_saathi_draft_quantity")
+        assert op.execute(prepare,(draft,3)).fetchone() == (draft,)
+        assert op.execute(prepare,(draft,3)).fetchone() == (draft,)
+        assert_rejected(op,prepare,(draft,4),"22023","conflicting_gaon_saathi_draft")
+        assert c.execute(review,(draft,)).fetchone() == (draft,district,"supplies","school-notebooks",
+                                                         3,site_policy,"READY_FOR_REVIEW")
+        assert op.execute(review,(draft,)).fetchone() is None
+        assert_rejected(op,consent,confirmed,"42501","gaon_saathi_draft_unavailable")
+        assert_rejected(other,consent,confirmed,"42501","gaon_saathi_draft_unavailable")
+        assert_rejected(c,consent,(*confirmed[:4],False),"22023","gaon_saathi_draft_consent_mismatch")
+        assert_rejected(c,consent,(draft,4,site_policy,notice,True),"22023","gaon_saathi_draft_consent_mismatch")
+        assert_rejected(c,consent,(*confirmed[:3],"earlier-notice",True),"22023","gaon_saathi_draft_consent_mismatch")
+
+        db.execute("UPDATE marketplace.gaon_saathi_request_approvals SET approval_status='SUSPENDED' WHERE id=%s",
+                   (approval,))
+        assert_rejected(c,consent,confirmed,"55000","gaon_saathi_draft_site_ineligible")
+        db.execute("""UPDATE marketplace.gaon_saathi_request_approvals SET approval_status='VERIFIED',
+            policy_version='changed-site-policy' WHERE id=%s""", (approval,))
+        assert_rejected(c,consent,confirmed,"55000","gaon_saathi_draft_policy_changed")
+        db.execute("UPDATE marketplace.gaon_saathi_request_approvals SET policy_version=%s WHERE id=%s",
+                   (site_policy,approval))
+        with (
+            connect(application_name="gaonsaathi-consent-contender",autocommit=True) as contender,
+            connect(autocommit=True) as monitor,
+            ThreadPoolExecutor(max_workers=1) as executor,
+        ):
+            sign_in(contender,customer)
+
+            def replay():
+                return contender.execute(consent,confirmed).fetchone()
+
+            with c.transaction():
+                consent_id = c.execute(consent,confirmed).fetchone()
+                outcome = executor.submit(replay)
+                wait_for_transaction_lock(monitor,outcome,"gaonsaathi-consent-contender")
+            assert outcome.result(timeout=5) == consent_id
+
+        assert c.execute(review,(draft,)).fetchone()[-1] == "CONSENT_RECORDED"
+        assert_rejected(op,"SELECT * FROM marketplace.gaon_saathi_assisted_drafts",(),"42501")
+        assert_rejected(c,"UPDATE marketplace.gaon_saathi_assisted_drafts SET quantity=1",(),"42501")
+        quote_id = db.execute("""SELECT id FROM marketplace.gaon_saathi_request_approvals
+            WHERE item_code='cycle-repair'""").fetchone()[0]
+        quote_draft = uuid4()
+        c.execute(start,(quote_draft,quote_id,district,"quote","cycle-repair"))
+        assert_rejected(op,prepare,(quote_draft,1),"22023","invalid_gaon_saathi_draft_quantity")
+        assert op.execute(prepare,(quote_draft,None)).fetchone() == (quote_draft,)
+        assert c.execute(review,(quote_draft,)).fetchone()[4:] == (None,site_policy,"READY_FOR_REVIEW")
+    assert db.execute("""SELECT id,user_id,notice_version,consent_state FROM marketplace.consent_records
+        WHERE purpose='GAON_SAATHI_DRAFT_REVIEW'""").fetchall() == [(consent_id[0],customer,notice,"GRANTED")]
+    assert db.execute("""SELECT has_function_privilege('anonymous',
+        'marketplace.start_my_gaon_saathi_draft(uuid,uuid,text,text,text)','execute')
+        """).fetchone() == (False,)
+    print("PASS: authenticated operator and customer separation; approved draft review; changed policy denied; one consent on replay")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -1362,7 +1454,8 @@ def main():
         db.execute('''CREATE SCHEMA neon_auth;
           CREATE TABLE neon_auth."user" (id uuid PRIMARY KEY);
           CREATE SCHEMA auth;
-          CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS 'SELECT NULL::uuid';''')
+          CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
+          AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;''')
         for filename in ("0001_marketplace_core.sql", "0002_public_listing_release_gates.sql"):
             db.execute((DB_FILES / "migrations" / filename).read_text(encoding="utf-8"))
         db.execute((DB_FILES / "proposed" / "0011_stock_reservations.sql").read_text(encoding="utf-8"))
@@ -1394,6 +1487,8 @@ def main():
         exercise_partner_pickup_allocation(db, connect)
         db.execute((DB_FILES / "proposed" / "0025_gaon_saathi_request_eligibility.sql").read_text(encoding="utf-8"))
         exercise_gaon_saathi_eligibility(db)
+        db.execute((DB_FILES / "proposed" / "0026_gaon_saathi_consented_draft.sql").read_text(encoding="utf-8"))
+        exercise_gaon_saathi_consented_draft(db, connect)
 
 
 if __name__ == "__main__":

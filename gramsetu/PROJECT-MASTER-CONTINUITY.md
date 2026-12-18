@@ -215,6 +215,14 @@ The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py
 
 Prior exact head `4c87b6966bfef37a91959d4752a322d60a76a5d0` passed 210 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50387990402) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50387990414)
 
+### M6 Gaon Saathi authenticated draft and consent
+
+The [proposed draft RPCs](marketplace/db/proposed/0026_gaon_saathi_consented_draft.sql) use the authenticated account for each action. A customer starts a draft for an approved district, site and item. An eligible operator prepares it. Only the originating customer reads the prepared draft and records explicit consent tied to the reviewed quantity, notice version and current site policy. An operator cannot consent for the customer. A separate rule validates supplies quantity and keeps repair quotes quantity-free.
+
+The [disposable PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) used synthetic subjects under the authenticated database role. It denied cross-account access, direct writes, operator consent, invalid quantities, changed approvals and stale consent inputs. Concurrent consent retries produced one canonical consent record. The prototype records draft-review consent only. It sends no request and creates no order. Authenticated browser integration, approved consent copy, real site evidence and staging remain open. The next M6 increment is to exercise the role-bound draft and separate consent screens with synthetic API fixtures.
+
+Prior exact head `242cd621127de57ee2186189268aed6ee122681c` passed 210 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50390355955) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50390355949)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

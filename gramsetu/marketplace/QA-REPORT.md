@@ -1,3 +1,9 @@
+## v2.2 M6 local Gaon Saathi draft consent
+
+The disposable PostgreSQL 17 regression used distinct synthetic subjects under the authenticated database role. It verified an eligible operator can prepare a draft and only its customer can read and consent. It rejected cross-account access, direct writes, invalid quantities, missing or stale consent, suspended approval and changed site policy. Concurrent retries returned one consent record. This is local evidence for the [draft RPC proposal](db/proposed/0026_gaon_saathi_consented_draft.sql). The browser continues to show the local-only draft, and no requests were sent.
+
+---
+
 ## v2.2 M6 local Gaon Saathi request eligibility
 
 The disposable PostgreSQL 17 regression used the existing MP administrative directory to match district codes with synthetic site approvals. Wrong district, unknown or unapproved items, narrow area coverage, suspended site or partner, zero capacity and unauthorized operators returned no eligible site. The Hindi draft review displayed eligibility pending on desktop and mobile-emulated Chromium. This is local evidence for the [read-only eligibility proposal](db/proposed/0025_gaon_saathi_request_eligibility.sql). Real site approvals and authenticated staging are still pending.
