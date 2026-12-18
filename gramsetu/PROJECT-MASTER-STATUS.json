@@ -15,11 +15,11 @@
     "completed_v31_run": 49988791608,
     "new_canary_dispatched": false,
     "sync_credential_scope_verified": false,
-    "staging_owner_acceptance": "PENDING_LIVE_APPLICANT_VISIBILITY",
+    "staging_owner_acceptance": "LIVE_APPLICANT_READ_RECOVERED_AFTER_REFRESH",
     "production_ready": false,
     "live_producer_session_after_reload": "PASS",
     "live_producer_sign_out_after_reload": "PASS",
-    "live_producer_existing_submission_visibility": "FAIL_EMPTY_FOR_VERIFIED_OWNER"
+    "live_producer_existing_submission_visibility": "RECOVERED_AFTER_REFRESH_AND_VISIBLE_AFTER_RELOAD_ON_620e41a"
   },
   "status_date": "2026-12-18",
   "overall_status": "FEATURE_CODE_HEAD_202_BROWSER_CHECKS_PASS; NEON_DISCOVERY_API_SMOKE_PASS; REVIEWER_RLS_RPC_AND_UI_BOUNDARY_PASS; DEV_MIGRATIONS_0001_TO_0010_APPLIED; IMAGE_NORMALIZATION_SUCCESS_REVIEW_ONLY; VERCEL_PREVIEW_READY; CONTINUITY_FILES_SYNCED; OWNER_DEVICE_AND_ACCESSIBILITY_ACCEPTANCE_PENDING; PRODUCTION_READY_FALSE",

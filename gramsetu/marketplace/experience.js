@@ -2082,6 +2082,16 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var requestToken = (Number(state.stagingApplicationsRequestToken) || 0) + 1;
     state.stagingApplicationsRequestToken = requestToken;
     return listMyRegistrationIntakes().then(function(result){
+      // A live staging lookup can return an empty result before a refresh
+      // succeeds. Retry once while the same applicant still owns this request.
+      if (requestToken === state.stagingApplicationsRequestToken &&
+          String(window.__gsStagingUserId || "") === requestedUserId &&
+          result && String(result.userId || "") === requestedUserId &&
+          Array.isArray(result.rows) && !result.rows.length) {
+        return listMyRegistrationIntakes();
+      }
+      return result;
+    }).then(function(result){
       if (requestToken !== state.stagingApplicationsRequestToken) return [];
       var activeUserId = String(window.__gsStagingUserId || "");
       var resultUserId = result && result.userId ? String(result.userId) : "";

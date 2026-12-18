@@ -1,3 +1,11 @@
+## Producer application visibility follow-up — 18 December 2026
+
+On staging Preview for `620e41a`, the signed-in QA Producer initially saw an empty application list. One click on the panel's Refresh sent an HTTP 200 applicant read and displayed the preserved `SUBMITTED` intake. The same intake remained visible after a normal page reload. The trace confirms recovery on refresh. It does not establish why the original lookup was empty.
+
+The subsequent application change retries one successful empty response while the same signed-in applicant and request are active. A focused browser regression provides one empty response before the test intake becomes visible, then verifies reload and sign-out. The preserved intake and database access rules were not changed.
+
+---
+
 ## Live Producer account acceptance — 18 December 2026
 
 Tested [application commit `b49af28`](https://github.com/manish91082-coder/manish91082-coder.github.io/commit/b49af282e80bf331c71f8fcea4dc9875fda4a6c3) on Vercel deployment `dpl_9oCvhrtVKTvfw1B5YkjaWBCHuKue` through the verified staging branch alias.
