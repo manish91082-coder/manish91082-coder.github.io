@@ -1,3 +1,20 @@
+## Deployed Preview and source CI verification — 18 December 2026
+
+| Check | Result |
+|---|---|
+| Source Browser QA [50237464827](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50237464827) | SUCCESS on `697dc9e52e90ca4ea5adb10bb1267bda36579cc8` |
+| Image normalization [50237464769](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50237464769) | SUCCESS on the same SHA |
+| Protected Vercel origin | `dpl_EtSnRhAQ5rXUJ9eeLubTiTVLZ7hp` READY for the same SHA. Marketplace HTML, backend script, experience script and manifest all returned HTTP 200. The backend script exposes the native Neon signup, OTP verification and password login calls. |
+| Staging origin | Branch alias verified against the same deployment. App staging mode accepts the branch alias. Neon Auth and CORS also include the unique hostname, and the existing Data API settings were preserved. |
+| Owner browser | Vercel prompted for sign-in. Authenticated reload, applicant visibility and sign-out require a shared browser session. The preserved Producer submission was confirmed by read-only SQL. |
+| Public GitHub Pages | [50048010966](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50048010966) passed for `1839676b3c22fd730c07df63256f8748e64b4bed`. This is the public release baseline. |
+
+Local Chromium rerun on the same source SHA passed six focused keyboard, overflow, Hindi source-copy and Axe checks. Axe checked 70 routes each on desktop and emulated mobile with zero violations.
+
+Physical devices, TalkBack, VoiceOver, owner Hindi readability and positive live reviewer checks remain pending. `production_ready=false`.
+
+---
+
 ## Latest exact application-head QA — 18 December 2026
 
 **Tested application SHA:** `dca118a0dc8ade8b480851e499a771b4c2ad6f1c`  

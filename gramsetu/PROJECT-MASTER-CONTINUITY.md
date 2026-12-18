@@ -1,3 +1,14 @@
+## Staging continuation checkpoint — 18 December 2026
+
+- PR [#47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) was open, draft and unmerged at the verified SHA `697dc9e52e90ca4ea5adb10bb1267bda36579cc8`. [Source Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50237464827) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50237464769) passed on that SHA. Recheck checks and deployment for any subsequent documentation commit.
+- Vercel deployment `dpl_EtSnRhAQ5rXUJ9eeLubTiTVLZ7hp` was READY for that SHA. Its unique host served marketplace HTML, `backend.js`, `experience.js` and the image manifest with HTTP 200. The shipped backend uses the native Neon signup, verification and sign-in APIs. The feature-branch alias mapped to this same deployment and is the hostname supported by the app's staging mode. The older project alias mapped to `91f1bc28ea3a029734515fd0063393c38fceeb87`.
+- The exact Preview origin was added to Neon development Auth and Data API CORS. Re-read confirmed both entries and preserved the `marketplace, public` schemas, anonymous role, row cap, aggregates, JWT role claim and disabled OpenAPI. Read-only staging SQL confirmed ten migrations, one preserved QA Producer intake, zero review events and FORCE RLS on both intake tables.
+- V7 Code Preflight [50255975995](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50255975995) passed on current main `1839676b3c22fd730c07df63256f8748e64b4bed`. The current main's public Live Pages run [50048010966](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50048010966) also passed. V31 [49988791608](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49988791608) had already processed the ten frozen SKUs. Keep that cohort closed. Any new wave requires a distinct fresh cohort and confirmed sync credential scope. No new canary was dispatched.
+- Resume with [Producer staging](https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/workspace/producer/overview) after rechecking the branch alias mapping. Complete authenticated reload, existing submission visibility and sign-out. Preserve the existing QA submission. Fresh OTP and submission RPC/idempotency on the current Preview, authorized live reviewer acceptance, owner physical-device accessibility and Hindi readability, and image rights clearance remain open.
+- Keep PR #47 draft and unmerged, `production_ready=false`, and the historical retry dispatcher paused. Keep production main, production Neon and specialist image status outside this staging checkpoint.
+
+---
+
 ## Latest live execution checkpoint — 18 December 2026 (parallel delivery + discovery + reviewer workflow)
 
 **Tested application code SHA:** `dca118a0dc8ade8b480851e499a771b4c2ad6f1c`  

@@ -1,3 +1,14 @@
+# Current continuation checkpoint — 18 December 2026
+
+1. Recheck the live PR head, GitHub Actions and Vercel branch alias mapping. The last verified Preview deployment was `dpl_EtSnRhAQ5rXUJ9eeLubTiTVLZ7hp` for `697dc9e52e90ca4ea5adb10bb1267bda36579cc8`. Use that deployment's unique hostname for asset checks and the SHA-verified branch alias for app staging mode.
+2. Resume in the [Producer staging workspace](https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/workspace/producer/overview) with the owner's authenticated shared browser. Check reload, applicant-only visibility of `865cbc39-0a74-457d-9475-097468697d76` and sign-out. Preserve the submission.
+3. Complete the named, authorized reviewer browser path and the owner device and Hindi accessibility checks. Keep image rights separate.
+4. V7 preflight [50255975995](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50255975995) passed on main `1839676b3c22fd730c07df63256f8748e64b4bed`. V31 [49988791608](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/49988791608) already ran. Keep the original cohort closed, verify sync credential scope before any new bounded discovery, and keep the historical retry dispatcher paused.
+
+Keep PR #47 draft and unmerged and `production_ready=false`.
+
+---
+
 # CURRENT EXECUTION DIRECTIVE — 18 December 2026 (latest verified checkpoint)
 
 Continue from this exact state. Do not repeat prior research or regress to older 17 December checkpoint details.
