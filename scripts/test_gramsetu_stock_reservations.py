@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -1713,13 +1714,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
     parser.add_argument("--port", required=True, type=int)
+    parser.add_argument("--database-name", default=f"gramsetu_stock_test_{uuid4().hex[:12]}",
+                        help="Name of the new synthetic database to use during a restore rehearsal")
     args = parser.parse_args()
     socket = args.socket_dir.resolve()
     if not socket.is_relative_to(Path("/tmp")):
         parser.error("Use a disposable PostgreSQL cluster with its Unix socket under /tmp")
     options = {"host": str(socket), "hostaddr": "", "port": args.port, "user": "gramsetu_test", "connect_timeout": 5,
                "options": "-c client_encoding=UTF8"}
-    db_name = f"gramsetu_stock_test_{uuid4().hex[:12]}"
+    db_name = args.database_name
+    if not re.fullmatch(r"gramsetu_stock_test_[0-9a-f]{12}", db_name):
+        parser.error("The database name must use the synthetic test prefix and a 12-digit hex suffix")
     with psycopg.connect(dbname="postgres", autocommit=True, **options) as admin:
         admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(db_name)))
         admin.execute("""DO $$ BEGIN

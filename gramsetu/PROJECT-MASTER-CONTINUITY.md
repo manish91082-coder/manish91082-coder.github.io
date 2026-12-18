@@ -279,6 +279,14 @@ The same workflow shell step passed locally with the pinned official image. It c
 
 Prior exact head `33d46dde036287807b9bf0748b54208087979048` passed 216 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50404882973) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50404883060)
 
+### M8 synthetic database recovery rehearsal
+
+[Database QA](../.github/workflows/gramsetu-marketplace-database-qa.yml) now dumps the synthetic regression database and restores it into a freshly started PostgreSQL cluster. It bootstraps the two test access roles, restores in one transaction, and removes both containers and the temporary archive. Both clusters have network access disabled and use separate Unix sockets.
+
+The [restore verifier](../scripts/verify_gramsetu_database_restore.py) compares all synthetic rows plus effective schema and object grants, role attributes, RLS policies and function security metadata. It exercises assigned staff access, unrelated and anonymous denial, and protection of audit history after restore. The first local pass verified 481 rows across 79 tables. Backup and restore calls took 166 ms and 300 ms. Starting a fresh target and verifying recovery took 7.0 seconds. These measurements describe the synthetic fixture. Neon point-in-time recovery and approved recovery objectives remain open. The next independent M8 increment is a support incident and recovery drill that exercises detection and operational handoff.
+
+Prior exact head `4aed5df4e7fb273433a414629976681784a188a6` passed 20 database regression groups, 216 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50406631474) · [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50406631126) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50406631191)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

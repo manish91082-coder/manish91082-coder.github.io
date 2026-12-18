@@ -1,9 +1,9 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.100",
+  "status_version": "0.5.101",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
-    "active_milestone": "M8 disposable database regression CI; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
+    "active_milestone": "M8 synthetic database backup and recovery rehearsal; M7 authenticated operations pending; M6 staging acceptance pending; M5 provider acceptance pending; M4 allocators and M1–M3 acceptance continue",
     "mp_lgd_07dec2026_dry_run": {
       "districts": 55,
       "reference_villages": 57502,
@@ -210,12 +210,19 @@
       "local_workflow_validation": "PASS_POSTGRESQL_17_12_NETWORK_NONE_UNIX_SOCKET",
       "staging_credentials_required": false
     },
-    "previous_exact_head_sha": "33d46dde036287807b9bf0748b54208087979048",
-    "previous_exact_head_browser_qa": 50404882973,
+    "m8_database_recovery_rehearsal": {
+      "workflow_path": ".github/workflows/gramsetu-marketplace-database-qa.yml",
+      "verification_path": "scripts/verify_gramsetu_database_restore.py",
+      "local_validation": "PASS_TWO_ISOLATED_POSTGRESQL_17_12_CLUSTERS_DATA_AND_PERMISSIONS",
+      "live_recovery_exercised": false
+    },
+    "previous_exact_head_sha": "4aed5df4e7fb273433a414629976681784a188a6",
+    "previous_exact_head_browser_qa": 50406631126,
     "previous_exact_head_chromium_passed": 216,
     "previous_exact_head_chromium_flaky": 0,
     "previous_exact_head_webkit_passed": 6,
-    "previous_exact_head_image_normalization": 50404883060,
+    "previous_exact_head_image_normalization": 50406631191,
+    "previous_exact_head_database_qa": 50406631474,
     "milestone_ledger": "gramsetu/PROJECT-MASTER-CONTINUITY.md#gramsetu-v22-execution-ledger",
     "project_instructions": "gramsetu/AGENTS.md",
     "reconciled_baseline_sha": "31e8070e4020a15d93f54d708ed1894b3b28f6c7",

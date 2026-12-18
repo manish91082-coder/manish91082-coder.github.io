@@ -1,3 +1,9 @@
+## v2.2 M8 synthetic database recovery rehearsal
+
+The [recovery verifier](../../scripts/verify_gramsetu_database_restore.py) compared 481 synthetic rows across 79 tables after restore into a separate disposable PostgreSQL cluster. It matched effective grants, roles and row security and verified staff access, anonymous and cross-account denial, and append-only enforcement. The local run measured 166 ms for backup, 300 ms for restore and 7.0 seconds for fresh target startup through verification. The archive stayed inside the runner scratch directory. Production recovery and recovery objectives remain unverified.
+
+---
+
 ## v2.2 M8 disposable PostgreSQL workflow
 
 The [Database QA workflow](../../.github/workflows/gramsetu-marketplace-database-qa.yml) shell step passed locally using the pinned PostgreSQL 17.12 image and a Unix socket. It ran the existing synthetic database suite with network access disabled for the database container and verified TCP listening was disabled. The runner workflow logs the exact tested commit and database build. No staging connection or credential is used.
