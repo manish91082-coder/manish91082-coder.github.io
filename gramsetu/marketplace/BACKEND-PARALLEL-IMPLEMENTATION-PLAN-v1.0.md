@@ -1,3 +1,35 @@
+## Latest execution update — 18 December 2026 (exact-head verified)
+
+**Tested application code SHA:** `dca118a0dc8ade8b480851e499a771b4c2ad6f1c`  
+**PR #47:** OPEN / DRAFT / UNMERGED. **Main:** `1839676b3c22fd730c07df63256f8748e64b4bed`, untouched.  
+**Preview:** Vercel deployment `dpl_FBZUm3uYv5ZEmoV1oxb4S5JSq9J4` READY, stable branch alias https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/.
+
+### Exact-head automation results
+- Browser QA run [50235893426](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893426): **196 Chromium desktop/mobile + 6 WebKit = 202 passed, 0 failed**. Artifact [17200252482](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893426/artifacts/17200252482).
+- Image normalization run [50235893302](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893302): SUCCESS; private review artifact [17199941484](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893302/artifacts/17199941484).
+- The browser suite verifies the Neon anonymous discovery API and the staging-only reviewer inbox boundary on Desktop and Mobile Chromium.
+- TinyFish is prohibited and was not used.
+
+### Applied Neon migration sequence
+Migrations `0001–0010` are applied to the Neon development branch only (`wild-glitter-21378769 / br-fancy-credit-bitdm3xt`):
+- `0008_public_discovery_catalogue.sql`: public-safe discovery-only view; 1,196 tangible product references from 1,197 source records, 16 categories, service-only `MP-0030` excluded. All rows stay not verified, not listed, no authorised offer, no stock and not orderable.
+- `0009_reviewer_queue_and_decision_rpc.sql`: minimal role-gated queue and atomic/idempotent reviewer decision RPC, with status-transition and evidence-category allowlists. Approval-in-principle never creates an organisation, profile, seller verification, SKU, listing, price, stock or order.
+- `0010_rls_auth_identity_helper.sql`: narrow Marketplace SECURITY DEFINER identity wrapper; rewrites 22 RLS policy expressions so end-user roles do not require broad USAGE on the Neon-owned `auth` schema.
+
+### Behavioural verification
+- Anonymous Neon SDK/API smoke read 1,196 unique discovery rows, verified 16 categories, excluded private/operational fields and `MP-0030`, and confirmed zero orderable records.
+- Synthetic authenticated applicant and temporary VERIFIER tests used actual PostgreSQL `SET ROLE authenticated`: applicant-only intake visibility, reviewer-only queue, non-reviewer queue/decision denial, reviewer direct table INSERT denial, event/state transition and idempotent replay all passed.
+- Synthetic accounts, role, application, reviewer events and test audit events were deleted. Final database baseline is 1 preserved owner QA intake (`865cbc39-0a74-457d-9475-097468697d76`), 0 reviewer events, 0 platform roles, 1 original submission audit, 2 original Auth users and no synthetic test rows.
+- Reviewer inbox UI is staging-only. The real owner account has no reviewer role; it must remain denied until an authorised reviewer is explicitly provisioned.
+
+### Commercial and release boundaries
+- Public discovery rows are not sellable SKUs. Orderable public catalogue rows: 0. Seller listings, verified profiles, authorised price, stock, serviceability, checkout, payments, orders and fulfilment remain unactivated.
+- 66 exact-SKU image previews remain staging-only; 1,129 products remain pending; rights-cleared / human-approved / production-eligible = 0.
+- Owner current-host authenticated applicant check, deliberate reviewer-role authorisation, physical-device/accessibility/Hindi acceptance and exact-current-main V7 preflight remain outstanding. Historical retry dispatcher remains PAUSED.
+- `production_ready=false`. Do not merge PR #47, alter production Neon, or activate real commerce.
+
+---
+
 ## Staging execution update — 18 December 2026
 
 ### Exact deployed application
