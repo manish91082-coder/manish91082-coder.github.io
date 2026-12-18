@@ -1,3 +1,9 @@
+## v2.2 M7 local support notification dry-run
+
+The disposable PostgreSQL 17 test evaluated synthetic support updates for email and SMS. It rejected unsupported purpose, stale event, invalid destination, missing consent, wrong notice and withdrawal. A concurrent attempt returned duplicate, and exact replay returned the original decision. Consent for one channel did not authorize the other. This is local evidence for the [dry-run proposal](db/proposed/0028_support_notification_dry_run.sql). The run created no outbox events.
+
+---
+
 ## v2.2 M7 local Hindi support queue
 
 Four local Chromium checks passed on desktop and mobile emulation. The support fixture tested claiming, priority change, stable retry after a simulated service error, queue refresh after a stale revision, status transitions, and denial after switching to a requester account. All POST requests were intercepted at the loopback fixture. The existing Gaon Saathi fixture also passed. The hosted Preview does not activate these test controls, and authenticated staging remains open.

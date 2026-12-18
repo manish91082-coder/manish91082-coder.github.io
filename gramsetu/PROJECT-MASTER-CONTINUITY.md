@@ -247,6 +247,14 @@ Desktop and mobile-emulated Chromium passed the synthetic support flow and the e
 
 Prior exact head `e56cf9e3b4f89b7ac515a4060de6a320b0494066` passed 212 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50396876318) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50396876319)
 
+### M7 support notification eligibility dry-run
+
+The [dry-run eligibility proposal](marketplace/db/proposed/0028_support_notification_dry_run.sql) uses synthetic ticket events and destination-validity flags. It checks the current support status, purpose, channel-specific consent and notice version. Withdrawals override grants at the same timestamp. Each attempt records an immutable outcome. Concurrent checks for the same event and channel yield one eligible result. An exact retry reads the earlier decision. A fresh attempt checks current consent again.
+
+The [disposable PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) verified fresh and stale support events, invalid recipients, purpose denial, independent email and SMS consent, notice mismatch, withdrawal, duplicate suppression and replay. No addresses were stored, and it made no outbox entries or provider calls. Approved notice text, real channel consent, delivery and provider activation remain open. The next independent M7 increment is simulated provider failure, bounded retry and staff escalation without outbound delivery.
+
+Prior exact head `6ada1714587f932c70e428e70fe83be45b87c843` passed 214 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50399264825) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50399264891)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

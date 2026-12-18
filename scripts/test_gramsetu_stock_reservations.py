@@ -1525,6 +1525,87 @@ def exercise_support_triage(db, connect):
     print("PASS: support queue and data scope; concurrent claim once; revision and transition checks; no outbound events")
 
 
+def exercise_support_notification_dry_run(db, connect):
+    evaluate = "SELECT * FROM marketplace.evaluate_support_notification_dry_run(%s,%s,%s,%s)"
+    triage = "SELECT event_id FROM marketplace.record_support_triage_action(%s,%s,%s,%s,%s,%s)"
+    customer, agent, unrelated = uuid4(), uuid4(), uuid4()
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s),(%s)', (customer,agent,unrelated))
+    db.execute("""INSERT INTO marketplace.platform_roles(user_id,platform_role) VALUES (%s,'SUPPORT')""", (agent,))
+    ticket = db.execute("""INSERT INTO marketplace.support_tickets(created_by,subject,description)
+        VALUES (%s,'Synthetic notification candidate','Synthetic body') RETURNING id""", (customer,)).fetchone()[0]
+    outbox_before = db.execute("SELECT count(*) FROM marketplace.outbox_events").fetchone()
+    notice = "GRAMSETU-SUPPORT-UPDATES-PRIVACY-1.0"
+
+    def record_consent(subject, purpose, version=notice, status="GRANTED", at=None):
+        return db.execute("""INSERT INTO marketplace.consent_records(user_id,purpose,notice_version,consent_state,recorded_at)
+            VALUES (%s,%s,%s,%s,COALESCE(%s,clock_timestamp())) RETURNING id,recorded_at
+            """, (subject,purpose,version,status,at)).fetchone()
+
+    with connect(autocommit=True) as staff:
+        staff.execute("SET ROLE authenticated")
+        staff.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(agent),))
+        assigned = staff.execute(triage,(uuid4(),ticket,0,"ASSIGN",agent,None)).fetchone()[0]
+        staff.execute(triage,(uuid4(),ticket,1,"START",None,None))
+        waiting = staff.execute(triage,(uuid4(),ticket,2,"WAIT_CUSTOMER",None,None)).fetchone()[0]
+
+        def args(channel="EMAIL", purpose="SUPPORT_TICKET_UPDATE", event=waiting):
+            return (uuid4(),event,channel,purpose)
+
+        assert db.execute(evaluate,args(event=assigned)).fetchone()[4] == "STALE_OR_UNSUPPORTED_EVENT"
+        assert db.execute(evaluate,args(purpose="MARKETING")).fetchone()[4] == "PURPOSE_BLOCKED"
+        assert db.execute(evaluate,args()).fetchone()[4] == "RECIPIENT_INVALID"
+        db.execute("""INSERT INTO marketplace.notification_dry_run_recipients(user_id,channel,fixture_destination_valid)
+            VALUES (%s,'EMAIL',true),(%s,'SMS',false)""", (customer,customer))
+        record_consent(unrelated,"SUPPORT_TICKET_UPDATE_EMAIL")
+        record_consent(customer,"MARKETING_EMAIL")
+        assert db.execute(evaluate,args()).fetchone()[4] == "CONSENT_MISSING"
+        assert db.execute(evaluate,args(channel="SMS")).fetchone()[4] == "RECIPIENT_INVALID"
+        record_consent(customer,"SUPPORT_TICKET_UPDATE_EMAIL",version="previous-notice")
+        assert db.execute(evaluate,args()).fetchone()[4] == "NOTICE_MISMATCH"
+        grant_id, granted_at = record_consent(customer,"SUPPORT_TICKET_UPDATE_EMAIL")
+
+        first = args()
+        with (
+            connect(application_name="notification-dry-run-contender",autocommit=True) as contender,
+            connect(autocommit=True) as monitor,
+            ThreadPoolExecutor(max_workers=1) as executor,
+        ):
+            def check_duplicate():
+                return contender.execute(evaluate,args()).fetchone()
+
+            with db.transaction():
+                accepted = db.execute(evaluate,first).fetchone()
+                outcome = executor.submit(check_duplicate)
+                wait_for_transaction_lock(monitor,outcome,"notification-dry-run-contender")
+            duplicate = outcome.result(timeout=5)
+        assert accepted[4:7] == ("ELIGIBLE_IN_DRY_RUN",grant_id,None)
+        assert duplicate[4:7] == ("DUPLICATE",grant_id,first[0])
+        assert db.execute(evaluate,first).fetchone() == accepted
+        assert_rejected(db,evaluate,(*first[:2],"SMS",first[3]),"22023","conflicting_support_notification_dry_run")
+        db.execute("""UPDATE marketplace.notification_dry_run_recipients SET fixture_destination_valid=true
+            WHERE user_id=%s AND channel='SMS'""", (customer,))
+        assert db.execute(evaluate,args(channel="SMS")).fetchone()[4] == "CONSENT_MISSING"
+        sms_grant, _ = record_consent(customer,"SUPPORT_TICKET_UPDATE_SMS")
+        assert db.execute(evaluate,args(channel="SMS")).fetchone()[4:7] == ("ELIGIBLE_IN_DRY_RUN",sms_grant,None)
+
+
+        withdrawn_id, _ = record_consent(customer,"SUPPORT_TICKET_UPDATE_EMAIL",status="WITHDRAWN",at=granted_at)
+        assert db.execute(evaluate,args()).fetchone()[4:7] == ("CONSENT_WITHDRAWN",withdrawn_id,None)
+        assert db.execute(evaluate,first).fetchone() == accepted
+        staff.execute(triage,(uuid4(),ticket,3,"RESUME",None,None))
+        staff.execute(triage,(uuid4(),ticket,4,"WAIT_CUSTOMER",None,None))
+        assert db.execute(evaluate,args()).fetchone()[4] == "STALE_OR_UNSUPPORTED_EVENT"
+        assert_rejected(staff,evaluate,args(),"42501")
+
+    assert_rejected(db,"DELETE FROM marketplace.support_notification_dry_runs",(),
+                    "55000","support_notification_dry_runs_is_append_only")
+    assert db.execute("SELECT count(*) FROM marketplace.outbox_events").fetchone() == outbox_before
+    assert db.execute("""SELECT has_table_privilege('anonymous','marketplace.support_notification_dry_runs','select'),
+        has_function_privilege('anonymous','marketplace.evaluate_support_notification_dry_run(uuid,uuid,text,text)','execute')
+        """).fetchone() == (False,False)
+    print("PASS: notification dry-run purpose, channel-specific consent, opt-out, stale event and concurrent duplicate; outbox untouched")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -1588,6 +1669,8 @@ def main():
         exercise_gaon_saathi_consented_draft(db, connect)
         db.execute((DB_FILES / "proposed" / "0027_support_ticket_triage.sql").read_text(encoding="utf-8"))
         exercise_support_triage(db, connect)
+        db.execute((DB_FILES / "proposed" / "0028_support_notification_dry_run.sql").read_text(encoding="utf-8"))
+        exercise_support_notification_dry_run(db, connect)
 
 
 if __name__ == "__main__":
