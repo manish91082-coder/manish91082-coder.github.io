@@ -938,34 +938,39 @@ test("product image manifest v2 is exact-SKU only, unique and fixed to a 4:3 fra
   expect(failures,JSON.stringify(failures.slice(0,30),null,2)).toEqual([]);
 });
 
+async function readMarketplaceWorkerCacheName(page) {
+  const response = await page.request.get(new URL("./sw.js", page.url()).href);
+  expect(response.ok()).toBe(true);
+  const cacheName = (await response.text()).match(/^const CACHE="(gramsetu-ui-[^"]+)";/m)?.[1];
+  expect(cacheName, "published service worker declares its marketplace cache").toBeTruthy();
+  await expect.poll(() => page.evaluate(name => caches.has(name), cacheName)).toBe(true);
+  return cacheName;
+}
+
 test("storefront image renderer release rotates the service-worker cache and precaches the updated bundle", async ({ page }) => {
   await openApp(page);
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
-  const result=await page.evaluate(async()=>{
-    const cacheName="gramsetu-ui-v21-applicant-refresh";
+  const cacheName = await readMarketplaceWorkerCacheName(page);
+  const result=await page.evaluate(async cacheName=>{
     const registration=await navigator.serviceWorker.ready;
     const cache=await caches.open(cacheName);
     const experience=await cache.match("./experience.js");
     const source=experience?await experience.text():"";
-    const swResponse=await fetch("./sw.js",{cache:"no-store"});
-    const swText=swResponse.ok?await swResponse.text():"";
     return {
       active:!!registration.active,
       newCache:await caches.has(cacheName),
-      oldCache:await caches.has("gramsetu-ui-v15-product-image-hindi-catalogue") || await caches.has("gramsetu-ui-v14-storefront-image-rendering"),
+      oldCache:(await caches.keys()).some(name => name.startsWith("gramsetu-ui-") && name !== cacheName),
       experienceCached:!!experience,
-      rendererMarker:source.includes("GRAMSETU_STOREFRONT_IMAGE_RENDERER_V1_2026-12-16"),
-      serviceWorkerVersion:swText.includes('const CACHE="gramsetu-ui-v21-applicant-refresh";')
+      rendererMarker:source.includes("GRAMSETU_STOREFRONT_IMAGE_RENDERER_V1_2026-12-16")
     };
-  });
+  }, cacheName);
   expect(result).toEqual({
     active:true,
     newCache:true,
     oldCache:false,
     experienceCached:true,
-    rendererMarker:true,
-    serviceWorkerVersion:true
+    rendererMarker:true
   });
 });
 
@@ -973,7 +978,7 @@ test("mutable marketplace JSON manifests revalidate network-first and fall back 
   await openApp(page);
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
-  const cacheName = "gramsetu-ui-v21-applicant-refresh";
+  const cacheName = await readMarketplaceWorkerCacheName(page);
   const manifestUrl = new URL("./catalogue-image-index-v1.json", page.url()).href;
 
   // Replace the real manifest cache entry with a deliberately stale response.
@@ -1059,14 +1064,15 @@ test("catalogue images are precached and remain available offline outside the ma
   await openApp(page);
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
-  const audit = await page.evaluate(async () => {
+  const cacheName = await readMarketplaceWorkerCacheName(page);
+  const audit = await page.evaluate(async cacheName => {
     const registration=await navigator.serviceWorker.ready;
     if(!registration.active)throw new Error("Marketplace service worker did not activate.");
     const indexResponse=await fetch("./catalogue-image-index-v1.json",{cache:"no-store"});
     const index=await indexResponse.json();
     const urls=[...new Set((index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src)).filter(Boolean))]
       .map(source=>new URL(source,location.href).href);
-    const cache=await caches.open("gramsetu-ui-v21-applicant-refresh");
+    const cache=await caches.open(cacheName);
     const missing=[];
     for(const url of urls){if(!await cache.match(url))missing.push(url);}
     return {
@@ -1076,38 +1082,38 @@ test("catalogue images are precached and remain available offline outside the ma
       probe:urls[0],
       catalogueUrl:new URL("./catalogue-v0.5.json",location.href).href
     };
-  });
+  }, cacheName);
   expect(audit.total).toBeGreaterThan(0);
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
-  const reviewCacheCheck=await page.evaluate(async()=>{
+  const reviewCacheCheck=await page.evaluate(async cacheName=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
-    const cache=await caches.open("gramsetu-ui-v21-applicant-refresh");
+    const cache=await caches.open(cacheName);
     const urls=(manifest.assets||[]).map(asset=>new URL(asset.file,location.href).href);
     const missing=[];
     for(const url of urls)if(!await cache.match(url))missing.push(url);
     return {total:urls.length,missing};
-  });
+  }, cacheName);
   expect(reviewCacheCheck.total).toBe(12);
   expect(reviewCacheCheck.missing).toEqual([]);
-  const productImageCacheCheck=await page.evaluate(async()=>{
+  const productImageCacheCheck=await page.evaluate(async cacheName=>{
      const manifest=await fetch("./product-image-manifest-v2.json",{cache:"no-store"}).then(r=>r.json());
      const records=(manifest.records||[]).filter(record=>record.image&&record.image.repository_path);
      const urls=records.map(record=>new URL(record.image.url,location.href).href);
-     const cache=await caches.open("gramsetu-ui-v21-applicant-refresh");
+     const cache=await caches.open(cacheName);
      const missing=[];
      for(const url of urls)if(!await cache.match(url))missing.push(url);
      return {total:urls.length,missing};
-   });
+   }, cacheName);
    expect(productImageCacheCheck.total).toBe(66);
    expect(productImageCacheCheck.missing).toEqual([]);
-   const mediaCacheCheck=await page.evaluate(async()=>{
+   const mediaCacheCheck=await page.evaluate(async cacheName=>{
     const manifest=await fetch("./product-media-manifest-v1.json",{cache:"no-store"}).then(response=>response.json());
     const records=(manifest.records||[]).filter(record=>record.image&&record.image.url);
-    const cache=await caches.open("gramsetu-ui-v21-applicant-refresh");
+    const cache=await caches.open(cacheName);
     const missing=[];
     for(const record of records)if(!await cache.match(record.image.url))missing.push(record.product_id);
     return {total:records.length,missing,first:records[0]||null};
-  });
+  }, cacheName);
   expect(mediaCacheCheck.total).toBe(1);
   expect(mediaCacheCheck.missing).toEqual([]);
   await page.context().setOffline(true);

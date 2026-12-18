@@ -4,6 +4,8 @@ The Producer staging product-examples field accepts a fictional JPG or PNG up to
 
 Six targeted local Playwright cases passed on desktop and mobile-emulated Chromium. The synthetic Hindi photo test ran the actual WASM worker, recognized the sample village, observed only same-origin GET requests during recognition, preserved the existing draft before explicit approval and rejected a non-image file. The same runs covered the mocked on-device voice path and account-scoped draft restore. Physical-device camera results and wider India-language accuracy remain open. [OCR assets and licences](ocr/README.md)
 
+The first full Browser QA run on `d886547` failed six cache assertions because the test code used the previous hard-coded cache key. The corrected suite reads the served service worker's declared key, checks the cache actually exists, and continues to verify obsolete cache removal, manifest refresh, and offline catalogue/media access. The cache rotation remains in the app. Local external-media checks used a temporary Chromium trust override because this Cloud session's Chromium rejected the egress proxy certificate. The repository test and staging settings retain normal TLS validation. [Initial Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50346920390)
+
 ---
 
 ## v2.2 staging Hindi voice draft
