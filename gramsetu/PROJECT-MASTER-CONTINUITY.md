@@ -1,4 +1,46 @@
 # GramSetu — Project Master Continuity & Delivery Constitution
+\n## Latest live execution checkpoint — 18 December 2026 (supersedes older 17 December preview notes)
+
+**Verified application code head:** `60d9a1224a5a61d483bb0fe38808a173fd6ebe3a`  
+**Canonical repository:** `manish91082-coder/manish91082-coder.github.io`  
+**Feature branch:** `gramsetu-parallel-delivery-20261217`  
+**PR:** [#47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47), OPEN / DRAFT / UNMERGED  
+**Main:** `1839676b3c22fd730c07df63256f8748e64b4bed` (untouched; branch was 117 ahead / 0 behind at the tested code head).
+
+### Exact-head verification
+- Browser QA run [50216517479](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50216517479): **192 Chromium desktop/mobile + 6 WebKit = 198 passed**. Artifact [17190419538](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50216517479/artifacts/17190419538).
+- Image normalization run [50216517478](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50216517478): **SUCCESS**. Artifact [17191745965](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50216517478/artifacts/17191745965).
+- Product image manifest: 1,196 products; 66 exact-SKU WebP previews; 1,129 pending; 1 separate AI concept; 133 source candidates; 63 rejected/failed; 4 manual holds; 66 unique image paths and 66 unique binaries; zero wrong-SKU mappings; rights-cleared 0; production-eligible 0; public publication 0.
+
+### Exact Vercel Preview
+- Vercel project `gramsetu-marketplace-preview`, project ID `prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9`.
+- Exact-head deployment [`dpl_BFqdemSrurxHCv8Rd1ZrbxBqLiE8`](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/BFqdemSrurxHCv8Rd1ZrbxBqLiE8) is **READY** for exact Git SHA `60d9a1224a5a61d483bb0fe38808a173fd6ebe3a`.
+- Exact deployment URL: https://gramsetu-marketplace-preview-d6q6ih3qa-manish91082-1603.vercel.app/gramsetu/marketplace/
+- Deployed-origin HTTP 200 verified for marketplace HTML, `backend.js`, `experience.js` and `product-image-manifest-v2.json`.
+- The previously opened stable alias `gramsetu-marketplace-preview-manish91082-1603.vercel.app` still resolves to the older deployment SHA `91f1bc28ea3a029734515fd0063393c38fceeb87`. Do not use it as evidence for the tested head and do not reassign it without a separate decision. Use the exact deployment URL above for the next owner browser check.
+- The prior Vercel GitHub Login Connection blocker is no longer blocking deployment: the exact feature SHA now has a READY Git-linked deployment. SSO protection remains enabled.
+
+### Neon development backend — verified and origin repair completed
+- Project `gramsetu-media-catalog` / `wild-glitter-21378769`; branch `marketplace-schema-dev` / `br-fancy-credit-bitdm3xt` only.
+- Migrations `0001–0007` are applied. Neon Auth email/password is enabled; email OTP and required email verification are enabled; auto sign-in after verification is enabled; shared Neon sender is `auth@mail.myneon.app`. Do not treat the shared-provider administrative test-email endpoint as a delivery test.
+- Added exact current deployment origin `https://gramsetu-marketplace-preview-d6q6ih3qa-manish91082-1603.vercel.app` to Better Auth trusted origins and the Neon Data API CORS allowlist. No wildcard origin was added.
+- Re-read Data API configuration after update: exposed schemas `marketplace, public`; anonymous role `anonymous`; max rows 100; aggregates enabled; JWT role claim `$.role`; OpenAPI disabled. Preserve the full settings on future updates. A CORS-only partial update temporarily returned `db_schemas=["public"]`; it was immediately repaired by explicitly restoring `["marketplace","public"]` and reverified.
+- Both registration tables have RLS and FORCE RLS. Anonymous SELECT/INSERT and RPC execution are denied; authenticated direct intake INSERT is denied; authenticated SELECT and the restricted `marketplace.submit_registration` RPC are permitted.
+- Current verified staging data: one `PRODUCER/SUBMITTED` intake (continuity reference `865cbc39-0a74-457d-9475-097468697d76`), one unique idempotency key, consent snapshot present, one audit event, applicant Auth user exists and is email-verified. This is the previously recorded owner QA submission; preserve it and do not duplicate, edit or delete it. `registration_review_events` currently has 0 rows. Auth directory has 2 users, 1 verified. No usable Neon Auth log events were returned.
+- Reviewer workflow is not accepted: no reviewer action should be run until an authorised reviewer role is explicitly provisioned. No role was granted by this checkpoint.
+
+### Next execution gates
+1. Owner opens the exact Preview Producer staging link: https://gramsetu-marketplace-preview-d6q6ih3qa-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer. Authenticate only in the browser; never paste a password or OTP into chat.
+2. Verify the current deployment's authenticated applicant view, reload/session restoration, sign-out invalidation and read-only display of the existing submission. Do not submit another Producer record merely to recreate the same QA result.
+3. Reviewer permissions remain off until an authorised reviewer identity/role is deliberately configured; then test reviewer-only access and review-event path in development.
+4. Complete physical Android/iOS, TalkBack/VoiceOver, keyboard/focus, contrast, Hindi/Devanagari and task-clarity acceptance in `OWNER-ACCEPTANCE-CHECKLIST-v1.0.md`.
+5. Keep exact-current-main V7 preflight as a separate gate; historical retry dispatcher remains PAUSED. Do not start another discovery canary until the preflight and Neon sync gates are freshly verified.
+6. Preserve the image rule: 66 exact-SKU files remain preview-only; 1,129 products pending; no generic/cross-SKU fallback; rights-cleared, human-approved and production-eligible counts remain zero.
+
+**Release boundary:** `production_ready=false`. Do not merge PR #47, change `main`, write to production Neon, enable public registration, publish profiles/listings, or activate prices/stock/checkout/orders/payments/fulfilment. TinyFish remains prohibited and unused. The specialist image-pipeline `gramsetu/status.json` remains a separate source of truth and is not overwritten by marketplace checkpoint data.
+
+---
+
 
 **Project:** GramSetu  
 **Product scope:** Madhya Pradesh 3-division B2C commerce (Village-Origin, MP Local Special Foods, MP Arts/Crafts/Handloom) + producer network + territorial franchise/last-mile ecosystem + AI-assisted operations  
