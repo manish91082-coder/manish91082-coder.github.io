@@ -775,6 +775,70 @@ def exercise_return_receipt(db, connect):
     print("PASS: approved partial return receipts; concurrent dispatch limit; isolated quarantine; no saleable stock or refund change")
 
 
+def exercise_return_disposition(db):
+    inspect = "SELECT * FROM marketplace.record_return_inspection(%s,%s,%s,%s)"
+    decide = "SELECT * FROM marketplace.record_return_disposition(%s,%s,%s,%s)"
+    rows = db.execute("""SELECT receipt.return_id, lot.organisation_id, location.organisation_id,
+        lot.product_sku_id, dispatch.inventory_lot_id FROM marketplace.return_receipts receipt
+        JOIN marketplace.inventory_lots lot ON lot.id = receipt.quarantine_lot_id
+        JOIN marketplace.inventory_locations location ON location.id = receipt.receiving_location_id
+        JOIN marketplace.inventory_movements dispatch ON dispatch.id = receipt.dispatch_movement_id
+        ORDER BY receipt.quantity DESC""").fetchall()
+    (passed, seller, receiving_org, sku, source), (failed, *_) = rows
+    inspector, reviewer, outsider = uuid4(), uuid4(), uuid4()
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s), (%s), (%s)', (inspector, reviewer, outsider))
+    db.execute("""INSERT INTO marketplace.organisation_members (organisation_id,user_id,member_role,membership_status)
+        VALUES (%s,%s,'INVENTORY_OPERATOR','ACTIVE'),(%s,%s,'OWNER','ACTIVE'),(%s,%s,'ADMIN','ACTIVE')
+        """, (receiving_org, inspector, seller, reviewer, seller, inspector))
+    stock_before = db.execute("SELECT sum(quantity_available) FROM marketplace.inventory_lots").fetchone()
+    movements_before = db.execute("SELECT count(*) FROM marketplace.inventory_movements").fetchone()
+    refunds_before = db.execute("SELECT count(*) FROM marketplace.refunds").fetchone()
+
+    inspection = (passed, inspector, "PASS", "a" * 64)
+    restock = (passed, reviewer, "RESTOCK_ELIGIBLE", "b" * 64)
+    assert_rejected(db, decide, restock, "55000", "return_inspection_required")
+    assert_rejected(db, inspect, (passed, outsider, "PASS", "a" * 64), "42501", "return_inspector_not_authorised")
+    stored = db.execute(inspect, inspection).fetchone()
+    assert db.execute(inspect, inspection).fetchone() == stored
+    assert_rejected(db, inspect, (passed, inspector, "FAIL", "a" * 64), "22023", "conflicting_return_inspection_replay")
+    assert_rejected(db, decide, (passed, outsider, *restock[2:]), "42501", "return_reviewer_not_authorised")
+    assert_rejected(db, decide, (passed, inspector, *restock[2:]), "42501",
+                    "return_disposition_requires_independent_review")
+    assert_rejected(db, decide, restock, "55000", "return_restock_policy_denied")
+    db.execute("""INSERT INTO marketplace.return_restock_policies
+        (product_sku_id,policy_version,non_food_restock_allowed,verification_status)
+        VALUES (%s,'synthetic-policy-v1',true,'VERIFIED')""", (sku,))
+    db.execute("UPDATE marketplace.fulfilment_handling_policies SET handling_class = 'CHILLED' WHERE product_sku_id=%s", (sku,))
+    assert_rejected(db, decide, restock, "55000", "return_restock_policy_denied")
+    db.execute("UPDATE marketplace.fulfilment_handling_policies SET handling_class = 'FRAGILE' WHERE product_sku_id=%s", (sku,))
+    original_status, original_expiry = db.execute("SELECT lot_status, expires_on FROM marketplace.inventory_lots WHERE id=%s",
+                                                 (source,)).fetchone()
+    db.execute("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s", (source,))
+    assert_rejected(db, decide, restock, "55000", "return_restock_policy_denied")
+    db.execute("UPDATE marketplace.inventory_lots SET lot_status=%s, expires_on=current_date-1 WHERE id=%s",
+               (original_status, source))
+    assert_rejected(db, decide, restock, "55000", "return_restock_policy_denied")
+    db.execute("UPDATE marketplace.inventory_lots SET expires_on=%s WHERE id=%s", (original_expiry, source))
+    result = db.execute(decide, restock).fetchone()
+    assert result[2:4] == ("RESTOCK_ELIGIBLE", "synthetic-policy-v1")
+    assert db.execute(decide, restock).fetchone() == result
+    assert_rejected(db, decide, (passed, reviewer, "HOLD", "b" * 64), "22023", "conflicting_return_disposition_replay")
+
+    db.execute(inspect, (failed, inspector, "FAIL", "c" * 64))
+    assert_rejected(db, decide, (failed, reviewer, *restock[2:]), "55000", "return_restock_policy_denied")
+    assert db.execute(decide, (failed, reviewer, "REFUND_REVIEW", "d" * 64)).fetchone()[2:4] == ("REFUND_REVIEW", None)
+    for role in ("anonymous", "authenticated"):
+        assert db.execute("""SELECT has_table_privilege(%s,'marketplace.return_dispositions','select'),
+            has_function_privilege(%s,'marketplace.record_return_inspection(uuid,uuid,text,text)','execute'),
+            has_function_privilege(%s,'marketplace.record_return_disposition(uuid,uuid,text,text)','execute')
+            """, (role, role, role)).fetchone() == (False, False, False)
+    assert_rejected(db, "DELETE FROM marketplace.return_dispositions", (), "55000", "return_dispositions_is_append_only")
+    assert db.execute("SELECT sum(quantity_available) FROM marketplace.inventory_lots").fetchone() == stock_before
+    assert db.execute("SELECT count(*) FROM marketplace.inventory_movements").fetchone() == movements_before
+    assert db.execute("SELECT count(*) FROM marketplace.refunds").fetchone() == refunds_before
+    print("PASS: scoped inspection; independent approval; fail-closed restock policy and recall; refund review without funds")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -820,6 +884,8 @@ def main():
         exercise_sandbox_cod(db)
         db.execute((DB_FILES / "proposed" / "0019_return_receipt_quarantine.sql").read_text(encoding="utf-8"))
         exercise_return_receipt(db, connect)
+        db.execute((DB_FILES / "proposed" / "0020_return_inspection_disposition.sql").read_text(encoding="utf-8"))
+        exercise_return_disposition(db)
 
 
 if __name__ == "__main__":

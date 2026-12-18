@@ -1,3 +1,9 @@
+## v2.2 M6 local return inspection and disposition
+
+The disposable PostgreSQL 17 regression verified receiving-site inspection, independent seller review, denied client roles and immutable decisions. Missing policy, a failed inspection, chilled handling, recalled stock and an expired source lot blocked restock eligibility. The eligible synthetic return carried a policy-version reference. A separate return went to refund review. Saleable stock, stock movements and refund count remained unchanged. This is local database evidence for the [proposed workflow](db/proposed/0020_return_inspection_disposition.sql). Staging and physical-site acceptance remain open.
+
+---
+
 ## v2.2 M6 local return receipt and quarantine
 
 The disposable PostgreSQL 17 regression received two partial synthetic returns against the same dispatch. A concurrent request waited for the first receipt and failed when its quantity exceeded the remaining dispatched quantity. Exact replay returned the original receipt. Approval, customer, receiving site, and dispatch checks rejected invalid requests. Two return movements led to separate quarantine lots with unchanged source dates and zero saleable stock. Order and refund state stayed independent. This is local database evidence for the [proposed migration](db/proposed/0019_return_receipt_quarantine.sql). Real site handover, disposition and refund acceptance remain open.
