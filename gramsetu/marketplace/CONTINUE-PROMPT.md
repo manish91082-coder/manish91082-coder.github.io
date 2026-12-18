@@ -1,3 +1,9 @@
+# GramSetu v2.2 continuation
+
+Start with the [v2.2 milestone ledger](../PROJECT-MASTER-CONTINUITY.md#gramsetu-v22-execution-ledger), read the [project rules](../AGENTS.md), and reconcile the tracked baseline with live SHA, CI and Preview. Historical checkpoints below preserve earlier evidence. Use the newest applicable decision for the current build. Preserve the existing Producer intake and continue the next open v2.2 milestone. Keep the release gates enforced throughout.
+
+---
+
 # Current continuation checkpoint — 18 December 2026
 
 1. Recheck the live PR head, GitHub Actions and Vercel branch alias mapping. The last verified Preview deployment was `dpl_EtSnRhAQ5rXUJ9eeLubTiTVLZ7hp` for `697dc9e52e90ca4ea5adb10bb1267bda36579cc8`. Use that deployment's unique hostname for asset checks and the SHA-verified branch alias for app staging mode.

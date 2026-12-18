@@ -2460,6 +2460,62 @@ test("Producer workspace retries an empty staging lookup, restores intake after 
   await expect(intake).toHaveCount(0);
 });
 
+test("staging account switch isolates a pending registration and its receipt", async ({ page, baseURL }) => {
+  await mockMarketplaceStagingSdk(page, baseURL, `
+    let email = "first@example.test";
+    export function createClient() {
+      return {
+        auth: {
+          getSession: async () => ({ data: { user: { id: email, email }, session: { id: email } } }),
+          signIn: { email: async input => {
+            email = input.email;
+            return { data: null };
+          } }
+        },
+        rpc: async (name, input) => {
+          if (name !== "submit_registration") throw new Error("Unexpected RPC");
+          window.qaSubmittingAs = email;
+          return new Promise(resolve => {
+            window.qaFinishSubmission = () => resolve({ data: "fictional-first-receipt" });
+          });
+        }
+      };
+    }
+  `);
+
+  await page.goto("./?gs_backend=staging#/apply/producer");
+  const session = page.locator("[data-gs-staging-session]");
+  await expect(session).toHaveText("साइन-इन: first@example.test");
+  const form = page.locator('form[data-gs-registration="producer"]');
+  await page.locator("[data-gs-demo-fill-all]").click();
+  for (let step = 1; step < 5; step++) {
+    await form.locator("[data-gs-reg-next]").click();
+    await expect(form).toHaveAttribute("data-current-step", String(step + 1));
+  }
+  for (const field of ["application_processing", "accuracy_declaration", "approval_boundary"]) {
+    await form.locator(`[name="consent_${field}"]`).check();
+  }
+  await form.locator("[data-gs-reg-submit]").click();
+  await expect.poll(() => page.evaluate(() => window.qaSubmittingAs)).toBe("first@example.test");
+
+  const login = page.locator("[data-gs-staging-login]");
+  await login.locator('[name="email"]').fill("second@example.test");
+  await login.locator('[name="password"]').fill("synthetic-test-password");
+  await login.getByRole("button", { name: "Login", exact: true }).click();
+  await expect(session).toHaveText("साइन-इन: second@example.test");
+  await expect(form.locator('[name="contact_email"]')).toHaveValue("second@example.test");
+  await expect(login.locator('[name="password"]')).toHaveValue("");
+
+  await page.evaluate(() => window.qaFinishSubmission());
+  await expect.poll(() => page.evaluate(() => Object.keys(localStorage)
+    .filter(key => key.startsWith("gramsetu.staging.registration-draft.v1:") && key.endsWith(":receipt"))
+    .map(key => ({ owner: decodeURIComponent(key.split(":").at(-4)), intake: JSON.parse(localStorage.getItem(key)).intakeId }))
+  )).toEqual([{ owner: "first@example.test", intake: "fictional-first-receipt" }]);
+  await expect(form).toHaveAttribute("data-current-step", "1");
+  await expect(form.locator('[name="representative_name"]')).toHaveValue("");
+  await expect(form.locator("[data-gs-reg-result]")).toBeHidden();
+});
+
 async function mockReviewerSdk(page, baseURL, allowed) {
   await mockMarketplaceStagingSdk(page, baseURL, `
     const intakeId = "dbd63b66-203a-4d61-8308-29b29dc1d090";

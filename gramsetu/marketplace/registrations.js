@@ -886,6 +886,8 @@ function setFormSessionDefaults(form) {
 function clearVisibleStagingForm(form) {
   if (!form) return;
   form._gsRestoringDraft = true;
+  window.clearTimeout(form._gsDraftSaveTimer);
+  form._gsDraftSaveTimer = null;
   form.reset();
   delete form.dataset.gsDraftRestoredKey;
   delete form.dataset.gsIdempotencyKey;
@@ -1163,14 +1165,11 @@ async function refreshStagingSession(){
     var nextUserId=session&&session.user&&session.user.id?String(session.user.id):testScope;
     var nextEmail=session&&session.user&&session.user.email?String(session.user.email):String(window.__gsRegistrationDraftTestEmail||"");
     var previousUserId=window.__gsStagingUserId||"";
-    if(previousUserId&&nextUserId&&previousUserId!==nextUserId){
-      document.querySelectorAll("form[data-gs-registration]").forEach(clearVisibleStagingForm);
-    }
-    if(!nextUserId&&!testScope&&previousUserId){
-      document.querySelectorAll("form[data-gs-registration]").forEach(clearVisibleStagingForm);
-    }
     window.__gsStagingUserId=nextUserId||"";
     window.__gsStagingUserEmail=nextEmail||"";
+    if(previousUserId&&previousUserId!==nextUserId){
+      document.querySelectorAll("form[data-gs-registration]").forEach(clearVisibleStagingForm);
+    }
     setStagingSessionText(session&&session.user?"साइन-इन: "+(session.user.email||"verified staging account"):"अभी sign in नहीं है");
     restoreAllStagingDrafts(document);
     window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
@@ -1208,6 +1207,7 @@ export function initRegistrationInteractions() {
         if(signup){await signUpStaging(data.email,data.password,data.name);stagingMessage("Test account request पूरी हुई। Email OTP आने पर verify करें।");}
         else if(signin){await signInStaging(data.email,data.password);stagingMessage("Staging login सफल।");}
         else {await verifyEmailOtpStaging(data.email,data.token);stagingMessage("Email OTP verify हुआ। अब login करें।");}
+        event.target.reset();
         await refreshStagingSession();
       } catch(error){stagingMessage("Auth error: "+String(error.message||error),true);}
       finally{if(button)button.disabled=false;}
@@ -1221,6 +1221,7 @@ export function initRegistrationInteractions() {
         window.__gsStagingUserEmail="";
         window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
         document.querySelectorAll("form[data-gs-registration]").forEach(clearVisibleStagingForm);
+        document.querySelectorAll("form[data-gs-staging-signup], form[data-gs-staging-login], form[data-gs-staging-verify]").forEach(function(form){form.reset();});
         await refreshStagingSession();
         stagingMessage("Staging session बंद हुई। आपका account-scoped draft इस browser में सुरक्षित है; sign-in करने पर वापस मिलेगा।");
       }
@@ -1235,10 +1236,13 @@ export function initRegistrationInteractions() {
       for(var step=1;step<=max;step++){if(!validateStep(form,step)){showStep(form,step);return;}}
       var button=form.querySelector("[data-gs-reg-submit]"), result=form.querySelector("[data-gs-reg-result]");
       var idempotency=form.dataset.gsIdempotencyKey;
+      var applicantId=stagingDraftUserId();
+      var draftKey=stagingDraftKey(form);
       if(button){button.disabled=true;button.textContent="Staging में भेज रहे हैं…";}
       try{
         var session=await getStagingSession();
-        if(!session||!session.user)throw new Error("पहले ऊपर verified Neon staging account से login करें।");
+        if(stagingDraftUserId()!==applicantId)return;
+        if(!session||!session.user||String(session.user.id)!==applicantId)throw new Error("पहले ऊपर verified Neon staging account से login करें।");
         if(!idempotency){
           if(!window.crypto||typeof window.crypto.randomUUID!=="function")throw new Error("Secure idempotency key उपलब्ध नहीं है।");
           idempotency=window.crypto.randomUUID();form.dataset.gsIdempotencyKey=idempotency;
@@ -1247,21 +1251,22 @@ export function initRegistrationInteractions() {
         var formData=readForm(form);
         var envelope=stagingRegistrationPayload(formData,form.getAttribute("data-gs-registration"),form,session.user.email);
         var intakeId=await submitRegistrationStaging(envelope.payload,envelope.consentSnapshot,idempotency);
-        if(result){result.hidden=false;result.textContent="✓ आवेदन isolated Neon development database में जमा हुआ। Staging reference: "+String(intakeId)+". यह production approval या verified seller status नहीं है।";}
-        stagingMessage("Staging intake saved. कोई public profile, listing, payment या order activate नहीं हुआ।");
-        var draftKey=stagingDraftKey(form);
         if(draftKey){
           try{
             localStorage.removeItem(draftKey);
             localStorage.setItem(draftKey+":receipt",JSON.stringify({version:1,submittedAt:Date.now(),intakeId:String(intakeId)}));
           }catch(storageError){}
         }
+        if(stagingDraftUserId()!==applicantId)return;
+        if(result){result.hidden=false;result.textContent="✓ आवेदन isolated Neon development database में जमा हुआ। Staging reference: "+String(intakeId)+". यह production approval या verified seller status नहीं है।";}
+        stagingMessage("Staging intake saved. कोई public profile, listing, payment या order activate नहीं हुआ।");
         form.dataset.gsSubmissionComplete="true";
         if(button){button.disabled=true;button.textContent="✓ Staging saved";}
         form.classList.add("gs-reg-complete");
         stagingDraftStatus(form,"✓ सफल staging submission की reference local browser receipt में सुरक्षित हुई।",false);
         window.dispatchEvent(new Event("gramsetu:registration-submitted"));
       }catch(error){
+        if(stagingDraftUserId()!==applicantId)return;
         if(result){result.hidden=false;result.textContent="Staging submission नहीं हुआ: "+String(error.message||error);}
         stagingMessage("Submission failed: "+String(error.message||error),true);
         if(button){button.disabled=false;button.textContent="Staging आवेदन जमा करें";}

@@ -1,3 +1,9 @@
+## v2.2 shared-device staging regression
+
+Local Source QA with system Chromium on desktop and mobile emulation, using the existing Playwright harness and a synthetic Neon SDK. Six checks passed: account-scoped draft autosave/restore, existing Producer-panel reload/sign-out regression, and pending fictional registration during an account switch, each on both viewports. The late receipt is stored only under its original account. The next account gets its own email and a clean form. The tests made no database writes. Authenticated Preview and physical-device acceptance remain separate.
+
+---
+
 ## Staging verifier automation
 
 The project owner authorized a separate fictional reviewer. On `marketplace-schema-dev`, `gramsetu-verifier-qa@example.invalid` was created and granted only the Marketplace `VERIFIER` role.
