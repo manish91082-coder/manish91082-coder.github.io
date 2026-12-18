@@ -199,6 +199,14 @@ The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py
 
 Prior exact head `c8d5e6218ed4dd501255d03a9a899c122c8172ba` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50383594089) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50383594104)
 
+### M6 Hindi Gaon Saathi assisted request draft
+
+Partner Tasks now includes a [Hindi assisted request](marketplace/assisted-request.js) for example household or school supplies and repair quotes. The review shows the selected district and item. Supplies require a positive whole quantity, and repair quotes do not collect one. The operator can edit or discard the draft. It lives in the page only and accepts no names, contact details, address or free text. Submission, payments, and quote pricing remain disabled.
+
+Desktop and mobile-emulated Chromium passed the local draft and workspace-controls tests. The draft test checked quantity validation, keyboard focus, review, edit, discard, clearing on navigation, and no network mutation or browser storage write. The catalogue examples do not establish live eligibility. The next M6 increment is to verify service categories against approved district and site capability before adding any case intake.
+
+Prior exact head `d0aaef862cadb954ab515d90e17a39c893bbae8d` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50385806520) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50385806729)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

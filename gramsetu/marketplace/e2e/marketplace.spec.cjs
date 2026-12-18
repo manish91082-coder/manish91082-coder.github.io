@@ -4030,3 +4030,54 @@ test("franchise territory request and training progress never grant territory or
   await page.evaluate(() => { location.hash = "#/workspace/franchise/billing"; });
   await expect(page.locator('[data-role-demo="franchise"]')).toContainText("कोई राशि या return promise प्रदर्शित नहीं होगी");
 });
+
+test("Gaon Saathi Hindi assisted drafts review supplies and quotes locally", async ({ page }) => {
+  const mutations = [];
+  page.on("request", request => {
+    if (!["GET", "HEAD", "OPTIONS"].includes(request.method())) mutations.push(request.method());
+  });
+  await page.goto("./#/workspace/partner/tasks");
+  const panel = page.locator("[data-gs-assisted-request]");
+  const kind = panel.getByLabel("अनुरोध का प्रकार");
+  const item = panel.getByLabel("सामान या सेवा");
+  const quantity = panel.getByLabel("कितनी इकाइयाँ चाहिए");
+  const review = panel.getByRole("heading", { name: "मसौदे की समीक्षा" });
+  await expect(item).toBeDisabled();
+  const before = await page.evaluate(() => [Object.entries(localStorage).sort(), Object.entries(sessionStorage).sort()]);
+
+  await kind.selectOption("supplies");
+  await item.selectOption("school-notebooks");
+  await quantity.fill("0");
+  await panel.getByRole("button", { name: "मसौदा देखें" }).click();
+  await expect(review).toBeHidden();
+  await expect(quantity).toBeFocused();
+  await quantity.fill("3");
+  await quantity.press("Enter");
+  await expect(review).toBeFocused();
+  await expect(panel.getByText("स्कूल की कॉपियाँ · 3 इकाई", { exact: true })).toBeVisible();
+  await expect(panel.getByText(/अनुरोध भेजा नहीं गया है/)).toBeVisible();
+
+  await panel.getByRole("button", { name: "बदलें" }).click();
+  await expect(kind).toBeFocused();
+  await expect(quantity).toHaveValue("3");
+  await kind.selectOption("quote");
+  await expect(quantity).toBeHidden();
+  await item.selectOption("cycle-repair");
+  await panel.getByRole("button", { name: "मसौदा देखें" }).click();
+  await expect(panel.getByText("साइकिल की मरम्मत का भाव", { exact: true })).toBeVisible();
+  await panel.getByRole("button", { name: "मसौदा हटाएँ" }).click();
+  await expect(panel.getByRole("status")).toHaveText("मसौदा हटा दिया गया।");
+  await expect(kind).toHaveValue("");
+
+  await kind.selectOption("supplies");
+  await item.selectOption("cloth-bag");
+  await quantity.fill("4");
+  await panel.getByRole("button", { name: "मसौदा देखें" }).click();
+  const after = await page.evaluate(() => [Object.entries(localStorage).sort(), Object.entries(sessionStorage).sort()]);
+  expect(after).toEqual(before);
+  await page.evaluate(() => { location.hash = "#/workspace/partner/coverage"; });
+  await expect(panel).toHaveCount(0);
+  await page.evaluate(() => { location.hash = "#/workspace/partner/tasks"; });
+  await expect(kind).toHaveValue("");
+  expect(mutations).toEqual([]);
+});

@@ -2044,3 +2044,9 @@
 .gs-registration-master-gate{display:grid;gap:8px;margin:12px 0;padding:20px;border:1px solid rgba(23,63,107,.16);border-radius:16px;background:#fbfdfb}
 .gs-registration-master-gate h3{margin:0;color:#173f6b;font-size:17px}
 .gs-registration-master-gate p{margin:0;color:#596a62;font-size:12px;line-height:1.55}
+
+.gs-assisted-request [hidden]{display:none}
+.gs-assisted-request .gs-form-field label{font-size:.9rem}
+.gs-assisted-request .gs-form-field select,.gs-assisted-request .gs-form-field input{font-size:1rem;min-height:44px}
+.gs-assisted-request .gs-action{min-height:44px}
+.gs-assisted-request [role="status"]:empty{display:none}

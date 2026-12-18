@@ -1,3 +1,9 @@
+## v2.2 M6 local Hindi assisted-request draft
+
+Four local Chromium checks passed across desktop and mobile emulation. The Hindi draft validated supplies quantity, supported keyboard review, kept values while editing, and cleared them on discard or navigation. Switching to a repair quote removed the supplies quantity field. The run observed no mutating network request and no browser storage change during draft entry or review. The existing 47-tab named-controls audit also passed. Actual Gaon Saathi site eligibility, authenticated staging, physical devices and Hindi owner review remain open.
+
+---
+
 ## v2.2 M6 local pickup capacity
 
 In disposable PostgreSQL 17, two orders with separate available lots competed for the last pickup place. The losing order retained its stock and created no hold. A slot that expired while a request waited for the stock lock also left capacity and stock unchanged. A completed pickup consumed capacity, while an expired unclaimed plan and an ordinary cancellation restored stock and capacity exactly once. Closed and suspended slots blocked handover. This is local evidence for the [pickup allocator](db/proposed/0024_partner_pickup_allocation.sql). Live scheduling and authenticated site acceptance remain open.

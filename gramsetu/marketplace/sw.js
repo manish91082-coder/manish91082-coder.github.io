@@ -1,5 +1,5 @@
-const CACHE="gramsetu-ui-v21-applicant-refresh-ocr-1";
-const CORE=["./","./index.html","./styles.css","./experience.css","./app.js","./experience.js","./registrations.js","./registration-payload.schema.json","./catalogue-v0.5.json","./mp-administrative-master-v1.json","./image-review-manifest.json","./legacy-hosted-image-manifest.json","./catalogue-image-index-v1.json","./v26-image-candidates.json","./product-media-manifest-v1.json","./product-image-manifest-v2.json","./manifest.webmanifest","./icon.svg"];
+const CACHE="gramsetu-ui-v21-assisted-request-1";
+const CORE=["./","./index.html","./styles.css","./experience.css","./app.js","./experience.js","./assisted-request.js","./registrations.js","./registration-payload.schema.json","./catalogue-v0.5.json","./mp-administrative-master-v1.json","./image-review-manifest.json","./legacy-hosted-image-manifest.json","./catalogue-image-index-v1.json","./v26-image-candidates.json","./product-media-manifest-v1.json","./product-image-manifest-v2.json","./manifest.webmanifest","./icon.svg"];
 
 async function cacheCatalogueImages(cache){
   const indexResponse=await cache.match("./catalogue-image-index-v1.json");

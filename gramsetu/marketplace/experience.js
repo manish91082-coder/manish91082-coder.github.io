@@ -1,4 +1,5 @@
 import "./app.js";
+import { mountAssistedRequest } from "./assisted-request.js";
 import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministrativeMaster, initializeRegistrationDefaults } from "./registrations.js";
 import { isBackendStagingEnabled, listMyRegistrationIntakes, listPublicDiscoveryCatalogue, listRegistrationReviewQueueStaging, reviewRegistrationStaging } from "./backend.js";
 
@@ -2302,6 +2303,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     out += pageHead(role.toUpperCase() + " / " + sub, title, "चुना क्षेत्र: " + district + " · " + region + ". यह स्क्रीन वास्तविक उत्पाद-प्रवाह का डेमो है; कोई लाइव account या लेन-देन नहीं।", chip("UI Simulation", "info"));
     out += banner("तालिकाएँ, फ़ॉर्म, फ़िल्टर और पृष्ठ-नेविगेशन वास्तविक उत्पाद की तरह चलेंगे। नमूना डेटा को वास्तविक ग्राहक, विक्रेता, स्टॉक या ऑर्डर न समझें।");
     out += renderCrossRoleJourneyPanel(role, sub, recs);
+    if (role === "partner" && sub === "tasks") out += '<section data-gs-assisted-request></section>';
     if (role !== "customer" && role !== "ops" && (sub === "overview" || sub === "application" || sub === "profile" || sub === "delivery-application")) out += renderStagingApplicationsPanel(role);
     if (role === "ops") out += renderSharedOpsJourneyPanel(sub);
     if (role === "customer" && sub === "support" && getCrossRoleJourney() && getCrossRoleJourney().cart_preview) out += renderCustomerLifecyclePanel();
@@ -2909,6 +2911,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var content = document.querySelector(".workspace-content");
     if (!content) return;
     var existing = document.getElementById("gs-workspace-experience");
+    var existingAssistedRequest = existing && existing.querySelector("[data-gs-assisted-request]");
+    var assistedRequestFocus = existingAssistedRequest && existingAssistedRequest.contains(document.activeElement)
+      ? document.activeElement : null;
     if (existing) existing.remove();
     Array.prototype.slice.call(content.children).forEach(function (node) {
       if (!node.classList.contains("workspace-banner") && !node.classList.contains("region-theme-card")) node.hidden = true;
@@ -2947,7 +2952,17 @@ function renderRoleDemo(role,sub,district,region,recs) {
         '<div class="gs-image-warning gs-render-error" data-gs-render-error="' + esc(role + "/" + sub) + '"><b>इस पृष्ठ का UI अभी तैयार नहीं हुआ।</b><p>' + esc(String(error && error.message || error)) + '</p><small>इस error को QA में पकड़कर ठीक करना बाकी है। कोई backend request या transaction नहीं हुआ।</small></div>' +
         '<div class="gs-action-row"><a class="gs-action" href="#/workspace/ops/overview">Operations overview पर लौटें</a><a class="gs-action" href="#/help">सहायता</a></div>';
     }
+    var assistedRequest = host.querySelector("[data-gs-assisted-request]");
+    if (assistedRequest) {
+      var district = selectedDistrict();
+      if (existingAssistedRequest && existingAssistedRequest.dataset.district === district) {
+        assistedRequest.replaceWith(existingAssistedRequest);
+      } else {
+        mountAssistedRequest(assistedRequest, district);
+      }
+    }
     content.appendChild(host);
+    if (assistedRequestFocus && assistedRequestFocus.isConnected) assistedRequestFocus.focus({ preventScroll: true });
     initializeMpSelectors(host);
   }
   function renderPublicRegistration() {
