@@ -167,6 +167,14 @@ The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py
 
 Prior exact head `91be26dc3f08bd3a567bff3370999556e0d8498c` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50373042225) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50373042222)
 
+### M6 assisted pickup handover
+
+The [proposed assisted pickup workflow](marketplace/db/proposed/0022_assisted_pickup_handover.sql) binds a private plan to an existing stock hold, packed order, site pickup assignment, customer and expiring proof digest. A site operator can confirm the handover once. It consumes the hold and writes the dispatch against the canonical order line, preserving saleable quantity and enabling dispatch-based return traceability. The existing release path refuses to replenish consumed holds.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) verified wrong site, recipient, actor and proof, expired proof or reservation, recalled stock, exact concurrent replay and attempted release after consumption. The prototype accepts already-prepared ambient pickup plans with stock-only holds at seller-operated sites. End-to-end proof issuance, cross-operator allocation, pickup capacity, order completion and no-show handling remain open. The next M6 increment is explicit no-show and expired-plan reconciliation.
+
+Prior exact head `b6fc9d58e9997d746dff40f26180494ee535886a` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50375576471) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50375576462)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

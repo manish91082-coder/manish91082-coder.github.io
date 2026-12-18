@@ -9,12 +9,14 @@ CREATE TABLE marketplace.stock_reservations (
   held_until timestamptz NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now(),
   released_at timestamptz,
+  consumed_at timestamptz,
   release_reason text CHECK (release_reason IN ('EXPIRED','ORDER_TERMINATED')),
-  CHECK ((released_at IS NULL) = (release_reason IS NULL))
+  CHECK ((released_at IS NULL) = (release_reason IS NULL)),
+  CHECK (released_at IS NULL OR consumed_at IS NULL)
 );
 
 CREATE INDEX stock_reservations_open_expiry_idx
-  ON marketplace.stock_reservations(held_until) WHERE released_at IS NULL;
+  ON marketplace.stock_reservations(held_until) WHERE released_at IS NULL AND consumed_at IS NULL;
 CREATE INDEX stock_reservations_lot_idx ON marketplace.stock_reservations(inventory_lot_id);
 ALTER TABLE marketplace.stock_reservations ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON marketplace.stock_reservations FROM PUBLIC, anonymous, authenticated;
@@ -131,6 +133,9 @@ BEGIN
    WHERE order_line_id = p_order_line_id FOR UPDATE;
   IF v_hold.released_at IS NOT NULL THEN
     RETURN v_hold;
+  END IF;
+  IF v_hold.consumed_at IS NOT NULL THEN
+    RAISE EXCEPTION 'stock_hold_already_consumed' USING ERRCODE = '55000';
   END IF;
 
   IF v_order.order_status IN ('CANCELLED','PAYMENT_FAILED','SELLER_REJECTED') THEN

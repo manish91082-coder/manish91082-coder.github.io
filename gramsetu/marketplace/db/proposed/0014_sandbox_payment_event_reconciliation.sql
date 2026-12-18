@@ -111,7 +111,7 @@ BEGIN
             LEFT JOIN marketplace.inventory_lots lot ON lot.id = stock.inventory_lot_id
             WHERE line.order_id = v_order.id
               AND (stock.id IS NULL OR stock.quantity <> line.quantity
-                OR stock.released_at IS NOT NULL OR stock.held_until <= v_at
+                OR stock.released_at IS NOT NULL OR stock.consumed_at IS NOT NULL OR stock.held_until <= v_at
                 OR hold.stock_reservation_id IS NULL OR hold.released_at IS NOT NULL OR hold.requested_at <= v_at
                 OR slot.slot_status <> 'OPEN' OR slot.closes_at <= v_at OR route.route_status <> 'VERIFIED'
                 OR lot.lot_status <> 'AVAILABLE'

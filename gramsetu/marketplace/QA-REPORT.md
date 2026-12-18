@@ -1,3 +1,9 @@
+## v2.2 M6 local assisted pickup
+
+The disposable PostgreSQL 17 test rejected wrong site, recipient, proof and operator, along with a recalled lot and expired proof or hold. Two competing calls for the same valid handover returned one persisted result. The paired movement converted the hold to a dispatch without replenishing available stock. A later release attempt was rejected. Client roles had no access to the proof plan or completion function. This is local evidence for the [proposed workflow](db/proposed/0022_assisted_pickup_handover.sql). Proof issuance, cross-operator allocation and authenticated site acceptance remain open.
+
+---
+
 ## v2.2 M6 local inventory transfer custody
 
 The disposable PostgreSQL 17 test removed the dispatched stock from available inventory before destination receipt. A competing dispatch waited on the stock lock and failed when the remaining quantity was insufficient. Wrong actors, a pending route, chilled handling, and a mismatched receipt were rejected. The authoritative owner stayed the same across sites. A recall blocked a previously received lot, and another receipt went into quarantine after recall in transit. Four custody movements balanced to zero. This is local evidence for the [proposed workflow](db/proposed/0021_inventory_transfer_custody.sql). Partial receipt resolution and authenticated site acceptance remain open.

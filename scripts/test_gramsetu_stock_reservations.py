@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the proposed M4 stock holds and M5 sandbox finance on disposable PostgreSQL."""
+"""Exercise proposed stock, finance and site operations on disposable PostgreSQL."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -923,6 +923,94 @@ def exercise_inventory_transfer(db, connect):
     print("PASS: authorised custody, stock unavailable in transit, concurrent source cap, exact receipt, recall and quarantine")
 
 
+def exercise_assisted_pickup(db, connect):
+    handover = "SELECT * FROM marketplace.complete_assisted_pickup(%s,%s,%s,%s,%s,%s)"
+    seller, sku, listing, customer = db.execute("""SELECT customer_order.seller_organisation_id,
+        line.product_sku_id, line.seller_listing_id, customer_order.customer_profile_id
+        FROM marketplace.orders customer_order JOIN marketplace.order_lines line ON line.order_id = customer_order.id
+        WHERE customer_order.order_number = 'TEST-4'""").fetchone()
+    location = db.execute("""INSERT INTO marketplace.inventory_locations
+        (organisation_id,location_name,district,location_status) VALUES (%s,'Synthetic pickup counter','Ujjain','ACTIVE')
+        RETURNING id""", (seller,)).fetchone()[0]
+    partner = db.execute("""INSERT INTO marketplace.partner_profiles (organisation_id,partner_type,capability_status)
+        VALUES (%s,'LOCAL_STORE','ACTIVE') RETURNING id""", (seller,)).fetchone()[0]
+    lot = db.execute("""INSERT INTO marketplace.inventory_lots
+        (organisation_id,product_sku_id,inventory_location_id,lot_code,lot_status,
+         quantity_received,quantity_available,expires_on)
+        VALUES (%s,%s,%s,'Synthetic pickup lot','AVAILABLE',3,3,current_date+30)
+        RETURNING id""", (seller,sku,location)).fetchone()[0]
+    operator, outsider = uuid4(), uuid4()
+    db.execute('INSERT INTO neon_auth."user" (id) VALUES (%s),(%s)', (operator, outsider))
+    db.execute("""INSERT INTO marketplace.organisation_members (organisation_id,user_id,member_role,membership_status)
+        VALUES (%s,%s,'PARTNER_OPERATOR','ACTIVE')""", (seller, operator))
+
+    def prepare(label, proof, expired_proof=False):
+        order = db.execute("""INSERT INTO marketplace.orders
+            (order_number,customer_profile_id,seller_organisation_id,delivery_address_snapshot,
+             subtotal,grand_total,idempotency_key)
+            VALUES (%s,%s,%s,'{}',12,12,%s) RETURNING id""", (label, customer, seller, label)).fetchone()[0]
+        line = db.execute("""INSERT INTO marketplace.order_lines
+            (order_id,product_sku_id,seller_listing_id,product_name_snapshot,sku_code_snapshot,quantity,unit_price_snapshot,line_total)
+            VALUES (%s,%s,%s,'Synthetic item','SYNTHETIC-PICKUP',1,12,12)
+            RETURNING id""", (order,sku,listing)).fetchone()[0]
+        hold = db.execute(RESERVE, (line,lot,10)).fetchone()[0]
+        assignment = db.execute("""INSERT INTO marketplace.partner_assignments
+            (partner_profile_id,order_id,assignment_type,assignment_status)
+            VALUES (%s,%s,'PICKUP','ACCEPTED') RETURNING id""", (partner,order)).fetchone()[0]
+        db.execute("""INSERT INTO marketplace.assisted_pickup_plans
+            (stock_reservation_id,pickup_assignment_id,pickup_location_id,customer_profile_id,proof_sha256,proof_expires_at)
+            VALUES (%s,%s,%s,%s,%s,clock_timestamp()+make_interval(mins=>%s))
+            """, (hold,assignment,location,customer,proof,-1 if expired_proof else 5))
+        db.execute("UPDATE marketplace.orders SET order_status='PACKED' WHERE id=%s", (order,))
+        return order, line, (uuid4(),hold,location,customer,operator,proof)
+
+    order, line, valid = prepare("PICKUP-VALID", "1"*64)
+    _, _, expired_proof = prepare("PICKUP-EXPIRED-PROOF", "2"*64, expired_proof=True)
+    _, _, expired_stock = prepare("PICKUP-EXPIRED-STOCK", "3"*64)
+    db.execute("""UPDATE marketplace.stock_reservations SET held_until=clock_timestamp()-interval '1 sec' WHERE id=%s
+        """, (expired_stock[1],))
+    assert_rejected(db, handover, expired_proof, "55000", "assisted_pickup_hold_or_proof_expired")
+    assert_rejected(db, handover, expired_stock, "55000", "assisted_pickup_hold_or_proof_expired")
+    assert_rejected(db, handover, (*valid[:2],uuid4(),*valid[3:]), "42501", "assisted_pickup_proof_mismatch")
+    assert_rejected(db, handover, (*valid[:3],uuid4(),*valid[4:]), "42501", "assisted_pickup_proof_mismatch")
+    assert_rejected(db, handover, (*valid[:4],outsider,valid[-1]), "42501", "assisted_pickup_operator_not_authorised")
+    assert_rejected(db, handover, (*valid[:5],"4"*64), "42501", "assisted_pickup_proof_mismatch")
+    db.execute("UPDATE marketplace.inventory_lots SET lot_status='RECALLED' WHERE id=%s", (lot,))
+    assert_rejected(db, handover, valid, "55000", "assisted_pickup_lot_ineligible")
+    db.execute("UPDATE marketplace.inventory_lots SET lot_status='AVAILABLE' WHERE id=%s", (lot,))
+
+    with (
+        connect(application_name="pickup-contender", autocommit=True) as contender,
+        connect(autocommit=True) as monitor,
+        ThreadPoolExecutor(max_workers=1) as executor,
+    ):
+        def replay():
+            return contender.execute(handover, valid).fetchone()
+
+        with db.transaction():
+            first = db.execute(handover, valid).fetchone()
+            outcome = executor.submit(replay)
+            wait_for_transaction_lock(monitor, outcome, "pickup-contender")
+        assert outcome.result(timeout=5) == first
+
+    assert_rejected(db, handover, (uuid4(),*valid[1:]), "22023", "conflicting_assisted_pickup_handover")
+    assert db.execute("""SELECT consumed_at IS NOT NULL, released_at FROM marketplace.stock_reservations
+        WHERE id=%s""", (valid[1],)).fetchone() == (True, None)
+    assert db.execute("""SELECT movement_type, quantity_delta FROM marketplace.inventory_movements
+        WHERE inventory_lot_id=%s AND reference_id IN (%s,%s) ORDER BY movement_type""",
+        (lot,line,valid[1])).fetchall() == [("DISPATCH",-1),("RELEASE",1),("RESERVE",-1)]
+    assert db.execute("SELECT quantity_available FROM marketplace.inventory_lots WHERE id=%s", (lot,)).fetchone() == (0,)
+    assert db.execute("SELECT order_status FROM marketplace.orders WHERE id=%s", (order,)).fetchone() == ("PACKED",)
+    db.execute("UPDATE marketplace.orders SET order_status='CANCELLED' WHERE id=%s", (order,))
+    assert_rejected(db, RELEASE, (line,), "55000", "stock_hold_already_consumed")
+
+    for role in ("anonymous","authenticated"):
+        assert db.execute("""SELECT has_table_privilege(%s,'marketplace.assisted_pickup_plans','select'),
+            has_function_privilege(%s,'marketplace.complete_assisted_pickup(uuid,uuid,uuid,uuid,uuid,text)','execute')
+            """, (role,role)).fetchone() == (False,False)
+    print("PASS: site-scoped pickup; wrong recipient, proof and expired holds blocked; concurrent handover once; no restock")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -972,6 +1060,8 @@ def main():
         exercise_return_disposition(db)
         db.execute((DB_FILES / "proposed" / "0021_inventory_transfer_custody.sql").read_text(encoding="utf-8"))
         exercise_inventory_transfer(db, connect)
+        db.execute((DB_FILES / "proposed" / "0022_assisted_pickup_handover.sql").read_text(encoding="utf-8"))
+        exercise_assisted_pickup(db, connect)
 
 
 if __name__ == "__main__":
