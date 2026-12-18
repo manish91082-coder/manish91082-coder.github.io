@@ -176,6 +176,71 @@ export async function listPublicDiscoveryCatalogue() {
   return rows;
 }
 
+/**
+ * Read the minimal reviewer queue through the role-gated server RPC.
+ * No direct application or review-event table read is exposed to this module.
+ */
+export async function listRegistrationReviewQueueStaging(limit = 50) {
+  const session = await getStagingSession();
+  if (!session || !session.user || !session.user.id) {
+    const error = new Error("AUTH_REQUIRED");
+    error.code = "AUTH_REQUIRED";
+    throw error;
+  }
+  const safeLimit = Math.max(1, Math.min(100, Number(limit) || 50));
+  const client = await requireClient();
+  const result = await client.rpc("list_registration_review_queue", {
+    p_limit: safeLimit
+  });
+  const rows = throwIfError(result);
+  if (!Array.isArray(rows)) throw new Error("NEON_REVIEW_QUEUE_INVALID_RESPONSE");
+  return { userId: String(session.user.id), rows };
+}
+
+/**
+ * Submit one allow-listed, idempotent reviewer action through the database RPC.
+ * The database validates reviewer role, state transition and event payload.
+ */
+export async function reviewRegistrationStaging(
+  intakeId,
+  eventType,
+  decisionCode,
+  idempotencyKey,
+  eventPayload = {}
+) {
+  const session = await getStagingSession();
+  if (!session || !session.user || !session.user.id) {
+    const error = new Error("AUTH_REQUIRED");
+    error.code = "AUTH_REQUIRED";
+    throw error;
+  }
+  const safeIntakeId = String(intakeId || "").trim();
+  const safeEventType = String(eventType || "").trim();
+  const safeDecisionCode = String(decisionCode || "").trim();
+  const safeIdempotencyKey = String(idempotencyKey || "").trim();
+  if (!safeIntakeId || !safeIdempotencyKey) throw new Error("REVIEW_IDENTITY_REQUIRED");
+  const allowedEvents = [
+    "STARTED_REVIEW",
+    "NEEDS_INFORMATION",
+    "APPROVED_IN_PRINCIPLE",
+    "REJECTED",
+    "NOTE_ADDED"
+  ];
+  if (!allowedEvents.includes(safeEventType)) throw new Error("UNSUPPORTED_REVIEW_EVENT");
+  const payload = eventPayload && typeof eventPayload === "object" && !Array.isArray(eventPayload)
+    ? eventPayload
+    : {};
+  const client = await requireClient();
+  const result = await client.rpc("review_registration", {
+    p_registration_intake_id: safeIntakeId,
+    p_event_type: safeEventType,
+    p_decision_code: safeDecisionCode,
+    p_idempotency_key: safeIdempotencyKey,
+    p_event_payload: payload
+  });
+  return throwIfError(result);
+}
+
 /** Read the signed-in applicant's own minimal application status projection. */
 export async function listMyRegistrationIntakes() {
   const session = await getStagingSession();
