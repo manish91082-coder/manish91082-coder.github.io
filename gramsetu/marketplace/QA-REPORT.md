@@ -1,3 +1,11 @@
+## v2.2 M8 synthetic read load
+
+The [database regression](../../scripts/test_gramsetu_stock_reservations.py) now checks 40 reads per client with 1, 4 and 8 concurrent clients against the Marketplace fresh fulfilment and Gaon Saathi operator-eligibility fixtures. Each response must match the expected records. The local eight-client run measured p95 of 101.45 ms for fresh fulfilment and 15.11 ms for operator eligibility. These are synthetic PostgreSQL observations, with a bounded query timeout to catch stalled runs. Production capacity and latency targets still require approved staging and pilot evidence.
+
+On the preceding candidate `d0a2ec421090fcb12f1b1d4e96b7141742a96de2`, [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50410360673) passed 216 Chromium and six WebKit tests. [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50410360714) passed with zero public images. [Database QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50410360679) passed the restore and support incident handoff.
+
+---
+
 ## v2.2 M8 synthetic support incident handoff
 
 The [restore drill](../../scripts/verify_gramsetu_database_restore.py) picked up an existing ambiguous delivery escalation in the restored PostgreSQL fixture. Operations found the assigned owner through the triage queue. The assigned Support actor resumed the case and verified that retrying the same request advanced its revision only once. The drill preserved the escalation and compared the complete outbox before and after. It used synthetic identities and local role simulation. Hosted alert delivery, named on-call ownership and a staffed staging walkthrough remain open.

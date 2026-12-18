@@ -5,10 +5,13 @@ import argparse
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
+from math import ceil
 from pathlib import Path
-from time import monotonic, sleep
+from threading import Barrier
+from time import monotonic, perf_counter, sleep
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
@@ -175,6 +178,39 @@ def exercise(db, connect):
     print("PASS: concurrent last unit; wrong lot, price and price change while waiting; retry; expiry; held confirmed order; recall; movement balance; restricted permissions")
 
 
+def exercise_read_load(connect, label, query, parameters, expected, *, actor=None):
+    """Check fixture results during concurrent reads and record runner latency."""
+    for workers in (1, 4, 8):
+        start = Barrier(workers, timeout=10)
+
+        def sample(client):
+            start.wait()
+            milliseconds = []
+            for _ in range(40):
+                began = perf_counter()
+                rows = client.execute(query, parameters).fetchall()
+                milliseconds.append((perf_counter() - began) * 1000)
+                assert rows == expected, f"{label}: unexpected result during concurrent reads"
+            return milliseconds
+
+        with ExitStack() as stack, ThreadPoolExecutor(max_workers=workers) as pool:
+            clients = []
+            for _ in range(workers):
+                client = stack.enter_context(connect(autocommit=True))
+                client.execute("SET default_transaction_read_only = on")
+                client.execute("SET statement_timeout = '5s'")
+                if actor is not None:
+                    client.execute("SET ROLE authenticated")
+                    client.execute("SELECT set_config('request.jwt.claim.sub',%s,false)", (str(actor),))
+                assert client.execute(query, parameters).fetchall() == expected, f"{label}: unexpected warm-up result"
+                clients.append(client)
+            durations = sorted(duration for batch in pool.map(sample, clients) for duration in batch)
+        p50 = durations[ceil(len(durations) * 0.50) - 1]
+        p95 = durations[ceil(len(durations) * 0.95) - 1]
+        print(f"PASS: {label} read load, {workers} clients, {len(durations)} samples, "
+              f"p50={p50:.2f} ms, p95={p95:.2f} ms")
+
+
 def exercise_fulfilment(db, connect):
     line_id, order_id, sku, seller, listing = db.execute("""
         SELECT ol.id, o.id, ol.product_sku_id, o.seller_organisation_id, ol.seller_listing_id
@@ -231,12 +267,15 @@ def exercise_fulfilment(db, connect):
         (organisation_id, partner_type, capability_status) VALUES (%s,'DELIVERY','SUSPENDED')""", (seller,))
     route("suspended carrier", carrier=partner, eta=1)
 
+    candidate_query = """SELECT route_id, inventory_lot_id FROM
+        marketplace.fulfilment_candidates_for_line(%s,%s,%s)"""
+    candidate_parameters = (line_id, requested, as_of)
+
     def candidate_ids():
-        rows = db.execute("""SELECT route_id, inventory_lot_id FROM
-            marketplace.fulfilment_candidates_for_line(%s,%s,%s)""", (line_id,requested,as_of)).fetchall()
-        return rows
+        return db.execute(candidate_query, candidate_parameters).fetchall()
 
     assert candidate_ids() == [faster, slower], "Fresh must be local, in date, in slot and eligible before ranking"
+    exercise_read_load(connect, "Marketplace fresh fulfilment", candidate_query, candidate_parameters, [faster, slower])
     db.execute("UPDATE marketplace.fulfilment_handling_policies SET handling_class='CHILLED' WHERE product_sku_id=%s", (sku,))
     assert candidate_ids() == [faster], "Chilled requires a verified cold-chain route"
     db.execute("UPDATE marketplace.fulfilment_handling_policies SET handling_class='FRAGILE' WHERE product_sku_id=%s", (sku,))
@@ -1366,6 +1405,8 @@ def exercise_gaon_saathi_consented_draft(db, connect):
             sign_in(connection,actor)
         assert op.execute(eligibility,initial[2:]).fetchall() == [(approval,)]
         assert c.execute(eligibility,initial[2:]).fetchall() == []
+        exercise_read_load(connect, "Gaon Saathi operator eligibility", eligibility, initial[2:], [(approval,)],
+                           actor=operator)
         assert c.execute(start,initial).fetchone() == (draft,)
         assert c.execute(start,initial).fetchone() == (draft,)
         assert_rejected(c,start,(*initial[:4],"cloth-bag"),"22023","conflicting_gaon_saathi_draft")

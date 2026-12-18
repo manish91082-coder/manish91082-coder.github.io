@@ -283,7 +283,11 @@ Prior exact head `33d46dde036287807b9bf0748b54208087979048` passed 216 Chromium 
 
 The disposable restore drill exercises an ambiguous notification outcome from the restored data. Operations detects it in the escalation queue and identifies the assigned Support owner through the triage queue. Operations has no raw ticket access in the drill. Assigned Support resumes the case once even if the request is replayed. The original escalation remains available for investigation, and the outbox stays unchanged.
 
-For the staged operator walkthrough, Operations records the build, time, reason and assigned owner using queue metadata. Assigned Support resumes the ticket and keeps the escalation open until delivery evidence is reconciled. Record the handoff and close the support case only after the outcome is known. Named on-call owners, training, alert delivery, escalation timing and the production recovery procedure still require acceptance. The next independent M8 step is a reproducible load baseline using local synthetic traffic.
+For the staged operator walkthrough, Operations records the build, time, reason and assigned owner using queue metadata. Assigned Support resumes the ticket and keeps the escalation open until delivery evidence is reconciled. Record the handoff and close the support case only after the outcome is known. Named on-call owners, training, alert delivery, escalation timing and the production recovery procedure still require acceptance.
+
+### M8 synthetic read load baseline
+
+The [disposable database regression](../scripts/test_gramsetu_stock_reservations.py) checks Marketplace fresh fulfilment candidate selection and authenticated Gaon Saathi operator eligibility while 1, 4 and 8 clients query the known fixtures. Each flow validates 520 timed responses. Independent read-only connections share a local start barrier and report p50 and p95 after warming up. Test failures cover wrong results and query errors. Timings are recorded for comparison between equivalent runners. Staging capacity, deployment rollback and live traffic limits still require their own evidence. A local rollback drill should verify that both primary journeys still open after switching back to the previous build.
 
 ### M8 synthetic database recovery rehearsal
 
