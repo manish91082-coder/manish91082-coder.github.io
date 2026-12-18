@@ -2136,15 +2136,21 @@ test("Neon staging Auth uses native Better Auth email-verification semantics", a
 
 
 test("public application waits for the official MP master and populates Ujjain block choices", async ({ page }) => {
+  let releaseMaster;
+  const masterGate = new Promise(resolve => { releaseMaster = resolve; });
   await page.route("**/mp-administrative-master-v1.json", async route => {
-    await new Promise(resolve => setTimeout(resolve, 900));
+    await masterGate;
     await route.continue();
   });
-  await page.goto("./#/apply/partner");
-  await expect(page.locator('[data-testid="registration-master-loading"]')).toBeVisible();
-  await expect(page.locator('form[data-gs-registration="partner"]')).toHaveCount(0);
-
   const form = page.locator('form[data-gs-registration="partner"]');
+  try {
+    await page.goto("./#/apply/partner", { waitUntil: "domcontentloaded" });
+    await expect(page.locator('[data-testid="registration-master-loading"]')).toBeVisible();
+    await expect(form).toHaveCount(0);
+  } finally {
+    releaseMaster();
+  }
+
   await expect(form).toBeVisible({ timeout:15000 });
   await advanceRegistrationStep(form, 1);
   await advanceRegistrationStep(form, 2);
