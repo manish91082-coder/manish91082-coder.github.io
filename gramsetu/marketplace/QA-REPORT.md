@@ -1,3 +1,9 @@
+## v2.2 M6 local Gaon Saathi request eligibility
+
+The disposable PostgreSQL 17 regression used the existing MP administrative directory to match district codes with synthetic site approvals. Wrong district, unknown or unapproved items, narrow area coverage, suspended site or partner, zero capacity and unauthorized operators returned no eligible site. The Hindi draft review displayed eligibility pending on desktop and mobile-emulated Chromium. This is local evidence for the [read-only eligibility proposal](db/proposed/0025_gaon_saathi_request_eligibility.sql). Real site approvals and authenticated staging are still pending.
+
+---
+
 ## v2.2 M6 local Hindi assisted-request draft
 
 Four local Chromium checks passed across desktop and mobile emulation. The Hindi draft validated supplies quantity, supported keyboard review, kept values while editing, and cleared them on discard or navigation. Switching to a repair quote removed the supplies quantity field. The run observed no mutating network request and no browser storage change during draft entry or review. The existing 47-tab named-controls audit also passed. Actual Gaon Saathi site eligibility, authenticated staging, physical devices and Hindi owner review remain open.

@@ -4056,6 +4056,7 @@ test("Gaon Saathi Hindi assisted drafts review supplies and quotes locally", asy
   await expect(review).toBeFocused();
   await expect(panel.getByText("स्कूल की कॉपियाँ · 3 इकाई", { exact: true })).toBeVisible();
   await expect(panel.getByText(/अनुरोध भेजा नहीं गया है/)).toBeVisible();
+  await expect(panel.getByText("चुने जिले में स्वीकृत केंद्र की जाँच बाकी है।")).toBeVisible();
 
   await panel.getByRole("button", { name: "बदलें" }).click();
   await expect(kind).toBeFocused();

@@ -47,6 +47,7 @@ export function mountAssistedRequest(host, district) {
       <dl>
         <dt>चुना जिला</dt><dd data-gs-assisted-district></dd>
         <dt>अनुरोध</dt><dd data-gs-assisted-summary></dd>
+        <dt>केंद्र की पात्रता</dt><dd>चुने जिले में स्वीकृत केंद्र की जाँच बाकी है।</dd>
       </dl>
       <p class="gs-form-note">अनुरोध भेजा नहीं गया है। पेज छोड़ने पर मसौदा मिट जाएगा।</p>
       <div class="gs-action-row">

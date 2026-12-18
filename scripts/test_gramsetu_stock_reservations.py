@@ -2,6 +2,7 @@
 """Exercise proposed stock, finance and site operations on disposable PostgreSQL."""
 
 import argparse
+import json
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -1262,6 +1263,80 @@ def exercise_partner_pickup_allocation(db, connect):
     print("PASS: partner-site and owner scope, canonical last-unit lock, stable replay, suspended handover gate")
 
 
+def exercise_gaon_saathi_eligibility(db):
+    districts = json.loads((DB_FILES.parent / "mp-administrative-master-v1.json").read_text(encoding="utf-8"))["districts"]
+    codes = {district["ui_name"]: district["code"] for district in districts}
+    assert len(codes) == len(set(codes.values())) == len(districts)
+    with db.cursor() as cursor:
+        cursor.executemany("INSERT INTO marketplace.gaon_saathi_district_reference VALUES (%s,%s)",
+                           [(code, name) for name, code in codes.items()])
+    district = codes["Ujjain"]
+    other_district = codes["Indore"]
+    site, organisation = db.execute("""SELECT id,organisation_id FROM marketplace.inventory_locations
+        WHERE location_name='Synthetic return counter'""").fetchone()
+    partner = db.execute("""SELECT id FROM marketplace.partner_profiles WHERE organisation_id=%s
+        AND partner_type='COLLECTION' AND capability_status='ACTIVE' ORDER BY id LIMIT 1""", (organisation,)).fetchone()[0]
+    member, unrelated, inventory_only = uuid4(), uuid4(), uuid4()
+    db.execute('INSERT INTO neon_auth."user"(id) VALUES (%s),(%s),(%s)', (member,unrelated,inventory_only))
+    db.execute("""INSERT INTO marketplace.organisation_members (organisation_id,user_id,member_role,membership_status)
+        VALUES (%s,%s,'PARTNER_OPERATOR','ACTIVE'),(%s,%s,'INVENTORY_OPERATOR','ACTIVE')
+        """, (organisation,member,organisation,inventory_only))
+    area = db.execute("""INSERT INTO marketplace.service_areas
+        (organisation_id,partner_profile_id,district,service_status,daily_capacity)
+        VALUES (%s,%s,'Ujjain','ACTIVE',1) RETURNING id""", (organisation,partner)).fetchone()[0]
+
+    def approve(kind, item, status):
+        return db.execute("""INSERT INTO marketplace.gaon_saathi_request_approvals
+            (site_location_id,service_area_id,lgd_district_code,request_kind,item_code,approval_status,policy_version)
+            VALUES (%s,%s,%s,%s,%s,%s,'synthetic-site-policy-v1') RETURNING id
+            """, (site,area,district,kind,item,status)).fetchone()[0]
+
+    supply = approve("supplies", "school-notebooks", "VERIFIED")
+    quote = approve("quote", "cycle-repair", "PENDING")
+    check = "SELECT * FROM marketplace.eligible_gaon_saathi_request_sites(%s,%s,%s,%s)"
+    input_record = (district,"supplies","school-notebooks",member)
+    expected = [(supply,site,area,"synthetic-site-policy-v1")]
+    assert db.execute(check,input_record).fetchall() == expected
+    for invalid in (
+        (other_district, *input_record[1:]),
+        ("Ujjain", *input_record[1:]),
+        (district,"supplies","cleaning-brush",member),
+        (district,"quote","school-notebooks",member),
+        (district,"quote","cycle-repair",member),
+        (district,"supplies","pesticide",member),
+        (*input_record[:3],unrelated),
+        (*input_record[:3],inventory_only),
+    ):
+        assert db.execute(check,invalid).fetchall() == []
+    db.execute("UPDATE marketplace.gaon_saathi_request_approvals SET approval_status='VERIFIED' WHERE id=%s", (quote,))
+    assert db.execute(check,(district,"quote","cycle-repair",member)).fetchall() == [(quote,site,area,"synthetic-site-policy-v1")]
+
+    cases = [
+        ("gaon_saathi_request_approvals", "approval_status", "SUSPENDED", "VERIFIED", "id", supply),
+        ("inventory_locations", "location_status", "SUSPENDED", "ACTIVE", "id", site),
+        ("inventory_locations", "district", "Indore", "Ujjain", "id", site),
+        ("partner_profiles", "capability_status", "SUSPENDED", "ACTIVE", "id", partner),
+        ("service_areas", "daily_capacity", 0, 1, "id", area),
+        ("service_areas", "service_status", "PENDING", "ACTIVE", "id", area),
+        ("service_areas", "district", "Indore", "Ujjain", "id", area),
+        ("service_areas", "block_or_tehsil", "Ujjain", None, "id", area),
+        ("service_areas", "pincode", "456001", None, "id", area),
+        ("organisation_members", "membership_status", "SUSPENDED", "ACTIVE", "user_id", member),
+    ]
+    for table, column, blocked, restored, key, identifier in cases:
+        update = sql.SQL("UPDATE marketplace.{} SET {}=%s WHERE {}=%s").format(
+            sql.Identifier(table), sql.Identifier(column), sql.Identifier(key))
+        db.execute(update,(blocked,identifier))
+        assert db.execute(check,input_record).fetchall() == [], (table,column)
+        db.execute(update,(restored,identifier))
+    assert db.execute(check,input_record).fetchall() == expected
+    for role in ("anonymous","authenticated"):
+        assert db.execute("""SELECT has_table_privilege(%s,'marketplace.gaon_saathi_request_approvals','select'),
+            has_function_privilege(%s,'marketplace.eligible_gaon_saathi_request_sites(text,text,text,uuid)','execute')
+            """, (role,role)).fetchone() == (False,False)
+    print("PASS: Gaon Saathi canonical district, explicit site and item capability, active operator scope, fail-closed coverage")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -1317,6 +1392,8 @@ def main():
         exercise_assisted_pickup_no_show(db, connect, pickup_fixtures)
         db.execute((DB_FILES / "proposed" / "0024_partner_pickup_allocation.sql").read_text(encoding="utf-8"))
         exercise_partner_pickup_allocation(db, connect)
+        db.execute((DB_FILES / "proposed" / "0025_gaon_saathi_request_eligibility.sql").read_text(encoding="utf-8"))
+        exercise_gaon_saathi_eligibility(db)
 
 
 if __name__ == "__main__":

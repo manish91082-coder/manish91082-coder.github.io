@@ -207,6 +207,14 @@ Desktop and mobile-emulated Chromium passed the local draft and workspace-contro
 
 Prior exact head `d0aaef862cadb954ab515d90e17a39c893bbae8d` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50385806520) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50385806729)
 
+### M6 Gaon Saathi district and site eligibility
+
+The [read-only eligibility proposal](marketplace/db/proposed/0025_gaon_saathi_request_eligibility.sql) requires a canonical MP district code from the existing administrative master, explicit district-wide approval for the request item, matching site and coverage district, active organisation, partner, site, coverage and positive capacity. The operator needs an active scoped membership. Narrower block or PIN coverage cannot be used to claim district-wide eligibility. A result represents approved capability, with price, current stock and fulfilment checked separately.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) imported the existing district list into a disposable database. It verified eligible supplies and repair quotes against synthetic approvals and rejected wrong districts, unapproved and unsupported items, wrong roles, suspensions and narrower coverage. Browser review explicitly marks site eligibility as pending. The proposal stays isolated. The next M6 increment is an authenticated eligibility adapter and consent-bound draft intake using the same site checks. Actual site approval, verified lower-level coverage and customer submission remain open.
+
+Prior exact head `4c87b6966bfef37a91959d4752a322d60a76a5d0` passed 210 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50387990402) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50387990414)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026
