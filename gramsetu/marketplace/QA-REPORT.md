@@ -1,3 +1,21 @@
+## Latest exact-head QA and Preview checkpoint — 18 December 2026
+
+**Tested application code SHA:** `60d9a1224a5a61d483bb0fe38808a173fd6ebe3a` · PR #47 remains OPEN / DRAFT / UNMERGED. Main `1839676b3c22fd730c07df63256f8748e64b4bed` is unchanged.
+
+- Browser QA [50216517479](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50216517479): **192 Chromium desktop/mobile tests passed + 6 WebKit tests passed = 198 passed, 0 failed**. Artifact [17190419538](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50216517479/artifacts/17190419538).
+- Exact-SHA image normalization [50216517478](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50216517478): **SUCCESS**, artifact [17191745965](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50216517478/artifacts/17191745965).
+- Vercel deployment [dpl_BFqdemSrurxHCv8Rd1ZrbxBqLiE8](https://vercel.com/manish91082-1603/gramsetu-marketplace-preview/BFqdemSrurxHCv8Rd1ZrbxBqLiE8) READY for exact SHA `60d9a1224a5a61d483bb0fe38808a173fd6ebe3a`.
+- Exact deployed-origin HTTP 200: marketplace HTML, `backend.js`, `experience.js`, `product-image-manifest-v2.json`.
+- Important alias distinction: the older alias `gramsetu-marketplace-preview-manish91082-1603.vercel.app` still resolves to SHA `91f1bc28ea3a029734515fd0063393c38fceeb87`; it is not the current tested deployment. Use the unique exact-deployment URL for owner browser acceptance.
+- Neon staging exact-host origin was added to Auth trusted origins and Data API CORS; the full Data API settings were reverified with `marketplace, public` schemas, no wildcard CORS.
+- Marketplace DB remains on development branch only. Both intake tables have FORCE RLS. One previously recorded owner QA `PRODUCER/SUBMITTED` row is linked to a verified Auth user, with one idempotency key, consent snapshot and audit event; preserve it. Review-event rows are 0.
+- Catalogue image state: 1,196 products; 66 exact-SKU preview images; 1,129 image-pending; 1 separate AI concept; 63 candidate rejects/failures; 4 manual holds; 0 rights-cleared / 0 production-eligible / 0 public.
+
+### Still not certified
+Latest-head owner browser session restoration/sign-out and applicant status acceptance; reviewer-only workflow (no reviewer role assigned); full deployed-origin authenticated Playwright; physical Android/iOS and assistive technology acceptance; Hindi/focus/contrast/task walkthrough; independent image rights clearance; exact-current-main V7 preflight. `production_ready=false`.
+
+---
+
 ## CURRENT FEATURE-BRANCH / PREVIEW CHECKPOINT — 17 December 2026
 
 **Feature branch:** `gramsetu-parallel-delivery-20261217`  
