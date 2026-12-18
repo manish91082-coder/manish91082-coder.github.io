@@ -271,7 +271,7 @@ import { isBackendStagingEnabled, listMyRegistrationIntakes, listPublicDiscovery
     var demo=getOpsDemo();
     var catalogue=state.catalogue&&Array.isArray(state.catalogue.records)?state.catalogue.records:[];
     var html='<div class="gs-ops-page" data-ops-page="'+esc(sub)+'">';
-    html+='<div class="gs-ops-simulation-banner"><b>SIMULATION ONLY</b><span>यहाँ के records और actions केवल इस browser session में हैं। कोई seller approve, listing publish, order dispatch या payment execute नहीं होता।</span></div>';
+    html+='<div class="gs-ops-simulation-banner"><b>DEMO PANELS ONLY</b><span>नीचे के DEMO records और preview actions केवल इस browser session में हैं। Staging reviewer panel, जब enabled हो, अलग authenticated Neon RPC और server-side role gate इस्तेमाल करता है।</span></div>';
     if(sub==="overview") {
       html+=opsModuleHead("CONTROL ROOM","संचालन नियंत्रण कक्ष","Review queues, catalogue integrity, fulfilment exceptions और human-review tasks का एक ही दृश्य।");
       html+='<div class="gs-grid"><div data-testid="ops-open-reviews">'+metric("खुले आवेदन",String(demo.applicants.filter(x=>["SUBMITTED","UNDER_REVIEW","NEEDS_INFORMATION"].includes(x.status)).length),"केवल synthetic review queue","▤")+'</div>'+metric("Catalogue references",number(catalogue.length),"Seed references, orderable products नहीं","◫")+metric("Demo order scenarios",String(demo.orders.length),"कोई वास्तविक ग्राहक order नहीं","▣")+metric("Session audit events",String(demo.events.length),"केवल इस tab/session में","◷")+metric("MP districts",String(state.mpMaster ? state.mpMaster.summary.districts : 0),"LGD reference master","⌖")+metric("Blocks / tehsils",String(state.mpMaster ? state.mpMaster.summary.blocks + " / " + state.mpMaster.summary.subdistricts : "0 / 0"),"Distinct administrative levels","▦")+'</div>';
@@ -286,7 +286,11 @@ import { isBackendStagingEnabled, listMyRegistrationIntakes, listPublicDiscovery
       ].map(x=>'<a class="gs-card gs-ops-quick-link" href="#/workspace/ops/'+x[2]+'"><p class="gs-kicker">OPS MODULE</p><h3>'+x[0]+'</h3><p>'+x[1]+'</p><span>खोलें →</span></a>').join("")+'</div>';
       html+='<div class="gs-card"><h3>Release guardrails</h3>'+checks([{title:"Public marketplace pages",note:"Catalogue/source information only",done:true},{title:"Seller and origin verification",note:"Server-side evidence and reviewer decision required",done:false},{title:"Media rights and exact-SKU match",note:"All existing images remain preview-only until cleared",done:false},{title:"Price, stock and serviceability",note:"No checkout before authorised data is connected",done:false},{title:"Authenticated intake and RBAC/RLS",note:"Backend release gate, not a browser-only control",done:false}])+'</div>';
     } else if(sub==="verification") {
-      html+=opsModuleHead("VERIFICATION INBOX","आवेदन और प्रमाण समीक्षा","Identity, organisation, operating site और origin/activity evidence अलग-अलग जाँचें। यहाँ कोई वास्तविक applicant नहीं है।");
+      if (isBackendStagingEnabled()) {
+        loadStagingReviewQueue(false);
+        html += renderStagingReviewPanel();
+      }
+      html+=opsModuleHead("VERIFICATION INBOX","आवेदन और प्रमाण समीक्षा","नीचे के synthetic examples केवल demo हैं। वास्तविक staging queue ऊपर अलग authenticated reviewer RPC से आती है।");
       html+='<div class="gs-grid three">'+metric("Submitted / in review",String(demo.applicants.filter(x=>x.status!=="REVIEWED_IN_DEMO").length),"Demo queue only","▤")+metric("Human review required",String(demo.applicants.length),"कोई AI-only approval नहीं","◉")+metric("Activated sellers","0","Live activation is disabled","✓")+'</div>';
       html+='<div class="gs-toolbar"><input type="search" class="gs-field" aria-label="आवेदन रिकॉर्ड को Demo ID, भूमिका या जिले से खोजें" placeholder="DEMO ID, role या district खोजें" data-gs-ops-search><span class="gs-pill warn">सभी synthetic records</span></div><div class="gs-grid two">';
       html+=demo.applicants.map(function(x){return opsRecordCard(x.title,x.type+" · "+x.district,x.id,x.status,"<p class=\"gs-ops-note\">Review checklist: "+x.checklist.map(esc).join(" · ")+"</p>",opsAction("जानकारी माँगें","ops-verification-needs-info",x.id)+" "+opsAction("Checklist reviewed","ops-verification-reviewed",x.id)+" "+opsAction("Hold","ops-verification-hold",x.id),"");}).join("");
@@ -3017,7 +3021,17 @@ function renderRoleDemo(role,sub,district,region,recs) {
     state.stagingApplicationsLoading = false;
     state.stagingApplicationsLoaded = false;
     state.stagingApplicationsError = "";
-    if (isBackendStagingEnabled() && hashPath().indexOf("workspace/") === 0) loadStagingApplications(true);
+    state.stagingReviewRequestToken = (Number(state.stagingReviewRequestToken) || 0) + 1;
+    state.stagingReviewQueue = [];
+    state.stagingReviewUserId = "";
+    state.stagingReviewLoading = false;
+    state.stagingReviewLoaded = false;
+    state.stagingReviewError = "";
+    state.stagingReviewBusyId = "";
+    if (isBackendStagingEnabled() && hashPath().indexOf("workspace/") === 0) {
+      if (hashPath().indexOf("workspace/ops/verification") === 0) loadStagingReviewQueue(true);
+      else loadStagingApplications(true);
+    }
     scheduleRender();
   });
   window.addEventListener("gramsetu:registration-submitted", function(){
@@ -3026,11 +3040,20 @@ function renderRoleDemo(role,sub,district,region,recs) {
   });
   document.addEventListener("click", function(event){
     var refresh = event.target.closest("[data-gs-staging-applications-refresh]");
-    if (!refresh) return;
-    event.preventDefault();
-    refresh.disabled = true;
-    state.stagingApplicationsLoaded = false;
-    loadStagingApplications(true);
+    if (refresh) {
+      event.preventDefault();
+      refresh.disabled = true;
+      state.stagingApplicationsLoaded = false;
+      loadStagingApplications(true);
+      return;
+    }
+    var reviewerRefresh = event.target.closest("[data-gs-staging-review-refresh]");
+    if (reviewerRefresh) {
+      event.preventDefault();
+      reviewerRefresh.disabled = true;
+      state.stagingReviewLoaded = false;
+      loadStagingReviewQueue(true);
+    }
   });
 
   initRegistrationInteractions();
@@ -3232,6 +3255,10 @@ function renderRoleDemo(role,sub,district,region,recs) {
         var sharedOpsFeedback = recordSharedOpsDisposition(key);
         renderWorkspace();
         showToast(sharedOpsFeedback);
+        return;
+      }
+      if (key.indexOf("ops-review-") === 0) {
+        runStagingReviewAction(btn,key);
         return;
       }
       var demo = getOpsDemo();
