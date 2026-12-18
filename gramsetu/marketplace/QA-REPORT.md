@@ -1,3 +1,11 @@
+## v2.2 staged Producer photo OCR
+
+The Producer staging product-examples field accepts a fictional JPG or PNG up to 5 MB. It loads versioned, same-origin Tesseract assets on demand, processes pixels in a local worker, and shows editable extracted text. Only the applicant's explicit action appends that text to the existing draft. File contents, raw OCR before approval, and consent do not enter draft storage. The routine applies a 16-megapixel input check, bounds the worker image to 2,048 pixels on the longer side, and preserves typing when OCR cannot complete. Cancel, a changed form step, account or route changes, page hiding and form removal discard the temporary review.
+
+Six targeted local Playwright cases passed on desktop and mobile-emulated Chromium. The synthetic Hindi photo test ran the actual WASM worker, recognized the sample village, observed only same-origin GET requests during recognition, preserved the existing draft before explicit approval and rejected a non-image file. The same runs covered the mocked on-device voice path and account-scoped draft restore. Physical-device camera results and wider India-language accuracy remain open. [OCR assets and licences](ocr/README.md)
+
+---
+
 ## v2.2 staging Hindi voice draft
 
 Producer staging has a local-only Hindi voice input for product examples. The app checks whether the device can use `hi-IN` locally and retains typing when the device cannot. It does not download a language pack or fall back to remote speech recognition. The editable transcript is temporary until the applicant chooses to append it to the existing field; submission and consent remain separate. Account changes, route/step changes, hidden pages and form removal cancel capture and discard pending text.

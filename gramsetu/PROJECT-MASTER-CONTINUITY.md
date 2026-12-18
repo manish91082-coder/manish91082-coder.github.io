@@ -71,6 +71,12 @@ The Producer staging form now checks for local Hindi speech, shows an editable t
 
 The preceding exact head `8d1ee32cb50ed517a0d249286959381907bdc18a` passed 204 Chromium and six WebKit checks and completed image normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50341500002) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50341500014)
 
+### M3 Producer photo draft input
+
+The staging Producer form now reads fictional JPG/PNG examples with a same-origin local worker, presents the result for editing and adds only user-confirmed text to the existing product-examples field. The browser keeps the photo in memory during recognition. Other roles, public registration, live submissions, seller approval and stock have no new activation. The earlier voice and manual paths still use the same field. Six targeted desktop/mobile-emulated checks passed, including real OCR on a synthetic Hindi photo and zero upload requests during processing. The language data and engine bundles are pinned and loaded only on demand. Physical-device camera quality and the remaining intake fields and roles are open. [QA report](marketplace/QA-REPORT.md#v22-staged-producer-photo-ocr)
+
+Prior exact head `441414b0024ad4ba97991b22c8c301f1ad13ca35` passed 206 Chromium and six WebKit tests. Review-only normalization completed with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50343964635) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50343964524)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

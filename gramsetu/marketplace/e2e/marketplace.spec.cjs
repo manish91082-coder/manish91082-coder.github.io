@@ -2235,6 +2235,48 @@ test("staging producer adds only reviewed on-device Hindi transcript to the draf
   await expect(examples).toHaveValue("काल्पनिक मूल उदाहरण\nसुधारा हुआ बुनाई उदाहरण");
 });
 
+test("staging Producer photo OCR stays local and adds only reviewed example text", async ({ page }) => {
+  test.setTimeout(90000);
+  await page.addInitScript(() => {
+    window.__gsRegistrationDraftTestScope = "photo-draft-test";
+    window.__gsRegistrationDraftTestEmail = "photo@example.invalid";
+  });
+  await page.goto("./?gs_backend=staging#/apply/producer");
+  const form = page.locator('form[data-gs-registration="producer"]');
+  await page.locator("[data-gs-demo-fill-all]").click();
+  for (let step = 0; step < 3; step++) await form.locator("[data-gs-reg-next]").click();
+  await expect(form).toHaveAttribute("data-current-step", "4");
+
+  const examples = form.locator('[name="product_examples"]');
+  const panel = form.locator("[data-gs-reg-voice]");
+  const requests = [];
+  const origin = new URL(page.url()).origin;
+  page.on("request", request => requests.push(request));
+  await examples.fill("काल्पनिक मूल उदाहरण");
+  await panel.locator("input[type=file]").setInputFiles(path.join(__dirname, "fixtures", "synthetic-hindi-producer.png"));
+  await panel.getByRole("button", { name: "इस डिवाइस पर फोटो पढ़ें" }).click();
+  const transcript = panel.locator("textarea");
+  await expect(transcript).toHaveValue(/प्राणपुर/, { timeout: 40000 });
+  await expect(examples).toHaveValue("काल्पनिक मूल उदाहरण");
+  expect(requests.some(request => request.url().includes("/ocr/worker.min.js"))).toBe(true);
+  expect(requests.filter(request => request.method() !== "GET" || !request.url().startsWith(origin + "/"))
+    .filter(request => !request.url().startsWith("data:"))).toHaveLength(0);
+
+  await transcript.fill("फोटो से जाँचा हुआ उदाहरण");
+  await panel.getByRole("button", { name: "उदाहरण में जोड़ें" }).click();
+  await expect(examples).toHaveValue("काल्पनिक मूल उदाहरण\nफोटो से जाँचा हुआ उदाहरण");
+  await expect(transcript).toBeHidden();
+
+  await panel.locator("input[type=file]").setInputFiles({
+    name: "unsupported.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from("synthetic non-image"),
+  });
+  await panel.getByRole("button", { name: "इस डिवाइस पर फोटो पढ़ें" }).click();
+  await expect(panel.getByRole("status")).toContainText("JPG या PNG फोटो चुनें");
+  await expect(examples).toHaveValue("काल्पनिक मूल उदाहरण\nफोटो से जाँचा हुआ उदाहरण");
+});
+
 test("staging registration drafts autosave per account, restore step state, and demo-fill without accepting consent", async ({ page }) => {
   await page.addInitScript(() => {
     window.__gsRegistrationDraftTestScope = "playwright-staging-user";
