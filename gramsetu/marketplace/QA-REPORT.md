@@ -1,3 +1,15 @@
+## Staging verifier automation
+
+The project owner authorized a separate fictional reviewer. On `marketplace-schema-dev`, `gramsetu-verifier-qa@example.invalid` was created and granted only the Marketplace `VERIFIER` role.
+
+A rollback-only PostgreSQL test used the authenticated database role and the dummy reviewer's identity. The reviewer could find the fictional intake in the queue, start review, request information, resume review, and approve in principle. Replay returned the original event. Four unique review events and four matching audit events were observed before rollback. The ordinary applicant was denied both reviewer RPCs. Anonymous RPC execution and direct authenticated review-event inserts were denied. The finished fictional intake left the pending queue and created no organisation, profile, listing or verified seller.
+
+The test transaction rolled back the fictional applicant, intake, events and audit entries. The original Producer row matched its full pre-test fingerprint and remained the sole submitted intake. The dummy reviewer and authorized `VERIFIER` grant remain in staging.
+
+Desktop and emulated-mobile Chromium run the reviewer UI against a mocked SDK. This checks action wiring and ordinary-applicant denial. The dummy reviewer was provisioned without a password and uses a reserved non-deliverable address. An authenticated live reviewer session through Neon Auth and the Data API remains to be verified using a sign-in-capable staging account. Physical devices, Hindi owner acceptance and image rights remain open. `production_ready=false`.
+
+---
+
 ## Producer application visibility follow-up — 18 December 2026
 
 On staging Preview for `620e41a`, the signed-in QA Producer initially saw an empty application list. One click on the panel's Refresh sent an HTTP 200 applicant read and displayed the preserved `SUBMITTED` intake. The same intake remained visible after a normal page reload. The trace confirms recovery on refresh. It does not establish why the original lookup was empty.

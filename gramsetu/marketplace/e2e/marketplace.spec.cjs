@@ -2392,7 +2392,7 @@ test("read-only applicant status integration is owner-scoped and exposes no form
   await expect(page.locator('[data-testid="staging-applications-panel"]')).toHaveCount(0);
 });
 
-test("Producer workspace retries an empty staging lookup, restores intake after reload and hides it after sign-out", async ({ page, baseURL }) => {
+async function mockMarketplaceStagingSdk(page, baseURL, sdkSource) {
   const previewOrigin = "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app";
   await page.route("**/sw.js", route => route.abort());
   await page.route("**/backend.js", async route => {
@@ -2403,7 +2403,12 @@ test("Producer workspace retries an empty staging lookup, restores intake after 
   await page.route("https://esm.sh/@neon/neon-js@0.10.3", route => route.fulfill({
     contentType: "application/javascript",
     headers: { "access-control-allow-origin": "*" },
-    body: `
+    body: sdkSource
+  }));
+}
+
+test("Producer workspace retries an empty staging lookup, restores intake after reload and hides it after sign-out", async ({ page, baseURL }) => {
+  await mockMarketplaceStagingSdk(page, baseURL, `
       const user = { id: "qa-producer", email: "producer@example.test" };
       const data = { user, session: { id: "qa-session" } };
       const intake = { id: "qa-intake", application_type: "PRODUCER",
@@ -2437,8 +2442,7 @@ test("Producer workspace retries an empty staging lookup, restores intake after 
           })
         };
       }
-    `
-  }));
+  `);
 
   await page.goto("./?gs_backend=staging#/workspace/producer/overview");
   const intake = page.getByTestId("staging-applications-panel").getByText("Reference: qa-intake");
@@ -2454,6 +2458,69 @@ test("Producer workspace retries an empty staging lookup, restores intake after 
   await expect(page.getByTestId("staging-applications-panel"))
     .toContainText("पहले ऊपर अपने verified Neon staging account से login करें।");
   await expect(intake).toHaveCount(0);
+});
+
+async function mockReviewerSdk(page, baseURL, allowed) {
+  await mockMarketplaceStagingSdk(page, baseURL, `
+    const intakeId = "dbd63b66-203a-4d61-8308-29b29dc1d090";
+    const allowed = ${allowed};
+    const user = { id: allowed ? "qa-verifier" : "qa-applicant" };
+    const intake = { intake_id: intakeId, application_type: "PRODUCER",
+      application_status: "SUBMITTED", form_schema_version: "1.2",
+      submitted_at: "2026-12-17T00:00:00Z" };
+    const decisions = {
+      STARTED_REVIEW: ["REVIEW_STARTED", "UNDER_REVIEW"],
+      NEEDS_INFORMATION: ["ORIGIN_EVIDENCE_REQUIRED", "NEEDS_INFORMATION"],
+      APPROVED_IN_PRINCIPLE: ["PRELIMINARY_REVIEW_PASSED", "APPROVED_IN_PRINCIPLE"]
+    };
+    const fail = message => ({ error: { message } });
+    export function createClient() {
+      return {
+        auth: { getSession: async () => ({ data: { user, session: { id: "qa-session" } } }) },
+        from: () => ({ select: () => ({ order: () => ({ range: async () => ({ data: [] }) }) }) }),
+        async rpc(name, args) {
+          if (!allowed) return fail("REVIEWER_REQUIRED");
+          if (name === "list_registration_review_queue") {
+            return { data: intake.application_status === "APPROVED_IN_PRINCIPLE" ? [] : [intake] };
+          }
+          const decision = decisions[args.p_event_type];
+          if (name !== "review_registration" || args.p_registration_intake_id !== intakeId ||
+              !decision || args.p_decision_code !== decision[0] || !args.p_idempotency_key) {
+            return fail("UNEXPECTED_REVIEW_RPC");
+          }
+          if (args.p_event_type === "NEEDS_INFORMATION" &&
+              args.p_event_payload.requested_evidence_categories?.join(",") !== "PRODUCT_SPECIFICATION") {
+            return fail("EXPECTED_SELECTED_EVIDENCE_CATEGORY");
+          }
+          intake.application_status = decision[1];
+          return { data: { application_status: intake.application_status } };
+        }
+      };
+    }
+  `);
+}
+
+test("staging reviewer controls submit decisions for the fictional intake", async ({ page, baseURL }) => {
+  await mockReviewerSdk(page, baseURL, true);
+  const queue = page.getByTestId("staging-review-queue");
+  await page.goto("./?gs_backend=staging#/workspace/ops/verification");
+  const start = queue.getByRole("button", { name: "Review शुरू करें" });
+  await expect(start).toBeVisible();
+  await start.click();
+  await expect(start).toHaveCount(0);
+  await queue.getByLabel("आवश्यक प्रमाण श्रेणी").selectOption("PRODUCT_SPECIFICATION");
+  await queue.getByRole("button", { name: "जानकारी माँगें" }).click();
+  await expect(start).toBeVisible();
+  await queue.getByRole("button", { name: "प्रारंभिक समीक्षा पूरी" }).click();
+  await expect(queue).toContainText("इस reviewer scope में अभी कोई pending application नहीं है।");
+});
+
+test("staging reviewer controls stay unavailable to an ordinary applicant", async ({ page, baseURL }) => {
+  await mockReviewerSdk(page, baseURL, false);
+  await page.goto("./?gs_backend=staging#/workspace/ops/verification");
+  const queue = page.getByTestId("staging-review-queue");
+  await expect(queue).toContainText("इस account को reviewer role नहीं दिया गया है।");
+  await expect(queue.getByRole("button", { name: "Review शुरू करें" })).toHaveCount(0);
 });
 
 test("workspace registration tabs open the same complete application wizards", async ({ page }) => {
