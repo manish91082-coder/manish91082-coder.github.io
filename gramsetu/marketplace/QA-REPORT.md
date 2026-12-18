@@ -1,3 +1,9 @@
+## v2.2 M7 local Hindi support queue
+
+Four local Chromium checks passed on desktop and mobile emulation. The support fixture tested claiming, priority change, stable retry after a simulated service error, queue refresh after a stale revision, status transitions, and denial after switching to a requester account. All POST requests were intercepted at the loopback fixture. The existing Gaon Saathi fixture also passed. The hosted Preview does not activate these test controls, and authenticated staging remains open.
+
+---
+
 ## v2.2 M7 local support triage
 
 The disposable PostgreSQL 17 test used synthetic tickets and authenticated support, administrator and requester subjects. Only one concurrent claim succeeded. The assigned staff member could read the ticket details, while another staff member could not. Priority ordering, administrator assignment, stale revision, exact retry, state transitions and append-only audit evidence passed. Closed cases left the active queue. The run created no outbound event. This is local evidence for the [proposed support queue](db/proposed/0027_support_ticket_triage.sql). Browser integration and authenticated staging remain open.

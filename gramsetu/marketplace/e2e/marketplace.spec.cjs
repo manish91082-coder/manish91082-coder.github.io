@@ -4199,3 +4199,105 @@ test("local Gaon Saathi fixture separates operator preparation from customer con
   await expect(page.locator("[data-gs-assisted-request]")).toBeVisible();
   await expect(fixture).toHaveCount(0);
 });
+
+test("local Hindi support triage handles scoped claims, retries and a stale queue", async ({ page }) => {
+  const agent = { user_id: "support-agent", role: "SUPPORT" };
+  const requester = { user_id: "customer-account", role: "CUSTOMER" };
+  let account = agent;
+  const ticket = { ticket_id: "00000000-0000-4000-8000-000000000701", ticket_status: "OPEN",
+    assigned_to: null, priority: "NORMAL", revision: 0 };
+  const other = { ticket_id: "00000000-0000-4000-8000-000000000702", ticket_status: "ASSIGNED",
+    assigned_to: "another-agent", priority: "HIGH", revision: 1 };
+  const actions = [];
+  const paths = [];
+  let priorityAttempt = 0;
+  let staleStart = true;
+
+  page.on("request", request => {
+    if (request.method() === "POST") paths.push(new URL(request.url()).pathname);
+  });
+  await page.route("**/__support_triage_fixture__/*", async route => {
+    const name = new URL(route.request().url()).pathname.split("/").pop();
+    const args = route.request().postDataJSON();
+    const json = value => route.fulfill({ json: value });
+    const fail = code => route.fulfill({ status: code, json: {} });
+    if (name === "session") return json(account);
+    if (account !== agent) return fail(403);
+    if (name === "support_triage_queue") {
+      expect(args).toEqual({ p_limit: 20 });
+      return json([ticket, other].filter(row => row.ticket_status !== "CLOSED" &&
+        (row.assigned_to === account.user_id || row.assigned_to === null)));
+    }
+    if (name !== "record_support_triage_action" || args.p_ticket_id !== ticket.ticket_id) return fail(403);
+
+    actions.push(args);
+    if (args.p_expected_revision !== ticket.revision) return fail(409);
+    if (args.p_action === "ASSIGN") {
+      expect(args.p_assignee_id).toBe(agent.user_id);
+      ticket.assigned_to = agent.user_id;
+      ticket.ticket_status = "ASSIGNED";
+    } else if (args.p_action === "SET_PRIORITY") {
+      expect(args.p_priority).toBe("URGENT");
+      if (++priorityAttempt === 1) return fail(503);
+      ticket.priority = args.p_priority;
+    } else if (args.p_action === "START") {
+      if (staleStart) {
+        staleStart = false;
+        ticket.revision += 1;
+        return fail(409);
+      }
+      ticket.ticket_status = "IN_PROGRESS";
+    } else if (args.p_action === "RESOLVE") {
+      ticket.ticket_status = "RESOLVED";
+    } else if (args.p_action === "CLOSE") {
+      ticket.ticket_status = "CLOSED";
+    } else {
+      return fail(403);
+    }
+    ticket.revision += 1;
+    return json({ event_id: args.p_event_id, next_status: ticket.ticket_status });
+  });
+
+  await page.goto("./?gs_support_triage=fixture#/workspace/ops/orders");
+  const panel = page.locator("[data-gs-support-triage-fixture]");
+  const row = panel.locator(`[data-ticket-id="${ticket.ticket_id}"]`);
+  const status = panel.getByRole("status");
+  await expect(row).toBeVisible();
+  await expect(panel.getByText(other.ticket_id, { exact: false })).toHaveCount(0);
+  await row.getByRole("button", { name: "टिकट अपने नाम लें" }).click();
+  await expect(row.getByText(/सौंपा गया.*आपके पास/)).toBeVisible();
+
+  await row.getByLabel("प्राथमिकता", { exact: true }).selectOption("URGENT");
+  await row.getByRole("button", { name: "प्राथमिकता सहेजें" }).click();
+  await expect(status).toContainText("फिर से लोड करें");
+  await row.getByRole("button", { name: "प्राथमिकता सहेजें" }).click();
+  await expect(row.getByText(/तत्काल प्राथमिकता/)).toBeVisible();
+  const priorityActions = actions.filter(action => action.p_action === "SET_PRIORITY");
+  expect(priorityActions).toHaveLength(2);
+  expect(priorityActions[1].p_event_id).toBe(priorityActions[0].p_event_id);
+
+  await row.getByRole("button", { name: "काम शुरू करें" }).click();
+  await expect(status).toContainText("टिकट बदल चुका है");
+  await row.getByRole("button", { name: "काम शुरू करें" }).click();
+  await expect(row.getByText(/काम जारी/)).toBeVisible();
+  const startActions = actions.filter(action => action.p_action === "START");
+  expect(startActions).toHaveLength(2);
+  expect(startActions[1].p_expected_revision).toBe(startActions[0].p_expected_revision + 1);
+  expect(startActions[1].p_event_id).not.toBe(startActions[0].p_event_id);
+
+  account = requester;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await expect(status).toHaveText("यह कतार केवल अधिकृत सहायता खाते के लिए है।");
+  await expect(row).toHaveCount(0);
+  expect(paths.every(path => path.includes("/__support_triage_fixture__/"))).toBe(true);
+
+  account = agent;
+  await page.evaluate(() => window.dispatchEvent(new Event("gramsetu:staging-session-changed")));
+  await row.getByRole("button", { name: "समाधान दर्ज करें" }).click();
+  await expect(row.getByText(/समाधान दर्ज.*आपके पास/)).toBeVisible();
+  await row.getByRole("button", { name: "टिकट बंद करें" }).click();
+  await expect(panel.getByText("इस खाते के लिए कोई सक्रिय टिकट नहीं है।")).toBeVisible();
+
+  await page.goto("./#/workspace/ops/orders");
+  await expect(panel).toHaveCount(0);
+});

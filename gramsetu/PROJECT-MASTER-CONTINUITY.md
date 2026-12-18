@@ -239,6 +239,14 @@ The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py
 
 Prior exact head `b58b2106071a1350eac41fae57559550fe4e4721` passed 212 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50394650971) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50394650867)
 
+### M7 Hindi support queue browser fixture
+
+The [loopback-only support fixture](marketplace/support-triage-fixture.js) adds a Hindi triage panel to Operations Orders in explicit test mode. A synthetic agent can claim a ticket, set priority and advance it through supported statuses. The queue shows minimal metadata. An uncertain retry reuses its operation key. A stale revision refreshes the queue and asks the operator to choose again. Account switching clears the visible cases.
+
+Desktop and mobile-emulated Chromium passed the synthetic support flow and the existing Gaon Saathi fixture. Real support records, outbound messages and hosted activation remain outside the fixture. Admin assignment is covered by the local database prototype and has no browser control in this increment. The next independent M7 increment is a dry-run notification eligibility queue that checks purpose, consent and duplicates before any provider integration.
+
+Prior exact head `e56cf9e3b4f89b7ac515a4060de6a320b0494066` passed 212 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50396876318) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50396876319)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

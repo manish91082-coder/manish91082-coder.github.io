@@ -1,25 +1,17 @@
 import { requestOptions } from "./assisted-request.js";
+import { callFixtureRpc, fixtureEnabled } from "./fixture-api.js";
 
 const noticeVersion = "GRAMSETU-GAON-SAATHI-DRAFT-PRIVACY-1.0";
 const uuidPattern = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
 
+const fixtureFlag = "gs_assisted_intake";
+
 export function assistedIntakeFixtureEnabled() {
-  const url = new URL(window.location.href);
-  return ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname) &&
-    url.searchParams.get("gs_assisted_intake") === "fixture";
+  return fixtureEnabled(fixtureFlag);
 }
 
-async function rpc(name, args) {
-  if (!assistedIntakeFixtureEnabled()) throw new Error("Fixture disabled");
-  const response = await fetch(new URL(`./__assisted_intake_fixture__/${name}`, import.meta.url), {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(args),
-    credentials: "omit",
-    redirect: "error"
-  });
-  if (!response.ok) throw new Error("Fixture unavailable");
-  return response.json();
+function rpc(name, args) {
+  return callFixtureRpc(fixtureFlag, "__assisted_intake_fixture__", name, args);
 }
 
 export function mountAssistedIntakeFixture(host, role, districtCode, districtName) {
