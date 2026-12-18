@@ -26,6 +26,21 @@ Two independent dry runs produced identical output: 57,502 unique LGD village re
 
 The existing seed contains 1,197 references, including the service-only MP-0030. The staging public discovery view contains 1,196 product references, with zero origin claims and zero public offers in the separate commerce tables. The seed has no canonical LGD village IDs. Resolve or quarantine the 328 mapping exceptions and add source-linked, per-location discovery evidence for each of the three collections. Continue staging reviewer and owner-only device acceptance when their dependencies are available.
 
+### M2 discovery review queue
+
+On previous branch head `50b594aa94b5eeb88da55536000e77bf8709ef53` the [204 Chromium and six WebKit browser tests](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209625) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50318209631) passed. Vercel deployment `dpl_JCvFk5nSNP3YSjfe1jfYMYg88w3G` was READY at that SHA and served the registration isolation patch. This workstream changes offline scripts and continuity only.
+
+Run the [review queue builder](../scripts/gramsetu_build_discovery_review_queue.py) with `--master gramsetu/marketplace/mp-administrative-master-v1.json`, `--village-register` pointing at the LGD builder output, `--catalogue gramsetu/marketplace/catalogue-v0.5.json`, and `--output` pointing at a new local path. The tool verifies that the village register uses the supplied MP master, excludes the service-only record, and keeps generated reports local for review. It does not update the seed, live discovery, or village register.
+
+Two offline runs agreed on 1,196 product leads. 296 have an exact district-label match and 900 need a location decision. 798 lack a usable source URL, 396 have a pointer shared with other leads, and two have separately recorded URLs. All 328 questionable LGD mappings are in the exception queue. An exact district-label match creates a district candidate, and a stored URL creates a research pointer. Village origin, seller permissions, collection eligibility and coverage remain separate decisions.
+
+Two official sources checked on 18 December 2026 provide district context:
+
+- `LOCAL-0100` / LGD district `639` / MP food. The district page describes Daal Paniye as a traditional meal in Alirajpur. It provides regional context only. Snapshot SHA-256 `e67a87961d338865da6a1770d0d04efaf588f824c81c6cdeed6572f926bc4bac`. [District Alirajpur](https://alirajpur.nic.in/en/culinary-delight/daal-paniye/)
+- `MP-0004` / LGD district `391` / MP arts, handicraft and handloom. Invest MP lists Chanderi Handloom for Ashoknagar. It provides district-product context only. Snapshot SHA-256 `e920bb8ea050da5dba33a9ea18211c9740819621f9d78b4981bcfaa587c6bbb3`. [Invest MP Export Promotion and ODOP](https://invest.mp.gov.in/export-promotion/)
+
+Neither context establishes a specific producer/site, rights, GI authorization for a product, stock or a completed village discovery review. Next, record village-level evidence with the actual LGD code, activity and source for the Village collection. Work down the unresolved location/source queue and retain uncertain mappings for review.
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

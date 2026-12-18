@@ -126,6 +126,21 @@ def build_register(master_path, villages_path, blocks_path):
     }
 
 
+def write_new_json(report, output):
+    # Keep existing records intact and publish the new file only after writing it in full.
+    with tempfile.NamedTemporaryFile(
+        mode="w", encoding="utf-8", dir=output.parent, delete=False
+    ) as stream:
+        temporary_path = Path(stream.name)
+        try:
+            json.dump(report, stream, ensure_ascii=False, separators=(",", ":"))
+            stream.write("\n")
+            stream.close()
+            output.hardlink_to(temporary_path)
+        finally:
+            temporary_path.unlink()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--master", type=Path, required=True)
@@ -139,21 +154,10 @@ def main():
     except ValueError as error:
         parser.error(str(error))
 
-    # Refuse to overwrite any existing coverage record, including one with reviews.
-    with tempfile.NamedTemporaryFile(
-        mode="w", encoding="utf-8", dir=args.output.parent, delete=False
-    ) as stream:
-        temporary_path = Path(stream.name)
-        try:
-            json.dump(report, stream, ensure_ascii=False, separators=(",", ":"))
-            stream.write("\n")
-            stream.close()
-            try:
-                args.output.hardlink_to(temporary_path)
-            except FileExistsError:
-                parser.error(f"Output already exists: {args.output}")
-        finally:
-            temporary_path.unlink()
+    try:
+        write_new_json(report, args.output)
+    except FileExistsError:
+        parser.error(f"Output already exists: {args.output}")
 
     print(json.dumps(report["summary"]))
 

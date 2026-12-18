@@ -1,6 +1,6 @@
 {
   "project_id": "GRAMSETU",
-  "status_version": "0.5.69",
+  "status_version": "0.5.70",
   "v2_2_execution": {
     "scope": "Madhya Pradesh marketplace, city franchise and Gaon Saathi commerce in both directions",
     "active_milestone": "M2 LGD coverage and source evidence; M1/M3 staging acceptance continues",
@@ -11,6 +11,20 @@
       "block_mapping_conflict": 59,
       "discovery_reviewed": 0
     },
+    "mp_discovery_review_queue": {
+      "product_leads": 1196,
+      "district_label_matches": 296,
+      "unresolved_locations": 900,
+      "missing_source_urls": 798,
+      "shared_source_pointers": 396,
+      "separately_recorded_source_urls": 2,
+      "lgd_mapping_review_needed": 328,
+      "district_context_sources_reviewed": 2,
+      "village_discovery_reviews_completed": 0
+    },
+    "previous_exact_head_sha": "50b594aa94b5eeb88da55536000e77bf8709ef53",
+    "previous_exact_head_browser_qa": 50318209625,
+    "previous_exact_head_image_normalization": 50318209631,
     "milestone_ledger": "gramsetu/PROJECT-MASTER-CONTINUITY.md#gramsetu-v22-execution-ledger",
     "project_instructions": "gramsetu/AGENTS.md",
     "reconciled_baseline_sha": "31e8070e4020a15d93f54d708ed1894b3b28f6c7",
