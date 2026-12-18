@@ -943,7 +943,7 @@ test("storefront image renderer release rotates the service-worker cache and pre
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
   const result=await page.evaluate(async()=>{
-    const cacheName="gramsetu-ui-v19-exact-sku-product-images";
+    const cacheName="gramsetu-ui-v20-staging-session";
     const registration=await navigator.serviceWorker.ready;
     const cache=await caches.open(cacheName);
     const experience=await cache.match("./experience.js");
@@ -956,7 +956,7 @@ test("storefront image renderer release rotates the service-worker cache and pre
       oldCache:await caches.has("gramsetu-ui-v15-product-image-hindi-catalogue") || await caches.has("gramsetu-ui-v14-storefront-image-rendering"),
       experienceCached:!!experience,
       rendererMarker:source.includes("GRAMSETU_STOREFRONT_IMAGE_RENDERER_V1_2026-12-16"),
-      serviceWorkerVersion:swText.includes('const CACHE="gramsetu-ui-v19-exact-sku-product-images";')
+      serviceWorkerVersion:swText.includes('const CACHE="gramsetu-ui-v20-staging-session";')
     };
   });
   expect(result).toEqual({
@@ -973,7 +973,7 @@ test("mutable marketplace JSON manifests revalidate network-first and fall back 
   await openApp(page);
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller);
-  const cacheName = "gramsetu-ui-v19-exact-sku-product-images";
+  const cacheName = "gramsetu-ui-v20-staging-session";
   const manifestUrl = new URL("./catalogue-image-index-v1.json", page.url()).href;
 
   // Replace the real manifest cache entry with a deliberately stale response.
@@ -1066,7 +1066,7 @@ test("catalogue images are precached and remain available offline outside the ma
     const index=await indexResponse.json();
     const urls=[...new Set((index.records||[]).flatMap(record=>(record.sources||[]).map(source=>source.src)).filter(Boolean))]
       .map(source=>new URL(source,location.href).href);
-    const cache=await caches.open("gramsetu-ui-v19-exact-sku-product-images");
+    const cache=await caches.open("gramsetu-ui-v20-staging-session");
     const missing=[];
     for(const url of urls){if(!await cache.match(url))missing.push(url);}
     return {
@@ -1081,7 +1081,7 @@ test("catalogue images are precached and remain available offline outside the ma
   expect(audit.missing,JSON.stringify(audit.missing.slice(0,20),null,2)).toEqual([]);
   const reviewCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./v26-image-candidates.json",{cache:"no-store"}).then(response=>response.json());
-    const cache=await caches.open("gramsetu-ui-v19-exact-sku-product-images");
+    const cache=await caches.open("gramsetu-ui-v20-staging-session");
     const urls=(manifest.assets||[]).map(asset=>new URL(asset.file,location.href).href);
     const missing=[];
     for(const url of urls)if(!await cache.match(url))missing.push(url);
@@ -1093,7 +1093,7 @@ test("catalogue images are precached and remain available offline outside the ma
      const manifest=await fetch("./product-image-manifest-v2.json",{cache:"no-store"}).then(r=>r.json());
      const records=(manifest.records||[]).filter(record=>record.image&&record.image.repository_path);
      const urls=records.map(record=>new URL(record.image.url,location.href).href);
-     const cache=await caches.open("gramsetu-ui-v19-exact-sku-product-images");
+     const cache=await caches.open("gramsetu-ui-v20-staging-session");
      const missing=[];
      for(const url of urls)if(!await cache.match(url))missing.push(url);
      return {total:urls.length,missing};
@@ -1103,7 +1103,7 @@ test("catalogue images are precached and remain available offline outside the ma
    const mediaCacheCheck=await page.evaluate(async()=>{
     const manifest=await fetch("./product-media-manifest-v1.json",{cache:"no-store"}).then(response=>response.json());
     const records=(manifest.records||[]).filter(record=>record.image&&record.image.url);
-    const cache=await caches.open("gramsetu-ui-v19-exact-sku-product-images");
+    const cache=await caches.open("gramsetu-ui-v20-staging-session");
     const missing=[];
     for(const record of records)if(!await cache.match(record.image.url))missing.push(record.product_id);
     return {total:records.length,missing,first:records[0]||null};
@@ -2390,6 +2390,64 @@ test("read-only applicant status integration is owner-scoped and exposes no form
   await page.evaluate(() => { location.hash = "#/workspace/producer/overview"; });
   await expect(page.locator("#gs-workspace-experience")).toBeVisible();
   await expect(page.locator('[data-testid="staging-applications-panel"]')).toHaveCount(0);
+});
+
+test("Producer workspace restores staging intake after reload and hides it after sign-out", async ({ page, baseURL }) => {
+  const previewOrigin = "https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app";
+  await page.route("**/sw.js", route => route.abort());
+  await page.route("**/backend.js", async route => {
+    const response = await route.fetch();
+    const source = await response.text();
+    await route.fulfill({ response, body: source.replace(previewOrigin, new URL(baseURL).origin) });
+  });
+  await page.route("https://esm.sh/@neon/neon-js@0.10.3", route => route.fulfill({
+    contentType: "application/javascript",
+    headers: { "access-control-allow-origin": "*" },
+    body: `
+      const user = { id: "qa-producer", email: "producer@example.test" };
+      const data = { user, session: { id: "qa-session" } };
+      const intake = { id: "qa-intake", application_type: "PRODUCER",
+        application_status: "SUBMITTED", form_schema_version: "1.2",
+        submitted_at: "2026-12-17T00:00:00Z" };
+      export function createClient() {
+        return {
+          auth: {
+            getSession: async () => ({ data: sessionStorage.getItem("qa-signed-out") ? null : data }),
+            signOut: async () => {
+              sessionStorage.setItem("qa-signed-out", "1");
+              return { data: null };
+            }
+          },
+          from: table => ({
+            select: () => ({
+              eq: (column, id) => ({
+                order: () => ({
+                  limit: async () => ({ data: table === "registration_intakes" &&
+                    column === "applicant_user_id" && id === user.id ? [intake] : [] })
+                })
+              }),
+              order: () => ({ range: async () => ({ data: [] }) })
+            })
+          })
+        };
+      }
+    `
+  }));
+
+  await page.goto("./?gs_backend=staging#/workspace/producer/overview");
+  const intake = page.getByTestId("staging-applications-panel").getByText("Reference: qa-intake");
+  await expect(intake).toBeVisible();
+  await page.reload();
+  await expect(intake).toBeVisible();
+  await page.getByRole("link", { name: "नया / जारी आवेदन देखें →" }).click();
+  const session = page.locator("[data-gs-staging-session]");
+  await expect(session).toHaveText("साइन-इन: producer@example.test");
+  await page.getByRole("button", { name: "Sign out", exact: true }).click();
+  await expect(session).toHaveText("अभी sign in नहीं है");
+  await page.goto("./?gs_backend=staging#/workspace/producer/overview");
+  await expect(page.getByTestId("staging-applications-panel"))
+    .toContainText("पहले ऊपर अपने verified Neon staging account से login करें।");
+  await expect(intake).toHaveCount(0);
 });
 
 test("workspace registration tabs open the same complete application wizards", async ({ page }) => {

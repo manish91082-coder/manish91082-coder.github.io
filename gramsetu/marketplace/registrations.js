@@ -18,6 +18,7 @@ function isRegistrationDraftMode() {
 }
 
 let MP_ADMIN_MASTER = null;
+let stagingSessionText = "Neon staging session जाँची जा रही है…";
 
 export function setMpAdministrativeMaster(master) {
   MP_ADMIN_MASTER = master && master.schema_version === "gramsetu-mp-administrative-master/1.0" ? master : null;
@@ -477,7 +478,7 @@ export function renderRegistrationWizard(kind, districts, mode, productContext) 
       '<div class="gs-staging-auth-grid"><form data-gs-staging-signup><b>नया test account</b><label>नाम<input name="name" required maxlength="120"></label><label>ईमेल<input name="email" type="email" required></label><label>पासवर्ड<input name="password" type="password" required minlength="10"></label><button type="submit" class="gs-action primary">Test account बनाएँ</button></form>' +
       '<form data-gs-staging-login><b>Test account login</b><label>ईमेल<input name="email" type="email" required></label><label>पासवर्ड<input name="password" type="password" required></label><button type="submit" class="gs-action primary">Login</button></form>' +
       '<form data-gs-staging-verify><b>Email OTP सत्यापन</b><label>ईमेल<input name="email" type="email" required></label><label>OTP<input name="token" inputmode="numeric" autocomplete="one-time-code" required maxlength="12"></label><button type="submit" class="gs-action">OTP verify करें</button></form></div>' +
-      '<div class="gs-staging-session-row"><span data-gs-staging-session role="status" aria-live="polite">Neon staging session जाँची जा रही है…</span><button type="button" class="gs-action" data-gs-staging-signout>Sign out</button></div><div class="gs-staging-message" data-gs-staging-message role="status" aria-live="polite"></div></section>'
+      '<div class="gs-staging-session-row"><span data-gs-staging-session role="status" aria-live="polite">' + esc(stagingSessionText) + '</span><button type="button" class="gs-action" data-gs-staging-signout>Sign out</button></div><div class="gs-staging-message" data-gs-staging-message role="status" aria-live="polite"></div></section>'
     : "";
   var stagingDraftTools = (stagingMode || isLocalDraftTestHarness())
     ? '<section class="gs-staging-test-tools" data-gs-staging-test-tools><div class="gs-staging-test-tools-copy"><b>' + (stagingMode ? 'TEST DATA TOOLKIT · केवल STAGING' : 'LOCAL DRAFT TEST HARNESS') + '</b><small>' + (stagingMode ? 'काल्पनिक जानकारी भरें। यह कोई आवेदन जमा नहीं करता; consent आपको स्वयं देना होगा।' : 'Playwright local draft QA only. Neon Auth, RPC और server writes disabled हैं।') + '</small></div><div class="gs-staging-test-tools-actions"><button type="button" class="gs-action" data-gs-demo-fill-step>इस चरण में Demo भरें</button><button type="button" class="gs-action primary" data-gs-demo-fill-all>सभी 5 चरण Auto-fill</button><button type="button" class="gs-action" data-gs-draft-clear>Draft साफ़ करें</button></div><small class="gs-staging-draft-status" data-gs-draft-status role="status" aria-live="polite">इस browser में draft changes अपने-आप save होंगे। Password, OTP, email, phone, address और consent save नहीं होंगे।</small></section>'
@@ -1148,8 +1149,14 @@ function clearStagingDraft(form) {
 }
 
 function stagingMessage(message,isError){var node=document.querySelector("[data-gs-staging-message]");if(node){node.textContent=message;node.setAttribute("data-tone",isError?"error":"success");}}
+function setStagingSessionText(message) {
+  stagingSessionText = message;
+  document.querySelectorAll("[data-gs-staging-session]").forEach(function(node) {
+    node.textContent = message;
+  });
+}
 async function refreshStagingSession(){
-  var node=document.querySelector("[data-gs-staging-session]");if(!node||!isBackendStagingEnabled())return null;
+  if(!isBackendStagingEnabled())return null;
   try{
     var session=await getStagingSession();
     var testScope=String(window.__gsRegistrationDraftTestScope||"");
@@ -1164,13 +1171,13 @@ async function refreshStagingSession(){
     }
     window.__gsStagingUserId=nextUserId||"";
     window.__gsStagingUserEmail=nextEmail||"";
-    node.textContent=session&&session.user?"साइन-इन: "+(session.user.email||"verified staging account"):"अभी sign in नहीं है";
+    setStagingSessionText(session&&session.user?"साइन-इन: "+(session.user.email||"verified staging account"):"अभी sign in नहीं है");
     restoreAllStagingDrafts(document);
     window.dispatchEvent(new Event("gramsetu:staging-session-changed"));
     return session;
   }
   catch(error){
-    node.textContent="Neon staging backend उपलब्ध नहीं: "+String(error.message||error);
+    setStagingSessionText("Neon staging backend उपलब्ध नहीं: "+String(error.message||error));
     // A temporary auth/network read failure must not erase a locally saved draft or user scope.
     return null;
   }
