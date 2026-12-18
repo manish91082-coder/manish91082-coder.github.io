@@ -595,6 +595,94 @@ def exercise_sandbox_settlement(db):
     print("PASS: statement net and currency; missing and stale statements; scoped review; stable replay and cutoff; no payouts")
 
 
+def exercise_sandbox_cod(db):
+    record = "SELECT * FROM marketplace.record_sandbox_cod_cash_event(%s,%s,%s,%s,%s,%s,%s,%s)"
+    review = """SELECT result, collection_difference_minor, handover_difference_minor
+        FROM marketplace.sandbox_cod_cash_review WHERE payment_id = %s"""
+    organisations = db.execute("SELECT id FROM marketplace.organisations ORDER BY public_name LIMIT 2").fetchall()
+    delivery = db.execute("""INSERT INTO marketplace.partner_profiles (organisation_id, partner_type, capability_status)
+        VALUES (%s,'DELIVERY','ACTIVE') RETURNING id""", organisations[0]).fetchone()[0]
+    depot = db.execute("""INSERT INTO marketplace.partner_profiles (organisation_id, partner_type, capability_status)
+        VALUES (%s,'COLLECTION','ACTIVE') RETURNING id""", organisations[1]).fetchone()[0]
+    orders = dict(db.execute("""UPDATE marketplace.orders SET order_status = 'DELIVERED'
+        WHERE order_number LIKE 'TEST-%' RETURNING order_number, id""").fetchall())
+
+    def payment(order, key):
+        return db.execute("""INSERT INTO marketplace.payments
+            (order_id,payment_provider,provider_payment_reference,amount,payment_status,idempotency_key)
+            VALUES (%s,'GRAMSETU_SANDBOX_COD',%s,12.00,'PENDING',%s) RETURNING id""",
+            (orders[order], key, key)).fetchone()[0]
+
+    def assignment(order, partner, kind):
+        return db.execute("""INSERT INTO marketplace.partner_assignments
+            (partner_profile_id,order_id,assignment_type,assignment_status,completed_at)
+            VALUES (%s,%s,%s,'COMPLETED',clock_timestamp()) RETURNING id""",
+            (partner, orders[order], kind)).fetchone()[0]
+
+    def fixture(order):
+        return (payment(order, order + "-cod"), assignment(order, delivery, "DELIVERY"),
+                assignment(order, depot, "COLLECTION"))
+
+    def collection(fixture, key, amount):
+        return (fixture[0], f"GRAMSETU_SANDBOX_COD:{key}", "COLLECTED", fixture[1], None, amount, "INR", "a" * 64)
+
+    def handover(fixture, key, amount):
+        return (fixture[0], f"GRAMSETU_SANDBOX_COD:{key}", "HANDED_OVER", fixture[1], fixture[2], amount, "INR", "b" * 64)
+
+    matched = fixture("TEST-1")
+    short = fixture("TEST-2")
+    excess = fixture("TEST-3")
+    missing = fixture("TEST-4")
+    duplicate = (payment("TEST-1", "duplicate-cod"), *matched[1:])
+    assert db.execute(review, (matched[0],)).fetchone() == ("COLLECTION_MISSING", None, None)
+    assert_rejected(db, record, handover(matched, "out-of-order", 1200),
+                    "55000", "sandbox_cod_collection_required")
+    incoming = collection(matched, "match-collected", 1200)
+    assert_rejected(db, record, (*incoming[:6], "USD", incoming[-1]),
+                    "55000", "sandbox_cod_order_terms_mismatch")
+    assert_rejected(db, record, (*incoming[:3], short[1], *incoming[4:]),
+                    "55000", "sandbox_cod_delivery_assignment_invalid")
+    other_provider = db.execute("""SELECT id FROM marketplace.payments
+        WHERE provider_payment_reference='fixture-payment'""").fetchone()[0]
+    assert_rejected(db, record, (other_provider, *incoming[1:]), "22023", "sandbox_cod_payment_mismatch")
+    assert db.execute(record, incoming).fetchone() == db.execute(record, incoming).fetchone()
+    assert_rejected(db, record, collection(matched, "match-collected", 1201),
+                    "22023", "conflicting_sandbox_cod_replay")
+    assert_rejected(db, record, collection(duplicate, "duplicate-payment", 1200),
+                    "22023", "conflicting_sandbox_cod_replay")
+    assert db.execute(review, (matched[0],)).fetchone() == ("HANDOVER_MISSING", 0, None)
+
+    outbound = handover(matched, "match-handover", 1200)
+    assert_rejected(db, record, (*outbound[:4], short[2], *outbound[5:]),
+                    "55000", "sandbox_cod_receipt_assignment_invalid")
+    db.execute(record, outbound)
+    db.execute(record, collection(short, "short-collected", 1200))
+    db.execute(record, handover(short, "short-handover", 1100))
+    db.execute(record, collection(excess, "excess-collected", 1300))
+    db.execute(record, handover(excess, "excess-handover", 1400))
+    db.execute(record, collection(missing, "zero-collected", 0))
+    assert db.execute(review, (matched[0],)).fetchone() == ("MATCHED", 0, 0)
+    assert db.execute(review, (short[0],)).fetchone() == ("HANDOVER_DISCREPANCY", 0, -100)
+    assert db.execute(review, (excess[0],)).fetchone() == ("COLLECTION_DISCREPANCY", 100, 100)
+    assert db.execute(review, (missing[0],)).fetchone() == ("COLLECTION_DISCREPANCY", -1200, None)
+    assert db.execute("""SELECT count(*), count(DISTINCT event_reference) FROM marketplace.sandbox_cod_cash_postings
+        """).fetchone() == (12, 6)
+    assert db.execute("""SELECT count(*) FROM (
+        SELECT event_reference, currency FROM marketplace.sandbox_cod_cash_postings
+        GROUP BY 1, 2 HAVING count(*) <> 2
+           OR sum(CASE side WHEN 'DEBIT' THEN amount_minor ELSE -amount_minor END) <> 0
+        ) unbalanced""").fetchone() == (0,)
+    assert db.execute("""SELECT count(*) FROM marketplace.payments
+        WHERE payment_provider='GRAMSETU_SANDBOX_COD' AND payment_status <> 'PENDING'""").fetchone() == (0,)
+    assert_rejected(db, "DELETE FROM marketplace.sandbox_cod_cash_events", (),
+                    "55000", "sandbox_cod_cash_events_is_append_only")
+    for role in ("anonymous", "authenticated"):
+        assert db.execute("""SELECT has_table_privilege(%s, 'marketplace.sandbox_cod_cash_postings', 'select'),
+            has_function_privilege(%s, 'marketplace.record_sandbox_cod_cash_event(uuid,text,text,uuid,uuid,bigint,text,text)', 'execute')
+            """, (role, role)).fetchone() == (False, False)
+    print("PASS: synthetic COD collection, scoped handover, balanced custody, missing cash, short and excess review")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--socket-dir", required=True, type=Path)
@@ -636,6 +724,8 @@ def main():
         exercise_sandbox_refunds(db, connect)
         db.execute((DB_FILES / "proposed" / "0017_sandbox_settlement_reconciliation.sql").read_text(encoding="utf-8"))
         exercise_sandbox_settlement(db)
+        db.execute((DB_FILES / "proposed" / "0018_sandbox_cod_cash_reconciliation.sql").read_text(encoding="utf-8"))
+        exercise_sandbox_cod(db)
 
 
 if __name__ == "__main__":

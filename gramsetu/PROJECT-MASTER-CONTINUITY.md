@@ -135,6 +135,14 @@ The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py
 
 Prior exact head `321b9fe48cb16136d48d3e699cb3dd67e573216d` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50363915804) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50363915803)
 
+### M5 sandbox COD cash reconciliation
+
+The [proposed COD reconciler](marketplace/db/proposed/0018_sandbox_cod_cash_reconciliation.sql) records one synthetic collection and handover per delivered COD order. Collection is tied to the completed delivery assignment. Handover requires a completed collection assignment for a distinct organisation on the same order. The private review reports missing cash records and signed differences between the order total, collection and handover. Its custody postings balance each observed nonzero amount. Cash discrepancies remain in review, and reconciliation makes no payment, fulfilment or payout transition.
+
+The [local PostgreSQL regression](../scripts/test_gramsetu_stock_reservations.py) passed exact and conflicting replay, duplicate COD payment on the same order, wrong assignments, currency and provider, missing handover, zero collection, short and excess cash, six balanced custody events and client-role denial. This prototype covers a single collection and handover. Actual COD policy, evidence authentication, corrections and payout reconciliation remain open. The next independent increment is an M6 synthetic order-line return with receipt and quarantine controls.
+
+Prior exact head `1b1ccac950babe0a060216e52dd7a90938e0a19d` passed 208 Chromium and six WebKit checks and completed review-only normalization with zero public publications. [Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50366360666) · [Image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50366360381)
+
 ---
 
 ## Live Producer acceptance checkpoint — 18 December 2026

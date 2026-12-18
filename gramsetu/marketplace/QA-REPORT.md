@@ -1,3 +1,9 @@
+## v2.2 M5 local COD reconciliation
+
+The disposable PostgreSQL 17 test matched one synthetic COD handover and retained separate review results for short handover, excess cash and zero collection. It rejected handover before collection, wrong order assignments, the wrong currency or payment provider, a second COD payment on the same order, and a changed replay. Six nonzero custody events produced twelve balanced postings. Client roles could not read postings or execute the recorder. Payment status stayed pending. This is local database evidence for the [proposed migration](db/proposed/0018_sandbox_cod_cash_reconciliation.sql). Actual COD collection, depot controls and customer acceptance remain open.
+
+---
+
 ## v2.2 M5 local statement reconciliation
 
 The disposable PostgreSQL 17 test matched a corrected synthetic statement against the journal without clearing review holds on other payments. It covered amount and currency mismatch, missing statements, later refund activity, suspense, and unjournaled refunds. An older observation could not clear a newer hold. Exact replay returned the original observation. Conflicting inputs, direct client access and deleting an observation were denied. No payout batches or settlement lines were created. This is local database evidence for the [proposed migration](db/proposed/0017_sandbox_settlement_reconciliation.sql). Provider ingestion and actual settlement remain open.
