@@ -91,6 +91,17 @@ jobs:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
         run: npm install --no-package-lock --no-audit --no-fund
 
+      - name: Install pinned Neon SDK for anonymous discovery smoke
+        working-directory: gramsetu/marketplace/e2e
+        run: npm install --no-save --no-audit --no-fund @neon/neon-js@0.10.3
+
+      - name: Verify Neon development discovery view through anonymous RLS
+        working-directory: gramsetu/marketplace/e2e
+        env:
+          NEON_AUTH_URL: https://ep-plain-forest-bi4kdxxc.neonauth.c-5.ap-southeast-1.aws.neon.tech/neondb/auth
+          NEON_DATA_API_URL: https://ep-plain-forest-bi4kdxxc.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1
+        run: node neon-discovery-smoke.mjs
+
       - name: Verify preinstalled Playwright Chromium and WebKit
         working-directory: gramsetu/marketplace/e2e
         run: npx playwright --version && node -e "console.log(require('@playwright/test').chromium.executablePath()); console.log(require('@playwright/test').webkit.executablePath())"
