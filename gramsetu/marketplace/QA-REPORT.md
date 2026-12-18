@@ -1,3 +1,19 @@
+## Live Producer account acceptance — 18 December 2026
+
+Tested [application commit `b49af28`](https://github.com/manish91082-coder/manish91082-coder.github.io/commit/b49af282e80bf331c71f8fcea4dc9875fda4a6c3) on Vercel deployment `dpl_9oCvhrtVKTvfw1B5YkjaWBCHuKue` through the verified staging branch alias.
+
+| Check | Result |
+|---|---|
+| Authenticated Producer session after reload | PASS. The existing QA account remained signed in. |
+| Existing submitted intake visible to owner | FAIL. The signed-in workspace reported no Producer application before and after reload. Read-only Neon verification confirmed that the preserved Producer row is still `SUBMITTED` and belongs to the QA account. |
+| GramSetu sign-out and subsequent reload | PASS. The UI confirmed sign-out, the workspace required login after reload, and the newly established Neon session was no longer active. |
+| Database diagnostic | A read-only transaction under the authenticated role returned the existing row when supplied the expected owner identity. This checks PostgreSQL policy behavior with the test identity established. Actual authenticated Data API lookup still needs diagnosis. |
+| Source CI on the tested application commit | [Browser QA 50264104146](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50264104146) and [image normalization 50264104105](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50264104105) passed. The mocked browser regression covers the expected UI flow. |
+
+Preserve the existing intake. Resume with the authenticated Data API request for the applicant listing and compare it against the read-only PostgreSQL behavior. Keep positive reviewer acceptance, physical Android and iOS checks, Hindi readability, image rights clearance, and fresh canary prerequisites open. `production_ready=false`.
+
+---
+
 ## Deployed Preview and source CI verification — 18 December 2026
 
 | Check | Result |

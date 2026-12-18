@@ -1,3 +1,11 @@
+## Live Producer acceptance checkpoint — 18 December 2026
+
+On Preview deployment `dpl_9oCvhrtVKTvfw1B5YkjaWBCHuKue` for application commit `b49af28`, the existing QA Producer session restored after reload and sign-out persisted after another reload. The authenticated Producer panel showed no application even though the preserved intake remains `SUBMITTED` and belongs to the QA account. The read-only PostgreSQL owner-role check returned the row with the test identity installed. Diagnose the actual Data API lookup before marking applicant visibility accepted. See the [QA report](marketplace/QA-REPORT.md).
+
+Keep PR #47 draft, `production_ready=false`, and the existing intake preserved. Reviewer authorization, device and Hindi sign-off, image rights clearance, and a fresh cohort with verified sync credentials remain open. Keep the historical dispatcher paused.
+
+---
+
 ## Staging continuation checkpoint — 18 December 2026
 
 - PR [#47](https://github.com/manish91082-coder/manish91082-coder.github.io/pull/47) was open, draft and unmerged at the verified SHA `697dc9e52e90ca4ea5adb10bb1267bda36579cc8`. [Source Browser QA](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50237464827) and [image normalization](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50237464769) passed on that SHA. Recheck checks and deployment for any subsequent documentation commit.
