@@ -1,12 +1,12 @@
 import "./app.js";
 import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministrativeMaster, initializeRegistrationDefaults } from "./registrations.js";
-import { isBackendStagingEnabled, listMyRegistrationIntakes, listPublicDiscoveryCatalogue } from "./backend.js";
+import { isBackendStagingEnabled, listMyRegistrationIntakes, listPublicDiscoveryCatalogue, listRegistrationReviewQueueStaging, reviewRegistrationStaging } from "./backend.js";
 
 (function () {
   "use strict";
 
   var root = document.getElementById("app-root");
-  var state = { catalogue: null, mpMaster: null, mediaManifest: null, productImageManifest: null, productImageBySku: Object.create(null), images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), dataWarnings: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0, stagingApplications: [], stagingApplicationsUserId: "", stagingApplicationsLoading: false, stagingApplicationsLoaded: false, stagingApplicationsError: "", stagingApplicationsRequestToken: 0 };
+  var state = { catalogue: null, mpMaster: null, mediaManifest: null, productImageManifest: null, productImageBySku: Object.create(null), images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), dataWarnings: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0, stagingApplications: [], stagingApplicationsUserId: "", stagingApplicationsLoading: false, stagingApplicationsLoaded: false, stagingApplicationsError: "", stagingApplicationsRequestToken: 0, stagingReviewQueue: [], stagingReviewUserId: "", stagingReviewLoading: false, stagingReviewLoaded: false, stagingReviewError: "", stagingReviewRequestToken: 0, stagingReviewBusyId: "" };
   document.addEventListener("gramsetu:catalogue-ready", function (event) {
     var catalogue = event.detail && event.detail.catalogue;
     if (catalogue && Array.isArray(catalogue.records)) {
@@ -2124,6 +2124,151 @@ function renderRoleDemo(role,sub,district,region,recs) {
     }
     html += '<div class="gs-staging-applications-foot"><span class="gs-muted">आवेदन जमा होना, seller verification या public listing की स्वीकृति नहीं है।</span><a class="gs-action" href="'+target+'">नया / जारी आवेदन देखें →</a></div></section>';
     return html;
+  }
+
+  function loadStagingReviewQueue(force) {
+    if (!isBackendStagingEnabled()) return Promise.resolve([]);
+    if (state.stagingReviewLoading) return Promise.resolve(state.stagingReviewQueue || []);
+    if (!force && state.stagingReviewLoaded) return Promise.resolve(state.stagingReviewQueue || []);
+    state.stagingReviewLoading = true;
+    state.stagingReviewError = "";
+    var token = (Number(state.stagingReviewRequestToken) || 0) + 1;
+    state.stagingReviewRequestToken = token;
+    return listRegistrationReviewQueueStaging(100).then(function(result) {
+      if (token !== state.stagingReviewRequestToken) return [];
+      var activeUserId = String(window.__gsStagingUserId || "");
+      var resultUserId = result && result.userId ? String(result.userId) : "";
+      if (!resultUserId || (activeUserId && activeUserId !== resultUserId)) {
+        state.stagingReviewQueue = [];
+        state.stagingReviewUserId = "";
+        state.stagingReviewLoaded = false;
+        return [];
+      }
+      state.stagingReviewUserId = resultUserId;
+      state.stagingReviewQueue = result && Array.isArray(result.rows) ? result.rows : [];
+      state.stagingReviewLoaded = true;
+      return state.stagingReviewQueue;
+    }).catch(function(error) {
+      if (token !== state.stagingReviewRequestToken) return [];
+      state.stagingReviewQueue = [];
+      state.stagingReviewUserId = "";
+      state.stagingReviewLoaded = true;
+      state.stagingReviewError = String(error && error.message || error || "Reviewer queue could not be loaded");
+      return [];
+    }).finally(function() {
+      if (token !== state.stagingReviewRequestToken) return;
+      state.stagingReviewLoading = false;
+      scheduleRender();
+    });
+  }
+
+  function stagingReviewDate(value) {
+    var date = new Date(value);
+    return Number.isFinite(date.getTime())
+      ? date.toLocaleString("hi-IN",{dateStyle:"medium",timeStyle:"short"})
+      : "तारीख उपलब्ध नहीं";
+  }
+
+  function renderStagingReviewPanel() {
+    if (!isBackendStagingEnabled()) return "";
+    var rows = Array.isArray(state.stagingReviewQueue) ? state.stagingReviewQueue : [];
+    var html = '<section class="gs-card gs-staging-applications" data-testid="staging-review-queue" aria-live="polite">' +
+      '<div class="gs-staging-applications-head"><div><p class="gs-kicker">NEON STAGING · ROLE-GATED REVIEW</p><h3>वास्तविक staging आवेदन कतार</h3><p class="gs-muted">यह panel केवल authenticated VERIFIER / OPERATIONS_ADMIN / SUPER_ADMIN role को RPC से उपलब्ध होगा। कोई public listing या seller activation नहीं होता।</p></div>' +
+      '<button type="button" class="gs-action" data-gs-staging-review-refresh>Queue refresh</button></div>';
+    if (state.stagingReviewLoading) {
+      html += '<div class="gs-staging-applications-empty" role="status">Neon की reviewer queue लोड हो रही है…</div>';
+    } else if (state.stagingReviewError) {
+      var message = state.stagingReviewError;
+      var denied = /REVIEWER_REQUIRED|permission denied|42501/i.test(message);
+      var authRequired = /AUTH_REQUIRED|session|not authenticated/i.test(message);
+      html += '<div class="gs-image-warning" role="status">' +
+        (denied ? '<b>इस account को reviewer role नहीं दिया गया है।</b><p>Queue access default-deny है। केवल project owner द्वारा अधिकृत reviewer account ही इसे खोल सकता है।</p>' :
+         authRequired ? '<b>पहले staging account से sign in करें।</b><p>Credentials और OTP केवल browser में दर्ज करें।</p>' :
+         '<b>Reviewer queue अभी लोड नहीं हुई।</b><p>Neon connection, migration और access configuration जाँचें।</p>') +
+        '<small>'+esc(message)+'</small></div>';
+    } else if (!state.stagingReviewUserId) {
+      html += '<div class="gs-staging-applications-empty" role="status">पहले staging account से sign in करें; फिर server reviewer role जाँचेगा।</div>';
+    } else if (!rows.length) {
+      html += '<div class="gs-staging-applications-empty" role="status">इस reviewer scope में अभी कोई pending application नहीं है।</div>';
+    } else {
+      html += '<div class="gs-grid two">'+rows.map(function(row) {
+        var status = String(row.application_status || "SUBMITTED");
+        var id = String(row.intake_id || "");
+        var buttons = "";
+        if (["SUBMITTED","NEEDS_INFORMATION"].includes(status)) {
+          buttons += opsAction("Review शुरू करें","ops-review-started",id);
+        }
+        if (["SUBMITTED","UNDER_REVIEW","NEEDS_INFORMATION","APPROVED_IN_PRINCIPLE"].includes(status)) {
+          buttons += ' <select class="gs-field" aria-label="आवश्यक प्रमाण श्रेणी" data-gs-review-evidence="'+esc(id)+'">' +
+            '<option value="ORIGIN_ACTIVITY">Origin / activity</option>' +
+            '<option value="IDENTITY_AUTHORITY">Identity / authority</option>' +
+            '<option value="PRODUCT_SPECIFICATION">Product specification</option>' +
+            '<option value="COMPLIANCE">Compliance</option>' +
+            '<option value="MEDIA_RIGHTS">Media rights</option>' +
+            '<option value="CAPACITY">Capacity</option>' +
+            '<option value="OTHER">Other</option></select> ' +
+            opsAction("जानकारी माँगें","ops-review-needs-information",id);
+          buttons += ' ' + opsAction("प्रारंभिक समीक्षा पूरी","ops-review-approved-in-principle",id);
+        }
+        return '<article class="gs-card gs-ops-record" data-ops-record="'+esc(id)+'" data-search="'+esc((row.application_type+" "+id+" "+status).toLowerCase())+'">' +
+          '<div class="gs-ops-record-head"><div><p class="gs-kicker">APPLICATION · '+esc(id)+'</p><h3>'+esc(row.application_type || "APPLICATION")+'</h3>' +
+          '<p>'+esc(row.form_schema_version || "Schema unavailable")+' · '+esc(stagingReviewDate(row.submitted_at))+'</p></div>'+opsStatus(status)+'</div>' +
+          '<p class="gs-ops-note">यह review action application status और immutable review/audit event बदलेगा। यह organisation, producer/seller profile, listing, price, stock या order create नहीं करेगा।</p>' +
+          '<div class="gs-action-row">'+buttons+'</div></article>';
+      }).join("")+'</div>';
+    }
+    html += '<p class="gs-muted">Reviewer decisions auditable और idempotent हैं। “प्रारंभिक समीक्षा पूरी” वास्तविक KYC, seller verification या marketplace publication नहीं है।</p></section>';
+    return html;
+  }
+
+  function reviewerActionKey(intakeId,eventType,decisionCode) {
+    var storageKey = "gramsetu.reviewer-action.v1:"+intakeId+":"+eventType+":"+decisionCode;
+    var key = "";
+    try { key = sessionStorage.getItem(storageKey) || ""; } catch (error) {}
+    if (!key) {
+      key = (window.crypto && typeof window.crypto.randomUUID === "function")
+        ? window.crypto.randomUUID()
+        : "qa-"+Date.now()+"-"+Math.random().toString(16).slice(2);
+      try { sessionStorage.setItem(storageKey,key); } catch (error) {}
+    }
+    return { storageKey: storageKey, key: key };
+  }
+
+  function runStagingReviewAction(btn,key) {
+    var intakeId = String(btn.getAttribute("data-ops-id") || "");
+    var mapping = {
+      "ops-review-started": { eventType:"STARTED_REVIEW", decisionCode:"REVIEW_STARTED" },
+      "ops-review-needs-information": { eventType:"NEEDS_INFORMATION", decisionCode:"ORIGIN_EVIDENCE_REQUIRED" },
+      "ops-review-approved-in-principle": { eventType:"APPROVED_IN_PRINCIPLE", decisionCode:"PRELIMINARY_REVIEW_PASSED" }
+    };
+    var action = mapping[key];
+    if (!action || !intakeId || !isBackendStagingEnabled()) {
+      showToast("यह reviewer action केवल authenticated Neon staging पर उपलब्ध है।");
+      return;
+    }
+    var payload = {};
+    if (action.eventType === "NEEDS_INFORMATION") {
+      var selector = document.querySelector('[data-gs-review-evidence="'+CSS.escape(intakeId)+'"]');
+      var category = selector ? selector.value : "OTHER";
+      payload = {
+        requested_evidence_categories:[category],
+        review_checklist_version:"gramsetu-review-checklist/1.0"
+      };
+    }
+    var idempotency = reviewerActionKey(intakeId,action.eventType,action.decisionCode);
+    state.stagingReviewBusyId = intakeId+":"+action.eventType;
+    btn.disabled = true;
+    reviewRegistrationStaging(intakeId,action.eventType,action.decisionCode,idempotency.key,payload).then(function(result) {
+      try { sessionStorage.removeItem(idempotency.storageKey); } catch (error) {}
+      state.stagingReviewBusyId = "";
+      state.stagingReviewLoaded = false;
+      showToast("Review event सुरक्षित हुआ · "+String(result && result.application_status || "RECORDED"));
+      return loadStagingReviewQueue(true);
+    }).catch(function(error) {
+      state.stagingReviewBusyId = "";
+      showToast("Reviewer action लागू नहीं हुआ: "+String(error && error.message || error));
+      scheduleRender();
+    });
   }
 
   function rolePage(role, sub) {
