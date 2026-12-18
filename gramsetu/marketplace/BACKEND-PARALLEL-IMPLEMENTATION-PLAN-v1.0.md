@@ -88,6 +88,10 @@ Implement an auditable, low-risk backend foundation in parallel with the existin
 | 0004 | Registration intake and reviewer event tables | Applied to dev |
 | 0005 | Authenticated, allow-listed, consented and idempotent submit RPC | Applied to dev |
 | 0006 | Align optional fields with the five frontend forms | Applied to dev |
+| 0007 | Bind retained consent fields to the server-validated consent snapshot | Applied to dev |
+| 0008 | Add public-safe discovery-only catalogue projection | Applied to dev |
+| 0009 | Add role-gated reviewer queue, atomic review decisions and review idempotency | Applied to dev |
+| 0010 | Use a SECURITY DEFINER identity helper for Marketplace RLS policies | Applied to dev |
 
 ## Security invariants
 
