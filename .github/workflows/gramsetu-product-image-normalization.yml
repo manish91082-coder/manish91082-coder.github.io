@@ -20,10 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Checkout exact feature branch for isolated preview publication
+      - name: Checkout triggering commit for isolated preview publication
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Record tested commit
+        run: git rev-parse HEAD
 
       - name: Set up Python
         uses: actions/setup-python@v5

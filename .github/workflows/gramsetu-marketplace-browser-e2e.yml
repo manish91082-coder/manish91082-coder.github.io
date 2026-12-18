@@ -39,10 +39,14 @@ jobs:
       PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v1.56.1-noble
     timeout-minutes: 20
     steps:
-      - name: Checkout triggering branch ref
+      - name: Checkout triggering commit
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Mark checked-out worktree safe for Git
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Record tested commit
+        run: git rev-parse HEAD
 
       - name: Verify exact-SKU staging image set in checked-out PR tree
         working-directory: gramsetu/marketplace

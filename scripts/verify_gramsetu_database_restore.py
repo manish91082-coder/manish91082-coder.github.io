@@ -5,6 +5,7 @@ import argparse
 import re
 from contextlib import closing
 from pathlib import Path
+from uuid import uuid4
 
 import psycopg
 from psycopg import sql
@@ -99,6 +100,54 @@ def check_restored_permissions(target):
         raise AssertionError("Restored triage events could be deleted")
 
 
+def rehearse_support_handoff(target):
+    supervisor, = target.execute("""
+        SELECT user_id FROM marketplace.platform_roles
+         WHERE platform_role = 'OPERATIONS_ADMIN' AND revoked_at IS NULL ORDER BY user_id LIMIT 1
+    """).fetchone()
+    queue = """
+        SELECT simulation_event_id, support_ticket_id
+          FROM marketplace.support_notification_simulation_review_queue(100)
+         WHERE reason = 'OUTCOME_UNKNOWN'
+    """
+    outbox = "SELECT to_jsonb(event)::text FROM marketplace.outbox_events event ORDER BY 1"
+    outbox_before = target.execute(outbox).fetchall()
+    with target.transaction():
+        target.execute("SET LOCAL ROLE authenticated")
+        target.execute("SELECT set_config('request.jwt.claim.sub',%s,true)", (str(supervisor),))
+        alerts = target.execute(queue).fetchall()
+        assert len(alerts) == 1, "Operations should detect the restored ambiguous delivery incident"
+        alert, ticket = alerts[0]
+        handoff = target.execute("""
+            SELECT assigned_to, ticket_status, revision
+              FROM marketplace.support_triage_queue(100) WHERE ticket_id=%s
+        """, (ticket,)).fetchone()
+        assert handoff is not None, "Operations should see assignment metadata in the triage queue"
+        agent, status, revision = handoff
+        assert agent and status == "WAITING_CUSTOMER"
+        assert target.execute("SELECT id FROM marketplace.support_tickets WHERE id=%s",
+                              (ticket,)).fetchone() is None, "Operations should have queue metadata only"
+
+        target.execute("SELECT set_config('request.jwt.claim.sub',%s,true)", (str(agent),))
+        assert (alert, ticket) in target.execute(queue).fetchall()
+        resume = uuid4()
+        action = """
+            SELECT event_id, next_status FROM marketplace.record_support_triage_action(%s,%s,%s,'RESUME',NULL,NULL)
+        """
+        request = (resume, ticket, revision)
+        outcome = target.execute(action, request).fetchone()
+        assert outcome == (resume, "IN_PROGRESS")
+        assert target.execute(action, request).fetchone() == outcome
+        assert target.execute("""
+            SELECT assigned_to, ticket_status, triage_revision
+              FROM marketplace.support_tickets WHERE id=%s
+        """, (ticket,)).fetchone() == (agent, "IN_PROGRESS", revision + 1)
+        assert (alert, ticket) in target.execute(queue).fetchall(), "Preserve evidence for manual investigation"
+
+    assert target.execute(outbox).fetchall() == outbox_before
+    print("PASS: restored Operations alert, assigned Support handoff, idempotent resume and unchanged outbox")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-socket", type=Path, required=True)
@@ -120,6 +169,7 @@ def main():
     with closing(connect(sockets[0])) as source, closing(connect(sockets[1])) as target:
         table_count, row_count = compare_data(source, target)
         check_restored_permissions(target)
+        rehearse_support_handoff(target)
     print(f"PASS: restored {row_count} synthetic rows across {table_count} tables; role, RLS, grants and append-only checks passed")
 
 

@@ -1,6 +1,16 @@
+## v2.2 M8 synthetic support incident handoff
+
+The [restore drill](../../scripts/verify_gramsetu_database_restore.py) picked up an existing ambiguous delivery escalation in the restored PostgreSQL fixture. Operations found the assigned owner through the triage queue. The assigned Support actor resumed the case and verified that retrying the same request advanced its revision only once. The drill preserved the escalation and compared the complete outbox before and after. It used synthetic identities and local role simulation. Hosted alert delivery, named on-call ownership and a staffed staging walkthrough remain open.
+
+Browser QA and image normalization now check out and log the triggering commit. Pull-request runs use the event's head SHA. This lets reviewers tie source evidence to the candidate even if the branch moves while a run is queued.
+
+---
+
 ## v2.2 M8 synthetic database recovery rehearsal
 
 The [recovery verifier](../../scripts/verify_gramsetu_database_restore.py) compared 481 synthetic rows across 79 tables after restore into a separate disposable PostgreSQL cluster. It matched effective grants, roles and row security and verified staff access, anonymous and cross-account denial, and append-only enforcement. The local run measured 166 ms for backup, 300 ms for restore and 7.0 seconds for fresh target startup through verification. The archive stayed inside the runner scratch directory. Production recovery and recovery objectives remain unverified.
+
+On 18 December 2026, [Database QA run 50408710926](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50408710926) on `74008a2b37ab9a3d7e6dcc586932f0f21df6b2dc` measured 115 ms for backup, 221 ms for restore and 1,762 ms from fresh target to verified recovery. [Browser QA run 50408710916](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50408710916) passed 216 Chromium and 6 WebKit tests using GitHub's temporary merge commit `568e153e5c66e09480e16f8010a5738dde064a3e`. Its file tree matches the PR candidate. [Image normalization run 50408710963](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50408710963) checked out the candidate and recorded zero publicly published images. The staging manifest was already current.
 
 ---
 
